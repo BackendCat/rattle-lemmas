@@ -1,0 +1,57 @@
+{
+  "id": "list.set-zeros",
+  "name": "set-zeros",
+  "area": "List",
+  "module": "rattle_lemmas.List",
+  "line": 144,
+  "statement": "(k v : ℕ) (ys : List ℕ) → set (replicate (suc k) 0 ++ ys) k v ≡ replicate k 0 ++ (v ∷ ys)",
+  "names": [
+    "std.List.++",
+    "std.List.List",
+    "native.List.replicate",
+    "native.List.set",
+    "Prim.Native.Nat.suc",
+    "Prim.Native.Nat.ℕ",
+    "std.List.∷",
+    "std.Path.≡"
+  ],
+  "fingerprint": "a554f7226d7204c714968aab84297580d54582fb1c0322b8cad80c0af16e4ae5",
+  "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "home": "registry",
+  "family": "harvest.a554f7226d7204c714968aab84297580d54582fb1c0322b8cad80c0af16e4ae5",
+  "publicRoute": {
+    "module": "rattle_lemmas.List",
+    "name": "set-zeros"
+  },
+  "import": "from rattle_lemmas.List use set-zeros",
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": {
+    "3237c14": "accepted"
+  },
+  "sources": [
+    {
+      "repo": "bigthonk/exograph",
+      "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+      "path": "rattle/rt/crates/exo_bignum/proofs/Invariants/Bytes.antt",
+      "line": 75,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "iluebbe/coilmend",
+      "path": "coilmend/proofs/LoopLaws.antt",
+      "commit": "359ba97071dc0195124dbdb5684c42af012b323c",
+      "licence": "Apache-2.0",
+      "line": 344
+    },
+    {
+      "repo": "iluebbe/coiltile",
+      "path": "coilmend/proofs/LoopLaws.antt",
+      "commit": "ef6040b017b47c091b2403bd5c2125fb5dbed046",
+      "licence": "Apache-2.0",
+      "line": 344
+    }
+  ],
+  "also_proved_by": 2
+}

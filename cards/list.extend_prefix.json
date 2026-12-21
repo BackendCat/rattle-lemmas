@@ -3,7 +3,7 @@
   "name": "extend_prefix",
   "area": "List",
   "module": "rattle_lemmas.List",
-  "line": 94,
+  "line": 97,
   "statement": "(bytes : List ℕ) (start end : ℕ) → start ≤ end → take start bytes ++ drop start (take end bytes) ≡ take end bytes",
   "names": [
     "std.List.++",

@@ -26769,11 +26769,266 @@
     "registry": "list.read-at"
   },
   {
+    "id": "harvest.64d21f220b26484ccf542fa9bd2b681c5b92c3fcd961b92c385bcc2af5423a27",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(be : List ℕ) (i : ℕ) → i < length be → of_big_endian (drop (length be - (i + 1)) be) ≡ get_or be (length be - 1 - i) 0 * 256 ^ i + of_big_endian (drop (length be - i) be)",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "Prim.Native.Nat.^",
+      "native.List.drop",
+      "native.List.get_or",
+      "native.List.length",
+      "Rattle.core.specs.Numbers.Bits.of_big_endian",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "64d21f220b26484ccf542fa9bd2b681c5b92c3fcd961b92c385bcc2af5423a27",
+    "sources": [
+      {
+        "repo": "bigthonk/exograph",
+        "path": "rattle/rt/crates/exo_bignum/proofs/Invariants/Reading.antt",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "licence": "Apache-2.0",
+        "line": 112
+      },
+      {
+        "repo": "joshuaTTL/evm-rattle",
+        "path": "precompiles/lemmas/Limbs.antt",
+        "commit": "1d129db617c9990e59bea24f4829e3adf5fc7452",
+        "licence": null,
+        "line": 96
+      }
+    ],
+    "witness": 0,
+    "also_proved_by": 2,
+    "name": "harvest.64d21f220b26484ccf542fa9bd2b681c5b92c3fcd961b92c385bcc2af5423a27",
+    "checked": {},
+    "area": "List",
+    "home": "none",
+    "registry": "list.reading-value-step"
+  },
+  {
+    "id": "harvest.a0be232e3467611833523581a5a64257b67c9809fbd9c4d08721188d5796891a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{ℓ} → {A : Type ℓ} (l : List A) (i : ℕ) (v : A) → get_elem? l i ≡ some v → drop i l ≡ v ∷ drop (suc i) l",
+    "names": [
+      "std.List.List",
+      "native.List.drop",
+      "native.List.get_elem?",
+      "std.Option.some",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.List.∷",
+      "std.Path.≡"
+    ],
+    "fingerprint": "a0be232e3467611833523581a5a64257b67c9809fbd9c4d08721188d5796891a",
+    "sources": [
+      {
+        "repo": "braininahat/vespr",
+        "path": "tables/proofs/Lists.antt",
+        "commit": "918f334b64a08558f31bc801daeaa448a2955e85",
+        "licence": "Apache-2.0",
+        "line": 16
+      },
+      {
+        "repo": "braininahat/vespr",
+        "path": "tokenizer/proofs/Lists.antt",
+        "commit": "918f334b64a08558f31bc801daeaa448a2955e85",
+        "licence": "Apache-2.0",
+        "line": 15
+      },
+      {
+        "repo": "alex-janjic/aero-verified",
+        "path": "logic/aero/src/Evidence.antt",
+        "commit": "cc34fbcfe18bc0a69521a9e908019ca4b55337cf",
+        "licence": "MIT",
+        "line": 154
+      }
+    ],
+    "witness": 0,
+    "also_proved_by": 2,
+    "name": "harvest.a0be232e3467611833523581a5a64257b67c9809fbd9c4d08721188d5796891a",
+    "checked": {},
+    "area": "List",
+    "home": "none",
+    "registry": "list.drop_at_suc"
+  },
+  {
+    "id": "harvest.a554f7226d7204c714968aab84297580d54582fb1c0322b8cad80c0af16e4ae5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(k v : ℕ) (ys : List ℕ) → set (replicate (suc k) 0 ++ ys) k v ≡ replicate k 0 ++ (v ∷ ys)",
+    "names": [
+      "std.List.++",
+      "std.List.List",
+      "native.List.replicate",
+      "native.List.set",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.List.∷",
+      "std.Path.≡"
+    ],
+    "fingerprint": "a554f7226d7204c714968aab84297580d54582fb1c0322b8cad80c0af16e4ae5",
+    "sources": [
+      {
+        "repo": "bigthonk/exograph",
+        "path": "rattle/rt/crates/exo_bignum/proofs/Invariants/Bytes.antt",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "licence": "Apache-2.0",
+        "line": 75
+      },
+      {
+        "repo": "iluebbe/coilmend",
+        "path": "coilmend/proofs/LoopLaws.antt",
+        "commit": "359ba97071dc0195124dbdb5684c42af012b323c",
+        "licence": "Apache-2.0",
+        "line": 344
+      },
+      {
+        "repo": "iluebbe/coiltile",
+        "path": "coilmend/proofs/LoopLaws.antt",
+        "commit": "ef6040b017b47c091b2403bd5c2125fb5dbed046",
+        "licence": "Apache-2.0",
+        "line": 344
+      }
+    ],
+    "witness": 0,
+    "also_proved_by": 2,
+    "name": "harvest.a554f7226d7204c714968aab84297580d54582fb1c0322b8cad80c0af16e4ae5",
+    "checked": {},
+    "area": "List",
+    "home": "none",
+    "registry": "list.set-zeros"
+  },
+  {
+    "id": "harvest.c6d3cc2d03a7b1eda89aefd7e9b7d3f3a111428f0661c006b119008aeb43fe05",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(text : List ℕ) → (text ≡ []) ⊎ ((front : List ℕ) × (last : ℕ) × (text ≡ front ++ [ last ]))",
+    "names": [
+      "std.List.++",
+      "std.List.List",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "std.Logic.⊎"
+    ],
+    "fingerprint": "c6d3cc2d03a7b1eda89aefd7e9b7d3f3a111428f0661c006b119008aeb43fe05",
+    "sources": [
+      {
+        "repo": "openrattleorg/rattle",
+        "path": "rattle/examples/http/grammar/src/Values.antt",
+        "commit": "e1df765de96c3e2d42bfffa58b7c9e45b7ac2528",
+        "licence": "Apache-2.0",
+        "line": 66
+      },
+      {
+        "repo": "jiayaoqijia/aho-corasick-rattle",
+        "path": "aho_corasick/proofs/States.antt",
+        "commit": "90a51feb51eeace143dba23c58cc13b60de6a4ab",
+        "licence": "GPL-3.0-only",
+        "line": 20
+      }
+    ],
+    "witness": 0,
+    "also_proved_by": 2,
+    "name": "harvest.c6d3cc2d03a7b1eda89aefd7e9b7d3f3a111428f0661c006b119008aeb43fe05",
+    "checked": {},
+    "area": "List",
+    "home": "none",
+    "registry": "list.from_the_end"
+  },
+  {
+    "id": "harvest.c573a816256f545e02513fd1fdd5a4d95d78f3a2998852f607b7fefd7ac2caa7",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(xs : List ℕ) (x : ℕ) → of_big_endian (xs ++ [ x ]) ≡ of_big_endian xs * 256 + x",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "std.List.++",
+      "std.List.List",
+      "Rattle.core.specs.Numbers.Bits.of_big_endian",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "c573a816256f545e02513fd1fdd5a4d95d78f3a2998852f607b7fefd7ac2caa7",
+    "sources": [
+      {
+        "repo": "bigthonk/exograph",
+        "path": "rattle/rt/crates/exo_bignum/proofs/Invariants/Bytes.antt",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "licence": "Apache-2.0",
+        "line": 22
+      },
+      {
+        "repo": "bigthonk/exograph",
+        "path": "rattle/rt/crates/exo_ecdsa/proofs/Bytes.antt",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "licence": "Apache-2.0",
+        "line": 24
+      },
+      {
+        "repo": "joshuaTTL/evm-rattle",
+        "path": "precompiles/lemmas/ModularPowers.antt",
+        "commit": "1d129db617c9990e59bea24f4829e3adf5fc7452",
+        "licence": null,
+        "line": 93
+      }
+    ],
+    "witness": 0,
+    "also_proved_by": 2,
+    "name": "harvest.c573a816256f545e02513fd1fdd5a4d95d78f3a2998852f607b7fefd7ac2caa7",
+    "checked": {},
+    "area": "List",
+    "home": "none",
+    "registry": "list.of_big_endian-snoc"
+  },
+  {
+    "id": "harvest.d9c1e83d35d043186beabfdbbb0eca4684f1862dc9db0718b1c57474c982a02b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(n o k : ℕ) (l : List ℕ) → o + n ≤ k → take n (drop o (take k l)) ≡ take n (drop o l)",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "d9c1e83d35d043186beabfdbbb0eca4684f1862dc9db0718b1c57474c982a02b",
+    "sources": [
+      {
+        "repo": "aeyakovenko/svm-antt",
+        "path": "src/sBPF/CpiDec.antt",
+        "commit": "0257302fc7e4acd4704ca69f3fd8af4973deaf75",
+        "licence": "Apache-2.0",
+        "line": 560
+      },
+      {
+        "repo": "jiayaoqijia/aho-corasick-rattle",
+        "path": "aho_corasick/proofs/Symbols.antt",
+        "commit": "90a51feb51eeace143dba23c58cc13b60de6a4ab",
+        "licence": "GPL-3.0-only",
+        "line": 67
+      }
+    ],
+    "witness": 0,
+    "also_proved_by": 2,
+    "name": "harvest.d9c1e83d35d043186beabfdbbb0eca4684f1862dc9db0718b1c57474c982a02b",
+    "checked": {},
+    "area": "List",
+    "home": "none",
+    "registry": "list.win-take"
+  },
+  {
     "id": "list.same_parts",
     "name": "same_parts",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 39,
+    "line": 42,
     "statement": "{A : Type 0} → (front back one other : List A) → front ++ back ≡ one ++ other → length front ≡ length one → (front ≡ one) × (back ≡ other)",
     "names": [
       "std.List.++",
@@ -26849,7 +27104,7 @@
     "name": "front_of_front",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 46,
+    "line": 49,
     "statement": "{A : Type 0} (count more : ℕ) (items : List A) → count ≤ more → take count (take more items) ≡ take count items",
     "names": [
       "std.List.List",
@@ -26918,7 +27173,7 @@
     "name": "four_more",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 57,
+    "line": 60,
     "statement": "(old : List ℕ) (a b c d : ℕ) → (((old ++ [ a ]) ++ [ b ]) ++ [ c ]) ++ [ d ] ≡ old ++ [ a, b, c, d ]",
     "names": [
       "std.List.++",
@@ -26972,7 +27227,7 @@
     "name": "drop_set",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 60,
+    "line": 63,
     "statement": "(bytes : List ℕ) (index byte : ℕ) → index < length bytes → drop index (set bytes index byte) ≡ byte ∷ drop (index + 1) bytes",
     "names": [
       "Prim.Native.Nat.+",
@@ -27038,7 +27293,7 @@
     "name": "joined",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 68,
+    "line": 71,
     "statement": "{A : Type 0} → {a b c d : List A} → a ≡ b → c ≡ d → a ++ c ≡ b ++ d",
     "names": [
       "std.List.++",
@@ -27091,7 +27346,7 @@
     "name": "of_big_endian-append",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 72,
+    "line": 75,
     "statement": "(xs ys : List ℕ) → of_big_endian (xs ++ ys) ≡ of_big_endian xs * 256 ^ length ys + of_big_endian ys",
     "names": [
       "Prim.Native.Nat.*",
@@ -27212,7 +27467,7 @@
     "name": "take_at_suc",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 82,
+    "line": 85,
     "statement": "{ℓ} → {A : Type ℓ} (l : List A) (i : ℕ) (v : A) → get_elem? l i ≡ some v → take (suc i) l ≡ take i l ++ [ v ]",
     "names": [
       "std.List.++",
@@ -27269,7 +27524,7 @@
     "name": "get_or_at",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 88,
+    "line": 91,
     "statement": "{ℓ} → {A : Type ℓ} (l : List A) (i : ℕ) (v d : A) → get_elem? l i ≡ some v → get_or l i d ≡ v",
     "names": [
       "std.List.List",
@@ -27317,7 +27572,7 @@
     "name": "extend_prefix",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 94,
+    "line": 97,
     "statement": "(bytes : List ℕ) (start end : ℕ) → start ≤ end → take start bytes ++ drop start (take end bytes) ≡ take end bytes",
     "names": [
       "std.List.++",
@@ -27366,7 +27621,7 @@
     "name": "get_or-zeros",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 102,
+    "line": 105,
     "statement": "(L o : ℕ) → get_or (replicate L zero) o zero ≡ zero",
     "names": [
       "native.List.get_or",
@@ -27413,7 +27668,7 @@
     "name": "read-at",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 109,
+    "line": 112,
     "statement": "(xs : List ℕ) (i x : ℕ) → get_elem? xs i ≡ some x → (i < length xs) × (get_or xs i 0 ≡ x)",
     "names": [
       "Prim.Native.Nat.<",
@@ -27462,6 +27717,327 @@
         "commit": "23d5fac173aad53d96fad862c31412243e30dcb2",
         "licence": "MIT",
         "line": 35
+      }
+    ],
+    "also_proved_by": 2
+  },
+  {
+    "id": "list.reading-value-step",
+    "name": "reading-value-step",
+    "area": "List",
+    "module": "rattle_lemmas.List",
+    "line": 122,
+    "statement": "(be : List ℕ) (i : ℕ) → i < length be → of_big_endian (drop (length be - (i + 1)) be) ≡ get_or be (length be - 1 - i) 0 * 256 ^ i + of_big_endian (drop (length be - i) be)",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "Prim.Native.Nat.^",
+      "native.List.drop",
+      "native.List.get_or",
+      "native.List.length",
+      "Rattle.core.specs.Numbers.Bits.of_big_endian",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "64d21f220b26484ccf542fa9bd2b681c5b92c3fcd961b92c385bcc2af5423a27",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "home": "registry",
+    "family": "harvest.64d21f220b26484ccf542fa9bd2b681c5b92c3fcd961b92c385bcc2af5423a27",
+    "publicRoute": {
+      "module": "rattle_lemmas.List",
+      "name": "reading-value-step"
+    },
+    "import": "from rattle_lemmas.List use reading-value-step",
+    "mount": {
+      "rattle_lemmas": "."
+    },
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "sources": [
+      {
+        "repo": "bigthonk/exograph",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "path": "rattle/rt/crates/exo_bignum/proofs/Invariants/Reading.antt",
+        "line": 112,
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "joshuaTTL/evm-rattle",
+        "path": "precompiles/lemmas/Limbs.antt",
+        "commit": "1d129db617c9990e59bea24f4829e3adf5fc7452",
+        "licence": null,
+        "line": 96
+      }
+    ],
+    "also_proved_by": 2
+  },
+  {
+    "id": "list.drop_at_suc",
+    "name": "drop_at_suc",
+    "area": "List",
+    "module": "rattle_lemmas.List",
+    "line": 138,
+    "statement": "{ℓ} → {A : Type ℓ} (l : List A) (i : ℕ) (v : A) → get_elem? l i ≡ some v → drop i l ≡ v ∷ drop (suc i) l",
+    "names": [
+      "std.List.List",
+      "native.List.drop",
+      "native.List.get_elem?",
+      "std.Option.some",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.List.∷",
+      "std.Path.≡"
+    ],
+    "fingerprint": "a0be232e3467611833523581a5a64257b67c9809fbd9c4d08721188d5796891a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "home": "registry",
+    "family": "harvest.a0be232e3467611833523581a5a64257b67c9809fbd9c4d08721188d5796891a",
+    "publicRoute": {
+      "module": "rattle_lemmas.List",
+      "name": "drop_at_suc"
+    },
+    "import": "from rattle_lemmas.List use drop_at_suc",
+    "mount": {
+      "rattle_lemmas": "."
+    },
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "sources": [
+      {
+        "repo": "braininahat/vespr",
+        "commit": "918f334b64a08558f31bc801daeaa448a2955e85",
+        "path": "tables/proofs/Lists.antt",
+        "line": 16,
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "braininahat/vespr",
+        "path": "tokenizer/proofs/Lists.antt",
+        "commit": "918f334b64a08558f31bc801daeaa448a2955e85",
+        "licence": "Apache-2.0",
+        "line": 15
+      },
+      {
+        "repo": "alex-janjic/aero-verified",
+        "path": "logic/aero/src/Evidence.antt",
+        "commit": "cc34fbcfe18bc0a69521a9e908019ca4b55337cf",
+        "licence": "MIT",
+        "line": 154
+      }
+    ],
+    "also_proved_by": 2
+  },
+  {
+    "id": "list.set-zeros",
+    "name": "set-zeros",
+    "area": "List",
+    "module": "rattle_lemmas.List",
+    "line": 144,
+    "statement": "(k v : ℕ) (ys : List ℕ) → set (replicate (suc k) 0 ++ ys) k v ≡ replicate k 0 ++ (v ∷ ys)",
+    "names": [
+      "std.List.++",
+      "std.List.List",
+      "native.List.replicate",
+      "native.List.set",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.List.∷",
+      "std.Path.≡"
+    ],
+    "fingerprint": "a554f7226d7204c714968aab84297580d54582fb1c0322b8cad80c0af16e4ae5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "home": "registry",
+    "family": "harvest.a554f7226d7204c714968aab84297580d54582fb1c0322b8cad80c0af16e4ae5",
+    "publicRoute": {
+      "module": "rattle_lemmas.List",
+      "name": "set-zeros"
+    },
+    "import": "from rattle_lemmas.List use set-zeros",
+    "mount": {
+      "rattle_lemmas": "."
+    },
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "sources": [
+      {
+        "repo": "bigthonk/exograph",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "path": "rattle/rt/crates/exo_bignum/proofs/Invariants/Bytes.antt",
+        "line": 75,
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "iluebbe/coilmend",
+        "path": "coilmend/proofs/LoopLaws.antt",
+        "commit": "359ba97071dc0195124dbdb5684c42af012b323c",
+        "licence": "Apache-2.0",
+        "line": 344
+      },
+      {
+        "repo": "iluebbe/coiltile",
+        "path": "coilmend/proofs/LoopLaws.antt",
+        "commit": "ef6040b017b47c091b2403bd5c2125fb5dbed046",
+        "licence": "Apache-2.0",
+        "line": 344
+      }
+    ],
+    "also_proved_by": 2
+  },
+  {
+    "id": "list.from_the_end",
+    "name": "from_the_end",
+    "area": "List",
+    "module": "rattle_lemmas.List",
+    "line": 150,
+    "statement": "(text : List ℕ) → (text ≡ []) ⊎ ((front : List ℕ) × (last : ℕ) × (text ≡ front ++ [ last ]))",
+    "names": [
+      "std.List.++",
+      "std.List.List",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "std.Logic.⊎"
+    ],
+    "fingerprint": "c6d3cc2d03a7b1eda89aefd7e9b7d3f3a111428f0661c006b119008aeb43fe05",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "home": "registry",
+    "family": "harvest.c6d3cc2d03a7b1eda89aefd7e9b7d3f3a111428f0661c006b119008aeb43fe05",
+    "publicRoute": {
+      "module": "rattle_lemmas.List",
+      "name": "from_the_end"
+    },
+    "import": "from rattle_lemmas.List use from_the_end",
+    "mount": {
+      "rattle_lemmas": "."
+    },
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "sources": [
+      {
+        "repo": "openrattleorg/rattle",
+        "commit": "e1df765de96c3e2d42bfffa58b7c9e45b7ac2528",
+        "path": "rattle/examples/http/grammar/src/Values.antt",
+        "line": 66,
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "jiayaoqijia/aho-corasick-rattle",
+        "path": "aho_corasick/proofs/States.antt",
+        "commit": "90a51feb51eeace143dba23c58cc13b60de6a4ab",
+        "licence": "GPL-3.0-only",
+        "line": 20
+      }
+    ],
+    "also_proved_by": 2
+  },
+  {
+    "id": "list.of_big_endian-snoc",
+    "name": "of_big_endian-snoc",
+    "area": "List",
+    "module": "rattle_lemmas.List",
+    "line": 159,
+    "statement": "(xs : List ℕ) (x : ℕ) → of_big_endian (xs ++ [ x ]) ≡ of_big_endian xs * 256 + x",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "std.List.++",
+      "std.List.List",
+      "Rattle.core.specs.Numbers.Bits.of_big_endian",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "c573a816256f545e02513fd1fdd5a4d95d78f3a2998852f607b7fefd7ac2caa7",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "home": "registry",
+    "family": "harvest.c573a816256f545e02513fd1fdd5a4d95d78f3a2998852f607b7fefd7ac2caa7",
+    "publicRoute": {
+      "module": "rattle_lemmas.List",
+      "name": "of_big_endian-snoc"
+    },
+    "import": "from rattle_lemmas.List use of_big_endian-snoc",
+    "mount": {
+      "rattle_lemmas": "."
+    },
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "sources": [
+      {
+        "repo": "bigthonk/exograph",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "path": "rattle/rt/crates/exo_bignum/proofs/Invariants/Bytes.antt",
+        "line": 22,
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "bigthonk/exograph",
+        "path": "rattle/rt/crates/exo_ecdsa/proofs/Bytes.antt",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "licence": "Apache-2.0",
+        "line": 24
+      },
+      {
+        "repo": "joshuaTTL/evm-rattle",
+        "path": "precompiles/lemmas/ModularPowers.antt",
+        "commit": "1d129db617c9990e59bea24f4829e3adf5fc7452",
+        "licence": null,
+        "line": 93
+      }
+    ],
+    "also_proved_by": 2
+  },
+  {
+    "id": "list.win-take",
+    "name": "win-take",
+    "area": "List",
+    "module": "rattle_lemmas.List",
+    "line": 163,
+    "statement": "(n o k : ℕ) (l : List ℕ) → o + n ≤ k → take n (drop o (take k l)) ≡ take n (drop o l)",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "d9c1e83d35d043186beabfdbbb0eca4684f1862dc9db0718b1c57474c982a02b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "home": "registry",
+    "family": "harvest.d9c1e83d35d043186beabfdbbb0eca4684f1862dc9db0718b1c57474c982a02b",
+    "publicRoute": {
+      "module": "rattle_lemmas.List",
+      "name": "win-take"
+    },
+    "import": "from rattle_lemmas.List use win-take",
+    "mount": {
+      "rattle_lemmas": "."
+    },
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "sources": [
+      {
+        "repo": "aeyakovenko/svm-antt",
+        "commit": "0257302fc7e4acd4704ca69f3fd8af4973deaf75",
+        "path": "src/sBPF/CpiDec.antt",
+        "line": 560,
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "jiayaoqijia/aho-corasick-rattle",
+        "path": "aho_corasick/proofs/Symbols.antt",
+        "commit": "90a51feb51eeace143dba23c58cc13b60de6a4ab",
+        "licence": "GPL-3.0-only",
+        "line": 67
       }
     ],
     "also_proved_by": 2

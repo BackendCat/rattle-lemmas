@@ -3,7 +3,7 @@
   "name": "front_of_front",
   "area": "List",
   "module": "rattle_lemmas.List",
-  "line": 46,
+  "line": 49,
   "statement": "{A : Type 0} (count more : ℕ) (items : List A) → count ≤ more → take count (take more items) ≡ take count items",
   "names": [
     "std.List.List",

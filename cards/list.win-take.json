@@ -1,0 +1,49 @@
+{
+  "id": "list.win-take",
+  "name": "win-take",
+  "area": "List",
+  "module": "rattle_lemmas.List",
+  "line": 163,
+  "statement": "(n o k : ℕ) (l : List ℕ) → o + n ≤ k → take n (drop o (take k l)) ≡ take n (drop o l)",
+  "names": [
+    "Prim.Native.Nat.+",
+    "std.List.List",
+    "native.List.drop",
+    "native.List.take",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡",
+    "Prim.Native.Nat.≤"
+  ],
+  "fingerprint": "d9c1e83d35d043186beabfdbbb0eca4684f1862dc9db0718b1c57474c982a02b",
+  "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "home": "registry",
+  "family": "harvest.d9c1e83d35d043186beabfdbbb0eca4684f1862dc9db0718b1c57474c982a02b",
+  "publicRoute": {
+    "module": "rattle_lemmas.List",
+    "name": "win-take"
+  },
+  "import": "from rattle_lemmas.List use win-take",
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": {
+    "3237c14": "accepted"
+  },
+  "sources": [
+    {
+      "repo": "aeyakovenko/svm-antt",
+      "commit": "0257302fc7e4acd4704ca69f3fd8af4973deaf75",
+      "path": "src/sBPF/CpiDec.antt",
+      "line": 560,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "jiayaoqijia/aho-corasick-rattle",
+      "path": "aho_corasick/proofs/Symbols.antt",
+      "commit": "90a51feb51eeace143dba23c58cc13b60de6a4ab",
+      "licence": "GPL-3.0-only",
+      "line": 67
+    }
+  ],
+  "also_proved_by": 2
+}

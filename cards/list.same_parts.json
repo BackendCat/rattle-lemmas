@@ -3,7 +3,7 @@
   "name": "same_parts",
   "area": "List",
   "module": "rattle_lemmas.List",
-  "line": 39,
+  "line": 42,
   "statement": "{A : Type 0} → (front back one other : List A) → front ++ back ≡ one ++ other → length front ≡ length one → (front ≡ one) × (back ≡ other)",
   "names": [
     "std.List.++",
