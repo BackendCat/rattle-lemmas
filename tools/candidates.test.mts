@@ -71,6 +71,12 @@ test("promotion rechecks provenance, statement and definitions before copying", 
   assert.equal(snapshot.statement, row.statement);
   assert.match(append(""), /-- Author: a\/r .*Test.antt \(line 3, MIT\)\npub fact /);
   assert.doesNotMatch(append(""), /unrelated/);
+  const withHelper = Buffer.from(body.toString().replace("fact :", "pub help : Type 0 \u2261 Type 0\nhelp = refl\nfact :"));
+  const moved = { ...row, source: { ...row.source, line: 5 } };
+  const proof = prepare(moved, withHelper, "MIT", ["help"]).append("");
+  assert.match(proof, /line 3, MIT\)\nhelp :/);
+  assert.doesNotMatch(proof, /pub help/);
+  assert.throws(() => prepare(moved, withHelper, "MIT", ["missing"]), /earlier helper/);
   const existing = "-- Header\nfrom Prim.Native.Nat use \u2115\n\npub earlier : Type 1\nearlier = Type 0\n";
   const updated = append(existing);
   assert.ok(updated.indexOf("from std.Path") < updated.indexOf("pub earlier"));

@@ -78,13 +78,14 @@ function imports(source: string, block: string, existing: string) {
   return lines.join("\n");
 }
 
-export function prepare(row: Queued, input: Buffer, fallback: string | null) {
+export function prepare(row: Queued, input: Buffer, fallback: string | null, helpers: string[] = []) {
   const parsed = parseFile(input);
   const { repo, commit, path, line, licence } = row.source;
   if (typeof parsed === "string" || !permissive.has(licence ?? "") || fileLicence(parsed.body, fallback) !== licence) {
     throw new Error("Cannot verify source or licence");
   }
-  const head = harvest(parsed.source).find(h => h.line === line);
+  const heads = harvest(parsed.source);
+  const head = heads.find(h => h.line === line);
   if (!head || head.statement !== row.statement || !/^[\p{L}\p{N}_?'!-]+$/u.test(head.name)) {
     throw new Error("Missing or changed declaration");
   }
@@ -98,12 +99,22 @@ export function prepare(row: Queued, input: Buffer, fallback: string | null) {
     also_proved_by: row.owners, expected: null,
   };
   const area = fact.names.some(n => n.startsWith("RattleGenerated.Prelude.")) ? "Prelude" : areaOf(fact.names);
-  const block = proofBlock(parsed.source.split("\n"), head).replace(/^(?:private |pub )?/, "pub ");
-  const author = "-- Author: " + repo + " " + commit + " " + path + " (line " + line + ", " + licence + ")";
-  let declaration = author + "\n" + block;
-  for (const context of head.context.toReversed()) {
-    if (/^mod(?:ule)? _ .* where$/.test(context)) declaration = context + "\n" + declaration.replace(/^./gm, "  $&");
-  }
+  const lines = parsed.source.split("\n");
+  const dependencies = helpers.map(name => {
+    const matches = heads.filter(h => h.name === name && h.line < line && !h.context.length);
+    if (matches.length !== 1) throw new Error("Expected one earlier helper: " + name);
+    return matches[0];
+  });
+  const declaration = [...dependencies, head].map(item => {
+    const visibility = item === head ? "pub " : "";
+    const block = proofBlock(lines, item).replace(/^(?:private |pub )?/, visibility);
+    const author = "-- Author: " + repo + " " + commit + " " + path + " (line " + item.line + ", " + licence + ")";
+    let text = author + "\n" + block;
+    for (const context of item.context.toReversed()) {
+      if (/^mod(?:ule)? _ .* where$/.test(context)) text = context + "\n" + text.replace(/^./gm, "  $&");
+    }
+    return text;
+  }).join("\n\n");
   const append = (existing: string) => {
     const uses = imports(parsed.source, declaration, existing);
     if (uses && existing) {
