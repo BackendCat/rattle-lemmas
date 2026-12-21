@@ -46,7 +46,11 @@ export type Upstream = Located & (
   | ({ home: "upstream-hidden" } & Unavailable)
 );
 
-export type Family = Card & Unavailable & { home: "none"; match?: string };
+export type Family = Card & { witness: number | null } & (
+  | ({ home: "none" } & Unavailable)
+  | ({ home: "upstream"; match: string } & Importable)
+  | ({ home: "upstream-hidden"; match: string } & Unavailable)
+);
 export type Lemma = Upstream | Family | (Card & Importable & { home: "registry" });
 
 export const arrow = "\u2192";
