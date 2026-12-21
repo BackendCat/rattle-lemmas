@@ -8,6 +8,13 @@
 -- rattle/library/std/proofs/Integer.antt
 -- rattle/library/core/proofs/Sequences/Slice/Cutting.antt
 
+from native.List use get_or
+from native.List use get_elem?
+from std.Option use some
+from Prim.Native.Nat use ◌*◌, ◌^◌
+from Rattle.core.specs.Numbers.Bits use of_big_endian
+from native.List use length-append
+from native.Nat use mul_assoc, pow-add, add-mul
 from Prim.Native.Nat use suc, zero, ℕ, ◌+◌, ◌<◌, ◌≤◌
 from native.List use drop, length, set, take, take-take
 from native.Nat use min-eq_left
@@ -56,3 +63,25 @@ drop_set (_ ∷ rest) (suc index) byte h = grind only (drop_set rest index byte 
 mod _ {A : Type 0} where
   pub joined : {a b c d : List A} → a ≡ b → c ≡ d → a ++ c ≡ b ++ d
   joined left right = λ i. left i ++ right i
+
+-- Author: bigthonk/exograph 814532774a27b2a352b0b5467f7a15168a7f0cc6 rattle/rt/crates/exo_bignum/proofs/Invariants/Bytes.antt (line 13, Apache-2.0)
+pub of_big_endian-append : (xs ys : List ℕ)
+    → of_big_endian (xs ++ ys) ≡ of_big_endian xs * 256 ^ length ys + of_big_endian ys
+of_big_endian-append [] ys = omega only
+of_big_endian-append (x ∷ xs) ys =
+    let rest = of_big_endian-append xs ys in
+    let power : 256 ^ length (xs ++ ys) ≡ 256 ^ length xs * 256 ^ length ys =
+      rw (length-append xs ys) (pow-add 256 (length xs) (length ys)) in
+    rw power (grind only (rest, mul_assoc, add-mul))
+
+-- Author: braininahat/vespr 918f334b64a08558f31bc801daeaa448a2955e85 tables/proofs/Lists.antt (line 24, Apache-2.0)
+pub take_at_suc {ℓ} : {A : Type ℓ} (l : List A) (i : ℕ) (v : A) → get_elem? l i ≡ some v → take (suc i) l ≡ take i l ++ [ v ]
+take_at_suc [] i v h = grind
+take_at_suc (x ∷ xs) zero v h = grind
+take_at_suc (x ∷ xs) (suc i) v h = ap (λ r. x ∷ r) (take_at_suc xs i v h)
+
+-- Author: braininahat/vespr 918f334b64a08558f31bc801daeaa448a2955e85 tokenizer/proofs/Lists.antt (line 188, Apache-2.0)
+pub get_or_at {ℓ} : {A : Type ℓ} (l : List A) (i : ℕ) (v d : A) → get_elem? l i ≡ some v → get_or l i d ≡ v
+get_or_at [] i v d h = grind
+get_or_at (x ∷ xs) zero v d h = grind
+get_or_at (x ∷ xs) (suc i) v d h = get_or_at xs i v d h
