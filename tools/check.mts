@@ -35,7 +35,7 @@ export function requireAccepted(report: Report) {
 const antt = join(checkout, "antt/target/release/antt");
 
 function check(cwd: string) {
-  execFileSync(antt, ["check", "src"], { cwd, stdio: ["ignore", "inherit", "inherit"] });
+  execFileSync(antt, ["check", "--no-cache", "src"], { cwd, stdio: ["ignore", "inherit", "inherit"] });
 }
 
 export function checkLibrary(cwd = root) {
