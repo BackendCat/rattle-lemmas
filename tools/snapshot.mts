@@ -1,5 +1,5 @@
 import { directoryLicences, fileLicence, permissive } from "./licence.mts";
-// One-time reduction of the demand scan. Normal builds only read the snapshot.
+// Freeze reviewed family evidence. Normal builds only read the snapshot.
 import type { Snapshot } from "./index-ecosystem.mts";
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
@@ -25,7 +25,7 @@ interface Review {
 }
 
 const scan = process.argv[2];
-if (!scan) throw new Error("Usage: npx tsx tools/snapshot.mts <demand scan directory>");
+if (!scan) throw new Error("Usage: npx tsx tools/snapshot.mts <reviewed sample directory>");
 const reviews = readJson<Review[]>(join(scan, "reviewed.json"));
 const heads = readJson<Declaration[]>(join(scan, "heads.json"));
 const files = readJson<{ body: string }[]>(join(scan, "files.json"));

@@ -23,9 +23,8 @@ The builder lists area names in `index/areas.json` and writes an array of
 cards per area, e.g. `index/List.json`. Use `readIndex("List")` to load
 one area or grep `index/LEMMAS.md` for all of them.
 
-The builder uses declaration signatures with equations and a
-syntactic test of the conclusion. This can
-miss unfamiliar predicates or include data definitions. The fingerprint
+The builder uses declaration signatures with equations and a syntactic
+test of the conclusion. This can miss unfamiliar predicates or include data definitions. The fingerprint
 uses normalized binders and names from local definitions and explicit
 imports. Aliases and re-exports can give a definition more than one spelling.
 
@@ -76,8 +75,8 @@ definitions. Check any edits in your project.
 
 ## Registry imports
 
-Run `npx tsx tools/setup.mts` here with the pinned checkout available. Setup verifies the revision and prepares ignored links
-under `.cache`. The builder also runs setup. A registry card's mount
+Run `npx tsx tools/setup.mts` here with the pinned checkout available.
+Setup verifies the revision and prepares ignored links under `.cache`. The builder also runs setup. A registry card's mount
 `.` means the root of **this repository**. For example, a sibling project
 can add the following entries to its AnTT project and use
 `from rattle_lemmas.Elem use is_found`.
@@ -131,14 +130,18 @@ GitHub CLI run
 GITHUB_TOKEN="$(gh auth token)" npm run harvest
 ```
 
-The first search covers public landscape matches since 2026-12-17.
+The first search starts at the date in `initial()` in [state.mts](../tools/state.mts).
 Later runs refresh the pushed window, with a one-second boundary overlap.
 The first 300 unseen or updated repositories are processed newest first.
 The remainder, failed reads and per-head results persist in the ignored
 `.cache/harvest.json`. Rerun to drain the backlog. Use `--retry owner/repo` after `--` to retry
 only a pending entry without advancing discovery. Only temporary shallow
-clones are used. Project scripts and hooks are never run. Keep the ignored cache between harvests. It contains candidate metadata
-and eligible statements. Temporary clones are discarded. Discovery merges
+clones are used. Project scripts and hooks are never run.
+
+Temporary clones are discarded. The ignored cache keeps push times, skipped
+paths and reasons, proof hashes, lengths and eligible statement text. Removing
+it loses the backlog and per-head results. The committed queue and reviewed
+answers survive. Discovery merges
 new rows into the queue. It never writes reviewed recipes. Inspect
 `.cache/missing-answers.json` after draining the backlog. To remove a
 reviewed answer run `npm run harvest -- --review-remove "$fingerprint"`
@@ -162,8 +165,10 @@ The command verifies the GitHub tree and licence at the recorded revision,
 stages the declaration and imports, and checks the complete project.
 A refusal leaves the original project intact. A success updates the source,
 card, queue, frozen evidence in `data/promoted.json` and index. Review the
-diff and applicable licence notices before committing. Append helper names after the fingerprint to copy earlier proofs
-from the same licensed file as private declarations. Promotion requires the source MIT licence text or Apache NOTICE.
+diff and applicable licence notices before committing. Append helper names
+after the fingerprint to copy earlier proofs from the same licensed file as
+private declarations. Promotion requires the source MIT licence text or
+Apache NOTICE.
 Review licence boundaries in files containing material from multiple sources.
 
 ## Upstream imports
@@ -262,13 +267,14 @@ Run `npx tsx tools/eval.mts`. The evaluator checks the exact upstream
 declaration by file, line and name. Public re-exports share that identity.
 Separate proofs count separately even if their statements are identical.
 For a hidden target, the evaluator requires the accepted registry
-copy linked to that exact declaration with an identical fingerprint. The output lists every top-one import miss, the expected
-declaration's rank if present and the actual first result.
+copy linked to that exact declaration with an identical fingerprint.
+The output lists every top-one miss, the expected declaration's rank if present and the actual first result.
 
 The 123 reviewed targets split into 122 statement queries and one
 names-plus-fingerprint query. The supplementary `data/holdout.json`
 uses the next permissive independent owner in scan order where available.
-These are new witnesses for previously evaluated families. The ASCII variant mechanically transliterates every holdout query.
+These are new witnesses for previously evaluated families.
+The ASCII variant mechanically transliterates every holdout query.
 Strict scoring requires the exact card. Import-equivalent scoring accepts
 the same public import line. Repeated statement text stays in the evaluation.
 

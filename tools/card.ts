@@ -105,7 +105,7 @@ const open = "({[\u2983";
 const close = ")}]\u2984";
 const punctuation = open + close + ",:._=";
 
-// As in the demand scan, AnTT operators are names. Only delimiters split tokens.
+// Preserve operators in definition fingerprints. Search filters them from name overlap.
 export function tokens(text: string): string[] {
   return text.match(/[(){}\u2983\u2984,\[\]:]|[^\s(){}\u2983\u2984,\[\]:]+/gu) ?? [];
 }
