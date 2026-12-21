@@ -18,3 +18,11 @@ Compare the premises, conclusion and definitions with your goal. In MCP,
 Skip refused cards. An `inferred` route comes from exports. An `accepted`
 upstream route was imported by a checked proof line.
 Run the checker in your project. See [index notes](docs/INDEX.md) for setup.
+
+## Working on this repo
+
+Edit the sources and reviewed data. Regenerate `cards/` with
+`npx tsx tools/write-cards.mts` and `index/` with `npx tsx tools/build-index.mts`.
+Use the pinned checkout in `.cache/rattle` or set `RATTLE_UPSTREAM`.
+After committing generated files, run `npm run ci` to check types, tests,
+proofs and index drift against HEAD. See [maintenance instructions](docs/INDEX.md).
