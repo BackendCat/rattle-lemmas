@@ -44,7 +44,7 @@ export function indexEcosystem(cards: Upstream[]): Family[] {
     addEvidence(target, row.sources);
     const matched = { ...family, area: target.area, match: target.id };
     return target.home === "upstream"
-      ? { ...matched, home: "upstream", import: target.import, mount: target.mount }
+      ? { ...matched, home: "upstream", publicRoute: target.publicRoute, import: target.import, mount: target.mount }
       : { ...matched, home: "upstream-hidden" };
   });
 }

@@ -49,7 +49,11 @@ test("Path and implications of equivalences share the corresponding shape", () =
 });
 
 test("public aliases resolve to one card and separate proofs prefer a public route", () => {
-  assert.equal(query({ name: "std.List.Sublist.refl" })[0].name, "Sublist-refl");
+  const [alias] = query({ name: "std.List.Sublist.refl" });
+  assert.equal(alias.name, "Sublist-refl");
+  assert.deepEqual(alias.publicRoute, { module: "std.List.Sublist", name: "refl" });
+  assert.equal("module" in alias && alias.module, "std.List.Basic");
+  assert.equal(createQuery([alias])({ name: "refl" })[0].id, alias.id);
   assert.equal(query({ name: "std.List.append_assoc" })[0].id, "std.List.Basic.append_assoc@30");
   for (const name of ["add-zero", "lt_irrefl", "mod-le"]) {
     const target = cards.find(c => c.import === "from native.Nat use " + name)!;

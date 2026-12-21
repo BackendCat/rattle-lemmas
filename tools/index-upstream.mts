@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { signature, type Upstream } from "./card.ts";
+import { signature, type Route, type Upstream } from "./card.ts";
 import { definitions, harvest, stripComments } from "./harvest.mts";
 import { checkout, readJson, upstream } from "./paths.mts";
 
@@ -59,11 +59,6 @@ function modules(): Module[] {
   return result;
 }
 
-interface Route {
-  module: string;
-  name: string;
-}
-
 // Private files such as std.List.Basic export individual lemmas via std.List.
 // Follow both module aliases and named re-exports, retaining the original path.
 function publicImports(files: Module[]) {
@@ -109,7 +104,11 @@ function publicImports(files: Module[]) {
       const path = paths.get(route.module);
       if (path) {
         const target = byName.get(route.module)!;
-        return { import: "from " + path + target.args + " use " + route.name, mount: target.mount };
+        return {
+          publicRoute: { module: path, name: route.name },
+          import: "from " + path + target.args + " use " + route.name,
+          mount: target.mount,
+        };
       }
       routes.push(...exports.get(key) ?? []);
     }

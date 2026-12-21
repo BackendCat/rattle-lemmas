@@ -31,12 +31,19 @@ interface Located extends Card {
   line: number;
 }
 
+export interface Route {
+  module: string;
+  name: string;
+}
+
 interface Importable {
+  publicRoute: Route;
   import: string;
   mount: Record<string, string>;
 }
 
 interface Unavailable {
+  publicRoute?: never;
   import?: never;
   mount?: never;
 }

@@ -18,8 +18,8 @@ function prepare(card: Lemma) {
   const shape = card.statement ? describe(card.statement) : undefined;
   const names = new Set(card.names.map(shortName));
   const qualified = "module" in card ? card.module + "." + card.name : card.name;
-  const route = card.import?.split(" ");
-  const alias = route && route[1] + "." + route.at(-1);
+  const route = card.publicRoute;
+  const alias = route && route.module + "." + route.name;
   return { card, shape, names, qualified, alias };
 }
 
@@ -140,7 +140,7 @@ export function createQuery(cards: Lemma[]) {
     for (const entry of entries) {
       const { card, qualified, shape: candidate } = entry;
       const exactName = !!name && (name === card.name || name === qualified || name === card.id ||
-        name === entry.alias || name === entry.alias?.split(".").at(-1));
+        name === entry.alias || name === card.publicRoute?.name);
       if (name && !exactName && !qualified.toLowerCase().includes(name.toLowerCase())) continue;
       const exact = hash === card.fingerprint;
       const found = shape && !input.names && candidate ? candidate.names : entry.names;
