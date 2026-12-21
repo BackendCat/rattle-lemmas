@@ -54,13 +54,68 @@ Keep the generated project's own mounts. Check your project after importing.
 
 ## Registry checks
 
-`antt check src` must exit zero. The builder also runs
+`antt check --no-cache src` must exit zero. The builder also runs
 `antt report --declared --no-cache src` and checks the verdict,
 module kernel checks, holes, axioms and declaration names. The native nat
 extension is trusted. A temporary consumer checks every import line.
 The builder compares the resulting cards against `cards/*.json`, failing
 on stale, missing, extra or unaccepted entries. To refresh cards after
 editing the library, run `npx tsx tools/write-cards.mts` and then rebuild.
+
+## Keeping the registry current
+
+Run `npm ci` once, then `npm run ci`. This runs TypeScript and tests,
+checks the pin and the registry, rebuilds the index and compares it with
+HEAD. Run `npx tsx tools/build-index.mts` to regenerate before committing
+changes. CI also rejects obsolete and untracked files under `index/`.
+
+A local checkout at the path above takes precedence over an automatic
+depth-one clone under `.cache/` (Git with `clone --revision` support).
+Set `RATTLE_UPSTREAM` to use an existing checkout elsewhere. Keep the
+release binaries with the checkout that built them. If either is missing,
+CI runs Cargo with the upstream lockfile and pinned Rust toolchain.
+GitHub Actions caches the binary pair per platform and revision.
+
+Harvesting is separate. With a clean pinned checkout and authenticated
+GitHub CLI run
+
+```sh
+GITHUB_TOKEN="$(gh auth token)" npm run harvest
+```
+
+The first search covers public landscape matches since 2026-12-17.
+Later runs refresh the pushed window, with a one-second boundary overlap.
+The first 300 unseen or updated repositories are processed newest first.
+The remainder, failed reads and per-head results persist in the ignored
+`.cache/harvest.json`. Rerun to drain the backlog. Only temporary shallow
+clones are used. Project scripts and hooks are never run. The queue is
+rebuilt from cached evidence, so keep the cache between harvests.
+
+For the original scan only, seed an empty cache offline with
+`npm run harvest -- --seed <demand-directory>` before the first search.
+This keeps singleton evidence and excludes already repeated fingerprints.
+The optional `--landscape <scan-directory>` on a live run reuses pinned
+local objects where the search and landscape push timestamps agree.
+
+Review [data/queue.json](../data/queue.json) by fingerprint. Rows require
+two owner handles and two different proof hashes. The shortest permissive
+copy wins, then repository, path and line. A null statement is link only.
+Matches are exact fingerprints, including hidden upstream declarations.
+A new row can still be a specialization or use another name for a known
+definition. Compare premises, conclusion and imports with search results.
+
+To try a reviewed new family, use its fingerprint or a unique prefix.
+
+```sh
+GITHUB_TOKEN="$(gh auth token)" npm run promote -- "$fingerprint"
+```
+
+The command verifies the GitHub tree and licence at the recorded revision,
+stages the declaration and imports, and checks the complete project.
+A refusal leaves the original project intact. A success updates the source,
+card, queue, frozen evidence in `data/promoted.json` and index. Review the
+diff and applicable licence notices before committing. Promotion does not
+port private dependencies or change premises to make a proof check.
 
 ## Upstream imports
 
