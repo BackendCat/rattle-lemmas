@@ -4,6 +4,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod/v4";
 import type { Answer, Lemma } from "../tools/card.ts";
+import { maxIdentifier, searchError } from "../tools/input.mts";
 import { readJson, root } from "../tools/paths.mts";
 import { applicationSummary, createSearch, proofSteps, readIndex, withStatus } from "../tools/query.mts";
 
@@ -99,7 +100,7 @@ function error(text: string): CallToolResult {
 }
 
 const server = new McpServer({ name: "rattle-lemmas", version: "0.1.0-dev" });
-const text = z.string().trim().min(1);
+const text = z.string();
 const byCard = { id: text.describe("Exact id returned by find_lemma") };
 
 server.registerTool("find_lemma", {
@@ -107,20 +108,21 @@ server.registerTool("find_lemma", {
     "Give the AnTT statement, names it mentions, or a lemma name. Compare up to five candidates including checked tactic lines.",
   inputSchema: {
     statement: text.optional(),
-    names: z.array(text).min(1).optional(),
+    names: z.array(text.catch("")).optional(),
     name: text.optional(),
   },
 }, input => {
-  if (!input.statement && !input.names && !input.name) return error("Supply statement, names or name.");
-  return answer(query(input));
+  const reason = searchError(input);
+  if (reason) return error(reason);
+  return answer(query({ ...input, names: input.names?.map(n => n.trim()) }));
 });
 
 server.registerTool("lemma", {
   description: "When a search hit looks useful, check its full statement, definitions and sources against your goal.",
   inputSchema: byCard,
 }, ({ id }) => {
-  const card = byId.get(id);
-  return card ? answer(withStatus(card)) : error("Unknown lemma id: " + id);
+  const card = id.length <= maxIdentifier && byId.get(id.trim());
+  return card ? answer(withStatus(card)) : error("Unknown lemma id.");
 });
 
 server.registerTool("how_to_import", {
@@ -128,8 +130,8 @@ server.registerTool("how_to_import", {
     "For unavailable lemmas, find out why they cannot be imported.",
   inputSchema: byCard,
 }, ({ id }) => {
-  const card = byId.get(id);
-  return card ? answer(importGuide(card)) : error("Unknown lemma id: " + id);
+  const card = id.length <= maxIdentifier && byId.get(id.trim());
+  return card ? answer(importGuide(card)) : error("Unknown lemma id.");
 });
 
 await server.connect(new StdioServerTransport());

@@ -28,3 +28,10 @@ test("positional words are names", () => {
   assert.equal(words.status, 0);
   assert.deepEqual(JSON.parse(words.stdout), JSON.parse(find("--names", "length,append").stdout));
 });
+
+test("CLI bounds statement size, depth, name count and identifier length", () => {
+  invalid("--statement", "x".repeat(4097));
+  invalid("--statement", "(".repeat(65) + "x" + ")".repeat(65));
+  invalid("--name", "x".repeat(257));
+  invalid("--names", Array(129).fill("length").join(","));
+});

@@ -125,6 +125,20 @@ test("the stdio server finds, identifies and explains how to import a lemma", as
   for (const args of [{}, { names: [] }, { statement: " " }]) {
     assert.equal((await client.callTool({ name: "find_lemma", arguments: args })).isError, true);
   }
+  for (const [name, args] of [
+    ["find_lemma", { names: Array(129).fill("length") }],
+    ["find_lemma", { names: Array(512).fill(null) }],
+    ["find_lemma", { names: ["x".repeat(257)] }],
+    ["find_lemma", { name: "x".repeat(257) }],
+    ["find_lemma", { statement: "x".repeat(4097) }],
+    ["find_lemma", { statement: "(".repeat(65) + "x" + ")".repeat(65) }],
+    ["lemma", { id: "x".repeat(4096) }],
+    ["how_to_import", { id: "x".repeat(4096) }],
+  ] as const) {
+    const rejected = CallToolResultSchema.parse(await client.callTool({ name, arguments: args }));
+    assert.equal(rejected.isError, true);
+    assert.ok(JSON.stringify(rejected.content).length < 220);
+  }
   const empty = await call("find_lemma", { names: ["unmentioned_name"] });
   assert.deepEqual(empty.cards, []);
   assert.match(String(empty.message), /No confident match/);

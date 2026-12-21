@@ -202,7 +202,9 @@ npx tsx tools/find.mts length take
 npx tsx tools/find.mts --statement '(xs : List A) → length (reverse xs) ≡ length xs'
 ```
 
-The CLI returns up to five JSON results with a match kind and score.
+Both interfaces limit statements to 4,096 characters and 64 levels of
+nesting, and accept up to 128 names. Each name or id can contain up to
+256 characters. The CLI returns up to five JSON results with a match kind and score.
 It accepts ASCII spellings such as `->`, `=`, `/=`, `Nat` and `&&`.
 When confidence is low, `cards` is empty and `closest` lists suggestions
 separately. Operators and punctuation alone cannot match names. The shared function

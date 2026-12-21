@@ -1,3 +1,4 @@
+import { searchError } from "./input.mts";
 import { parseArgs } from "node:util";
 import { createSearch, readIndex, type Query } from "./query.mts";
 
@@ -17,18 +18,16 @@ function argumentsForSearch(): Query | undefined {
   for (const key of ["name", "statement"]) {
     if (tokens.filter(t => t.kind === "option" && t.name === key).length > 1) throw new Error();
   }
-  const name = values.name?.trim();
-  let statement = values.statement?.trim();
-  if (name === "" || statement === "") throw new Error();
+  const name = values.name;
+  let statement = values.statement;
   const terms = positionals.join(" ");
   const groups = values.names ?? [];
-  if (/[→≡:]|->/.test(terms) && !statement && !name) statement = terms.trim();
+  if (/[→≡:]|->/.test(terms) && !statement && !name) statement = terms;
   else groups.push(...positionals);
   const names = groups.flatMap(group => {
     if (!group.trim() || group.split(",").some(s => !s.trim())) throw new Error();
     return group.trim().split(/[,\s]+/);
   });
-  if (!name && !statement && !names.length) throw new Error();
   return { name, statement, names: names.length ? names : undefined };
 }
 
@@ -36,6 +35,11 @@ try {
   const input = argumentsForSearch();
   if (!input) console.log(usage);
   else {
+    const reason = searchError(input);
+    if (reason) {
+      console.error(reason);
+      throw new Error();
+    }
     const results = createSearch(readIndex())(input);
     console.log(JSON.stringify(results.cards.length ? results.cards : results, null, 2));
   }
