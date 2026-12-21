@@ -59,7 +59,7 @@ export function checkedCards(declarations: Upstream[], families: Family[], cwd =
       }
       const family = added ?? (original
         ? families.find(f => "match" in f && f.match === original.id)
-        : families.find(f => f.id === "family." + recursive.get(name) && f.home === "none"));
+        : families.find(f => f.id === "family." + recursive.get(name) && f.home === "link-only"));
       if (!family || family.registry) throw new Error("Missing or duplicate family for " + id);
       family.registry = id;
       cards.push({

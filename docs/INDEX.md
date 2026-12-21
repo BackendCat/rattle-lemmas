@@ -29,6 +29,21 @@ miss unfamiliar predicates or include data definitions. The fingerprint
 uses normalized binders and names from local definitions and explicit
 imports. Aliases and re-exports can give a definition more than one spelling.
 
+## Reading a result
+
+| Home | Next step |
+| --- | --- |
+| `tactic` | Use the checked line with its imports. |
+| `upstream` | Resolve mounts from the pin and import the declaration. |
+| `upstream-hidden` | No public route exists in the pin. Ask `how_to_import` about a checked copy. |
+| `registry` | Mount this library and copy its checked import. |
+| `link-only` | Review the source evidence. A family may point to a separate registry card. |
+
+For `upstream`, status `accepted` means a checked proof line used that exact
+import on this pin. Other public routes are `inferred` from exports.
+The check covers the import in that environment. Recheck your own project.
+Hidden and link-only evidence is `unchecked`. Skip refused cards.
+
 ## Checked proof lines
 
 For a `tactic` result, copy `imports` and use `proof` as the body of

@@ -9,11 +9,12 @@ Compare the premises, conclusion and definitions with your goal. In MCP,
 - `tactic` - No lemma needed. Use the checked `proof` line with the listed `imports`.
 - `upstream` - Use the pinned Rattle checkout. Resolve the mount from its
   root and copy the import line. Rattle specs need the generated project.
-- `upstream-hidden` - No public import. Look for a public equivalent among
-  the other hits, then prove it locally if needed.
+- `upstream-hidden` - No public upstream import. Check `how_to_import` for
+  a checked copy, then look for a public equivalent or prove it locally.
 - `registry` - Mount this library as indicated and copy the import line.
-- `none` - No indexed import. Prove it locally. If search returns no hits,
+- `link-only` - No indexed import. Prove it locally. If search returns no hits,
   try the names from the goal before starting a proof.
 
-Skip refused cards. Imports marked `unchecked` are inferred from source.
+Skip refused cards. An `inferred` route comes from exports. An `accepted`
+upstream route was imported by a checked proof line.
 Run the checker in your project. See [index notes](docs/INDEX.md) for setup.

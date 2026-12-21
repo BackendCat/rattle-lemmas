@@ -75,6 +75,12 @@ export function writeIndex(declarations: Upstream[], projects: ReturnType<typeof
     if (!target?.import) throw new Error("Missing declaration " + answer.target);
     (target.applications ??= []).push(answer);
   }
+  const revision = upstream.slice(0, 7);
+  const exercised = new Set(answers.flatMap(answer =>
+    answer.checked[revision] === "accepted" ? answer.imports : []));
+  for (const card of cards) {
+    if (card.home === "upstream" && exercised.has(card.import)) card.checked[revision] = "accepted";
+  }
   const areas = groupByArea(cards);
   const directory = join(root, "index");
   mkdirSync(directory, { recursive: true });

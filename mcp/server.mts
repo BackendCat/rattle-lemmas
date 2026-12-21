@@ -68,7 +68,7 @@ function declarationGuide(card: Lemma) {
   if (home === "upstream-hidden") {
     return { ...info, reason: "No public import. Look for a public equivalent or prove it locally." };
   }
-  if (home === "none") {
+  if (home === "link-only") {
     return { ...info, reason: "No indexed import. Prove the fact locally." };
   }
   if (card.home === "tactic") return { ...info, mount, ...proofSteps(card), ...proofGuide(card) };

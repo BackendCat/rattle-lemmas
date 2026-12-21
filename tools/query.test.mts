@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createQuery, readIndex } from "./query.mts";
+import { createQuery, readIndex, withStatus } from "./query.mts";
 import { describe } from "./shape.mts";
 
 const cards = readIndex();
@@ -16,7 +16,7 @@ test("an area can be searched alone in the same order as the full index", () => 
 test("lookup by name follows re-exports and respects proof visibility", () => {
   const [found] = query({ name: "append_assoc" });
   assert.equal(found.import, "from std.List use append_assoc");
-  assert.equal(found.status, "unchecked");
+  assert.equal(found.status, "accepted");
   const [hidden] = query({ name: "Rattle.core.crate.proofs.Numbers.Elementary.Proofs.Lanes.Lists.is_found" });
   assert.equal(hidden.home, "upstream-hidden");
   assert.ok(!("import" in hidden));
@@ -120,4 +120,16 @@ test("operator-only overlap is weak and separated from confident matches", async
   assert.ok(named.score > 0);
   assert.equal(search({ name: "length-take" }).cards[0].match, "exact");
   assert.equal(search({ statement: "(a b : Bool) -> a && b = true -> b = true" }).cards[0].match, "shape");
+});
+
+test("upstream status follows exact imports exercised by accepted lines", () => {
+  const imports = new Set(cards.flatMap(card => card.home === "tactic" ? card.imports :
+    "applications" in card ? card.applications?.flatMap(a => a.imports) ?? [] : []));
+  assert.ok(imports.has("from native.List use drop-take"));
+  for (const card of cards) {
+    if (card.home !== "upstream") continue;
+    assert.equal(withStatus(card).status, imports.has(card.import) ? "accepted" : "inferred", card.id);
+  }
+  assert.equal(query({ name: "native.List.drop-take" })[0].status, "accepted");
+  assert.ok(cards.some(c => c.home === "link-only"));
 });

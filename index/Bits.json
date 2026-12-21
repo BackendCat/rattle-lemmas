@@ -114,7 +114,9 @@
     ],
     "fingerprint": "7f5f07d08e1551a2a8120aceac3ab700d56c6f9120ad82dd44eaa905e81d78e4",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "checked": {
+      "3237c14": "accepted"
+    },
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream",
@@ -2105,7 +2107,9 @@
     ],
     "fingerprint": "4db42c8fe3dbc3663fe994612a9c084556aee26deadcf5106db1c65e5f3da5fb",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "checked": {
+      "3237c14": "accepted"
+    },
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream",
@@ -2220,7 +2224,9 @@
     ],
     "fingerprint": "4e179cf4d2abe397a74a50326a5f9fc013ec2f0d3b490789585e1486b38fb667",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "checked": {
+      "3237c14": "accepted"
+    },
     "sources": [
       {
         "repo": "iluebbe/coilmend",
@@ -2897,7 +2903,9 @@
     ],
     "fingerprint": "be659c9ba8bf45bf1182714fcc8b931fd10848de8fa3f7c1d02ef4204351133a",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "checked": {
+      "3237c14": "accepted"
+    },
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream",
@@ -3316,7 +3324,9 @@
     ],
     "fingerprint": "9e70b3b3362e666ca26f3550c4083cc5fc04e0bc16df9d3994237b01dc1638de",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "checked": {
+      "3237c14": "accepted"
+    },
     "sources": [
       {
         "repo": "apenugon/rattle-seeds",
@@ -4520,7 +4530,7 @@
     "name": "family.56",
     "checked": {},
     "area": "Bits",
-    "home": "none"
+    "home": "link-only"
   },
   {
     "id": "family.74",
@@ -4560,7 +4570,7 @@
     "name": "family.74",
     "checked": {},
     "area": "Bits",
-    "home": "none"
+    "home": "link-only"
   },
   {
     "id": "family.98",
@@ -4695,7 +4705,7 @@
     "name": "family.118",
     "checked": {},
     "area": "Bits",
-    "home": "none"
+    "home": "link-only"
   },
   {
     "id": "family.123",
@@ -4732,7 +4742,7 @@
     "name": "family.123",
     "checked": {},
     "area": "Bits",
-    "home": "none"
+    "home": "link-only"
   },
   {
     "id": "family.130",
@@ -4766,7 +4776,7 @@
     "name": "family.130",
     "checked": {},
     "area": "Bits",
-    "home": "none"
+    "home": "link-only"
   },
   {
     "id": "family.142",
@@ -4797,7 +4807,9 @@
     ],
     "also_proved_by": 2,
     "name": "family.142",
-    "checked": {},
+    "checked": {
+      "3237c14": "accepted"
+    },
     "area": "Bits",
     "match": "native.Bits.bit_xor-eq-zero_iff@344",
     "home": "upstream",
@@ -4843,7 +4855,7 @@
     "name": "family.155",
     "checked": {},
     "area": "Bits",
-    "home": "none"
+    "home": "link-only"
   },
   {
     "id": "family.167",
@@ -4875,7 +4887,9 @@
     ],
     "also_proved_by": 2,
     "name": "family.167",
-    "checked": {},
+    "checked": {
+      "3237c14": "accepted"
+    },
     "area": "Bits",
     "match": "native.Bits.bit_and-two-pow-sub-one@459",
     "home": "upstream",
@@ -4923,7 +4937,7 @@
     "name": "family.175",
     "checked": {},
     "area": "Bits",
-    "home": "none"
+    "home": "link-only"
   },
   {
     "id": "family.202",
@@ -5002,7 +5016,7 @@
     "name": "family.203",
     "checked": {},
     "area": "Bits",
-    "home": "none"
+    "home": "link-only"
   },
   {
     "id": "family.205",
@@ -5081,7 +5095,7 @@
     "name": "harvest.b9c1f0165dbc02c4192dd9dbe75056c6304e57659f426f897a1231ab728ae699",
     "checked": {},
     "area": "Bits",
-    "home": "none",
+    "home": "link-only",
     "registry": "bits.bit-test"
   },
   {
@@ -5117,7 +5131,7 @@
     "name": "harvest.80e39e2a52401ffd727deb6bef2c4e2dbe5b091446743874b0cab278d6547960",
     "checked": {},
     "area": "Bits",
-    "home": "none",
+    "home": "link-only",
     "registry": "bits.count_ones-same"
   },
   {

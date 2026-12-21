@@ -55,7 +55,7 @@ export type Upstream = Located & (
 );
 
 export type Family = Card & { witness: number | null; registry?: string } & (
-  | ({ home: "none" } & Unavailable)
+  | ({ home: "link-only" } & Unavailable)
   | ({ home: "upstream"; match: string } & Importable)
   | ({ home: "upstream-hidden"; match: string } & Unavailable)
 );

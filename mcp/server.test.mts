@@ -37,7 +37,7 @@ test("the stdio server finds, identifies and explains how to import a lemma", as
   assert.equal(first.import, "from native.List use length-take");
   const card = await call("lemma", { id: first.id });
   assert.equal(card.statement, first.statement);
-  assert.equal(card.status, "unchecked");
+  assert.equal(card.status, "accepted");
   assert.ok(Array.isArray(card.sources));
   assert.ok(Array.isArray(card.names));
 
@@ -110,7 +110,7 @@ test("the stdio server finds, identifies and explains how to import a lemma", as
   const spec = await call("how_to_import", { id: "Rattle.core.specs.Derive.folded@314" });
   assert.match(String(spec.setup), /generated Rattle project/);
   for (const [id, home] of [
-    ["family.48", "none"],
+    ["family.48", "link-only"],
     ["reals.Analysis.Atan.arcsine@26", "upstream-hidden"],
   ]) {
     const unavailable = await call("how_to_import", { id });

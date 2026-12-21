@@ -152,7 +152,7 @@ function compare(a: number[], b: number[]): number {
 }
 
 export function withStatus(card: Lemma, application?: Application) {
-  const status = card.checked[card.upstream.slice(0, 7)] ?? "unchecked";
+  const status = card.checked[card.upstream.slice(0, 7)] ?? (card.home === "upstream" ? "inferred" : "unchecked");
   return { ...card, status, ...(application && { application }) };
 }
 

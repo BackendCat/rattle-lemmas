@@ -18,5 +18,7 @@ the `proof` line with the listed `imports`. For `upstream` or
 `registry`, follow `how_to_import(id)` or the CLI mount and import line.
 Check the proof in your project. Skip refused cards.
 
-An `upstream-hidden` proof cannot be imported. Look for a public equivalent.
-If no hit fits or the only match is `none`, prove the helper locally.
+For `upstream-hidden`, ask `how_to_import` for a checked registry copy or
+look for a public equivalent. For `upstream`, `accepted` means a checked
+proof imported this route. An `inferred` route comes from exports.
+If no hit fits or the only match is `link-only`, prove the helper locally.
