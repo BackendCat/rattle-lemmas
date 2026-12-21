@@ -190,7 +190,8 @@ function ranker(cards: Lemma[]) {
   });
 
   return function query(input: Query) {
-    const name = input.name?.trim();
+    const term = input.name?.trim();
+    const name = term && lexical(term) ? term : undefined;
     const statement = input.statement && normalizeQuery(input.statement);
     const shape = statement ? describe(statement) : undefined;
     const hash = input.fingerprint ?? (statement && fingerprint(statement, input.names?.map(spelling)));

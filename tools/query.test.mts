@@ -116,6 +116,7 @@ test("operator-only overlap is weak and separated from confident matches", async
   assert.ok(weak.closest!.length > 0);
   assert.ok(weak.closest!.every(hit => hit.match === "weak" && hit.score === 0));
   assert.deepEqual(search({ names: ["≡", "→", "++", "&&", "Type", ":", "(", "◌+◌"] }).cards, []);
+  for (const name of [".", "-", "=", "≡", "std.Path.◌≡◌"]) assert.deepEqual(search({ name }).cards, []);
   const [named] = search({ names: ["length", "take"] }).cards;
   assert.equal(named.match, "names");
   assert.ok(named.score > 0);
