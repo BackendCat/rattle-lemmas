@@ -902,5 +902,40 @@
     "witness": 0,
     "also_proved_by": 2,
     "expected": null
+  },
+  {
+    "id": "harvest.de89401e7c5504ada693523f7ddb9235afd62bc312c910e2ba7830d3784fc0a3",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(m r : List ℕ) (c : ℕ) → drop (suc (length m)) (m ++ (c ∷ r)) ≡ r",
+    "names": [
+      "RattleGenerated.Prelude.++",
+      "RattleGenerated.Prelude.List",
+      "RattleGenerated.Prelude.drop",
+      "RattleGenerated.Prelude.length",
+      "Prim.Native.Nat.suc",
+      "RattleGenerated.Prelude.ℕ",
+      "RattleGenerated.Prelude.∷",
+      "RattleGenerated.Prelude.≡"
+    ],
+    "fingerprint": "de89401e7c5504ada693523f7ddb9235afd62bc312c910e2ba7830d3784fc0a3",
+    "sources": [
+      {
+        "repo": "hikashop-nicolas/rattle-web",
+        "path": "http/proofs/Grammar.antt",
+        "commit": "661ff0706c3bc0c74a7ebbe90891b0d2decfdbf2",
+        "licence": "MIT",
+        "line": 51
+      },
+      {
+        "repo": "bigthonk/exograph",
+        "path": "rattle/rt/crates/exo_vault/proofs/Frontmatter.antt",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "licence": "Apache-2.0",
+        "line": 449
+      }
+    ],
+    "witness": 0,
+    "also_proved_by": 2,
+    "expected": null
   }
 ]

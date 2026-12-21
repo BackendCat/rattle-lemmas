@@ -47,3 +47,8 @@ drop-off a b k =
     drop-append (length a + k) a b
       ∙ ap (λ w. w ++ drop (length a + k - length a) b) (drop_of_length-le a {i = length a + k} (omega))
       ∙ ap (λ j. drop j b) e
+
+-- Author: hikashop-nicolas/rattle-web 661ff0706c3bc0c74a7ebbe90891b0d2decfdbf2 http/proofs/Grammar.antt (line 51, MIT)
+pub drop-at : (m r : List ℕ) (c : ℕ) → drop (suc (length m)) (m ++ (c ∷ r)) ≡ r
+drop-at [] r c = refl
+drop-at (x ∷ m) r c = grind (drop-at m r c)

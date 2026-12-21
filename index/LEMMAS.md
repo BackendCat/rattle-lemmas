@@ -4192,6 +4192,7 @@ require the generated Rattle project. See docs/INDEX.md for setup.
 | [`harvest.2a2a7ddd8269ae50fcc7137c60418c4dae48827e62a6eaa0d727d8df78587c33`](https://github.com/bigthonk/exograph/blob/814532774a27b2a352b0b5467f7a15168a7f0cc6/rattle/rt/crates/exo_x25519/proofs/Pratt.antt#L32) | none | - | `(a m k : ℕ) → a ^ (m * k) ≡ (a ^ m) ^ k` | 2 |
 | [`harvest.55489060f989371be53dd672c2de92466b55a049086c8e82a45e49a930a0d658`](https://github.com/yazzang-homelab/gjc-rattle/blob/be78ec9a148cb88f9e857a4bd74ada9761e13754/proofs/Lib.antt#L214) | none | - | `(w n : ℕ) → count_ones w n ≤ w` | 2 |
 | [`harvest.69d495009f7a9334580acfb97a75bbcf8ffbb8c37bdfdb02970d698e8a61e0a9`](https://github.com/mikekelly/rattle-ed448/blob/b54961643988ccb9aed80e916afd2c6ebfd58cb1/ed448spec/lemmas/Primes.antt#L45) | none | - | `(r x y : ℕ) → x % r ≡ y % r → r ∣ x - y` | 2 |
+| [`harvest.de89401e7c5504ada693523f7ddb9235afd62bc312c910e2ba7830d3784fc0a3`](https://github.com/hikashop-nicolas/rattle-web/blob/661ff0706c3bc0c74a7ebbe90891b0d2decfdbf2/http/proofs/Grammar.antt#L51) | none | - | `(m r : List ℕ) (c : ℕ) → drop (suc (length m)) (m ++ (c ∷ r)) ≡ r` | 2 |
 | [`cases_lt`](../src/Nat.antt#L24) | registry | `from rattle_lemmas.Nat use cases_lt` | `(a b : ℕ) → (a < b) ⊎ (b ≤ a)` | 9 |
 | [`three_ways`](../src/Nat.antt#L27) | registry | `from rattle_lemmas.Nat use three_ways` | `(m n : ℕ) → m < n ⊎ ((m ≡ n) ⊎ n < m)` | 4 |
 | [`mod-pow-mod`](../src/Nat.antt#L36) | registry | `from rattle_lemmas.Nat use mod-pow-mod` | `(limit base n : ℕ) → (base % limit) ^ n % limit ≡ base ^ n % limit` | 3 |
@@ -4853,6 +4854,7 @@ require the generated Rattle project. See docs/INDEX.md for setup.
 | [`get_map`](../src/Prelude.antt#L30) | registry | `from rattle_lemmas.Prelude use get_map` | `{A B : Type 0} (f : A → B) (xs : List A) (i : ℕ) (y : B) → get_elem? (map f xs) i ≡ Some y → (x : A) × (get_elem? xs i ≡ Some x) × (y ≡ f x)` | 2 |
 | [`le_replicate0`](../src/Prelude.antt#L37) | registry | `from rattle_lemmas.Prelude use le_replicate0` | `(n : ℕ) → of_little_endian (replicate n 0) ≡ 0` | 2 |
 | [`drop-off`](../src/Prelude.antt#L44) | registry | `from rattle_lemmas.Prelude use drop-off` | `(a b : List ℕ) (k : ℕ) → drop (length a + k) (a ++ b) ≡ drop k b` | 2 |
+| [`drop-at`](../src/Prelude.antt#L52) | registry | `from rattle_lemmas.Prelude use drop-at` | `(m r : List ℕ) (c : ℕ) → drop (suc (length m)) (m ++ (c ∷ r)) ≡ r` | 2 |
 
 ## Quot
 
