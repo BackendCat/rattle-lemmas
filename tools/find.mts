@@ -1,5 +1,5 @@
 import { parseArgs } from "node:util";
-import { createQuery, readIndex } from "./query.mts";
+import { createQuery, readIndex, summary } from "./query.mts";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -20,9 +20,5 @@ if (values.help || !(name || names?.length || statement)) {
 } else {
   const query = createQuery(readIndex());
   const results = query({ statement, names, name });
-  console.log(JSON.stringify(results.map(({ id, name, home, statement, status, mount, upstream, ...card }) => ({
-    id, name, home, import: card.import, mount, statement, status, upstream,
-    also_proved_by: card.also_proved_by,
-    source: statement === null ? card.sources[0] : undefined,
-  })), null, 2));
+  console.log(JSON.stringify(results.map(summary), null, 2));
 }

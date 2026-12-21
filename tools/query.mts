@@ -136,9 +136,17 @@ function compare(a: number[], b: number[]): number {
   return 0;
 }
 
-function result(card: Lemma) {
+export function withStatus(card: Lemma) {
   const status = card.checked[card.upstream.slice(0, 7)] ?? "unchecked";
   return { ...card, status };
+}
+
+export function summary(card: ReturnType<typeof withStatus>) {
+  const { id, name, home, mount, statement, status, upstream, also_proved_by } = card;
+  return {
+    id, name, home, import: card.import, mount, statement, status, upstream, also_proved_by,
+    source: statement === null ? card.sources[0] : undefined,
+  };
 }
 
 export function createQuery(cards: Lemma[]) {
@@ -168,6 +176,6 @@ export function createQuery(cards: Lemma[]) {
       ranked.push({ card, rank });
     }
     ranked.sort((a, b) => compare(a.rank, b.rank));
-    return ranked.slice(0, 5).map(({ card }) => result(card));
+    return ranked.slice(0, 5).map(({ card }) => withStatus(card));
   };
 }
