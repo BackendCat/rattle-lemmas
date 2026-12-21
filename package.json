@@ -1,6 +1,7 @@
 {
   "name": "rattle-lemmas",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "test": "tsx --test tools/*.test.mts mcp/*.test.mts",
