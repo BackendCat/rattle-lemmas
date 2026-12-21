@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "test": "tsx --test tools/*.test.mts mcp/*.test.mts",
-    "harvest": "tsx tools/collect.mts"
+    "harvest": "tsx tools/collect.mts",
+    "promote": "tsx tools/promote.mts"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { signature, type Family, type Registry, type Source, type Upstream } from "./card.ts";
 import { checkImports, checkLibrary } from "./check.mts";
 import { definitions, harvest, stripComments } from "./harvest.mts";
+import { permissive } from "./licence.mts";
 import { readJson, root, upstream } from "./paths.mts";
 
 // Reviewed family numbers for proofs with no upstream declaration.
@@ -15,8 +16,8 @@ const recursive = new Map([
 ]);
 
 function author(comment: string): Source | undefined {
-  const match = /^-- Author: (\S+) ([a-f0-9]{40}) (.+) \(line (\d+), (MIT|Apache-2.0)\)$/.exec(comment);
-  if (!match) return;
+  const match = /^-- Author: (\S+) ([a-f0-9]{40}) (.+) \(line (\d+), ([\w.+-]+)\)$/.exec(comment);
+  if (!match || !permissive.has(match[5])) return;
   const [, repo, commit, path, line, licence] = match;
   return { repo, commit, path, line: Number(line), licence };
 }
@@ -32,11 +33,12 @@ function sourcesOf(family: Family, original: Upstream | undefined, comment: stri
   return [source, ...family.sources.filter(s => !isDeepStrictEqual(s, source))];
 }
 
-export function checkedCards(declarations: Upstream[], families: Family[]): Registry[] {
-  const checked = checkLibrary();
+export function checkedCards(declarations: Upstream[], families: Family[], cwd = root): Registry[] {
+  const checked = checkLibrary(cwd);
+  const additions = families.filter(f => f.id.startsWith("harvest."));
   const originals = declarations.filter(c => c.home === "upstream-hidden" && c.sources.length > 0);
   const cards: Registry[] = [];
-  const directory = join(root, "src");
+  const directory = join(cwd, "src");
   for (const file of readdirSync(directory).filter(f => f.endsWith(".antt")).sort()) {
     const area = file.slice(0, -5);
     const module = "rattle_lemmas." + area;
@@ -50,9 +52,14 @@ export function checkedCards(declarations: Upstream[], families: Family[]): Regi
       if (!checked[module]?.includes(name)) throw new Error("Missing declaration for " + id);
       const fact = signature(statement, names);
       const original = originals.find(c => c.name === name && c.fingerprint === fact.fingerprint);
-      const family = original
+      const added = additions.find(f => f.id === "harvest." + fact.fingerprint);
+      if (added && (added.statement !== statement || added.fingerprint !== fact.fingerprint ||
+          !isDeepStrictEqual(author(lines[line - 2]?.trim()), added.sources[0]))) {
+        throw new Error("Changed promotion for " + id);
+      }
+      const family = added ?? (original
         ? families.find(f => "match" in f && f.match === original.id)
-        : families.find(f => f.id === "family." + recursive.get(name) && f.home === "none");
+        : families.find(f => f.id === "family." + recursive.get(name) && f.home === "none"));
       if (!family || family.registry) throw new Error("Missing or duplicate family for " + id);
       family.registry = id;
       cards.push({
@@ -60,13 +67,13 @@ export function checkedCards(declarations: Upstream[], families: Family[]): Regi
         family: family.id, ...(original && { copiedFrom: original.id }),
         publicRoute: { module, name }, import: "from " + module + " use " + name,
         mount: { rattle_lemmas: "." }, checked: { [upstream.slice(0, 7)]: "accepted" },
-        sources: sourcesOf(family, original, lines[line - 2]),
+        sources: sourcesOf(family, original, lines[line - 2]?.trim()),
         also_proved_by: family.also_proved_by,
       });
     }
   }
-  if (cards.length !== originals.length + recursive.size) throw new Error("Incomplete registry");
-  checkImports(cards.map(card => card.import));
+  if (cards.length !== originals.length + recursive.size + additions.length) throw new Error("Incomplete registry");
+  checkImports(cards.map(card => card.import), cwd);
   return cards;
 }
 

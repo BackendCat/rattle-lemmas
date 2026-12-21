@@ -38,10 +38,10 @@ function check(cwd: string) {
   execFileSync(antt, ["check", "src"], { cwd, stdio: ["ignore", "inherit", "inherit"] });
 }
 
-export function checkLibrary() {
-  check(root);
+export function checkLibrary(cwd = root) {
+  check(cwd);
   const json = execFileSync(antt, ["report", "--declared", "--no-cache", "src"], {
-    cwd: root, encoding: "utf8", maxBuffer: 16 * 1024 * 1024,
+    cwd, encoding: "utf8", maxBuffer: 16 * 1024 * 1024,
   });
   const report: Report = JSON.parse(json);
   const declarations = requireAccepted(report);
@@ -50,10 +50,10 @@ export function checkLibrary() {
 }
 
 // A successful project check alone does not establish public visibility.
-export function checkImports(imports: string[]) {
+export function checkImports(imports: string[], library = root) {
   const directory = mkdtempSync(join(tmpdir(), "rattle-lemmas-"));
   try {
-    const project = { name: "consumer", mounts: { rattle_lemmas: root }, "native-extensions": ["nat"] };
+    const project = { name: "consumer", mounts: { rattle_lemmas: library }, "native-extensions": ["nat"] };
     writeFileSync(join(directory, "antt-project.json"), JSON.stringify(project));
     mkdirSync(join(directory, "src"));
     writeFileSync(join(directory, "src/Lib.antt"), imports.join("\n") + "\n");

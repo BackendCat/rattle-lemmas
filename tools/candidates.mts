@@ -15,6 +15,7 @@ export interface Queued {
   fingerprint: string;
   statement: string | null;
   owners: number;
+  witnesses: Source[];
   source: Source;
   status: "new" | "registry" | "upstream" | "link-only";
 }
@@ -122,7 +123,8 @@ export function group(candidates: Candidate[], cards: Lemma[]): Queued[] {
     const { source, statement } = rows.sort(compare)[0];
     const status = registry.has(fingerprint) ? "registry" : upstream.has(fingerprint) ? "upstream" :
       statement ? "new" : "link-only";
-    queue.push({ fingerprint, statement, owners, source, status });
+    const witnesses = rows.slice(1).map(row => row.source);
+    queue.push({ fingerprint, statement, owners, source, witnesses, status });
   }
   return queue.sort((a, b) => b.owners - a.owners || (a.fingerprint < b.fingerprint ? -1 : 1));
 }

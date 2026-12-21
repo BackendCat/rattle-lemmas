@@ -15,7 +15,7 @@ export function readSnapshot(): Snapshot[] {
   return readJson(join(root, "data/families.json"));
 }
 
-function areaOf(names: string[]): string {
+export function areaOf(names: string[]): string {
   if (names.some(n => n.startsWith("native.List.") || n.startsWith("std.List."))) return "List";
   if (names.some(n => n.includes(".bit_") || n.endsWith(".test_bit"))) return "Bits";
   if (names.some(n => n.startsWith("Prim.Native.Nat."))) return "Nat";
@@ -31,9 +31,13 @@ function addEvidence(target: Upstream, sources: Source[]) {
   target.also_proved_by = ownerCount(target.sources);
 }
 
-export function indexEcosystem(cards: Upstream[]): Family[] {
+export function promoted(): Snapshot[] {
+  return readJson(join(root, "data/promoted.json"));
+}
+
+export function indexEcosystem(cards: Upstream[], additions = promoted()): Family[] {
   const byLocation = new Map(cards.map(card => [card.path + ":" + card.line, card]));
-  return readSnapshot().map(({ expected, ...row }): Family => {
+  return [...readSnapshot(), ...additions].map(({ expected, ...row }): Family => {
     if (row.upstream !== upstream || row.also_proved_by !== ownerCount(row.sources)) {
       throw new Error("Stale snapshot or owner count for " + row.id);
     }

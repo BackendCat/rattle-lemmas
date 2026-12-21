@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { requireAccepted } from "./check.mts";
+import { promoted } from "./index-ecosystem.mts";
 import { upstream } from "./paths.mts";
 import { createQuery, readIndex, withStatus } from "./query.mts";
 import { verifyCard } from "./registry.mts";
@@ -9,8 +10,8 @@ const cards = readIndex();
 const registry = cards.filter(c => c.home === "registry");
 
 test("each proof has one public card and copies preserve the upstream fingerprint", () => {
-  assert.equal(registry.length, 41);
-  assert.equal(new Set(registry.map(c => c.family)).size, 41);
+  assert.equal(registry.length, 41 + promoted().length);
+  assert.equal(new Set(registry.map(c => c.family)).size, registry.length);
   assert.equal(registry.filter(c => c.copiedFrom).length, 29);
   const query = createQuery(cards);
   for (const card of registry) {

@@ -1,3 +1,4 @@
+import { prepare, select } from "./promotion.mts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { signature } from "./card.ts";
@@ -50,4 +51,27 @@ test("skip malformed input and balance delimiters outside comments and byte lite
   const parsed = parseFile(Buffer.from(body + " {- {- ( -} -} -- ]"));
   assert.ok(typeof parsed !== "string");
   assert.equal(parsed.source.trim(), body);
+});
+
+test("promotion rechecks provenance, statement and definitions before copying", () => {
+  const a = example("a", "MIT", "refl"), b = example("b", "MIT", "grind only", "x");
+  const row = group([a, b], [])[0];
+  assert.equal(select([row], row.fingerprint.slice(0, 8)), row);
+  assert.throws(() => select([row, row], row.fingerprint), /one family/);
+  assert.throws(() => select([{ ...row, status: "link-only" }], row.fingerprint), /permissive/);
+  const body = Buffer.from([
+    "from Prim.Native.Nat use \u2115",
+    "from std.Path use \u25cc\u2261\u25cc, refl",
+    "fact : (n : \u2115) \u2192 n \u2261 n",
+    "fact n = refl",
+    "unrelated : Bool",
+    "unrelated = true",
+  ].join("\n"));
+  const { append, snapshot } = prepare(row, body, "MIT");
+  assert.equal(snapshot.statement, row.statement);
+  assert.match(append(""), /-- Author: a\/r .*Test.antt \(line 3, MIT\)\npub fact /);
+  assert.doesNotMatch(append(""), /unrelated/);
+  assert.throws(() => prepare(row, body, null), /licence/);
+  assert.throws(() => prepare({ ...row, statement: "different" }, body, "MIT"), /changed/);
+  assert.throws(() => prepare({ ...row, fingerprint: "0" }, body, "MIT"), /fingerprint/);
 });

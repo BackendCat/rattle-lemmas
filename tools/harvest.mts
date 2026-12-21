@@ -11,6 +11,7 @@ export interface Head {
   statement: string;
   line: number;
   exported: boolean;
+  context: string[];
 }
 
 export function clean(text: string): string {
@@ -99,7 +100,7 @@ export function harvest(source: string): Head[] {
     const context = contexts.map(c => c.text);
     const exported = mods.includes("pub") && !context.some(c => c === "where" || c === "let");
     const statement = statementOf(context, clean(start.slice(0, colon)), type);
-    heads.push({ name, statement, line, exported });
+    heads.push({ name, statement, line, exported, context });
   }
   return heads;
 }
