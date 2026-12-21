@@ -8,7 +8,7 @@ import { discover, github, stamp, validateRepo, type Push } from "./github.mts";
 import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts";
 import { readIndex } from "./query.mts";
 import { answersPath, mergeHarvest, removeReviewed, reviewedAnswers } from "./review.mts";
-import { initial, record, schedule, type State } from "./state.mts";
+import { initial, record, schedule, upgradeState, type State } from "./state.mts";
 
 const { values } = parseArgs({ options: {
   "review-remove": { type: "string" }, seed: { type: "string" }, landscape: { type: "string" }, retry: { type: "string", multiple: true },
@@ -16,7 +16,7 @@ const { values } = parseArgs({ options: {
 const cache = join(root, ".cache/harvest.json");
 const queue = join(root, "data/queue.json");
 mkdirSync(join(root, ".cache"), { recursive: true });
-const state = existsSync(cache) ? readJson<State>(cache) : initial();
+const state = existsSync(cache) ? upgradeState(readJson<State>(cache)) : initial();
 const cards = readIndex();
 const prior = existsSync(queue) ? readJson<Queued[]>(queue) : [];
 

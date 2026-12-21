@@ -1,12 +1,12 @@
 import { execFile, execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, posix } from "node:path";
+import { join } from "node:path";
 import { promisify } from "node:util";
 import { setTimeout as sleep } from "node:timers/promises";
 import { extract, parseFile, type Candidate, type Skip } from "./candidates.mts";
 import { github, validateRepo } from "./github.mts";
-import { classify, licenceFile } from "./licence.mts";
+import { directoryLicences } from "./licence.mts";
 
 const env = { PATH: process.env.PATH, GIT_TERMINAL_PROMPT: "0", GIT_CONFIG_NOSYSTEM: "1",
   GIT_CONFIG_GLOBAL: "/dev/null", GIT_LFS_SKIP_SMUDGE: "1" };
@@ -55,18 +55,11 @@ export function scanTree(directory: string, repo: string, commit: string, upstre
     const [mode, , id, size] = entry.slice(0, tab).split(/\s+/);
     return { mode, id, size: Number(size), path: entry.slice(tab + 1) };
   });
-  const licences = new Map<string, string | null>();
-  for (const entry of entries) {
-    if (!licenceFile(posix.basename(entry.path))) continue;
-    const folder = posix.dirname(entry.path);
-    const text = entry.size < 100000 && entry.mode.startsWith("100") ? git("cat-file", "blob", entry.id).toString() : "";
-    licences.set(folder, licences.has(folder) ? null : classify(text));
-  }
-  function licenceFor(path: string) {
-    let folder = posix.dirname(path);
-    while (folder !== "." && !licences.has(folder)) folder = posix.dirname(folder);
-    return licences.get(folder) ?? null;
-  }
+  const byPath = new Map(entries.map(e => [e.path, e]));
+  const licenceFor = directoryLicences(entries, path => {
+    const entry = byPath.get(path)!;
+    return entry.size < 100000 && entry.mode.startsWith("100") ? git("cat-file", "blob", entry.id).toString() : "";
+  });
   const scan: Scan = { commit, candidates: [], files: 0, skipped: [] };
   for (const { mode, path, id, size } of entries) {
     if (!path.endsWith(".antt") || upstream.has(id)) continue;

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { signature } from "./card.ts";
 import { extract, group, parseFile } from "./candidates.mts";
-import { classify } from "./licence.mts";
+import { classify, directoryLicences, fileLicence } from "./licence.mts";
 import { readIndex } from "./query.mts";
 
 function example(owner: string, licence: string | null, proof: string, variable = "n") {
@@ -133,4 +133,35 @@ test("mixed files scope the licences and copied Apache credits ship in NOTICE", 
     assert.match(header, /Apache-2.0/);
     assert.match(header, /Author/);
   }
+});
+
+test("restricted, incomplete and ambiguous grants stay link-only", () => {
+  const apache = readFileSync(new URL("../docs/Apache-2.0.txt", import.meta.url), "utf8");
+  const mit = readFileSync(new URL("../LICENSE", import.meta.url), "utf8");
+  assert.equal(classify(apache.replace(/\s+/g, " ")), "Apache-2.0");
+  assert.equal(classify(mit.replace("BackendCat", "Example Team")), "MIT");
+  for (const text of [
+    "Apache License Version 2.0, January 2004\nAdditional condition: non-commercial use only.",
+    "MIT License Copyright A\nPermission is hereby granted for evaluation only. NO REDISTRIBUTION OF THIS SOFTWARE.",
+    apache + "Extra terms", mit.replace("without restriction", "for evaluation only"),
+    mit + apache, mit.replace("BackendCat", "X\nNoncommercial only"),
+  ]) {
+    const licence = classify(text);
+    const row = group([example("a", licence, "refl"), example("b", licence, "grind")], [])[0];
+    assert.equal(row.status, "link-only");
+    assert.equal(row.statement, null);
+  }
+});
+
+test("the nearest directory wins and SPDX cannot override ambiguous or conflicting texts", () => {
+  const terms = readFileSync(new URL("../LICENSE", import.meta.url), "utf8");
+  const licenceFor = directoryLicences(["LICENSE", "lib/LICENSE", "lib/COPYING", "test/LICENSE"]
+    .map(path => ({ path })), path => path.startsWith("test/") ? "MIT with changes" : terms);
+  assert.equal(licenceFor("src/a.antt"), "MIT");
+  assert.equal(licenceFor("lib/inner/a.antt"), null);
+  assert.equal(licenceFor("test/a.antt"), "custom");
+  const tag = "-- SPDX-License-Identifier: MIT\n";
+  for (const fallback of [null, "custom", "Apache-2.0"]) assert.equal(fileLicence(tag, fallback), "custom");
+  assert.equal(fileLicence(tag + tag, "MIT"), "custom");
+  assert.equal(fileLicence(tag, "MIT"), "MIT");
 });

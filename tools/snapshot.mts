@@ -1,4 +1,4 @@
-import { classify, permissive } from "./licence.mts";
+import { directoryLicences, fileLicence, permissive } from "./licence.mts";
 // One-time reduction of the demand scan. Normal builds only read the snapshot.
 import type { Snapshot } from "./index-ecosystem.mts";
 import { execFileSync } from "node:child_process";
@@ -31,26 +31,26 @@ const heads = readJson<Declaration[]>(join(scan, "heads.json"));
 const files = readJson<{ body: string }[]>(join(scan, "files.json"));
 const sample = readJson<{ repo: string; rev: string }[]>(join(scan, "sample.json"));
 const revisions = new Map(sample.map(row => [row.repo, row.rev]));
-const licences = new Map<string, string | null>();
+const licences = new Map<string, ReturnType<typeof directoryLicences>>();
 
-function licenceOf(repo: string, commit: string, body: string): string | null {
-  const spdx = body.match(/SPDX-License-Identifier:\s*([^\n]+)/)?.[1].trim();
-  if (spdx) return spdx;
+function licenceOf(repo: string, commit: string, path: string, body: string): string | null {
   if (!licences.has(repo)) {
     const git = (...args: string[]) => execFileSync("git", [
       "-C", join(scan, "clones", repo.replace("/", "__")), ...args,
-    ], { encoding: "utf8" });
-    const file = git("ls-tree", "--name-only", commit).split("\n")
-      .find(path => /^(?:licen[cs]e|copying)(?:\..*)?$/i.test(path));
-    licences.set(repo, file ? classify(git("show", commit + ":" + file)) : null);
+    ], { encoding: "utf8", maxBuffer: 64 << 20 });
+    const entries = git("ls-tree", "-rz", commit).split("\0").filter(Boolean).map(line => ({
+      path: line.slice(line.indexOf("\t") + 1), regular: line.startsWith("100"),
+    }));
+    const regular = new Set(entries.filter(e => e.regular).map(e => e.path));
+    licences.set(repo, directoryLicences(entries, file => regular.has(file) ? git("show", commit + ":" + file) : ""));
   }
-  return licences.get(repo)!;
+  return fileLicence(body, licences.get(repo)!(path));
 }
 
 function sourceOf({ repo, path, line, fi }: Declaration): Source {
   const commit = revisions.get(repo);
   if (!commit) throw new Error("Missing revision for " + repo);
-  return { repo, path, line, commit, licence: licenceOf(repo, commit, files[fi].body) };
+  return { repo, path, line, commit, licence: licenceOf(repo, commit, path, files[fi].body) };
 }
 
 function snapshot({ w, ref }: Review, index: number): Snapshot {

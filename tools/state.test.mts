@@ -6,7 +6,7 @@ import { scanTree } from "./corpus.mts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { retryTime, stamp } from "./github.mts";
-import { initial, record, schedule } from "./state.mts";
+import { initial, record, schedule, upgradeState } from "./state.mts";
 
 test("a capped run keeps the backlog, ignores repeats and replaces moved heads", () => {
   const state = initial();
@@ -52,4 +52,15 @@ test("tree reads resolve abbreviated sample commits and preserve Unicode paths",
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
+});
+
+test("old licence labels cannot survive a cache hit", () => {
+  const state = initial();
+  delete state.licenceVersion;
+  record(state, { repo: "a/r", pushed: "2026-12-21" }, { commit: "old", files: 1, candidates: [], skipped: [] });
+  const fresh = upgradeState(state);
+  assert.deepEqual(fresh.seen, {});
+  assert.equal(fresh.pending[0].repo, "a/r");
+  assert.equal(fresh.discovered, false);
+  assert.equal(upgradeState(fresh), fresh);
 });
