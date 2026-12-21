@@ -16,7 +16,7 @@ const recursive = new Map([
 ]);
 
 function author(comment: string): Source | undefined {
-  const match = /^-- Author: (\S+) ([a-f0-9]{40}) (.+) \(line (\d+), ([\w.+-]+)\)$/.exec(comment);
+  const match = /^-- Author: (\S+) ([a-f0-9]{40}(?:[a-f0-9]{24})?) (.+) \(line (\d+), ([\w.+-]+)\)$/.exec(comment);
   if (!match || !permissive.has(match[5])) return;
   const [, repo, commit, path, line, licence] = match;
   return { repo, commit, path, line: Number(line), licence };

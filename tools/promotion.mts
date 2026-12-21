@@ -19,7 +19,7 @@ export function select(queue: Queued[], key: string) {
 
 export async function readWitness({ source: { repo, commit, path } }: Queued) {
   const base = "repos/" + validateRepo(repo);
-  if (!/^[a-f0-9]{40}$/.test(commit) || /[\r\n\0]/.test(path) || !path.endsWith(".antt")) {
+  if (!/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(commit) || /[\r\n\0]/.test(path) || !path.endsWith(".antt")) {
     throw new Error("Invalid witness location");
   }
   const response = await github(base + "/git/trees/" + commit + "?recursive=1");
@@ -27,7 +27,7 @@ export async function readWitness({ source: { repo, commit, path } }: Queued) {
   if (result.truncated) throw new Error("Incomplete source tree");
   async function blob(file: string) {
     const entry = result.tree.find(e => e.path === file);
-    if (!entry?.mode.startsWith("100") || !/^[a-f0-9]{40}$/.test(entry.sha)) throw new Error("Missing blob");
+    if (!entry?.mode.startsWith("100") || !/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(entry.sha)) throw new Error("Missing blob");
     const source = await github(base + "/git/blobs/" + entry.sha, "application/vnd.github.raw+json");
     return Buffer.from(await source.arrayBuffer());
   }

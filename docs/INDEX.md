@@ -87,7 +87,8 @@ The first search covers public landscape matches since 2026-12-17.
 Later runs refresh the pushed window, with a one-second boundary overlap.
 The first 300 unseen or updated repositories are processed newest first.
 The remainder, failed reads and per-head results persist in the ignored
-`.cache/harvest.json`. Rerun to drain the backlog. Only temporary shallow
+`.cache/harvest.json`. Rerun to drain the backlog. Use `--retry owner/repo` after `--` to retry
+only a pending entry without advancing discovery. Only temporary shallow
 clones are used. Project scripts and hooks are never run. The queue is
 rebuilt from cached evidence, so keep the cache between harvests.
 

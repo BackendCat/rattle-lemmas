@@ -9,7 +9,9 @@ import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts"
 import { readIndex } from "./query.mts";
 import { initial, record, schedule, type State } from "./state.mts";
 
-const { values } = parseArgs({ options: { seed: { type: "string" }, landscape: { type: "string" } } });
+const { values } = parseArgs({ options: {
+  seed: { type: "string" }, landscape: { type: "string" }, retry: { type: "string", multiple: true },
+} });
 const cache = join(root, ".cache/harvest.json");
 const queue = join(root, "data/queue.json");
 mkdirSync(join(root, ".cache"), { recursive: true });
@@ -23,8 +25,8 @@ function write(path: string, data: unknown, indent?: number) {
 }
 
 verifyCheckout();
-const tree = execFileSync("git", ["ls-tree", "-r", upstream], { cwd: checkout, encoding: "utf8", maxBuffer: 64 << 20 });
-const pinned = new Set(tree.split("\n").filter(line => line.endsWith(".antt")).map(line => line.slice(12, 52)));
+const tree = execFileSync("git", ["ls-tree", "-rz", upstream], { cwd: checkout, encoding: "utf8", maxBuffer: 64 << 20 });
+const pinned = new Set(tree.split("\0").filter(line => line.endsWith(".antt")).map(line => line.slice(12, line.indexOf("\t"))));
 function families() {
   return group(Object.values(state.seen).flatMap(row => row.candidates), cards);
 }
@@ -49,17 +51,27 @@ if (values.landscape) {
     join(values.landscape, "clones/.landscape-search.json"));
   const dates = new Map(pushes.map(p => [p.fullName, p.pushedAt]));
   const text = readFileSync(join(values.landscape, "landscape.md"), "utf8");
-  for (const [, repo, commit] of text.matchAll(/github\.com\/([\w.-]+\/[\w.-]+)\/tree\/([a-f0-9]{40})/g)) {
+  for (const [, repo, commit] of text.matchAll(/github\.com\/([\w.-]+\/[\w.-]+)\/tree\/([a-f0-9]{64}|[a-f0-9]{40})/g)) {
     const pushed = dates.get(repo);
     if (pushed) local.set(repo, { pushed, commit });
   }
 }
 
-const until = stamp(Date.now());
-const found = await discover(state.since, until);
-const batch = schedule(state, found, until);
-write(cache, state);
-console.log("Discovered", found.length, "repos through", until, "pending", state.pending.length);
+async function nextBatch() {
+  if (values.retry) {
+    const pending = state.pending.filter(row => values.retry!.includes(row.repo));
+    if (pending.length !== values.retry.length || pending.length > 300) throw new Error("Expected pending repos");
+    return pending;
+  }
+  const until = stamp(Date.now());
+  const found = await discover(state.since, until);
+  const batch = schedule(state, found, until);
+  write(cache, state);
+  console.log("Discovered", found.length, "repos through", until, "pending", state.pending.length);
+  return batch;
+}
+
+const batch = await nextBatch();
 const updated: Scan[] = [];
 let reused = 0, cloned = 0, unchanged = 0;
 async function scan(push: Push) {

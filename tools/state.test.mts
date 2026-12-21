@@ -1,3 +1,8 @@
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { scanTree } from "./corpus.mts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { retryTime, stamp } from "./github.mts";
@@ -26,4 +31,25 @@ test("honor the later of reset and Retry-After", () => {
   assert.equal(retryTime(headers, 2000), 66000);
   headers.set("retry-after", "80");
   assert.equal(retryTime(headers, 2000), 82000);
+});
+
+test("tree reads resolve abbreviated sample commits and preserve Unicode paths", () => {
+  const directory = mkdtempSync(join(tmpdir(), "lemma-tree-"));
+  const git = (...args: string[]) => execFileSync("git", args, { cwd: directory, encoding: "utf8" }).trim();
+  try {
+    git("init", "--quiet", "--object-format=sha256");
+    const file = "\u03bb.antt";
+    writeFileSync(join(directory, file), "bad : (");
+    git("add", file);
+    git("-c", "user.name=fixture", "-c", "user.email=", "-c", "commit.gpgsign=false",
+      "-c", "core.hooksPath=/dev/null", "commit", "--quiet", "-m", "fixture");
+    const commit = git("rev-parse", "HEAD");
+    const scan = scanTree(directory, "test/repo", commit.slice(0, 40), new Set());
+    assert.equal(scan.commit, commit);
+    assert.deepEqual(scan.skipped, [{ path: file, reason: "unbalanced" }]);
+    const excluded = new Set([git("rev-parse", "HEAD:" + file)]);
+    assert.equal(scanTree(directory, "test/repo", commit, excluded).files, 0);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });
