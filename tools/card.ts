@@ -1,0 +1,127 @@
+import { createHash } from "node:crypto";
+
+export interface Source {
+  repo: string;
+  commit: string;
+  path: string;
+  line: number;
+  licence: string | null;
+}
+
+export interface Signature {
+  statement: string | null;
+  fingerprint: string;
+  names: string[];
+}
+
+interface Card extends Signature {
+  id: string;
+  name: string;
+  area: string;
+  upstream: string;
+  checked: Record<string, "accepted" | "refused">;
+  sources: Source[];
+  also_proved_by: number;
+}
+
+interface Located extends Card {
+  statement: string;
+  module: string;
+  path: string;
+  line: number;
+}
+
+interface Importable {
+  import: string;
+  mount: Record<string, string>;
+}
+
+interface Unavailable {
+  import?: never;
+  mount?: never;
+}
+
+export type Upstream = Located & (
+  | ({ home: "upstream" } & Importable)
+  | ({ home: "upstream-hidden" } & Unavailable)
+);
+
+export type Family = Card & Unavailable & { home: "none"; match?: string };
+export type Lemma = Upstream | Family | (Card & Importable & { home: "registry" });
+
+export const arrow = "\u2192";
+const lambda = "\u03bb";
+const open = "({[\u2983";
+const close = ")}]\u2984";
+const punctuation = open + close + ",:._=";
+
+// As in the demand scan, AnTT operators are names. Only delimiters split tokens.
+export function tokens(text: string): string[] {
+  return text.match(/[(){}\u2983\u2984,\[\]:]|[^\s(){}\u2983\u2984,\[\]:]+/gu) ?? [];
+}
+
+export function depthChange(word: string): number {
+  return open.includes(word) ? 1 : close.includes(word) ? -1 : 0;
+}
+
+function binderEnd(words: string[], start: number): number {
+  const bracket = words[start];
+  let i = start + 1;
+  while (i < words.length && !depthChange(words[i]) && words[i] !== ":") i++;
+  if (words[i] === ":") return i;
+  // Untyped universe parameters occur at the head of a signature.
+  if (bracket === "{" && words[i] === "}" && (start === 0 || words[start - 1] === arrow)) return i;
+  return start;
+}
+
+export function normalize(statement: string): string[] {
+  const words = tokens(statement);
+  const scopes = [new Map<string, string>()];
+  let next = 0;
+  function bind(names: string[]) {
+    for (const name of names) {
+      if (name !== "_") scopes.at(-1)!.set(name, "$" + ++next);
+    }
+  }
+
+  return words.map((word, i) => {
+    if (depthChange(word) === 1) {
+      bind(words.slice(i + 1, binderEnd(words, i)));
+      scopes.push(new Map(scopes.at(-1)));
+    } else if (depthChange(word) === -1 && scopes.length > 1) {
+      scopes.pop();
+    } else if (word === lambda) {
+      const params = [];
+      for (const param of words.slice(i + 1)) {
+        if (depthChange(param) || param === lambda) break;
+        if (param.endsWith(".")) {
+          bind([...params, param.slice(0, -1)]);
+          break;
+        }
+        params.push(param);
+      }
+    }
+    const [base, ...suffix] = word.split(".");
+    const variable = scopes.at(-1)!.get(base);
+    return variable ? [variable, ...suffix].join(".") : word;
+  });
+}
+
+export function mentioned(words: string[]): string[] {
+  return [...new Set(words.filter(w => !punctuation.includes(w) && w !== arrow &&
+    w !== lambda && w !== "Type" && !/^(?:\$\d+|\d+$)/.test(w)))].sort();
+}
+
+export function fingerprint(statement: string, names = mentioned(normalize(statement))): string {
+  const identity = [normalize(statement), [...new Set(names)].sort()];
+  return createHash("sha256").update(JSON.stringify(identity)).digest("hex");
+}
+
+export function signature(statement: string): Signature & { statement: string } {
+  const names = mentioned(normalize(statement));
+  return { statement, names, fingerprint: fingerprint(statement, names) };
+}
+
+export function ownerCount(sources: Source[]): number {
+  return new Set(sources.map(s => s.repo.split("/")[0])).size;
+}

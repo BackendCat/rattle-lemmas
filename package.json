@@ -1,0 +1,13 @@
+{
+  "name": "rattle-lemmas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "tsx --test tools/*.test.mts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "5.9"
+  }
+}
