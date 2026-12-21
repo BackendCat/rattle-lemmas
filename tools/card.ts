@@ -119,8 +119,9 @@ function binderEnd(words: string[], start: number): number {
   let i = start + 1;
   while (i < words.length && !depthChange(words[i]) && words[i] !== ":") i++;
   if (words[i] === ":") return i;
-  // Untyped universe parameters occur at the head of a signature.
-  if (bracket === "{" && words[i] === "}" && (start === 0 || words[start - 1] === arrow)) return i;
+  // Untyped universe parameters and implicit lambda parameters.
+  if (bracket === "{" && words[i] === "}" &&
+      (start === 0 || words[start - 1] === arrow || words[start - 1] === lambda)) return i;
   return start;
 }
 
@@ -140,10 +141,14 @@ export function normalize(statement: string): string[] {
       scopes.push(new Map(scopes.at(-1)));
     } else if (depthChange(word) === -1 && scopes.length > 1) {
       scopes.pop();
-    } else if (word === lambda) {
+    } else if (word === lambda || word === "∀") {
       const params = [];
       for (const param of words.slice(i + 1)) {
         if (depthChange(param) || param === lambda) break;
+        if (param === arrow || (word === "∀" && param === ",")) {
+          bind(params);
+          break;
+        }
         if (param.endsWith(".")) {
           bind([...params, param.slice(0, -1)]);
           break;

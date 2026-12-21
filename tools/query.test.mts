@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createQuery, readIndex, withStatus } from "./query.mts";
+import { createQuery, createSearch, readIndex, withStatus } from "./query.mts";
 import { describe } from "./shape.mts";
 import { disambiguate } from "./card.ts";
 
@@ -107,8 +107,34 @@ test("aliases preserve identifier boundaries and implicit arguments", async () =
   assert.equal(normalizeQuery(transliterate("a ≤ b → ¬ p ⊎ ⊥")), "a ≤ b → ¬ p ⊎ ⊥");
 });
 
-test("operator-only overlap is weak and separated from confident matches", async () => {
-  const { createSearch } = await import("./query.mts");
+test("statement overlap needs a free, known definition", () => {
+  const search = createSearch(cards);
+  for (const statement of [
+    "frobnicate f = quux", "frobnicate x ≡ quux", "frobnicate xs ≡ quux",
+    "(length : Foo) → frobnicate length ≡ quux",
+    "{length take : Foo} → frobnicate length take ≡ quux",
+    "frobnicate (λ length take. take length) ≡ quux",
+    "frobnicate (\\length. length) = quux",
+    "frobnicate (λlength. length) ≡ quux",
+    "frobnicate (\\length -> length) = quux",
+    "frobnicate (λ {length}. length) ≡ quux",
+    "forall length, frobnicate length = quux",
+    "frobnicate (λ item. item.length) ≡ quux",
+    "frobnicate unknown.length ≡ quux",
+  ]) {
+    const result = search({ statement });
+    assert.equal(result.cards.length, 0, statement);
+    assert.match(result.message!, /no confident match/i);
+  }
+  const known = search({ statement: "frobnicate length ≡ quux" }).cards;
+  assert.equal(known[0].match, "names");
+  for (const statement of [
+    "frobnicate f xs length ≡ quux", "frobnicate native.List.length ≡ quux",
+    "frobnicate (λ length. length) length ≡ quux",
+  ]) assert.deepEqual(search({ statement }).cards, known);
+});
+
+test("operator-only overlap is weak and separated from confident matches", () => {
   const search = createSearch(cards);
   const weak = search({ statement: "(f : Foo) → frobnicate f ≡ quux" });
   assert.deepEqual(weak.cards, []);

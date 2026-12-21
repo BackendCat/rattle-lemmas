@@ -217,7 +217,10 @@ nesting, and accept up to 128 names. Each name or id can contain up to
 256 characters. The CLI returns up to five JSON results with a match kind and score.
 It accepts ASCII spellings such as `->`, `=`, `/=`, `Nat` and `&&`.
 When confidence is low, `cards` is empty and `closest` lists suggestions
-separately. Operators and punctuation alone cannot match names. The shared function
+separately. Statement searches count only free identifiers that the index
+resolves as definitions. Imports used inside private proofs contribute to
+this vocabulary, but local abbreviations in those proofs do not establish
+global short names. Operators and punctuation alone cannot match names. The shared function
 `createQuery(readIndex())` prepares a reusable search over declarations and
 checked proof lines and unmatched families. It ignores reviewed links, provenance and owner counts
 when ranking. An exact fingerprint wins, followed by matching statement

@@ -5,6 +5,7 @@ const iff = "\u2194";
 const aliases = new Map([["Some", "some"], ["None", "none"], ["zero", "0"]]);
 
 export function shortName(name: string): string {
+  if (name.startsWith("$")) return name;
   const last = name.split(".").at(-1) || name;
   return aliases.get(last) ?? last;
 }
@@ -115,8 +116,12 @@ function symmetric(parts: string[][]): string {
   return choices.map(pattern).sort()[0];
 }
 
-export function describe(statement: string) {
+export function describe(statement: string, known?: ReadonlySet<string>) {
   const words = normalize(statement);
+  // Check qualification before shortening. A projection or an unknown
+  // module can have the same last component as an indexed definition.
+  const types = new Set(mentioned(words).filter(w =>
+    !known || known.has(w.includes(".") ? w : shortName(w))).map(shortName));
   const parts = propositions(words);
   const conclusion = parts.at(-1) ?? [];
   // An equivalence proves both directions, with any existing premises.
@@ -131,10 +136,10 @@ export function describe(statement: string) {
     reordered: pattern([conclusion, ...ordered]),
     // A weaker match tolerates extra grouping around infix expressions.
     flat: pattern(parts.map(part => part.filter(w => w !== "(" && w !== ")"))),
-    types: new Set(mentioned(words).map(shortName)),
+    types,
     symmetric: symmetric(parts),
     equivalent,
-    names: new Set(mentioned(parts.flat())),
+    names: new Set(mentioned(parts.flat()).filter(w => types.has(w))),
     conclusion: pattern([conclusion]),
   };
 }

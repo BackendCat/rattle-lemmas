@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { fingerprint, type Application, type Lemma } from "./card.ts";
+import { fingerprint, tokens, type Application, type Lemma } from "./card.ts";
 import { readJson, root } from "./paths.mts";
 import { normalizeQuery, spelling } from "./spelling.mts";
 import { describe, shortName } from "./shape.mts";
@@ -40,14 +40,29 @@ function lexical(name: string) {
   return short !== "Type" && !short.startsWith("$") && /\p{L}/u.test(short);
 }
 
-function prepare(declaration: Lemma, application?: Application) {
-  const card = application ?? declaration;
-  const shape = card.statement ? describe(card.statement) : undefined;
-  const names = new Set(card.names.filter(lexical).map(shortName));
-  if (shape) {
-    shape.names = new Set([...shape.names].filter(lexical));
-    shape.types = new Set([...shape.types].filter(lexical));
+// signature() qualifies imports and local definitions. Raw tokens, including
+// dotted field accesses, can instead be variables from enclosing proofs.
+function vocabulary(cards: (Lemma | Application)[]) {
+  const known = new Set<string>();
+  for (const card of cards) {
+    if (!card.statement || card.home === "link-only") continue;
+    const raw = new Set(tokens(card.statement));
+    for (const name of card.names) {
+      const dot = name.lastIndexOf(".");
+      if (dot < 1 || raw.has(name) || !lexical(name)) continue;
+      known.add(name);
+      // A private abbreviation (e.g. a local x) cannot establish a global name.
+      if (card.home === "upstream-hidden" && "module" in card && name.slice(0, dot) === card.module) continue;
+      known.add(shortName(name));
+    }
   }
+  return known;
+}
+
+function prepare(known: ReadonlySet<string>, declaration: Lemma, application?: Application) {
+  const card = application ?? declaration;
+  const shape = card.statement ? describe(card.statement, known) : undefined;
+  const names = new Set(card.names.filter(lexical).map(shortName));
   const operators = shape?.conclusion.split(" ").filter(w => /^[\p{Sm}&|]+$/u.test(w));
   const qualified = "module" in card ? card.module + "." + card.name : card.name;
   // An application cites its target. It does not declare the target's name.
@@ -183,21 +198,19 @@ function summary(card: Hit) {
 
 function ranker(cards: Lemma[]) {
   // A reviewed family is evidence for a declaration, never an answer key.
-  const entries = cards.flatMap(card => {
-    if ("match" in card || "registry" in card) return [];
-    const goals = "applications" in card ? card.applications ?? [] : [];
-    return [prepare(card), ...goals.map(goal => prepare(card, goal))];
-  });
+  const declarations = cards.filter(card => !("match" in card || "registry" in card));
+  const goals = (card: Lemma) => "applications" in card ? card.applications ?? [] : [];
+  const known = vocabulary(declarations.flatMap(card => [card, ...goals(card)]));
+  const entries = declarations.flatMap(card =>
+    [prepare(known, card), ...goals(card).map(goal => prepare(known, card, goal))]);
 
   return function query(input: Query) {
     const term = input.name?.trim();
     const name = term && lexical(term) ? term : undefined;
     const statement = input.statement && normalizeQuery(input.statement);
-    const shape = statement ? describe(statement) : undefined;
+    const shape = statement ? describe(statement, known) : undefined;
     const hash = input.fingerprint ?? (statement && fingerprint(statement, input.names?.map(spelling)));
-    const names = input.names ? new Set(input.names.map(spelling).filter(lexical).map(shortName))
-      : shape && new Set([...shape.names].filter(lexical));
-    if (shape) shape.types = new Set([...shape.types].filter(lexical));
+    const names = input.names ? new Set(input.names.map(spelling).filter(lexical).map(shortName)) : shape?.names;
     const qualifiedNames = new Set(input.names?.filter(n => n.includes(".") && lexical(n)));
     const ranked = [];
     const weak = [];
