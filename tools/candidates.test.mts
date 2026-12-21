@@ -1,4 +1,4 @@
-import { prepare, select } from "./promotion.mts";
+import { prepare, readWitness, select } from "./promotion.mts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { signature } from "./card.ts";
@@ -74,4 +74,25 @@ test("promotion rechecks provenance, statement and definitions before copying", 
   assert.throws(() => prepare(row, body, null), /licence/);
   assert.throws(() => prepare({ ...row, statement: "different" }, body, "MIT"), /changed/);
   assert.throws(() => prepare({ ...row, fingerprint: "0" }, body, "MIT"), /fingerprint/);
+});
+
+test("promotion walks pinned directories and respects nested licences", async () => {
+  const row = group([example("a", "MIT", "refl"), example("b", "MIT", "grind")], [])[0];
+  row.source.path = "spec/Test.antt";
+  const directory = "b".repeat(40), file = "c".repeat(40), licence = "d".repeat(40);
+  const trees = [
+    [{ mode: "100644", path: "LICENSE", sha: "e".repeat(40) }, { mode: "040000", path: "spec", sha: directory }],
+    [{ mode: "100644", path: "COPYING", sha: licence }, { mode: "100644", path: "Test.antt", sha: file }],
+  ];
+  const request = async (path: string) => {
+    assert.ok(!path.includes("?recursive"));
+    if (path.endsWith(licence)) return new Response("Apache License Version 2.0, January 2004");
+    if (path.endsWith(file)) return new Response("source");
+    return Response.json({ tree: trees[path.endsWith(directory) ? 1 : 0], truncated: false });
+  };
+  const { input, fallback } = await readWitness(row, request);
+  assert.equal(input.toString(), "source");
+  assert.equal(fallback, "Apache-2.0");
+  trees[0][1].mode = "120000";
+  await assert.rejects(readWitness(row, request), /directory/);
 });

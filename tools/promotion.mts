@@ -1,4 +1,3 @@
-import { posix } from "node:path";
 import { parseFile, proofBlock, type Queued } from "./candidates.mts";
 import { ownerCount, signature, tokens } from "./card.ts";
 import { github, validateRepo } from "./github.mts";
@@ -17,41 +16,60 @@ export function select(queue: Queued[], key: string) {
   return row;
 }
 
-export async function readWitness({ source: { repo, commit, path } }: Queued) {
-  const base = "repos/" + validateRepo(repo);
-  if (!/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(commit) || /[\r\n\0]/.test(path) || !path.endsWith(".antt")) {
+interface Entry {
+  path: string;
+  mode: string;
+  sha: string;
+}
+
+// Recursive trees can be truncated. Walk only the directories containing
+// the proof and keep the closest licence, including ambiguous overrides.
+export async function readWitness({ source: { repo, commit, path } }: Queued, request = github) {
+  const base = "repos/" + validateRepo(repo) + "/git/";
+  const object = /^[a-f0-9]{40}(?:[a-f0-9]{24})?$/;
+  if (!object.test(commit) || /[\r\n\0]/.test(path) || !path.endsWith(".antt")) {
     throw new Error("Invalid witness location");
   }
-  const response = await github(base + "/git/trees/" + commit + "?recursive=1");
-  const result: { truncated: boolean; tree: { path: string; mode: string; sha: string }[] } = await response.json();
-  if (result.truncated) throw new Error("Incomplete source tree");
-  async function blob(file: string) {
-    const entry = result.tree.find(e => e.path === file);
-    if (!entry?.mode.startsWith("100") || !/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(entry.sha)) throw new Error("Missing blob");
-    const source = await github(base + "/git/blobs/" + entry.sha, "application/vnd.github.raw+json");
+  async function blob(entry: Entry) {
+    if (!entry.mode.startsWith("100") || !object.test(entry.sha)) throw new Error("Missing blob");
+    const source = await request(base + "blobs/" + entry.sha, "application/vnd.github.raw+json");
     return Buffer.from(await source.arrayBuffer());
   }
-  let folder = posix.dirname(path);
-  let fallback = null;
-  while (true) {
-    const licences = result.tree.filter(e => posix.dirname(e.path) === folder && licenceFile(posix.basename(e.path)));
-    if (licences.length === 1) fallback = classify((await blob(licences[0].path)).toString());
-    if (licences.length || folder === ".") break;
-    folder = posix.dirname(folder);
+  let id = commit;
+  let licence: Entry | undefined;
+  const parts = path.split("/");
+  for (const [i, part] of parts.entries()) {
+    const response = await request(base + "trees/" + id);
+    const { tree, truncated }: { tree: Entry[]; truncated: boolean } = await response.json();
+    if (truncated) throw new Error("Incomplete source tree");
+    const licences = tree.filter(e => licenceFile(e.path));
+    if (licences.length) licence = licences.length === 1 ? licences[0] : undefined;
+    const entry = tree.find(e => e.path === part);
+    if (!entry || !object.test(entry.sha)) throw new Error("Missing source path");
+    if (i === parts.length - 1) {
+      const fallback = licence ? classify((await blob(licence)).toString()) : null;
+      return { input: await blob(entry), fallback };
+    }
+    if (entry.mode !== "040000") throw new Error("Expected source directory");
+    id = entry.sha;
   }
-  return { input: await blob(path), fallback };
+  throw new Error("Missing source path");
 }
 
 function imports(source: string, block: string, existing: string) {
   const known = definitions(existing);
   const used = new Set(tokens(block));
+  if (used.has("[")) {
+    used.add("[]");
+    used.add("\u2237");
+  }
   const lines = [];
-  const pattern = /^(?:pub )?from ((?:std|native|Prim|Rattle\.core)\.[\w.]+) use[ \t]+([^\n]*(?:\n[ \t]+[^\n]*)*)/gm;
+  const pattern = /^(?:pub )?from ((?:std|native|Prim|Rattle\.core)\.[\w.]+) use[ \t]*([^\n]*(?:\n[ \t]+[^\n]*)*)/gm;
   for (const [, module, list] of source.matchAll(pattern)) {
     const items = [];
     for (const item of list.split(",")) {
       const [name, alias = name] = item.trim().replaceAll("\u25cc", "").split(/\s+as\s+/);
-      if (!used.has(alias) || known.has(alias)) continue;
+      if (!alias || !used.has(alias) || known.has(alias)) continue;
       items.push(item.trim());
       known.set(alias, module + "." + name);
     }
