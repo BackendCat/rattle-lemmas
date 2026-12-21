@@ -1,12 +1,17 @@
 # Lemma index
 
-Use Node 22 or newer with npm. In a fresh clone run `npm ci`. The builder
-reads the local checkout pinned in `UPSTREAM`. It defaults to
-`~/Develop/workbench/rattle-compat-spike/upstream`. Set `RATTLE_UPSTREAM`
-to another clean checkout at the same commit if needed. Keep symlinks intact.
-The builder runs the checker at `antt/target/release/antt` in that checkout.
-For a checkout without the binaries, run `cargo build --release -p antt -p antt-core`
-in its `antt` directory.
+Use Node 22 or newer with npm. In a fresh clone run `npm ci`. Offline search
+uses the committed index. Checking needs a clean checkout at the revision in
+`UPSTREAM`. Set `RATTLE_UPSTREAM` to its absolute path or use the default
+`.cache/rattle`. Keep symlinks intact. `npm run ci` can create the default
+checkout and build missing binaries. To prepare it manually with Git
+supporting `clone --revision` and the pinned Rust toolchain, run
+
+```sh
+mkdir -p .cache
+git clone --depth 1 --revision "$(cat UPSTREAM)" --no-tags https://github.com/anthropics/rattle.git .cache/rattle
+(cd .cache/rattle/antt && cargo build --locked --release -p antt -p antt-core)
+```
 
 ```sh
 npx tsx tools/build-index.mts
@@ -19,7 +24,7 @@ cards per area, e.g. `index/List.json`. Use `readIndex("List")` to load
 one area or grep `index/LEMMAS.md` for all of them.
 
 The builder uses declaration signatures with equations and a
-syntactic test of the conclusion, adapted from the demand scan. This can
+syntactic test of the conclusion. This can
 miss unfamiliar predicates or include data definitions. The fingerprint
 uses normalized binders and names from local definitions and explicit
 imports. Aliases and re-exports can give a definition more than one spelling.
@@ -42,7 +47,7 @@ them consistently in the proof. If `unfold` is present, put the directive
 resolve `rattle_lemmas` here and upstream dependencies in the pinned checkout.
 
 The builder regenerates a separate scratch module per answer from
-`data/queue.json`, compares the signature and definition fingerprint,
+`data/answers.json`, compares the signature and definition fingerprint,
 and runs the pinned check and declared report without a cache. Only
 registry applications can see this library. Scratch projects mount
 unmodified library specs and generated logic from the pin with native
@@ -51,8 +56,7 @@ definitions. Check any edits in your project.
 
 ## Registry imports
 
-Run `npx tsx tools/setup.mts` here after setting `RATTLE_UPSTREAM` to the
-pinned checkout. Setup verifies the revision and prepares ignored links
+Run `npx tsx tools/setup.mts` here with the pinned checkout available. Setup verifies the revision and prepares ignored links
 under `.cache`. The builder also runs setup. A registry card's mount
 `.` means the root of **this repository**. For example, a sibling project
 can add the following entries to its AnTT project and use
@@ -64,6 +68,7 @@ can add the following entries to its AnTT project and use
     "rattle_lemmas": "../rattle-lemmas",
     "std": "../rattle-lemmas/.cache/upstream/antt/lib",
     "native": "../rattle-lemmas/.cache/upstream/antt/lib/native",
+    "RattleGenerated": "../rattle-lemmas/.cache/extracted-prelude",
     "Rattle.core.specs": "../rattle-lemmas/.cache/core"
   },
   "native-extensions": ["nat"]
@@ -95,12 +100,9 @@ checks the pin and the registry, rebuilds the index and compares it with
 HEAD. Run `npx tsx tools/build-index.mts` to regenerate before committing
 changes. CI also rejects obsolete and untracked files under `index/`.
 
-A local checkout at the path above takes precedence over an automatic
-depth-one clone under `.cache/` (Git with `clone --revision` support).
-Set `RATTLE_UPSTREAM` to use an existing checkout elsewhere. Keep the
-release binaries with the checkout that built them. If either is missing,
-CI runs Cargo with the upstream lockfile and pinned Rust toolchain.
-GitHub Actions caches the binary pair per platform and revision.
+Keep the release binaries with the checkout that built them. On a pin
+change run `npx tsx tools/audit-sections.mts` and review the exclusions
+before refreshing the cards and index.
 
 Harvesting is separate. With a clean pinned checkout and authenticated
 GitHub CLI run
@@ -115,14 +117,13 @@ The first 300 unseen or updated repositories are processed newest first.
 The remainder, failed reads and per-head results persist in the ignored
 `.cache/harvest.json`. Rerun to drain the backlog. Use `--retry owner/repo` after `--` to retry
 only a pending entry without advancing discovery. Only temporary shallow
-clones are used. Project scripts and hooks are never run. The queue is
-rebuilt from cached evidence, so keep the cache between harvests.
-
-For the original scan only, seed an empty cache offline with
-`npm run harvest -- --seed <demand-directory>` before the first search.
-This keeps singleton evidence and excludes already repeated fingerprints.
-The optional `--landscape <scan-directory>` on a live run reuses pinned
-local objects where the search and landscape push timestamps agree.
+clones are used. Project scripts and hooks are never run. Keep the ignored cache between harvests. It contains candidate metadata
+and eligible statements. Temporary clones are discarded. Discovery merges
+new rows into the queue. It never writes reviewed recipes. Inspect
+`.cache/missing-answers.json` after draining the backlog. To remove a
+reviewed answer run `npm run harvest -- --review-remove "$fingerprint"`
+with the full fingerprint. This requires a complete scan covering the
+witnesses and a family absent from the scan. Rebuild and review the diff.
 
 Review [data/queue.json](../data/queue.json) by fingerprint. Rows require
 two owner handles and two different proof hashes. The shortest permissive
@@ -142,8 +143,8 @@ stages the declaration and imports, and checks the complete project.
 A refusal leaves the original project intact. A success updates the source,
 card, queue, frozen evidence in `data/promoted.json` and index. Review the
 diff and applicable licence notices before committing. Append helper names after the fingerprint to copy earlier proofs
-from the same licensed file as private declarations. Reharvesting keeps a
-reviewed answer when the selected witness and statement are unchanged.
+from the same licensed file as private declarations. Promotion requires the source MIT licence text or Apache NOTICE.
+Review licence boundaries in files containing material from multiple sources.
 
 ## Upstream imports
 
@@ -163,18 +164,16 @@ reviewed answer when the selected witness and statement are unchanged.
   The module and path fields identify the original declaration.
   `publicRoute` gives the exported module and name.
   Private declarations, local helpers and crate proof trees are hidden.
-  M1 infers visibility from source. It leaves checker results empty.
+  Visibility is inferred from the pinned source.
 
 ## Family data
 
 `data/families.json` holds the reviewed scan in report order, including
 the first permissively licensed independent witness where available.
 `witness` indexes `sources` from zero. Null means link only. Each source
-identifies a repository, commit, path and line. The optional refresh command
-`npx tsx tools/snapshot.mts ~/Develop/workbench/rattle-lemma-demand` needs
-reviewed.json, sample.json, heads.json, files.json and the pinned clones.
-The snapshot reads file SPDX headers and falls back to known root licence
-texts. Unknown and custom licences stay link only. The snapshot stores no proof bodies.
+identifies a repository, commit, path and line. The snapshot stores no proof bodies.
+The scanner checks licence tags against normalized full templates where
+licence files are present. Ambiguous or modified terms stay link-only.
 A family with a checked implementation has a `registry` link to the
 public card. Its original witness and upstream visibility remain available
 as evidence. Only checked declarations and proof lines get accepted status.
@@ -187,7 +186,10 @@ npx tsx tools/find.mts --names length,take
 npx tsx tools/find.mts --statement '(xs : List A) → length (reverse xs) ≡ length xs'
 ```
 
-The CLI returns up to five JSON results. The shared function
+The CLI returns up to five JSON results with a match kind and score.
+It accepts ASCII spellings such as `->`, `=`, `/=`, `Nat` and `&&`.
+When confidence is low, `cards` is empty and `closest` lists suggestions
+separately. Operators and punctuation alone cannot match names. The shared function
 `createQuery(readIndex())` prepares a reusable search over declarations and
 checked proof lines and unmatched families. It ignores reviewed links, provenance and owner counts
 when ranking. An exact fingerprint wins, followed by matching statement
@@ -207,7 +209,7 @@ for the route and project setup. Hidden and missing imports have a reason
 instead of a route.
 
 To install the skill for Claude, copy `skill/SKILL.md` to
-`~/.claude/skills/rattle-lemmas/SKILL.md`. It can also use the CLI alone.
+the rattle-lemmas skill directory in your Claude configuration. It can also use the CLI alone.
 
 ## Evaluation
 
@@ -221,6 +223,6 @@ declaration's rank if present and the actual first result.
 The 123 reviewed targets split into 122 statement queries and one
 names-plus-fingerprint query. The supplementary `data/holdout.json`
 uses the next permissive independent owner in scan order where available.
-These are new witnesses for previously evaluated families. Ranking was
-frozen at `5dd9ad4` before generating the supplementary set. Repeated
-statement text stays in the evaluation.
+These are new witnesses for previously evaluated families. The ASCII variant mechanically transliterates every holdout query.
+Strict scoring requires the exact card. Import-equivalent scoring accepts
+the same public import line. Repeated statement text stays in the evaluation.
