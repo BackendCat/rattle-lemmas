@@ -36,9 +36,14 @@ function rate(n: number, total: number): string {
 
 function score(row: Snapshot) {
   const expected = row.expected!;
-  const target = cards.find(c => "path" in c && c.path === expected.path &&
+  const declaration = cards.find(c => "path" in c && c.path === expected.path &&
     c.line === expected.line && c.name === expected.name);
-  if (!target) throw new Error("Missing upstream target for " + row.id);
+  if (!declaration) throw new Error("Missing upstream target for " + row.id);
+  const target = declaration.home === "upstream-hidden"
+    ? cards.find(c => c.home === "registry" && c.copiedFrom === declaration.id &&
+        c.fingerprint === declaration.fingerprint && c.checked[c.upstream.slice(0, 7)] === "accepted")
+    : declaration;
+  if (!target) throw new Error("Missing checked copy for " + declaration.id);
   const answers = query(row.statement
     ? { statement: row.statement }
     : { names: row.names, fingerprint: row.fingerprint });
@@ -51,6 +56,10 @@ function evaluate(label: string, cases: Snapshot[], listMisses = true) {
   const available = results.filter(r => r.target.import);
   const misses = results.filter(r => !r.target.import || r.rank !== 1);
   console.log(label);
+  const copies = results.filter(r => r.target.home === "registry");
+  if (copies.length) {
+    console.log("Hidden targets with a top-5 registry import", rate(copies.filter(r => r.rank).length, copies.length));
+  }
   for (const k of [5, 1]) {
     const hits = results.filter(r => r.rank > 0 && r.rank <= k);
     const imports = hits.filter(r => r.target.import).length;
