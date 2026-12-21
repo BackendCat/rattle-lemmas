@@ -3,7 +3,7 @@
   "name": "le_replicate0",
   "area": "Prelude",
   "module": "rattle_lemmas.Prelude",
-  "line": 37,
+  "line": 39,
   "statement": "(n : ℕ) → of_little_endian (replicate n 0) ≡ 0",
   "names": [
     "Rattle.core.specs.Numbers.Bits.of_little_endian",

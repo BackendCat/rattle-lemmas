@@ -8,6 +8,12 @@
 -- rattle/library/core/specs/Lemmas/Traits/Listing/Results.antt
 -- rattle/library/core/proofs/Numbers/Elementary/Nearest/Powers.antt
 
+from native.Nat use mul-div_cancel, mul-le-mul
+from std.List use ◌∷◌
+from Rattle.core.specs.Numbers.Bits use big_endian, of_big_endian
+from native.Bits use two-pow-pos
+from native.List use length
+from native.Nat use add-mul-mod_self_left, mod-eq_of_lt, mod-lt, mul_assoc, mul_comm, mul-add, mul-le-mul_left
 from Prim.Native.Nat use ◌-◌, ◌/◌, ◌∣◌
 from native.Nat use div-add-mod, dvd-mul_right, dvd-sub
 from std.Path use subst
@@ -87,3 +93,66 @@ dvd-sub-of-mod r x y h =
     let ey : r * (y / r) + y % r ≡ y = div-add-mod y r in
     let e : x - y ≡ r * (x / r) - r * (y / r) = omega only (ex, ey, h) in
     subst (λ t. r ∣ t) (sym e) (dvd-sub r (dvd-mul_right r (x / r)) (dvd-mul_right r (y / r)))
+
+-- Author: bigthonk/exograph 814532774a27b2a352b0b5467f7a15168a7f0cc6 rattle/rt/crates/exo_bignum/proofs/Invariants/Bytes.antt (line 25, Apache-2.0)
+length-big_endian : (count n : ℕ) → length (big_endian count n) ≡ count
+length-big_endian zero _ = refl
+length-big_endian (suc count) n = rw (length-big_endian count n) (omega only)
+
+-- Author: bigthonk/exograph 814532774a27b2a352b0b5467f7a15168a7f0cc6 rattle/rt/crates/exo_bignum/proofs/Invariants/Bytes.antt (line 29, Apache-2.0)
+two-pow-eight : (c : ℕ) → 2 ^ (8 * c) ≡ 256 ^ c
+two-pow-eight zero = refl
+two-pow-eight (suc c) =
+    let bits : 8 * suc c ≡ 8 * c + 8 = omega only in
+    rw (bits, pow-add 2 (8 * c) 8, pow-suc 256 c, two-pow-eight c) (omega only)
+
+-- Author: bigthonk/exograph 814532774a27b2a352b0b5467f7a15168a7f0cc6 rattle/rt/crates/exo_bignum/proofs/Invariants/Bytes.antt (line 36, Apache-2.0)
+mod-mul-split : (n p q : ℕ) → 0 < p → 0 < q → n % (p * q) ≡ n % p + p * (n / p % q)
+mod-mul-split n p q pos_p pos_q =
+    let lo = n % p in
+    let mid = n / p % q in
+    let hi = n / p / q in
+    let whole : n ≡ (lo + p * mid) + (p * q) * hi =
+      let first = div-add-mod n p in
+      let second = div-add-mod (n / p) q in
+      omega only (first, second, ap (λ k. p * k) second, mul-add p (q * hi) mid, mul_assoc p q hi) in
+    let small : lo + p * mid < p * q =
+      let lo_small = mod-lt n {m = p} pos_p in
+      let mid_small = mod-lt (n / p) {m = q} pos_q in
+      omega only (lo_small, mul-le-mul_left p mid_small, mul-add p mid 1) in
+    rw (ap (λ k. k % (p * q)) whole) (add-mul-mod_self_left (lo + p * mid) (p * q) hi ∙ mod-eq_of_lt small)
+
+-- Author: bigthonk/exograph 814532774a27b2a352b0b5467f7a15168a7f0cc6 rattle/rt/crates/exo_bignum/proofs/Invariants/Bytes.antt (line 51, Apache-2.0)
+pub of_big_endian-big_endian : (count n : ℕ) → of_big_endian (big_endian count n) ≡ n % 256 ^ count
+of_big_endian-big_endian zero n = omega only
+of_big_endian-big_endian (suc count) n =
+    let p = 256 ^ count in
+    let split = mod-mul-split n p 256 (rw (← two-pow-eight count) (two-pow-pos (8 * count))) (omega only) in
+    rw (length-big_endian count n, of_big_endian-big_endian count n, two-pow-eight count, pow-suc 256 count)
+      (omega only (split, mul_comm p (n / p % 256)))
+
+-- Author: mmurshed/biginteger-rattle 23d5fac173aad53d96fad862c31412243e30dcb2 div/specs/Limb.antt (line 20, MIT)
+split : (x y : ℕ) → (x ≤ y) ⊎ (y < x)
+split x y = omega
+
+-- Author: mmurshed/biginteger-rattle 23d5fac173aad53d96fad862c31412243e30dcb2 div/specs/Limb.antt (line 181, MIT)
+pub shifted-back :
+    (a q d r p : ℕ) → 0 < p → a * p ≡ q * (d * p) + r → r < d * p → (a ≡ q * d + r / p) × (r / p < d)
+shifted-back a q d r p positive kept less =
+    let k = a - q * d in
+    let r-is : r ≡ k * p = elim (split (q * d) a) [
+      inl under ↦
+        let whole : k + q * d ≡ a = omega in
+        omega (ap (λ (t : ℕ). t * p) whole, kept)
+    | inr over ↦ absurd (omega (mul-le-mul {n₁ = suc a} {m₁ = p} {n₂ = q * d} {m₂ = p} over omega, kept))
+    ] in
+    let out : r / p ≡ k = ap (λ (t : ℕ). t / p) r-is ∙ mul-div_cancel k positive in
+    let size : k < d = elim (split d k) [
+      inl more ↦ absurd (omega (mul-le-mul {n₁ = d} {m₁ = p} {n₂ = k} {m₂ = p} more omega, less, r-is))
+    | inr fewer ↦ fewer
+    ] in
+    let under : q * d ≤ a = elim (split (q * d) a) [
+      inl fine ↦ fine
+    | inr over ↦ absurd (omega (mul-le-mul {n₁ = suc a} {m₁ = p} {n₂ = q * d} {m₂ = p} over omega, kept))
+    ] in
+    (omega (out), omega (out, size))

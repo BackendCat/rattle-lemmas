@@ -1,0 +1,47 @@
+{
+  "id": "bits.count_ones-same",
+  "name": "count_ones-same",
+  "area": "Bits",
+  "module": "rattle_lemmas.Bits",
+  "line": 43,
+  "statement": "(w m n : ℕ) → ((i : ℕ) → i < w → test_bit m i ≡ test_bit n i) → count_ones w m ≡ count_ones w n",
+  "names": [
+    "Prim.Native.Nat.<",
+    "Rattle.core.specs.Numbers.Bits.count_ones",
+    "native.Bits.test_bit",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "80e39e2a52401ffd727deb6bef2c4e2dbe5b091446743874b0cab278d6547960",
+  "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "home": "registry",
+  "family": "harvest.80e39e2a52401ffd727deb6bef2c4e2dbe5b091446743874b0cab278d6547960",
+  "publicRoute": {
+    "module": "rattle_lemmas.Bits",
+    "name": "count_ones-same"
+  },
+  "import": "from rattle_lemmas.Bits use count_ones-same",
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": {
+    "3237c14": "accepted"
+  },
+  "sources": [
+    {
+      "repo": "crutcher/jattle",
+      "commit": "b35ea42a304724e36a1da2a2154d4873902793b9",
+      "path": "crates/facts/lemmas/Bits.antt",
+      "line": 27,
+      "licence": "MIT"
+    },
+    {
+      "repo": "jiayaoqijia/num-bigint-rattle",
+      "path": "digits/lemmas/Ones.antt",
+      "commit": "3e3c03df4f7bd8861b09ac89dc5d1764797c4ff8",
+      "licence": "GPL-3.0-only",
+      "line": 24
+    }
+  ],
+  "also_proved_by": 2
+}

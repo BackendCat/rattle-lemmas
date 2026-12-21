@@ -16203,11 +16203,121 @@
     "registry": "prelude.drop-at"
   },
   {
+    "id": "harvest.f7da4a28dd3c956a756b26e6029e10088fc3e093017ba3fb690bb34a83f09a39",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(count n : ℕ) → of_big_endian (big_endian count n) ≡ n % 256 ^ count",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.^",
+      "Rattle.core.specs.Numbers.Bits.big_endian",
+      "Rattle.core.specs.Numbers.Bits.of_big_endian",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "f7da4a28dd3c956a756b26e6029e10088fc3e093017ba3fb690bb34a83f09a39",
+    "sources": [
+      {
+        "repo": "bigthonk/exograph",
+        "path": "rattle/rt/crates/exo_bignum/proofs/Invariants/Bytes.antt",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "licence": "Apache-2.0",
+        "line": 51
+      },
+      {
+        "repo": "bigthonk/exograph",
+        "path": "rattle/rt/crates/exo_ecdsa/proofs/Bytes.antt",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "licence": "Apache-2.0",
+        "line": 53
+      },
+      {
+        "repo": "joshuaTTL/evm-rattle",
+        "path": "precompiles/lemmas/ModularPowers.antt",
+        "commit": "1d129db617c9990e59bea24f4829e3adf5fc7452",
+        "licence": null,
+        "line": 153
+      }
+    ],
+    "witness": 0,
+    "also_proved_by": 2,
+    "name": "harvest.f7da4a28dd3c956a756b26e6029e10088fc3e093017ba3fb690bb34a83f09a39",
+    "checked": {},
+    "area": "Nat",
+    "home": "none",
+    "registry": "nat.of_big_endian-big_endian"
+  },
+  {
+    "id": "harvest.4cf7c9f6d443dc11f041c72aa2f664ace105353119d84a8e9831dc373c6968d0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(a q d r p : ℕ) → 0 < p → a * p ≡ q * (d * p) + r → r < d * p → (a ≡ q * d + r / p) × (r / p < d)",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.<",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "4cf7c9f6d443dc11f041c72aa2f664ace105353119d84a8e9831dc373c6968d0",
+    "sources": [
+      {
+        "repo": "mmurshed/biginteger-rattle",
+        "path": "div/specs/Limb.antt",
+        "commit": "23d5fac173aad53d96fad862c31412243e30dcb2",
+        "licence": "MIT",
+        "line": 181
+      },
+      {
+        "repo": "jiayaoqijia/evm-rattle",
+        "path": "word/proofs/Numbers.antt",
+        "commit": "745e131821ae58249bf32c09c76a6ba25eca1c29",
+        "licence": "GPL-3.0",
+        "line": 120
+      },
+      {
+        "repo": "jiayaoqijia/k256-rattle",
+        "path": "word/proofs/Numbers.antt",
+        "commit": "ee9b8ccbfd0856b18cc72f90080d3d16c2915864",
+        "licence": "GPL-3.0",
+        "line": 120
+      },
+      {
+        "repo": "jiayaoqijia/p256-rattle",
+        "path": "word/proofs/Numbers.antt",
+        "commit": "4e7228af839fcf79f6dfa78d1a72acbc0143d337",
+        "licence": "GPL-3.0",
+        "line": 120
+      },
+      {
+        "repo": "jiayaoqijia/ruint-rattle",
+        "path": "ruint/proofs/Numbers.antt",
+        "commit": "cc566dc0b235065ec8672c9529049428289cec1b",
+        "licence": "GPL-3.0",
+        "line": 120
+      },
+      {
+        "repo": "jiayaoqijia/substrate-bn-rattle",
+        "path": "word/proofs/Numbers.antt",
+        "commit": "e1d028a3b131c02b6b173a59bf74c3a61e1a3aa9",
+        "licence": "GPL-3.0",
+        "line": 120
+      }
+    ],
+    "witness": 0,
+    "also_proved_by": 2,
+    "name": "harvest.4cf7c9f6d443dc11f041c72aa2f664ace105353119d84a8e9831dc373c6968d0",
+    "checked": {},
+    "area": "Nat",
+    "home": "none",
+    "registry": "nat.shifted-back"
+  },
+  {
     "id": "nat.cases_lt",
     "name": "cases_lt",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 24,
+    "line": 30,
     "statement": "(a b : ℕ) → (a < b) ⊎ (b ≤ a)",
     "names": [
       "Prim.Native.Nat.<",
@@ -16310,7 +16420,7 @@
     "name": "three_ways",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 27,
+    "line": 33,
     "statement": "(m n : ℕ) → m < n ⊎ ((m ≡ n) ⊎ n < m)",
     "names": [
       "Prim.Native.Nat.<",
@@ -16378,7 +16488,7 @@
     "name": "mod-pow-mod",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 36,
+    "line": 42,
     "statement": "(limit base n : ℕ) → (base % limit) ^ n % limit ≡ base ^ n % limit",
     "names": [
       "Prim.Native.Nat.%",
@@ -16439,7 +16549,7 @@
     "name": "one_more_unit",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 46,
+    "line": 52,
     "statement": "(unit i j : ℕ) → i < j → i * unit + unit ≤ j * unit",
     "names": [
       "Prim.Native.Nat.*",
@@ -16494,7 +16604,7 @@
     "name": "below_or_same",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 51,
+    "line": 57,
     "statement": "(j i : ℕ) → j < suc i → (j < i) ⊎ (j ≡ i)",
     "names": [
       "Prim.Native.Nat.<",
@@ -16549,7 +16659,7 @@
     "name": "order",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 54,
+    "line": 60,
     "statement": "(a b : ℕ) → (a ≤ b) ⊎ (b < a)",
     "names": [
       "Prim.Native.Nat.<",
@@ -16603,7 +16713,7 @@
     "name": "gcd_step",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 58,
+    "line": 64,
     "statement": "(a b : ℕ) → gcd b (a % b) ≡ gcd a b",
     "names": [
       "Prim.Native.Nat.%",
@@ -16656,7 +16766,7 @@
     "name": "pow-mul",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 68,
+    "line": 74,
     "statement": "(a m k : ℕ) → a ^ (m * k) ≡ (a ^ m) ^ k",
     "names": [
       "Prim.Native.Nat.*",
@@ -16716,7 +16826,7 @@
     "name": "count_ones-le-width",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 77,
+    "line": 83,
     "statement": "(w n : ℕ) → count_ones w n ≤ w",
     "names": [
       "Rattle.core.specs.Numbers.Bits.count_ones",
@@ -16761,7 +16871,7 @@
     "name": "dvd-sub-of-mod",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 84,
+    "line": 90,
     "statement": "(r x y : ℕ) → x % r ≡ y % r → r ∣ x - y",
     "names": [
       "Prim.Native.Nat.%",
@@ -16827,6 +16937,138 @@
         "commit": "e1d028a3b131c02b6b173a59bf74c3a61e1a3aa9",
         "licence": "GPL-3.0",
         "line": 105
+      }
+    ],
+    "also_proved_by": 2
+  },
+  {
+    "id": "nat.of_big_endian-big_endian",
+    "name": "of_big_endian-big_endian",
+    "area": "Nat",
+    "module": "rattle_lemmas.Nat",
+    "line": 126,
+    "statement": "(count n : ℕ) → of_big_endian (big_endian count n) ≡ n % 256 ^ count",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.^",
+      "Rattle.core.specs.Numbers.Bits.big_endian",
+      "Rattle.core.specs.Numbers.Bits.of_big_endian",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "f7da4a28dd3c956a756b26e6029e10088fc3e093017ba3fb690bb34a83f09a39",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "home": "registry",
+    "family": "harvest.f7da4a28dd3c956a756b26e6029e10088fc3e093017ba3fb690bb34a83f09a39",
+    "publicRoute": {
+      "module": "rattle_lemmas.Nat",
+      "name": "of_big_endian-big_endian"
+    },
+    "import": "from rattle_lemmas.Nat use of_big_endian-big_endian",
+    "mount": {
+      "rattle_lemmas": "."
+    },
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "sources": [
+      {
+        "repo": "bigthonk/exograph",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "path": "rattle/rt/crates/exo_bignum/proofs/Invariants/Bytes.antt",
+        "line": 51,
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "bigthonk/exograph",
+        "path": "rattle/rt/crates/exo_ecdsa/proofs/Bytes.antt",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "licence": "Apache-2.0",
+        "line": 53
+      },
+      {
+        "repo": "joshuaTTL/evm-rattle",
+        "path": "precompiles/lemmas/ModularPowers.antt",
+        "commit": "1d129db617c9990e59bea24f4829e3adf5fc7452",
+        "licence": null,
+        "line": 153
+      }
+    ],
+    "also_proved_by": 2
+  },
+  {
+    "id": "nat.shifted-back",
+    "name": "shifted-back",
+    "area": "Nat",
+    "module": "rattle_lemmas.Nat",
+    "line": 139,
+    "statement": "(a q d r p : ℕ) → 0 < p → a * p ≡ q * (d * p) + r → r < d * p → (a ≡ q * d + r / p) × (r / p < d)",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.<",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "4cf7c9f6d443dc11f041c72aa2f664ace105353119d84a8e9831dc373c6968d0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "home": "registry",
+    "family": "harvest.4cf7c9f6d443dc11f041c72aa2f664ace105353119d84a8e9831dc373c6968d0",
+    "publicRoute": {
+      "module": "rattle_lemmas.Nat",
+      "name": "shifted-back"
+    },
+    "import": "from rattle_lemmas.Nat use shifted-back",
+    "mount": {
+      "rattle_lemmas": "."
+    },
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "sources": [
+      {
+        "repo": "mmurshed/biginteger-rattle",
+        "commit": "23d5fac173aad53d96fad862c31412243e30dcb2",
+        "path": "div/specs/Limb.antt",
+        "line": 181,
+        "licence": "MIT"
+      },
+      {
+        "repo": "jiayaoqijia/evm-rattle",
+        "path": "word/proofs/Numbers.antt",
+        "commit": "745e131821ae58249bf32c09c76a6ba25eca1c29",
+        "licence": "GPL-3.0",
+        "line": 120
+      },
+      {
+        "repo": "jiayaoqijia/k256-rattle",
+        "path": "word/proofs/Numbers.antt",
+        "commit": "ee9b8ccbfd0856b18cc72f90080d3d16c2915864",
+        "licence": "GPL-3.0",
+        "line": 120
+      },
+      {
+        "repo": "jiayaoqijia/p256-rattle",
+        "path": "word/proofs/Numbers.antt",
+        "commit": "4e7228af839fcf79f6dfa78d1a72acbc0143d337",
+        "licence": "GPL-3.0",
+        "line": 120
+      },
+      {
+        "repo": "jiayaoqijia/ruint-rattle",
+        "path": "ruint/proofs/Numbers.antt",
+        "commit": "cc566dc0b235065ec8672c9529049428289cec1b",
+        "licence": "GPL-3.0",
+        "line": 120
+      },
+      {
+        "repo": "jiayaoqijia/substrate-bn-rattle",
+        "path": "word/proofs/Numbers.antt",
+        "commit": "e1d028a3b131c02b6b173a59bf74c3a61e1a3aa9",
+        "licence": "GPL-3.0",
+        "line": 120
       }
     ],
     "also_proved_by": 2

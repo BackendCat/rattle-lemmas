@@ -3,7 +3,7 @@
   "name": "drop-off",
   "area": "Prelude",
   "module": "rattle_lemmas.Prelude",
-  "line": 44,
+  "line": 46,
   "statement": "(a b : List ℕ) (k : ℕ) → drop (length a + k) (a ++ b) ≡ drop k b",
   "names": [
     "RattleGenerated.Prelude.+",

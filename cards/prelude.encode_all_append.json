@@ -3,7 +3,7 @@
   "name": "encode_all_append",
   "area": "Prelude",
   "module": "rattle_lemmas.Prelude",
-  "line": 24,
+  "line": 26,
   "statement": "(xs ys : List ℕ) → encode_all (xs ++ ys) ≡ encode_all xs ++ encode_all ys",
   "names": [
     "RattleGenerated.Prelude.++",

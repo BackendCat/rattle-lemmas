@@ -27097,6 +27097,43 @@
     "registry": "prelude.le_replicate0"
   },
   {
+    "id": "harvest.240301290d164dc32fce6c405a67794feb997c23f6889add19058bc9165e6613",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(xs : List ℕ) (n : ℕ) → of_little_endian (xs ++ replicate n 0) ≡ of_little_endian xs",
+    "names": [
+      "RattleGenerated.Prelude.++",
+      "RattleGenerated.Prelude.List",
+      "Rattle.core.specs.Numbers.Bits.of_little_endian",
+      "native.List.replicate",
+      "RattleGenerated.Prelude.ℕ",
+      "RattleGenerated.Prelude.≡"
+    ],
+    "fingerprint": "240301290d164dc32fce6c405a67794feb997c23f6889add19058bc9165e6613",
+    "sources": [
+      {
+        "repo": "bigthonk/exograph",
+        "path": "rattle/rt/crates/exo_chacha/proofs/Poly.antt",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "licence": "Apache-2.0",
+        "line": 532
+      },
+      {
+        "repo": "greglum/kurokeep-rattle",
+        "path": "crates/chacha20poly1305/proofs/Bytes.antt",
+        "commit": "d0c0b38b31634c7415a20875220d88fc6dbc8d2f",
+        "licence": null,
+        "line": 59
+      }
+    ],
+    "witness": 0,
+    "also_proved_by": 2,
+    "name": "harvest.240301290d164dc32fce6c405a67794feb997c23f6889add19058bc9165e6613",
+    "checked": {},
+    "area": "List",
+    "home": "none",
+    "registry": "prelude.le_zeros"
+  },
+  {
     "id": "list.same_parts",
     "name": "same_parts",
     "area": "List",

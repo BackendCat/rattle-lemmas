@@ -3,7 +3,7 @@
   "name": "count_ones-le-width",
   "area": "Nat",
   "module": "rattle_lemmas.Nat",
-  "line": 77,
+  "line": 83,
   "statement": "(w n : ℕ) → count_ones w n ≤ w",
   "names": [
     "Rattle.core.specs.Numbers.Bits.count_ones",

@@ -3,7 +3,7 @@
   "name": "fewer_zeros",
   "area": "Bits",
   "module": "rattle_lemmas.Bits",
-  "line": 14,
+  "line": 20,
   "statement": "(few many n : ℕ) → few ≤ many → n % 2 ^ many ≡ 0 → n % 2 ^ few ≡ 0",
   "names": [
     "Prim.Native.Nat.%",

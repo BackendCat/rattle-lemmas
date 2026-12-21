@@ -4,7 +4,7 @@
     "name": "little_endian-length",
     "area": "Prelude",
     "module": "rattle_lemmas.Prelude",
-    "line": 19,
+    "line": 21,
     "statement": "(n v : ℕ) → length (little_endian n v) ≡ n",
     "names": [
       "RattleGenerated.Prelude.length",
@@ -64,7 +64,7 @@
     "name": "encode_all_append",
     "area": "Prelude",
     "module": "rattle_lemmas.Prelude",
-    "line": 24,
+    "line": 26,
     "statement": "(xs ys : List ℕ) → encode_all (xs ++ ys) ≡ encode_all xs ++ encode_all ys",
     "names": [
       "RattleGenerated.Prelude.++",
@@ -111,7 +111,7 @@
     "name": "get_map",
     "area": "Prelude",
     "module": "rattle_lemmas.Prelude",
-    "line": 30,
+    "line": 32,
     "statement": "{A B : Type 0} (f : A → B) (xs : List A) (i : ℕ) (y : B) → get_elem? (map f xs) i ≡ Some y → (x : A) × (get_elem? xs i ≡ Some x) × (y ≡ f x)",
     "names": [
       "RattleGenerated.Prelude.List",
@@ -160,7 +160,7 @@
     "name": "le_replicate0",
     "area": "Prelude",
     "module": "rattle_lemmas.Prelude",
-    "line": 37,
+    "line": 39,
     "statement": "(n : ℕ) → of_little_endian (replicate n 0) ≡ 0",
     "names": [
       "Rattle.core.specs.Numbers.Bits.of_little_endian",
@@ -206,7 +206,7 @@
     "name": "drop-off",
     "area": "Prelude",
     "module": "rattle_lemmas.Prelude",
-    "line": 44,
+    "line": 46,
     "statement": "(a b : List ℕ) (k : ℕ) → drop (length a + k) (a ++ b) ≡ drop k b",
     "names": [
       "RattleGenerated.Prelude.+",
@@ -255,7 +255,7 @@
     "name": "drop-at",
     "area": "Prelude",
     "module": "rattle_lemmas.Prelude",
-    "line": 52,
+    "line": 54,
     "statement": "(m r : List ℕ) (c : ℕ) → drop (suc (length m)) (m ++ (c ∷ r)) ≡ r",
     "names": [
       "RattleGenerated.Prelude.++",
@@ -296,6 +296,54 @@
         "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
         "licence": "Apache-2.0",
         "line": 449
+      }
+    ],
+    "also_proved_by": 2
+  },
+  {
+    "id": "prelude.le_zeros",
+    "name": "le_zeros",
+    "area": "Prelude",
+    "module": "rattle_lemmas.Prelude",
+    "line": 75,
+    "statement": "(xs : List ℕ) (n : ℕ) → of_little_endian (xs ++ replicate n 0) ≡ of_little_endian xs",
+    "names": [
+      "RattleGenerated.Prelude.++",
+      "RattleGenerated.Prelude.List",
+      "Rattle.core.specs.Numbers.Bits.of_little_endian",
+      "native.List.replicate",
+      "RattleGenerated.Prelude.ℕ",
+      "RattleGenerated.Prelude.≡"
+    ],
+    "fingerprint": "240301290d164dc32fce6c405a67794feb997c23f6889add19058bc9165e6613",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "home": "registry",
+    "family": "harvest.240301290d164dc32fce6c405a67794feb997c23f6889add19058bc9165e6613",
+    "publicRoute": {
+      "module": "rattle_lemmas.Prelude",
+      "name": "le_zeros"
+    },
+    "import": "from rattle_lemmas.Prelude use le_zeros",
+    "mount": {
+      "rattle_lemmas": "."
+    },
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "sources": [
+      {
+        "repo": "bigthonk/exograph",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "path": "rattle/rt/crates/exo_chacha/proofs/Poly.antt",
+        "line": 532,
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "greglum/kurokeep-rattle",
+        "path": "crates/chacha20poly1305/proofs/Bytes.antt",
+        "commit": "d0c0b38b31634c7415a20875220d88fc6dbc8d2f",
+        "licence": null,
+        "line": 59
       }
     ],
     "also_proved_by": 2

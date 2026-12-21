@@ -3,6 +3,12 @@
 -- Adapted for standalone import from anthropics/rattle (see UPSTREAM)
 -- rattle/library/core/proofs/Values/Bits.antt
 
+from Prim.Native.Nat use suc, zero, ◌<◌
+from Rattle.core.specs.Numbers.Bits use count_ones
+from RattleGenerated.Prelude use ◌⊎◌, inl, inr
+from native.Bits use test_bit_def
+from native.Nat use mod-lt
+from std.Path use refl
 from Prim.Native.Nat use bit_and, ◌+◌, ◌/◌
 from native.Bits use bit_and-one, test_bit, test_bit-div-two-pow
 from std.Bool use cond
@@ -21,3 +27,20 @@ pub bit-test : (n t : ℕ) → bit_and (n / 2 ^ t) 1 ≡ cond (test_bit n t) 1 0
 bit-test n t =
     let e : t + 0 ≡ t = omega in
     bit_and-one (n / 2 ^ t) ∙ ap (λ c. cond c 1 0) (test_bit-div-two-pow t n 0 ∙ ap (test_bit n) e)
+
+-- Author: crutcher/jattle b35ea42a304724e36a1da2a2154d4873902793b9 crates/facts/lemmas/Bits.antt (line 14, MIT)
+bit-value : (n i : ℕ) → n / 2 ^ i % 2 ≡ cond (test_bit n i) 1 0
+bit-value n i =
+    let two : 0 < 2 = omega only in
+    let small = mod-lt (n / 2 ^ i) two in
+    let cases : (n / 2 ^ i % 2 ≡ 0) ⊎ (n / 2 ^ i % 2 ≡ 1) = omega only (small) in
+    elim cases [
+      | inl z ↦ grind (z, test_bit_def n i)
+      | inr o ↦ grind (o, test_bit_def n i)
+    ]
+
+-- Author: crutcher/jattle b35ea42a304724e36a1da2a2154d4873902793b9 crates/facts/lemmas/Bits.antt (line 27, MIT)
+pub count_ones-same : (w m n : ℕ) → ((i : ℕ) → i < w → test_bit m i ≡ test_bit n i) → count_ones w m ≡ count_ones w n
+count_ones-same zero m n _ = refl
+count_ones-same (suc w) m n same =
+    grind (bit-value m w, bit-value n w, same w (omega only), count_ones-same w m n (λ i lt. same i (omega only lt)))

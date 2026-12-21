@@ -3,7 +3,7 @@
   "name": "little_endian-length",
   "area": "Prelude",
   "module": "rattle_lemmas.Prelude",
-  "line": 19,
+  "line": 21,
   "statement": "(n v : ℕ) → length (little_endian n v) ≡ n",
   "names": [
     "RattleGenerated.Prelude.length",

@@ -3,7 +3,7 @@
   "name": "below_or_same",
   "area": "Nat",
   "module": "rattle_lemmas.Nat",
-  "line": 51,
+  "line": 57,
   "statement": "(j i : ℕ) → j < suc i → (j < i) ⊎ (j ≡ i)",
   "names": [
     "Prim.Native.Nat.<",
