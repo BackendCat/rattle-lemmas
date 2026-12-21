@@ -41,6 +41,78 @@ function shapeRank(wanted: Shape, candidate: Shape): number {
   return 0;
 }
 
+interface Comparison {
+  entry: ReturnType<typeof prepare>;
+  shape?: Shape;
+  qualifiedNames: Set<string>;
+  name?: string;
+  exact: boolean;
+  exactName: boolean;
+  match: number;
+  similarity: number;
+}
+
+interface Criterion {
+  name: string;
+  why: string;
+  score: (comparison: Comparison) => number;
+}
+
+const criteria: Criterion[] = [
+  {
+    name: "fingerprint",
+    why: "The same normalized statement over the same definitions is the strongest evidence.",
+    score: c => Number(c.exact),
+  },
+  {
+    name: "exact name",
+    why: "An explicit name, alias or id should beat a substring.",
+    score: c => Number(c.exactName),
+  },
+  {
+    name: "statement shape",
+    why: "Similar conclusions and premises say more than shared vocabulary.",
+    score: c => c.match,
+  },
+  {
+    name: "qualified names",
+    why: "Explicit modules distinguish definitions with the same short name.",
+    score: ({ qualifiedNames, entry }) =>
+      qualifiedNames.size ? overlap(qualifiedNames, new Set(entry.card.names)) : 0,
+  },
+  {
+    name: "short names",
+    why: "Shared names matter even when the caller omits module paths.",
+    score: c => c.similarity,
+  },
+  {
+    name: "conclusion",
+    why: "The requested fact may occur only as a premise in another lemma.",
+    score: ({ shape, entry }) => shape && shape.conclusion === entry.shape?.conclusion ? 1 : 0,
+  },
+  {
+    name: "public import",
+    why: "Prefer a usable route when different proofs state the same fact.",
+    score: c => Number(!!c.entry.card.import),
+  },
+  {
+    name: "binder types",
+    why: "Matching parameter types make an otherwise similar lemma easier to apply.",
+    score: ({ shape, entry }) => shape && entry.shape ? overlap(shape.types, entry.shape.types) : 0,
+  },
+  {
+    name: "namespace",
+    why: "Break ties in favor of common Rattle dependencies, starting with native.",
+    score: ({ entry: { qualified } }) => qualified.startsWith("native.") ? 3 :
+      qualified.startsWith("std.") ? 2 : qualified.startsWith("Rattle.core.") ? 1 : 0,
+  },
+  {
+    name: "name length",
+    why: "A shorter qualified name is a closer completion of a partial name.",
+    score: ({ name, entry }) => name ? -entry.qualified.length : 0,
+  },
+];
+
 function compare(a: number[], b: number[]): number {
   for (let i = 0; i < a.length; i++) {
     if (a[i] !== b[i]) return b[i] - a[i];
@@ -75,18 +147,8 @@ export function createQuery(cards: Lemma[]) {
       const similarity = names ? overlap(names, found) : 0;
       const match = shape && candidate ? shapeRank(shape, candidate) : 0;
       if (!name && !exact && !similarity && !match) continue;
-      const rank = [
-        Number(exact), Number(exactName), match,
-        qualifiedNames.size ? overlap(qualifiedNames, new Set(card.names)) : 0,
-        similarity,
-        shape && shape.conclusion === candidate?.conclusion ? 1 : 0,
-        // Prefer a usable route when different proofs state the same fact.
-        card.import ? 1 : 0,
-        shape && candidate ? overlap(shape.types, candidate.types) : 0,
-        qualified.startsWith("native.") ? 3 : qualified.startsWith("std.") ? 2 :
-          qualified.startsWith("Rattle.core.") ? 1 : 0,
-        name ? -qualified.length : 0,
-      ];
+      const comparison = { entry, shape, qualifiedNames, name, exact, exactName, match, similarity };
+      const rank = criteria.map(criterion => criterion.score(comparison));
       ranked.push({ card, rank });
     }
     ranked.sort((a, b) => compare(a.rank, b.rank));
