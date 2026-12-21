@@ -69,6 +69,19 @@ recognizes simple equality reversals and implications of an equivalence.
 Unqualified searches prefer native over std on ties. Specify qualified
 names to distinguish definitions when calculating a fingerprint.
 
+## MCP and skill
+
+After `npm ci`, the stdio server starts with `npx tsx mcp/server.mts`
+from the repository root. Search uses the committed index and needs no
+upstream checkout. `find_lemma` takes a statement, an array of names or a
+lemma name and returns the same summaries as the CLI under `cards`.
+Pass a result's exact id to `lemma` for the full card or `how_to_import`
+for the route and project setup. Hidden and missing imports have a reason
+instead of a route.
+
+To install the skill for Claude, copy `skill/SKILL.md` to
+`~/.claude/skills/rattle-lemmas/SKILL.md`. It can also use the CLI alone.
+
 ## Evaluation
 
 Run `npx tsx tools/eval.mts`. The evaluator checks the exact upstream
