@@ -13,7 +13,8 @@ it mentions, or a guessed lemma `name`. Without MCP, run
 `npx tsx tools/find.mts --names length,take` in the rattle-lemmas checkout,
 substituting names from the goal. Use `--statement '...'` for a whole goal.
 
-Compare premises and definitions with `lemma(id)`. For `upstream` or
+Compare premises and definitions with `lemma(id)`. For `tactic`, use
+the `proof` line with the listed `imports`. For `upstream` or
 `registry`, follow `how_to_import(id)` or the CLI mount and import line.
 Check the proof in your project. Skip refused cards.
 

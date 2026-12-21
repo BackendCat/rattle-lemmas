@@ -24,6 +24,28 @@ miss unfamiliar predicates or include data definitions. The fingerprint
 uses normalized binders and names from local definitions and explicit
 imports. Aliases and re-exports can give a definition more than one spelling.
 
+## Checked proof lines
+
+For a `tactic` result, copy `imports` and use `proof` as the body of
+the goal. No library lemma is needed. For example, searching for
+`(p q : Bool) → p || q ≡ true → (p ≡ true) ⊎ (q ≡ true)` returns
+the line `grind`. The card lists `p`, `q` and `hyp2` in `parameters`.
+
+An `upstream` or `registry` answer with a `proof` applies the public
+declaration identified by `target`. Copy all of `imports`, including
+the target import. Use the explicit `parameters` in order, or rename
+them consistently in the proof. If `unfold` is present, put the directive
+`unfolding <name>` immediately below the signature. For mixed mounts,
+resolve `rattle_lemmas` here and upstream dependencies in the pinned checkout.
+
+The builder regenerates a separate scratch module per answer from
+`data/queue.json`, compares the signature and definition fingerprint,
+and runs the pinned check and declared report without a cache. Only
+registry applications can see this library. Scratch projects mount
+unmodified library specs and generated logic from the pin with native
+nat, char and string enabled. Acceptance applies to that goal and those
+definitions. Check any edits in your project.
+
 ## Registry imports
 
 Run `npx tsx tools/setup.mts` here after setting `RATTLE_UPSTREAM` to the
@@ -45,9 +67,10 @@ can add the following entries to its AnTT project and use
 }
 ```
 
-The standalone core contains the exact pinned definitions needed by
-Compare, Decimal and Endian. Setup extracts them from Traits/Cmp.antt,
-Numbers/Decimal.antt and Numbers/Bits.antt. For a generated project,
+Setup extracts standalone core definitions from Traits/Cmp.antt,
+Numbers/Decimal.antt, Numbers/Bits.antt and Text/Utf8.antt. The library
+also mounts a subset of the standard and native re-exports from
+rattle/logic/generated/src/Prelude.antt. For a generated project,
 set `RATTLE_CORE` to its core specs AnTT project directory during setup
 so both projects share definitions, particularly the Ordering datatype.
 Keep the generated project's own mounts. Check your project after importing.
@@ -115,8 +138,9 @@ The command verifies the GitHub tree and licence at the recorded revision,
 stages the declaration and imports, and checks the complete project.
 A refusal leaves the original project intact. A success updates the source,
 card, queue, frozen evidence in `data/promoted.json` and index. Review the
-diff and applicable licence notices before committing. Promotion does not
-port private dependencies or change premises to make a proof check.
+diff and applicable licence notices before committing. Append helper names after the fingerprint to copy earlier proofs
+from the same licensed file as private declarations. Reharvesting keeps a
+reviewed answer when the selected witness and statement are unchanged.
 
 ## Upstream imports
 
@@ -150,7 +174,7 @@ The snapshot reads file SPDX headers and falls back to known root licence
 texts. Unknown and custom licences stay link only. The snapshot stores no proof bodies.
 A family with a checked implementation has a `registry` link to the
 public card. Its original witness and upstream visibility remain available
-as evidence. Only the library's own checked signature gets accepted status.
+as evidence. Only checked declarations and proof lines get accepted status.
 
 ## Search
 
@@ -162,7 +186,7 @@ npx tsx tools/find.mts --statement '(xs : List A) → length (reverse xs) ≡ le
 
 The CLI returns up to five JSON results. The shared function
 `createQuery(readIndex())` prepares a reusable search over declarations and
-unmatched families. It ignores reviewed links, provenance and owner counts
+checked proof lines and unmatched families. It ignores reviewed links, provenance and owner counts
 when ranking. An exact fingerprint wins, followed by matching statement
 shapes and then name overlap. Shape matching ignores binder grouping and
 recognizes simple equality reversals and implications of an equivalence.
