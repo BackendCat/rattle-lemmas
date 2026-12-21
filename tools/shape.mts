@@ -34,6 +34,7 @@ function strip(words: string[]): string[] {
   return words;
 }
 
+// Parameter lists constrain the types but are not separate hypotheses.
 function parameter(words: string[]): boolean {
   let start = 0;
   let depth = 0;
@@ -50,15 +51,43 @@ function parameter(words: string[]): boolean {
   return depth === 0;
 }
 
-// The scan treats constructor notation and simple successor forms alike.
-function canonical(words: string[]): string[] {
-  return strip(words).map(shortName).join(" ")
-    .replace(/\( suc (\S+) \)/g, "( $1 + 1 )")
-    .replace(/\( (\S+) \u2237 \[ \] \)/g, "[ $1 ]")
-    .replace(/^Path \( Option \S+ \) \( some (\S+) \) \( some (\S+) \)$/, "some $1 \u2261 some $2")
-    .split(" ");
+// Path T a b spells out the type that infix equality leaves implicit.
+function expandPath(words: string[]): string[] {
+  const negated = words[0] === "\u00ac";
+  const start = negated ? 1 : 0;
+  if (words[start] !== "Path") return words;
+  const args: string[][] = [];
+  let depth = 0;
+  for (const word of words.slice(start + 1)) {
+    if (!depth) args.push([]);
+    args.at(-1)!.push(word);
+    depth += depthChange(word);
+  }
+  if (args.length !== 3) return words;
+  return [...strip(args[1]), negated ? "\u2262" : equality, ...strip(args[2])];
 }
 
+// The scan treats constructor notation and simple successor forms alike.
+function canonical(words: string[]): string[] {
+  // Negation can also be written as an implication to the empty type.
+  const text = strip(words).map(shortName).join(" ")
+    .replace(/\( suc (\S+) \)/g, "( $1 + 1 )")
+    .replace(/\( (\S+) \u2237 \[ \] \)/g, "[ $1 ]")
+    .replace(/(\S+) \u2261 (\S+) \u2192 \u22a5/g, "$1 \u2262 $2")
+    .replace(/\u00ac \( (\S+) \u2261 (\S+) \)/g, "$1 \u2262 $2");
+  return expandPath(text.split(" "));
+}
+
+function propositions(words: string[]): string[][] {
+  const parts = splitAt(words, arrow).filter(part => !parameter(part)).map(canonical);
+  const premise = parts.at(-2);
+  if (premise && parts.at(-1)?.join(" ") === "\u22a5" && splitAt(premise, equality).length === 2) {
+    parts.splice(-2, 2, premise.map(w => w === equality ? "\u2262" : w));
+  }
+  return parts;
+}
+
+// Either orientation of an equality can be used with symmetry.
 function orientations(part: string[]): string[][] {
   const sides = splitAt(part, equality);
   if (sides.length !== 2) return [part];
@@ -79,6 +108,7 @@ function pattern(parts: string[][]): string {
 function symmetric(parts: string[][]): string {
   let choices: string[][][] = [[]];
   for (const part of parts) {
+    // Bound the expansion for long chains of equality premises.
     const options = choices.length < 16 ? orientations(part) : [part];
     choices = choices.flatMap(prefix => options.map(option => [...prefix, option]));
   }
@@ -87,14 +117,21 @@ function symmetric(parts: string[][]): string {
 
 export function describe(statement: string) {
   const words = normalize(statement);
-  const parts = splitAt(words, arrow).filter(part => !parameter(part)).map(canonical);
+  const parts = propositions(words);
   const conclusion = parts.at(-1) ?? [];
-  const directions = splitAt(conclusion, iff);
+  // An equivalence proves both directions, with any existing premises.
+  const directions = splitAt(conclusion, iff).map(canonical);
   const equivalent = directions.length === 2
-    ? [symmetric(directions), symmetric(directions.toReversed())] : [];
+    ? [directions, directions.toReversed()].map(pair => symmetric([...parts.slice(0, -1), ...pair])) : [];
+  // Preserve the conclusion when comparing differently ordered hypotheses.
+  const ordered = parts.slice(0, -1).sort((a, b) => pattern([a]).localeCompare(pattern([b])));
   return {
     exact: words.join(" "),
     pattern: pattern(parts),
+    reordered: pattern([conclusion, ...ordered]),
+    // A weaker match tolerates extra grouping around infix expressions.
+    flat: pattern(parts.map(part => part.filter(w => w !== "(" && w !== ")"))),
+    types: new Set(mentioned(words).map(shortName)),
     symmetric: symmetric(parts),
     equivalent,
     names: new Set(mentioned(parts.flat())),

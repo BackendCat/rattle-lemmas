@@ -39,3 +39,28 @@ test("only real candidates are ranked and results are bounded", () => {
   assert.deepEqual(query({}), []);
   assert.equal(query({ statement: "(bs : List A) \u2192 length (reverse bs) \u2261 length bs" })[0].name, "length-reverse");
 });
+
+test("Path and implications of equivalences share the corresponding shape", () => {
+  const eq = describe("(a b : A) \u2192 a \u2261 b");
+  assert.equal(describe("(x y : A) \u2192 Path A x y").pattern, eq.pattern);
+  const iff = describe("(p q : Bool) \u2192 (p \u2261 true) \u2194 (q \u2261 false)");
+  const reverse = describe("(a b : Bool) \u2192 b \u2261 false \u2192 a \u2261 true");
+  assert.ok(iff.equivalent.includes(reverse.symmetric));
+});
+
+test("public aliases resolve to one card and separate proofs prefer a public route", () => {
+  assert.equal(query({ name: "std.List.Sublist.refl" })[0].name, "Sublist-refl");
+  assert.equal(query({ name: "std.List.append_assoc" })[0].id, "std.List.Basic.append_assoc@30");
+  for (const name of ["add-zero", "lt_irrefl", "mod-le"]) {
+    const target = cards.find(c => c.import === "from native.Nat use " + name)!;
+    const answers = query({ fingerprint: target.fingerprint });
+    assert.equal(answers[0].id, target.id);
+    assert.ok(answers.some(c => c.home === "upstream-hidden"));
+  }
+});
+
+test("reordering independent premises preserves argument relations", () => {
+  const first = describe("(x y : A) \u2192 P x \u2192 Q y \u2192 f x y");
+  const second = describe("(y x : A) \u2192 Q y \u2192 P x \u2192 f x y");
+  assert.equal(first.reordered, second.reordered);
+});

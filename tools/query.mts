@@ -18,13 +18,27 @@ function prepare(card: Lemma) {
   const shape = card.statement ? describe(card.statement) : undefined;
   const names = new Set(card.names.map(shortName));
   const qualified = "module" in card ? card.module + "." + card.name : card.name;
-  return { card, shape, names, qualified };
+  const route = card.import?.split(" ");
+  const alias = route && route[1] + "." + route.at(-1);
+  return { card, shape, names, qualified, alias };
 }
 
 function overlap(wanted: Set<string>, found: Set<string>): number {
   let common = 0;
   for (const name of wanted) if (found.has(name)) common++;
   return common ? common / (wanted.size + found.size - common) : 0;
+}
+
+type Shape = ReturnType<typeof describe>;
+
+function shapeRank(wanted: Shape, candidate: Shape): number {
+  if (wanted.exact === candidate.exact) return 6;
+  if (wanted.pattern === candidate.pattern) return 5;
+  if (wanted.symmetric === candidate.symmetric) return 4;
+  if (wanted.reordered === candidate.reordered) return 3;
+  if (candidate.equivalent.includes(wanted.symmetric)) return 2;
+  if (wanted.flat === candidate.flat) return 1;
+  return 0;
 }
 
 function compare(a: number[], b: number[]): number {
@@ -49,26 +63,28 @@ export function createQuery(cards: Lemma[]) {
     const shape = statement ? describe(statement) : undefined;
     const hash = input.fingerprint ?? (statement && fingerprint(statement, input.names));
     const names = input.names ? new Set(input.names.map(shortName)) : shape?.names;
+    const qualifiedNames = new Set(input.names?.filter(n => n.includes(".")));
     const ranked = [];
     for (const entry of entries) {
       const { card, qualified, shape: candidate } = entry;
-      const exactName = name === card.name || name === qualified || name === card.id;
+      const exactName = !!name && (name === card.name || name === qualified || name === card.id ||
+        name === entry.alias || name === entry.alias?.split(".").at(-1));
       if (name && !exactName && !qualified.toLowerCase().includes(name.toLowerCase())) continue;
       const exact = hash === card.fingerprint;
       const found = shape && !input.names && candidate ? candidate.names : entry.names;
       const similarity = names ? overlap(names, found) : 0;
-      const same = shape && candidate && shape.pattern === candidate.pattern;
-      const symmetric = shape && candidate && shape.symmetric === candidate.symmetric;
-      const direction = shape && candidate && candidate.equivalent.includes(shape.symmetric);
-      if (!name && !exact && !similarity && !same && !symmetric && !direction) continue;
+      const match = shape && candidate ? shapeRank(shape, candidate) : 0;
+      if (!name && !exact && !similarity && !match) continue;
       const rank = [
-        Number(exact), Number(exactName),
-        shape && shape.exact === candidate?.exact ? 1 : 0,
-        same ? 3 : symmetric ? 2 : direction ? 1 : 0,
+        Number(exact), Number(exactName), match,
+        qualifiedNames.size ? overlap(qualifiedNames, new Set(card.names)) : 0,
         similarity,
         shape && shape.conclusion === candidate?.conclusion ? 1 : 0,
+        // Prefer a usable route when different proofs state the same fact.
         card.import ? 1 : 0,
-        qualified.startsWith("native.") ? 1 : 0,
+        shape && candidate ? overlap(shape.types, candidate.types) : 0,
+        qualified.startsWith("native.") ? 3 : qualified.startsWith("std.") ? 2 :
+          qualified.startsWith("Rattle.core.") ? 1 : 0,
         name ? -qualified.length : 0,
       ];
       ranked.push({ card, rank });
