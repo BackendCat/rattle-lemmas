@@ -75,3 +75,16 @@ test("reordering independent premises preserves argument relations", () => {
   const second = describe("(y x : A) \u2192 Q y \u2192 P x \u2192 f x y");
   assert.equal(first.reordered, second.reordered);
 });
+
+test("a tactic has the same route rank as an import and wins on its own fingerprint", () => {
+  const tactic = cards.find(c => c.home === "tactic")!;
+  const imported = cards.find(c => "family" in c)!;
+  const tied = { ...imported, names: tactic.names, statement: tactic.statement, fingerprint: tactic.fingerprint };
+  const goal = { statement: tactic.statement, names: tactic.names };
+  for (const pair of [[tactic, tied], [tied, tactic]]) {
+    assert.equal(createQuery(pair)(goal)[0].id, pair[0].id);
+  }
+  for (const card of cards.filter(c => c.home === "tactic")) {
+    assert.equal(query({ fingerprint: card.fingerprint })[0].id, card.id);
+  }
+});

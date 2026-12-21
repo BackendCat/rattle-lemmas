@@ -34,9 +34,10 @@ function prepare(card: Lemma) {
   const shape = card.statement ? describe(card.statement) : undefined;
   const names = new Set(card.names.map(shortName));
   const qualified = "module" in card ? card.module + "." + card.name : card.name;
-  const route = card.publicRoute;
+  // An application cites its target. It does not declare the target's name.
+  const route = "proof" in card ? undefined : card.publicRoute;
   const alias = route && route.module + "." + route.name;
-  return { card, shape, names, qualified, alias };
+  return { card, shape, names, qualified, alias, route };
 }
 
 function overlap(wanted: Set<string>, found: Set<string>): number {
@@ -107,9 +108,9 @@ const criteria: Criterion[] = [
     score: ({ shape, entry }) => shape && shape.conclusion === entry.shape?.conclusion ? 1 : 0,
   },
   {
-    name: "public import",
+    name: "usable proof",
     why: "Prefer a usable route when different proofs state the same fact.",
-    score: c => Number(!!c.entry.card.import),
+    score: c => Number(!!c.entry.card.import || c.entry.card.home === "tactic"),
   },
   {
     name: "binder types",
@@ -141,10 +142,17 @@ export function withStatus(card: Lemma) {
   return { ...card, status };
 }
 
+export function proofSteps(card: Lemma) {
+  if (!("proof" in card)) return {};
+  const { imports, parameters, unfold, proof, target } = card;
+  return { imports, parameters, unfold, proof, target };
+}
+
 export function summary(card: ReturnType<typeof withStatus>) {
   const { id, name, home, mount, statement, status, upstream, also_proved_by } = card;
   return {
     id, name, home, import: card.import, mount, statement, status, upstream, also_proved_by,
+    ...proofSteps(card),
     source: statement === null ? card.sources[0] : undefined,
   };
 }
@@ -164,7 +172,7 @@ export function createQuery(cards: Lemma[]) {
     for (const entry of entries) {
       const { card, qualified, shape: candidate } = entry;
       const exactName = !!name && (name === card.name || name === qualified || name === card.id ||
-        name === entry.alias || name === card.publicRoute?.name);
+        name === entry.alias || name === entry.route?.name);
       if (name && !exactName && !qualified.toLowerCase().includes(name.toLowerCase())) continue;
       const exact = hash === card.fingerprint;
       const found = shape && !input.names && candidate ? candidate.names : entry.names;

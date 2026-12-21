@@ -6,6 +6,7 @@ For a goal use `--statement '...'` or `statement`. For a known lemma use
 Compare the premises, conclusion and definitions with your goal. In MCP,
 `lemma(id)` gives the full card and sources. `how_to_import(id)` gives setup.
 
+- `tactic` - No lemma needed. Use the checked `proof` line with the listed `imports`.
 - `upstream` - Use the pinned Rattle checkout. Resolve the mount from its
   root and copy the import line. Rattle specs need the generated project.
 - `upstream-hidden` - No public import. Look for a public equivalent among

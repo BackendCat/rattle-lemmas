@@ -51,6 +51,36 @@ test("the stdio server finds, identifies and explains how to import a lemma", as
     "native-extensions": ["nat"],
   });
 
+  const statement = "(p q : Bool) \u2192 p || q \u2261 true \u2192 (p \u2261 true) \u228e (q \u2261 true)";
+  const tacticCli = execFileSync(process.execPath, ["--import", "tsx", "tools/find.mts", "--statement", statement],
+    { cwd: root, encoding: "utf8" });
+  const results = await call("find_lemma", { statement });
+  assert.deepEqual(results.cards, JSON.parse(tacticCli));
+  assert.ok(Array.isArray(results.cards));
+  const [tactic] = results.cards;
+  assert.equal(tactic.home, "tactic");
+  assert.equal(tactic.proof, "grind");
+  assert.equal(tactic.status, "accepted");
+  assert.deepEqual(tactic.parameters, ["p", "q", "hyp2"]);
+  assert.deepEqual(tactic.imports, [
+    "from std.Bool use Bool, true, \u25cc||\u25cc", "from std.Path use \u25cc\u2261\u25cc",
+    "from std.Logic use \u25cc\u228e\u25cc",
+  ]);
+  for (const tool of ["lemma", "how_to_import"]) {
+    const result = await call(tool, { id: tactic.id });
+    assert.equal(result.proof, tactic.proof);
+    assert.deepEqual(result.imports, tactic.imports);
+    assert.ok(!("import" in result));
+  }
+
+  const app = await call("find_lemma", { name: "replicate_next" });
+  assert.ok(Array.isArray(app.cards));
+  const step = await call("how_to_import", { id: app.cards[0].id });
+  assert.equal(step.unfold, "replicate");
+  assert.equal(step.import, "from native.List use replicate-append-replicate");
+  assert.equal(step.proof, "grind (replicate-append-replicate)");
+  assert.match(String(step.setup), /unfolding replicate/);
+
   const registry = await call("how_to_import", { id: "elem.is_found" });
   assert.equal(registry.import, "from rattle_lemmas.Elem use is_found");
   assert.equal(registry.status, "accepted");

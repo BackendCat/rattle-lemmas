@@ -5,7 +5,7 @@ import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod/v4";
 import type { Lemma } from "../tools/card.ts";
 import { readJson, root } from "../tools/paths.mts";
-import { createQuery, readIndex, summary, withStatus } from "../tools/query.mts";
+import { createQuery, proofSteps, readIndex, summary, withStatus } from "../tools/query.mts";
 
 const cards = readIndex();
 const query = createQuery(cards);
@@ -40,6 +40,23 @@ function importGuide(card: Lemma) {
   if (home === "none") {
     return { ...info, reason: "No indexed import. Prove the fact locally." };
   }
+  if ("proof" in card) {
+    const generated = Object.keys(card.mount).some(key => key.startsWith("Rattle"));
+    const registry = card.home === "registry";
+    const setup = [
+      registry && "Run npx tsx tools/setup.mts in rattle-lemmas with RATTLE_UPSTREAM set. Mount rattle_lemmas at that root.",
+      generated && "Use the generated Rattle project for Rattle specs and Prelude imports.",
+      "Resolve upstream mounts from the pinned checkout. Enable nat. Copy imports and use the proof with the listed parameters.",
+      card.unfold && "Put unfolding " + card.unfold + " under the signature.",
+    ].filter(Boolean).join(" ");
+    return {
+      ...info, import: card.import, mount, ...proofSteps(card), setup,
+      ...(!generated && { project: {
+        mounts: { std: "antt/lib", native: "antt/lib/native", ...mount },
+        "native-extensions": ["nat"],
+      } }),
+    };
+  }
   const route = { ...info, import: card.import, mount };
   if (card.home === "registry") return registryGuide(card);
   const [namespace] = Object.keys(mount);
@@ -72,7 +89,7 @@ const byCard = { id: text.describe("Exact id returned by find_lemma") };
 
 server.registerTool("find_lemma", {
   description: "Before stating and proving a Rattle helper lemma, search for an existing proof. " +
-    "Give the AnTT statement, names it mentions, or a lemma name. Compare up to five candidates.",
+    "Give the AnTT statement, names it mentions, or a lemma name. Compare up to five candidates including checked tactic lines.",
   inputSchema: {
     statement: text.optional(),
     names: z.array(text).min(1).optional(),
