@@ -102,7 +102,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Built",
     "path": "rattle/library/std/proofs/Collections/Built.antt",
     "line": 117,
-    "statement": "{K V : Type 0} {cmp : K → K → Ordering} (order : IsTotalOrder cmp) (key : K) → (list : List (K × V)) → (lookup_key (cmp key) list ≡ elim (found list) [ some it ↦ some it.0 | none ↦ none ]) × (lookup (cmp key) list ≡ elim (found list) [ some it ↦ some it.1 | none ↦ none ])",
+    "statement": "{K V : Type 0} {cmp : K → K → Ordering} (order : IsTotalOrder cmp) (key : K) → (list : List (K × V)) → (lookup_key (cmp key) list ≡ elim (found order key list) [ some it ↦ some it.0 | none ↦ none ]) × (lookup (cmp key) list ≡ elim (found order key list) [ some it ↦ some it.1 | none ↦ none ])",
     "names": [
       "Rattle.core.specs.Traits.Cmp.IsTotalOrder",
       "std.List.List",
@@ -121,7 +121,7 @@
       "↦",
       "std.Path.≡"
     ],
-    "fingerprint": "5e5829698b9dab95fb8a8bd82f71aefbb8a5b72085dd57a6dcb97f2c926d2c61",
+    "fingerprint": "2661e4a7c7839682c02c8fe961be92529477dbf3622c81ee4b06bcd54fd32ddc",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -159,7 +159,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Built",
     "path": "rattle/library/std/proofs/Collections/Built.antt",
     "line": 130,
-    "statement": "{K V : Type 0} {cmp : K → K → Ordering} (order : IsTotalOrder cmp) (key : K) → (first : K × V) (rest : List (K × V)) → IsSorted (by_key cmp) (first ∷ rest) → cmp key first.0 ≡ Less → kept ties (first ∷ rest) ≡ []",
+    "statement": "{K V : Type 0} {cmp : K → K → Ordering} (order : IsTotalOrder cmp) (key : K) → (first : K × V) (rest : List (K × V)) → IsSorted (by_key cmp) (first ∷ rest) → cmp key first.0 ≡ Less → kept (ties order key) (first ∷ rest) ≡ []",
     "names": [
       "Rattle.core.specs.Traits.Cmp.IsSorted",
       "Rattle.core.specs.Traits.Cmp.IsTotalOrder",
@@ -173,7 +173,7 @@
       "std.List.∷",
       "std.Path.≡"
     ],
-    "fingerprint": "033a8bc57ec0bf2f7f8ef88f0171246809cb5691e6d9dad6efaa331a0129c6bf",
+    "fingerprint": "452989ae67ac88f15c2ba4edad7bda9f2ee8851795016dc7ad340c20e4d26e44",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -211,7 +211,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Built",
     "path": "rattle/library/std/proofs/Collections/Built.antt",
     "line": 146,
-    "statement": "{K V : Type 0} {cmp : K → K → Ordering} (order : IsTotalOrder cmp) (key : K) → (first : K × V) (rest : List (K × V)) → IsSorted (by_key cmp) (first ∷ rest) → found (lasts_from cmp first rest) ≡ last_with cmp key (first ∷ rest)",
+    "statement": "{K V : Type 0} {cmp : K → K → Ordering} (order : IsTotalOrder cmp) (key : K) → (first : K × V) (rest : List (K × V)) → IsSorted (by_key cmp) (first ∷ rest) → found order key (lasts_from cmp first rest) ≡ last_with cmp key (first ∷ rest)",
     "names": [
       "Rattle.core.specs.Traits.Cmp.IsSorted",
       "Rattle.core.specs.Traits.Cmp.IsTotalOrder",
@@ -225,7 +225,7 @@
       "std.List.∷",
       "std.Path.≡"
     ],
-    "fingerprint": "e84b4ee9aaf2d3e3e2f8761fab9fd484f8d1f129a89d510eca415a892e1a3513",
+    "fingerprint": "c3835915c77b60326580b06f08881dce0ab79aaf34c730e7dde6c5392a438e38",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -239,7 +239,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Built",
     "path": "rattle/library/std/proofs/Collections/Built.antt",
     "line": 167,
-    "statement": "{K V : Type 0} {cmp : K → K → Ordering} (order : IsTotalOrder cmp) (key : K) → (list : List (K × V)) → IsSorted (by_key cmp) list → found (lasts cmp list) ≡ last_with cmp key list",
+    "statement": "{K V : Type 0} {cmp : K → K → Ordering} (order : IsTotalOrder cmp) (key : K) → (list : List (K × V)) → IsSorted (by_key cmp) list → found order key (lasts cmp list) ≡ last_with cmp key list",
     "names": [
       "Rattle.core.specs.Traits.Cmp.IsSorted",
       "Rattle.core.specs.Traits.Cmp.IsTotalOrder",
@@ -252,7 +252,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "8cca0d790454b4cc653aabd87cb1c604bcb16a84bd6f2390a4997c4fd0424842",
+    "fingerprint": "bd3615bff700c5d932a5a3bb3f93764d7703890fc0abad510a97e2478b5fdec1",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -447,7 +447,7 @@
     "module": "Rattle.std.crate.proofs.Collections.CachedKeys",
     "path": "rattle/library/std/proofs/Collections/CachedKeys.antt",
     "line": 32,
-    "statement": "{K : Type 0} (len : ℕ) → {x : K × ℕ} {list : List (K × ℕ)} → Memᴰ x list → Within list → x.1 < len",
+    "statement": "{K : Type 0} (len : ℕ) → {x : K × ℕ} {list : List (K × ℕ)} → Memᴰ x list → Within len list → x.1 < len",
     "names": [
       "Prim.Native.Nat.<",
       "std.List.List",
@@ -456,7 +456,7 @@
       "×",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "1f37f35be267888836ae8d32a71d83b0c0700aaaad0f614a0e734a6ad5b34977",
+    "fingerprint": "0203f9e860106019fe6a012e7fc62ef26d4857440fdad47fa7e67e950f61d696",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -885,7 +885,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Deque.Elements",
     "path": "rattle/library/std/proofs/Collections/Deque/Elements.antt",
     "line": 72,
-    "statement": "{A : Type 0} (slots : List (Option A)) (head len : ℕ) → Fits slots head len → (i : ℕ) → i < len → get_elem? window i ≡ slot slots head i",
+    "statement": "{A : Type 0} (slots : List (Option A)) (head len : ℕ) → Fits slots head len → (i : ℕ) → i < len → get_elem? (window slots head len) i ≡ slot slots head i",
     "names": [
       "Prim.Native.Nat.<",
       "Rattle.std.specs.Collections.Ring.Fits",
@@ -897,7 +897,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "35e99b2f2b6accb94644685f2768068d854a26821503511ca0ec3f989ab2cd84",
+    "fingerprint": "70ef35d3212cadd82eba0f652c0df1a5451bdb8ec0921078f8e41358f713d511",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -911,7 +911,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Deque.Elements",
     "path": "rattle/library/std/proofs/Collections/Deque/Elements.antt",
     "line": 76,
-    "statement": "{A : Type 0} (slots : List (Option A)) (head len : ℕ) → Fits slots head len → AreFull slots head 0 len → filled (elements slots head len) ≡ window",
+    "statement": "{A : Type 0} (slots : List (Option A)) (head len : ℕ) → Fits slots head len → AreFull slots head 0 len → filled (elements slots head len) ≡ window slots head len",
     "names": [
       "Rattle.std.specs.Collections.Ring.AreFull",
       "Rattle.std.specs.Collections.Ring.Fits",
@@ -923,7 +923,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "25d6923697e504e8c2e985096cd678f48a281e79d0267872309888051dc492f8",
+    "fingerprint": "6eea8abdea35b27e75ddea7cd5257764a336875c4762e339a1faf39e1a49f93f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1086,7 +1086,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Deque.Facts",
     "path": "rattle/library/std/proofs/Collections/Deque/Facts.antt",
     "line": 69,
-    "statement": "{A : Type 0} (P : A → Type 0) → (slots : List (Option A)) (head len : ℕ) → AllHeld slots → All (elements slots head len) P",
+    "statement": "{A : Type 0} (P : A → Type 0) → (slots : List (Option A)) (head len : ℕ) → AllHeld P slots → All (elements slots head len) P",
     "names": [
       "Rattle.alloc.specs.Vec.All",
       "Rattle.std.crate.proofs.Collections.Deque.Facts.AllHeld",
@@ -1095,7 +1095,7 @@
       "Rattle.std.specs.Collections.Ring.elements",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "eec05dc2a0667a563f166c5de71ec538283cfae0e3a2afd16559547d8b56f7ba",
+    "fingerprint": "a289ffe6be091a6de548e701a6d8b48e2ab735306d95386b275a114b272cde74",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1595,7 +1595,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Deque.Stretches",
     "path": "rattle/library/std/proofs/Collections/Deque/Stretches.antt",
     "line": 57,
-    "statement": "{A : Type 0} (slots : List (Option A)) (head len : ℕ) (fits : Fits slots head len) (full : AreFull slots head 0 len) → (start end : ℕ) → start ≤ end × end ≤ len → stretch slots head start end ≡ drop start (take end all)",
+    "statement": "{A : Type 0} (slots : List (Option A)) (head len : ℕ) (fits : Fits slots head len) (full : AreFull slots head 0 len) → (start end : ℕ) → start ≤ end × end ≤ len → stretch slots head start end ≡ drop start (take end (all slots head len fits full))",
     "names": [
       "Rattle.std.specs.Collections.Ring.AreFull",
       "Rattle.std.specs.Collections.Ring.Fits",
@@ -1610,7 +1610,7 @@
       "std.Path.≡",
       "Prim.Native.Nat.≤"
     ],
-    "fingerprint": "016edb20c30a15b3b70bb0c26ea5c4c34bb8f5e07a32acf7134aa90827f67b84",
+    "fingerprint": "ba06a614a9e3319492b556eee631bc29835953bac0c410079c7192341d2f8ba7",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1624,7 +1624,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Deque.Stretches",
     "path": "rattle/library/std/proofs/Collections/Deque/Stretches.antt",
     "line": 64,
-    "statement": "{A : Type 0} (slots : List (Option A)) (head len : ℕ) (fits : Fits slots head len) (full : AreFull slots head 0 len) → (end : ℕ) → end ≤ len → elements slots head end ≡ take end all",
+    "statement": "{A : Type 0} (slots : List (Option A)) (head len : ℕ) (fits : Fits slots head len) (full : AreFull slots head 0 len) → (end : ℕ) → end ≤ len → elements slots head end ≡ take end (all slots head len fits full)",
     "names": [
       "Rattle.std.specs.Collections.Ring.AreFull",
       "Rattle.std.specs.Collections.Ring.Fits",
@@ -1637,7 +1637,7 @@
       "std.Path.≡",
       "Prim.Native.Nat.≤"
     ],
-    "fingerprint": "1cdeb9a4c57136bfe2e7ebcbf2f03a070129e32845e3efc6ae4eb121a2a1d35b",
+    "fingerprint": "16709ad724430695616e1692cb83745af71a2ed0b315022d4aaeb90fc8453bfe",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -2089,7 +2089,7 @@
     "module": "Rattle.std.crate.proofs.Collections.HashTable.Bytes",
     "path": "rattle/library/std/proofs/Collections/HashTable/Bytes.antt",
     "line": 222,
-    "statement": "(lane value : ℕ) → (start count : ℕ) (bytes : List ℕ) → lane < start → blended start count bytes ≡ bytes",
+    "statement": "(lane value : ℕ) → (start count : ℕ) (bytes : List ℕ) → lane < start → blended lane value start count bytes ≡ bytes",
     "names": [
       "Prim.Native.Nat.<",
       "std.List.List",
@@ -2097,7 +2097,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "d34618188b759e0bb41066b908f99a12b046908fad97246ce995f48025635d7a",
+    "fingerprint": "2481cdf7c7c9db41d7a4124280137a5c2510ca540b4b3728829f245c2a336d96",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -2111,7 +2111,7 @@
     "module": "Rattle.std.crate.proofs.Collections.HashTable.Bytes",
     "path": "rattle/library/std/proofs/Collections/HashTable/Bytes.antt",
     "line": 231,
-    "statement": "(lane value : ℕ) → (start count at : ℕ) (bytes : List ℕ) → (lane ≡ start + at) × at < count → blended start count bytes ≡ set bytes at value",
+    "statement": "(lane value : ℕ) → (start count at : ℕ) (bytes : List ℕ) → (lane ≡ start + at) × at < count → blended lane value start count bytes ≡ set bytes at value",
     "names": [
       "Prim.Native.Nat.+",
       "Prim.Native.Nat.<",
@@ -2122,7 +2122,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "c9538443c5b2b77c1fcaff01e8f71c39b8f637cd1129499b658bfcd08544d5f4",
+    "fingerprint": "8de87d5339632875ab0e255650cdcc433afe88ac3302b97dea41e8fc8c53672e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -3088,14 +3088,14 @@
     "module": "Rattle.std.crate.proofs.Collections.HashTable.Homes",
     "path": "rattle/library/std/proofs/Collections/HashTable/Homes.antt",
     "line": 60,
-    "statement": "(salt : ℕ) → (more steps from : ℕ) → walk (more + steps) from ≡ walk more (walk steps from)",
+    "statement": "(salt : ℕ) → (more steps from : ℕ) → walk salt (more + steps) from ≡ walk salt more (walk salt steps from)",
     "names": [
       "Prim.Native.Nat.+",
       "Rattle.std.crate.proofs.Collections.HashTable.Homes.walk",
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "716102b09639b6f3a3b89678aae84afe1c515b3048b1e94effe19c15ed46af67",
+    "fingerprint": "e9d9fbdf7e49fc1fe5688ccaa5ef87eda4322d61e73c729e115e7f9b5e41f3ea",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -3477,7 +3477,7 @@
     "module": "Rattle.std.crate.proofs.Collections.HashTable.Lent",
     "path": "rattle/library/std/proofs/Collections/HashTable/Lent.antt",
     "line": 108,
-    "statement": "{K V : Type 0} (key : Ends → Model → K) (value : Ends → Model → V) (π : Ends) → (slots : List Model) → map read (map entry_in slots) ≡ map (decode decode_entry π) slots",
+    "statement": "{K V : Type 0} (key : Ends → Model → K) (value : Ends → Model → V) (π : Ends) → (slots : List Model) → map (read key value π) (map entry_in slots) ≡ map (decode (decode_entry key value π) π) slots",
     "names": [
       "RattleOwnership.Ends.Ends",
       "std.List.List",
@@ -3489,7 +3489,7 @@
       "Rattle.std.crate.proofs.Collections.HashTable.Lent.read",
       "std.Path.≡"
     ],
-    "fingerprint": "6cde1a3dbf84dee39a2507f549217c6637a6b74be8fbc9059432021c907eb6fa",
+    "fingerprint": "8a581651a994696a2f4e0fd4750cd62f4734a1031a9cb07cb6c4c8332dd05802",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -3503,7 +3503,7 @@
     "module": "Rattle.std.crate.proofs.Collections.HashTable.Lent",
     "path": "rattle/library/std/proofs/Collections/HashTable/Lent.antt",
     "line": 113,
-    "statement": "{K V : Type 0} (key : Ends → Model → K) (value : Ends → Model → V) (π : Ends) → (loans : List Model) → as_lent (map (decode (decode_loan key value) π) loans) ≡ map read (map (loan_in mut_now) loans)",
+    "statement": "{K V : Type 0} (key : Ends → Model → K) (value : Ends → Model → V) (π : Ends) → (loans : List Model) → as_lent (map (decode (decode_loan key value) π) loans) ≡ map (read key value π) (map (loan_in mut_now) loans)",
     "names": [
       "RattleOwnership.Ends.Ends",
       "std.List.List",
@@ -3517,7 +3517,7 @@
       "Rattle.std.crate.proofs.Collections.HashTable.Lent.read",
       "std.Path.≡"
     ],
-    "fingerprint": "0b9d1ffe31b65395c1bd7fa32ef3bc3b680a06933891db491a850d07fafa529d",
+    "fingerprint": "e3048af85443d8dd1987c6283b456cb2c991a2e5d64444dfd5763fafdcabd2bf",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -3531,7 +3531,7 @@
     "module": "Rattle.std.crate.proofs.Collections.HashTable.Lent",
     "path": "rattle/library/std/proofs/Collections/HashTable/Lent.antt",
     "line": 119,
-    "statement": "{K V : Type 0} (key : Ends → Model → K) (value : Ends → Model → V) (π : Ends) → (loans : List Model) → as_returned (map (decode (decode_loan key value) π) loans) ≡ map read (map (loan_in (last_of π)) loans)",
+    "statement": "{K V : Type 0} (key : Ends → Model → K) (value : Ends → Model → V) (π : Ends) → (loans : List Model) → as_returned (map (decode (decode_loan key value) π) loans) ≡ map (read key value π) (map (loan_in (last_of π)) loans)",
     "names": [
       "RattleOwnership.Ends.Ends",
       "std.List.List",
@@ -3545,7 +3545,7 @@
       "Rattle.std.crate.proofs.Collections.HashTable.Lent.read",
       "std.Path.≡"
     ],
-    "fingerprint": "1976962efaffa7c967d444572abb72d2e6aca4ba52ad8871afe6a8e82c599992",
+    "fingerprint": "bfcfbf43de6674ddd35c9efc7ddbb7b5eb9bd3225abffa3fa6d4c174e9af0b37",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -3692,7 +3692,7 @@
     "module": "Rattle.std.crate.proofs.Collections.HashTable.Loans",
     "path": "rattle/library/std/proofs/Collections/HashTable/Loans.antt",
     "line": 44,
-    "statement": "{K V : Type 0} → (side : MutValue V → V) → (loans : List (Option (K × MutValue V))) (slot : ℕ) → get_elem? (map (seen_by side) loans) slot ≡ seen_if_inside (get_elem? loans slot)",
+    "statement": "{K V : Type 0} → (side : MutValue V → V) → (loans : List (Option (K × MutValue V))) (slot : ℕ) → get_elem? (map (seen_by side) loans) slot ≡ seen_if_inside side (get_elem? loans slot)",
     "names": [
       "std.List.List",
       "RattleOwnership.References.MutValue",
@@ -3705,7 +3705,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "1d1fb3ba28b614117fa90f1d88350fe10c710875c41fd332ecab67bf69594db0",
+    "fingerprint": "2515d96d2e56323ab256035a21cb8e742c6bc5b46847e1064cb7e04bf21ad572",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -4623,7 +4623,7 @@
     "module": "Rattle.std.crate.proofs.Collections.HashTable.Retaining",
     "path": "rattle/library/std/proofs/Collections/HashTable/Retaining.antt",
     "line": 159,
-    "statement": "{K V Outer F : Type 0} (gives : Keeper F K V) (outer : Keeper Outer K V) (inner : Outer → MutValue F) (calls : (it : Outer) (entry : _) (answer : Bool) (next : Outer) → outer it entry answer next → gives (inner it).old entry answer (inner next).old × ((inner next).new ≡ (inner it).new)) → {before after : Progress K V Outer} {item : Option (K × V)} → Seeks outer before item after → Seeks gives (within before) item (within after) × ((inner after.test).new ≡ (inner before.test).new)",
+    "statement": "{K V Outer F : Type 0} (gives : Keeper F K V) (outer : Keeper Outer K V) (inner : Outer → MutValue F) (calls : (it : Outer) (entry : _) (answer : Bool) (next : Outer) → outer it entry answer next → gives (inner it).old entry answer (inner next).old × ((inner next).new ≡ (inner it).new)) → {before after : Progress K V Outer} {item : Option (K × V)} → Seeks outer before item after → Seeks gives (within gives outer inner calls before) item (within gives outer inner calls after) × ((inner after.test).new ≡ (inner before.test).new)",
     "names": [
       ".new",
       ".old",
@@ -4637,7 +4637,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "9b55f4bfa8daaf6d9d622c4440a08dedd1557ac89dfd45cca46e8d7cbf74cf49",
+    "fingerprint": "42666346ec463cd94ba4e1b5e355d7fdd8b996c0c70a17c4c81cc8bd90a1c20a",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -5142,7 +5142,7 @@
     "module": "Rattle.std.crate.proofs.Collections.HashTable.Spreading",
     "path": "rattle/library/std/proofs/Collections/HashTable/Spreading.antt",
     "line": 37,
-    "statement": "{A : Type 0} (slots : List (Option A)) (from to : ℕ) {x : A} (found : HasAt slots from (some x)) (inside : to < length slots) → to < length emptied",
+    "statement": "{A : Type 0} (slots : List (Option A)) (from to : ℕ) {x : A} (found : HasAt slots from (some x)) (inside : to < length slots) → to < length (emptied slots from to found inside)",
     "names": [
       "Prim.Native.Nat.<",
       "Rattle.core.specs.Sequences.Slice.HasAt",
@@ -5153,7 +5153,7 @@
       "std.Option.some",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "8a76a18a955d294be4442f9c1de67601bb121e1591d3b0d9e2c70f4474748f9b",
+    "fingerprint": "a7def357b664199b83b1978354d55748c815786d32d38d11491d53f4b849fcb4",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -6359,7 +6359,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Linked.Lending",
     "path": "rattle/library/std/proofs/Collections/Linked/Lending.antt",
     "line": 108,
-    "statement": "{L A : Type 0} (links : Ends → Model → L) (value : Ends → Model → A) (π : Ends) → (read : Model → Node L A) → ((m : Model) → read_entry read m ≡ read_flat (flat m)) → (ms : List Model) → map (read_entry read) ms ≡ map read_flat (map flat ms)",
+    "statement": "{L A : Type 0} (links : Ends → Model → L) (value : Ends → Model → A) (π : Ends) → (read : Model → Node L A) → ((m : Model) → read_entry read m ≡ read_flat links value π (flat m)) → (ms : List Model) → map (read_entry read) ms ≡ map (read_flat links value π) (map flat ms)",
     "names": [
       "RattleOwnership.Ends.Ends",
       "std.List.List",
@@ -6371,7 +6371,7 @@
       "Rattle.std.crate.proofs.Collections.Linked.Lending.read_flat",
       "std.Path.≡"
     ],
-    "fingerprint": "5939bdc16403cd558d0536f3f33b0eff4e2ff3653b14a576380e1ecd34a0e99a",
+    "fingerprint": "20b761c1c630aecac6c1f8b6348928a0b23a35804795493dd0bf014e15465db5",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -6385,7 +6385,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Linked.Lending",
     "path": "rattle/library/std/proofs/Collections/Linked/Lending.antt",
     "line": 114,
-    "statement": "{L A : Type 0} (links : Ends → Model → L) (value : Ends → Model → A) (π : Ends) → (ms : List Model) → olds (map (read_entry (decode_lent links value π)) ms) ≡ map read_flat (map (lent_as mut_now) ms)",
+    "statement": "{L A : Type 0} (links : Ends → Model → L) (value : Ends → Model → A) (π : Ends) → (ms : List Model) → olds (map (read_entry (decode_lent links value π)) ms) ≡ map (read_flat links value π) (map (lent_as mut_now) ms)",
     "names": [
       "RattleOwnership.Ends.Ends",
       "std.List.List",
@@ -6399,7 +6399,7 @@
       "Rattle.std.crate.proofs.Collections.Linked.Lending.read_flat",
       "std.Path.≡"
     ],
-    "fingerprint": "78716e57d168e77bea766805b6e72221e44728ce1daa2d4de4ddc2c0bc56edf7",
+    "fingerprint": "944de3a21e121ec0e1f4ee6691919f16cc3a269af4cd58779a4e22bcabc7c437",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -6413,7 +6413,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Linked.Lending",
     "path": "rattle/library/std/proofs/Collections/Linked/Lending.antt",
     "line": 120,
-    "statement": "{L A : Type 0} (links : Ends → Model → L) (value : Ends → Model → A) (π : Ends) → (ms : List Model) → news (map (read_entry (decode_lent links value π)) ms) ≡ map read_flat (map (lent_as (at_end π)) ms)",
+    "statement": "{L A : Type 0} (links : Ends → Model → L) (value : Ends → Model → A) (π : Ends) → (ms : List Model) → news (map (read_entry (decode_lent links value π)) ms) ≡ map (read_flat links value π) (map (lent_as (at_end π)) ms)",
     "names": [
       "RattleOwnership.Ends.Ends",
       "std.List.List",
@@ -6427,7 +6427,7 @@
       "Rattle.std.crate.proofs.Collections.Linked.Lending.read_flat",
       "std.Path.≡"
     ],
-    "fingerprint": "1087a0bfd554acae5ad40141dad6256aebded0350cbf7c1d40b7ad4547cfd79a",
+    "fingerprint": "e4a01610ee06e444e9f189be912e82260644c38ea2e225fae3e7e325d1eb952d",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -6926,7 +6926,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Linked.Nodes",
     "path": "rattle/library/std/proofs/Collections/Linked/Nodes.antt",
     "line": 76,
-    "statement": "{A : Type 0} (part : MutValue A → A) → (nodes : List (Entry (Node Links (MutValue A)))) (it : Entry (Node Links (MutValue A))) → get_elem? nodes 0 ≡ some it → seen nodes ≡ part it.value.value ∷ seen (without nodes 0)",
+    "statement": "{A : Type 0} (part : MutValue A → A) → (nodes : List (Entry (Node Links (MutValue A)))) (it : Entry (Node Links (MutValue A))) → get_elem? nodes 0 ≡ some it → seen part nodes ≡ part it.value.value ∷ (seen part) (without nodes 0)",
     "names": [
       "Rattle.std.specs.Collections.Linked.Entry",
       "Rattle.std.specs.Collections.Linked.Links",
@@ -6940,7 +6940,7 @@
       "std.List.∷",
       "std.Path.≡"
     ],
-    "fingerprint": "56f17e2e0b92229e50cfe86673f5e2ab3a6effc6691e1c2048da0698de74f24f",
+    "fingerprint": "a1ea3d3f2bd1908365a91ac1bab934f3e37b55a7c500e427f822be80850e746d",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -6954,7 +6954,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Linked.Nodes",
     "path": "rattle/library/std/proofs/Collections/Linked/Nodes.antt",
     "line": 85,
-    "statement": "{A : Type 0} (part : MutValue A → A) → (nodes : List (Entry (Node Links (MutValue A)))) (i : ℕ) (it : Entry (Node Links (MutValue A))) → length nodes ≡ suc i → get_elem? nodes i ≡ some it → seen nodes ≡ seen (without nodes i) ++ [ part it.value.value ]",
+    "statement": "{A : Type 0} (part : MutValue A → A) → (nodes : List (Entry (Node Links (MutValue A)))) (i : ℕ) (it : Entry (Node Links (MutValue A))) → length nodes ≡ suc i → get_elem? nodes i ≡ some it → seen part nodes ≡ seen part (without nodes i) ++ [ part it.value.value ]",
     "names": [
       "std.List.++",
       "Rattle.std.specs.Collections.Linked.Entry",
@@ -6971,7 +6971,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "21c163917063526ef6400a15dab6d1b30807a6ec587a9a610d424ece81ebea7d",
+    "fingerprint": "24342ca28117e7be7a703b2e1671cea3642b5b7ac60052dd166a22dc5620e3ea",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -11571,7 +11571,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Ordered.Search",
     "path": "rattle/library/std/proofs/Collections/Ordered/Search.antt",
     "line": 34,
-    "statement": "{K V : Type 0} {gives : RefValue K → Ordering → Type 𝓁} {cmp : K → K → Ordering} {query : K → Ordering} (searches : Searches gives cmp query) → (list : List (K × V)) → spot_in list ≤ 2 * length (keys list)",
+    "statement": "{K V : Type 0} {gives : RefValue K → Ordering → Type 𝓁} {cmp : K → K → Ordering} {query : K → Ordering} (searches : Searches gives cmp query) → (list : List (K × V)) → spot_in searches list ≤ 2 * length (keys list)",
     "names": [
       "Prim.Native.Nat.*",
       "std.List.List",
@@ -11585,7 +11585,7 @@
       "Prim.Native.Nat.≤",
       "𝓁"
     ],
-    "fingerprint": "bf0542bafea3e9326a4e12e7e256143e8f6af2f53fa01bc6c361344063d09af5",
+    "fingerprint": "8f2aa01d79f71ce153f0e0d8ed3b1661dc88bf24dc97dedae949f150f4c092d0",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -12628,7 +12628,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Edges",
     "path": "rattle/library/std/proofs/Collections/Ordered/Walks/Edges.antt",
     "line": 208,
-    "statement": "{K V : Type 0} (cmp : K → K → Ordering) (list : List (K × V)) → {Q : Type 0} (key_of : Q → K) (bound : Bound Q) → (start_in cmp list (at_key key_of bound) ≡ counted key_of 0 (cut_of bound false)) × (end_in cmp list (at_key key_of bound) ≡ counted key_of (length list) (cut_of bound true))",
+    "statement": "{K V : Type 0} (cmp : K → K → Ordering) (list : List (K × V)) → {Q : Type 0} (key_of : Q → K) (bound : Bound Q) → (start_in cmp list (at_key key_of bound) ≡ counted cmp list key_of 0 (cut_of bound false)) × (end_in cmp list (at_key key_of bound) ≡ counted cmp list key_of (length list) (cut_of bound true))",
     "names": [
       "Rattle.core.specs.Sequences.Slice.Bound.Bound",
       "std.List.List",
@@ -12644,7 +12644,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "fe5d4794e6517ca1f4ce91fca716e425739cbdfcee89d4bc58e244356283d9da",
+    "fingerprint": "ee35d8232b64ac7e9bb8ca354a4c62a7b0c5a576609f5f222c24eaabbeb81127",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -13510,7 +13510,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Lending.Functions",
     "path": "rattle/library/std/proofs/Collections/Ordered/Walks/Lending/Functions.antt",
     "line": 143,
-    "statement": "{K V : Type 0} (π : Ends) (key : Model → K) (value : Model → V) → (side : Model → Model) (m a : Model) (stands : MapStands side m a) → (read m).entries ≡ map (read_entry key value side) (map_in a).entries",
+    "statement": "{K V : Type 0} (π : Ends) (key : Model → K) (value : Model → V) → (side : Model → Model) (m a : Model) (stands : MapStands side m a) → (read π key value m).entries ≡ map (read_entry key value side) (map_in a).entries",
     "names": [
       ".entries",
       "RattleOwnership.Ends.Ends",
@@ -13522,7 +13522,7 @@
       "Rattle.std.specs.Collections.Nodes.Lent.read_entry",
       "std.Path.≡"
     ],
-    "fingerprint": "90f40d657ce20969dd2c6fc3af041c74ab842b6dd48bc13d08bf8de403976037",
+    "fingerprint": "0989503e7959cdb90871f90b5537eb54544a1455e2e6e8a677df1e5360a6fef7",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -13536,7 +13536,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Lending.Functions",
     "path": "rattle/library/std/proofs/Collections/Ordered/Walks/Lending/Functions.antt",
     "line": 148,
-    "statement": "{K V : Type 0} (π : Ends) (key : Model → K) (value : Model → V) → (side : Model → Model) (m a : Model) (stands : MapStands side m a) → keys (read m).entries ≡ map (λ (it : Model × Model). key (right_of it.0)) (map_in a).entries",
+    "statement": "{K V : Type 0} (π : Ends) (key : Model → K) (value : Model → V) → (side : Model → Model) (m a : Model) (stands : MapStands side m a) → keys (read π key value m).entries ≡ map (λ (it : Model × Model). key (right_of it.0)) (map_in a).entries",
     "names": [
       ".entries",
       "RattleOwnership.Ends.Ends",
@@ -13550,7 +13550,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "961e991b1959c4b1819a15cdfe76874ea5f3d405edadd227a9e2e533657d8330",
+    "fingerprint": "84d3e2fa2f436bf2ab22b536489176cd0752a454fcf86f36efbcb30e9d88198c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -13564,7 +13564,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Lending.Functions",
     "path": "rattle/library/std/proofs/Collections/Ordered/Walks/Lending/Functions.antt",
     "line": 151,
-    "statement": "{K V : Type 0} (π : Ends) (key : Model → K) (value : Model → V) → (side : Model → Model) (m a : Model) (stands : MapStands side m a) → (position : ℕ) → place (read m) position ≡ place (map_in a) position",
+    "statement": "{K V : Type 0} (π : Ends) (key : Model → K) (value : Model → V) → (side : Model → Model) (m a : Model) (stands : MapStands side m a) → (position : ℕ) → place (read π key value m) position ≡ place (map_in a) position",
     "names": [
       "RattleOwnership.Ends.Ends",
       "Rattle.std.crate.proofs.Collections.Ordered.Walks.Lending.Tree.MapStands",
@@ -13575,7 +13575,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "3c1c28d7be6249a1ff9624bd9789ebd9614b5419f6e79a5fa6110bcbe57c7e8d",
+    "fingerprint": "5899859be578837543bb87c734d898fb478cc7b9318c92818d55a86b2e0d0217",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -13589,7 +13589,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Lending.Functions",
     "path": "rattle/library/std/proofs/Collections/Ordered/Walks/Lending/Functions.antt",
     "line": 171,
-    "statement": "{K V : Type 0} (π : Ends) (key : Model → K) (value : Model → V) → (old new a : Model) (before : MapStands as_lent old a) (after : MapStands (as_returned π) new a) → (part : List (Model × Model)) → part ≡ (map_in a).entries → let lent : MutValue (List (K × V)) = record { old = map (read_entry key value as_lent) part; new = map (read_entry key value (as_returned π)) part; } in lent ≡ record { old = (read old).entries; new = (read new).entries }",
+    "statement": "{K V : Type 0} (π : Ends) (key : Model → K) (value : Model → V) → (old new a : Model) (before : MapStands as_lent old a) (after : MapStands (as_returned π) new a) → (part : List (Model × Model)) → part ≡ (map_in a).entries → let lent : MutValue (List (K × V)) = record { old = map (read_entry key value as_lent) part; new = map (read_entry key value (as_returned π)) part; } in lent ≡ record { old = (read π key value old).entries; new = (read π key value new).entries }",
     "names": [
       ".entries",
       ".entries;",
@@ -13612,7 +13612,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "62418314df175aafb1621ff97fb8248733e6d42e9b7d24080cbcb3c1714b2735",
+    "fingerprint": "10582481f63006a7590d358415dd5a2d2f2afa2d0a8906d81e4a4d069d8ecd5d",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -13691,7 +13691,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Lending.Loans",
     "path": "rattle/library/std/proofs/Collections/Ordered/Walks/Lending/Loans.antt",
     "line": 115,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (κ : Lifetime) (K V : Name) → {A B : Type 0} (key : Ends → Model → A) (value : Ends → Model → B) (list : List (Model × Model)) → loans list ⊢ observed λ π. let read = read_entry (key π) (value π) in map (read (as_returned π)) list ≡ map (read as_lent) list",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (κ : Lifetime) (K V : Name) → {A B : Type 0} (key : Ends → Model → A) (value : Ends → Model → B) (list : List (Model × Model)) → loans κ K V list ⊢ observed λ π. let read = read_entry (key π) (value π) in map (read (as_returned π)) list ≡ map (read as_lent) list",
     "names": [
       "RattleOwnership.Ends.Ends",
       "RattleOwnership.Lifetime.Lifetime",
@@ -13713,7 +13713,7 @@
       "std.Path.≡",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "d9878c996a3012a14dde2946b9324d10ed7305a47662f6cba8db9df4408e69cf",
+    "fingerprint": "2d0b75bc581321a5b058ae7ac52a9c07dff16c20bb3b5c5da09fff1b2f20351a",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -13796,7 +13796,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Lending.Splitting",
     "path": "rattle/library/std/proofs/Collections/Ordered/Walks/Lending/Splitting.antt",
     "line": 129,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {κ : Lifetime} (root : Root κ) → {Q Rest : Assertion} (All : Assertion) → Rest ∗ Q ⊢ All → owed Q ∗ Rest ⊢ owed All",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {κ : Lifetime} (root : Root κ) → {Q Rest : Assertion} (All : Assertion) → Rest ∗ Q ⊢ All → owed root Q ∗ Rest ⊢ (owed root) All",
     "names": [
       "RattleAssertions.Assertion.Assertion",
       "RattleOwnership.Lifetime.Lifetime",
@@ -13807,7 +13807,7 @@
       "RattleAssertions.Assertion.∗",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "46c09726aa8fc97c50a955d642f5b137aebb669f90b37dcfd46b86e65e496cc4",
+    "fingerprint": "9f596cbec1d4d4962acb2904778d8cdcbf5ff04428e367266c34e59b4db4790a",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -14173,7 +14173,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Reading",
     "path": "rattle/library/std/proofs/Collections/Ordered/Walks/Reading.antt",
     "line": 36,
-    "statement": "{K V L W : Type 0} (key : K → L) (value : V → W) → (keys : List K) (values : List V) → map on_entry (zip keys values) ≡ zip (map key keys) (map value values)",
+    "statement": "{K V L W : Type 0} (key : K → L) (value : V → W) → (keys : List K) (values : List V) → map (on_entry key value) (zip keys values) ≡ zip (map key keys) (map value values)",
     "names": [
       "std.List.List",
       "std.List.map",
@@ -14181,7 +14181,7 @@
       "std.List.zip",
       "std.Path.≡"
     ],
-    "fingerprint": "f449605a69fbc99ce8c99d44d210649c41692f9d1bb24e57fd789b77de6469ac",
+    "fingerprint": "67f1ba3528f5496e9556212ecbe23bb2dc6408d861db5a81a40158e03ba6506a",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -14195,7 +14195,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Reading",
     "path": "rattle/library/std/proofs/Collections/Ordered/Walks/Reading.antt",
     "line": 43,
-    "statement": "{K V L W : Type 0} (key : K → L) (value : V → W) → (entries : List (K × V)) (children : List (Node K V)) → map on_entry (in_order entries children) ≡ in_order (map on_entry entries) (map on_node children)",
+    "statement": "{K V L W : Type 0} (key : K → L) (value : V → W) → (entries : List (K × V)) (children : List (Node K V)) → map (on_entry key value) (in_order entries children) ≡ in_order (map (on_entry key value) entries) (map (on_node key value) children)",
     "names": [
       "std.List.List",
       "Rattle.std.specs.Collections.Nodes.Node",
@@ -14206,7 +14206,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "9fb6b9c865e4dd5ab288232cca2deae6b16618edaa88b390e1d0e8e95d116732",
+    "fingerprint": "7402ff21192a967367a699e93688be97624986f620a2e8d169b4b379da12bdb6",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -14220,7 +14220,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Reading",
     "path": "rattle/library/std/proofs/Collections/Ordered/Walks/Reading.antt",
     "line": 52,
-    "statement": "{K V L W : Type 0} (key : K → L) (value : V → W) → (children : List (Node K V)) → sizes children ≡ sizes (map on_node children)",
+    "statement": "{K V L W : Type 0} (key : K → L) (value : V → W) → (children : List (Node K V)) → sizes children ≡ sizes (map (on_node key value) children)",
     "names": [
       "std.List.List",
       "Rattle.std.specs.Collections.Nodes.Node",
@@ -14229,7 +14229,7 @@
       "Rattle.std.specs.Collections.Nodes.sizes",
       "std.Path.≡"
     ],
-    "fingerprint": "99a92a0a8974e5de7d141bfe1b2da83b6eaa5fa1a7db0940e5c9e55ed1fde733",
+    "fingerprint": "e4ae2cd1d583ae742ff1ed6d53894204b143668ce80747c419e517a293cdf245",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -14243,14 +14243,14 @@
     "module": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Reading",
     "path": "rattle/library/std/proofs/Collections/Ordered/Walks/Reading.antt",
     "line": 56,
-    "statement": "{K V L W : Type 0} (key : K → L) (value : V → W) → (it : Node K V) → shape_of (on_node it) ≡ shape_of it",
+    "statement": "{K V L W : Type 0} (key : K → L) (value : V → W) → (it : Node K V) → shape_of (on_node key value it) ≡ shape_of it",
     "names": [
       "Rattle.std.specs.Collections.Nodes.Node",
       "Rattle.std.crate.proofs.Collections.Ordered.Walks.Reading.on_node",
       "Rattle.std.specs.Collections.Nodes.shape_of",
       "std.Path.≡"
     ],
-    "fingerprint": "f1dc18f4393b51b8e0f8cf53446396364ce6d9a6c5732abe208f1f50d21f9aa3",
+    "fingerprint": "dc8ecb83c87073585071d1b1f684d128a768905fa3cd4eff3afcb80207e4d0e0",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -14264,7 +14264,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Reading",
     "path": "rattle/library/std/proofs/Collections/Ordered/Walks/Reading.antt",
     "line": 59,
-    "statement": "{K V L W : Type 0} (key : K → L) (value : V → W) → (children : List (Node K V)) → map shape_of children ≡ map shape_of (map on_node children)",
+    "statement": "{K V L W : Type 0} (key : K → L) (value : V → W) → (children : List (Node K V)) → map shape_of children ≡ map shape_of (map (on_node key value) children)",
     "names": [
       "std.List.List",
       "Rattle.std.specs.Collections.Nodes.Node",
@@ -14273,7 +14273,7 @@
       "Rattle.std.specs.Collections.Nodes.shape_of",
       "std.Path.≡"
     ],
-    "fingerprint": "2538f1980b1ac039a7d5279113c4ac2d7f2ad3842cb29360d185972d5efc8d0c",
+    "fingerprint": "47e7cfb0d836bc25b5cc179b2b5a8c8421f0d714d258d538c4a87de232d19480",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -14287,7 +14287,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Reading",
     "path": "rattle/library/std/proofs/Collections/Ordered/Walks/Reading.antt",
     "line": 63,
-    "statement": "{K V L W : Type 0} (key : K → L) (value : V → W) → (entries : List (K × V)) (children : List (Node K V)) (index position : ℕ) → rank_in entries children index position ≡ rank_in (map on_entry entries) (map on_node children) index position",
+    "statement": "{K V L W : Type 0} (key : K → L) (value : V → W) → (entries : List (K × V)) (children : List (Node K V)) (index position : ℕ) → rank_in entries children index position ≡ rank_in (map (on_entry key value) entries) (map (on_node key value) children) index position",
     "names": [
       "std.List.List",
       "Rattle.std.specs.Collections.Nodes.Node",
@@ -14299,7 +14299,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "22a8f7485731772b2776430ac8a1f0847735f069576c03cee20507834f43a94a",
+    "fingerprint": "ffd4bdbf60eca7226e2fae684af87adb173270b10574fbcbe794b43ab2a4f13f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -14313,7 +14313,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Reading",
     "path": "rattle/library/std/proofs/Collections/Ordered/Walks/Reading.antt",
     "line": 73,
-    "statement": "{K V L W : Type 0} (key : K → L) (value : V → W) → (entries : List (K × V)) (children : List (Node K V)) → on_node (node entries children) ≡ node (map on_entry entries) (map on_node children)",
+    "statement": "{K V L W : Type 0} (key : K → L) (value : V → W) → (entries : List (K × V)) (children : List (Node K V)) → on_node key value (node entries children) ≡ node (map (on_entry key value) entries) (map (on_node key value) children)",
     "names": [
       "std.List.List",
       "Rattle.std.specs.Collections.Nodes.Node",
@@ -14324,7 +14324,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "74bb19b49381be22fa87ae567520f785aa005e4f3c455b6d9af0ac69b7824dfd",
+    "fingerprint": "0050875dc63de12fa64a77365f315d01d614d6715e4636cd4c91de44cb1e9db5",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -15777,7 +15777,7 @@
     "module": "Rattle.std.crate.proofs.Collections.OrderedSets",
     "path": "rattle/library/std/proofs/Collections/OrderedSets.antt",
     "line": 161,
-    "statement": "{K : Type 0} {cmp : K → K → Ordering} (order : IsTotalOrder cmp) → (rule : Rule) → (sought : K) → (is_kept : Bool) (key : K) (rest : List K) → finds (if_kept is_kept key rest) ≡ (cond is_kept (is_eq (cmp sought key)) false || finds rest)",
+    "statement": "{K : Type 0} {cmp : K → K → Ordering} (order : IsTotalOrder cmp) → (rule : Rule) → (sought : K) → (is_kept : Bool) (key : K) (rest : List K) → finds order rule sought (if_kept is_kept key rest) ≡ (cond is_kept (is_eq (cmp sought key)) false || (finds order rule sought) rest)",
     "names": [
       "std.Bool.Bool",
       "Rattle.core.specs.Traits.Cmp.IsTotalOrder",
@@ -15792,7 +15792,7 @@
       "std.Bool.||",
       "std.Path.≡"
     ],
-    "fingerprint": "b6a0e0d07140afa65becc0d44e000ba4b980d3d0f5d0cf7d8f68cab694c966f7",
+    "fingerprint": "2a5f1ac7717f2e0660f0635c12bd06ce3f4e77cf681acaf075bdbc729c65dc0b",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -15806,7 +15806,7 @@
     "module": "Rattle.std.crate.proofs.Collections.OrderedSets",
     "path": "rattle/library/std/proofs/Collections/OrderedSets.antt",
     "line": 166,
-    "statement": "{K : Type 0} {cmp : K → K → Ordering} (order : IsTotalOrder cmp) → (rule : Rule) → (sought : K) → (is_kept : Bool) (list : List K) → finds (cond is_kept list []) ≡ cond is_kept (finds list) false",
+    "statement": "{K : Type 0} {cmp : K → K → Ordering} (order : IsTotalOrder cmp) → (rule : Rule) → (sought : K) → (is_kept : Bool) (list : List K) → finds order rule sought (cond is_kept list []) ≡ cond is_kept (finds order rule sought list) false",
     "names": [
       "std.Bool.Bool",
       "Rattle.core.specs.Traits.Cmp.IsTotalOrder",
@@ -15818,7 +15818,7 @@
       "Rattle.std.crate.proofs.Collections.OrderedSets.finds",
       "std.Path.≡"
     ],
-    "fingerprint": "bf75132e5c6fc39243e1c5013735acdb407476b6a8e8ea0ed6b9a7fc0a241de3",
+    "fingerprint": "1eafce1fd6c03f41f7e09c44b28ac432d687a9f1ad1eccce12c01ba10dabcaf9",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -16062,7 +16062,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Rows.Block.Borrows",
     "path": "rattle/library/std/proofs/Collections/Rows/Block/Borrows.antt",
     "line": 196,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ ⦃builtins : HasBuiltins⦄ → ⦃slices : HasSlices⦄ {T : Name} {column p : Pointer} {ms : List Model} {start count : ℕ} (it : IsTail T column ms start p count) (laid : HasLayout (array_of (concrete_of (Slot T)) 0)) → (last : Model) → places (Slot T) column (take start ms) ∗ place Tail last p ⊢ given (length (refilled start ms last) ≡ length ms) (places (Slot T) column (refilled start ms last))",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ ⦃builtins : HasBuiltins⦄ → ⦃slices : HasSlices⦄ {T : Name} {column p : Pointer} {ms : List Model} {start count : ℕ} (it : IsTail T column ms start p count) (laid : HasLayout (array_of (concrete_of (Slot T)) 0)) → (last : Model) → places (Slot T) column (take start ms) ∗ place (Tail it laid) last p ⊢ given (length (refilled start ms last) ≡ length ms) (places (Slot T) column (refilled start ms last))",
     "names": [
       "RattleOwnership.Builtin.HasBuiltins",
       "RattleOwnership.Values.HasLayout",
@@ -16089,7 +16089,7 @@
       "std.Path.≡",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "ac93596829f6e335a81ac4359910703b97ad7760981ea8a79c47c9a0efa5e538",
+    "fingerprint": "e72b9c5e8d07cf110e6d739d70396c16b5d8c8e21c935d97411ebc54a613b0b8",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -16221,7 +16221,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Rows.Block.Calls",
     "path": "rattle/library/std/proofs/Collections/Rows/Block/Calls.antt",
     "line": 132,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsUsed on_this_target → address_space S.declarations.target ≡ 2 ^ usize_bits",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsUsed G B τ t suits used uses on_this_target → address_space S.declarations.target ≡ 2 ^ usize_bits",
     "names": [
       "RattleDescriptions.Use.Basics",
       "RattleStatements.Goal.Budget",
@@ -16242,7 +16242,7 @@
       "RattleGenerated.Prelude.usize_bits",
       "std.Path.≡"
     ],
-    "fingerprint": "7b7b848c8844e8f395320acb99a5a3f7e2d5844b77f3ea47f5a8e7d75ecb2ede",
+    "fingerprint": "793ed997c8644214b1fa25c40980c48938832e9a5b6f48674f165d819b12c3ff",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -16256,7 +16256,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Rows.Block.Calls",
     "path": "rattle/library/std/proofs/Collections/Rows/Block/Calls.antt",
     "line": 135,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (K V : Name) → IsUsed (calls_function private.collections-btree_map-block-alignment-contract) → CanCall B τ t (callee_at private.collections-btree_map-block-alignment-contract S.declarations (record {})) [ (usize_type, a_usize (align_of K)), (usize_type, a_usize (align_of V)) ] emp (a_size λ n. n ≡ alignment (concrete_of K) (concrete_of V)) usize_type",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (K V : Name) → IsUsed G B τ t suits used uses (calls_function private.collections-btree_map-block-alignment-contract) → CanCall B τ t (callee_at private.collections-btree_map-block-alignment-contract S.declarations (record {})) [ (usize_type, a_usize (align_of K)), (usize_type, a_usize (align_of V)) ] emp (a_size λ n. n ≡ alignment (concrete_of K) (concrete_of V)) usize_type",
     "names": [
       "RattleDescriptions.Use.Basics",
       "RattleStatements.Goal.Budget",
@@ -16286,7 +16286,7 @@
       "RattleSep.Statements.Scalars.usize_type",
       "std.Path.≡"
     ],
-    "fingerprint": "62bd1e79f40ac9d6cbf1ff8df02ca9da166ccf10c8ba2ea4145a6a0df40eb748",
+    "fingerprint": "1e10e0e9cf462f637fd262237463db1f12804382f1cf5238ed42c279f3ce06cc",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -16300,7 +16300,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Rows.Block.Calls",
     "path": "rattle/library/std/proofs/Collections/Rows/Block/Calls.antt",
     "line": 150,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (address capacity align : ℕ) → 0 < align → IsUsed (calls_function private.collections-btree_map-block-usable-contract) → CanCall B τ t (callee_at private.collections-btree_map-block-usable-contract S.declarations (record {})) [ (usize_type, a_usize address), (usize_type, a_usize capacity), (usize_type, a_usize align) ] emp (a_size λ n. n ≡ usable address capacity align) usize_type",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (address capacity align : ℕ) → 0 < align → IsUsed G B τ t suits used uses (calls_function private.collections-btree_map-block-usable-contract) → CanCall B τ t (callee_at private.collections-btree_map-block-usable-contract S.declarations (record {})) [ (usize_type, a_usize address), (usize_type, a_usize capacity), (usize_type, a_usize align) ] emp (a_size λ n. n ≡ usable address capacity align) usize_type",
     "names": [
       "Prim.Native.Nat.<",
       "RattleDescriptions.Use.Basics",
@@ -16329,7 +16329,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "e39427a7996e506d3e8f5b51b16b2c5b56972908f764faa62b4e1a510b5c7c9e",
+    "fingerprint": "eba89d5a58720613e05f3e79f38628d862a1bf56caeca633e31e40506f6a8575",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -16343,7 +16343,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Rows.Block.Calls",
     "path": "rattle/library/std/proofs/Collections/Rows/Block/Calls.antt",
     "line": 193,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (K V : Name) (capacity : ℕ) (laid : HasLayout (concrete_of V)) (wide : IsUsed on_this_target) → IsUsed (calls_function private.collections-btree_map-block-block_size-contract) → IsSize (size (concrete_of K) (concrete_of V) capacity) → CanCall B τ t (callee_at private.collections-btree_map-block-block_size-contract S.declarations (record {})) sizes emp (a_size λ n. n ≡ size (concrete_of K) (concrete_of V) capacity) usize_type",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (K V : Name) (capacity : ℕ) (laid : HasLayout (concrete_of V)) (wide : IsUsed G B τ t suits used uses on_this_target) → IsUsed G B τ t suits used uses (calls_function private.collections-btree_map-block-block_size-contract) → IsSize (size (concrete_of K) (concrete_of V) capacity) → CanCall B τ t (callee_at private.collections-btree_map-block-block_size-contract S.declarations (record {})) (sizes G B τ t suits used uses K V capacity laid wide) emp (a_size λ n. n ≡ size (concrete_of K) (concrete_of V) capacity) usize_type",
     "names": [
       "RattleDescriptions.Use.Basics",
       "RattleStatements.Goal.Budget",
@@ -16376,7 +16376,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "82ae86c6626379554b366c28ced237ad2e7f697df69d0580f179a9af67b6111f",
+    "fingerprint": "d77ccdc7ad0ec238c28e57f45f1f56079dfdf03b9ef717f05ca32fce425ba32e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -16390,7 +16390,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Rows.Block.Calls",
     "path": "rattle/library/std/proofs/Collections/Rows/Block/Calls.antt",
     "line": 208,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (K V : Name) (capacity : ℕ) (laid : HasLayout (concrete_of V)) (wide : IsUsed on_this_target) → (start : ℕ) → IsUsed (calls_function private.collections-btree_map-block-shortcut-contract) → start ≤ capacity → IsSize (size (concrete_of K) (concrete_of V) capacity) → CanCall B τ t (callee_at private.collections-btree_map-block-shortcut-contract S.declarations (record {})) ((usize_type, a_usize start) ∷ sizes) emp (a_size λ n. n ≡ shortcut (concrete_of K) (concrete_of V) start capacity) usize_type",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (K V : Name) (capacity : ℕ) (laid : HasLayout (concrete_of V)) (wide : IsUsed G B τ t suits used uses on_this_target) → (start : ℕ) → IsUsed G B τ t suits used uses (calls_function private.collections-btree_map-block-shortcut-contract) → start ≤ capacity → IsSize (size (concrete_of K) (concrete_of V) capacity) → CanCall B τ t (callee_at private.collections-btree_map-block-shortcut-contract S.declarations (record {})) ((usize_type, a_usize start) ∷ (sizes G B τ t suits used uses K V capacity laid wide)) emp (a_size λ n. n ≡ shortcut (concrete_of K) (concrete_of V) start capacity) usize_type",
     "names": [
       "RattleDescriptions.Use.Basics",
       "RattleStatements.Goal.Budget",
@@ -16427,7 +16427,7 @@
       "std.Path.≡",
       "Prim.Native.Nat.≤"
     ],
-    "fingerprint": "f48408291f19934e075334e5264a6d0d52a816706859be0bd102a244cc2db13d",
+    "fingerprint": "18698380292ef691553ac3191cfac89541768d009ea708955a73c4287db6073e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -16441,7 +16441,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Rows.Block.Calls",
     "path": "rattle/library/std/proofs/Collections/Rows/Block/Calls.antt",
     "line": 226,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (K V : Name) (capacity : ℕ) (laid : HasLayout (concrete_of V)) (wide : IsUsed on_this_target) → (kept start : ℕ) → IsUsed (calls_function private.collections-btree_map-block-distance_by-contract) → start ≤ capacity → IsSize (size (concrete_of K) (concrete_of V) capacity) → kept ≡ shortcut (concrete_of K) (concrete_of V) start capacity → CanCall B τ t (callee_at private.collections-btree_map-block-distance_by-contract S.declarations (record {})) ((usize_type, a_usize kept) ∷ (usize_type, a_usize start) ∷ sizes) emp (a_size λ n. n ≡ distance K V start capacity) usize_type",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (K V : Name) (capacity : ℕ) (laid : HasLayout (concrete_of V)) (wide : IsUsed G B τ t suits used uses on_this_target) → (kept start : ℕ) → IsUsed G B τ t suits used uses (calls_function private.collections-btree_map-block-distance_by-contract) → start ≤ capacity → IsSize (size (concrete_of K) (concrete_of V) capacity) → kept ≡ shortcut (concrete_of K) (concrete_of V) start capacity → CanCall B τ t (callee_at private.collections-btree_map-block-distance_by-contract S.declarations (record {})) ((usize_type, a_usize kept) ∷ (usize_type, a_usize start) ∷ (sizes G B τ t suits used uses K V capacity laid wide)) emp (a_size λ n. n ≡ distance K V start capacity) usize_type",
     "names": [
       "RattleDescriptions.Use.Basics",
       "RattleStatements.Goal.Budget",
@@ -16479,7 +16479,7 @@
       "std.Path.≡",
       "Prim.Native.Nat.≤"
     ],
-    "fingerprint": "3a77dcd9bd8b2e478efafb53fd8742cdb80d89e26860c82bbfc179fb79e99863",
+    "fingerprint": "1170c43f3f46c26ebe9407f2e58b8255119dea637ba738b328d1a87f60a42f32",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -16656,7 +16656,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Rows.Block.Making",
     "path": "rattle/library/std/proofs/Collections/Rows/Block/Making.antt",
     "line": 104,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {K V : Name} (keys : AreSlots K) (values : AreSlots V) (p : Pointer) (capacity : ℕ) → total ≡ capacity * size_of K + (between + capacity * size_of V)",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {K V : Name} (keys : AreSlots K) (values : AreSlots V) (p : Pointer) (capacity : ℕ) → total keys values p capacity ≡ capacity * size_of K + (between keys values p capacity + capacity * size_of V)",
     "names": [
       "Prim.Native.Nat.*",
       "Prim.Native.Nat.+",
@@ -16671,7 +16671,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "5715fc669a9db659dc68f28331020b503027fe07105f3ec5ab3194c7ba64046a",
+    "fingerprint": "0a9e95a4bc936e37d5d400fce6307079918d9cff3e38da3625b445af3f3cb7cb",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -18060,7 +18060,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Sorted.Entries",
     "path": "rattle/library/std/proofs/Collections/Sorted/Entries.antt",
     "line": 94,
-    "statement": "{K V : Type 0} (it : Focus (RawMap K V) K V) (place : Place) (is_entry : IsFocusedAt it place) → it.whole.old.entries ≡ having it.value.new",
+    "statement": "{K V : Type 0} (it : Focus (RawMap K V) K V) (place : Place) (is_entry : IsFocusedAt it place) → it.whole.old.entries ≡ having it place is_entry it.value.new",
     "names": [
       "Rattle.std.specs.Collections.Focus.Focus",
       "Rattle.std.specs.Collections.RawTree.IsFocusedAt",
@@ -18069,7 +18069,7 @@
       "Rattle.std.crate.proofs.Collections.Sorted.Entries.having",
       "std.Path.≡"
     ],
-    "fingerprint": "bc7ec38ae78d1ea4a8c08701f2486d42a4db5d3494afe890026e50d1eb9e9ad4",
+    "fingerprint": "8898a37f99dd272686db44f15597a6df0ce280353d3e68342b392d5838fc89b7",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -18374,7 +18374,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Sorted.Extracting",
     "path": "rattle/library/std/proofs/Collections/Sorted/Extracting.antt",
     "line": 214,
-    "statement": "{Closure Test K V : Type 0} (gives : Tester {𝓁} Test K V) (test_of : Closure → MutValue Test) → (before after : Closure) (old kept : List (K × V)) → Fails calls before old kept after → Fails gives (test_of before).old old kept (test_of after).old × ((test_of after).new ≡ (test_of before).new)",
+    "statement": "{Closure Test K V : Type 0} (gives : Tester {𝓁} Test K V) (test_of : Closure → MutValue Test) → (before after : Closure) (old kept : List (K × V)) → Fails (calls gives test_of) before old kept after → Fails gives (test_of before).old old kept (test_of after).old × ((test_of after).new ≡ (test_of before).new)",
     "names": [
       ".new",
       ".old",
@@ -18387,7 +18387,7 @@
       "std.Path.≡",
       "𝓁"
     ],
-    "fingerprint": "6548f260471b3b33450de4268bd9329c9fc0df9821a1086a090d975b127c9222",
+    "fingerprint": "017cb21072bef7b979e4f7904f9f02a260bc60865ea1279d0c400b4ec5ce5257",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -18401,7 +18401,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Sorted.Extracting",
     "path": "rattle/library/std/proofs/Collections/Sorted/Extracting.antt",
     "line": 224,
-    "statement": "{Closure Test K V : Type 0} (gives : Tester {𝓁} Test K V) (test_of : Closure → MutValue Test) → (before after : Closure) (old kept rest : List (K × V)) (taken : Option (K × V)) → Finds calls before old kept taken rest after → Finds gives (test_of before).old old kept taken rest (test_of after).old × ((test_of after).new ≡ (test_of before).new)",
+    "statement": "{Closure Test K V : Type 0} (gives : Tester {𝓁} Test K V) (test_of : Closure → MutValue Test) → (before after : Closure) (old kept rest : List (K × V)) (taken : Option (K × V)) → Finds (calls gives test_of) before old kept taken rest after → Finds gives (test_of before).old old kept taken rest (test_of after).old × ((test_of after).new ≡ (test_of before).new)",
     "names": [
       ".new",
       ".old",
@@ -18415,7 +18415,7 @@
       "std.Path.≡",
       "𝓁"
     ],
-    "fingerprint": "627c6b97b57bfd1af884ba498e00b56daca31c810651e5c392ed910218766079",
+    "fingerprint": "76609ad6bfa36a8f4fdb39a55dadd4a7836c6aabd80fd54eaa6a65c41be5d958",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -18575,7 +18575,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Sorted.Iterators",
     "path": "rattle/library/std/proofs/Collections/Sorted/Iterators.antt",
     "line": 32,
-    "statement": "{A B : Type 0} (view : A → B) (item_of : B → A) (shows : (x : B) → x ≡ view (item_of x)) → (left : List B) (len count : ℕ) → min len (length left) ≡ suc count → (x : A) × (next : Counted B) × steps (record { left = left; len = len }) (some x) next × (min next.len (length next.left) ≡ count)",
+    "statement": "{A B : Type 0} (view : A → B) (item_of : B → A) (shows : (x : B) → x ≡ view (item_of x)) → (left : List B) (len count : ℕ) → min len (length left) ≡ suc count → (x : A) × (next : Counted B) × (steps view item_of shows) (record { left = left; len = len }) (some x) next × (min next.len (length next.left) ≡ count)",
     "names": [
       "Rattle.core.specs.Traits.Iterator.Counted.Counted",
       "std.List.List",
@@ -18590,7 +18590,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "1a3c0e8ec0ece51c27b75bba4a91189e0accf55d02a974ffb59d1e983251bb13",
+    "fingerprint": "78c973957351caf2a133bb2e64609ab2ed490b4fdd416840e9be4687b8b33beb",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -19061,7 +19061,7 @@
     "module": "Rattle.std.crate.proofs.Concurrency.RwLock.Phases",
     "path": "rattle/library/std/proofs/Concurrency/RwLock/Phases.antt",
     "line": 178,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (T : Name) (c : Content) → (ν γ weight : ℕ) (b : Bool) → when b weight ∗ piece (fphase c ν γ) γ ⊢ exists λ (z : (left : ℕ) × (suc left ≡ weight)). readers z.0",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (T : Name) (c : Content) → (ν γ weight : ℕ) (b : Bool) → when T c b weight ∗ piece (fphase c ν γ) γ ⊢ exists λ (z : (left : ℕ) × (suc left ≡ weight)). (readers T c) z.0",
     "names": [
       "std.Bool.Bool",
       "Rattle.std.specs.Concurrency.RwLock.Content",
@@ -19080,7 +19080,7 @@
       "std.Path.≡",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "c76df41f9ebb0ab9d5267da69af872fdc863de712c0823e6eec73c78a014f618",
+    "fingerprint": "0a8472211443e66b7af6ede79b7cdc97546dd7f4632def686f081e09cf022a3d",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -19094,7 +19094,7 @@
     "module": "Rattle.std.crate.proofs.Concurrency.RwLock.Types",
     "path": "rattle/library/std/proofs/Concurrency/RwLock/Types.antt",
     "line": 139,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (it : HasRwLock) (T L : Name) → (m : Model) (v : Value) → HasType (concrete_of (RwLock T L)) v → own (RwLock T L) m v ⊢ exists λ (z : (lock value : Value) × (mutex_value its_shape lock value ≡ v)). exists λ x. own T x z.1",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (it : HasRwLock) (T L : Name) → (m : Model) (v : Value) → HasType (concrete_of (RwLock T L)) v → own (RwLock T L) m v ⊢ exists λ (z : (lock value : Value) × (mutex_value (its_shape it T L) lock value ≡ v)). exists λ x. own T x z.1",
     "names": [
       "Rattle.std.crate.proofs.Concurrency.RwLock.Types.HasRwLock",
       "RattleOwnership.Values.HasType",
@@ -19113,7 +19113,7 @@
       "std.Path.≡",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "acd1147cea8c6d5d48a4ac72a0b01edbddcf193a2ee65eaf7de9f36890cc93e1",
+    "fingerprint": "f4d2c45f2db5ab4fa12bf7960737d7278487217f47dbf4dc3f77a2b13ddeb0d4",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -19607,7 +19607,7 @@
     "module": "Rattle.std.crate.proofs.Concurrency.Sync.Promises",
     "path": "rattle/library/std/proofs/Concurrency/Sync/Promises.antt",
     "line": 171,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (brand : Name) → (a b : Bool) → mean (fheard a) ∗ mean (fshows b) ⊢ truth (a ≡ true → b ≡ true)",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (brand : Name) → (a b : Bool) → mean (fheard brand a) ∗ mean (fshows brand b) ⊢ truth (a ≡ true → b ≡ true)",
     "names": [
       "std.Bool.Bool",
       "RattleOwnership.Name.Name",
@@ -19622,7 +19622,7 @@
       "std.Path.≡",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "40b85a08d4b3bc71966a83b91077ea2910036289341a3d2af90578c4db71ee91",
+    "fingerprint": "c3964069416719b29ba14de877d0e0a23a25fcebdbd77be1c8d75e70427c830a",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -19663,7 +19663,7 @@
     "module": "Rattle.std.crate.proofs.Concurrency.Sync.Types",
     "path": "rattle/library/std/proofs/Concurrency/Sync/Types.antt",
     "line": 219,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (it : HasMutex) (T L : Name) → (m : Model) (v : Value) → HasType (concrete_of (Mutex T L)) v → own (Mutex T L) m v ⊢ exists λ (z : (lock value : Value) × (mutex_value its_shape lock value ≡ v)). exists λ x. own T x z.1",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (it : HasMutex) (T L : Name) → (m : Model) (v : Value) → HasType (concrete_of (Mutex T L)) v → own (Mutex T L) m v ⊢ exists λ (z : (lock value : Value) × (mutex_value (its_shape it T L) lock value ≡ v)). exists λ x. own T x z.1",
     "names": [
       "Rattle.std.crate.proofs.Concurrency.Sync.Types.HasMutex",
       "RattleOwnership.Values.HasType",
@@ -19682,7 +19682,7 @@
       "std.Path.≡",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "078116f42f86693748a759ebc4f5b7b8dfab212a9d67990e12dfc61715f6e5d0",
+    "fingerprint": "56b75bc6d4d28307af7dd742e341438b7ee398bbc43d74f5339851d1e29caee6",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -20070,7 +20070,7 @@
     "module": "Rattle.std.crate.proofs.Concurrency.Thread.Latch",
     "path": "rattle/library/std/proofs/Concurrency/Thread/Latch.antt",
     "line": 304,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (l : Latch) (P : Formula) (is_unset : Shows l 0 l.unset.bytes) → {κ : Lifetime} (τ : Token) (live : τ.lifetime ⊑ κ) → (F : Assertion) (V : View) → law_slots ∗ (mean (flatch κ l P) ∗ alive τ ∗ F) at V ⇛ exists λ (x : OpenWord). given (x.start ⊆ V × AreNumbers x.messages) (word_at l.flag 4 x.start x.messages at x.view ∗ rest_of F V x)",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (l : Latch) (P : Formula) (is_unset : Shows l 0 l.unset.bytes) → {κ : Lifetime} (τ : Token) (live : τ.lifetime ⊑ κ) → (F : Assertion) (V : View) → law_slots ∗ (mean (flatch κ l P) ∗ alive τ ∗ F) at V ⇛ exists λ (x : OpenWord). given (x.start ⊆ V × AreNumbers x.messages) (word_at l.flag 4 x.start x.messages at x.view ∗ (rest_of l P is_unset τ live) F V x)",
     "names": [
       "RattleSep.State.Wait.AreNumbers",
       "RattleAssertions.Assertion.Assertion",
@@ -20098,7 +20098,7 @@
       "RattleAssertions.Views.⊆",
       "RattleOwnership.Lifetime.⊑"
     ],
-    "fingerprint": "5e3810afc4995b65cb90ad875098abf0f723fcbaa3d4d5126007f1c484ddd259",
+    "fingerprint": "d3c85e6162e6cdef4760478fcb21d60cbf9157771b60156474d27652cf5b6a30",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -20112,7 +20112,7 @@
     "module": "Rattle.std.crate.proofs.Concurrency.Thread.Latch",
     "path": "rattle/library/std/proofs/Concurrency/Thread/Latch.antt",
     "line": 404,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (l : Latch) (P : Formula) (is_unset : Shows l 0 l.unset.bytes) → {κ : Lifetime} (τ : Token) (live : τ.lifetime ⊑ κ) → (F : Assertion) (V : View) → Update emp (whole_world ∗ (mean (flatch κ l P) ∗ alive τ ∗ F) at V) ( exists λ (x : OpenWord). given (x.start ⊆ V) (word_at l.flag 4 x.start x.messages at x.view ∗ rest_of F V x ∗ world emp))",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (l : Latch) (P : Formula) (is_unset : Shows l 0 l.unset.bytes) → {κ : Lifetime} (τ : Token) (live : τ.lifetime ⊑ κ) → (F : Assertion) (V : View) → Update emp (whole_world ∗ (mean (flatch κ l P) ∗ alive τ ∗ F) at V) ( exists λ (x : OpenWord). given (x.start ⊆ V) (word_at l.flag 4 x.start x.messages at x.view ∗ (rest_of l P is_unset τ live) F V x ∗ world emp))",
     "names": [
       "RattleAssertions.Assertion.Assertion",
       "RattleOwnership.Formula.Formula",
@@ -20140,7 +20140,7 @@
       "RattleAssertions.Views.⊆",
       "RattleOwnership.Lifetime.⊑"
     ],
-    "fingerprint": "c769b32476a5a77300535be7103a6c5ec8ed1bb64b8f8952a15b4cb8e0c1bfd2",
+    "fingerprint": "ab1267b4c4f993a575267ea53c437b0a8ce3c055d6dcc27cdf56d10b59deddcd",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -22422,7 +22422,7 @@
     "module": "Rattle.std.crate.proofs.Invariants.Settled",
     "path": "rattle/library/std/proofs/Invariants/Settled.antt",
     "line": 43,
-    "statement": "(K V : SourceType) → (π : Ends) (depth : ℕ) (m : Model) → (to_depth no_ends depth m).size ≡ (to_depth π depth m).size",
+    "statement": "(K V : SourceType) → (π : Ends) (depth : ℕ) (m : Model) → (to_depth K V no_ends depth m).size ≡ (to_depth K V π depth m).size",
     "names": [
       ".size",
       "RattleOwnership.Ends.Ends",
@@ -22433,7 +22433,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "0adb2bef3c8b91615564be8b7cc569adca2c618d4e43596a5b0b1a1ff8c49787",
+    "fingerprint": "f137d59d596412ff6514aee302d5b06d75cad821dd6856ee79a41d6a5db47a6b",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -22447,7 +22447,7 @@
     "module": "Rattle.std.crate.proofs.Invariants.Settled",
     "path": "rattle/library/std/proofs/Invariants/Settled.antt",
     "line": 50,
-    "statement": "(K V : SourceType) → (π : Ends) (m : Model) → (node_at no_ends m).size ≡ (node_at π m).size",
+    "statement": "(K V : SourceType) → (π : Ends) (m : Model) → (node_at K V no_ends m).size ≡ (node_at K V π m).size",
     "names": [
       ".size",
       "RattleOwnership.Ends.Ends",
@@ -22457,7 +22457,7 @@
       "Rattle.std.crate.proofs.Invariants.Settled.node_at",
       "std.Path.≡"
     ],
-    "fingerprint": "f4fdea9b7d87d95c1e2a8490eed713aff18e26bdfb77584a5b00401333a053fb",
+    "fingerprint": "5df2232d66423993a0b6284b2e54cb4751567d3567d066a9e72c0800179c93b5",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -22710,7 +22710,7 @@
     "module": "Rattle.std.crate.proofs.Rc.Counting",
     "path": "rattle/library/std/proofs/Rc/Counting.antt",
     "line": 270,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (c : Concrete) (T : Name) (m : Model) (p : Pointer) (s : Sharing) (t : Thread) → (is_owner : Bool) (σ : Token) → σ.lifetime ⊑ [ its_atom is_owner s ] → (a b : ℕ) → held a b ∗ alive σ ⊢ truth (cond is_owner 1 0 ≤ a)",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (c : Concrete) (T : Name) (m : Model) (p : Pointer) (s : Sharing) (t : Thread) → (is_owner : Bool) (σ : Token) → σ.lifetime ⊑ [ its_atom is_owner s ] → (a b : ℕ) → held c T m p s t a b ∗ alive σ ⊢ truth (cond is_owner 1 0 ≤ a)",
     "names": [
       "std.Bool.Bool",
       "RattleLanguage.Types.Concrete",
@@ -22733,7 +22733,7 @@
       "RattleOwnership.Lifetime.⊑",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "8da1a819747f5bd91d5aec5a75de00e6dc1ef90360aab14f15fef1f91a2f8213",
+    "fingerprint": "ece4de28a037b2129285c9c63a0b0ce4440c6420b0f9eaf3b30fabcf0c1bfc99",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -22747,7 +22747,7 @@
     "module": "Rattle.std.crate.proofs.Rc.Counting",
     "path": "rattle/library/std/proofs/Rc/Counting.antt",
     "line": 281,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (c : Concrete) (T : Name) (m : Model) (p : Pointer) (s : Sharing) (t : Thread) → ⦃G : HasGlobals⦄ {κ : Lifetime} (is_owner : Bool) (τ : Token) → τ.lifetime ⊑ κ → mean (fhandle c T m p s) ∗ included κ [ its_atom is_owner s ] ∗ alive τ ∗ mean (fthread t) ⇛ exists λ (n : (a : ℕ) × ℕ × cond is_owner 1 0 ≤ a). alive τ ∗ both_counts n.0 n.1",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (c : Concrete) (T : Name) (m : Model) (p : Pointer) (s : Sharing) (t : Thread) → ⦃G : HasGlobals⦄ {κ : Lifetime} (is_owner : Bool) (τ : Token) → τ.lifetime ⊑ κ → mean (fhandle c T m p s) ∗ included κ [ its_atom is_owner s ] ∗ alive τ ∗ mean (fthread t) ⇛ exists λ (n : (a : ℕ) × ℕ × cond is_owner 1 0 ≤ a). alive τ ∗ (both_counts c T m p s t) n.0 n.1",
     "names": [
       "std.Bool.Bool",
       "RattleLanguage.Types.Concrete",
@@ -22777,7 +22777,7 @@
       "Prim.Native.Nat.≤",
       "RattleOwnership.Lifetime.⊑"
     ],
-    "fingerprint": "9137962cebd60c445a3a7a63d77bb9beaf0fe9ae3076d07cd69e0860975f452e",
+    "fingerprint": "a536a0cd80586a5220a4f7c8d7a9c4782c66be87a0dfcaf830a2c7b16da4e6ef",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -23090,7 +23090,7 @@
     "module": "Rattle.std.crate.proofs.Shared.ArcSame",
     "path": "rattle/library/std/proofs/Shared/ArcSame.antt",
     "line": 118,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (c : Concrete) (T U : Name) (m n : Model) (p q : Pointer) (s t : Sharing) → (count : ℕ) → stored T m p s 1 ≡ stored U n q t count → m ≡ n",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (c : Concrete) (T U : Name) (m n : Model) (p q : Pointer) (s t : Sharing) → (count : ℕ) → stored c T U m n p q s t T m p s 1 ≡ stored c T U m n p q s t U n q t count → m ≡ n",
     "names": [
       "RattleLanguage.Types.Concrete",
       "RattleOwnership.Model.Model",
@@ -23103,7 +23103,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "fe3ebdeecb7db6db7bef04a70d49657c76e77e16de1aaf4ed9cee84a320238df",
+    "fingerprint": "28bdbe54fa4f1a76b0bdedfe65621c709fdc44160f2fa2d493c34b63a8aeee07",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -23117,7 +23117,7 @@
     "module": "Rattle.std.crate.proofs.Shared.ArcSame",
     "path": "rattle/library/std/proofs/Shared/ArcSame.antt",
     "line": 137,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (c : Concrete) (T U : Name) (m n : Model) (p q : Pointer) (s t : Sharing) → (start start' : View) → IsPlace usize_type (owners_in c p) → here first_count ≡ here second_count → m ≡ n",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (c : Concrete) (T U : Name) (m n : Model) (p q : Pointer) (s t : Sharing) → (start start' : View) → IsPlace usize_type (owners_in c p) → here (first_count c T U m n p q s t start start') ≡ here (second_count c T U m n p q s t start start') → m ≡ n",
     "names": [
       "RattleLanguage.Types.Concrete",
       "RattleOwnership.Values.IsPlace",
@@ -23135,7 +23135,7 @@
       "RattleSep.Statements.Scalars.usize_type",
       "std.Path.≡"
     ],
-    "fingerprint": "3ded98cfebc3ee961d579d299266d51811afc000acf574213fddf565c531f11d",
+    "fingerprint": "663d2d99c6af3a7b0507e76d08a5eb487131b3202095baaca1975ebce68b6cfb",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -23666,7 +23666,7 @@
     "module": "Rattle.std.crate.proofs.Shared.ObjectLending",
     "path": "rattle/library/std/proofs/Shared/ObjectLending.antt",
     "line": 136,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → ⦃B : HasBuiltins⦄ {head : TypeHead} {owned : Holding} {lent : Lifetime → Holding} (it : IsWide head owned lent) (Self : Concrete) (D : Name) (κ : Lifetime) (τ : Token) (γ : ℕ) (v : Value) (T : Name) (tag : Model) (p : Pointer) (table : Value) (block : IsBlock (concrete_of T) p) → (object : Model) → opened_mut κ (Wide head Self (plain D)) γ v τ ∗ words ∗ mean (fcell_table T (plain D) tag table) ∗ mean (owned (object, tag) T p) ⇛ observed (λ π. π γ ≡ object) ∗ alive τ",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → ⦃B : HasBuiltins⦄ {head : TypeHead} {owned : Holding} {lent : Lifetime → Holding} (it : IsWide head owned lent) (Self : Concrete) (D : Name) (κ : Lifetime) (τ : Token) (γ : ℕ) (v : Value) (T : Name) (tag : Model) (p : Pointer) (table : Value) (block : IsBlock (concrete_of T) p) → (object : Model) → opened_mut κ (Wide head Self (plain D)) γ v τ ∗ (words it Self D κ τ γ v T tag p table block) ∗ mean (fcell_table T (plain D) tag table) ∗ mean (owned (object, tag) T p) ⇛ observed (λ π. π γ ≡ object) ∗ alive τ",
     "names": [
       "RattleLanguage.Types.Concrete",
       "RattleOwnership.Builtin.HasBuiltins",
@@ -23696,7 +23696,7 @@
       "RattleAssertions.Assertion.∗",
       "std.Path.≡"
     ],
-    "fingerprint": "0b3e6cefcd038787425039e90c9adcbb365b6da5846096f4f18046b50a0fcf79",
+    "fingerprint": "b0ca658ccb62a64ab5f4336a12a6b29eb5546d6ee4bd45895474bbef20b6dc04",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -23710,7 +23710,7 @@
     "module": "Rattle.std.crate.proofs.Shared.ObjectLending",
     "path": "rattle/library/std/proofs/Shared/ObjectLending.antt",
     "line": 151,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → ⦃B : HasBuiltins⦄ {head : TypeHead} {owned : Holding} {lent : Lifetime → Holding} (it : IsWide head owned lent) (Self : Concrete) (D : Name) (κ : Lifetime) (τ : Token) (γ : ℕ) (v : Value) (T : Name) (tag : Model) (p : Pointer) (table : Value) (block : IsBlock (concrete_of T) p) → (m : Model) (z : Retyped T table) → ((x : Model) → mean (funique (concrete_of z.0) z.0 x p) ⊢ mean (owned (pair tag x, tag) z.0 p)) → let c = concrete_of T in opened_mut κ (Wide head Self (plain D)) γ v τ ∗ words ∗ is_below T z.0 ∗ mean (fcell_table z.0 (plain D) tag table) ∗ place T m (value_in c p) ∗ points usize_type whole (owners_in c p) (a_usize 1) ∗ points usize_type whole (observers_in c p) (a_usize 1) ∗ mean (frest c p) ⇛ exists λ ε. own (Mut κ z.0) (mut ε m) (ptr (value_in c p)) ∗ observed (λ π. π γ ≡ pair tag (π ε)) ∗ alive τ",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → ⦃B : HasBuiltins⦄ {head : TypeHead} {owned : Holding} {lent : Lifetime → Holding} (it : IsWide head owned lent) (Self : Concrete) (D : Name) (κ : Lifetime) (τ : Token) (γ : ℕ) (v : Value) (T : Name) (tag : Model) (p : Pointer) (table : Value) (block : IsBlock (concrete_of T) p) → (m : Model) (z : Retyped T table) → ((x : Model) → mean (funique (concrete_of z.0) z.0 x p) ⊢ mean (owned (pair tag x, tag) z.0 p)) → let c = concrete_of T in opened_mut κ (Wide head Self (plain D)) γ v τ ∗ (words it Self D κ τ γ v T tag p table block) ∗ is_below T z.0 ∗ mean (fcell_table z.0 (plain D) tag table) ∗ place T m (value_in c p) ∗ points usize_type whole (owners_in c p) (a_usize 1) ∗ points usize_type whole (observers_in c p) (a_usize 1) ∗ mean (frest c p) ⇛ exists λ ε. own (Mut κ z.0) (mut ε m) (ptr (value_in c p)) ∗ observed (λ π. π γ ≡ pair tag (π ε)) ∗ alive τ",
     "names": [
       "RattleLanguage.Types.Concrete",
       "RattleOwnership.Builtin.HasBuiltins",
@@ -23762,7 +23762,7 @@
       "std.Path.≡",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "a95bb02bc54509eba558ecc03346116951071221334ff709b6673db98ebe1b6e",
+    "fingerprint": "2ee722d5ffb526ee6548806e812637d687317be5941596a7b283e400b2fb7387",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -23828,7 +23828,7 @@
     "module": "Rattle.std.crate.proofs.Shared.Opening",
     "path": "rattle/library/std/proofs/Shared/Opening.antt",
     "line": 73,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {κ : Lifetime} (kept : ℕ) (c : Concrete) (p : Pointer) (start : View) (J : List Message → Formula) (τ : Token) (P : Assertion) (is_within : τ.lifetime ⊑ κ) → (V : View) → Update emp (whole_world ∗ ((seen start ∗ atomic_invariant κ (fword_keeping kept c p start J)) ∗ alive τ ∗ P) at V) (exists λ (x : OpenWord). given (x.start ⊆ V) (word_at p (type_size c) x.start x.messages at x.view ∗ word_rest V x))",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {κ : Lifetime} (kept : ℕ) (c : Concrete) (p : Pointer) (start : View) (J : List Message → Formula) (τ : Token) (P : Assertion) (is_within : τ.lifetime ⊑ κ) → (V : View) → Update emp (whole_world ∗ ((seen start ∗ atomic_invariant κ (fword_keeping kept c p start J)) ∗ alive τ ∗ P) at V) (exists λ (x : OpenWord). given (x.start ⊆ V) (word_at p (type_size c) x.start x.messages at x.view ∗ (word_rest kept c p start J τ P is_within) V x))",
     "names": [
       "RattleAssertions.Assertion.Assertion",
       "RattleLanguage.Types.Concrete",
@@ -23860,7 +23860,7 @@
       "RattleAssertions.Views.⊆",
       "RattleOwnership.Lifetime.⊑"
     ],
-    "fingerprint": "84068fc6aba30d9e3dec99a6b6fc71d928c43c09f2e585f5aed5542e4ca9450d",
+    "fingerprint": "836b9997a5ad5dc12b7fb8cb8feeea1cb13e8164c3243810f03b2383c90db8a4",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -25126,7 +25126,7 @@
     "module": "Rattle.std.crate.proofs.System.Env.Strings",
     "path": "rattle/library/std/proofs/System/Env/Strings.antt",
     "line": 38,
-    "statement": "(start : Pointer) → (offset : ℕ) (string : List ℕ) (rest : List (List ℕ)) → first_size (terminated (string ∷ rest)) (starts_of offset (string ∷ rest)) ≡ suc (length string)",
+    "statement": "(start : Pointer) → (offset : ℕ) (string : List ℕ) (rest : List (List ℕ)) → first_size (terminated (string ∷ rest)) (starts_of start offset (string ∷ rest)) ≡ suc (length string)",
     "names": [
       "std.List.List",
       "RattleLanguage.Value.Pointer",
@@ -25139,7 +25139,7 @@
       "std.List.∷",
       "std.Path.≡"
     ],
-    "fingerprint": "817f9e2392ce881075c0c32435fce8007bc39ac637f98931a388fab4fa2852b4",
+    "fingerprint": "110151025d4e28ee4ae3b8cadd6b831d4482e5022d3a0a1476d3dd7f356a3111",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -25153,7 +25153,7 @@
     "module": "Rattle.std.crate.proofs.System.Env.Strings",
     "path": "rattle/library/std/proofs/System/Env/Strings.antt",
     "line": 45,
-    "statement": "(start : Pointer) → (offset : ℕ) (strings : List (List ℕ)) → pieces (terminated strings) (starts_of offset strings) ≡ strings",
+    "statement": "(start : Pointer) → (offset : ℕ) (strings : List (List ℕ)) → pieces (terminated strings) (starts_of start offset strings) ≡ strings",
     "names": [
       "std.List.List",
       "RattleLanguage.Value.Pointer",
@@ -25163,7 +25163,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "5ebd9a7de9e7408b7a2bc87ceec3ae2588bc1a21c926125a202b3f36eaf5c360",
+    "fingerprint": "d3def4645d16540356b6d8f3b0d9d2c3a87ee179a46af0a03a7e6ccaa70897a8",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -25177,7 +25177,7 @@
     "module": "Rattle.std.crate.proofs.System.Env.Strings",
     "path": "rattle/library/std/proofs/System/Env/Strings.antt",
     "line": 66,
-    "statement": "(start : Pointer) → (offset : ℕ) (strings : List (List ℕ)) (more : List (Option ℕ)) → let all = map (string_pointer start) (offsets_from offset strings ++ more) in (take (length strings) all ≡ starts_of offset strings) × (drop (suc (length strings)) all ≡ map (string_pointer start) more)",
+    "statement": "(start : Pointer) → (offset : ℕ) (strings : List (List ℕ)) (more : List (Option ℕ)) → let all = map (string_pointer start) (offsets_from offset strings ++ more) in (take (length strings) all ≡ starts_of start offset strings) × (drop (suc (length strings)) all ≡ map (string_pointer start) more)",
     "names": [
       "std.List.++",
       "std.List.List",
@@ -25198,7 +25198,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "785167a333426b0eabd61fffb5e3412979e8fa5b3ead0d8c0b6c0bab87ca53bb",
+    "fingerprint": "885d251937b542ec7f1851d87a4015762f227874f5ba9d2e594571e4c0fdc52a",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -26653,7 +26653,7 @@
     "module": "Rattle.std.crate.proofs.System.Io.Parts",
     "path": "rattle/library/std/proofs/System/Io/Parts.antt",
     "line": 142,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : MayAllocate B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) (is_partial : B.wanted.is_total ≡ true → Lift {0, 𝓁} ⊥) → IsCalled into_parts → (m : Model) (vector : Value) → CanCall B τ t (callee_at into_parts S.declarations taking) [ (concrete_of ByteVec, vector) ] (own ByteVec m vector) (λ v. exists λ (z : (p : Pointer) × (capacity : ℕ) × (c : Concrete) × (v ≡ aggregate c 0 (to_values [ ptr p, a_usize (length (unlisted m)), a_usize capacity ]))). buffered U8 z.0 z.1 (unlisted m) ∗ mean (allocation_if_any U8 z.0 z.1)) (contract_of into_parts taking).result",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : MayAllocate B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) (is_partial : B.wanted.is_total ≡ true → Lift {0, 𝓁} ⊥) → IsCalled G B τ t suits used uses is_partial into_parts → (m : Model) (vector : Value) → CanCall B τ t (callee_at into_parts S.declarations taking) [ (concrete_of ByteVec, vector) ] (own ByteVec m vector) (λ v. exists λ (z : (p : Pointer) × (capacity : ℕ) × (c : Concrete) × (v ≡ aggregate c 0 (to_values [ ptr p, a_usize (length (unlisted m)), a_usize capacity ]))). buffered U8 z.0 z.1 (unlisted m) ∗ mean (allocation_if_any U8 z.0 z.1)) (contract_of G B τ t suits used uses is_partial into_parts taking).result",
     "names": [
       ".result",
       "RattleDescriptions.Use.Basics",
@@ -26702,7 +26702,7 @@
       "⊥",
       "𝓁"
     ],
-    "fingerprint": "e36768eceef5f8bc8ca217815bee94fc037db931740fa022b8e8d00077eb9e79",
+    "fingerprint": "67b24734c8a10b52a716461fad22ad8e5bf9bf9021aaba109b192ea88edaf4ee",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -26789,7 +26789,7 @@
     "module": "Rattle.std.crate.proofs.System.Io.Spare",
     "path": "rattle/library/std/proofs/System/Io/Spare.antt",
     "line": 67,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (p : Pointer) (capacity : ℕ) (models : List Model) → buffered U8 p capacity models ⊢ truth ((p.address + length models ≡ first_spare.address) × IsAddressable first_spare)",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (p : Pointer) (capacity : ℕ) (models : List Model) → buffered U8 p capacity models ⊢ truth ((p.address + length models ≡ first_spare.address) × IsAddressable (first_spare p capacity models))",
     "names": [
       "Prim.Native.Nat.+",
       "Rattle.core.specs.Unsafe.Memory.IsAddressable",
@@ -26809,7 +26809,7 @@
       "std.Path.≡",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "984b6a59f1d4b6be4702d58fdb41f3fd5f576eeaefaea0e348f1e1665faf5fc0",
+    "fingerprint": "344d785b244218f3f130e90ec3a6ea95b2a271942f0f45cb2dff033a43c0a022",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -27098,7 +27098,7 @@
     "module": "Rattle.std.crate.proofs.System.Io.ToEnd",
     "path": "rattle/library/std/proofs/System/Io/ToEnd.antt",
     "line": 42,
-    "statement": "{file : ℕ} {start before after : List Exchange} {first got old new : List ℕ} {result : Answer ℕ} (steps : Received (ReadsFrom file) start got before) (so_far : old ≡ first ++ got) (step : AppendsRead file before old new result after) → count_in result ≡ length (bytes_read call)",
+    "statement": "{file : ℕ} {start before after : List Exchange} {first got old new : List ℕ} {result : Answer ℕ} (steps : Received (ReadsFrom file) start got before) (so_far : old ≡ first ++ got) (step : AppendsRead file before old new result after) → count_in result ≡ length (bytes_read (call steps so_far step))",
     "names": [
       "std.List.++",
       "Rattle.std.specs.System.Io.Streams.Answer",
@@ -27114,7 +27114,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "67e7aeff6a34b8ca3048afd04f1de1ca8024565b11bf245de17f66580babfee3",
+    "fingerprint": "02f568c0a9c019130bb5576383a33110f84e1e5ff886718f351b66de9c7f680a",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -31058,7 +31058,7 @@
     "module": "Rattle.std.crate.proofs.System.Vectored.Calls",
     "path": "rattle/library/std/proofs/System/Vectored/Calls.antt",
     "line": 425,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ ⦃builtins : HasBuiltins⦄ ⦃slices : HasSlices⦄ → (κ β : Lifetime) (T : Name) (τ : Token) (p : Pointer) (count γ : ℕ) (models rear : List Model) → (z : Filling models) (received : List (List ℕ)) → IsMutable T κ → length (models ++ rear) ≡ count → IsArrayAt T count p → let buffers = buffers_at z.0 (map room_size models) in AllFit buffers received → items_at (concrete_of T) (λ _. whole) p buffers ∗ filled_in buffers z.1 received ∗ while_filling z ⇛ observed (λ π. π γ ≡ listed (refilled models z.1 received ++ rear)) ∗ alive τ",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ ⦃builtins : HasBuiltins⦄ ⦃slices : HasSlices⦄ → (κ β : Lifetime) (T : Name) (τ : Token) (p : Pointer) (count γ : ℕ) (models rear : List Model) → (z : Filling models) (received : List (List ℕ)) → IsMutable T κ → length (models ++ rear) ≡ count → IsArrayAt T count p → let buffers = buffers_at z.0 (map room_size models) in AllFit buffers received → items_at (concrete_of T) (λ _. whole) p buffers ∗ filled_in buffers z.1 received ∗ (while_filling κ β T τ p count γ models rear) z ⇛ observed (λ π. π γ ≡ listed (refilled models z.1 received ++ rear)) ∗ alive τ",
     "names": [
       "std.List.++",
       "RattleSep.State.Buffers.AllFit",
@@ -31097,7 +31097,7 @@
       "RattleAssertions.Assertion.∗",
       "std.Path.≡"
     ],
-    "fingerprint": "4959f3ad10a2231fcd5326c7d5ca6cc6d93c8df2db7d3597a3efab9bdc258ab0",
+    "fingerprint": "8ea7da3f3e09cb6a679edec8abce1a6ff828e9b230d1d5fff8c7d5a27be143db",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -31313,7 +31313,7 @@
     "module": "Rattle.std.crate.proofs.System.Vectored.Filling",
     "path": "rattle/library/std/proofs/System/Vectored/Filling.antt",
     "line": 95,
-    "statement": "(π : Ends) → (models : List Model) → joined (held_by models) ≡ contents (as_rooms models)",
+    "statement": "(π : Ends) → (models : List Model) → joined (held_by models) ≡ contents (as_rooms π models)",
     "names": [
       "RattleOwnership.Ends.Ends",
       "std.List.List",
@@ -31324,7 +31324,7 @@
       "Rattle.std.specs.System.Io.joined",
       "std.Path.≡"
     ],
-    "fingerprint": "115c7ec507a74b886e32720fed1ed9939b7c28b98311f50cf1e364f4f7aa3db0",
+    "fingerprint": "209f2b7a5c67beb61638adf39b25bdd05fd14337a2edbbdef0449d035941c522",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -31338,7 +31338,7 @@
     "module": "Rattle.std.crate.proofs.System.Vectored.Filling",
     "path": "rattle/library/std/proofs/System/Vectored/Filling.antt",
     "line": 99,
-    "statement": "(π : Ends) → (models : List Model) → map room_size models ≡ sizes (as_rooms models)",
+    "statement": "(π : Ends) → (models : List Model) → map room_size models ≡ sizes (as_rooms π models)",
     "names": [
       "RattleOwnership.Ends.Ends",
       "std.List.List",
@@ -31349,7 +31349,7 @@
       "Rattle.std.specs.System.Vectored.sizes",
       "std.Path.≡"
     ],
-    "fingerprint": "761a730ef48a04b0f5a51c37dfca1d5d56cc7a1a3888ca21f9d2d56bce83fc91",
+    "fingerprint": "5062516c9d0403f5350c5a05401e126de39353d4b7f1c0bbf9b897aeb31a2c3a",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

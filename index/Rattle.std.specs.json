@@ -2024,7 +2024,7 @@
     "module": "Rattle.std.specs.Lemmas.Hashed",
     "path": "rattle/library/std/specs/Lemmas/Hashed.antt",
     "line": 214,
-    "statement": "{K V : Type 0} (eq : K → K → Bool) → {A : Type 0} (key : A → K) (adds : Map K V → A → Map K V → Type 0) (each : (old : Map K V) (x : A) (new : Map K V) → adds old x new → Admits (key x) old new) → (old : Map K V) (xs : List A) (new : Map K V) → Takes (AlwaysTakes adds) old xs new → (other : K) → lookup_key old (eq other) ≡ none → lookup_key new (eq other) ≡ first_key key (eq other) xs",
+    "statement": "{K V : Type 0} (eq : K → K → Bool) → {A : Type 0} (key : A → K) (adds eq : Map K V → A → Map K V → Type 0) (each : (old : Map K V) (x : A) (new : Map K V) → adds eq old x new → Admits (key x) old new) → (old : Map K V) (xs : List A) (new : Map K V) → Takes (AlwaysTakes (adds eq)) old xs new → (other : K) → lookup_key old (eq other) ≡ none → lookup_key new (eq other) ≡ first_key key (eq other) xs",
     "names": [
       "Admits",
       "Rattle.core.specs.Traits.Iterator.Accumulate.AlwaysTakes",
@@ -2037,7 +2037,7 @@
       "std.Option.none",
       "std.Path.≡"
     ],
-    "fingerprint": "d6ba285b08bc5224ffa80b316d86ab4e9978049e7b8cea0e9a09eb62e783990d",
+    "fingerprint": "edde6ff19602d33f0b21e59787a2ea06228e0f300d6c0d4b20bbdf9f189cfa38",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -2051,7 +2051,7 @@
     "module": "Rattle.std.specs.Lemmas.Hashed",
     "path": "rattle/library/std/specs/Lemmas/Hashed.antt",
     "line": 226,
-    "statement": "{K V : Type 0} (eq : K → K → Bool) → {A : Type 0} (key : A → K) (adds : Map K V → A → Map K V → Type 0) (each : (old : Map K V) (x : A) (new : Map K V) → adds old x new → Admits (key x) old new) → {ℓ} → {S : Type 0} (steps : Steps {ℓ} S A) (source : S) (result : Map K V) → Collects (AlwaysTakes adds) steps StartsEmpty source result → (xs : List A) × Drains steps source xs × ((other : K) → lookup_key result (eq other) ≡ first_key key (eq other) xs)",
+    "statement": "{K V : Type 0} (eq : K → K → Bool) → {A : Type 0} (key : A → K) (adds eq : Map K V → A → Map K V → Type 0) (each : (old : Map K V) (x : A) (new : Map K V) → adds eq old x new → Admits (key x) old new) → {ℓ} → {S : Type 0} (steps : Steps {ℓ} S A) (source : S) (result : Map K V) → Collects (AlwaysTakes (adds eq)) steps StartsEmpty source result → (xs : List A) × Drains steps source xs × ((other : K) → lookup_key result (eq other) ≡ first_key key (eq other) xs)",
     "names": [
       "Admits",
       "Rattle.core.specs.Traits.Iterator.Accumulate.AlwaysTakes",
@@ -2067,7 +2067,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "9df7c2c337a19e44fddc5cea09acf4eb5cd5ee90ff614d1ba3a9b292ba160842",
+    "fingerprint": "c0bd8ff31c4a5bcb93dace0729d62aef7178b141ab0354313dbb972500087eab",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -3389,7 +3389,7 @@
     "module": "Rattle.std.specs.Lemmas.Numbers",
     "path": "rattle/library/std/specs/Lemmas/Numbers.antt",
     "line": 183,
-    "statement": "(n : ℕ) → (high : 3 ≤ n) → (how : Naming) (arguments : List ℕ) → (starts_with (λ own. ltb own 3) (if_by_descriptor how arguments) || is_no_file how) ≡ true → starts_with (λ own. eqb own n) (if_by_descriptor how arguments) ≡ false",
+    "statement": "(n : ℕ) → (high : 3 ≤ n) → (how : Naming) (arguments : List ℕ) → (starts_with n (λ own. ltb own 3) (if_by_descriptor how arguments) || is_no_file how) ≡ true → starts_with n (λ own. eqb own n) (if_by_descriptor how arguments) ≡ false",
     "names": [
       "std.List.List",
       "Rattle.std.specs.System.Files.Naming",
@@ -3405,7 +3405,7 @@
       "std.Path.≡",
       "Prim.Native.Nat.≤"
     ],
-    "fingerprint": "a7d8d7c94239e78911085bf03f38c63afefff6591f4c01931ee6d9d22d1be096",
+    "fingerprint": "d769e88dbb856393a07387b7b7c992f66f5a3932a89c61a7b55e29bf4e9358d3",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -3648,7 +3648,7 @@
     "module": "Rattle.std.specs.Lemmas.Numbers",
     "path": "rattle/library/std/specs/Lemmas/Numbers.antt",
     "line": 416,
-    "statement": "(n : ℕ) → (calls : List Exchange) (opened closed : ℕ) (call : Exchange) → AreOpenedFree opened closed (calls ++ [ call ]) → AreOpenedFree opened closed calls × (opens n call ≡ true → opened + count (opens n) calls ≤ closed + count (closes n) calls)",
+    "statement": "(n : ℕ) → (calls : List Exchange) (opened closed : ℕ) (call : Exchange) → AreOpenedFree n opened closed (calls ++ [ call ]) → AreOpenedFree n opened closed calls × (opens n call ≡ true → opened + count (opens n) calls ≤ closed + count (closes n) calls)",
     "names": [
       "Prim.Native.Nat.+",
       "std.List.++",
@@ -3664,7 +3664,7 @@
       "std.Path.≡",
       "Prim.Native.Nat.≤"
     ],
-    "fingerprint": "6c7232a493c65b61a8d6fad606eb6130d82d1c1b3db99567b2198165eff72631",
+    "fingerprint": "f798e126099a188addcc1e40ad0a917e414a0209ddde948e1590d4bd264a8d84",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -5492,7 +5492,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 450,
-    "statement": "{S : Type 0} (reads : Reading S ℕ) (Took : S → List ℕ → Type 0) (known : IsOnRecord reads Took) → (delimiter : ℕ) → {before after : Reader S} {got : List ℕ} (passed : List ℕ) → Steps (PassesOver (Refills reads) Consumes delimiter) before got after → Passed before passed → Passed after (passed ++ got) × (lacks delimiter got ≡ true) × (after.capacity ≡ before.capacity)",
+    "statement": "{S : Type 0} (reads : Reading S ℕ) (Took : S → List ℕ → Type 0) (known : IsOnRecord reads Took) → (delimiter : ℕ) → {before after : Reader S} {got : List ℕ} (passed : List ℕ) → Steps (PassesOver (Refills reads) Consumes delimiter) before got after → Passed reads Took known before passed → Passed reads Took known after (passed ++ got) × (lacks delimiter got ≡ true) × (after.capacity ≡ before.capacity)",
     "names": [
       "std.List.++",
       "Rattle.std.specs.System.Io.Buffers.Consumes",
@@ -5510,7 +5510,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "2f81977a471312b0d06be6d4aae683989986eb06a5bad743fa51f381932ed376",
+    "fingerprint": "01d1fc7eed53e556482286fb223e7906ba6985cd7d43b2951d9aceb3206e8748",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

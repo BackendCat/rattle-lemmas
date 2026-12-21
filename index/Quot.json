@@ -274,7 +274,7 @@
     "module": "std.Quot.Defs.Quotient",
     "path": "antt/lib/src/Quot/Defs/Quotient.antt",
     "line": 27,
-    "statement": "{ℓ κ} {α : Type ℓ} (s : Setoid {ℓ, κ} α) → {a b : α} → s.r a b → ◌≡◌ {A = Quotient} (mk a) (mk b)",
+    "statement": "{ℓ κ} {α : Type ℓ} (s : Setoid {ℓ, κ} α) → {a b : α} → s.r a b → ◌≡◌ {A = (Quotient s)} (mk s a) (mk s b)",
     "names": [
       "A",
       "std.Quot.Defs.Quotient.Quotient",
@@ -282,7 +282,7 @@
       "std.Quot.Defs.Quotient.mk",
       "◌≡◌"
     ],
-    "fingerprint": "4b8c6ee3f17a3a440170e41dbae16a6eae86c78d4c21f0e7f176aacc2ab662fe",
+    "fingerprint": "25fdd87ed7c0b5b4f82f7363c2d2b7a5a7d1049cf71ea53b01f809b452a963bd",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -304,7 +304,7 @@
     "module": "std.Quot.Defs.Quotient",
     "path": "antt/lib/src/Quot/Defs/Quotient.antt",
     "line": 54,
-    "statement": "{ℓ κ} {α : Type ℓ} (s : Setoid {ℓ, κ} α) → (q : Quotient) → ∥ ((a : α) × (◌≡◌ {A = Quotient} (mk a) q)) ∥₁",
+    "statement": "{ℓ κ} {α : Type ℓ} (s : Setoid {ℓ, κ} α) → (q : Quotient s) → ∥ ((a : α) × (◌≡◌ {A = (Quotient s)} (mk s a) q)) ∥₁",
     "names": [
       "A",
       "std.Quot.Defs.Quotient.Quotient",
@@ -315,7 +315,7 @@
       "∥₁",
       "◌≡◌"
     ],
-    "fingerprint": "51d30bf86cbfa2802958cd429d663b149cacb1c72c0ae633eaf983e373932e07",
+    "fingerprint": "5747689d5ea9938d5cf3516ae6ab0db34ca17cecf3c1ade2eee192df3ec058d7",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -337,7 +337,7 @@
     "module": "std.Quot.Defs.Quotient",
     "path": "antt/lib/src/Quot/Defs/Quotient.antt",
     "line": 109,
-    "statement": "{ℓ ℓ' κ κ'} {α : Type ℓ} {β : Type ℓ'} (sa : Setoid {ℓ, κ} α) (sb : Setoid {ℓ', κ'} β) → {μ} {φ : Type μ} (φset : IsSet φ) → (f : α → β → φ) (c : (a₁ : α) (b₁ : β) (a₂ : α) (b₂ : β) → sa.r a₁ a₂ → sb.r b₁ b₂ → f a₁ b₁ ≡ f a₂ b₂) (a : α) (b : β) → lift₂ f c (mk sa a) (mk sb b) ≡ f a b",
+    "statement": "{ℓ ℓ' κ κ'} {α : Type ℓ} {β : Type ℓ'} (sa : Setoid {ℓ, κ} α) (sb : Setoid {ℓ', κ'} β) → {μ} {φ : Type μ} (φset : IsSet φ) → (f : α → β → φ) (c : (a₁ : α) (b₁ : β) (a₂ : α) (b₂ : β) → sa.r a₁ a₂ → sb.r b₁ b₂ → f a₁ b₁ ≡ f a₂ b₂) (a : α) (b : β) → lift₂ sa sb φset f c (mk sa a) (mk sb b) ≡ f a b",
     "names": [
       "IsSet",
       "std.Quot.Defs.Setoid.Setoid",
@@ -345,7 +345,7 @@
       "std.Quot.Defs.Quotient.mk",
       "std.Path.≡"
     ],
-    "fingerprint": "b251268b5ce825d3be4629e9ab186208382d257a0b94b792b0e2cd832f2bd957",
+    "fingerprint": "36f1096e311d690f72725a7dc04f5140f2ed0b682dcc0d36b1eb351a6c69dc03",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -953,14 +953,14 @@
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
     "line": 315,
-    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (m n : Map B) → get m ≡ get n → m ≡ n",
+    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (m n : Map B) → get setB m ≡ get setB n → m ≡ n",
     "names": [
       "IsSet",
       "Map",
       "std.Quot.FinMap.get",
       "std.Path.≡"
     ],
-    "fingerprint": "afec1287cc3b63ecf8325812d46d17275d9014812ab3fe24c77b5524fd7656de",
+    "fingerprint": "91e896099d05d3fd94e8d41de032e4a74f8dea7f8795a9fbebbfe61bf9abebab",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -982,7 +982,7 @@
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
     "line": 319,
-    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (m n : Map B) → ((k : ℕ) → get m k ≡ get n k) → m ≡ n",
+    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (m n : Map B) → ((k : ℕ) → get setB m k ≡ get setB n k) → m ≡ n",
     "names": [
       "IsSet",
       "Map",
@@ -990,7 +990,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "3f22bb1c6417b8d1047fa5ebc291eed7841d89cfe83cd34116d50518e9a6ac49",
+    "fingerprint": "9cf64749243fbfff9c52e656ad333afdb6440535793d47fcff35b23502b0737c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1012,7 +1012,7 @@
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
     "line": 322,
-    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k : ℕ) → get empty k ≡ none",
+    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k : ℕ) → get setB empty k ≡ none",
     "names": [
       "IsSet",
       "std.Quot.FinMap.empty",
@@ -1021,7 +1021,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "7c0494b519835b0cb758e4b8214066446d1c45e37baa97d84183ec2fe1eeaaed",
+    "fingerprint": "fa4473734ed70008847c9cc652e82b17fe3a8b71c227f6e8b68a524159bc3128",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1043,7 +1043,7 @@
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
     "line": 326,
-    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k : ℕ) (v : B) (m : Map B) → get (insert k v m) ≡ update k v (get m)",
+    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k : ℕ) (v : B) (m : Map B) → get setB (insert k v m) ≡ update k v (get setB m)",
     "names": [
       "IsSet",
       "Map",
@@ -1053,7 +1053,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "56e5c62e35edba682b6e4c750be63aa37103319d767627566a8db8ba3747df71",
+    "fingerprint": "e61bf713f9cae5b3487b0952158f70b8717b31b58feeffefa21174bbaa866b87",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1075,7 +1075,7 @@
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
     "line": 331,
-    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k : ℕ) (v : B) (m : Map B) → get (insert k v m) k ≡ some v",
+    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k : ℕ) (v : B) (m : Map B) → get setB (insert k v m) k ≡ some v",
     "names": [
       "IsSet",
       "Map",
@@ -1085,7 +1085,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "892a86cc7d8d524171b9c2d3f6a9ae0728dc27fc9f81ec52590fbcf955ef9ad0",
+    "fingerprint": "23713a3df8c4b6fe76d65dc1ce8f5c3d704fea5c729939fe8bb56b1897cde8cd",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1107,7 +1107,7 @@
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
     "line": 336,
-    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (j k : ℕ) (v : B) (m : Map B) → ¬ (j ≡ k) → get (insert k v m) j ≡ get m j",
+    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (j k : ℕ) (v : B) (m : Map B) → ¬ (j ≡ k) → get setB (insert k v m) j ≡ get setB m j",
     "names": [
       "IsSet",
       "Map",
@@ -1117,7 +1117,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "d06aee5577871be3f32d7cbf70c706fa2e4bb2f11bdfabfdecbfaf2655456196",
+    "fingerprint": "b2af3c99b8c9328b828387505bc8defa13fc2f14cb9fee48b645702a8daa37a4",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1139,7 +1139,7 @@
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
     "line": 341,
-    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k k' : ℕ) (v w : B) (m : Map B) → get (insert k v (insert k' w m)) ≡ update k v (update k' w (get m))",
+    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k k' : ℕ) (v w : B) (m : Map B) → get setB (insert k v (insert k' w m)) ≡ update k v (update k' w (get setB m))",
     "names": [
       "IsSet",
       "Map",
@@ -1149,7 +1149,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "8bc3bac3e1182f7c68bdd61a65a8d6cc1fb65902250c460a83b8e72542acdfd8",
+    "fingerprint": "e81280a36d56569573738c926d1231811112e460882c4ca1863f37cb936fea4f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1224,7 +1224,7 @@
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
     "line": 357,
-    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k : ℕ) (m : Map B) → get (remove k m) ≡ erase k (get m)",
+    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k : ℕ) (m : Map B) → get setB (remove k m) ≡ erase k (get setB m)",
     "names": [
       "IsSet",
       "Map",
@@ -1234,7 +1234,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "c89028f0d73ab57974df64a0598a2e1798c7458fb92988a4b47a68842320f064",
+    "fingerprint": "56be5ac55d2c34441ee63d427b43a2264d737ba9cab6194c6b2e6bb856789507",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1256,7 +1256,7 @@
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
     "line": 362,
-    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k : ℕ) (m : Map B) → get (remove k m) k ≡ none",
+    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k : ℕ) (m : Map B) → get setB (remove k m) k ≡ none",
     "names": [
       "IsSet",
       "Map",
@@ -1266,7 +1266,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "d47b332a3a765cffa5cd320b04dd055ac24223075e7558eb87186609694ade0f",
+    "fingerprint": "813d91f899d87f1b47893727ddc9173f491c66c1af50e9aa05655be1e1037712",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1288,7 +1288,7 @@
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
     "line": 365,
-    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (j k : ℕ) (m : Map B) → ¬ (j ≡ k) → get (remove k m) j ≡ get m j",
+    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (j k : ℕ) (m : Map B) → ¬ (j ≡ k) → get setB (remove k m) j ≡ get setB m j",
     "names": [
       "IsSet",
       "Map",
@@ -1298,7 +1298,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "8f59dea9c1009abfc85a658a930ed798852c9db43e9caebe3f6d33c01ec0b7fa",
+    "fingerprint": "e6e2eacd2189e80a1a0933efbfe15adf947c2593bda55698ca4ab70267d412aa",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1320,7 +1320,7 @@
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
     "line": 368,
-    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (m n : Map B) → get (union m n) ≡ merge (get m) (get n)",
+    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (m n : Map B) → get setB (union m n) ≡ merge (get setB m) (get setB n)",
     "names": [
       "IsSet",
       "Map",
@@ -1329,7 +1329,7 @@
       "std.Quot.FinMap.union",
       "std.Path.≡"
     ],
-    "fingerprint": "0ea34eac95f2fe625199922ad9d201534fccca31670cfccb31118d31b2f3ca89",
+    "fingerprint": "4b2565a6c6f3a7c7602c876a6e23c18304c83d0b06379a1f3864127057727f1e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1443,7 +1443,7 @@
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
     "line": 397,
-    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (m : Map B) → mk (entries m) ≡ m",
+    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (m : Map B) → mk (entries setB m) ≡ m",
     "names": [
       "IsSet",
       "Map",
@@ -1451,7 +1451,7 @@
       "std.Quot.mk",
       "std.Path.≡"
     ],
-    "fingerprint": "f837dcb8cc92de6211613ddbf6e153e5e2d32e71b00cbe695084839132e438c1",
+    "fingerprint": "5553369898bc9993677fc4dc0d1b91b77b511c204a1a587d5f4e4d80c648e646",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1473,7 +1473,7 @@
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
     "line": 401,
-    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (m : Map B) → lookup (entries m) ≡ get m",
+    "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (m : Map B) → lookup (entries setB m) ≡ get setB m",
     "names": [
       "IsSet",
       "Map",
@@ -1482,7 +1482,7 @@
       "std.Quot.FinMap.lookup",
       "std.Path.≡"
     ],
-    "fingerprint": "df19b02e514cc2aa3bb344c26808b62dab212f0e5eec2cf4cb14a46a1a0136f1",
+    "fingerprint": "f250be18bebcf34c03ca238d09ea6751bd7b9186d486013e7194bdbb63de7aca",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -2437,7 +2437,7 @@
     "module": "std.Quot.Lemmas",
     "path": "antt/lib/src/Quot/Lemmas.antt",
     "line": 131,
-    "statement": "{ℓ κ} {α : Type ℓ} {r : α → α → Type κ} (αset : IsSet α) (N : Normalizer r) → (q : Quot r) → mk (representative q) ≡ q",
+    "statement": "{ℓ κ} {α : Type ℓ} {r : α → α → Type κ} (αset : IsSet α) (N : Normalizer r) → (q : Quot r) → mk (representative αset N q) ≡ q",
     "names": [
       "IsSet",
       "Normalizer",
@@ -2446,7 +2446,7 @@
       "std.Quot.Lemmas.representative",
       "std.Path.≡"
     ],
-    "fingerprint": "4258294407cf53381db50562d0e3c090a07073830cb26f73d16bdc5a1c4d32f7",
+    "fingerprint": "4670ea15ece42ff5e5acf05b41882da36abc2d15109038677340e1ce730b802a",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -2498,7 +2498,7 @@
     "module": "std.Quot.Lemmas",
     "path": "antt/lib/src/Quot/Lemmas.antt",
     "line": 179,
-    "statement": "{ℓ κ} {α : Type ℓ} {β : Type κ} (βset : IsSet β) (f : α → β) → (x y : α / Kernel f) → kernel_map x ≡ kernel_map y → x ≡ y",
+    "statement": "{ℓ κ} {α : Type ℓ} {β : Type κ} (βset : IsSet β) (f : α → β) → (x y : α / Kernel f) → kernel_map βset f x ≡ kernel_map βset f y → x ≡ y",
     "names": [
       "std.Quot./",
       "IsSet",
@@ -2506,7 +2506,7 @@
       "std.Quot.Lemmas.kernel_map",
       "std.Path.≡"
     ],
-    "fingerprint": "37654ddf40c08330bc50896f6d93856c3bdedc149f003fd04ff827678dada402",
+    "fingerprint": "943444416ac5eb477b2e2263518fcb4ea20206d8ca22bda43c4d9b07ebfbb036",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -2528,7 +2528,7 @@
     "module": "std.Quot.Lemmas",
     "path": "antt/lib/src/Quot/Lemmas.antt",
     "line": 184,
-    "statement": "{ℓ κ} {α : Type ℓ} {β : Type κ} (βset : IsSet β) (f : α → β) → (g : α → α → α) (g' : β → β → β) (h : (a a' : α) → f (g a a') ≡ g' (f a) (f a')) (x y : α / Kernel f) → kernel_map (kernel_lift₂ f g g' h x y) ≡ g' (kernel_map x) (kernel_map y)",
+    "statement": "{ℓ κ} {α : Type ℓ} {β : Type κ} (βset : IsSet β) (f : α → β) → (g : α → α → α) (g' : β → β → β) (h : (a a' : α) → f (g a a') ≡ g' (f a) (f a')) (x y : α / Kernel f) → kernel_map βset f (kernel_lift₂ f g g' h x y) ≡ g' (kernel_map βset f x) (kernel_map βset f y)",
     "names": [
       "std.Quot./",
       "IsSet",
@@ -2537,7 +2537,7 @@
       "std.Quot.Lemmas.kernel_map",
       "std.Path.≡"
     ],
-    "fingerprint": "3d969f719963bf182b770c6b41a78a42db78069930065ca3ed18777dae54c285",
+    "fingerprint": "a67688b5ad9f329c4c028bcdf7a39d3b6ed60d1426966ace60014c920f82254c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

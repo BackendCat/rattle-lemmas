@@ -137,7 +137,7 @@
     "module": "solver.Tauto",
     "path": "antt/lib/solver/src/Tauto.antt",
     "line": 361,
-    "statement": "{ℓ κ} {Ω : Type ℓ} (L : Logic {ℓ, κ} Ω) → (ρ : List Ω) (τ : List (Type κ)) → {μ} → (f g : Claims) → Holds (follows f g) → say {0} ρ τ f → ¬ ¬ say {μ} ρ τ g",
+    "statement": "{ℓ κ} {Ω : Type ℓ} (L : Logic {ℓ, κ} Ω) → (ρ : List Ω) (τ : List (Type κ)) → {μ} → (f g : Claims) → Holds (follows f g) → say {0} L ρ τ f → ¬ ¬ (say {μ} L) ρ τ g",
     "names": [
       "solver.Tauto.Claims",
       "solver.Algebra.Holds",
@@ -147,7 +147,7 @@
       "say",
       "¬"
     ],
-    "fingerprint": "5968c14a36d62773613dffe99d40b7bc5a7f397bb908bbc63f4a1d2a1eed36c0",
+    "fingerprint": "d3543834a6fa300f1104c45fca06323a18c0fda1e215c3d565f93005f77baefc",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

@@ -9602,14 +9602,14 @@
     "module": "std.List",
     "path": "antt/lib/src/List.antt",
     "line": 911,
-    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → (a : A) → idx_of a [] ≡ zero",
+    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → (a : A) → idx_of dec a [] ≡ zero",
     "names": [
       "Dec",
       "std.List.idx_of",
       "std.Nat.zero",
       "std.Path.≡"
     ],
-    "fingerprint": "cd63aa27360d15995dc3c3bb9bd01cac24f49837376ce93bb7689a5c5eeb78b9",
+    "fingerprint": "7e463f3d7e5a224d19d07e8004537dce46ad7c8c1067a44aedbea4f11b36c7fd",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -9631,7 +9631,7 @@
     "module": "std.List",
     "path": "antt/lib/src/List.antt",
     "line": 914,
-    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → (x : A) (xs : List A) (a : A) → idx_of a (x ∷ xs) ≡ ite {C = ℕ} (dec x a) zero (idx_of a xs + one)",
+    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → (x : A) (xs : List A) (a : A) → idx_of dec a (x ∷ xs) ≡ ite {C = ℕ} (dec x a) zero (idx_of dec a xs + one)",
     "names": [
       "std.Nat.+",
       "C",
@@ -9645,7 +9645,7 @@
       "std.List.Defs.∷",
       "std.Path.≡"
     ],
-    "fingerprint": "e45622a7e648bf51bbb3989a9ca85e3b2613d92ec0dbdf79883a1967ec918773",
+    "fingerprint": "50473f29c80423c31512dbdcfe99a1ac591134100a624dde3c6e1e46e58e35f9",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -9667,7 +9667,7 @@
     "module": "std.List",
     "path": "antt/lib/src/List.antt",
     "line": 918,
-    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → (a : A) (l : List A) → idx_of a (a ∷ l) ≡ zero",
+    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → (a : A) (l : List A) → idx_of dec a (a ∷ l) ≡ zero",
     "names": [
       "Dec",
       "std.List.Defs.List",
@@ -9676,7 +9676,7 @@
       "std.List.Defs.∷",
       "std.Path.≡"
     ],
-    "fingerprint": "b0e02df5cb3a3a791e24a884f7e32c9a08cfdb02f3c0db10399b7fd0a7b49bf4",
+    "fingerprint": "6307e485a36118dba980f30f135ad02f45c2a414d21b41c266982d24b64cc696",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -9698,7 +9698,7 @@
     "module": "std.List",
     "path": "antt/lib/src/List.antt",
     "line": 921,
-    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → {a : A} {l : List A} → ¬ Mem a l → idx_of a l ≡ length l",
+    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → {a : A} {l : List A} → ¬ Mem a l → idx_of dec a l ≡ length l",
     "names": [
       "Dec",
       "std.List.Defs.List",
@@ -9708,7 +9708,7 @@
       "¬",
       "std.Path.≡"
     ],
-    "fingerprint": "4529930f0a71add558838923e2be53dce22d56393d5e755b56053116c42663d8",
+    "fingerprint": "0220fb2c3e94c854ebfcce4329bb9c246855eb6c25d300e841789acce080b99c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -9730,7 +9730,7 @@
     "module": "std.List",
     "path": "antt/lib/src/List.antt",
     "line": 926,
-    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → (d : Dec (x ≡ a)) → idx_of a xs ≡ length xs → ite {C = ℕ} d zero (suc (idx_of a xs)) ≡ suc (length xs)",
+    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → (d : Dec (x ≡ a)) → idx_of dec a xs ≡ length xs → ite {C = ℕ} d zero (suc (idx_of dec a xs)) ≡ suc (length xs)",
     "names": [
       "C",
       "Dec",
@@ -9745,7 +9745,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "f61afcf4e44afcd041ae3df1c11b001d98b1125da6e5df6b40ddc53f8d9c926a",
+    "fingerprint": "51bfcfa48f8c3e667203ec2ec6e80e50f405c3c62f4b560f38b65d564bac8a63",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -9759,7 +9759,7 @@
     "module": "std.List",
     "path": "antt/lib/src/List.antt",
     "line": 932,
-    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → {a : A} {l : List A} → Mem a l → idx_of a l < length l",
+    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → {a : A} {l : List A} → Mem a l → idx_of dec a l < length l",
     "names": [
       "std.Nat.<",
       "Dec",
@@ -9769,7 +9769,7 @@
       "std.List.Defs.length",
       "std.Path.≡"
     ],
-    "fingerprint": "c102f28c7589a1a7e7a294f8689dc957f5bf633c7f5d1d54498cb1495066a6f1",
+    "fingerprint": "20defd242cc90ef7e758cd8899ce8279c10de345577a3e6b328e0e403f308172",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -9791,7 +9791,7 @@
     "module": "std.List",
     "path": "antt/lib/src/List.antt",
     "line": 937,
-    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → (d : Dec (x ≡ a)) → (Mem a xs → idx_of a xs < length xs) → ite {C = ℕ} d zero (suc (idx_of a xs)) < suc (length xs)",
+    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → (d : Dec (x ≡ a)) → (Mem a xs → idx_of dec a xs < length xs) → ite {C = ℕ} d zero (suc (idx_of dec a xs)) < suc (length xs)",
     "names": [
       "std.Nat.<",
       "C",
@@ -9808,7 +9808,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "dc69156ac18ba15f48db74676b30fececade010e7fe72d1a5a58cc1556477a73",
+    "fingerprint": "67e71c12246234bc5ba839d474e68641d8223257d87ebb2baae11acf44dd0556",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -9822,7 +9822,7 @@
     "module": "std.List",
     "path": "antt/lib/src/List.antt",
     "line": 943,
-    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → (l : List A) (a : A) → idx_of a l ≤ length l",
+    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → (l : List A) (a : A) → idx_of dec a l ≤ length l",
     "names": [
       "Dec",
       "std.List.Defs.List",
@@ -9831,7 +9831,7 @@
       "std.Path.≡",
       "std.Nat.≤"
     ],
-    "fingerprint": "c3c82fa5633537d650359988c9c99c485ccccccdcf116ae39b1dd140d81b8d75",
+    "fingerprint": "13bc4192a0ff4afc826ce96568602f8a9bc1c357d98a7627f6114744a5f2cc99",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -9853,7 +9853,7 @@
     "module": "std.List",
     "path": "antt/lib/src/List.antt",
     "line": 947,
-    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → (d : Dec (x ≡ a)) → idx_of a xs ≤ length xs → ite {C = ℕ} d zero (suc (idx_of a xs)) ≤ suc (length xs)",
+    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → (d : Dec (x ≡ a)) → idx_of dec a xs ≤ length xs → ite {C = ℕ} d zero (suc (idx_of dec a xs)) ≤ suc (length xs)",
     "names": [
       "C",
       "Dec",
@@ -9869,7 +9869,7 @@
       "std.Path.≡",
       "std.Nat.≤"
     ],
-    "fingerprint": "03a3c6c7c81fd62696f7c190d5e5720beaea7a618098a3fcfddb2f268ff029c4",
+    "fingerprint": "8bef3064bf6e3b4bd39b6e639a908294b40f8c93b19dd212dc3ff7af0487826c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -9883,7 +9883,7 @@
     "module": "std.List",
     "path": "antt/lib/src/List.antt",
     "line": 953,
-    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → {a : A} {l : List A} → idx_of a l < length l → Mem a l",
+    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → {a : A} {l : List A} → idx_of dec a l < length l → Mem a l",
     "names": [
       "std.Nat.<",
       "Dec",
@@ -9893,7 +9893,7 @@
       "std.List.Defs.length",
       "std.Path.≡"
     ],
-    "fingerprint": "db176bf425b84d1f151dbd566af10b7179791f3752f0c5c5c758af1ff1d5c664",
+    "fingerprint": "7d158d71432a32ccae6817b781ece941f5a35afa268fd2be257ea95144ee9e14",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -9915,7 +9915,7 @@
     "module": "std.List",
     "path": "antt/lib/src/List.antt",
     "line": 958,
-    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → (d : Dec (x ≡ a)) → (idx_of a xs < length xs → Mem a xs) → ite {C = ℕ} d zero (suc (idx_of a xs)) < suc (length xs) → Mem a (x ∷ xs)",
+    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → (d : Dec (x ≡ a)) → (idx_of dec a xs < length xs → Mem a xs) → ite {C = ℕ} d zero (suc (idx_of dec a xs)) < suc (length xs) → Mem a (x ∷ xs)",
     "names": [
       "std.Nat.<",
       "C",
@@ -9933,7 +9933,7 @@
       "std.List.Defs.∷",
       "std.Path.≡"
     ],
-    "fingerprint": "3488465f29e8607bc56cb3420f113d92f36b05dac983c9f4d763f8ecb83fac34",
+    "fingerprint": "0bdf859c379a191cab5c78320c3096969e11c9ece32dfd072e71ccd57f2f3c5f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -9947,7 +9947,7 @@
     "module": "std.List",
     "path": "antt/lib/src/List.antt",
     "line": 965,
-    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → {l : List A} {a : A} → (idx_of a l < length l) ↔ Mem a l",
+    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → {l : List A} {a : A} → (idx_of dec a l < length l) ↔ Mem a l",
     "names": [
       "std.Nat.<",
       "Dec",
@@ -9958,7 +9958,7 @@
       "std.Logic.↔",
       "std.Path.≡"
     ],
-    "fingerprint": "8abd7d4eab4c95870a6ac7f96eec51f8d8373e85c984731cadd9980848be0845",
+    "fingerprint": "4ea5201f9b9e0e0feb9d01b7fd86154610bb9c18e76fe985b33ca0b570f495a9",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -9980,7 +9980,7 @@
     "module": "std.List",
     "path": "antt/lib/src/List.antt",
     "line": 968,
-    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → {a : A} (l : List A) (h : idx_of a l < length l) → get_elem l (idx_of a l) h ≡ a",
+    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → {a : A} (l : List A) (h : idx_of dec a l < length l) → get_elem l (idx_of dec a l) h ≡ a",
     "names": [
       "std.Nat.<",
       "Dec",
@@ -9990,7 +9990,7 @@
       "std.List.Defs.length",
       "std.Path.≡"
     ],
-    "fingerprint": "2a58dcc8e9b5399795b33b4e9b8de766e56395c84da7cb6bc3a11f6f758bfe45",
+    "fingerprint": "afd9cb5f8db4f9f64a3b04d71a509d5dde44cf61a2ab839ca6d445f464e7b0aa",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -10012,7 +10012,7 @@
     "module": "std.List",
     "path": "antt/lib/src/List.antt",
     "line": 974,
-    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → (d : Dec (x ≡ a)) → ((h' : idx_of a xs < length xs) → get_elem xs (idx_of a xs) h' ≡ a) → (h' : ite {C = ℕ} d zero (suc (idx_of a xs)) < suc (length xs)) → get_elem (x ∷ xs) (ite {C = ℕ} d zero (suc (idx_of a xs))) h' ≡ a",
+    "statement": "{ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) → (d : Dec (x ≡ a)) → ((h' : idx_of dec a xs < length xs) → get_elem xs (idx_of dec a xs) h' ≡ a) → (h' : ite {C = ℕ} d zero (suc (idx_of dec a xs)) < suc (length xs)) → get_elem (x ∷ xs) (ite {C = ℕ} d zero (suc (idx_of dec a xs))) h' ≡ a",
     "names": [
       "std.Nat.<",
       "C",
@@ -10030,7 +10030,7 @@
       "std.List.Defs.∷",
       "std.Path.≡"
     ],
-    "fingerprint": "cbcb44b321e34447cdea5cc88b92f1e6954d8021780ad4775634d5f36d20943c",
+    "fingerprint": "a4b1a824a5ec995a963c23f22a1d535c01ad514a06fba7e1ef5c5aa3571bb8e1",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -18984,126 +18984,6 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.sum-append@3601",
-    "name": "sum-append",
-    "area": "List",
-    "module": "std.List",
-    "path": "antt/lib/src/List.antt",
-    "line": 3601,
-    "statement": "{ℓ} {A : Type ℓ} (◌⊕◌ : A → A → A) (𝟘 : A) → ((a : A) → 𝟘 ⊕ a ≡ a) → ((a b c : A) → (a ⊕ b) ⊕ c ≡ a ⊕ (b ⊕ c)) → (l₁ l₂ : List A) → sum (l₁ ++ l₂) ≡ sum l₁ ⊕ sum l₂",
-    "names": [
-      "std.List.Defs.++",
-      "std.List.Defs.List",
-      "std.List.sum",
-      "std.Path.≡",
-      "⊕"
-    ],
-    "fingerprint": "1c2519e0e1d4ccb2806469d2da501a037fa4c708f0b773ae3c97fe305bae4c3a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "std.List",
-      "name": "sum-append"
-    },
-    "import": "from std.List use sum-append",
-    "mount": {
-      "std": "antt/lib"
-    }
-  },
-  {
-    "id": "std.List.sum-reverse@3613",
-    "name": "sum-reverse",
-    "area": "List",
-    "module": "std.List",
-    "path": "antt/lib/src/List.antt",
-    "line": 3613,
-    "statement": "{ℓ} {A : Type ℓ} (◌⊕◌ : A → A → A) (𝟘 : A) → ((a : A) → 𝟘 ⊕ a ≡ a) → ((a b c : A) → (a ⊕ b) ⊕ c ≡ a ⊕ (b ⊕ c)) → ((a b : A) → a ⊕ b ≡ b ⊕ a) → (l : List A) → sum (reverse l) ≡ sum l",
-    "names": [
-      "std.List.Defs.List",
-      "std.List.Defs.reverse",
-      "std.List.sum",
-      "std.Path.≡",
-      "⊕"
-    ],
-    "fingerprint": "3e3b69db29f10eb9672e6dc25cc9953cb69df0cadcd342114667b4b3625fa14d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "std.List",
-      "name": "sum-reverse"
-    },
-    "import": "from std.List use sum-reverse",
-    "mount": {
-      "std": "antt/lib"
-    }
-  },
-  {
-    "id": "std.List.prod-append@3635",
-    "name": "prod-append",
-    "area": "List",
-    "module": "std.List",
-    "path": "antt/lib/src/List.antt",
-    "line": 3635,
-    "statement": "{ℓ} {A : Type ℓ} (◌⊗◌ : A → A → A) (𝟙 : A) → ((a : A) → 𝟙 ⊗ a ≡ a) → ((a b c : A) → (a ⊗ b) ⊗ c ≡ a ⊗ (b ⊗ c)) → (l₁ l₂ : List A) → prod (l₁ ++ l₂) ≡ prod l₁ ⊗ prod l₂",
-    "names": [
-      "std.List.Defs.++",
-      "std.List.Defs.List",
-      "std.List.prod",
-      "std.Path.≡",
-      "⊗"
-    ],
-    "fingerprint": "c15d5a128d4771b573c20114a06e9d56c719e12fa1772f323ef5020b39a066c9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "std.List",
-      "name": "prod-append"
-    },
-    "import": "from std.List use prod-append",
-    "mount": {
-      "std": "antt/lib"
-    }
-  },
-  {
-    "id": "std.List.prod-reverse@3642",
-    "name": "prod-reverse",
-    "area": "List",
-    "module": "std.List",
-    "path": "antt/lib/src/List.antt",
-    "line": 3642,
-    "statement": "{ℓ} {A : Type ℓ} (◌⊗◌ : A → A → A) (𝟙 : A) → ((a : A) → 𝟙 ⊗ a ≡ a) → ((a b c : A) → (a ⊗ b) ⊗ c ≡ a ⊗ (b ⊗ c)) → ((a b : A) → a ⊗ b ≡ b ⊗ a) → (l : List A) → prod (reverse l) ≡ prod l",
-    "names": [
-      "std.List.Defs.List",
-      "std.List.prod",
-      "std.List.Defs.reverse",
-      "std.Path.≡",
-      "⊗"
-    ],
-    "fingerprint": "49307306f2568edc0d23f684839d27e0a20419e334118ecb1ee2c4dbc87c9cd9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "std.List",
-      "name": "prod-reverse"
-    },
-    "import": "from std.List use prod-reverse",
-    "mount": {
-      "std": "antt/lib"
-    }
-  },
-  {
     "id": "std.List.sum-append-nat@3650",
     "name": "sum-append-nat",
     "area": "List",
@@ -22904,7 +22784,7 @@
     "module": "std.List.Defs.PermD",
     "path": "antt/lib/src/List/Defs/PermD.antt",
     "line": 233,
-    "statement": "{ℓ κ} {A : Type ℓ} {B : Type κ} (f : A → Option B) → {X Y : List B} (o o' : Option B) → o ≡ o' → Permᴰ X Y → Permᴰ (E o X) (E o' Y)",
+    "statement": "{ℓ κ} {A : Type ℓ} {B : Type κ} (f : A → Option B) → {X Y : List B} (o o' : Option B) → o ≡ o' → Permᴰ X Y → Permᴰ (E f o X) (E f o' Y)",
     "names": [
       "E",
       "std.List.Defs.List",
@@ -22912,7 +22792,7 @@
       "std.List.Defs.PermD.Permᴰ",
       "std.Path.≡"
     ],
-    "fingerprint": "eeec37b3fd18ca6104cf49fd950b71c67109ba094cce4406ce63f290002b8311",
+    "fingerprint": "f75bfe6d98701e6293dfa8d119d574ddb2096573632e3772afbe9c30c3bf1ddc",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -22926,14 +22806,14 @@
     "module": "std.List.Defs.PermD",
     "path": "antt/lib/src/List/Defs/PermD.antt",
     "line": 241,
-    "statement": "{ℓ κ} {A : Type ℓ} {B : Type κ} (f : A → Option B) → (oa ob : Option B) (T : List B) → Permᴰ (E oa (E ob T)) (E ob (E oa T))",
+    "statement": "{ℓ κ} {A : Type ℓ} {B : Type κ} (f : A → Option B) → (oa ob : Option B) (T : List B) → Permᴰ (E f oa (E f ob T)) (E f ob (E f oa T))",
     "names": [
       "E",
       "std.List.Defs.List",
       "std.Option.Option",
       "std.List.Defs.PermD.Permᴰ"
     ],
-    "fingerprint": "ff359949dbff79541d369e4f8f0f3464f4a68024601f4be42f335d348be6a985",
+    "fingerprint": "f3a15f83747fa5f4a69db81ec0313fb0c04cb012f35a472e89920d79449dc8fd",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -24639,7 +24519,7 @@
     "module": "std.List.Membership",
     "path": "antt/lib/src/List/Membership.antt",
     "line": 78,
-    "statement": "{A : Type ℓ} → (dec : (x y : A) → Dec (x ≡ y)) → {a : A} {l : List A} → Mem a l → insert a l ≡ l",
+    "statement": "{A : Type ℓ} → (dec : (x y : A) → Dec (x ≡ y)) → {a : A} {l : List A} → Mem a l → insert dec a l ≡ l",
     "names": [
       "Dec",
       "std.List.Defs.List",
@@ -24648,7 +24528,7 @@
       "ℓ",
       "std.Path.≡"
     ],
-    "fingerprint": "0ed19d707dc997874afe1bb97df2306aaf8822c48e43028534c0567fea549dcb",
+    "fingerprint": "f9c8315a214b2f3e586eb50ea8dde2de1b34e5a83b4a62f20b6d982137ed2a73",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -24670,7 +24550,7 @@
     "module": "std.List.Membership",
     "path": "antt/lib/src/List/Membership.antt",
     "line": 81,
-    "statement": "{A : Type ℓ} → (dec : (x y : A) → Dec (x ≡ y)) → {a : A} {l : List A} → ¬ Mem a l → insert a l ≡ a ∷ l",
+    "statement": "{A : Type ℓ} → (dec : (x y : A) → Dec (x ≡ y)) → {a : A} {l : List A} → ¬ Mem a l → insert dec a l ≡ a ∷ l",
     "names": [
       "Dec",
       "std.List.Defs.List",
@@ -24681,7 +24561,7 @@
       "std.List.Defs.∷",
       "std.Path.≡"
     ],
-    "fingerprint": "9f0cf08a40d6e066be0f0b69221ce9fc8ef5731ede922889aa756f13d08fbf14",
+    "fingerprint": "f15082b644189a6f795791b395c390e9c064bd7c2db5b02bebf842118b1e9f2e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -24891,32 +24771,6 @@
       "name": "rfl"
     },
     "import": "from std.List.Perm use rfl",
-    "mount": {
-      "std": "antt/lib"
-    }
-  },
-  {
-    "id": "std.List.Permutation.nil@51",
-    "name": "nil",
-    "area": "List",
-    "module": "std.List.Permutation",
-    "path": "antt/lib/src/List/Permutation.antt",
-    "line": 51,
-    "statement": "{ℓ} {A : Type ℓ} → Perm [] []",
-    "names": [
-      "std.List.Permutation.Perm"
-    ],
-    "fingerprint": "873ca93c089841c02c34e2cf187f13943075dbddcd9d8335596369121706a2d7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "std.List.Perm",
-      "name": "nil"
-    },
-    "import": "from std.List.Perm use nil",
     "mount": {
       "std": "antt/lib"
     }

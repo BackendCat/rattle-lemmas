@@ -226,52 +226,13 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Inverse.value-inverse@191",
-    "name": "value-inverse",
-    "area": "Inverse",
-    "module": "solver.Inverse",
-    "path": "antt/lib/solver/src/Inverse.antt",
-    "line": 191,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} (D : Semifield R) {K : Numbers C} (φ : Cast D.semiring K) (ρ : List R) (σ : List ℕ) → (f : C → C) (cast-inv : (c : C) → φ.cast (f c) ≡ inv (φ.cast c)) (cast-ne-zero : (c : C) → ¬ Holds (K.is_zero c) → φ.cast c ≢ 𝟘) → (p : Poly C) → value φ ρ σ (inverse K f p) ≡ inv (value φ ρ σ p)",
-    "names": [
-      "solver.Algebra.Cast",
-      "solver.Algebra.Holds",
-      "std.List.List",
-      "solver.Algebra.Numbers",
-      "solver.Poly.Poly",
-      "solver.Algebra.Semifield",
-      "inv",
-      "solver.Inverse.inverse",
-      "solver.Value.value",
-      "¬",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡",
-      "std.Logic.≢",
-      "𝟘"
-    ],
-    "fingerprint": "45273750af5f727d356e7845d833fd2684b9c2407f548a2337e0aa9707f4bf2b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Inverse",
-      "name": "value-inverse"
-    },
-    "import": "from solver.Inverse use value-inverse",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
     "id": "solver.Inverse.value-reciprocal@225",
     "name": "value-reciprocal",
     "area": "Inverse",
     "module": "solver.Inverse",
     "path": "antt/lib/solver/src/Inverse.antt",
     "line": 225,
-    "statement": "{ℓ} {R : Type ℓ} (F : Field R) (one-ne-zero : F.ring.semiring.𝟙 ≢ F.ring.semiring.𝟘) (ρ : List R) (σ : List ℕ) → (c : Z) → value φ ρ σ (reciprocal c) ≡ inv (φ.cast c)",
+    "statement": "{ℓ} {R : Type ℓ} (F : Field R) (one-ne-zero : F.ring.semiring.𝟙 ≢ F.ring.semiring.𝟘) (ρ : List R) (σ : List ℕ) → (c : Z) → value (φ F one-ne-zero ρ σ) ρ σ (reciprocal c) ≡ inv (φ.cast c)",
     "names": [
       "solver.Algebra.Field",
       "std.List.List",
@@ -285,7 +246,7 @@
       "std.Path.≡",
       "std.Logic.≢"
     ],
-    "fingerprint": "05a5a23fe368265f39bc8a35b477dacf6bc8cf6872800f46647903a607f79f76",
+    "fingerprint": "b6c9a5a3472b97c3fd6b75b4d0527eae6b65cd31c1d3c09e5708d2e7e4ef2952",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -299,7 +260,7 @@
     "module": "solver.Inverse",
     "path": "antt/lib/solver/src/Inverse.antt",
     "line": 234,
-    "statement": "{ℓ} {R : Type ℓ} (F : Field R) (one-ne-zero : F.ring.semiring.𝟙 ≢ F.ring.semiring.𝟘) (ρ : List R) (σ : List ℕ) → (c : Z) → base φ ρ σ (turned c) ≡ inv (φ.cast c)",
+    "statement": "{ℓ} {R : Type ℓ} (F : Field R) (one-ne-zero : F.ring.semiring.𝟙 ≢ F.ring.semiring.𝟘) (ρ : List R) (σ : List ℕ) → (c : Z) → base (φ F one-ne-zero ρ σ) ρ σ (turned c) ≡ inv (φ.cast c)",
     "names": [
       "solver.Algebra.Field",
       "std.List.List",
@@ -313,48 +274,12 @@
       "std.Path.≡",
       "std.Logic.≢"
     ],
-    "fingerprint": "e84f8719218249c2cf1ecc2cdcba8940a23d3a5cc158f74eae1cd8179a1fd361",
+    "fingerprint": "d5e9a8d1e6f980996e0694c9676858c7d33da26e5c36107a8d7af6d839fb254b",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "solver.Inverse.value-integer_inverse@241",
-    "name": "value-integer_inverse",
-    "area": "Inverse",
-    "module": "solver.Inverse",
-    "path": "antt/lib/solver/src/Inverse.antt",
-    "line": 241,
-    "statement": "{ℓ} {R : Type ℓ} (F : Field R) (one-ne-zero : F.ring.semiring.𝟙 ≢ F.ring.semiring.𝟘) (ρ : List R) (σ : List ℕ) → (p : Poly Z) → value φ ρ σ (integer_inverse p) ≡ inv (value φ ρ σ p)",
-    "names": [
-      "solver.Algebra.Field",
-      "std.List.List",
-      "solver.Poly.Poly",
-      "solver.Numbers.Z.Z",
-      "solver.Inverse.integer_inverse",
-      "inv",
-      "solver.Value.value",
-      "solver.Inverse.φ",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡",
-      "std.Logic.≢"
-    ],
-    "fingerprint": "877be9e2f0f1abdc5e1ce5df724be4d8bf99edc72dac92d5df85924df33e8206",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Inverse",
-      "name": "value-integer_inverse"
-    },
-    "import": "from solver.Inverse use value-integer_inverse",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
   },
   {
     "id": "solver.Inverse.value-natural_reciprocal@262",
@@ -363,7 +288,7 @@
     "module": "solver.Inverse",
     "path": "antt/lib/solver/src/Inverse.antt",
     "line": 262,
-    "statement": "{ℓ} {R : Type ℓ} (D : Semifield R) (ρ : List R) (σ : List ℕ) → (n : ℕ) → value ψ ρ σ (natural_reciprocal n) ≡ inv (nat n)",
+    "statement": "{ℓ} {R : Type ℓ} (D : Semifield R) (ρ : List R) (σ : List ℕ) → (n : ℕ) → value (ψ D ρ σ) ρ σ (natural_reciprocal n) ≡ inv (nat n)",
     "names": [
       "std.List.List",
       "solver.Algebra.Semifield",
@@ -375,45 +300,11 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "06a7e8e7efe618e3c035feb0e305fd410b79080ed134ff62bc898341b82aa236",
+    "fingerprint": "efea64ecf8dc2f3ab4192e83e27e3844daaa6ddbb2a3d7fd201f32fdae92ec34",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "solver.Inverse.value-natural_inverse@265",
-    "name": "value-natural_inverse",
-    "area": "Inverse",
-    "module": "solver.Inverse",
-    "path": "antt/lib/solver/src/Inverse.antt",
-    "line": 265,
-    "statement": "{ℓ} {R : Type ℓ} (D : Semifield R) (ρ : List R) (σ : List ℕ) → (p : Poly ℕ) → value ψ ρ σ (natural_inverse p) ≡ inv (value ψ ρ σ p)",
-    "names": [
-      "std.List.List",
-      "solver.Poly.Poly",
-      "solver.Algebra.Semifield",
-      "inv",
-      "solver.Inverse.natural_inverse",
-      "solver.Value.value",
-      "solver.Inverse.ψ",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "171ba84440dc6461dd41adcbd8e3071c0265beb06143651d831309fd5b3d4723",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Inverse",
-      "name": "value-natural_inverse"
-    },
-    "import": "from solver.Inverse use value-natural_inverse",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
   }
 ]

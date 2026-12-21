@@ -6,13 +6,13 @@
     "module": "reals_classical.Classical",
     "path": "antt/lib/reals-classical/src/Classical.antt",
     "line": 33,
-    "statement": "{κ} (P : ℕ → Type κ) → IsProp Least",
+    "statement": "{κ} (P : ℕ → Type κ) → IsProp (Least P)",
     "names": [
       "IsProp",
       "reals_classical.Classical.Least",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "81c1bf83b033b7b467b32626363cc5a3613d246f98c740e72a42b95338e6383b",
+    "fingerprint": "0e5f38e9f01dd93312ffa51a607d0731b063b92c5a2f82f7c45546b8db97b4fe",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

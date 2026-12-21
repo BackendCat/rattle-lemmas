@@ -3807,7 +3807,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 290,
-    "statement": "(n : ℤ) {d : ℕ} (p : 0 <ₙ d) → of_nat g Z.∣ n",
+    "statement": "(n : ℤ) {d : ℕ} (p : 0 <ₙ d) → of_nat (g n p) Z.∣ n",
     "names": [
       "Prim.Native.Nat.<",
       "Z.∣",
@@ -3816,7 +3816,7 @@
       "Prim.Native.Nat.ℕ",
       "native.Int.ℤ"
     ],
-    "fingerprint": "e8e4f629e32cc6634e992b8c149e89e1e41a247a2e6780fbd2a3190a55786274",
+    "fingerprint": "4bf341c246432b53d0392f68d3003a0e4f5b9297003f35c5afe4c9145b6174a9",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -3830,7 +3830,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 293,
-    "statement": "(n : ℤ) {d : ℕ} (p : 0 <ₙ d) → d N./ g *ₙ g ≡ d",
+    "statement": "(n : ℤ) {d : ℕ} (p : 0 <ₙ d) → d N./ (g n p) *ₙ (g n p) ≡ d",
     "names": [
       "Prim.Native.Nat.*",
       "Prim.Native.Nat.<",
@@ -3840,7 +3840,7 @@
       "native.Int.ℤ",
       "std.Path.≡"
     ],
-    "fingerprint": "9277705d5bbb3b8c79cb2353b80d0c1df83b8777dc16a343f5ea725ab42ffc05",
+    "fingerprint": "036c842a838da7737ef6709e734970d82116cfe2881328f9f82c73f8ff3588a9",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -3854,7 +3854,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 296,
-    "statement": "(n : ℤ) {d : ℕ} (p : 0 <ₙ d) → 0 <ₙ d N./ g",
+    "statement": "(n : ℤ) {d : ℕ} (p : 0 <ₙ d) → 0 <ₙ d N./ (g n p)",
     "names": [
       "Prim.Native.Nat.<",
       "N./",
@@ -3862,7 +3862,7 @@
       "Prim.Native.Nat.ℕ",
       "native.Int.ℤ"
     ],
-    "fingerprint": "4c4e82748d6ae00a3bee487cf34aa986b7b65422b505c3b571c8c4bde0058759",
+    "fingerprint": "68b30821ceb7be796dac170b2b188b0111fc1f2aa9b2f50006cc01a44c61d554",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -3876,7 +3876,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 299,
-    "statement": "(n : ℤ) {d : ℕ} (p : 0 <ₙ d) → fraction n d ≡ fraction (n /ᶻ of_nat g) (d N./ g)",
+    "statement": "(n : ℤ) {d : ℕ} (p : 0 <ₙ d) → fraction n d ≡ fraction (n /ᶻ of_nat (g n p)) (d N./ (g n p))",
     "names": [
       "native.Int./",
       "Prim.Native.Nat.<",
@@ -3888,7 +3888,7 @@
       "native.Int.ℤ",
       "std.Path.≡"
     ],
-    "fingerprint": "8d4c688c30287e1b6b1e198baee8b84522a30b7b5e462e88b87b7a098d0a0321",
+    "fingerprint": "a8b52802d797897379ae1dfb96d539b2f6783dbf29c3386cf4bf2dfab7e9ac90",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -4489,7 +4489,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 78,
-    "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (a : Frac) → value a * f.fun (bottom a) ≡ f.fun (top a)",
+    "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (a : Frac) → value 𝓡 f unit a * f.fun (bottom a) ≡ f.fun (top a)",
     "names": [
       "*",
       "std.Algebra.Ring.CommRing",
@@ -4505,7 +4505,7 @@
       "std.Path.≡",
       "std.Logic.≢"
     ],
-    "fingerprint": "f406e72a1fb0ff682a160c0d81b0507b9f4504ecc3daf59eeb0863e8f060d3b1",
+    "fingerprint": "5cc4fd2c3fab1a37711efb0153146dc5114b944ab520de1cf7035b019454bae9",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -4519,7 +4519,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 84,
-    "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (a : Frac) (x : R) → x * f.fun (bottom a) ≡ f.fun (top a) → value a ≡ x",
+    "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (a : Frac) (x : R) → x * f.fun (bottom a) ≡ f.fun (top a) → value 𝓡 f unit a ≡ x",
     "names": [
       "*",
       "std.Algebra.Ring.CommRing",
@@ -4535,7 +4535,7 @@
       "std.Path.≡",
       "std.Logic.≢"
     ],
-    "fingerprint": "aa45e9a9f5c8ac6f48f59d21c61c263fdf1980e6e81ac9227ee011e425a6a2d1",
+    "fingerprint": "445d16e387a44baecf977c9f8f6cc06b8114f6bb70445121d007aee50d6fa4e8",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -4549,7 +4549,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 87,
-    "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (a b : Frac) → Frac.Same a b → value a ≡ value b",
+    "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (a b : Frac) → Frac.Same a b → value 𝓡 f unit a ≡ value 𝓡 f unit b",
     "names": [
       "std.Algebra.Ring.CommRing",
       "native.Rat.Frac.Frac",
@@ -4563,7 +4563,7 @@
       "std.Path.≡",
       "std.Logic.≢"
     ],
-    "fingerprint": "930dbcae0d41ce854038e97d169c336f09b6eae9cf434e42105394d4e7181628",
+    "fingerprint": "dad436c43a322afd249e80a2b49b329cb9a89755155bed473a5a66158a2377b5",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -4603,7 +4603,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 102,
-    "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (a : Frac) → extend (mk a) * f.fun (of_nat a.den) ≡ f.fun (diff a.plus a.minus)",
+    "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (a : Frac) → extend 𝓡 f unit (mk a) * f.fun (of_nat a.den) ≡ f.fun (diff a.plus a.minus)",
     "names": [
       "*",
       "std.Algebra.Ring.CommRing",
@@ -4620,7 +4620,7 @@
       "std.Path.≡",
       "std.Logic.≢"
     ],
-    "fingerprint": "bdec3f3908d0cf5d9471d7d6d60350bbed67dd6b5a718c2ef439dc0d05095a78",
+    "fingerprint": "98fe22ed47d3a2ff40dab879ba042a124f077629d170180137df451ec5cd1085",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -4634,7 +4634,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 106,
-    "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (n : ℤ) → extend (of_int n) ≡ f.fun n",
+    "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (n : ℤ) → extend 𝓡 f unit (of_int n) ≡ f.fun n",
     "names": [
       "std.Algebra.Ring.CommRing",
       "std.Algebra.Ring.IsUnit",
@@ -4647,7 +4647,7 @@
       "std.Path.≡",
       "std.Logic.≢"
     ],
-    "fingerprint": "55ea11695d5ca646e479fcdc4afb14dd6552dc528136570a50a16e3a544914d7",
+    "fingerprint": "245b6ec1f24074263de5899c6d394b8217c0a3232ccb09e5c54d1f592427586d",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -4661,7 +4661,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 112,
-    "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (x y : ℚ) → extend (x Q.+ y) ≡ extend x + extend y",
+    "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (x y : ℚ) → extend 𝓡 f unit (x Q.+ y) ≡ extend 𝓡 f unit x + (extend 𝓡 f unit) y",
     "names": [
       "+",
       "std.Algebra.Ring.CommRing",
@@ -4676,7 +4676,7 @@
       "std.Path.≡",
       "std.Logic.≢"
     ],
-    "fingerprint": "f8de563b2e95c0390f51598a874114e8002410964f71040cee393fe02225b895",
+    "fingerprint": "2c96ab60e2b9c020321565f4bec11ef4aa670a48df94689df0bf5fb4c2d52fdc",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -4717,7 +4717,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 126,
-    "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (x y : ℚ) → extend (x Q.* y) ≡ extend x * extend y",
+    "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (x y : ℚ) → extend 𝓡 f unit (x Q.* y) ≡ extend 𝓡 f unit x * (extend 𝓡 f unit) y",
     "names": [
       "*",
       "std.Algebra.Ring.CommRing",
@@ -4732,7 +4732,7 @@
       "std.Path.≡",
       "std.Logic.≢"
     ],
-    "fingerprint": "4a0945914fb929f6f3553bacabaac234effa57d583a841c0c013eed1cd9c8cbc",
+    "fingerprint": "b9f9102b0a6f778305efe58fba536c70864b66860ecf286292bcb77d27a55f7c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -4772,7 +4772,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 146,
-    "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (g : RingHom ℚ_ring 𝓡) → ((n : ℤ) → g.fun (of_int n) ≡ f.fun n) → (x : ℚ) → g.fun x ≡ extend x",
+    "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (g : RingHom ℚ_ring 𝓡) → ((n : ℤ) → g.fun (of_int n) ≡ f.fun n) → (x : ℚ) → g.fun x ≡ extend 𝓡 f unit x",
     "names": [
       "std.Algebra.Ring.CommRing",
       "std.Algebra.Ring.IsUnit",
@@ -4787,7 +4787,7 @@
       "std.Path.≡",
       "std.Logic.≢"
     ],
-    "fingerprint": "a2630f2c1b4eb967f6d3ca76473e05ed285daeb77e5217b86c2ea364587eff8d",
+    "fingerprint": "45e75b292570e971657a74e2bb73225126355c8a9dbbf515c519ec1121abe266",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

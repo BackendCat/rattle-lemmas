@@ -6,7 +6,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 49,
-    "statement": "{ℓ} (f : Former {ℓ}) → (n : Count) (v : Row (Mu f) n) → to_row n (of_row n v) ≡ v",
+    "statement": "{ℓ} (f : Former {ℓ}) → (n : Count) (v : Row (Mu f) n) → to_row f n (of_row f n v) ≡ v",
     "names": [
       "std.Former.Count",
       "std.Former.Former",
@@ -16,7 +16,7 @@
       "std.Mu.to_row",
       "std.Path.≡"
     ],
-    "fingerprint": "eadd68bb09b912bfe1d4ea320e1fe56e6dd0f29a96737de9beadd28259eed994",
+    "fingerprint": "a4964178a1bfca78785ed6100190810c2468392a6c1bbb0707994091aa9e0c97",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -38,7 +38,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 53,
-    "statement": "{ℓ} (f : Former {ℓ}) → (n : Count) (k : Mus f n) → of_row n (to_row n k) ≡ k",
+    "statement": "{ℓ} (f : Former {ℓ}) → (n : Count) (k : Mus f n) → of_row f n (to_row f n k) ≡ k",
     "names": [
       "std.Former.Count",
       "std.Former.Former",
@@ -47,7 +47,7 @@
       "std.Mu.to_row",
       "std.Path.≡"
     ],
-    "fingerprint": "5d34ad67a15202e2251e1680bcbe6b83ddb839e931f0afb3a48e4696487cec05",
+    "fingerprint": "e43aca9ca2603874fe0c86830c09ee9ca0753a9b51ff5dfbf5a0b14a8bb0963c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -69,7 +69,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 63,
-    "statement": "{ℓ} (f : Former {ℓ}) → (x : f.Of (Mu f)) → out (roll x) ≡ x",
+    "statement": "{ℓ} (f : Former {ℓ}) → (x : f.Of (Mu f)) → out f (roll f x) ≡ x",
     "names": [
       "std.Former.Former",
       "Mu",
@@ -77,7 +77,7 @@
       "std.Mu.roll",
       "std.Path.≡"
     ],
-    "fingerprint": "0b050497ea6d5e562238491b2f764967825750215a8b930dd996817cbc297b69",
+    "fingerprint": "9bd47199af664b3233a68375dd3abc82bbe6443903167fdf9a39bc03d78a6598",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -99,7 +99,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 69,
-    "statement": "{ℓ} (f : Former {ℓ}) → (t : Mu f) → roll (out t) ≡ t",
+    "statement": "{ℓ} (f : Former {ℓ}) → (t : Mu f) → roll f (out f t) ≡ t",
     "names": [
       "std.Former.Former",
       "Mu",
@@ -107,7 +107,7 @@
       "std.Mu.roll",
       "std.Path.≡"
     ],
-    "fingerprint": "328d86aade544f7548b8d4bb27ea9cb50ceaf6b97dd9d87e4b7b19d578329a41",
+    "fingerprint": "b316fe274ed1ba750ef95a5b67aa976843f8c05edb0e909807e159c69e493d0e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -129,7 +129,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 79,
-    "statement": "{ℓ} (f : Former {ℓ}) → (x : f.Of (Mu f)) → shape_of (roll x) ≡ f.shape (Mu f) x",
+    "statement": "{ℓ} (f : Former {ℓ}) → (x : f.Of (Mu f)) → shape_of f (roll f x) ≡ f.shape (Mu f) x",
     "names": [
       "std.Former.Former",
       "Mu",
@@ -137,7 +137,7 @@
       "std.Mu.shape_of",
       "std.Path.≡"
     ],
-    "fingerprint": "eedf3caf77169e4012e957fc01e5ebab30c860b4ed4bcacf59e1af9c823fc41e",
+    "fingerprint": "83f958024ad9528fc8d8179ddbe0c36be7f8ea4f2e686fa30db03a03f7a0e614",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -159,7 +159,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 83,
-    "statement": "{ℓ} (f : Former {ℓ}) → (t : Mu f) → f.shape (Mu f) (out t) ≡ shape_of t",
+    "statement": "{ℓ} (f : Former {ℓ}) → (t : Mu f) → f.shape (Mu f) (out f t) ≡ shape_of f t",
     "names": [
       "std.Former.Former",
       "Mu",
@@ -167,7 +167,7 @@
       "std.Mu.shape_of",
       "std.Path.≡"
     ],
-    "fingerprint": "00233d040af4efd61dae1213a4559d9a3f3732a5666d0dd2dba7d33e9ef297b1",
+    "fingerprint": "f45f93c42ddb5523f82d0d94296eb5ee31bb1896d71a3fd31e039f0d1df0cd46",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -189,7 +189,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 96,
-    "statement": "{ℓ} (f : Former {ℓ}) → {κ} (A : Type κ) (step : (a : f.Shape) → Row (Mu f) (arity f a) → Row A (arity f a) → A) → (n : Count) (v : Row (Mu f) n) → runs n (of_row n v) ≡ over run n v",
+    "statement": "{ℓ} (f : Former {ℓ}) → {κ} (A : Type κ) (step : (a : f.Shape) → Row (Mu f) (arity f a) → Row A (arity f a) → A) → (n : Count) (v : Row (Mu f) n) → runs f A step n (of_row f n v) ≡ over (run f A step) n v",
     "names": [
       "std.Former.Count",
       "std.Former.Former",
@@ -202,7 +202,7 @@
       "std.Mu.runs",
       "std.Path.≡"
     ],
-    "fingerprint": "3a7dd500efa33c770e70a953934231741f82ebb91def05694353b601eaa29964",
+    "fingerprint": "0f10a7144eb32dc3ad2d8cb0f63be2df9068a4fd7dce5ba0d5b6f907894e2ce1",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -216,7 +216,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 103,
-    "statement": "{ℓ} (f : Former {ℓ}) → {κ} (A : Type κ) (step : (a : f.Shape) → Row (Mu f) (arity f a) → Row A (arity f a) → A) → (x : f.Of (Mu f)) → rec (roll x) ≡ step (f.shape (Mu f) x) (children f (Mu f) x) (over rec _ (children f (Mu f) x))",
+    "statement": "{ℓ} (f : Former {ℓ}) → {κ} (A : Type κ) (step : (a : f.Shape) → Row (Mu f) (arity f a) → Row A (arity f a) → A) → (x : f.Of (Mu f)) → rec f A step (roll f x) ≡ step (f.shape (Mu f) x) (children f (Mu f) x) (over (rec f A step) _ (children f (Mu f) x))",
     "names": [
       "std.Former.Former",
       "Mu",
@@ -228,7 +228,7 @@
       "std.Mu.roll",
       "std.Path.≡"
     ],
-    "fingerprint": "d33e9d7f44d64bc58bce51f026136710197f559ffd4a9a5096b66238474bce2a",
+    "fingerprint": "bbad2e38ea034d77e2e8e7f3541eb590ae04ca09824655ca55b2face1d9e29a4",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -250,7 +250,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 122,
-    "statement": "{ℓ} (f : Former {ℓ}) → {κ} (P : Mu f → Type κ) (step : (x : f.Of (Mu f)) → All P _ (children f (Mu f) x) → P (roll x)) → (n : Count) (k : Mus f n) → All P n (to_row n k)",
+    "statement": "{ℓ} (f : Former {ℓ}) → {κ} (P : Mu f → Type κ) (step : (x : f.Of (Mu f)) → All P _ (children f (Mu f) x) → P (roll f x)) → (n : Count) (k : Mus f n) → All P n (to_row f n k)",
     "names": [
       "std.Former.All",
       "std.Former.Count",
@@ -261,7 +261,7 @@
       "std.Mu.roll",
       "std.Mu.to_row"
     ],
-    "fingerprint": "0ab1b56adaad0f87ba5a0e1210001e5752f34f6991419f3fbacf26a21a6ac14e",
+    "fingerprint": "8fd812b9983699cd196992d2eb9b6c10fe475af06de5e3aa34582089f05bf9d7",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -283,7 +283,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 130,
-    "statement": "{ℓ} (f : Former {ℓ}) → (A : Type ℓ) (alg : f.Of A → A) → (x : f.Of (Mu f)) → fold (roll x) ≡ alg (f.map (Mu f) A fold x)",
+    "statement": "{ℓ} (f : Former {ℓ}) → (A : Type ℓ) (alg : f.Of A → A) → (x : f.Of (Mu f)) → fold f A alg (roll f x) ≡ alg (f.map (Mu f) A (fold f A alg) x)",
     "names": [
       "std.Former.Former",
       "Mu",
@@ -291,7 +291,7 @@
       "std.Mu.roll",
       "std.Path.≡"
     ],
-    "fingerprint": "37736f1f8a4cdffc6d47c618fa9d118ca0c5b1e043428eecddddf9ae38c890da",
+    "fingerprint": "7bf392563339b3178f82f8d002af8a056320350c4eb9d2de34d3f043ed7f9e78",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -337,7 +337,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 141,
-    "statement": "{ℓ} (f : Former {ℓ}) → (A : Type ℓ) (alg : f.Of A → A) → (h : Mu f → A) → ((x : f.Of (Mu f)) → h (roll x) ≡ alg (f.map (Mu f) A h x)) → (t : Mu f) → h t ≡ fold t",
+    "statement": "{ℓ} (f : Former {ℓ}) → (A : Type ℓ) (alg : f.Of A → A) → (h : Mu f → A) → ((x : f.Of (Mu f)) → h (roll f x) ≡ alg (f.map (Mu f) A h x)) → (t : Mu f) → h t ≡ fold f A alg t",
     "names": [
       "std.Former.Former",
       "Mu",
@@ -345,7 +345,7 @@
       "std.Mu.roll",
       "std.Path.≡"
     ],
-    "fingerprint": "d133c177131c612ed67f3298651f041b6b6664758dd1c556615f16f3a0d33e33",
+    "fingerprint": "c960f5dfb6aec7c4c0d0ab75d3721f38dc1ec61d60209710564e534752898437",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -367,7 +367,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 155,
-    "statement": "{ℓ} (f : Former {ℓ}) → (A : Type ℓ) (alg : f.Of A → A) → IsSet A → IsContr ((h : Mu f → A) × ((x : f.Of (Mu f)) → h (roll x) ≡ alg (f.map (Mu f) A h x)))",
+    "statement": "{ℓ} (f : Former {ℓ}) → (A : Type ℓ) (alg : f.Of A → A) → IsSet A → IsContr ((h : Mu f → A) × ((x : f.Of (Mu f)) → h (roll f x) ≡ alg (f.map (Mu f) A h x)))",
     "names": [
       "std.Former.Former",
       "IsContr",
@@ -377,7 +377,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "317ebad6db1c3525827dc7f4bacd1597dd8c33221290551f53516d0f7ca47bf5",
+    "fingerprint": "e301588ca82455d1bea7c7231ab4d6a3717686d148abfc31356ec6836e58e91b",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -424,7 +424,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 175,
-    "statement": "{ℓ} (f : Former {ℓ}) → (A : Type ℓ) (alg : f.Of (Mu f × A) → A) → (x : f.Of (Mu f)) → para (roll x) ≡ alg (f.map (Mu f) (Mu f × A) (λ t. (t, para t)) x)",
+    "statement": "{ℓ} (f : Former {ℓ}) → (A : Type ℓ) (alg : f.Of (Mu f × A) → A) → (x : f.Of (Mu f)) → para f A alg (roll f x) ≡ alg (f.map (Mu f) (Mu f × A) (λ t. (t, para f A alg t)) x)",
     "names": [
       "std.Former.Former",
       "Mu",
@@ -433,7 +433,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "ec44aa45c256ed0b25e472839dbeb836a579b51b416fdd32a25bca4f8b70ee4a",
+    "fingerprint": "85323314397a919c826b00af757006e952a9364a6a264af9d0cff769535ac527",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

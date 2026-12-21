@@ -94,7 +94,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 63,
-    "statement": "(I : Type 0) → {ℓ κ} → (X : I → Type κ) (n : List I) (v : Row I X n) → tabulate {ℓ, κ} X n (nth X n v) ≡ v",
+    "statement": "(I : Type 0) → {ℓ κ} → (X : I → Type κ) (n : List I) (v : Row I X n) → tabulate {ℓ, κ} I X n (nth I X n v) ≡ v",
     "names": [
       "std.List.List",
       "Row",
@@ -102,7 +102,7 @@
       "tabulate",
       "std.Path.≡"
     ],
-    "fingerprint": "af647ec35f6614d2295d0a03364f06e65419aa8109e68d3c3701f7f2de7ca67c",
+    "fingerprint": "540f722bf0068b6fd7252bf17702f8fd6057bb0deb68123d5b13ef1b7bc8b026",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -124,7 +124,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 68,
-    "statement": "(I : Type 0) → {ℓ κ μ} → (X : I → Type κ) (Y : I → Type μ) (h : (i : I) → X i → Y i) (n : List I) (k : (i : I) → At {ℓ} I n i → X i) → over I X Y h n (tabulate X n k) ≡ tabulate Y n λ i p. h i (k i p)",
+    "statement": "(I : Type 0) → {ℓ κ μ} → (X : I → Type κ) (Y : I → Type μ) (h : (i : I) → X i → Y i) (n : List I) (k : (i : I) → At {ℓ} I n i → X i) → over I X Y h n (tabulate I X n k) ≡ tabulate I Y n λ i p. h i (k i p)",
     "names": [
       "At",
       "std.List.List",
@@ -132,7 +132,7 @@
       "tabulate",
       "std.Path.≡"
     ],
-    "fingerprint": "5dddeb4989b7f213838ba0c9ee9c18d974faa9b88341ffb2b2ceae7ac53c7926",
+    "fingerprint": "cf1fee0e7dc73465d4e1d733af0f1c1afce17d2b68a84943551f90c872804933",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -154,7 +154,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 82,
-    "statement": "(I : Type 0) → {ℓ κ μ} → (X : I → Type κ) (P : (i : I) → X i → Type μ) (n : List I) (v : Row I X n) → ((i : I) (p : At {ℓ} I n i) → P i (nth X n v i p)) → All I X P n v",
+    "statement": "(I : Type 0) → {ℓ κ μ} → (X : I → Type κ) (P : (i : I) → X i → Type μ) (n : List I) (v : Row I X n) → ((i : I) (p : At {ℓ} I n i) → P i (nth I X n v i p)) → All I X P n v",
     "names": [
       "All",
       "At",
@@ -162,7 +162,7 @@
       "Row",
       "nth"
     ],
-    "fingerprint": "6b0c4b04cf2bad18cdb948e2828e30c3a717d760e34fa9e87e6ab7a5050311d9",
+    "fingerprint": "b8d3187c59a91bb3a1e099fdb429794a3602f11faa2fa97ff0cb063352f34dd5",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -212,7 +212,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 102,
-    "statement": "(I : Type 0) → {ℓ κ} → (X : I → Type ℓ) (P : (i : I) → X i → Type κ) (n : List I) (v : Row I X n) (a : All I X P n v) → over I (λ i. (x : X i) × P i x) X (λ i e. e.0) n (proved X P n v a) ≡ v",
+    "statement": "(I : Type 0) → {ℓ κ} → (X : I → Type ℓ) (P : (i : I) → X i → Type κ) (n : List I) (v : Row I X n) (a : All I X P n v) → over I (λ i. (x : X i) × P i x) X (λ i e. e.0) n (proved I X P n v a) ≡ v",
     "names": [
       "All",
       "std.List.List",
@@ -222,7 +222,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "09d043af68081a2e63f35f0e159082343fc2bc25971f131209860997fbea02f1",
+    "fingerprint": "855ecf6cbe721445ab98970101f306f3637e3f433e87467e0958f99e3d8d7229",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -244,14 +244,14 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 138,
-    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (x : f.Of X) → build X (f.shape X x) (children X x) ≡ x",
+    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (x : f.Of X) → build I f X (f.shape X x) (children I f X x) ≡ x",
     "names": [
       "Sorted",
       "std.Sorted.build",
       "std.Sorted.children",
       "std.Path.≡"
     ],
-    "fingerprint": "b1f18cce1e9701f87d13687d06c247a8ffc83d90f5a655ad4873cc71d8acd117",
+    "fingerprint": "8fed7b5745790fb22f5b9975f997906130661e64b96ceb942df90241fc1f2784",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -273,7 +273,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 141,
-    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (a : f.Shape) (v : Row I X (arity a)) → ◌≡◌ {A = (b : f.Shape) × Row I X (arity b)} (f.shape X (build X a v), children X (build X a v)) (a, v)",
+    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (a : f.Shape) (v : Row I X (arity I f a)) → ◌≡◌ {A = (b : f.Shape) × Row I X (arity I f b)} (f.shape X (build I f X a v), children I f X (build I f X a v)) (a, v)",
     "names": [
       "A",
       "Row",
@@ -284,7 +284,7 @@
       "×",
       "◌≡◌"
     ],
-    "fingerprint": "f5af2fb0ca6f31cd1c9d4ac9196ef10428bff125817aaf117bc2d138d14e7db8",
+    "fingerprint": "bed49333b32caa1f48a57ebd27286da757ee55611fc3a6bcfaf20d07dc545c07",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -306,7 +306,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 147,
-    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (a : f.Shape) (v : Row I X (arity a)) → f.map X Y h (build X a v) ≡ build Y a (over I X Y h (arity a) v)",
+    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (a : f.Shape) (v : Row I X (arity I f a)) → f.map X Y h (build I f X a v) ≡ build I f Y a (over I X Y h (arity I f a) v)",
     "names": [
       "Row",
       "Sorted",
@@ -315,7 +315,7 @@
       "over",
       "std.Path.≡"
     ],
-    "fingerprint": "fffd4d0e107e4c7f98cf7005b9af8fd5a71be4ade7d37cbec312288dd64c5aea",
+    "fingerprint": "ee7eff2ca9ee37ddbaa5eb642a58ced585d3e09dd9e441188e556c0f6486e906",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -337,7 +337,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 151,
-    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (x : f.Of X) → f.map X Y h x ≡ build Y (f.shape X x) (over I X Y h (arity (f.shape X x)) (children X x))",
+    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (x : f.Of X) → f.map X Y h x ≡ build I f Y (f.shape X x) (over I X Y h (arity I f (f.shape X x)) (children I f X x))",
     "names": [
       "Sorted",
       "std.Sorted.arity",
@@ -346,7 +346,7 @@
       "over",
       "std.Path.≡"
     ],
-    "fingerprint": "b364f34d987d3268f915fd0376d93d4d4423d00ef0dfb098ca9312c807733335",
+    "fingerprint": "2e91f0addb81b872fba03a0b7445c2d5db4067280be48fad153213d92454a92f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -449,7 +449,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 176,
-    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X C : I → Type ℓ) (c : (i : I) → X i → C i) (a b : f.Shape) (v : Row I X (arity a)) (w : Row I X (arity b)) → All I X (λ i x. (y : X i) → c i x ≡ c i y → x ≡ y) (arity a) v → build C a (over I X C c (arity a) v) ≡ build C b (over I X C c (arity b) w) → ◌≡◌ {A = (s : f.Shape) × Row I X (arity s)} (a, v) (b, w)",
+    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X C : I → Type ℓ) (c : (i : I) → X i → C i) (a b : f.Shape) (v : Row I X (arity I f a)) (w : Row I X (arity I f b)) → All I X (λ i x. (y : X i) → c i x ≡ c i y → x ≡ y) (arity I f a) v → build I f C a (over I X C c (arity I f a) v) ≡ build I f C b (over I X C c (arity I f b) w) → ◌≡◌ {A = (s : f.Shape) × Row I X (arity I f s)} (a, v) (b, w)",
     "names": [
       "A",
       "All",
@@ -462,7 +462,7 @@
       "std.Path.≡",
       "◌≡◌"
     ],
-    "fingerprint": "9983a54b9d28dc286657180a44ad068088c940439fe5e98ae26804462778f61b",
+    "fingerprint": "69d0703280cbf66a313b857a40803345665785e11f1bc5b9b716b7d9a5036eca",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -484,7 +484,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 198,
-    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (a : f.Shape) (v : Row I X (arity a)) → f.map (At I (arity a)) X (nth I X (arity a) v) (positions a) ≡ build X a v",
+    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (a : f.Shape) (v : Row I X (arity I f a)) → f.map (At I (arity I f a)) X (nth I X (arity I f a) v) (positions I f a) ≡ build I f X a v",
     "names": [
       "At",
       "Row",
@@ -495,7 +495,7 @@
       "std.Sorted.positions",
       "std.Path.≡"
     ],
-    "fingerprint": "835008f155231b21df8a1b803f37168307dc2b0a0e7ba3687d8e04fa14cefa3c",
+    "fingerprint": "638eefddaf02475633d4b0f3cae1c08cbea8306251ce71633a50bf6952391d88",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -517,7 +517,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 207,
-    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (P : (i : I) → X i → Type ℓ) (a : f.Shape) (v : Row I X (arity a)) → All I X P (arity a) v → (y : f.Of λ i. (x : X i) × P i x) × (f.map (λ i. (x : X i) × P i x) X (λ i e. e.0) y ≡ build X a v)",
+    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (P : (i : I) → X i → Type ℓ) (a : f.Shape) (v : Row I X (arity I f a)) → All I X P (arity I f a) v → (y : f.Of λ i. (x : X i) × P i x) × (f.map (λ i. (x : X i) × P i x) X (λ i e. e.0) y ≡ build I f X a v)",
     "names": [
       "All",
       "Row",
@@ -527,7 +527,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "0eb144b5f2477a88aa5e487d4d3cb794dc1982b78362ec72637dc8b1d2d92dc9",
+    "fingerprint": "1a345458af432787421e7f3b8a3cfe391f4fdbeb80bf52c7cff7f9cb19a91ab1",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -549,7 +549,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 216,
-    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (P : (i : I) → X i → Type ℓ) (x : f.Of X) → All I X P (arity (f.shape X x)) (children X x) → (y : f.Of λ i. (z : X i) × P i z) × (f.map (λ i. (z : X i) × P i z) X (λ i e. e.0) y ≡ x)",
+    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (P : (i : I) → X i → Type ℓ) (x : f.Of X) → All I X P (arity I f (f.shape X x)) (children I f X x) → (y : f.Of λ i. (z : X i) × P i z) × (f.map (λ i. (z : X i) × P i z) X (λ i e. e.0) y ≡ x)",
     "names": [
       "All",
       "Sorted",
@@ -558,7 +558,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "ee3a8214db3c3c35d60f9e0cb58b3785c718329b5bd4c3e48c1f655e1490f2ca",
+    "fingerprint": "d3ea8b6c68b696d8e124af919b4fa94a6f55dd246741391d1b307a930f537f1c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -580,7 +580,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 258,
-    "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X : I → Type ℓ) (p : f.Of X × g.Of X) (n : List I) (t : Row I X n) → pair_then X (g.shape X p.1) n ( f.get X (f.shape X p.0) (g.count (g.shape X p.1) n) (f.put X p.0 (g.count (g.shape X p.1) n) (g.put X p.1 n t))) ≡ (p, t)",
+    "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X : I → Type ℓ) (p : f.Of X × g.Of X) (n : List I) (t : Row I X n) → pair_then I f g X (g.shape X p.1) n ( f.get X (f.shape X p.0) (g.count (g.shape X p.1) n) (f.put X p.0 (g.count (g.shape X p.1) n) (g.put X p.1 n t))) ≡ (p, t)",
     "names": [
       "std.List.List",
       "Row",
@@ -589,7 +589,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "8e86b9492b5e7303d6dc78b7e20e8ef5ffac0cd88994e64a1bdacb87d679d9e5",
+    "fingerprint": "15a4efeab30d345e4fd3a0b120da153186a02647df4e83ffbf12a99619858cf1",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -611,7 +611,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 276,
-    "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X : I → Type ℓ) (a : f.Shape) (b : g.Shape) (n : List I) (v : Row I X (f.count a (g.count b n))) → let r : f.Of X × Row I X (g.count b n) = f.get X a (g.count b n) v in pair_under X n r.0 (g.shape X (g.get X b n r.1).0, g.put X (g.get X b n r.1).0 n (g.get X b n r.1).1) ≡ ((a, b), v)",
+    "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X : I → Type ℓ) (a : f.Shape) (b : g.Shape) (n : List I) (v : Row I X (f.count a (g.count b n))) → let r : f.Of X × Row I X (g.count b n) = f.get X a (g.count b n) v in (pair_under I f g) X n r.0 (g.shape X (g.get X b n r.1).0, g.put X (g.get X b n r.1).0 n (g.get X b n r.1).1) ≡ ((a, b), v)",
     "names": [
       ".0",
       ".1",
@@ -627,7 +627,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "b54ee23cf5f2ad2cb84aae1749f1e15ad54e1dfbc980e27c62b0abfc7ba8c02c",
+    "fingerprint": "15fe6badb649115a8311ff4882da7305fd387d05eb1a914c8b9bb2d5a65a3502",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -649,7 +649,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 288,
-    "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (a : f.Shape) (b : g.Shape) (n : List I) (v : Row I X (f.count a (g.count b n))) → let r : (f.Of X × g.Of X) × Row I X n = pair_then X b n (f.get X a (g.count b n) v) in pair_then Y b n (f.get Y a (g.count b n) (over I X Y h (f.count a (g.count b n)) v)) ≡ ((f.map X Y h r.0.0, g.map X Y h r.0.1), over I X Y h n r.1)",
+    "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (a : f.Shape) (b : g.Shape) (n : List I) (v : Row I X (f.count a (g.count b n))) → let r : (f.Of X × g.Of X) × Row I X n = (pair_then I f g) X b n (f.get X a (g.count b n) v) in (pair_then I f g) Y b n (f.get Y a (g.count b n) (over I X Y h (f.count a (g.count b n)) v)) ≡ ((f.map X Y h r.0.0, g.map X Y h r.0.1), over I X Y h n r.1)",
     "names": [
       "std.List.List",
       "Row",
@@ -665,7 +665,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "55875daddde245c163d0faa3303137cb6fd038bdaa67063ab01ea20ce34e8f47",
+    "fingerprint": "9783666f16e751c6e1d4239aa1ddf9466434d1241cadcf28ec9822fdc3091730",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -687,7 +687,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 337,
-    "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X : I → Type ℓ) (x : f.Of X ⊎ g.Of X) (n : List I) (t : Row I X n) → or_get X (or_shape X x) n (or_put X x n t) ≡ (x, t)",
+    "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X : I → Type ℓ) (x : f.Of X ⊎ g.Of X) (n : List I) (t : Row I X n) → or_get I f g X (or_shape I f g X x) n (or_put I f g X x n t) ≡ (x, t)",
     "names": [
       "std.List.List",
       "Row",
@@ -698,7 +698,7 @@
       "std.Path.≡",
       "std.Logic.⊎"
     ],
-    "fingerprint": "d5a24817224dd5f0d3673dd8f4c15844494eca5e92144948496ce9d87e0a1d21",
+    "fingerprint": "1b6fb08c5977be94e50ee2a8001732b2352d63e7f79b068023b0860a1ce509f2",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -720,7 +720,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 342,
-    "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X : I → Type ℓ) (a : f.Shape ⊎ g.Shape) (n : List I) (v : Row I X (or_count a n)) → ◌≡◌ {A = (b : f.Shape ⊎ g.Shape) × Row I X (or_count b n)} (or_shape X (or_get X a n v).0, or_put X (or_get X a n v).0 n (or_get X a n v).1) (a, v)",
+    "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X : I → Type ℓ) (a : f.Shape ⊎ g.Shape) (n : List I) (v : Row I X (or_count I f g a n)) → ◌≡◌ {A = (b : f.Shape ⊎ g.Shape) × Row I X (or_count I f g b n)} (or_shape I f g X (or_get I f g X a n v).0, or_put I f g X (or_get I f g X a n v).0 n (or_get I f g X a n v).1) (a, v)",
     "names": [
       ".0",
       ".1",
@@ -736,7 +736,7 @@
       "std.Logic.⊎",
       "◌≡◌"
     ],
-    "fingerprint": "400e8fb2ec9c9f9e85a3bcf5c84ad901a7ed502613f23648a1e194d4b03bfaab",
+    "fingerprint": "f8fbb57c74a10fb675e92e6e3e36664cb26157e34421e6971cdccef10975fd64",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -758,7 +758,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 350,
-    "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (a : f.Shape ⊎ g.Shape) (n : List I) (v : Row I X (or_count a n)) → or_get Y a n (over I X Y h (or_count a n) v) ≡ (or_map X Y h (or_get X a n v).0, over I X Y h n (or_get X a n v).1)",
+    "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (a : f.Shape ⊎ g.Shape) (n : List I) (v : Row I X (or_count I f g a n)) → or_get I f g Y a n (over I X Y h (or_count I f g a n) v) ≡ (or_map I f g X Y h (or_get I f g X a n v).0, over I X Y h n (or_get I f g X a n v).1)",
     "names": [
       ".0",
       ".1",
@@ -772,7 +772,7 @@
       "std.Path.≡",
       "std.Logic.⊎"
     ],
-    "fingerprint": "443d102a01661553611a5affd6eab87cbe0a60797397514d1f39f112c2c2fd56",
+    "fingerprint": "fa9ee471625a61322fe5caed869ce17c0ef89dce1c00406a2038f4d3a6567ea0",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -794,7 +794,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 426,
-    "statement": "{ℓ} (I : Type 0) (g : Sorted {ℓ} I) → (X : I → Type ℓ) (m : Count) (ys : One.Row (g.Of X) m) (n : List I) (t : Row I X n) → row_get X m (One.over (g.shape X) m ys) n (row_put X m ys n t) ≡ (ys, t)",
+    "statement": "{ℓ} (I : Type 0) (g : Sorted {ℓ} I) → (X : I → Type ℓ) (m : Count) (ys : One.Row (g.Of X) m) (n : List I) (t : Row I X n) → row_get I g X m (One.over (g.shape X) m ys) n (row_put I g X m ys n t) ≡ (ys, t)",
     "names": [
       "std.Former.Count",
       "std.List.List",
@@ -806,7 +806,7 @@
       "std.Sorted.row_put",
       "std.Path.≡"
     ],
-    "fingerprint": "cff7efbc710114f7c3721f32e9a8186fc1cee2e5b2bd2dc2cbd47fa82729e4d6",
+    "fingerprint": "37713ac2a482d0705aff21f556fdccb3fc01bfdc940dad6ffdc83ba8f935c4de",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -828,7 +828,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 441,
-    "statement": "{ℓ} (I : Type 0) (g : Sorted {ℓ} I) → (X : I → Type ℓ) (m : Count) (as' : One.Row g.Shape m) (n : List I) (v : Row I X (row_count m as' n)) → ◌≡◌ {A = (b : One.Row g.Shape m) × Row I X (row_count m b n)} (One.over (g.shape X) m (row_get X m as' n v).0, row_put X m (row_get X m as' n v).0 n (row_get X m as' n v).1) (as', v)",
+    "statement": "{ℓ} (I : Type 0) (g : Sorted {ℓ} I) → (X : I → Type ℓ) (m : Count) (as' : One.Row g.Shape m) (n : List I) (v : Row I X (row_count I g m as' n)) → ◌≡◌ {A = (b : One.Row g.Shape m) × Row I X (row_count I g m b n)} (One.over (g.shape X) m (row_get I g X m as' n v).0, row_put I g X m (row_get I g X m as' n v).0 n (row_get I g X m as' n v).1) (as', v)",
     "names": [
       ".0",
       ".1",
@@ -845,7 +845,7 @@
       "×",
       "◌≡◌"
     ],
-    "fingerprint": "453a8c303ea4de4b589df00728b22cfb2398a5b4fce49b828eb56cc51b7dd91e",
+    "fingerprint": "ed88fe8b0dbd3eb9263515becc45ecca9c818c9ebdaa8d2299700d0ad6605530",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -867,7 +867,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 455,
-    "statement": "{ℓ} (I : Type 0) (g : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (m : Count) (as' : One.Row g.Shape m) (n : List I) (v : Row I X (row_count m as' n)) → row_get Y m as' n (over I X Y h (row_count m as' n) v) ≡ (One.over (g.map X Y h) m (row_get X m as' n v).0, over I X Y h n (row_get X m as' n v).1)",
+    "statement": "{ℓ} (I : Type 0) (g : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (m : Count) (as' : One.Row g.Shape m) (n : List I) (v : Row I X (row_count I g m as' n)) → row_get I g Y m as' n (over I X Y h (row_count I g m as' n) v) ≡ (One.over (g.map X Y h) m (row_get I g X m as' n v).0, over I X Y h n (row_get I g X m as' n v).1)",
     "names": [
       ".0",
       ".1",
@@ -882,7 +882,7 @@
       "std.Sorted.row_get",
       "std.Path.≡"
     ],
-    "fingerprint": "1e539af750221a5d574ff5ce23a2e5369b9230ee15bc80475083143024865624",
+    "fingerprint": "5449be2efdc89fbdb12018c69b33e44eda41fb44ccb52b61d2346c614d3ef81a",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -904,7 +904,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 613,
-    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) → (n : List I) (v : Row I (Mu I s) n) → to_row n (of_row n v) ≡ v",
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) → (n : List I) (v : Row I (Mu I s) n) → to_row I s n (of_row I s n v) ≡ v",
     "names": [
       "std.List.List",
       "Mu",
@@ -914,7 +914,7 @@
       "std.Sorted.to_row",
       "std.Path.≡"
     ],
-    "fingerprint": "bd20a2d4a4a210c640fd198a4128f40edf882e8851c5f08fa1c48f365675ded0",
+    "fingerprint": "0e73a2ccda96d8b27db4a25ee8a54a436b8e671154373b8f0f314ab4dddb2e7b",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -936,7 +936,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 617,
-    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) → (n : List I) (k : Mus I s n) → of_row n (to_row n k) ≡ k",
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) → (n : List I) (k : Mus I s n) → of_row I s n (to_row I s n k) ≡ k",
     "names": [
       "std.List.List",
       "Mus",
@@ -945,7 +945,7 @@
       "std.Sorted.to_row",
       "std.Path.≡"
     ],
-    "fingerprint": "4dc89dfd755278ef73ed341779c06c40e9bd1794571fc15c79274e68ae44a749",
+    "fingerprint": "438e0be2b307bfeb33de228d67bf8cb916d1cbc174558f4034aca0eaac74cedd",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -967,7 +967,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 637,
-    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) → {κ} (A : I → Type κ) (step : (i : I) (a : (s i).Shape) → Row I (Mu I s) ((s i).count a []) → Row I A ((s i).count a []) → A i) → (n : List I) (v : Row I (Mu I s) n) → runs n (of_row n v) ≡ over I (Mu I s) A run n v",
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) → {κ} (A : I → Type κ) (step : (i : I) (a : (s i).Shape) → Row I (Mu I s) ((s i).count a []) → Row I A ((s i).count a []) → A i) → (n : List I) (v : Row I (Mu I s) n) → runs I s A step n (of_row I s n v) ≡ over I (Mu I s) A (run I s A step) n v",
     "names": [
       ".Shape",
       ".count",
@@ -981,7 +981,7 @@
       "std.Sorted.runs",
       "std.Path.≡"
     ],
-    "fingerprint": "2f3bf09b378a698332b9242e09c9e0436748d6f5ce6ca4312583680356307ccf",
+    "fingerprint": "127a7b1a34e596c21383e10c1f472fa2f96378c7733ddec39233d57555019012",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -995,7 +995,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 660,
-    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (i : I) (x : (b i).Of (Mu I s)) → out i (roll i x) ≡ x",
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (i : I) (x : (b i).Of (Mu I s)) → out I s b i (roll I s b i x) ≡ x",
     "names": [
       ".Of",
       "Body",
@@ -1005,7 +1005,7 @@
       "std.Sorted.roll",
       "std.Path.≡"
     ],
-    "fingerprint": "a4046c00306eb2cdab30bf6795d332dc07e1768381edca2d7a8b157063fdfa17",
+    "fingerprint": "91a876ec1b2fbe0c591081325dc26a67580a074b4ca684a0d382e594bd65fa64",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1027,7 +1027,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 667,
-    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (i : I) (t : Mu I s i) → roll i (out i t) ≡ t",
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (i : I) (t : Mu I s i) → roll I s b i (out I s b i t) ≡ t",
     "names": [
       "Body",
       "Mu",
@@ -1036,7 +1036,7 @@
       "std.Sorted.roll",
       "std.Path.≡"
     ],
-    "fingerprint": "0dc49ed9b85de5d0ce354ab8ab12e93b8180d88f0ea3a574c6b94a9f8d789575",
+    "fingerprint": "c1e4f312de18211c72a5dcd25a3d065cf861957e6587d488ee5fa6ef9dead1dd",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1058,7 +1058,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 674,
-    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (i : I) (x : (b i).Of (Mu I s)) → shape_of I s i (roll i x) ≡ (b i).shape (Mu I s) x",
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (i : I) (x : (b i).Of (Mu I s)) → shape_of I s i (roll I s b i x) ≡ (b i).shape (Mu I s) x",
     "names": [
       ".Of",
       ".shape",
@@ -1069,7 +1069,7 @@
       "std.Sorted.shape_of",
       "std.Path.≡"
     ],
-    "fingerprint": "3a934fd608c19f92d482f2bb3125aab3722729d492501bb2c19d0e0ecf06392a",
+    "fingerprint": "bb3605f82b192c8d1fc7347d462e99d237cedbaeead987dc65aa54c0e2662ce2",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1091,7 +1091,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 679,
-    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (i : I) (t : Mu I s i) → (b i).shape (Mu I s) (out i t) ≡ shape_of I s i t",
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (i : I) (t : Mu I s i) → (b i).shape (Mu I s) (out I s b i t) ≡ shape_of I s i t",
     "names": [
       ".shape",
       "Body",
@@ -1101,7 +1101,7 @@
       "std.Sorted.shape_of",
       "std.Path.≡"
     ],
-    "fingerprint": "5ce48251050bfb0cee55ed3e48ac36af00c8889ef435925efe10dbab6079415c",
+    "fingerprint": "1865d97ef8ba7003ef9060b281e2eee26304477653ebeb1facaa0151bf57be14",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1123,7 +1123,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 687,
-    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → {κ} (A : I → Type κ) (step : (i : I) (a : (s i).Shape) → Row I (Mu I s) ((s i).count a []) → Row I A ((s i).count a []) → A i) → (i : I) (x : (b i).Of (Mu I s)) → rec I s A step i (roll i x) ≡ step i ((b i).shape (Mu I s) x) (children I (at i) (Mu I s) x) (over I (Mu I s) A (rec I s A step) _ (children I (at i) (Mu I s) x))",
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → {κ} (A : I → Type κ) (step : (i : I) (a : (s i).Shape) → Row I (Mu I s) ((s i).count a []) → Row I A ((s i).count a []) → A i) → (i : I) (x : (b i).Of (Mu I s)) → rec I s A step i (roll I s b i x) ≡ step i ((b i).shape (Mu I s) x) (children I (at I s b i) (Mu I s) x) (over I (Mu I s) A (rec I s A step) _ (children I (at I s b i) (Mu I s) x))",
     "names": [
       ".Of",
       ".Shape",
@@ -1140,7 +1140,7 @@
       "std.Sorted.roll",
       "std.Path.≡"
     ],
-    "fingerprint": "0db798ca93aa18f3167f7377cd10b50a0f663052a88cae701d09afba3e41eda1",
+    "fingerprint": "60b486a3f09738ac5db692326c5e227efe54e9f0c9324910f29c3251a3a39905",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1162,7 +1162,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 713,
-    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → {κ} (P : (i : I) → Mu I s i → Type κ) (step : (i : I) (x : (b i).Of (Mu I s)) → All I (Mu I s) P _ (children I (at i) (Mu I s) x) → P i (roll i x)) → (n : List I) (k : Mus I s n) → All I (Mu I s) P n (to_row I s n k)",
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → {κ} (P : (i : I) → Mu I s i → Type κ) (step : (i : I) (x : (b i).Of (Mu I s)) → All I (Mu I s) P _ (children I (at I s b i) (Mu I s) x) → P i (roll I s b i x)) → (n : List I) (k : Mus I s n) → All I (Mu I s) P n (to_row I s n k)",
     "names": [
       ".Of",
       "All",
@@ -1176,7 +1176,7 @@
       "std.Sorted.roll",
       "std.Sorted.to_row"
     ],
-    "fingerprint": "4d942e87b4b9cd8f9aaf7429089d950091b9d544e14e8c3ffd56d8f5e2eb5522",
+    "fingerprint": "8dd6d957af5021464394b265d869e3fecf6c5d2d61acb3efad12ddc03e4be7c9",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1198,7 +1198,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 721,
-    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (A : I → Type ℓ) (alg : (i : I) → (b i).Of A → A i) → (i : I) (x : (b i).Of (Mu I s)) → fold i (roll i x) ≡ alg i ((b i).map (Mu I s) A fold x)",
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (A : I → Type ℓ) (alg : (i : I) → (b i).Of A → A i) → (i : I) (x : (b i).Of (Mu I s)) → fold I s b A alg i (roll I s b i x) ≡ alg i ((b i).map (Mu I s) A (fold I s b A alg) x)",
     "names": [
       ".Of",
       ".map",
@@ -1209,7 +1209,7 @@
       "std.Sorted.roll",
       "std.Path.≡"
     ],
-    "fingerprint": "ba9f13d2c1d16eccf07262dfa9e8d5768dc00aa1a0417a60060a960d69f4de42",
+    "fingerprint": "39b6282dcbc136ffc3b159b9e38196bbf9c2dcf472dd1ebe0594a8a34dd75bb4",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1257,7 +1257,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 734,
-    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (A : I → Type ℓ) (alg : (i : I) → (b i).Of A → A i) → (h : (i : I) → Mu I s i → A i) → ((i : I) (x : (b i).Of (Mu I s)) → h i (roll i x) ≡ alg i ((b i).map (Mu I s) A h x)) → (i : I) (t : Mu I s i) → h i t ≡ fold i t",
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (A : I → Type ℓ) (alg : (i : I) → (b i).Of A → A i) → (h : (i : I) → Mu I s i → A i) → ((i : I) (x : (b i).Of (Mu I s)) → h i (roll I s b i x) ≡ alg i ((b i).map (Mu I s) A h x)) → (i : I) (t : Mu I s i) → h i t ≡ fold I s b A alg i t",
     "names": [
       ".Of",
       ".map",
@@ -1268,7 +1268,7 @@
       "std.Sorted.roll",
       "std.Path.≡"
     ],
-    "fingerprint": "ca23c7bf2271cf09615bc0862e15e25ab709c019b3c7ebc448b0104fc27d4792",
+    "fingerprint": "8a3c1e9c7ea142f2c6313ae67f4ddbee4eb1ecb03ffce436d4c2624de31b44ed",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1317,7 +1317,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 758,
-    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (A : I → Type ℓ) (alg : (i : I) → (b i).Of (λ j. Mu I s j × A j) → A i) → (i : I) (x : (b i).Of (Mu I s)) → para i (roll i x) ≡ alg i ((b i).map (Mu I s) (λ j. Mu I s j × A j) (λ j t. (t, para j t)) x)",
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (A : I → Type ℓ) (alg : (i : I) → (b i).Of (λ j. Mu I s j × A j) → A i) → (i : I) (x : (b i).Of (Mu I s)) → para I s b A alg i (roll I s b i x) ≡ alg i ((b i).map (Mu I s) (λ j. Mu I s j × A j) (λ j t. (t, para I s b A alg j t)) x)",
     "names": [
       ".Of",
       ".map",
@@ -1329,7 +1329,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "b0eb3151f46f074e035e4f0101d17a8689afcb978ef4362323116aad43a75d4b",
+    "fingerprint": "18fa133aed954734440695af9ff0da844fa369111d0344f779bb87bd9f80fbc9",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

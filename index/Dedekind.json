@@ -4338,7 +4338,7 @@
     "module": "reals.Dedekind.SupLocated",
     "path": "antt/lib/reals/src/Dedekind/SupLocated.antt",
     "line": 44,
-    "statement": "(I : Type 0) (f : I → ℝ) → ∥ I ∥₁ → ∥ ((b : ℚ) × ((i : I) → f i ≤ rat b)) ∥₁ → Located → (m : ℝ) × ((i : I) → f i ≤ m) × ((y : ℝ) → y < m → ∥ ((i : I) × (y < f i)) ∥₁)",
+    "statement": "(I : Type 0) (f : I → ℝ) → ∥ I ∥₁ → ∥ ((b : ℚ) × ((i : I) → f i ≤ rat b)) ∥₁ → Located I f → (m : ℝ) × ((i : I) → f i ≤ m) × ((y : ℝ) → y < m → ∥ ((i : I) × (y < f i)) ∥₁)",
     "names": [
       "reals.Field.CompleteField.<",
       "reals.Dedekind.SupLocated.Located",
@@ -4350,7 +4350,7 @@
       "∥₁",
       "reals.Field.CompleteField.≤"
     ],
-    "fingerprint": "0448d2629eab7579fca5fcb16da5a703b080782708fba4420ed609b9dc3dda4a",
+    "fingerprint": "4ef4cf0e3ff6528b0fce286493b53becd8a9e5d12bee3a34dd2ca9096a762de4",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

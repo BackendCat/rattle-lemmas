@@ -23,244 +23,6 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver_examples.Modules.regroup@111",
-    "name": "regroup",
-    "area": "Modules",
-    "module": "solver_examples.Modules",
-    "path": "antt/lib/solver/examples/src/Modules.antt",
-    "line": 111,
-    "statement": "{κ} {M : Type κ} (m : AddCommMonoid M) → (a b c d : M) → a + b + (c + d) ≡ a + c + (b + d)",
-    "names": [
-      "+",
-      "solver_examples.Classes.AddCommMonoid",
-      "std.Path.≡"
-    ],
-    "fingerprint": "2b1ef41f7f74923891046c88ac7449d39cc49eede54872c6965629c1e2ddf1e8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver_examples.Modules",
-      "name": "regroup"
-    },
-    "import": "from solver_examples.Modules use regroup",
-    "mount": {
-      "solver_examples": "antt/lib/solver/examples"
-    }
-  },
-  {
-    "id": "solver_examples.Modules.one-nsmul@117",
-    "name": "one-nsmul",
-    "area": "Modules",
-    "module": "solver_examples.Modules",
-    "path": "antt/lib/solver/examples/src/Modules.antt",
-    "line": 117,
-    "statement": "{κ} {M : Type κ} (m : AddCommMonoid M) → (x : M) → nsmul 1 x ≡ x",
-    "names": [
-      "solver_examples.Classes.AddCommMonoid",
-      "nsmul",
-      "std.Path.≡"
-    ],
-    "fingerprint": "0825ac8242aae1b61a3d6398684742a89f901abf3fa4639c3670e572458ebd8d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver_examples.Modules",
-      "name": "one-nsmul"
-    },
-    "import": "from solver_examples.Modules use one-nsmul",
-    "mount": {
-      "solver_examples": "antt/lib/solver/examples"
-    }
-  },
-  {
-    "id": "solver_examples.Modules.nsmul-zero@120",
-    "name": "nsmul-zero",
-    "area": "Modules",
-    "module": "solver_examples.Modules",
-    "path": "antt/lib/solver/examples/src/Modules.antt",
-    "line": 120,
-    "statement": "{κ} {M : Type κ} (m : AddCommMonoid M) → (n : ℕ) → nsmul n 𝟘 ≡ 𝟘",
-    "names": [
-      "solver_examples.Classes.AddCommMonoid",
-      "nsmul",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡",
-      "𝟘"
-    ],
-    "fingerprint": "b462d210ab765cd69905173113582a5af6378d2f51eaf0676001a5130ae4d533",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver_examples.Modules",
-      "name": "nsmul-zero"
-    },
-    "import": "from solver_examples.Modules use nsmul-zero",
-    "mount": {
-      "solver_examples": "antt/lib/solver/examples"
-    }
-  },
-  {
-    "id": "solver_examples.Modules.add-nsmul@124",
-    "name": "add-nsmul",
-    "area": "Modules",
-    "module": "solver_examples.Modules",
-    "path": "antt/lib/solver/examples/src/Modules.antt",
-    "line": 124,
-    "statement": "{κ} {M : Type κ} (m : AddCommMonoid M) → (j k : ℕ) (x : M) → nsmul (j Nat.+ k) x ≡ nsmul j x + nsmul k x",
-    "names": [
-      "+",
-      "solver_examples.Classes.AddCommMonoid",
-      "Nat.+",
-      "nsmul",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "984ab23bab478831e11d4ef0245952bb697790c9c95ffb2feec16fd24361dd1c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver_examples.Modules",
-      "name": "add-nsmul"
-    },
-    "import": "from solver_examples.Modules use add-nsmul",
-    "mount": {
-      "solver_examples": "antt/lib/solver/examples"
-    }
-  },
-  {
-    "id": "solver_examples.Modules.mul-nsmul@130",
-    "name": "mul-nsmul",
-    "area": "Modules",
-    "module": "solver_examples.Modules",
-    "path": "antt/lib/solver/examples/src/Modules.antt",
-    "line": 130,
-    "statement": "{κ} {M : Type κ} (m : AddCommMonoid M) → (j k : ℕ) (x : M) → nsmul (j Nat.* k) x ≡ nsmul j (nsmul k x)",
-    "names": [
-      "solver_examples.Classes.AddCommMonoid",
-      "Nat.*",
-      "nsmul",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "471294085e35b03c281e61fe5f5f1bd6df94acdbe337fbecb6d34adf962e41aa",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver_examples.Modules",
-      "name": "mul-nsmul"
-    },
-    "import": "from solver_examples.Modules use mul-nsmul",
-    "mount": {
-      "solver_examples": "antt/lib/solver/examples"
-    }
-  },
-  {
-    "id": "solver_examples.Modules.nsmul-add@136",
-    "name": "nsmul-add",
-    "area": "Modules",
-    "module": "solver_examples.Modules",
-    "path": "antt/lib/solver/examples/src/Modules.antt",
-    "line": 136,
-    "statement": "{κ} {M : Type κ} (m : AddCommMonoid M) → (n : ℕ) (x y : M) → nsmul n (x + y) ≡ nsmul n x + nsmul n y",
-    "names": [
-      "+",
-      "solver_examples.Classes.AddCommMonoid",
-      "nsmul",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "4c022f55b5c89e25e41938fb17afd83145f8ded35f16f3993c7ec82dd25aeefd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver_examples.Modules",
-      "name": "nsmul-add"
-    },
-    "import": "from solver_examples.Modules use nsmul-add",
-    "mount": {
-      "solver_examples": "antt/lib/solver/examples"
-    }
-  },
-  {
-    "id": "solver_examples.Modules.neg_unique@176",
-    "name": "neg_unique",
-    "area": "Modules",
-    "module": "solver_examples.Modules",
-    "path": "antt/lib/solver/examples/src/Modules.antt",
-    "line": 176,
-    "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → {x y : G} → x + y ≡ 𝟘 → neg x ≡ y",
-    "names": [
-      "+",
-      "AddCommGroup",
-      "neg",
-      "std.Path.≡",
-      "𝟘"
-    ],
-    "fingerprint": "48eb2a211efa4cc12d679ee3917a7bcec00de84d76436cfb51ed055420e1ab49",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver_examples.Modules",
-      "name": "neg_unique"
-    },
-    "import": "from solver_examples.Modules use neg_unique",
-    "mount": {
-      "solver_examples": "antt/lib/solver/examples"
-    }
-  },
-  {
-    "id": "solver_examples.Modules.neg-one-smul@187",
-    "name": "neg-one-smul",
-    "area": "Modules",
-    "module": "solver_examples.Modules",
-    "path": "antt/lib/solver/examples/src/Modules.antt",
-    "line": 187,
-    "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → {ℓ} {R : Type ℓ} (r : CommRing R) (v : Module R G ⦃r = r.to_semiring⦄ ⦃m = g.to_add_comm_monoid⦄) → (x : G) → neg x ≡ v.to_smul.smul (r.to_neg.neg r.to_one.one) x",
-    "names": [
-      "AddCommGroup",
-      "solver_examples.Classes.CommRing",
-      "Module",
-      "m",
-      "neg",
-      "std.Path.≡"
-    ],
-    "fingerprint": "7ba3c0cb166ae051077f2e520e2f0a722e5fbaeb8ab089d922a7351104367c8d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver_examples.Modules",
-      "name": "neg-one-smul"
-    },
-    "import": "from solver_examples.Modules use neg-one-smul",
-    "mount": {
-      "solver_examples": "antt/lib/solver/examples"
-    }
-  },
-  {
     "id": "solver_examples.Modules.add-neg@226",
     "name": "add-neg",
     "area": "Modules",
@@ -330,7 +92,7 @@
     "module": "solver_examples.Modules",
     "path": "antt/lib/solver/examples/src/Modules.antt",
     "line": 236,
-    "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → (n : ℕ) (x : G) → times n (neg x) ≡ neg (times n x)",
+    "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → (n : ℕ) (x : G) → times g n (neg x) ≡ neg (times g n x)",
     "names": [
       "AddCommGroup",
       "neg",
@@ -338,7 +100,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "75294d648d7d4de6482833f7cbc415869ea350e53dcf063ee7d59105e1e31370",
+    "fingerprint": "71506c587d6bc5efc61e3640d0db8c8a9bd51ecc03b9f81498cb039a7dc19c70",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -352,7 +114,7 @@
     "module": "solver_examples.Modules",
     "path": "antt/lib/solver/examples/src/Modules.antt",
     "line": 240,
-    "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → (n : ℕ) (x : G) → zsmul (Z.neg_nat n) x ≡ neg (times n x)",
+    "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → (n : ℕ) (x : G) → zsmul (Z.neg_nat n) x ≡ neg (times g n x)",
     "names": [
       "AddCommGroup",
       "Z.neg_nat",
@@ -362,7 +124,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "0811dd78168e43b6a022270d831c3c7675db90ccd26be3f31effffaf932f1b49",
+    "fingerprint": "2a7f176dd2e8224b8fa48741f419a7d55cf2e7c37efec9046ac31d67e8e67a0b",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -376,7 +138,7 @@
     "module": "solver_examples.Modules",
     "path": "antt/lib/solver/examples/src/Modules.antt",
     "line": 244,
-    "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → (m n k : ℕ) (x : G) → m ≡ k Nat.+ n → times m x + neg (times n x) ≡ times k x",
+    "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → (m n k : ℕ) (x : G) → m ≡ k Nat.+ n → times g m x + neg (times g n x) ≡ times g k x",
     "names": [
       "+",
       "AddCommGroup",
@@ -386,7 +148,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "b673945300077ea7f401bc2e61ee174611f265b30a2965bc2ffe1c3385f2e8af",
+    "fingerprint": "258a15ae12e9aea9d9d2519451fce6c86d355571ee353cd9fddfd2e7a207e2aa",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -400,7 +162,7 @@
     "module": "solver_examples.Modules",
     "path": "antt/lib/solver/examples/src/Modules.antt",
     "line": 249,
-    "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → (m n k : ℕ) (x : G) → n Nat.- m ≡ k → zsmul (Z.sub_nat m n k) x ≡ times m x + neg (times n x)",
+    "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → (m n k : ℕ) (x : G) → n Nat.- m ≡ k → zsmul (Z.sub_nat m n k) x ≡ times g m x + neg (times g n x)",
     "names": [
       "+",
       "AddCommGroup",
@@ -412,192 +174,11 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "21cd72b8483986af5b8d9e6b26ea0453c2ad0aaaf629e9a8d61a18c69fb3748c",
+    "fingerprint": "58bae78b5519de147d9a657e6053cea821321bd3535587e81eeae8f9f54ca6f0",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "solver_examples.Modules.one-zsmul@259",
-    "name": "one-zsmul",
-    "area": "Modules",
-    "module": "solver_examples.Modules",
-    "path": "antt/lib/solver/examples/src/Modules.antt",
-    "line": 259,
-    "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → (x : G) → zsmul (pos 1) x ≡ x",
-    "names": [
-      "AddCommGroup",
-      "solver.Numbers.Z.pos",
-      "solver_examples.Modules.zsmul",
-      "std.Path.≡"
-    ],
-    "fingerprint": "535f2b6ad7968a0e78e475c8bdd4e04659b4107b7a4cf52e2ec18bb2b870f668",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver_examples.Modules",
-      "name": "one-zsmul"
-    },
-    "import": "from solver_examples.Modules use one-zsmul",
-    "mount": {
-      "solver_examples": "antt/lib/solver/examples"
-    }
-  },
-  {
-    "id": "solver_examples.Modules.zsmul-zero@262",
-    "name": "zsmul-zero",
-    "area": "Modules",
-    "module": "solver_examples.Modules",
-    "path": "antt/lib/solver/examples/src/Modules.antt",
-    "line": 262,
-    "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → (a : Z) → zsmul a 𝟘 ≡ 𝟘",
-    "names": [
-      "AddCommGroup",
-      "solver.Numbers.Z.Z",
-      "solver_examples.Modules.zsmul",
-      "std.Path.≡",
-      "𝟘"
-    ],
-    "fingerprint": "62f35661194f364b988135b22ae6edd012e028423a29c0b51696fd81cf7b9acc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver_examples.Modules",
-      "name": "zsmul-zero"
-    },
-    "import": "from solver_examples.Modules use zsmul-zero",
-    "mount": {
-      "solver_examples": "antt/lib/solver/examples"
-    }
-  },
-  {
-    "id": "solver_examples.Modules.add-zsmul@267",
-    "name": "add-zsmul",
-    "area": "Modules",
-    "module": "solver_examples.Modules",
-    "path": "antt/lib/solver/examples/src/Modules.antt",
-    "line": 267,
-    "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → (a b : Z) (x : G) → zsmul (Int.add a b) x ≡ zsmul a x + zsmul b x",
-    "names": [
-      "+",
-      "AddCommGroup",
-      "Int.add",
-      "solver.Numbers.Z.Z",
-      "solver_examples.Modules.zsmul",
-      "std.Path.≡"
-    ],
-    "fingerprint": "4f78d31487c33345cc3c8f72180fbd4c4f811701e178afdc8b97945e50607916",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver_examples.Modules",
-      "name": "add-zsmul"
-    },
-    "import": "from solver_examples.Modules use add-zsmul",
-    "mount": {
-      "solver_examples": "antt/lib/solver/examples"
-    }
-  },
-  {
-    "id": "solver_examples.Modules.mul-zsmul@283",
-    "name": "mul-zsmul",
-    "area": "Modules",
-    "module": "solver_examples.Modules",
-    "path": "antt/lib/solver/examples/src/Modules.antt",
-    "line": 283,
-    "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → (a b : Z) (x : G) → zsmul (Int.mul a b) x ≡ zsmul a (zsmul b x)",
-    "names": [
-      "AddCommGroup",
-      "Int.mul",
-      "solver.Numbers.Z.Z",
-      "solver_examples.Modules.zsmul",
-      "std.Path.≡"
-    ],
-    "fingerprint": "fe44cf999f98bdb0045b2b0f12ce384c4a6625db618550e379774c9e18fc26c1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver_examples.Modules",
-      "name": "mul-zsmul"
-    },
-    "import": "from solver_examples.Modules use mul-zsmul",
-    "mount": {
-      "solver_examples": "antt/lib/solver/examples"
-    }
-  },
-  {
-    "id": "solver_examples.Modules.zsmul-add@301",
-    "name": "zsmul-add",
-    "area": "Modules",
-    "module": "solver_examples.Modules",
-    "path": "antt/lib/solver/examples/src/Modules.antt",
-    "line": 301,
-    "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → (a : Z) (x y : G) → zsmul a (x + y) ≡ zsmul a x + zsmul a y",
-    "names": [
-      "+",
-      "AddCommGroup",
-      "solver.Numbers.Z.Z",
-      "solver_examples.Modules.zsmul",
-      "std.Path.≡"
-    ],
-    "fingerprint": "1b295505f616ce2e5d703d4a64f8f81c385523606f7eee6448399566980ad23f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver_examples.Modules",
-      "name": "zsmul-add"
-    },
-    "import": "from solver_examples.Modules use zsmul-add",
-    "mount": {
-      "solver_examples": "antt/lib/solver/examples"
-    }
-  },
-  {
-    "id": "solver_examples.Modules.neg-one-zsmul@309",
-    "name": "neg-one-zsmul",
-    "area": "Modules",
-    "module": "solver_examples.Modules",
-    "path": "antt/lib/solver/examples/src/Modules.antt",
-    "line": 309,
-    "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → (x : G) → neg x ≡ zsmul (Int.neg (pos 1)) x",
-    "names": [
-      "AddCommGroup",
-      "Int.neg",
-      "neg",
-      "solver.Numbers.Z.pos",
-      "solver_examples.Modules.zsmul",
-      "std.Path.≡"
-    ],
-    "fingerprint": "c3ac58bf333b9a47081b3e3448d0028e6d3e86384d3173352080392bde5f3ca5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver_examples.Modules",
-      "name": "neg-one-zsmul"
-    },
-    "import": "from solver_examples.Modules use neg-one-zsmul",
-    "mount": {
-      "solver_examples": "antt/lib/solver/examples"
-    }
   }
 ]

@@ -129,14 +129,14 @@
     "module": "reals.Analysis.Atan",
     "path": "antt/lib/reals/src/Analysis/Atan.antt",
     "line": 58,
-    "statement": "(t : ℝ) → 𝟘 < co",
+    "statement": "(t : ℝ) → 𝟘 < co t",
     "names": [
       "reals.Field.CompleteField.<",
       "co",
       "reals.Dedekind.ℝ",
       "reals.Field.CompleteField.𝟘"
     ],
-    "fingerprint": "ee276e1f552a298cd5966b176b3a8e8f010afddf905ca7543bc16333ccf11a5b",
+    "fingerprint": "f88b089d06c74c472b8c16d5ee1bd6a311a58d2f277285e53f955c87a7a47e63",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -150,7 +150,7 @@
     "module": "reals.Analysis.Atan",
     "path": "antt/lib/reals/src/Analysis/Atan.antt",
     "line": 62,
-    "statement": "(t : ℝ) → t * co * (t * co) + co * co ≡ 𝟙",
+    "statement": "(t : ℝ) → t * (co t) * (t * (co t)) + (co t) * (co t) ≡ 𝟙",
     "names": [
       "reals.Field.CompleteField.*",
       "reals.Field.CompleteField.+",
@@ -159,7 +159,7 @@
       "std.Path.≡",
       "reals.Field.CompleteField.𝟙"
     ],
-    "fingerprint": "d862e54749af1af2309c96ab47013e62e4e09630ec9a4355b67635157372abc6",
+    "fingerprint": "3f76e5d51d21d3611b2f3e9afc5dce8f8b82e51c4873d1ac35799a38e4c49226",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -195,7 +195,7 @@
     "module": "reals.Analysis.Atan",
     "path": "antt/lib/reals/src/Analysis/Atan.antt",
     "line": 92,
-    "statement": "(t : ℝ) → sin atan ≡ t * co",
+    "statement": "(t : ℝ) → sin (atan t) ≡ t * (co t)",
     "names": [
       "reals.Field.CompleteField.*",
       "reals.Analysis.Atan.atan",
@@ -204,7 +204,7 @@
       "reals.Dedekind.ℝ",
       "std.Path.≡"
     ],
-    "fingerprint": "66104df0c1d72a2d04ea96c953fdb12862ac0ef03f0e29505e134b380438d857",
+    "fingerprint": "042d811622a3c80ff7a7b5dd87d70366ac313ac5c019708067845e30ad6c8b28",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -218,7 +218,7 @@
     "module": "reals.Analysis.Atan",
     "path": "antt/lib/reals/src/Analysis/Atan.antt",
     "line": 96,
-    "statement": "(t : ℝ) → cos atan ≡ co",
+    "statement": "(t : ℝ) → cos (atan t) ≡ co t",
     "names": [
       "reals.Analysis.Atan.atan",
       "co",
@@ -226,7 +226,7 @@
       "reals.Dedekind.ℝ",
       "std.Path.≡"
     ],
-    "fingerprint": "2c954629ca04b55bc5781503cdbb1055b15775cd0fd27f6f3d9efbc461b96983",
+    "fingerprint": "b8dea0d6880a67dd252a5bc500023b105a59a0dc2f7df29d3974731e7fe16988",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -264,7 +264,7 @@
     "module": "reals.Analysis.Atan",
     "path": "antt/lib/reals/src/Analysis/Atan.antt",
     "line": 113,
-    "statement": "(t : ℝ) → 𝟘 < cos atan",
+    "statement": "(t : ℝ) → 𝟘 < cos (atan t)",
     "names": [
       "reals.Field.CompleteField.<",
       "reals.Analysis.Atan.atan",
@@ -272,7 +272,7 @@
       "reals.Dedekind.ℝ",
       "reals.Field.CompleteField.𝟘"
     ],
-    "fingerprint": "b6525d9b2f6a9b1bfbf6c1d902bbff82e404999afd0e6d071f0f37b4a0cb25e6",
+    "fingerprint": "caf6c0f5f1f635643963e5c5500bcb1f795a1ab644fd9edc7bedec6d80f08a7c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -294,7 +294,7 @@
     "module": "reals.Analysis.Atan",
     "path": "antt/lib/reals/src/Analysis/Atan.antt",
     "line": 116,
-    "statement": "(t : ℝ) → sin atan ≡ t * cos atan",
+    "statement": "(t : ℝ) → sin (atan t) ≡ t * cos (atan t)",
     "names": [
       "reals.Field.CompleteField.*",
       "reals.Analysis.Atan.atan",
@@ -303,7 +303,7 @@
       "reals.Dedekind.ℝ",
       "std.Path.≡"
     ],
-    "fingerprint": "54c54893496bcf3d35a3691fc540c956d93274d019a900161d6bf8fdb27aeb6d",
+    "fingerprint": "34e95af8ea7ad63a79f8c54009fa2e35768252abf8a93a5370c49d119697d83c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -325,7 +325,7 @@
     "module": "reals.Analysis.Atan",
     "path": "antt/lib/reals/src/Analysis/Atan.antt",
     "line": 119,
-    "statement": "(t : ℝ) → tan atan (inr cos-atan-pos) ≡ t",
+    "statement": "(t : ℝ) → tan (atan t) (inr (cos-atan-pos t)) ≡ t",
     "names": [
       "reals.Analysis.Atan.atan",
       "reals.Analysis.Atan.cos-atan-pos",
@@ -334,7 +334,7 @@
       "reals.Dedekind.ℝ",
       "std.Path.≡"
     ],
-    "fingerprint": "374de0500cf7eb46ce6dd6274ee82c8bb85db53346c69caacb170eba494b64a2",
+    "fingerprint": "84af7bbc2d724a494a8674013f697b6c42b6788ce4eedbecfa750cb7ba9d6765",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -380,7 +380,7 @@
     "module": "reals.Analysis.Atan",
     "path": "antt/lib/reals/src/Analysis/Atan.antt",
     "line": 132,
-    "statement": "(t : ℝ) → neg π/2 < atan",
+    "statement": "(t : ℝ) → neg π/2 < atan t",
     "names": [
       "reals.Field.CompleteField.<",
       "reals.Analysis.Atan.atan",
@@ -388,7 +388,7 @@
       "reals.Analysis.Pi.π/2",
       "reals.Dedekind.ℝ"
     ],
-    "fingerprint": "6f9c020386f8a54c8745037406d69b01afb6924b4ff0482c5e5ad201fd0768f0",
+    "fingerprint": "d164333f2dd11ad6161b9a19ff234bc779405fec8aab757cef36198a7ee5098c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -431,14 +431,14 @@
     "module": "reals.Analysis.Atan",
     "path": "antt/lib/reals/src/Analysis/Atan.antt",
     "line": 142,
-    "statement": "(t : ℝ) → atan < π/2",
+    "statement": "(t : ℝ) → atan t < π/2",
     "names": [
       "reals.Field.CompleteField.<",
       "reals.Analysis.Atan.atan",
       "reals.Analysis.Pi.π/2",
       "reals.Dedekind.ℝ"
     ],
-    "fingerprint": "6d15f8248e8240fd5a78b4637352d74fd570ad32b46c17be8e37e15de27d6870",
+    "fingerprint": "70a6f182e35df01a0783155cfb7e037713bfac64ab276fb4ea1dd54f5c3522a0",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1120,7 +1120,7 @@
     "module": "reals.Analysis.Bisect",
     "path": "antt/lib/reals/src/Analysis/Bisect.antt",
     "line": 112,
-    "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ (a b : R) (f : R → R) (h : a ≤ b) (ε : ℚ) (e : Q.𝟘 <ℚ ε) → (n : ℕ) → 𝟘 ≤ width n",
+    "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ (a b : R) (f : R → R) (h : a ≤ b) (ε : ℚ) (e : Q.𝟘 <ℚ ε) → (n : ℕ) → 𝟘 ≤ width a b f h ε e n",
     "names": [
       "reals.Rational.Rat.<",
       "reals.Field.CompleteField.Archimedean",
@@ -1134,7 +1134,7 @@
       "reals.Field.CompleteField.≤",
       "reals.Field.CompleteField.𝟘"
     ],
-    "fingerprint": "92591ee2809fdc39e9a4c5804b9cabcf01161885652559e38a87154feb672b85",
+    "fingerprint": "87cc82fab3537766b3b75a862030f7bf1566673b88c2cc0233080d2e051ff96a",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1148,7 +1148,7 @@
     "module": "reals.Analysis.Bisect",
     "path": "antt/lib/reals/src/Analysis/Bisect.antt",
     "line": 116,
-    "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ (a b : R) (f : R → R) (h : a ≤ b) (ε : ℚ) (e : Q.𝟘 <ℚ ε) → (δ : ℚ) → Q.𝟘 <ℚ δ → ∥ ((n : ℕ) × (width n ≤ rat δ)) ∥₁",
+    "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ (a b : R) (f : R → R) (h : a ≤ b) (ε : ℚ) (e : Q.𝟘 <ℚ ε) → (δ : ℚ) → Q.𝟘 <ℚ δ → ∥ ((n : ℕ) × (width a b f h ε e n ≤ rat δ)) ∥₁",
     "names": [
       "reals.Rational.Rat.<",
       "reals.Field.CompleteField.Archimedean",
@@ -1165,7 +1165,7 @@
       "∥₁",
       "reals.Field.CompleteField.≤"
     ],
-    "fingerprint": "18cb3cfd4be86d89828ec22b39a3eebc09ecc8c7f91b9f29134bbd3fe54c8125",
+    "fingerprint": "b30932fb5a115ab7f53caa9c4d1d4ce432da9c99f7a89089ffbf273352d0fbad",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1179,7 +1179,7 @@
     "module": "reals.Analysis.Bisect",
     "path": "antt/lib/reals/src/Analysis/Bisect.antt",
     "line": 121,
-    "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ (a b : R) (f : R → R) (h : a ≤ b) (ε : ℚ) (e : Q.𝟘 <ℚ ε) → (m : ℕ) → b - a ≤ whole m → (n : ℕ) → width n ≤ whole m * ½ ^ n",
+    "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ (a b : R) (f : R → R) (h : a ≤ b) (ε : ℚ) (e : Q.𝟘 <ℚ ε) → (m : ℕ) → b - a ≤ whole m → (n : ℕ) → width a b f h ε e n ≤ whole m * ½ ^ n",
     "names": [
       "reals.Field.CompleteField.*",
       "reals.Field.CompleteField.-",
@@ -1197,7 +1197,7 @@
       "reals.Rational.Rat.ℚ",
       "reals.Field.CompleteField.≤"
     ],
-    "fingerprint": "b3b2864283baf8556931a8302ee273c8bf397081fc78d3700e1c0a7689870fd0",
+    "fingerprint": "8cd1ba6fc248eea033bd6b25172b5cba186d50858311356eccc57b293001176d",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1211,7 +1211,7 @@
     "module": "reals.Analysis.Bisect",
     "path": "antt/lib/reals/src/Analysis/Bisect.antt",
     "line": 125,
-    "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ (a b : R) (f : R → R) (h : a ≤ b) (ε : ℚ) (e : Q.𝟘 <ℚ ε) → (m n : ℕ) → m ≤ℕ n → (left m ≤ left n) × (left n + width n ≤ left m + width m)",
+    "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ (a b : R) (f : R → R) (h : a ≤ b) (ε : ℚ) (e : Q.𝟘 <ℚ ε) → (m n : ℕ) → m ≤ℕ n → (left a b f h ε e m ≤ left a b f h ε e n) × (left a b f h ε e n + (width a b f h ε e) n ≤ left a b f h ε e m + (width a b f h ε e) m)",
     "names": [
       "reals.Field.CompleteField.+",
       "reals.Rational.Rat.<",
@@ -1228,7 +1228,7 @@
       "reals.Field.CompleteField.≤",
       "Prim.Native.Nat.≤"
     ],
-    "fingerprint": "acc2cd9a81529fbdb7acd1631b632e5f19a2fa56b4a5674788ac47ce07254d92",
+    "fingerprint": "e53dc47fe517a2ace59ae6403325906a47028b7a0c06aeeda17f0f1d4f35973e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1242,7 +1242,7 @@
     "module": "reals.Analysis.Bisect",
     "path": "antt/lib/reals/src/Analysis/Bisect.antt",
     "line": 149,
-    "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ (a b : R) (f : R → R) (h : a ≤ b) (ε : ℚ) (e : Q.𝟘 <ℚ ε) → f a ≤ 𝟘 → 𝟘 ≤ f b → (n : ℕ) → ∥ (Found ⊎ ((f (left n) ≤ 𝟘) × (𝟘 ≤ f (left n + width n)))) ∥₁",
+    "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ (a b : R) (f : R → R) (h : a ≤ b) (ε : ℚ) (e : Q.𝟘 <ℚ ε) → f a ≤ 𝟘 → 𝟘 ≤ f b → (n : ℕ) → ∥ (Found a b f h ε e ⊎ ((f (left a b f h ε e n) ≤ 𝟘) × (𝟘 ≤ f (left a b f h ε e n + (width a b f h ε e) n)))) ∥₁",
     "names": [
       "reals.Field.CompleteField.+",
       "reals.Rational.Rat.<",
@@ -1263,7 +1263,7 @@
       "std.Logic.⊎",
       "reals.Field.CompleteField.𝟘"
     ],
-    "fingerprint": "240420bea00f7d727ed78c1d32711e7dae28a1bee0f35b8f79d658661be010dc",
+    "fingerprint": "a1956feef55f547c16aac691eb89ceb20d3b5c8a6c0bf09b4f082bd1f1e9cabb",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1607,13 +1607,13 @@
     "module": "reals.Analysis.Cover",
     "path": "antt/lib/reals/src/Analysis/Cover.antt",
     "line": 67,
-    "statement": "{ℓ} (I : Type ℓ) (l r : I → ℚ) → (a b : ℚ) → IsProp (Finite a b)",
+    "statement": "{ℓ} (I : Type ℓ) (l r : I → ℚ) → (a b : ℚ) → IsProp (Finite I l r a b)",
     "names": [
       "reals.Analysis.Cover.Finite",
       "IsProp",
       "reals.Rational.Rat.ℚ"
     ],
-    "fingerprint": "b2134f6a07cd71d7f9d4ef5e6f5e5f112e39aaff194de7e1a56180b993555e38",
+    "fingerprint": "4c42f1c5eb6e65dd05d6352c90d874ef7653d3fa08980659af1fb690d38e4aa1",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1627,13 +1627,13 @@
     "module": "reals.Analysis.Cover",
     "path": "antt/lib/reals/src/Analysis/Cover.antt",
     "line": 128,
-    "statement": "{ℓ} (I : Type ℓ) (l r : I → ℚ) → (a b : ℚ) → IsProp (Holds a b)",
+    "statement": "{ℓ} (I : Type ℓ) (l r : I → ℚ) → (a b : ℚ) → IsProp (Holds I l r a b)",
     "names": [
       "reals.Analysis.Cover.Holds",
       "IsProp",
       "reals.Rational.Rat.ℚ"
     ],
-    "fingerprint": "cf5013ae7975c344f4df1046dd38215e8c619372a486fb62826fae1f4c7932cc",
+    "fingerprint": "187d6f35edad1aca1a4fb118ff6d3e3dd2ed28a356dacb0f6f2578df9035a45b",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1647,13 +1647,13 @@
     "module": "reals.Analysis.Cover",
     "path": "antt/lib/reals/src/Analysis/Cover.antt",
     "line": 131,
-    "statement": "{ℓ} (I : Type ℓ) (l r : I → ℚ) → (a b : ℚ) → Covers I l r a b → Holds a b",
+    "statement": "{ℓ} (I : Type ℓ) (l r : I → ℚ) → (a b : ℚ) → Covers I l r a b → Holds I l r a b",
     "names": [
       "Covers",
       "reals.Analysis.Cover.Holds",
       "reals.Rational.Rat.ℚ"
     ],
-    "fingerprint": "76c599fbd8303882e9b86b4af716f74fc81c4031eb59c4ffdda8fae4ba314146",
+    "fingerprint": "527973dd8ebb62846fefc5c35abe7b4524e304b90a435e64ad77151a3daa2406",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -5180,39 +5180,6 @@
     }
   },
   {
-    "id": "reals.Analysis.Exp.exp-zero@67",
-    "name": "exp-zero",
-    "area": "Analysis",
-    "module": "reals.Analysis.Exp",
-    "path": "antt/lib/reals/src/Analysis/Exp.antt",
-    "line": 67,
-    "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → exp 𝟘 ≡ 𝟙",
-    "names": [
-      "reals.Field.CompleteField.Archimedean",
-      "reals.Field.CompleteField.Complete",
-      "reals.Field.CompleteField.OrderedField",
-      "reals.Analysis.Exp.exp",
-      "ℓ",
-      "std.Path.≡",
-      "reals.Field.CompleteField.𝟘",
-      "reals.Field.CompleteField.𝟙"
-    ],
-    "fingerprint": "ab9204cfc3d91ee825e56c5435fa93166e592af9db1d6c01106010eca9fa1bd7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "reals.Analysis.Exp",
-      "name": "exp-zero"
-    },
-    "import": "from reals.Analysis.Exp use exp-zero",
-    "mount": {
-      "reals": "antt/lib/reals"
-    }
-  },
-  {
     "id": "reals.Analysis.Exp.exp_remainder@71",
     "name": "exp_remainder",
     "area": "Analysis",
@@ -5951,7 +5918,7 @@
     "module": "reals.Analysis.InfiniteSum",
     "path": "antt/lib/reals/src/Analysis/InfiniteSum.antt",
     "line": 75,
-    "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → {κ} (P : R → Type κ) (f : R → R) (c : R) → c < 𝟙 → Contracts → (y z : R) → P y → P z → f y ≡ y → f z ≡ z → y ≡ z",
+    "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → {κ} (P : R → Type κ) (f : R → R) (c : R) → c < 𝟙 → Contracts P f c → (y z : R) → P y → P z → f y ≡ y → f z ≡ z → y ≡ z",
     "names": [
       "reals.Field.CompleteField.<",
       "reals.Analysis.InfiniteSum.Contracts",
@@ -5960,7 +5927,7 @@
       "std.Path.≡",
       "reals.Field.CompleteField.𝟙"
     ],
-    "fingerprint": "7a5a601ddd7c42dda716ef0144abf49bd16ceeda9eb2fb5ae9e6cd89579308be",
+    "fingerprint": "ca7a9e728849f4853840312428a0c1f55b7e2f1c3961d9aa17c1e557e353000f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -6006,7 +5973,7 @@
     "module": "reals.Analysis.InfiniteSum",
     "path": "antt/lib/reals/src/Analysis/InfiniteSum.antt",
     "line": 88,
-    "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → {κ} (P : R → Type κ) (f : R → R) (c : R) → Contracts → (y z : R) → P y → P z → f y ≡ y → (𝟙 - c) * abs (z - y) ≤ abs (f z - z)",
+    "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → {κ} (P : R → Type κ) (f : R → R) (c : R) → Contracts P f c → (y z : R) → P y → P z → f y ≡ y → (𝟙 - c) * abs (z - y) ≤ abs (f z - z)",
     "names": [
       "reals.Field.CompleteField.*",
       "reals.Field.CompleteField.-",
@@ -6018,7 +5985,7 @@
       "reals.Field.CompleteField.≤",
       "reals.Field.CompleteField.𝟙"
     ],
-    "fingerprint": "27cc37f124714255080e170d97b6292a0ed68ab0cc8f2a8dcec41c06eaff90ad",
+    "fingerprint": "c30524dd832d496166fd02161f4d6e7d0921763f93ced6a714a2f0768a6a2ec5",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -6087,7 +6054,7 @@
     "module": "reals.Analysis.InfiniteSum",
     "path": "antt/lib/reals/src/Analysis/InfiniteSum.antt",
     "line": 106,
-    "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → {κ} (P : R → Type κ) (f : R → R) (c : R) → ((y : R) → P y → P (f y)) → Contracts → (x : R) → P x → (n : ℕ) → orbit f x (suc n) - orbit f x n ≤± abs (f x - x) * c ^ n",
+    "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → {κ} (P : R → Type κ) (f : R → R) (c : R) → ((y : R) → P y → P (f y)) → Contracts P f c → (x : R) → P x → (n : ℕ) → orbit f x (suc n) - orbit f x n ≤± abs (f x - x) * c ^ n",
     "names": [
       "reals.Field.CompleteField.*",
       "reals.Field.CompleteField.-",
@@ -6101,7 +6068,7 @@
       "Prim.Native.Nat.ℕ",
       "reals.Field.CompleteField.≤±"
     ],
-    "fingerprint": "ee0e8f5d6b789309d12a2fba587082eb102c76f873c50615677f54e6a97a4ca4",
+    "fingerprint": "ffe2ac9293eaa21d7c085e6c313042141416d0db4f522dce25312b025d38dcee",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -6115,7 +6082,7 @@
     "module": "reals.Analysis.InfiniteSum",
     "path": "antt/lib/reals/src/Analysis/InfiniteSum.antt",
     "line": 117,
-    "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → {κ} (P : R → Type κ) (f : R → R) (c : R) → ((y : R) → P y → P (f y)) → Contracts → (x y : R) → P x → P y → f y ≡ y → (n : ℕ) → (𝟙 - c) * abs (orbit f x n - y) ≤ abs (f x - x) * c ^ n",
+    "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → {κ} (P : R → Type κ) (f : R → R) (c : R) → ((y : R) → P y → P (f y)) → Contracts P f c → (x y : R) → P x → P y → f y ≡ y → (n : ℕ) → (𝟙 - c) * abs (orbit f x n - y) ≤ abs (f x - x) * c ^ n",
     "names": [
       "reals.Field.CompleteField.*",
       "reals.Field.CompleteField.-",
@@ -6130,7 +6097,7 @@
       "reals.Field.CompleteField.≤",
       "reals.Field.CompleteField.𝟙"
     ],
-    "fingerprint": "a6e6c903d47eebb1a03d4fd1df15ae0ba303f85cfe5e0f829ce814774adda456",
+    "fingerprint": "118dfd1c6701c4d89a44d583d57b27812ab3a36328a7f7fa4572f29f789a9d2c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -13362,7 +13329,7 @@
     "module": "reals.Analysis.Root",
     "path": "antt/lib/reals/src/Analysis/Root.antt",
     "line": 43,
-    "statement": "(a b : ℝ) (f : ℝ → ℝ) (continuous : Pointwise a b f) (up : Increasing a b f) (a≤b : a ≤ b) (start : f a ≤ 𝟘) (end : 𝟘 ≤ f b) → (x y : ℝ) → x ≤ y → g x ≤ g y",
+    "statement": "(a b : ℝ) (f : ℝ → ℝ) (continuous : Pointwise a b f) (up : Increasing a b f) (a≤b : a ≤ b) (start : f a ≤ 𝟘) (end : 𝟘 ≤ f b) → (x y : ℝ) → x ≤ y → g a b f continuous up a≤b start end x ≤ g a b f continuous up a≤b start end y",
     "names": [
       "reals.Analysis.Root.Increasing",
       "reals.Analysis.Continuous.Pointwise",
@@ -13371,7 +13338,7 @@
       "reals.Field.CompleteField.≤",
       "reals.Field.CompleteField.𝟘"
     ],
-    "fingerprint": "f769cec4bf1db9b05c94c9f2c6a916323a697017976768444514f16ba5b3447f",
+    "fingerprint": "0aef09ca3b0c4247116fc7fc750668997d807517b4d15bfe10d4d7987da332b2",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -13385,7 +13352,7 @@
     "module": "reals.Analysis.Root",
     "path": "antt/lib/reals/src/Analysis/Root.antt",
     "line": 47,
-    "statement": "(a b : ℝ) (f : ℝ → ℝ) (continuous : Pointwise a b f) (up : Increasing a b f) (a≤b : a ≤ b) (start : f a ≤ 𝟘) (end : 𝟘 ≤ f b) → (x : ℝ) → In a b x → g x ≡ f x",
+    "statement": "(a b : ℝ) (f : ℝ → ℝ) (continuous : Pointwise a b f) (up : Increasing a b f) (a≤b : a ≤ b) (start : f a ≤ 𝟘) (end : 𝟘 ≤ f b) → (x : ℝ) → In a b x → g a b f continuous up a≤b start end x ≡ f x",
     "names": [
       "reals.Field.Size.In",
       "reals.Analysis.Root.Increasing",
@@ -13396,7 +13363,7 @@
       "reals.Field.CompleteField.≤",
       "reals.Field.CompleteField.𝟘"
     ],
-    "fingerprint": "1ad380f184f8c76a2e2d8f962c200bfaaa1ac0e0b4440c300956bd3dce03c33e",
+    "fingerprint": "c38203a4c19efb2d5461bef54032b27565882d73387c305d243bba04b9358095",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -13410,7 +13377,7 @@
     "module": "reals.Analysis.Root",
     "path": "antt/lib/reals/src/Analysis/Root.antt",
     "line": 50,
-    "statement": "(a b : ℝ) (f : ℝ → ℝ) (continuous : Pointwise a b f) (up : Increasing a b f) (a≤b : a ≤ b) (start : f a ≤ 𝟘) (end : 𝟘 ≤ f b) → (x : ℝ) (ε : ℚ) → Q.𝟘 <ℚ ε → ∥ ((δ : ℚ) × (Q.𝟘 <ℚ δ) × ((y : ℝ) → x - y ≤± rat δ → g x - g y ≤± rat ε)) ∥₁",
+    "statement": "(a b : ℝ) (f : ℝ → ℝ) (continuous : Pointwise a b f) (up : Increasing a b f) (a≤b : a ≤ b) (start : f a ≤ 𝟘) (end : 𝟘 ≤ f b) → (x : ℝ) (ε : ℚ) → Q.𝟘 <ℚ ε → ∥ ((δ : ℚ) × (Q.𝟘 <ℚ δ) × ((y : ℝ) → x - y ≤± rat δ → g a b f continuous up a≤b start end x - (g a b f continuous up a≤b start end) y ≤± rat ε)) ∥₁",
     "names": [
       "reals.Field.CompleteField.-",
       "reals.Rational.Rat.<",
@@ -13428,7 +13395,7 @@
       "reals.Field.Size.≤±",
       "reals.Field.CompleteField.𝟘"
     ],
-    "fingerprint": "d07d7e533f3bea5d36b3cf42b344894d88998dd55674cece1812e07859482b2c",
+    "fingerprint": "6a29dc6c9f73a9361655aad6104e37667be47e0f1fc90509cb9122e9afbd2cd5",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -13442,7 +13409,7 @@
     "module": "reals.Analysis.Root",
     "path": "antt/lib/reals/src/Analysis/Root.antt",
     "line": 57,
-    "statement": "(a b : ℝ) (f : ℝ → ℝ) (continuous : Pointwise a b f) (up : Increasing a b f) (a≤b : a ≤ b) (start : f a ≤ 𝟘) (end : 𝟘 ≤ f b) → (x : ℝ) → g x < 𝟘 → ∥ ((r : ℚ) × (x < rat r) × (g (rat r) < 𝟘)) ∥₁",
+    "statement": "(a b : ℝ) (f : ℝ → ℝ) (continuous : Pointwise a b f) (up : Increasing a b f) (a≤b : a ≤ b) (start : f a ≤ 𝟘) (end : 𝟘 ≤ f b) → (x : ℝ) → g a b f continuous up a≤b start end x < 𝟘 → ∥ ((r : ℚ) × (x < rat r) × (g a b f continuous up a≤b start end (rat r) < 𝟘)) ∥₁",
     "names": [
       "reals.Field.CompleteField.<",
       "reals.Analysis.Root.Increasing",
@@ -13457,7 +13424,7 @@
       "reals.Field.CompleteField.≤",
       "reals.Field.CompleteField.𝟘"
     ],
-    "fingerprint": "37bebad9d7fe27acfbf12ab2fc2f466728c7a49ce7c11e390508d11c01fee7bc",
+    "fingerprint": "acfd5e36d85879169569d76bd196c51c6f39cebdbc21753de5a374dae16fd8b8",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -13496,7 +13463,7 @@
     "module": "reals.Analysis.Root",
     "path": "antt/lib/reals/src/Analysis/Root.antt",
     "line": 66,
-    "statement": "(a b : ℝ) (f : ℝ → ℝ) (continuous : Pointwise a b f) (up : Increasing a b f) (a≤b : a ≤ b) (start : f a ≤ 𝟘) (end : 𝟘 ≤ f b) → (x : ℝ) → 𝟘 < g x → ∥ ((q : ℚ) × (rat q < x) × (𝟘 < g (rat q))) ∥₁",
+    "statement": "(a b : ℝ) (f : ℝ → ℝ) (continuous : Pointwise a b f) (up : Increasing a b f) (a≤b : a ≤ b) (start : f a ≤ 𝟘) (end : 𝟘 ≤ f b) → (x : ℝ) → 𝟘 < g a b f continuous up a≤b start end x → ∥ ((q : ℚ) × (rat q < x) × (𝟘 < g a b f continuous up a≤b start end (rat q))) ∥₁",
     "names": [
       "reals.Field.CompleteField.<",
       "reals.Analysis.Root.Increasing",
@@ -13511,7 +13478,7 @@
       "reals.Field.CompleteField.≤",
       "reals.Field.CompleteField.𝟘"
     ],
-    "fingerprint": "4a618644a7375ca1ef28c69da909ba23f9b5aa8d770862220502436019b1eb9f",
+    "fingerprint": "fa579c495f3e98a291769cf9aba4b19acb71e710dbfaa197e310fc408eaeb15e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -13550,7 +13517,7 @@
     "module": "reals.Analysis.Root",
     "path": "antt/lib/reals/src/Analysis/Root.antt",
     "line": 81,
-    "statement": "(a b : ℝ) (f : ℝ → ℝ) (continuous : Pointwise a b f) (up : Increasing a b f) (a≤b : a ≤ b) (start : f a ≤ 𝟘) (end : 𝟘 ≤ f b) → (x : ℝ) → (x < a) ⊎ (g x < 𝟘) → (b < x) ⊎ (𝟘 < g x) → ⊥",
+    "statement": "(a b : ℝ) (f : ℝ → ℝ) (continuous : Pointwise a b f) (up : Increasing a b f) (a≤b : a ≤ b) (start : f a ≤ 𝟘) (end : 𝟘 ≤ f b) → (x : ℝ) → (x < a) ⊎ (g a b f continuous up a≤b start end x < 𝟘) → (b < x) ⊎ (𝟘 < g a b f continuous up a≤b start end x) → ⊥",
     "names": [
       "reals.Field.CompleteField.<",
       "reals.Analysis.Root.Increasing",
@@ -13562,7 +13529,7 @@
       "⊥",
       "reals.Field.CompleteField.𝟘"
     ],
-    "fingerprint": "56ec332a8acf0452b9ab61261c9a84fd35601a8d0294b0afd2077ea8955478d9",
+    "fingerprint": "71cd314a0ef22391cf2a1ddc2972f7bf0709608eac81450dc7e6f985c01fbd90",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -13576,7 +13543,7 @@
     "module": "reals.Analysis.Root",
     "path": "antt/lib/reals/src/Analysis/Root.antt",
     "line": 95,
-    "statement": "(a b : ℝ) (f : ℝ → ℝ) (continuous : Pointwise a b f) (up : Increasing a b f) (a≤b : a ≤ b) (start : f a ≤ 𝟘) (end : 𝟘 ≤ f b) → (w x y z : ℝ) → w < x → x < y → y < z → a < x → y < b → g w < g z",
+    "statement": "(a b : ℝ) (f : ℝ → ℝ) (continuous : Pointwise a b f) (up : Increasing a b f) (a≤b : a ≤ b) (start : f a ≤ 𝟘) (end : 𝟘 ≤ f b) → (w x y z : ℝ) → w < x → x < y → y < z → a < x → y < b → g a b f continuous up a≤b start end w < g a b f continuous up a≤b start end z",
     "names": [
       "reals.Field.CompleteField.<",
       "reals.Analysis.Root.Increasing",
@@ -13586,7 +13553,7 @@
       "reals.Field.CompleteField.≤",
       "reals.Field.CompleteField.𝟘"
     ],
-    "fingerprint": "2aee2c175a52b44b005e0dfe044c74e67cdb42983a375d2af54f4216f22ccc79",
+    "fingerprint": "6d93e8aab0142d505d6bd16f2c0220776351b1c4b8e9fd89cb74661114902b02",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -15916,14 +15883,14 @@
     "module": "reals.Analysis.Subcover",
     "path": "antt/lib/reals/src/Analysis/Subcover.antt",
     "line": 56,
-    "statement": "(I : Type ℓ) (l r : I → ℚ) → (a b : ℚ) → IsProp (Finite a b)",
+    "statement": "(I : Type ℓ) (l r : I → ℚ) → (a b : ℚ) → IsProp (Finite I l r a b)",
     "names": [
       "reals.Analysis.Subcover.Finite",
       "IsProp",
       "ℓ",
       "reals.Rational.Rat.ℚ"
     ],
-    "fingerprint": "90ab06f1a9c42491946c230a7e62c467d14f1669d82e665dce5ef53247a2d173",
+    "fingerprint": "3643838657e484cbcf71060eb28fa6bb46f19558a29bf02b22166cc289c92a5a",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -16866,69 +16833,6 @@
     }
   },
   {
-    "id": "reals.Analysis.Trig.sin-zero@89",
-    "name": "sin-zero",
-    "area": "Analysis",
-    "module": "reals.Analysis.Trig",
-    "path": "antt/lib/reals/src/Analysis/Trig.antt",
-    "line": 89,
-    "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → sin 𝟘 ≡ 𝟘",
-    "names": [
-      "reals.Field.CompleteField.Archimedean",
-      "reals.Field.CompleteField.Complete",
-      "reals.Field.CompleteField.OrderedField",
-      "reals.Analysis.Trig.sin",
-      "std.Path.≡",
-      "reals.Field.CompleteField.𝟘"
-    ],
-    "fingerprint": "0d2c12b16b3e5bad1dc497aa116bd14006e4e546750b66c1d17c3269dcd34a87",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "reals.Analysis.Trig",
-      "name": "sin-zero"
-    },
-    "import": "from reals.Analysis.Trig use sin-zero",
-    "mount": {
-      "reals": "antt/lib/reals"
-    }
-  },
-  {
-    "id": "reals.Analysis.Trig.cos-zero@93",
-    "name": "cos-zero",
-    "area": "Analysis",
-    "module": "reals.Analysis.Trig",
-    "path": "antt/lib/reals/src/Analysis/Trig.antt",
-    "line": 93,
-    "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → cos 𝟘 ≡ 𝟙",
-    "names": [
-      "reals.Field.CompleteField.Archimedean",
-      "reals.Field.CompleteField.Complete",
-      "reals.Field.CompleteField.OrderedField",
-      "reals.Analysis.Trig.cos",
-      "std.Path.≡",
-      "reals.Field.CompleteField.𝟘",
-      "reals.Field.CompleteField.𝟙"
-    ],
-    "fingerprint": "9a87813bfe778e269d67b8e1caa2e9875c94383831d222360054ad632caafa1c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "reals.Analysis.Trig",
-      "name": "cos-zero"
-    },
-    "import": "from reals.Analysis.Trig use cos-zero",
-    "mount": {
-      "reals": "antt/lib/reals"
-    }
-  },
-  {
     "id": "reals.Analysis.Trig.sin_remainder@97",
     "name": "sin_remainder",
     "area": "Analysis",
@@ -17735,38 +17639,6 @@
       "name": "cos_falls"
     },
     "import": "from reals.Analysis.Trig use cos_falls",
-    "mount": {
-      "reals": "antt/lib/reals"
-    }
-  },
-  {
-    "id": "reals.Analysis.Trig.cos-two@373",
-    "name": "cos-two",
-    "area": "Analysis",
-    "module": "reals.Analysis.Trig",
-    "path": "antt/lib/reals/src/Analysis/Trig.antt",
-    "line": 373,
-    "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (x : R) → cos (whole 2) ≺ 𝟘",
-    "names": [
-      "reals.Field.CompleteField.Archimedean",
-      "reals.Field.CompleteField.Complete",
-      "reals.Field.CompleteField.OrderedField",
-      "reals.Analysis.Trig.cos",
-      "reals.Field.Size.whole",
-      "reals.Field.Size.≺",
-      "reals.Field.CompleteField.𝟘"
-    ],
-    "fingerprint": "8eaf17c995481bc750b9fa35b0e23f4c914fb38664e03015dd41ba41632f83cc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "reals.Analysis.Trig",
-      "name": "cos-two"
-    },
-    "import": "from reals.Analysis.Trig use cos-two",
     "mount": {
       "reals": "antt/lib/reals"
     }

@@ -6,7 +6,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Calls",
     "path": "rattle/library/heap/proofs/Alloc/Calls.antt",
     "line": 84,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : IsAllowed fallible_allocations B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsCalled private.alloc-header_of-contract → (address : ℕ) → header_size < address → Calls private.alloc-header_of-contract (record {}) [ (usize_type, a_usize address) ] emp (a_size λ n. n ≡ header_for address) usize_type",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : IsAllowed fallible_allocations B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsCalled G B τ t suits used uses private.alloc-header_of-contract → (address : ℕ) → header_size < address → Calls G B τ t suits used uses private.alloc-header_of-contract (record {}) [ (usize_type, a_usize address) ] emp (a_size λ n. n ≡ header_for address) usize_type",
     "names": [
       "Prim.Native.Nat.<",
       "RattleDescriptions.Use.Basics",
@@ -36,7 +36,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "cf4e9faff3ecb21f9a960bd3c06d2eff693cef4714a605156a726f76be91a571",
+    "fingerprint": "06817c0eb4c40d70f7c879a54aea2a571440314084d34f76db23696638eba257",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -50,7 +50,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Calls",
     "path": "rattle/library/heap/proofs/Alloc/Calls.antt",
     "line": 103,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : IsAllowed fallible_allocations B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsCalled private.alloc-usual_align-contract → (align : ℕ) → IsAlignment align → Calls private.alloc-usual_align-contract (record {}) [ (usize_type, a_usize align) ] emp (a_size λ n. IsAlignment n × (n % align ≡ 0)) usize_type",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : IsAllowed fallible_allocations B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsCalled G B τ t suits used uses private.alloc-usual_align-contract → (align : ℕ) → IsAlignment align → Calls G B τ t suits used uses private.alloc-usual_align-contract (record {}) [ (usize_type, a_usize align) ] emp (a_size λ n. IsAlignment n × (n % align ≡ 0)) usize_type",
     "names": [
       "Prim.Native.Nat.%",
       "RattleDescriptions.Use.Basics",
@@ -80,7 +80,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "8182ca8dd91675186707d8d0993d09fe6540e6d66dbb17d3076fdf31a429c5e2",
+    "fingerprint": "08c08a50b32fa8aeeb3944b3b547e2e9fb6f6e43fb7eaee310e07b7919d71213",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -94,7 +94,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Calls",
     "path": "rattle/library/heap/proofs/Alloc/Calls.antt",
     "line": 122,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : IsAllowed fallible_allocations B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsCalled private.alloc-declining-contract → (size : ℕ) → Calls private.alloc-declining-contract (record {}) [ (usize_type, a_usize size) ] emp (a_size λ n. n ≤ 4096) usize_type",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : IsAllowed fallible_allocations B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsCalled G B τ t suits used uses private.alloc-declining-contract → (size : ℕ) → Calls G B τ t suits used uses private.alloc-declining-contract (record {}) [ (usize_type, a_usize size) ] emp (a_size λ n. n ≤ 4096) usize_type",
     "names": [
       "RattleDescriptions.Use.Basics",
       "RattleStatements.Goal.Budget",
@@ -121,7 +121,7 @@
       "Prim.Native.Nat.ℕ",
       "Prim.Native.Nat.≤"
     ],
-    "fingerprint": "54b0b80e1a36639936221d218287d5fd71d71446dca5d2a906284b327ffb82fe",
+    "fingerprint": "3ada3b2ce921f079d8c6c6d9192c72e20bc1ecaee0b23c9aa15405524b0d75df",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -135,7 +135,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Calls",
     "path": "rattle/library/heap/proofs/Alloc/Calls.antt",
     "line": 140,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : IsAllowed fallible_allocations B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsCalled private.alloc-padding-contract → (size : ℕ) → Calls private.alloc-padding-contract (record {}) [ (usize_type, a_usize size) ] emp (a_size λ n. n < segment_size) usize_type",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : IsAllowed fallible_allocations B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsCalled G B τ t suits used uses private.alloc-padding-contract → (size : ℕ) → Calls G B τ t suits used uses private.alloc-padding-contract (record {}) [ (usize_type, a_usize size) ] emp (a_size λ n. n < segment_size) usize_type",
     "names": [
       "Prim.Native.Nat.<",
       "RattleDescriptions.Use.Basics",
@@ -163,7 +163,7 @@
       "RattleSep.Statements.Scalars.usize_type",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "eff6914ae9325e0cf26088ed0f8872c6d2190e1078560eb03bd592a534f61747",
+    "fingerprint": "550b3315f431101b637953d53ae3b808afdc3abf51dfdef85bcea02d15396027",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -177,7 +177,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Calls",
     "path": "rattle/library/heap/proofs/Alloc/Calls.antt",
     "line": 158,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : IsAllowed fallible_allocations B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsCalled private.alloc-kept-first_slot-contract → (size : ℕ) → Calls private.alloc-kept-first_slot-contract (record {}) [ (usize_type, a_usize size) ] emp (a_size λ n. n ≤ slots) usize_type",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : IsAllowed fallible_allocations B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsCalled G B τ t suits used uses private.alloc-kept-first_slot-contract → (size : ℕ) → Calls G B τ t suits used uses private.alloc-kept-first_slot-contract (record {}) [ (usize_type, a_usize size) ] emp (a_size λ n. n ≤ slots) usize_type",
     "names": [
       "RattleDescriptions.Use.Basics",
       "RattleStatements.Goal.Budget",
@@ -205,7 +205,7 @@
       "Prim.Native.Nat.ℕ",
       "Prim.Native.Nat.≤"
     ],
-    "fingerprint": "5de04bf7ca18d2339b46748f873fd45146c71dc18885c1bcc3e2e9495832b431",
+    "fingerprint": "a1eff1181a8199f94e9f48011183f46e5f24f60b21f59f73cdae217f3edd9500",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -219,7 +219,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Calls",
     "path": "rattle/library/heap/proofs/Alloc/Calls.antt",
     "line": 176,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : IsAllowed fallible_allocations B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsCalled private.alloc-kept-end_slot-contract → (size : ℕ) → Calls private.alloc-kept-end_slot-contract (record {}) [ (usize_type, a_usize size) ] emp (a_size λ n. n ≤ slots) usize_type",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : IsAllowed fallible_allocations B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsCalled G B τ t suits used uses private.alloc-kept-end_slot-contract → (size : ℕ) → Calls G B τ t suits used uses private.alloc-kept-end_slot-contract (record {}) [ (usize_type, a_usize size) ] emp (a_size λ n. n ≤ slots) usize_type",
     "names": [
       "RattleDescriptions.Use.Basics",
       "RattleStatements.Goal.Budget",
@@ -247,7 +247,7 @@
       "Prim.Native.Nat.ℕ",
       "Prim.Native.Nat.≤"
     ],
-    "fingerprint": "60fb9a3e653ab82113b21b8cde2688461ca3584b75373db76f111988428a5f16",
+    "fingerprint": "31fc7387f783b590cb214127b7b3344dfa2c7bfbb04eba3fad104e67d1635cf8",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -261,7 +261,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Calls",
     "path": "rattle/library/heap/proofs/Alloc/Calls.antt",
     "line": 264,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : IsAllowed fallible_allocations B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsCalled contracts.alloc-lent-room_for-contract → (size : ℕ) → Calls contracts.alloc-lent-room_for-contract (record {}) [ (usize_type, a_usize size) ] emp (a_size λ n. n < 16777216) usize_type",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : IsAllowed fallible_allocations B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsCalled G B τ t suits used uses contracts.alloc-lent-room_for-contract → (size : ℕ) → Calls G B τ t suits used uses contracts.alloc-lent-room_for-contract (record {}) [ (usize_type, a_usize size) ] emp (a_size λ n. n < 16777216) usize_type",
     "names": [
       "Prim.Native.Nat.<",
       "RattleDescriptions.Use.Basics",
@@ -288,7 +288,7 @@
       "RattleSep.Statements.Scalars.usize_type",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "f9b1a211bdd162a1de0d025ffb2a07d37d7727036f5545d7665e57e68367403d",
+    "fingerprint": "027a517f4104920bcb9cf13e731be13d95b44baaeaf439a77369f07516d4bf71",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1090,7 +1090,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Counter",
     "path": "rattle/library/heap/proofs/Laws/Counter.antt",
     "line": 142,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (p : Pointer) → (γ : ℕ) → (found : Message) (older : List Message) → (V : View) (n a : ℕ) (passed : List Message) → V a ≡ true → All (λ (m : Message). V m.access ≡ false) passed → n ≤ length (passed ++ found ∷ older) → mean (counted p γ (passed ++ found ∷ older)) ∗ mean (wrote γ n a) ⊢ truth (n ≤ value)",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (p : Pointer) → (γ : ℕ) → (found : Message) (older : List Message) → (V : View) (n a : ℕ) (passed : List Message) → V a ≡ true → All (λ (m : Message). V m.access ≡ false) passed → n ≤ length (passed ++ found ∷ older) → mean (counted p γ (passed ++ found ∷ older)) ∗ mean (wrote γ n a) ⊢ truth (n ≤ value p γ found older)",
     "names": [
       "std.List.++",
       "RattleLanguage.Proofs.Options.All",
@@ -1115,7 +1115,7 @@
       "Prim.Native.Nat.≤",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "2488c5029015f34ace056ef9bbd1286da4845da972ea265c93c89815e46de7a6",
+    "fingerprint": "444702d0e3bd628c444d9ef909a3243ab709b55daba9ad6306671fc511ec1c28",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1129,7 +1129,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Counter",
     "path": "rattle/library/heap/proofs/Laws/Counter.antt",
     "line": 202,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (p : Pointer) → (γ : ℕ) → (V : View) (n a : ℕ) (passed : List Message) (found : Message) (older : List Message) (b : Bool) → ltb 1 n ≡ b → (1 < n → V a ≡ true) → All (λ (m : Message). V m.access ≡ false) passed → mean (counting p γ (passed ++ found ∷ older)) ∗ wrote_if b n a ⊢ truth (n ≤ suc (length older))",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (p : Pointer) → (γ : ℕ) → (V : View) (n a : ℕ) (passed : List Message) (found : Message) (older : List Message) (b : Bool) → ltb 1 n ≡ b → (1 < n → V a ≡ true) → All (λ (m : Message). V m.access ≡ false) passed → mean (counting p γ (passed ++ found ∷ older)) ∗ (wrote_if p γ) b n a ⊢ truth (n ≤ suc (length older))",
     "names": [
       "std.List.++",
       "Prim.Native.Nat.<",
@@ -1157,7 +1157,7 @@
       "Prim.Native.Nat.≤",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "1132c2287711ffce8449a6b3f78ff1dec1f92d68b242494642da3a1092749c55",
+    "fingerprint": "76296b8883891e1dfaee8f486fcf26ddc0499044a31c6c72c7115adad8944f5e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1687,7 +1687,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Link",
     "path": "rattle/library/heap/proofs/Laws/Link.antt",
     "line": 236,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (p target : Pointer) (carried : Formula) → (w : Option Bytes) → Stores raw_pointer_type p (some (ptr target)) w → (xs : Bytes) × (some xs ≡ w) × Shows target xs",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (p target : Pointer) (carried : Formula) → (w : Option Bytes) → Stores raw_pointer_type p (some (ptr target)) w → (xs : Bytes) × (some xs ≡ w) × (Shows p target carried) target xs",
     "names": [
       "RattleLanguage.Bytes.Bytes",
       "RattleOwnership.Formula.Formula",
@@ -1703,7 +1703,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "c4f4a82f3f1238f1f41a8c64562419a5af52ec859f0cfbcd7899f3c7f8cc83e5",
+    "fingerprint": "e16faa32d95afbcf3d527b20ff2c4ebec80a4c532891fcd57eb10a94cb3a41f8",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -2471,7 +2471,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
     "path": "rattle/library/heap/proofs/Laws/Shapes.antt",
     "line": 302,
-    "statement": "⦃D : Declarations⦄ → (h : HasTypes) (good : Checks alignments) (spare : ℕ) (is_deep : suc (suc (suc (suc spare))) ≡ D.limits.max_type_depth) → layout_within D limit (array_of PageType 32) ≡ some (aggregate_layout D.target (array_of PageType 32) (pages_shape alignments))",
+    "statement": "⦃D : Declarations⦄ → (h : HasTypes) (good : Checks alignments) (spare : ℕ) (is_deep : suc (suc (suc (suc spare))) ≡ D.limits.max_type_depth) → layout_within D (limit h good spare is_deep) (array_of PageType 32) ≡ some (aggregate_layout D.target (array_of PageType 32) (pages_shape alignments))",
     "names": [
       "Rattle.heap.crate.proofs.Laws.Shapes.Checks",
       "RattleLanguage.Types.Declarations",
@@ -2488,7 +2488,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "d5a771c191421196313b714758734f0d62d25c61f0104b3a478f6ef0cd302634",
+    "fingerprint": "d196cc6ea11d66f565594cc4ed1ab40a5de1411edd4d8f1318bf1dcd65409628",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -2502,7 +2502,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
     "path": "rattle/library/heap/proofs/Laws/Shapes.antt",
     "line": 313,
-    "statement": "⦃D : Declarations⦄ → (h : HasTypes) (good : Checks alignments) (spare : ℕ) (is_deep : suc (suc (suc (suc spare))) ≡ D.limits.max_type_depth) → traverse (layout_within D limit) segment_fields ≡ some (segment_layouts alignments)",
+    "statement": "⦃D : Declarations⦄ → (h : HasTypes) (good : Checks alignments) (spare : ℕ) (is_deep : suc (suc (suc (suc spare))) ≡ D.limits.max_type_depth) → traverse (layout_within D (limit h good spare is_deep)) segment_fields ≡ some (segment_layouts alignments)",
     "names": [
       "Rattle.heap.crate.proofs.Laws.Shapes.Checks",
       "RattleLanguage.Types.Declarations",
@@ -2518,7 +2518,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "889d87059ef2806c76cc429bf63d4ccb8652c6cd38b28c75d6703857cfb5b3e6",
+    "fingerprint": "6a22254607ce3999b68796799d38976fdaeddf08bf728206a703a96be99328e9",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -3383,7 +3383,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Books",
     "path": "rattle/library/heap/proofs/Local/Books.antt",
     "line": 94,
-    "statement": "(phase : Phase) (pages : Pages) (q : ℕ) (front : List Page) (P : Page) (back : List Page) (is : pages q ≡ front ++ P ∷ back) → (x : Page) → IsHoused phase pages x → (x ≡ P) ⊎ IsHoused phase gone x",
+    "statement": "(phase : Phase) (pages : Pages) (q : ℕ) (front : List Page) (P : Page) (back : List Page) (is : pages q ≡ front ++ P ∷ back) → (x : Page) → IsHoused phase pages x → (x ≡ P) ⊎ IsHoused phase (gone phase pages q front P back is) x",
     "names": [
       "std.List.++",
       "Rattle.heap.crate.proofs.Local.Books.IsHoused",
@@ -3397,7 +3397,7 @@
       "std.Path.≡",
       "std.Logic.⊎"
     ],
-    "fingerprint": "646e7580dc42a2560bd2263f280e242946b1db565b45317126d9205faf47cb53",
+    "fingerprint": "9cc4fbc25febcae160be3ee20ff68dd2030dbe88f7bd7e2a49a6d19b857be860",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -3411,7 +3411,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Books",
     "path": "rattle/library/heap/proofs/Local/Books.antt",
     "line": 112,
-    "statement": "(phase : Phase) (pages : Pages) (q : ℕ) (front : List Page) (P : Page) (back : List Page) (is : pages q ≡ front ++ P ∷ back) → (listing : List Entry) (x : Logged) → IsListed listing phase pages x → (x ≡ housed P) ⊎ IsListed listing phase gone x",
+    "statement": "(phase : Phase) (pages : Pages) (q : ℕ) (front : List Page) (P : Page) (back : List Page) (is : pages q ≡ front ++ P ∷ back) → (listing : List Entry) (x : Logged) → IsListed listing phase pages x → (x ≡ housed P) ⊎ IsListed listing phase (gone phase pages q front P back is) x",
     "names": [
       "std.List.++",
       "Rattle.heap.specs.Segments.Entry",
@@ -3428,7 +3428,7 @@
       "std.Path.≡",
       "std.Logic.⊎"
     ],
-    "fingerprint": "189997e85876571a25896981cff50bde337f3e993838bfbc0d6cbe9f20ffd340",
+    "fingerprint": "5e0ab4323da14dada174abdb91e2f522a0973f307dcc062c2a53767832e6d04c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -4021,7 +4021,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Valid",
     "path": "rattle/library/heap/proofs/Local/Valid.antt",
     "line": 264,
-    "statement": "(phase : Phase) (c : Contents) → (q : ℕ) (front : List Page) (P : Page) (back : List Page) (is : c.pages q ≡ front ++ P ∷ back) → IsValid phase c → (r : ℕ) → IsEmptied phase r → gone r ≡ []",
+    "statement": "(phase : Phase) (c : Contents) → (q : ℕ) (front : List Page) (P : Page) (back : List Page) (is : c.pages q ≡ front ++ P ∷ back) → IsValid phase c → (r : ℕ) → IsEmptied phase r → gone phase c q front P back is r ≡ []",
     "names": [
       "std.List.++",
       "Rattle.heap.specs.State.Contents",
@@ -4035,7 +4035,7 @@
       "std.List.∷",
       "std.Path.≡"
     ],
-    "fingerprint": "c2190e931ccc918c8ceb90fbeb30b21e3b0cbc33f27c0eb6afda2bcd497c4752",
+    "fingerprint": "b1c3fa3b1d2b6286796e1d0789988118a431a1020fd2ea4cc408113a2a4dfdff",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -4389,7 +4389,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Laws",
     "path": "rattle/library/heap/proofs/Page/Laws.antt",
     "line": 228,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P : Page) → (i : ℕ) (rest : List ℕ) (p : Pointer) → mean (free_list P (i ∷ rest) p) ⊢ exists λ (z : (p ≡ block_at P i) × Pointer). linked i z.1 rest",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P : Page) → (i : ℕ) (rest : List ℕ) (p : Pointer) → mean (free_list P (i ∷ rest) p) ⊢ exists λ (z : (p ≡ block_at P i) × Pointer). (linked P) i z.1 rest",
     "names": [
       "std.List.List",
       "Rattle.heap.specs.Layout.Page",
@@ -4407,7 +4407,7 @@
       "std.Path.≡",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "f3f9bf96c0da4bcae777c53eb4fa816673b2132c82624f7a1e052dc007072318",
+    "fingerprint": "1c590947c85f26bc73e866fc856a074c0589cbfc9eb81a155b4a90601029c6fe",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -4421,7 +4421,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Laws",
     "path": "rattle/library/heap/proofs/Page/Laws.antt",
     "line": 240,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P : Page) → (l : List ℕ) (p : Pointer) → ¬ (p.address ≡ 0) → mean (free_list P l p) ⊢ exists λ (z : (i : ℕ) × Pointer × (rest : List ℕ) × (p ≡ block_at P i) × (length l ≡ length rest + 1)). linked z.0 z.1 z.2",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P : Page) → (l : List ℕ) (p : Pointer) → ¬ (p.address ≡ 0) → mean (free_list P l p) ⊢ exists λ (z : (i : ℕ) × Pointer × (rest : List ℕ) × (p ≡ block_at P i) × (length l ≡ length rest + 1)). (linked P) z.0 z.1 z.2",
     "names": [
       "Prim.Native.Nat.+",
       "std.List.List",
@@ -4441,7 +4441,7 @@
       "std.Path.≡",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "12232a722e0cfd4346a08d23d3c36b5866106d2f7670d2ae08dbef44622697a9",
+    "fingerprint": "2e7ddc61c554607892721f1763c66f4f2a4f606529f37b773c830e19c80300b9",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -4540,7 +4540,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Laws",
     "path": "rattle/library/heap/proofs/Page/Laws.antt",
     "line": 354,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P : Page) → (n i : ℕ) → mean (whole_block P i) ∗ uncut false n ⊢ truth (i < n)",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P : Page) → (n i : ℕ) → mean (whole_block P i) ∗ (uncut P) false n ⊢ truth (i < n)",
     "names": [
       "Prim.Native.Nat.<",
       "Rattle.heap.specs.Layout.Page",
@@ -4555,7 +4555,7 @@
       "RattleAssertions.Assertion.∗",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "6a203c0d5286c485f6646b414c95df3c26ca484821f36a886ee11eec2087c137",
+    "fingerprint": "66c47faff49926b9e0a3c33b2bca54c2825bde66eab33e506e1dbe4a1766c19f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -4831,7 +4831,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Remote",
     "path": "rattle/library/heap/proofs/Page/Remote.antt",
     "line": 458,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (P : Page) → (aligned : P.segment.address % segment_size ≡ 0) (at more : ℕ) (last : Pointer) → (pending : Pointer) (me : ℕ) (O : List Obligation) (i : ℕ) → (may : MayPush Φ last pending me O i) (new : ℕ) (flagged : new % 4 ≡ 2) (is_at : offset new ≡ at) (word : ℕ) → new % 2 ≡ 0",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (P : Page) → (aligned : P.segment.address % segment_size ≡ 0) (at more : ℕ) (last : Pointer) → (pending : Pointer) (me : ℕ) (O : List Obligation) (i : ℕ) → (may : MayPush (Φ P) last pending me O i) (new : ℕ) (flagged : new % 4 ≡ 2) (is_at : offset new ≡ at) (word : ℕ) → new % 2 ≡ 0",
     "names": [
       "Prim.Native.Nat.%",
       "std.List.List",
@@ -4847,7 +4847,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "7bc760e48df5fdc7950e20115deefb63fe36471e7be0c9eb4e423ea5f9a9b678",
+    "fingerprint": "2cad89c3f2df3db99fa3fc2c30ac7c105473686f4529c8ff8da939828bf8af0c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -5101,7 +5101,7 @@
     "module": "Rattle.heap.crate.proofs.Segment.Mapping",
     "path": "rattle/library/heap/proofs/Segment/Mapping.antt",
     "line": 345,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (s : Segment) → (it : IsSegment s) → extent - header ≡ reach s.page_count - header",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (s : Segment) → (it : IsSegment s) → extent - header ≡ reach s s.page_count - header",
     "names": [
       "Prim.Native.Nat.-",
       "Rattle.heap.specs.Layout.IsSegment",
@@ -5113,7 +5113,7 @@
       "Rattle.heap.crate.proofs.Segment.Mapping.reach",
       "std.Path.≡"
     ],
-    "fingerprint": "1c45e8c7171408dd89182f77724257a47c370815e4d04066340e8b69863a3836",
+    "fingerprint": "ef632657e3a708a20996d8234d4cc9ed628978c8d8b76f86a6f43ff2d1304082",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -5740,7 +5740,7 @@
     "module": "Rattle.heap.crate.proofs.Vacant.Laws",
     "path": "rattle/library/heap/proofs/Vacant/Laws.antt",
     "line": 66,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (p : Pointer) → (count : ℕ) → mean (spares_left p count) ⊢ exists λ (z : (members : List Segment) × (c : Counts) × (length members ≡ count) × AreInRange count c × IsSpares p). opened z.0 count z.1",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (p : Pointer) → (count : ℕ) → mean (spares_left p count) ⊢ exists λ (z : (members : List Segment) × (c : Counts) × (length members ≡ count) × AreInRange count c × IsSpares p). (opened p) z.0 count z.1",
     "names": [
       "Rattle.heap.specs.Vacant.AreInRange",
       "Rattle.heap.specs.Vacant.Counts",
@@ -5760,7 +5760,7 @@
       "std.Path.≡",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "406cfbd6280c174e7719f268d32efd97d8662340121d3be03ac554ed2409bf4e",
+    "fingerprint": "d90ce7bbc367d98af30c33c82b2095fdf7fbdb4cb058475f379fe11eda097779",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

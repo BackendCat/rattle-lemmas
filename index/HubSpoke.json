@@ -74,14 +74,14 @@
     "module": "std.HubSpoke",
     "path": "antt/lib/src/HubSpoke.antt",
     "line": 76,
-    "statement": "{ℓ ℓ'} (T : Type ℓ) {B : Type ℓ'} (setB : IsSet B) → (s : S¹) (f : S¹ → T) (fᴰ : S¹ → B) → rec_hub f fᴰ ≡ fᴰ s",
+    "statement": "{ℓ ℓ'} (T : Type ℓ) {B : Type ℓ'} (setB : IsSet B) → (s : S¹) (f : S¹ → T) (fᴰ : S¹ → B) → rec_hub T setB f fᴰ ≡ fᴰ s",
     "names": [
       "IsSet",
       "std.Circle.S¹",
       "std.HubSpoke.rec_hub",
       "std.Path.≡"
     ],
-    "fingerprint": "8c704648c5f3ddeec96a4f5ebff2f3bcfeac2988a3ad05c1f9da9e26561d3aa8",
+    "fingerprint": "7d377facec034edb054ecffa1dded817c4b310f3201e2a4b1cf71942e4262e97",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

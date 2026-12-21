@@ -7951,77 +7951,13 @@
     }
   },
   {
-    "id": "solver.Field.unit-ne-zero@156",
-    "name": "unit-ne-zero",
-    "area": "Field",
-    "module": "solver.Field",
-    "path": "antt/lib/solver/src/Field.antt",
-    "line": 156,
-    "statement": "{ℓ} {R : Type ℓ} (F : Nontrivial R) → (c : Z) → Holds (is_unit c) → Z.cast F.field.ring c ≢ 𝟘",
-    "names": [
-      "solver.Algebra.Holds",
-      "Nontrivial",
-      "solver.Numbers.Z.Z",
-      "Z.cast",
-      "solver.Field.is_unit",
-      "std.Logic.≢",
-      "𝟘"
-    ],
-    "fingerprint": "32dd9e6ae274506928537840d6b21bee64530326b199eee0e88d81c7b8026ba0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Field",
-      "name": "unit-ne-zero"
-    },
-    "import": "from solver.Field use unit-ne-zero",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
-    "id": "solver.Field.recip-unit@162",
-    "name": "recip-unit",
-    "area": "Field",
-    "module": "solver.Field",
-    "path": "antt/lib/solver/src/Field.antt",
-    "line": 162,
-    "statement": "{ℓ} {R : Type ℓ} (F : Nontrivial R) → (c : Z) → Holds (is_unit c) → Z.cast F.field.ring c ≡ inv (Z.cast F.field.ring c)",
-    "names": [
-      "solver.Algebra.Holds",
-      "Nontrivial",
-      "solver.Numbers.Z.Z",
-      "Z.cast",
-      "inv",
-      "solver.Field.is_unit",
-      "std.Path.≡"
-    ],
-    "fingerprint": "e3504482299d5356e3c6e2a08d28672b3cb451799983d19ba79a5622fd23987f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Field",
-      "name": "recip-unit"
-    },
-    "import": "from solver.Field use recip-unit",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
     "id": "solver.Field.side-mul@325",
     "name": "side-mul",
     "area": "Field",
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 325,
-    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (s : Side) (x y : R) → side s x * side s y ≡ side s (x * y)",
+    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (s : Side) (x y : R) → side D K s x * (side D K) s y ≡ side D K s (x * y)",
     "names": [
       "*",
       "Fractions",
@@ -8030,7 +7966,7 @@
       "solver.Field.side",
       "std.Path.≡"
     ],
-    "fingerprint": "3c6b19e8f75f75972b087788829db84e97dca3cb7ac5f26de8b1c491d5a98978",
+    "fingerprint": "211d07ff332ec79899d02219887478fbe91ef29a5bc23c8a2fc0e3e79005a2ef",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -8044,7 +7980,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 329,
-    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (s : Side) (x : R) → side (other s) x ≡ side s (inv x)",
+    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (s : Side) (x : R) → side D K (other s) x ≡ side D K s (inv x)",
     "names": [
       "Fractions",
       "Kind",
@@ -8054,7 +7990,7 @@
       "solver.Field.side",
       "std.Path.≡"
     ],
-    "fingerprint": "1bf3d3cf842ad557966668f3ff9917dd62fd9d9cd27b63df41c786f6cf0f392d",
+    "fingerprint": "7da71e766420194384362a54a8aadb776b9e782e78462868ea8f64beb4f383f2",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -8068,7 +8004,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 333,
-    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (s : Side) (x : R) → T.neg (side s x) ≡ side s (T.neg x)",
+    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (s : Side) (x : R) → T.neg (side D K s x) ≡ side D K s (T.neg x)",
     "names": [
       "Fractions",
       "Kind",
@@ -8077,7 +8013,7 @@
       "solver.Field.side",
       "std.Path.≡"
     ],
-    "fingerprint": "58cac48144ee2640c4212fa36d46713f8673263dbc3cc7b41069d49e271ca7ea",
+    "fingerprint": "42f28ecfc08c2ad15537ede6065db71ece15a1eba73f3fc93ec10d422702103d",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -8091,7 +8027,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 337,
-    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (s : Side) (n : NatExpr) (x : R) (k : ℕ) → side (under_power s n) x ^ k ≡ side s (x ^ k)",
+    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (s : Side) (n : NatExpr) (x : R) (k : ℕ) → side D K (under_power s n) x ^ k ≡ side D K s (x ^ k)",
     "names": [
       "Fractions",
       "Kind",
@@ -8103,7 +8039,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "da481c8b7cb4e2c6d68a6057a0c72d40cc68874cf4b6edd983268e0601602fcd",
+    "fingerprint": "d6d815ddef0b9adb686d9e4dd6bc53ba6421fa07d633d0a8449350bc08c28e46",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -8146,7 +8082,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 371,
-    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (k : Bool) (a : Expr) (l : List Expr) → All (insert (below k) a l) → Good (run T ρ σ a) × All l",
+    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (k : Bool) (a : Expr) (l : List Expr) → All D K ρ σ (insert D K (below k) a l) → Good (run T ρ σ a) × (All D K ρ σ) l",
     "names": [
       "solver.Field.All",
       "std.Bool.Bool",
@@ -8162,7 +8098,7 @@
       "×",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "43ec2d9daa338aa48d651d77bc787dab040425fa7b9114a6540071f1b705a1c6",
+    "fingerprint": "a770fc93adacc037c6f0a63b6b47bf58c26b3e56f2ec03ce98f82b8e342c8d67",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -8176,7 +8112,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 378,
-    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (x y : Bool) → (Holds x → Good (run T ρ σ a)) → (All l → Holds y → Good (run T ρ σ a)) → All (cond x l (cond y l (a ∷ l))) → Good (run T ρ σ a) × All l",
+    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (x y : Bool) → (Holds x → Good (run T ρ σ a)) → (All D K ρ σ l → Holds y → Good (run T ρ σ a)) → All D K ρ σ (cond x l (cond y l (a ∷ l))) → Good (run T ρ σ a) × (All D K ρ σ) l",
     "names": [
       "solver.Field.All",
       "std.Bool.Bool",
@@ -8194,7 +8130,7 @@
       "Prim.Native.Nat.ℕ",
       "std.List.∷"
     ],
-    "fingerprint": "cec1cf8959ef41a2c4b25af60f67ddd8e033301d0b685d6e4a354a7cccd5f142",
+    "fingerprint": "321a668dcc72bd406ba33a914e2d5079bb12f11e148e7a1ae43ef418d35e617b",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -8208,7 +8144,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 435,
-    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → v (Poly.constant T.K T.K.one) ≡ 𝟙",
+    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → v D K ρ σ (Poly.constant T.K T.K.one) ≡ 𝟙",
     "names": [
       "Fractions",
       "Kind",
@@ -8221,7 +8157,7 @@
       "std.Path.≡",
       "𝟙"
     ],
-    "fingerprint": "49bde757ef4719c1f7838cc7c494fdd327164a3bd5578f81bf02d699caef45a1",
+    "fingerprint": "a766ed8c9230fe7c7b109ffdb73e43ae0e4cc53f00fd320760748d5ecde5b690",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -8235,7 +8171,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 438,
-    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (b : Base T.C) → v (as_poly b) ≡ base T.φ ρ σ b",
+    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (b : Base T.C) → v D K ρ σ (as_poly D K b) ≡ base T.φ ρ σ b",
     "names": [
       "solver.Poly.Base",
       "Fractions",
@@ -8249,7 +8185,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "cad520c06ab2e28852084cedc62b1273fca7ea1e699b5712392442800fe57536",
+    "fingerprint": "5f1f8639526d30a4883096140ced72f51a9dc3fb1dea316c944342fed6fe7c2e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -8263,7 +8199,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 442,
-    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (m : Mono T.C) → v (expand m) ≡ w m",
+    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (m : Mono T.C) → v D K ρ σ (expand D K m) ≡ w D K ρ σ m",
     "names": [
       "Fractions",
       "Kind",
@@ -8276,7 +8212,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "c5d6d8cca045881ba86d84929fcf771914712b3447ac5ae77c6640a3d4e582a4",
+    "fingerprint": "f702c1fc016c4ea07811c7b6a157544c1d651b0c0fe73dfc1a2eb202b66d4bfa",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -8290,7 +8226,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 451,
-    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (m : Mono T.C) (s : Exps) → w (mono_pow m s) ≡ w m ^ exps σ s",
+    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (m : Mono T.C) (s : Exps) → w D K ρ σ (mono_pow D K m s) ≡ w D K ρ σ m ^ exps σ s",
     "names": [
       "solver.Poly.Exps",
       "Fractions",
@@ -8305,7 +8241,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "980bf39340a3f7d903f9c30105517d59d6d99ba1d9de39642ba79e076d2c30b8",
+    "fingerprint": "dc93c3d3926b8edfc7b7c68e863c08124944c69e94dd16ebad2a43f10accd664",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -8319,7 +8255,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 476,
-    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → {x y : R} (a b : Fraction T.C) → Is x a → Is y b → Is x (common a b).0 × (y * w (common a b).0.den ≡ v (common a b).1)",
+    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → {x y : R} (a b : Fraction T.C) → Is D K ρ σ x a → Is D K ρ σ y b → Is D K ρ σ x (common D K a b).0 × (y * (w D K ρ σ) (common D K a b).0.den ≡ v D K ρ σ (common D K a b).1)",
     "names": [
       "*",
       ".0",
@@ -8338,7 +8274,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "7a688abe554194378dd2a887fbae91dce6b57e0a9adddbb5739db1e89be0ec44",
+    "fingerprint": "56e5da04b83701abec938c55d06e6da511748f444739705db96959119ec0609b",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -8352,7 +8288,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 582,
-    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (s : Side) (a : Expr) (f : Fraction T.C) (l : List Expr) → Is (run T ρ σ a) f → All (insert s a l) → Is (side s (run T ρ σ a)) (at_side s f) × All l",
+    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (s : Side) (a : Expr) (f : Fraction T.C) (l : List Expr) → Is D K ρ σ (run T ρ σ a) f → All D K ρ σ (insert D K s a l) → Is D K ρ σ (side D K s (run T ρ σ a)) (at_side D K s f) × (All D K ρ σ) l",
     "names": [
       "solver.Field.All",
       "solver.Ring.Expr",
@@ -8371,7 +8307,7 @@
       "×",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "950affbcd239dfaddfd4c5a19e5d9a703e6874d8703bccb314f59fd06d9722ee",
+    "fingerprint": "11c6e4a56a2442771180bceab227a70762b0e9db58095dce3a4f24dfacbe4ba5",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -8385,7 +8321,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 589,
-    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (s : Side) (a : Expr) (l : List Expr) → All (factors s a l) → Is (side s (run T ρ σ a)) (fraction s a) × All l",
+    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (s : Side) (a : Expr) (l : List Expr) → All D K ρ σ (factors D K s a l) → Is D K ρ σ (side D K s (run T ρ σ a)) (fraction D K s a) × (All D K ρ σ) l",
     "names": [
       "solver.Field.All",
       "solver.Ring.Expr",
@@ -8402,86 +8338,12 @@
       "×",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "f403874a7d6a0a11c0bba47c3332f9321443ab35a1540d66dd55c1fcc01a2be5",
+    "fingerprint": "8aa5c02fa2aeea4cb4ee7cbdfbdca627c0d6ad1602cebf95f388e963eeb00e64",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "solver.Field.is-cleared@657",
-    "name": "is-cleared",
-    "area": "Field",
-    "module": "solver.Field",
-    "path": "antt/lib/solver/src/Field.antt",
-    "line": 657,
-    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → {s t : R} (q : Read T s t) → Defined q → (d : R) × Good d × (s * d ≡ value T.φ q.0 q.1 (cleared q.2 q.3).0) × (t * d ≡ value T.φ q.0 q.1 (cleared q.2 q.3).1)",
-    "names": [
-      "*",
-      ".0",
-      ".1",
-      "solver.Field.Defined",
-      "Fractions",
-      "solver.Field.Good",
-      "Kind",
-      "solver.Ring.Read",
-      "solver.Field.T",
-      "T.φ",
-      "solver.Field.cleared",
-      "solver.Value.value",
-      "×",
-      "std.Path.≡"
-    ],
-    "fingerprint": "7922fa1b897ea523a1513363f0798a2f3bb6d75ce223cc4333744af37a646ffe",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Field",
-      "name": "is-cleared"
-    },
-    "import": "from solver.Field use is-cleared",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
-    "id": "solver.Field.field_in@671",
-    "name": "field_in",
-    "area": "Field",
-    "module": "solver.Field",
-    "path": "antt/lib/solver/src/Field.antt",
-    "line": 671,
-    "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → {s t : R} (q : Read T s t) → Alike T (cleared q.2 q.3).0 (cleared q.2 q.3).1 → Defined q → s ≡ t",
-    "names": [
-      ".0",
-      ".1",
-      "solver.Ring.Alike",
-      "solver.Field.Defined",
-      "Fractions",
-      "Kind",
-      "solver.Ring.Read",
-      "solver.Field.T",
-      "solver.Field.cleared",
-      "std.Path.≡"
-    ],
-    "fingerprint": "fea14e58c7a2b6f350e44e7fedc599512fb23aa2e175762ae86ff9ae7c5a8685",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Field",
-      "name": "field_in"
-    },
-    "import": "from solver.Field use field_in",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
   },
   {
     "id": "solver.Field.field@681",

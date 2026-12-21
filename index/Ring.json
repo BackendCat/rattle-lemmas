@@ -61,7 +61,7 @@
     "module": "solver.Ring",
     "path": "antt/lib/solver/src/Ring.antt",
     "line": 155,
-    "statement": "{ℓ} {R : Type ℓ} (T : Setting R) → (ρ : List R) (σ : List ℕ) (a : CastExpr) → value T.φ ρ σ (norm_cast a) ≡ T.S.nat (run_cast σ a)",
+    "statement": "{ℓ} {R : Type ℓ} (T : Setting R) → (ρ : List R) (σ : List ℕ) (a : CastExpr) → value T.φ ρ σ (norm_cast T a) ≡ T.S.nat (run_cast σ a)",
     "names": [
       "solver.Ring.CastExpr",
       "std.List.List",
@@ -72,7 +72,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "12fa436a19050dad5a63393ebcaf1c77c2c850599f1d9aa658e7e5ea923a198f",
+    "fingerprint": "de7ae23e791bb1eb8fc8ccb44f257314d63f7c30c7626f3e396ad91da64305e1",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -86,7 +86,7 @@
     "module": "solver.Ring",
     "path": "antt/lib/solver/src/Ring.antt",
     "line": 176,
-    "statement": "{ℓ} {R : Type ℓ} (T : Setting R) → (ρ : List R) (σ : List ℕ) (a : Expr) → value T.φ ρ σ (norm a) ≡ run ρ σ a",
+    "statement": "{ℓ} {R : Type ℓ} (T : Setting R) → (ρ : List R) (σ : List ℕ) (a : Expr) → value T.φ ρ σ (norm T a) ≡ run T ρ σ a",
     "names": [
       "solver.Ring.Expr",
       "std.List.List",
@@ -97,7 +97,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "84a3c6225aa218137bfb00c721950611948726c4f5054b0656a1d05e70937c64",
+    "fingerprint": "dbe3eff44d5ec21dd166be5711ce0e73a3a5e8871a25ee5954abac5959f41ff8",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -119,7 +119,7 @@
     "module": "solver.Ring",
     "path": "antt/lib/solver/src/Ring.antt",
     "line": 217,
-    "statement": "{ℓ} {R : Type ℓ} (T : Setting R) → (ρ : List R) (σ : List ℕ) (p q : Poly T.C) → Alike p q → value T.φ ρ σ p ≡ value T.φ ρ σ q",
+    "statement": "{ℓ} {R : Type ℓ} (T : Setting R) → (ρ : List R) (σ : List ℕ) (p q : Poly T.C) → Alike T p q → value T.φ ρ σ p ≡ value T.φ ρ σ q",
     "names": [
       "solver.Ring.Alike",
       "std.List.List",
@@ -129,7 +129,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "622860859e7e49d7ff5c49c1a508ccdfc71a21efd39c2bdfa42a3c0bcef4df74",
+    "fingerprint": "7a694919cb83f73bf4d7d0ee31be345030b5db80753e3cab4ef0e60dcff4643f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

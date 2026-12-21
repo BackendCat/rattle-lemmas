@@ -496,14 +496,14 @@
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
     "line": 278,
-    "statement": "{ℓ ℓ' ℓ''} {T : Type ℓ} {P : T → Type ℓ'} {Q : T → Type ℓ''} (f : (t : T) → P t → Q t) (cP : IsContr ((t : T) × P t)) (cQ : IsContr ((t : T) × Q t)) → (z : (t : T) × Q t) → image ≡ z",
+    "statement": "{ℓ ℓ' ℓ''} {T : Type ℓ} {P : T → Type ℓ'} {Q : T → Type ℓ''} (f : (t : T) → P t → Q t) (cP : IsContr ((t : T) × P t)) (cQ : IsContr ((t : T) × Q t)) → (z : (t : T) × Q t) → image f cP cQ ≡ z",
     "names": [
       "IsContr",
       "std.Equiv.image",
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "0ac69bc14567a48df2da793694350b2cf264277799d1bed00d07621ab2a440c5",
+    "fingerprint": "300da1239171e455cf639ed584ce4deb87f05c79f063c6812fa9382af827b135",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -517,7 +517,7 @@
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
     "line": 284,
-    "statement": "{ℓ ℓ' ℓ''} {T : Type ℓ} {P : T → Type ℓ'} {Q : T → Type ℓ''} (f : (t : T) → P t → Q t) (cP : IsContr ((t : T) × P t)) (cQ : IsContr ((t : T) × Q t)) → back image ≡ cP.0.1",
+    "statement": "{ℓ ℓ' ℓ''} {T : Type ℓ} {P : T → Type ℓ'} {Q : T → Type ℓ''} (f : (t : T) → P t → Q t) (cP : IsContr ((t : T) × P t)) (cQ : IsContr ((t : T) × Q t)) → back f cP cQ (image f cP cQ) ≡ cP.0.1",
     "names": [
       "IsContr",
       "back",
@@ -525,7 +525,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "089ebeffbc8ab2e9bef8ba01a499c4a3c33f48eecf2e3f04f75f44e8f391a3a4",
+    "fingerprint": "52f9f038d56d26f6b7a1f0d0b5f6a8303e58668c3ef2bd5765be6b82c83421a6",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

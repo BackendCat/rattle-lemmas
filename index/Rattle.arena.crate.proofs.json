@@ -239,7 +239,7 @@
     "module": "Rattle.arena.crate.proofs.Falling",
     "path": "rattle/library/arena/proofs/Falling.antt",
     "line": 142,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (γ : ℕ) → {V : View} {messages : List Message} (it : Position V messages) → (o : Option ℕ) → mean (falling γ messages) ∗ ceiling o at V ⊢ truth (IfSome o λ n. address_in it.found ≤ n)",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (γ : ℕ) → {V : View} {messages : List Message} (it : Position V messages) → (o : Option ℕ) → mean (falling γ messages) ∗ (ceiling γ) o at V ⊢ truth (IfSome o λ n. address_in it.found ≤ n)",
     "names": [
       "Rattle.arena.crate.proofs.Falling.IfSome",
       "std.List.List",
@@ -260,7 +260,7 @@
       "Prim.Native.Nat.≤",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "fff65088c25f79bc4e4ca2225c6fd6c5452ba9edfb69ce876f60cee5439cd7bf",
+    "fingerprint": "79f67b33386c4d62fdb21299950e420980241d04330ebb697c66eee5c428dc7e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -274,7 +274,7 @@
     "module": "Rattle.arena.crate.proofs.Laws",
     "path": "rattle/library/arena/proofs/Laws.antt",
     "line": 326,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (value_of : Fields → Value) (X : Members {𝓁}) → (P : Name) (m : Model) (v : Value) → owned P m v ⇛ exists λ (z : (fields : Fields) × Model × (value_of fields ≡ v)). own P z.1 z.0.parent ∗ mean (fallocated P X.Extra (heap_of X z.1) z.0.start z.0.size 1)",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (value_of : Fields → Value) (X : Members {𝓁}) → (P : Name) (m : Model) (v : Value) → owned value_of X P m v ⇛ exists λ (z : (fields : Fields) × Model × (value_of fields ≡ v)). own P z.1 z.0.parent ∗ mean (fallocated P X.Extra (heap_of X z.1) z.0.start z.0.size 1)",
     "names": [
       "Rattle.arena.specs.Fields",
       "Rattle.core.specs.Unsafe.Allocator.Trait.Members",
@@ -295,7 +295,7 @@
       "std.Path.≡",
       "𝓁"
     ],
-    "fingerprint": "a8336519068bceb9cf04b8c6037ac94af725911920067091b585d49fe50fe9bc",
+    "fingerprint": "390df9a18e0733eec67bcb11765121534c00d4f3033681a202041464a434b179",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -309,7 +309,7 @@
     "module": "Rattle.arena.crate.proofs.Laws",
     "path": "rattle/library/arena/proofs/Laws.antt",
     "line": 367,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (it : Defines types.Arena-head.id (arena_meaning S.declarations)) (c : Concrete) (X : Members {𝓁}) → (P : Name) (m : Model) (v : Value) → own (Arena P) m v ⇛ exists λ (z : (fields : Fields) × Model × (arena_value c fields ≡ v)). own P z.1 z.0.parent ∗ mean (fallocated P X.Extra (heap_of X z.1) z.0.start z.0.size 1)",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (it : Defines types.Arena-head.id (arena_meaning S.declarations)) (c : Concrete) (X : Members {𝓁}) → (P : Name) (m : Model) (v : Value) → own (Arena it c X P) m v ⇛ exists λ (z : (fields : Fields) × Model × (arena_value c fields ≡ v)). own P z.1 z.0.parent ∗ mean (fallocated P X.Extra (heap_of X z.1) z.0.start z.0.size 1)",
     "names": [
       "Rattle.arena.crate.proofs.Laws.Arena",
       "RattleLanguage.Types.Concrete",
@@ -335,7 +335,7 @@
       "std.Path.≡",
       "𝓁"
     ],
-    "fingerprint": "b7d7719891f158539d5e9ca27d0df23132c70a2a0ff09ae532a5737e012a8623",
+    "fingerprint": "53ef6df18b6322b0554164072eb84971cb8e3d1e7a71ccc3ab8ad19259bfc01c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -349,7 +349,7 @@
     "module": "Rattle.arena.crate.proofs.Local.Laws",
     "path": "rattle/library/arena/proofs/Local/Laws.antt",
     "line": 230,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (it : Defines types.local-Arena-head.id (arena_meaning S.declarations)) (c : Concrete) (X : Members {𝓁}) → (P : Name) (a : Model) (parent : Value) (start : Pointer) (size : ℕ) (τ : Token) → DefinesLedger → τ.lifetime ⊑ life_of P → own P a parent ∗ mean (fallocated P X.Extra (heap_of X a) start size 1) ∗ alive τ ⇛ exists λ (z : (m : Model) × (atom : ℕ) × (σ : Token) × ((within atom σ).lifetime ⊑ (heap_from m).life)). mean (free_bytes (heap_from z.0).life start (offset_by start size)) ∗ unfinished P z.0 (hollow start size parent) z.1 z.2 τ ∗ alive (within z.1 z.2)",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (it : Defines types.local-Arena-head.id (arena_meaning S.declarations)) (c : Concrete) (X : Members {𝓁}) → (P : Name) (a : Model) (parent : Value) (start : Pointer) (size : ℕ) (τ : Token) → DefinesLedger → τ.lifetime ⊑ life_of P → own P a parent ∗ mean (fallocated P X.Extra (heap_of X a) start size 1) ∗ alive τ ⇛ exists λ (z : (m : Model) × (atom : ℕ) × (σ : Token) × ((within atom σ).lifetime ⊑ (heap_from m).life)). mean (free_bytes (heap_from z.0).life start (offset_by start size)) ∗ (unfinished it c X) P z.0 (hollow it c X start size parent) z.1 z.2 τ ∗ alive (within z.1 z.2)",
     "names": [
       ".life",
       ".lifetime",
@@ -386,7 +386,7 @@
       "RattleOwnership.Lifetime.⊑",
       "𝓁"
     ],
-    "fingerprint": "af7940e3d53bbb27932c3aa3a58f3b28c8c6336761f96ede0cf4a2ca151ce0ad",
+    "fingerprint": "9314f313388b8f94fa2db587628bc76896aac77b8a7d503e6588283aeb257062",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -400,7 +400,7 @@
     "module": "Rattle.arena.crate.proofs.Local.Laws",
     "path": "rattle/library/arena/proofs/Local/Laws.antt",
     "line": 282,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (it : Defines types.local-Arena-head.id (arena_meaning S.declarations)) (c : Concrete) (X : Members {𝓁}) → (P : Name) (m : Model) (v : Value) → own (Arena P) m v ⇛ exists λ (cell : Value × Model). own (FreeCell (heap_from m).life) cell.1 cell.0 ∗ exists λ (z : (fields : Fields) × Model × (local_arena_value c cell.0 fields ≡ v)). own P z.1 z.0.parent ∗ mean (fallocated P X.Extra (heap_of X z.1) z.0.start z.0.size 1)",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (it : Defines types.local-Arena-head.id (arena_meaning S.declarations)) (c : Concrete) (X : Members {𝓁}) → (P : Name) (m : Model) (v : Value) → own (Arena it c X P) m v ⇛ exists λ (cell : Value × Model). own (FreeCell (heap_from m).life) cell.1 cell.0 ∗ exists λ (z : (fields : Fields) × Model × (local_arena_value c cell.0 fields ≡ v)). own P z.1 z.0.parent ∗ mean (fallocated P X.Extra (heap_of X z.1) z.0.start z.0.size 1)",
     "names": [
       ".life",
       "Rattle.arena.crate.proofs.Local.Laws.Arena",
@@ -429,7 +429,7 @@
       "std.Path.≡",
       "𝓁"
     ],
-    "fingerprint": "ece06c771850658112c673b06e9be89e8e3341e526a92b31ca0ac4a2a8ce504b",
+    "fingerprint": "cf2a365daf328a4f9406cff5b0954d28bb3b04ad0d06518ab6acffd6fc803da8",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

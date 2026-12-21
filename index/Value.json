@@ -6,7 +6,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 46,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (p q : Poly C) → IsEq (Poly.order_poly K p q) → value p ≡ value q",
+    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (p q : Poly C) → IsEq (Poly.order_poly K p q) → value φ ρ σ p ≡ value φ ρ σ q",
     "names": [
       "solver.Algebra.Cast",
       "solver.Algebra.IsEq",
@@ -19,7 +19,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "ee19d89fa8941c0046cf4785ce4a7dbcee48575675c5318d4225c3efb8251b85",
+    "fingerprint": "e31d17b00344e42a20f1bfdd842d878c9d57842eb60230ac058125fd865dd233",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -41,7 +41,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 55,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (m n : Mono C) → IsEq (Poly.order K m n) → mono m ≡ mono n",
+    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (m n : Mono C) → IsEq (Poly.order K m n) → mono φ ρ σ m ≡ mono φ ρ σ n",
     "names": [
       "solver.Algebra.Cast",
       "solver.Algebra.IsEq",
@@ -54,7 +54,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "5bbdef69f7f05facd2d414b25d825d2750dce3e1fde5924c14606919601798fa",
+    "fingerprint": "cdf9fbdeaa407e7a22d31f83ab0e204d793b90acf310654c4136b6be55723310",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -76,7 +76,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 68,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (a b : Base C) → IsEq (Poly.order_base K a b) → base a ≡ base b",
+    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (a b : Base C) → IsEq (Poly.order_base K a b) → base φ ρ σ a ≡ base φ ρ σ b",
     "names": [
       "solver.Poly.Base",
       "solver.Algebra.Cast",
@@ -89,7 +89,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "013e1c96e819c1900489690ce90ebc656d3dc3dcd0cb24ec91a15892a8664c3b",
+    "fingerprint": "2d3be26cff5e76eb96c755a6789472a1212ed30b8d5833a6ec76951d599deda0",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -151,7 +151,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 94,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (a : Base C) (e : Exp) (k : ℕ) (rest : Mono C → Mono C) (v : R) → ((n : Mono C) → mono (rest n) ≡ v * mono n) → (n : Mono C) → mono (Poly.merge_mono K a e k rest n) ≡ (base a ^ exp σ e) ^ suc k * v * mono n",
+    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (a : Base C) (e : Exp) (k : ℕ) (rest : Mono C → Mono C) (v : R) → ((n : Mono C) → mono φ ρ σ (rest n) ≡ v * (mono φ ρ σ) n) → (n : Mono C) → mono φ ρ σ (Poly.merge_mono K a e k rest n) ≡ (base φ ρ σ a ^ exp σ e) ^ suc k * v * (mono φ ρ σ) n",
     "names": [
       "*",
       "solver.Poly.Base",
@@ -170,85 +170,12 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "aa0ba8ba2a43f7c4dc7ece855f0a302509e78ba5e11667a6274a454247fee5b3",
+    "fingerprint": "c89a8cc854825f6e300c89b22d7b0fdf0412124329ba7d72e89a2f7fc952b51a",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "solver.Value.mono-mul@118",
-    "name": "mono-mul",
-    "area": "Value",
-    "module": "solver.Value",
-    "path": "antt/lib/solver/src/Value.antt",
-    "line": 118,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (m n : Mono C) → mono (Poly.mul_mono K m n) ≡ mono m * mono n",
-    "names": [
-      "*",
-      "solver.Algebra.Cast",
-      "std.List.List",
-      "solver.Poly.Mono",
-      "solver.Algebra.Numbers",
-      "Poly.mul_mono",
-      "solver.Algebra.Semiring",
-      "solver.Value.mono",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "e09017392c6bbd93ebdaab30a1a094ffbcb9785721d9412bc53eeeabbcb19ccc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Value",
-      "name": "mono-mul"
-    },
-    "import": "from solver.Value use mono-mul",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
-    "id": "solver.Value.value-keep@122",
-    "name": "value-keep",
-    "area": "Value",
-    "module": "solver.Value",
-    "path": "antt/lib/solver/src/Value.antt",
-    "line": 122,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (c : C) (m : Mono C) (p : Poly C) → value (Poly.keep K c m p) ≡ φ.cast c * mono m + value p",
-    "names": [
-      "*",
-      "+",
-      "solver.Algebra.Cast",
-      "std.List.List",
-      "solver.Poly.Mono",
-      "solver.Algebra.Numbers",
-      "solver.Poly.Poly",
-      "Poly.keep",
-      "solver.Algebra.Semiring",
-      "solver.Value.mono",
-      "solver.Value.value",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "4636410d55d2349a2154784a29248f5986b60d7ef0acde01549925b415b8cb34",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Value",
-      "name": "value-keep"
-    },
-    "import": "from solver.Value use value-keep",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
   },
   {
     "id": "solver.Value.value-merge@132",
@@ -257,7 +184,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 132,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (c : C) (m : Mono C) (rest : Poly C → Poly C) (v : R) → ((q : Poly C) → value (rest q) ≡ v + value q) → (q : Poly C) → value (Poly.merge K c m rest q) ≡ φ.cast c * mono m + v + value q",
+    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (c : C) (m : Mono C) (rest : Poly C → Poly C) (v : R) → ((q : Poly C) → value φ ρ σ (rest q) ≡ v + (value φ ρ σ) q) → (q : Poly C) → value φ ρ σ (Poly.merge K c m rest q) ≡ φ.cast c * (mono φ ρ σ) m + v + (value φ ρ σ) q",
     "names": [
       "*",
       "+",
@@ -273,119 +200,12 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "8ae7840ed897ee7403d2d41142ea0d48ee62646b8e75cc2db74c43255bd77842",
+    "fingerprint": "b4b5f138ce3c1134c7863d9be4d977b8909131276970addce4928d0213902393",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "solver.Value.value-add@149",
-    "name": "value-add",
-    "area": "Value",
-    "module": "solver.Value",
-    "path": "antt/lib/solver/src/Value.antt",
-    "line": 149,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (p q : Poly C) → value (Poly.add K p q) ≡ value p + value q",
-    "names": [
-      "+",
-      "solver.Algebra.Cast",
-      "std.List.List",
-      "solver.Algebra.Numbers",
-      "solver.Poly.Poly",
-      "Poly.add",
-      "solver.Algebra.Semiring",
-      "solver.Value.value",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "89a3bb94ce01a216a18f7085a4ad410c3fc737ee9d7d6d742b2432bc58fc86ae",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Value",
-      "name": "value-add"
-    },
-    "import": "from solver.Value use value-add",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
-    "id": "solver.Value.value-times@153",
-    "name": "value-times",
-    "area": "Value",
-    "module": "solver.Value",
-    "path": "antt/lib/solver/src/Value.antt",
-    "line": 153,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (c : C) (m : Mono C) (p : Poly C) → value (Poly.times K c m p) ≡ φ.cast c * mono m * value p",
-    "names": [
-      "*",
-      "solver.Algebra.Cast",
-      "std.List.List",
-      "solver.Poly.Mono",
-      "solver.Algebra.Numbers",
-      "solver.Poly.Poly",
-      "Poly.times",
-      "solver.Algebra.Semiring",
-      "solver.Value.mono",
-      "solver.Value.value",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "bd5218e9895a3c0e6c90340e45f639d5fc9d5d7117db01da3f5a5b758d35fc18",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Value",
-      "name": "value-times"
-    },
-    "import": "from solver.Value use value-times",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
-    "id": "solver.Value.value-mul@161",
-    "name": "value-mul",
-    "area": "Value",
-    "module": "solver.Value",
-    "path": "antt/lib/solver/src/Value.antt",
-    "line": 161,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (p q : Poly C) → value (Poly.mul K p q) ≡ value p * value q",
-    "names": [
-      "*",
-      "solver.Algebra.Cast",
-      "std.List.List",
-      "solver.Algebra.Numbers",
-      "solver.Poly.Poly",
-      "Poly.mul",
-      "solver.Algebra.Semiring",
-      "solver.Value.value",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "491a94fbb8f2447bff3ff51474d426b424ea9bf612571958177b47f2f6f6afbc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Value",
-      "name": "value-mul"
-    },
-    "import": "from solver.Value use value-mul",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
   },
   {
     "id": "solver.Value.value-constant@168",
@@ -394,7 +214,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 168,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (c : C) → value (Poly.constant K c) ≡ φ.cast c",
+    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (c : C) → value φ ρ σ (Poly.constant K c) ≡ φ.cast c",
     "names": [
       "solver.Algebra.Cast",
       "std.List.List",
@@ -405,7 +225,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "f6905ba8de34a69df67a8154f87ed4e80ffa5a0f847449964a4c957d622a4cd0",
+    "fingerprint": "0cfa393be07d5c1399d5eb7cfef2cb01ef011d499e3403e2c72bbe7fe11ab7db",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -427,7 +247,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 171,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → value (Poly.constant K K.one) ≡ 𝟙",
+    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → value φ ρ σ (Poly.constant K K.one) ≡ 𝟙",
     "names": [
       "solver.Algebra.Cast",
       "std.List.List",
@@ -439,51 +259,12 @@
       "std.Path.≡",
       "𝟙"
     ],
-    "fingerprint": "d8efa73bc7041c033b6907df0cc00a813c0a83a1eba6eb9b7d25c8c9d28e3d3f",
+    "fingerprint": "fbeb479a03dd710072e44ddde2e31262499fd0605888b0397cb9df54304c64e4",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "solver.Value.value-base@174",
-    "name": "value-base",
-    "area": "Value",
-    "module": "solver.Value",
-    "path": "antt/lib/solver/src/Value.antt",
-    "line": 174,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (b : Base C) (e : Exp) (k : ℕ) → value (Poly.of_base K b e k) ≡ (base b ^ exp σ e) ^ suc k",
-    "names": [
-      "solver.Poly.Base",
-      "solver.Algebra.Cast",
-      "solver.Poly.Exp",
-      "std.List.List",
-      "solver.Algebra.Numbers",
-      "Poly.of_base",
-      "solver.Algebra.Semiring",
-      "^",
-      "solver.Value.base",
-      "solver.Exponent.exp",
-      "Prim.Native.Nat.suc",
-      "solver.Value.value",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "493817895be0dd8ef20ed0759bb8dd8d1c7872b4973223f86ae7d6b695a8c6b6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Value",
-      "name": "value-base"
-    },
-    "import": "from solver.Value use value-base",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
   },
   {
     "id": "solver.Value.value-atom@178",
@@ -492,7 +273,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 178,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (b : Base C) → value (Poly.of_base K b [] 0) ≡ base b",
+    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (b : Base C) → value φ ρ σ (Poly.of_base K b [] 0) ≡ base φ ρ σ b",
     "names": [
       "solver.Poly.Base",
       "solver.Algebra.Cast",
@@ -505,7 +286,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "86cdc206007087461a9b31d0bfdc6c4f01fc5ee9dcc51ed1857bea58740296f4",
+    "fingerprint": "ee197e027fa7fccb5d6f4cd3115db83cf4bb76a381a79e3cb69d046ef46ddb1e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -527,7 +308,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 181,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (p : Poly C) (n : ℕ) → value (Poly.repeat K p n) ≡ value p ^ n",
+    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (p : Poly C) (n : ℕ) → value φ ρ σ (Poly.repeat K p n) ≡ value φ ρ σ p ^ n",
     "names": [
       "solver.Algebra.Cast",
       "std.List.List",
@@ -540,7 +321,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "9dea581e22d79093bc8e236fbe802273cb2d6f8a153897a6085b6ac9d848563a",
+    "fingerprint": "bbbb3e9fa01d4216afcdf56dcbff71ebd7cb00e5f55e9970ee82cd2d4e1e8c18",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -575,44 +356,6 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Value.mono-to@197",
-    "name": "mono-to",
-    "area": "Value",
-    "module": "solver.Value",
-    "path": "antt/lib/solver/src/Value.antt",
-    "line": 197,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (m : Mono C) (e : Exp) (k : ℕ) → mono (Poly.mono_to K m e k) ≡ (mono m ^ exp σ e) ^ suc k",
-    "names": [
-      "solver.Algebra.Cast",
-      "solver.Poly.Exp",
-      "std.List.List",
-      "solver.Poly.Mono",
-      "solver.Algebra.Numbers",
-      "Poly.mono_to",
-      "solver.Algebra.Semiring",
-      "^",
-      "solver.Exponent.exp",
-      "solver.Value.mono",
-      "Prim.Native.Nat.suc",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "1a8071cb064eb3fedc4f5ca2429934f13c497221345e107f70c9922fa0c44db9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Value",
-      "name": "mono-to"
-    },
-    "import": "from solver.Value use mono-to",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
     "id": "solver.Value.ones@209",
     "name": "ones",
     "area": "Value",
@@ -644,7 +387,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 212,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (c : C) (e : Exp) (k : ℕ) → value (Poly.prime_to K c e k) ≡ (φ.cast c ^ exp σ e) ^ suc k",
+    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (c : C) (e : Exp) (k : ℕ) → value φ ρ σ (Poly.prime_to K c e k) ≡ (φ.cast c ^ exp σ e) ^ suc k",
     "names": [
       "solver.Algebra.Cast",
       "solver.Poly.Exp",
@@ -659,7 +402,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "af8e51890863ebd60412c872191c27d90306ed49278a99963534cabe771606b4",
+    "fingerprint": "5f2f50c157039cbe48574764c589752cf549fe4ce9261b0d10cc415b398de9d8",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -673,7 +416,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 227,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (cs : List C) (e : Exp) (k : ℕ) → value (Poly.primes_to K cs e k) ≡ (φ.cast (Poly.product K cs) ^ exp σ e) ^ suc k",
+    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (cs : List C) (e : Exp) (k : ℕ) → value φ ρ σ (Poly.primes_to K cs e k) ≡ (φ.cast (Poly.product K cs) ^ exp σ e) ^ suc k",
     "names": [
       "solver.Algebra.Cast",
       "solver.Poly.Exp",
@@ -689,7 +432,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "8c4fa921b347095ab822e63739d7798fec25f3232c938b0fea3f95555cbd4eb0",
+    "fingerprint": "3f15659be6bec8562be01e3e9040d4ed6585072c1b23eddf5a3c665ebea65ef9",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -703,7 +446,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 239,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (c : C) (e : Exp) (k : ℕ) → value (Poly.number_to K c e k) ≡ (φ.cast c ^ exp σ e) ^ suc k",
+    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (c : C) (e : Exp) (k : ℕ) → value φ ρ σ (Poly.number_to K c e k) ≡ (φ.cast c ^ exp σ e) ^ suc k",
     "names": [
       "solver.Algebra.Cast",
       "solver.Poly.Exp",
@@ -718,87 +461,12 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "ef417f0940ab9f4f503a0256f04ee2ed95298134e11f6304488d6693bbe29b8c",
+    "fingerprint": "8aea69e86cf33c0cee33eb47225329b94abeec7a1eaf17b339c2cdce0a15b134",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "solver.Value.poly-to@257",
-    "name": "poly-to",
-    "area": "Value",
-    "module": "solver.Value",
-    "path": "antt/lib/solver/src/Value.antt",
-    "line": 257,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (p : Poly C) (e : Exp) (k : ℕ) → value (Poly.poly_to K p e k) ≡ (value p ^ exp σ e) ^ suc k",
-    "names": [
-      "solver.Algebra.Cast",
-      "solver.Poly.Exp",
-      "std.List.List",
-      "solver.Algebra.Numbers",
-      "solver.Poly.Poly",
-      "Poly.poly_to",
-      "solver.Algebra.Semiring",
-      "^",
-      "solver.Exponent.exp",
-      "Prim.Native.Nat.suc",
-      "solver.Value.value",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "d38fdf34b87e2baba3cab8be138fde4d5d5dd8a4ca57a18dc90024ef89c96544",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Value",
-      "name": "poly-to"
-    },
-    "import": "from solver.Value use poly-to",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
-    "id": "solver.Value.value-pow@273",
-    "name": "value-pow",
-    "area": "Value",
-    "module": "solver.Value",
-    "path": "antt/lib/solver/src/Value.antt",
-    "line": 273,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (p : Poly C) (s : Exps) → value (Poly.pow K p s) ≡ value p ^ exps σ s",
-    "names": [
-      "solver.Algebra.Cast",
-      "solver.Poly.Exps",
-      "std.List.List",
-      "solver.Algebra.Numbers",
-      "solver.Poly.Poly",
-      "Poly.pow",
-      "solver.Algebra.Semiring",
-      "^",
-      "solver.Exponent.exps",
-      "solver.Value.value",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "2cb5ac6a76d301c2d0ab49c26a887163529ea989c7c1b17f5934103950755262",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Value",
-      "name": "value-pow"
-    },
-    "import": "from solver.Value use value-pow",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
   },
   {
     "id": "solver.Value.even@280",
@@ -834,7 +502,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 284,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (b : Base C) (e : Exp) (k r : ℕ) (m : Mono C) → N.◌%◌ k 2 ≡ r → base b ^ exp σ e * base b ^ exp σ e ≡ 𝟙 → mono (Poly.signed K b e r m) ≡ mono (factor b e k m)",
+    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (b : Base C) (e : Exp) (k r : ℕ) (m : Mono C) → N.◌%◌ k 2 ≡ r → base φ ρ σ b ^ exp σ e * (base φ ρ σ) b ^ exp σ e ≡ 𝟙 → mono φ ρ σ (Poly.signed K b e r m) ≡ mono φ ρ σ (factor b e k m)",
     "names": [
       "*",
       "solver.Poly.Base",
@@ -855,7 +523,7 @@
       "std.Path.≡",
       "𝟙"
     ],
-    "fingerprint": "0e034d76ec0e47cdc8a7397baa6a1025777481a5a0aad95214aeb4f5c6101f00",
+    "fingerprint": "db6f29253722df3d5f3f26e7ba9bf6b5f12892e167c55864990ee962046fd131",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -869,7 +537,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 302,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (m : Mono C) → mono (Poly.tidy_mono K m) ≡ mono m",
+    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (m : Mono C) → mono φ ρ σ (Poly.tidy_mono K m) ≡ mono φ ρ σ m",
     "names": [
       "solver.Algebra.Cast",
       "std.List.List",
@@ -881,7 +549,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "f94b201657c5701acdf35fb68b4d1ac37a6fe54c0b44089cb5ebc1958a0b7fa5",
+    "fingerprint": "e875ff353605b8b4ce36bcf2c03225f407300d37fef438256b93dcc814b93bb8",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -895,7 +563,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 322,
-    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (p : Poly C) → value (Poly.tidy K p) ≡ value p",
+    "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (p : Poly C) → value φ ρ σ (Poly.tidy K p) ≡ value φ ρ σ p",
     "names": [
       "solver.Algebra.Cast",
       "std.List.List",
@@ -907,7 +575,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "b6e41143eef37a6935d1a2492d1771a7c3c0edb9b6e010ae9f6b4101da8e2e19",
+    "fingerprint": "76174b8ec4950e8d711a9e5bd3e04c3383f00e473013b9ab7aec4a6b49c0ccf6",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

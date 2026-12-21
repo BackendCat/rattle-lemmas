@@ -6471,7 +6471,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 80,
-    "statement": "{ℓ} (P : ℤ → Type ℓ) (z : P 𝟘) (s : (n : ℕ) → P (of_nat n) → P (succ (of_nat n))) (p : (n : ℕ) → P (neg_of_nat n) → P (pred (neg_of_nat n))) → induction 𝟘 ≡ z",
+    "statement": "{ℓ} (P : ℤ → Type ℓ) (z : P 𝟘) (s : (n : ℕ) → P (of_nat n) → P (succ (of_nat n))) (p : (n : ℕ) → P (neg_of_nat n) → P (pred (neg_of_nat n))) → induction P z s p 𝟘 ≡ z",
     "names": [
       "native.Int.Universal.induction",
       "native.Int.Defs.neg_of_nat",
@@ -6483,7 +6483,7 @@
       "std.Path.≡",
       "native.Int.Defs.𝟘"
     ],
-    "fingerprint": "3cc8eedaf0b9806dec3a41cab6e112f759c3b2b6ce3bbf9f26415a5753071a14",
+    "fingerprint": "65f7d47090bcedac287e83e08c71e43b979981f13e07a6e2809daa83b0c8c0e5",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -6497,7 +6497,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 84,
-    "statement": "{ℓ} (P : ℤ → Type ℓ) (z : P 𝟘) (s : (n : ℕ) → P (of_nat n) → P (succ (of_nat n))) (p : (n : ℕ) → P (neg_of_nat n) → P (pred (neg_of_nat n))) → (n : ℕ) → induction (succ (of_nat n)) ≡ s n (induction (of_nat n))",
+    "statement": "{ℓ} (P : ℤ → Type ℓ) (z : P 𝟘) (s : (n : ℕ) → P (of_nat n) → P (succ (of_nat n))) (p : (n : ℕ) → P (neg_of_nat n) → P (pred (neg_of_nat n))) → (n : ℕ) → induction P z s p (succ (of_nat n)) ≡ s n (induction P z s p (of_nat n))",
     "names": [
       "native.Int.Universal.induction",
       "native.Int.Defs.neg_of_nat",
@@ -6509,7 +6509,7 @@
       "std.Path.≡",
       "native.Int.Defs.𝟘"
     ],
-    "fingerprint": "5c5ab18ce26ff10d2c86a5c5fd0b0677e4f601428a1fb77c2304773862bfe6c0",
+    "fingerprint": "2f7550806594eb7a523d2f7a9098a967523dbfc3291314af99a7f93235a57ab3",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -6523,7 +6523,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 88,
-    "statement": "{ℓ} (P : ℤ → Type ℓ) (z : P 𝟘) (s : (n : ℕ) → P (of_nat n) → P (succ (of_nat n))) (p : (n : ℕ) → P (neg_of_nat n) → P (pred (neg_of_nat n))) → (n : ℕ) → induction (pred (neg_of_nat n)) ≡ p n (induction (neg_of_nat n))",
+    "statement": "{ℓ} (P : ℤ → Type ℓ) (z : P 𝟘) (s : (n : ℕ) → P (of_nat n) → P (succ (of_nat n))) (p : (n : ℕ) → P (neg_of_nat n) → P (pred (neg_of_nat n))) → (n : ℕ) → induction P z s p (pred (neg_of_nat n)) ≡ p n (induction P z s p (neg_of_nat n))",
     "names": [
       "native.Int.Universal.induction",
       "native.Int.Defs.neg_of_nat",
@@ -6535,7 +6535,7 @@
       "std.Path.≡",
       "native.Int.Defs.𝟘"
     ],
-    "fingerprint": "991be917815ee81623123a493c8189b08e93ab7996b8b29615675409fb855039",
+    "fingerprint": "b879385fc33777570223ef05e555f1f0a49c015ba3af43d49a73479786896648",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -6549,7 +6549,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 109,
-    "statement": "{ℓ} (P : ℤ → Type ℓ) (z : P 𝟘) (s : (x : ℤ) → P x ≃ P (succ x)) → succ_equiv_ind 𝟘 ≡ z",
+    "statement": "{ℓ} (P : ℤ → Type ℓ) (z : P 𝟘) (s : (x : ℤ) → P x ≃ P (succ x)) → succ_equiv_ind P z s 𝟘 ≡ z",
     "names": [
       "native.Int.Defs.succ",
       "native.Int.Universal.succ_equiv_ind",
@@ -6558,7 +6558,7 @@
       "std.Path.≡",
       "native.Int.Defs.𝟘"
     ],
-    "fingerprint": "54b630b53cf3a4f74f11c5aa0b2c62a44aaa903ac4e57126cc63c21a817d12be",
+    "fingerprint": "a5c3b94fed242d2a8d2817701466b3f87859151fcfd6551a50aa5b838817f6ec",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -6572,7 +6572,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 113,
-    "statement": "{ℓ} (P : ℤ → Type ℓ) (z : P 𝟘) (s : (x : ℤ) → P x ≃ P (succ x)) → (x : ℤ) → succ_equiv_ind (succ x) ≡ (s x).0 (succ_equiv_ind x)",
+    "statement": "{ℓ} (P : ℤ → Type ℓ) (z : P 𝟘) (s : (x : ℤ) → P x ≃ P (succ x)) → (x : ℤ) → succ_equiv_ind P z s (succ x) ≡ (s x).0 (succ_equiv_ind P z s x)",
     "names": [
       ".0",
       "native.Int.Defs.succ",
@@ -6582,7 +6582,7 @@
       "std.Path.≡",
       "native.Int.Defs.𝟘"
     ],
-    "fingerprint": "0357c0e99c751abd4c140ef0b79c355b4073ea4eb9375fc321e8164a93449683",
+    "fingerprint": "6171c39533482bb7223efc1e1215810af132632d2c046b054e641206d6e5403f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -6659,7 +6659,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 140,
-    "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → (f : ℕ → G) (h : Additive ◌+ₙ◌ f) → (x : G) (a b : ℕ) → x · f a · f b ≡ x · f b · f a",
+    "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → (f : ℕ → G) (h : Additive 𝓖 ◌+ₙ◌ f) → (x : G) (a b : ℕ) → x · f a · f b ≡ x · f b · f a",
     "names": [
       "native.Int.Universal.Additive",
       "std.Algebra.Group",
@@ -6668,7 +6668,7 @@
       "std.Path.≡",
       "◌+ₙ◌"
     ],
-    "fingerprint": "c652ee5af53ddd803918b41d554162409c6becd7c68595bca1d0caa3904b5dd0",
+    "fingerprint": "1ef61c878e50de24a9c1cf5413115d2f5098c9d5240582e92604772cf8effb7d",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -6682,7 +6682,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 144,
-    "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → (f : ℕ → G) (h : Additive ◌+ₙ◌ f) → (x y : Diff) → x ~ y → f x.0 · inv (f x.1) ≡ f y.0 · inv (f y.1)",
+    "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → (f : ℕ → G) (h : Additive 𝓖 ◌+ₙ◌ f) → (x y : Diff) → x ~ y → f x.0 · inv (f x.1) ≡ f y.0 · inv (f y.1)",
     "names": [
       "native.Int.Universal.Additive",
       "native.Int.Defs.Diff",
@@ -6694,7 +6694,7 @@
       "std.Path.≡",
       "◌+ₙ◌"
     ],
-    "fingerprint": "79ff53cdaef91a25f8ac3ae3559d784aefb0d796ac484bb0ab5a13fcdaf4aded",
+    "fingerprint": "41d50229533de5f20217e9230d07d5d89f41779831e0a9bac100b2c203eb7d0d",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -6708,7 +6708,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 150,
-    "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → (f : ℕ → G) (h : Additive ◌+ₙ◌ f) → (a b c d : ℕ) → f a · inv (f b) · (f c · inv (f d)) · f (b +ₙ d) ≡ f (a +ₙ c)",
+    "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → (f : ℕ → G) (h : Additive 𝓖 ◌+ₙ◌ f) → (a b c d : ℕ) → f a · inv (f b) · (f c · inv (f d)) · f (b +ₙ d) ≡ f (a +ₙ c)",
     "names": [
       "Prim.Native.Nat.+",
       "native.Int.Universal.Additive",
@@ -6719,7 +6719,7 @@
       "std.Path.≡",
       "◌+ₙ◌"
     ],
-    "fingerprint": "db6045194ebf5c4819849b9a552540100114d5fc0cb9e4005381edfefaeb63cc",
+    "fingerprint": "f66f895d658107e609d9ef2423bc76d883f81e3d6282ba821c929b520667c430",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -6733,7 +6733,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 163,
-    "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → (f : ℕ → G) (h : Additive ◌+ₙ◌ f) → (a b : ℕ) → extend (diff a b) ≡ f a · inv (f b)",
+    "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → (f : ℕ → G) (h : Additive 𝓖 ◌+ₙ◌ f) → (a b : ℕ) → extend 𝓖 f h (diff a b) ≡ f a · inv (f b)",
     "names": [
       "native.Int.Universal.Additive",
       "std.Algebra.Group",
@@ -6745,7 +6745,7 @@
       "std.Path.≡",
       "◌+ₙ◌"
     ],
-    "fingerprint": "e39fb5db4893df477839664119ccb938ffb98dc99eda1ba04f5826dceae1e205",
+    "fingerprint": "5f3d2bc152489eb1ea792d81cef47550cce56735fc291e1901f964278149aac5",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -6759,7 +6759,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 167,
-    "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → (f : ℕ → G) (h : Additive ◌+ₙ◌ f) → (n : ℕ) → extend (of_nat n) ≡ f n",
+    "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → (f : ℕ → G) (h : Additive 𝓖 ◌+ₙ◌ f) → (n : ℕ) → extend 𝓖 f h (of_nat n) ≡ f n",
     "names": [
       "native.Int.Universal.Additive",
       "std.Algebra.Group",
@@ -6769,7 +6769,7 @@
       "std.Path.≡",
       "◌+ₙ◌"
     ],
-    "fingerprint": "455cda32b1cb7d576fda71f1cabee43a652e486cb5e9dd7ac901d4a50273aebe",
+    "fingerprint": "afe7637adf7035c062c31c57268d982f1765ce1e1dcb2b1ace0847e192d473d4",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -6783,7 +6783,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 178,
-    "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → (f : ℕ → G) (h : Additive ◌+ₙ◌ f) → (g : ℤ → G) → Additive ◌+◌ g → ((n : ℕ) → g (of_nat n) ≡ f n) → (x : ℤ) → g x ≡ extend x",
+    "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → (f : ℕ → G) (h : Additive 𝓖 ◌+ₙ◌ f) → (g : ℤ → G) → Additive 𝓖 ◌+◌ g → ((n : ℕ) → g (of_nat n) ≡ f n) → (x : ℤ) → g x ≡ extend 𝓖 f h x",
     "names": [
       "native.Int.Universal.Additive",
       "std.Algebra.Group",
@@ -6795,7 +6795,7 @@
       "◌+ₙ◌",
       "◌+◌"
     ],
-    "fingerprint": "f1b076cd247e589ffc2cac0388c126f78398e8c7499d50711f460adebc86afac",
+    "fingerprint": "fd9fbd4a896c61e8361ad6a708ae3bd0635e96b70d83f4fd4dcc3c11572119cd",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -6809,7 +6809,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 185,
-    "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → ((g : ℤ → G) × Additive ◌+◌ g) ≃ ((f : ℕ → G) × Additive ◌+ₙ◌ f)",
+    "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → ((g : ℤ → G) × (Additive 𝓖) ◌+◌ g) ≃ ((f : ℕ → G) × (Additive 𝓖) ◌+ₙ◌ f)",
     "names": [
       "native.Int.Universal.Additive",
       "std.Algebra.Group",
@@ -6820,7 +6820,7 @@
       "◌+ₙ◌",
       "◌+◌"
     ],
-    "fingerprint": "6ba2ae5d811d0d8964f1c9ec89c459d845a9ac8e4594bbedb124de6d4719188f",
+    "fingerprint": "6264a3bed8f81f644b58304a6db6352204d38309e3bd0272dd426b8f276e6b61",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

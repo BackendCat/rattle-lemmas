@@ -92,7 +92,7 @@
     "module": "Rattle.alloc.specs.Lemmas.Allocators",
     "path": "rattle/library/alloc/specs/Lemmas/Allocators.antt",
     "line": 568,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (G : Basics) (B : Budget) (used : List Use) (uses : UsesHold G B.callees used) (f : Mir.Function) (method : FunctionContract) (g : method.Generics) (stages : List ℕ) → (it : Leasing) (are_used : AreUsed it) → (n : ℕ) → native.List.get_or (map (λ it. find_use (key_of_use it) used) needed) n none ≡ native.List.get_or (map some needed) n none",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (G : Basics) (B : Budget) (used : List Use) (uses : UsesHold G B.callees used) (f : Mir.Function) (method : FunctionContract) (g : method.Generics) (stages : List ℕ) → (it : Leasing) (are_used : AreUsed G B used uses f method g stages it) → (n : ℕ) → native.List.get_or (map (λ it. find_use (key_of_use it) used) (needed G B used uses f method g stages)) n none ≡ native.List.get_or (map some (needed G B used uses f method g stages)) n none",
     "names": [
       "Rattle.alloc.specs.Lemmas.Allocators.AreUsed",
       "RattleDescriptions.Use.Basics",
@@ -115,7 +115,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "cdef704bf0124a072136a6935a2f7a5a34fc3843e6e6efe2e13d10dc4f405b46",
+    "fingerprint": "f4a8050a64dfe5c4589d23c7d45112c5a430eb9ec74597a17bbbc20e27f77abe",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -214,45 +214,6 @@
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "Rattle.alloc.specs.Lemmas.Collecting.from_range@25",
-    "name": "from_range",
-    "area": "Rattle.alloc.specs",
-    "module": "Rattle.alloc.specs.Lemmas.Collecting",
-    "path": "rattle/library/alloc/specs/Lemmas/Collecting.antt",
-    "line": 25,
-    "statement": "(range : Range ℕ) (xs : List ℕ) → Drains (Lifted {𝓁} λ before it after. CountsUp Compares Follows before.start before.end it after.start after.end) range xs → (xs ≡ count_from range.start (range.end - range.start)) × (length xs ≡ range.end - range.start)",
-    "names": [
-      "Prim.Native.Nat.-",
-      "Rattle.core.specs.Traits.Iterator.Compares",
-      "Rattle.core.specs.Traits.Iterator.CountsUp",
-      "Rattle.core.specs.Traits.Iterator.Drains",
-      "Rattle.core.specs.Traits.Iterator.Follows",
-      "Rattle.core.specs.Traits.Iterator.Lifted",
-      "std.List.List",
-      "Rattle.core.contracts.ops-range-Range-Value",
-      "Rattle.core.specs.Lemmas.Traits.Iterator.count_from",
-      "native.List.length",
-      "×",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡",
-      "𝓁"
-    ],
-    "fingerprint": "2dbc088f442b8e41167841f6cbf9bb5eafb9538408a8f920178755dbad3e67a5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.alloc.specs.Lemmas.Collecting",
-      "name": "from_range"
-    },
-    "import": "from Rattle.alloc.specs.Lemmas.Collecting {𝓁} use from_range",
-    "mount": {
-      "Rattle.alloc.specs": "rattle/library/alloc/specs"
-    }
   },
   {
     "id": "Rattle.alloc.specs.Lemmas.Collecting.from_text@42",

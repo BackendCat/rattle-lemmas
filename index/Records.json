@@ -72,37 +72,6 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Records.recip-mul@64",
-    "name": "recip-mul",
-    "area": "Records",
-    "module": "solver.Records",
-    "path": "antt/lib/solver/src/Records.antt",
-    "line": 64,
-    "statement": "{ℓ} {R : Type ℓ} (S : Semiring R) (dec : (x : R) → Dec (x ≡ S.𝟘)) (mul-recip : (x : R) → x ≢ S.𝟘 → S.◌*◌ x (S.recip x) ≡ S.𝟙) (recip-zero : S.recip S.𝟘 ≡ S.𝟘) → (x y : R) → recip (x * y) ≡ recip x * recip y",
-    "names": [
-      "*",
-      "Dec",
-      "solver.Algebra.Semiring",
-      "recip",
-      "std.Path.≡",
-      "std.Logic.≢"
-    ],
-    "fingerprint": "4101622fd9e38195075b138e1161732c3dcc59b8761dbb77c97c224fb2fda3a1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Records",
-      "name": "recip-mul"
-    },
-    "import": "from solver.Records use recip-mul",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
     "id": "solver.Records.go@67",
     "name": "go",
     "area": "Records",
@@ -127,36 +96,6 @@
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "solver.Records.recip-recip@85",
-    "name": "recip-recip",
-    "area": "Records",
-    "module": "solver.Records",
-    "path": "antt/lib/solver/src/Records.antt",
-    "line": 85,
-    "statement": "{ℓ} {R : Type ℓ} (S : Semiring R) (dec : (x : R) → Dec (x ≡ S.𝟘)) (mul-recip : (x : R) → x ≢ S.𝟘 → S.◌*◌ x (S.recip x) ≡ S.𝟙) (recip-zero : S.recip S.𝟘 ≡ S.𝟘) → (x : R) → recip (recip x) ≡ x",
-    "names": [
-      "Dec",
-      "solver.Algebra.Semiring",
-      "recip",
-      "std.Path.≡",
-      "std.Logic.≢"
-    ],
-    "fingerprint": "00485b312f88705298039d1ed84b6856196c7b53cefc1158e6e9e2bd7240bcde",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Records",
-      "name": "recip-recip"
-    },
-    "import": "from solver.Records use recip-recip",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
   },
   {
     "id": "solver.Records.go@88",

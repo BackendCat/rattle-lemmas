@@ -182,34 +182,6 @@
     }
   },
   {
-    "id": "std.HProp.collapse-const@61",
-    "name": "collapse-const",
-    "area": "HProp",
-    "module": "std.HProp",
-    "path": "antt/lib/src/HProp.antt",
-    "line": 61,
-    "statement": "{ℓ} → (P Q : HProp) (d e : P ≡ Q) → collapse P Q d ≡ collapse P Q e",
-    "names": [
-      "HProp",
-      "std.HProp.collapse",
-      "std.Path.≡"
-    ],
-    "fingerprint": "b1f122c8a9f07d2ab74b7394fcd4313243b135574ac9bebaa9ae0642779fbd3a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "std.HProp",
-      "name": "collapse-const"
-    },
-    "import": "from std.HProp use collapse-const",
-    "mount": {
-      "std": "antt/lib"
-    }
-  },
-  {
     "id": "std.HProp.HProp-set@65",
     "name": "HProp-set",
     "area": "HProp",

@@ -184,7 +184,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 436,
-    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (p q : Point) → Sound R P (point π p ≤ point π q) (link kind ν p q)",
+    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (p q : Point) → Sound (R O π ν P) P (point O π p ≤ point O π q) (link kind ν p q)",
     "names": [
       "std.List.List",
       "solver.Order.Node",
@@ -198,7 +198,7 @@
       "Prim.Native.Nat.ℕ",
       "≤"
     ],
-    "fingerprint": "05c786e6c473f206c282a053d7bcf57fc1f61198ee9f6d52637681cbfab20dec",
+    "fingerprint": "4ba41751585ce7cbfc5ec795d6e73ab08cd73bc640ea58a414cd2c43981981e7",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -212,7 +212,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 449,
-    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (p q : Point) → Sound R P (point π p ≤ point π q) (under kind ν p q)",
+    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (p q : Point) → Sound (R O π ν P) P (point O π p ≤ point O π q) (under kind ν p q)",
     "names": [
       "std.List.List",
       "solver.Order.Node",
@@ -226,7 +226,7 @@
       "Prim.Native.Nat.ℕ",
       "≤"
     ],
-    "fingerprint": "26885589a07882fcbac36f0e6c8d39d292be6444d270591a1c27d12d7de1b4f2",
+    "fingerprint": "53b40f9cd249cc01c0a51ceffa42976620f3f2bee0b4c2e639cc50653255eb88",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -240,7 +240,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 462,
-    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → Holds kind.meets → (x : A) (f : Point → Both) → ((r : Point) → Sound R P (x ≤ point π r) (f r)) → (q : Point) → Sound R P (x ≤ point π q) (each kind ν f q)",
+    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → Holds kind.meets → (x : A) (f : Point → Both) → ((r : Point) → Sound (R O π ν P) P (x ≤ point O π r) (f r)) → (q : Point) → Sound (R O π ν P) P (x ≤ point O π q) (each kind ν f q)",
     "names": [
       "solver.OrderSearch.Both",
       "solver.Algebra.Holds",
@@ -257,7 +257,7 @@
       "Prim.Native.Nat.ℕ",
       "≤"
     ],
-    "fingerprint": "b28d7ce7d6dc1599e5ae377dc0353455119469546a53b97343c4c29c3695285b",
+    "fingerprint": "da3edcc87d24905c9bf53f5c7ddcfa3984692bb5aab67222f0a809011ce893e6",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -271,7 +271,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 471,
-    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (p q : Point) → Sound R P (point π p ≤ point π q) (at_most kind ν p q)",
+    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (p q : Point) → Sound (R O π ν P) P (point O π p ≤ point O π q) (at_most kind ν p q)",
     "names": [
       "std.List.List",
       "solver.Order.Node",
@@ -285,7 +285,7 @@
       "Prim.Native.Nat.ℕ",
       "≤"
     ],
-    "fingerprint": "a739ec4ab64d67f4423ef2d814c37517b05b59f769827f9251cca093dfbcac0d",
+    "fingerprint": "f152799fac29235d7364e120b4d42e81f3c42f2040d9f182c5e9c8a3b03026d7",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -299,7 +299,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 489,
-    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (p q : Point) → Sound R P (point π p < point π q) (strictly kind ν p q)",
+    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (p q : Point) → Sound (R O π ν P) P (point O π p < point O π q) (strictly kind ν p q)",
     "names": [
       "<",
       "std.List.List",
@@ -313,7 +313,7 @@
       "solver.Order.strictly",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "7335293b884d94bccd62a0ebbe5e94e077d7b8926ebf0a33ef86684a641877dd",
+    "fingerprint": "2c225aa33a880dd65fdeb7e1271fdb6bd66cbed5ef711b9f8f46c0bfca74eee2",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -327,7 +327,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 498,
-    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (p q : Point) → Sound R P (point π p ≈ point π q) (equal kind ν p q)",
+    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (p q : Point) → Sound (R O π ν P) P (point O π p ≈ (point O) π q) (equal kind ν p q)",
     "names": [
       "std.List.List",
       "solver.Order.Node",
@@ -341,7 +341,7 @@
       "Prim.Native.Nat.ℕ",
       "≈"
     ],
-    "fingerprint": "4844d69267e23d27c4749c8da29757f6b58a1c2d7a57ce4a42b6bb695cdc6902",
+    "fingerprint": "40c27e8dd321ac63127edcbea0cfc48158b20baa3cecf3f3468bc563d79cebca",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -355,7 +355,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 518,
-    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (b : Bool) (p q : Point) → (Holds b → point π p ≤ point π q) → ¬ ¬ means R P (provided kind ν b p q)",
+    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (b : Bool) (p q : Point) → (Holds b → point O π p ≤ point O π q) → ¬ ¬ means (R O π ν P) P (provided kind ν b p q)",
     "names": [
       "std.Bool.Bool",
       "solver.Algebra.Holds",
@@ -372,7 +372,7 @@
       "Prim.Native.Nat.ℕ",
       "≤"
     ],
-    "fingerprint": "c9c4686e4edc0c2e29a6e8b4460d61c91273f4f98cf8b4c24489564b22f8d194",
+    "fingerprint": "3907283f659bcdc0ba07ced3f2388509a10317972bcf5395ac6ddbb01d1deeb7",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -409,7 +409,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 527,
-    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (p : Point) → ¬ ¬ means R P (parts kind ν p)",
+    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (p : Point) → ¬ ¬ means (R O π ν P) P (parts kind ν p)",
     "names": [
       "std.List.List",
       "solver.Order.Node",
@@ -422,7 +422,7 @@
       "¬",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "1a87a18e4a5406d731f545b7204c272a7dea458236662c073da350156f8d27e4",
+    "fingerprint": "28b15cf2cd75741766b5d2e0793a1dbd94394dc149af756341dc1880d773f343",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -436,7 +436,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 536,
-    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (l : List Node) → ¬ ¬ means R P (laws kind ν l)",
+    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (l : List Node) → ¬ ¬ means (R O π ν P) P (laws kind ν l)",
     "names": [
       "std.List.List",
       "solver.Order.Node",
@@ -448,7 +448,7 @@
       "¬",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "2f4330b287284d569c42582385a741ac24bbcc5bf52f3ac669a917e3d4d2b5c8",
+    "fingerprint": "31484f33bdcda6b7ab6f82b0de82a14120dac25a695f7f5eb07ff81e5cce46dd",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -462,7 +462,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 542,
-    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (f : ℕ → ℕ → ℕ → Rule) (p a b : Point) (r : List Rule) → ((m i j : ℕ) → node m ≡ (false, p) → node i ≡ (false, a) → node j ≡ (false, b) → valid R P (f m i j)) → All (valid R P) r → All (valid R P) (rule kind ν f p a b r)",
+    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (f : ℕ → ℕ → ℕ → Rule) (p a b : Point) (r : List Rule) → ((m i j : ℕ) → node O π ν P m ≡ (false, p) → node O π ν P i ≡ (false, a) → node O π ν P j ≡ (false, b) → valid (R O π ν P) P (f m i j)) → All (valid (R O π ν P) P) r → All (valid (R O π ν P) P) (rule kind ν f p a b r)",
     "names": [
       "solver.OrderSearch.All",
       "std.List.List",
@@ -479,7 +479,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "b96ca206777c6ea71b4ffc778100cac07053b88aea28e26ac6782dfa0d90cdd6",
+    "fingerprint": "117a906cf46519e9128b45c1a831cef15958cb93f8c556e9f35d592ca330a886",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -493,7 +493,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 554,
-    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (p : Point) (r : List Rule) → All (valid R P) r → All (valid R P) (rule_of kind ν p r)",
+    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (p : Point) (r : List Rule) → All (valid (R O π ν P) P) r → All (valid (R O π ν P) P) (rule_of kind ν p r)",
     "names": [
       "solver.OrderSearch.All",
       "std.List.List",
@@ -507,7 +507,7 @@
       "solver.OrderSearch.valid",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "e07c8d2ee025434c8579e97cbaf08c941400fb43f1435601a623bf68a737ff4b",
+    "fingerprint": "7deb103ca5ace8fc48b280d92cf9853e35b5da64fbfc9a78fd07442c2fa9a777",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -521,7 +521,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 576,
-    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (l : List Node) → All (valid R P) (rules kind ν l)",
+    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (l : List Node) → All (valid (R O π ν P) P) (rules kind ν l)",
     "names": [
       "solver.OrderSearch.All",
       "std.List.List",
@@ -533,7 +533,7 @@
       "solver.OrderSearch.valid",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "5a15a7e3b47fe5aa5f7e49776a159196ec97a593f19b27395bbb05b13e0d819c",
+    "fingerprint": "6a0b9f540e70ae200b485cad47162ef974779c7bf2b48508d3eb2e17a81972ed",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -547,7 +547,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 580,
-    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (t : Tree) → Holds (refutes (size ν) (rules kind ν ν) (Search.both (laws kind ν ν) t)) → ¬ means R P t",
+    "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (t : Tree) → Holds (refutes (size ν) (rules kind ν ν) (Search.both (laws kind ν ν) t)) → ¬ means (R O π ν P) P t",
     "names": [
       "solver.Algebra.Holds",
       "std.List.List",
@@ -565,7 +565,7 @@
       "¬",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "b8eb875cf3c1c9470b6c20ce04ab22841d4a16758da20f1deb23b3853ff9401a",
+    "fingerprint": "acec458534047917f053f28e3cf749a8dd2650636c1b358a92a855f81e94cf2a",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -579,7 +579,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 697,
-    "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (π : List A) (ρ : List Ω) (τ : List (Type κ)) → (ν : List Node) → {γ} → (f g : Claims) → Holds (follows_at O.kind ν f g) → say {0} π ρ τ f → ¬ ¬ say {γ} π ρ τ g",
+    "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (π : List A) (ρ : List Ω) (τ : List (Type κ)) → (ν : List Node) → {γ} → (f g : Claims) → Holds (follows_at O.kind ν f g) → say {0} C π ρ τ f → ¬ ¬ (say {γ} C) π ρ τ g",
     "names": [
       "solver.Order.Claims",
       "Coded",
@@ -592,7 +592,7 @@
       "say",
       "¬"
     ],
-    "fingerprint": "160f9fe3c737d786ce034b93a45e22d053594f0b10b01da2434fd25e93679c49",
+    "fingerprint": "73d2db1d072f530b3c15ef51fb50e2ff601972b893ed6dd1fba5e90e78622e3f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

@@ -6,7 +6,7 @@
     "module": "solver.Linear",
     "path": "antt/lib/solver/src/Linear.antt",
     "line": 79,
-    "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (f g : Fact C) → True f → True g → True (times K f g)",
+    "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (f g : Fact C) → True O φ ρ σ f → True O φ ρ σ g → True O φ ρ σ (times K f g)",
     "names": [
       "solver.Algebra.Cast",
       "solver.Linear.Fact",
@@ -18,7 +18,7 @@
       "solver.Linear.times",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "32cc68f1ccf45706b04beda9ca2606673d5c3924d563ced35023c2ec8d4729fe",
+    "fingerprint": "a69fcfa9c5a70794eb6a145227becaaaa7b4fa37feeaa5cb9430a688d19f5e3b",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -40,7 +40,7 @@
     "module": "solver.Linear",
     "path": "antt/lib/solver/src/Linear.antt",
     "line": 83,
-    "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (f g : Fact C) → True f → True g → True (plus K f g)",
+    "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (f g : Fact C) → True O φ ρ σ f → True O φ ρ σ g → True O φ ρ σ (plus K f g)",
     "names": [
       "solver.Algebra.Cast",
       "solver.Linear.Fact",
@@ -52,7 +52,7 @@
       "solver.Linear.plus",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "5f3b3d22eb5ed66251a4091afee75fac7f9f2459efb6e5d0643b35807f7a1bc9",
+    "fingerprint": "51f7a5c816970eec8e97c4a1cbdcd1e2e5e727e14d88a311f8469de90a7c7f0e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -66,7 +66,7 @@
     "module": "solver.Linear",
     "path": "antt/lib/solver/src/Linear.antt",
     "line": 87,
-    "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (fs : List (Fact C)) (i : ℕ) → AllTrue fs → True (at (false, nil) fs i)",
+    "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (fs : List (Fact C)) (i : ℕ) → AllTrue O φ ρ σ fs → True O φ ρ σ (at (false, nil) fs i)",
     "names": [
       "solver.Linear.AllTrue",
       "solver.Algebra.Cast",
@@ -81,7 +81,7 @@
       "solver.Poly.nil",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "a18131b9ac7abef1e1b6fee822cff420f298ea430b2917c4a56dd0fe1a5c90dd",
+    "fingerprint": "56608a62be04455784834dbdd524011c345f1be0743309a3608ef1e158cf43dc",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -95,7 +95,7 @@
     "module": "solver.Linear",
     "path": "antt/lib/solver/src/Linear.antt",
     "line": 92,
-    "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (fs : List (Fact C)) (x : Factor C) → AllTrue fs → True (fact K fs x)",
+    "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (fs : List (Fact C)) (x : Factor C) → AllTrue O φ ρ σ fs → True O φ ρ σ (fact K fs x)",
     "names": [
       "solver.Linear.AllTrue",
       "solver.Algebra.Cast",
@@ -109,7 +109,7 @@
       "solver.Linear.fact",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "a4489ab66061f0fbeb472a8f77421b9e1bf7f08e71b0dc3cd011931a73a76e53",
+    "fingerprint": "1325e68ed7fb4b8096f7b5ca3e381e5a183196c271def2272f02bc3e751b3460",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -123,7 +123,7 @@
     "module": "solver.Linear",
     "path": "antt/lib/solver/src/Linear.antt",
     "line": 100,
-    "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (fs : List (Fact C)) (k : ℕ) (xs : List (Factor C)) → AllTrue fs → True (product K fs k xs)",
+    "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (fs : List (Fact C)) (k : ℕ) (xs : List (Factor C)) → AllTrue O φ ρ σ fs → True O φ ρ σ (product K fs k xs)",
     "names": [
       "solver.Linear.AllTrue",
       "solver.Algebra.Cast",
@@ -137,7 +137,7 @@
       "solver.Linear.product",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "57acfff1bdbf4a66264d5ae0d1c6de1364cbef30ffa5989b1bd2a1075e225b3e",
+    "fingerprint": "1da0bbfc951dac0448842a9e08cfd7cb5d82319aee3b26cbfb38e2d418bf0036",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -151,7 +151,7 @@
     "module": "solver.Linear",
     "path": "antt/lib/solver/src/Linear.antt",
     "line": 107,
-    "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (fs : List (Fact C)) (c : Certificate C) → AllTrue fs → True (total K fs c)",
+    "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (fs : List (Fact C)) (c : Certificate C) → AllTrue O φ ρ σ fs → True O φ ρ σ (total K fs c)",
     "names": [
       "solver.Linear.AllTrue",
       "solver.Algebra.Cast",
@@ -165,7 +165,7 @@
       "solver.Linear.total",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "0bec9998439b579d11799cdffe4f1bc6b92ac9821a219382bb2f61e183534bc2",
+    "fingerprint": "5f067426cd5ae48d355365ae188285962538f94f227590dac0158ede132b42fd",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -179,7 +179,7 @@
     "module": "solver.Linear",
     "path": "antt/lib/solver/src/Linear.antt",
     "line": 113,
-    "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (k : Bool) (p : Poly C) → Holds (is_false K k p) → ¬ True (k, p)",
+    "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (k : Bool) (p : Poly C) → Holds (is_false K k p) → ¬ (True O φ ρ σ) (k, p)",
     "names": [
       "std.Bool.Bool",
       "solver.Algebra.Cast",
@@ -194,7 +194,7 @@
       "¬",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "247e9e878e1e06b02fa76afc75751b4271162965b55588d5f980c42e6795b30a",
+    "fingerprint": "662a2261d3e9839f430455680754f2ee80cb66b87a3a9ae3e656f780a612f821",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

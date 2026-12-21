@@ -79,7 +79,7 @@
     "module": "Rattle.os.crate.proofs.Local.Nodes",
     "path": "rattle/library/os/proofs/Local/Nodes.antt",
     "line": 93,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (fields : HasVariants (node_type {𝓁}) false [ [ raw_pointer_type, raw_pointer_type, raw_pointer_type, int_type u64 ] ]) (home : Home) (ν : ℕ) → (σ : Token) (count : ℕ) (p : Pointer) → σ.lifetime ⊑ [ ν ] → ¬ (p.address ≡ 0) → atom_of home 1 ν ∗ mean (fnodes home count p) ∗ alive σ ⇛ exists λ (z : Linked {𝓁} p × Pointer × (fewer : ℕ) × fewer < count). atom_of home 1 ν ∗ node_open p z.0 σ ∗ node_at p z.0 z.1 ∗ mean (fnodes home z.2 z.1)",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (fields : HasVariants (node_type {𝓁}) false [ [ raw_pointer_type, raw_pointer_type, raw_pointer_type, int_type u64 ] ]) (home : Home) (ν : ℕ) → (σ : Token) (count : ℕ) (p : Pointer) → σ.lifetime ⊑ [ ν ] → ¬ (p.address ≡ 0) → atom_of home 1 ν ∗ mean (fnodes home count p) ∗ alive σ ⇛ exists λ (z : Linked {𝓁} p × Pointer × (fewer : ℕ) × fewer < count). atom_of home 1 ν ∗ (node_open fields home ν) p z.0 σ ∗ (node_at fields home ν) p z.0 z.1 ∗ mean (fnodes home z.2 z.1)",
     "names": [
       "Prim.Native.Nat.<",
       "RattleOwnership.Values.HasVariants",
@@ -110,7 +110,7 @@
       "RattleOwnership.Lifetime.⊑",
       "𝓁"
     ],
-    "fingerprint": "aea76a4a72d30c5c0f7c52050589832dca75244eab4d808f0b9cbf2cab52ed19",
+    "fingerprint": "0386aa8e5da7383b28b62f7ca1f18a86844c60fee67b1e5247f69da09bb6688e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -712,7 +712,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Signal",
     "path": "rattle/library/os/proofs/Lock/Signal.antt",
     "line": 250,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (s : Signal) (g : SignalNames) (P : Formula) → {F : Frame} {r : Rvalue} {values : List Value} (it : WordOp F r values (int_type u32) s.flag false λ _ w. some (a_u32 1) ≡ w) → MovesFreshlyBy 0 (int_type u32) g.start (fflag s g P) it.op (half_of g.atom) (mean (fright g.setter) ∗ mean P) λ answer. given (it.result answer ≡ some Value.unit) now_due",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (s : Signal) (g : SignalNames) (P : Formula) → {F : Frame} {r : Rvalue} {values : List Value} (it : WordOp F r values (int_type u32) s.flag false λ _ w. some (a_u32 1) ≡ w) → MovesFreshlyBy 0 (int_type u32) g.start (fflag s g P) it.op (half_of g.atom) (mean (fright g.setter) ∗ mean P) λ answer. given (it.result answer ≡ some Value.unit) (now_due s g P)",
     "names": [
       "RattleOwnership.Formula.Formula",
       "RattleSep.Statements.Symbolic.Frame",
@@ -740,7 +740,7 @@
       "RattleAssertions.Assertion.∗",
       "std.Path.≡"
     ],
-    "fingerprint": "99c11b8174febdd74970e5f381c5321fafcef78e0c4e854d948bf578a5ed44c3",
+    "fingerprint": "889bc2ed0a01d7a646fe027c15bca33ab7b2b6a96ad4252120f8e377433e996d",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -754,7 +754,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Signal",
     "path": "rattle/library/os/proofs/Lock/Signal.antt",
     "line": 310,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (s : Signal) (g : SignalNames) (P : Formula) → {F : Frame} {r : Rvalue} {values : List Value} (it : WordOp F r values (int_type u32) s.flag false λ _ w. some (a_u32 1) ≡ w) → {c : Claim} → Triple c (mean (fsetter s g P) ∗ mean P) (requesting (Request.atomic acquire_release it.op s.flag (type_size (int_type u32)))) λ answer. given (it.result answer ≡ some Value.unit) now_due",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (s : Signal) (g : SignalNames) (P : Formula) → {F : Frame} {r : Rvalue} {values : List Value} (it : WordOp F r values (int_type u32) s.flag false λ _ w. some (a_u32 1) ≡ w) → {c : Claim} → Triple c (mean (fsetter s g P) ∗ mean P) (requesting (Request.atomic acquire_release it.op s.flag (type_size (int_type u32)))) λ answer. given (it.result answer ≡ some Value.unit) (now_due s g P)",
     "names": [
       "RattleTriples.Rule.Claim",
       "RattleOwnership.Formula.Formula",
@@ -785,7 +785,7 @@
       "RattleAssertions.Assertion.∗",
       "std.Path.≡"
     ],
-    "fingerprint": "40b8a800c663093b13cfbcbfad9e4d3bd0e3361b70d4cdace3d35d12acf1e421",
+    "fingerprint": "8bc3ca1c452876cc4cea18c13664a3a5e52ef0b22a83372251bda5346dabb51e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1197,7 +1197,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Word",
     "path": "rattle/library/os/proofs/Lock/Word.antt",
     "line": 148,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Word) (T : Terms {𝓁}) (κ : Lifetime) (τ : Token) → τ.lifetime ⊑ κ → mean (fshared_word w T κ) ∗ alive τ ⇛ exists λ (z : (σ : Token) × σ.lifetime ⊑ w.lifetime). mean (fexact_word w T) ∗ alive z.0 ∗ way_back z.0",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Word) (T : Terms {𝓁}) (κ : Lifetime) (τ : Token) → τ.lifetime ⊑ κ → mean (fshared_word w T κ) ∗ alive τ ⇛ exists λ (z : (σ : Token) × σ.lifetime ⊑ w.lifetime). mean (fexact_word w T) ∗ alive z.0 ∗ (way_back w T κ τ) z.0",
     "names": [
       "RattleOwnership.Lifetime.Lifetime",
       "RattleAssertions.Assertion.Resources",
@@ -1217,7 +1217,7 @@
       "RattleOwnership.Lifetime.⊑",
       "𝓁"
     ],
-    "fingerprint": "9cc14422b6600c27aa1ab2d7729e0c18ea482aa583fb91d29962799e8bb2d054",
+    "fingerprint": "c7c21ca0c7a0c7c9ef40c6213075c65426fdfd9178ec3598e8df0275e3e63bcf",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1231,7 +1231,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Word",
     "path": "rattle/library/os/proofs/Lock/Word.antt",
     "line": 492,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (G : Basics) (B : Budget) (w : Word) (T : Terms {𝓁}) (me : ℕ) (O : List Obligation) (κ : Lifetime) (τ : Token) (lasts : τ.lifetime ⊑ κ) → ⦃allocating : MayAllocate B.wanted.may⦄ (bound place ticket : ℕ) (may : MayBlock w.level (own_fold B)) (later : InOrder w.level bound O) → (news : News) (z : Status × Holder) (mark : Status) → attempted news z mark false ⊢ exists λ (y : (h : Holder) × (holder_futex w h).place ≤ bound × (demanded ≡ z.0 → h ≡ z.1)). mean (fstill_held w T news y.0) ∗ claiming (mark, y.0)",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (G : Basics) (B : Budget) (w : Word) (T : Terms {𝓁}) (me : ℕ) (O : List Obligation) (κ : Lifetime) (τ : Token) (lasts : τ.lifetime ⊑ κ) → ⦃allocating : MayAllocate B.wanted.may⦄ (bound place ticket : ℕ) (may : MayBlock w.level (own_fold B)) (later : InOrder w.level bound O) → (news : News) (z : Status × Holder) (mark : Status) → attempted G B w T me O κ τ lasts bound place ticket may later news z mark false ⊢ exists λ (y : (h : Holder) × (holder_futex w h).place ≤ bound × (demanded ≡ z.0 → h ≡ z.1)). mean (fstill_held w T news y.0) ∗ (claiming G B w T me O κ τ lasts bound place ticket may later) (mark, y.0)",
     "names": [
       ".place",
       "RattleDescriptions.Use.Basics",
@@ -1268,7 +1268,7 @@
       "RattleAssertions.Assertion.⊢",
       "𝓁"
     ],
-    "fingerprint": "62015620d5ebe094af6e0e6a6c177ca6fb214998dd36422a486be4e375a7e003",
+    "fingerprint": "210a866c02532a0471693970f68a4b923da8bc9df9f7e6cc294cbe116cf8bd6b",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1432,7 +1432,7 @@
     "module": "Rattle.os.crate.proofs.Lock.WordSteps",
     "path": "rattle/library/os/proofs/Lock/WordSteps.antt",
     "line": 109,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Word) (T : Terms {𝓁}) → (a b : Holder) → holder a ∗ holder b ⊢ truth (a ≡ b)",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Word) (T : Terms {𝓁}) → (a b : Holder) → holder w T a ∗ (holder w T) b ⊢ truth (a ≡ b)",
     "names": [
       "Rattle.os.specs.Lock.Word.Holder",
       "RattleAssertions.Assertion.Resources",
@@ -1446,7 +1446,7 @@
       "RattleAssertions.Assertion.⊢",
       "𝓁"
     ],
-    "fingerprint": "6937315728d03a558c80e4c3b87546e32c9761d1200a60a33ddd4deccc572a40",
+    "fingerprint": "369adc8f13c17b245198546b6be276c9c7cd4c775314cac2e5756930f235dd96",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1608,7 +1608,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Count",
     "path": "rattle/library/os/proofs/Semaphore/Count.antt",
     "line": 120,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (G : Basics) (B : Budget) (w : Count) (Kept : ℕ → Formula) (me : ℕ) (O : List Obligation) (κ : Lifetime) (τ : Token) (lasts : τ.lifetime ⊑ κ) → shared_count ∗ alive τ ⇛ exists λ (z : (σ : Token) × σ.lifetime ⊑ w.word.lifetime). mean (fexact_count w Kept) ∗ mean (fforsaken w) ∗ alive z.0 ∗ way_back z.0",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (G : Basics) (B : Budget) (w : Count) (Kept : ℕ → Formula) (me : ℕ) (O : List Obligation) (κ : Lifetime) (τ : Token) (lasts : τ.lifetime ⊑ κ) → shared_count G B w Kept me O κ τ lasts ∗ alive τ ⇛ exists λ (z : (σ : Token) × σ.lifetime ⊑ w.word.lifetime). mean (fexact_count w Kept) ∗ mean (fforsaken w) ∗ alive z.0 ∗ (way_back G B w Kept me O κ τ lasts) z.0",
     "names": [
       "RattleDescriptions.Use.Basics",
       "RattleStatements.Goal.Budget",
@@ -1633,7 +1633,7 @@
       "RattleAssertions.Assertion.∗",
       "RattleOwnership.Lifetime.⊑"
     ],
-    "fingerprint": "3ede8c334013ceabd7991f52885f52f48e1f88c37990f66cd2b36c425a8ff9ec",
+    "fingerprint": "93bbfc6d9608afad77a7cbbeb0fcd813d87a69789063aaa00dcdc778e9f36046",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1834,7 +1834,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Roll",
     "path": "rattle/library/os/proofs/Semaphore/Roll.antt",
     "line": 105,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Count) → (i : ℕ) (p q : Share) (x y : Model) → line i p x ∗ line i q y ⊢ truth ((x ≡ y) × ¬ (p ≡ whole))",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Count) → (i : ℕ) (p q : Share) (x y : Model) → line w i p x ∗ (line w) i q y ⊢ truth ((x ≡ y) × ¬ (p ≡ whole))",
     "names": [
       "Rattle.os.specs.Semaphore.Count.Count",
       "RattleOwnership.Model.Model",
@@ -1851,7 +1851,7 @@
       "std.Path.≡",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "0b0cb23f78b32d5cc9e0d9fdc0e5641405010f2ea017a2cc5a6f5a46972c2a2e",
+    "fingerprint": "bed6e88c0d685cb012200e558a0754ddabdc2e56d69a8324749526dff41d2ac3",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1865,7 +1865,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Roll",
     "path": "rattle/library/os/proofs/Semaphore/Roll.antt",
     "line": 110,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Count) → (e : Entry) (roll : Roll) (i : ℕ) → roll_at false roll i ∗ mean (fbound w e.0 false) ⇛ exists λ (z : (more : Roll) × (total_of more ≡ total_of roll + suc e.1)). roll_at false z.0 i ∗ mean (fentered w e)",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Count) → (e : Entry) (roll : Roll) (i : ℕ) → roll_at w false roll i ∗ mean (fbound w e.0 false) ⇛ exists λ (z : (more : Roll) × (total_of more ≡ total_of roll + suc e.1)). (roll_at w) false z.0 i ∗ mean (fentered w e)",
     "names": [
       "Prim.Native.Nat.+",
       "Rattle.os.specs.Semaphore.Count.Count",
@@ -1887,7 +1887,7 @@
       "RattleAssertions.Assertion.∗",
       "std.Path.≡"
     ],
-    "fingerprint": "add68204b995495efd06ac241ea24e2351238af281364e93fe3419568c30589a",
+    "fingerprint": "5742ad253742068dfda7602e29bd4c6e728803c743ed519d223d493abe50cc51",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1901,7 +1901,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Roll",
     "path": "rattle/library/os/proofs/Semaphore/Roll.antt",
     "line": 136,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Count) → (b : Bool) (e : Entry) (x : Option Entry) (i : ℕ) → mean (fentry w b x i) ∗ listed_at i e ⊢ given (some e ≡ x) (mean (fentry w b none i) ∗ mean (fbound w e.0 b))",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Count) → (b : Bool) (e : Entry) (x : Option Entry) (i : ℕ) → mean (fentry w b x i) ∗ (listed_at w) i e ⊢ given (some e ≡ x) (mean (fentry w b none i) ∗ mean (fbound w e.0 b))",
     "names": [
       "std.Bool.Bool",
       "Rattle.os.specs.Semaphore.Count.Count",
@@ -1921,7 +1921,7 @@
       "std.Path.≡",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "0d8ae5d85610e82addfad7dd1ff8b538ef4fd33b169129fa8cf0f122532978e7",
+    "fingerprint": "5b04046fa18d6fecee1ab7763896eb495adfcd5abe7aa9950ffbfccfb165ebe0",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -2127,7 +2127,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Steps",
     "path": "rattle/library/os/proofs/Semaphore/Steps.antt",
     "line": 115,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Count) (Kept : ℕ → Formula) → (d : Option Demand) (t access : ℕ) (older : Writes) → mean (fcounting w Kept t access older) ∗ demander d ⊢ exists λ (z : (roll : Roll) × total_of roll + w.lost < the_mark). (demander d ∗ demander d) ∗ beside_demand d z.0 t ((t, access) ∷ older)",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Count) (Kept : ℕ → Formula) → (d : Option Demand) (t access : ℕ) (older : Writes) → mean (fcounting w Kept t access older) ∗ (demander w Kept) d ⊢ exists λ (z : (roll : Roll) × total_of roll + w.lost < the_mark). (demander w Kept d ∗ (demander w Kept) d) ∗ (beside_demand w Kept) d z.0 t ((t, access) ∷ older)",
     "names": [
       "Prim.Native.Nat.+",
       "Prim.Native.Nat.<",
@@ -2152,7 +2152,7 @@
       "std.List.∷",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "c413a2cfaa9b81d5e6c923067d3b632a3438b5bd827dc2cfc421ce2beb37318f",
+    "fingerprint": "9d08d4884f45c9c6169ffa7b448edf5b6dbaa3be0817d51bdfb08001f6627d5f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -2166,7 +2166,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Steps",
     "path": "rattle/library/os/proofs/Semaphore/Steps.antt",
     "line": 138,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Count) (Kept : ℕ → Formula) → (fold : Fold) (me : ℕ) (O : List Obligation) (κ : Lifetime) (τ : Token) (k : Load) (Q : Formula) (i : ℕ) → (roll : Roll) → total_of roll + w.lost ≤ k.most → mean (froll w false roll 0) ∗ kept (total_of roll + w.lost) ∗ credit i ∗ outside ⇛ exists λ (z : (more : Roll) × (total_of more ≡ total_of roll + suc k.extra)). (mean (froll w false z.0 0) ∗ kept (total_of z.0 + w.lost)) ∗ inside",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Count) (Kept : ℕ → Formula) → (fold : Fold) (me : ℕ) (O : List Obligation) (κ : Lifetime) (τ : Token) (k : Load) (Q : Formula) (i : ℕ) → (roll : Roll) → total_of roll + w.lost ≤ k.most → mean (froll w false roll 0) ∗ (kept w Kept) (total_of roll + w.lost) ∗ credit i ∗ (outside w Kept fold me O κ τ k Q i) ⇛ exists λ (z : (more : Roll) × (total_of more ≡ total_of roll + suc k.extra)). (mean (froll w false z.0 0) ∗ (kept w Kept) (total_of z.0 + w.lost)) ∗ (inside w Kept fold me O κ τ k Q i)",
     "names": [
       "Prim.Native.Nat.+",
       "Rattle.os.specs.Semaphore.Count.Count",
@@ -2197,7 +2197,7 @@
       "std.Path.≡",
       "Prim.Native.Nat.≤"
     ],
-    "fingerprint": "40ae03bc6a4eaf7959a8fe94147162fc51e459897988b04eaaa4821c3ed15ead",
+    "fingerprint": "6a0f133f63e680633bfd8d49ef9ca3cfdb3fba297394afc6ee8771893789c502",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

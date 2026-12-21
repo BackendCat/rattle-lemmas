@@ -273,14 +273,14 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 153,
-    "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (x : f.Of X) → build X (f.shape X x) (children X x) ≡ x",
+    "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (x : f.Of X) → build f X (f.shape X x) (children f X x) ≡ x",
     "names": [
       "Former",
       "std.Former.build",
       "std.Former.children",
       "std.Path.≡"
     ],
-    "fingerprint": "3b7f6d6379870e997d048e4793449c31382d50210fa3824b62a918e308059a7a",
+    "fingerprint": "afa805ae436dd826d6945217bdfe680f51987c028a5e2a521354c3bfe85cb1b2",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -302,7 +302,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 156,
-    "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (a : f.Shape) (v : Row X (arity a)) → ◌≡◌ {A = (b : f.Shape) × Row X (arity b)} (f.shape X (build X a v), children X (build X a v)) (a, v)",
+    "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (a : f.Shape) (v : Row X (arity f a)) → ◌≡◌ {A = (b : f.Shape) × Row X (arity f b)} (f.shape X (build f X a v), children f X (build f X a v)) (a, v)",
     "names": [
       "A",
       "Former",
@@ -313,7 +313,7 @@
       "×",
       "◌≡◌"
     ],
-    "fingerprint": "fa6ac5096563adfc057128ca268aa4924d987f536d1e836e9ba75cf074fbe2a5",
+    "fingerprint": "698b34740b008b8005b1f93f7a3c728819d6435ba2fe3511e2b12f687997d9b6",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -335,7 +335,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 162,
-    "statement": "{ℓ} (f : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (a : f.Shape) (v : Row X (arity a)) → f.map X Y h (build X a v) ≡ build Y a (over h (arity a) v)",
+    "statement": "{ℓ} (f : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (a : f.Shape) (v : Row X (arity f a)) → f.map X Y h (build f X a v) ≡ build f Y a (over h (arity f a) v)",
     "names": [
       "Former",
       "Row",
@@ -344,7 +344,7 @@
       "over",
       "std.Path.≡"
     ],
-    "fingerprint": "f666da5cb1ffe7575f823af660d39fe94fae053a9e299b43f485027a0f1a709d",
+    "fingerprint": "d4d625b931d0f6248abf3f2a284137731eb069f13b43d96e256ba27ebe2b31e4",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -366,7 +366,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 166,
-    "statement": "{ℓ} (f : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (x : f.Of X) → f.map X Y h x ≡ build Y (f.shape X x) (over h (arity (f.shape X x)) (children X x))",
+    "statement": "{ℓ} (f : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (x : f.Of X) → f.map X Y h x ≡ build f Y (f.shape X x) (over h (arity f (f.shape X x)) (children f X x))",
     "names": [
       "Former",
       "std.Former.arity",
@@ -375,7 +375,7 @@
       "over",
       "std.Path.≡"
     ],
-    "fingerprint": "5e9aa15d8df077fbcb9cf12bfcef79ac7776c1487e0c11e29d0be29d88fb913a",
+    "fingerprint": "d014bb2fa2ce355874c6058b2b93103cbaec70e098e495c6138d41d4292d5436",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -478,7 +478,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 190,
-    "statement": "{ℓ} (f : Former {ℓ}) → (X C : Type ℓ) (c : X → C) (a b : f.Shape) (v : Row X (arity a)) (w : Row X (arity b)) → All (λ x. (y : X) → c x ≡ c y → x ≡ y) (arity a) v → build C a (over c (arity a) v) ≡ build C b (over c (arity b) w) → ◌≡◌ {A = (s : f.Shape) × Row X (arity s)} (a, v) (b, w)",
+    "statement": "{ℓ} (f : Former {ℓ}) → (X C : Type ℓ) (c : X → C) (a b : f.Shape) (v : Row X (arity f a)) (w : Row X (arity f b)) → All (λ x. (y : X) → c x ≡ c y → x ≡ y) (arity f a) v → build f C a (over c (arity f a) v) ≡ build f C b (over c (arity f b) w) → ◌≡◌ {A = (s : f.Shape) × Row X (arity f s)} (a, v) (b, w)",
     "names": [
       "A",
       "All",
@@ -491,7 +491,7 @@
       "std.Path.≡",
       "◌≡◌"
     ],
-    "fingerprint": "060d36620eb4add31829996a0b5396cb79357d937c64b581293e63c9f27faa4b",
+    "fingerprint": "ac15573be225150449c2e30bdc74a99b282d5cfa494e39ff4fe6f636cb6e24de",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -513,7 +513,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 212,
-    "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (a : f.Shape) (v : Row X (arity a)) → f.map (At (arity a)) X (nth X (arity a) v) (positions a) ≡ build X a v",
+    "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (a : f.Shape) (v : Row X (arity f a)) → f.map (At (arity f a)) X (nth X (arity f a) v) (positions f a) ≡ build f X a v",
     "names": [
       "At",
       "Former",
@@ -524,7 +524,7 @@
       "std.Former.positions",
       "std.Path.≡"
     ],
-    "fingerprint": "cfdf721d3bf2e312e622d54f94449e05d20c52dec6eeea8fdc57da4cbdf39056",
+    "fingerprint": "937f18b7c0447c41dadfe043f20f7e23952dd050306eb422ac7fe341c7609d55",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -546,7 +546,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 221,
-    "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (P : X → Type ℓ) (a : f.Shape) (v : Row X (arity a)) → All P (arity a) v → (y : f.Of ((x : X) × P x)) × (f.map ((x : X) × P x) X (λ e. e.0) y ≡ build X a v)",
+    "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (P : X → Type ℓ) (a : f.Shape) (v : Row X (arity f a)) → All P (arity f a) v → (y : f.Of ((x : X) × P x)) × (f.map ((x : X) × P x) X (λ e. e.0) y ≡ build f X a v)",
     "names": [
       "All",
       "Former",
@@ -556,7 +556,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "6bbca805688b0453484b4be545920fe6d29d58eebcf5887a50f41c169977f80a",
+    "fingerprint": "2c0e997cc8a0c619cdef8417aebb0a91d5690a3dce0a8317730ff2146acda280",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -578,7 +578,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 228,
-    "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (P : X → Type ℓ) (x : f.Of X) → All P (arity (f.shape X x)) (children X x) → (y : f.Of ((x : X) × P x)) × (f.map ((x : X) × P x) X (λ e. e.0) y ≡ x)",
+    "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (P : X → Type ℓ) (x : f.Of X) → All P (arity f (f.shape X x)) (children f X x) → (y : f.Of ((x : X) × P x)) × (f.map ((x : X) × P x) X (λ e. e.0) y ≡ x)",
     "names": [
       "All",
       "Former",
@@ -587,7 +587,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "8e34eb63eafb6864ddffb59d13a8da81c4858e41647e9db24726cca9961b426b",
+    "fingerprint": "82ec2b1dce0bb27d5deec6f5cce15910f7851f560f6b11bf0d58a042304c610c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -609,14 +609,14 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 238,
-    "statement": "{ℓ} (f : Former {ℓ}) → (a : f.Shape) → f.shape Unit (emptied a) ≡ a",
+    "statement": "{ℓ} (f : Former {ℓ}) → (a : f.Shape) → f.shape Unit (emptied f a) ≡ a",
     "names": [
       "Former",
       "Unit",
       "std.Former.emptied",
       "std.Path.≡"
     ],
-    "fingerprint": "10133c2bebb5756b6a14e48e58297ad64162b20e6f80aa0d72111ced02a2b80e",
+    "fingerprint": "2a98106e1bcf0639986abba2a9fff9aaaef6cb2ab5ca56be3e087ae3b14728a7",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -638,14 +638,14 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 241,
-    "statement": "{ℓ} (f : Former {ℓ}) → (x : f.Of Unit) → emptied (f.shape Unit x) ≡ x",
+    "statement": "{ℓ} (f : Former {ℓ}) → (x : f.Of Unit) → emptied f (f.shape Unit x) ≡ x",
     "names": [
       "Former",
       "Unit",
       "std.Former.emptied",
       "std.Path.≡"
     ],
-    "fingerprint": "15621412e34afd9d1197b9fb367b60624f3bf5ddfe99a3b8ea1afed4da7eb336",
+    "fingerprint": "a8fb83bd5de7a976bd2301ae32a82841c5747ae907e14f5ad5a7eef60ef2621b",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -667,7 +667,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 284,
-    "statement": "{ℓ} (f g : Former {ℓ}) → (X : Type ℓ) (p : f.Of X × g.Of X) (n : Count) (t : Row X n) → pair_then X (g.shape X p.1) n ( f.get X (f.shape X p.0) (g.count (g.shape X p.1) n) (f.put X p.0 (g.count (g.shape X p.1) n) (g.put X p.1 n t))) ≡ (p, t)",
+    "statement": "{ℓ} (f g : Former {ℓ}) → (X : Type ℓ) (p : f.Of X × g.Of X) (n : Count) (t : Row X n) → pair_then f g X (g.shape X p.1) n ( f.get X (f.shape X p.0) (g.count (g.shape X p.1) n) (f.put X p.0 (g.count (g.shape X p.1) n) (g.put X p.1 n t))) ≡ (p, t)",
     "names": [
       "std.Former.Count",
       "Former",
@@ -676,7 +676,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "b872bbff0bd2b13ec4bd902cbf46b0308b70e7d794502a8cd410652c9a58a86b",
+    "fingerprint": "363ca26a676c08001bdf60f8ff9a4307c3516fca980aad4f6699433e00a7e285",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -698,7 +698,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 302,
-    "statement": "{ℓ} (f g : Former {ℓ}) → (X : Type ℓ) (a : f.Shape) (b : g.Shape) (n : Count) (v : Row X (f.count a (g.count b n))) → let r : f.Of X × Row X (g.count b n) = f.get X a (g.count b n) v in pair_under X n r.0 (g.shape X (g.get X b n r.1).0, g.put X (g.get X b n r.1).0 n (g.get X b n r.1).1) ≡ ((a, b), v)",
+    "statement": "{ℓ} (f g : Former {ℓ}) → (X : Type ℓ) (a : f.Shape) (b : g.Shape) (n : Count) (v : Row X (f.count a (g.count b n))) → let r : f.Of X × Row X (g.count b n) = f.get X a (g.count b n) v in (pair_under f g) X n r.0 (g.shape X (g.get X b n r.1).0, g.put X (g.get X b n r.1).0 n (g.get X b n r.1).1) ≡ ((a, b), v)",
     "names": [
       ".0",
       ".1",
@@ -714,7 +714,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "be3e62a03a57255ed45a689e6fbcbe50d5e28566c9acc107f954b8f66ee43d1a",
+    "fingerprint": "59c9ffd3652c0c070967f2348514ce6e9fae6c4c71b07a03c9dd1d519734a258",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -736,7 +736,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 313,
-    "statement": "{ℓ} (f g : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (a : f.Shape) (b : g.Shape) (n : Count) (v : Row X (f.count a (g.count b n))) → let r : (f.Of X × g.Of X) × Row X n = pair_then X b n (f.get X a (g.count b n) v) in pair_then Y b n (f.get Y a (g.count b n) (over h (f.count a (g.count b n)) v)) ≡ ((f.map X Y h r.0.0, g.map X Y h r.0.1), over h n r.1)",
+    "statement": "{ℓ} (f g : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (a : f.Shape) (b : g.Shape) (n : Count) (v : Row X (f.count a (g.count b n))) → let r : (f.Of X × g.Of X) × Row X n = (pair_then f g) X b n (f.get X a (g.count b n) v) in (pair_then f g) Y b n (f.get Y a (g.count b n) (over h (f.count a (g.count b n)) v)) ≡ ((f.map X Y h r.0.0, g.map X Y h r.0.1), over h n r.1)",
     "names": [
       "std.Former.Count",
       "Former",
@@ -752,7 +752,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "49895ff11556333c0fc5be5e6a3a433dc17407e31e47487bf3bb8d613ba647cd",
+    "fingerprint": "160f759ec3edbb67a5a71ee1cb244837f3bf436372784c906e9301ee70b2091c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -774,7 +774,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 361,
-    "statement": "{ℓ} (f g : Former {ℓ}) → (X : Type ℓ) (x : f.Of X ⊎ g.Of X) (n : Count) (t : Row X n) → or_get X (or_shape X x) n (or_put X x n t) ≡ (x, t)",
+    "statement": "{ℓ} (f g : Former {ℓ}) → (X : Type ℓ) (x : f.Of X ⊎ g.Of X) (n : Count) (t : Row X n) → or_get f g X (or_shape f g X x) n (or_put f g X x n t) ≡ (x, t)",
     "names": [
       "std.Former.Count",
       "Former",
@@ -785,7 +785,7 @@
       "std.Path.≡",
       "std.Logic.⊎"
     ],
-    "fingerprint": "1292c98ccec1b0f61c3bd0b2fa73d6fc1967acf34e9d2d383172b425a0df513f",
+    "fingerprint": "47e187aae40187042272a7fef00e67ea22868b8f4e52369fbfc56b9eaa725b3a",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -807,7 +807,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 366,
-    "statement": "{ℓ} (f g : Former {ℓ}) → (X : Type ℓ) (a : f.Shape ⊎ g.Shape) (n : Count) (v : Row X (or_count a n)) → ◌≡◌ {A = (b : f.Shape ⊎ g.Shape) × Row X (or_count b n)} (or_shape X (or_get X a n v).0, or_put X (or_get X a n v).0 n (or_get X a n v).1) (a, v)",
+    "statement": "{ℓ} (f g : Former {ℓ}) → (X : Type ℓ) (a : f.Shape ⊎ g.Shape) (n : Count) (v : Row X (or_count f g a n)) → ◌≡◌ {A = (b : f.Shape ⊎ g.Shape) × Row X (or_count f g b n)} (or_shape f g X (or_get f g X a n v).0, or_put f g X (or_get f g X a n v).0 n (or_get f g X a n v).1) (a, v)",
     "names": [
       ".0",
       ".1",
@@ -823,7 +823,7 @@
       "std.Logic.⊎",
       "◌≡◌"
     ],
-    "fingerprint": "01f3c5d2b8b2cc1b342b73631a26f79f6780a1d4d6a7b16c5cbae81f29075c1d",
+    "fingerprint": "25c1410517b77e0f5179703a7c349df65f45a904e769991b1d9e3fcdc6478ff4",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -845,7 +845,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 373,
-    "statement": "{ℓ} (f g : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (a : f.Shape ⊎ g.Shape) (n : Count) (v : Row X (or_count a n)) → or_get Y a n (over h (or_count a n) v) ≡ (or_map X Y h (or_get X a n v).0, over h n (or_get X a n v).1)",
+    "statement": "{ℓ} (f g : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (a : f.Shape ⊎ g.Shape) (n : Count) (v : Row X (or_count f g a n)) → or_get f g Y a n (over h (or_count f g a n) v) ≡ (or_map f g X Y h (or_get f g X a n v).0, over h n (or_get f g X a n v).1)",
     "names": [
       ".0",
       ".1",
@@ -859,7 +859,7 @@
       "std.Path.≡",
       "std.Logic.⊎"
     ],
-    "fingerprint": "da521c2bdec5ebd6e8181e18bae0b3310e373529a4af4ff7b6e02cccf92b2287",
+    "fingerprint": "0360dffe69ac2ba58aebf273ee2f0eef04af7f5bf6a1300a06ba237e2664d5de",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -910,7 +910,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 476,
-    "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (o : Option (g.Of X)) → option_join X (option_split X o) ≡ o",
+    "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (o : Option (g.Of X)) → option_join g X (option_split g X o) ≡ o",
     "names": [
       "Former",
       "std.Option.Option",
@@ -918,7 +918,7 @@
       "std.Former.option_split",
       "std.Path.≡"
     ],
-    "fingerprint": "01bcdbe64438622a5b16fbd61d964c9e3a4c3a40a1f5bbd0bc0ab41bc44651af",
+    "fingerprint": "6172e09179a93dd3a6046d19b2934f4418e3e97a90db101b51a1aae3e4abf250",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -940,7 +940,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 480,
-    "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (x : Unit ⊎ g.Of X) → option_split X (option_join X x) ≡ x",
+    "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (x : Unit ⊎ g.Of X) → option_split g X (option_join g X x) ≡ x",
     "names": [
       "Former",
       "Unit",
@@ -949,7 +949,7 @@
       "std.Path.≡",
       "std.Logic.⊎"
     ],
-    "fingerprint": "4c3e469ed0185d974e5dad6276beaaedf35ec6b1eb8b9a085cdb86f9a6db88a8",
+    "fingerprint": "ba66252a6727bd073d589d5550ae34e67462892f729bb1dfca541ebbbc2f059f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -971,7 +971,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 511,
-    "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (ys : List (g.Of X)) (n : Count) (t : Row X n) → list_get X (list_map (g.shape X) ys) n (list_put X ys n t) ≡ (ys, t)",
+    "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (ys : List (g.Of X)) (n : Count) (t : Row X n) → list_get g X (list_map (g.shape X) ys) n (list_put g X ys n t) ≡ (ys, t)",
     "names": [
       "std.Former.Count",
       "Former",
@@ -982,7 +982,7 @@
       "std.Former.list_put",
       "std.Path.≡"
     ],
-    "fingerprint": "4439e6c0f61e1ec45c95a9a463d52589d0cf7a7f961d0fcb43a353665148e084",
+    "fingerprint": "38bdaf3f99317362e140a07e7d964a1ca46bb1228aa443cd941b37c0da7d0572",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1004,7 +1004,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 525,
-    "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (as' : List g.Shape) (n : Count) (v : Row X (list_count as' n)) → ◌≡◌ {A = (b : List g.Shape) × Row X (list_count b n)} (list_map (g.shape X) (list_get X as' n v).0, list_put X (list_get X as' n v).0 n (list_get X as' n v).1) (as', v)",
+    "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (as' : List g.Shape) (n : Count) (v : Row X (list_count g as' n)) → ◌≡◌ {A = (b : List g.Shape) × Row X (list_count g b n)} (list_map (g.shape X) (list_get g X as' n v).0, list_put g X (list_get g X as' n v).0 n (list_get g X as' n v).1) (as', v)",
     "names": [
       ".0",
       ".1",
@@ -1020,7 +1020,7 @@
       "×",
       "◌≡◌"
     ],
-    "fingerprint": "b887151c70f2c1d8051b916cc1fdc866f377bfd952a25c107e53e522ace5bc22",
+    "fingerprint": "4cb0a26e3e63244df30a3e3b96d741dac10d3f08ef261da5d6fe664492dda3ed",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1042,7 +1042,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 537,
-    "statement": "{ℓ} (g : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (as' : List g.Shape) (n : Count) (v : Row X (list_count as' n)) → list_get Y as' n (over h (list_count as' n) v) ≡ (list_map (g.map X Y h) (list_get X as' n v).0, over h n (list_get X as' n v).1)",
+    "statement": "{ℓ} (g : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (as' : List g.Shape) (n : Count) (v : Row X (list_count g as' n)) → list_get g Y as' n (over h (list_count g as' n) v) ≡ (list_map (g.map X Y h) (list_get g X as' n v).0, over h n (list_get g X as' n v).1)",
     "names": [
       ".0",
       ".1",
@@ -1056,7 +1056,7 @@
       "over",
       "std.Path.≡"
     ],
-    "fingerprint": "2204b07023c272ddd0b08246c274281eefeb7785babb1cf5d63a007112b2df6f",
+    "fingerprint": "00c035aa5d373298725b7a874cfaa7fd11b7b98a47f46708c553153065369ad3",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1078,7 +1078,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 586,
-    "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (m : Count) (ys : Row (g.Of X) m) (n : Count) (t : Row X n) → row_get X m (over (g.shape X) m ys) n (row_put X m ys n t) ≡ (ys, t)",
+    "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (m : Count) (ys : Row (g.Of X) m) (n : Count) (t : Row X n) → row_get g X m (over (g.shape X) m ys) n (row_put g X m ys n t) ≡ (ys, t)",
     "names": [
       "std.Former.Count",
       "Former",
@@ -1088,7 +1088,7 @@
       "std.Former.row_put",
       "std.Path.≡"
     ],
-    "fingerprint": "432b1956f29175b46aaa0b6d6fcc0699717ead2d3fb8fbe3c2fb0111cfacf2ad",
+    "fingerprint": "bb10fcc3fb3a730e77ff5df37121e944f5d8aea77c1ed76ced37267f608fed87",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1110,7 +1110,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 600,
-    "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (m : Count) (as' : Row g.Shape m) (n : Count) (v : Row X (row_count m as' n)) → ◌≡◌ {A = (b : Row g.Shape m) × Row X (row_count m b n)} (over (g.shape X) m (row_get X m as' n v).0, row_put X m (row_get X m as' n v).0 n (row_get X m as' n v).1) (as', v)",
+    "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (m : Count) (as' : Row g.Shape m) (n : Count) (v : Row X (row_count g m as' n)) → ◌≡◌ {A = (b : Row g.Shape m) × Row X (row_count g m b n)} (over (g.shape X) m (row_get g X m as' n v).0, row_put g X m (row_get g X m as' n v).0 n (row_get g X m as' n v).1) (as', v)",
     "names": [
       ".0",
       ".1",
@@ -1125,7 +1125,7 @@
       "×",
       "◌≡◌"
     ],
-    "fingerprint": "e240c086f23a0fd1ba92d812d7ffd81a4598e5f3839dec8a047937a664f0c91e",
+    "fingerprint": "a0a8ec0c33b2a409ef5cfb9b3120f1e6d372eb683643df7f40df6c1f099dcb72",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1147,7 +1147,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 613,
-    "statement": "{ℓ} (g : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (m : Count) (as' : Row g.Shape m) (n : Count) (v : Row X (row_count m as' n)) → row_get Y m as' n (over h (row_count m as' n) v) ≡ (over (g.map X Y h) m (row_get X m as' n v).0, over h n (row_get X m as' n v).1)",
+    "statement": "{ℓ} (g : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (m : Count) (as' : Row g.Shape m) (n : Count) (v : Row X (row_count g m as' n)) → row_get g Y m as' n (over h (row_count g m as' n) v) ≡ (over (g.map X Y h) m (row_get g X m as' n v).0, over h n (row_get g X m as' n v).1)",
     "names": [
       ".0",
       ".1",
@@ -1159,7 +1159,7 @@
       "std.Former.row_get",
       "std.Path.≡"
     ],
-    "fingerprint": "eb1f99cdb97a439aa4ee55c33e862d908caabf9a35375d44bdef8ab85545d2d1",
+    "fingerprint": "86cc492b875dc9b3fccf2c10febb260e9ab1b01ec6e3c06e96bedf9274be541d",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

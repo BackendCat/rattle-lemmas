@@ -1,4 +1,4 @@
-import { arrow, depthChange } from "./card.ts";
+import { arrow, depthChange, tokens } from "./card.ts";
 
 interface Line {
   line: number;
@@ -62,13 +62,47 @@ function hasEquation(lines: Line[], i: number, indent: number, name: string): bo
   return false;
 }
 
-// Adapted from harvest.mts. Keep line numbers through comment removal and
+// In an anonymous section AnTT supplies the section parameters at each
+// reference to a sibling. Outside it only implicit parameters are inferred.
+function explicitParameters(header: string): string[] {
+  const words = tokens(header);
+  const args: string[] = [];
+  let depth = 0;
+  for (let i = 0; i < words.length; i++) {
+    if (!depth && words[i] === "(") {
+      for (let j = i + 1; j < words.length && words[j] !== ":" && !depthChange(words[j]); j++) {
+        args.push(words[j]);
+      }
+    }
+    depth += depthChange(words[i]);
+  }
+  return args;
+}
+
+interface Scope extends Line {
+  args: string[];
+  locals: Set<string>;
+}
+
+function qualify(text: string, contexts: Scope[]) {
+  if (!contexts.some(c => c.locals.size)) return text;
+  // Preserve precedence when a local is itself passed as an argument.
+  return text.replace(/([^\s(){}⦃⦄,\[\]:]+)( \{[^{}:=]+\})?/gu, (raw, word, levels, offset) => {
+    const scope = contexts.findLast(c => c.locals.has(word));
+    if (!scope) return raw;
+    const applied = [word + (levels ?? ""), ...scope.args].join(" ");
+    const before = text.slice(0, offset).trimEnd();
+    return !before || /[(⦃{,:→≡≤≥≢↔<>]$/u.test(before) ? applied : "(" + applied + ")";
+  });
+}
+
+// Keep line numbers through comment removal and
 // track anonymous modules for their implicit parameters, even inside mutual.
 export function harvest(source: string): Head[] {
   const lines = source.split("\n").map((s, i) => ({
     line: i + 1, text: s.trim(), indent: s.search(/\S/),
   })).filter(row => row.text);
-  const contexts: Line[] = [];
+  const contexts: Scope[] = [];
   const heads: Head[] = [];
   for (let i = 0; i < lines.length; i++) {
     const { indent, text, line } = lines[i];
@@ -80,7 +114,10 @@ export function harvest(source: string): Head[] {
           header += " " + lines[++i].text;
         }
       }
-      contexts.push({ indent, line, text: header });
+      const args = /^mod(?:ule)? _ /.test(header)
+        ? [...(contexts.at(-1)?.args ?? []), ...explicitParameters(header)]
+        : contexts.at(-1)?.args ?? [];
+      contexts.push({ indent, line, text: qualify(header, contexts), args, locals: new Set() });
       continue;
     }
     if (!text.includes(":") && !lines[i + 1]?.text.startsWith(":")) continue;
@@ -94,12 +131,17 @@ export function harvest(source: string): Head[] {
       start += " " + lines[j++].text;
     }
     const colon = separator(start);
-    if (colon < 0 || !hasEquation(lines, j, indent, name)) continue;
+    if (colon < 0) continue;
+    const section = contexts.findLast(c => /^mod(?:ule)? _ /.test(c.text));
+    if (section?.args.length && !contexts.some(c => c.text === "where" || c.text === "let")) {
+      section.locals.add(name);
+    }
+    if (!hasEquation(lines, j, indent, name)) continue;
     const type = clean(start.slice(colon + 1));
     if (!lemma(type)) continue;
     const context = contexts.map(c => c.text);
     const exported = mods.includes("pub") && !context.some(c => c === "where" || c === "let");
-    const statement = statementOf(context, clean(start.slice(0, colon)), type);
+    const statement = statementOf(context, qualify(clean(start.slice(0, colon)), contexts), qualify(type, contexts));
     heads.push({ name, statement, line, exported, context });
   }
   return heads;

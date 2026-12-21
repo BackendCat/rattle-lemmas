@@ -299,7 +299,7 @@
     "module": "reals_classical.MeanValue",
     "path": "antt/lib/reals-classical/src/MeanValue.antt",
     "line": 144,
-    "statement": "(a b : ℝ) → (g : ℝ → ℝ) (c : ℝ) (C : In a b c) (d : ℝ) → a < c → c < b → Slope g c C d → ((y : ℝ) → In a b y → g y ≤ g c) → d ≡ 𝟘",
+    "statement": "(a b : ℝ) → (g : ℝ → ℝ) (c : ℝ) (C : In a b c) (d : ℝ) → a < c → c < b → Slope a b g c C d → ((y : ℝ) → In a b y → g y ≤ g c) → d ≡ 𝟘",
     "names": [
       "reals.Field.CompleteField.<",
       "reals.Field.Size.In",
@@ -309,7 +309,7 @@
       "reals.Field.CompleteField.≤",
       "reals.Field.CompleteField.𝟘"
     ],
-    "fingerprint": "821497319bf40105dbde0d57e8f4bd1fc2914d5513af6762245e7a4952e7acd2",
+    "fingerprint": "cf2ee2b9c425f6cad17019990cb31966e49402053803080c27f7426704efa9e1",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

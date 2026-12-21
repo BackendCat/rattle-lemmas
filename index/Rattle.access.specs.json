@@ -6,7 +6,7 @@
     "module": "Rattle.access.specs.Elastic",
     "path": "rattle/library/access/specs/Elastic.antt",
     "line": 148,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (G : Basics) (B : Budget) (used : List Use) (uses : UsesHold G B.callees used) → (ids : Ids) (source : SourceType) (members : core_contracts.ops-Drop-Members {𝓁, 𝓁} source.Value) (among : AreAmong accessor_uses used) → {E : Budget} → Destroys E → [] ⊑ life_in Held",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (G : Basics) (B : Budget) (used : List Use) (uses : UsesHold G B.callees used) → (ids : Ids) (source : SourceType) (members : core_contracts.ops-Drop-Members {𝓁, 𝓁} source.Value) (among : AreAmong accessor_uses used) → {E : Budget} → Destroys E → [] ⊑ life_in (Held G B used uses ids source members among)",
     "names": [
       "Rattle.access.specs.Shape.AreAmong",
       "RattleDescriptions.Use.Basics",
@@ -26,7 +26,7 @@
       "RattleOwnership.Lifetime.⊑",
       "𝓁"
     ],
-    "fingerprint": "44942e81cd13aed1cf5ec164f5a309fa7ac6dc86e12dfbfccc97155dec71b8d4",
+    "fingerprint": "055681263ea5607cef2d6e26467968688a4dd27364176187aa987e2815e7ddb0",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -40,7 +40,7 @@
     "module": "Rattle.access.specs.Item",
     "path": "rattle/library/access/specs/Item.antt",
     "line": 148,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (G : Basics) (B : Budget) (used : List Use) (uses : UsesHold G B.callees used) → (ids : Ids) (source : SourceType) (members : core_contracts.ops-Drop-Members {𝓁, 𝓁} source.Value) (among : AreAmong accessor_uses used) → {E : Budget} → Destroys E → [] ⊑ life_in Held",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (G : Basics) (B : Budget) (used : List Use) (uses : UsesHold G B.callees used) → (ids : Ids) (source : SourceType) (members : core_contracts.ops-Drop-Members {𝓁, 𝓁} source.Value) (among : AreAmong accessor_uses used) → {E : Budget} → Destroys E → [] ⊑ life_in (Held G B used uses ids source members among)",
     "names": [
       "Rattle.access.specs.Shape.AreAmong",
       "RattleDescriptions.Use.Basics",
@@ -60,7 +60,7 @@
       "RattleOwnership.Lifetime.⊑",
       "𝓁"
     ],
-    "fingerprint": "21046293ed128b1bc4b4fb4a990dffc34d87fc8514d433c39c0ece8cc98e4010",
+    "fingerprint": "74d19e7edbc91d638fd6427cbfc3bf625e406db6e01ec146e01a54d95a33dabb",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

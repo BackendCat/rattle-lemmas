@@ -6,7 +6,7 @@
     "module": "Rattle.core.specs.Derive",
     "path": "rattle/library/core/specs/Derive.antt",
     "line": 260,
-    "statement": "{A : Type 0} (size : A → ℕ) (x y z : A) → let Small = (it : A) × size it < above in Small × Small × Small",
+    "statement": "{A : Type 0} (size : A → ℕ) (x y z : A) → let Small = (it : A) × size it < above size x y z in Small × Small × Small",
     "names": [
       "Prim.Native.Nat.<",
       "Small",
@@ -16,7 +16,7 @@
       "×",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "9a283432823c12ac4da58cf1198ee23fb257c61a0cc05e864ccd788acc4a1da6",
+    "fingerprint": "465c964d82058594a9868e85acb3c6a1d7f3053f5203b587988224ceeeddcc65",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -391,7 +391,7 @@
     "module": "Rattle.core.specs.Derive.Hashes",
     "path": "rattle/library/core/specs/Derive/Hashes.antt",
     "line": 43,
-    "statement": "{Has : Type 0 → Type 0} (member : (A : Type 0) → Has A → A → State → State) → (shape : Shape Has) (x : Variants shape) → cond (has_fields shape) (its_fields shape x) [] ≡ its_fields shape x",
+    "statement": "{Has : Type 0 → Type 0} (member : (A : Type 0) → Has A → A → State → State) → (shape : Shape Has) (x : Variants shape) → cond (has_fields shape) (its_fields member shape x) [] ≡ its_fields member shape x",
     "names": [
       "Rattle.core.specs.Derive.Shapes.Shape",
       "Rattle.core.specs.Traits.Hash.State",
@@ -401,7 +401,7 @@
       "Rattle.core.specs.Derive.Hashes.its_fields",
       "std.Path.≡"
     ],
-    "fingerprint": "dcda9231ad15acbf9d2e28d412bb46fcecc72d4a999cb6c7fe0b6cbdac04cff8",
+    "fingerprint": "b1d5828cc5c64c233e974011e6fc90cb8ccd27503ab83002e94bdd4d22e7b735",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -440,7 +440,7 @@
     "module": "Rattle.core.specs.Derive.Hashes",
     "path": "rattle/library/core/specs/Derive/Hashes.antt",
     "line": 54,
-    "statement": "{Has : Type 0 → Type 0} (member : (A : Type 0) → Has A → A → State → State) → (shape : Shape Has) (positions : List ℕ) (x : Variants shape) → parts_at shape (get_or positions (rank shape x) 0) x ≡ parts shape positions x",
+    "statement": "{Has : Type 0 → Type 0} (member : (A : Type 0) → Has A → A → State → State) → (shape : Shape Has) (positions : List ℕ) (x : Variants shape) → parts_at member shape (get_or positions (rank shape x) 0) x ≡ parts member shape positions x",
     "names": [
       "std.List.List",
       "Rattle.core.specs.Derive.Shapes.Shape",
@@ -453,7 +453,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "ff0feeaa8b0a719ffd8307334a3a77e4052904864658081e40a5374c0fcc5230",
+    "fingerprint": "82fdeb18c5cdbbb09883429b16037b31a5f62fc4be9b506fbf0fb31a40a30ffd",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -475,7 +475,7 @@
     "module": "Rattle.core.specs.Derive.Hashes",
     "path": "rattle/library/core/specs/Derive/Hashes.antt",
     "line": 62,
-    "statement": "{Has : Type 0 → Type 0} (member : (A : Type 0) → Has A → A → State → State) → (eq : (A : Type 0) → Has A → A → A → Bool) (each : (A : Type 0) (has : Has A) → Respects (eq A has) (member A has)) → (all : List (Field Has)) (x y : Fields all) → first_unequal equalities (of_fields equalities eq all x y) ≡ true → (state : State) → feed (each_field all x) state ≡ feed (each_field all y) state",
+    "statement": "{Has : Type 0 → Type 0} (member : (A : Type 0) → Has A → A → State → State) → (eq : (A : Type 0) → Has A → A → A → Bool) (each : (A : Type 0) (has : Has A) → Respects (eq A has) (member A has)) → (all : List (Field Has)) (x y : Fields all) → first_unequal equalities (of_fields equalities eq all x y) ≡ true → (state : State) → feed (each_field member all x) state ≡ feed (each_field member all y) state",
     "names": [
       "std.Bool.Bool",
       "Rattle.core.specs.Derive.Shapes.Field",
@@ -491,7 +491,7 @@
       "std.Bool.true",
       "std.Path.≡"
     ],
-    "fingerprint": "f4c004f62cf7ee1323af22828dd07cffb7997dda3a053934e34f769adb4063dc",
+    "fingerprint": "463289ddf5712a6693aa48b533179d3db8b50b1e1673c8a2d5dfa92976976475",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -505,7 +505,7 @@
     "module": "Rattle.core.specs.Derive.Hashes",
     "path": "rattle/library/core/specs/Derive/Hashes.antt",
     "line": 73,
-    "statement": "{Has : Type 0 → Type 0} (member : (A : Type 0) → Has A → A → State → State) → (eq : (A : Type 0) → Has A → A → A → Bool) (each : (A : Type 0) (has : Has A) → Respects (eq A has) (member A has)) → (shape : Shape Has) (x y : Variants shape) → compare equalities eq shape x y ≡ true → (rank shape x ≡ rank shape y) × ((state : State) → feed (its_fields shape x) state ≡ feed (its_fields shape y) state)",
+    "statement": "{Has : Type 0 → Type 0} (member : (A : Type 0) → Has A → A → State → State) → (eq : (A : Type 0) → Has A → A → A → Bool) (each : (A : Type 0) (has : Has A) → Respects (eq A has) (member A has)) → (shape : Shape Has) (x y : Variants shape) → compare equalities eq shape x y ≡ true → (rank shape x ≡ rank shape y) × ((state : State) → feed (its_fields member shape x) state ≡ feed (its_fields member shape y) state)",
     "names": [
       "std.Bool.Bool",
       "Rattle.core.specs.Lemmas.Traits.Hash.Respects",
@@ -521,7 +521,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "e307ed9acfd74d0867773cdf5f81cc867eecbad8636fffac431cf74b070bf8fe",
+    "fingerprint": "02bc8c90531915e7fb867220d10330f6b268a65f0c506816df90e822fe241d2b",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -556,36 +556,6 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.core.specs.Derive.Hashes.hashes@133",
-    "name": "hashes",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Derive.Hashes",
-    "path": "rattle/library/core/specs/Derive/Hashes.antt",
-    "line": 133,
-    "statement": "{Self : Type 0} (it : Steps Self) → {H : Type 0} (state : H → State) (x : Self) (before after : H) → Hashes state x before after → state after ≡ feed (it.parts_of x) (state before)",
-    "names": [
-      "Hashes",
-      "Rattle.core.specs.Traits.Hash.State",
-      "Steps",
-      "Rattle.core.specs.Derive.Hashes.feed",
-      "std.Path.≡"
-    ],
-    "fingerprint": "1ce706b1628960d365cd672211d92591812c464ece91668b411fb982ca943edf",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Derive.Hashes",
-      "name": "hashes"
-    },
-    "import": "from Rattle.core.specs.Derive.Hashes {𝓁} use hashes",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
-  },
-  {
     "id": "Rattle.core.specs.Derive.Laws.both@44",
     "name": "both",
     "area": "Rattle.core.specs",
@@ -611,7 +581,7 @@
     "module": "Rattle.core.specs.Derive.Laws",
     "path": "rattle/library/core/specs/Derive/Laws.antt",
     "line": 47,
-    "statement": "(A B : Type 0) → (K : Kind) (f : A → A → K.Answer) (g : B → B → K.Answer) → (x y : A ⊎ B) → K.followed_by (by_rights x y) (by_lefts x y) ≡ by_side f g (K.of Less) (K.of Greater) x y",
+    "statement": "(A B : Type 0) → (K : Kind) (f : A → A → K.Answer) (g : B → B → K.Answer) → (x y : A ⊎ B) → K.followed_by (by_rights A B K f g x y) (by_lefts A B K f g x y) ≡ by_side f g (K.of Less) (K.of Greater) x y",
     "names": [
       "Rattle.core.specs.Traits.Cmp.Greater",
       "Rattle.core.specs.Derive.Shapes.Kind",
@@ -622,7 +592,7 @@
       "std.Path.≡",
       "std.Logic.⊎"
     ],
-    "fingerprint": "d7e991f90fe247057bccc71ad2113df119b935a833a8f55e9f3a1dd1042b8c11",
+    "fingerprint": "6ab9027072a788dddefe829d908eee088482a6dcdc8b8582121da0a8a8336d31",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1190,41 +1160,13 @@
     }
   },
   {
-    "id": "Rattle.core.specs.Derive.Paths.returns@153",
-    "name": "returns",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Derive.Paths",
-    "path": "rattle/library/core/specs/Derive/Paths.antt",
-    "line": 153,
-    "statement": "{Self : Type 0} (it : Steps Self) → (x y : Self) (result : it.K.Answer) → Returns x y result → result ≡ it.member x y",
-    "names": [
-      "Returns",
-      "Steps",
-      "std.Path.≡"
-    ],
-    "fingerprint": "3982e2375a488bf1ec3e8a39963858342b5acc410ff4226f4bdb6e14e99285f2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Derive.Paths",
-      "name": "returns"
-    },
-    "import": "from Rattle.core.specs.Derive.Paths {𝓁} use returns",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
-  },
-  {
     "id": "Rattle.core.specs.Derive.Paths.unranked@307",
     "name": "unranked",
     "area": "Rattle.core.specs",
     "module": "Rattle.core.specs.Derive.Paths",
     "path": "rattle/library/core/specs/Derive/Paths.antt",
     "line": 307,
-    "statement": "{Has : Type 0 → Type 0} (K : Kind) (member : (A : Type 0) → Has A → A → A → K.Answer) → (shape : Shape Has) (x y : Variants shape) → first_unequal K (of_variants shape x y) ≡ compare K member shape x y",
+    "statement": "{Has : Type 0 → Type 0} (K : Kind) (member : (A : Type 0) → Has A → A → A → K.Answer) → (shape : Shape Has) (x y : Variants shape) → first_unequal K (of_variants K member shape x y) ≡ compare K member shape x y",
     "names": [
       "Rattle.core.specs.Derive.Shapes.Kind",
       "Rattle.core.specs.Derive.Shapes.Shape",
@@ -1234,7 +1176,7 @@
       "Rattle.core.specs.Derive.Paths.of_variants",
       "std.Path.≡"
     ],
-    "fingerprint": "a4d650fcb483d57a4bfad76de169977ac8d9dd21c13e6713ad0692f8d5485310",
+    "fingerprint": "3cc7763502d5d6705ea8cd4b84dad08d1e3c16d26ce4281039a326892fb54520",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1248,7 +1190,7 @@
     "module": "Rattle.core.specs.Derive.Paths",
     "path": "rattle/library/core/specs/Derive/Paths.antt",
     "line": 327,
-    "statement": "{Has : Type 0 → Type 0} (K : Kind) (member : (A : Type 0) → Has A → A → A → K.Answer) → (n : ℕ) (answers : List K.Answer) → after (nat_cmp 0 (suc n)) answers ≡ K.of Less",
+    "statement": "{Has : Type 0 → Type 0} (K : Kind) (member : (A : Type 0) → Has A → A → A → K.Answer) → (n : ℕ) (answers : List K.Answer) → after K member (nat_cmp 0 (suc n)) answers ≡ K.of Less",
     "names": [
       "Rattle.core.specs.Derive.Shapes.Kind",
       "Rattle.core.specs.Traits.Cmp.Less",
@@ -1259,7 +1201,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "1fda8507c8eff977164871d7014448ba336104cdfbed7e274bf8b0616512d328",
+    "fingerprint": "88e8dd4c6aed204b6af163f38b1f4f8944a23f6d0309deadf0d460d688f15029",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1273,7 +1215,7 @@
     "module": "Rattle.core.specs.Derive.Paths",
     "path": "rattle/library/core/specs/Derive/Paths.antt",
     "line": 331,
-    "statement": "{Has : Type 0 → Type 0} (K : Kind) (member : (A : Type 0) → Has A → A → A → K.Answer) → (n : ℕ) (answers : List K.Answer) → after (nat_cmp (suc n) 0) answers ≡ K.of Greater",
+    "statement": "{Has : Type 0 → Type 0} (K : Kind) (member : (A : Type 0) → Has A → A → A → K.Answer) → (n : ℕ) (answers : List K.Answer) → after K member (nat_cmp (suc n) 0) answers ≡ K.of Greater",
     "names": [
       "Rattle.core.specs.Traits.Cmp.Greater",
       "Rattle.core.specs.Derive.Shapes.Kind",
@@ -1284,7 +1226,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "12e68c6a57e77424cd5fa04f8f6ade49f0c492192f4dc1ba26d278be6b69b9c6",
+    "fingerprint": "747f37c8608184a234c5098b1e5831345b58b267152906657aa659f1bde8809a",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1298,7 +1240,7 @@
     "module": "Rattle.core.specs.Derive.Paths",
     "path": "rattle/library/core/specs/Derive/Paths.antt",
     "line": 336,
-    "statement": "{Has : Type 0 → Type 0} (K : Kind) (member : (A : Type 0) → Has A → A → A → K.Answer) → (m n : ℕ) (answers : List K.Answer) → after (nat_cmp (suc m) (suc n)) answers ≡ after (nat_cmp m n) answers",
+    "statement": "{Has : Type 0 → Type 0} (K : Kind) (member : (A : Type 0) → Has A → A → A → K.Answer) → (m n : ℕ) (answers : List K.Answer) → after K member (nat_cmp (suc m) (suc n)) answers ≡ after K member (nat_cmp m n) answers",
     "names": [
       "Rattle.core.specs.Derive.Shapes.Kind",
       "std.List.List",
@@ -1308,7 +1250,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "5b16fdc39ac16805eada504f95da8e88ca0ad21bc0f055b00d45d8046bbeab2a",
+    "fingerprint": "0c9eb25e0f32b1afd5abd927aa7d3c7c53129b3c45e8860f9257a6dcd5c0c12f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1322,7 +1264,7 @@
     "module": "Rattle.core.specs.Derive.Paths",
     "path": "rattle/library/core/specs/Derive/Paths.antt",
     "line": 341,
-    "statement": "{Has : Type 0 → Type 0} (K : Kind) (member : (A : Type 0) → Has A → A → A → K.Answer) → (shape : Shape Has) (x y : Variants shape) → after (nat_cmp (rank shape x) (rank shape y)) (if_same_variant shape x (some y)) ≡ compare K member shape x y",
+    "statement": "{Has : Type 0 → Type 0} (K : Kind) (member : (A : Type 0) → Has A → A → A → K.Answer) → (shape : Shape Has) (x y : Variants shape) → after K member (nat_cmp (rank shape x) (rank shape y)) (if_same_variant K member shape x (some y)) ≡ compare K member shape x y",
     "names": [
       "Rattle.core.specs.Derive.Shapes.Kind",
       "Rattle.core.specs.Derive.Shapes.Shape",
@@ -1335,7 +1277,7 @@
       "std.Option.some",
       "std.Path.≡"
     ],
-    "fingerprint": "bbae38183776ce6239d0778f7479bdcb5f987f7ff5e1e445b072960a929ece68",
+    "fingerprint": "98c6c17e252001535ac797b31b6f0d66ae4a4446b0953cc4c82aea005156da61",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1349,7 +1291,7 @@
     "module": "Rattle.core.specs.Derive.Paths",
     "path": "rattle/library/core/specs/Derive/Paths.antt",
     "line": 357,
-    "statement": "{Has : Type 0 → Type 0} (K : Kind) (member : (A : Type 0) → Has A → A → A → K.Answer) → (shape : Shape Has) (x : Variants shape) (y : Option (Variants shape)) → cond (has_fields shape) (if_same_variant shape x y) [] ≡ if_same_variant shape x y",
+    "statement": "{Has : Type 0 → Type 0} (K : Kind) (member : (A : Type 0) → Has A → A → A → K.Answer) → (shape : Shape Has) (x : Variants shape) (y : Option (Variants shape)) → cond (has_fields shape) (if_same_variant K member shape x y) [] ≡ if_same_variant K member shape x y",
     "names": [
       "Rattle.core.specs.Derive.Shapes.Kind",
       "std.Option.Option",
@@ -1360,7 +1302,7 @@
       "Rattle.core.specs.Derive.Paths.if_same_variant",
       "std.Path.≡"
     ],
-    "fingerprint": "7ad6052e096b608501ebfd354cbe70f3fa6c28152560062fae45417b6343181d",
+    "fingerprint": "bda3a6c0c87fe3790d53680b92825cecd00cdb20211baf55456e3c230ba38ba2",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1399,7 +1341,7 @@
     "module": "Rattle.core.specs.Derive.Paths",
     "path": "rattle/library/core/specs/Derive/Paths.antt",
     "line": 373,
-    "statement": "{Has : Type 0 → Type 0} (K : Kind) (member : (A : Type 0) → Has A → A → A → K.Answer) → (Self : Type 0) (shape : Shape Has) (view : Self → Variants shape) → (x y : Self) → K.followed_by (K.of Equal) (first_unequal K (of_variants shape (view x) (view y))) ≡ compare K member shape (view x) (view y)",
+    "statement": "{Has : Type 0 → Type 0} (K : Kind) (member : (A : Type 0) → Has A → A → A → K.Answer) → (Self : Type 0) (shape : Shape Has) (view : Self → Variants shape) → (x y : Self) → K.followed_by (K.of Equal) (first_unequal K (of_variants K member shape (view x) (view y))) ≡ compare K member shape (view x) (view y)",
     "names": [
       "Rattle.core.specs.Traits.Cmp.Equal",
       "Rattle.core.specs.Derive.Shapes.Kind",
@@ -1410,7 +1352,7 @@
       "Rattle.core.specs.Derive.Paths.of_variants",
       "std.Path.≡"
     ],
-    "fingerprint": "57d2475b0087c045bde98057ab22d944f29549e67c50c931a488d0f9ead764ee",
+    "fingerprint": "7d3cb98f022ab8a4bd3558eec09b7d5a3cba78b24357e95a702502408c9ad38a",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1432,7 +1374,7 @@
     "module": "Rattle.core.specs.Derive.Paths",
     "path": "rattle/library/core/specs/Derive/Paths.antt",
     "line": 378,
-    "statement": "{Has : Type 0 → Type 0} (K : Kind) (member : (A : Type 0) → Has A → A → A → K.Answer) → (Self : Type 0) (shape : Shape Has) (view : Self → Variants shape) → (x y : Self) → K.followed_by (K.of (nat_cmp (rank shape (view x)) (rank shape (view y)))) (first_unequal K (answers_by_rank x y)) ≡ compare K member shape (view x) (view y)",
+    "statement": "{Has : Type 0 → Type 0} (K : Kind) (member : (A : Type 0) → Has A → A → A → K.Answer) → (Self : Type 0) (shape : Shape Has) (view : Self → Variants shape) → (x y : Self) → K.followed_by (K.of (nat_cmp (rank shape (view x)) (rank shape (view y)))) (first_unequal K (answers_by_rank K member Self shape view x y)) ≡ compare K member shape (view x) (view y)",
     "names": [
       "Rattle.core.specs.Derive.Shapes.Kind",
       "Rattle.core.specs.Derive.Shapes.Shape",
@@ -1444,7 +1386,7 @@
       "Rattle.core.specs.Derive.Shapes.rank",
       "std.Path.≡"
     ],
-    "fingerprint": "562b6b21c04c5e9c0ebc5516ff0e355dc9d2015272d260f499a6d4a59238837a",
+    "fingerprint": "11429f4aac29775a845c2f1e9dc973050f7245838607c5482f3639a4a76fc8f6",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1466,7 +1408,7 @@
     "module": "Rattle.core.specs.Derive.Recursion",
     "path": "rattle/library/core/specs/Derive/Recursion.antt",
     "line": 46,
-    "statement": "(members : List (Type 0)) (R : ℕ → Type 0) → (size : Sizes members) (start : (i : ℕ) → R i) (step : OnMembers → OnMembers) → (i : ℕ) (x : Nth members i) → limit i x ≡ to_depth start step (suc (size i x)) i x",
+    "statement": "(members : List (Type 0)) (R : ℕ → Type 0) → (size : Sizes members) (start : (i : ℕ) → R i) (step : OnMembers members R → OnMembers members R) → (i : ℕ) (x : Nth members i) → limit members R size start step i x ≡ to_depth members R start step (suc (size i x)) i x",
     "names": [
       "std.List.List",
       "RattleDescriptions.Rings.Nth",
@@ -1478,7 +1420,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "1bf58c9bd20c394aca5db74ab826bceb5c7e38a5e34f708b0b104eb09ec212f9",
+    "fingerprint": "1c99ccf02b0f33a398e8ac734e102a724d5325bd2bc735767b155b55bc953f38",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1492,7 +1434,7 @@
     "module": "Rattle.core.specs.Derive.Recursion",
     "path": "rattle/library/core/specs/Derive/Recursion.antt",
     "line": 60,
-    "statement": "(members : List (Type 0)) (R : ℕ → Type 0) → (size : Sizes members) (start : (i : ℕ) → R i) (step : OnMembers → OnMembers) → (descends : Descends) → (m n i : ℕ) (x : Nth members i) → size i x < m → size i x < n → to_depth start step m i x ≡ to_depth start step n i x",
+    "statement": "(members : List (Type 0)) (R : ℕ → Type 0) → (size : Sizes members) (start : (i : ℕ) → R i) (step : OnMembers members R → OnMembers members R) → (descends : Descends members R size start step) → (m n i : ℕ) (x : Nth members i) → size i x < m → size i x < n → to_depth members R start step m i x ≡ to_depth members R start step n i x",
     "names": [
       "Prim.Native.Nat.<",
       "Rattle.core.specs.Derive.Recursion.Descends",
@@ -1504,7 +1446,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "705820a0f834678594932a52742693d250678bff2be9b0c27ddf088fa1cfa3e9",
+    "fingerprint": "e171ca7af62a50b8749eb8981199b01d3cdd6a560fdd1d6afc21f7c56d8e7d03",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1518,7 +1460,7 @@
     "module": "Rattle.core.specs.Derive.Recursion",
     "path": "rattle/library/core/specs/Derive/Recursion.antt",
     "line": 70,
-    "statement": "(members : List (Type 0)) (R : ℕ → Type 0) → (size : Sizes members) (start : (i : ℕ) → R i) (step : OnMembers → OnMembers) → (descends : Descends) → (n i : ℕ) (x : Nth members i) → size i x < n → to_depth start step n i x ≡ limit i x",
+    "statement": "(members : List (Type 0)) (R : ℕ → Type 0) → (size : Sizes members) (start : (i : ℕ) → R i) (step : OnMembers members R → OnMembers members R) → (descends : Descends members R size start step) → (n i : ℕ) (x : Nth members i) → size i x < n → to_depth members R start step n i x ≡ limit members R size start step i x",
     "names": [
       "Prim.Native.Nat.<",
       "Rattle.core.specs.Derive.Recursion.Descends",
@@ -1531,7 +1473,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "f1853f1a04287447f88ab3708e4518a3e16ebb6d4ae6d09c93b9df1f3d927d3f",
+    "fingerprint": "6c173fdfd2843996c93299681a9749bdc5a23c8e3f85e1c8741ec3053c1c069c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1545,7 +1487,7 @@
     "module": "Rattle.core.specs.Derive.Recursion",
     "path": "rattle/library/core/specs/Derive/Recursion.antt",
     "line": 73,
-    "statement": "(members : List (Type 0)) (R : ℕ → Type 0) → (size : Sizes members) (start : (i : ℕ) → R i) (step : OnMembers → OnMembers) → (descends : Descends) → (i : ℕ) (x : Nth members i) → limit i x ≡ step limit i x",
+    "statement": "(members : List (Type 0)) (R : ℕ → Type 0) → (size : Sizes members) (start : (i : ℕ) → R i) (step : OnMembers members R → OnMembers members R) → (descends : Descends members R size start step) → (i : ℕ) (x : Nth members i) → limit members R size start step i x ≡ step (limit members R size start step) i x",
     "names": [
       "Rattle.core.specs.Derive.Recursion.Descends",
       "std.List.List",
@@ -1556,7 +1498,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "85554ca065ddd5481728a67d736118f2a9e7884df3074ff2e9368130abdc4981",
+    "fingerprint": "7e60cc004c8fcbdd92856c000ab32e69ef1866e532d662e0dbfff3cd4afbb92c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1642,7 +1584,7 @@
     "module": "Rattle.core.specs.Derive.Recursion",
     "path": "rattle/library/core/specs/Derive/Recursion.antt",
     "line": 176,
-    "statement": "(K : Kind) → (A : Type 0) (w : A → ℕ) (n : ℕ) (f g : Comparison A) (same : (a b : A) → w a < n → f a b ≡ g a b) → GoesInTurn K → (xs ys : List A) → list_weight w xs < n → K.on_lists A f xs ys ≡ K.on_lists A g xs ys",
+    "statement": "(K : Kind) → (A : Type 0) (w : A → ℕ) (n : ℕ) (f g : Comparison K A) (same : (a b : A) → w a < n → f a b ≡ g a b) → GoesInTurn K → (xs ys : List A) → list_weight w xs < n → K.on_lists A f xs ys ≡ K.on_lists A g xs ys",
     "names": [
       "Prim.Native.Nat.<",
       "Rattle.core.specs.Derive.Recursion.Comparison",
@@ -1653,7 +1595,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "12e4961bbd3c3ab278b904a23180c2148f8ad1ca71418108d8234de43ec75e01",
+    "fingerprint": "c75e5390413e20f09f29ef1e81ce4a16837a557b7fd8bd68d87a1e8f33093d2f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1667,7 +1609,7 @@
     "module": "Rattle.core.specs.Derive.Recursion",
     "path": "rattle/library/core/specs/Derive/Recursion.antt",
     "line": 191,
-    "statement": "(K : Kind) → (A : Type 0) (w : A → ℕ) (n : ℕ) (f g : Comparison A) (same : (a b : A) → w a < n → f a b ≡ g a b) → (x y : Option A) → option_weight w x < n → on_options A f x y ≡ on_options A g x y",
+    "statement": "(K : Kind) → (A : Type 0) (w : A → ℕ) (n : ℕ) (f g : Comparison K A) (same : (a b : A) → w a < n → f a b ≡ g a b) → (x y : Option A) → option_weight w x < n → on_options K A f x y ≡ on_options K A g x y",
     "names": [
       "Prim.Native.Nat.<",
       "Rattle.core.specs.Derive.Recursion.Comparison",
@@ -1678,7 +1620,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "2e9b9fb865be37cd4d472cada3a0960d78309038d91111800fde310dcd0af062",
+    "fingerprint": "1cc024a521b50827fa2366f1277ef6c51ef1d0a07276dedc1175e634537a7b0e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1692,7 +1634,7 @@
     "module": "Rattle.core.specs.Derive.Recursion",
     "path": "rattle/library/core/specs/Derive/Recursion.antt",
     "line": 229,
-    "statement": "{Has : Type 0 → Type 0} {leaves members : List (Type 0)} (type : Recursive leaves members) (all : Each Has leaves) → (K : Kind) (member : (A : Type 0) → Has A → Comparison K A) → (in_turn : GoesInTurn K) → (n : ℕ) (f g : Comparisons K members) (same : (i : ℕ) (a : Nth members i) → type.size i a < n → f i a ≡ g i a) → (form : Form) (x y : At leaves members form) → weight leaves members type.size form x < n → by_form f form x y ≡ by_form g form x y",
+    "statement": "{Has : Type 0 → Type 0} {leaves members : List (Type 0)} (type : Recursive leaves members) (all : Each Has leaves) → (K : Kind) (member : (A : Type 0) → Has A → Comparison K A) → (in_turn : GoesInTurn K) → (n : ℕ) (f g : Comparisons K members) (same : (i : ℕ) (a : Nth members i) → type.size i a < n → f i a ≡ g i a) → (form : Form) (x y : At leaves members form) → weight leaves members type.size form x < n → by_form type all K member f form x y ≡ by_form type all K member g form x y",
     "names": [
       "Prim.Native.Nat.<",
       "RattleDescriptions.Rings.At",
@@ -1710,7 +1652,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "5fd5a44b6779fe3da134539953cd56306d68935005e596a28fa7ac3f1a875ae5",
+    "fingerprint": "d79a1d556cc45b2a469bcd43f58f1365926157d40baf7f087e5ff2c95f7ebdec",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1724,7 +1666,7 @@
     "module": "Rattle.core.specs.Derive.Recursion",
     "path": "rattle/library/core/specs/Derive/Recursion.antt",
     "line": 247,
-    "statement": "{Has : Type 0 → Type 0} {leaves members : List (Type 0)} (type : Recursive leaves members) (all : Each Has leaves) → (K : Kind) (member : (A : Type 0) → Has A → Comparison K A) → (in_turn : GoesInTurn K) → (n : ℕ) (f g : Comparisons K members) (same : (i : ℕ) (a : Nth members i) → type.size i a < n → f i a ≡ g i a) → (fields : List (Field (Formed leaves members))) (x y : Fields fields) → fields_weight leaves members type.size fields x < n → of_fields K (by_field f) fields x y ≡ of_fields K (by_field g) fields x y",
+    "statement": "{Has : Type 0 → Type 0} {leaves members : List (Type 0)} (type : Recursive leaves members) (all : Each Has leaves) → (K : Kind) (member : (A : Type 0) → Has A → Comparison K A) → (in_turn : GoesInTurn K) → (n : ℕ) (f g : Comparisons K members) (same : (i : ℕ) (a : Nth members i) → type.size i a < n → f i a ≡ g i a) → (fields : List (Field (Formed leaves members))) (x y : Fields fields) → fields_weight leaves members type.size fields x < n → of_fields K (by_field type all K member f) fields x y ≡ of_fields K (by_field type all K member g) fields x y",
     "names": [
       "Prim.Native.Nat.<",
       "Rattle.core.specs.Derive.Recursion.Comparison",
@@ -1744,7 +1686,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "4545b5a0ee9d5e1e02e8f01f6d817304ac426429bc48f76ef20a6a687d78e2e0",
+    "fingerprint": "1bf23260f083f32e1a61d7fece84c340d527c5f58e05b0294dbfd2f62291552f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1758,7 +1700,7 @@
     "module": "Rattle.core.specs.Derive.Recursion",
     "path": "rattle/library/core/specs/Derive/Recursion.antt",
     "line": 259,
-    "statement": "{Has : Type 0 → Type 0} {leaves members : List (Type 0)} (type : Recursive leaves members) (all : Each Has leaves) → (K : Kind) (member : (A : Type 0) → Has A → Comparison K A) → (in_turn : GoesInTurn K) → (n : ℕ) (f g : Comparisons K members) (same : (i : ℕ) (a : Nth members i) → type.size i a < n → f i a ≡ g i a) → (shape : Shape (Formed leaves members)) (x y : Variants shape) → shape_weight leaves members type.size shape x < n → compare K (by_field f) shape x y ≡ compare K (by_field g) shape x y",
+    "statement": "{Has : Type 0 → Type 0} {leaves members : List (Type 0)} (type : Recursive leaves members) (all : Each Has leaves) → (K : Kind) (member : (A : Type 0) → Has A → Comparison K A) → (in_turn : GoesInTurn K) → (n : ℕ) (f g : Comparisons K members) (same : (i : ℕ) (a : Nth members i) → type.size i a < n → f i a ≡ g i a) → (shape : Shape (Formed leaves members)) (x y : Variants shape) → shape_weight leaves members type.size shape x < n → compare K (by_field type all K member f) shape x y ≡ compare K (by_field type all K member g) shape x y",
     "names": [
       "Prim.Native.Nat.<",
       "Rattle.core.specs.Derive.Recursion.Comparison",
@@ -1778,7 +1720,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "a75b7adc0e1fa492a205b46ed1af8087c1897aee149390e54fe3b98e3925726c",
+    "fingerprint": "7cb83b8cae68ed26dcc09a0b2fcdf6e906ffce5dc7408afc6fcd0fe651ec28df",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1792,7 +1734,7 @@
     "module": "Rattle.core.specs.Derive.Recursion",
     "path": "rattle/library/core/specs/Derive/Recursion.antt",
     "line": 274,
-    "statement": "{Has : Type 0 → Type 0} {leaves members : List (Type 0)} (type : Recursive leaves members) (all : Each Has leaves) → (K : Kind) (member : (A : Type 0) → Has A → Comparison K A) → (in_turn : GoesInTurn K) → (n j : ℕ) (x y : Nth members j) → type.size j x < n → compared_to n j x y ≡ compared j x y",
+    "statement": "{Has : Type 0 → Type 0} {leaves members : List (Type 0)} (type : Recursive leaves members) (all : Each Has leaves) → (K : Kind) (member : (A : Type 0) → Has A → Comparison K A) → (in_turn : GoesInTurn K) → (n j : ℕ) (x y : Nth members j) → type.size j x < n → compared_to type all K member n j x y ≡ compared type all K member j x y",
     "names": [
       "Prim.Native.Nat.<",
       "Rattle.core.specs.Derive.Recursion.Comparison",
@@ -1807,7 +1749,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "56f44e124e63d1098c85df7e77d37d76dca7ca8d2665534885a19d9c41389019",
+    "fingerprint": "bfa8500360c93968bd6530bfc33ed84d21a00d9e98f46edbe332117ac202e93e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1821,7 +1763,7 @@
     "module": "Rattle.core.specs.Derive.Recursion",
     "path": "rattle/library/core/specs/Derive/Recursion.antt",
     "line": 280,
-    "statement": "{Has : Type 0 → Type 0} {leaves members : List (Type 0)} (type : Recursive leaves members) (all : Each Has leaves) → (K : Kind) (member : (A : Type 0) → Has A → Comparison K A) → (in_turn : GoesInTurn K) → (j : ℕ) (x y : Nth members j) → compared j x y ≡ one_layer compared j x y",
+    "statement": "{Has : Type 0 → Type 0} {leaves members : List (Type 0)} (type : Recursive leaves members) (all : Each Has leaves) → (K : Kind) (member : (A : Type 0) → Has A → Comparison K A) → (in_turn : GoesInTurn K) → (j : ℕ) (x y : Nth members j) → compared type all K member j x y ≡ one_layer type all K member (compared type all K member) j x y",
     "names": [
       "Rattle.core.specs.Derive.Recursion.Comparison",
       "RattleDescriptions.Rings.Each",
@@ -1835,7 +1777,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "96a3868fc6f153e018663cf7e8e82f681a69404e24f1fe5283159ed464791ad4",
+    "fingerprint": "25d26b5a835edc49380d7de4dc9adccb593c26f672c66b7c724bee406dd86b0b",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1905,7 +1847,7 @@
     "module": "Rattle.core.specs.Derive.Recursion",
     "path": "rattle/library/core/specs/Derive/Recursion.antt",
     "line": 408,
-    "statement": "{Has : Type 0 → Type 0} {leaves members : List (Type 0)} (type : Recursive leaves members) (all : Each Has leaves) (member : (A : Type 0) → Has A → Hasher A) → (n : ℕ) (f g : Hashers members) (same : (i : ℕ) (a : Nth members i) → type.size i a < n → f i a ≡ g i a) → (form : Form) (x : At leaves members form) → weight leaves members type.size form x < n → hash_form f form x ≡ hash_form g form x",
+    "statement": "{Has : Type 0 → Type 0} {leaves members : List (Type 0)} (type : Recursive leaves members) (all : Each Has leaves) (member : (A : Type 0) → Has A → Hasher A) → (n : ℕ) (f g : Hashers members) (same : (i : ℕ) (a : Nth members i) → type.size i a < n → f i a ≡ g i a) → (form : Form) (x : At leaves members form) → weight leaves members type.size form x < n → hash_form type all member f form x ≡ hash_form type all member g form x",
     "names": [
       "Prim.Native.Nat.<",
       "RattleDescriptions.Rings.At",
@@ -1921,7 +1863,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "3668ec08a367fbf5240171d22070c757137abefb3ad8ccb1dfefb61785398297",
+    "fingerprint": "b34d95febdacf8bd509e81d9d35740b39a7423847613dd056baa499c8e214f81",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1935,7 +1877,7 @@
     "module": "Rattle.core.specs.Derive.Recursion",
     "path": "rattle/library/core/specs/Derive/Recursion.antt",
     "line": 425,
-    "statement": "{Has : Type 0 → Type 0} {leaves members : List (Type 0)} (type : Recursive leaves members) (all : Each Has leaves) (member : (A : Type 0) → Has A → Hasher A) → (n : ℕ) (f g : Hashers members) (same : (i : ℕ) (a : Nth members i) → type.size i a < n → f i a ≡ g i a) → (fields : List (Field (Formed leaves members))) (x : Fields fields) → fields_weight leaves members type.size fields x < n → each_field (hash_field f) fields x ≡ each_field (hash_field g) fields x",
+    "statement": "{Has : Type 0 → Type 0} {leaves members : List (Type 0)} (type : Recursive leaves members) (all : Each Has leaves) (member : (A : Type 0) → Has A → Hasher A) → (n : ℕ) (f g : Hashers members) (same : (i : ℕ) (a : Nth members i) → type.size i a < n → f i a ≡ g i a) → (fields : List (Field (Formed leaves members))) (x : Fields fields) → fields_weight leaves members type.size fields x < n → each_field (hash_field type all member f) fields x ≡ each_field (hash_field type all member g) fields x",
     "names": [
       "Prim.Native.Nat.<",
       "RattleDescriptions.Rings.Each",
@@ -1953,7 +1895,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "80cfff2e1f2190282a1f1a4573bdee06b4a8e69cf6a97259521be1e7ad050c66",
+    "fingerprint": "d40af7d569eabfb37de59a7db86f1f56ea7b9a7090998b9369b1ccfd959519e4",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1967,7 +1909,7 @@
     "module": "Rattle.core.specs.Derive.Recursion",
     "path": "rattle/library/core/specs/Derive/Recursion.antt",
     "line": 437,
-    "statement": "{Has : Type 0 → Type 0} {leaves members : List (Type 0)} (type : Recursive leaves members) (all : Each Has leaves) (member : (A : Type 0) → Has A → Hasher A) → (n : ℕ) (f g : Hashers members) (same : (i : ℕ) (a : Nth members i) → type.size i a < n → f i a ≡ g i a) → (shape : Shape (Formed leaves members)) (x : Variants shape) → shape_weight leaves members type.size shape x < n → its_fields (hash_field f) shape x ≡ its_fields (hash_field g) shape x",
+    "statement": "{Has : Type 0 → Type 0} {leaves members : List (Type 0)} (type : Recursive leaves members) (all : Each Has leaves) (member : (A : Type 0) → Has A → Hasher A) → (n : ℕ) (f g : Hashers members) (same : (i : ℕ) (a : Nth members i) → type.size i a < n → f i a ≡ g i a) → (shape : Shape (Formed leaves members)) (x : Variants shape) → shape_weight leaves members type.size shape x < n → its_fields (hash_field type all member f) shape x ≡ its_fields (hash_field type all member g) shape x",
     "names": [
       "Prim.Native.Nat.<",
       "RattleDescriptions.Rings.Each",
@@ -1985,7 +1927,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "a9495c4a8dea3d914473d3f89e0cc9b42cf569a2886e8768462b43b6da2987d5",
+    "fingerprint": "73b559fbc7cdac7097e548680181328d394d7484c8fddef3efdc681a9b03bbe1",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1999,7 +1941,7 @@
     "module": "Rattle.core.specs.Derive.Recursion",
     "path": "rattle/library/core/specs/Derive/Recursion.antt",
     "line": 454,
-    "statement": "{Has : Type 0 → Type 0} {leaves members : List (Type 0)} (type : Recursive leaves members) (all : Each Has leaves) (member : (A : Type 0) → Has A → Hasher A) → (i : ℕ) (x : Nth members i) → hashed i x ≡ hash_layer hashed i x",
+    "statement": "{Has : Type 0 → Type 0} {leaves members : List (Type 0)} (type : Recursive leaves members) (all : Each Has leaves) (member : (A : Type 0) → Has A → Hasher A) → (i : ℕ) (x : Nth members i) → hashed type all member i x ≡ hash_layer type all member (hashed type all member) i x",
     "names": [
       "RattleDescriptions.Rings.Each",
       "Rattle.core.specs.Derive.Recursion.Hasher",
@@ -2011,7 +1953,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "996e0a397d7fc4c5f0ae484ac0a6b64ac8c37ed76a51682b573a150c19277102",
+    "fingerprint": "845e6235608c2233a9f5813244d89ca193750e0001812f8ac18796d09693f7f3",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -8790,7 +8732,7 @@
     "module": "Rattle.core.specs.Lemmas.Numbers.Elementary.LogSeries",
     "path": "rattle/library/core/specs/Lemmas/Numbers/Elementary/LogSeries.antt",
     "line": 222,
-    "statement": "(n : ℕ) (a c : ℝ) (short : a ≤ ½) (positive : 𝟘 ≤ c) (enough : 𝟙 ≤ c * (𝟙 - a * a)) → (x y : ℝ) → x ≤± a → y ≤± a → x ≤ y → ratio longer x ≤ ratio longer y",
+    "statement": "(n : ℕ) (a c : ℝ) (short : a ≤ ½) (positive : 𝟘 ≤ c) (enough : 𝟙 ≤ c * (𝟙 - a * a)) → (x y : ℝ) → x ≤± a → y ≤± a → x ≤ y → ratio (longer n a c short positive enough) x ≤ ratio (longer n a c short positive enough) y",
     "names": [
       "reals.Field.CompleteField.*",
       "reals.Field.CompleteField.-",
@@ -8804,7 +8746,7 @@
       "reals.Field.CompleteField.𝟘",
       "reals.Field.CompleteField.𝟙"
     ],
-    "fingerprint": "488f55c4900fda5fd8ed46919e6a63a057c51cf85443488cf108d1719787dae9",
+    "fingerprint": "2ebe147a34c2067669e11d762772e5897b06f4898037b9732ad7a0bf630ad68f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -15878,7 +15820,7 @@
     "module": "Rattle.core.specs.Lemmas.Numbers.Floats",
     "path": "rattle/library/core/specs/Lemmas/Numbers/Floats.antt",
     "line": 25,
-    "statement": "(odd twos : ℕ) → (m : ℕ) (e : _) → lt (fin false m e) limit ≡ true → m * up e / down e < odd * 2 ^ twos",
+    "statement": "(odd twos : ℕ) → (m : ℕ) (e : _) → lt (fin false m e) (limit odd twos) ≡ true → m * up e / down e < odd * 2 ^ twos",
     "names": [
       "Prim.Native.Nat.*",
       "Prim.Native.Nat./",
@@ -15894,7 +15836,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "d7ee614fc0a2a01f54d62ed27857750f7ef42adb1e2a958abd4fc430bd7655e3",
+    "fingerprint": "2a30e7b2eae31f9c0c68c55d2d0982bb8b36dc5ae01feecd8ae7e21492e22264",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -15908,7 +15850,7 @@
     "module": "Rattle.core.specs.Lemmas.Numbers.Floats",
     "path": "rattle/library/core/specs/Lemmas/Numbers/Floats.antt",
     "line": 28,
-    "statement": "(odd twos : ℕ) → (bits : ℕ) (x : Float) → 0 < odd * 2 ^ twos → lt x limit ≡ true → float_as_unsigned bits x < odd * 2 ^ twos",
+    "statement": "(odd twos : ℕ) → (bits : ℕ) (x : Float) → 0 < odd * 2 ^ twos → lt x (limit odd twos) ≡ true → float_as_unsigned bits x < odd * 2 ^ twos",
     "names": [
       "Prim.Native.Nat.*",
       "Prim.Native.Nat.<",
@@ -15921,7 +15863,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "055da78ab23d8d6955a1bbab46f39dbfa6db3c27213963887bad354a12c3501d",
+    "fingerprint": "1ab76a16435aada43e0df85691f07adb15c1b75d6e810686e2be6443f74cc43c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -15975,7 +15917,7 @@
     "module": "Rattle.core.specs.Lemmas.Numbers.Floats",
     "path": "rattle/library/core/specs/Lemmas/Numbers/Floats.antt",
     "line": 56,
-    "statement": "(odd twos : ℕ) → (f : Format) (x result : Float) → odd * 2 ^ twos ≤ 2 ^ prec f → is_sign_negative x ≡ false → lt x limit ≡ true → canonicalize result ≡ to_whole toward_negative f x → (whole f result ≡ true) × ((n : ℕ) × n < odd * 2 ^ twos × (to_signed 64 result ≡ pos n))",
+    "statement": "(odd twos : ℕ) → (f : Format) (x result : Float) → odd * 2 ^ twos ≤ 2 ^ prec f → is_sign_negative x ≡ false → lt x (limit odd twos) ≡ true → canonicalize result ≡ to_whole toward_negative f x → (whole f result ≡ true) × ((n : ℕ) × n < odd * 2 ^ twos × (to_signed 64 result ≡ pos n))",
     "names": [
       "Prim.Native.Nat.*",
       "Prim.Native.Nat.<",
@@ -15999,7 +15941,7 @@
       "std.Path.≡",
       "Prim.Native.Nat.≤"
     ],
-    "fingerprint": "3686a7d170a59dc2788bb3c895c4e2b3bc93565f19c03e52530a0f63b207c286",
+    "fingerprint": "1186e9a43261fa53266369de4938137714a1aaaca7c7ef7af5b63594053a9816",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -17652,7 +17594,7 @@
     "module": "Rattle.core.specs.Lemmas.Numbers.Lanes",
     "path": "rattle/library/core/specs/Lemmas/Numbers/Lanes.antt",
     "line": 86,
-    "statement": "{A : Type 0} → (eq : A → A → Bool) (f g : A → A → A) → (a b : List A) → InEachLane (λ x y. eq (f x y) (g x y) ≡ true) a b → any_differ a b ≡ false",
+    "statement": "{A : Type 0} → (eq : A → A → Bool) (f g : A → A → A) → (a b : List A) → InEachLane (λ x y. eq (f x y) (g x y) ≡ true) a b → any_differ eq f g a b ≡ false",
     "names": [
       "std.Bool.Bool",
       "Rattle.core.specs.Numbers.Lanes.InEachLane",
@@ -17662,7 +17604,7 @@
       "std.Bool.true",
       "std.Path.≡"
     ],
-    "fingerprint": "00ecadd422bc41a4c5be29eaaa8bf638a02ac9669984dbd9d7c26612ada109a7",
+    "fingerprint": "fdd099cd0e160bcad8990bbb8102d48516c2513b9c7a0be19b3f20fb6a09398b",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -17684,7 +17626,7 @@
     "module": "Rattle.core.specs.Lemmas.Numbers.Lanes",
     "path": "rattle/library/core/specs/Lemmas/Numbers/Lanes.antt",
     "line": 94,
-    "statement": "{A : Type 0} → (eq : A → A → Bool) (f g : A → A → A) → (a b : List A) → any_differ a b ≡ false → InEachLane (λ x y. eq (f x y) (g x y) ≡ true) a b",
+    "statement": "{A : Type 0} → (eq : A → A → Bool) (f g : A → A → A) → (a b : List A) → any_differ eq f g a b ≡ false → InEachLane (λ x y. eq (f x y) (g x y) ≡ true) a b",
     "names": [
       "std.Bool.Bool",
       "Rattle.core.specs.Numbers.Lanes.InEachLane",
@@ -17694,7 +17636,7 @@
       "std.Bool.true",
       "std.Path.≡"
     ],
-    "fingerprint": "4cae020efe8a3024092cdeec6419dac2b48f5560af63cb1dc9bbd98ea6c6e1f6",
+    "fingerprint": "48625d09aee39c796972aab8485f39c65c0d994a2166df56e1fb1537a3245dcc",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -18609,7 +18551,7 @@
     "module": "Rattle.core.specs.Lemmas.Objects.Tails.Marks",
     "path": "rattle/library/core/specs/Lemmas/Objects/Tails/Marks.antt",
     "line": 94,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {K T : Name} (ghosts others rest : Name) (free : IsAsFree (S.mark K) (S.mark T)) → (each : List (Marker × List Turn)) → are_shallow each ≡ true → meets_each hidden_marks each ≡ true → meets_each own_marks each ≡ true",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {K T : Name} (ghosts others rest : Name) (free : IsAsFree (S.mark K) (S.mark T)) → (each : List (Marker × List Turn)) → are_shallow each ≡ true → meets_each (hidden_marks ghosts others rest free) each ≡ true → meets_each (own_marks ghosts others rest free) each ≡ true",
     "names": [
       "RattleOwnership.Shift.IsAsFree",
       "std.List.List",
@@ -18626,7 +18568,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "2fa4f311b6242bd721dc7a80bcb88822a3ffdd4758e44abb362bd4f837bf33de",
+    "fingerprint": "7a8c3c05caca6bbdf82cc67b015ddf492546f4f42ff0180c0ae08ef2de792b31",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -18640,7 +18582,7 @@
     "module": "Rattle.core.specs.Lemmas.Objects.Tails.Marks",
     "path": "rattle/library/core/specs/Lemmas/Objects/Tails/Marks.antt",
     "line": 105,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {K T : Name} (ghosts others rest : Name) (free : IsAsFree (S.mark K) (S.mark T)) → (asks : Asks) → asks_little asks ≡ true → meets hidden_marks asks ≡ true → meets own_marks asks ≡ true",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {K T : Name} (ghosts others rest : Name) (free : IsAsFree (S.mark K) (S.mark T)) → (asks : Asks) → asks_little asks ≡ true → meets (hidden_marks ghosts others rest free) asks ≡ true → meets (own_marks ghosts others rest free) asks ≡ true",
     "names": [
       "RattleOwnership.Marking.Asks",
       "RattleOwnership.Shift.IsAsFree",
@@ -18654,7 +18596,7 @@
       "std.Bool.true",
       "std.Path.≡"
     ],
-    "fingerprint": "1ddbcae71f652fffb8c9271b04596cc6154994791babd1ec9c9ed5e6412bc3c6",
+    "fingerprint": "37f362456cbc2f7e5844a17c3ba41445fd7aa3bc31cd18f5620a72c09495060e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -25922,7 +25864,7 @@
     "module": "Rattle.core.specs.Lemmas.Traits.Listing.Items",
     "path": "rattle/library/core/specs/Lemmas/Traits/Listing/Items.antt",
     "line": 281,
-    "statement": "{ℓ} {S A B : Type 0} {steps : Steps {ℓ} S A} {view : A → B} {source : S} {list : List B} (lists : Lists steps view source list) → (before : Option S) (left : List B) (x : A) (after : Option S) → HasIfSome before left → IfPresent steps before (some x) after → (rest : List B) × HasIfSome after rest × (left ≡ view x ∷ rest)",
+    "statement": "{ℓ} {S A B : Type 0} {steps : Steps {ℓ} S A} {view : A → B} {source : S} {list : List B} (lists : Lists steps view source list) → (before : Option S) (left : List B) (x : A) (after : Option S) → HasIfSome lists before left → IfPresent steps before (some x) after → (rest : List B) × (HasIfSome lists) after rest × (left ≡ view x ∷ rest)",
     "names": [
       "Rattle.core.specs.Lemmas.Traits.Listing.Items.HasIfSome",
       "Rattle.core.specs.Traits.Iterator.IfPresent",
@@ -25935,7 +25877,7 @@
       "std.List.∷",
       "std.Path.≡"
     ],
-    "fingerprint": "090e04745e2e6e682c2fd2afe9e66131241a85ad19f5764b457ae71c873bb71c",
+    "fingerprint": "7eafdd0dad66f236fa0d468539e0ac73e1f072ca82537fd0e7352317668c6bb2",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -25949,7 +25891,7 @@
     "module": "Rattle.core.specs.Lemmas.Traits.Listing.Items",
     "path": "rattle/library/core/specs/Lemmas/Traits/Listing/Items.antt",
     "line": 295,
-    "statement": "{ℓ} {S A B : Type 0} {steps : Steps {ℓ} S A} {view : A → B} {source : S} {list : List B} (lists : Lists steps view source list) → (before : Option S) (left : List B) (after : Option S) → HasIfSome before left → Fuses steps before none after → (left ≡ []) × HasIfSome after []",
+    "statement": "{ℓ} {S A B : Type 0} {steps : Steps {ℓ} S A} {view : A → B} {source : S} {list : List B} (lists : Lists steps view source list) → (before : Option S) (left : List B) (after : Option S) → HasIfSome lists before left → Fuses steps before none after → (left ≡ []) × (HasIfSome lists) after []",
     "names": [
       "Rattle.core.specs.Traits.Iterator.Fuses",
       "Rattle.core.specs.Lemmas.Traits.Listing.Items.HasIfSome",
@@ -25961,7 +25903,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "d66da6c4965461719bd17ef7b1ff5d4493e9e857272b497aaf058401fe2e557b",
+    "fingerprint": "0a4401bf84c945563e804243f116cad6eed74f5e833716c1a25ec032f2732709",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -25975,7 +25917,7 @@
     "module": "Rattle.core.specs.Lemmas.Traits.Listing.Items",
     "path": "rattle/library/core/specs/Lemmas/Traits/Listing/Items.antt",
     "line": 301,
-    "statement": "{ℓ} {S A B : Type 0} {steps : Steps {ℓ} S A} {view : A → B} {source : S} {list : List B} (lists : Lists steps view source list) → (before : Option S) (left : List B) (after : Option S) → HasIfSome before left → IfPresent steps before none after → left ≡ []",
+    "statement": "{ℓ} {S A B : Type 0} {steps : Steps {ℓ} S A} {view : A → B} {source : S} {list : List B} (lists : Lists steps view source list) → (before : Option S) (left : List B) (after : Option S) → HasIfSome lists before left → IfPresent steps before none after → left ≡ []",
     "names": [
       "Rattle.core.specs.Lemmas.Traits.Listing.Items.HasIfSome",
       "Rattle.core.specs.Traits.Iterator.IfPresent",
@@ -25986,7 +25928,7 @@
       "std.Option.none",
       "std.Path.≡"
     ],
-    "fingerprint": "dcdb9ec215965fd0ced11b0814d4d743d6b8d9343f084b7c4745a5f1341c6d82",
+    "fingerprint": "57104c0d15c97f5c39903f9790b8104b615cb162404d421ea377ab7db50bcc0e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -26388,91 +26330,6 @@
     }
   },
   {
-    "id": "Rattle.core.specs.Lemmas.Traits.Listing.Results.locates@256",
-    "name": "locates",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Lemmas.Traits.Listing.Results",
-    "path": "rattle/library/core/specs/Lemmas/Traits/Listing/Results.antt",
-    "line": 256,
-    "statement": "{ℓ} {S A B : Type 0} {steps : Steps {ℓ} S A} {view : A → B} {source : S} {list : List B} → ⦃this_target : ThisTarget⦄ {F : Type 0} {Fails Hits : F → A → F → Type ℓ} {function : F} {result : Option ℕ} {after : S} → (Passed : B → Type 0) → Locating → Lists steps view source list → ((x : A) (g : F) → Fails function x g → (g ≡ function) × Passed (view x)) × length list < 2 ^ usize_bits → ((result ≡ none) × AtEachIndex Passed list) ⊎ ((i : ℕ) × (result ≡ some i) × (x : A) × ((g : F) × Hits function x g) × IsFirstAfter Passed list i (view x))",
-    "names": [
-      "Prim.Native.Nat.<",
-      "Rattle.core.specs.Lemmas.Traits.Listing.Results.AtEachIndex",
-      "Rattle.core.specs.Lemmas.Traits.Listing.Results.IsFirstAfter",
-      "std.List.List",
-      "Rattle.core.specs.Lemmas.Traits.Listing.Forms.Lists",
-      "Rattle.core.specs.Lemmas.Traits.Listing.Results.Locating",
-      "std.Option.Option",
-      "Rattle.core.specs.Traits.Iterator.Steps",
-      "RattleGenerated.Prelude.ThisTarget",
-      "Prim.Native.Nat.^",
-      "native.List.length",
-      "std.Option.none",
-      "std.Option.some",
-      "RattleGenerated.Prelude.usize_bits",
-      "×",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡",
-      "std.Logic.⊎"
-    ],
-    "fingerprint": "0c94456cdd92eb9e3486af8357ee511f3cc4e0e19e60261505918c2c0b1704a1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Traits.Listing.Results",
-      "name": "locates"
-    },
-    "import": "from Rattle.core.specs.Lemmas.Traits.Listing.Results use locates",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
-  },
-  {
-    "id": "Rattle.core.specs.Lemmas.Traits.Listing.Results.places@283",
-    "name": "places",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Lemmas.Traits.Listing.Results",
-    "path": "rattle/library/core/specs/Lemmas/Traits/Listing/Results.antt",
-    "line": 283,
-    "statement": "{ℓ} {S A B : Type 0} {steps : Steps {ℓ} S A} {view : A → B} {source : S} {list : List B} → ⦃this_target : ThisTarget⦄ {F : Type 0} {Fails Hits : F → A → F → Type ℓ} {function : F} {result : Option ℕ} {after : S} → {test : B → Bool} → Locating → Lists steps view source list → ((x : A) (g : F) → Fails function x g → (g ≡ function) × (test (view x) ≡ false)) × ((x : A) (g : F) → Hits function x g → test (view x) ≡ true) × length list < 2 ^ usize_bits → result ≡ place_from 0 list test",
-    "names": [
-      "Prim.Native.Nat.<",
-      "std.Bool.Bool",
-      "std.List.List",
-      "Rattle.core.specs.Lemmas.Traits.Listing.Forms.Lists",
-      "Rattle.core.specs.Lemmas.Traits.Listing.Results.Locating",
-      "std.Option.Option",
-      "Rattle.core.specs.Traits.Iterator.Steps",
-      "RattleGenerated.Prelude.ThisTarget",
-      "Prim.Native.Nat.^",
-      "std.Bool.false",
-      "native.List.length",
-      "Rattle.core.specs.Lemmas.Traits.Listing.Results.place_from",
-      "std.Bool.true",
-      "RattleGenerated.Prelude.usize_bits",
-      "×",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "43b0812e632a1a67b2d0a2f962f72b91c35cd57037e6d61178af3a24b2b82bbe",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Traits.Listing.Results",
-      "name": "places"
-    },
-    "import": "from Rattle.core.specs.Lemmas.Traits.Listing.Results use places",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
-  },
-  {
     "id": "Rattle.core.specs.Lemmas.Traits.Listing.Results.reaches_after@312",
     "name": "reaches_after",
     "area": "Rattle.core.specs",
@@ -26613,7 +26470,7 @@
     "module": "Rattle.core.specs.Lemmas.Traits.Listing.Results",
     "path": "rattle/library/core/specs/Lemmas/Traits/Listing/Results.antt",
     "line": 359,
-    "statement": "{B : Type 0} (test : B → Bool) → (count : List B → ℕ) → CountsWhile count → (list : List B) → (length (while_passing test list) ≡ count list) × length (while_passing test list) ≤ length list",
+    "statement": "{B : Type 0} (test : B → Bool) → (count : List B → ℕ) → CountsWhile test count → (list : List B) → (length (while_passing test list) ≡ count list) × length (while_passing test list) ≤ length list",
     "names": [
       "std.Bool.Bool",
       "Rattle.core.specs.Lemmas.Traits.Listing.Results.CountsWhile",
@@ -26625,7 +26482,7 @@
       "std.Path.≡",
       "Prim.Native.Nat.≤"
     ],
-    "fingerprint": "67ccdf5aaab1a1f32bad27afa4d0068627cf0b52de3cb2e6dfa1a4f92e5ee8c5",
+    "fingerprint": "f590754659f399743a9a80e9cacce586fed014cecba75e6443062af6b8bc131d",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -27053,7 +26910,7 @@
     "module": "Rattle.core.specs.Lemmas.Traits.PartialCmp",
     "path": "rattle/library/core/specs/Lemmas/Traits/PartialCmp.antt",
     "line": 322,
-    "statement": "{T E : Type 0} {oks : T → T → Bool} {errors : E → E → Bool} → {of_oks : T → T → Option Ordering} {of_errors : E → E → Option Ordering} (one : IsPartialOrder oks of_oks) (other : IsPartialOrder errors of_errors) → (x y : Result T E) → whole x y ≡ partial_reversed (whole y x)",
+    "statement": "{T E : Type 0} {oks : T → T → Bool} {errors : E → E → Bool} → {of_oks : T → T → Option Ordering} {of_errors : E → E → Option Ordering} (one : IsPartialOrder oks of_oks) (other : IsPartialOrder errors of_errors) → (x y : Result T E) → whole one other x y ≡ partial_reversed (whole one other y x)",
     "names": [
       "std.Bool.Bool",
       "Rattle.core.specs.Traits.Cmp.IsPartialOrder",
@@ -27064,7 +26921,7 @@
       "Rattle.core.specs.Lemmas.Traits.PartialCmp.whole",
       "std.Path.≡"
     ],
-    "fingerprint": "8b62f0a6cd6b6b23653a2e333023f73477e491981b722e630430bcea7cee83a1",
+    "fingerprint": "11cf6c6594db45a07fb45d46e4e54401a856c229c2dffe7c695370318f824695",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -27078,7 +26935,7 @@
     "module": "Rattle.core.specs.Lemmas.Traits.PartialCmp",
     "path": "rattle/library/core/specs/Lemmas/Traits/PartialCmp.antt",
     "line": 328,
-    "statement": "{T E : Type 0} {oks : T → T → Bool} {errors : E → E → Bool} → {of_oks : T → T → Option Ordering} {of_errors : E → E → Option Ordering} (one : IsPartialOrder oks of_oks) (other : IsPartialOrder errors of_errors) → (x y : Result T E) → by_result oks errors false false x y ≡ is_tie (whole x y)",
+    "statement": "{T E : Type 0} {oks : T → T → Bool} {errors : E → E → Bool} → {of_oks : T → T → Option Ordering} {of_errors : E → E → Option Ordering} (one : IsPartialOrder oks of_oks) (other : IsPartialOrder errors of_errors) → (x y : Result T E) → by_result oks errors false false x y ≡ is_tie (whole one other x y)",
     "names": [
       "std.Bool.Bool",
       "Rattle.core.specs.Traits.Cmp.IsPartialOrder",
@@ -27091,7 +26948,7 @@
       "Rattle.core.specs.Lemmas.Traits.PartialCmp.whole",
       "std.Path.≡"
     ],
-    "fingerprint": "26c24c7b13883e21b54ca46902054a6cef2633465ef47e8384031ab8243c2b10",
+    "fingerprint": "45d22e9d6e5654504a8053bc2423ec0087035b102fa0ad94e183d06c536478fa",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -27138,7 +26995,7 @@
     "module": "Rattle.core.specs.Lemmas.Traits.Skipping",
     "path": "rattle/library/core/specs/Lemmas/Traits/Skipping.antt",
     "line": 43,
-    "statement": "{ℓ} {S A : Type 0} (steps : Steps {ℓ} S A) → (before : S) (count : ℕ) (after : S) → Passes before count after → (xs : List A) × Yields steps before xs after × (length xs ≡ count)",
+    "statement": "{ℓ} {S A : Type 0} (steps : Steps {ℓ} S A) → (before : S) (count : ℕ) (after : S) → Passes steps before count after → (xs : List A) × Yields steps before xs after × (length xs ≡ count)",
     "names": [
       "std.List.List",
       "Rattle.core.specs.Lemmas.Traits.Skipping.Passes",
@@ -27149,7 +27006,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "aa0dd2ae5b6e37d442853593ae9f732934409d5c52108fb2d98b7cd70c6cf4ee",
+    "fingerprint": "c775b63c8af1bea775c1944d5ffc3803d8697bdfa10702d05e5e961252516c96",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -32487,7 +32344,7 @@
     "module": "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots",
     "path": "rattle/library/core/specs/Lemmas/Unsafe/Memory/Slots.antt",
     "line": 233,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {T : Name} (it : AreSlots T) → (p : Pointer) → offset_by p (size_of (Slot T)) ≡ after p",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {T : Name} (it : AreSlots T) → (p : Pointer) → offset_by p (size_of (Slot T)) ≡ after it p",
     "names": [
       "AreSlots",
       "RattleOwnership.Name.Name",
@@ -32500,7 +32357,7 @@
       "Rattle.core.specs.Unsafe.Memory.size_of",
       "std.Path.≡"
     ],
-    "fingerprint": "c708980c8d71c336964e9131da3c7d282f546d23dc2a809c1b26a5c6277015f0",
+    "fingerprint": "dc41ab15b820c29564078addb1be3395887107ee13d694787570fb66da03dda8",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -33362,7 +33219,7 @@
     "module": "Rattle.core.specs.Text.Lemmas.Drained",
     "path": "rattle/library/core/specs/Text/Lemmas/Drained.antt",
     "line": 23,
-    "statement": "{A B : Type 0} (spells : A → List B → Type 0) → {ℓ} → {S : Type 0} (steps : Steps {0} S A) (before : Spelling S B) (xs : List B) → Drains (Lifted {ℓ} (Spells steps spells)) before xs → (items : List A) × (rest : List B) × Drains steps before.source items × AreSpelled items rest × (xs ≡ before.current ++ rest)",
+    "statement": "{A B : Type 0} (spells : A → List B → Type 0) → {ℓ} → {S : Type 0} (steps : Steps {0} S A) (before : Spelling S B) (xs : List B) → Drains (Lifted {ℓ} (Spells steps spells)) before xs → (items : List A) × (rest : List B) × Drains steps before.source items × (AreSpelled spells) items rest × (xs ≡ before.current ++ rest)",
     "names": [
       "std.List.++",
       "Rattle.core.specs.Text.Lemmas.Drained.AreSpelled",
@@ -33375,7 +33232,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "841cdc87d898e6f7bf83d36316d8ed506d4c5948b4e1412f85805b37bb3ba2e9",
+    "fingerprint": "0a323ebb31d044c8f9a89184b311a1c5e9a973f5879971e842c6289a19331b3a",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -33465,42 +33322,6 @@
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "Rattle.core.specs.Text.Lemmas.Drained.drains_decoding@67",
-    "name": "drains_decoding",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Text.Lemmas.Drained",
-    "path": "rattle/library/core/specs/Text/Lemmas/Drained.antt",
-    "line": 67,
-    "statement": "{ℓ} → (before : Decoding (List ℕ)) (results : List (Result ℕ ℕ)) → Drains (Decodes units) before results → results ≡ decode (listed before.unread ++ before.source)",
-    "names": [
-      "std.List.++",
-      "Rattle.core.specs.Text.Utf16.Decodes",
-      "Rattle.core.specs.Text.Utf16.Decoding",
-      "Rattle.core.specs.Traits.Iterator.Drains",
-      "std.List.List",
-      "RattleGenerated.Prelude.Result",
-      "Rattle.core.specs.Text.Utf16.decode",
-      "Rattle.core.specs.Traits.Iterator.listed",
-      "Rattle.core.specs.Text.Lemmas.Drained.units",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "a5517875c4775fec916ba7ef2674d776181dad07d552a7c5551139ad978f6573",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Text.Lemmas.Drained",
-      "name": "drains_decoding"
-    },
-    "import": "from Rattle.core.specs.Text.Lemmas.Drained use drains_decoding",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
   },
   {
     "id": "Rattle.core.specs.Text.Str.Remaining.stripped_fits@38",
@@ -33610,14 +33431,14 @@
     "module": "Rattle.core.specs.Threads.Algebra.Owning",
     "path": "rattle/library/core/specs/Threads/Algebra/Owning.antt",
     "line": 23,
-    "statement": "(compose : Composition) → (a b c : Model) → c ∈ together a b → c ∈ together b a",
+    "statement": "(compose : Composition) → (a b c : Model) → c ∈ (together compose) a b → c ∈ (together compose) b a",
     "names": [
       "Rattle.core.specs.Threads.Algebra.Parts.Composition",
       "RattleOwnership.Model.Model",
       "Rattle.core.specs.Threads.Algebra.Owning.together",
       "seplogic.Ra.Pcs.∈"
     ],
-    "fingerprint": "2fc79d4caff0df213ad6bed980e5b5e7d9d44dc7095ad537faa15cd6839db76f",
+    "fingerprint": "2fb6ba4b83d029891722f9060a1571c746cba2bbd8194c62181eef28b0b97f16",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -33639,7 +33460,7 @@
     "module": "Rattle.core.specs.Threads.Algebra.Owning",
     "path": "rattle/library/core/specs/Threads/Algebra/Owning.antt",
     "line": 26,
-    "statement": "(compose : Composition) → (a b c ab d : Model) → ab ∈ together a b → d ∈ together ab c → (bc : Model) × (bc ∈ together b c) × (d ∈ together a bc)",
+    "statement": "(compose : Composition) → (a b c ab d : Model) → ab ∈ (together compose) a b → d ∈ (together compose) ab c → (bc : Model) × (bc ∈ (together compose) b c) × (d ∈ (together compose) a bc)",
     "names": [
       "Rattle.core.specs.Threads.Algebra.Parts.Composition",
       "RattleOwnership.Model.Model",
@@ -33647,7 +33468,7 @@
       "×",
       "seplogic.Ra.Pcs.∈"
     ],
-    "fingerprint": "46e9935b3aa4895c9ddcafda80cc5014df4e9f09251a82563f4f5655f523818f",
+    "fingerprint": "2874842828963cf85ad110b492186be7bce8f1ffa7f845b9fa4f12cad618407f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -33860,7 +33681,7 @@
     "module": "Rattle.core.specs.Traits.Iterator.Drained",
     "path": "rattle/library/core/specs/Traits/Iterator/Drained.antt",
     "line": 98,
-    "statement": "{ℓ} {A B : Type 0} (view : A → B) → (before : List B) (xs : List A) (after : List B) → Yields items before xs after → before ≡ map view xs ++ after",
+    "statement": "{ℓ} {A B : Type 0} (view : A → B) → (before : List B) (xs : List A) (after : List B) → Yields (items view) before xs after → before ≡ map view xs ++ after",
     "names": [
       "std.List.++",
       "std.List.List",
@@ -33869,78 +33690,12 @@
       "std.List.map",
       "std.Path.≡"
     ],
-    "fingerprint": "f6c1765a41969ba4689085dd8ecf16d45ba2aa603313cfa26cdec8f29f1ac5a1",
+    "fingerprint": "7697b03cee312f589569dd15eac64800e735879bea975978acdacb3f98982dfa",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "Rattle.core.specs.Traits.Iterator.Drained.drains_take@104",
-    "name": "drains_take",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Traits.Iterator.Drained",
-    "path": "rattle/library/core/specs/Traits/Iterator/Drained.antt",
-    "line": 104,
-    "statement": "{ℓ} {A B : Type 0} (view : A → B) → (before : Counting (List B)) (xs : List A) → Drains (Limits items) before xs → map view xs ≡ take before.count before.source",
-    "names": [
-      "Rattle.core.specs.Traits.Iterator.Counting",
-      "Rattle.core.specs.Traits.Iterator.Drains",
-      "Rattle.core.specs.Traits.Iterator.Limits",
-      "std.List.List",
-      "Rattle.core.specs.Traits.Iterator.Drained.items",
-      "std.List.map",
-      "native.List.take",
-      "std.Path.≡"
-    ],
-    "fingerprint": "f6f769e74105d3c7862c78921a9b73e5182bac8a3ca475f652f57f44360eba52",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Traits.Iterator.Drained",
-      "name": "drains_take"
-    },
-    "import": "from Rattle.core.specs.Traits.Iterator.Drained use drains_take",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
-  },
-  {
-    "id": "Rattle.core.specs.Traits.Iterator.Drained.drains_skip@114",
-    "name": "drains_skip",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Traits.Iterator.Drained",
-    "path": "rattle/library/core/specs/Traits/Iterator/Drained.antt",
-    "line": 114,
-    "statement": "{ℓ} {A B : Type 0} (view : A → B) → (before : Counting (List B)) (xs : List A) → Drains (Skips items) before xs → map view xs ≡ drop before.count before.source",
-    "names": [
-      "Rattle.core.specs.Traits.Iterator.Counting",
-      "Rattle.core.specs.Traits.Iterator.Drains",
-      "std.List.List",
-      "Rattle.core.specs.Traits.Iterator.Skips",
-      "native.List.drop",
-      "Rattle.core.specs.Traits.Iterator.Drained.items",
-      "std.List.map",
-      "std.Path.≡"
-    ],
-    "fingerprint": "4f772db3162823f093c0ac33c628555ca766e39af6ed065fd77307961f9cce27",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Traits.Iterator.Drained",
-      "name": "drains_skip"
-    },
-    "import": "from Rattle.core.specs.Traits.Iterator.Drained use drains_skip",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
   },
   {
     "id": "Rattle.core.specs.Traits.Iterator.Drained.fused@134",
@@ -33949,7 +33704,7 @@
     "module": "Rattle.core.specs.Traits.Iterator.Drained",
     "path": "rattle/library/core/specs/Traits/Iterator/Drained.antt",
     "line": 134,
-    "statement": "{ℓ} {A B : Type 0} (view : A → B) → (before : Option (List B)) (it : Option A) (after : Option (List B)) → Fuses items before it after → left_in before ≡ map view (listed it) ++ left_in after × (it ≡ none → left_in after ≡ [])",
+    "statement": "{ℓ} {A B : Type 0} (view : A → B) → (before : Option (List B)) (it : Option A) (after : Option (List B)) → Fuses (items view) before it after → left_in view before ≡ map view (listed it) ++ (left_in view) after × (it ≡ none → left_in view after ≡ [])",
     "names": [
       "std.List.++",
       "Rattle.core.specs.Traits.Iterator.Fuses",
@@ -33963,7 +33718,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "2321fcd137463c98efdf50a3a30b990f5a67d3c4c3b27bf464460fe5b3d5f445",
+    "fingerprint": "ab6dacbbf90ccdd92de56352e38ad1f2f98d377fbea2b3ab0f97b22e841f268e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -33977,7 +33732,7 @@
     "module": "Rattle.core.specs.Traits.Iterator.Drained",
     "path": "rattle/library/core/specs/Traits/Iterator/Drained.antt",
     "line": 141,
-    "statement": "{ℓ} {A B : Type 0} (view : A → B) → (before : Option (List B)) (it : Option A) (after : Option (List B)) → IfPresent items before it after → left_in before ≡ map view (listed it) ++ left_in after × (it ≡ none → left_in after ≡ [])",
+    "statement": "{ℓ} {A B : Type 0} (view : A → B) → (before : Option (List B)) (it : Option A) (after : Option (List B)) → IfPresent (items view) before it after → left_in view before ≡ map view (listed it) ++ (left_in view) after × (it ≡ none → left_in view after ≡ [])",
     "names": [
       "std.List.++",
       "Rattle.core.specs.Traits.Iterator.IfPresent",
@@ -33991,7 +33746,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "7ec353f63cb1b86787029874935d941b859a6051fcdf21dd410e9eaf543f2453",
+    "fingerprint": "20af4f0e8e995c7069800d286d36d169d6ffafd18691939e256f6da0422331dd",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -34005,7 +33760,7 @@
     "module": "Rattle.core.specs.Traits.Iterator.Drained",
     "path": "rattle/library/core/specs/Traits/Iterator/Drained.antt",
     "line": 148,
-    "statement": "{ℓ} {A B : Type 0} (view : A → B) → (before : Chaining (List B) (List B)) (xs : List A) → Drains (Chains items items) before xs → map view xs ≡ left_in before.first ++ left_in before.second",
+    "statement": "{ℓ} {A B : Type 0} (view : A → B) → (before : Chaining (List B) (List B)) (xs : List A) → Drains (Chains (items view) (items view)) before xs → map view xs ≡ left_in view before.first ++ (left_in view) before.second",
     "names": [
       "std.List.++",
       "Rattle.core.specs.Traits.Iterator.Chaining",
@@ -34017,47 +33772,12 @@
       "std.List.map",
       "std.Path.≡"
     ],
-    "fingerprint": "6d4e6ca5e3d6425b2108a87be9bdc142c164da2f1411c5ae1706099a6b606c33",
+    "fingerprint": "9f76905f0f59605add0980a0e8f37f12b0c4449fbe957ec3536b921e7dad82f4",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "Rattle.core.specs.Traits.Iterator.Drained.drains_chain@160",
-    "name": "drains_chain",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Traits.Iterator.Drained",
-    "path": "rattle/library/core/specs/Traits/Iterator/Drained.antt",
-    "line": 160,
-    "statement": "{ℓ} {A B : Type 0} (view : A → B) → (first second : List B) (xs : List A) → Drains (Chains items items) (record { first = some first; second = some second }) xs → map view xs ≡ first ++ second",
-    "names": [
-      "std.List.++",
-      "Rattle.core.specs.Traits.Iterator.Chains",
-      "Rattle.core.specs.Traits.Iterator.Drains",
-      "std.List.List",
-      "first;",
-      "Rattle.core.specs.Traits.Iterator.Drained.items",
-      "std.List.map",
-      "record",
-      "std.Option.some",
-      "std.Path.≡"
-    ],
-    "fingerprint": "448530374e4622c928880d3b97b6e18206551244eef1baaae1ef5a9f1afff74a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Traits.Iterator.Drained",
-      "name": "drains_chain"
-    },
-    "import": "from Rattle.core.specs.Traits.Iterator.Drained use drains_chain",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
   },
   {
     "id": "Rattle.core.specs.Traits.Iterator.Drained.drains_take_while@165",
@@ -34066,7 +33786,7 @@
     "module": "Rattle.core.specs.Traits.Iterator.Drained",
     "path": "rattle/library/core/specs/Traits/Iterator/Drained.antt",
     "line": 165,
-    "statement": "{ℓ} {A B : Type 0} (view : A → B) → {F : Type 0} (post : F → A → Bool → F → Type ℓ) (Holds : F → Type 0) (test : B → Bool) → ActsAs post Holds (λ x. test (view x)) → (before : Testing (List B) F) (xs : List A) → Holds before.function → before.is_done ≡ false → Drains (TakesWhile items post) before xs → map view xs ≡ while_passing test before.source",
+    "statement": "{ℓ} {A B : Type 0} (view : A → B) → {F : Type 0} (post : F → A → Bool → F → Type ℓ) (Holds : F → Type 0) (test : B → Bool) → ActsAs post Holds (λ x. test (view x)) → (before : Testing (List B) F) (xs : List A) → Holds before.function → before.is_done ≡ false → Drains (TakesWhile (items view) post) before xs → map view xs ≡ while_passing test before.source",
     "names": [
       "Rattle.core.specs.Lemmas.Traits.Iterator.ActsAs",
       "std.Bool.Bool",
@@ -34080,7 +33800,7 @@
       "Rattle.core.specs.Traits.Iterator.Drained.while_passing",
       "std.Path.≡"
     ],
-    "fingerprint": "2e779a372d8e45263c82095d524499ebbcc45300d4aec0a6b1b974d19e690009",
+    "fingerprint": "95989f423b6f4b1472d9017f1e839e9a8edbb98bf960c95626a779215719fd74",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -34258,7 +33978,7 @@
     "module": "Rattle.core.specs.Traits.Iterator.Remaining",
     "path": "rattle/library/core/specs/Traits/Iterator/Remaining.antt",
     "line": 497,
-    "statement": "{ℓ} {N F A : Type 0} {near : Steps {ℓ} N A} {far : Steps {ℓ} F A} (of_near : Remaining near) (of_far : Remaining far) → (one : Option N) (other : Option F) (x : A) (one_after : Option N) (other_after : Option F) → Joins near far one other (some x) one_after other_after → in_both one other < endless → in_both one_after other_after < in_both one other",
+    "statement": "{ℓ} {N F A : Type 0} {near : Steps {ℓ} N A} {far : Steps {ℓ} F A} (of_near : Remaining near) (of_far : Remaining far) → (one : Option N) (other : Option F) (x : A) (one_after : Option N) (other_after : Option F) → Joins near far one other (some x) one_after other_after → in_both of_near of_far one other < endless → in_both of_near of_far one_after other_after < in_both of_near of_far one other",
     "names": [
       "Prim.Native.Nat.<",
       "Rattle.core.specs.Traits.Iterator.Joins",
@@ -34269,7 +33989,7 @@
       "Rattle.core.specs.Traits.Iterator.Remaining.in_both",
       "std.Option.some"
     ],
-    "fingerprint": "982f15380f1ab9e192ad3109126b96c847ea5bf039692c52aad838dbef7d5c53",
+    "fingerprint": "5b5bb2cf870c1c4c651068b75c0d6b23d7b7d3d007e53f089d56aaa0c46c7533",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -34557,7 +34277,7 @@
     "module": "Rattle.core.specs.Traits.Iterator.Remaining",
     "path": "rattle/library/core/specs/Traits/Iterator/Remaining.antt",
     "line": 614,
-    "statement": "{ℓ} {S C I A : Type 0} {outer : Steps {ℓ} S C} {inner : Steps {ℓ} I A} {becomes : C → I → Type 0} (of_outer : Remaining outer) (weighs : Weighs outer) (of_inner : Remaining inner) (sized : Sized becomes of_inner.at_most) → (before : Option S) (x : C) (after : Option S) (made : I) → Fuses outer before (some x) after → becomes x made → unstarted before < endless → unstarted after + of_inner.at_most made < unstarted before",
+    "statement": "{ℓ} {S C I A : Type 0} {outer : Steps {ℓ} S C} {inner : Steps {ℓ} I A} {becomes : C → I → Type 0} (of_outer : Remaining outer) (weighs : Weighs outer) (of_inner : Remaining inner) (sized : Sized becomes of_inner.at_most) → (before : Option S) (x : C) (after : Option S) (made : I) → Fuses outer before (some x) after → becomes x made → unstarted of_outer weighs of_inner sized before < endless → unstarted of_outer weighs of_inner sized after + of_inner.at_most made < unstarted of_outer weighs of_inner sized before",
     "names": [
       "Prim.Native.Nat.+",
       "Prim.Native.Nat.<",
@@ -34571,7 +34291,7 @@
       "std.Option.some",
       "Rattle.core.specs.Traits.Iterator.Remaining.unstarted"
     ],
-    "fingerprint": "6a5aad3c54ba60160490d77e4a6cf6efe1d34cc5858d2fdd2b7a39285aae895f",
+    "fingerprint": "6c7c26d7fa12b2165242c4cdb5bdc7134ab9dee227d62a3ee5da211cb7501320",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -34593,7 +34313,7 @@
     "module": "Rattle.core.specs.Traits.Iterator.Remaining",
     "path": "rattle/library/core/specs/Traits/Iterator/Remaining.antt",
     "line": 626,
-    "statement": "{ℓ} {S C I A : Type 0} {outer : Steps {ℓ} S C} {inner : Steps {ℓ} I A} {becomes : C → I → Type 0} (of_outer : Remaining outer) (weighs : Weighs outer) (of_inner : Remaining inner) (sized : Sized becomes of_inner.at_most) → {source : Option S} {near : Option I} {rest : Option S} {f : Unit {0}} {kept : Option I} → Runs (Fuses outer) (Refills inner becomes) source tt near rest f kept → unstarted source + started near < endless → unstarted rest + started kept ≤ unstarted source + started near",
+    "statement": "{ℓ} {S C I A : Type 0} {outer : Steps {ℓ} S C} {inner : Steps {ℓ} I A} {becomes : C → I → Type 0} (of_outer : Remaining outer) (weighs : Weighs outer) (of_inner : Remaining inner) (sized : Sized becomes of_inner.at_most) → {source : Option S} {near : Option I} {rest : Option S} {f : Unit {0}} {kept : Option I} → Runs (Fuses outer) (Refills inner becomes) source tt near rest f kept → unstarted of_outer weighs of_inner sized source + (started of_outer weighs of_inner sized) near < endless → unstarted of_outer weighs of_inner sized rest + (started of_outer weighs of_inner sized) kept ≤ unstarted of_outer weighs of_inner sized source + (started of_outer weighs of_inner sized) near",
     "names": [
       "Prim.Native.Nat.+",
       "Prim.Native.Nat.<",
@@ -34612,7 +34332,7 @@
       "Rattle.core.specs.Traits.Iterator.Remaining.unstarted",
       "Prim.Native.Nat.≤"
     ],
-    "fingerprint": "6f36072b3ba7d913f87da75bd9ee4bda4fe77cc0d8c9ecdf253de91e28e4178d",
+    "fingerprint": "5a9eac6d8f3ba7798a5388ff657ec81b94961ec4a1f0b69a114fcbf94fe38671",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -34659,7 +34379,7 @@
     "module": "Rattle.core.specs.Traits.Iterator.Remaining",
     "path": "rattle/library/core/specs/Traits/Iterator/Remaining.antt",
     "line": 641,
-    "statement": "{ℓ} {S C I A : Type 0} {outer : Steps {ℓ} S C} {inner : Steps {ℓ} I A} {becomes : C → I → Type 0} (of_outer : Remaining outer) (weighs : Weighs outer) (of_inner : Remaining inner) (sized : Sized becomes of_inner.at_most) → (before : Flattening S I) (x : A) (after : Flattening S I) → Flattens inner becomes outer before (some x) after → unstarted before.source + started before.front + started before.back < endless → unstarted after.source + started after.front + started after.back < unstarted before.source + started before.front + started before.back",
+    "statement": "{ℓ} {S C I A : Type 0} {outer : Steps {ℓ} S C} {inner : Steps {ℓ} I A} {becomes : C → I → Type 0} (of_outer : Remaining outer) (weighs : Weighs outer) (of_inner : Remaining inner) (sized : Sized becomes of_inner.at_most) → (before : Flattening S I) (x : A) (after : Flattening S I) → Flattens inner becomes outer before (some x) after → unstarted of_outer weighs of_inner sized before.source + (started of_outer weighs of_inner sized) before.front + (started of_outer weighs of_inner sized) before.back < endless → unstarted of_outer weighs of_inner sized after.source + (started of_outer weighs of_inner sized) after.front + (started of_outer weighs of_inner sized) after.back < unstarted of_outer weighs of_inner sized before.source + (started of_outer weighs of_inner sized) before.front + (started of_outer weighs of_inner sized) before.back",
     "names": [
       "Prim.Native.Nat.+",
       "Prim.Native.Nat.<",
@@ -34674,7 +34394,7 @@
       "Rattle.core.specs.Traits.Iterator.Remaining.started",
       "Rattle.core.specs.Traits.Iterator.Remaining.unstarted"
     ],
-    "fingerprint": "6b7ff4529d4fac94a8d1eabbea2fe4b4e60920a1fd05577458b740374d3fd244",
+    "fingerprint": "7cd8b52d25d7d7a81345bc867056c4be5f68141ca18c17bcf24881769d2ee82c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

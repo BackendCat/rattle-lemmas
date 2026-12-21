@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join, posix } from "node:path";
 import { signature, type Route, type Upstream } from "./card.ts";
 import { definitions, harvest, stripComments } from "./harvest.mts";
-import { checkout, readJson, upstream, verifyCheckout } from "./paths.mts";
+import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts";
 
 interface Module {
   path: string;
@@ -127,18 +127,27 @@ function publicImports(files: Module[]) {
   };
 }
 
-export function indexUpstream() {
+export function indexUpstream(audit?: Set<string>) {
   const { files, projects } = modules();
+  const checked = audit ? undefined :
+    readJson<{ upstream: string; hidden: string[] }>(join(root, "data/unprintable.json"));
+  if (checked && checked.upstream !== upstream) throw new Error("Run tools/audit-sections.mts for the current pin");
+  const hidden = new Set(checked?.hidden);
   const resolve = publicImports(files);
   const cards: Upstream[] = [];
   for (const file of files) {
     const names = definitions(file.source, file.name);
-    for (const { name, statement, line, exported } of harvest(file.source)) {
+    const parameterized = /^mod [^_\s]\S* .+ where$/m.test(file.source);
+    for (const { name, statement, line, exported, context } of harvest(file.source)) {
       const route = exported && resolve(file, name);
       const card = {
         id: file.name + "." + name + "@" + line, name, area: file.area, module: file.name,
         path: file.path, line, ...signature(statement, names), upstream, checked: {}, sources: [], also_proved_by: 0,
       };
+      if (route && (parameterized || context.some(c => /^mod(?:ule)? _ .+ where$/.test(c)))) {
+        audit?.add(card.id);
+        if (hidden.has(file.name + "." + name)) continue;
+      }
       cards.push(route ? { ...card, home: "upstream", ...route } : { ...card, home: "upstream-hidden" });
     }
   }

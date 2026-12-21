@@ -6,7 +6,7 @@
     "module": "std.M",
     "path": "antt/lib/src/M.antt",
     "line": 41,
-    "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → (t : F M) → out (hold t) ≡ t",
+    "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → (t : F S P (M S P)) → out S P (hold S P t) ≡ t",
     "names": [
       "F",
       "std.M.M",
@@ -14,7 +14,7 @@
       "std.M.out",
       "std.Path.≡"
     ],
-    "fingerprint": "f914538ace5e8f92cf2340351fd7f4e803e2586d88d2fe26fb5951347c018f1d",
+    "fingerprint": "5febbd8e107afca6479ddd6161d0d78209ea406a686e5d49eb9a57e6797aa03b",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -36,14 +36,14 @@
     "module": "std.M",
     "path": "antt/lib/src/M.antt",
     "line": 45,
-    "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → (m : M) → hold (out m) ≡ m",
+    "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → (m : M S P) → hold S P (out S P m) ≡ m",
     "names": [
       "std.M.M",
       "std.M.hold",
       "std.M.out",
       "std.Path.≡"
     ],
-    "fingerprint": "d71dc8f15d0947deefb8a34abe13f85109a7e30f96dda4f4a49e510baee784e9",
+    "fingerprint": "2ac0a76f36f7dbb4c3b32f211f2058d6abdc72d5094634201019ef3ff86b5622",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -65,7 +65,7 @@
     "module": "std.M",
     "path": "antt/lib/src/M.antt",
     "line": 54,
-    "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → {κ} {C : Type κ} (c : C → F C) → (x : C) → out (corec x) ≡ fmap corec (c x)",
+    "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → {κ} {C : Type κ} (c : C → F S P C) → (x : C) → out S P (corec S P c x) ≡ fmap S P (corec S P c) (c x)",
     "names": [
       "F",
       "std.M.corec",
@@ -73,7 +73,7 @@
       "std.M.out",
       "std.Path.≡"
     ],
-    "fingerprint": "8deffea41006907d8ad9e3370a81549fe6760697e45dd4c783be302b35aef3d5",
+    "fingerprint": "2e5b01bcf9cec22f5035f14d3b7481810e16da325472a65eb74406f92a19c626",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -95,7 +95,7 @@
     "module": "std.M",
     "path": "antt/lib/src/M.antt",
     "line": 58,
-    "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → {κ} {C : Type κ} (c : C → F C) → (x : C) → corec x ≡ hold (fmap corec (c x))",
+    "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → {κ} {C : Type κ} (c : C → F S P C) → (x : C) → corec S P c x ≡ hold S P (fmap S P (corec S P c) (c x))",
     "names": [
       "F",
       "std.M.corec",
@@ -103,7 +103,7 @@
       "std.M.hold",
       "std.Path.≡"
     ],
-    "fingerprint": "df9ad11294ae07a3b7a1c76940f20a0f36607470798ed3e81f6f99bb229bb6c5",
+    "fingerprint": "6c4842b3dce7ce2f04523c141181d09afd9eea1408971049027b110c59fcd459",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -125,7 +125,7 @@
     "module": "std.M",
     "path": "antt/lib/src/M.antt",
     "line": 62,
-    "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → {κ} {C : Type κ} (c : C → F C) → (f : C → M) → ((x : C) → out (f x) ≡ fmap f (c x)) → (x : C) → f x ≡ corec x",
+    "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → {κ} {C : Type κ} (c : C → F S P C) → (f : C → M S P) → ((x : C) → out S P (f x) ≡ fmap S P f (c x)) → (x : C) → f x ≡ corec S P c x",
     "names": [
       "F",
       "std.M.M",
@@ -134,7 +134,7 @@
       "std.M.out",
       "std.Path.≡"
     ],
-    "fingerprint": "4ffb0b0fbfc1b89983cc91b5023dd0d9614b6a71337ef3f8fd377a365fd0c868",
+    "fingerprint": "516280f5b3a36c145c3fbfaa79c9e784e84ba5fcbe1b0e10f0e3b26e9c330c8f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -156,7 +156,7 @@
     "module": "std.M",
     "path": "antt/lib/src/M.antt",
     "line": 74,
-    "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → {κ} {X : Type κ} (c : X → F (X ⊎ M)) → (x : X) → out (apo x) ≡ fmap apo_k (c x)",
+    "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → {κ} {X : Type κ} (c : X → F S P (X ⊎ (M S P))) → (x : X) → out S P (apo S P c x) ≡ fmap S P (apo_k S P c) (c x)",
     "names": [
       "F",
       "std.M.M",
@@ -167,7 +167,7 @@
       "std.Path.≡",
       "std.Logic.⊎"
     ],
-    "fingerprint": "d017cf14663de28ecedc958eaad306a1e57f9608f31091cd37103fe3e81d1fb1",
+    "fingerprint": "5748ae6338578643c94fbbbe5502ed07cb59d53238750c37c808c7bab0a4c39c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -189,7 +189,7 @@
     "module": "std.M",
     "path": "antt/lib/src/M.antt",
     "line": 78,
-    "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → {κ} {X : Type κ} (c : X → F (X ⊎ M)) → (x : X) → apo x ≡ hold (fmap apo_k (c x))",
+    "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → {κ} {X : Type κ} (c : X → F S P (X ⊎ (M S P))) → (x : X) → apo S P c x ≡ hold S P (fmap S P (apo_k S P c) (c x))",
     "names": [
       "F",
       "std.M.M",
@@ -200,7 +200,7 @@
       "std.Path.≡",
       "std.Logic.⊎"
     ],
-    "fingerprint": "33fab126d002ce79e5b612d3366d08b73d5d8df006292d965d00d576707b9fb0",
+    "fingerprint": "2ed14c49c31594254cdfa975a037a4370f75668b55f6228608c701ac44c7d225",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -222,7 +222,7 @@
     "module": "std.M",
     "path": "antt/lib/src/M.antt",
     "line": 82,
-    "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → {κ} {X : Type κ} (c : X → F (X ⊎ M)) → (f : X → M) → ((x : X) → out (f x) ≡ fmap (⊎_elim f λ m. m) (c x)) → (x : X) → f x ≡ apo x",
+    "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → {κ} {X : Type κ} (c : X → F S P (X ⊎ (M S P))) → (f : X → M S P) → ((x : X) → out S P (f x) ≡ fmap S P (⊎_elim f λ m. m) (c x)) → (x : X) → f x ≡ apo S P c x",
     "names": [
       "F",
       "std.M.M",
@@ -233,7 +233,7 @@
       "std.Logic.⊎",
       "std.Logic.⊎_elim"
     ],
-    "fingerprint": "ed9f90dd17f8045ff84484ba59e48c3e0b85a97d7f5d735ce3074ee49df77da0",
+    "fingerprint": "5406389432f0bb067499bd89cd8b2d3bb4cd79d805d1737a7518b07b6e86b64e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -255,7 +255,7 @@
     "module": "std.M",
     "path": "antt/lib/src/M.antt",
     "line": 93,
-    "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → {κ} (R : M → M → Type κ) → (α : Rb → F Rb) → ((t : Rb) → out t.0 ≡ fmap (λ (u : Rb). u.0) (α t)) → ((t : Rb) → out t.1 ≡ fmap (λ (u : Rb). u.1) (α t)) → (a b : M) → R a b → a ≡ b",
+    "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → {κ} (R : M S P → M S P → Type κ) → (α : Rb S P R → F S P (Rb S P R)) → ((t : Rb S P R) → out S P t.0 ≡ fmap S P (λ (u : Rb S P R). u.0) (α t)) → ((t : Rb S P R) → out S P t.1 ≡ fmap S P (λ (u : Rb S P R). u.1) (α t)) → (a b : M S P) → R a b → a ≡ b",
     "names": [
       "F",
       "std.M.M",
@@ -264,7 +264,7 @@
       "std.M.out",
       "std.Path.≡"
     ],
-    "fingerprint": "a959c4e5885bdd9960fca9f1ca3cbd01d1937c462e0fd3da1ac8c2e4aebeb617",
+    "fingerprint": "d82d62b4ac443f14e1a1f27773c3e5f231aa80894d08888deec56ea3689a8696",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -286,12 +286,12 @@
     "module": "std.M",
     "path": "antt/lib/src/M.antt",
     "line": 101,
-    "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → IsProp S → IsProp M",
+    "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → IsProp S → IsProp (M S P)",
     "names": [
       "IsProp",
       "std.M.M"
     ],
-    "fingerprint": "2fb1ae7eb6790b9466c1efd16e0d121f0ee9ed92b052d4269efb0da55cad21a4",
+    "fingerprint": "b53718f983383ed2d009ceba461234f47ca6501847b8aaceaf134bfe14f07d1d",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -396,7 +396,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 56,
-    "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) → (i : I) (x : C i) → corec i x ≡ hold i (fmap corec i (c i x))",
+    "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) → (i : I) (x : C i) → corec c i x ≡ hold i (fmap (corec c) i (c i x))",
     "names": [
       "std.M.Indexed.Chain.F",
       "I",
@@ -405,7 +405,7 @@
       "std.M.Indexed.hold",
       "std.Path.≡"
     ],
-    "fingerprint": "3c699c5dfe33eff170577bff515378853e5d3a3cd078f25c4c4e5ba134279197",
+    "fingerprint": "994d88e9909f2301b95428e92baa4c33177a116b4c310ca76c1fc9e8358388b1",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -427,7 +427,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 60,
-    "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) → (i : I) (x : C i) → out i (corec i x) ≡ fmap corec i (c i x)",
+    "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) → (i : I) (x : C i) → out i (corec c i x) ≡ fmap (corec c) i (c i x)",
     "names": [
       "std.M.Indexed.Chain.F",
       "I",
@@ -436,7 +436,7 @@
       "std.M.Indexed.out",
       "std.Path.≡"
     ],
-    "fingerprint": "41cbd3a7e8f56c8194075d40716294fbab99827e32ceb1200f1fa8b3bb35f9e8",
+    "fingerprint": "b242d5cc580cd1a1e1e5d2c06314355f49575ab3bf92fbe9ddff0f6bb582d8bf",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -458,7 +458,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 63,
-    "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) → (f : (i : I) → C i → M i) → ((i : I) (x : C i) → out i (f i x) ≡ fmap f i (c i x)) → (i : I) (x : C i) → f i x ≡ corec i x",
+    "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) → (f : (i : I) → C i → M i) → ((i : I) (x : C i) → out i (f i x) ≡ fmap f i (c i x)) → (i : I) (x : C i) → f i x ≡ corec c i x",
     "names": [
       "std.M.Indexed.Chain.F",
       "I",
@@ -468,7 +468,7 @@
       "std.M.Indexed.out",
       "std.Path.≡"
     ],
-    "fingerprint": "686126468e4fef094d9158176a2b452ae2e62edbd524a7c437ce47c9468563c1",
+    "fingerprint": "453920736cc4c2a69dcfe21d8cb711ebd03e53d2392b6b52a9df1dbddbff4416",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -490,7 +490,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 85,
-    "statement": "{κ} {X : I → Type κ} (c : (i : I) → X i → F (λ j. X j ⊎ M j) i) → (i : I) (m : M i) → corec step i (inr m) ≡ m",
+    "statement": "{κ} {X : I → Type κ} (c : (i : I) → X i → F (λ j. X j ⊎ M j) i) → (i : I) (m : M i) → corec (step c) i (inr m) ≡ m",
     "names": [
       "std.M.Indexed.Chain.F",
       "I",
@@ -501,7 +501,7 @@
       "std.Path.≡",
       "std.Logic.⊎"
     ],
-    "fingerprint": "05d057ac11110de89a9616c8c11a0a6adcce83a8f119b104f1a2f5f5a76c67a6",
+    "fingerprint": "de92ffc357a7767074302bfdb2939b573a57b8cfd288d328430a43f324e5cd52",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -515,7 +515,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 90,
-    "statement": "{κ} {X : I → Type κ} (c : (i : I) → X i → F (λ j. X j ⊎ M j) i) → (i : I) (z : X i ⊎ M i) → corec step i z ≡ apo_k i z",
+    "statement": "{κ} {X : I → Type κ} (c : (i : I) → X i → F (λ j. X j ⊎ M j) i) → (i : I) (z : X i ⊎ M i) → corec (step c) i z ≡ apo_k c i z",
     "names": [
       "std.M.Indexed.Chain.F",
       "I",
@@ -526,7 +526,7 @@
       "std.Path.≡",
       "std.Logic.⊎"
     ],
-    "fingerprint": "9ff17e4950b4ba5a8e36b27db019136d258c43358c2c80937e552dc268bbcf80",
+    "fingerprint": "32ad3908cf76e08906eafc1e91eff7dd7a0421c3aeb9ac46bd21f7bf3e2675f0",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -540,7 +540,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 95,
-    "statement": "{κ} {X : I → Type κ} (c : (i : I) → X i → F (λ j. X j ⊎ M j) i) → (i : I) (x : X i) → out i (apo i x) ≡ fmap apo_k i (c i x)",
+    "statement": "{κ} {X : I → Type κ} (c : (i : I) → X i → F (λ j. X j ⊎ M j) i) → (i : I) (x : X i) → out i (apo c i x) ≡ fmap (apo_k c) i (c i x)",
     "names": [
       "std.M.Indexed.Chain.F",
       "I",
@@ -552,7 +552,7 @@
       "std.Path.≡",
       "std.Logic.⊎"
     ],
-    "fingerprint": "83616350c87747477accf6648603d96e023fbfe60e8f25ff18bdc9aa45102846",
+    "fingerprint": "13166f74929941e4cd626f1bc40069065556463f0fe27b997879f730384c276e",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -574,7 +574,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 99,
-    "statement": "{κ} {X : I → Type κ} (c : (i : I) → X i → F (λ j. X j ⊎ M j) i) → (i : I) (x : X i) → apo i x ≡ hold i (fmap apo_k i (c i x))",
+    "statement": "{κ} {X : I → Type κ} (c : (i : I) → X i → F (λ j. X j ⊎ M j) i) → (i : I) (x : X i) → apo c i x ≡ hold i (fmap (apo_k c) i (c i x))",
     "names": [
       "std.M.Indexed.Chain.F",
       "I",
@@ -586,7 +586,7 @@
       "std.Path.≡",
       "std.Logic.⊎"
     ],
-    "fingerprint": "5843676298d0bf44728832099f5fe95dac3bbce9ae54efd972ddecc5c0023240",
+    "fingerprint": "9ed7f730daa07bc705c38354fcb34bd42d879b590a87dff6eef5a38d99818fc4",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -608,7 +608,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 102,
-    "statement": "{κ} {X : I → Type κ} (c : (i : I) → X i → F (λ j. X j ⊎ M j) i) → (f : (i : I) → X i → M i) → ((i : I) (x : X i) → out i (f i x) ≡ fmap (λ j. ⊎_elim (f j) λ m. m) i (c i x)) → (i : I) (x : X i) → f i x ≡ apo i x",
+    "statement": "{κ} {X : I → Type κ} (c : (i : I) → X i → F (λ j. X j ⊎ M j) i) → (f : (i : I) → X i → M i) → ((i : I) (x : X i) → out i (f i x) ≡ fmap (λ j. ⊎_elim (f j) λ m. m) i (c i x)) → (i : I) (x : X i) → f i x ≡ apo c i x",
     "names": [
       "std.M.Indexed.Chain.F",
       "I",
@@ -620,7 +620,7 @@
       "std.Logic.⊎",
       "std.Logic.⊎_elim"
     ],
-    "fingerprint": "4540560e9442652dd5e605f1ab7728e875466f84e665b0492b2b72dadce9d3cf",
+    "fingerprint": "4155e55b93d7a91124271df8534297809a8d7283fc846d0611242d94395a1efe",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -642,7 +642,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 111,
-    "statement": "{κ} {X : I → Type κ} (c : (i : I) → X i → F (λ j. X j ⊎ M j) i) → (j : I) (z : X j ⊎ M j) → out j (g j z) ≡ fmap g j (step j z)",
+    "statement": "{κ} {X : I → Type κ} (c : (i : I) → X i → F (λ j. X j ⊎ M j) i) → (j : I) (z : X j ⊎ M j) → out j (g j z) ≡ fmap g j (step c j z)",
     "names": [
       "std.M.Indexed.Chain.F",
       "I",
@@ -654,7 +654,7 @@
       "std.Path.≡",
       "std.Logic.⊎"
     ],
-    "fingerprint": "4091002790497728117354c569d85e4712a89df5ce9d7d6dd9a380ac513d6ef7",
+    "fingerprint": "9301d60ed50cc45c62274322191118adc5a4eea806b720d2facb3f806dd3c627",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -668,7 +668,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 121,
-    "statement": "{κ} (R : (i : I) → M i → M i → Type κ) → (α : (i : I) → Rb i → F Rb i) → ((i : I) (t : Rb i) → out i t.0 ≡ fmap (λ j (u : Rb j). u.0) i (α i t)) → ((i : I) (t : Rb i) → out i t.1 ≡ fmap (λ j (u : Rb j). u.1) i (α i t)) → (i : I) (a b : M i) → R i a b → a ≡ b",
+    "statement": "{κ} (R : (i : I) → M i → M i → Type κ) → (α : (i : I) → Rb R i → F (Rb R) i) → ((i : I) (t : Rb R i) → out i t.0 ≡ fmap (λ j (u : Rb R j). u.0) i (α i t)) → ((i : I) (t : Rb R i) → out i t.1 ≡ fmap (λ j (u : Rb R j). u.1) i (α i t)) → (i : I) (a b : M i) → R i a b → a ≡ b",
     "names": [
       "std.M.Indexed.Chain.F",
       "I",
@@ -679,7 +679,7 @@
       "std.M.Indexed.out",
       "std.Path.≡"
     ],
-    "fingerprint": "03d8cc6e1928c4c4ad3b22d45385fa4f174c7483fd1dcf3d88d18947d4e918ed",
+    "fingerprint": "b5fc86916d39e688681a66bef21b55af217cba8659f6d7b5bdcdf0262389f8d6",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -779,7 +779,7 @@
     "module": "std.M.Indexed.Chain",
     "path": "antt/lib/src/M/Indexed/Chain.antt",
     "line": 45,
-    "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) → (n : ℕ) (i : I) (x : C i) → cut n i (co_at (suc n) i x) ≡ co_at n i x",
+    "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) → (n : ℕ) (i : I) (x : C i) → cut n i (co_at c (suc n) i x) ≡ co_at c n i x",
     "names": [
       "F",
       "I",
@@ -789,7 +789,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "e34fa3d7be5d08329282bb99d89da6df5cf11654c46bfdc3894e2fe9ac787682",
+    "fingerprint": "846a28e27a530eabc84147604fe695fc1b8d12488030babd6ff4eae9b5450856",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -803,7 +803,7 @@
     "module": "std.M.Indexed.Chain",
     "path": "antt/lib/src/M/Indexed/Chain.antt",
     "line": 52,
-    "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) → (i : I) (x : C i) (n : ℕ) → co_at n i x ≡ hold_at i (fmap corec i (c i x)) n",
+    "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) → (i : I) (x : C i) (n : ℕ) → co_at c n i x ≡ hold_at i (fmap (corec c) i (c i x)) n",
     "names": [
       "F",
       "I",
@@ -814,7 +814,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "78ceab224e8c989822d0dd69bf9aaf62658963448bb478f0d18708a5cd44df1c",
+    "fingerprint": "bd2af2b316ccab73e5d03e3a07c22061d89691de971dab9b210bdc160328a74f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -828,7 +828,7 @@
     "module": "std.M.Indexed.Chain",
     "path": "antt/lib/src/M/Indexed/Chain.antt",
     "line": 56,
-    "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) → (i : I) (x : C i) (n : ℕ) → PathP (λ j. cut n i (cu_at i x (suc n) j) ≡ cu_at i x n j) (co_coh n i x) (hold_coh i (fmap corec i (c i x)) n)",
+    "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) → (i : I) (x : C i) (n : ℕ) → PathP (λ j. cut n i (cu_at c i x (suc n) j) ≡ cu_at c i x n j) (co_coh c n i x) (hold_coh i (fmap (corec c) i (c i x)) n)",
     "names": [
       "F",
       "I",
@@ -843,7 +843,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "49595c2faeff11a60e61346232359f0008d975efc81b6d33a9d00b7e303aa939",
+    "fingerprint": "b836d4b8aba96fa7c1c3924eafde006389b5e8d7580b147380494ffd21e79dbb",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -857,7 +857,7 @@
     "module": "std.M.Indexed.Chain",
     "path": "antt/lib/src/M/Indexed/Chain.antt",
     "line": 64,
-    "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) → (i : I) (x : C i) → corec i x ≡ hold i (fmap corec i (c i x))",
+    "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) → (i : I) (x : C i) → corec c i x ≡ hold i (fmap (corec c) i (c i x))",
     "names": [
       "F",
       "I",
@@ -866,7 +866,7 @@
       "std.M.Indexed.Chain.hold",
       "std.Path.≡"
     ],
-    "fingerprint": "1700b3fb3812dc6bbde05506502a81c706ff4e07779ddd11e9641dd9c2dbde95",
+    "fingerprint": "dad13f6caa739b4c916bd7c6cfdcc87fd6af48e8581084ada03b99746fb9ce64",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -906,7 +906,7 @@
     "module": "std.M.Indexed.Final",
     "path": "antt/lib/src/M/Indexed/Final.antt",
     "line": 21,
-    "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) (f : (i : I) → C i → M i) (e : (i : I) (x : C i) → f i x ≡ hold i (fmap f i (c i x))) → (n : ℕ) (i : I) (x : C i) → PathP (λ k. cut n i (al (suc n) i x k) ≡ al n i x k) ((f i x).1 n) (co_coh c n i x)",
+    "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) (f : (i : I) → C i → M i) (e : (i : I) (x : C i) → f i x ≡ hold i (fmap f i (c i x))) → (n : ℕ) (i : I) (x : C i) → PathP (λ k. cut n i (al c f e (suc n) i x k) ≡ al c f e n i x k) ((f i x).1 n) (co_coh c n i x)",
     "names": [
       ".1",
       "std.M.Indexed.Chain.F",
@@ -922,7 +922,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "0322ed6e7477bc979443db0dcc0d2def2127eee7139288bb836d606317ad4986",
+    "fingerprint": "cace79efa11e6851d3ea1d280db88c4be9e51ef7704cb8957b8f2482582c4145",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

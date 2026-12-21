@@ -6,7 +6,7 @@
     "module": "solver.Normal",
     "path": "antt/lib/solver/src/Normal.antt",
     "line": 85,
-    "statement": "{ℓ} {R : Type ℓ} (T : Setting R) → (ρ : List R) (σ : List ℕ) (a : Expr) (p : Poly T.C) → Writes a p → value T.φ ρ σ p ≡ run T ρ σ a",
+    "statement": "{ℓ} {R : Type ℓ} (T : Setting R) → (ρ : List R) (σ : List ℕ) (a : Expr) (p : Poly T.C) → Writes T a p → value T.φ ρ σ p ≡ run T ρ σ a",
     "names": [
       "solver.Ring.Expr",
       "std.List.List",
@@ -18,7 +18,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "9e2ca7d0d7adf2aee06247bad1468c98f68582ce2b4e96a94c7fcb5e559dafb5",
+    "fingerprint": "a87789707d8a018bc96d18b98798576b7cd6047b9e3e9de6cc46a9a265eaa3c1",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

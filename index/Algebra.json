@@ -55,34 +55,5 @@
     "mount": {
       "std": "antt/lib"
     }
-  },
-  {
-    "id": "std.Algebra.Ring.IsUnit-cancel@55",
-    "name": "IsUnit-cancel",
-    "area": "Algebra",
-    "module": "std.Algebra.Ring",
-    "path": "antt/lib/src/Algebra/Ring.antt",
-    "line": 55,
-    "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) → {u : R} → IsUnit u → (x y : R) → x * u ≡ y * u → x ≡ y",
-    "names": [
-      "*",
-      "CommRing",
-      "std.Algebra.Ring.IsUnit",
-      "std.Path.≡"
-    ],
-    "fingerprint": "cf747c8276f4361d89d10852e754b1eaaccf94b57c6abbe38f498aa7f311c6e5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "std.Algebra.Ring",
-      "name": "IsUnit-cancel"
-    },
-    "import": "from std.Algebra.Ring use IsUnit-cancel",
-    "mount": {
-      "std": "antt/lib"
-    }
   }
 ]

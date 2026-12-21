@@ -29,100 +29,6 @@
     }
   },
   {
-    "id": "solver.Numbers.F.cast-nat@86",
-    "name": "cast-nat",
-    "area": "Numbers",
-    "module": "solver.Numbers.F",
-    "path": "antt/lib/solver/src/Numbers/F.antt",
-    "line": 86,
-    "statement": "{ℓ} {R : Type ℓ} (D : Semifield R) → (n : ℕ) → cast (frac n 0) ≡ nat n",
-    "names": [
-      "solver.Algebra.Semifield",
-      "solver.Numbers.F.cast",
-      "frac",
-      "nat",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "26c238aac7e09ad321249776472ed8fdc9c03e1d0b7f95f06e02c2180e825d1e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.F",
-      "name": "cast-nat"
-    },
-    "import": "from solver.Numbers.F use cast-nat",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
-    "id": "solver.Numbers.F.of_is_zero@89",
-    "name": "of_is_zero",
-    "area": "Numbers",
-    "module": "solver.Numbers.F",
-    "path": "antt/lib/solver/src/Numbers/F.antt",
-    "line": 89,
-    "statement": "{ℓ} {R : Type ℓ} (D : Semifield R) → (c : F) → Holds (is_zero c) → cast c ≡ 𝟘",
-    "names": [
-      "solver.Numbers.F.F",
-      "solver.Algebra.Holds",
-      "solver.Algebra.Semifield",
-      "solver.Numbers.F.cast",
-      "solver.Numbers.F.is_zero",
-      "std.Path.≡",
-      "𝟘"
-    ],
-    "fingerprint": "97d5897cf332bf177aa3daec0d031670010afb2114e359c804111cd13858f079",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.F",
-      "name": "of_is_zero"
-    },
-    "import": "from solver.Numbers.F use of_is_zero",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
-    "id": "solver.Numbers.F.cast-inv@94",
-    "name": "cast-inv",
-    "area": "Numbers",
-    "module": "solver.Numbers.F",
-    "path": "antt/lib/solver/src/Numbers/F.antt",
-    "line": 94,
-    "statement": "{ℓ} {R : Type ℓ} (D : Semifield R) → (c : F) → cast (inv c) ≡ recip (cast c)",
-    "names": [
-      "solver.Numbers.F.F",
-      "solver.Algebra.Semifield",
-      "solver.Numbers.F.cast",
-      "solver.Numbers.F.inv",
-      "recip",
-      "std.Path.≡"
-    ],
-    "fingerprint": "f0909e95ff1c2620a62125bc7d2764b55ebb71ba24702afe36cf732249377a63",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.F",
-      "name": "cast-inv"
-    },
-    "import": "from solver.Numbers.F use cast-inv",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
     "id": "solver.Numbers.F.recip-den@102",
     "name": "recip-den",
     "area": "Numbers",
@@ -155,7 +61,7 @@
     "module": "solver.Numbers.F",
     "path": "antt/lib/solver/src/Numbers/F.antt",
     "line": 107,
-    "statement": "{ℓ} {R : Type ℓ} (D : Semifield R) → (char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘) → (a d g : ℕ) → g ∣ a → g ∣ suc d → cast (divided a d g) ≡ cast (frac a d)",
+    "statement": "{ℓ} {R : Type ℓ} (D : Semifield R) → (char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘) → (a d g : ℕ) → g ∣ a → g ∣ suc d → cast D (divided a d g) ≡ cast D (frac a d)",
     "names": [
       "solver.Algebra.Semifield",
       "solver.Numbers.F.cast",
@@ -169,7 +75,7 @@
       "std.Logic.≢",
       "𝟘"
     ],
-    "fingerprint": "4c1e7f1adb3acb8b9869c866d127cbcf7680ab40a80226a24fee208fae4f9fe5",
+    "fingerprint": "2890e2282851c66b7706ddedae2867909603a4189a9dd23faf4f61a1fc5b75f7",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -183,7 +89,7 @@
     "module": "solver.Numbers.F",
     "path": "antt/lib/solver/src/Numbers/F.antt",
     "line": 117,
-    "statement": "{ℓ} {R : Type ℓ} (D : Semifield R) → (char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘) → (a d : ℕ) → cast (lowest a d) ≡ cast (frac a d)",
+    "statement": "{ℓ} {R : Type ℓ} (D : Semifield R) → (char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘) → (a d : ℕ) → cast D (lowest a d) ≡ cast D (frac a d)",
     "names": [
       "solver.Algebra.Semifield",
       "solver.Numbers.F.cast",
@@ -196,120 +102,12 @@
       "std.Logic.≢",
       "𝟘"
     ],
-    "fingerprint": "74316224569b6800350792af4f106a43a2637810cc4ee84e70d5bd4dcee4ac1c",
+    "fingerprint": "95b5c87b4efadd637216bc03dcb97f0025bc56bf597cea9301bb9aeff5034a6f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "solver.Numbers.F.cast-add@123",
-    "name": "cast-add",
-    "area": "Numbers",
-    "module": "solver.Numbers.F",
-    "path": "antt/lib/solver/src/Numbers/F.antt",
-    "line": 123,
-    "statement": "{ℓ} {R : Type ℓ} (D : Semifield R) → (char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘) → (c d : F) → cast (add c d) ≡ cast c + cast d",
-    "names": [
-      "+",
-      "solver.Numbers.F.F",
-      "solver.Algebra.Semifield",
-      "solver.Numbers.F.add",
-      "solver.Numbers.F.cast",
-      "nat",
-      "Prim.Native.Nat.suc",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡",
-      "std.Logic.≢",
-      "𝟘"
-    ],
-    "fingerprint": "636bd3e316748f1f3ec86f68d1f56b5ce430e5c01a55d23c17c430bfecefd3ea",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.F",
-      "name": "cast-add"
-    },
-    "import": "from solver.Numbers.F use cast-add",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
-    "id": "solver.Numbers.F.cast-mul@137",
-    "name": "cast-mul",
-    "area": "Numbers",
-    "module": "solver.Numbers.F",
-    "path": "antt/lib/solver/src/Numbers/F.antt",
-    "line": 137,
-    "statement": "{ℓ} {R : Type ℓ} (D : Semifield R) → (char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘) → (c d : F) → cast (mul c d) ≡ cast c * cast d",
-    "names": [
-      "*",
-      "solver.Numbers.F.F",
-      "solver.Algebra.Semifield",
-      "solver.Numbers.F.cast",
-      "solver.Numbers.F.mul",
-      "nat",
-      "Prim.Native.Nat.suc",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡",
-      "std.Logic.≢",
-      "𝟘"
-    ],
-    "fingerprint": "8b814cf1f65e40674d3c52e7c435b3c79320238ad97b1d60b573431031ccfb7a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.F",
-      "name": "cast-mul"
-    },
-    "import": "from solver.Numbers.F use cast-mul",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
-    "id": "solver.Numbers.F.cast-ne-zero@143",
-    "name": "cast-ne-zero",
-    "area": "Numbers",
-    "module": "solver.Numbers.F",
-    "path": "antt/lib/solver/src/Numbers/F.antt",
-    "line": 143,
-    "statement": "{ℓ} {R : Type ℓ} (D : Semifield R) → (char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘) → (c : F) → ¬ Holds (is_zero c) → cast c ≢ 𝟘",
-    "names": [
-      "solver.Numbers.F.F",
-      "solver.Algebra.Holds",
-      "solver.Algebra.Semifield",
-      "solver.Numbers.F.cast",
-      "solver.Numbers.F.is_zero",
-      "nat",
-      "Prim.Native.Nat.suc",
-      "¬",
-      "Prim.Native.Nat.ℕ",
-      "std.Logic.≢",
-      "𝟘"
-    ],
-    "fingerprint": "cfdc1e727bd231aadfb83cd0c22b00c5255e25402501c59c7bfe7e0c3d7a0439",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.F",
-      "name": "cast-ne-zero"
-    },
-    "import": "from solver.Numbers.F use cast-ne-zero",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
   },
   {
     "id": "solver.Numbers.N.of_is_zero@43",
@@ -571,7 +369,7 @@
     "module": "solver.Numbers.Q",
     "path": "antt/lib/solver/src/Numbers/Q.antt",
     "line": 142,
-    "statement": "{ℓ} {R : Type ℓ} (F : Field R) → (a : Z) → cast (of_int a) ≡ int a",
+    "statement": "{ℓ} {R : Type ℓ} (F : Field R) → (a : Z) → cast F (of_int a) ≡ int F a",
     "names": [
       "solver.Algebra.Field",
       "solver.Numbers.Z.Z",
@@ -580,7 +378,7 @@
       "solver.Numbers.Q.of_int",
       "std.Path.≡"
     ],
-    "fingerprint": "4bee7fb186cc52bb1aa3e1ef43c02822fc1a712b5d3222a873f4d88d53820bfe",
+    "fingerprint": "4f64aa8206db6cec5ce05b39e712a18c4bbe24a200cf0ef45a78066c3cb3c759",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -591,100 +389,6 @@
       "name": "cast-of_int"
     },
     "import": "from solver.Numbers.Q use cast-of_int",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
-    "id": "solver.Numbers.Q.cast-minus_one@145",
-    "name": "cast-minus_one",
-    "area": "Numbers",
-    "module": "solver.Numbers.Q",
-    "path": "antt/lib/solver/src/Numbers/Q.antt",
-    "line": 145,
-    "statement": "{ℓ} {R : Type ℓ} (F : Field R) → cast minus_one ≡ minus 𝟙",
-    "names": [
-      "solver.Algebra.Field",
-      "solver.Numbers.Q.cast",
-      "minus",
-      "solver.Numbers.Q.minus_one",
-      "std.Path.≡",
-      "𝟙"
-    ],
-    "fingerprint": "3801133d6ceab64f6d62e11a8af233d769de1d702a7394096b4d381c136fc8bc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.Q",
-      "name": "cast-minus_one"
-    },
-    "import": "from solver.Numbers.Q use cast-minus_one",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
-    "id": "solver.Numbers.Q.cast-neg@148",
-    "name": "cast-neg",
-    "area": "Numbers",
-    "module": "solver.Numbers.Q",
-    "path": "antt/lib/solver/src/Numbers/Q.antt",
-    "line": 148,
-    "statement": "{ℓ} {R : Type ℓ} (F : Field R) → (c : Q) → cast (neg c) ≡ minus (cast c)",
-    "names": [
-      "solver.Algebra.Field",
-      "solver.Numbers.Q.Q",
-      "solver.Numbers.Q.cast",
-      "minus",
-      "solver.Numbers.Q.neg",
-      "std.Path.≡"
-    ],
-    "fingerprint": "f2b1df353d4b5b43b909bc2a695ff359f1a9fe4fe6bec74ae50aa4f2b7100c58",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.Q",
-      "name": "cast-neg"
-    },
-    "import": "from solver.Numbers.Q use cast-neg",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
-    "id": "solver.Numbers.Q.of_is_zero@152",
-    "name": "of_is_zero",
-    "area": "Numbers",
-    "module": "solver.Numbers.Q",
-    "path": "antt/lib/solver/src/Numbers/Q.antt",
-    "line": 152,
-    "statement": "{ℓ} {R : Type ℓ} (F : Field R) → (c : Q) → Holds (is_zero c) → cast c ≡ 𝟘",
-    "names": [
-      "solver.Algebra.Field",
-      "solver.Algebra.Holds",
-      "solver.Numbers.Q.Q",
-      "solver.Numbers.Q.cast",
-      "solver.Numbers.Q.is_zero",
-      "std.Path.≡",
-      "𝟘"
-    ],
-    "fingerprint": "998d687a05d606ac337c9e4eba31cd62b4d3a5882890465a17e06988fb506376",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.Q",
-      "name": "of_is_zero"
-    },
-    "import": "from solver.Numbers.Q use of_is_zero",
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -722,7 +426,7 @@
     "module": "solver.Numbers.Q",
     "path": "antt/lib/solver/src/Numbers/Q.antt",
     "line": 162,
-    "statement": "{ℓ} {R : Type ℓ} (F : Field R) → (char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘) → (a : Z) (d g : ℕ) → g ∣ Z.abs a → g ∣ suc d → cast (divided a d g) ≡ cast (frac a d)",
+    "statement": "{ℓ} {R : Type ℓ} (F : Field R) → (char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘) → (a : Z) (d g : ℕ) → g ∣ Z.abs a → g ∣ suc d → cast F (divided a d g) ≡ cast F (frac a d)",
     "names": [
       "solver.Algebra.Field",
       "solver.Numbers.Z.Z",
@@ -738,48 +442,12 @@
       "std.Logic.≢",
       "𝟘"
     ],
-    "fingerprint": "2697a9f8d31d282aecedda0338d77446a5d6f59099ef40ac77f811f2d8d50981",
+    "fingerprint": "ea60700c1dff76ea275f0492a3316e75c5ab2c0df370f598a6baeae40b9be044",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "solver.Numbers.Q.cast-lowest@173",
-    "name": "cast-lowest",
-    "area": "Numbers",
-    "module": "solver.Numbers.Q",
-    "path": "antt/lib/solver/src/Numbers/Q.antt",
-    "line": 173,
-    "statement": "{ℓ} {R : Type ℓ} (F : Field R) → (char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘) → (a : Z) (d : ℕ) → cast (lowest a d) ≡ cast (frac a d)",
-    "names": [
-      "solver.Algebra.Field",
-      "solver.Numbers.Z.Z",
-      "solver.Numbers.Q.cast",
-      "frac",
-      "solver.Numbers.Q.lowest",
-      "nat",
-      "Prim.Native.Nat.suc",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡",
-      "std.Logic.≢",
-      "𝟘"
-    ],
-    "fingerprint": "0da80176c070c6c126fc27543d072c04303c37312ed3f3079d7e45db9a1ef035",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.Q",
-      "name": "cast-lowest"
-    },
-    "import": "from solver.Numbers.Q use cast-lowest",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
   },
   {
     "id": "solver.Numbers.Q.cast-across@179",
@@ -788,7 +456,7 @@
     "module": "solver.Numbers.Q",
     "path": "antt/lib/solver/src/Numbers/Q.antt",
     "line": 179,
-    "statement": "{ℓ} {R : Type ℓ} (F : Field R) → (char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘) → (a : Z) (d : ℕ) (b : Z) (e : ℕ) → cast (across a d b e) ≡ cast (frac a d) + cast (frac b e)",
+    "statement": "{ℓ} {R : Type ℓ} (F : Field R) → (char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘) → (a : Z) (d : ℕ) (b : Z) (e : ℕ) → cast F (across a d b e) ≡ cast F (frac a d) + (cast F) (frac b e)",
     "names": [
       "+",
       "solver.Algebra.Field",
@@ -803,84 +471,12 @@
       "std.Logic.≢",
       "𝟘"
     ],
-    "fingerprint": "e94485d039ee237cbb90c00a0cf78e342014a62a4637d5ad49781d091ff6f8e1",
+    "fingerprint": "02f69b6e89934ab541b8454aaeb872adc6a4940d0784389eb92ea8de61bff72c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "solver.Numbers.Q.cast-add@195",
-    "name": "cast-add",
-    "area": "Numbers",
-    "module": "solver.Numbers.Q",
-    "path": "antt/lib/solver/src/Numbers/Q.antt",
-    "line": 195,
-    "statement": "{ℓ} {R : Type ℓ} (F : Field R) → (char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘) → (c d : Q) → cast (add c d) ≡ cast c + cast d",
-    "names": [
-      "+",
-      "solver.Algebra.Field",
-      "solver.Numbers.Q.Q",
-      "solver.Numbers.Q.add",
-      "solver.Numbers.Q.cast",
-      "nat",
-      "Prim.Native.Nat.suc",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡",
-      "std.Logic.≢",
-      "𝟘"
-    ],
-    "fingerprint": "b04742ce543f8526f3b9e4f5af6bc23b6d8f0340448fa57aed00ec7a6a44b0b6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.Q",
-      "name": "cast-add"
-    },
-    "import": "from solver.Numbers.Q use cast-add",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
-    "id": "solver.Numbers.Q.cast-mul@200",
-    "name": "cast-mul",
-    "area": "Numbers",
-    "module": "solver.Numbers.Q",
-    "path": "antt/lib/solver/src/Numbers/Q.antt",
-    "line": 200,
-    "statement": "{ℓ} {R : Type ℓ} (F : Field R) → (char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘) → (c d : Q) → cast (mul c d) ≡ cast c * cast d",
-    "names": [
-      "*",
-      "solver.Algebra.Field",
-      "solver.Numbers.Q.Q",
-      "solver.Numbers.Q.cast",
-      "solver.Numbers.Q.mul",
-      "nat",
-      "Prim.Native.Nat.suc",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡",
-      "std.Logic.≢",
-      "𝟘"
-    ],
-    "fingerprint": "e8d9144b01905b3357aac33b8d93596d37a46f81f3fc83d29b79f1549b8e66db",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.Q",
-      "name": "cast-mul"
-    },
-    "import": "from solver.Numbers.Q use cast-mul",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
   },
   {
     "id": "solver.Numbers.Q.recip-frac@206",
@@ -907,78 +503,6 @@
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "solver.Numbers.Q.cast-inv@209",
-    "name": "cast-inv",
-    "area": "Numbers",
-    "module": "solver.Numbers.Q",
-    "path": "antt/lib/solver/src/Numbers/Q.antt",
-    "line": 209,
-    "statement": "{ℓ} {R : Type ℓ} (F : Field R) → (char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘) → (c : Q) → cast (inv c) ≡ recip (cast c)",
-    "names": [
-      "solver.Algebra.Field",
-      "solver.Numbers.Q.Q",
-      "solver.Numbers.Q.cast",
-      "solver.Numbers.Q.inv",
-      "nat",
-      "recip",
-      "Prim.Native.Nat.suc",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡",
-      "std.Logic.≢",
-      "𝟘"
-    ],
-    "fingerprint": "e7677d63b5302716a4db18c8b3998914b2718f430641b73fc80f0c9951c0a1d7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.Q",
-      "name": "cast-inv"
-    },
-    "import": "from solver.Numbers.Q use cast-inv",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
-    "id": "solver.Numbers.Q.cast-ne-zero@223",
-    "name": "cast-ne-zero",
-    "area": "Numbers",
-    "module": "solver.Numbers.Q",
-    "path": "antt/lib/solver/src/Numbers/Q.antt",
-    "line": 223,
-    "statement": "{ℓ} {R : Type ℓ} (F : Field R) → (char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘) → (c : Q) → ¬ Holds (is_zero c) → cast c ≢ 𝟘",
-    "names": [
-      "solver.Algebra.Field",
-      "solver.Algebra.Holds",
-      "solver.Numbers.Q.Q",
-      "solver.Numbers.Q.cast",
-      "solver.Numbers.Q.is_zero",
-      "nat",
-      "Prim.Native.Nat.suc",
-      "¬",
-      "Prim.Native.Nat.ℕ",
-      "std.Logic.≢",
-      "𝟘"
-    ],
-    "fingerprint": "7451f0d4423250152ea4965f842fbd258c50a2483d0fd5f962449890833d4c6a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.Q",
-      "name": "cast-ne-zero"
-    },
-    "import": "from solver.Numbers.Q use cast-ne-zero",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
   },
   {
     "id": "solver.Numbers.Z.of_is_zero@97",
@@ -1041,45 +565,13 @@
     }
   },
   {
-    "id": "solver.Numbers.Z.cast-neg_nat@120",
-    "name": "cast-neg_nat",
-    "area": "Numbers",
-    "module": "solver.Numbers.Z",
-    "path": "antt/lib/solver/src/Numbers/Z.antt",
-    "line": 120,
-    "statement": "{ℓ} {R : Type ℓ} (A : Ring R) → (n : ℕ) → cast (neg_nat n) ≡ minus (nat n)",
-    "names": [
-      "solver.Algebra.Ring",
-      "solver.Numbers.Z.cast",
-      "minus",
-      "nat",
-      "solver.Numbers.Z.neg_nat",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "7dfd7f7c0f0e742752c296f4490f316e70371b46fba7fa9100c6a923cf66c191",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.Z",
-      "name": "cast-neg_nat"
-    },
-    "import": "from solver.Numbers.Z use cast-neg_nat",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
     "id": "solver.Numbers.Z.cast-sub_nat@124",
     "name": "cast-sub_nat",
     "area": "Numbers",
     "module": "solver.Numbers.Z",
     "path": "antt/lib/solver/src/Numbers/Z.antt",
     "line": 124,
-    "statement": "{ℓ} {R : Type ℓ} (A : Ring R) → (m n k : ℕ) → n Nat.- m ≡ k → cast (sub_nat m n k) ≡ nat m + minus (nat n)",
+    "statement": "{ℓ} {R : Type ℓ} (A : Ring R) → (m n k : ℕ) → n Nat.- m ≡ k → cast A (sub_nat m n k) ≡ nat m + minus (nat n)",
     "names": [
       "+",
       "Nat.-",
@@ -1091,208 +583,12 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "8c3f34d53419ff2a05300c7492936edfb71769108535507a092d5a61c96e9313",
+    "fingerprint": "d7112d29133635ce09f269ed1d196e7b426b4c48d5663df5eeb7a12be38a07c0",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "solver.Numbers.Z.cast-minus_one@132",
-    "name": "cast-minus_one",
-    "area": "Numbers",
-    "module": "solver.Numbers.Z",
-    "path": "antt/lib/solver/src/Numbers/Z.antt",
-    "line": 132,
-    "statement": "{ℓ} {R : Type ℓ} (A : Ring R) → cast minus_one ≡ minus 𝟙",
-    "names": [
-      "solver.Algebra.Ring",
-      "solver.Numbers.Z.cast",
-      "minus",
-      "solver.Numbers.Z.minus_one",
-      "std.Path.≡",
-      "𝟙"
-    ],
-    "fingerprint": "85fc22fd377a2c48777e2fdb5a3dc9dd34d060b10ba61ca12ca13bee6afb40ba",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.Z",
-      "name": "cast-minus_one"
-    },
-    "import": "from solver.Numbers.Z use cast-minus_one",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
-    "id": "solver.Numbers.Z.cast-neg@135",
-    "name": "cast-neg",
-    "area": "Numbers",
-    "module": "solver.Numbers.Z",
-    "path": "antt/lib/solver/src/Numbers/Z.antt",
-    "line": 135,
-    "statement": "{ℓ} {R : Type ℓ} (A : Ring R) → (c : Z) → cast (neg c) ≡ minus (cast c)",
-    "names": [
-      "solver.Algebra.Ring",
-      "solver.Numbers.Z.Z",
-      "solver.Numbers.Z.cast",
-      "minus",
-      "solver.Numbers.Z.neg",
-      "std.Path.≡"
-    ],
-    "fingerprint": "c671c4fcbb4ecab61d06bce23cdbd96f0683b27ffd0b14e5981ca9f2fb8e8785",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.Z",
-      "name": "cast-neg"
-    },
-    "import": "from solver.Numbers.Z use cast-neg",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
-    "id": "solver.Numbers.Z.cast-add@139",
-    "name": "cast-add",
-    "area": "Numbers",
-    "module": "solver.Numbers.Z",
-    "path": "antt/lib/solver/src/Numbers/Z.antt",
-    "line": 139,
-    "statement": "{ℓ} {R : Type ℓ} (A : Ring R) → (c d : Z) → cast (add c d) ≡ cast c + cast d",
-    "names": [
-      "+",
-      "solver.Algebra.Ring",
-      "solver.Numbers.Z.Z",
-      "solver.Numbers.Z.add",
-      "solver.Numbers.Z.cast",
-      "std.Path.≡"
-    ],
-    "fingerprint": "93890fc2ea45c57c35b94b831dc26238a449915faf36faac494846f8c4ef992e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.Z",
-      "name": "cast-add"
-    },
-    "import": "from solver.Numbers.Z use cast-add",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
-    "id": "solver.Numbers.Z.cast-mul@148",
-    "name": "cast-mul",
-    "area": "Numbers",
-    "module": "solver.Numbers.Z",
-    "path": "antt/lib/solver/src/Numbers/Z.antt",
-    "line": 148,
-    "statement": "{ℓ} {R : Type ℓ} (A : Ring R) → (c d : Z) → cast (mul c d) ≡ cast c * cast d",
-    "names": [
-      "*",
-      "solver.Algebra.Ring",
-      "solver.Numbers.Z.Z",
-      "solver.Numbers.Z.cast",
-      "solver.Numbers.Z.mul",
-      "std.Path.≡"
-    ],
-    "fingerprint": "6089db30ea38e48e815a0e50330f373092f9d319f134763fc3c75db03a00cf91",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.Z",
-      "name": "cast-mul"
-    },
-    "import": "from solver.Numbers.Z use cast-mul",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
-    "id": "solver.Numbers.Z.cast-div_nat@161",
-    "name": "cast-div_nat",
-    "area": "Numbers",
-    "module": "solver.Numbers.Z",
-    "path": "antt/lib/solver/src/Numbers/Z.antt",
-    "line": 161,
-    "statement": "{ℓ} {R : Type ℓ} (A : Ring R) → (c : Z) (d : ℕ) → abs c Nat./ d Nat.* d ≡ abs c → cast (div_nat c d) * nat d ≡ cast c",
-    "names": [
-      "*",
-      "Nat.*",
-      "Nat./",
-      "solver.Algebra.Ring",
-      "solver.Numbers.Z.Z",
-      "solver.Numbers.Z.abs",
-      "solver.Numbers.Z.cast",
-      "solver.Numbers.Z.div_nat",
-      "nat",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "610a97b95b75ba6c8d0b98d69a8fcfa332920fd943ca4d88c394b0ae833fb9a6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.Z",
-      "name": "cast-div_nat"
-    },
-    "import": "from solver.Numbers.Z use cast-div_nat",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
-  },
-  {
-    "id": "solver.Numbers.Z.cast-ne-zero@169",
-    "name": "cast-ne-zero",
-    "area": "Numbers",
-    "module": "solver.Numbers.Z",
-    "path": "antt/lib/solver/src/Numbers/Z.antt",
-    "line": 169,
-    "statement": "{ℓ} {R : Type ℓ} (A : Ring R) → ((n : ℕ) → nat (suc n) ≢ 𝟘) → (c : Z) → ¬ Holds (is_zero c) → cast c ≢ 𝟘",
-    "names": [
-      "solver.Algebra.Holds",
-      "solver.Algebra.Ring",
-      "solver.Numbers.Z.Z",
-      "solver.Numbers.Z.cast",
-      "solver.Numbers.Z.is_zero",
-      "nat",
-      "Prim.Native.Nat.suc",
-      "¬",
-      "Prim.Native.Nat.ℕ",
-      "std.Logic.≢",
-      "𝟘"
-    ],
-    "fingerprint": "4bd715e50aae520cb1efb5e5fc987f0e9871e690a034386661e50389e12a8a6f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.Z",
-      "name": "cast-ne-zero"
-    },
-    "import": "from solver.Numbers.Z use cast-ne-zero",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
   },
   {
     "id": "solver.Numbers.Z.apart@174",
@@ -1317,39 +613,5 @@
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "solver.Numbers.Z.cast_injective@181",
-    "name": "cast_injective",
-    "area": "Numbers",
-    "module": "solver.Numbers.Z",
-    "path": "antt/lib/solver/src/Numbers/Z.antt",
-    "line": 181,
-    "statement": "{ℓ} {R : Type ℓ} (A : Ring R) → ((n : ℕ) → nat (suc n) ≢ 𝟘) → (c d : Z) → cast c ≡ cast d → c ≡ d",
-    "names": [
-      "solver.Algebra.Ring",
-      "solver.Numbers.Z.Z",
-      "solver.Numbers.Z.cast",
-      "nat",
-      "Prim.Native.Nat.suc",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡",
-      "std.Logic.≢",
-      "𝟘"
-    ],
-    "fingerprint": "7b0d18770af0bdb6e15c29e02133e4ac4b4a35257e0812979a6097ed52e93736",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "solver.Numbers.Z",
-      "name": "cast_injective"
-    },
-    "import": "from solver.Numbers.Z use cast_injective",
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
   }
 ]

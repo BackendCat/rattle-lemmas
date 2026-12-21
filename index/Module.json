@@ -70,7 +70,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 140,
-    "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (p : Poly T.C) (i : ℕ) (s : Sum T.C) → total (keep p i s) ≡ v p • at 𝟘 τ i + total s",
+    "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (p : Poly T.C) (i : ℕ) (s : Sum T.C) → total V ρ σ τ (keep p i s) ≡ v V ρ σ τ p • at 𝟘 τ i + (total V ρ σ τ) s",
     "names": [
       "+",
       "std.List.List",
@@ -87,7 +87,7 @@
       "std.Path.≡",
       "solver.Module.𝟘"
     ],
-    "fingerprint": "6c5dfd172b2b92a598447805a618d9fde9cd919cc0420cd34d48ff98377fb262",
+    "fingerprint": "52273bfbda61dfdfb5e3142add8fbe306ce67ebd08e7dc62bc6424ed708c8050",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -101,7 +101,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 145,
-    "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (p : Poly T.C) (i : ℕ) (rest : Sum T.C → Sum T.C) (x : M) → ((t : Sum T.C) → total (rest t) ≡ x + total t) → (t : Sum T.C) → total (merge T p i rest t) ≡ v p • at 𝟘 τ i + x + total t",
+    "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (p : Poly T.C) (i : ℕ) (rest : Sum T.C → Sum T.C) (x : M) → ((t : Sum T.C) → total V ρ σ τ (rest t) ≡ x + (total V ρ σ τ) t) → (t : Sum T.C) → total V ρ σ τ (merge T p i rest t) ≡ v V ρ σ τ p • at 𝟘 τ i + x + (total V ρ σ τ) t",
     "names": [
       "+",
       "std.List.List",
@@ -118,7 +118,7 @@
       "std.Path.≡",
       "solver.Module.𝟘"
     ],
-    "fingerprint": "491d32705c64a7af7c2b81f6301335c9dc7478eab0db2bd535d2eb7c2ede7a5e",
+    "fingerprint": "24df9c7401f4493d32d9e4cca7484325ceb511cbda3cc759350ef613a9a31136",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -132,7 +132,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 162,
-    "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (s t : Sum T.C) → total (add T s t) ≡ total s + total t",
+    "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (s t : Sum T.C) → total V ρ σ τ (add T s t) ≡ total V ρ σ τ s + (total V ρ σ τ) t",
     "names": [
       "+",
       "std.List.List",
@@ -144,7 +144,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "3069d296ccadf09a10d361deb51f6ad154c57116added02ad8b3c36faa4c5a2c",
+    "fingerprint": "4173c07dad76638992b4775e6320858e51df0c8bce069b6d83b5871684b871d6",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -158,7 +158,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 166,
-    "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (p : Poly T.C) (s : Sum T.C) → total (scale T p s) ≡ v p • total s",
+    "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (p : Poly T.C) (s : Sum T.C) → total V ρ σ τ (scale T p s) ≡ v V ρ σ τ p • (total V ρ σ τ) s",
     "names": [
       "std.List.List",
       "Module",
@@ -172,7 +172,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "24146623de1cd1fa5c7ed2f579976771a8253e07499dac029bd260063ba8cfda",
+    "fingerprint": "8fd1c43e16a24e16de16db3db71ace106418ecf014c656546db6178203c5cc04",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -186,7 +186,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 174,
-    "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → v (Poly.constant T.K T.K.one) ≡ T.S.𝟙",
+    "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → v V ρ σ τ (Poly.constant T.K T.K.one) ≡ T.S.𝟙",
     "names": [
       "std.List.List",
       "Module",
@@ -196,7 +196,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "cef1368d703c02439fb131b9b1e2a7b4d93b2ae27372aa12631b0f0e1e2ca662",
+    "fingerprint": "63118b3fa23a6f829a7af4e0aa0eb6aefccd8460837174434ad5ed3832a7b754",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -210,7 +210,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 177,
-    "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (s : Sum T.C) {x : M} → total s ≡ x → total (scale T (minus_one T) s) ≡ neg x",
+    "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (s : Sum T.C) {x : M} → total V ρ σ τ s ≡ x → total V ρ σ τ (scale T (minus_one T) s) ≡ neg x",
     "names": [
       "std.List.List",
       "Module",
@@ -223,7 +223,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "62f7ba3671908c7efc49e91e10396334b7dade18ddb2813e97aff7f181a6ed23",
+    "fingerprint": "69ea518d912b98e7ccc79dbf4b68f1d7fb678fb72906707f95d82a6a5d895420",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -237,7 +237,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 183,
-    "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (a : Vector) → total (sum_of T a) ≡ vector ρ σ τ a",
+    "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (a : Vector) → total V ρ σ τ (sum_of T a) ≡ vector V ρ σ τ a",
     "names": [
       "std.List.List",
       "Module",
@@ -249,7 +249,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "4e90bbd8acee93102b27e174d4f25b60fb8cb81312c344373bb34a6f57371ee7",
+    "fingerprint": "a097f0b5c1882d779ecd45eefd8d8e499e82d805de854a2f27e62afaca04146c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -263,7 +263,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 195,
-    "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (s t : Sum T.C) → IsEq (order T s t) → total s ≡ total t",
+    "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (s t : Sum T.C) → IsEq (order T s t) → total V ρ σ τ s ≡ total V ρ σ τ t",
     "names": [
       "solver.Algebra.IsEq",
       "std.List.List",
@@ -275,7 +275,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "34a843cacbbfc10c34cdbe547dad7efd59f4f2e3b451c22548336801db992b4f",
+    "fingerprint": "ee3428f255fe5236e372533f309ae3a0c564cd9a2e24c5c5866ec996d9cafaa2",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -289,7 +289,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 205,
-    "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (a b : Vector) → Alike T a b → vector ρ σ τ a ≡ vector ρ σ τ b",
+    "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (a b : Vector) → Alike T a b → vector V ρ σ τ a ≡ vector V ρ σ τ b",
     "names": [
       "solver.Module.Alike",
       "std.List.List",
@@ -300,7 +300,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "3904a021c7f9300d4743af503cbd677067a1812fc74a3f4fd4b04352a13cdd31",
+    "fingerprint": "25973a6f704fac47d8f6f6c8eb707df92723c30fa496ed0628b6d2afa3f53145",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

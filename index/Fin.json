@@ -1105,7 +1105,7 @@
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
     "line": 232,
-    "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (z : motive (Fin.zero n)) (s : (i : Fin n) → motive (Fin.succ i)) → cases z s (Fin.zero n) ≡ z",
+    "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (z : motive (Fin.zero n)) (s : (i : Fin n) → motive (Fin.succ i)) → cases motive z s (Fin.zero n) ≡ z",
     "names": [
       "std.Nat.Fin",
       "Fin.succ",
@@ -1115,7 +1115,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "fdb9862cfac33c5fdfc74b7cd0aeb2c0860024202db1786a4339a4b145e1267e",
+    "fingerprint": "1fd7d583304b66d1bd23cbab96d4c481d5be5268a2f259669edfbec902925493",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1137,7 +1137,7 @@
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
     "line": 237,
-    "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (z : motive (Fin.zero n)) (s : (i : Fin n) → motive (Fin.succ i)) (i : Fin n) → cases z s (Fin.succ i) ≡ s i",
+    "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (z : motive (Fin.zero n)) (s : (i : Fin n) → motive (Fin.succ i)) (i : Fin n) → cases motive z s (Fin.succ i) ≡ s i",
     "names": [
       "std.Nat.Fin",
       "Fin.succ",
@@ -1147,7 +1147,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "16240eec7fbb803316c3ff9889f9690bd9828a4b08adf18a21abf30559cd1db1",
+    "fingerprint": "eab109c66b1be225b3ccf487092c0825adcc07d30950481bb603ec1643fadb79",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1169,7 +1169,7 @@
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
     "line": 252,
-    "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (z : motive (Fin.zero n)) (s : (i : Fin n) → motive (cast_succ i) → motive (Fin.succ i)) → induction z s (Fin.zero n) ≡ z",
+    "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (z : motive (Fin.zero n)) (s : (i : Fin n) → motive (cast_succ i) → motive (Fin.succ i)) → induction motive z s (Fin.zero n) ≡ z",
     "names": [
       "std.Nat.Fin",
       "Fin.succ",
@@ -1180,7 +1180,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "5958b1dccbe9ddaddb332d55753a9e6794c61014919cf0b509e814660244e4e6",
+    "fingerprint": "0cae385a4693259d764f5d743ca2385933aabd874a9e29d5a8e929d17da23a2b",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1202,7 +1202,7 @@
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
     "line": 258,
-    "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (z : motive (Fin.zero n)) (s : (i : Fin n) → motive (cast_succ i) → motive (Fin.succ i)) (i : Fin n) → induction z s (Fin.succ i) ≡ s i (induction z s (cast_succ i))",
+    "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (z : motive (Fin.zero n)) (s : (i : Fin n) → motive (cast_succ i) → motive (Fin.succ i)) (i : Fin n) → induction motive z s (Fin.succ i) ≡ s i (induction motive z s (cast_succ i))",
     "names": [
       "std.Nat.Fin",
       "Fin.succ",
@@ -1213,7 +1213,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "30b7cc938a6f65d9de7f5663b77cf45b9f4e4c5f34c6cd0e66a806470932e612",
+    "fingerprint": "cf8ccf1f6a700f6949287ae8c782fecc932db3f3894c07fd3145f98bfd4366ba",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1235,7 +1235,7 @@
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
     "line": 281,
-    "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (l : motive (last n)) (c : (i : Fin n) → motive (cast_succ i)) (e : n ≡ n) → last_cases_on l c (last n) (inl e) ≡ l",
+    "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (l : motive (last n)) (c : (i : Fin n) → motive (cast_succ i)) (e : n ≡ n) → last_cases_on motive l c (last n) (inl e) ≡ l",
     "names": [
       "std.Nat.Fin",
       "std.Fin.cast_succ",
@@ -1246,7 +1246,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "98b9f08758130cb07374ccf8b5253a22dfe06a27c2f5bbccb35aa883bf13813d",
+    "fingerprint": "6f526f96446c0808a478771cfe8541f5f3aca53fdebda7cd3c382275b88a7204",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1260,7 +1260,7 @@
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
     "line": 289,
-    "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (l : motive (last n)) (c : (i : Fin n) → motive (cast_succ i)) (i : Fin n) → last_cases_on l c (cast_succ i) (inr i.1) ≡ c i",
+    "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (l : motive (last n)) (c : (i : Fin n) → motive (cast_succ i)) (i : Fin n) → last_cases_on motive l c (cast_succ i) (inr i.1) ≡ c i",
     "names": [
       "std.Nat.Fin",
       "std.Fin.cast_succ",
@@ -1271,7 +1271,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "18ed915efbe55cb6885cf962161ee04e419722a6f2b1a8835a03c3ad9b7b1d37",
+    "fingerprint": "a3b641ab2fd8b87029a43aa9a616d03c00dddea3578bffaddacc79399fa3a3be",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1285,7 +1285,7 @@
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
     "line": 297,
-    "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (l : motive (last n)) (c : (i : Fin n) → motive (cast_succ i)) → last_cases l c (last n) ≡ l",
+    "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (l : motive (last n)) (c : (i : Fin n) → motive (cast_succ i)) → last_cases motive l c (last n) ≡ l",
     "names": [
       "std.Nat.Fin",
       "std.Fin.cast_succ",
@@ -1295,7 +1295,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "da915a0c09c53cf5e827160b045e6764c9f05883daced9078d16f7b02dcd012b",
+    "fingerprint": "632e013b9acee51ca05f41cd019699a720244fbac8d0d7849b40ed4510e753b7",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1317,7 +1317,7 @@
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
     "line": 303,
-    "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (l : motive (last n)) (c : (i : Fin n) → motive (cast_succ i)) (i : Fin n) → last_cases l c (cast_succ i) ≡ c i",
+    "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (l : motive (last n)) (c : (i : Fin n) → motive (cast_succ i)) (i : Fin n) → last_cases motive l c (cast_succ i) ≡ c i",
     "names": [
       "std.Nat.Fin",
       "std.Fin.cast_succ",
@@ -1327,7 +1327,7 @@
       "std.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "cdbe11766266cc56c8e60cf7ad37f78e406b2ccf81941d22e6cfca28c2cbd63f",
+    "fingerprint": "c00b0f90b7d34bad5dbd36162b9dd22911e7bb099871c268ad1d97f428ea5204",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

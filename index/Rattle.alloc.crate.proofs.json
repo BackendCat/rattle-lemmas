@@ -659,7 +659,7 @@
     "module": "Rattle.alloc.crate.proofs.Boxed.Laws",
     "path": "rattle/library/alloc/proofs/Boxed/Laws.antt",
     "line": 349,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ {id : ℕ} (it : Defines id (box_meaning S.declarations)) (c : Concrete) (X : Members {𝓁}) → ⦃B : HasBuiltins⦄ → (κ : Lifetime) (τ : Token) (T A : Name) (γ : ℕ) (self : Value) (a x : Model) (p : Pointer) (alloc : Value) → τ.lifetime ⊑ κ → κ ⊑ life_of A → opened_mut κ (Box T A) γ self (halved τ) ∗ points c whole (pointer_of self) (box_to c p alloc) ∗ own A a alloc ∗ boxed X T A a x p ∗ alive (halved τ) ⇛ exists λ ε. own (Mut κ T) (mut ε x) (ptr p) ∗ observed (λ π. π γ ≡ π ε) ∗ alive τ",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ {id : ℕ} (it : Defines id (box_meaning S.declarations)) (c : Concrete) (X : Members {𝓁}) → ⦃B : HasBuiltins⦄ → (κ : Lifetime) (τ : Token) (T A : Name) (γ : ℕ) (self : Value) (a x : Model) (p : Pointer) (alloc : Value) → τ.lifetime ⊑ κ → κ ⊑ life_of A → opened_mut κ (Box it c X T A) γ self (halved τ) ∗ points c whole (pointer_of self) (box_to c p alloc) ∗ own A a alloc ∗ boxed X T A a x p ∗ alive (halved τ) ⇛ exists λ ε. own (Mut κ T) (mut ε x) (ptr p) ∗ observed (λ π. π γ ≡ π ε) ∗ alive τ",
     "names": [
       "Rattle.alloc.crate.proofs.Boxed.Laws.Box",
       "RattleLanguage.Types.Concrete",
@@ -697,7 +697,7 @@
       "RattleOwnership.Lifetime.⊑",
       "𝓁"
     ],
-    "fingerprint": "7c2e4e12f180424c21e51e99bf453b53a0c49f74e1f9bc38e1e5bc0c9083968c",
+    "fingerprint": "d9e8cd348106aaf6d75487c21056e41edb9c0935be53e5fabb5bc542d9751a89",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1139,7 +1139,7 @@
     "module": "Rattle.alloc.crate.proofs.Slot.Facts",
     "path": "rattle/library/alloc/proofs/Slot/Facts.antt",
     "line": 65,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ ⦃B : HasBuiltins⦄ {V : Type 0} (decode : Ends → Model → V) (Holds : V → Type 0) → (ms : List Model) (π : Ends) → EachFull ms π → All (contents (map (decode_slot decode π) ms)) Holds",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ ⦃B : HasBuiltins⦄ {V : Type 0} (decode : Ends → Model → V) (Holds : V → Type 0) → (ms : List Model) (π : Ends) → EachFull decode Holds ms π → All (contents (map (decode_slot decode π) ms)) Holds",
     "names": [
       "Rattle.alloc.specs.Vec.All",
       "Rattle.alloc.crate.proofs.Slot.Facts.EachFull",
@@ -1153,7 +1153,7 @@
       "Rattle.core.specs.Unsafe.Slot.Owning.decode",
       "std.List.map"
     ],
-    "fingerprint": "5ef87b35bef190a5093bbbbf395b2f86ad8e389f26410c27064a11ed395a0ea2",
+    "fingerprint": "e384009d128c02386d5f81802e9f00ddd670578bb68617bcfb7fa6e9450c631b",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1573,7 +1573,7 @@
     "module": "Rattle.alloc.crate.proofs.Vec.Calls",
     "path": "rattle/library/alloc/proofs/Vec/Calls.antt",
     "line": 223,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (T : SourceType) → IsCalled contracts.ptr-impl-NonNull-T-as_ptr-contract → IsLive T → (p : Pointer) → CanCall B τ t (callee_at contracts.ptr-impl-NonNull-T-as_ptr-contract S.declarations (record { T = T })) [ (non_null_type, ptr p) ] emp (λ v. truth (v ≡ ptr p)) raw_pointer_type",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (T : SourceType) → IsCalled G B τ t suits used uses contracts.ptr-impl-NonNull-T-as_ptr-contract → IsLive G B τ t suits used uses T → (p : Pointer) → CanCall B τ t (callee_at contracts.ptr-impl-NonNull-T-as_ptr-contract S.declarations (record { T = T })) [ (non_null_type, ptr p) ] emp (λ v. truth (v ≡ ptr p)) raw_pointer_type",
     "names": [
       "RattleDescriptions.Use.Basics",
       "RattleStatements.Goal.Budget",
@@ -1602,7 +1602,7 @@
       "RattleAssertions.Quantifiers.truth",
       "std.Path.≡"
     ],
-    "fingerprint": "cf61902e47ab09c9d9c70244e881da9a64afa2929a11ca802c4c28d954c67bc9",
+    "fingerprint": "5843c7e3764151d51e2ee40e32e4fafb7292e53032949a6dd8ffa15624ed8afb",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1616,7 +1616,7 @@
     "module": "Rattle.alloc.crate.proofs.Vec.Calls",
     "path": "rattle/library/alloc/proofs/Vec/Calls.antt",
     "line": 246,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (T : SourceType) → IsCalled private.vec-slot-contract → (p : Pointer) (count : ℕ) (in_space : IsAddressable (element T.name p count)) → CanCall B τ t (callee_at private.vec-slot-contract S.declarations (record { T = T })) [ (non_null_type, ptr p), (usize_type, a_usize count) ] emp (λ v. truth (v ≡ ptr (element T.name p count))) raw_pointer_type",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (T : SourceType) → IsCalled G B τ t suits used uses private.vec-slot-contract → (p : Pointer) (count : ℕ) (in_space : IsAddressable (element T.name p count)) → CanCall B τ t (callee_at private.vec-slot-contract S.declarations (record { T = T })) [ (non_null_type, ptr p), (usize_type, a_usize count) ] emp (λ v. truth (v ≡ ptr (element T.name p count))) raw_pointer_type",
     "names": [
       "RattleDescriptions.Use.Basics",
       "RattleStatements.Goal.Budget",
@@ -1649,7 +1649,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "98f4036ee98322d3a73a64924c06764d85ffc577298c154400483e3c56efbc0c",
+    "fingerprint": "f0a7117b7d192eaf75e3ce7b9d0c0e4749376e1bd992eb198ddb2a5d901c5124",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1663,7 +1663,7 @@
     "module": "Rattle.alloc.crate.proofs.Vec.Calls",
     "path": "rattle/library/alloc/proofs/Vec/Calls.antt",
     "line": 356,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → ⦃free : MayAllocate B.wanted.may⦄ (T : SourceType) → IsCalled own_contracts.alloc-allocate-contract → FindsAlive G B (allocator_stage {𝓁}) → (count : ℕ) → CanCall B τ t (callee_at own_contracts.alloc-allocate-contract S.declarations (record { T = T })) [ (usize_type, a_usize count) ] emp (λ v. let p = pointer_of v in given ((v ≡ ptr p) × IsCapacity (concrete_of T.name) count) (rooms T.name p count ∗ mean (allocation T.name p count))) non_null_type",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → ⦃free : MayAllocate B.wanted.may⦄ (T : SourceType) → IsCalled G B τ t suits used uses own_contracts.alloc-allocate-contract → FindsAlive G B (allocator_stage {𝓁}) → (count : ℕ) → CanCall B τ t (callee_at own_contracts.alloc-allocate-contract S.declarations (record { T = T })) [ (usize_type, a_usize count) ] emp (λ v. let p = pointer_of v in given ((v ≡ ptr p) × IsCapacity (concrete_of T.name) count) (rooms T.name p count ∗ mean (allocation T.name p count))) non_null_type",
     "names": [
       "RattleDescriptions.Use.Basics",
       "RattleStatements.Goal.Budget",
@@ -1707,7 +1707,7 @@
       "std.Path.≡",
       "𝓁"
     ],
-    "fingerprint": "674034f0876f8cc76b984f06b711926d6a04d804c734e7597cc8523452bfc2d3",
+    "fingerprint": "802463319cc0bf1b301c934218b7e5f0372bb21c11d83c95a45b0ed2ae5371c5",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1721,7 +1721,7 @@
     "module": "Rattle.alloc.crate.proofs.Vec.Calls",
     "path": "rattle/library/alloc/proofs/Vec/Calls.antt",
     "line": 410,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (T : SourceType) → IsCalled own_contracts.alloc-max_count-contract → CanCall B τ t (callee_at own_contracts.alloc-max_count-contract S.declarations (record { T = T })) [] emp (λ v. truth ((most : ℕ) × (v ≡ a_usize most) × IsCapacity (concrete_of T.name) most)) usize_type",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (T : SourceType) → IsCalled G B τ t suits used uses own_contracts.alloc-max_count-contract → CanCall B τ t (callee_at own_contracts.alloc-max_count-contract S.declarations (record { T = T })) [] emp (λ v. truth ((most : ℕ) × (v ≡ a_usize most) × IsCapacity (concrete_of T.name) most)) usize_type",
     "names": [
       "RattleDescriptions.Use.Basics",
       "RattleStatements.Goal.Budget",
@@ -1751,7 +1751,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "3cba73be9f30905742c023d17f78c483637e813dfbedb78f844f4f7e1069f1c9",
+    "fingerprint": "2b5445fb1535bcabec7f3172f22661746f78e7771f995e87042c7656fa6b9b53",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1765,7 +1765,7 @@
     "module": "Rattle.alloc.crate.proofs.Vec.Calls",
     "path": "rattle/library/alloc/proofs/Vec/Calls.antt",
     "line": 426,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (T : SourceType) → IsCalled private.vec-buffer-dangling_address-contract → CanCall B τ t (callee_at private.vec-buffer-dangling_address-contract S.declarations (record { T = T })) [] emp (λ v. truth ((address : ℕ) × (v ≡ a_usize address) × Dangles T.name address)) usize_type",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (T : SourceType) → IsCalled G B τ t suits used uses private.vec-buffer-dangling_address-contract → CanCall B τ t (callee_at private.vec-buffer-dangling_address-contract S.declarations (record { T = T })) [] emp (λ v. truth ((address : ℕ) × (v ≡ a_usize address) × Dangles T.name address)) usize_type",
     "names": [
       "RattleDescriptions.Use.Basics",
       "RattleStatements.Goal.Budget",
@@ -1794,7 +1794,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "22e1c532d305a89a3977fbe66b6bc88a7ee6c63d59574c67e9986054834cfa55",
+    "fingerprint": "2d5413fd3b4430e81ab01f9586773cab6fabb21c40a32f2cb24337129b49a709",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1808,7 +1808,7 @@
     "module": "Rattle.alloc.crate.proofs.Vec.Calls",
     "path": "rattle/library/alloc/proofs/Vec/Calls.antt",
     "line": 440,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → ⦃free : MayAllocate B.wanted.may⦄ (T : SourceType) → IsCalled own_contracts.alloc-allocate_zeroed-contract → IsLive T → FindsAlive G B (allocator_stage {𝓁}) → (count : ℕ) → CanCall B τ t (callee_at own_contracts.alloc-allocate_zeroed-contract S.declarations (record { T = T })) [ (usize_type, a_usize count) ] emp (λ v. let p = pointer_of v in given ((v ≡ ptr p) × IsCapacity (concrete_of T.name) count) (zero_places T.name p count ∗ mean (allocation T.name p count))) non_null_type",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → ⦃free : MayAllocate B.wanted.may⦄ (T : SourceType) → IsCalled G B τ t suits used uses own_contracts.alloc-allocate_zeroed-contract → IsLive G B τ t suits used uses T → FindsAlive G B (allocator_stage {𝓁}) → (count : ℕ) → CanCall B τ t (callee_at own_contracts.alloc-allocate_zeroed-contract S.declarations (record { T = T })) [ (usize_type, a_usize count) ] emp (λ v. let p = pointer_of v in given ((v ≡ ptr p) × IsCapacity (concrete_of T.name) count) (zero_places T.name p count ∗ mean (allocation T.name p count))) non_null_type",
     "names": [
       "RattleDescriptions.Use.Basics",
       "RattleStatements.Goal.Budget",
@@ -1853,7 +1853,7 @@
       "std.Path.≡",
       "𝓁"
     ],
-    "fingerprint": "94edac414926b2002949f3866f5dad6eb7fbf50d3c3fabe3418dc68a2b928afd",
+    "fingerprint": "6939171449212008b870392ce829e1209affaa46dcb412fc9e5694f2b5885a2a",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1867,7 +1867,7 @@
     "module": "Rattle.alloc.crate.proofs.Vec.Calls",
     "path": "rattle/library/alloc/proofs/Vec/Calls.antt",
     "line": 535,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (ty : Ty) (Seen : Model × Value → Assertion) (F : Value → Assertion) (v : Value) → UsesResult → ((u : Value) → HasType (scalar ty) u → HasType raw_pointer_type u) → HasType (concrete_of (Answer ty)) v → (exists λ (o : Model × Value). given (v ≡ o.1) (own (Answer ty) o.0 v) ∗ Seen o ∗ F o.1) ⊢ answered ty (λ p. F (ok ty p)) (λ e. F (err ty e)) v",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (ty : Ty) (Seen : Model × Value → Assertion) (F : Value → Assertion) (v : Value) → UsesResult G B τ t suits used uses → ((u : Value) → HasType (scalar ty) u → HasType raw_pointer_type u) → HasType (concrete_of (Answer ty)) v → (exists λ (o : Model × Value). given (v ≡ o.1) (own (Answer ty) o.0 v) ∗ Seen o ∗ F o.1) ⊢ answered ty (λ p. F (ok ty p)) (λ e. F (err ty e)) v",
     "names": [
       "Rattle.alloc.crate.proofs.Vec.Calls.Answer",
       "RattleAssertions.Assertion.Assertion",
@@ -1902,7 +1902,7 @@
       "std.Path.≡",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "0964eb52ea8a051cf3f26319b0f1f8dd5e1b1bff2f1f89099b2f1d7fdd42742c",
+    "fingerprint": "1bbacfe245cb6b1336d05a57f21dff976443d6f00e38bb259b41e511e028cf0f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -1916,7 +1916,7 @@
     "module": "Rattle.alloc.crate.proofs.Vec.Calls",
     "path": "rattle/library/alloc/proofs/Vec/Calls.antt",
     "line": 625,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (x : Generics) (κ : Lifetime) (a : Model) (r : Pointer) (lasts : τ.lifetime ⊑ meet κ B.witnesses.during) → AreMet G B.wanted.is_total B.witnesses (bound x) → IsCalled private.vec-buffer-reallocate-contract → (old : Pointer) (old_capacity capacity : ℕ) (models : List Model) → length models ≤ capacity → CanCall B τ t (callee_at private.vec-buffer-reallocate-contract S.declarations (for_moving x)) [ (reference, ptr r), (non_null_type, ptr old), (usize_type, a_usize old_capacity), (usize_type, a_usize capacity), ] (allocator ∗ block old old_capacity models) (λ v. exists λ (o : Model × Value). let at = buffer x.A-Allocator.heap x.A-Allocator.Extra x.T.name x.A.name a in given (v ≡ o.1) (own (Answer Ty.non_null) o.0 v) ∗ observed (λ _. Unit {𝓁}) ∗ mean (ok_or o.1 (λ p. at p capacity models) (at old old_capacity models))) (concrete_of (Answer Ty.non_null))",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → (x : Generics) (κ : Lifetime) (a : Model) (r : Pointer) (lasts : τ.lifetime ⊑ meet κ B.witnesses.during) → AreMet G B.wanted.is_total B.witnesses (bound x) → IsCalled G B τ t suits used uses private.vec-buffer-reallocate-contract → (old : Pointer) (old_capacity capacity : ℕ) (models : List Model) → length models ≤ capacity → CanCall B τ t (callee_at private.vec-buffer-reallocate-contract S.declarations (for_moving x)) [ (reference, ptr r), (non_null_type, ptr old), (usize_type, a_usize old_capacity), (usize_type, a_usize capacity), ] (allocator G B τ t suits used uses x κ a r lasts ∗ (block G B τ t suits used uses x κ a r lasts) old old_capacity models) (λ v. exists λ (o : Model × Value). let at = buffer x.A-Allocator.heap x.A-Allocator.Extra x.T.name x.A.name a in given (v ≡ o.1) (own (Answer Ty.non_null) o.0 v) ∗ observed (λ _. Unit {𝓁}) ∗ mean (ok_or o.1 (λ p. at p capacity models) (at old old_capacity models))) (concrete_of (Answer Ty.non_null))",
     "names": [
       "Rattle.alloc.crate.proofs.Vec.Calls.Answer",
       "RattleStatements.Goal.AreMet",
@@ -1974,7 +1974,7 @@
       "RattleOwnership.Lifetime.⊑",
       "𝓁"
     ],
-    "fingerprint": "af9835ba51ada863892a08baa061e640ec47ae61f0c868c62a456d24b98ddea7",
+    "fingerprint": "dfc3e68b428cc64f9550ce44cfe4beef86ba7b157d4773d29163ab6a364b4342",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -2302,7 +2302,7 @@
     "module": "Rattle.alloc.crate.proofs.Vec.Facts",
     "path": "rattle/library/alloc/proofs/Vec/Facts.antt",
     "line": 58,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ ⦃B : HasBuiltins⦄ {V : Type 0} (decode : Ends → Model → V) (Holds : V → Type 0) → (m : Model) (π : Ends) → of_elements m π → All (decode_list decode π m) Holds",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ ⦃B : HasBuiltins⦄ {V : Type 0} (decode : Ends → Model → V) (Holds : V → Type 0) → (m : Model) (π : Ends) → of_elements decode Holds m π → All (decode_list decode π m) Holds",
     "names": [
       "Rattle.alloc.specs.Vec.All",
       "RattleOwnership.Ends.Ends",
@@ -2313,7 +2313,7 @@
       "RattleOwnership.References.decode_list",
       "Rattle.alloc.crate.proofs.Vec.Facts.of_elements"
     ],
-    "fingerprint": "3e99ae584499e5104fe70050e5cc161898859eabc2779cfa3b9f02594bdbfaf5",
+    "fingerprint": "62bd03e35e3f0998178167ab2f2762cdac24735110395679673b1b5fac6e4fa8",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -2449,7 +2449,7 @@
     "module": "Rattle.alloc.crate.proofs.Vec.Growing",
     "path": "rattle/library/alloc/proofs/Vec/Growing.antt",
     "line": 65,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (X : Members {𝓁}) (T A : Name) (a : Model) (models : List Model) → (p : Pointer) (capacity : ℕ) (τ : Token) (lasts : τ.lifetime ⊑ life_of A) (has_room : 0 < capacity) → held X T A a p capacity models ∗ alive τ ⇛ exists λ (z : Bytes × length models ≤ capacity × IsBuffer T p capacity). growable p capacity z.0 ∗ left_behind z.0 ∗ alive τ",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (X : Members {𝓁}) (T A : Name) (a : Model) (models : List Model) → (p : Pointer) (capacity : ℕ) (τ : Token) (lasts : τ.lifetime ⊑ life_of A) (has_room : 0 < capacity) → held X T A a p capacity models ∗ alive τ ⇛ exists λ (z : Bytes × length models ≤ capacity × IsBuffer T p capacity). (growable X T A a models) p capacity z.0 ∗ (left_behind X T A a models) z.0 ∗ alive τ",
     "names": [
       "Prim.Native.Nat.<",
       "RattleLanguage.Bytes.Bytes",
@@ -2477,7 +2477,7 @@
       "RattleOwnership.Lifetime.⊑",
       "𝓁"
     ],
-    "fingerprint": "0a0efd4a7e53801b5d3a0f8a7e2c04c94694effbb8d150b150ff10d2c86906b5",
+    "fingerprint": "d79a8286f6d50cfb318857ce1432518df8ab75fe2c4878da6e35cb0c6d8ed19f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -2491,7 +2491,7 @@
     "module": "Rattle.alloc.crate.proofs.Vec.Growing",
     "path": "rattle/library/alloc/proofs/Vec/Growing.antt",
     "line": 118,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (X : Members {𝓁}) (T A : Name) (a : Model) (models : List Model) → (p : Pointer) (τ : Token) (lasts : τ.lifetime ⊑ life_of A) → (capacity : ℕ) → held X T A a p capacity models ∗ alive τ ⇛ exists λ (z : Bytes × length models ≤ capacity × IsBuffer T p capacity). leaving_from p capacity z.0 ∗ in_transit T models z.0 ∗ alive τ",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (X : Members {𝓁}) (T A : Name) (a : Model) (models : List Model) → (p : Pointer) (τ : Token) (lasts : τ.lifetime ⊑ life_of A) → (capacity : ℕ) → held X T A a p capacity models ∗ alive τ ⇛ exists λ (z : Bytes × length models ≤ capacity × IsBuffer T p capacity). (leaving_from X T A a models) p capacity z.0 ∗ in_transit T models z.0 ∗ alive τ",
     "names": [
       "RattleLanguage.Bytes.Bytes",
       "Rattle.alloc.specs.Vec.IsBuffer",
@@ -2518,7 +2518,7 @@
       "RattleOwnership.Lifetime.⊑",
       "𝓁"
     ],
-    "fingerprint": "2b88d715ac140f07f7c78ed779918fd36eda3365a65103d8791924fc4680d3e1",
+    "fingerprint": "8daede47150345e93db8af330f64bb694567df66c2ab5bf048df8724a7a7a390",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -2582,7 +2582,7 @@
     "module": "Rattle.alloc.crate.proofs.Vec.Laws",
     "path": "rattle/library/alloc/proofs/Vec/Laws.antt",
     "line": 377,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ {c : Concrete} {X : Members {𝓁}} {T A : Name} (sees : OpensVec c X T A) → ⦃B : HasBuiltins⦄ (κ : Lifetime) (τ : Token) → (γ : ℕ) (p : Pointer) (z : Pointer × ℕ × Model) → (models : List Model) (F : Model → List Model) → τ.lifetime ⊑ κ → κ ⊑ life_of A → set_aside γ p z ∗ buffered T z.0 z.1 models ∗ header_at T p z.0 z.1 (length models) ⇛ nest κ (λ w. given (length models ≡ length (F w)) (buffered T z.0 z.1 (unlisted (listed (F w))))) (λ ε. (follows_one γ ε (λ w. listed (F w)) ∗ suspended κ κ Vec γ (ptr p) ∗ alive (halved τ)) ∗ alive (quarter τ)) ∗ buffered T z.0 z.1 models",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ {c : Concrete} {X : Members {𝓁}} {T A : Name} (sees : OpensVec c X T A) → ⦃B : HasBuiltins⦄ (κ : Lifetime) (τ : Token) → (γ : ℕ) (p : Pointer) (z : Pointer × ℕ × Model) → (models : List Model) (F : Model → List Model) → τ.lifetime ⊑ κ → κ ⊑ life_of A → set_aside sees κ τ γ p z ∗ buffered T z.0 z.1 models ∗ header_at T p z.0 z.1 (length models) ⇛ nest κ (λ w. given (length models ≡ length (F w)) (buffered T z.0 z.1 (unlisted (listed (F w))))) (λ ε. (follows_one γ ε (λ w. listed (F w)) ∗ suspended κ κ (Vec sees) γ (ptr p) ∗ alive (halved τ)) ∗ alive (quarter τ)) ∗ buffered T z.0 z.1 models",
     "names": [
       "RattleLanguage.Types.Concrete",
       "RattleOwnership.Builtin.HasBuiltins",
@@ -2620,7 +2620,7 @@
       "RattleOwnership.Lifetime.⊑",
       "𝓁"
     ],
-    "fingerprint": "ade717e282bdf628e0ca5d181c517a302758b0472f871ca0fdd21cd6a6143726",
+    "fingerprint": "b1e65d90b616ea2c6b87df3c1f5a555e567bfc14c19eefed6163f01a4b2be5cf",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -2634,7 +2634,7 @@
     "module": "Rattle.alloc.crate.proofs.Vec.Laws",
     "path": "rattle/library/alloc/proofs/Vec/Laws.antt",
     "line": 419,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ {c : Concrete} {X : Members {𝓁}} {T A : Name} (sees : OpensVec c X T A) → ⦃B : HasBuiltins⦄ (κ : Lifetime) (τ : Token) → (γ : ℕ) (p : Pointer) (z : Pointer × ℕ × Model) → (models : List Model) (index : ℕ) → index < length models → τ.lifetime ⊑ κ → κ ⊑ life_of A → opened_vec γ p z (length models) models ⇛ (exists λ ε. own (Mut κ T) (mut ε (model_at models index)) (ptr (element T z.0 index)) ∗ observed λ π. π γ ≡ listed (set models index (π ε))) ∗ alive τ",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ {c : Concrete} {X : Members {𝓁}} {T A : Name} (sees : OpensVec c X T A) → ⦃B : HasBuiltins⦄ (κ : Lifetime) (τ : Token) → (γ : ℕ) (p : Pointer) (z : Pointer × ℕ × Model) → (models : List Model) (index : ℕ) → index < length models → τ.lifetime ⊑ κ → κ ⊑ life_of A → opened_vec sees κ τ γ p z (length models) models ⇛ (exists λ ε. own (Mut κ T) (mut ε (model_at models index)) (ptr (element T z.0 index)) ∗ observed λ π. π γ ≡ listed (set models index (π ε))) ∗ alive τ",
     "names": [
       "Prim.Native.Nat.<",
       "RattleLanguage.Types.Concrete",
@@ -2671,7 +2671,7 @@
       "RattleOwnership.Lifetime.⊑",
       "𝓁"
     ],
-    "fingerprint": "19265f12cff3c46a1dcca66509d7f33116cf35e051aa9a47b6fe90a79076435b",
+    "fingerprint": "a14c650cf63375417098d6180506ccc17675d027db60ed76c090bd5e16b999ee",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -2685,7 +2685,7 @@
     "module": "Rattle.alloc.crate.proofs.Vec.Laws",
     "path": "rattle/library/alloc/proofs/Vec/Laws.antt",
     "line": 461,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ {c : Concrete} {X : Members {𝓁}} {T A : Name} (sees : OpensVec c X T A) → ⦃B : HasBuiltins⦄ (κ : Lifetime) (τ : Token) → (γ : ℕ) (p : Pointer) (z : Pointer × ℕ × Model) → (models : List Model) → τ.lifetime ⊑ κ → κ ⊑ life_of A → opened_vec γ p z (length models) models ⇛ (exists λ ε. mean (borrowed_values_at T κ ε z.0 models) ∗ observed λ π. π γ ≡ listed (unlisted (as_long_as (listed models) (π ε)))) ∗ alive τ",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ {c : Concrete} {X : Members {𝓁}} {T A : Name} (sees : OpensVec c X T A) → ⦃B : HasBuiltins⦄ (κ : Lifetime) (τ : Token) → (γ : ℕ) (p : Pointer) (z : Pointer × ℕ × Model) → (models : List Model) → τ.lifetime ⊑ κ → κ ⊑ life_of A → opened_vec sees κ τ γ p z (length models) models ⇛ (exists λ ε. mean (borrowed_values_at T κ ε z.0 models) ∗ observed λ π. π γ ≡ listed (unlisted (as_long_as (listed models) (π ε)))) ∗ alive τ",
     "names": [
       "RattleLanguage.Types.Concrete",
       "RattleOwnership.Builtin.HasBuiltins",
@@ -2718,7 +2718,7 @@
       "RattleOwnership.Lifetime.⊑",
       "𝓁"
     ],
-    "fingerprint": "5aad7d212ea45c0ff41adfb30b71fad7c0fa97ed71511afdee4b49f622b1217d",
+    "fingerprint": "a57697941d12be71c32e14195808c31f6d5b1d2011306d7e54e12010392f33d6",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
