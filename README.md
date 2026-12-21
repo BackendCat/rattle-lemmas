@@ -5,108 +5,134 @@ contract, ask whether someone already did.
 
 Rattle proves contracts in AnTT, and AnTT tactics do no induction, so list and
 arithmetic facts get proved by hand, over and over. We read 1,373 public Rattle
-repositories and found 292 statements that two or more unrelated owners each
-proved on their own. Most of that work was not needed:
+repositories and found 292 statements that at least two different owners each
+proved with their own proof. Most of that work was not needed:
 
-| Answer | Statements | What to do |
+| Harvest outcome | Statements | What it means |
 |---|---:|---|
 | `tactic` | 99 | No lemma needed: the default `grind` closes it as stated |
-| `upstream` | 109 | Already in the pinned Rattle libraries, often under a name nobody guessed |
-| `registry` | 47 | Checked lemma in this repository |
-| `link-only` | 37 | Proved elsewhere under a licence we cannot copy; we link to it |
+| `upstream` | 109 | Already in the pinned Rattle libraries: 8 as a public lemma, 86 in one step from one, 15 only as a hidden lemma |
+| `registry` | 47 | In this repository: 29 checked copies, 15 one-step uses of them, 3 direct |
+| `link-only` | 37 | Proved elsewhere under terms we cannot copy; listed in [data/queue.json](data/queue.json) |
 
-This repository is that answer as a tool: a search index over the pinned
+The counts come from [data/harvest-summary.json](data/harvest-summary.json);
+`npx tsx tools/numbers.mts` reconciles them with the tracked data.
+
+This repository turns that into a tool: a search index over the pinned
 upstream libraries, the ecosystem and a small checked library, a CLI and an
 MCP server for agents, and a harvester that keeps it current.
 
 ## Ask first
 
+Requires Node 22 or newer.
+
 ```sh
 git clone https://github.com/BackendCat/rattle-lemmas && cd rattle-lemmas && npm ci
-npx tsx tools/find.mts --statement '(a b : Bool) → a && b ≡ true → a ≡ true'
-npx tsx tools/find.mts --names length,take
-npx tsx tools/find.mts --name length-take
+npx tsx tools/find.mts --statement '(a b : Bool) -> a && b = true -> b = true'
+npx tsx tools/find.mts length take
+npx tsx tools/find.mts --name take_left
 ```
 
-Each hit is a card with the exact statement, where it lives and how to use it:
+Statements can be written in ASCII (`->`, `=`, `<=`, `Nat`) or in AnTT symbols.
+Each hit is a card: the exact statement, where it lives and how to use it.
+Abbreviated:
 
 ```json
 {
-  "name": "take_left",
-  "home": "upstream",
-  "import": "from native.List use take_left",
-  "statement": "{ℓ} {A : Type ℓ} → (s t : List A) → take (length s) (s ++ t) ≡ s",
-  "also_proved_by": 10
+  "id": "tactic.and-right",
+  "name": "and-right",
+  "home": "tactic",
+  "match": "shape",
+  "score": 0.92,
+  "statement": "(a b : Bool) → a && b ≡ true → b ≡ true",
+  "status": "accepted",
+  "imports": ["from std.Bool use ◌&&◌, Bool, true", "from std.Path use ◌≡◌"],
+  "proof": "grind",
+  "also_proved_by": 5
 }
 ```
 
-A `tactic` card carries the checked proof line and the imports it needs
-instead of an import. A `registry` card carries the import from this library.
+- `home` is one of `tactic`, `upstream`, `upstream-hidden`, `registry` or
+  `link-only`. A `tactic` card carries the checked proof line and its imports;
+  the others carry an `import` line.
+- `status: accepted` means the checker ran this answer at the pinned revision.
+  `unchecked` on an upstream card means the import route was read from the
+  source tree, not run.
+- `also_proved_by` counts the distinct owners whose repositories prove it.
+- When nothing matches well, the answer says so (`No confident match`) and lists
+  the closest hits separately, instead of passing them off as answers.
+
 Compare premises and conclusion with your goal before you use a hit: search
-ranks, the checker decides.
+ranks, the checker decides. [docs/INDEX.md](docs/INDEX.md) explains every field,
+mounts and the setup a standalone project needs.
 
 ## For agents
 
-[AGENTS.md](AGENTS.md) is one screen and starts with the query. The MCP
-server runs over stdio:
+[AGENTS.md](AGENTS.md) is one screen and starts with the query. The MCP server
+runs over stdio; from the repository root:
 
 ```sh
-claude mcp add rattle-lemmas -- npx tsx /path/to/rattle-lemmas/mcp/server.mts
+claude mcp add rattle-lemmas -- "$PWD/node_modules/.bin/tsx" "$PWD/mcp/server.mts"
 ```
 
 Tools: `find_lemma` (statement, names or lemma name), `lemma` (full card and
-sources), `how_to_import` (route and project setup). A skill for Claude is in
-[skill/SKILL.md](skill/SKILL.md).
+sources), `how_to_import` (route and project setup; for a hidden upstream lemma
+it returns this repository's checked copy when there is one). A skill for
+Claude is in [skill/SKILL.md](skill/SKILL.md).
 
 ## Using a registry lemma in a Rattle crate
 
-Rattle's Bazel rules accept third-party AnTT libraries: `antt_library` for the
-lemmas, `rattle_logic` to mount them under a name, and the crate's
-`proofs/Lib.antt` imports from that name, either into `default_tactic` for every
-goal or as a hint for one goal. [docs/USING.md](docs/USING.md) has the exact
-files. Modules that depend on Rattle's core specs (`Compare`, `Decimal`,
-`Endian`) cannot be mounted this way yet; copy the lemma you need instead.
+See [Registry imports](docs/INDEX.md#registry-imports): which mount a module
+needs, and how a crate's `proofs/Lib.antt` imports a lemma, either into
+`default_tactic` for every goal or as a hint for one goal. Modules that build
+on Rattle's core specs (`Bits`, `Compare`, `Decimal`, `Endian`, `List`, `Nat`,
+`Prelude`) need the generated project's mounts.
 
 ## How the answers are checked
 
 - Every `registry` lemma and every `tactic` line is accepted by the AnTT checker
   at the pinned upstream revision ([UPSTREAM](UPSTREAM)), with no holes and no
-  axioms. CI re-checks all of them without a cache and fails if the rebuilt
-  index differs from the committed one.
+  axioms. `npm run ci` re-checks all of them without a cache and fails if the
+  rebuilt index differs from the committed one.
 - A statement is never weakened to make it check.
-- `upstream` cards are read from the pinned sources. `unchecked` on such a card
-  means the import route was inferred from the source tree, not run.
-- Search quality is measured on a frozen set of real lemmas re-proved by a
-  second owner: the right answer is in the top five for 88 of 89 held-out
-  cases (68 at rank one), and for all 229 statements found in the last harvest.
-  `npx tsx tools/eval.mts` reproduces the numbers.
+- Search is measured on a frozen set of 89 real lemmas that a second owner
+  re-proved: the right answer is in the top five for 87 (68 at rank one), the
+  same when the queries are rewritten in ASCII. Replaying the 229 statements
+  from the last harvest finds all of them in the top five.
+  `npx tsx tools/eval.mts` reproduces these numbers.
 
 ## Keeping current
 
 `npm run harvest` finds Rattle repositories pushed since the last run through
-the GitHub API (`GITHUB_TOKEN` from the environment), within rate limits, at
-most two requests at a time. It stores repository, commit, path, owner handle
-and licence, nothing else, and writes candidates to `data/queue.json`.
+the GitHub API (`GITHUB_TOKEN` from the environment), within rate limits and at
+most two requests at a time, reads them from temporary shallow clones and
+groups the statements it finds against the pinned checkout. A local backlog
+carries over what one run does not reach. Published data keeps the repository,
+commit, path, owner handle and licence of each source, plus the statement when
+its licence allows; [docs/INDEX.md](docs/INDEX.md) lists what the local cache
+holds. Reviewed answers live in [data/answers.json](data/answers.json) and a
+harvest never removes them.
+
 `npm run promote -- <family>` copies a permissively licensed proof with its
-author line into `src/`, and keeps it only if the checker accepts it.
-`npm run ci` is what CI runs. The harvester never opens issues, pull requests
-or comments anywhere.
+author line and licence notice into `src/`, and keeps it only if the checker
+accepts it. Promotion is a reviewed, manual step. The harvester only reads from
+GitHub; it never opens issues, pull requests or comments.
 
 ## Limits
 
 - Pinned to one upstream revision. A new Rattle release means a re-check.
-- AnTT only on x86-64 Linux, like Rattle itself.
+- AnTT runs on x86-64 Linux only, like Rattle itself.
 - The index answers "has this been proved, and how do I use it". It does not
   search Mathlib or prove new goals.
 
 ## Licence and provenance
 
-MIT, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Some modules adapt proofs from Rattle under
-Apache-2.0 ([docs/Apache-2.0.txt](docs/Apache-2.0.txt)); their headers name the
-upstream files. Proofs copied from community repositories keep an author line
-with repository, revision and path, and MIT copies keep their notices in
-[docs/MIT-notices.txt](docs/MIT-notices.txt). Statements from repositories
-without a permissive licence are linked, never copied.
+MIT, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Some modules adapt proofs from
+Rattle and from community projects under Apache-2.0
+([docs/Apache-2.0.txt](docs/Apache-2.0.txt)); file headers say which parts.
+Every copied proof keeps an author line with repository, revision and path, and
+MIT copies keep their notices in [docs/MIT-notices.txt](docs/MIT-notices.txt).
+Statements whose source does not allow copying are linked, never copied.
 
 ## How this was built
 
