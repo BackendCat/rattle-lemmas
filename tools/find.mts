@@ -1,24 +1,45 @@
 import { parseArgs } from "node:util";
-import { createSearch, readIndex } from "./query.mts";
+import { createSearch, readIndex, type Query } from "./query.mts";
 
-const { values, positionals } = parseArgs({
-  allowPositionals: true,
-  options: {
-    name: { type: "string" },
-    names: { type: "string", multiple: true },
-    statement: { type: "string" },
-    help: { type: "boolean", short: "h" },
-  },
-});
-const terms = values.names ? "" : positionals.join(" ").trim();
-const names = values.names?.concat(positionals).flatMap(s => s.split(/[,\s]+/)).filter(Boolean);
-const name = values.name ?? (terms && !/\s/.test(terms) ? terms : undefined);
-const statement = values.statement ?? (name ? undefined : terms);
-if (values.help || !(name || names?.length || statement)) {
-  console.log("Usage: npx tsx tools/find.mts --statement '...' | --names length,take | --name length-take");
-  if (!values.help) process.exitCode = 1;
-} else {
-  const query = createSearch(readIndex());
-  const results = query({ statement, names, name });
-  console.log(JSON.stringify(results.cards.length ? results.cards : results, null, 2));
+const usage = "Usage: npx tsx tools/find.mts --statement '...' | --names length,take | length take | --name length-take";
+
+function argumentsForSearch(): Query | undefined {
+  const { values, positionals, tokens } = parseArgs({
+    allowPositionals: true, tokens: true,
+    options: {
+      name: { type: "string" },
+      names: { type: "string", multiple: true },
+      statement: { type: "string" },
+      help: { type: "boolean", short: "h" },
+    },
+  });
+  if (values.help) return;
+  for (const key of ["name", "statement"]) {
+    if (tokens.filter(t => t.kind === "option" && t.name === key).length > 1) throw new Error();
+  }
+  const name = values.name?.trim();
+  let statement = values.statement?.trim();
+  if (name === "" || statement === "") throw new Error();
+  const terms = positionals.join(" ");
+  const groups = values.names ?? [];
+  if (/[→≡:]|->/.test(terms) && !statement && !name) statement = terms.trim();
+  else groups.push(...positionals);
+  const names = groups.flatMap(group => {
+    if (!group.trim() || group.split(",").some(s => !s.trim())) throw new Error();
+    return group.trim().split(/[,\s]+/);
+  });
+  if (!name && !statement && !names.length) throw new Error();
+  return { name, statement, names: names.length ? names : undefined };
+}
+
+try {
+  const input = argumentsForSearch();
+  if (!input) console.log(usage);
+  else {
+    const results = createSearch(readIndex())(input);
+    console.log(JSON.stringify(results.cards.length ? results.cards : results, null, 2));
+  }
+} catch {
+  console.error(usage);
+  process.exitCode = 1;
 }

@@ -198,6 +198,7 @@ as evidence. Only checked declarations and proof lines get accepted status.
 ```sh
 npx tsx tools/find.mts --name length-take
 npx tsx tools/find.mts --names length,take
+npx tsx tools/find.mts length take
 npx tsx tools/find.mts --statement '(xs : List A) → length (reverse xs) ≡ length xs'
 ```
 
