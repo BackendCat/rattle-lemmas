@@ -58,7 +58,8 @@ export async function readWitness({ source: { repo, commit, path } }: Queued, re
       const texts = fallback === "MIT" ? [terms] : await Promise.all(notices.map(async n => decode(await blob(n))));
       if (!texts.length || texts.some(t => !t || t.includes("\0"))) throw new Error("Missing or invalid NOTICE");
       const text = repo + " at " + commit + "\n" + texts.join("\n\n");
-      return { input: await blob(entry), fallback, attribution: { file, text } };
+      const attribution = { file, text, notices: fallback === "Apache-2.0" ? texts : [] };
+      return { input: await blob(entry), fallback, attribution };
     }
     if (entry.mode !== "040000") throw new Error("Expected source directory");
     id = entry.sha;

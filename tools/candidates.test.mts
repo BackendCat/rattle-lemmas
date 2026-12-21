@@ -99,20 +99,24 @@ test("promotion walks pinned directories and respects nested licences", async ()
   const request = async (path: string) => {
     assert.ok(!path.includes("?recursive"));
     if (path.endsWith(licence)) return new Response(readFileSync(new URL("../docs/Apache-2.0.txt", import.meta.url)));
-    if (path.endsWith("f".repeat(40))) return new Response("Example authors");
+    if (path.endsWith("f".repeat(40))) return new Response("Example authors\n\nFork contributors");
+    if (path.endsWith("1".repeat(40))) return new Response("Nested notice");
     if (path.endsWith(file)) return new Response("source");
     return Response.json({ tree: trees[path.endsWith(directory) ? 1 : 0], truncated: false });
   };
   await assert.rejects(readWitness(row, request), /NOTICE/);
   const notice = "f".repeat(40);
   trees[0].push({ mode: "100644", path: "NOTICE", sha: notice });
+  trees[1].push({ mode: "100644", path: "NOTICE.md", sha: "1".repeat(40) });
   const { input, fallback, attribution } = await readWitness(row, request);
   assert.equal(attribution.file, "NOTICE");
-  assert.match(attribution.text, /Example authors/);
+  assert.deepEqual(attribution.notices, ["Example authors\n\nFork contributors", "Nested notice"]);
+  assert.ok(attribution.text.includes("Example authors\n\nFork contributors\n\nNested notice"));
   const mit = readFileSync(new URL("../LICENSE", import.meta.url), "utf8");
   const other = await readWitness(row, async path => path.endsWith(licence) ? new Response(mit) : request(path));
   assert.equal(other.attribution.file, "docs/MIT-notices.txt");
   assert.ok(other.attribution.text.includes(mit.trim()));
+  assert.deepEqual(other.attribution.notices, []);
   trees[1].shift();
   trees[0].shift();
   await assert.rejects(readWitness(row, request), /licence/);

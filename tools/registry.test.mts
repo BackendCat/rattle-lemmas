@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 import { requireAccepted } from "./check.mts";
 import { harvest, stripComments } from "./harvest.mts";
 import { promoted } from "./index-ecosystem.mts";
-import { root, upstream } from "./paths.mts";
+import { readJson, root, upstream } from "./paths.mts";
 import { createQuery, readIndex, withStatus } from "./query.mts";
 import { author, verifyCard } from "./registry.mts";
 
@@ -82,4 +82,34 @@ test("the report gate checks assumptions, holes and kernel checks in dependencie
     const bad = { ...module, counts: { ...counts, [key]: 1 } };
     assert.throws(() => requireAccepted({ ...report, modules: [bad] }), /dependency/);
   }
+});
+
+test("every Apache author and copied upstream proof has its pinned repository NOTICE", () => {
+  const reviewed = readJson<Record<string, string[] | null>>(join(root, "data/apache-notices.json"));
+  const notice = readFileSync(join(root, "NOTICE"), "utf8");
+  const pins = new Set<string>();
+  const directory = join(root, "src");
+  for (const file of readdirSync(directory, { recursive: true, encoding: "utf8" })) {
+    if (!file.endsWith(".antt")) continue;
+    for (const line of readFileSync(join(directory, file), "utf8").split("\n")) {
+      if (!/^\s*--\s*Author:/.test(line)) continue;
+      const source = author(line.trim());
+      assert.ok(source, file + ": invalid author line " + line);
+      if (source.licence === "Apache-2.0") pins.add(source.repo + "@" + source.commit);
+    }
+  }
+  // Some upstream copies are attributed in file headers and registry cards.
+  for (const card of registry) {
+    const source = card.sources[0];
+    if (source.licence === "Apache-2.0") pins.add(source.repo + "@" + source.commit);
+  }
+  const missing = [];
+  for (const pin of pins) {
+    assert.ok(Object.hasOwn(reviewed, pin), "Unreviewed Apache source " + pin);
+    const texts = reviewed[pin];
+    if (texts === null) continue; // Reviewed repository with no root NOTICE.
+    assert.ok(texts.length && texts.every(t => t.trim()), "Empty notice for " + pin);
+    if (!texts.every(t => notice.includes(t))) missing.push(pin);
+  }
+  assert.deepEqual(missing, [], "Missing source NOTICE for " + missing.join(", "));
 });

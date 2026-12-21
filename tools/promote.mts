@@ -49,6 +49,15 @@ try {
   }
   const notice = join(root, attribution.file);
   const credits = readFileSync(notice, "utf8");
+  if (attribution.notices.length) {
+    // A fork can add to a shared notice. Keep its full text at its own pin,
+    // including any additional notices on paths promoted from this revision.
+    const manifest = join(root, "data/apache-notices.json");
+    const reviewed = readJson<Record<string, string[] | null>>(manifest);
+    const key = row.source.repo + "@" + row.source.commit;
+    reviewed[key] = [...new Set([...(reviewed[key] ?? []), ...attribution.notices])];
+    writeFileSync(manifest, json(reviewed));
+  }
   if (!credits.includes(attribution.text)) {
     writeFileSync(notice, credits.trimEnd() + "\n\n" + attribution.text + "\n");
   }

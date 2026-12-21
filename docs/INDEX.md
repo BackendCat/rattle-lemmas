@@ -195,7 +195,12 @@ card, queue, frozen evidence in `data/promoted.json` and index. Review the
 diff and applicable licence notices before committing. Append helper names
 after the fingerprint to copy earlier proofs from the same licensed file as
 private declarations. Promotion requires the source MIT licence text or
-Apache NOTICE.
+Apache NOTICE. For Apache sources it records the full notices at each
+repository revision in `data/apache-notices.json` and appends credits to
+`NOTICE`. A null entry records a previously reviewed revision with no
+root notice. When updating a pin, inspect that repository's own tree,
+including any fork-specific additions. Tests check all author lines
+and the primary source of each registry card against this record offline.
 Review licence boundaries in files containing material from multiple sources.
 
 ## Upstream imports
