@@ -19,7 +19,6 @@ from native.Nat use
     mod-eq_of_lt, mod-lt, mod-mod, mod-mul-mod, mul-add, mul-div_cancel, mul-le-mul,
     mul-le-mul_left, mul-le-mul_right, mul-mod, mul-mod-mod, mul_assoc, mul_comm, one-mul, pow-add,
     pow-suc, pow-succ', pow-zero
-from std.List use ◌∷◌
 from std.Logic use inl, inr, ◌⊎◌
 from std.Path use ap, refl, subst, sym, ◌∙◌, ◌≡◌
 

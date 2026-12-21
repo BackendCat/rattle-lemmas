@@ -4313,20 +4313,20 @@ require the generated Rattle project. See docs/INDEX.md for setup.
 | [`harvest.f7da4a28dd3c956a756b26e6029e10088fc3e093017ba3fb690bb34a83f09a39`](https://github.com/bigthonk/exograph/blob/814532774a27b2a352b0b5467f7a15168a7f0cc6/rattle/rt/crates/exo_bignum/proofs/Invariants/Bytes.antt#L51) | none | - | `(count n : ℕ) → of_big_endian (big_endian count n) ≡ n % 256 ^ count` | 2 |
 | [`harvest.4cf7c9f6d443dc11f041c72aa2f664ace105353119d84a8e9831dc373c6968d0`](https://github.com/mmurshed/biginteger-rattle/blob/23d5fac173aad53d96fad862c31412243e30dcb2/div/specs/Limb.antt#L181) | none | - | `(a q d r p : ℕ) → 0 < p → a * p ≡ q * (d * p) + r → r < d * p → (a ≡ q * d + r / p) × (r / p < d)` | 2 |
 | [`harvest.4dbb3d8143df53d82f0296b028b355e938e3d1202675b5cf5ece720ebb29b052`](https://github.com/mikekelly/rattle-ed448/blob/b54961643988ccb9aed80e916afd2c6ebfd58cb1/ed448spec/lemmas/Pocklington.antt#L78) | none | - | `(r x a b : ℕ) → 1 < r → x ^ a % r ≡ 1 → x ^ b % r ≡ 1 → x ^ (a % b) % r ≡ 1` | 2 |
-| [`cases_lt`](../src/Nat.antt#L26) | registry | `from rattle_lemmas.Nat use cases_lt` | `(a b : ℕ) → (a < b) ⊎ (b ≤ a)` | 9 |
-| [`three_ways`](../src/Nat.antt#L29) | registry | `from rattle_lemmas.Nat use three_ways` | `(m n : ℕ) → m < n ⊎ ((m ≡ n) ⊎ n < m)` | 4 |
-| [`mod-pow-mod`](../src/Nat.antt#L38) | registry | `from rattle_lemmas.Nat use mod-pow-mod` | `(limit base n : ℕ) → (base % limit) ^ n % limit ≡ base ^ n % limit` | 3 |
-| [`one_more_unit`](../src/Nat.antt#L48) | registry | `from rattle_lemmas.Nat use one_more_unit` | `(unit i j : ℕ) → i < j → i * unit + unit ≤ j * unit` | 2 |
-| [`below_or_same`](../src/Nat.antt#L53) | registry | `from rattle_lemmas.Nat use below_or_same` | `(j i : ℕ) → j < suc i → (j < i) ⊎ (j ≡ i)` | 2 |
-| [`order`](../src/Nat.antt#L56) | registry | `from rattle_lemmas.Nat use order` | `(a b : ℕ) → (a ≤ b) ⊎ (b < a)` | 2 |
-| [`gcd_step`](../src/Nat.antt#L60) | registry | `from rattle_lemmas.Nat use gcd_step` | `(a b : ℕ) → gcd b (a % b) ≡ gcd a b` | 3 |
-| [`pow-mul`](../src/Nat.antt#L70) | registry | `from rattle_lemmas.Nat use pow-mul` | `(a m k : ℕ) → a ^ (m * k) ≡ (a ^ m) ^ k` | 2 |
+| [`cases_lt`](../src/Nat.antt#L25) | registry | `from rattle_lemmas.Nat use cases_lt` | `(a b : ℕ) → (a < b) ⊎ (b ≤ a)` | 9 |
+| [`three_ways`](../src/Nat.antt#L28) | registry | `from rattle_lemmas.Nat use three_ways` | `(m n : ℕ) → m < n ⊎ ((m ≡ n) ⊎ n < m)` | 4 |
+| [`mod-pow-mod`](../src/Nat.antt#L37) | registry | `from rattle_lemmas.Nat use mod-pow-mod` | `(limit base n : ℕ) → (base % limit) ^ n % limit ≡ base ^ n % limit` | 3 |
+| [`one_more_unit`](../src/Nat.antt#L47) | registry | `from rattle_lemmas.Nat use one_more_unit` | `(unit i j : ℕ) → i < j → i * unit + unit ≤ j * unit` | 2 |
+| [`below_or_same`](../src/Nat.antt#L52) | registry | `from rattle_lemmas.Nat use below_or_same` | `(j i : ℕ) → j < suc i → (j < i) ⊎ (j ≡ i)` | 2 |
+| [`order`](../src/Nat.antt#L55) | registry | `from rattle_lemmas.Nat use order` | `(a b : ℕ) → (a ≤ b) ⊎ (b < a)` | 2 |
+| [`gcd_step`](../src/Nat.antt#L59) | registry | `from rattle_lemmas.Nat use gcd_step` | `(a b : ℕ) → gcd b (a % b) ≡ gcd a b` | 3 |
+| [`pow-mul`](../src/Nat.antt#L69) | registry | `from rattle_lemmas.Nat use pow-mul` | `(a m k : ℕ) → a ^ (m * k) ≡ (a ^ m) ^ k` | 2 |
 | [`square-pow`](https://github.com/crutcher/jattle/blob/b35ea42a304724e36a1da2a2154d4873902793b9/crates/facts/lemmas/Arith.antt#L15) | registry | `from Prim.Native.Nat use ◌*◌, ◌^◌, ℕ`<br>`from std.Path use ◌≡◌`<br>`from rattle_lemmas.Nat use pow-mul`<br>`grind (pow-mul)` | `(b m : ℕ) → (b * b) ^ m ≡ b ^ (2 * m)` | 3 |
-| [`count_ones-le-width`](../src/Nat.antt#L79) | registry | `from rattle_lemmas.Nat use count_ones-le-width` | `(w n : ℕ) → count_ones w n ≤ w` | 2 |
-| [`dvd-sub-of-mod`](../src/Nat.antt#L86) | registry | `from rattle_lemmas.Nat use dvd-sub-of-mod` | `(r x y : ℕ) → x % r ≡ y % r → r ∣ x - y` | 2 |
-| [`of_big_endian-big_endian`](../src/Nat.antt#L122) | registry | `from rattle_lemmas.Nat use of_big_endian-big_endian` | `(count n : ℕ) → of_big_endian (big_endian count n) ≡ n % 256 ^ count` | 2 |
-| [`shifted-back`](../src/Nat.antt#L135) | registry | `from rattle_lemmas.Nat use shifted-back` | `(a q d r p : ℕ) → 0 < p → a * p ≡ q * (d * p) + r → r < d * p → (a ≡ q * d + r / p) × (r / p < d)` | 2 |
-| [`pow-rem`](../src/Nat.antt#L166) | registry | `from rattle_lemmas.Nat use pow-rem` | `(r x a b : ℕ) → 1 < r → x ^ a % r ≡ 1 → x ^ b % r ≡ 1 → x ^ (a % b) % r ≡ 1` | 2 |
+| [`count_ones-le-width`](../src/Nat.antt#L78) | registry | `from rattle_lemmas.Nat use count_ones-le-width` | `(w n : ℕ) → count_ones w n ≤ w` | 2 |
+| [`dvd-sub-of-mod`](../src/Nat.antt#L85) | registry | `from rattle_lemmas.Nat use dvd-sub-of-mod` | `(r x y : ℕ) → x % r ≡ y % r → r ∣ x - y` | 2 |
+| [`of_big_endian-big_endian`](../src/Nat.antt#L121) | registry | `from rattle_lemmas.Nat use of_big_endian-big_endian` | `(count n : ℕ) → of_big_endian (big_endian count n) ≡ n % 256 ^ count` | 2 |
+| [`shifted-back`](../src/Nat.antt#L134) | registry | `from rattle_lemmas.Nat use shifted-back` | `(a q d r p : ℕ) → 0 < p → a * p ≡ q * (d * p) + r → r < d * p → (a ≡ q * d + r / p) × (r / p < d)` | 2 |
+| [`pow-rem`](../src/Nat.antt#L165) | registry | `from rattle_lemmas.Nat use pow-rem` | `(r x a b : ℕ) → 1 < r → x ^ a % r ≡ 1 → x ^ b % r ≡ 1 → x ^ (a % b) % r ≡ 1` | 2 |
 | [`some-letters`](https://github.com/iluebbe/coiltile/blob/ef6040b017b47c091b2403bd5c2125fb5dbed046/coiltile/proofs/LoopLaws.antt#L149) | tactic | `from native.Bool use eqb`<br>`from std.Bool use false`<br>`from Prim.Native.Nat use suc, ℕ`<br>`from std.Path use ◌≡◌`<br>`grind` | `(n : ℕ) → eqb (suc n) 0 ≡ false` | 5 |
 | [`is_same`](https://github.com/creativeheadz/rattle-edge-gate/blob/87c15792cce1ba3863cfd1c09491d4183fbe5043/rule/specs/Lemmas/Texts.antt#L36) | tactic | `from native.Bool use eqb`<br>`from std.Bool use true`<br>`from Prim.Native.Nat use ℕ`<br>`from std.Path use ◌≡◌`<br>`grind` | `(a b : ℕ) → eqb a b ≡ true → a ≡ b` | 5 |
 | [`counted`](https://github.com/Droptops/rattle-arm64/blob/e8df36ac8867a6f46b6e84e1e61bec8ee8a02a0e/arm64/interleavings/mir/src/Queue.antt#L134) | tactic | `from std.Bool use Bool, cond`<br>`from Prim.Native.Nat use ◌≤◌`<br>`grind` | `(test : Bool) → cond test 1 0 ≤ 1` | 5 |

@@ -3,7 +3,7 @@
   "name": "gcd_step",
   "area": "Nat",
   "module": "rattle_lemmas.Nat",
-  "line": 60,
+  "line": 59,
   "statement": "(a b : ℕ) → gcd b (a % b) ≡ gcd a b",
   "names": [
     "Prim.Native.Nat.%",

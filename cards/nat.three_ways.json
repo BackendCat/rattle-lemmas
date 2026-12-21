@@ -3,7 +3,7 @@
   "name": "three_ways",
   "area": "Nat",
   "module": "rattle_lemmas.Nat",
-  "line": 29,
+  "line": 28,
   "statement": "(m n : ℕ) → m < n ⊎ ((m ≡ n) ⊎ n < m)",
   "names": [
     "Prim.Native.Nat.<",

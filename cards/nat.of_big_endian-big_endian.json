@@ -3,7 +3,7 @@
   "name": "of_big_endian-big_endian",
   "area": "Nat",
   "module": "rattle_lemmas.Nat",
-  "line": 122,
+  "line": 121,
   "statement": "(count n : ℕ) → of_big_endian (big_endian count n) ≡ n % 256 ^ count",
   "names": [
     "Prim.Native.Nat.%",
