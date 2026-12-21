@@ -1,0 +1,128 @@
+import { createHash } from "node:crypto";
+import { signature, type Lemma, type Source } from "./card.ts";
+import { clean, definitions, harvest, type Head } from "./harvest.mts";
+import { fileLicence, permissive } from "./licence.mts";
+
+export interface Candidate {
+  fingerprint: string;
+  statement: string | null;
+  source: Source;
+  length: number;
+  proof: string;
+}
+
+export interface Queued {
+  fingerprint: string;
+  statement: string | null;
+  owners: number;
+  source: Source;
+  status: "new" | "registry" | "upstream" | "link-only";
+}
+
+export function proofBlock(lines: string[], head: Head) {
+  const start = head.line - 1;
+  const indent = lines[start].search(/\S/);
+  let end = start + 1;
+  for (; end < lines.length; end++) {
+    const row = lines[end];
+    const offset = row.search(/\S/);
+    if (offset < 0 || offset > indent) continue;
+    const first = row.trim().split(/\s/, 1)[0];
+    if (offset < indent || ![head.name, "=", "unfolding", "]"].includes(first)) break;
+  }
+  return lines.slice(start, end).map(line => line.slice(indent).trimEnd()).join("\n").trimEnd();
+}
+
+export type Skip = "invalid-utf8" | "binary" | "unbalanced" | "too-large" | "symlink";
+
+export function parseFile(input: Buffer) {
+  let body: string;
+  try {
+    body = new TextDecoder("utf-8", { fatal: true }).decode(input);
+  } catch {
+    return "invalid-utf8";
+  }
+  if (body.includes("\0")) return "binary";
+  let depth = 0;
+  const close: string[] = [];
+  const tokens = /b?'(?:[^'\\\n]|\\.)'|"(?:[^"\\\n]|\\.)*"|--[^\n]*|\{-|-\}|[(){}\[\]\u2983\u2984]/gu;
+  const comments = /\{-|-\}/g;
+  let start = 0, source = "", balanced = true;
+  for (let match = tokens.exec(body); match; match = tokens.exec(body)) {
+    const c = match[0];
+    if (c === "{-" || c.startsWith("--")) {
+      if (c === "{-") {
+        comments.lastIndex = tokens.lastIndex;
+        depth = 1;
+        while (depth) {
+          const next = comments.exec(body);
+          if (!next) return "unbalanced";
+          depth += next[0] === "{-" ? 1 : -1;
+        }
+        tokens.lastIndex = comments.lastIndex;
+      }
+      source += body.slice(start, match.index) + body.slice(match.index, tokens.lastIndex).replace(/[^\n]/g, " ");
+      start = tokens.lastIndex;
+      continue;
+    }
+    const open = "({[\u2983".indexOf(c);
+    if (open >= 0) close.push(")}]\u2984"[open]);
+    else if (")}]\u2984".includes(c) && close.pop() !== c) balanced = false;
+  }
+  source += body.slice(start);
+  if (close.length || !balanced) return "unbalanced";
+  return { body, source };
+}
+
+const shared = /^(?:Prim|std|native|RattleGenerated\.Prelude|Rattle\.core)\./;
+const builtins = new Set(["_", "\u00d7", "\u228e", "\u22a5", "\u22a4", "\u2261", "\u2115", "List", "Bool", "Option"]);
+
+export function extract(file: { body: string; source: string }, location: Omit<Source, "line">) {
+  const { body, source } = file;
+  const licence = fileLicence(body, location.licence);
+  const names = definitions(source, "local");
+  for (const [, name] of source.matchAll(/^(?:private )?(\S+)\s*:/gm)) names.set(name, "local." + name);
+  const lines = source.split("\n");
+  const candidates: Candidate[] = [];
+  for (const head of harvest(source)) {
+    const fact = signature(head.statement, names);
+    if (fact.names.some(n => !shared.test(n) && !builtins.has(n) && !/^\$\d+\.\d*$/.test(n))) continue;
+    const block = clean(proofBlock(lines, head));
+    if (/(?:^|\s)\?\w*|\b(?:sorry|admit|axiom|unproved)\b/.test(block)) continue;
+    const proof = block.slice(block.indexOf(" =") + 1);
+    candidates.push({
+      fingerprint: fact.fingerprint, statement: permissive.has(licence ?? "") ? fact.statement : null,
+      source: { ...location, line: head.line, licence }, length: block.length,
+      proof: createHash("sha256").update(proof).digest("hex"),
+    });
+  }
+  return candidates;
+}
+
+function compare(a: Candidate, b: Candidate) {
+  const x = a.source, y = b.source;
+  const left = x.repo + "/" + x.path, right = y.repo + "/" + y.path;
+  return Number(!a.statement) - Number(!b.statement) || a.length - b.length ||
+    (left < right ? -1 : left > right ? 1 : x.line - y.line);
+}
+
+export function group(candidates: Candidate[], cards: Lemma[]): Queued[] {
+  const registry = new Set(cards.filter(c => c.home === "registry").map(c => c.fingerprint));
+  const upstream = new Set(cards.filter(c => "path" in c).map(c => c.fingerprint));
+  const families = new Map<string, Candidate[]>();
+  for (const candidate of candidates) {
+    const key = candidate.fingerprint;
+    if (!families.has(key)) families.set(key, []);
+    families.get(key)!.push(candidate);
+  }
+  const queue: Queued[] = [];
+  for (const [fingerprint, rows] of families) {
+    const owners = new Set(rows.map(c => c.source.repo.split("/")[0].toLowerCase())).size;
+    if (owners < 2 || new Set(rows.map(c => c.proof)).size < 2) continue;
+    const { source, statement } = rows.sort(compare)[0];
+    const status = registry.has(fingerprint) ? "registry" : upstream.has(fingerprint) ? "upstream" :
+      statement ? "new" : "link-only";
+    queue.push({ fingerprint, statement, owners, source, status });
+  }
+  return queue.sort((a, b) => b.owners - a.owners || (a.fingerprint < b.fingerprint ? -1 : 1));
+}

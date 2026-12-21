@@ -1,3 +1,4 @@
+import { classify, permissive } from "./licence.mts";
 // One-time reduction of the demand scan. Normal builds only read the snapshot.
 import type { Snapshot } from "./index-ecosystem.mts";
 import { execFileSync } from "node:child_process";
@@ -32,18 +33,6 @@ const sample = readJson<{ repo: string; rev: string }[]>(join(scan, "sample.json
 const revisions = new Map(sample.map(row => [row.repo, row.rev]));
 const licences = new Map<string, string | null>();
 
-function classify(text: string): string | null {
-  const body = text.trim().replace(/\s+/g, " ");
-  if (/^Apache License Version 2\.0, January 2004/.test(body)) return "Apache-2.0";
-  if (/^MIT License Copyright /.test(body) && body.includes("Permission is hereby granted") &&
-      body.endsWith("SOFTWARE.")) return "MIT";
-  if (body.startsWith("MIT")) return "custom";
-  if (body.startsWith("GNU GENERAL PUBLIC LICENSE Version 3")) return "GPL-3.0";
-  if (body.startsWith("GNU AFFERO GENERAL PUBLIC LICENSE Version 3")) return "AGPL-3.0";
-  if (body.startsWith("GNU LESSER GENERAL PUBLIC LICENSE Version 2.1")) return "LGPL-2.1";
-  return null;
-}
-
 function licenceOf(repo: string, commit: string, body: string): string | null {
   const spdx = body.match(/SPDX-License-Identifier:\s*([^\n]+)/)?.[1].trim();
   if (spdx) return spdx;
@@ -63,8 +52,6 @@ function sourceOf({ repo, path, line, fi }: Declaration): Source {
   if (!commit) throw new Error("Missing revision for " + repo);
   return { repo, path, line, commit, licence: licenceOf(repo, commit, files[fi].body) };
 }
-
-const permissive = new Set(["MIT", "Apache-2.0", "ISC", "BSD-2-Clause", "BSD-3-Clause", "Unlicense", "CC0-1.0"]);
 
 function snapshot({ w, ref }: Review, index: number): Snapshot {
   const witnesses = w.map(i => heads[i]);
