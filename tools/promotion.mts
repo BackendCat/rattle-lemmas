@@ -64,7 +64,7 @@ function imports(source: string, block: string, existing: string) {
     used.add("\u2237");
   }
   const lines = [];
-  const pattern = /^(?:pub )?from ((?:std|native|Prim|Rattle\.core)\.[\w.]+) use[ \t]*([^\n]*(?:\n[ \t]+[^\n]*)*)/gm;
+  const pattern = /^(?:pub )?from ((?:std|native|Prim|RattleGenerated|Rattle\.core)\.[\w.]+) use[ \t]*([^\n]*(?:\n[ \t]+[^\n]*)*)/gm;
   for (const [, module, list] of source.matchAll(pattern)) {
     const items = [];
     for (const item of list.split(",")) {
@@ -97,7 +97,7 @@ export function prepare(row: Queued, input: Buffer, fallback: string | null) {
     id: "harvest." + row.fingerprint, upstream, ...fact, sources, witness: 0,
     also_proved_by: row.owners, expected: null,
   };
-  const area = areaOf(fact.names);
+  const area = fact.names.some(n => n.startsWith("RattleGenerated.Prelude.")) ? "Prelude" : areaOf(fact.names);
   const block = proofBlock(parsed.source.split("\n"), head).replace(/^(?:private |pub )?/, "pub ");
   const author = "-- Author: " + repo + " " + commit + " " + path + " (line " + line + ", " + licence + ")";
   let declaration = author + "\n" + block;

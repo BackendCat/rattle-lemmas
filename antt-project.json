@@ -3,6 +3,7 @@
   "mounts": {
     "std": ".cache/upstream/antt/lib",
     "Rattle.core.specs": ".cache/core",
+    "RattleGenerated": ".cache/extracted-prelude",
     "native": ".cache/upstream/antt/lib/native"
   },
   "native-extensions": ["nat"]

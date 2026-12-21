@@ -33,14 +33,36 @@ export function extractCore() {
     mounts: { std: "../upstream/antt/lib", native: "../upstream/antt/lib/native" },
     "native-extensions": ["nat"],
   }));
-  write("src/Lib.antt", "pub mod Numbers\npub mod Traits\n");
+  write("src/Lib.antt", "pub mod Numbers\npub mod Text\npub mod Traits\n");
   write("src/Numbers.antt", "pub mod Bits\npub mod Decimal\n");
+  write("src/Text.antt", "pub mod Utf8\n");
   write("src/Traits.antt", "pub mod Cmp\n");
   extract("Numbers/Bits", ["Prim.Native.Nat", "native.List", "std.List"],
-    ["little_endian", "big_endian", "of_little_endian", "of_big_endian"]);
+    ["little_endian", "big_endian", "of_little_endian", "of_big_endian", "count_ones"]);
+  extract("Text/Utf8", ["Prim.Native.Nat", "native.Bool", "std.Bool", "std.List"],
+    ["last_bits", "encode", "encode_all"]);
   extract("Numbers/Decimal", ["Prim.Native.Nat", "native.Bool", "std.Bool", "std.List"],
     ["digit", "digits_within"]);
   extract("Traits/Cmp", ["Prim.Native.Nat", "native.Bool", "std.Bool"],
     ["Ordering", "by_tests", "nat_cmp"]);
   return core;
+}
+
+// Preserve Prelude-qualified statement names without mounting the compiler.
+export function extractPrelude() {
+  const directory = join(root, ".cache/extracted-prelude");
+  const path = "rattle/logic/generated/src/Prelude.antt";
+  const source = readFileSync(join(checkout, path), "utf8");
+  const notice = source.split("\n").slice(0, 2).join("\n");
+  const exports = source.match(/^pub from (?:Prim\.Native\.Nat|native\.\w+|std\.\w+) use.*(?:\n .*)*/gm);
+  if (!exports?.length) throw new Error("Missing Prelude exports");
+  mkdirSync(join(directory, "src"), { recursive: true });
+  writeFileSync(join(directory, "src/Prelude.antt"),
+    [notice, "-- Extracted from " + path, ...exports].join("\n") + "\n");
+  writeFileSync(join(directory, "src/Lib.antt"), "pub mod Prelude\n");
+  writeFileSync(join(directory, "antt-project.json"), JSON.stringify({
+    name: "MountedPrelude",
+    mounts: { std: "../upstream/antt/lib", native: "../upstream/antt/lib/native" },
+    "native-extensions": ["nat"],
+  }));
 }

@@ -16,7 +16,7 @@ export function readJson<T>(path: string): T {
 
 export function verifyCheckout() {
   const git = (...args: string[]) => execFileSync("git", args, { cwd: checkout, encoding: "utf8" }).trim();
-  if (git("rev-parse", "HEAD") !== upstream || git("diff", "--name-only", "HEAD", "--", "antt", "rattle/library")) {
+  if (git("rev-parse", "HEAD") !== upstream || git("diff", "--name-only", "HEAD", "--", "antt", "rattle/library", "rattle/logic")) {
     throw new Error("Expected a clean upstream checkout at " + upstream);
   }
 }

@@ -1,6 +1,6 @@
 import { mkdirSync, realpathSync, renameSync, symlinkSync } from "node:fs";
 import { join } from "node:path";
-import { extractCore } from "./core.mts";
+import { extractCore, extractPrelude } from "./core.mts";
 import { checkout, root, verifyCheckout } from "./paths.mts";
 
 const cache = join(root, ".cache");
@@ -16,3 +16,4 @@ verifyCheckout();
 mkdirSync(cache, { recursive: true });
 mount("upstream", checkout);
 mount("core", process.env.RATTLE_CORE ?? extractCore());
+extractPrelude();
