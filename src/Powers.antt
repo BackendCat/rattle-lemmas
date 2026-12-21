@@ -1,0 +1,13 @@
+-- SPDX-License-Identifier: MIT
+-- Copyright (c) 2026 Mike Kelly. See docs/MIT-notices.txt.
+
+from Prim.Native.Nat use suc, zero, ℕ, ◌*◌, ◌+◌, ◌^◌
+from native.Nat use pow-add, pow-suc
+from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
+
+-- Author: mikekelly/rattle-ed448 466766c4e57b90e1aadfe9986b7930e39eeaf180 ed448spec/lemmas/Smul.antt (line 116, MIT)
+pub pow256 : (n : ℕ) → 256 ^ n ≡ 2 ^ (8 * n)
+pow256 zero = refl
+pow256 (suc n) =
+    let e : 8 * suc n ≡ 8 * n + 8 = omega in
+    pow-suc 256 n ∙ ap (λ t. t * 256) (pow256 n) ∙ omega only (pow-add 2 (8 * n) 8) ∙ ap (λ k. 2 ^ k) (sym e)

@@ -1,0 +1,53 @@
+-- SPDX-License-Identifier: MIT
+-- Copyright (c) 2026 Nicolas Claverie (take-le)
+-- Copyright (c) 2026 Mike Kelly (set-mid, replicate-items, get-front, same-elem)
+-- See docs/MIT-notices.txt. Adapted for generic lists and std.Option.
+
+from Prim.Native.Nat use suc, zero, ℕ, ◌≤◌
+from native.List use get_elem?, length, replicate, set, take
+from std.List use List, [], ◌++◌, ◌∷◌
+from std.Logic use inl, inr, ◌⊎◌
+from std.Option use some
+from std.Path use ap, refl, sym, ◌≡◌
+
+-- Author: hikashop-nicolas/rattle-web c4e4c3abb37acf3ab1b73ce7d2327117f6eefcb3 tlsweb/proofs/Files.antt (line 89, MIT)
+pub take-le : {A : Type 0} (m : ℕ) (xs : List A) → length (take m xs) ≤ m
+take-le zero xs = grind
+take-le (suc m) [] = grind
+take-le (suc m) (x ∷ xs) = grind (take-le m xs)
+
+-- Author: mikekelly/rattle-ed448 466766c4e57b90e1aadfe9986b7930e39eeaf180 ed448/proofs/Bytes.antt (line 136, MIT)
+pub set-mid : {A : Type 0} (a : List A) (c v : A) (t : List A) → set (a ++ c ∷ t) (length a) v ≡ a ++ v ∷ t
+set-mid [] c v t = refl
+set-mid (x ∷ a) c v t = ap (λ l. x ∷ l) (set-mid a c v t)
+
+-- Author: mikekelly/rattle-p384 86aa436ab98bb17e439175556b90ce2774a7024c p384/proofs/Tables.antt (line 15, MIT)
+pub replicate-items : {A : Type 0} (n : ℕ) (x : A) (m : ℕ) (e : A) → get_elem? (replicate n x) m ≡ some e → e ≡ x
+unfolding replicate
+replicate-items zero x m e h = absurd (cc h)
+replicate-items (suc n) x zero e h = sym (cc h)
+replicate-items (suc n) x (suc m) e h = replicate-items n x m e h
+
+-- Author: mikekelly/rattle-cat 3f9a28cef624e4b6f27d701adce809c989475a6c app/dispatch/specs/Lemmas.antt (line 193, MIT)
+pub get-front : {A : Type 0} (xs : List A) (y z : A) (k : ℕ) → get_elem? xs k ≡ some z → get_elem? (xs ++ [ y ]) k ≡ some z
+get-front [] y z k h = absurd (grind (h))
+get-front (x ∷ xs) y z zero h = grind (h)
+get-front (x ∷ xs) y z (suc k) h = grind (get-front xs y z k (grind (h)))
+
+-- Author: mikekelly/rattle-x25519 2298630f408c52690fbb888ad4e416020ef838e8 x25519/proofs/Load.antt (line 39, MIT)
+pub same-elem : {A : Type 0} (l : List A) (i : ℕ) (v w : A) → get_elem? (set l i v) i ≡ some w → w ≡ v
+same-elem [] i v w h = absurd (cc h)
+same-elem (x ∷ l) zero v w h = sym (cc h)
+same-elem (x ∷ l) (suc i) v w h = same-elem l i v w h
+
+pub get_elem?-append-singleton : {A : Type 0} (xs : List A) (y : A) (i : ℕ) {x : A}
+    → get_elem? (xs ++ [ y ]) i ≡ some x
+    → (get_elem? xs i ≡ some x) ⊎ ((i ≡ length xs) × (x ≡ y))
+get_elem?-append-singleton [] _ zero found = inr (refl, grind only found)
+get_elem?-append-singleton [] _ (suc _) found = absurd (grind only found)
+get_elem?-append-singleton (_ ∷ _) _ zero found = inl found
+get_elem?-append-singleton (_ ∷ xs) y (suc i) found =
+    elim (get_elem?-append-singleton xs y i found) [
+      | inl earlier ↦ inl earlier
+      | inr last ↦ inr (ap suc last.0, last.1)
+    ]
