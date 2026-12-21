@@ -5,10 +5,10 @@ import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod/v4";
 import type { Answer, Lemma } from "../tools/card.ts";
 import { readJson, root } from "../tools/paths.mts";
-import { applicationSummary, createQuery, proofSteps, readIndex, summary, withStatus } from "../tools/query.mts";
+import { applicationSummary, createSearch, proofSteps, readIndex, withStatus } from "../tools/query.mts";
 
 const cards = readIndex();
-const query = createQuery(cards);
+const query = createSearch(cards);
 const byId = new Map(cards.map(card => [card.id, card]));
 const projects = readJson<Record<string, object>>(join(root, "index/projects.json"));
 
@@ -105,7 +105,7 @@ server.registerTool("find_lemma", {
   },
 }, input => {
   if (!input.statement && !input.names && !input.name) return error("Supply statement, names or name.");
-  return answer({ cards: query(input).map(summary) });
+  return answer(query(input));
 });
 
 server.registerTool("lemma", {

@@ -105,3 +105,19 @@ test("aliases preserve identifier boundaries and implicit arguments", async () =
     "map (λ x. x) xs ≡ f {A = ℕ} native.Nat.add-zero");
   assert.equal(normalizeQuery(transliterate("a ≤ b → ¬ p ⊎ ⊥")), "a ≤ b → ¬ p ⊎ ⊥");
 });
+
+test("operator-only overlap is weak and separated from confident matches", async () => {
+  const { createSearch } = await import("./query.mts");
+  const search = createSearch(cards);
+  const weak = search({ statement: "(f : Foo) → frobnicate f ≡ quux" });
+  assert.deepEqual(weak.cards, []);
+  assert.match(weak.message!, /no confident match/i);
+  assert.ok(weak.closest!.length > 0);
+  assert.ok(weak.closest!.every(hit => hit.match === "weak" && hit.score === 0));
+  assert.deepEqual(search({ names: ["≡", "→", "++", "&&", "Type", ":", "(", "◌+◌"] }).cards, []);
+  const [named] = search({ names: ["length", "take"] }).cards;
+  assert.equal(named.match, "names");
+  assert.ok(named.score > 0);
+  assert.equal(search({ name: "length-take" }).cards[0].match, "exact");
+  assert.equal(search({ statement: "(a b : Bool) -> a && b = true -> b = true" }).cards[0].match, "shape");
+});

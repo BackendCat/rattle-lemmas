@@ -31,15 +31,27 @@ export function readIndex(area?: string): Lemma[] {
   return readArea(area).sort(scanOrder);
 }
 
+// Operators participate in structural comparison and fingerprints only.
+// Do not count e.g. std.Path.◌≡◌ as a shared definition in lexical search.
+function lexical(name: string) {
+  const short = shortName(name);
+  return short !== "Type" && !short.startsWith("$") && /\p{L}/u.test(short);
+}
+
 function prepare(declaration: Lemma, application?: Application) {
   const card = application ?? declaration;
   const shape = card.statement ? describe(card.statement) : undefined;
-  const names = new Set(card.names.map(shortName));
+  const names = new Set(card.names.filter(lexical).map(shortName));
+  if (shape) {
+    shape.names = new Set([...shape.names].filter(lexical));
+    shape.types = new Set([...shape.types].filter(lexical));
+  }
+  const operators = shape?.conclusion.split(" ").filter(w => /^[\p{Sm}&|]+$/u.test(w));
   const qualified = "module" in card ? card.module + "." + card.name : card.name;
   // An application cites its target. It does not declare the target's name.
   const route = "proof" in card ? undefined : card.publicRoute;
   const alias = route && route.module + "." + route.name;
-  return { card, declaration, application, shape, names, qualified, alias, route };
+  return { card, declaration, application, shape, operators, names, qualified, alias, route };
 }
 
 function overlap(wanted: Set<string>, found: Set<string>): number {
@@ -155,16 +167,19 @@ export function applicationSummary(card: Application) {
   return { name, statement, fingerprint, mount, status: checked[upstream.slice(0, 7)], ...proofSteps(card) };
 }
 
-export function summary(card: ReturnType<typeof withStatus>) {
+type Match = "exact" | "shape" | "names" | "weak";
+type Hit = ReturnType<typeof withStatus> & { kind: Match; score: number };
+
+function summary(card: Hit) {
   const { id, name, home, mount, statement, status, upstream, also_proved_by } = card;
   return {
-    id, name, home, import: card.import, mount, statement, status, upstream, also_proved_by,
+    id, name, home, match: card.kind, score: card.score, import: card.import, mount, statement, status, upstream, also_proved_by,
     ...proofSteps(card), application: card.application && applicationSummary(card.application),
     source: statement === null ? card.sources[0] : undefined,
   };
 }
 
-export function createQuery(cards: Lemma[]) {
+function ranker(cards: Lemma[]) {
   // A reviewed family is evidence for a declaration, never an answer key.
   const entries = cards.flatMap(card => {
     if ("match" in card || "registry" in card) return [];
@@ -177,9 +192,13 @@ export function createQuery(cards: Lemma[]) {
     const statement = input.statement && normalizeQuery(input.statement);
     const shape = statement ? describe(statement) : undefined;
     const hash = input.fingerprint ?? (statement && fingerprint(statement, input.names?.map(spelling)));
-    const names = input.names ? new Set(input.names.map(spelling).map(shortName)) : shape?.names;
-    const qualifiedNames = new Set(input.names?.filter(n => n.includes(".")));
+    const names = input.names ? new Set(input.names.map(spelling).filter(lexical).map(shortName))
+      : shape && new Set([...shape.names].filter(lexical));
+    if (shape) shape.types = new Set([...shape.types].filter(lexical));
+    const qualifiedNames = new Set(input.names?.filter(n => n.includes(".") && lexical(n)));
     const ranked = [];
+    const weak = [];
+    const operators = new Set(shape?.conclusion.split(" ").filter(w => /^[\p{Sm}&|]+$/u.test(w)));
     for (const entry of entries) {
       const { card, qualified, shape: candidate } = entry;
       const exactName = !!name && (name === card.name || name === qualified || name === card.id ||
@@ -189,18 +208,47 @@ export function createQuery(cards: Lemma[]) {
       const found = shape && !input.names && candidate ? candidate.names : entry.names;
       const similarity = names ? overlap(names, found) : 0;
       const match = shape && candidate ? shapeRank(shape, candidate) : 0;
-      if (!name && !exact && !similarity && !match) continue;
+      if (!name && !exact && !similarity && !match) {
+        if (!ranked.length && shape && candidate && operators.size && entry.operators?.some(w => operators.has(w))) {
+          weak.push({ entry, rank: [overlap(shape.types, candidate.types), Number(!!card.import)],
+            kind: "weak" as const, score: 0 });
+        }
+        continue;
+      }
       const comparison = { entry, shape, qualifiedNames, name, exact, exactName, match, similarity };
       const rank = criteria.map(criterion => criterion.score(comparison));
-      ranked.push({ entry, rank });
+      const kind: Match = exact || exactName ? "exact" : match ? "shape" : "names";
+      // Evidence bands summarize the primary match. The complete vector
+      // breaks ties within a band and remains the ordering authority.
+      const lexicalScore = name ? name.length / qualified.length : similarity;
+      const score = kind === "exact" ? 1 : match ? (6 + match) / 13 : lexicalScore * 0.4;
+      ranked.push({ entry, rank, kind, score });
     }
-    ranked.sort((a, b) => compare(a.rank, b.rank));
+    const pool = ranked.length ? ranked : weak;
+    pool.sort((a, b) => compare(a.rank, b.rank));
     // Score every checked statement, then keep the best match per declaration.
-    const hits = new Map<string, ReturnType<typeof withStatus>>();
-    for (const { entry: { declaration, application } } of ranked) {
-      if (!hits.has(declaration.id)) hits.set(declaration.id, withStatus(declaration, application));
+    const hits = new Map<string, Hit>();
+    for (const { entry: { declaration, application }, kind, score } of pool) {
+      if (!hits.has(declaration.id)) hits.set(declaration.id, {
+        ...withStatus(declaration, application), kind, score,
+      });
       if (hits.size === 5) break;
     }
-    return [...hits.values()];
+    return ranked.length ? { cards: [...hits.values()] } : {
+      cards: [], closest: [...hits.values()], message: "No confident match. Try names from the goal or prove it locally.",
+    };
+  };
+}
+
+export function createQuery(cards: Lemma[]) {
+  const search = ranker(cards);
+  return (input: Query) => search(input).cards;
+}
+
+export function createSearch(cards: Lemma[]) {
+  const search = ranker(cards);
+  return (input: Query) => {
+    const { cards, closest, message } = search(input);
+    return { cards: cards.map(summary), ...(closest && { message, closest: closest.map(summary) }) };
   };
 }

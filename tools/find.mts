@@ -1,5 +1,5 @@
 import { parseArgs } from "node:util";
-import { createQuery, readIndex, summary } from "./query.mts";
+import { createSearch, readIndex } from "./query.mts";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -18,7 +18,7 @@ if (values.help || !(name || names?.length || statement)) {
   console.log("Usage: npx tsx tools/find.mts --statement '...' | --names length,take | --name length-take");
   if (!values.help) process.exitCode = 1;
 } else {
-  const query = createQuery(readIndex());
+  const query = createSearch(readIndex());
   const results = query({ statement, names, name });
-  console.log(JSON.stringify(results.map(summary), null, 2));
+  console.log(JSON.stringify(results.cards.length ? results.cards : results, null, 2));
 }

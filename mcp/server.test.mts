@@ -110,5 +110,13 @@ test("the stdio server finds, identifies and explains how to import a lemma", as
   for (const args of [{}, { names: [] }, { statement: " " }]) {
     assert.equal((await client.callTool({ name: "find_lemma", arguments: args })).isError, true);
   }
-  assert.deepEqual(await call("find_lemma", { names: ["unmentioned_name"] }), { cards: [] });
+  const empty = await call("find_lemma", { names: ["unmentioned_name"] });
+  assert.deepEqual(empty.cards, []);
+  assert.match(String(empty.message), /No confident match/);
+  const nonsense = "(f : Foo) -> frobnicate f = quux";
+  const weak = await call("find_lemma", { statement: nonsense });
+  assert.deepEqual(weak.cards, []);
+  assert.ok(Array.isArray(weak.closest) && weak.closest[0].match === "weak");
+  assert.deepEqual(weak, JSON.parse(execFileSync(process.execPath,
+    ["--import", "tsx", "tools/find.mts", "--statement", nonsense], { cwd: root, encoding: "utf8" })));
 });
