@@ -3,7 +3,7 @@
   "name": "reading-value-step",
   "area": "List",
   "module": "rattle_lemmas.List",
-  "line": 122,
+  "line": 113,
   "statement": "(be : List ℕ) (i : ℕ) → i < length be → of_big_endian (drop (length be - (i + 1)) be) ≡ get_or be (length be - 1 - i) 0 * 256 ^ i + of_big_endian (drop (length be - i) be)",
   "names": [
     "Prim.Native.Nat.*",

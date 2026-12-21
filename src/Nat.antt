@@ -8,25 +8,20 @@
 -- rattle/library/core/specs/Lemmas/Traits/Listing/Results.antt
 -- rattle/library/core/proofs/Numbers/Elementary/Nearest/Powers.antt
 
-from native.Nat use mod-mod, mul-mod, one-mul
-from native.Nat use mul-div_cancel, mul-le-mul
-from std.List use ◌∷◌
-from Rattle.core.specs.Numbers.Bits use big_endian, of_big_endian
+from Prim.Native.Nat use suc, zero, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌^◌, ◌∣◌, ◌≤◌
+from Rattle.core.specs.Numbers.Bits use big_endian, count_ones, of_big_endian
 from native.Bits use two-pow-pos
-from native.List use length
-from native.Nat use add-mul-mod_self_left, mod-eq_of_lt, mod-lt, mul_assoc, mul_comm, mul-add, mul-le-mul_left
-from Prim.Native.Nat use ◌-◌, ◌/◌, ◌∣◌
-from native.Nat use div-add-mod, dvd-mul_right, dvd-sub
-from std.Path use subst
-from Rattle.core.specs.Numbers.Bits use count_ones
-from native.Nat use pow-add, pow-suc
-from native.Nat use dvd-mod_iff, dvd_antisymm
-from native.Gcd use gcd, gcd-dvd_left, gcd-dvd_right, dvd-gcd
-from Prim.Native.Nat use suc, zero, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌<◌, ◌^◌, ◌≤◌
 from native.Decide use dec_le
-from native.Nat use add-mul, mod-mul-mod, mul-le-mul_right, mul-mod-mod, pow-succ', pow-zero
+from native.Gcd use dvd-gcd, gcd, gcd-dvd_left, gcd-dvd_right
+from native.List use length
+from native.Nat use
+    add-mul, add-mul-mod_self_left, div-add-mod, dvd-mod_iff, dvd-mul_right, dvd-sub, dvd_antisymm,
+    mod-eq_of_lt, mod-lt, mod-mod, mod-mul-mod, mul-add, mul-div_cancel, mul-le-mul,
+    mul-le-mul_left, mul-le-mul_right, mul-mod, mul-mod-mod, mul_assoc, mul_comm, one-mul, pow-add,
+    pow-suc, pow-succ', pow-zero
+from std.List use ◌∷◌
 from std.Logic use inl, inr, ◌⊎◌
-from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
+from std.Path use ap, refl, subst, sym, ◌∙◌, ◌≡◌
 
 pub cases_lt : (a b : ℕ) → (a < b) ⊎ (b ≤ a)
 cases_lt _ _ = grind

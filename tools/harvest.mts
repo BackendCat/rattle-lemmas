@@ -35,7 +35,7 @@ function lemma(type: string): boolean {
   const result = type.split(/\u2192(?![^()]*\))/).at(-1)!.trim();
   if (/^(?:Type|List|Bool|Option|String|Vec|Array|Result|Pair)(?:\s|$)/.test(result) &&
       !/[\u2261\u2262\u2264\u2265<>\u2208\u2194\u2243]/.test(result)) return false;
-  if (/^(?:IsProp|IsSet|Pairwise|Sublist|Nodup|Disjoint|Same|Below|Converges|Deriv|HasDeriv|DerivAt|IsChain|Holds|IsSorted)\b/.test(result)) return true;
+  if (/^(?:IsProp|IsSet|IsUtf8|Pairwise|Sublist|Nodup|Disjoint|Same|Below|Converges|Deriv|HasDeriv|DerivAt|IsChain|Holds|IsSorted)\b/.test(result)) return true;
   return /[\u2261\u2262\u2264\u2265<>\u2208\u2209\u2194\u22a5\u2243\u2245\u2286\u2223\u223c\u2248\u2260\u227a\u2291\u2227\u2228\u00ac]|\b(?:Path|Perm|IsPrefix|IsSuffix|Mem|All|Any|False|True|Decidable|isProp|isSet)\b/u.test(result);
 }
 

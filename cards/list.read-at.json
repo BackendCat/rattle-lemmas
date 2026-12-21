@@ -3,7 +3,7 @@
   "name": "read-at",
   "area": "List",
   "module": "rattle_lemmas.List",
-  "line": 112,
+  "line": 103,
   "statement": "(xs : List ℕ) (i x : ℕ) → get_elem? xs i ≡ some x → (i < length xs) × (get_or xs i 0 ≡ x)",
   "names": [
     "Prim.Native.Nat.<",

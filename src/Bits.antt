@@ -3,19 +3,15 @@
 -- Adapted for standalone import from anthropics/rattle (see UPSTREAM)
 -- rattle/library/core/proofs/Values/Bits.antt
 
-from Prim.Native.Nat use suc, zero, ◌<◌
+from Prim.Native.Nat use bit_and, suc, zero, ℕ, ◌%◌, ◌+◌, ◌/◌, ◌<◌, ◌^◌, ◌≤◌
 from Rattle.core.specs.Numbers.Bits use count_ones
-from RattleGenerated.Prelude use ◌⊎◌, inl, inr
-from native.Bits use test_bit_def
+from RattleGenerated.Prelude use inl, inr, ◌⊎◌
+from native.Bits use
+    bit_and-one, eq_of_test_bit-eq, test_bit, test_bit-div-two-pow, test_bit-mod-two-pow,
+    test_bit_def, zero-test_bit
 from native.Nat use mod-lt
-from std.Path use refl
-from Prim.Native.Nat use bit_and, ◌+◌, ◌/◌
-from native.Bits use bit_and-one, test_bit, test_bit-div-two-pow
 from std.Bool use cond
-from std.Path use ap, ◌∙◌
-from Prim.Native.Nat use ℕ, ◌%◌, ◌^◌, ◌≤◌
-from native.Bits use eq_of_test_bit-eq, test_bit-mod-two-pow, zero-test_bit
-from std.Path use ◌≡◌
+from std.Path use ap, refl, ◌∙◌, ◌≡◌
 
 pub fewer_zeros : (few many n : ℕ) → few ≤ many → n % 2 ^ many ≡ 0 → n % 2 ^ few ≡ 0
 fewer_zeros few many n h e =

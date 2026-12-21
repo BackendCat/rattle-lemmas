@@ -3,7 +3,7 @@
   "name": "get_or_at",
   "area": "List",
   "module": "rattle_lemmas.List",
-  "line": 91,
+  "line": 82,
   "statement": "{ℓ} → {A : Type ℓ} (l : List A) (i : ℕ) (v d : A) → get_elem? l i ≡ some v → get_or l i d ≡ v",
   "names": [
     "std.List.List",

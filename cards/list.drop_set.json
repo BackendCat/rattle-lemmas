@@ -3,7 +3,7 @@
   "name": "drop_set",
   "area": "List",
   "module": "rattle_lemmas.List",
-  "line": 63,
+  "line": 54,
   "statement": "(bytes : List ℕ) (index byte : ℕ) → index < length bytes → drop index (set bytes index byte) ≡ byte ∷ drop (index + 1) bytes",
   "names": [
     "Prim.Native.Nat.+",

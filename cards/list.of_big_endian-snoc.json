@@ -3,7 +3,7 @@
   "name": "of_big_endian-snoc",
   "area": "List",
   "module": "rattle_lemmas.List",
-  "line": 159,
+  "line": 150,
   "statement": "(xs : List ℕ) (x : ℕ) → of_big_endian (xs ++ [ x ]) ≡ of_big_endian xs * 256 + x",
   "names": [
     "Prim.Native.Nat.*",

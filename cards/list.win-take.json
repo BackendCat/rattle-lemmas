@@ -3,7 +3,7 @@
   "name": "win-take",
   "area": "List",
   "module": "rattle_lemmas.List",
-  "line": 163,
+  "line": 154,
   "statement": "(n o k : ℕ) (l : List ℕ) → o + n ≤ k → take n (drop o (take k l)) ≡ take n (drop o l)",
   "names": [
     "Prim.Native.Nat.+",

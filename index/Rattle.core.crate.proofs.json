@@ -78394,6 +78394,28 @@
     "home": "upstream-hidden"
   },
   {
+    "id": "Rattle.core.crate.proofs.Values.Text.Utf8Automaton.valid_between@171",
+    "name": "valid_between",
+    "area": "Rattle.core.crate.proofs",
+    "module": "Rattle.core.crate.proofs.Values.Text.Utf8Automaton",
+    "path": "rattle/library/core/proofs/Values/Text/Utf8Automaton.antt",
+    "line": 171,
+    "statement": "(bytes : List ℕ) (index : ℕ) → Reached bytes index 6 → IsUtf8 (take index bytes)",
+    "names": [
+      "Rattle.core.specs.Text.Utf8.IsUtf8",
+      "std.List.List",
+      "Rattle.core.crate.invariants.Utf8.Reached",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "87f8dbbeab1f23b48dbb4a4268a99f8bb4d5124b49dc73c13d4233dc5660880f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
     "id": "Rattle.core.crate.proofs.Values.Text.Utf8Automaton.has_begun@175",
     "name": "has_begun",
     "area": "Rattle.core.crate.proofs",
@@ -78434,6 +78456,31 @@
       "std.Logic.≢"
     ],
     "fingerprint": "1203d8cb8a25cbc84aad36f5c046fcf140d8353270e81be6102b93d0398fe593",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "Rattle.core.crate.proofs.Values.Text.Utf8Automaton.valid_inside@184",
+    "name": "valid_inside",
+    "area": "Rattle.core.crate.proofs",
+    "module": "Rattle.core.crate.proofs.Values.Text.Utf8Automaton",
+    "path": "rattle/library/core/proofs/Values/Text/Utf8Automaton.antt",
+    "line": 184,
+    "statement": "(bytes : List ℕ) (index state start : ℕ) → Reached bytes index state → state ≢ 0 → start < index → IsBoundary bytes start → IsUtf8 (take start bytes)",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Rattle.core.specs.Text.Str.IsBoundary",
+      "Rattle.core.specs.Text.Utf8.IsUtf8",
+      "std.List.List",
+      "Rattle.core.crate.invariants.Utf8.Reached",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Logic.≢"
+    ],
+    "fingerprint": "7962f5b65e7c922b81d8da4032990be8b158b2a11194433e7ae95b3c40805ad6",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -78551,6 +78598,29 @@
     "home": "upstream-hidden"
   },
   {
+    "id": "Rattle.core.crate.proofs.Values.Text.Utf8Error.without_front@24",
+    "name": "without_front",
+    "area": "Rattle.core.crate.proofs",
+    "module": "Rattle.core.crate.proofs.Values.Text.Utf8Error",
+    "path": "rattle/library/core/proofs/Values/Text/Utf8Error.antt",
+    "line": 24,
+    "statement": "(characters back : List ℕ) → AreScalars characters → IsUtf8 (encode_all characters ++ back) → IsUtf8 back",
+    "names": [
+      "std.List.++",
+      "Rattle.core.specs.Text.Utf8.AreScalars",
+      "Rattle.core.specs.Text.Utf8.IsUtf8",
+      "std.List.List",
+      "Rattle.core.specs.Text.Utf8.encode_all",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "2be640a8dbc0f2c3af87d9a0413c9102bd93620f4d62651a036109587cb21ca8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
     "id": "Rattle.core.crate.proofs.Values.Text.Utf8Error.after_valid@33",
     "name": "after_valid",
     "area": "Rattle.core.crate.proofs",
@@ -78567,6 +78637,32 @@
       "std.Logic.↔"
     ],
     "fingerprint": "a2d8edf33a12f6cf8a749e22fc3c366d5e5070e49ee6a628f83b87ce6fd752b5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "Rattle.core.crate.proofs.Values.Text.Utf8Error.one_longer@67",
+    "name": "one_longer",
+    "area": "Rattle.core.crate.proofs",
+    "module": "Rattle.core.crate.proofs.Values.Text.Utf8Error",
+    "path": "rattle/library/core/proofs/Values/Text/Utf8Error.antt",
+    "line": 67,
+    "statement": "(bytes : List ℕ) (len c : ℕ) (rest : List ℕ) → IsUtf8 (take len bytes) → IsFirst (drop len bytes) c rest → IsUtf8 (take (len + length (encode c)) bytes)",
+    "names": [
+      "Prim.Native.Nat.+",
+      "Rattle.core.specs.Text.Utf8.IsFirst",
+      "Rattle.core.specs.Text.Utf8.IsUtf8",
+      "std.List.List",
+      "native.List.drop",
+      "Rattle.core.specs.Text.Utf8.encode",
+      "native.List.length",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "2b27dad9f0312d57d13d0a30016d5d5fec7e77ccb0c6477fa8d9e9da678ce8fb",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

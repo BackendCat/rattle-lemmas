@@ -8,25 +8,16 @@
 -- rattle/library/std/proofs/Integer.antt
 -- rattle/library/core/proofs/Sequences/Slice/Cutting.antt
 
-from std.Logic use inl, inr, ◌⊎◌
-from Prim.Native.Nat use ◌-◌
-from native.List use drop-eq-get_or-cons, length-drop
-from std.Option use none-ne-some, some-injective
-from native.List use replicate
-from native.List use take-append-drop
-from std.Path use sym
-from native.List use get_or
-from native.List use get_elem?
-from std.Option use some
-from Prim.Native.Nat use ◌*◌, ◌^◌
+from Prim.Native.Nat use suc, zero, ℕ, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌^◌, ◌≤◌
 from Rattle.core.specs.Numbers.Bits use of_big_endian
-from native.List use length-append
-from native.Nat use mul_assoc, pow-add, add-mul
-from Prim.Native.Nat use suc, zero, ℕ, ◌+◌, ◌<◌, ◌≤◌
-from native.List use drop, length, set, take, take-take
-from native.Nat use min-eq_left
+from native.List use
+    drop, drop-eq-get_or-cons, get_elem?, get_or, length, length-append, length-drop, replicate,
+    set, take, take-append-drop, take-take
+from native.Nat use add-mul, min-eq_left, mul_assoc, pow-add
 from std.List use List, [], append_assoc, ◌++◌, ◌∷◌
-from std.Path use ap, refl, ◌∙◌, ◌≡◌
+from std.Logic use inl, inr, ◌⊎◌
+from std.Option use none-ne-some, some, some-injective
+from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
 
 mod _ {A : Type 0} where
   takes_front : (front back : List A) (count : ℕ)

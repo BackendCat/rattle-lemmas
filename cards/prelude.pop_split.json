@@ -3,7 +3,7 @@
   "name": "pop_split",
   "area": "Prelude",
   "module": "rattle_lemmas.Prelude",
-  "line": 86,
+  "line": 78,
   "statement": "{R : Type 0} (S : List R) (q : R) → get_elem? S (length S - 1) ≡ Some q → S ≡ take (length S - 1) S ++ [ q ]",
   "names": [
     "RattleGenerated.Prelude.++",

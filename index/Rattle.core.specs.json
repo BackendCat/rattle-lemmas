@@ -20731,6 +20731,35 @@
     }
   },
   {
+    "id": "Rattle.core.specs.Lemmas.Text.Characters.utf8_of_ascii@54",
+    "name": "utf8_of_ascii",
+    "area": "Rattle.core.specs",
+    "module": "Rattle.core.specs.Lemmas.Text.Characters",
+    "path": "rattle/library/core/specs/Lemmas/Text/Characters.antt",
+    "line": 54,
+    "statement": "(bytes : List ℕ) → IsAscii bytes → IsUtf8 bytes",
+    "names": [
+      "Rattle.core.specs.Text.Str.IsAscii",
+      "Rattle.core.specs.Text.Utf8.IsUtf8",
+      "std.List.List",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "9b77e1edee3f34680e11a02bd2d36298e37fb8dca539f1cd44769ebc057187c6",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "Rattle.core.specs.Lemmas.Text.Characters",
+      "name": "utf8_of_ascii"
+    },
+    "import": "from Rattle.core.specs.Lemmas.Text.Characters use utf8_of_ascii",
+    "mount": {
+      "Rattle.core.specs": "rattle/library/core/specs"
+    }
+  },
+  {
     "id": "Rattle.core.specs.Lemmas.Text.Pattern.same_bytes@15",
     "name": "same_bytes",
     "area": "Rattle.core.specs",
@@ -21146,6 +21175,31 @@
     "home": "upstream-hidden"
   },
   {
+    "id": "Rattle.core.specs.Lemmas.Text.Str.with_fuel@163",
+    "name": "with_fuel",
+    "area": "Rattle.core.specs",
+    "module": "Rattle.core.specs.Lemmas.Text.Str",
+    "path": "rattle/library/core/specs/Lemmas/Text/Str.antt",
+    "line": 163,
+    "statement": "(fuel : ℕ) (bytes : List ℕ) → length bytes ≤ fuel → is_utf8 bytes ≡ true → IsUtf8 bytes",
+    "names": [
+      "Rattle.core.specs.Text.Utf8.IsUtf8",
+      "std.List.List",
+      "Rattle.core.specs.Text.Str.is_utf8",
+      "native.List.length",
+      "std.Bool.true",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "699b4599450538674f2c37a0fc38b0bb75545bf5bc123a08aedaf3124885510f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
     "id": "Rattle.core.specs.Lemmas.Text.Str.shorter@174",
     "name": "shorter",
     "area": "Rattle.core.specs",
@@ -21168,6 +21222,37 @@
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
+  },
+  {
+    "id": "Rattle.core.specs.Lemmas.Text.Str.test_out@177",
+    "name": "test_out",
+    "area": "Rattle.core.specs",
+    "module": "Rattle.core.specs.Lemmas.Text.Str",
+    "path": "rattle/library/core/specs/Lemmas/Text/Str.antt",
+    "line": 177,
+    "statement": "(bytes : List ℕ) → is_utf8 bytes ≡ true → IsUtf8 bytes",
+    "names": [
+      "Rattle.core.specs.Text.Utf8.IsUtf8",
+      "std.List.List",
+      "Rattle.core.specs.Text.Str.is_utf8",
+      "std.Bool.true",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "1183566f697b365dfceb229c1c4e5d3b4080dfd4601ad7a205b4462c12d0a7df",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "Rattle.core.specs.Lemmas.Text.Str",
+      "name": "test_out"
+    },
+    "import": "from Rattle.core.specs.Lemmas.Text.Str use test_out",
+    "mount": {
+      "Rattle.core.specs": "rattle/library/core/specs"
+    }
   },
   {
     "id": "Rattle.core.specs.Lemmas.Text.Str.joined@180",
@@ -21754,6 +21839,143 @@
     }
   },
   {
+    "id": "Rattle.core.specs.Lemmas.Text.Utf8.utf8_empty@160",
+    "name": "utf8_empty",
+    "area": "Rattle.core.specs",
+    "module": "Rattle.core.specs.Lemmas.Text.Utf8",
+    "path": "rattle/library/core/specs/Lemmas/Text/Utf8.antt",
+    "line": 160,
+    "statement": "IsUtf8 []",
+    "names": [
+      "Rattle.core.specs.Text.Utf8.IsUtf8"
+    ],
+    "fingerprint": "d97f53b8f677405c5c1fe358b98cfe9a1e50b3f4fc9849cea0ef9851814ce723",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "Rattle.core.specs.Lemmas.Text.Utf8",
+      "name": "utf8_empty"
+    },
+    "import": "from Rattle.core.specs.Lemmas.Text.Utf8 use utf8_empty",
+    "mount": {
+      "Rattle.core.specs": "rattle/library/core/specs"
+    }
+  },
+  {
+    "id": "Rattle.core.specs.Lemmas.Text.Utf8.utf8_before@163",
+    "name": "utf8_before",
+    "area": "Rattle.core.specs",
+    "module": "Rattle.core.specs.Lemmas.Text.Utf8",
+    "path": "rattle/library/core/specs/Lemmas/Text/Utf8.antt",
+    "line": 163,
+    "statement": "{text : List ℕ} (c : ℕ) (rest : List ℕ) → IsFirst text c rest → IsUtf8 rest → IsUtf8 text",
+    "names": [
+      "Rattle.core.specs.Text.Utf8.IsFirst",
+      "Rattle.core.specs.Text.Utf8.IsUtf8",
+      "std.List.List",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "4c9c2bbdc1f3d239a8f2be92da0566c78f7986c4ba489ee931edfa1689c15574",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "Rattle.core.specs.Lemmas.Text.Utf8",
+      "name": "utf8_before"
+    },
+    "import": "from Rattle.core.specs.Lemmas.Text.Utf8 use utf8_before",
+    "mount": {
+      "Rattle.core.specs": "rattle/library/core/specs"
+    }
+  },
+  {
+    "id": "Rattle.core.specs.Lemmas.Text.Utf8.utf8_encode@168",
+    "name": "utf8_encode",
+    "area": "Rattle.core.specs",
+    "module": "Rattle.core.specs.Lemmas.Text.Utf8",
+    "path": "rattle/library/core/specs/Lemmas/Text/Utf8.antt",
+    "line": 168,
+    "statement": "(c : ℕ) → IsScalar c → IsUtf8 (encode c)",
+    "names": [
+      "Rattle.core.specs.Text.Utf8.IsScalar",
+      "Rattle.core.specs.Text.Utf8.IsUtf8",
+      "Rattle.core.specs.Text.Utf8.encode",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "45740809ca77d1c4b1a3c3bc7ade1165a686d3d04d18656e2a40cce76a2e606b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "Rattle.core.specs.Lemmas.Text.Utf8",
+      "name": "utf8_encode"
+    },
+    "import": "from Rattle.core.specs.Lemmas.Text.Utf8 use utf8_encode",
+    "mount": {
+      "Rattle.core.specs": "rattle/library/core/specs"
+    }
+  },
+  {
+    "id": "Rattle.core.specs.Lemmas.Text.Utf8.utf8_append@171",
+    "name": "utf8_append",
+    "area": "Rattle.core.specs",
+    "module": "Rattle.core.specs.Lemmas.Text.Utf8",
+    "path": "rattle/library/core/specs/Lemmas/Text/Utf8.antt",
+    "line": 171,
+    "statement": "{front back : List ℕ} → IsUtf8 front → IsUtf8 back → IsUtf8 (front ++ back)",
+    "names": [
+      "std.List.++",
+      "Rattle.core.specs.Text.Utf8.IsUtf8",
+      "std.List.List",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "1783acefd946a4fd593707f4b04b975024f804e0e032fcc2106a15f7fd5c2287",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "Rattle.core.specs.Lemmas.Text.Utf8",
+      "name": "utf8_append"
+    },
+    "import": "from Rattle.core.specs.Lemmas.Text.Utf8 use utf8_append",
+    "mount": {
+      "Rattle.core.specs": "rattle/library/core/specs"
+    }
+  },
+  {
+    "id": "Rattle.core.specs.Lemmas.Text.Utf8.each@174",
+    "name": "each",
+    "area": "Rattle.core.specs",
+    "module": "Rattle.core.specs.Lemmas.Text.Utf8",
+    "path": "rattle/library/core/specs/Lemmas/Text/Utf8.antt",
+    "line": 174,
+    "statement": "(characters : List ℕ) → AreScalars characters → IsUtf8 (encode_all characters ++ back)",
+    "names": [
+      "std.List.++",
+      "Rattle.core.specs.Text.Utf8.AreScalars",
+      "Rattle.core.specs.Text.Utf8.IsUtf8",
+      "std.List.List",
+      "back",
+      "Rattle.core.specs.Text.Utf8.encode_all",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "c9ba021e9c86a6d4fe51a8a3cf7749846bb08df99562ed3a010829e3c6e38ceb",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
     "id": "Rattle.core.specs.Lemmas.Text.Utf8.took_first@180",
     "name": "took_first",
     "area": "Rattle.core.specs",
@@ -21874,6 +22096,35 @@
       "name": "took_none"
     },
     "import": "from Rattle.core.specs.Lemmas.Text.Utf8 use took_none",
+    "mount": {
+      "Rattle.core.specs": "rattle/library/core/specs"
+    }
+  },
+  {
+    "id": "Rattle.core.specs.Lemmas.Text.Utf8.utf8_after@220",
+    "name": "utf8_after",
+    "area": "Rattle.core.specs",
+    "module": "Rattle.core.specs.Lemmas.Text.Utf8",
+    "path": "rattle/library/core/specs/Lemmas/Text/Utf8.antt",
+    "line": 220,
+    "statement": "{text : List ℕ} (c : ℕ) (rest : List ℕ) → IsFirst text c rest → IsUtf8 text → IsUtf8 rest",
+    "names": [
+      "Rattle.core.specs.Text.Utf8.IsFirst",
+      "Rattle.core.specs.Text.Utf8.IsUtf8",
+      "std.List.List",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "e5eb3dbd68d28a45b502ebdbc6ae76a6907e6349df2c03b1b08ee580ac6172f4",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "Rattle.core.specs.Lemmas.Text.Utf8",
+      "name": "utf8_after"
+    },
+    "import": "from Rattle.core.specs.Lemmas.Text.Utf8 use utf8_after",
     "mount": {
       "Rattle.core.specs": "rattle/library/core/specs"
     }

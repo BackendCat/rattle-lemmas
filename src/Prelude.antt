@@ -1,24 +1,16 @@
-from RattleGenerated.Prelude use take, ◌<◌, ◌≤◌, ◌⊎◌, inl, inr
-from native.List use get_elem?-eq-get_or, get_elem?-eq-none, get_or, take-length, take-suc
-from std.Option use some-injective
-from RattleGenerated.Prelude use ◌^◌
-from native.Nat use add_assoc, mul-add, mul_assoc, mul_comm, one-mul, pow-suc, pow-zero, zero-add
-from RattleGenerated.Prelude use drop, ◌-◌
-from native.List use drop-append, drop_of_length-le
-from RattleGenerated.Prelude use ◌*◌, ◌+◌
-from Rattle.core.specs.Numbers.Bits use of_little_endian
-from native.List use replicate
-from RattleGenerated.Prelude use Some
-from native.List use get_elem?
-from std.List use map
-from Rattle.core.specs.Text.Utf8 use encode, encode_all
-from std.List use append_assoc
-from RattleGenerated.Prelude use List, [], ◌++◌, ◌∷◌
-from std.Path use sym, ◌∙◌
-from Rattle.core.specs.Numbers.Bits use little_endian
 from Prim.Native.Nat use suc, zero
-from RattleGenerated.Prelude use length, refl, ℕ, ◌/◌, ◌≡◌
-from std.Path use ap
+from Rattle.core.specs.Numbers.Bits use little_endian, of_little_endian
+from Rattle.core.specs.Text.Utf8 use encode, encode_all
+from RattleGenerated.Prelude use
+    List, Some, [], drop, inl, inr, length, refl, take, ℕ, ◌*◌, ◌++◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌^◌, ◌∷◌,
+    ◌≡◌, ◌≤◌, ◌⊎◌
+from native.List use
+    drop-append, drop_of_length-le, get_elem?, get_elem?-eq-get_or, get_elem?-eq-none, get_or,
+    replicate, take-length, take-suc
+from native.Nat use add_assoc, mul-add, mul_assoc, mul_comm, one-mul, pow-suc, pow-zero, zero-add
+from std.List use append_assoc, map
+from std.Option use some-injective
+from std.Path use ap, sym, ◌∙◌
 
 -- Author: bigthonk/exograph 814532774a27b2a352b0b5467f7a15168a7f0cc6 rattle/rt/crates/exo_text/proofs/Run.antt (line 21, Apache-2.0)
 pub little_endian-length : (n v : ℕ) → length (little_endian n v) ≡ n

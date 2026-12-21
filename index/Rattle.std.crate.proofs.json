@@ -22003,6 +22003,26 @@
     "home": "upstream-hidden"
   },
   {
+    "id": "Rattle.std.crate.proofs.Integer.number_is_text@218",
+    "name": "number_is_text",
+    "area": "Rattle.std.crate.proofs",
+    "module": "Rattle.std.crate.proofs.Integer",
+    "path": "rattle/library/std/proofs/Integer.antt",
+    "line": 218,
+    "statement": "(n : ℕ) → IsUtf8 (of_natural n)",
+    "names": [
+      "Rattle.core.specs.Text.Utf8.IsUtf8",
+      "Rattle.core.specs.Numbers.Decimal.of_natural",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "0a3551e545677425121c8aca8be43893e4e2c19833afcca46fa5c0fa3ac70817",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
     "id": "Rattle.std.crate.proofs.Integer.two_pairs@245",
     "name": "two_pairs",
     "area": "Rattle.std.crate.proofs",

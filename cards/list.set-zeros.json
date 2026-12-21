@@ -3,7 +3,7 @@
   "name": "set-zeros",
   "area": "List",
   "module": "rattle_lemmas.List",
-  "line": 144,
+  "line": 135,
   "statement": "(k v : ℕ) (ys : List ℕ) → set (replicate (suc k) 0 ++ ys) k v ≡ replicate k 0 ++ (v ∷ ys)",
   "names": [
     "std.List.++",

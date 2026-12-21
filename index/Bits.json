@@ -4538,7 +4538,7 @@
     "name": "fewer_zeros",
     "area": "Bits",
     "module": "rattle_lemmas.Bits",
-    "line": 20,
+    "line": 16,
     "statement": "(few many n : ℕ) → few ≤ many → n % 2 ^ many ≡ 0 → n % 2 ^ few ≡ 0",
     "names": [
       "Prim.Native.Nat.%",
@@ -4593,7 +4593,7 @@
     "name": "bit-test",
     "area": "Bits",
     "module": "rattle_lemmas.Bits",
-    "line": 26,
+    "line": 22,
     "statement": "(n t : ℕ) → bit_and (n / 2 ^ t) 1 ≡ cond (test_bit n t) 1 0",
     "names": [
       "Prim.Native.Nat./",
@@ -4642,7 +4642,7 @@
     "name": "count_ones-same",
     "area": "Bits",
     "module": "rattle_lemmas.Bits",
-    "line": 43,
+    "line": 39,
     "statement": "(w m n : ℕ) → ((i : ℕ) → i < w → test_bit m i ≡ test_bit n i) → count_ones w m ≡ count_ones w n",
     "names": [
       "Prim.Native.Nat.<",
