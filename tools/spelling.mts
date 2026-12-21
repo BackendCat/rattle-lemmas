@@ -15,7 +15,9 @@ export function spelling(name: string) {
 export function normalizeQuery(input: string) {
   // Leave hyphenated names, qualified names and other AnTT operators intact.
   const split = input.replace(/<->|->|=>|==|!=|\/=|<=|>=|::|&&|\|\||\+\+|\\\/|\/\\|\\|λ|∀|=/g,
-    operator => " " + operator + " ");
+    operator => " " + operator + " ")
+    // Separate a compact lambda body without splitting module paths.
+    .replace(/([λ∀][^.(){}⦃⦄,:→λ∀]*\.)(?=\S)/gu, "$1 ");
   return split.replace(/[^\s(){}⦃⦄,:\[\]]+|::/gu, (word, offset) => {
     if (word === "=" && /[{⦃]\s*[^\s{}⦃⦄]+\s*$/u.test(split.slice(0, offset))) return word;
     return spelling(word);

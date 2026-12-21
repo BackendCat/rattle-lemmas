@@ -117,7 +117,7 @@ function symmetric(parts: string[][]): string {
 }
 
 export function describe(statement: string, known?: ReadonlySet<string>) {
-  const words = normalize(statement);
+  const words = normalize(statement, "search");
   // Check qualification before shortening. A projection or an unknown
   // module can have the same last component as an indexed definition.
   const types = new Set(mentioned(words).filter(w =>

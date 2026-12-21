@@ -116,8 +116,14 @@ test("statement overlap needs a free, known definition", () => {
     "frobnicate (λ length take. take length) ≡ quux",
     "frobnicate (\\length. length) = quux",
     "frobnicate (λlength. length) ≡ quux",
+    "frobnicate (λlength.length length) ≡ quux",
     "frobnicate (\\length -> length) = quux",
     "frobnicate (λ {length}. length) ≡ quux",
+    "frobnicate (λ {length} take. take length) ≡ quux",
+    "frobnicate (λ length (take : Foo). take length) ≡ quux",
+    "frobnicate (λ (length : Foo) take. take length) ≡ quux",
+    "{length} {take} → frobnicate length take ≡ quux",
+    "let length = f in frobnicate length ≡ quux",
     "forall length, frobnicate length = quux",
     "frobnicate (λ item. item.length) ≡ quux",
     "frobnicate unknown.length ≡ quux",
@@ -128,9 +134,11 @@ test("statement overlap needs a free, known definition", () => {
   }
   const known = search({ statement: "frobnicate length ≡ quux" }).cards;
   assert.equal(known[0].match, "names");
+  assert.equal(search({ statement: "frobnicate π ≡ quux" }).cards[0].match, "names");
   for (const statement of [
     "frobnicate f xs length ≡ quux", "frobnicate native.List.length ≡ quux",
     "frobnicate (λ length. length) length ≡ quux",
+    "let length = length in frobnicate length ≡ quux",
   ]) assert.deepEqual(search({ statement }).cards, known);
 });
 

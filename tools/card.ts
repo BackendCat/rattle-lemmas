@@ -114,20 +114,24 @@ export function depthChange(word: string): number {
   return open.includes(word) ? 1 : close.includes(word) ? -1 : 0;
 }
 
-function binderEnd(words: string[], start: number): number {
+function binderEnd(words: string[], start: number, implicit: boolean): number {
   const bracket = words[start];
   let i = start + 1;
   while (i < words.length && !depthChange(words[i]) && words[i] !== ":") i++;
   if (words[i] === ":") return i;
   // Untyped universe parameters and implicit lambda parameters.
-  if (bracket === "{" && words[i] === "}" &&
-      (start === 0 || words[start - 1] === arrow || words[start - 1] === lambda)) return i;
+  if (bracket === "{" && words[i] === "}" && implicit) return i;
   return start;
 }
 
-export function normalize(statement: string): string[] {
+// Search accepts additional binder spellings without changing the stored
+// fingerprint format used by the index, snapshots and reviewed answers.
+export function normalize(statement: string, mode: "fingerprint" | "search" = "fingerprint"): string[] {
   const words = tokens(statement);
   const scopes = [new Map<string, string>()];
+  const search = mode === "search";
+  const implicitBinders = new Set<number>();
+  const pendingLets: [string, string][] = [];
   let next = 0;
   function bind(names: string[]) {
     for (const name of names) {
@@ -137,15 +141,33 @@ export function normalize(statement: string): string[] {
 
   return words.map((word, i) => {
     if (depthChange(word) === 1) {
-      bind(words.slice(i + 1, binderEnd(words, i)));
+      const end = binderEnd(words, i, i === 0 || words[i - 1] === arrow || implicitBinders.has(i));
+      if (search && end > i && words[end] === "}") implicitBinders.add(end + 1);
+      bind(words.slice(i + 1, end));
       scopes.push(new Map(scopes.at(-1)));
     } else if (depthChange(word) === -1 && scopes.length > 1) {
       scopes.pop();
-    } else if (word === lambda || word === "∀") {
+    } else if (search && words[i - 1] === "let") {
+      // A nonrecursive let only shadows the outer name after its initializer.
+      const variable = "$" + ++next;
+      pendingLets.push([word, variable]);
+      return variable;
+    } else if (search && word === "in" && pendingLets.length) {
+      scopes.at(-1)!.set(...pendingLets.pop()!);
+    } else if (word === lambda || (search && word === "∀")) {
       const params = [];
-      for (const param of words.slice(i + 1)) {
+      let depth = 0;
+      for (let j = i + 1; j < words.length; j++) {
+        const param = words[j];
+        // Grouped parameters are handled by binderEnd when we reach them.
+        // Keep scanning for bare parameters on either side of a group.
+        if (search && (depth > 0 || depthChange(param) === 1)) {
+          if (!depth && param === "{") implicitBinders.add(j);
+          depth += depthChange(param);
+          continue;
+        }
         if (depthChange(param) || param === lambda) break;
-        if (param === arrow || (word === "∀" && param === ",")) {
+        if (search && (param === "." || param === arrow || param === ":" || (word === "∀" && param === ","))) {
           bind(params);
           break;
         }
