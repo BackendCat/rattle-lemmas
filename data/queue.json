@@ -68,21 +68,7 @@
         "line": 162
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "either",
-      "imports": [
-        "from std.Bool use Bool, true, ◌||◌",
-        "from std.Path use ◌≡◌",
-        "from std.Logic use ◌⊎◌"
-      ],
-      "parameters": [
-        "p",
-        "q",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "8d55fdd9f4c1a95303957bf1ab887bcc1d18e3c5e49d1d0864f3e222fc6afa7b",
@@ -160,18 +146,7 @@
         "line": 6144
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "not-true",
-      "imports": [
-        "from RattleGenerated.Prelude use Bool, false, true, ◌≡◌"
-      ],
-      "parameters": [
-        "x",
-        "hyp1"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "0369bb63375a827e45b6b548dce88d0c5453f44e4638b9f7cd5d44366c07e3c9",
@@ -214,18 +189,7 @@
         "line": 30
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "both",
-      "imports": [
-        "from std.Bool use ◌&&◌, Bool, true",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "hyp0"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "10c6efe4a5faa8bb3922f570a59f4a2a9128e8ae21852488478ec7148601fd0f",
@@ -289,20 +253,7 @@
         "line": 8
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "some-letters",
-      "imports": [
-        "from native.Bool use eqb",
-        "from std.Bool use false",
-        "from Prim.Native.Nat use suc, ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "n"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "2a8765c819fded9d61a44526c9ad2a32d2a300cbda17a8a412f81275a83a2c7e",
@@ -423,22 +374,7 @@
         "line": 11
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "is_same",
-      "imports": [
-        "from native.Bool use eqb",
-        "from std.Bool use true",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "681e6c04b67c17da832e2d48e7d8884c8aa164ce03f0e2036ef1c31c018e1428",
@@ -488,21 +424,7 @@
         "line": 401
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "both_true",
-      "imports": [
-        "from std.Bool use ◌&&◌, Bool, true",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2",
-        "hyp3"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "9167a2b76343cad4606c25d448039fd6733762aaf957704e6542fa81b5f1978d",
@@ -552,20 +474,7 @@
         "line": 88
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "and-left",
-      "imports": [
-        "from std.Bool use ◌&&◌, Bool, true",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "9e64e3f9225bc8c614fe3908a5b192dac27ee5da080b9adb1b2088286bc22744",
@@ -622,22 +531,7 @@
         "line": 399
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "at_shift",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌+◌, List, drop, ℕ, ◌≡◌",
-        "from native.List use get_elem?",
-        "from Rattle.std.specs.Lemmas.Streams use at_offset"
-      ],
-      "parameters": [
-        "l",
-        "s",
-        "k"
-      ],
-      "proof": "grind (at_offset)",
-      "target": "Rattle.std.specs.Lemmas.Streams.at_offset@63"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "a157c7769aac022f9491b1d573c4d5381f9bfa0468bc8d10451f4e7fc7aa2671",
@@ -701,18 +595,7 @@
         "line": 115
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "counted",
-      "imports": [
-        "from std.Bool use Bool, cond",
-        "from Prim.Native.Nat use ◌≤◌"
-      ],
-      "parameters": [
-        "test"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "d27b5ed7b9287b551a97953f53dfebbdc2e209f6146dd4129c00a00fff1f151a",
@@ -755,20 +638,7 @@
         "line": 92
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "and-right",
-      "imports": [
-        "from std.Bool use ◌&&◌, Bool, true",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "0121ebec22e462c07a817172486ee6292d9afbcacfa38f7823f3a64ca6dcb8d9",
@@ -825,22 +695,7 @@
         "line": 44
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "ltb-true",
-      "imports": [
-        "from Prim.Native.Nat use ◌<◌, ℕ",
-        "from native.Bool use ltb",
-        "from std.Bool use true",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "07174ee447f885f7c88437a71d915524abf23b29eb52d709998e6829a988a5a8",
@@ -904,21 +759,7 @@
         "line": 73
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "side",
-      "imports": [
-        "from Prim.Native.Nat use ◌+◌, ◌<◌, ℕ",
-        "from std.Path use ◌≡◌",
-        "from std.Logic use ◌⊎◌"
-      ],
-      "parameters": [
-        "x",
-        "y",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "151e89fcf32395cf2f20cca3e5069def5a053c7fa087e7956b20883cf11cb6d1",
@@ -975,19 +816,7 @@
         "line": 20
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "go",
-      "imports": [
-        "from std.Bool use Bool, false, not, true",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "b",
-        "hyp1"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "166436a06cc7f7143f04270a7e3243edf35f99729b31a09790e07f954c5ff8c3",
@@ -1059,20 +888,7 @@
         "line": 84
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "drop-front",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌++◌, List, drop, length, ◌≡◌",
-        "from native.List use drop_left"
-      ],
-      "parameters": [
-        "front",
-        "rest"
-      ],
-      "proof": "grind (drop_left)",
-      "target": "native.List.drop_left@189"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "1aaa99182131273c039fb11b8c50afdcb2783502b11b252f40153a2657083422",
@@ -1122,22 +938,7 @@
         "line": 406
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "leb-t",
-      "imports": [
-        "from native.Bool use leb",
-        "from std.Bool use true",
-        "from Prim.Native.Nat use ℕ, ◌≤◌",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "x",
-        "y",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "1b6d844f811088e098445849cb22f2962f0f4d4d6f6926884bd4ac206e08fff8",
@@ -1180,19 +981,7 @@
         "line": 156
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "cond_same",
-      "imports": [
-        "from std.Bool use Bool, cond",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "t",
-        "a"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "220d78acd404e334d26bc1d24e13ecde6b11f66423045b0ee0da65350df48552",
@@ -1242,21 +1031,7 @@
         "line": 258
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "and-both",
-      "imports": [
-        "from std.Bool use ◌&&◌, Bool, true",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2",
-        "hyp3"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "4ba52f1c9ea1ac8e56ecba86a500784c301bd7d2a6063c0f4430f1d5744dd223",
@@ -1455,24 +1230,7 @@
         "line": 136
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "cancel",
-      "imports": [
-        "from std.List use ◌++◌, List",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌",
-        "from std.List use append_cancel_right"
-      ],
-      "parameters": [
-        "front",
-        "other",
-        "rest",
-        "hyp3"
-      ],
-      "proof": "grind (append_cancel_right)",
-      "target": "std.List.append_cancel_right@452"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "acc029e342d63422101d9d352e39ff19a5f9f40911c5e91c20e34a2612b6f86e",
@@ -1522,24 +1280,7 @@
         "line": 44
       }
     ],
-    "status": "registry",
-    "answer": {
-      "name": "get-or-of",
-      "imports": [
-        "from RattleGenerated.Prelude use List, Some, ℕ, ◌≡◌",
-        "from native.List use get_elem?, get_or",
-        "from rattle_lemmas.Elem use is_found"
-      ],
-      "parameters": [
-        "l",
-        "i",
-        "x",
-        "d",
-        "hyp4"
-      ],
-      "proof": "grind (is_found)",
-      "target": "elem.is_found"
-    }
+    "status": "registry"
   },
   {
     "fingerprint": "b2376d14a883cdd90051405c3d19ca612d18f9a00fb54d92efecbdeb9d33dbd8",
@@ -1625,17 +1366,7 @@
         "line": 32
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "cond-le",
-      "imports": [
-        "from RattleGenerated.Prelude use Bool, cond, ◌≤◌"
-      ],
-      "parameters": [
-        "x"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "d9ecab6fe085c4034a5d6535b309a03d7501aff11389e475c85ff59eed73f395",
@@ -1671,20 +1402,7 @@
         "line": 80
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "take_append_len_gen",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌++◌, List, length, take, ◌≡◌",
-        "from native.List use take_left"
-      ],
-      "parameters": [
-        "a",
-        "b"
-      ],
-      "proof": "grind (take_left)",
-      "target": "native.List.take_left@185"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "ed76bd811eb8243d437561ec37c7f4c859707ce08f0724e84966f6bb43ab2a0a",
@@ -1741,18 +1459,7 @@
         "line": 311
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "and-false",
-      "imports": [
-        "from std.Bool use ◌&&◌, Bool, false",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "038b741384fe71f94f413b7bb96bd4e58768adf242126a85833335497448aefc",
@@ -1781,21 +1488,7 @@
         "line": 43
       }
     ],
-    "status": "registry",
-    "answer": {
-      "name": "square-pow",
-      "imports": [
-        "from Prim.Native.Nat use ◌*◌, ◌^◌, ℕ",
-        "from std.Path use ◌≡◌",
-        "from rattle_lemmas.Nat use pow-mul"
-      ],
-      "parameters": [
-        "b",
-        "m"
-      ],
-      "proof": "grind (pow-mul)",
-      "target": "nat.pow-mul"
-    }
+    "status": "registry"
   },
   {
     "fingerprint": "0825a09fe7f9f40f02d300a7a52259ffad3a7f2f5970c9cef2b414cbb9d7efd0",
@@ -1831,21 +1524,7 @@
         "line": 161
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "empty",
-      "imports": [
-        "from Prim.Native.Nat use ◌<◌, ℕ",
-        "from std.List use List, []",
-        "from native.List use length",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "s",
-        "hyp1"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "08ba1ec55ecccc02c5e5c1e1f4543487ba230c17bc195c1f13fbf0dccef43e21",
@@ -1910,19 +1589,7 @@
         "line": 59
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "bcase",
-      "imports": [
-        "from RattleGenerated.Prelude use Bool, false, true",
-        "from std.Path use ◌≡◌",
-        "from std.Logic use ◌⊎◌"
-      ],
-      "parameters": [
-        "t"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "0b83150573e201bd99ecaabad3332ea918aa2d8519dda96c8e4b6ec01b228401",
@@ -1958,26 +1625,7 @@
         "line": 113
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "drop_cons",
-      "imports": [
-        "from Prim.Native.Nat use ◌+◌, ℕ",
-        "from std.List use List, ◌∷◌",
-        "from native.List use drop, get_elem?",
-        "from std.Option use some",
-        "from std.Path use ◌≡◌",
-        "from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next"
-      ],
-      "parameters": [
-        "xs",
-        "k",
-        "v",
-        "hyp3"
-      ],
-      "proof": "grind (drop_next)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.drop_next@238"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "129b549ac7106fb9bea5fae311263ac88ec234d982c567bc7eee9ae6e4bc5968",
@@ -2013,22 +1661,7 @@
         "line": 95
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "same-of-zero-sum",
-      "imports": [
-        "from Prim.Native.Nat use bit_xor, ℕ",
-        "from std.Path use ◌≡◌",
-        "from native.Bits use bit_xor-eq-zero_iff"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2"
-      ],
-      "proof": "grind (bit_xor-eq-zero_iff)",
-      "target": "native.Bits.bit_xor-eq-zero_iff@344"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "1c2e0f0ecc4160635b78f4cf7234c41ef9286dd490dfc7fc48503de925853e29",
@@ -2064,20 +1697,7 @@
         "line": 15
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "eqb-sym",
-      "imports": [
-        "from native.Bool use eqb",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "m",
-        "n"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "1d0c27ae81cbaf89261b313c83a5d6fb41f15514990b2724ade755e7aad1a17e",
@@ -2183,17 +1803,7 @@
         "line": 148
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "pow256-pos",
-      "imports": [
-        "from Prim.Native.Nat use ◌<◌, ◌^◌, ℕ"
-      ],
-      "parameters": [
-        "n"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "200cbb93a9691d80ae0ab9df313e58e57b7f9d83fbf5af9a8ee0754452d2e22a",
@@ -2222,22 +1832,7 @@
         "line": 32
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "get_none",
-      "imports": [
-        "from RattleGenerated.Prelude use List, None, length, ℕ, ◌≡◌, ◌≤◌",
-        "from native.List use get_elem?",
-        "from native.List use get_elem?-eq-none"
-      ],
-      "parameters": [
-        "xs",
-        "i",
-        "hyp2"
-      ],
-      "proof": "grind (get_elem?-eq-none)",
-      "target": "native.List.get_elem?-eq-none@225"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "2da2b4983a2c7dd603592ab49f07df465a98f6730bd48d087f3785b884191e7a",
@@ -2295,24 +1890,7 @@
         "line": 45
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "cancel",
-      "imports": [
-        "from std.List use ◌++◌, List",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌",
-        "from std.List use append_cancel_left"
-      ],
-      "parameters": [
-        "p",
-        "a",
-        "b",
-        "hyp3"
-      ],
-      "proof": "grind (append_cancel_left)",
-      "target": "std.List.append_cancel_left@438"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "36ae86994bb74da92763a6392ccf5efed329fa28474b2e342cfa7713c8588f96",
@@ -2384,22 +1962,7 @@
         "line": 49
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "idx_lt",
-      "imports": [
-        "from Prim.Native.Nat use ◌*◌, ◌+◌, ◌<◌, ℕ"
-      ],
-      "parameters": [
-        "i",
-        "j",
-        "n",
-        "m",
-        "hyp4",
-        "hyp5"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "4c3c6128b715768ae40673ce2a80391d94699f261355743702de2acbe8e9c5ec",
@@ -2457,20 +2020,7 @@
         "line": 92
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "bit_and_seven",
-      "imports": [
-        "from Prim.Native.Nat use ◌%◌, bit_and, ℕ",
-        "from std.Path use ◌≡◌",
-        "from native.Bits use bit_and-two-pow-sub-one"
-      ],
-      "parameters": [
-        "n"
-      ],
-      "proof": "grind (bit_and-two-pow-sub-one 3 n)",
-      "target": "native.Bits.bit_and-two-pow-sub-one@459"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "55d2404a9cfeddfcb455463f707ed3c4f9e7980e4266a0eba1545ed886e61139",
@@ -2499,20 +2049,7 @@
         "line": 136
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "lt-true",
-      "imports": [
-        "from Prim.Native.Nat use ◌<◌, ℕ",
-        "from native.Bool use ltb",
-        "from std.Bool use true",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "hyp0"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "58665748881c981bcfba296b4f76976c0254f4dd27a45c3dc9c3f0e65d056d63",
@@ -2541,21 +2078,7 @@
         "line": 19
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "drop-past",
-      "imports": [
-        "from RattleGenerated.Prelude use List, drop, length, ℕ, ◌≡◌, ◌≤◌, []",
-        "from native.List use drop_of_length-le"
-      ],
-      "parameters": [
-        "i",
-        "xs",
-        "hyp2"
-      ],
-      "proof": "grind (drop_of_length-le)",
-      "target": "native.List.drop_of_length-le@123"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "5b415b4016a54fd9727ed694db9fb9985915bd0041f3ddbc8e75a6fbaf7ebf74",
@@ -2598,23 +2121,7 @@
         "line": 33
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "drop-elem",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌+◌, List, Some, drop, ℕ, ◌∷◌, ◌≡◌",
-        "from native.List use get_elem?",
-        "from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next"
-      ],
-      "parameters": [
-        "l",
-        "p",
-        "b",
-        "hyp3"
-      ],
-      "proof": "grind (drop_next)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.drop_next@238"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "5da160bc8c0911c65557b7a7e3c4af02d5c65d44b9a67539a03aefc4e5e5aa3d",
@@ -2643,20 +2150,7 @@
         "line": 28
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "tf",
-      "imports": [
-        "from std.Bool use Bool, false, true",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "b",
-        "hyp1",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "639f060788d0926f48e586331861c5fc92f8b57872ecbd4763eea5316e1175bb",
@@ -2692,26 +2186,7 @@
         "line": 46
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "take-next",
-      "imports": [
-        "from std.List use ◌++◌, List, [], ◌∷◌",
-        "from native.List use get_elem?, take",
-        "from std.Option use some",
-        "from Prim.Native.Nat use suc, ℕ",
-        "from std.Path use ◌≡◌",
-        "from Rattle.core.specs.Lemmas.Unsafe.Elements use take_at"
-      ],
-      "parameters": [
-        "items",
-        "i",
-        "it",
-        "hyp3"
-      ],
-      "proof": "grind (take_at)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.take_at@212"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "66a254f6a17e3c0867f944b2cf2687f998bc604cac37faf73f1b372fc81e59d3",
@@ -2740,19 +2215,7 @@
         "line": 107
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "append_nil",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌++◌, List, ℕ, ◌≡◌, []",
-        "from std.List use append-nil"
-      ],
-      "parameters": [
-        "a"
-      ],
-      "proof": "grind (append-nil)",
-      "target": "std.List.Basic.append-nil@26"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "6e353f10a872f5d525f58c335472b23d6c0c2b6c377bfb9c44eb8b24cbb2572b",
@@ -2795,22 +2258,7 @@
         "line": 35
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "by-sym",
-      "imports": [
-        "from native.Bool use eqb",
-        "from std.Bool use false",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "84ab53c66114daf7f0554b2b14da07ea7678195c51de7cd2b565837094bfed73",
@@ -2867,18 +2315,7 @@
         "line": 33
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "ltb-cases",
-      "imports": [
-        "from RattleGenerated.Prelude use Bool, false, true, ◌≡◌",
-        "from std.Logic use ◌⊎◌"
-      ],
-      "parameters": [
-        "b"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "969e8c4a6681298892d8c7feddb1affa9870fd804c05165f7794e4aaa4b1dadb",
@@ -2991,20 +2428,7 @@
         "line": 40
       }
     ],
-    "status": "registry",
-    "answer": {
-      "name": "two-pow-eight",
-      "imports": [
-        "from Prim.Native.Nat use ◌*◌, ◌^◌, ℕ",
-        "from std.Path use ◌≡◌",
-        "from rattle_lemmas.Powers use pow256"
-      ],
-      "parameters": [
-        "c"
-      ],
-      "proof": "grind (pow256)",
-      "target": "powers.pow256"
-    }
+    "status": "registry"
   },
   {
     "fingerprint": "982ea9bc9221c8e2ea7730c38130b0107d92d7eba427e4388fe866e3d0c96d17",
@@ -3061,19 +2485,7 @@
         "line": 13
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "bool-split",
-      "imports": [
-        "from std.Bool use Bool, false, true",
-        "from std.Path use ◌≡◌",
-        "from RattleGenerated.Prelude use ◌⊎◌"
-      ],
-      "parameters": [
-        "b"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "9d1c560eeded19b9bd1eb05ff6d97e8a37a6e5b540fe1e64737d4decc0fd781f",
@@ -3116,19 +2528,7 @@
         "line": 12
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "app-nil",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌++◌, List, ◌≡◌, []",
-        "from std.List use append-nil"
-      ],
-      "parameters": [
-        "xs"
-      ],
-      "proof": "grind (append-nil)",
-      "target": "std.List.Basic.append-nil@26"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "a42f5d08cf5e7ace60e1e6a357eecc9aac9d4a2c2100c198504e4235ff881853",
@@ -3164,23 +2564,7 @@
         "line": 26
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "get_left",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌++◌, ◌<◌, List, length, ℕ, ◌≡◌",
-        "from native.List use get_elem?",
-        "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_front"
-      ],
-      "parameters": [
-        "xs",
-        "ys",
-        "i",
-        "hyp3"
-      ],
-      "proof": "grind (at_front)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_front@78"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "bce5c1bca93bf224520477471abe9d508cd1d2255c81a82a1d66566dabee4885",
@@ -3216,19 +2600,7 @@
         "line": 17
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "opt_cases",
-      "imports": [
-        "from std.Option use Option, none, some",
-        "from std.Path use ◌≡◌",
-        "from RattleGenerated.Prelude use ◌⊎◌"
-      ],
-      "parameters": [
-        "o"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "bd49553f6e5f0a471dd72bcadfc3ebe283449014f5bb49ecaecc45cfbf43ab5d",
@@ -3278,20 +2650,7 @@
         "line": 23
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "take-len",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌++◌, List, length, take, ℕ, ◌≡◌",
-        "from native.List use take_left"
-      ],
-      "parameters": [
-        "l",
-        "r"
-      ],
-      "proof": "grind (take_left)",
-      "target": "native.List.take_left@185"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "c06f32d136c901bfeb6d449798c76a3c32c93fb26ba356cfa64eacf0fa21572c",
@@ -3320,20 +2679,7 @@
         "line": 49
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "less",
-      "imports": [
-        "from Prim.Native.Nat use ◌<◌, ℕ",
-        "from native.Bool use ltb",
-        "from std.Bool use true",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "hyp0"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "c0969bcc7053b2b9402c81f0c69db9037f5c59a35638753166e67686862acea1",
@@ -3362,20 +2708,7 @@
         "line": 318
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "mul-step",
-      "imports": [
-        "from Prim.Native.Nat use ◌*◌, ◌+◌, ◌<◌, ℕ, ◌≤◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "D",
-        "hyp3"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "c47eab54cd524b4a94f53058aa64916894d2e3a6154f6aea94160cb906dc25e8",
@@ -3439,18 +2772,7 @@
         "line": 204
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "and-l",
-      "imports": [
-        "from std.Bool use ◌&&◌, Bool, true",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "hyp0"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "cebb34fdf71a0b440afd65ae32bcea039aeca1c32b2ac869452f28ab9106a5dc",
@@ -3486,17 +2808,7 @@
         "line": 108
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "and_true_r",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌&&◌, Bool, true, ◌≡◌"
-      ],
-      "parameters": [
-        "a"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "d23f8f2f2ebb312a40884c3a7648c4f8fa64ed879b554615230f1cb99aaceade",
@@ -3525,20 +2837,7 @@
         "line": 26
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "or-t-r2",
-      "imports": [
-        "from std.Bool use Bool, true, ◌||◌",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "d24c92c78d0a752fc7e46aee7a433a49cc3301b5ff7ae173e8417f5830370075",
@@ -3631,18 +2930,7 @@
         "line": 208
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "and-r",
-      "imports": [
-        "from std.Bool use ◌&&◌, Bool, true",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "hyp0"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "da2a470859afe6f1c34467a309f1b4e71a3de638f711f9648c686901d0c3f80a",
@@ -3692,20 +2980,7 @@
         "line": 168
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "length_append",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌+◌, ◌++◌, List, length, ℕ, ◌≡◌",
-        "from native.List use length-append"
-      ],
-      "parameters": [
-        "a",
-        "b"
-      ],
-      "proof": "grind (length-append)",
-      "target": "native.List.length-append@65"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "e10a4e55221ced678aa7412652c32a6dbfb8d8ac91ed5a9cd67c78ff7a2fb150",
@@ -3755,20 +3030,7 @@
         "line": 27
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "drop-len",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌++◌, List, drop, length, ℕ, ◌≡◌",
-        "from native.List use drop_left"
-      ],
-      "parameters": [
-        "l",
-        "r"
-      ],
-      "proof": "grind (drop_left)",
-      "target": "native.List.drop_left@189"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "e272b9efad98ef5091be0b0c5ef99e7f07d01f5d64ac00afa26ee4110eab2860",
@@ -3854,20 +3116,7 @@
         "line": 15
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "true-eqb",
-      "imports": [
-        "from native.Bool use eqb",
-        "from std.Bool use true",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "hyp0"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "e39441777b30a4f7ced1ef60a8b8f9adcf7b24f24b5207827ad69087aae2749d",
@@ -3982,27 +3231,7 @@
         "line": 174
       }
     ],
-    "status": "registry",
-    "answer": {
-      "name": "or_found",
-      "imports": [
-        "from std.List use List",
-        "from native.List use get_elem?, get_or",
-        "from std.Option use some",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌",
-        "from rattle_lemmas.Elem use is_found"
-      ],
-      "parameters": [
-        "items",
-        "index",
-        "other",
-        "item",
-        "hyp4"
-      ],
-      "proof": "grind (is_found)",
-      "target": "elem.is_found"
-    }
+    "status": "registry"
   },
   {
     "fingerprint": "feb8a4c11704bc7a9bfab9822349bc6aac165b4555e66b2df1d4960d6807346c",
@@ -4052,17 +3281,7 @@
         "line": 22
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "eqb_refl",
-      "imports": [
-        "from RattleGenerated.Prelude use eqb, true, ℕ, ◌≡◌"
-      ],
-      "parameters": [
-        "x"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "002267d7ced7bc3cb1e73320f33964db9b36583138d291c8f153751536698bfa",
@@ -4106,21 +3325,7 @@
         "line": 18
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "nil-append",
-      "imports": [
-        "from std.List use ◌++◌, List, []",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "035158cd6f6744ad84b075c51291d302a6905b877bf14ef2741bdbadeeacec7d",
@@ -4149,19 +3354,7 @@
         "line": 56
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "mask8",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌%◌, bit_and, ℕ, ◌≡◌",
-        "from native.Bits use bit_and-two-pow-sub-one"
-      ],
-      "parameters": [
-        "n"
-      ],
-      "proof": "grind (bit_and-two-pow-sub-one 8 n)",
-      "target": "native.Bits.bit_and-two-pow-sub-one@459"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "05e392cc288f12a5194d34cde7ce4d11dfb0d5c0be161fb25c9ba1b9419153aa",
@@ -4190,22 +3383,7 @@
         "line": 138
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "cancelled",
-      "imports": [
-        "from Prim.Native.Nat use ◌*◌, ◌<◌, ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "stop",
-        "a",
-        "b",
-        "hyp3",
-        "hyp4"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "06b9d1e96c08104b4a7517140dd425155edc1a8b61f64f706d622e4ad1d8d2f6",
@@ -4227,21 +3405,7 @@
         "line": 20
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "reverse_snoc",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌++◌, List, ℕ, ◌∷◌, ◌≡◌, []",
-        "from std.List use reverse",
-        "from std.List use reverse-append"
-      ],
-      "parameters": [
-        "xs",
-        "b"
-      ],
-      "proof": "grind (reverse-append)",
-      "target": "std.List.reverse-append@547"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "077d391049bc7bd8ca0feedc4344f4daaf1facf752a5bd04eeb344700e950ff4",
@@ -4270,22 +3434,7 @@
         "line": 19
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "ltb-true-of-lt",
-      "imports": [
-        "from Prim.Native.Nat use ◌<◌, ℕ",
-        "from native.Bool use ltb",
-        "from std.Bool use true",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "08e5d04f76a3196ba83c6c9c021f47cce0859577402bf3c900d24e6d806309bd",
@@ -4328,18 +3477,7 @@
         "line": 22
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "true_ne_false",
-      "imports": [
-        "from std.Bool use false, true",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "hyp0"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "0967d012bf0cd170c83b8148e14b18750fa047be34e2122f81b45fdabc1df02e",
@@ -4361,22 +3499,7 @@
         "line": 16
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "text_cmp_refl",
-      "imports": [
-        "from Rattle.core.specs.Traits.Cmp use Equal, text_cmp",
-        "from std.List use List",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌",
-        "from Rattle.core.specs.Lemmas.Traits.CmpLists use list_cmp_itself"
-      ],
-      "parameters": [
-        "xs"
-      ],
-      "proof": "grind (list_cmp_itself)",
-      "target": "Rattle.core.specs.Lemmas.Traits.CmpLists.list_cmp_itself@26"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "0981cd2a324922ce8f9f6f779eca61cb81d930b157e581c778b829d4f544f322",
@@ -4427,20 +3550,7 @@
         "line": 27
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "and_6_mask",
-      "imports": [
-        "from Prim.Native.Nat use ◌%◌, bit_and, ℕ",
-        "from std.Path use ◌≡◌",
-        "from native.Bits use bit_and-two-pow-sub-one"
-      ],
-      "parameters": [
-        "x"
-      ],
-      "proof": "grind (bit_and-two-pow-sub-one 6 x)",
-      "target": "native.Bits.bit_and-two-pow-sub-one@459"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "0dbd4aa66d220f6f086eb91045c10a2446066499d646b681b15bdfe6831536fd",
@@ -4469,19 +3579,7 @@
         "line": 407
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "square_lt",
-      "imports": [
-        "from Prim.Native.Nat use ◌*◌, ◌<◌, ℕ"
-      ],
-      "parameters": [
-        "x",
-        "y",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "0fdfdbc6d4a0451d2f63cd9f559a5fe83ca06d822c129e8f261d6af5711c4455",
@@ -4525,20 +3623,7 @@
         "line": 267
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "drop_take_same",
-      "imports": [
-        "from RattleGenerated.Prelude use List, drop, take, ℕ, ◌≡◌, []",
-        "from native.List use drop-take"
-      ],
-      "parameters": [
-        "n",
-        "xs"
-      ],
-      "proof": "grind (drop-take)",
-      "target": "native.List.drop-take@152"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "129b6696d42e4f42ad1fb7a62fa43cd1da76f6a54ff6051c07f19aa4aca63488",
@@ -4560,20 +3645,7 @@
         "line": 52
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "slice-done-b",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌-◌, List, drop, take, ℕ, ◌≡◌, ◌≤◌, []"
-      ],
-      "parameters": [
-        "buf",
-        "i",
-        "b",
-        "hyp3"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "132e4fb35538eb481d48dcc573442f6de91b4810578cb1b21ebfc5dc75cae596",
@@ -4595,25 +3667,7 @@
         "line": 78
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "beyond",
-      "imports": [
-        "from Prim.Native.Nat use ◌<◌, ℕ",
-        "from std.List use List",
-        "from native.List use get_elem?, length",
-        "from std.Option use none",
-        "from std.Path use ◌≡◌",
-        "from native.List use get_elem?-eq-none"
-      ],
-      "parameters": [
-        "xs",
-        "i",
-        "hyp2"
-      ],
-      "proof": "grind (get_elem?-eq-none)",
-      "target": "native.List.get_elem?-eq-none@225"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "138ce172ea0b4248c99856ea9595c12dbb78e1465c0e6c2c372e4751369fbcb0",
@@ -4642,24 +3696,7 @@
         "line": 28
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "replicate_snoc",
-      "imports": [
-        "from std.List use ◌++◌, [], ◌∷◌",
-        "from native.List use replicate",
-        "from Prim.Native.Nat use suc, ℕ",
-        "from std.Path use ◌≡◌",
-        "from native.List use replicate-append-replicate"
-      ],
-      "parameters": [
-        "n",
-        "a"
-      ],
-      "unfold": "replicate",
-      "proof": "grind (replicate-append-replicate)",
-      "target": "native.List.replicate-append-replicate@377"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "15144449d0cc68fa1abfb87038986cd1860b25990a3e9bc2f6d16ae3eb755885",
@@ -4695,19 +3732,7 @@
         "line": 22
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "leb_false",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌<◌, false, leb, ℕ, ◌≡◌"
-      ],
-      "parameters": [
-        "x",
-        "y",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "15de6958e63efceb6288407abcf2104f30e39e95d09dec6bb742b9beb3ed7050",
@@ -4729,20 +3754,7 @@
         "line": 240
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "scale-sum",
-      "imports": [
-        "from Prim.Native.Nat use ◌*◌, ◌+◌, ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "cb",
-        "a",
-        "b"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "161c1443eae3cd844e2c56e4af0f1f6e57381e9b10af9066a0e3190cec4eb1c5",
@@ -4771,22 +3783,7 @@
         "line": 22
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "ltb-false-of-le",
-      "imports": [
-        "from std.Bool use false",
-        "from native.Bool use ltb",
-        "from Prim.Native.Nat use ℕ, ◌≤◌",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "168c0435ad3bb3f96c80a1fa7dd402343e22f96c225bad5d3905768a9a709112",
@@ -4808,23 +3805,7 @@
         "line": 59
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "take-suc-get",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌+◌, ◌++◌, List, Some, take, ℕ, ◌≡◌, [], ◌∷◌",
-        "from native.List use get_elem?",
-        "from Rattle.core.specs.Lemmas.Unsafe.Elements use take_next"
-      ],
-      "parameters": [
-        "xs",
-        "i",
-        "e",
-        "hyp3"
-      ],
-      "proof": "grind (take_next)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.take_next@230"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "16bcb4f2a501310dcb47ee3cdaf463d2061520668eff46e79546b23a03745b8e",
@@ -4846,19 +3827,7 @@
         "line": 109
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "le_of_square_le",
-      "imports": [
-        "from Prim.Native.Nat use ◌*◌, ℕ, ◌≤◌"
-      ],
-      "parameters": [
-        "x",
-        "y",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "1790f910e32e3b52d79eeddc28498789ea61ef2229f9e93afe645f0fb073d3f5",
@@ -4909,24 +3878,7 @@
         "line": 160
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "drop_end",
-      "imports": [
-        "from std.List use List, []",
-        "from native.List use drop, length",
-        "from Prim.Native.Nat use ℕ, ◌≤◌",
-        "from std.Path use ◌≡◌",
-        "from native.List use drop_of_length-le"
-      ],
-      "parameters": [
-        "l",
-        "i",
-        "hyp2"
-      ],
-      "proof": "grind (drop_of_length-le)",
-      "target": "native.List.drop_of_length-le@123"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "1e656387e001f2684d65c45256e5fc8e4b61df6209e0efdab89e69bbf41e990c",
@@ -4948,18 +3900,7 @@
         "line": 184
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "not_true",
-      "imports": [
-        "from RattleGenerated.Prelude use Bool, false, not, true, ◌≡◌"
-      ],
-      "parameters": [
-        "b",
-        "hyp1"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "1ebb0e5b4c61ccdc5218f5894a0013fa5ea38f39c530bea3ba51c8a73911e645",
@@ -5010,27 +3951,7 @@
         "line": 67
       }
     ],
-    "status": "registry",
-    "answer": {
-      "name": "append-same",
-      "imports": [
-        "from std.List use ◌++◌, List",
-        "from native.List use length",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌",
-        "from rattle_lemmas.List use same_parts"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "c",
-        "d",
-        "hyp4",
-        "hyp5"
-      ],
-      "proof": "grind (same_parts)",
-      "target": "list.same_parts"
-    }
+    "status": "registry"
   },
   {
     "fingerprint": "212b739335acd65e6210ee41eed7cd75f6f76c156df4d6d6f2fe3924a114e734",
@@ -5052,21 +3973,7 @@
         "line": 34
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "pos_of_eqb_zero_false",
-      "imports": [
-        "from Prim.Native.Nat use ◌<◌, ℕ",
-        "from native.Bool use eqb",
-        "from std.Bool use false",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "n",
-        "hyp1"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "2137e2cc2d96b8a2fd9d7c06b13db012e3fb9f4b74b349927d537d56e5f81366",
@@ -5146,20 +4053,7 @@
         "line": 12
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "side",
-      "imports": [
-        "from Prim.Native.Nat use ◌<◌, ℕ",
-        "from std.Logic use ◌≢◌, ◌⊎◌"
-      ],
-      "parameters": [
-        "r",
-        "t",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "237c62fceb302788a7d2dc933400efa63e9e4558e75f91c7a59b5f06f12d4cc9",
@@ -5181,24 +4075,7 @@
         "line": 43
       }
     ],
-    "status": "registry",
-    "answer": {
-      "name": "drop_get",
-      "imports": [
-        "from Prim.Native.Nat use ◌+◌, ℕ",
-        "from std.List use List",
-        "from native.List use drop, get_elem?",
-        "from std.Path use ◌≡◌",
-        "from rattle_lemmas.Elem use at_dropped"
-      ],
-      "parameters": [
-        "xs",
-        "s",
-        "k"
-      ],
-      "proof": "grind (at_dropped)",
-      "target": "elem.at_dropped"
-    }
+    "status": "registry"
   },
   {
     "fingerprint": "240301290d164dc32fce6c405a67794feb997c23f6889add19058bc9165e6613",
@@ -5242,25 +4119,7 @@
         "line": 321
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "get_app_lt",
-      "imports": [
-        "from std.List use ◌++◌, List",
-        "from Prim.Native.Nat use ◌<◌, ℕ",
-        "from native.List use get_elem?, length",
-        "from std.Path use ◌≡◌",
-        "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_front"
-      ],
-      "parameters": [
-        "xs",
-        "ys",
-        "j",
-        "hyp3"
-      ],
-      "proof": "grind (at_front)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_front@78"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "2a2a7ddd8269ae50fcc7137c60418c4dae48827e62a6eaa0d727d8df78587c33",
@@ -5369,18 +4228,7 @@
         "line": 1399
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "none_some",
-      "imports": [
-        "from RattleGenerated.Prelude use None, Some, ◌≡◌"
-      ],
-      "parameters": [
-        "a",
-        "hyp1"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "303129dcd510952f2fef578a2178f332d171cba05e67c18e1538db2cc9522067",
@@ -5402,22 +4250,7 @@
         "line": 48
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "take-all",
-      "imports": [
-        "from RattleGenerated.Prelude use List, length, ℕ, ◌≡◌, ◌≤◌",
-        "from native.List use take",
-        "from native.List use take_of_length-le"
-      ],
-      "parameters": [
-        "xs",
-        "n",
-        "hyp2"
-      ],
-      "proof": "grind (take_of_length-le)",
-      "target": "native.List.take_of_length-le@117"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "3148be54b7fe30cd4442405e7c02fc9f3c525f17d7348ef3406baeedcd89eefc",
@@ -5460,22 +4293,7 @@
         "line": 32
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "row_before",
-      "imports": [
-        "from Prim.Native.Nat use ◌*◌, ◌+◌, ◌<◌, ℕ"
-      ],
-      "parameters": [
-        "r",
-        "R",
-        "w",
-        "c",
-        "hyp4",
-        "hyp5"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "315d1e9821c976d2f6458ebb56da5fada1815e25521bdd3c313bae4a6449f2f6",
@@ -5533,23 +4351,7 @@
         "line": 29
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "get_length",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌<◌, List, Some, length, ℕ, ◌≡◌",
-        "from native.List use get_elem?",
-        "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_bound"
-      ],
-      "parameters": [
-        "xs",
-        "i",
-        "x",
-        "hyp3"
-      ],
-      "proof": "grind (at_bound)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_bound@22"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "33b9cddc5d285792bb1dc0d5c8268a525765774af9528801b8d85882040dd9db",
@@ -5592,22 +4394,7 @@
         "line": 23
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "get-some",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌<◌, List, Some, length, ℕ, ◌≡◌",
-        "from native.List use get_elem?, get_or",
-        "from native.List use get_elem?-eq-get_or"
-      ],
-      "parameters": [
-        "bs",
-        "i",
-        "hyp2"
-      ],
-      "proof": "grind (get_elem?-eq-get_or)",
-      "target": "native.List.get_elem?-eq-get_or@219"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "38fff74ad94e4132d296688ba8f05981f019392f3667eabb441f06bd3c957d82",
@@ -5629,21 +4416,7 @@
         "line": 26
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "floor_mono",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌/◌, ◌<◌, ℕ, ◌≤◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "d",
-        "hyp3",
-        "hyp4"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "3a3adebf57c58f93ef1cfadef4191142a7c42728a9e9993cfc2a0659e3919102",
@@ -5709,28 +4482,7 @@
         "line": 78
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "at2",
-      "imports": [
-        "from Prim.Native.Nat use ◌+◌, ℕ",
-        "from std.List use List, ◌∷◌",
-        "from native.List use drop, get_elem?",
-        "from std.Option use some",
-        "from std.Path use ◌≡◌",
-        "from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next"
-      ],
-      "parameters": [
-        "b",
-        "i",
-        "c",
-        "d",
-        "hyp4",
-        "hyp5"
-      ],
-      "proof": "grind (drop_next)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.drop_next@238"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "3bc0536f77a49f71c6711b9f9c80ce50d45e6e404a397dac166ce6186b98da68",
@@ -5759,25 +4511,7 @@
         "line": 45
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "drop-front",
-      "imports": [
-        "from std.List use ◌++◌, List",
-        "from native.List use drop, length",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌",
-        "from native.List use drop_left"
-      ],
-      "parameters": [
-        "xs",
-        "ys",
-        "n",
-        "hyp3"
-      ],
-      "proof": "grind (drop_left)",
-      "target": "native.List.drop_left@189"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "3d71cdd2bacde911c3068fa8dad387b6790793963d7cec569617a5755a0f8b19",
@@ -5799,25 +4533,7 @@
         "line": 241
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "between_snoc",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌+◌, ◌++◌, List, Some, drop, take, ℕ, ◌≡◌, ◌≤◌, [], ◌∷◌",
-        "from native.List use get_elem?",
-        "from Rattle.alloc.specs.Lemmas.Rules use one_more_between"
-      ],
-      "parameters": [
-        "xs",
-        "i",
-        "j",
-        "x",
-        "hyp4",
-        "hyp5"
-      ],
-      "proof": "grind (one_more_between)",
-      "target": "Rattle.alloc.specs.Lemmas.Rules.one_more_between@61"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "3e8a356eab1878956fd511f5d3949cf7d03e32111cb23c0e31f80a86be98c681",
@@ -5839,22 +4555,7 @@
         "line": 91
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "cond_some",
-      "imports": [
-        "from std.Bool use Bool, cond, true",
-        "from std.Option use none, some",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "c",
-        "x",
-        "b",
-        "hyp3"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "3fd0a646c2674eaee26178407cfb1b63c9048e81d6861709b199197c96d3dccc",
@@ -5876,24 +4577,7 @@
         "line": 529
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "same-product",
-      "imports": [
-        "from Prim.Native.Nat use ◌%◌, ◌*◌, ℕ",
-        "from std.Path use ◌≡◌",
-        "from native.Nat use mod-mul-mod"
-      ],
-      "parameters": [
-        "x",
-        "a",
-        "b",
-        "m",
-        "hyp4"
-      ],
-      "proof": "grind (mod-mul-mod)",
-      "target": "native.Nat.mod-mul-mod@988"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "4441cd22c00a90c0eef165230eb529a3dbe89ddd094559e0d998aab67fb168f5",
@@ -5915,18 +4599,7 @@
         "line": 33
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "opt_none",
-      "imports": [
-        "from RattleGenerated.Prelude use None, Option, Some, ℕ, ◌≡◌"
-      ],
-      "parameters": [
-        "o",
-        "hyp1"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "450b9398034dc670d700ed141a20824ca783acf79e0c9d369d60374d60109300",
@@ -5948,19 +4621,7 @@
         "line": 456
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "grows",
-      "imports": [
-        "from Prim.Native.Nat use ◌*◌, ℕ, ◌≤◌"
-      ],
-      "parameters": [
-        "acc",
-        "radix",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "478cb0dd81c4818a8c5b710bb06435f33124cc5dd85ecf226b82101aacb7a823",
@@ -5982,20 +4643,7 @@
         "line": 126
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "then_equal",
-      "imports": [
-        "from Rattle.core.specs.Traits.Cmp use Equal, Ordering, and_then",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "r",
-        "s",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "489bf8f1c80f50a4cd78dd78a01499ad839aad525a30d51c97593052c62b34f2",
@@ -6017,20 +4665,7 @@
         "line": 50
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "eqb-true",
-      "imports": [
-        "from native.Bool use eqb",
-        "from std.Bool use true",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "hyp0"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "490942bd53fe24e5d796dfebd8f174c3bff18f1cbb19847a534030ca02046a44",
@@ -6145,21 +4780,7 @@
         "line": 89
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "take_le",
-      "imports": [
-        "from RattleGenerated.Prelude use List, length, ℕ, ◌≤◌",
-        "from native.List use take",
-        "from native.List use length-take"
-      ],
-      "parameters": [
-        "n",
-        "l"
-      ],
-      "proof": "grind (length-take n l)",
-      "target": "native.List.length-take@69"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "4cf7c9f6d443dc11f041c72aa2f664ace105353119d84a8e9831dc373c6968d0",
@@ -6281,27 +4902,7 @@
         "line": 910
       }
     ],
-    "status": "registry",
-    "answer": {
-      "name": "get_or_some",
-      "imports": [
-        "from std.List use List",
-        "from native.List use get_elem?, get_or",
-        "from std.Option use some",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌",
-        "from rattle_lemmas.Elem use is_found"
-      ],
-      "parameters": [
-        "l",
-        "i",
-        "v",
-        "d",
-        "hyp4"
-      ],
-      "proof": "grind (is_found)",
-      "target": "elem.is_found"
-    }
+    "status": "registry"
   },
   {
     "fingerprint": "4f5f73c4605fd17567c36c7caba4a652c050bd48a5438b07baaf7dbc61000c75",
@@ -6345,32 +4946,7 @@
         "line": 15
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "list5_eq",
-      "imports": [
-        "from std.List use List, ◌∷◌, []",
-        "from native.List use get_elem?, length",
-        "from std.Option use some",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "xs",
-        "a",
-        "b",
-        "c",
-        "d",
-        "e",
-        "hyp6",
-        "hyp7",
-        "hyp8",
-        "hyp9",
-        "hyp10",
-        "hyp11"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "4f9ea9a21fa7b2ea37c416ef312e71d5d86671eee4b8316b111b6b97a93340df",
@@ -6392,23 +4968,7 @@
         "line": 36
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "length-end",
-      "imports": [
-        "from std.List use ◌++◌, List, [], ◌∷◌",
-        "from native.List use length",
-        "from Prim.Native.Nat use suc",
-        "from std.Path use ◌≡◌",
-        "from native.List use length-append"
-      ],
-      "parameters": [
-        "list",
-        "x"
-      ],
-      "proof": "grind (length-append list [ x ])",
-      "target": "native.List.length-append@65"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "4fa27c26a79208fc1a3591e01f2d3f205ea5f11ba139219ac7535b2c05f0fff6",
@@ -6459,20 +5019,7 @@
         "line": 17
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "gap-add",
-      "imports": [
-        "from Prim.Native.Nat use ◌+◌, ◌-◌, ℕ, ◌≤◌",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "520635f03baff664d427f3f9e4bf7ddffcd9182a1d21666415a7688b2f4f558f",
@@ -6501,21 +5048,7 @@
         "line": 26
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "eta4",
-      "imports": [
-        "from std.List use List, [], ◌∷◌",
-        "from native.List use get_or, length",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "l",
-        "hyp1"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "5274ed7ede8552644aa1cf9f5dabf11f2f0202bc086e7b52c2fa499714d811f9",
@@ -6537,23 +5070,7 @@
         "line": 41
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "xor_inj_left",
-      "imports": [
-        "from Prim.Native.Nat use bit_xor, ℕ",
-        "from std.Path use ◌≡◌",
-        "from native.Bits use bit_xor_cancel_left"
-      ],
-      "parameters": [
-        "k",
-        "a",
-        "b",
-        "hyp3"
-      ],
-      "proof": "grind (bit_xor_cancel_left)",
-      "target": "native.Bits.bit_xor_cancel_left@338"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "52f80f7b28296e1f33be163716e86fba65b3f518834387cc1984f2599b503b6f",
@@ -6575,22 +5092,7 @@
         "line": 84
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "map-append",
-      "imports": [
-        "from std.List use ◌++◌, List, map",
-        "from std.Path use ◌≡◌",
-        "from std.List use map-append"
-      ],
-      "parameters": [
-        "f",
-        "xs",
-        "ys"
-      ],
-      "proof": "grind (map-append)",
-      "target": "std.List.map-append@3090"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "551aa20f2312c0c4fc2110a528e681a7d7a625be444faea75f1c944a6488692f",
@@ -6619,24 +5121,7 @@
         "line": 104
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "get-or-at",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌<◌, List, Some, length, ℕ, ◌≡◌",
-        "from native.List use get_elem?, get_or",
-        "from native.List use get_elem?-eq-get_or"
-      ],
-      "parameters": [
-        "xs",
-        "k",
-        "v",
-        "hyp3",
-        "hyp4"
-      ],
-      "proof": "grind (get_elem?-eq-get_or)",
-      "target": "native.List.get_elem?-eq-get_or@219"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "55489060f989371be53dd672c2de92466b55a049086c8e82a45e49a930a0d658",
@@ -6767,19 +5252,7 @@
         "line": 55
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "ltb_false",
-      "imports": [
-        "from RattleGenerated.Prelude use false, ltb, ℕ, ◌≡◌, ◌≤◌"
-      ],
-      "parameters": [
-        "x",
-        "y",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "5d93833d00a58457dbd395d6e2b862f653298ae834e2f099b419593e97eba41b",
@@ -6829,20 +5302,7 @@
         "line": 49
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "lt-succ",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌<◌, ℕ, ◌≡◌, ◌⊎◌",
-        "from Prim.Native.Nat use suc"
-      ],
-      "parameters": [
-        "j",
-        "i",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "5dc25473fb9cb30ea76b539e53e2e26f3cd0b2c0263c45cf21b31d91f5c4944e",
@@ -6864,26 +5324,7 @@
         "line": 29
       }
     ],
-    "status": "registry",
-    "answer": {
-      "name": "map_at",
-      "imports": [
-        "from std.List use List, map",
-        "from native.List use get_elem?",
-        "from std.Option use some",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌",
-        "from rattle_lemmas.Elem use at_map"
-      ],
-      "parameters": [
-        "f",
-        "list",
-        "index",
-        "hyp3"
-      ],
-      "proof": "grind (at_map)",
-      "target": "elem.at_map"
-    }
+    "status": "registry"
   },
   {
     "fingerprint": "5e3e6155f1ad487afbb279c1486ba1963440b803995dddbaa8c75608437fc4da",
@@ -6927,22 +5368,7 @@
         "line": 1300
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "take_append_le",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌++◌, List, length, take, ℕ, ◌≡◌, ◌≤◌",
-        "from native.List use take-append_of_le"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "n",
-        "hyp3"
-      ],
-      "proof": "grind (take-append_of_le)",
-      "target": "native.List.take-append_of_le@174"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "608a3e7f3c13afb1d5dff3c41bf8d243c5db83b5eb71968648993330cf1f95ac",
@@ -6964,25 +5390,7 @@
         "line": 36
       }
     ],
-    "status": "registry",
-    "answer": {
-      "name": "at-map",
-      "imports": [
-        "from RattleGenerated.Prelude use List, Some, ℕ, ◌≡◌",
-        "from native.List use get_elem?",
-        "from std.List use map",
-        "from rattle_lemmas.Elem use at_map"
-      ],
-      "parameters": [
-        "f",
-        "l",
-        "i",
-        "a",
-        "hyp4"
-      ],
-      "proof": "grind (at_map)",
-      "target": "elem.at_map"
-    }
+    "status": "registry"
   },
   {
     "fingerprint": "613e5b384450315b492fa94c0281d0bfea836ad4409c880c2c1c0f5953b7ea52",
@@ -7011,19 +5419,7 @@
         "line": 364
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "pow2_add",
-      "imports": [
-        "from Prim.Native.Nat use ◌*◌, ◌+◌, ◌^◌, ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a",
-        "b"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "6384d44c99dc789f708e4e2153be008678c95c4167bf9239c85622cd3c2fcff9",
@@ -7074,22 +5470,7 @@
         "line": 20
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "take-all",
-      "imports": [
-        "from RattleGenerated.Prelude use List, length, ℕ, ◌≡◌, ◌≤◌",
-        "from native.List use take",
-        "from native.List use take_of_length-le"
-      ],
-      "parameters": [
-        "list",
-        "n",
-        "hyp2"
-      ],
-      "proof": "grind (take_of_length-le)",
-      "target": "native.List.take_of_length-le@117"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "64513bcecf5b5801fd4e7db001ab1af1c3e521616b3f767087aae3cc0e266fde",
@@ -7118,27 +5499,7 @@
         "line": 20
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "elem_eq_get_or",
-      "imports": [
-        "from Prim.Native.Nat use ◌<◌, ℕ",
-        "from std.List use List",
-        "from native.List use get_elem?, get_or, length",
-        "from std.Option use some",
-        "from std.Path use ◌≡◌",
-        "from native.List use get_elem?-eq-get_or"
-      ],
-      "parameters": [
-        "l",
-        "i",
-        "v",
-        "hyp3",
-        "hyp4"
-      ],
-      "proof": "grind (get_elem?-eq-get_or)",
-      "target": "native.List.get_elem?-eq-get_or@219"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "64b2b31f43c902f4a59a968fd846d0bff04bf6fe8fee027b6eb2f090db19c331",
@@ -7160,19 +5521,7 @@
         "line": 335
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "signed_unsigned_32",
-      "imports": [
-        "from Rattle.core.specs.Numbers.Int use Fits, signed, unsigned",
-        "from RattleGenerated.Prelude use ℤ, ◌≡◌"
-      ],
-      "parameters": [
-        "x",
-        "hyp1"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "64d21f220b26484ccf542fa9bd2b681c5b92c3fcd961b92c385bcc2af5423a27",
@@ -7216,21 +5565,7 @@
         "line": 44
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "drop-drop",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌+◌, List, drop, ℕ, ◌≡◌",
-        "from native.List use drop-drop"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "l"
-      ],
-      "proof": "grind (drop-drop)",
-      "target": "native.List.drop-drop@141"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "693c19f5beefe73d1f7d92f3e96a3503778c09ecd8e4c96053364ba9198499dc",
@@ -7309,19 +5644,7 @@
         "line": 103
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "suc_mul",
-      "imports": [
-        "from Prim.Native.Nat use ◌*◌, ◌+◌, ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a",
-        "n"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "69d495009f7a9334580acfb97a75bbcf8ffbb8c37bdfdb02970d698e8a61e0a9",
@@ -7393,24 +5716,7 @@
         "line": 13694
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "take_next",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌++◌, List, Some, take, ℕ, ◌≡◌, [], ◌∷◌",
-        "from native.List use get_elem?",
-        "from Prim.Native.Nat use suc",
-        "from Rattle.core.specs.Lemmas.Unsafe.Elements use take_at"
-      ],
-      "parameters": [
-        "xs",
-        "i",
-        "x",
-        "hyp3"
-      ],
-      "proof": "grind (take_at)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.take_at@212"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "6a6b8f387e21eb1c3f34e357d6d95c28998ce6221257b198386b2d4febe0453f",
@@ -7454,20 +5760,7 @@
         "line": 750
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "mod_small",
-      "imports": [
-        "from Prim.Native.Nat use ◌%◌, ◌<◌, ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "6ab396223ad2522c6afac87c8d01ab3eb02537af58b993c364a0a08159ef2383",
@@ -7489,24 +5782,7 @@
         "line": 80
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "get_or_append_lt",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌++◌, ◌<◌, List, length, ℕ, ◌≡◌",
-        "from native.List use get_or",
-        "from native.List use get_or-append"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "i",
-        "d",
-        "hyp4"
-      ],
-      "proof": "grind (get_or-append)",
-      "target": "native.List.get_or-append@230"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "6aff069dfe6c68bfeee4186b8e9b9309d73f8d5262716ad7eb67460932df0e92",
@@ -7535,19 +5811,7 @@
         "line": 93
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "take_all",
-      "imports": [
-        "from RattleGenerated.Prelude use List, length, take, ℕ, ◌≡◌",
-        "from native.List use take-length"
-      ],
-      "parameters": [
-        "xs"
-      ],
-      "proof": "grind (take-length)",
-      "target": "native.List.take-length@128"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "6b60478c12147a7f1557449bd099ff4e8de6ae3bec4ddb769f45f8f37b27196c",
@@ -7598,20 +5862,7 @@
         "line": 99
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "pushed-some",
-      "imports": [
-        "from std.List use ◌++◌, List, [], ◌∷◌",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Logic use ◌≢◌"
-      ],
-      "parameters": [
-        "front",
-        "byte"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "6bd7572b071be1c2605ff764b606a591d31c0117284b1a49228d26318d9efc3b",
@@ -7691,23 +5942,7 @@
         "line": 96
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "length-more",
-      "imports": [
-        "from std.List use ◌++◌, List, [], ◌∷◌",
-        "from native.List use length",
-        "from Prim.Native.Nat use suc, ℕ",
-        "from std.Path use ◌≡◌",
-        "from native.List use length-append"
-      ],
-      "parameters": [
-        "read",
-        "byte"
-      ],
-      "proof": "grind (length-append read [ byte ])",
-      "target": "native.List.length-append@65"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "70a6d290925ff8cbe7fda8254413e5f8ff90af984a81bc2e4c9d6f91de58d98e",
@@ -7729,22 +5964,7 @@
         "line": 22
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "add_reverse",
-      "imports": [
-        "from std.Nat use ◌+◌, ℕ",
-        "from std.Path use ◌≡◌",
-        "from std.Nat use add_comm"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "c"
-      ],
-      "proof": "grind (add_comm)",
-      "target": "std.Nat.add_comm@88"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "72d3bae65dcceaf7b216e948caf7016a93a13dee495ee2f67c7eba8b2814327b",
@@ -7773,21 +5993,7 @@
         "line": 17
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "orT",
-      "imports": [
-        "from std.Bool use Bool, true, ◌||◌",
-        "from std.Path use ◌≡◌",
-        "from std.Logic use ◌⊎◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "73050f6010960f759703a2270ec0c07ffaa04a895b3d110efa89f40c1dfa28c5",
@@ -7809,25 +6015,7 @@
         "line": 20
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "get_or_ge_len",
-      "imports": [
-        "from std.List use List",
-        "from native.List use get_or, length",
-        "from Prim.Native.Nat use ℕ, ◌≤◌",
-        "from std.Path use ◌≡◌",
-        "from native.List use get_or-eq_default"
-      ],
-      "parameters": [
-        "xs",
-        "k",
-        "d",
-        "hyp3"
-      ],
-      "proof": "grind (get_or-eq_default)",
-      "target": "native.List.get_or-eq_default@208"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "79018f6da59f28e158ba4106ee4b97428318253ad42777eb66b4ce04754a8293",
@@ -7871,22 +6059,7 @@
         "line": 75
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "guarded",
-      "imports": [
-        "from std.Bool use Bool, cond, true",
-        "from std.Option use Option, none, some",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "test",
-        "found",
-        "a",
-        "hyp3"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "7c6f7eee24ada41b5e2b00dddc54eac4f247bdc3bb656ea54eeb53bd5a89a525",
@@ -7930,24 +6103,7 @@
         "line": 15
       }
     ],
-    "status": "registry",
-    "answer": {
-      "name": "snoc-eq",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌++◌, List, length, ℕ, ◌≡◌, [], ◌∷◌",
-        "from rattle_lemmas.List use same_parts"
-      ],
-      "parameters": [
-        "s",
-        "t",
-        "x",
-        "y",
-        "hyp4",
-        "hyp5"
-      ],
-      "proof": "grind (same_parts)",
-      "target": "list.same_parts"
-    }
+    "status": "registry"
   },
   {
     "fingerprint": "7ec2f05e82185e29b044e6254522c21559b3f232e2a42f12c972c0246696cbf3",
@@ -8011,21 +6167,7 @@
         "line": 189
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "bit_and-lt",
-      "imports": [
-        "from Prim.Native.Nat use ◌<◌, bit_and, ℕ",
-        "from native.Bits use bit_and-le_left"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2"
-      ],
-      "proof": "grind (bit_and-le_left a b)",
-      "target": "native.Bits.bit_and-le_left@421"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "7f5110095086b7084239c678e3ce4ffea6a5c094adbe19634bdb82fd2770fe00",
@@ -8047,20 +6189,7 @@
         "line": 43
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "some_same",
-      "imports": [
-        "from RattleGenerated.Prelude use Some",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "7f7b746ca28628ca56daf21abb44dd2da0040f9d1a34cd758d7ac43362bead76",
@@ -8089,20 +6218,7 @@
         "line": 29
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "same",
-      "imports": [
-        "from std.Bool use Bool, beq, false, not",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "7fe77460a339d0b4ce517cb452a60d3841a2a0b29c493716aca7e926e9ccbb3f",
@@ -8153,23 +6269,7 @@
         "line": 299
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "drop_set_add",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌+◌, List, drop, ℕ, ◌≡◌",
-        "from native.List use set",
-        "from native.List use drop-set-add"
-      ],
-      "parameters": [
-        "xs",
-        "n",
-        "i",
-        "v"
-      ],
-      "proof": "grind (drop-set-add)",
-      "target": "native.List.drop-set-add@368"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "80e39e2a52401ffd727deb6bef2c4e2dbe5b091446743874b0cab278d6547960",
@@ -8213,19 +6313,7 @@
         "line": 360
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "bit",
-      "imports": [
-        "from Prim.Native.Nat use ◌*◌, ◌^◌",
-        "from std.Bool use Bool, cond",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "x"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "819986374ac7d6e4ae7ad247506206926f167baacf513e4f52d5751ab663b997",
@@ -8247,18 +6335,7 @@
         "line": 137
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "zero-mod",
-      "imports": [
-        "from Prim.Native.Nat use ◌%◌, ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "n"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "8375241e1009aae3dd2353608ed57254f25ec14f9f8b66ead012fc207b49eacf",
@@ -8280,18 +6357,7 @@
         "line": 404
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "eqb-self",
-      "imports": [
-        "from native.Bool use eqb",
-        "from RattleGenerated.Prelude use true, ℕ, ◌≡◌"
-      ],
-      "parameters": [
-        "j"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "83a507f30776bb5de43b779636b8e5c53c5f86d166e28e5915d7606355377cfe",
@@ -8313,21 +6379,7 @@
         "line": 33
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "sent-all",
-      "imports": [
-        "from RattleGenerated.Prelude use List, length, take, ℕ, ◌≡◌",
-        "from native.List use take-length"
-      ],
-      "parameters": [
-        "q",
-        "t",
-        "hyp2"
-      ],
-      "proof": "grind (take-length)",
-      "target": "native.List.take-length@128"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "8674bb26243b5399d75cbd3b385f63bfe171db9c3eff38666b8c0100357d1506",
@@ -8378,22 +6430,7 @@
         "line": 783
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "length-take",
-      "imports": [
-        "from RattleGenerated.Prelude use List, length, ℕ, ◌≡◌, ◌≤◌",
-        "from native.List use take",
-        "from native.List use length-take_of_le"
-      ],
-      "parameters": [
-        "n",
-        "xs",
-        "hyp2"
-      ],
-      "proof": "grind (length-take_of_le)",
-      "target": "native.List.length-take_of_le@74"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "89831139f2346f8914a27540f7e0ffd322dee90d747550a09a46d2e092f89cdf",
@@ -8415,19 +6452,7 @@
         "line": 24
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "not-false",
-      "imports": [
-        "from std.Bool use Bool, false, not, true",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "b",
-        "hyp1"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "8aeb227a827f9f037679088d4d08a30b6c62122e28a0f6024e1bc69fc78f025c",
@@ -8507,22 +6532,7 @@
         "line": 69
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "snoc-rev",
-      "imports": [
-        "from std.List use ◌++◌, List, reverse, ◌∷◌, []",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌",
-        "from std.List use reverse-append"
-      ],
-      "parameters": [
-        "xs",
-        "x"
-      ],
-      "proof": "grind (reverse-append)",
-      "target": "std.List.reverse-append@547"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "8ee9bc08bfdbfc414980d3f7fa356a9cce4c5eb35cca8c078d35186821e692a1",
@@ -8653,20 +6663,7 @@
         "line": 85
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "zero-of",
-      "imports": [
-        "from Prim.Native.Nat use ◌%◌, ℕ",
-        "from std.Path use ◌≡◌",
-        "from std.Logic use ◌≢◌"
-      ],
-      "parameters": [
-        "v",
-        "hyp1"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "90eb194a208682ad6e826424f7189ce4b6d5be45668b27570137b1be9fcd18f7",
@@ -8739,19 +6736,7 @@
         "line": 229
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "pos_eq_suc",
-      "imports": [
-        "from Prim.Native.Nat use ◌<◌, suc, ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "n",
-        "hyp1"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "9276de982ef8e3e7d966cafcafebd28e5e97fdcdcba4ea8b1b4f302c413fa821",
@@ -8780,27 +6765,7 @@
         "line": 29
       }
     ],
-    "status": "registry",
-    "answer": {
-      "name": "get_or_of_some",
-      "imports": [
-        "from std.List use List",
-        "from native.List use get_elem?, get_or",
-        "from std.Option use some",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌",
-        "from rattle_lemmas.Elem use is_found"
-      ],
-      "parameters": [
-        "l",
-        "i",
-        "v",
-        "d",
-        "hyp4"
-      ],
-      "proof": "grind (is_found)",
-      "target": "elem.is_found"
-    }
+    "status": "registry"
   },
   {
     "fingerprint": "927dd9e80a40776ad39aad842d8374fdff3a2eca8e6cd8aaf6ec7913dcbc19bc",
@@ -8822,19 +6787,7 @@
         "line": 25
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "eqb_false",
-      "imports": [
-        "from RattleGenerated.Prelude use eqb, false, ℕ, ◌≡◌, ◌≢◌"
-      ],
-      "parameters": [
-        "x",
-        "y",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "9383ae6bec870dd292e36e7d927bebeb1327dc9b891ffde77b5f9ecfb4d1ddd7",
@@ -8856,18 +6809,7 @@
         "line": 35
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "or-false",
-      "imports": [
-        "from std.Bool use Bool, false, ◌||◌",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "949d1a7e7f1c2e3ab29c1bec90d8dc1fa933e0e1c044c848a5f949324e2ab86f",
@@ -8889,23 +6831,7 @@
         "line": 25
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "replicate_next",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌+◌, ◌++◌, ℕ, ◌≡◌",
-        "from native.List use replicate",
-        "from std.List use [], ◌∷◌",
-        "from native.List use replicate-append-replicate"
-      ],
-      "parameters": [
-        "k",
-        "c"
-      ],
-      "unfold": "replicate",
-      "proof": "grind (replicate-append-replicate)",
-      "target": "native.List.replicate-append-replicate@377"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "954eab285e28204b818106c957c5783dfa42af0296a9610c6fabcc799b16c787",
@@ -8934,25 +6860,7 @@
         "line": 60
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "get_or_append_left",
-      "imports": [
-        "from std.List use ◌++◌, List",
-        "from Prim.Native.Nat use ◌<◌, ℕ",
-        "from native.List use get_or, length",
-        "from std.Path use ◌≡◌",
-        "from native.List use get_or-append"
-      ],
-      "parameters": [
-        "xs",
-        "ys",
-        "i",
-        "hyp3"
-      ],
-      "proof": "grind (get_or-append)",
-      "target": "native.List.get_or-append@230"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "956bcaed9c69d942d1b8ecef22d57824f86643ed3c1d6f8f125a8b7be23130a9",
@@ -8981,22 +6889,7 @@
         "line": 258
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "utf8-no",
-      "imports": [
-        "from Rattle.core.specs.Text.Utf8 use IsUtf8",
-        "from RattleGenerated.Prelude use List, false, ℕ, ◌≡◌",
-        "from Rattle.core.specs.Text.Str use is_utf8",
-        "from Rattle.core.specs.Lemmas.Text.Str use test_out"
-      ],
-      "parameters": [
-        "b",
-        "hyp1"
-      ],
-      "proof": "grind (test_out)",
-      "target": "Rattle.core.specs.Lemmas.Text.Str.test_out@177"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "97235ee4feaf3e74393dbe6a2b9a22dc866733962a8dea317fdf3dbb42ea5cfa",
@@ -9164,22 +7057,7 @@
         "line": 867
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "take_snoc",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌+◌, ◌++◌, ◌<◌, List, length, take, ℕ, ◌≡◌, [], ◌∷◌",
-        "from native.List use get_or",
-        "from native.List use take-suc"
-      ],
-      "parameters": [
-        "xs",
-        "i",
-        "hyp2"
-      ],
-      "proof": "grind (take-suc)",
-      "target": "native.List.take-suc@194"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "aadbf7efabc4673b902cc5efcda7bfe1efd18d2a6552f67c9f73df867b8248ad",
@@ -9208,23 +7086,7 @@
         "line": 467
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "get_or_of_length",
-      "imports": [
-        "from RattleGenerated.Prelude use List, length, ℕ, ◌≡◌, ◌≤◌",
-        "from native.List use get_or",
-        "from native.List use get_or-eq_default"
-      ],
-      "parameters": [
-        "xs",
-        "i",
-        "d",
-        "hyp3"
-      ],
-      "proof": "grind (get_or-eq_default)",
-      "target": "native.List.get_or-eq_default@208"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "abaaf9160f31f97255518dfae97c738dd1d51864b2a7b7bdb4e47801ff16e401",
@@ -9253,25 +7115,7 @@
         "line": 106
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "ge_app_left",
-      "imports": [
-        "from std.List use ◌++◌, List",
-        "from Prim.Native.Nat use ◌<◌, ℕ",
-        "from native.List use get_elem?, length",
-        "from std.Path use ◌≡◌",
-        "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_front"
-      ],
-      "parameters": [
-        "l",
-        "r",
-        "i",
-        "hyp3"
-      ],
-      "proof": "grind (at_front)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_front@78"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "ae88cf5ed9eee7f46945dc2fccf53ef34c65e3425a69d800805434f2e8a4a5f7",
@@ -9293,18 +7137,7 @@
         "line": 39
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "take-zero",
-      "imports": [
-        "from RattleGenerated.Prelude use List, ◌≡◌, []",
-        "from native.List use take"
-      ],
-      "parameters": [
-        "xs"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "aedbcdb23a1227351eb9a47f261c67297ba366c57eddf76addb44c75199f4875",
@@ -9348,17 +7181,7 @@
         "line": 298
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "some-inj",
-      "imports": [
-        "from RattleGenerated.Prelude use Some, ℕ, ◌≡◌"
-      ],
-      "parameters": [
-        "hyp0"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "b0bdf7b05bd442b311aaca092d0f3d95b46bcc70c249b09ba634930b69f55fc6",
@@ -9394,18 +7217,7 @@
         "line": 44
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "sq",
-      "imports": [
-        "from Prim.Native.Nat use ◌*◌, ◌^◌, ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "b1d1ae8ff666651c96237ee8fd27020009fc53a3b2a0d1e8cdcc3aca4b8fc944",
@@ -9441,21 +7253,7 @@
         "line": 16
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "happ",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌++◌, List, ◌≡◌",
-        "from std.List use append_assoc"
-      ],
-      "parameters": [
-        "xs",
-        "ys",
-        "zs"
-      ],
-      "proof": "grind (append_assoc)",
-      "target": "std.List.Basic.append_assoc@30"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "b25381b5269c99ef128b3941e206fb7ebb5a0180fd9330af1bc1c0ff3f28a3a4",
@@ -9484,21 +7282,7 @@
         "line": 591
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "length_map",
-      "imports": [
-        "from RattleGenerated.Prelude use List, length, ◌≡◌",
-        "from std.List use map",
-        "from native.List use length-map"
-      ],
-      "parameters": [
-        "f",
-        "xs"
-      ],
-      "proof": "grind (length-map)",
-      "target": "native.List.length-map@440"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "b2563153ae5904687090786f7e59a57f6363eb2019ddf01681af8ec1f4c93fd9",
@@ -9520,24 +7304,7 @@
         "line": 377
       }
     ],
-    "status": "registry",
-    "answer": {
-      "name": "get_or-of-at",
-      "imports": [
-        "from RattleGenerated.Prelude use List, Some, ℕ, ◌≡◌",
-        "from native.List use get_elem?, get_or",
-        "from rattle_lemmas.Elem use is_found"
-      ],
-      "parameters": [
-        "l",
-        "i",
-        "v",
-        "d",
-        "hyp4"
-      ],
-      "proof": "grind (is_found)",
-      "target": "elem.is_found"
-    }
+    "status": "registry"
   },
   {
     "fingerprint": "b5f21c8810943f3ecc16271d06ac7e0c0d7c900a63223e649fdf7e35fc78fc80",
@@ -9588,20 +7355,7 @@
         "line": 75
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "take_drop_append_gen",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌++◌, List, drop, take, ℕ, ◌≡◌",
-        "from native.List use take-append-drop"
-      ],
-      "parameters": [
-        "xs",
-        "n"
-      ],
-      "proof": "grind (take-append-drop)",
-      "target": "native.List.take-append-drop@112"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "b9c1f0165dbc02c4192dd9dbe75056c6304e57659f426f897a1231ab728ae699",
@@ -9652,22 +7406,7 @@
         "line": 46
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "win_lt",
-      "imports": [
-        "from Prim.Native.Nat use ◌*◌ as ◌*ℕ◌, ◌+◌ as ◌+ℕ◌, ◌<◌ as ◌<ℕ◌, ℕ"
-      ],
-      "parameters": [
-        "t",
-        "S",
-        "c",
-        "q",
-        "hyp4",
-        "hyp5"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "bd10d386e3cb0a10fad059c9213409d748a4369942d40e631e7ba110726e3946",
@@ -9689,19 +7428,7 @@
         "line": 11
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "not_both",
-      "imports": [
-        "from std.Bool use ◌&&◌, Bool, not, ◌||◌",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a",
-        "b"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "bedd6fea9e21e5760350ea14608ca0664121245fa80d184e3b7089906ccee797",
@@ -9766,21 +7493,7 @@
         "line": 116
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "nil-cons",
-      "imports": [
-        "from std.List use List, ◌∷◌, []",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "c",
-        "w",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "c01249241d1d29b3a330217141dbb08f31fdd0af7ad80a1172e4e609eecfb0e1",
@@ -9802,22 +7515,7 @@
         "line": 4222
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "take-length-append",
-      "imports": [
-        "from std.List use ◌++◌, List",
-        "from native.List use length, take",
-        "from std.Path use ◌≡◌",
-        "from native.List use take_left"
-      ],
-      "parameters": [
-        "xs",
-        "ys"
-      ],
-      "proof": "grind (take_left)",
-      "target": "native.List.take_left@185"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "c19d063641f537854ddcb45cb4115ea11c4502811bf56afe39bc47362f9482ce",
@@ -9846,26 +7544,7 @@
         "line": 53
       }
     ],
-    "status": "registry",
-    "answer": {
-      "name": "get_or-found",
-      "imports": [
-        "from std.List use List",
-        "from native.List use get_elem?, get_or",
-        "from std.Option use some",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌",
-        "from rattle_lemmas.Elem use is_found"
-      ],
-      "parameters": [
-        "l",
-        "i",
-        "d",
-        "hyp3"
-      ],
-      "proof": "grind (is_found)",
-      "target": "elem.is_found"
-    }
+    "status": "registry"
   },
   {
     "fingerprint": "c231f2fba3485d2e55cb50684adef2d33c0c099604ffdc301179aa2c68246079",
@@ -9887,19 +7566,7 @@
         "line": 213
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "eq-true",
-      "imports": [
-        "from RattleGenerated.Prelude use eqb, true, ℕ, ◌≡◌"
-      ],
-      "parameters": [
-        "x",
-        "c",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "c2842766b5fd0e42b0f0285f99af9c89844e4af12d27b372fd11f1b863cbcea3",
@@ -9950,21 +7617,7 @@
         "line": 103
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "take_len",
-      "imports": [
-        "from RattleGenerated.Prelude use List, length, take, ℕ, ◌≡◌, ◌≤◌",
-        "from native.List use length-take_of_le"
-      ],
-      "parameters": [
-        "n",
-        "bytes",
-        "hyp2"
-      ],
-      "proof": "grind (length-take_of_le)",
-      "target": "native.List.length-take_of_le@74"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "c55329fd77b1492b9a1a250e92bd7ff578996965177aa7ba27b6d7b5b5e079b8",
@@ -10000,21 +7653,7 @@
         "line": 247
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "take-len",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌++◌, List, length, ℕ, ◌≡◌",
-        "from native.List use take",
-        "from native.List use take_left"
-      ],
-      "parameters": [
-        "l",
-        "r"
-      ],
-      "proof": "grind (take_left)",
-      "target": "native.List.take_left@185"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "c573a816256f545e02513fd1fdd5a4d95d78f3a2998852f607b7fefd7ac2caa7",
@@ -10087,19 +7726,7 @@
         "line": 43
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "shl1_mod256",
-      "imports": [
-        "from Prim.Native.Nat use ◌%◌, ◌*◌, ◌<◌, ◌^◌, ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "i",
-        "hyp1"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "c83acdf26dc6d86851a751bd1c772acdfa9dbcf06479b662cc5f85388f02dbb9",
@@ -10121,22 +7748,7 @@
         "line": 22
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "front0",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌++◌, List, length, take, ℕ, ◌≡◌",
-        "from native.List use take_left"
-      ],
-      "parameters": [
-        "b",
-        "r",
-        "e",
-        "hyp3"
-      ],
-      "proof": "grind (take_left)",
-      "target": "native.List.take_left@185"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "c98b9c1adb9dfcaaba4dc44657f5157a8a07a02adf586e49c19110b50762be2c",
@@ -10158,18 +7770,7 @@
         "line": 76
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "first-power",
-      "imports": [
-        "from Prim.Native.Nat use ◌^◌, ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "n"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "cac0e7ff0c8f737803fad74400a0755df01c19d1a2164411fe814acc08eaa88a",
@@ -10191,23 +7792,7 @@
         "line": 393
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "get_take",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌<◌, List, take, ℕ, ◌≡◌",
-        "from native.List use get_elem?",
-        "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_take"
-      ],
-      "parameters": [
-        "xs",
-        "b",
-        "t",
-        "hyp3"
-      ],
-      "proof": "grind (at_take)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_take@67"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "cb1be6b889cd31975c6ca2be6022052a8913000be88cde2354bed68ad46e0988",
@@ -10293,20 +7878,7 @@
         "line": 79
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "product-some",
-      "imports": [
-        "from Prim.Native.Nat use ◌*◌, ◌<◌, ℕ"
-      ],
-      "parameters": [
-        "x",
-        "y",
-        "hyp2",
-        "hyp3"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "ccbe3c0d6c59969521b66fab1ae2cc8bf42061353825174772959c8254c73996",
@@ -10328,22 +7900,7 @@
         "line": 39
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "take_append_exact",
-      "imports": [
-        "from std.List use ◌++◌, List",
-        "from native.List use length, take",
-        "from std.Path use ◌≡◌",
-        "from native.List use take_left"
-      ],
-      "parameters": [
-        "xs",
-        "ys"
-      ],
-      "proof": "grind (take_left)",
-      "target": "native.List.take_left@185"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "cccf4ffa34c30bf28dd6a993a3be4b6b675f77d741052e9e884a1de44885f85f",
@@ -10365,23 +7922,7 @@
         "line": 30
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "drop-pair",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌+◌, List, Some, drop, ℕ, ◌∷◌, ◌≡◌",
-        "from native.List use get_elem?",
-        "from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next"
-      ],
-      "parameters": [
-        "xs",
-        "i",
-        "hyp2",
-        "hyp3"
-      ],
-      "proof": "grind (drop_next)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.drop_next@238"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "cd055daaada6991bbe8a2263b742248354df9b4c47e5814f7729a7792cbac6ac",
@@ -10403,21 +7944,7 @@
         "line": 335
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "mid",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌+◌, List, drop, take, ℕ, ◌≡◌",
-        "from native.List use drop-take"
-      ],
-      "parameters": [
-        "src",
-        "a",
-        "d"
-      ],
-      "proof": "grind (drop-take a (a + d) src)",
-      "target": "native.List.drop-take@152"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "ce97fed27342500cbec1fe63a56dce7919c30ae66bc2c426b3e0a98adc32ef53",
@@ -10497,21 +8024,7 @@
         "line": 60
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "sub-mul",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌*◌, ◌-◌, ℕ, ◌≡◌",
-        "from native.Nat use mul-sub"
-      ],
-      "parameters": [
-        "m",
-        "n",
-        "k"
-      ],
-      "proof": "grind (mul-sub)",
-      "target": "native.Nat.mul-sub@997"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "d0b294499d057f70c57312c049ca40b9109658645013392f719ec0dd42f0237a",
@@ -10562,19 +8075,7 @@
         "line": 68
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "cond_not",
-      "imports": [
-        "from RattleGenerated.Prelude use Bool, cond, not, ℕ, ◌≡◌"
-      ],
-      "parameters": [
-        "t",
-        "u",
-        "v"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "d3a447c9aecf97aecdea0755c1ea6f1290a511dacfefa06a5caa33fd4c53c131",
@@ -10596,21 +8097,7 @@
         "line": 43
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "take-all",
-      "imports": [
-        "from RattleGenerated.Prelude use List, length, take, ℕ, ◌≡◌, ◌≤◌",
-        "from native.List use take_of_length-le"
-      ],
-      "parameters": [
-        "n",
-        "l",
-        "hyp2"
-      ],
-      "proof": "grind (take_of_length-le)",
-      "target": "native.List.take_of_length-le@117"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "d3f309d9bff52f1615433725d0e2c9ed3f51173ed03996a5333ea7ede4153663",
@@ -10654,19 +8141,7 @@
         "line": 20
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "square-le",
-      "imports": [
-        "from Prim.Native.Nat use ◌*◌, ℕ, ◌≤◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "d74c71d376d28341a92c4d03fccf66c8317785b875cbdcee5a288bb4067eb8e9",
@@ -10688,20 +8163,7 @@
         "line": 17
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "mul-suc-le",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌*◌, ◌+◌, ◌<◌, ℕ, ◌≤◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "n",
-        "hyp3"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "d7b354730b647a7f151e6bc2c390598ec9dd018383d63e6590e8650300ee2181",
@@ -10744,19 +8206,7 @@
         "line": 143
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "nil-app",
-      "imports": [
-        "from std.List use ◌++◌, List, []",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "v"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "d9c1e83d35d043186beabfdbbb0eca4684f1862dc9db0718b1c57474c982a02b",
@@ -10807,22 +8257,7 @@
         "line": 249
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "length-replicate",
-      "imports": [
-        "from native.List use length, replicate",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌",
-        "from native.List use length-replicate"
-      ],
-      "parameters": [
-        "count",
-        "byte"
-      ],
-      "proof": "grind (length-replicate)",
-      "target": "native.List.length-replicate@87"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "dbe77b05acc8f1390987bc79003ad940e817deff7ba3fcb1b5ab37835562704e",
@@ -10851,17 +8286,7 @@
         "line": 49
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "pow2_pos",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌^◌, ℕ, ◌≤◌"
-      ],
-      "parameters": [
-        "n"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "de89401e7c5504ada693523f7ddb9235afd62bc312c910e2ba7830d3784fc0a3",
@@ -10905,22 +8330,7 @@
         "line": 554
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "drop_all",
-      "imports": [
-        "from RattleGenerated.Prelude use List, length, ℕ, ◌≡◌, ◌≤◌, []",
-        "from native.List use drop",
-        "from native.List use drop_of_length-le"
-      ],
-      "parameters": [
-        "xs",
-        "n",
-        "hyp2"
-      ],
-      "proof": "grind (drop_of_length-le)",
-      "target": "native.List.drop_of_length-le@123"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "e08894d6bc553dd49a520f8e6a29a17de6d641b9300826e5c29bf2a77648abd0",
@@ -10942,21 +8352,7 @@
         "line": 30
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "pow-lt-index",
-      "imports": [
-        "from Prim.Native.Nat use ◌<◌, ◌^◌, ℕ",
-        "from native.Bits use two-pow-lt-two-pow"
-      ],
-      "parameters": [
-        "i",
-        "j",
-        "hyp2"
-      ],
-      "proof": "grind (two-pow-lt-two-pow)",
-      "target": "native.Bits.two-pow-lt-two-pow@37"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "e21ed35968a3ad9c04769aec1c0edf274cefef7f828019c6ce07cd3ad900d881",
@@ -10985,25 +8381,7 @@
         "line": 552
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "elem_at",
-      "imports": [
-        "from Prim.Native.Nat use ◌<◌, ℕ",
-        "from std.List use List",
-        "from native.List use get_elem?, length",
-        "from std.Option use some",
-        "from std.Path use ◌≡◌",
-        "from Rattle.core.specs.Lemmas.Unsafe.Elements use has_some"
-      ],
-      "parameters": [
-        "xs",
-        "i",
-        "hyp2"
-      ],
-      "proof": "grind (has_some)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.has_some@27"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "e272185694822d4ff7edc2d7d706a2171ea55b896f055217fdeee593c883c674",
@@ -11047,22 +8425,7 @@
         "line": 16
       }
     ],
-    "status": "registry",
-    "answer": {
-      "name": "le-round-trip",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌<◌, ◌^◌, ℕ, ◌≡◌",
-        "from Rattle.core.specs.Numbers.Bits use little_endian, of_little_endian",
-        "from rattle_lemmas.Endian use joined_again"
-      ],
-      "parameters": [
-        "n",
-        "v",
-        "hyp2"
-      ],
-      "proof": "grind (joined_again)",
-      "target": "endian.joined_again"
-    }
+    "status": "registry"
   },
   {
     "fingerprint": "e44af48d164b3b9e0e96e61bbf781bd5ec24f02efaf785caf23127b05e7d72b6",
@@ -11084,21 +8447,7 @@
         "line": 27
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "drop-take",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌+◌, List, drop, take, ℕ, ◌≡◌",
-        "from native.List use drop-take"
-      ],
-      "parameters": [
-        "s",
-        "k",
-        "l"
-      ],
-      "proof": "grind (drop-take s (s + k) l)",
-      "target": "native.List.drop-take@152"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "e5790fe9a80faf7176eddafd948b80d6a65a460ba55916269531de1919f3fd87",
@@ -11219,18 +8568,7 @@
         "line": 30
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "pow256-suc",
-      "imports": [
-        "from Prim.Native.Nat use ◌*◌, ◌^◌, suc, ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "n"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "eb3299dfaec756b7ccf674efa0f68d51ca8f6196d611d02d47439928303f2dfe",
@@ -11295,19 +8633,7 @@
         "line": 143
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "bit_and_4294967295",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌%◌, bit_and, ℕ, ◌≡◌",
-        "from native.Bits use bit_and-two-pow-sub-one"
-      ],
-      "parameters": [
-        "v"
-      ],
-      "proof": "grind (bit_and-two-pow-sub-one 32 v)",
-      "target": "native.Bits.bit_and-two-pow-sub-one@459"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "edcf7cd215ef8d71b561c1c49e2c188ce19ed6dccb4e7d414622e6b68a0d6109",
@@ -11329,18 +8655,7 @@
         "line": 23
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "length-zero",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌<◌, List, length, ℕ, ◌≡◌, []"
-      ],
-      "parameters": [
-        "l",
-        "hyp1"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "ee4e416353f749a4903321810d5e1e99268aebaba2f51d59a9a208269b9c5792",
@@ -11384,20 +8699,7 @@
         "line": 24
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "nat_equal",
-      "imports": [
-        "from Rattle.core.specs.Traits.Cmp use Equal, nat_cmp",
-        "from RattleGenerated.Prelude use ℕ, ◌≡◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "ef4cb1586df2209100e953a309ddbed3860ba239270edf365b2b2b635dc92cc7",
@@ -11419,22 +8721,7 @@
         "line": 1244
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "length-set-same",
-      "imports": [
-        "from RattleGenerated.Prelude use List, length, ℕ, ◌≡◌",
-        "from native.List use set",
-        "from native.List use length-set"
-      ],
-      "parameters": [
-        "xs",
-        "at",
-        "v"
-      ],
-      "proof": "grind (length-set)",
-      "target": "native.List.length-set@82"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "efd14bec80c4d5d506488cbea932b715f96c5a56b8d0759eac3d132cf24a08c2",
@@ -11456,20 +8743,7 @@
         "line": 58
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "or-true-left",
-      "imports": [
-        "from std.Bool use Bool, true, ◌||◌",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "f4fa223904dfb4cb06eb462dc06ea835ae61d223e8cdeb32a7aa757127e9f6ff",
@@ -11491,25 +8765,7 @@
         "line": 23
       }
     ],
-    "status": "registry",
-    "answer": {
-      "name": "zero_slot",
-      "imports": [
-        "from native.List use get_elem?, replicate",
-        "from std.Option use some",
-        "from Prim.Native.Nat use ℕ",
-        "from std.Path use ◌≡◌",
-        "from rattle_lemmas.Lookup use replicate-items"
-      ],
-      "parameters": [
-        "count",
-        "read",
-        "found",
-        "hyp3"
-      ],
-      "proof": "grind (replicate-items)",
-      "target": "lookup.replicate-items"
-    }
+    "status": "registry"
   },
   {
     "fingerprint": "f64031f4d468bcfaf91fbff711b5bb9fc9684e0db6fb4512462a12589585f93f",
@@ -11644,22 +8900,7 @@
         "line": 60
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "take_shortens",
-      "imports": [
-        "from std.List use List",
-        "from native.List use length, take",
-        "from Prim.Native.Nat use ℕ, ◌≤◌",
-        "from native.List use length-take"
-      ],
-      "parameters": [
-        "count",
-        "bytes"
-      ],
-      "proof": "grind (length-take count bytes)",
-      "target": "native.List.length-take@69"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "f684327c70cced82751282683f7b80dc496cf1c8c8db22135ef5e895d28bdc1b",
@@ -11775,22 +9016,7 @@
         "line": 26
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "front",
-      "imports": [
-        "from RattleGenerated.Prelude use ◌++◌, List, length, take, ℕ, ◌≡◌",
-        "from native.List use take_left"
-      ],
-      "parameters": [
-        "b",
-        "r",
-        "e",
-        "hyp3"
-      ],
-      "proof": "grind (take_left)",
-      "target": "native.List.take_left@185"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "f8b495a0f1eb224c3ce60b646e8916c1242b879e448e5e4eef647ab2377b4970",
@@ -11826,19 +9052,7 @@
         "line": 83
       }
     ],
-    "status": "tactic",
-    "answer": {
-      "name": "sucp",
-      "imports": [
-        "from Prim.Native.Nat use ◌-◌, ◌<◌, suc, ℕ",
-        "from std.Path use ◌≡◌"
-      ],
-      "parameters": [
-        "x",
-        "hyp1"
-      ],
-      "proof": "grind"
-    }
+    "status": "tactic"
   },
   {
     "fingerprint": "f92fe8b6102af593592538a02fd7765339bf72bc084f7c03a42f4eee7983584d",
@@ -11889,22 +9103,7 @@
         "line": 414
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "take-le",
-      "imports": [
-        "from RattleGenerated.Prelude use List, take, ℕ, ◌≡◌, ◌≤◌",
-        "from native.List use take-take"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "xs",
-        "hyp3"
-      ],
-      "proof": "grind (take-take a b xs)",
-      "target": "native.List.take-take@134"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "f9b1c1009ce076f679fac1b20a38392e6fd42566f4dee3c77c63b9152da2a513",
@@ -11969,22 +9168,7 @@
         "line": 34
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "same-power",
-      "imports": [
-        "from Prim.Native.Nat use ◌^◌, ℕ",
-        "from std.Path use ◌≡◌",
-        "from native.Bits use two-pow-lt-two-pow"
-      ],
-      "parameters": [
-        "a",
-        "b",
-        "hyp2"
-      ],
-      "proof": "grind (two-pow-lt-two-pow)",
-      "target": "native.Bits.two-pow-lt-two-pow@37"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "fb7db1774d817d58218a095254ae28c694e59515aaa331e13677e124238598d3",
@@ -12006,22 +9190,7 @@
         "line": 25
       }
     ],
-    "status": "upstream",
-    "answer": {
-      "name": "length-replicate",
-      "imports": [
-        "from RattleGenerated.Prelude use length, ◌≡◌",
-        "from native.List use replicate",
-        "from Prim.Native.Nat use ℕ",
-        "from native.List use length-replicate"
-      ],
-      "parameters": [
-        "n",
-        "v"
-      ],
-      "proof": "grind (length-replicate)",
-      "target": "native.List.length-replicate@87"
-    }
+    "status": "upstream"
   },
   {
     "fingerprint": "fc933efeac77540399b66790f897c8eb2a82f6ef54e3379fd2989e64d80f871a",

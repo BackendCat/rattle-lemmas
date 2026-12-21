@@ -3,6 +3,7 @@ import type { Push } from "./github.mts";
 
 export interface State {
   since: string;
+  discovered?: boolean;
   pending: Push[];
   seen: Record<string, Scan & { pushed: string }>;
   baseline: string[];
@@ -23,6 +24,7 @@ export function schedule(state: State, pushes: Push[], until: string) {
   state.pending = [...pending.values()].sort((a, b) =>
     a.pushed === b.pushed ? (a.repo < b.repo ? -1 : 1) : a.pushed > b.pushed ? -1 : 1);
   state.since = until;
+  state.discovered = true;
   return state.pending.slice(0, 300);
 }
 

@@ -7,10 +7,11 @@ import { cloneAndScan, scanTree, type Scan } from "./corpus.mts";
 import { discover, github, stamp, validateRepo, type Push } from "./github.mts";
 import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts";
 import { readIndex } from "./query.mts";
+import { answersPath, mergeHarvest, removeReviewed, reviewedAnswers } from "./review.mts";
 import { initial, record, schedule, type State } from "./state.mts";
 
 const { values } = parseArgs({ options: {
-  seed: { type: "string" }, landscape: { type: "string" }, retry: { type: "string", multiple: true },
+  "review-remove": { type: "string" }, seed: { type: "string" }, landscape: { type: "string" }, retry: { type: "string", multiple: true },
 } });
 const cache = join(root, ".cache/harvest.json");
 const queue = join(root, "data/queue.json");
@@ -29,7 +30,18 @@ verifyCheckout();
 const tree = execFileSync("git", ["ls-tree", "-rz", upstream], { cwd: checkout, encoding: "utf8", maxBuffer: 64 << 20 });
 const pinned = new Set(tree.split("\0").filter(line => line.endsWith(".antt")).map(line => line.slice(12, line.indexOf("\t"))));
 function families() {
-  return group(Object.values(state.seen).flatMap(row => row.candidates), cards, prior);
+  return group(Object.values(state.seen).flatMap(row => row.candidates), cards);
+}
+
+const reviewed = reviewedAnswers();
+if (values["review-remove"] !== undefined) {
+  if (Object.keys(values).length !== 1) throw new Error("Review removals separately");
+  const key = values["review-remove"];
+  const remaining = removeReviewed(state, families(), reviewed, key);
+  write(queue, prior.filter(r => r.fingerprint !== key), 2);
+  write(answersPath, remaining, 2);
+  console.log("Removed reviewed answer", key);
+  process.exit(0);
 }
 
 // Import the previous sample from its local Git objects, without a GitHub request.
@@ -109,7 +121,11 @@ for (let i = 0; i < batch.length; i += 2) {
   if ((i + pair.length) % 20 === 0) console.log(i + pair.length, "of", batch.length);
 }
 const baseline = new Set(state.baseline);
-const rows = families().filter(row => !baseline.has(row.fingerprint));
+const found = families();
+const rows = mergeHarvest(prior, found.filter(row => !baseline.has(row.fingerprint)), reviewed);
+const current = new Set(found.map(row => row.fingerprint));
+write(join(root, ".cache/missing-answers.json"), reviewed.filter(r => !current.has(r.fingerprint))
+  .map(r => r.fingerprint), 2);
 write(queue, rows, 2);
 console.log({ seen: batch.length, changed: updated.length, unchanged, reused, cloned, failures: failures.length,
   pending: state.pending.length, files: updated.reduce((n, r) => n + r.files, 0),

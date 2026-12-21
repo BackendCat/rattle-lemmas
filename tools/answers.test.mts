@@ -7,7 +7,7 @@ import type { Queued } from "./candidates.mts";
 import { readJson, root } from "./paths.mts";
 import { createQuery, readIndex } from "./query.mts";
 
-const queue = readJson<Queued[]>(join(root, "data/queue.json"));
+const queue = readJson<Queued[]>(join(root, "data/answers.json"));
 const index = readIndex();
 const targets = new Map(index.filter(c => "path" in c || "family" in c).map(c => [c.id, c]));
 

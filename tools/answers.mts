@@ -1,11 +1,11 @@
-import { join } from "node:path";
+import { reviewedAnswers } from "./review.mts";
 import { checkAnswers } from "./answer-project.mts";
 import type { Queued } from "./candidates.mts";
 import { ownerCount, signature, type Answer, type Recipe, type Registry, type Upstream } from "./card.ts";
 import { definitions, harvest } from "./harvest.mts";
 import { areaOf } from "./index-ecosystem.mts";
 import { permissive } from "./licence.mts";
-import { readJson, root, upstream } from "./paths.mts";
+import { root, upstream } from "./paths.mts";
 
 const tactics = new Set(["grind", "grind_qf", "omega", "simp", "first_of (omega, grind)"]);
 const identifier = /^[\p{L}_][\p{L}\p{N}_?'!-]*$/u;
@@ -76,12 +76,10 @@ export function scratchModule(card: Answer) {
 }
 
 export function checkedAnswers(declarations: Upstream[], registry: Registry[], library = root) {
-  const queue = readJson<Queued[]>(join(root, "data/queue.json"));
   const targets = new Map([...declarations, ...registry].map(card => [card.id, card]));
   const standalone = new Map<string, string>(), local = new Map<string, string>();
   const cards: Answer[] = [];
-  for (const row of queue) {
-    if (!row.answer && row.status !== "tactic") continue;
+  for (const row of reviewedAnswers()) {
     const card = answerCard(row, targets);
     const name = "Q" + card.fingerprint;
     if (standalone.has(name) || local.has(name)) throw new Error("Duplicate answer " + card.name);

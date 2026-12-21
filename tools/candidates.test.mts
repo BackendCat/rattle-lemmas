@@ -107,16 +107,3 @@ test("promotion walks pinned directories and respects nested licences", async ()
   trees[0][1].mode = "120000";
   await assert.rejects(readWitness(row, request), /directory/);
 });
-
-test("reharvesting retains a checked answer only for the same goal and witness", () => {
-  const a = example("a", "MIT", "refl"), b = example("b", "MIT", "grind");
-  const rows = group([a, b], []);
-  rows[0].status = "tactic";
-  rows[0].answer = { name: "fact", imports: [], parameters: ["n"], proof: "grind" };
-  assert.deepEqual(group([b, a], [], rows), rows);
-  const changed = { ...a, source: { ...a.source, line: 42 } };
-  assert.equal(group([changed, b], [], rows)[0].status, "new");
-  const restricted = group([example("a", null, "refl"), example("b", null, "grind")], [], rows)[0];
-  assert.equal(restricted.status, "link-only");
-  assert.equal(restricted.answer, undefined);
-});
