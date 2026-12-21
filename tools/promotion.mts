@@ -106,7 +106,12 @@ export function prepare(row: Queued, input: Buffer, fallback: string | null) {
   }
   const append = (existing: string) => {
     const uses = imports(parsed.source, declaration, existing);
-    return [existing.trimEnd(), uses, declaration].filter(Boolean).join("\n\n") + "\n";
+    if (uses && existing) {
+      const at = existing.search(/^(?:(?:pub )?from |use |[^-\s])/m);
+      if (at < 0) throw new Error("No module header in " + area);
+      existing = existing.slice(0, at) + uses + "\n" + existing.slice(at);
+    }
+    return [existing.trimEnd() || uses, declaration].filter(Boolean).join("\n\n") + "\n";
   };
   return { area, snapshot, append, id: area.toLowerCase() + "." + head.name };
 }

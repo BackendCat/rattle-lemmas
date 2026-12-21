@@ -1,6 +1,7 @@
 import "./setup.mts";
 import { copyFileSync, cpSync, existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import type { Registry } from "./card.ts";
 import type { Queued } from "./candidates.mts";
 import { indexEcosystem, promoted } from "./index-ecosystem.mts";
 import { writeIndex } from "./index-files.mts";
@@ -31,14 +32,25 @@ try {
     const lib = join(stage, "src/Lib.antt");
     writeFileSync(lib, readFileSync(lib, "utf8").trimEnd() + "\npub mod " + area + "\n");
   }
-  writeFileSync(target, append(existsSync(target) ? readFileSync(target, "utf8") : ""));
+  const original = existsSync(target) ? readFileSync(target, "utf8") : "";
+  const updated = append(original);
+  const offset = (updated.match(/^from /gm)?.length ?? 0) - (original.match(/^from /gm)?.length ?? 0);
+  writeFileSync(target, updated);
   const registry = checkedCards(declarations, families, stage);
   const card = registry.find(c => c.id === id && c.family === snapshot.id);
   if (!card || card.fingerprint !== row.fingerprint) throw new Error("No accepted card for " + id);
   for (const existing of registry) {
-    if (existing !== card) verifyCard(readJson(join(root, "cards", existing.id + ".json")), existing);
+    if (existing === card) continue;
+    const stored = readJson<Registry>(join(root, "cards", existing.id + ".json"));
+    if (existing.area === area) stored.line += offset;
+    verifyCard(stored, existing);
   }
   writeFileSync(join(root, "cards", id + ".json"), json(card), { flag: "wx" });
+  for (const existing of registry) {
+    if (offset && existing.area === area && existing !== card) {
+      writeFileSync(join(root, "cards", existing.id + ".json"), json(existing));
+    }
+  }
   for (const name of [file, "src/Lib.antt"]) copyFileSync(join(stage, name), join(root, name));
   writeFileSync(join(root, "data/promoted.json"), json(additions));
   row.status = "registry";
