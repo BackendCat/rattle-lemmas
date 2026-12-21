@@ -1,3 +1,6 @@
+from RattleGenerated.Prelude use take, ◌<◌, ◌≤◌, ◌⊎◌, inl, inr
+from native.List use get_elem?-eq-get_or, get_elem?-eq-none, get_or, take-length, take-suc
+from std.Option use some-injective
 from RattleGenerated.Prelude use ◌^◌
 from native.Nat use add_assoc, mul-add, mul_assoc, mul_comm, one-mul, pow-suc, pow-zero, zero-add
 from RattleGenerated.Prelude use drop, ◌-◌
@@ -78,3 +81,22 @@ le_zeros xs n =
     le_append xs (replicate n 0)
       ∙ ap (λ v. of_little_endian xs + 256 ^ length xs * v) (le_replicate0 n)
       ∙ omega
+
+-- Author: bigthonk/exograph 814532774a27b2a352b0b5467f7a15168a7f0cc6 rattle/rt/crates/exo_diff/proofs/Histogram.antt (line 142, Apache-2.0)
+pub pop_split : {R : Type 0} (S : List R) (q : R) → get_elem? S (length S - 1) ≡ Some q →
+    S ≡ take (length S - 1) S ++ [ q ]
+pop_split S q got =
+    let c : (length S - 1 < length S) ⊎ (length S ≤ length S - 1) = omega in
+    elim c [
+    | inl lt ↦
+        let at : get_or S (length S - 1) q ≡ q =
+          some-injective (get_or S (length S - 1) q) q (sym (get_elem?-eq-get_or S q lt) ∙ got) in
+        let sk : suc (length S - 1) ≡ length S = omega in
+        let whole : take (suc (length S - 1)) S ≡ S = ap (λ m. take m S) sk ∙ take-length S in
+        sym whole ∙ take-suc S (length S - 1) q lt ∙ ap (λ y. take (length S - 1) S ++ [ y ]) at
+    | inr le ↦
+        let none_is = get_elem?-eq-none S le in
+        let bad = sym none_is ∙ got in
+        let never : ⊥ = cc bad in
+        absurd never
+    ]
