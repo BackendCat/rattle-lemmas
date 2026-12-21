@@ -88,3 +88,20 @@ test("a tactic has the same route rank as an import and wins on its own fingerpr
     assert.equal(query({ fingerprint: card.fingerprint })[0].id, card.id);
   }
 });
+
+test("ASCII statements retrieve the same proofs as AnTT", () => {
+  const ascii = "(a b : Bool) -> a && b = true -> b = true";
+  const unicode = "(a b : Bool) → a && b ≡ true → b ≡ true";
+  assert.equal(query({ statement: ascii })[0].home, "tactic");
+  assert.deepEqual(query({ statement: ascii }), query({ statement: unicode }));
+  assert.deepEqual(query({ statement: "(a b : Nat) -> a<=b -> b>=a" }),
+    query({ statement: "(a b : ℕ) → a ≤ b → b ≥ a" }));
+});
+
+test("aliases preserve identifier boundaries and implicit arguments", async () => {
+  const { normalizeQuery, transliterate } = await import("./spelling.mts");
+  assert.equal(normalizeQuery("forall (x : Nat) -> x::xs /= ys"), "∀ (x : ℕ) → x ∷ xs ≢ ys");
+  assert.equal(normalizeQuery("map (\\x. x) xs = f {A = Nat} native.Nat.add-zero"),
+    "map (λ x. x) xs ≡ f {A = ℕ} native.Nat.add-zero");
+  assert.equal(normalizeQuery(transliterate("a ≤ b → ¬ p ⊎ ⊥")), "a ≤ b → ¬ p ⊎ ⊥");
+});

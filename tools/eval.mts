@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { readSnapshot, type Snapshot } from "./index-ecosystem.mts";
 import { readJson, root } from "./paths.mts";
+import { transliterate } from "./spelling.mts";
 import { createQuery, readIndex } from "./query.mts";
 
 const cards = readIndex();
@@ -48,12 +49,12 @@ function score(row: Snapshot) {
     ? { statement: row.statement }
     : { names: row.names, fingerprint: row.fingerprint });
   const rank = answers.findIndex(answer => answer.id === target.id) + 1;
-  return { id: row.id, target, rank, first: answers[0]?.id ?? "(no result)" };
+  const equivalent = answers.findIndex(answer => !!target.import && answer.import === target.import) + 1;
+  return { id: row.id, target, rank, equivalent, first: answers[0]?.id ?? "(no result)" };
 }
 
 function evaluate(label: string, cases: Snapshot[], listMisses = true) {
   const results = cases.map(score);
-  const available = results.filter(r => r.target.import);
   const misses = results.filter(r => !r.target.import || r.rank !== 1);
   console.log(label);
   const copies = results.filter(r => r.target.home === "registry");
@@ -62,10 +63,9 @@ function evaluate(label: string, cases: Snapshot[], listMisses = true) {
   }
   for (const k of [5, 1]) {
     const hits = results.filter(r => r.rank > 0 && r.rank <= k);
-    const imports = hits.filter(r => r.target.import).length;
-    console.log("Top-" + k + " import pass rate", rate(imports, results.length),
-      "| importable targets only", rate(imports, available.length),
-      "| declaration including hidden", rate(hits.length, results.length));
+    const imports = results.filter(r => r.equivalent > 0 && r.equivalent <= k);
+    console.log("Top-" + k, "strict", rate(hits.length, results.length),
+      "| import-equivalent", rate(imports.length, results.length));
   }
   if (!listMisses) return;
   console.log("All top-1 import misses (" + misses.length + "). A dash means outside the top five.");
@@ -79,6 +79,7 @@ function evaluate(label: string, cases: Snapshot[], listMisses = true) {
 const holdout = secondOwners();
 const different = holdout.filter(w => w.statement !== rows.find(r => r.id === w.id)!.statement);
 evaluate("Second-owner holdout (same families)", holdout);
+evaluate("ASCII second-owner holdout", holdout.map(row => ({ ...row, statement: transliterate(row.statement!) })), false);
 evaluate("Second-owner subset with different text (misses listed above)", different, false);
 evaluate("Original permissive statement queries", rows.filter(r => r.statement !== null));
 evaluate("Link-only queries by names and fingerprint", rows.filter(r => r.statement === null));

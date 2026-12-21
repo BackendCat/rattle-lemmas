@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { fingerprint, type Application, type Lemma } from "./card.ts";
 import { readJson, root } from "./paths.mts";
+import { normalizeQuery, spelling } from "./spelling.mts";
 import { describe, shortName } from "./shape.mts";
 
 export interface Query {
@@ -173,10 +174,10 @@ export function createQuery(cards: Lemma[]) {
 
   return function query(input: Query) {
     const name = input.name?.trim();
-    const statement = input.statement?.trim();
+    const statement = input.statement && normalizeQuery(input.statement);
     const shape = statement ? describe(statement) : undefined;
-    const hash = input.fingerprint ?? (statement && fingerprint(statement, input.names));
-    const names = input.names ? new Set(input.names.map(shortName)) : shape?.names;
+    const hash = input.fingerprint ?? (statement && fingerprint(statement, input.names?.map(spelling)));
+    const names = input.names ? new Set(input.names.map(spelling).map(shortName)) : shape?.names;
     const qualifiedNames = new Set(input.names?.filter(n => n.includes(".")));
     const ranked = [];
     for (const entry of entries) {
