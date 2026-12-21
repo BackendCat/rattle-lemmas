@@ -4683,5 +4683,460 @@
       }
     ],
     "also_proved_by": 2
+  },
+  {
+    "id": "answer.129b549ac7106fb9bea5fae311263ac88ec234d982c567bc7eee9ae6e4bc5968",
+    "name": "same-of-zero-sum",
+    "area": "Bits",
+    "statement": "(a b : ℕ) → bit_xor a b ≡ 0 → a ≡ b",
+    "names": [
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "129b549ac7106fb9bea5fae311263ac88ec234d982c567bc7eee9ae6e4bc5968",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "iluebbe/coilmend",
+        "path": "coilmend/proofs/DistanceLaws.antt",
+        "commit": "359ba97071dc0195124dbdb5684c42af012b323c",
+        "licence": "Apache-2.0",
+        "line": 179
+      },
+      {
+        "repo": "iluebbe/coiltile",
+        "path": "coilmend/proofs/DistanceLaws.antt",
+        "commit": "ef6040b017b47c091b2403bd5c2125fb5dbed046",
+        "licence": "Apache-2.0",
+        "line": 179
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/compiler/backend/codegen/optimizing/passes/simplify/lemmas/Walking/Tests/Matching/Numbers.antt",
+        "commit": "2e9abfa068fa926bebb0715e3f15f1d349f61a4f",
+        "licence": "Apache-2.0",
+        "line": 179
+      },
+      {
+        "repo": "jiayaoqijia/ed25519-dalek-rattle",
+        "path": "ed25519_dalek/proofs/Bytes.antt",
+        "commit": "602484bb0d1e89a7610787eaef8ea68465e4aa1e",
+        "licence": "GPL-3.0-only",
+        "line": 95
+      }
+    ],
+    "also_proved_by": 3,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from Prim.Native.Nat use bit_xor, ℕ",
+      "from std.Path use ◌≡◌",
+      "from native.Bits use bit_xor-eq-zero_iff"
+    ],
+    "parameters": [
+      "a",
+      "b",
+      "hyp2"
+    ],
+    "proof": "grind (bit_xor-eq-zero_iff)",
+    "home": "upstream",
+    "target": "native.Bits.bit_xor-eq-zero_iff@344",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_xor-eq-zero_iff"
+    },
+    "import": "from native.Bits use bit_xor-eq-zero_iff",
+    "mount": {
+      "std": "antt/lib",
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "answer.4f327ccd9faf507eee3fe17754ff9c5f51b8827848543964a8564275d500f0a0",
+    "name": "bit_and_seven",
+    "area": "Bits",
+    "statement": "(n : ℕ) → bit_and n 7 ≡ n % 8",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "4f327ccd9faf507eee3fe17754ff9c5f51b8827848543964a8564275d500f0a0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "hipparchus2000/LenaOS-Rattle",
+        "path": "components/tlsf-allocator/proofs/Lib.antt",
+        "commit": "7e0f28098b0ca2cf3cfb2d86404081bf17153fd3",
+        "licence": "MIT",
+        "line": 86
+      },
+      {
+        "repo": "jiayaoqijia/siphasher-rattle",
+        "path": "siphasher/proofs/Pieces.antt",
+        "commit": "0342246a42e5133f481375a6981efe2ab8ceedb1",
+        "licence": "GPL-3.0-only",
+        "line": 159
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/lift/proofs/AbsProofs.antt",
+        "commit": "48892d4de4e88e8f7e80ab6ce6b042b70ac29b25",
+        "licence": null,
+        "line": 92
+      }
+    ],
+    "also_proved_by": 3,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from Prim.Native.Nat use ◌%◌, bit_and, ℕ",
+      "from std.Path use ◌≡◌",
+      "from native.Bits use bit_and-two-pow-sub-one"
+    ],
+    "parameters": [
+      "n"
+    ],
+    "proof": "grind (bit_and-two-pow-sub-one 3 n)",
+    "home": "upstream",
+    "target": "native.Bits.bit_and-two-pow-sub-one@459",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-two-pow-sub-one"
+    },
+    "import": "from native.Bits use bit_and-two-pow-sub-one",
+    "mount": {
+      "std": "antt/lib",
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "answer.035158cd6f6744ad84b075c51291d302a6905b877bf14ef2741bdbadeeacec7d",
+    "name": "mask8",
+    "area": "Bits",
+    "statement": "(n : ℕ) → bit_and n 255 ≡ n % 256",
+    "names": [
+      "RattleGenerated.Prelude.%",
+      "RattleGenerated.Prelude.bit_and",
+      "RattleGenerated.Prelude.ℕ",
+      "RattleGenerated.Prelude.≡"
+    ],
+    "fingerprint": "035158cd6f6744ad84b075c51291d302a6905b877bf14ef2741bdbadeeacec7d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "LJ-XRPL/challenger",
+        "path": "experimental/rattle/xrpl-codec-rattle/proofs/Bits.antt",
+        "commit": "86386b7f4b98ec2155e551c5e779339d6d8e7527",
+        "licence": "MIT",
+        "line": 17
+      },
+      {
+        "repo": "LJ-XRPL/challenger",
+        "path": "experimental/rattle/xrpl-ffi-rattle/proofs/Bits.antt",
+        "commit": "86386b7f4b98ec2155e551c5e779339d6d8e7527",
+        "licence": "MIT",
+        "line": 17
+      },
+      {
+        "repo": "ryogrid/JomoDB_rattle",
+        "path": "crates/jomodb/proofs/Bytes.antt",
+        "commit": "9f34d27f776001da025286c76758296ea12fdecb",
+        "licence": "MIT",
+        "line": 56
+      }
+    ],
+    "also_proved_by": 2,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from RattleGenerated.Prelude use ◌%◌, bit_and, ℕ, ◌≡◌",
+      "from native.Bits use bit_and-two-pow-sub-one"
+    ],
+    "parameters": [
+      "n"
+    ],
+    "proof": "grind (bit_and-two-pow-sub-one 8 n)",
+    "home": "upstream",
+    "target": "native.Bits.bit_and-two-pow-sub-one@459",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-two-pow-sub-one"
+    },
+    "import": "from native.Bits use bit_and-two-pow-sub-one",
+    "mount": {
+      "RattleGenerated": "rattle/logic/generated",
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "answer.0d6ed6e6ab0103bf8e6540066d549d4d571e163ec1ea9656a49aac111256e25d",
+    "name": "and_6_mask",
+    "area": "Bits",
+    "statement": "(x : ℕ) → bit_and x 63 ≡ x % 64",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "0d6ed6e6ab0103bf8e6540066d549d4d571e163ec1ea9656a49aac111256e25d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "apenugon/rattle-seeds",
+        "path": "base64/proofs/Lib.antt",
+        "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+        "licence": "Apache-2.0",
+        "line": 68
+      },
+      {
+        "repo": "jiayaoqijia/base64-rattle",
+        "path": "base64/proofs/Steps.antt",
+        "commit": "8fe38d3e48001ee482b96c6ea157f1fe6d37cc20",
+        "licence": "GPL-3.0-only",
+        "line": 27
+      },
+      {
+        "repo": "jiayaoqijia/pem-rattle",
+        "path": "base64/proofs/Steps.antt",
+        "commit": "e1ca4b1ba8b22eb4ecdad7e2d951690de9e0d231",
+        "licence": "GPL-3.0-only",
+        "line": 27
+      }
+    ],
+    "also_proved_by": 2,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from Prim.Native.Nat use ◌%◌, bit_and, ℕ",
+      "from std.Path use ◌≡◌",
+      "from native.Bits use bit_and-two-pow-sub-one"
+    ],
+    "parameters": [
+      "x"
+    ],
+    "proof": "grind (bit_and-two-pow-sub-one 6 x)",
+    "home": "upstream",
+    "target": "native.Bits.bit_and-two-pow-sub-one@459",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-two-pow-sub-one"
+    },
+    "import": "from native.Bits use bit_and-two-pow-sub-one",
+    "mount": {
+      "std": "antt/lib",
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "answer.5274ed7ede8552644aa1cf9f5dabf11f2f0202bc086e7b52c2fa499714d811f9",
+    "name": "xor_inj_left",
+    "area": "Bits",
+    "statement": "(k a b : ℕ) → bit_xor k a ≡ bit_xor k b → a ≡ b",
+    "names": [
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "5274ed7ede8552644aa1cf9f5dabf11f2f0202bc086e7b52c2fa499714d811f9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "oddurs/curdle",
+        "path": "chacha_poly/specs/Lib.antt",
+        "commit": "c8382e69232bdd4c02f5d679efdea6f935ca29b0",
+        "licence": "MIT",
+        "line": 376
+      },
+      {
+        "repo": "safdafang/rattle-tls",
+        "path": "record/specs/Lib.antt",
+        "commit": "86fde260e1ba36088a51e45d6a3c6c36e177f523",
+        "licence": "Apache-2.0",
+        "line": 41
+      }
+    ],
+    "also_proved_by": 2,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from Prim.Native.Nat use bit_xor, ℕ",
+      "from std.Path use ◌≡◌",
+      "from native.Bits use bit_xor_cancel_left"
+    ],
+    "parameters": [
+      "k",
+      "a",
+      "b",
+      "hyp3"
+    ],
+    "proof": "grind (bit_xor_cancel_left)",
+    "home": "upstream",
+    "target": "native.Bits.bit_xor_cancel_left@338",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_xor_cancel_left"
+    },
+    "import": "from native.Bits use bit_xor_cancel_left",
+    "mount": {
+      "std": "antt/lib",
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "answer.7ec2f05e82185e29b044e6254522c21559b3f232e2a42f12c972c0246696cbf3",
+    "name": "bit_and-lt",
+    "area": "Bits",
+    "statement": "(a b : ℕ) → a < 256 → bit_and a b < 256",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "7ec2f05e82185e29b044e6254522c21559b3f232e2a42f12c972c0246696cbf3",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "Zu67/rattle-research",
+        "path": "columnar/phase2/bench/avx512_col_worker/proof_pred_tile.antt",
+        "commit": "401c52532d742eed28439626877409430d5801f7",
+        "licence": "MIT",
+        "line": 41
+      },
+      {
+        "repo": "Zu67/rattle-research",
+        "path": "columnar/phase2/bench/avx512_worker/proof_pred_tile.antt",
+        "commit": "401c52532d742eed28439626877409430d5801f7",
+        "licence": "MIT",
+        "line": 41
+      },
+      {
+        "repo": "Zu67/rattle-research",
+        "path": "columnar/phase3/superopt_worker/proof_pred_tile_avx512.antt",
+        "commit": "401c52532d742eed28439626877409430d5801f7",
+        "licence": "MIT",
+        "line": 40
+      },
+      {
+        "repo": "Zu67/rattle-research",
+        "path": "columnar/phase3/templates/avx512_pred_tile_proof.antt",
+        "commit": "401c52532d742eed28439626877409430d5801f7",
+        "licence": "MIT",
+        "line": 40
+      },
+      {
+        "repo": "Zu67/rattle-research",
+        "path": "columnar/rattle_hw_dispatch/candidates/proofs/PredTileAvx512.antt",
+        "commit": "401c52532d742eed28439626877409430d5801f7",
+        "licence": "MIT",
+        "line": 43
+      },
+      {
+        "repo": "Zu67/rattle-research",
+        "path": "columnar/rattle_trillion_row/kernels/proofs/PredTileAvx512.antt",
+        "commit": "401c52532d742eed28439626877409430d5801f7",
+        "licence": "MIT",
+        "line": 40
+      },
+      {
+        "repo": "Zu67/rattle-research",
+        "path": "columnar/rattle_trillion_row/kernels_worker/proofs/PredTileAvx512.antt",
+        "commit": "401c52532d742eed28439626877409430d5801f7",
+        "licence": "MIT",
+        "line": 40
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/cpu/specs/Range.antt",
+        "commit": "48892d4de4e88e8f7e80ab6ce6b042b70ac29b25",
+        "licence": null,
+        "line": 189
+      }
+    ],
+    "also_proved_by": 2,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from Prim.Native.Nat use ◌<◌, bit_and, ℕ",
+      "from native.Bits use bit_and-le_left"
+    ],
+    "parameters": [
+      "a",
+      "b",
+      "hyp2"
+    ],
+    "proof": "grind (bit_and-le_left a b)",
+    "home": "upstream",
+    "target": "native.Bits.bit_and-le_left@421",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-le_left"
+    },
+    "import": "from native.Bits use bit_and-le_left",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "answer.ec8c576dda7d2af71c7d1da9f52f22c1b45de3dadde6c26b774b2d56cba61ec8",
+    "name": "bit_and_4294967295",
+    "area": "Bits",
+    "statement": "(v : ℕ) → bit_and v 4294967295 ≡ v % 4294967296",
+    "names": [
+      "RattleGenerated.Prelude.%",
+      "RattleGenerated.Prelude.bit_and",
+      "RattleGenerated.Prelude.ℕ",
+      "RattleGenerated.Prelude.≡"
+    ],
+    "fingerprint": "ec8c576dda7d2af71c7d1da9f52f22c1b45de3dadde6c26b774b2d56cba61ec8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "ryogrid/JomoDB_rattle",
+        "path": "crates/jomodb/proofs/Bytes.antt",
+        "commit": "9f34d27f776001da025286c76758296ea12fdecb",
+        "licence": "MIT",
+        "line": 62
+      },
+      {
+        "repo": "bigthonk/exograph",
+        "path": "rattle/rt/crates/exo_chacha/proofs/Tag.antt",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "licence": "Apache-2.0",
+        "line": 143
+      }
+    ],
+    "also_proved_by": 2,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from RattleGenerated.Prelude use ◌%◌, bit_and, ℕ, ◌≡◌",
+      "from native.Bits use bit_and-two-pow-sub-one"
+    ],
+    "parameters": [
+      "v"
+    ],
+    "proof": "grind (bit_and-two-pow-sub-one 32 v)",
+    "home": "upstream",
+    "target": "native.Bits.bit_and-two-pow-sub-one@459",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-two-pow-sub-one"
+    },
+    "import": "from native.Bits use bit_and-two-pow-sub-one",
+    "mount": {
+      "RattleGenerated": "rattle/logic/generated",
+      "native": "antt/lib/native"
+    }
   }
 ]

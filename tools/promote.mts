@@ -1,4 +1,5 @@
 import "./setup.mts";
+import { checkedAnswers } from "./answers.mts";
 import { copyFileSync, cpSync, existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Registry } from "./card.ts";
@@ -37,6 +38,7 @@ try {
   const offset = (updated.match(/^from /gm)?.length ?? 0) - (original.match(/^from /gm)?.length ?? 0);
   writeFileSync(target, updated);
   const registry = checkedCards(declarations, families, stage);
+  const answers = checkedAnswers(declarations, registry, stage);
   const card = registry.find(c => c.id === id && c.family === snapshot.id);
   if (!card || card.fingerprint !== row.fingerprint) throw new Error("No accepted card for " + id);
   for (const existing of registry) {
@@ -55,7 +57,7 @@ try {
   writeFileSync(join(root, "data/promoted.json"), json(additions));
   row.status = "registry";
   writeFileSync(path, json(queue));
-  writeIndex(declarations, projects, families, registry);
+  writeIndex(declarations, projects, families, registry, answers);
   console.log(card.import);
 } finally {
   rmSync(stage, { recursive: true, force: true });

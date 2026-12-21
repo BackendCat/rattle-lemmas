@@ -3019,5 +3019,1550 @@
       }
     ],
     "also_proved_by": 3
+  },
+  {
+    "id": "answer.24348842fc57d6341d884b0fe610f95f684957a2bcba29020510a9c6533006b3",
+    "name": "either",
+    "area": "Bool",
+    "statement": "(p q : Bool) → p || q ≡ true → (p ≡ true) ⊎ (q ≡ true)",
+    "names": [
+      "std.Bool.Bool",
+      "std.Bool.true",
+      "std.Bool.||",
+      "std.Path.≡",
+      "std.Logic.⊎"
+    ],
+    "fingerprint": "24348842fc57d6341d884b0fe610f95f684957a2bcba29020510a9c6533006b3",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "Droptops/rattle-arm64",
+        "path": "arm64/proof/src/Loader.antt",
+        "commit": "e8df36ac8867a6f46b6e84e1e61bec8ee8a02a0e",
+        "licence": "Apache-2.0",
+        "line": 144
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/compiler/backend/refinement/behavior/tests/src/Exploring.antt",
+        "commit": "2e9abfa068fa926bebb0715e3f15f1d349f61a4f",
+        "licence": "Apache-2.0",
+        "line": 154
+      },
+      {
+        "repo": "creativeheadz/rattle-edge-gate",
+        "path": "rule/specs/Lemmas/Texts.antt",
+        "commit": "87c15792cce1ba3863cfd1c09491d4183fbe5043",
+        "licence": "Apache-2.0",
+        "line": 32
+      },
+      {
+        "repo": "ZODs-Labs/rattle-svm",
+        "path": "theory/host/src/Admission.antt",
+        "commit": "7b796068af6489eae76ea31525e8c3648dd3be4e",
+        "licence": "Apache-2.0",
+        "line": 83
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/logic/semantics/machine/src/WeakSimulation.antt",
+        "commit": "2e9abfa068fa926bebb0715e3f15f1d349f61a4f",
+        "licence": "Apache-2.0",
+        "line": 47
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/logic/sep/src/Places/Offsets.antt",
+        "commit": "2e9abfa068fa926bebb0715e3f15f1d349f61a4f",
+        "licence": "Apache-2.0",
+        "line": 50
+      },
+      {
+        "repo": "braininahat/vespr",
+        "path": "files/specs/Lemmas.antt",
+        "commit": "918f334b64a08558f31bc801daeaa448a2955e85",
+        "licence": "Apache-2.0",
+        "line": 34
+      },
+      {
+        "repo": "Daiius/rattle-tests",
+        "path": "httpd/parts/talk/lemmas/Counts.antt",
+        "commit": "889f6a96ba898b80af985b3b426f68e7b31043bf",
+        "licence": null,
+        "line": 84
+      },
+      {
+        "repo": "Daiius/rattle-tests",
+        "path": "runtime/parts/server/proofs/Table.antt",
+        "commit": "889f6a96ba898b80af985b3b426f68e7b31043bf",
+        "licence": null,
+        "line": 162
+      }
+    ],
+    "also_proved_by": 6,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use Bool, true, ◌||◌",
+      "from std.Path use ◌≡◌",
+      "from std.Logic use ◌⊎◌"
+    ],
+    "parameters": [
+      "p",
+      "q",
+      "hyp2"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "answer.0369bb63375a827e45b6b548dce88d0c5453f44e4638b9f7cd5d44366c07e3c9",
+    "name": "both",
+    "area": "Bool",
+    "statement": "{a b : Bool} → (a && b) ≡ true → (a ≡ true) × (b ≡ true)",
+    "names": [
+      "std.Bool.&&",
+      "std.Bool.Bool",
+      "std.Bool.true",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "0369bb63375a827e45b6b548dce88d0c5453f44e4638b9f7cd5d44366c07e3c9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "mengyun250-max/rattle-arm64",
+        "path": "rattle/compiler/backend/arm64/proofs/semantics/src/VerifyCode.antt",
+        "commit": "117bdf251d4a3c51ca1cc0d1b240123f527d00f0",
+        "licence": "Apache-2.0",
+        "line": 22
+      },
+      {
+        "repo": "iluebbe/coilson",
+        "path": "coilson/specs/Equal.antt",
+        "commit": "21ad7073eb4210c91eb3564391a5488dfbb6db36",
+        "licence": "Apache-2.0",
+        "line": 55
+      },
+      {
+        "repo": "martinshane/rattle-json-library",
+        "path": "coilson/specs/Equal.antt",
+        "commit": "8aee5be3434c2bd8f45aeb38cacc5f7b46a4f878",
+        "licence": "Apache-2.0",
+        "line": 55
+      },
+      {
+        "repo": "papaonlegs/rattle-registry",
+        "path": "third_party/coilson/specs/Equal.antt",
+        "commit": "4f7ff2584b6b3d1478fb954f0623b30038e9c824",
+        "licence": "Apache-2.0",
+        "line": 55
+      },
+      {
+        "repo": "jiayaoqijia/md-5-rattle",
+        "path": "md5/proofs/Rounds.antt",
+        "commit": "508c4e815fabe7bae2c6841eb19646d07e24a083",
+        "licence": "GPL-3.0-only",
+        "line": 30
+      }
+    ],
+    "also_proved_by": 5,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use ◌&&◌, Bool, true",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "hyp0"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "answer.681e6c04b67c17da832e2d48e7d8884c8aa164ce03f0e2036ef1c31c018e1428",
+    "name": "both_true",
+    "area": "Bool",
+    "statement": "(a b : Bool) → a ≡ true → b ≡ true → (a && b) ≡ true",
+    "names": [
+      "std.Bool.&&",
+      "std.Bool.Bool",
+      "std.Bool.true",
+      "std.Path.≡"
+    ],
+    "fingerprint": "681e6c04b67c17da832e2d48e7d8884c8aa164ce03f0e2036ef1c31c018e1428",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/logic/typing/src/Proofs/Integers.antt",
+        "commit": "2e9abfa068fa926bebb0715e3f15f1d349f61a4f",
+        "licence": "Apache-2.0",
+        "line": 39
+      },
+      {
+        "repo": "UlrikBuchholtz/classical-sst",
+        "path": "src/Tags/Fin.antt",
+        "commit": "49778443247fc6aaed872e46f1784e1abf71955b8371511ad76584ad913c8058",
+        "licence": "MIT",
+        "line": 38
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "spec/src/Stub/Tables.antt",
+        "commit": "4092ca789209af9e64bc12bdf2634d53203b0dd6",
+        "licence": null,
+        "line": 391
+      },
+      {
+        "repo": "ManuelLerchner/td-solver-rattle",
+        "path": "src/Domains.antt",
+        "commit": "15be6c97a450ada95e18621b9a5c6532cce6a610",
+        "licence": null,
+        "line": 17
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "proofs/src/Barriers.antt",
+        "commit": "2e9abfa068fa926bebb0715e3f15f1d349f61a4f",
+        "licence": null,
+        "line": 289
+      },
+      {
+        "repo": "Sikbik/fluxd-rattle",
+        "path": "processstats/specs/Lib.antt",
+        "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
+        "licence": null,
+        "line": 401
+      }
+    ],
+    "also_proved_by": 5,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use ◌&&◌, Bool, true",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "a",
+      "b",
+      "hyp2",
+      "hyp3"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "answer.9167a2b76343cad4606c25d448039fd6733762aaf957704e6542fa81b5f1978d",
+    "name": "and-left",
+    "area": "Bool",
+    "statement": "(a b : Bool) → a && b ≡ true → a ≡ true",
+    "names": [
+      "std.Bool.&&",
+      "std.Bool.Bool",
+      "std.Bool.true",
+      "std.Path.≡"
+    ],
+    "fingerprint": "9167a2b76343cad4606c25d448039fd6733762aaf957704e6542fa81b5f1978d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "crutcher/jattle",
+        "path": "crates/base/proofs/Impls.antt",
+        "commit": "b35ea42a304724e36a1da2a2154d4873902793b9",
+        "licence": "MIT",
+        "line": 13
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/logic/descriptions/src/Crate.antt",
+        "commit": "2e9abfa068fa926bebb0715e3f15f1d349f61a4f",
+        "licence": "Apache-2.0",
+        "line": 304
+      },
+      {
+        "repo": "Jerczey/mis-funciones-rattle",
+        "path": "plazos_legales/proofs/Ventana.antt",
+        "commit": "9caac1be54ae6f9f2d32f72e8769d551c16c282a",
+        "licence": null,
+        "line": 76
+      },
+      {
+        "repo": "jsl/cascabel",
+        "path": "db/query/proofs/SpecFacts.antt",
+        "commit": "c98f0d210e99fdefc5e9ce252f82a96ff72ec60b",
+        "licence": null,
+        "line": 109
+      },
+      {
+        "repo": "Daiius/rattle-tests",
+        "path": "httpd/parts/talk/lemmas/Moves.antt",
+        "commit": "889f6a96ba898b80af985b3b426f68e7b31043bf",
+        "licence": null,
+        "line": 129
+      },
+      {
+        "repo": "Daiius/rattle-tests",
+        "path": "httpd/parts/talk/lemmas/Counts.antt",
+        "commit": "889f6a96ba898b80af985b3b426f68e7b31043bf",
+        "licence": null,
+        "line": 88
+      }
+    ],
+    "also_proved_by": 5,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use ◌&&◌, Bool, true",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "a",
+      "b",
+      "hyp2"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "answer.d27b5ed7b9287b551a97953f53dfebbdc2e209f6146dd4129c00a00fff1f151a",
+    "name": "and-right",
+    "area": "Bool",
+    "statement": "(a b : Bool) → a && b ≡ true → b ≡ true",
+    "names": [
+      "std.Bool.&&",
+      "std.Bool.Bool",
+      "std.Bool.true",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d27b5ed7b9287b551a97953f53dfebbdc2e209f6146dd4129c00a00fff1f151a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "crutcher/jattle",
+        "path": "crates/base/proofs/Impls.antt",
+        "commit": "b35ea42a304724e36a1da2a2154d4873902793b9",
+        "licence": "MIT",
+        "line": 17
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/logic/descriptions/src/Crate.antt",
+        "commit": "2e9abfa068fa926bebb0715e3f15f1d349f61a4f",
+        "licence": "Apache-2.0",
+        "line": 308
+      },
+      {
+        "repo": "Jerczey/mis-funciones-rattle",
+        "path": "plazos_legales/proofs/Ventana.antt",
+        "commit": "9caac1be54ae6f9f2d32f72e8769d551c16c282a",
+        "licence": null,
+        "line": 79
+      },
+      {
+        "repo": "jsl/cascabel",
+        "path": "db/query/proofs/SpecFacts.antt",
+        "commit": "c98f0d210e99fdefc5e9ce252f82a96ff72ec60b",
+        "licence": null,
+        "line": 113
+      },
+      {
+        "repo": "Daiius/rattle-tests",
+        "path": "httpd/parts/talk/lemmas/Counts.antt",
+        "commit": "889f6a96ba898b80af985b3b426f68e7b31043bf",
+        "licence": null,
+        "line": 92
+      }
+    ],
+    "also_proved_by": 5,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use ◌&&◌, Bool, true",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "a",
+      "b",
+      "hyp2"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "answer.151e89fcf32395cf2f20cca3e5069def5a053c7fa087e7956b20883cf11cb6d1",
+    "name": "go",
+    "area": "Bool",
+    "statement": "(b : Bool) → not b ≡ true → b ≡ false",
+    "names": [
+      "std.Bool.Bool",
+      "std.Bool.false",
+      "std.Bool.not",
+      "std.Bool.true",
+      "std.Path.≡"
+    ],
+    "fingerprint": "151e89fcf32395cf2f20cca3e5069def5a053c7fa087e7956b20883cf11cb6d1",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "aeyakovenko/svm-antt",
+        "path": "src/sBPF/CorrectS.antt",
+        "commit": "0257302fc7e4acd4704ca69f3fd8af4973deaf75",
+        "licence": "Apache-2.0",
+        "line": 509
+      },
+      {
+        "repo": "aeyakovenko/percolator-antt",
+        "path": "src/Prog/InsBridgeD.antt",
+        "commit": "1c1f9414541822e4005f729cf5f044ca0394d94e",
+        "licence": "Apache-2.0",
+        "line": 398
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/logic/swapping/src/Stub.antt",
+        "commit": "2e9abfa068fa926bebb0715e3f15f1d349f61a4f",
+        "licence": "Apache-2.0",
+        "line": 240
+      },
+      {
+        "repo": "creativeheadz/rattle-edge-gate",
+        "path": "rule/specs/Lemmas/Codes.antt",
+        "commit": "87c15792cce1ba3863cfd1c09491d4183fbe5043",
+        "licence": "Apache-2.0",
+        "line": 23
+      },
+      {
+        "repo": "jiayaoqijia/httpdate-rattle",
+        "path": "httpdate/specs/Laws/Reading.antt",
+        "commit": "c23006680d438ac1b5ecc94674297a93e6c41572",
+        "licence": "GPL-3.0-only",
+        "line": 45
+      },
+      {
+        "repo": "jiayaoqijia/utf8parse-rattle",
+        "path": "utf8parse/proofs/Lib.antt",
+        "commit": "990b8285265e6309b765de0b4d6a88faa33a73d4",
+        "licence": "GPL-3.0-only",
+        "line": 144
+      },
+      {
+        "repo": "jiayaoqijia/fixedbitset-rattle",
+        "path": "example/proofs/Lib.antt",
+        "commit": "59e74573a99f2abd4d2cdb14620dd74f137413c6",
+        "licence": "GPL-3.0-only",
+        "line": 20
+      }
+    ],
+    "also_proved_by": 4,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use Bool, false, not, true",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "b",
+      "hyp1"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "answer.1b6d844f811088e098445849cb22f2962f0f4d4d6f6926884bd4ac206e08fff8",
+    "name": "cond_same",
+    "area": "Bool",
+    "statement": "{A : Type 0} (t : Bool) (a : A) → cond t a a ≡ a",
+    "names": [
+      "std.Bool.Bool",
+      "std.Bool.cond",
+      "std.Path.≡"
+    ],
+    "fingerprint": "1b6d844f811088e098445849cb22f2962f0f4d4d6f6926884bd4ac206e08fff8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "Nuel-osas/rattle-bcs",
+        "path": "spec/src/Steps.antt",
+        "commit": "d696f866bd8ff6cb09641f6f5d21a0195865016d",
+        "licence": "Apache-2.0",
+        "line": 33
+      },
+      {
+        "repo": "aeyakovenko/percolator-antt",
+        "path": "src/Prog/InsBridgeW.antt",
+        "commit": "1c1f9414541822e4005f729cf5f044ca0394d94e",
+        "licence": "Apache-2.0",
+        "line": 456
+      },
+      {
+        "repo": "aeyakovenko/svm-antt",
+        "path": "src/sBPF/MulDiv.antt",
+        "commit": "0257302fc7e4acd4704ca69f3fd8af4973deaf75",
+        "licence": "Apache-2.0",
+        "line": 179
+      },
+      {
+        "repo": "jiayaoqijia/foldhash-rattle",
+        "path": "foldhash/specs/Lemmas.antt",
+        "commit": "5679473bdd61a8c8a088733424acf9c385eb7eca",
+        "licence": "GPL-3.0-only",
+        "line": 105
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "spec/src/Stub/Caches.antt",
+        "commit": "4092ca789209af9e64bc12bdf2634d53203b0dd6",
+        "licence": null,
+        "line": 156
+      }
+    ],
+    "also_proved_by": 4,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use Bool, cond",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "t",
+      "a"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "answer.220d78acd404e334d26bc1d24e13ecde6b11f66423045b0ee0da65350df48552",
+    "name": "and-both",
+    "area": "Bool",
+    "statement": "(a b : Bool) → a ≡ true → b ≡ true → a && b ≡ true",
+    "names": [
+      "std.Bool.&&",
+      "std.Bool.Bool",
+      "std.Bool.true",
+      "std.Path.≡"
+    ],
+    "fingerprint": "220d78acd404e334d26bc1d24e13ecde6b11f66423045b0ee0da65350df48552",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "crutcher/jattle",
+        "path": "crates/base/proofs/Impls.antt",
+        "commit": "b35ea42a304724e36a1da2a2154d4873902793b9",
+        "licence": "MIT",
+        "line": 21
+      },
+      {
+        "repo": "creativeheadz/rattle-edge-gate",
+        "path": "mask/proofs/Hidden.antt",
+        "commit": "87c15792cce1ba3863cfd1c09491d4183fbe5043",
+        "licence": "Apache-2.0",
+        "line": 39
+      },
+      {
+        "repo": "creativeheadz/rattle-edge-gate",
+        "path": "rule/specs/Lemmas/Texts.antt",
+        "commit": "87c15792cce1ba3863cfd1c09491d4183fbe5043",
+        "licence": "Apache-2.0",
+        "line": 27
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/logic/semantics/machine/src/WeakBasics.antt",
+        "commit": "2e9abfa068fa926bebb0715e3f15f1d349f61a4f",
+        "licence": "Apache-2.0",
+        "line": 36
+      },
+      {
+        "repo": "IndyWH/abacus-and-slate",
+        "path": "slate/core/proofs/Telling.antt",
+        "commit": "bb49c17d3485e1996a9cb089d1b78d65a02c8b05",
+        "licence": "AGPL-3.0-or-later",
+        "line": 254
+      },
+      {
+        "repo": "IndyWH/music-box-tracker",
+        "path": "core/tracker_core/proofs/Telling.antt",
+        "commit": "a15e2fa904eef734eace1bb0db968fdb5a3ce51b",
+        "licence": "AGPL-3.0-or-later",
+        "line": 258
+      }
+    ],
+    "also_proved_by": 4,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use ◌&&◌, Bool, true",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "a",
+      "b",
+      "hyp2",
+      "hyp3"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "answer.ed76bd811eb8243d437561ec37c7f4c859707ce08f0724e84966f6bb43ab2a0a",
+    "name": "and-false",
+    "area": "Bool",
+    "statement": "(a : Bool) → a && false ≡ false",
+    "names": [
+      "std.Bool.&&",
+      "std.Bool.Bool",
+      "std.Bool.false",
+      "std.Path.≡"
+    ],
+    "fingerprint": "ed76bd811eb8243d437561ec37c7f4c859707ce08f0724e84966f6bb43ab2a0a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "crutcher/jattle",
+        "path": "crates/base/proofs/Values.antt",
+        "commit": "b35ea42a304724e36a1da2a2154d4873902793b9",
+        "licence": "MIT",
+        "line": 44
+      },
+      {
+        "repo": "crutcher/jattle",
+        "path": "crates/eval/proofs/Tuples.antt",
+        "commit": "b35ea42a304724e36a1da2a2154d4873902793b9",
+        "licence": "MIT",
+        "line": 139
+      },
+      {
+        "repo": "scadastrangelove/rattle-in-peace",
+        "path": "companion/runs/K2-length/author-2/proofs-post/Decimal.antt",
+        "commit": "038168b6a831985e5207c03d1d59645c70310be6",
+        "licence": "Apache-2.0",
+        "line": 44
+      },
+      {
+        "repo": "scadastrangelove/rattle-in-peace",
+        "path": "companion/runs/K2-length/author-2/proofs/Decimal.antt",
+        "commit": "038168b6a831985e5207c03d1d59645c70310be6",
+        "licence": "Apache-2.0",
+        "line": 44
+      },
+      {
+        "repo": "jiayaoqijia/blake3-rattle",
+        "path": "blake3/proofs/Texts.antt",
+        "commit": "914329844e79c4cb918f4176ede1ab09b8a17188",
+        "licence": "GPL-3.0-only",
+        "line": 232
+      },
+      {
+        "repo": "IndyWH/abacus-and-slate",
+        "path": "slate/core/proofs/SafeSaves.antt",
+        "commit": "bb49c17d3485e1996a9cb089d1b78d65a02c8b05",
+        "licence": "AGPL-3.0-or-later",
+        "line": 309
+      },
+      {
+        "repo": "IndyWH/music-box-tracker",
+        "path": "core/tracker_core/proofs/SafeSaves.antt",
+        "commit": "a15e2fa904eef734eace1bb0db968fdb5a3ce51b",
+        "licence": "AGPL-3.0-or-later",
+        "line": 311
+      }
+    ],
+    "also_proved_by": 4,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use ◌&&◌, Bool, false",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "a"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "answer.5da160bc8c0911c65557b7a7e3c4af02d5c65d44b9a67539a03aefc4e5e5aa3d",
+    "name": "tf",
+    "area": "Bool",
+    "statement": "(b : Bool) → b ≡ true → b ≡ false → ⊥",
+    "names": [
+      "std.Bool.Bool",
+      "std.Bool.false",
+      "std.Bool.true",
+      "std.Path.≡",
+      "⊥"
+    ],
+    "fingerprint": "5da160bc8c0911c65557b7a7e3c4af02d5c65d44b9a67539a03aefc4e5e5aa3d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "bigthonk/exograph",
+        "path": "rattle/rt/crates/exo_ecdsa/proofs/Verify.antt",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "licence": "Apache-2.0",
+        "line": 77
+      },
+      {
+        "repo": "Scottcjn/rattle-power",
+        "path": "a64-model/src/Frame/Runs.antt",
+        "commit": "b32a85ad1499f5dd142a946e302191d7c313fe4a",
+        "licence": "GPL-3.0-or-later",
+        "line": 18
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "model/src/Proofs/Alone.antt",
+        "commit": "4092ca789209af9e64bc12bdf2634d53203b0dd6",
+        "licence": null,
+        "line": 28
+      }
+    ],
+    "also_proved_by": 3,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use Bool, false, true",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "b",
+      "hyp1",
+      "hyp2"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "answer.982ea9bc9221c8e2ea7730c38130b0107d92d7eba427e4388fe866e3d0c96d17",
+    "name": "bool-split",
+    "area": "Bool",
+    "statement": "(b : Bool) → (b ≡ true) ⊎ (b ≡ false)",
+    "names": [
+      "std.Bool.Bool",
+      "std.Bool.false",
+      "std.Bool.true",
+      "std.Path.≡",
+      "RattleGenerated.Prelude.⊎"
+    ],
+    "fingerprint": "982ea9bc9221c8e2ea7730c38130b0107d92d7eba427e4388fe866e3d0c96d17",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "crutcher/jattle",
+        "path": "crates/ast/proofs/Params.antt",
+        "commit": "b35ea42a304724e36a1da2a2154d4873902793b9",
+        "licence": "MIT",
+        "line": 19
+      },
+      {
+        "repo": "crutcher/jattle",
+        "path": "crates/base/proofs/Mixed.antt",
+        "commit": "b35ea42a304724e36a1da2a2154d4873902793b9",
+        "licence": "MIT",
+        "line": 201
+      },
+      {
+        "repo": "crutcher/jattle",
+        "path": "crates/cli/proofs/Before.antt",
+        "commit": "b35ea42a304724e36a1da2a2154d4873902793b9",
+        "licence": "MIT",
+        "line": 91
+      },
+      {
+        "repo": "crutcher/jattle",
+        "path": "crates/syntax/proofs/Leaves.antt",
+        "commit": "b35ea42a304724e36a1da2a2154d4873902793b9",
+        "licence": "MIT",
+        "line": 134
+      },
+      {
+        "repo": "liubf21/rattle-bpe",
+        "path": "proofs/SpecTheorems.antt",
+        "commit": "8761961ec01643613521d0fca5c5af848131c9eb",
+        "licence": "Apache-2.0",
+        "line": 30
+      },
+      {
+        "repo": "liubf21/rattle-llm",
+        "path": "proofs/SpecTheorems.antt",
+        "commit": "7ac32d5c093455c3ea2aac560f56e823aa41df37",
+        "licence": "Apache-2.0",
+        "line": 36
+      },
+      {
+        "repo": "jsl/cascabel",
+        "path": "tools/shed/proved/specs/Common.antt",
+        "commit": "c98f0d210e99fdefc5e9ce252f82a96ff72ec60b",
+        "licence": null,
+        "line": 13
+      }
+    ],
+    "also_proved_by": 3,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use Bool, false, true",
+      "from std.Path use ◌≡◌",
+      "from RattleGenerated.Prelude use ◌⊎◌"
+    ],
+    "parameters": [
+      "b"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib",
+      "RattleGenerated": "rattle/logic/generated"
+    }
+  },
+  {
+    "id": "answer.c47eab54cd524b4a94f53058aa64916894d2e3a6154f6aea94160cb906dc25e8",
+    "name": "and-l",
+    "area": "Bool",
+    "statement": "{a b : Bool} → (a && b) ≡ true → a ≡ true",
+    "names": [
+      "std.Bool.&&",
+      "std.Bool.Bool",
+      "std.Bool.true",
+      "std.Path.≡"
+    ],
+    "fingerprint": "c47eab54cd524b4a94f53058aa64916894d2e3a6154f6aea94160cb906dc25e8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "aeyakovenko/svm-antt",
+        "path": "src/sBPF/Correct.antt",
+        "commit": "0257302fc7e4acd4704ca69f3fd8af4973deaf75",
+        "licence": "Apache-2.0",
+        "line": 52
+      },
+      {
+        "repo": "Droptops/rattle-arm64",
+        "path": "arm64/interleavings/arm/src/Lib.antt",
+        "commit": "e8df36ac8867a6f46b6e84e1e61bec8ee8a02a0e",
+        "licence": "Apache-2.0",
+        "line": 34
+      },
+      {
+        "repo": "aeyakovenko/svm-antt",
+        "path": "src/sBPF/ProgEq.antt",
+        "commit": "0257302fc7e4acd4704ca69f3fd8af4973deaf75",
+        "licence": "Apache-2.0",
+        "line": 8
+      },
+      {
+        "repo": "aeyakovenko/svm-antt",
+        "path": "src/sBPF/StepB.antt",
+        "commit": "0257302fc7e4acd4704ca69f3fd8af4973deaf75",
+        "licence": "Apache-2.0",
+        "line": 100
+      },
+      {
+        "repo": "aeyakovenko/percolator-antt",
+        "path": "src/Prog/InsBridgeD.antt",
+        "commit": "1c1f9414541822e4005f729cf5f044ca0394d94e",
+        "licence": "Apache-2.0",
+        "line": 67
+      },
+      {
+        "repo": "aeyakovenko/svm-antt",
+        "path": "src/sBPF/CorrectS.antt",
+        "commit": "0257302fc7e4acd4704ca69f3fd8af4973deaf75",
+        "licence": "Apache-2.0",
+        "line": 227
+      },
+      {
+        "repo": "aeyakovenko/percolator-antt",
+        "path": "src/Prog/WdStrict.antt",
+        "commit": "1c1f9414541822e4005f729cf5f044ca0394d94e",
+        "licence": "Apache-2.0",
+        "line": 69
+      },
+      {
+        "repo": "Dicklesworthstone/beads_rattle",
+        "path": "beads_rattle/proofs/Rings.antt",
+        "commit": "3d93148f78c438ad01256f5828d73d2131eaafc6",
+        "licence": "custom",
+        "line": 204
+      }
+    ],
+    "also_proved_by": 3,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use ◌&&◌, Bool, true",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "hyp0"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "answer.d23f8f2f2ebb312a40884c3a7648c4f8fa64ed879b554615230f1cb99aaceade",
+    "name": "or-t-r2",
+    "area": "Bool",
+    "statement": "(a b : Bool) → b ≡ true → (a || b) ≡ true",
+    "names": [
+      "std.Bool.Bool",
+      "std.Bool.true",
+      "std.Bool.||",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d23f8f2f2ebb312a40884c3a7648c4f8fa64ed879b554615230f1cb99aaceade",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "augustesirois/coldrattle",
+        "path": "src/ShaBlock.antt",
+        "commit": "e4bf508e82955df8ae31133614127a90d383b5cb",
+        "licence": "Apache-2.0",
+        "line": 62
+      },
+      {
+        "repo": "rattlevote/rattlevote",
+        "path": "proofs/Lists.antt",
+        "commit": "aefea8b89072e72d6f0f2de545147c4faf52b530",
+        "licence": "Apache-2.0",
+        "line": 20
+      },
+      {
+        "repo": "ratelix/ratelix",
+        "path": "programs/token/proofs/Supply.antt",
+        "commit": "5c285581c721befd960a527a414e2bb6c6fcb384",
+        "licence": "Apache-2.0",
+        "line": 26
+      }
+    ],
+    "also_proved_by": 3,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use Bool, true, ◌||◌",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "a",
+      "b",
+      "hyp2"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "answer.d956d98993b10404f13381c7853f77480fc46f27aa767b43ec024e4e24031e03",
+    "name": "and-r",
+    "area": "Bool",
+    "statement": "{a b : Bool} → (a && b) ≡ true → b ≡ true",
+    "names": [
+      "std.Bool.&&",
+      "std.Bool.Bool",
+      "std.Bool.true",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d956d98993b10404f13381c7853f77480fc46f27aa767b43ec024e4e24031e03",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "aeyakovenko/svm-antt",
+        "path": "src/sBPF/Correct.antt",
+        "commit": "0257302fc7e4acd4704ca69f3fd8af4973deaf75",
+        "licence": "Apache-2.0",
+        "line": 55
+      },
+      {
+        "repo": "Droptops/rattle-arm64",
+        "path": "arm64/interleavings/arm/src/Lib.antt",
+        "commit": "e8df36ac8867a6f46b6e84e1e61bec8ee8a02a0e",
+        "licence": "Apache-2.0",
+        "line": 37
+      },
+      {
+        "repo": "aeyakovenko/svm-antt",
+        "path": "src/sBPF/StepB.antt",
+        "commit": "0257302fc7e4acd4704ca69f3fd8af4973deaf75",
+        "licence": "Apache-2.0",
+        "line": 104
+      },
+      {
+        "repo": "aeyakovenko/svm-antt",
+        "path": "src/sBPF/CorrectS.antt",
+        "commit": "0257302fc7e4acd4704ca69f3fd8af4973deaf75",
+        "licence": "Apache-2.0",
+        "line": 231
+      },
+      {
+        "repo": "aeyakovenko/svm-antt",
+        "path": "src/sBPF/ProgEq.antt",
+        "commit": "0257302fc7e4acd4704ca69f3fd8af4973deaf75",
+        "licence": "Apache-2.0",
+        "line": 12
+      },
+      {
+        "repo": "aeyakovenko/percolator-antt",
+        "path": "src/Prog/WdStrict.antt",
+        "commit": "1c1f9414541822e4005f729cf5f044ca0394d94e",
+        "licence": "Apache-2.0",
+        "line": 73
+      },
+      {
+        "repo": "aeyakovenko/percolator-antt",
+        "path": "src/Prog/InsBridgeD.antt",
+        "commit": "1c1f9414541822e4005f729cf5f044ca0394d94e",
+        "licence": "Apache-2.0",
+        "line": 71
+      },
+      {
+        "repo": "Dicklesworthstone/beads_rattle",
+        "path": "beads_rattle/proofs/Rings.antt",
+        "commit": "3d93148f78c438ad01256f5828d73d2131eaafc6",
+        "licence": "custom",
+        "line": 208
+      }
+    ],
+    "also_proved_by": 3,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use ◌&&◌, Bool, true",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "hyp0"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "answer.08e5d04f76a3196ba83c6c9c021f47cce0859577402bf3c900d24e6d806309bd",
+    "name": "true_ne_false",
+    "area": "Bool",
+    "statement": "true ≡ false → ⊥",
+    "names": [
+      "std.Bool.false",
+      "std.Bool.true",
+      "std.Path.≡",
+      "⊥"
+    ],
+    "fingerprint": "08e5d04f76a3196ba83c6c9c021f47cce0859577402bf3c900d24e6d806309bd",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "ZW471/ml-with-rattle",
+        "path": "crates/rt_tensor/specs/Calculus/Arena.antt",
+        "commit": "1a5abb042afaebf0bb3996f31bef2174509c0153",
+        "licence": "Apache-2.0",
+        "line": 179
+      },
+      {
+        "repo": "jiayaoqijia/strsim-rattle",
+        "path": "strsim/proofs/Lib.antt",
+        "commit": "953c74373cb709ef136631bf5bdc5602d67ba9ad",
+        "licence": "GPL-3.0-only",
+        "line": 55
+      },
+      {
+        "repo": "jiayaoqijia/alloy-trie-rattle",
+        "path": "proof/lemmas/Parsing.antt",
+        "commit": "599b9a83d3b66e89ceef1e29d6e64e36dfdb7fb5",
+        "licence": "GPL-3.0-only",
+        "line": 243
+      },
+      {
+        "repo": "jiayaoqijia/alloy-trie-rattle",
+        "path": "proof/lemmas/Binding.antt",
+        "commit": "599b9a83d3b66e89ceef1e29d6e64e36dfdb7fb5",
+        "licence": "GPL-3.0-only",
+        "line": 43
+      },
+      {
+        "repo": "jiayaoqijia/alloy-trie-rattle",
+        "path": "proof/lemmas/Lookup.antt",
+        "commit": "599b9a83d3b66e89ceef1e29d6e64e36dfdb7fb5",
+        "licence": "GPL-3.0-only",
+        "line": 22
+      }
+    ],
+    "also_proved_by": 2,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use false, true",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "hyp0"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "answer.3e8a356eab1878956fd511f5d3949cf7d03e32111cb23c0e31f80a86be98c681",
+    "name": "cond_some",
+    "area": "Bool",
+    "statement": "{B : Type 0} (c : Bool) (x b : B) → cond c (some x) none ≡ some b → (c ≡ true) × (x ≡ b)",
+    "names": [
+      "std.Bool.Bool",
+      "std.Bool.cond",
+      "std.Option.none",
+      "std.Option.some",
+      "std.Bool.true",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "3e8a356eab1878956fd511f5d3949cf7d03e32111cb23c0e31f80a86be98c681",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "braininahat/vespr",
+        "path": "weights/proofs/Entries.antt",
+        "commit": "918f334b64a08558f31bc801daeaa448a2955e85",
+        "licence": "Apache-2.0",
+        "line": 107
+      },
+      {
+        "repo": "Daiius/rattle-tests",
+        "path": "httpd/parts/request/lemmas/Tools.antt",
+        "commit": "889f6a96ba898b80af985b3b426f68e7b31043bf",
+        "licence": null,
+        "line": 91
+      }
+    ],
+    "also_proved_by": 2,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use Bool, cond, true",
+      "from std.Option use none, some",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "c",
+      "x",
+      "b",
+      "hyp3"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "answer.72d3bae65dcceaf7b216e948caf7016a93a13dee495ee2f67c7eba8b2814327b",
+    "name": "orT",
+    "area": "Bool",
+    "statement": "(a b : Bool) → (a || b) ≡ true → (a ≡ true) ⊎ (b ≡ true)",
+    "names": [
+      "std.Bool.Bool",
+      "std.Bool.true",
+      "std.Bool.||",
+      "std.Path.≡",
+      "std.Logic.⊎"
+    ],
+    "fingerprint": "72d3bae65dcceaf7b216e948caf7016a93a13dee495ee2f67c7eba8b2814327b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "aeyakovenko/svm-antt",
+        "path": "src/Trace.antt",
+        "commit": "0257302fc7e4acd4704ca69f3fd8af4973deaf75",
+        "licence": "Apache-2.0",
+        "line": 653
+      },
+      {
+        "repo": "nazeeh111/WireWitness",
+        "path": "theory/hindsight/Lib.antt",
+        "commit": "a26bce580c671e994162a3be510e71d4898b149c",
+        "licence": "Apache-2.0",
+        "line": 560
+      },
+      {
+        "repo": "aeyakovenko/svm-antt",
+        "path": "src/sBPF/Tail.antt",
+        "commit": "0257302fc7e4acd4704ca69f3fd8af4973deaf75",
+        "licence": "Apache-2.0",
+        "line": 17
+      }
+    ],
+    "also_proved_by": 2,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use Bool, true, ◌||◌",
+      "from std.Path use ◌≡◌",
+      "from std.Logic use ◌⊎◌"
+    ],
+    "parameters": [
+      "a",
+      "b",
+      "hyp2"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "answer.7a5fb9bd0b67c182236030d8796e8380694e211b5ec8bd9dd124c205427a9353",
+    "name": "guarded",
+    "area": "Bool",
+    "statement": "{A : Type 0} (test : Bool) (found : Option A) (a : A) → cond test found none ≡ some a → (test ≡ true) × (found ≡ some a)",
+    "names": [
+      "std.Bool.Bool",
+      "std.Option.Option",
+      "std.Bool.cond",
+      "std.Option.none",
+      "std.Option.some",
+      "std.Bool.true",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "7a5fb9bd0b67c182236030d8796e8380694e211b5ec8bd9dd124c205427a9353",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/compiler/backend/passes/common/theory/src/Proofs/Locals/Aggregates.antt",
+        "commit": "2e9abfa068fa926bebb0715e3f15f1d349f61a4f",
+        "licence": "Apache-2.0",
+        "line": 401
+      },
+      {
+        "repo": "jiayaoqijia/k256-rattle",
+        "path": "k256/specs/Lemmas/Laws.antt",
+        "commit": "ee9b8ccbfd0856b18cc72f90080d3d16c2915864",
+        "licence": "GPL-3.0-only",
+        "line": 75
+      }
+    ],
+    "also_proved_by": 2,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use Bool, cond, true",
+      "from std.Option use Option, none, some",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "test",
+      "found",
+      "a",
+      "hyp3"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "answer.7f7b746ca28628ca56daf21abb44dd2da0040f9d1a34cd758d7ac43362bead76",
+    "name": "same",
+    "area": "Bool",
+    "statement": "(a b : Bool) → not (beq a b) ≡ false → a ≡ b",
+    "names": [
+      "std.Bool.Bool",
+      "std.Bool.beq",
+      "std.Bool.false",
+      "std.Bool.not",
+      "std.Path.≡"
+    ],
+    "fingerprint": "7f7b746ca28628ca56daf21abb44dd2da0040f9d1a34cd758d7ac43362bead76",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "nazeeh111/WireWitness",
+        "path": "theory/rails/Lib.antt",
+        "commit": "a26bce580c671e994162a3be510e71d4898b149c",
+        "licence": "Apache-2.0",
+        "line": 47
+      },
+      {
+        "repo": "nazeeh111/WireWitness",
+        "path": "theory/support/Lib.antt",
+        "commit": "a26bce580c671e994162a3be510e71d4898b149c",
+        "licence": "Apache-2.0",
+        "line": 40
+      },
+      {
+        "repo": "PLUGS-Alliance/Kirchhoff",
+        "path": "checks/proofs/Lib.antt",
+        "commit": "41a69aa884f64533150ff1e77297313054caa157",
+        "licence": "Apache-2.0",
+        "line": 29
+      }
+    ],
+    "also_proved_by": 2,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use Bool, beq, false, not",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "a",
+      "b",
+      "hyp2"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "answer.89831139f2346f8914a27540f7e0ffd322dee90d747550a09a46d2e092f89cdf",
+    "name": "not-false",
+    "area": "Bool",
+    "statement": "(b : Bool) → not b ≡ false → b ≡ true",
+    "names": [
+      "std.Bool.Bool",
+      "std.Bool.false",
+      "std.Bool.not",
+      "std.Bool.true",
+      "std.Path.≡"
+    ],
+    "fingerprint": "89831139f2346f8914a27540f7e0ffd322dee90d747550a09a46d2e092f89cdf",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "aeyakovenko/percolator-antt",
+        "path": "src/Prog/InsBridgeD.antt",
+        "commit": "1c1f9414541822e4005f729cf5f044ca0394d94e",
+        "licence": "Apache-2.0",
+        "line": 402
+      },
+      {
+        "repo": "jiayaoqijia/fixedbitset-rattle",
+        "path": "example/proofs/Lib.antt",
+        "commit": "59e74573a99f2abd4d2cdb14620dd74f137413c6",
+        "licence": "GPL-3.0-only",
+        "line": 24
+      }
+    ],
+    "also_proved_by": 2,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use Bool, false, not, true",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "b",
+      "hyp1"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "answer.9383ae6bec870dd292e36e7d927bebeb1327dc9b891ffde77b5f9ecfb4d1ddd7",
+    "name": "or-false",
+    "area": "Bool",
+    "statement": "(a : Bool) → a || false ≡ a",
+    "names": [
+      "std.Bool.Bool",
+      "std.Bool.false",
+      "std.Bool.||",
+      "std.Path.≡"
+    ],
+    "fingerprint": "9383ae6bec870dd292e36e7d927bebeb1327dc9b891ffde77b5f9ecfb4d1ddd7",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "crutcher/jattle",
+        "path": "crates/lower/proofs/Tuples.antt",
+        "commit": "b35ea42a304724e36a1da2a2154d4873902793b9",
+        "licence": "MIT",
+        "line": 36
+      },
+      {
+        "repo": "IndyWH/abacus-and-slate",
+        "path": "abacus/engine/proofs/Calls.antt",
+        "commit": "bb49c17d3485e1996a9cb089d1b78d65a02c8b05",
+        "licence": "AGPL-3.0-or-later",
+        "line": 35
+      }
+    ],
+    "also_proved_by": 2,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use Bool, false, ◌||◌",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "a"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "answer.bd10d386e3cb0a10fad059c9213409d748a4369942d40e631e7ba110726e3946",
+    "name": "not_both",
+    "area": "Bool",
+    "statement": "(a b : Bool) → not (a && b) ≡ (not a || not b)",
+    "names": [
+      "std.Bool.&&",
+      "std.Bool.Bool",
+      "std.Bool.not",
+      "std.Bool.||",
+      "std.Path.≡"
+    ],
+    "fingerprint": "bd10d386e3cb0a10fad059c9213409d748a4369942d40e631e7ba110726e3946",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/compiler/backend/codegen/optimizing/passes/simplify/lemmas/Walking/Tests/Matching/Numbers.antt",
+        "commit": "2e9abfa068fa926bebb0715e3f15f1d349f61a4f",
+        "licence": "Apache-2.0",
+        "line": 88
+      },
+      {
+        "repo": "AzrielTheHellrazor/rattle-starter",
+        "path": "examples/antt/src/BoolListProofs.antt",
+        "commit": "d01fc70d60696725f547b65f33fa56692d108b97",
+        "licence": "Apache-2.0",
+        "line": 11
+      }
+    ],
+    "also_proved_by": 2,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use ◌&&◌, Bool, not, ◌||◌",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "a",
+      "b"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "answer.efd14bec80c4d5d506488cbea932b715f96c5a56b8d0759eac3d132cf24a08c2",
+    "name": "or-true-left",
+    "area": "Bool",
+    "statement": "(a b : Bool) → a ≡ true → (a || b) ≡ true",
+    "names": [
+      "std.Bool.Bool",
+      "std.Bool.true",
+      "std.Bool.||",
+      "std.Path.≡"
+    ],
+    "fingerprint": "efd14bec80c4d5d506488cbea932b715f96c5a56b8d0759eac3d132cf24a08c2",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "sources": [
+      {
+        "repo": "rattlevote/rattlevote",
+        "path": "proofs/Lists.antt",
+        "commit": "aefea8b89072e72d6f0f2de545147c4faf52b530",
+        "licence": "Apache-2.0",
+        "line": 17
+      },
+      {
+        "repo": "augustesirois/coldrattle",
+        "path": "src/ShaBlock.antt",
+        "commit": "e4bf508e82955df8ae31133614127a90d383b5cb",
+        "licence": "Apache-2.0",
+        "line": 58
+      }
+    ],
+    "also_proved_by": 2,
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "imports": [
+      "from std.Bool use Bool, true, ◌||◌",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "a",
+      "b",
+      "hyp2"
+    ],
+    "proof": "grind",
+    "home": "tactic",
+    "mount": {
+      "std": "antt/lib"
+    }
   }
 ]

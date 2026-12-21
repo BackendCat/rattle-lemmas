@@ -1,6 +1,6 @@
 import { mkdirSync, realpathSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
-import type { Family, Lemma, Registry, Upstream } from "./card.ts";
+import type { Answer, Family, Lemma, Registry, Upstream } from "./card.ts";
 import type { indexUpstream } from "./index-upstream.mts";
 import { checkout, root, upstream } from "./paths.mts";
 
@@ -17,7 +17,7 @@ function originalPath(path: string): string {
 }
 
 function sourceLink(card: Lemma): string {
-  if (card.home === "registry") {
+  if ("family" in card) {
     return "[" + code(card.name) + "](../src/" + card.area + ".antt#L" + card.line + ")";
   }
   const source = "path" in card
@@ -40,15 +40,17 @@ function groupByArea(cards: Lemma[]) {
 function markdown(areas: [string, Lemma[]][]): string {
   const lines = [
     "# Lemmas", "", "Pinned upstream " + code(upstream) + ".",
-    "", "Registry imports are checked. Upstream routes are inferred from exports.",
+    "", "Registry imports and proof lines are checked. Other upstream routes are inferred from exports.",
     "Family rows link to ecosystem witnesses. Hidden rows have no public import.",
     "Registry mounts use this repository. Upstream mounts use the Rattle checkout. Rattle specs",
     "require the generated Rattle project. See docs/INDEX.md for setup.", "",
   ];
   for (const [area, cards] of areas) {
-    lines.push("## " + area, "", "| Name | Home | Import | Statement | Owners |", "|---|---|---|---|---:|");
+    lines.push("## " + area, "", "| Name | Home | Import or proof | Statement | Owners |", "|---|---|---|---|---:|");
     for (const card of cards) {
-      const route = card.import ? code(card.import) : "-";
+      const lines = "proof" in card ? [...card.imports, ...(card.unfold ? ["unfolding " + card.unfold] : []), card.proof]
+        : card.import ? [card.import] : [];
+      const route = lines.map(code).join("<br>") || "-";
       const statement = card.statement ? code(card.statement) : "Link only";
       lines.push("| " + [sourceLink(card), card.home, route, statement, card.also_proved_by].join(" | ") + " |");
     }
@@ -58,8 +60,8 @@ function markdown(areas: [string, Lemma[]][]): string {
 }
 
 export function writeIndex(declarations: Upstream[], projects: ReturnType<typeof indexUpstream>["projects"],
-    families: Family[], registry: Registry[]) {
-  const areas = groupByArea([...declarations, ...families, ...registry]);
+    families: Family[], registry: Registry[], answers: Answer[]) {
+  const areas = groupByArea([...declarations, ...families, ...registry, ...answers]);
   const directory = join(root, "index");
   mkdirSync(directory, { recursive: true });
   for (const [area, cards] of areas) {
@@ -72,5 +74,6 @@ export function writeIndex(declarations: Upstream[], projects: ReturnType<typeof
   writeFileSync(join(directory, "LEMMAS.md"), markdown(areas));
   const imports = declarations.filter(c => c.home === "upstream").length;
   console.log(declarations.length, "upstream lemmas,", imports, "importable,",
-    declarations.length - imports, "hidden,", families.length, "ecosystem families,", registry.length, "checked registry lemmas");
+    declarations.length - imports, "hidden,", families.length, "ecosystem families,", registry.length, "checked registry lemmas,",
+    answers.length, "checked proof lines");
 }
