@@ -1,7 +1,9 @@
+import type { Answer, Registry } from "./card.ts";
 import { join } from "node:path";
-import { readSnapshot, type Snapshot } from "./index-ecosystem.mts";
+import { promoted, readSnapshot, type Snapshot } from "./index-ecosystem.mts";
 import { readJson, root } from "./paths.mts";
 import { transliterate } from "./spelling.mts";
+import { reviewedAnswers } from "./review.mts";
 import { createQuery, readIndex } from "./query.mts";
 
 const cards = readIndex();
@@ -83,3 +85,33 @@ evaluate("ASCII second-owner holdout", holdout.map(row => ({ ...row, statement: 
 evaluate("Second-owner subset with different text (misses listed above)", different, false);
 evaluate("Original permissive statement queries", rows.filter(r => r.statement !== null));
 evaluate("Link-only queries by names and fingerprint", rows.filter(r => r.statement === null));
+
+// Applications share their declaration's search result. Report separately
+// whether the result selected that specific checked application.
+function replay() {
+  const targets = [...reviewedAnswers(), ...promoted()];
+  const indexed: { goal: Answer | Registry; id: string }[] = [];
+  for (const card of cards) {
+    if (card.home === "registry" || card.home === "tactic") indexed.push({ goal: card, id: card.id });
+    if ("applications" in card) {
+      for (const goal of card.applications ?? []) indexed.push({ goal, id: card.id });
+    }
+  }
+  const ranks = targets.map(({ statement, fingerprint }) => {
+    const answers = indexed.filter(({ goal }) => goal.fingerprint === fingerprint);
+    if (!statement || answers.length !== 1) throw new Error("Missing or ambiguous replay goal " + fingerprint);
+    const [{ goal, id }] = answers;
+    if (goal.checked[goal.upstream.slice(0, 7)] !== "accepted") throw new Error("Unchecked replay goal " + id);
+    const hits = query({ statement });
+    return {
+      rank: hits.findIndex(hit => hit.id === id) + 1,
+      exact: hits.findIndex(hit => (hit.application ?? hit).fingerprint === fingerprint && hit.id === id) + 1,
+    };
+  });
+  console.log("Replay of indexed goals (" + ranks.length + " reviewed answers and promotions combined)");
+  for (const k of [5, 1]) {
+    console.log("Top-" + k, "target card", rate(ranks.filter(r => r.rank && r.rank <= k).length, ranks.length),
+      "| exact goal", rate(ranks.filter(r => r.exact && r.exact <= k).length, ranks.length));
+  }
+}
+replay();

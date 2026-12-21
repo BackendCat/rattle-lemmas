@@ -237,6 +237,20 @@ the guide returns that copy. Other unavailable imports have a reason.
 To install the skill for Claude, copy `skill/SKILL.md` to
 the rattle-lemmas skill directory in your Claude configuration. It can also use the CLI alone.
 
+## Harvest counts
+
+Run `npx tsx tools/numbers.mts` to recompute the outcome counts from the
+queue, accepted recipes, promotions and index. The [harvest summary](../data/harvest-summary.json)
+records the scan time, repositories seen, pending reads and baseline size
+from the ignored cache. After a harvest, review the queue and rebuild the
+index before running `npx tsx tools/numbers.mts --refresh` to update that snapshot.
+
+The original family snapshot and the subsequent harvest queue cover
+different samples. Queue outcomes describe discovery. Some upstream
+matches are hidden and some registry answers apply a declaration to a
+different statement. The queue itself holds the new link-only references.
+Two different handles and proof hashes do not establish independent authorship.
+
 ## Evaluation
 
 Run `npx tsx tools/eval.mts`. The evaluator checks the exact upstream
@@ -252,3 +266,9 @@ uses the next permissive independent owner in scan order where available.
 These are new witnesses for previously evaluated families. The ASCII variant mechanically transliterates every holdout query.
 Strict scoring requires the exact card. Import-equivalent scoring accepts
 the same public import line. Repeated statement text stays in the evaluation.
+
+The final replay queries the statements of reviewed answers and promotions
+already present in the index. The target card is the tactic, promotion
+or declaration supplying the proof. The exact goal column also checks
+which application was selected by comparing fingerprints. Report replay
+and second-owner results separately.
