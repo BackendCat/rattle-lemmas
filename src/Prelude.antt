@@ -1,3 +1,4 @@
+-- Each Author line identifies the licence of the following declaration (MIT or Apache-2.0). Other code is MIT.
 from Prim.Native.Nat use suc, zero
 from Rattle.core.specs.Numbers.Bits use little_endian, of_little_endian
 from Rattle.core.specs.Text.Utf8 use encode, encode_all

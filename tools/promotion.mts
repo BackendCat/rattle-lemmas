@@ -37,18 +37,28 @@ export async function readWitness({ source: { repo, commit, path } }: Queued, re
   }
   let id = commit;
   let licence: Entry | undefined;
+  const notices: Entry[] = [];
   const parts = path.split("/");
   for (const [i, part] of parts.entries()) {
     const response = await request(base + "trees/" + id);
     const { tree, truncated }: { tree: Entry[]; truncated: boolean } = await response.json();
     if (truncated) throw new Error("Incomplete source tree");
+    notices.push(...tree.filter(e => /^notice(?:\.txt|\.md)?$/i.test(e.path)));
     const licences = tree.filter(e => licenceFile(e.path));
     if (licences.length) licence = licences.length === 1 ? licences[0] : undefined;
     const entry = tree.find(e => e.path === part);
     if (!entry || !object.test(entry.sha)) throw new Error("Missing source path");
     if (i === parts.length - 1) {
-      const fallback = licence ? classify((await blob(licence)).toString()) : null;
-      return { input: await blob(entry), fallback };
+      if (!licence) throw new Error("Missing or ambiguous licence text");
+      const decode = (data: Buffer) => new TextDecoder("utf-8", { fatal: true }).decode(data).trim();
+      const terms = decode(await blob(licence));
+      const fallback = classify(terms);
+      if (fallback !== "MIT" && fallback !== "Apache-2.0") throw new Error("Unsupported licence text");
+      const file = fallback === "MIT" ? "docs/MIT-notices.txt" : "NOTICE";
+      const texts = fallback === "MIT" ? [terms] : await Promise.all(notices.map(async n => decode(await blob(n))));
+      if (!texts.length || texts.some(t => !t || t.includes("\0"))) throw new Error("Missing or invalid NOTICE");
+      const text = repo + " at " + commit + "\n" + texts.join("\n\n");
+      return { input: await blob(entry), fallback, attribution: { file, text } };
     }
     if (entry.mode !== "040000") throw new Error("Expected source directory");
     id = entry.sha;
@@ -81,7 +91,7 @@ function imports(source: string, block: string, existing: string) {
 export function prepare(row: Queued, input: Buffer, fallback: string | null, helpers: string[] = []) {
   const parsed = parseFile(input);
   const { repo, commit, path, line, licence } = row.source;
-  if (typeof parsed === "string" || !permissive.has(licence ?? "") || fileLicence(parsed.body, fallback) !== licence) {
+  if (typeof parsed === "string" || fallback !== licence || !permissive.has(licence ?? "") || fileLicence(parsed.body, fallback) !== licence) {
     throw new Error("Cannot verify source or licence");
   }
   const heads = harvest(parsed.source);
@@ -117,12 +127,19 @@ export function prepare(row: Queued, input: Buffer, fallback: string | null, hel
   }).join("\n\n");
   const append = (existing: string) => {
     const uses = imports(parsed.source, declaration, existing);
+    const spdx = /^-- SPDX-License-Identifier: (MIT|Apache-2.0)$/m;
+    const original = existing.match(spdx)?.[1];
+    if (original && licence !== original) {
+      existing = existing.replace(spdx, "-- Each Author line identifies the licence of the following declaration " +
+        "(MIT or Apache-2.0). Other code is " + original + ".");
+    }
     if (uses && existing) {
       const at = existing.search(/^(?:(?:pub )?from |use |[^-\s])/m);
       if (at < 0) throw new Error("No module header in " + area);
       existing = existing.slice(0, at) + uses + "\n" + existing.slice(at);
     }
-    return [existing.trimEnd() || uses, declaration].filter(Boolean).join("\n\n") + "\n";
+    const header = existing.trimEnd() || ["-- SPDX-License-Identifier: " + licence, uses].filter(Boolean).join("\n");
+    return [header, declaration].filter(Boolean).join("\n\n") + "\n";
   };
   return { area, snapshot, append, id: area.toLowerCase() + "." + head.name };
 }

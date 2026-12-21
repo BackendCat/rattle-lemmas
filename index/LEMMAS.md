@@ -4960,14 +4960,14 @@ require the generated Rattle project. See docs/INDEX.md for setup.
 
 | Name | Home | Import or proof | Statement | Owners |
 |---|---|---|---|---:|
-| [`little_endian-length`](../src/Prelude.antt#L16) | registry | `from rattle_lemmas.Prelude use little_endian-length` | `(n v : ℕ) → length (little_endian n v) ≡ n` | 4 |
-| [`encode_all_append`](../src/Prelude.antt#L21) | registry | `from rattle_lemmas.Prelude use encode_all_append` | `(xs ys : List ℕ) → encode_all (xs ++ ys) ≡ encode_all xs ++ encode_all ys` | 2 |
-| [`get_map`](../src/Prelude.antt#L27) | registry | `from rattle_lemmas.Prelude use get_map` | `{A B : Type 0} (f : A → B) (xs : List A) (i : ℕ) (y : B) → get_elem? (map f xs) i ≡ Some y → (x : A) × (get_elem? xs i ≡ Some x) × (y ≡ f x)` | 2 |
-| [`le_replicate0`](../src/Prelude.antt#L34) | registry | `from rattle_lemmas.Prelude use le_replicate0` | `(n : ℕ) → of_little_endian (replicate n 0) ≡ 0` | 2 |
-| [`drop-off`](../src/Prelude.antt#L41) | registry | `from rattle_lemmas.Prelude use drop-off` | `(a b : List ℕ) (k : ℕ) → drop (length a + k) (a ++ b) ≡ drop k b` | 2 |
-| [`drop-at`](../src/Prelude.antt#L49) | registry | `from rattle_lemmas.Prelude use drop-at` | `(m r : List ℕ) (c : ℕ) → drop (suc (length m)) (m ++ (c ∷ r)) ≡ r` | 2 |
-| [`le_zeros`](../src/Prelude.antt#L70) | registry | `from rattle_lemmas.Prelude use le_zeros` | `(xs : List ℕ) (n : ℕ) → of_little_endian (xs ++ replicate n 0) ≡ of_little_endian xs` | 2 |
-| [`pop_split`](../src/Prelude.antt#L78) | registry | `from rattle_lemmas.Prelude use pop_split` | `{R : Type 0} (S : List R) (q : R) → get_elem? S (length S - 1) ≡ Some q → S ≡ take (length S - 1) S ++ [ q ]` | 4 |
+| [`little_endian-length`](../src/Prelude.antt#L17) | registry | `from rattle_lemmas.Prelude use little_endian-length` | `(n v : ℕ) → length (little_endian n v) ≡ n` | 4 |
+| [`encode_all_append`](../src/Prelude.antt#L22) | registry | `from rattle_lemmas.Prelude use encode_all_append` | `(xs ys : List ℕ) → encode_all (xs ++ ys) ≡ encode_all xs ++ encode_all ys` | 2 |
+| [`get_map`](../src/Prelude.antt#L28) | registry | `from rattle_lemmas.Prelude use get_map` | `{A B : Type 0} (f : A → B) (xs : List A) (i : ℕ) (y : B) → get_elem? (map f xs) i ≡ Some y → (x : A) × (get_elem? xs i ≡ Some x) × (y ≡ f x)` | 2 |
+| [`le_replicate0`](../src/Prelude.antt#L35) | registry | `from rattle_lemmas.Prelude use le_replicate0` | `(n : ℕ) → of_little_endian (replicate n 0) ≡ 0` | 2 |
+| [`drop-off`](../src/Prelude.antt#L42) | registry | `from rattle_lemmas.Prelude use drop-off` | `(a b : List ℕ) (k : ℕ) → drop (length a + k) (a ++ b) ≡ drop k b` | 2 |
+| [`drop-at`](../src/Prelude.antt#L50) | registry | `from rattle_lemmas.Prelude use drop-at` | `(m r : List ℕ) (c : ℕ) → drop (suc (length m)) (m ++ (c ∷ r)) ≡ r` | 2 |
+| [`le_zeros`](../src/Prelude.antt#L71) | registry | `from rattle_lemmas.Prelude use le_zeros` | `(xs : List ℕ) (n : ℕ) → of_little_endian (xs ++ replicate n 0) ≡ of_little_endian xs` | 2 |
+| [`pop_split`](../src/Prelude.antt#L79) | registry | `from rattle_lemmas.Prelude use pop_split` | `{R : Type 0} (S : List R) (q : R) → get_elem? S (length S - 1) ≡ Some q → S ≡ take (length S - 1) S ++ [ q ]` | 4 |
 
 ## Quot
 

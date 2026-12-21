@@ -3,7 +3,7 @@
   "name": "get_map",
   "area": "Prelude",
   "module": "rattle_lemmas.Prelude",
-  "line": 27,
+  "line": 28,
   "statement": "{A B : Type 0} (f : A → B) (xs : List A) (i : ℕ) (y : B) → get_elem? (map f xs) i ≡ Some y → (x : A) × (get_elem? xs i ≡ Some x) × (y ≡ f x)",
   "names": [
     "RattleGenerated.Prelude.List",

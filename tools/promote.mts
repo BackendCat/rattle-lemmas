@@ -14,7 +14,7 @@ import { checkedCards, verifyCard } from "./registry.mts";
 const path = join(root, "data/queue.json");
 const queue = readJson<Queued[]>(path);
 const row = select(queue, process.argv[2]);
-const { input, fallback } = await readWitness(row);
+const { input, fallback, attribution } = await readWitness(row);
 const { area, id, snapshot, append } = prepare(row, input, fallback, process.argv.slice(3));
 const { cards: declarations, projects } = indexUpstream();
 const additions = [...promoted(), snapshot];
@@ -46,6 +46,11 @@ try {
     const stored = readJson<Registry>(join(root, "cards", existing.id + ".json"));
     if (existing.area === area) stored.line += offset;
     verifyCard(stored, existing);
+  }
+  const notice = join(root, attribution.file);
+  const credits = readFileSync(notice, "utf8");
+  if (!credits.includes(attribution.text)) {
+    writeFileSync(notice, credits.trimEnd() + "\n\n" + attribution.text + "\n");
   }
   writeFileSync(join(root, "cards", id + ".json"), json(card), { flag: "wx" });
   for (const existing of registry) {

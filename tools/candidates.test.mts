@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { prepare, readWitness, select } from "./promotion.mts";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -97,13 +98,39 @@ test("promotion walks pinned directories and respects nested licences", async ()
   ];
   const request = async (path: string) => {
     assert.ok(!path.includes("?recursive"));
-    if (path.endsWith(licence)) return new Response("Apache License Version 2.0, January 2004");
+    if (path.endsWith(licence)) return new Response(readFileSync(new URL("../docs/Apache-2.0.txt", import.meta.url)));
+    if (path.endsWith("f".repeat(40))) return new Response("Example authors");
     if (path.endsWith(file)) return new Response("source");
     return Response.json({ tree: trees[path.endsWith(directory) ? 1 : 0], truncated: false });
   };
-  const { input, fallback } = await readWitness(row, request);
+  await assert.rejects(readWitness(row, request), /NOTICE/);
+  const notice = "f".repeat(40);
+  trees[0].push({ mode: "100644", path: "NOTICE", sha: notice });
+  const { input, fallback, attribution } = await readWitness(row, request);
+  assert.equal(attribution.file, "NOTICE");
+  assert.match(attribution.text, /Example authors/);
+  const mit = readFileSync(new URL("../LICENSE", import.meta.url), "utf8");
+  const other = await readWitness(row, async path => path.endsWith(licence) ? new Response(mit) : request(path));
+  assert.equal(other.attribution.file, "docs/MIT-notices.txt");
+  assert.ok(other.attribution.text.includes(mit.trim()));
+  trees[1].shift();
+  trees[0].shift();
+  await assert.rejects(readWitness(row, request), /licence/);
   assert.equal(input.toString(), "source");
   assert.equal(fallback, "Apache-2.0");
-  trees[0][1].mode = "120000";
+  trees[0][0].mode = "120000";
   await assert.rejects(readWitness(row, request), /directory/);
+});
+
+
+test("mixed files scope the licences and copied Apache credits ship in NOTICE", () => {
+  const notice = readFileSync(new URL("../NOTICE", import.meta.url), "utf8");
+  assert.match(notice, /Copyright 2026 Definitely Proved contributors/);
+  assert.match(notice, /Copyright 2026 the coilmend authors/);
+  for (const area of ["Bits", "Nat", "Prelude"]) {
+    const header = readFileSync(new URL("../src/" + area + ".antt", import.meta.url), "utf8").split("from Prim")[0];
+    assert.match(header, /MIT/);
+    assert.match(header, /Apache-2.0/);
+    assert.match(header, /Author/);
+  }
 });
