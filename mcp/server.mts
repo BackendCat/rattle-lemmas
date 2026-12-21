@@ -12,9 +12,28 @@ const query = createQuery(cards);
 const byId = new Map(cards.map(card => [card.id, card]));
 const projects = readJson<Record<string, object>>(join(root, "index/projects.json"));
 
+function registryGuide(card: Extract<Lemma, { home: "registry" }>) {
+  const { id, home, upstream, status, mount } = withStatus(card);
+  return {
+    id, home, upstream, status, mount, import: card.import,
+    project: {
+      mounts: { ...mount, std: ".cache/upstream/antt/lib", native: ".cache/upstream/antt/lib/native",
+        "Rattle.core.specs": ".cache/core" },
+      "native-extensions": ["nat"],
+    },
+    setup: "Run npx tsx tools/setup.mts in rattle-lemmas with RATTLE_UPSTREAM set to the pinned checkout. " +
+      "Resolve mounts from the rattle-lemmas root. For generated projects set RATTLE_CORE to the same core " +
+      "specs project during setup. Merge mounts and enable nat.",
+  };
+}
+
 function importGuide(card: Lemma) {
   const { id, home, upstream, status, mount } = withStatus(card);
   const info = { id, home, upstream, status };
+  if ("registry" in card && card.registry) {
+    const proof = byId.get(card.registry);
+    if (proof?.home === "registry") return registryGuide(proof);
+  }
   if (home === "upstream-hidden") {
     return { ...info, reason: "No public import. Look for a public equivalent or prove it locally." };
   }
@@ -22,7 +41,7 @@ function importGuide(card: Lemma) {
     return { ...info, reason: "No indexed import. Prove the fact locally." };
   }
   const route = { ...info, import: card.import, mount };
-  if (home === "registry") return route;
+  if (card.home === "registry") return registryGuide(card);
   const [namespace] = Object.keys(mount);
   if (namespace.startsWith("Rattle.")) {
     return {

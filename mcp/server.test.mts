@@ -51,6 +51,13 @@ test("the stdio server finds, identifies and explains how to import a lemma", as
     "native-extensions": ["nat"],
   });
 
+  const registry = await call("how_to_import", { id: "elem.is_found" });
+  assert.equal(registry.import, "from rattle_lemmas.Elem use is_found");
+  assert.equal(registry.status, "accepted");
+  assert.deepEqual(registry.mount, { rattle_lemmas: "." });
+  assert.match(String(registry.setup), /RATTLE_UPSTREAM/);
+  assert.deepEqual(await call("how_to_import", { id: "family.1" }), registry);
+
   const spec = await call("how_to_import", { id: "Rattle.core.specs.Derive.folded@314" });
   assert.match(String(spec.setup), /generated Rattle project/);
   for (const [id, home] of [
