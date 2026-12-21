@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, posix } from "node:path";
 import { signature, type Route, type Upstream } from "./card.ts";
 import { definitions, harvest, stripComments } from "./harvest.mts";
 import { checkout, readJson, upstream } from "./paths.mts";
@@ -21,14 +21,31 @@ function moduleArgs(source: string, rattle: boolean): string {
   return [...params.matchAll(/\((\w+) :/g)].map(m => " " + m[1]).join("");
 }
 
-function modules(): Module[] {
+interface Project {
+  name: string;
+  mounts?: Record<string, string>;
+  "native-extensions"?: string[];
+  axioms?: string[];
+}
+
+function readProject(directory: string) {
+  const project = readJson<Project>(join(checkout, directory, "antt-project.json"));
+  // All paths in the index share the checkout root, even for nested projects.
+  const mounts = { [project.name]: directory };
+  for (const [name, path] of Object.entries(project.mounts ?? {})) {
+    mounts[name] = posix.join(directory, path);
+  }
+  return { ...project, mounts };
+}
+
+function modules() {
   const git = (...args: string[]) => execFileSync("git", ["-C", checkout, ...args], {
     encoding: "utf8", maxBuffer: 8 * 1024 * 1024,
   }).trim();
   if (git("rev-parse", "HEAD") !== upstream || git("diff", "--name-only", "HEAD", "--", "antt", "rattle/library")) {
     throw new Error("Expected a clean upstream checkout at " + upstream);
   }
-  const projects = new Map<string, string>();
+  const projects = new Map<string, Project>();
   const result: Module[] = [];
   for (const path of git("ls-files", "antt/lib", "rattle/library").split("\n")) {
     const lib = /^(antt\/lib(?:\/[^/]+)*)\/src\/(.+)\.antt$/.exec(path);
@@ -38,11 +55,8 @@ function modules(): Module[] {
     let mount: Record<string, string>;
     if (lib) {
       const directory = lib[1];
-      if (!projects.has(directory)) {
-        const config = readJson<{ name: string }>(join(checkout, directory, "antt-project.json"));
-        projects.set(directory, config.name);
-      }
-      prefix = projects.get(directory)!;
+      if (!projects.has(directory)) projects.set(directory, readProject(directory));
+      prefix = projects.get(directory)!.name;
       mount = { [prefix]: directory };
     } else {
       prefix = "Rattle." + crate![1] + (crate![2] === "proofs" ? ".crate.proofs" : ".specs");
@@ -56,7 +70,7 @@ function modules(): Module[] {
     const args = moduleArgs(source, !!crate);
     result.push({ path, name, source, mount, area, args, root });
   }
-  return result;
+  return { files: result, projects: [...projects.values()] };
 }
 
 // Private files such as std.List.Basic export individual lemmas via std.List.
@@ -115,8 +129,8 @@ function publicImports(files: Module[]) {
   };
 }
 
-export function indexUpstream(): Upstream[] {
-  const files = modules();
+export function indexUpstream() {
+  const { files, projects } = modules();
   const resolve = publicImports(files);
   const cards: Upstream[] = [];
   for (const file of files) {
@@ -130,5 +144,5 @@ export function indexUpstream(): Upstream[] {
       cards.push(route ? { ...card, home: "upstream", ...route } : { ...card, home: "upstream-hidden" });
     }
   }
-  return cards;
+  return { cards, projects };
 }

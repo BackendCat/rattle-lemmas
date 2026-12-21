@@ -23,6 +23,9 @@ imports. Aliases and re-exports can give a definition more than one spelling.
 
 ## Imports
 
+- `index/projects.json` records the pinned AnTT projects' mounts,
+  native extensions and any declared axioms for `how_to_import`.
+  Review assumptions before using a project that declares axioms.
 - AnTT mounts are project directories relative to the pinned checkout.
   Resolve them relative to your own project when adding them to
   `antt-project.json`. For native numbers include the std and native

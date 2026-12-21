@@ -1,0 +1,79 @@
+{
+  "text": {
+    "mounts": {
+      "text": "antt/lib/native-text",
+      "native": "antt/lib/native",
+      "std": "antt/lib"
+    },
+    "native-extensions": [
+      "nat",
+      "char",
+      "string"
+    ]
+  },
+  "native": {
+    "mounts": {
+      "native": "antt/lib/native",
+      "std": "antt/lib"
+    },
+    "native-extensions": [
+      "nat"
+    ]
+  },
+  "reals_classical": {
+    "mounts": {
+      "reals_classical": "antt/lib/reals-classical",
+      "reals": "antt/lib/reals",
+      "native": "antt/lib/native",
+      "std": "antt/lib"
+    },
+    "native-extensions": [
+      "nat"
+    ],
+    "axioms": [
+      "Prim.Axiom.lem",
+      "Prim.Axiom.ac"
+    ]
+  },
+  "reals": {
+    "mounts": {
+      "reals": "antt/lib/reals",
+      "native": "antt/lib/native",
+      "std": "antt/lib"
+    },
+    "native-extensions": [
+      "nat"
+    ]
+  },
+  "solver_examples": {
+    "mounts": {
+      "solver_examples": "antt/lib/solver/examples",
+      "solver": "antt/lib/solver",
+      "reals": "antt/lib/reals",
+      "reals_classical": "antt/lib/reals-classical",
+      "native": "antt/lib/native",
+      "std": "antt/lib"
+    },
+    "native-extensions": [
+      "nat"
+    ],
+    "axioms": [
+      "Prim.Axiom.lem"
+    ]
+  },
+  "solver": {
+    "mounts": {
+      "solver": "antt/lib/solver",
+      "native": "antt/lib/native",
+      "std": "antt/lib"
+    },
+    "native-extensions": [
+      "nat"
+    ]
+  },
+  "std": {
+    "mounts": {
+      "std": "antt/lib"
+    }
+  }
+}

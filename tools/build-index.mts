@@ -55,7 +55,7 @@ function markdown(areas: [string, Lemma[]][]): string {
   return lines.join("\n");
 }
 
-const declarations = indexUpstream();
+const { cards: declarations, projects } = indexUpstream();
 const families = indexEcosystem(declarations);
 const areas = groupByArea([...declarations, ...families]);
 const directory = join(root, "index");
@@ -64,6 +64,8 @@ for (const [area, cards] of areas) {
   writeFileSync(join(directory, area + ".json"), JSON.stringify(cards, null, 2) + "\n");
 }
 const manifest = areas.map(([area]) => area);
+const setup = Object.fromEntries(projects.map(({ name, ...config }) => [name, config]));
+writeFileSync(join(directory, "projects.json"), JSON.stringify(setup, null, 2) + "\n");
 writeFileSync(join(directory, "areas.json"), JSON.stringify(manifest, null, 2) + "\n");
 writeFileSync(join(directory, "LEMMAS.md"), markdown(areas));
 const imports = declarations.filter(c => c.home === "upstream").length;
