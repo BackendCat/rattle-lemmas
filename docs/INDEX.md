@@ -205,8 +205,8 @@ from the repository root. Search uses the committed index and needs no
 upstream checkout. `find_lemma` takes a statement, an array of names or a
 lemma name and returns the same summaries as the CLI under `cards`.
 Pass a result's exact id to `lemma` for the full card or `how_to_import`
-for the route and project setup. Hidden and missing imports have a reason
-instead of a route.
+for the route and project setup. For a hidden target with an accepted registry copy,
+the guide returns that copy. Other unavailable imports have a reason.
 
 To install the skill for Claude, copy `skill/SKILL.md` to
 the rattle-lemmas skill directory in your Claude configuration. It can also use the CLI alone.

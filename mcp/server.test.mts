@@ -4,6 +4,7 @@ import test from "node:test";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
+import { readIndex } from "../tools/query.mts";
 import { root } from "../tools/paths.mts";
 
 test("the stdio server finds, identifies and explains how to import a lemma", async t => {
@@ -92,11 +93,25 @@ test("the stdio server finds, identifies and explains how to import a lemma", as
   assert.match(String(registry.setup), /RATTLE_UPSTREAM/);
   assert.deepEqual(await call("how_to_import", { id: "family.1" }), registry);
 
+  const copies = readIndex().filter(c => c.home === "registry" && c.copiedFrom);
+  assert.equal(copies.length, 29);
+  for (const copy of copies) {
+    assert.ok(copy.home === "registry");
+    const viaOriginal = await call("how_to_import", { id: copy.copiedFrom });
+    assert.deepEqual(viaOriginal, await call("how_to_import", { id: copy.id }));
+    assert.equal(viaOriginal.status, "accepted");
+  }
+  assert.deepEqual(registry.project, {
+    mounts: { rattle_lemmas: ".", std: ".cache/upstream/antt/lib", native: ".cache/upstream/antt/lib/native",
+      "Rattle.core.specs": ".cache/core", RattleGenerated: ".cache/extracted-prelude" },
+    "native-extensions": ["nat"],
+  });
+
   const spec = await call("how_to_import", { id: "Rattle.core.specs.Derive.folded@314" });
   assert.match(String(spec.setup), /generated Rattle project/);
   for (const [id, home] of [
     ["family.48", "none"],
-    ["Rattle.core.crate.proofs.Numbers.Elementary.Proofs.Lanes.Lists.is_found@56", "upstream-hidden"],
+    ["reals.Analysis.Atan.arcsine@26", "upstream-hidden"],
   ]) {
     const unavailable = await call("how_to_import", { id });
     assert.equal(unavailable.home, home);

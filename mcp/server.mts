@@ -10,6 +10,10 @@ import { applicationSummary, createSearch, proofSteps, readIndex, withStatus } f
 const cards = readIndex();
 const query = createSearch(cards);
 const byId = new Map(cards.map(card => [card.id, card]));
+const copies = new Map(cards.flatMap(card => card.home === "registry" && card.copiedFrom &&
+  withStatus(card).status === "accepted" ? [[card.copiedFrom, card] as const] : []));
+const registryProject = readJson<{ mounts: Record<string, string>; "native-extensions": string[] }>(
+  join(root, "antt-project.json"));
 const projects = readJson<Record<string, object>>(join(root, "index/projects.json"));
 
 function registryGuide(card: Extract<Lemma, { home: "registry" }>) {
@@ -17,13 +21,12 @@ function registryGuide(card: Extract<Lemma, { home: "registry" }>) {
   return {
     id, home, upstream, status, mount, import: card.import,
     project: {
-      mounts: { ...mount, std: ".cache/upstream/antt/lib", native: ".cache/upstream/antt/lib/native",
-        "Rattle.core.specs": ".cache/core" },
-      "native-extensions": ["nat"],
+      mounts: { ...mount, ...registryProject.mounts },
+      "native-extensions": registryProject["native-extensions"],
     },
     setup: "Run npx tsx tools/setup.mts in rattle-lemmas with RATTLE_UPSTREAM set to the pinned checkout. " +
       "Resolve mounts from the rattle-lemmas root. For generated projects set RATTLE_CORE to the same core " +
-      "specs project during setup. Merge mounts and enable nat.",
+      "specs project during setup. Keep generated mounts including RattleGenerated. Add missing mounts and enable nat.",
   };
 }
 
@@ -48,6 +51,10 @@ function importGuide(card: Lemma) {
   if ("registry" in card && card.registry) {
     const proof = byId.get(card.registry);
     if (proof?.home === "registry") card = proof;
+  }
+  if (card.home === "upstream-hidden") {
+    const copy = copies.get("match" in card ? card.match : card.id);
+    if (copy && copy.fingerprint === card.fingerprint) card = copy;
   }
   const route = declarationGuide(card);
   if (!("applications" in card) || !card.applications) return route;
