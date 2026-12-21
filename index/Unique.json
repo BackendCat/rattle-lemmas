@@ -142,7 +142,7 @@
       "module": "reals_classical.Unique",
       "name": "sup-rat"
     },
-    "import": "from reals_classical.Unique use sup-rat",
+    "import": "from reals_classical.Unique {ℓ} use sup-rat",
     "mount": {
       "reals_classical": "antt/lib/reals-classical"
     }
@@ -286,7 +286,7 @@
       "module": "reals_classical.Unique",
       "name": "unique"
     },
-    "import": "from reals_classical.Unique use unique",
+    "import": "from reals_classical.Unique {ℓ} use unique",
     "mount": {
       "reals_classical": "antt/lib/reals-classical"
     }

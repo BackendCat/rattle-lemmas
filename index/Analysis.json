@@ -1307,7 +1307,7 @@
       "module": "reals.Analysis.Bisect",
       "name": "ivt_pointwise"
     },
-    "import": "from reals.Analysis.Bisect use ivt_pointwise",
+    "import": "from reals.Analysis.Bisect {ℓ} use ivt_pointwise",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5174,7 +5174,7 @@
       "module": "reals.Analysis.Exp",
       "name": "Converges-exp"
     },
-    "import": "from reals.Analysis.Exp use Converges-exp",
+    "import": "from reals.Analysis.Exp {ℓ} use Converges-exp",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5213,7 +5213,7 @@
       "module": "reals.Analysis.Exp",
       "name": "exp_remainder"
     },
-    "import": "from reals.Analysis.Exp use exp_remainder",
+    "import": "from reals.Analysis.Exp {ℓ} use exp_remainder",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5246,7 +5246,7 @@
       "module": "reals.Analysis.Exp",
       "name": "exp-add"
     },
-    "import": "from reals.Analysis.Exp use exp-add",
+    "import": "from reals.Analysis.Exp {ℓ} use exp-add",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5280,7 +5280,7 @@
       "module": "reals.Analysis.Exp",
       "name": "exp-neg"
     },
-    "import": "from reals.Analysis.Exp use exp-neg",
+    "import": "from reals.Analysis.Exp {ℓ} use exp-neg",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5312,7 +5312,7 @@
       "module": "reals.Analysis.Exp",
       "name": "exp_nonneg"
     },
-    "import": "from reals.Analysis.Exp use exp_nonneg",
+    "import": "from reals.Analysis.Exp {ℓ} use exp_nonneg",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5367,7 +5367,7 @@
       "module": "reals.Analysis.Exp",
       "name": "exp_mono"
     },
-    "import": "from reals.Analysis.Exp use exp_mono",
+    "import": "from reals.Analysis.Exp {ℓ} use exp_mono",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5400,7 +5400,7 @@
       "module": "reals.Analysis.Exp",
       "name": "one-≤-exp"
     },
-    "import": "from reals.Analysis.Exp use one-≤-exp",
+    "import": "from reals.Analysis.Exp {ℓ} use one-≤-exp",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5433,7 +5433,7 @@
       "module": "reals.Analysis.Exp",
       "name": "exp-≤-one"
     },
-    "import": "from reals.Analysis.Exp use exp-≤-one",
+    "import": "from reals.Analysis.Exp {ℓ} use exp-≤-one",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5466,7 +5466,7 @@
       "module": "reals.Analysis.Exp",
       "name": "exp_lower"
     },
-    "import": "from reals.Analysis.Exp use exp_lower",
+    "import": "from reals.Analysis.Exp {ℓ} use exp_lower",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5501,7 +5501,7 @@
       "module": "reals.Analysis.Exp",
       "name": "exp_upper"
     },
-    "import": "from reals.Analysis.Exp use exp_upper",
+    "import": "from reals.Analysis.Exp {ℓ} use exp_upper",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5584,7 +5584,7 @@
       "module": "reals.Analysis.Exp",
       "name": "exp_reflects"
     },
-    "import": "from reals.Analysis.Exp use exp_reflects",
+    "import": "from reals.Analysis.Exp {ℓ} use exp_reflects",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5615,7 +5615,7 @@
       "module": "reals.Analysis.Exp",
       "name": "exp_injective"
     },
-    "import": "from reals.Analysis.Exp use exp_injective",
+    "import": "from reals.Analysis.Exp {ℓ} use exp_injective",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5651,7 +5651,7 @@
       "module": "reals.Analysis.Exp",
       "name": "exp_near"
     },
-    "import": "from reals.Analysis.Exp use exp_near",
+    "import": "from reals.Analysis.Exp {ℓ} use exp_near",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5686,7 +5686,7 @@
       "module": "reals.Analysis.Exp",
       "name": "exp-whole-mul"
     },
-    "import": "from reals.Analysis.Exp use exp-whole-mul",
+    "import": "from reals.Analysis.Exp {ℓ} use exp-whole-mul",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5720,7 +5720,7 @@
       "module": "reals.Analysis.Exp",
       "name": "two^-≤-exp"
     },
-    "import": "from reals.Analysis.Exp use two^-≤-exp",
+    "import": "from reals.Analysis.Exp {ℓ} use two^-≤-exp",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5757,7 +5757,7 @@
       "module": "reals.Analysis.Exp",
       "name": "exp-neg-≤"
     },
-    "import": "from reals.Analysis.Exp use exp-neg-≤",
+    "import": "from reals.Analysis.Exp {ℓ} use exp-neg-≤",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5789,7 +5789,7 @@
       "module": "reals.Analysis.Exp",
       "name": "exp-pos"
     },
-    "import": "from reals.Analysis.Exp use exp-pos",
+    "import": "from reals.Analysis.Exp {ℓ} use exp-pos",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5820,7 +5820,7 @@
       "module": "reals.Analysis.InfiniteSum",
       "name": "terms_vanish"
     },
-    "import": "from reals.Analysis.InfiniteSum use terms_vanish",
+    "import": "from reals.Analysis.InfiniteSum {ℓ} use terms_vanish",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5874,7 +5874,7 @@
       "module": "reals.Analysis.InfiniteSum",
       "name": "telescoping"
     },
-    "import": "from reals.Analysis.InfiniteSum use telescoping",
+    "import": "from reals.Analysis.InfiniteSum {ℓ} use telescoping",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5906,7 +5906,7 @@
       "module": "reals.Analysis.InfiniteSum",
       "name": "Converges-sum_of_tail"
     },
-    "import": "from reals.Analysis.InfiniteSum use Converges-sum_of_tail",
+    "import": "from reals.Analysis.InfiniteSum {ℓ} use Converges-sum_of_tail",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5937,7 +5937,7 @@
       "module": "reals.Analysis.InfiniteSum",
       "name": "fixed_point_unique"
     },
-    "import": "from reals.Analysis.InfiniteSum use fixed_point_unique",
+    "import": "from reals.Analysis.InfiniteSum {ℓ} use fixed_point_unique",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5995,7 +5995,7 @@
       "module": "reals.Analysis.InfiniteSum",
       "name": "fixed_point_near"
     },
-    "import": "from reals.Analysis.InfiniteSum use fixed_point_near",
+    "import": "from reals.Analysis.InfiniteSum {ℓ} use fixed_point_near",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6107,7 +6107,7 @@
       "module": "reals.Analysis.InfiniteSum",
       "name": "fixed_point_rate"
     },
-    "import": "from reals.Analysis.InfiniteSum use fixed_point_rate",
+    "import": "from reals.Analysis.InfiniteSum {ℓ} use fixed_point_rate",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6145,7 +6145,7 @@
       "module": "reals.Analysis.InfiniteSum",
       "name": "geometric"
     },
-    "import": "from reals.Analysis.InfiniteSum use geometric",
+    "import": "from reals.Analysis.InfiniteSum {ℓ} use geometric",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6229,7 +6229,7 @@
       "module": "reals.Analysis.InfiniteSum",
       "name": "Converges-of_absolute"
     },
-    "import": "from reals.Analysis.InfiniteSum use Converges-of_absolute",
+    "import": "from reals.Analysis.InfiniteSum {ℓ} use Converges-of_absolute",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6296,7 +6296,7 @@
       "module": "reals.Analysis.InfiniteSum",
       "name": "fixed_point"
     },
-    "import": "from reals.Analysis.InfiniteSum use fixed_point",
+    "import": "from reals.Analysis.InfiniteSum {ℓ} use fixed_point",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6402,7 +6402,7 @@
       "module": "reals.Analysis.Integral",
       "name": "halved_short"
     },
-    "import": "from reals.Analysis.Integral use halved_short",
+    "import": "from reals.Analysis.Integral {ℓ} use halved_short",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6432,7 +6432,7 @@
       "module": "reals.Analysis.Integral",
       "name": "mul-≤_of_≤"
     },
-    "import": "from reals.Analysis.Integral use mul-≤_of_≤",
+    "import": "from reals.Analysis.Integral {ℓ} use mul-≤_of_≤",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6463,7 +6463,7 @@
       "module": "reals.Analysis.Integral",
       "name": "riemann_mono"
     },
-    "import": "from reals.Analysis.Integral use riemann_mono",
+    "import": "from reals.Analysis.Integral {ℓ} use riemann_mono",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6878,7 +6878,7 @@
       "module": "reals.Analysis.Integral",
       "name": "halves_anti"
     },
-    "import": "from reals.Analysis.Integral use halves_anti",
+    "import": "from reals.Analysis.Integral {ℓ} use halves_anti",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6984,7 +6984,7 @@
       "module": "reals.Analysis.Integral",
       "name": "Converges-∫"
     },
-    "import": "from reals.Analysis.Integral use Converges-∫",
+    "import": "from reals.Analysis.Integral {ℓ} use Converges-∫",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7017,7 +7017,7 @@
       "module": "reals.Analysis.Integral",
       "name": "∫_mono"
     },
-    "import": "from reals.Analysis.Integral use ∫_mono",
+    "import": "from reals.Analysis.Integral {ℓ} use ∫_mono",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7051,7 +7051,7 @@
       "module": "reals.Analysis.Integral",
       "name": "∫-same"
     },
-    "import": "from reals.Analysis.Integral use ∫-same",
+    "import": "from reals.Analysis.Integral {ℓ} use ∫-same",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7085,7 +7085,7 @@
       "module": "reals.Analysis.Integral",
       "name": "∫-add"
     },
-    "import": "from reals.Analysis.Integral use ∫-add",
+    "import": "from reals.Analysis.Integral {ℓ} use ∫-add",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7120,7 +7120,7 @@
       "module": "reals.Analysis.Integral",
       "name": "fundamental"
     },
-    "import": "from reals.Analysis.Integral use fundamental",
+    "import": "from reals.Analysis.Integral {ℓ} use fundamental",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -8612,7 +8612,7 @@
       "module": "reals.Analysis.Limits",
       "name": "Converges-after"
     },
-    "import": "from reals.Analysis.Limits use Converges-after",
+    "import": "from reals.Analysis.Limits {ℓ} use Converges-after",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -8643,7 +8643,7 @@
       "module": "reals.Analysis.Limits",
       "name": "Converges-of_Pointwise"
     },
-    "import": "from reals.Analysis.Limits use Converges-of_Pointwise",
+    "import": "from reals.Analysis.Limits {ℓ} use Converges-of_Pointwise",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -8676,7 +8676,7 @@
       "module": "reals.Analysis.Limits",
       "name": "Converges-of_Uniform"
     },
-    "import": "from reals.Analysis.Limits use Converges-of_Uniform",
+    "import": "from reals.Analysis.Limits {ℓ} use Converges-of_Uniform",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -8733,7 +8733,7 @@
       "module": "reals.Analysis.Limits",
       "name": "Converges-inv"
     },
-    "import": "from reals.Analysis.Limits use Converges-inv",
+    "import": "from reals.Analysis.Limits {ℓ} use Converges-inv",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -8846,7 +8846,7 @@
       "module": "reals.Analysis.Limits",
       "name": "HasDeriv-of_ConvergesUniformly"
     },
-    "import": "from reals.Analysis.Limits use HasDeriv-of_ConvergesUniformly",
+    "import": "from reals.Analysis.Limits {ℓ} use HasDeriv-of_ConvergesUniformly",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -9035,7 +9035,7 @@
       "module": "reals.Analysis.Limits",
       "name": "∫-const"
     },
-    "import": "from reals.Analysis.Limits use ∫-const",
+    "import": "from reals.Analysis.Limits {ℓ} use ∫-const",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -9094,7 +9094,7 @@
       "module": "reals.Analysis.Limits",
       "name": "∫-scale"
     },
-    "import": "from reals.Analysis.Limits use ∫-scale",
+    "import": "from reals.Analysis.Limits {ℓ} use ∫-scale",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -9128,7 +9128,7 @@
       "module": "reals.Analysis.Limits",
       "name": "≤±-∫"
     },
-    "import": "from reals.Analysis.Limits use ≤±-∫",
+    "import": "from reals.Analysis.Limits {ℓ} use ≤±-∫",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -9186,7 +9186,7 @@
       "module": "reals.Analysis.Limits",
       "name": "abs-∫"
     },
-    "import": "from reals.Analysis.Limits use abs-∫",
+    "import": "from reals.Analysis.Limits {ℓ} use abs-∫",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -9222,7 +9222,7 @@
       "module": "reals.Analysis.Limits",
       "name": "∫_near"
     },
-    "import": "from reals.Analysis.Limits use ∫_near",
+    "import": "from reals.Analysis.Limits {ℓ} use ∫_near",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -9316,7 +9316,7 @@
       "module": "reals.Analysis.Limits",
       "name": "Converges-∫_of_ConvergesUniformly"
     },
-    "import": "from reals.Analysis.Limits use Converges-∫_of_ConvergesUniformly",
+    "import": "from reals.Analysis.Limits {ℓ} use Converges-∫_of_ConvergesUniformly",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -9761,7 +9761,7 @@
       "module": "reals.Analysis.Nets",
       "name": "steps"
     },
-    "import": "from reals.Analysis.Nets use steps",
+    "import": "from reals.Analysis.Nets {ℓ} use steps",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -9830,7 +9830,7 @@
       "module": "reals.Analysis.Nets",
       "name": "near_point"
     },
-    "import": "from reals.Analysis.Nets use near_point",
+    "import": "from reals.Analysis.Nets {ℓ} use near_point",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -9917,7 +9917,7 @@
       "module": "reals.Analysis.Nets",
       "name": "net"
     },
-    "import": "from reals.Analysis.Nets use net",
+    "import": "from reals.Analysis.Nets {ℓ} use net",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -10050,7 +10050,7 @@
       "module": "reals.Analysis.Nets",
       "name": "totally_bounded"
     },
-    "import": "from reals.Analysis.Nets use totally_bounded",
+    "import": "from reals.Analysis.Nets {ℓ} use totally_bounded",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -10086,7 +10086,7 @@
       "module": "reals.Analysis.Nets",
       "name": "some_bound_of_Uniform"
     },
-    "import": "from reals.Analysis.Nets use some_bound_of_Uniform",
+    "import": "from reals.Analysis.Nets {ℓ} use some_bound_of_Uniform",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -10176,7 +10176,7 @@
       "module": "reals.Analysis.Nets",
       "name": "ivt_approximate"
     },
-    "import": "from reals.Analysis.Nets use ivt_approximate",
+    "import": "from reals.Analysis.Nets {ℓ} use ivt_approximate",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -10572,7 +10572,7 @@
       "module": "reals.Analysis.Partial",
       "name": "DerivAt-same"
     },
-    "import": "from reals.Analysis.Partial use DerivAt-same",
+    "import": "from reals.Analysis.Partial {ℓ} use DerivAt-same",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -10601,7 +10601,7 @@
       "module": "reals.Analysis.Partial",
       "name": "DerivAt-add"
     },
-    "import": "from reals.Analysis.Partial use DerivAt-add",
+    "import": "from reals.Analysis.Partial {ℓ} use DerivAt-add",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -10712,7 +10712,7 @@
       "module": "reals.Analysis.Partial",
       "name": "DerivAt-of_square"
     },
-    "import": "from reals.Analysis.Partial use DerivAt-of_square",
+    "import": "from reals.Analysis.Partial {ℓ} use DerivAt-of_square",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -10767,7 +10767,7 @@
       "module": "reals.Analysis.Partial",
       "name": "DerivAt-of_DerivEverywhere"
     },
-    "import": "from reals.Analysis.Partial use DerivAt-of_DerivEverywhere",
+    "import": "from reals.Analysis.Partial {ℓ} use DerivAt-of_DerivEverywhere",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -10883,7 +10883,7 @@
       "module": "reals.Analysis.Partial",
       "name": "DerivAt-continuous"
     },
-    "import": "from reals.Analysis.Partial use DerivAt-continuous",
+    "import": "from reals.Analysis.Partial {ℓ} use DerivAt-continuous",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -10914,7 +10914,7 @@
       "module": "reals.Analysis.Partial",
       "name": "DerivAt-mul"
     },
-    "import": "from reals.Analysis.Partial use DerivAt-mul",
+    "import": "from reals.Analysis.Partial {ℓ} use DerivAt-mul",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -10992,7 +10992,7 @@
       "module": "reals.Analysis.Partial",
       "name": "DerivAt-after"
     },
-    "import": "from reals.Analysis.Partial use DerivAt-after",
+    "import": "from reals.Analysis.Partial {ℓ} use DerivAt-after",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -11075,7 +11075,7 @@
       "module": "reals.Analysis.Partial",
       "name": "inv_near"
     },
-    "import": "from reals.Analysis.Partial use inv_near",
+    "import": "from reals.Analysis.Partial {ℓ} use inv_near",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -11190,7 +11190,7 @@
       "module": "reals.Analysis.Partial",
       "name": "inv_deriv"
     },
-    "import": "from reals.Analysis.Partial use inv_deriv",
+    "import": "from reals.Analysis.Partial {ℓ} use inv_deriv",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -11252,7 +11252,7 @@
       "module": "reals.Analysis.Partial",
       "name": "tan_deriv"
     },
-    "import": "from reals.Analysis.Partial use tan_deriv",
+    "import": "from reals.Analysis.Partial {ℓ} use tan_deriv",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -13741,7 +13741,7 @@
       "module": "reals.Analysis.Rules",
       "name": "HasDeriv-same"
     },
-    "import": "from reals.Analysis.Rules use HasDeriv-same",
+    "import": "from reals.Analysis.Rules {ℓ} use HasDeriv-same",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -13770,7 +13770,7 @@
       "module": "reals.Analysis.Rules",
       "name": "HasDeriv-neg"
     },
-    "import": "from reals.Analysis.Rules use HasDeriv-neg",
+    "import": "from reals.Analysis.Rules {ℓ} use HasDeriv-neg",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -13822,7 +13822,7 @@
       "module": "reals.Analysis.Rules",
       "name": "HasDeriv-add"
     },
-    "import": "from reals.Analysis.Rules use HasDeriv-add",
+    "import": "from reals.Analysis.Rules {ℓ} use HasDeriv-add",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -14104,7 +14104,7 @@
       "module": "reals.Analysis.Rules",
       "name": "HasDeriv-mul"
     },
-    "import": "from reals.Analysis.Rules use HasDeriv-mul",
+    "import": "from reals.Analysis.Rules {ℓ} use HasDeriv-mul",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -14184,7 +14184,7 @@
       "module": "reals.Analysis.Rules",
       "name": "HasDeriv-after"
     },
-    "import": "from reals.Analysis.Rules use HasDeriv-after",
+    "import": "from reals.Analysis.Rules {ℓ} use HasDeriv-after",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -14267,7 +14267,7 @@
       "module": "reals.Analysis.Rules",
       "name": "bound_of_Uniform"
     },
-    "import": "from reals.Analysis.Rules use bound_of_Uniform",
+    "import": "from reals.Analysis.Rules {ℓ} use bound_of_Uniform",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -16230,7 +16230,7 @@
       "module": "reals.Analysis.Taylor",
       "name": "taylor_bound"
     },
-    "import": "from reals.Analysis.Taylor use taylor_bound",
+    "import": "from reals.Analysis.Taylor {ℓ} use taylor_bound",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -16479,7 +16479,7 @@
       "module": "reals.Analysis.Taylor",
       "name": "∫_by_parts"
     },
-    "import": "from reals.Analysis.Taylor use ∫_by_parts",
+    "import": "from reals.Analysis.Taylor {ℓ} use ∫_by_parts",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -16540,7 +16540,7 @@
       "module": "reals.Analysis.Taylor",
       "name": "∫_by_substitution"
     },
-    "import": "from reals.Analysis.Taylor use ∫_by_substitution",
+    "import": "from reals.Analysis.Taylor {ℓ} use ∫_by_substitution",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -16576,7 +16576,7 @@
       "module": "reals.Analysis.Taylor",
       "name": "∫_by_rising"
     },
-    "import": "from reals.Analysis.Taylor use ∫_by_rising",
+    "import": "from reals.Analysis.Taylor {ℓ} use ∫_by_rising",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -16613,7 +16613,7 @@
       "module": "reals.Analysis.Taylor",
       "name": "∫_by_falling"
     },
-    "import": "from reals.Analysis.Taylor use ∫_by_falling",
+    "import": "from reals.Analysis.Taylor {ℓ} use ∫_by_falling",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -16677,7 +16677,7 @@
       "module": "reals.Analysis.Taylor",
       "name": "taylor_integral"
     },
-    "import": "from reals.Analysis.Taylor use taylor_integral",
+    "import": "from reals.Analysis.Taylor {ℓ} use taylor_integral",
     "mount": {
       "reals": "antt/lib/reals"
     }

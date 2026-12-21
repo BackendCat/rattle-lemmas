@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { auditConsumers } from "./audit-consumers.mts";
 import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts";
 
 function run(command: string, args: string[], cwd = root) {
@@ -20,7 +21,9 @@ if (!binaries.every(existsSync)) {
 }
 if (!binaries.every(existsSync)) throw new Error("Missing pinned checker binaries");
 
-await import("./build-index.mts");
+const { inventory, families } = await import("./build-index.mts");
+const failed = auditConsumers(inventory, families);
+if (failed.length) throw new Error("Unusable public imports: " + failed.map(c => c.id).join(", "));
 const areas = readJson<string[]>(join(root, "index/areas.json"));
 const expected = new Set(["areas.json", "projects.json", "LEMMAS.md", ...areas.map(area => area + ".json")]);
 for (const name of readdirSync(join(root, "index"))) {

@@ -48,6 +48,26 @@ import on this pin. Other public routes are `inferred` from exports.
 The check covers the import in that environment. Recheck your own project.
 Hidden and link-only evidence is `unchecked`. Skip refused cards.
 
+## Parameterized imports
+
+Use the module arguments in the import and the same arguments for the
+definitions in the statement. For example, in a consumer with the indexed
+container parameters in scope the following alias checks.
+
+```antt
+from std.Path use ◌≡◌
+mod Example {ι ℓ ℓ'} {I : Type ι} (S : I → Type ℓ) (P : (i : I) → S i → Type ℓ')
+    (next : (i : I) (s : S i) → P i s → I) where
+from std.M.Indexed S P next use out-hold
+from std.M.Indexed S P next use F, M, hold, out
+probe : (i : I) (t : F M i) → out i (hold i t) ≡ t
+probe = out-hold
+```
+
+For `solver_examples.Casts`, supply the level, carrier and instance as in
+`from solver_examples.Casts {ℓ} {R = R} ⦃F = F⦄ use nat-sub`. The statement
+uses operations opened from `F.field` as in the source module.
+
 ## Checked proof lines
 
 For a `tactic` result, copy `imports` and use `proof` as the body of
@@ -121,7 +141,14 @@ changes. CI also rejects obsolete and untracked files under `index/`.
 
 Keep the release binaries with the checkout that built them. On a pin
 change run `npx tsx tools/audit-sections.mts` and review the exclusions
-before refreshing the cards and index.
+in `data/unprintable.json` before refreshing the cards and index.
+For named parameterized modules the audit checks one external consumer
+per public declaration, including re-exports. It excludes failures in
+the aliases or their dependencies. CI checks every retained import and
+matching family signature together in a clean consumer project, using
+the pinned checker without a cache. This project permits `Prim.Axiom.lem`
+for the classical reals. The registry and proof-line checks remain axiom-free.
+An alias check does not change the proof-line status of a card.
 
 Harvesting is separate. With a clean pinned checkout and authenticated
 GitHub CLI run

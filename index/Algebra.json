@@ -23,7 +23,7 @@
       "module": "std.Algebra",
       "name": "loop_group"
     },
-    "import": "from std.Algebra use loop_group",
+    "import": "from std.Algebra {ℓ} use loop_group",
     "mount": {
       "std": "antt/lib"
     }

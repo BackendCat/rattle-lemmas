@@ -10,8 +10,9 @@ The [index guide](INDEX.md) covers commands, mounts and maintenance.
 * The pin in `UPSTREAM` selects the Rattle source, definitions and checker.
   The scanner reads signatures, section binders, use lists and exports. It
   expands calls to section-local declarations with their implicit context.
-  The signature audit tries aliases outside the original sections and records
-  unverified public signatures in `data/unprintable.json` for exclusion.
+  The signature audit tries aliases outside anonymous sections. For named
+  parameterized modules it uses a separate consumer for each public import
+  and statement. It records failures in `data/unprintable.json` for exclusion.
   Visibility follows public exports. Private helpers remain source references.
 * A fingerprint combines a normalized statement with resolved definition
   names. Syntactic detection can miss unfamiliar propositions or include

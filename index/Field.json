@@ -89,7 +89,7 @@
       "module": "reals.Field.CompleteField",
       "name": "Archimedean_prop"
     },
-    "import": "from reals.Field.CompleteField use Archimedean_prop",
+    "import": "from reals.Field.CompleteField {ℓ} use Archimedean_prop",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2603,7 +2603,7 @@
       "module": "reals.Field.Sequence",
       "name": "Converges-const"
     },
-    "import": "from reals.Field.Sequence use Converges-const",
+    "import": "from reals.Field.Sequence {ℓ} use Converges-const",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2633,7 +2633,7 @@
       "module": "reals.Field.Sequence",
       "name": "Converges-add"
     },
-    "import": "from reals.Field.Sequence use Converges-add",
+    "import": "from reals.Field.Sequence {ℓ} use Converges-add",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2688,7 +2688,7 @@
       "module": "reals.Field.Sequence",
       "name": "Converges-neg"
     },
-    "import": "from reals.Field.Sequence use Converges-neg",
+    "import": "from reals.Field.Sequence {ℓ} use Converges-neg",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2740,7 +2740,7 @@
       "module": "reals.Field.Sequence",
       "name": "Converges-sub"
     },
-    "import": "from reals.Field.Sequence use Converges-sub",
+    "import": "from reals.Field.Sequence {ℓ} use Converges-sub",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2770,7 +2770,7 @@
       "module": "reals.Field.Sequence",
       "name": "Converges-later"
     },
-    "import": "from reals.Field.Sequence use Converges-later",
+    "import": "from reals.Field.Sequence {ℓ} use Converges-later",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2800,7 +2800,7 @@
       "module": "reals.Field.Sequence",
       "name": "Converges-shift"
     },
-    "import": "from reals.Field.Sequence use Converges-shift",
+    "import": "from reals.Field.Sequence {ℓ} use Converges-shift",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2830,7 +2830,7 @@
       "module": "reals.Field.Sequence",
       "name": "Converges-of_tail"
     },
-    "import": "from reals.Field.Sequence use Converges-of_tail",
+    "import": "from reals.Field.Sequence {ℓ} use Converges-of_tail",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2861,7 +2861,7 @@
       "module": "reals.Field.Sequence",
       "name": "squeeze"
     },
-    "import": "from reals.Field.Sequence use squeeze",
+    "import": "from reals.Field.Sequence {ℓ} use squeeze",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2993,7 +2993,7 @@
       "module": "reals.Field.Sequence",
       "name": "Converges-unit_fraction"
     },
-    "import": "from reals.Field.Sequence use Converges-unit_fraction",
+    "import": "from reals.Field.Sequence {ℓ} use Converges-unit_fraction",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3054,7 +3054,7 @@
       "module": "reals.Field.Sequence",
       "name": "Converges-within"
     },
-    "import": "from reals.Field.Sequence use Converges-within",
+    "import": "from reals.Field.Sequence {ℓ} use Converges-within",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3140,7 +3140,7 @@
       "module": "reals.Field.Sequence",
       "name": "Converges-unique"
     },
-    "import": "from reals.Field.Sequence use Converges-unique",
+    "import": "from reals.Field.Sequence {ℓ} use Converges-unique",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3217,7 +3217,7 @@
       "module": "reals.Field.Sequence",
       "name": "Converges-le"
     },
-    "import": "from reals.Field.Sequence use Converges-le",
+    "import": "from reals.Field.Sequence {ℓ} use Converges-le",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3274,7 +3274,7 @@
       "module": "reals.Field.Sequence",
       "name": "Converges-mul"
     },
-    "import": "from reals.Field.Sequence use Converges-mul",
+    "import": "from reals.Field.Sequence {ℓ} use Converges-mul",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3357,7 +3357,7 @@
       "module": "reals.Field.Sequence",
       "name": "Converges-^"
     },
-    "import": "from reals.Field.Sequence use Converges-^",
+    "import": "from reals.Field.Sequence {ℓ} use Converges-^",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3438,7 +3438,7 @@
       "module": "reals.Field.Sequence",
       "name": "limit_prop"
     },
-    "import": "from reals.Field.Sequence use limit_prop",
+    "import": "from reals.Field.Sequence {ℓ} use limit_prop",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3468,7 +3468,7 @@
       "module": "reals.Field.Sequence",
       "name": "Complete_prop"
     },
-    "import": "from reals.Field.Sequence use Complete_prop",
+    "import": "from reals.Field.Sequence {ℓ} use Complete_prop",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3500,7 +3500,7 @@
       "module": "reals.Field.Sequence",
       "name": "Converges-lim"
     },
-    "import": "from reals.Field.Sequence use Converges-lim",
+    "import": "from reals.Field.Sequence {ℓ} use Converges-lim",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3529,7 +3529,7 @@
       "module": "reals.Field.Size",
       "name": "≤_of_≡"
     },
-    "import": "from reals.Field.Size use ≤_of_≡",
+    "import": "from reals.Field.Size {ℓ} use ≤_of_≡",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3558,7 +3558,7 @@
       "module": "reals.Field.Size",
       "name": "≡_stable"
     },
-    "import": "from reals.Field.Size use ≡_stable",
+    "import": "from reals.Field.Size {ℓ} use ≡_stable",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3587,7 +3587,7 @@
       "module": "reals.Field.Size",
       "name": "≤±_stable"
     },
-    "import": "from reals.Field.Size use ≤±_stable",
+    "import": "from reals.Field.Size {ℓ} use ≤±_stable",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3617,7 +3617,7 @@
       "module": "reals.Field.Size",
       "name": "≤±_nonneg"
     },
-    "import": "from reals.Field.Size use ≤±_nonneg",
+    "import": "from reals.Field.Size {ℓ} use ≤±_nonneg",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3647,7 +3647,7 @@
       "module": "reals.Field.Size",
       "name": "≤±_self"
     },
-    "import": "from reals.Field.Size use ≤±_self",
+    "import": "from reals.Field.Size {ℓ} use ≤±_self",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3676,7 +3676,7 @@
       "module": "reals.Field.Size",
       "name": "≤±_more"
     },
-    "import": "from reals.Field.Size use ≤±_more",
+    "import": "from reals.Field.Size {ℓ} use ≤±_more",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3705,7 +3705,7 @@
       "module": "reals.Field.Size",
       "name": "≤±-add"
     },
-    "import": "from reals.Field.Size use ≤±-add",
+    "import": "from reals.Field.Size {ℓ} use ≤±-add",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3734,7 +3734,7 @@
       "module": "reals.Field.Size",
       "name": "≤±-neg"
     },
-    "import": "from reals.Field.Size use ≤±-neg",
+    "import": "from reals.Field.Size {ℓ} use ≤±-neg",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3763,7 +3763,7 @@
       "module": "reals.Field.Size",
       "name": "≤±-mul"
     },
-    "import": "from reals.Field.Size use ≤±-mul",
+    "import": "from reals.Field.Size {ℓ} use ≤±-mul",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3792,7 +3792,7 @@
       "module": "reals.Field.Size",
       "name": "≤±-abs"
     },
-    "import": "from reals.Field.Size use ≤±-abs",
+    "import": "from reals.Field.Size {ℓ} use ≤±-abs",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3843,7 +3843,7 @@
       "module": "reals.Field.Size",
       "name": "abs-≤"
     },
-    "import": "from reals.Field.Size use abs-≤",
+    "import": "from reals.Field.Size {ℓ} use abs-≤",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3894,7 +3894,7 @@
       "module": "reals.Field.Size",
       "name": "≤±_of_abs-≤"
     },
-    "import": "from reals.Field.Size use ≤±_of_abs-≤",
+    "import": "from reals.Field.Size {ℓ} use ≤±_of_abs-≤",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3925,7 +3925,7 @@
       "module": "reals.Field.Size",
       "name": "≤±-sub_self"
     },
-    "import": "from reals.Field.Size use ≤±-sub_self",
+    "import": "from reals.Field.Size {ℓ} use ≤±-sub_self",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3954,7 +3954,7 @@
       "module": "reals.Field.Size",
       "name": "≤±-sub_comm"
     },
-    "import": "from reals.Field.Size use ≤±-sub_comm",
+    "import": "from reals.Field.Size {ℓ} use ≤±-sub_comm",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3986,7 +3986,7 @@
       "module": "reals.Field.Size",
       "name": "≤±_of_halves"
     },
-    "import": "from reals.Field.Size use ≤±_of_halves",
+    "import": "from reals.Field.Size {ℓ} use ≤±_of_halves",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4017,7 +4017,7 @@
       "module": "reals.Field.Size",
       "name": "≤±_of_≤-add"
     },
-    "import": "from reals.Field.Size use ≤±_of_≤-add",
+    "import": "from reals.Field.Size {ℓ} use ≤±_of_≤-add",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4047,7 +4047,7 @@
       "module": "reals.Field.Size",
       "name": "≤_of_sub_nonpos"
     },
-    "import": "from reals.Field.Size use ≤_of_sub_nonpos",
+    "import": "from reals.Field.Size {ℓ} use ≤_of_sub_nonpos",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4077,7 +4077,7 @@
       "module": "reals.Field.Size",
       "name": "sub-add-≤"
     },
-    "import": "from reals.Field.Size use sub-add-≤",
+    "import": "from reals.Field.Size {ℓ} use sub-add-≤",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4108,7 +4108,7 @@
       "module": "reals.Field.Size",
       "name": "neg-add-≤"
     },
-    "import": "from reals.Field.Size use neg-add-≤",
+    "import": "from reals.Field.Size {ℓ} use neg-add-≤",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4140,7 +4140,7 @@
       "module": "reals.Field.Size",
       "name": "not-≤-sub"
     },
-    "import": "from reals.Field.Size use not-≤-sub",
+    "import": "from reals.Field.Size {ℓ} use not-≤-sub",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4170,7 +4170,7 @@
       "module": "reals.Field.Size",
       "name": "eq-zero_of_neg"
     },
-    "import": "from reals.Field.Size use eq-zero_of_neg",
+    "import": "from reals.Field.Size {ℓ} use eq-zero_of_neg",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4200,7 +4200,7 @@
       "module": "reals.Field.Size",
       "name": "add_nonneg"
     },
-    "import": "from reals.Field.Size use add_nonneg",
+    "import": "from reals.Field.Size {ℓ} use add_nonneg",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4229,7 +4229,7 @@
       "module": "reals.Field.Size",
       "name": "add-le-add"
     },
-    "import": "from reals.Field.Size use add-le-add",
+    "import": "from reals.Field.Size {ℓ} use add-le-add",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4259,7 +4259,7 @@
       "module": "reals.Field.Size",
       "name": "mul-neg"
     },
-    "import": "from reals.Field.Size use mul-neg",
+    "import": "from reals.Field.Size {ℓ} use mul-neg",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4289,7 +4289,7 @@
       "module": "reals.Field.Size",
       "name": "neg-mul"
     },
-    "import": "from reals.Field.Size use neg-mul",
+    "import": "from reals.Field.Size {ℓ} use neg-mul",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4319,7 +4319,7 @@
       "module": "reals.Field.Size",
       "name": "mul-sub"
     },
-    "import": "from reals.Field.Size use mul-sub",
+    "import": "from reals.Field.Size {ℓ} use mul-sub",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4349,7 +4349,7 @@
       "module": "reals.Field.Size",
       "name": "square_nonneg"
     },
-    "import": "from reals.Field.Size use square_nonneg",
+    "import": "from reals.Field.Size {ℓ} use square_nonneg",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4378,7 +4378,7 @@
       "module": "reals.Field.Size",
       "name": "≤±-square"
     },
-    "import": "from reals.Field.Size use ≤±-square",
+    "import": "from reals.Field.Size {ℓ} use ≤±-square",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4409,7 +4409,7 @@
       "module": "reals.Field.Size",
       "name": "≤±-one_plus_square"
     },
-    "import": "from reals.Field.Size use ≤±-one_plus_square",
+    "import": "from reals.Field.Size {ℓ} use ≤±-one_plus_square",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4439,7 +4439,7 @@
       "module": "reals.Field.Size",
       "name": "≤±-zero"
     },
-    "import": "from reals.Field.Size use ≤±-zero",
+    "import": "from reals.Field.Size {ℓ} use ≤±-zero",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4469,7 +4469,7 @@
       "module": "reals.Field.Size",
       "name": "mul_mono"
     },
-    "import": "from reals.Field.Size use mul_mono",
+    "import": "from reals.Field.Size {ℓ} use mul_mono",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4500,7 +4500,7 @@
       "module": "reals.Field.Size",
       "name": "mul_cancel"
     },
-    "import": "from reals.Field.Size use mul_cancel",
+    "import": "from reals.Field.Size {ℓ} use mul_cancel",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4531,7 +4531,7 @@
       "module": "reals.Field.Size",
       "name": "≤±_cancel"
     },
-    "import": "from reals.Field.Size use ≤±_cancel",
+    "import": "from reals.Field.Size {ℓ} use ≤±_cancel",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4561,7 +4561,7 @@
       "module": "reals.Field.Size",
       "name": "zero-≤-one"
     },
-    "import": "from reals.Field.Size use zero-≤-one",
+    "import": "from reals.Field.Size {ℓ} use zero-≤-one",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4592,7 +4592,7 @@
       "module": "reals.Field.Size",
       "name": "^_nonneg"
     },
-    "import": "from reals.Field.Size use ^_nonneg",
+    "import": "from reals.Field.Size {ℓ} use ^_nonneg",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4622,7 +4622,7 @@
       "module": "reals.Field.Size",
       "name": "≤±-^"
     },
-    "import": "from reals.Field.Size use ≤±-^",
+    "import": "from reals.Field.Size {ℓ} use ≤±-^",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4654,7 +4654,7 @@
       "module": "reals.Field.Size",
       "name": "^-le-one"
     },
-    "import": "from reals.Field.Size use ^-le-one",
+    "import": "from reals.Field.Size {ℓ} use ^-le-one",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4686,7 +4686,7 @@
       "module": "reals.Field.Size",
       "name": "^-add"
     },
-    "import": "from reals.Field.Size use ^-add",
+    "import": "from reals.Field.Size {ℓ} use ^-add",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4718,7 +4718,7 @@
       "module": "reals.Field.Size",
       "name": "whole-add"
     },
-    "import": "from reals.Field.Size use whole-add",
+    "import": "from reals.Field.Size {ℓ} use whole-add",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4750,7 +4750,7 @@
       "module": "reals.Field.Size",
       "name": "whole-mul"
     },
-    "import": "from reals.Field.Size use whole-mul",
+    "import": "from reals.Field.Size {ℓ} use whole-mul",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4783,7 +4783,7 @@
       "module": "reals.Field.Size",
       "name": "whole-suc"
     },
-    "import": "from reals.Field.Size use whole-suc",
+    "import": "from reals.Field.Size {ℓ} use whole-suc",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4814,7 +4814,7 @@
       "module": "reals.Field.Size",
       "name": "whole_mono"
     },
-    "import": "from reals.Field.Size use whole_mono",
+    "import": "from reals.Field.Size {ℓ} use whole_mono",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4845,7 +4845,7 @@
       "module": "reals.Field.Size",
       "name": "whole_nonneg"
     },
-    "import": "from reals.Field.Size use whole_nonneg",
+    "import": "from reals.Field.Size {ℓ} use whole_nonneg",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4877,7 +4877,7 @@
       "module": "reals.Field.Size",
       "name": "whole-pos"
     },
-    "import": "from reals.Field.Size use whole-pos",
+    "import": "from reals.Field.Size {ℓ} use whole-pos",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4907,7 +4907,7 @@
       "module": "reals.Field.Size",
       "name": "½-pos"
     },
-    "import": "from reals.Field.Size use ½-pos",
+    "import": "from reals.Field.Size {ℓ} use ½-pos",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4937,7 +4937,7 @@
       "module": "reals.Field.Size",
       "name": "½_nonneg"
     },
-    "import": "from reals.Field.Size use ½_nonneg",
+    "import": "from reals.Field.Size {ℓ} use ½_nonneg",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4998,7 +4998,7 @@
       "module": "reals.Field.Size",
       "name": "halves_fall"
     },
-    "import": "from reals.Field.Size use halves_fall",
+    "import": "from reals.Field.Size {ℓ} use halves_fall",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5029,7 +5029,7 @@
       "module": "reals.Field.Size",
       "name": "^_mono"
     },
-    "import": "from reals.Field.Size use ^_mono",
+    "import": "from reals.Field.Size {ℓ} use ^_mono",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5061,7 +5061,7 @@
       "module": "reals.Field.Size",
       "name": "whole-^"
     },
-    "import": "from reals.Field.Size use whole-^",
+    "import": "from reals.Field.Size {ℓ} use whole-^",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5096,7 +5096,7 @@
       "module": "reals.Field.Size",
       "name": "bernoulli"
     },
-    "import": "from reals.Field.Size use bernoulli",
+    "import": "from reals.Field.Size {ℓ} use bernoulli",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5179,7 +5179,7 @@
       "module": "reals.Field.Size",
       "name": "≤_of_small"
     },
-    "import": "from reals.Field.Size use ≤_of_small",
+    "import": "from reals.Field.Size {ℓ} use ≤_of_small",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5213,7 +5213,7 @@
       "module": "reals.Field.Size",
       "name": "below_whole"
     },
-    "import": "from reals.Field.Size use below_whole",
+    "import": "from reals.Field.Size {ℓ} use below_whole",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5250,7 +5250,7 @@
       "module": "reals.Field.Size",
       "name": "part"
     },
-    "import": "from reals.Field.Size use part",
+    "import": "from reals.Field.Size {ℓ} use part",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5311,7 +5311,7 @@
       "module": "reals.Field.Size",
       "name": "halves_pass"
     },
-    "import": "from reals.Field.Size use halves_pass",
+    "import": "from reals.Field.Size {ℓ} use halves_pass",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5369,7 +5369,7 @@
       "module": "reals.Field.Size",
       "name": "below_halves"
     },
-    "import": "from reals.Field.Size use below_halves",
+    "import": "from reals.Field.Size {ℓ} use below_halves",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5954,7 +5954,7 @@
       "module": "reals.Field.Strict",
       "name": "whole-suc-pos"
     },
-    "import": "from reals.Field.Strict use whole-suc-pos",
+    "import": "from reals.Field.Strict {ℓ} use whole-suc-pos",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5984,7 +5984,7 @@
       "module": "reals.Field.Strict",
       "name": "zero-lt-one"
     },
-    "import": "from reals.Field.Strict use zero-lt-one",
+    "import": "from reals.Field.Strict {ℓ} use zero-lt-one",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6013,7 +6013,7 @@
       "module": "reals.Field.Strict",
       "name": "#_prop"
     },
-    "import": "from reals.Field.Strict use #_prop",
+    "import": "from reals.Field.Strict {ℓ} use #_prop",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6044,7 +6044,7 @@
       "module": "reals.Field.Strict",
       "name": "^-pos"
     },
-    "import": "from reals.Field.Strict use ^-pos",
+    "import": "from reals.Field.Strict {ℓ} use ^-pos",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6074,7 +6074,7 @@
       "module": "reals.Field.Strict",
       "name": "sub-pos"
     },
-    "import": "from reals.Field.Strict use sub-pos",
+    "import": "from reals.Field.Strict {ℓ} use sub-pos",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6105,7 +6105,7 @@
       "module": "reals.Field.Strict",
       "name": "<_of_same_gap"
     },
-    "import": "from reals.Field.Strict use <_of_same_gap",
+    "import": "from reals.Field.Strict {ℓ} use <_of_same_gap",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6136,7 +6136,7 @@
       "module": "reals.Field.Strict",
       "name": "pos_of_apart"
     },
-    "import": "from reals.Field.Strict use pos_of_apart",
+    "import": "from reals.Field.Strict {ℓ} use pos_of_apart",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6167,7 +6167,7 @@
       "module": "reals.Field.Strict",
       "name": "pos_of_mul-pos"
     },
-    "import": "from reals.Field.Strict use pos_of_mul-pos",
+    "import": "from reals.Field.Strict {ℓ} use pos_of_mul-pos",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6224,7 +6224,7 @@
       "module": "reals.Field.Strict",
       "name": "<_of_part_of_gap"
     },
-    "import": "from reals.Field.Strict use <_of_part_of_gap",
+    "import": "from reals.Field.Strict {ℓ} use <_of_part_of_gap",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6277,7 +6277,7 @@
       "module": "reals.Field.Strict",
       "name": "square-pos"
     },
-    "import": "from reals.Field.Strict use square-pos",
+    "import": "from reals.Field.Strict {ℓ} use square-pos",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6352,7 +6352,7 @@
       "module": "reals.Field.Strict",
       "name": "add-lt-add_of_<_of_≤"
     },
-    "import": "from reals.Field.Strict use add-lt-add_of_<_of_≤",
+    "import": "from reals.Field.Strict {ℓ} use add-lt-add_of_<_of_≤",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6383,7 +6383,7 @@
       "module": "reals.Field.Strict",
       "name": "inv-pos"
     },
-    "import": "from reals.Field.Strict use inv-pos",
+    "import": "from reals.Field.Strict {ℓ} use inv-pos",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6441,7 +6441,7 @@
       "module": "reals.Field.Strict",
       "name": "inv_unique"
     },
-    "import": "from reals.Field.Strict use inv_unique",
+    "import": "from reals.Field.Strict {ℓ} use inv_unique",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6494,7 +6494,7 @@
       "module": "reals.Field.Strict",
       "name": "inv_irrelevant"
     },
-    "import": "from reals.Field.Strict use inv_irrelevant",
+    "import": "from reals.Field.Strict {ℓ} use inv_irrelevant",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6526,7 +6526,7 @@
       "module": "reals.Field.Strict",
       "name": "inv_anti"
     },
-    "import": "from reals.Field.Strict use inv_anti",
+    "import": "from reals.Field.Strict {ℓ} use inv_anti",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6581,7 +6581,7 @@
       "module": "reals.Field.Strict",
       "name": "inv-lt-inv"
     },
-    "import": "from reals.Field.Strict use inv-lt-inv",
+    "import": "from reals.Field.Strict {ℓ} use inv-lt-inv",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6636,7 +6636,7 @@
       "module": "reals.Field.Strict",
       "name": "lt_of_mul-lt-mul"
     },
-    "import": "from reals.Field.Strict use lt_of_mul-lt-mul",
+    "import": "from reals.Field.Strict {ℓ} use lt_of_mul-lt-mul",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6734,7 +6734,7 @@
       "module": "reals.Field.Strict",
       "name": "max-<"
     },
-    "import": "from reals.Field.Strict use max-<",
+    "import": "from reals.Field.Strict {ℓ} use max-<",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6763,7 +6763,7 @@
       "module": "reals.Field.Strict",
       "name": "<-min"
     },
-    "import": "from reals.Field.Strict use <-min",
+    "import": "from reals.Field.Strict {ℓ} use <-min",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6795,7 +6795,7 @@
       "module": "reals.Field.Strict",
       "name": "<-max"
     },
-    "import": "from reals.Field.Strict use <-max",
+    "import": "from reals.Field.Strict {ℓ} use <-max",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6827,7 +6827,7 @@
       "module": "reals.Field.Strict",
       "name": "min-<"
     },
-    "import": "from reals.Field.Strict use min-<",
+    "import": "from reals.Field.Strict {ℓ} use min-<",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6856,7 +6856,7 @@
       "module": "reals.Field.Strict",
       "name": "clamp-≤"
     },
-    "import": "from reals.Field.Strict use clamp-≤",
+    "import": "from reals.Field.Strict {ℓ} use clamp-≤",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6885,7 +6885,7 @@
       "module": "reals.Field.Strict",
       "name": "≤-clamp"
     },
-    "import": "from reals.Field.Strict use ≤-clamp",
+    "import": "from reals.Field.Strict {ℓ} use ≤-clamp",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6915,7 +6915,7 @@
       "module": "reals.Field.Strict",
       "name": "clamp_inside"
     },
-    "import": "from reals.Field.Strict use clamp_inside",
+    "import": "from reals.Field.Strict {ℓ} use clamp_inside",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6946,7 +6946,7 @@
       "module": "reals.Field.Strict",
       "name": "extend_inside"
     },
-    "import": "from reals.Field.Strict use extend_inside",
+    "import": "from reals.Field.Strict {ℓ} use extend_inside",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7086,7 +7086,7 @@
       "module": "reals.Field.Strict",
       "name": "clamp_mono"
     },
-    "import": "from reals.Field.Strict use clamp_mono",
+    "import": "from reals.Field.Strict {ℓ} use clamp_mono",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7160,7 +7160,7 @@
       "module": "reals.Field.Strict",
       "name": "clamp_lipschitz"
     },
-    "import": "from reals.Field.Strict use clamp_lipschitz",
+    "import": "from reals.Field.Strict {ℓ} use clamp_lipschitz",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7221,7 +7221,7 @@
       "module": "reals.Field.Strict",
       "name": "positive_below"
     },
-    "import": "from reals.Field.Strict use positive_below",
+    "import": "from reals.Field.Strict {ℓ} use positive_below",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7259,7 +7259,7 @@
       "module": "reals.Field.Strict",
       "name": "just_above"
     },
-    "import": "from reals.Field.Strict use just_above",
+    "import": "from reals.Field.Strict {ℓ} use just_above",
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7321,7 +7321,7 @@
       "module": "reals.Field.Strict",
       "name": "just_below"
     },
-    "import": "from reals.Field.Strict use just_below",
+    "import": "from reals.Field.Strict {ℓ} use just_below",
     "mount": {
       "reals": "antt/lib/reals"
     }

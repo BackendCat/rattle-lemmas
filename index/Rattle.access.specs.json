@@ -6,7 +6,7 @@
     "module": "Rattle.access.specs.Elastic",
     "path": "rattle/library/access/specs/Elastic.antt",
     "line": 148,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (G : Basics) (B : Budget) (used : List Use) (uses : UsesHold G B.callees used) → (ids : Ids) (source : SourceType) (members : core_contracts.ops-Drop-Members {𝓁, 𝓁} source.Value) (among : AreAmong accessor_uses used) → {E : Budget} → Destroys E → [] ⊑ life_in (Held G B used uses ids source members among)",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (G : Basics) (B : Budget) (used : List Use) (uses : UsesHold G B.callees used) → (ids : Ids) (source : SourceType) (members : core_contracts.ops-Drop-Members {𝓁, 𝓁} source.Value) (among : AreAmong accessor_uses used) → {E : Budget} → Destroys G B used uses ids source members among E → [] ⊑ life_in (Held G B used uses ids source members among)",
     "names": [
       "Rattle.access.specs.Shape.AreAmong",
       "RattleDescriptions.Use.Basics",
@@ -26,7 +26,7 @@
       "RattleOwnership.Lifetime.⊑",
       "𝓁"
     ],
-    "fingerprint": "055681263ea5607cef2d6e26467968688a4dd27364176187aa987e2815e7ddb0",
+    "fingerprint": "3d9bedcdcd540e96e9b4fb87a5fa6796909a1edfd17d11004a85f95c205663ba",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -40,7 +40,7 @@
     "module": "Rattle.access.specs.Item",
     "path": "rattle/library/access/specs/Item.antt",
     "line": 148,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (G : Basics) (B : Budget) (used : List Use) (uses : UsesHold G B.callees used) → (ids : Ids) (source : SourceType) (members : core_contracts.ops-Drop-Members {𝓁, 𝓁} source.Value) (among : AreAmong accessor_uses used) → {E : Budget} → Destroys E → [] ⊑ life_in (Held G B used uses ids source members among)",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (G : Basics) (B : Budget) (used : List Use) (uses : UsesHold G B.callees used) → (ids : Ids) (source : SourceType) (members : core_contracts.ops-Drop-Members {𝓁, 𝓁} source.Value) (among : AreAmong accessor_uses used) → {E : Budget} → Destroys G B used uses ids source members among E → [] ⊑ life_in (Held G B used uses ids source members among)",
     "names": [
       "Rattle.access.specs.Shape.AreAmong",
       "RattleDescriptions.Use.Basics",
@@ -60,39 +60,11 @@
       "RattleOwnership.Lifetime.⊑",
       "𝓁"
     ],
-    "fingerprint": "74d19e7edbc91d638fd6427cbfc3bf625e406db6e01ec146e01a54d95a33dabb",
+    "fingerprint": "0d6964e071edbcb75858fe6e7749cd9abd91d74b493529a46695acc2ceaaef09",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "Rattle.access.specs.Shape.with_operands",
-    "name": "with_operands",
-    "area": "Rattle.access.specs",
-    "module": "Rattle.access.specs.Shape",
-    "path": "rattle/library/access/specs/Shape.antt",
-    "line": 105,
-    "statement": "{ℓ} → {A : Type ℓ} {B C D E F : Type 0} {a : A} {b : B} {c : C} {operands found : D} {types : E} {values : F} → operands ≡ found → ◌≡◌ {A = A × (B × C × D) × E × F} (a, (b, c, operands), types, values) (a, (b, c, found), types, values)",
-    "names": [
-      "×",
-      "std.Path.≡",
-      "◌≡◌"
-    ],
-    "fingerprint": "0c7b02212f118dc559e50e8215ea3d519c68a7b8e799a56f1a5d52e242e74994",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.access.specs.Shape",
-      "name": "with_operands"
-    },
-    "import": "from Rattle.access.specs.Shape {𝓁} use with_operands",
-    "mount": {
-      "Rattle.access.specs": "rattle/library/access/specs"
-    }
   }
 ]

@@ -86,8 +86,9 @@
     "module": "Rattle.core.specs.Derive",
     "path": "rattle/library/core/specs/Derive.antt",
     "line": 339,
-    "statement": "(leaves members : List (Type 0)) (type : Recursive leaves members) (i : ℕ) → (all : Each Has-PartialEq leaves) → (x y : Nth members i) → recursive-PartialEq.eq x y ≡ one_layer type all equalities (λ A (has : Has-PartialEq A). has.eq) (compared type all equalities λ A (has : Has-PartialEq A). has.eq) i x y",
+    "statement": "(leaves members : List (Type 0)) (type : Recursive leaves members) (i : ℕ) → (all : Each Has-PartialEq leaves) → (x y : Nth members i) → (recursive-PartialEq leaves members type i all).eq x y ≡ one_layer type all equalities (λ A (has : Has-PartialEq A). has.eq) (compared type all equalities λ A (has : Has-PartialEq A). has.eq) i x y",
     "names": [
+      ".eq",
       "A",
       "RattleDescriptions.Rings.Each",
       "Has-PartialEq",
@@ -97,11 +98,11 @@
       "Rattle.core.specs.Derive.Recursion.compared",
       "Rattle.core.specs.Derive.Shapes.equalities",
       "Rattle.core.specs.Derive.Recursion.one_layer",
-      "recursive-PartialEq.eq",
+      "Rattle.core.specs.Derive.recursive-PartialEq",
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "b662be8898dc9354bf3af20a696c0b76a580decb2d20026e76ab98fd7f0fa04d",
+    "fingerprint": "06b859340b843e28142dea2815ca04634ebf2b98d76a656cc3065056b55b8809",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -123,8 +124,9 @@
     "module": "Rattle.core.specs.Derive",
     "path": "rattle/library/core/specs/Derive.antt",
     "line": 371,
-    "statement": "(leaves members : List (Type 0)) (type : Recursive leaves members) (i : ℕ) → (all : Each Has-PartialOrd leaves) → (x y : Nth members i) → recursive-PartialOrd.partial_cmp x y ≡ one_layer type all partial_orders (λ A (has : Has-PartialOrd A). has.partial_cmp) (compared type all partial_orders λ A (has : Has-PartialOrd A). has.partial_cmp) i x y",
+    "statement": "(leaves members : List (Type 0)) (type : Recursive leaves members) (i : ℕ) → (all : Each Has-PartialOrd leaves) → (x y : Nth members i) → (recursive-PartialOrd leaves members type i all).partial_cmp x y ≡ one_layer type all partial_orders (λ A (has : Has-PartialOrd A). has.partial_cmp) (compared type all partial_orders λ A (has : Has-PartialOrd A). has.partial_cmp) i x y",
     "names": [
+      ".partial_cmp",
       "A",
       "RattleDescriptions.Rings.Each",
       "Has-PartialOrd",
@@ -134,11 +136,11 @@
       "Rattle.core.specs.Derive.Recursion.compared",
       "Rattle.core.specs.Derive.Recursion.one_layer",
       "Rattle.core.specs.Derive.Shapes.partial_orders",
-      "recursive-PartialOrd.partial_cmp",
+      "Rattle.core.specs.Derive.recursive-PartialOrd",
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "4d71ca8b766d4f8d45cc00826e68913c4fdcb79b496a4cdbd6f1712c9f89046c",
+    "fingerprint": "3866ef923112d9b10ce66bff4b3bb9b01828c264bff1f56e6226da9694cff103",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -160,8 +162,9 @@
     "module": "Rattle.core.specs.Derive",
     "path": "rattle/library/core/specs/Derive.antt",
     "line": 403,
-    "statement": "(leaves members : List (Type 0)) (type : Recursive leaves members) (i : ℕ) → (all : Each Has-Ord leaves) → (x y : Nth members i) → recursive-Ord.cmp x y ≡ one_layer type all orders (λ A (has : Has-Ord A). has.cmp) (compared type all orders λ A (has : Has-Ord A). has.cmp) i x y",
+    "statement": "(leaves members : List (Type 0)) (type : Recursive leaves members) (i : ℕ) → (all : Each Has-Ord leaves) → (x y : Nth members i) → (recursive-Ord leaves members type i all).cmp x y ≡ one_layer type all orders (λ A (has : Has-Ord A). has.cmp) (compared type all orders λ A (has : Has-Ord A). has.cmp) i x y",
     "names": [
+      ".cmp",
       "A",
       "RattleDescriptions.Rings.Each",
       "Has-Ord",
@@ -171,11 +174,11 @@
       "Rattle.core.specs.Derive.Recursion.compared",
       "Rattle.core.specs.Derive.Recursion.one_layer",
       "Rattle.core.specs.Derive.Shapes.orders",
-      "recursive-Ord.cmp",
+      "Rattle.core.specs.Derive.recursive-Ord",
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "0a1156748b1eecdd9ad8a26060248614cdd6972bdf38d7caaa1342ca34bf2c70",
+    "fingerprint": "65ffc78eb3d8cb50cb5ed747ff8aa584fba97aa0de1e575d536319276ecb2224",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -197,8 +200,9 @@
     "module": "Rattle.core.specs.Derive",
     "path": "rattle/library/core/specs/Derive.antt",
     "line": 425,
-    "statement": "(leaves members : List (Type 0)) (type : Recursive leaves members) (i : ℕ) → (all : Each Has-Hash leaves) → (x : Nth members i) → recursive-Hash.hash x ≡ hash_layer type all (λ A (has : Has-Hash A). has.hash) (hashed type all λ A (has : Has-Hash A). has.hash) i x",
+    "statement": "(leaves members : List (Type 0)) (type : Recursive leaves members) (i : ℕ) → (all : Each Has-Hash leaves) → (x : Nth members i) → (recursive-Hash leaves members type i all).hash x ≡ hash_layer type all (λ A (has : Has-Hash A). has.hash) (hashed type all λ A (has : Has-Hash A). has.hash) i x",
     "names": [
+      ".hash",
       "A",
       "RattleDescriptions.Rings.Each",
       "Has-Hash",
@@ -207,11 +211,11 @@
       "Rattle.core.specs.Derive.Recursion.Recursive",
       "Rattle.core.specs.Derive.Recursion.hash_layer",
       "Rattle.core.specs.Derive.Recursion.hashed",
-      "recursive-Hash.hash",
+      "Rattle.core.specs.Derive.recursive-Hash",
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "fea21f6fefda0757023a1b2d7af59ad3fea6f4a03b7fcf19cdcb425509a8fb81",
+    "fingerprint": "71b8bb180229d50964f8235993b363237292c2fa26e1fdb41251c1225a47c17f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -554,6 +558,36 @@
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
+  },
+  {
+    "id": "Rattle.core.specs.Derive.Hashes.hashes",
+    "name": "hashes",
+    "area": "Rattle.core.specs",
+    "module": "Rattle.core.specs.Derive.Hashes",
+    "path": "rattle/library/core/specs/Derive/Hashes.antt",
+    "line": 133,
+    "statement": "{Self : Type 0} (it : Steps Self) → {H : Type 0} (state : H → State) (x : Self) (before after : H) → Hashes it state x before after → state after ≡ feed (it.parts_of x) (state before)",
+    "names": [
+      "Hashes",
+      "Rattle.core.specs.Traits.Hash.State",
+      "Steps",
+      "Rattle.core.specs.Derive.Hashes.feed",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2a0525078f692f46e3ba04016f860838cac4ae7e1e804306331d9f1c737f3337",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "Rattle.core.specs.Derive.Hashes",
+      "name": "hashes"
+    },
+    "import": "from Rattle.core.specs.Derive.Hashes {𝓁} use hashes",
+    "mount": {
+      "Rattle.core.specs": "rattle/library/core/specs"
+    }
   },
   {
     "id": "Rattle.core.specs.Derive.Laws.both",
@@ -1155,6 +1189,34 @@
       "name": "as_answer"
     },
     "import": "from Rattle.core.specs.Derive.Paths {𝓁} use as_answer",
+    "mount": {
+      "Rattle.core.specs": "rattle/library/core/specs"
+    }
+  },
+  {
+    "id": "Rattle.core.specs.Derive.Paths.returns",
+    "name": "returns",
+    "area": "Rattle.core.specs",
+    "module": "Rattle.core.specs.Derive.Paths",
+    "path": "rattle/library/core/specs/Derive/Paths.antt",
+    "line": 153,
+    "statement": "{Self : Type 0} (it : Steps Self) → (x y : Self) (result : it.K.Answer) → Returns it x y result → result ≡ it.member x y",
+    "names": [
+      "Returns",
+      "Steps",
+      "std.Path.≡"
+    ],
+    "fingerprint": "8974451d08fd28da703f9aa07e989d6b8dc61d2568c2f86616286cbad8979beb",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "Rattle.core.specs.Derive.Paths",
+      "name": "returns"
+    },
+    "import": "from Rattle.core.specs.Derive.Paths {𝓁} use returns",
     "mount": {
       "Rattle.core.specs": "rattle/library/core/specs"
     }
@@ -18277,37 +18339,6 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.core.specs.Lemmas.Objects.Tails.Cells.unit_is_empty",
-    "name": "unit_is_empty",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Lemmas.Objects.Tails.Cells",
-    "path": "rattle/library/core/specs/Lemmas/Objects/Tails/Cells.antt",
-    "line": 84,
-    "statement": "⦃D : Declarations⦄ → (type_size unit_type ≡ 0) × (type_align unit_type ≡ 1)",
-    "names": [
-      "RattleLanguage.Types.Declarations",
-      "RattleOwnership.Values.type_align",
-      "RattleOwnership.Values.type_size",
-      "RattleOwnership.Values.unit_type",
-      "×",
-      "std.Path.≡"
-    ],
-    "fingerprint": "e46d3628d402c89a28ddfdd9ca698f8d91139282b7bda492137f01b24b6e87c8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Objects.Tails.Cells",
-      "name": "unit_is_empty"
-    },
-    "import": "from Rattle.core.specs.Lemmas.Objects.Tails.Cells {𝓁} use unit_is_empty",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
-  },
-  {
     "id": "Rattle.core.specs.Lemmas.Objects.Tails.Cells.no_offset",
     "name": "no_offset",
     "area": "Rattle.core.specs",
@@ -18330,40 +18361,6 @@
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "Rattle.core.specs.Lemmas.Objects.Tails.Cells.like_its_field",
-    "name": "like_its_field",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Lemmas.Objects.Tails.Cells",
-    "path": "rattle/library/core/specs/Lemmas/Objects/Tails/Cells.antt",
-    "line": 92,
-    "statement": "⦃D : Declarations⦄ → {u c : Concrete} → IsStruct u [ c ] → IsValidTarget D.target → HasLayout u → HasLayout c × (type_align c ≡ type_align u) × (type_size c ≡ type_size u)",
-    "names": [
-      "RattleLanguage.Types.Concrete",
-      "RattleLanguage.Types.Declarations",
-      "RattleOwnership.Values.HasLayout",
-      "Rattle.core.specs.Lemmas.Objects.Tails.Structs.IsStruct",
-      "RattleOwnership.Values.IsValidTarget",
-      "RattleOwnership.Values.type_align",
-      "RattleOwnership.Values.type_size",
-      "×",
-      "std.Path.≡"
-    ],
-    "fingerprint": "e6ef05af02e2acdf5b6d9e85e80c13e2bffeac017f44e01c42a7c4e6179836d5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Objects.Tails.Cells",
-      "name": "like_its_field"
-    },
-    "import": "from Rattle.core.specs.Lemmas.Objects.Tails.Cells {𝓁} use like_its_field",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
   },
   {
     "id": "Rattle.core.specs.Lemmas.Objects.Tails.Cells.positive",
@@ -19693,41 +19690,6 @@
       "name": "asking_no_more"
     },
     "import": "from Rattle.core.specs.Lemmas.Steps.Allowances {𝓁} use asking_no_more",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
-  },
-  {
-    "id": "Rattle.core.specs.Lemmas.Steps.ByHand.asking_only",
-    "name": "asking_only",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Lemmas.Steps.ByHand",
-    "path": "rattle/library/core/specs/Lemmas/Steps/ByHand.antt",
-    "line": 75,
-    "statement": "{requires : Type 𝓁} {others : Effects} (wanted : Wanted) ⦃free : IsUnlimited wanted.may⦄ → requires → requires × (wanted.is_total ≡ true → Unit {𝓁}) × AreCovered (never_panicking others) wanted.may × Unit {0}",
-    "names": [
-      "RattleSpecs.Tables.AreCovered",
-      "RattleDescriptions.Mode.Effects",
-      "Rattle.core.specs.Unsafe.Limits.IsUnlimited",
-      "Unit",
-      "RattleDescriptions.Calls.Wanted",
-      "Rattle.core.specs.Lemmas.Steps.ByHand.never_panicking",
-      "std.Bool.true",
-      "×",
-      "std.Path.≡",
-      "𝓁"
-    ],
-    "fingerprint": "c15f67604e59fc24d42aa629cdde06e4bee7f8bce6edb712a00e62df69970c3a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Steps.ByHand",
-      "name": "asking_only"
-    },
-    "import": "from Rattle.core.specs.Lemmas.Steps.ByHand {𝓁} use asking_only",
     "mount": {
       "Rattle.core.specs": "rattle/library/core/specs"
     }
@@ -22198,78 +22160,6 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.core.specs.Lemmas.Threads.AtomicSharing.struct_value",
-    "name": "struct_value",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Lemmas.Threads.AtomicSharing",
-    "path": "rattle/library/core/specs/Lemmas/Threads/AtomicSharing.antt",
-    "line": 161,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {c : Concrete} {hides : Bool} {types : List Concrete} {v : Value} → HasVariants c hides [ types ] → HasType c v → (fields : FieldValues types) × (aggregate c 0 (field_values types fields) ≡ v) × HaveTypes types fields",
-    "names": [
-      "std.Bool.Bool",
-      "RattleLanguage.Types.Concrete",
-      "RattleOwnership.Values.FieldValues",
-      "RattleOwnership.Values.HasType",
-      "RattleOwnership.Values.HasVariants",
-      "RattleSep.Typing.HaveTypes",
-      "std.List.List",
-      "RattleAssertions.Assertion.Resources",
-      "RattleOwnership.Setting.Setting",
-      "RattleLanguage.Value.Value",
-      "RattleLanguage.Value.aggregate",
-      "RattleSep.Typing.field_values",
-      "×",
-      "std.Path.≡"
-    ],
-    "fingerprint": "060ca19aa2302b68884cddd805cf1f6011938a687c925e3212c8c2492c06796a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Threads.AtomicSharing",
-      "name": "struct_value"
-    },
-    "import": "from Rattle.core.specs.Lemmas.Threads.AtomicSharing {𝓁} use struct_value",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
-  },
-  {
-    "id": "Rattle.core.specs.Lemmas.Threads.AtomicSharing.after_loading",
-    "name": "after_loading",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Lemmas.Threads.AtomicSharing",
-    "path": "rattle/library/core/specs/Lemmas/Threads/AtomicSharing.antt",
-    "line": 396,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ ⦃kind : Kind⦄ → {p : Pointer} → (z : Landing p loads) → messages_after z.step ≡ z.messages",
-    "names": [
-      "Rattle.core.specs.Threads.AtomicWord.Kind",
-      "Rattle.core.specs.Threads.Atomic.Landing",
-      "RattleLanguage.Value.Pointer",
-      "RattleAssertions.Assertion.Resources",
-      "RattleOwnership.Setting.Setting",
-      "Rattle.core.specs.Threads.Atomic.loads",
-      "RattleSep.State.Messages.messages_after",
-      "std.Path.≡"
-    ],
-    "fingerprint": "27462eea287792fc1c633193a81a2bff3bc68ea3789b965391091fee18e3e9d4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Threads.AtomicSharing",
-      "name": "after_loading"
-    },
-    "import": "from Rattle.core.specs.Lemmas.Threads.AtomicSharing {𝓁} use after_loading",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
-  },
-  {
     "id": "Rattle.core.specs.Lemmas.Threads.AtomicSharing.unwritten",
     "name": "unwritten",
     "area": "Rattle.core.specs",
@@ -22297,47 +22187,6 @@
     "sources": [],
     "also_proved_by": 0,
     "home": "upstream-hidden"
-  },
-  {
-    "id": "Rattle.core.specs.Lemmas.Threads.AtomicSharing.after_storing",
-    "name": "after_storing",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Lemmas.Threads.AtomicSharing",
-    "path": "rattle/library/core/specs/Lemmas/Threads/AtomicSharing.antt",
-    "line": 404,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ ⦃kind : Kind⦄ → {p : Pointer} → {n : Content} (z : Landing p (stores n)) → (bytes : Bytes) × HoldsContent p n (new_message z.step bytes).bytes × (messages_after z.step ≡ after_writing z.step (some bytes))",
-    "names": [
-      ".bytes",
-      "RattleLanguage.Bytes.Bytes",
-      "Rattle.core.specs.Threads.Atomic.Content",
-      "Rattle.core.specs.Threads.AtomicWord.HoldsContent",
-      "Rattle.core.specs.Threads.AtomicWord.Kind",
-      "Rattle.core.specs.Threads.Atomic.Landing",
-      "RattleLanguage.Value.Pointer",
-      "RattleAssertions.Assertion.Resources",
-      "RattleOwnership.Setting.Setting",
-      "RattleSep.State.Messages.after_writing",
-      "RattleSep.State.Messages.messages_after",
-      "RattleSep.State.Messages.new_message",
-      "std.Option.some",
-      "Rattle.core.specs.Threads.Atomic.stores",
-      "×",
-      "std.Path.≡"
-    ],
-    "fingerprint": "86b3463f128125dd2d500aeb87a71c1b9032e9f120b2a5a881ec8f2065223f4e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Threads.AtomicSharing",
-      "name": "after_storing"
-    },
-    "import": "from Rattle.core.specs.Lemmas.Threads.AtomicSharing {𝓁} use after_storing",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
   },
   {
     "id": "Rattle.core.specs.Lemmas.Threads.AtomicSharing.written",
@@ -22518,36 +22367,6 @@
     }
   },
   {
-    "id": "Rattle.core.specs.Lemmas.Threads.Cells.no_cause",
-    "name": "no_cause",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Lemmas.Threads.Cells",
-    "path": "rattle/library/core/specs/Lemmas/Threads/Cells.antt",
-    "line": 81,
-    "statement": "{A : Type 0} → ((A × Lift {0, 𝓁} ⊥) ⊎ Lift {0, 𝓁} ⊥) ⊎ Lift {0, 𝓁} ⊥ → ⊥",
-    "names": [
-      "std.Logic.Lift",
-      "×",
-      "std.Logic.⊎",
-      "⊥",
-      "𝓁"
-    ],
-    "fingerprint": "e6cacb9a10247cf04c4a3a418c748bab7d55924572c0dde946074ea6ff9517bd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Threads.Cells",
-      "name": "no_cause"
-    },
-    "import": "from Rattle.core.specs.Lemmas.Threads.Cells {𝓁} use no_cause",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
-  },
-  {
     "id": "Rattle.core.specs.Lemmas.Threads.Counting.not_below",
     "name": "not_below",
     "area": "Rattle.core.specs",
@@ -22641,37 +22460,6 @@
       "name": "count_down"
     },
     "import": "from Rattle.core.specs.Lemmas.Threads.Counting {𝓁} use count_down",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
-  },
-  {
-    "id": "Rattle.core.specs.Lemmas.Threads.FirstValues.is_below_a_second",
-    "name": "is_below_a_second",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Lemmas.Threads.FirstValues",
-    "path": "rattle/library/core/specs/Lemmas/Threads/FirstValues.antt",
-    "line": 76,
-    "statement": "(nanos : ℕ) → ltb nanos (10 ^ 9) ≡ true → nanos < 10 ^ 9",
-    "names": [
-      "Prim.Native.Nat.<",
-      "Prim.Native.Nat.^",
-      "native.Bool.ltb",
-      "std.Bool.true",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "a637db048cecee71fd7e19d6597fa5559ec23c564dbbbe1e2aea26d2ab221a6f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Threads.FirstValues",
-      "name": "is_below_a_second"
-    },
-    "import": "from Rattle.core.specs.Lemmas.Threads.FirstValues {𝓁} use is_below_a_second",
     "mount": {
       "Rattle.core.specs": "rattle/library/core/specs"
     }
@@ -27463,78 +27251,6 @@
     }
   },
   {
-    "id": "Rattle.core.specs.Lemmas.Unsafe.Allocator.Numbers.all_ones",
-    "name": "all_ones",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Lemmas.Unsafe.Allocator.Numbers",
-    "path": "rattle/library/core/specs/Lemmas/Unsafe/Allocator/Numbers.antt",
-    "line": 79,
-    "statement": "(size : PointerSize) → unary_value UnaryOp.not (word_of size 0) ≡ some (word_of size (address_space (of_size size) - 1))",
-    "names": [
-      "Prim.Native.Nat.-",
-      "RattleLanguage.Target.PointerSize",
-      "UnaryOp.not",
-      "RattleLanguage.Target.address_space",
-      "RattleSep.Statements.Scalars.of_size",
-      "std.Option.some",
-      "RattleLanguage.Operators.unary_value",
-      "Rattle.core.specs.Lemmas.Unsafe.Allocator.Numbers.word_of",
-      "std.Path.≡"
-    ],
-    "fingerprint": "b2e63c1413d9171e66acec77fe7122519a1bf413daed46e791460dc59b030b87",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Unsafe.Allocator.Numbers",
-      "name": "all_ones"
-    },
-    "import": "from Rattle.core.specs.Lemmas.Unsafe.Allocator.Numbers {𝓁} use all_ones",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
-  },
-  {
-    "id": "Rattle.core.specs.Lemmas.Unsafe.Allocator.Numbers.half_of_all_ones",
-    "name": "half_of_all_ones",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Lemmas.Unsafe.Allocator.Numbers",
-    "path": "rattle/library/core/specs/Lemmas/Unsafe/Allocator/Numbers.antt",
-    "line": 85,
-    "statement": "(size : PointerSize) → int_binary (BinaryOp.shr strict) (unsigned_word (of_size size)) (pos (address_space (of_size size) - 1)) (pos 1) ≡ some (word_of size (max_type_size (of_size size)))",
-    "names": [
-      "Prim.Native.Nat.-",
-      "BinaryOp.shr",
-      "RattleLanguage.Target.PointerSize",
-      "RattleLanguage.Target.address_space",
-      "RattleLanguage.Operators.int_binary",
-      "RattleLanguage.Target.max_type_size",
-      "RattleSep.Statements.Scalars.of_size",
-      "RattleIntegers.Integer.pos",
-      "std.Option.some",
-      "RattleLanguage.Syntax.strict",
-      "RattleLanguage.Target.unsigned_word",
-      "Rattle.core.specs.Lemmas.Unsafe.Allocator.Numbers.word_of",
-      "std.Path.≡"
-    ],
-    "fingerprint": "1bbda1d2390bc3536cf5150b937bfa70141ff8e7e75c50b7c54283785e07b021",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Unsafe.Allocator.Numbers",
-      "name": "half_of_all_ones"
-    },
-    "import": "from Rattle.core.specs.Lemmas.Unsafe.Allocator.Numbers {𝓁} use half_of_all_ones",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
-  },
-  {
     "id": "Rattle.core.specs.Lemmas.Unsafe.Allocator.Numbers.rounded_down",
     "name": "rounded_down",
     "area": "Rattle.core.specs",
@@ -32035,35 +31751,6 @@
     }
   },
   {
-    "id": "Rattle.core.specs.Lemmas.Unsafe.Memory.Rooms.same_outer",
-    "name": "same_outer",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Lemmas.Unsafe.Memory.Rooms",
-    "path": "rattle/library/core/specs/Lemmas/Unsafe/Memory/Rooms.antt",
-    "line": 52,
-    "statement": "{a b : Name} → Subtype b a → outer b ≡ outer a",
-    "names": [
-      "RattleOwnership.Name.Name",
-      "RattleOwnership.Name.Subtype",
-      "Rattle.core.specs.Lemmas.Unsafe.Memory.Rooms.outer",
-      "std.Path.≡"
-    ],
-    "fingerprint": "610287b45848e39b424d1ba51e1350ab821e2387ca594953e4bf2a113db9ebed",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Unsafe.Memory.Rooms",
-      "name": "same_outer"
-    },
-    "import": "from Rattle.core.specs.Lemmas.Unsafe.Memory.Rooms {𝓁} use same_outer",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
-  },
-  {
     "id": "Rattle.core.specs.Lemmas.Unsafe.Memory.SlotLayout.bytes_listed",
     "name": "bytes_listed",
     "area": "Rattle.core.specs",
@@ -32188,169 +31875,6 @@
       "name": "keeps_bytes"
     },
     "import": "from Rattle.core.specs.Lemmas.Unsafe.Memory.SlotLayout {𝓁} use keeps_bytes",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
-  },
-  {
-    "id": "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots.blanks_length",
-    "name": "blanks_length",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots",
-    "path": "rattle/library/core/specs/Lemmas/Unsafe/Memory/Slots.antt",
-    "line": 59,
-    "statement": "{A : Type 0} (count : ℕ) (blank : A) → length (repeat count blank) ≡ count",
-    "names": [
-      "native.List.length",
-      "RattleLanguage.Options.repeat",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "cf401de4d879662cfb716e535e25df0ead6ec05b62e939c981cdc78991ab70f4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots",
-      "name": "blanks_length"
-    },
-    "import": "from Rattle.core.specs.Lemmas.Unsafe.Memory.Slots {𝓁} use blanks_length",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
-  },
-  {
-    "id": "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots.full_by_clause",
-    "name": "full_by_clause",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots",
-    "path": "rattle/library/core/specs/Lemmas/Unsafe/Memory/Slots.antt",
-    "line": 82,
-    "statement": "{A : Type 0} (f : Ends → Model → A) (π : Ends) → (m : Model) → IsFull (decode f π m) → pair (left_of m) (right_of m) ≡ m",
-    "names": [
-      "RattleOwnership.Ends.Ends",
-      "Rattle.core.specs.Unsafe.Slot.IsFull",
-      "RattleOwnership.Model.Model",
-      "Rattle.core.specs.Unsafe.Slot.Owning.decode",
-      "RattleOwnership.Model.left_of",
-      "RattleOwnership.Model.pair",
-      "RattleOwnership.Model.right_of",
-      "std.Path.≡"
-    ],
-    "fingerprint": "a4e8573e3b06026924ca8cfc7a6282e17087c9b8c6f54c940e035f4ef4c31ad3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots",
-      "name": "full_by_clause"
-    },
-    "import": "from Rattle.core.specs.Lemmas.Unsafe.Memory.Slots {𝓁} use full_by_clause",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
-  },
-  {
-    "id": "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots.decoded_values",
-    "name": "decoded_values",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots",
-    "path": "rattle/library/core/specs/Lemmas/Unsafe/Memory/Slots.antt",
-    "line": 91,
-    "statement": "{A : Type 0} (f : Ends → Model → A) (π : Ends) → (ms : List Model) → AllFull ms → map (decode f π) ms ≡ filled (map (f π) (map left_of ms))",
-    "names": [
-      "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots.AllFull",
-      "RattleOwnership.Ends.Ends",
-      "std.List.List",
-      "RattleOwnership.Model.Model",
-      "Rattle.core.specs.Unsafe.Slot.Owning.decode",
-      "Rattle.core.specs.Unsafe.Slot.filled",
-      "RattleOwnership.Model.left_of",
-      "std.List.map",
-      "std.Path.≡"
-    ],
-    "fingerprint": "0c36c319f3f7a2f512a7824a17c5171cbd961e93e8080426ffd2235c6eaf08e4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots",
-      "name": "decoded_values"
-    },
-    "import": "from Rattle.core.specs.Lemmas.Unsafe.Memory.Slots {𝓁} use decoded_values",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
-  },
-  {
-    "id": "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots.decoded_full",
-    "name": "decoded_full",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots",
-    "path": "rattle/library/core/specs/Lemmas/Unsafe/Memory/Slots.antt",
-    "line": 97,
-    "statement": "{A : Type 0} (f : Ends → Model → A) (π : Ends) → (ms : List Model) → map (decode f π) (map full ms) ≡ filled (map (f π) ms)",
-    "names": [
-      "RattleOwnership.Ends.Ends",
-      "std.List.List",
-      "RattleOwnership.Model.Model",
-      "Rattle.core.specs.Unsafe.Slot.Owning.decode",
-      "Rattle.core.specs.Unsafe.Slot.filled",
-      "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots.full",
-      "std.List.map",
-      "std.Path.≡"
-    ],
-    "fingerprint": "6e890cbfa92689ea7bde2684377cdcd3efdfde6843e825366faab710304a82ec",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots",
-      "name": "decoded_full"
-    },
-    "import": "from Rattle.core.specs.Lemmas.Unsafe.Memory.Slots {𝓁} use decoded_full",
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
-  },
-  {
-    "id": "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots.decoded_vacant",
-    "name": "decoded_vacant",
-    "area": "Rattle.core.specs",
-    "module": "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots",
-    "path": "rattle/library/core/specs/Lemmas/Unsafe/Memory/Slots.antt",
-    "line": 101,
-    "statement": "{A : Type 0} (f : Ends → Model → A) (π : Ends) → (count : ℕ) → map (decode f π) (repeat count nil) ≡ vacant count",
-    "names": [
-      "RattleOwnership.Ends.Ends",
-      "RattleOwnership.Model.Model",
-      "Rattle.core.specs.Unsafe.Slot.Owning.decode",
-      "std.List.map",
-      "RattleOwnership.Model.nil",
-      "RattleLanguage.Options.repeat",
-      "Rattle.core.specs.Unsafe.Slot.vacant",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "4cc4f33be308910c73e7e600969f0bbf2f083fca0a59c0b94d711a0ab613a3f8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots",
-      "name": "decoded_vacant"
-    },
-    "import": "from Rattle.core.specs.Lemmas.Unsafe.Memory.Slots {𝓁} use decoded_vacant",
     "mount": {
       "Rattle.core.specs": "rattle/library/core/specs"
     }

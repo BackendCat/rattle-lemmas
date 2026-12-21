@@ -1,6 +1,6 @@
-// Check aliases outside anonymous sections, in a disposable copy of the
-// defining module. Named module parameters remain in scope at import time.
-// This tests the type, independently of public visibility and import spelling.
+// Check named modules through public imports, and anonymous sections in
+// other files by appending aliases outside the section in a disposable copy.
+import { alias, auditConsumers } from "./audit-consumers.mts";
 import { spawnSync } from "node:child_process";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -11,7 +11,9 @@ import { indexUpstream } from "./index-upstream.mts";
 import { checkout, root, upstream } from "./paths.mts";
 
 const audit = new Set<Upstream>();
-const { cards, projects } = indexUpstream(audit);
+const inventory = indexUpstream(audit);
+const { cards, named, projects } = inventory;
+const unavailable = auditConsumers(inventory);
 const dir = mkdtempSync(join(tmpdir(), "lemma-sections-"));
 
 function copyTree(from: string, to: string) {
@@ -37,17 +39,10 @@ try {
     copyTree(join(checkout, path, "src"), join(dir, path, "src"));
     copyFileSync(join(checkout, path, "antt-project.json"), join(dir, path, "antt-project.json"));
   }
-  const probes = cards.filter(c => audit.has(c));
+  const probes = cards.filter(c => audit.has(c) && !named.has(c));
   for (const card of probes) {
     const target = join(dir, card.path.replace(/^rattle\/library\//, "Rattle/src/"));
-    const levels: string[] = [];
-    const type = card.statement.replace(/(^|→ )\{([^{}:=]+)\} (?:→ )?/gu, (_, prefix, level) => {
-      levels.push(level);
-      return prefix;
-    });
-    const alias = "signatureProbe" + card.line;
-    const params = levels.length ? " {" + levels.join(" ") + "}" : "";
-    const text = "\n" + alias + params + " : " + type + "\n" + alias + " = " + card.name + "\n";
+    const text = "\n" + alias(card.statement, "signatureProbe" + card.line, card.name);
     // Some pinned sources are symlinks. Replace the scratch entry itself.
     writeFileSync(target + ".probe", readFileSync(target, "utf8") + text);
     renameSync(target + ".probe", target);
@@ -67,9 +62,10 @@ try {
       }
     }
   }
-  const hidden = probes.filter(c => !passed.has(c.module + ".signatureProbe" + c.line))
+  const missing = probes.filter(c => !passed.has(c.module + ".signatureProbe" + c.line));
+  const hidden = [...missing, ...unavailable]
     .map(c => c.module + "." + c.name).sort();
-  console.log(probes.length, "parameterized signatures,", hidden.length, "unavailable");
+  console.log(audit.size, "parameterized signatures,", hidden.length, "unavailable");
   writeFileSync(join(root, "data/unprintable.json"), JSON.stringify({ upstream, hidden }, null, 2) + "\n");
 } finally {
   rmSync(dir, { recursive: true, force: true });

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { harvest, stripComments } from "./harvest.mts";
+import { harvest, moduleArgs, moduleParameters, stripComments } from "./harvest.mts";
 
 test("extracts multiline signatures and private helpers with source lines", () => {
   const text = [
@@ -54,4 +54,46 @@ test("the public index prints decision procedures and omits failed section types
   const card = cards.find(c => c.name === "idx_of-le-length" && c.home === "upstream");
   assert.match(card?.statement ?? "", /idx_of dec a l ≤ length l$/);
   assert.ok(!cards.some(c => "module" in c && c.module === "std.List" && c.name === "sum-append"));
+});
+
+test("public imports instantiate multiline and instance-parameterized modules", async () => {
+  const { readIndex } = await import("./query.mts");
+  const module = (area: string, name: string) => readIndex(area)
+    .filter(c => "module" in c && c.module === name && c.home === "upstream");
+  const cards = module("M", "std.M.Indexed");
+  assert.equal(cards.length, 10);
+  const indexed = cards.find(c => c.id === "std.M.Indexed.out-hold");
+  assert.equal(indexed?.import, "from std.M.Indexed S P next use out-hold");
+  assert.equal(indexed.statement, "(i : I) (t : F M i) → out i (hold i t) ≡ t");
+  const reexport = readIndex("List").find(c => c.id === "std.List.Basic.Sublist-refl");
+  assert.equal(reexport?.import, "from std.List.Sublist {ℓ} use refl");
+  assert.equal(reexport.statement, "{ℓ'} {A : Type ℓ'} → (l : List A) → Sublist l l");
+  const casts = module("Casts", "solver_examples.Casts");
+  assert.equal(casts.length, 19);
+  for (const card of casts) {
+    assert.equal(card.import, "from solver_examples.Casts {ℓ} {R = R} ⦃F = F⦄ use " + card.name);
+  }
+});
+
+test("module imports distinguish top-level groups from binders in their types", () => {
+  const parameters = moduleParameters([
+    "mod Sub", "mod Foo {ℓ κ} {A : Type ℓ} (f g : (x : A) → A)",
+    "    (δ : A → Type κ) where", "mod _ (a : A) where",
+  ].join("\n"));
+  assert.equal(moduleArgs(parameters), " f g δ");
+  assert.equal(moduleArgs("{ℓ κ} {A : Type ℓ} ⦃p : (x : A) → B x⦄"), " {ℓ, κ} {A = A} ⦃p = p⦄");
+  assert.equal(moduleParameters("mod Sub\nmod _ (a : A) where"), "");
+});
+
+test("section records and projected values take arguments before projection", () => {
+  const [head] = harvest([
+    "mod _ (t : T) where",
+    "  pub record R (x : A) : Type 0 where",
+    "    pub a : A",
+    "  abbrev pub f : R t.x",
+    "  f = value",
+    "  pub law : (x : R t.x) → f.a ≡ x.a",
+    "  law x = refl",
+  ].join("\n"));
+  assert.equal(head.statement, "(t : T) → (x : R t t.x) → (f t).a ≡ x.a");
 });

@@ -354,7 +354,7 @@
       "module": "std.M.Indexed",
       "name": "out-hold"
     },
-    "import": "from std.M.Indexed use out-hold",
+    "import": "from std.M.Indexed S P next use out-hold",
     "mount": {
       "std": "antt/lib"
     }
@@ -384,7 +384,7 @@
       "module": "std.M.Indexed",
       "name": "hold-out"
     },
-    "import": "from std.M.Indexed use hold-out",
+    "import": "from std.M.Indexed S P next use hold-out",
     "mount": {
       "std": "antt/lib"
     }
@@ -415,7 +415,7 @@
       "module": "std.M.Indexed",
       "name": "corec-hold"
     },
-    "import": "from std.M.Indexed use corec-hold",
+    "import": "from std.M.Indexed S P next use corec-hold",
     "mount": {
       "std": "antt/lib"
     }
@@ -446,7 +446,7 @@
       "module": "std.M.Indexed",
       "name": "out-corec"
     },
-    "import": "from std.M.Indexed use out-corec",
+    "import": "from std.M.Indexed S P next use out-corec",
     "mount": {
       "std": "antt/lib"
     }
@@ -478,7 +478,7 @@
       "module": "std.M.Indexed",
       "name": "unique"
     },
-    "import": "from std.M.Indexed use unique",
+    "import": "from std.M.Indexed S P next use unique",
     "mount": {
       "std": "antt/lib"
     }
@@ -562,7 +562,7 @@
       "module": "std.M.Indexed",
       "name": "out-apo"
     },
-    "import": "from std.M.Indexed use out-apo",
+    "import": "from std.M.Indexed S P next use out-apo",
     "mount": {
       "std": "antt/lib"
     }
@@ -596,7 +596,7 @@
       "module": "std.M.Indexed",
       "name": "apo-hold"
     },
-    "import": "from std.M.Indexed use apo-hold",
+    "import": "from std.M.Indexed S P next use apo-hold",
     "mount": {
       "std": "antt/lib"
     }
@@ -630,7 +630,7 @@
       "module": "std.M.Indexed",
       "name": "apo_unique"
     },
-    "import": "from std.M.Indexed use apo_unique",
+    "import": "from std.M.Indexed S P next use apo_unique",
     "mount": {
       "std": "antt/lib"
     }
@@ -689,7 +689,7 @@
       "module": "std.M.Indexed",
       "name": "coind"
     },
-    "import": "from std.M.Indexed use coind",
+    "import": "from std.M.Indexed S P next use coind",
     "mount": {
       "std": "antt/lib"
     }
@@ -718,7 +718,7 @@
       "module": "std.M.Indexed",
       "name": "M-prop"
     },
-    "import": "from std.M.Indexed use M-prop",
+    "import": "from std.M.Indexed S P next use M-prop",
     "mount": {
       "std": "antt/lib"
     }

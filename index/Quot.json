@@ -23,7 +23,7 @@
       "module": "std.Quot",
       "name": "Quot-set"
     },
-    "import": "from std.Quot use Quot-set",
+    "import": "from std.Quot {ℓ, κ} use Quot-set",
     "mount": {
       "std": "antt/lib"
     }
@@ -55,7 +55,7 @@
       "module": "std.Quot",
       "name": "ind_beta"
     },
-    "import": "from std.Quot use ind_beta",
+    "import": "from std.Quot {ℓ, κ} use ind_beta",
     "mount": {
       "std": "antt/lib"
     }
@@ -86,7 +86,7 @@
       "module": "std.Quot",
       "name": "lift_beta"
     },
-    "import": "from std.Quot use lift_beta",
+    "import": "from std.Quot {ℓ, κ} use lift_beta",
     "mount": {
       "std": "antt/lib"
     }
@@ -119,7 +119,7 @@
       "module": "std.Quot",
       "name": "lift_prop_prop"
     },
-    "import": "from std.Quot use lift_prop_prop",
+    "import": "from std.Quot {ℓ, κ} use lift_prop_prop",
     "mount": {
       "std": "antt/lib"
     }
@@ -149,7 +149,7 @@
       "module": "std.Quot",
       "name": "Quotient-set"
     },
-    "import": "from std.Quot use Quotient-set",
+    "import": "from std.Quot {ℓ, κ} use Quotient-set",
     "mount": {
       "std": "antt/lib"
     }
@@ -180,7 +180,7 @@
       "module": "std.Quot",
       "name": "sound"
     },
-    "import": "from std.Quot use sound",
+    "import": "from std.Quot {ℓ, κ} use sound",
     "mount": {
       "std": "antt/lib"
     }
@@ -214,7 +214,7 @@
       "module": "std.Quot",
       "name": "exists_rep"
     },
-    "import": "from std.Quot use exists_rep",
+    "import": "from std.Quot {ℓ, κ} use exists_rep",
     "mount": {
       "std": "antt/lib"
     }

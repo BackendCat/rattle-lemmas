@@ -183,5 +183,35 @@
     "mount": {
       "solver": "antt/lib/solver"
     }
+  },
+  {
+    "id": "solver.OrderSearch.sound-negated",
+    "name": "sound-negated",
+    "area": "OrderSearch",
+    "module": "solver.OrderSearch",
+    "path": "antt/lib/solver/src/OrderSearch.antt",
+    "line": 566,
+    "statement": "{κ} (R : ℕ → ℕ → Type κ) (P : ℕ → Type κ) → {μ} → {A : Type μ} {a : Both} → Sound R P A a → Sound R P (¬ A) (negated a)",
+    "names": [
+      "solver.OrderSearch.Both",
+      "Sound",
+      "solver.OrderSearch.negated",
+      "¬",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "8d8d313a566a545097a8a7a8db58287fada300633bce7c7cb61e987c892fdf0a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.OrderSearch",
+      "name": "sound-negated"
+    },
+    "import": "from solver.OrderSearch use sound-negated",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
   }
 ]

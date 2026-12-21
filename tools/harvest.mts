@@ -62,21 +62,63 @@ function hasEquation(lines: Line[], i: number, indent: number, name: string): bo
   return false;
 }
 
-// In an anonymous section AnTT supplies the section parameters at each
-// reference to a sibling. Outside it only implicit parameters are inferred.
-function explicitParameters(header: string): string[] {
+// Inspect only top-level binders. A parameter's type can itself bind names.
+function parameterGroups(header: string) {
   const words = tokens(header);
-  const args: string[] = [];
+  const groups = [];
   let depth = 0;
   for (let i = 0; i < words.length; i++) {
-    if (!depth && words[i] === "(") {
-      for (let j = i + 1; j < words.length && words[j] !== ":" && !depthChange(words[j]); j++) {
-        args.push(words[j]);
-      }
+    const open = words[i];
+    if (!depth && depthChange(open) === 1) {
+      let j = i + 1;
+      while (j < words.length && words[j] !== ":" && !depthChange(words[j])) j++;
+      groups.push({ open, names: words.slice(i + 1, j), typed: words[j] === ":" });
     }
-    depth += depthChange(words[i]);
+    depth += depthChange(open);
   }
-  return args;
+  return groups;
+}
+
+// A file's own parameters can span several lines. Exclude child module
+// declarations and anonymous sections.
+export function moduleParameters(source: string): string {
+  const header = /^mod(?:ule)?[ \t]+(?!_\s)\S+\s+([({⦃].*?(?:\n[ \t]+.*?)*?)\s+where[ \t]*$/mu;
+  return clean(header.exec(source)?.[1] ?? "");
+}
+
+function explicitParameters(header: string): string[] {
+  return parameterGroups(header).filter(g => g.open === "(").flatMap(g => g.names);
+}
+
+export function moduleArgs(parameters: string): string {
+  // Let explicit values determine implicit arguments (e.g. OrderLaws O).
+  // Without explicit values supply levels, implicits and instances by name.
+  const explicit = explicitParameters(parameters);
+  if (explicit.length) return " " + explicit.join(" ");
+  return parameterGroups(parameters).flatMap(({ open, names, typed }) => {
+    if (!typed) return [" {" + names.join(", ") + "}"];
+    return names.map(n => " " + open + n + " = " + n + (open === "{" ? "}" : "⦄"));
+  }).join("");
+}
+
+// A re-export can bind a universe independently of the exporting module.
+// Keep both levels general, with distinct names in the printed statement.
+export const levelBinder = /(^|→ )\{([^{}:=]+)\} (?:→ )?/gu;
+
+export function avoidLevelCapture(statement: string, parameters: string): string {
+  const bound = new Set(parameterGroups(parameters).flatMap(g => g.names));
+  const used = new Set([...bound, ...tokens(statement)]);
+  const renames = new Map<string, string>();
+  for (const [, , group] of statement.matchAll(levelBinder)) {
+    for (const level of tokens(group)) {
+      if (!bound.has(level)) continue;
+      let fresh = level + "'";
+      while (used.has(fresh)) fresh += "'";
+      used.add(fresh);
+      renames.set(level, fresh);
+    }
+  }
+  return renames.size ? statement.replace(/[^\s(){}⦃⦄,\[\]:]+/gu, w => renames.get(w) ?? w) : statement;
 }
 
 interface Scope extends Line {
@@ -88,9 +130,11 @@ function qualify(text: string, contexts: Scope[]) {
   if (!contexts.some(c => c.locals.size)) return text;
   // Preserve precedence when a local is itself passed as an argument.
   return text.replace(/([^\s(){}⦃⦄,\[\]:]+)( \{[^{}:=]+\})?/gu, (raw, word, levels, offset) => {
-    const scope = contexts.findLast(c => c.locals.has(word));
+    const [base, ...fields] = word.split(".");
+    const scope = contexts.findLast(c => c.locals.has(base));
     if (!scope) return raw;
-    const applied = [word + (levels ?? ""), ...scope.args].join(" ");
+    const applied = [base + (levels ?? ""), ...scope.args].join(" ");
+    if (fields.length) return "(" + applied + ")." + fields.join(".");
     const before = text.slice(0, offset).trimEnd();
     return !before || /[(⦃{,:→≡≤≥≢↔<>]$/u.test(before) ? applied : "(" + applied + ")";
   });
@@ -121,6 +165,12 @@ export function harvest(source: string): Head[] {
       continue;
     }
     if (!text.includes(":") && !lines[i + 1]?.text.startsWith(":")) continue;
+    const record = /^(?:pub )?(?:record|data) (\S+)/.exec(text);
+    if (record) {
+      const section = contexts.findLast(c => /^mod(?:ule)? _ /.test(c.text));
+      if (section?.args.length) section.locals.add(record[1]);
+      continue;
+    }
     const match = declaration.exec(text);
     if (!match || !/^[:({\u2983]|^$/.test(match[3])) continue;
     const [, mods, name] = match;

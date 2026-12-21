@@ -5493,7 +5493,7 @@
     "module": "Rattle.std.crate.proofs.Collections.Hashed.Counting",
     "path": "rattle/library/std/proofs/Collections/Hashed/Counting.antt",
     "line": 83,
-    "statement": "{K V : Type 0} {eq : K → K → Bool} (keys : IsEquivalence eq) (same : V → V → Bool) → (values : IsPartialEquivalence same) → (entry : K × V) (whole part : List (K × V)) (it : Without entry whole) → value_of (eq entry.0) part ≡ none → includes eq same whole part ≡ true → includes eq same it.rest part ≡ true",
+    "statement": "{K V : Type 0} {eq : K → K → Bool} (keys : IsEquivalence eq) (same : V → V → Bool) → (values : IsPartialEquivalence same) → (entry : K × V) (whole part : List (K × V)) (it : Without keys same entry whole) → value_of (eq entry.0) part ≡ none → includes eq same whole part ≡ true → includes eq same it.rest part ≡ true",
     "names": [
       "std.Bool.Bool",
       "Rattle.core.specs.Traits.Cmp.IsEquivalence",
@@ -5507,7 +5507,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "2a63456c004aeb0a3778a1cd63e9d7987fc5adccc78cde94f5c89d3dbb37246a",
+    "fingerprint": "f346c054d43601b98675880db6bdc86029d64eb79d4264663f9902b96337a5c9",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -26789,9 +26789,10 @@
     "module": "Rattle.std.crate.proofs.System.Io.Spare",
     "path": "rattle/library/std/proofs/System/Io/Spare.antt",
     "line": 67,
-    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (p : Pointer) (capacity : ℕ) (models : List Model) → buffered U8 p capacity models ⊢ truth ((p.address + length models ≡ first_spare.address) × IsAddressable (first_spare p capacity models))",
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (p : Pointer) (capacity : ℕ) (models : List Model) → buffered U8 p capacity models ⊢ truth ((p.address + length models ≡ (first_spare p capacity models).address) × IsAddressable (first_spare p capacity models))",
     "names": [
       "Prim.Native.Nat.+",
+      ".address",
       "Rattle.core.specs.Unsafe.Memory.IsAddressable",
       "std.List.List",
       "RattleOwnership.Model.Model",
@@ -26801,7 +26802,6 @@
       "RattleOwnership.Slice.U8",
       "Rattle.alloc.specs.Lemmas.Buffers.buffered",
       "Rattle.std.crate.proofs.System.Io.Spare.first_spare",
-      "first_spare.address",
       "native.List.length",
       "RattleAssertions.Quantifiers.truth",
       "×",
@@ -26809,7 +26809,7 @@
       "std.Path.≡",
       "RattleAssertions.Assertion.⊢"
     ],
-    "fingerprint": "344d785b244218f3f130e90ec3a6ea95b2a271942f0f45cb2dff033a43c0a022",
+    "fingerprint": "5d354f3384c7a6a130bbd4124564291340f42580a2f5d4dc64c9b57278cbbb1c",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

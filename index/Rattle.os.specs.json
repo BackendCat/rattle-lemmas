@@ -224,39 +224,6 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.os.specs.Lemmas.Lock.Sharing.mutex_is",
-    "name": "mutex_is",
-    "area": "Rattle.os.specs",
-    "module": "Rattle.os.specs.Lemmas.Lock.Sharing",
-    "path": "rattle/library/os/specs/Lemmas/Lock/Sharing.antt",
-    "line": 98,
-    "statement": "⦃D : Declarations⦄ → {c T : Concrete} {v : Value} (shape : MutexShape c T) → HasType c v → (lock value : Value) × (mutex_value shape lock value ≡ v)",
-    "names": [
-      "RattleLanguage.Types.Concrete",
-      "RattleLanguage.Types.Declarations",
-      "RattleOwnership.Values.HasType",
-      "MutexShape",
-      "RattleLanguage.Value.Value",
-      "Rattle.os.specs.Lemmas.Lock.Sharing.mutex_value",
-      "×",
-      "std.Path.≡"
-    ],
-    "fingerprint": "861601bbafbf4aa5ea561bdeea144c798b6322ae566df757703042046450c2e6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
-    "sources": [],
-    "also_proved_by": 0,
-    "home": "upstream",
-    "publicRoute": {
-      "module": "Rattle.os.specs.Lemmas.Lock.Sharing",
-      "name": "mutex_is"
-    },
-    "import": "from Rattle.os.specs.Lemmas.Lock.Sharing {𝓁} use mutex_is",
-    "mount": {
-      "Rattle.os.specs": "rattle/library/os/specs"
-    }
-  },
-  {
     "id": "Rattle.os.specs.Lemmas.Lock.WordStart.halvings_of",
     "name": "halvings_of",
     "area": "Rattle.os.specs",

@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join, posix } from "node:path";
 import { disambiguate, signature, type Route, type Upstream } from "./card.ts";
-import { definitions, harvest, stripComments } from "./harvest.mts";
+import { avoidLevelCapture, definitions, harvest, moduleArgs, moduleParameters, stripComments } from "./harvest.mts";
 import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts";
 
 interface Module {
@@ -11,14 +11,8 @@ interface Module {
   area: string;
   mount: Record<string, string>;
   source: string;
-  args: string;
+  parameters: string;
   root: boolean;
-}
-
-function moduleArgs(source: string, rattle: boolean): string {
-  const params = /^mod [^_\s]\S* (.+) where$/m.exec(source)?.[1] ?? "";
-  if (rattle && params.includes("\u{1d4c1}")) return " {\u{1d4c1}}";
-  return [...params.matchAll(/\((\w+) :/g)].map(m => " " + m[1]).join("");
 }
 
 interface Project {
@@ -65,8 +59,8 @@ function modules() {
     const name = root ? prefix : prefix + "." + relative.replaceAll("/", ".");
     const source = stripComments(readFileSync(join(checkout, path), "utf8"));
     const area = lib ? relative.split("/")[0] : prefix;
-    const args = moduleArgs(source, !!crate);
-    result.push({ path, name, source, mount, area, args, root });
+    const parameters = moduleParameters(source);
+    result.push({ path, name, source, mount, area, parameters, root });
   }
   return { files: result, projects: [...projects.values()] };
 }
@@ -117,9 +111,12 @@ function publicImports(files: Module[]) {
       if (path) {
         const target = byName.get(route.module)!;
         return {
-          publicRoute: { module: path, name: route.name },
-          import: "from " + path + target.args + " use " + route.name,
-          mount: target.mount,
+          parameters: target.parameters,
+          route: {
+            publicRoute: { module: path, name: route.name },
+            import: "from " + path + moduleArgs(target.parameters) + " use " + route.name,
+            mount: target.mount,
+          },
         };
       }
       routes.push(...exports.get(key) ?? []);
@@ -135,23 +132,28 @@ export function indexUpstream(audit?: Set<Upstream>) {
   const hidden = new Set(checked?.hidden);
   const resolve = publicImports(files);
   const cards: Upstream[] = [];
+  const named = new Map<Upstream, string>();
+
   for (const file of files) {
     const names = definitions(file.source, file.name);
-    const parameterized = /^mod [^_\s]\S* .+ where$/m.test(file.source);
     for (const { name, statement, line, exported, context } of harvest(file.source)) {
-      const route = exported && resolve(file, name);
+      const resolved = exported ? resolve(file, name) : undefined;
+      const route = resolved?.route;
+      const params = file.parameters || resolved?.parameters;
+      const type = params && route ? avoidLevelCapture(statement, params) : statement;
       const card = {
         id: file.name + "." + name, name, area: file.area, module: file.name,
-        path: file.path, line, ...signature(statement, names), upstream, checked: {}, sources: [], also_proved_by: 0,
+        path: file.path, line, ...signature(type, names), upstream, checked: {}, sources: [], also_proved_by: 0,
       };
       const declaration: Upstream = route ? { ...card, home: "upstream", ...route } : { ...card, home: "upstream-hidden" };
-      if (route && (parameterized || context.some(c => /^mod(?:ule)? _ .+ where$/.test(c)))) {
+      if (route && (params || context.some(c => /^mod(?:ule)? _ .+ where$/.test(c)))) {
         audit?.add(declaration);
         if (hidden.has(file.name + "." + name)) continue;
+        if (params) named.set(declaration, params);
       }
       cards.push(declaration);
     }
   }
   disambiguate(cards);
-  return { cards, projects };
+  return { cards, projects, named };
 }

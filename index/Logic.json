@@ -1072,7 +1072,7 @@
       "module": "std.Logic.Or",
       "name": "inl"
     },
-    "import": "from std.Logic.Or use inl",
+    "import": "from std.Logic.Or {ℓ, ℓ'} use inl",
     "mount": {
       "std": "antt/lib"
     }
@@ -1100,7 +1100,7 @@
       "module": "std.Logic.Or",
       "name": "inr"
     },
-    "import": "from std.Logic.Or use inr",
+    "import": "from std.Logic.Or {ℓ, ℓ'} use inr",
     "mount": {
       "std": "antt/lib"
     }
@@ -1128,7 +1128,7 @@
       "module": "std.Logic.Or",
       "name": "imp"
     },
-    "import": "from std.Logic.Or use imp",
+    "import": "from std.Logic.Or {ℓ, ℓ'} use imp",
     "mount": {
       "std": "antt/lib"
     }
@@ -1156,7 +1156,7 @@
       "module": "std.Logic.Or",
       "name": "symm"
     },
-    "import": "from std.Logic.Or use symm",
+    "import": "from std.Logic.Or {ℓ, ℓ'} use symm",
     "mount": {
       "std": "antt/lib"
     }

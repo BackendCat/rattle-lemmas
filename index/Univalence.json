@@ -22,7 +22,7 @@
       "module": "std.Univalence",
       "name": "ua"
     },
-    "import": "from std.Univalence use ua",
+    "import": "from std.Univalence {ℓ} use ua",
     "mount": {
       "std": "antt/lib"
     }
@@ -52,7 +52,7 @@
       "module": "std.Univalence",
       "name": "ua-β"
     },
-    "import": "from std.Univalence use ua-β",
+    "import": "from std.Univalence {ℓ} use ua-β",
     "mount": {
       "std": "antt/lib"
     }
@@ -83,7 +83,7 @@
       "module": "std.Univalence",
       "name": "ua-β⁻¹"
     },
-    "import": "from std.Univalence use ua-β⁻¹",
+    "import": "from std.Univalence {ℓ} use ua-β⁻¹",
     "mount": {
       "std": "antt/lib"
     }
@@ -111,7 +111,7 @@
       "module": "std.Univalence",
       "name": "iso_to_path"
     },
-    "import": "from std.Univalence use iso_to_path",
+    "import": "from std.Univalence {ℓ} use iso_to_path",
     "mount": {
       "std": "antt/lib"
     }
@@ -141,7 +141,7 @@
       "module": "std.Univalence",
       "name": "ua-unglue_path"
     },
-    "import": "from std.Univalence use ua-unglue_path",
+    "import": "from std.Univalence {ℓ} use ua-unglue_path",
     "mount": {
       "std": "antt/lib"
     }
@@ -172,7 +172,7 @@
       "module": "std.Univalence",
       "name": "ua_path_p_iso"
     },
-    "import": "from std.Univalence use ua_path_p_iso",
+    "import": "from std.Univalence {ℓ} use ua_path_p_iso",
     "mount": {
       "std": "antt/lib"
     }
@@ -200,7 +200,7 @@
       "module": "std.Univalence",
       "name": "path_to_equiv"
     },
-    "import": "from std.Univalence use path_to_equiv",
+    "import": "from std.Univalence {ℓ} use path_to_equiv",
     "mount": {
       "std": "antt/lib"
     }
@@ -230,7 +230,7 @@
       "module": "std.Univalence",
       "name": "path_to_equiv_refl"
     },
-    "import": "from std.Univalence use path_to_equiv_refl",
+    "import": "from std.Univalence {ℓ} use path_to_equiv_refl",
     "mount": {
       "std": "antt/lib"
     }
@@ -260,7 +260,7 @@
       "module": "std.Univalence",
       "name": "path_to_equiv-ua"
     },
-    "import": "from std.Univalence use path_to_equiv-ua",
+    "import": "from std.Univalence {ℓ} use path_to_equiv-ua",
     "mount": {
       "std": "antt/lib"
     }
@@ -289,7 +289,7 @@
       "module": "std.Univalence",
       "name": "equiv_contr"
     },
-    "import": "from std.Univalence use equiv_contr",
+    "import": "from std.Univalence {ℓ} use equiv_contr",
     "mount": {
       "std": "antt/lib"
     }
@@ -319,7 +319,7 @@
       "module": "std.Univalence",
       "name": "contr_singl_equiv"
     },
-    "import": "from std.Univalence use contr_singl_equiv",
+    "import": "from std.Univalence {ℓ} use contr_singl_equiv",
     "mount": {
       "std": "antt/lib"
     }
@@ -349,7 +349,7 @@
       "module": "std.Univalence",
       "name": "equiv_j-id_equiv"
     },
-    "import": "from std.Univalence use equiv_j-id_equiv",
+    "import": "from std.Univalence {ℓ} use equiv_j-id_equiv",
     "mount": {
       "std": "antt/lib"
     }
@@ -380,7 +380,7 @@
       "module": "std.Univalence",
       "name": "ua-path_to_equiv_refl"
     },
-    "import": "from std.Univalence use ua-path_to_equiv_refl",
+    "import": "from std.Univalence {ℓ} use ua-path_to_equiv_refl",
     "mount": {
       "std": "antt/lib"
     }
@@ -410,7 +410,7 @@
       "module": "std.Univalence",
       "name": "ua-id_equiv"
     },
-    "import": "from std.Univalence use ua-id_equiv",
+    "import": "from std.Univalence {ℓ} use ua-id_equiv",
     "mount": {
       "std": "antt/lib"
     }
@@ -439,7 +439,7 @@
       "module": "std.Univalence",
       "name": "ua-path_to_equiv"
     },
-    "import": "from std.Univalence use ua-path_to_equiv",
+    "import": "from std.Univalence {ℓ} use ua-path_to_equiv",
     "mount": {
       "std": "antt/lib"
     }
@@ -468,7 +468,7 @@
       "module": "std.Univalence",
       "name": "univalence_iso"
     },
-    "import": "from std.Univalence use univalence_iso",
+    "import": "from std.Univalence {ℓ} use univalence_iso",
     "mount": {
       "std": "antt/lib"
     }
@@ -496,7 +496,7 @@
       "module": "std.Univalence",
       "name": "univalence"
     },
-    "import": "from std.Univalence use univalence",
+    "import": "from std.Univalence {ℓ} use univalence",
     "mount": {
       "std": "antt/lib"
     }
@@ -527,7 +527,7 @@
       "module": "std.Univalence",
       "name": "ua-inv_equiv"
     },
-    "import": "from std.Univalence use ua-inv_equiv",
+    "import": "from std.Univalence {ℓ} use ua-inv_equiv",
     "mount": {
       "std": "antt/lib"
     }
@@ -558,7 +558,7 @@
       "module": "std.Univalence",
       "name": "ua-comp_equiv"
     },
-    "import": "from std.Univalence use ua-comp_equiv",
+    "import": "from std.Univalence {ℓ} use ua-comp_equiv",
     "mount": {
       "std": "antt/lib"
     }

@@ -5,8 +5,9 @@ import { writeIndex } from "./index-files.mts";
 import { indexEcosystem } from "./index-ecosystem.mts";
 import { indexUpstream } from "./index-upstream.mts";
 
-const { cards: declarations, projects } = indexUpstream();
-const families = indexEcosystem(declarations);
+export const inventory = indexUpstream();
+const { cards: declarations, projects } = inventory;
+export const families = indexEcosystem(declarations);
 const registry = indexRegistry(declarations, families);
 const answers = checkedAnswers(declarations, registry);
 writeIndex(declarations, projects, families, registry, answers);

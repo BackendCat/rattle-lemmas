@@ -2024,7 +2024,7 @@
     "module": "Rattle.std.specs.Lemmas.Hashed",
     "path": "rattle/library/std/specs/Lemmas/Hashed.antt",
     "line": 214,
-    "statement": "{K V : Type 0} (eq : K → K → Bool) → {A : Type 0} (key : A → K) (adds eq : Map K V → A → Map K V → Type 0) (each : (old : Map K V) (x : A) (new : Map K V) → adds eq old x new → Admits (key x) old new) → (old : Map K V) (xs : List A) (new : Map K V) → Takes (AlwaysTakes (adds eq)) old xs new → (other : K) → lookup_key old (eq other) ≡ none → lookup_key new (eq other) ≡ first_key key (eq other) xs",
+    "statement": "{K V : Type 0} (eq : K → K → Bool) → {A : Type 0} (key : A → K) (adds eq : Map K V → A → Map K V → Type 0) (each : (old : Map K V) (x : A) (new : Map K V) → adds eq old x new → Admits eq (key x) old new) → (old : Map K V) (xs : List A) (new : Map K V) → Takes (AlwaysTakes (adds eq)) old xs new → (other : K) → lookup_key old (eq other) ≡ none → lookup_key new (eq other) ≡ first_key key (eq other) xs",
     "names": [
       "Admits",
       "Rattle.core.specs.Traits.Iterator.Accumulate.AlwaysTakes",
@@ -2037,7 +2037,7 @@
       "std.Option.none",
       "std.Path.≡"
     ],
-    "fingerprint": "edde6ff19602d33f0b21e59787a2ea06228e0f300d6c0d4b20bbdf9f189cfa38",
+    "fingerprint": "9aa9c7a11b229a55e2b497c73b53751f3f39f5c29b436e844c97d323e1b847be",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -2051,7 +2051,7 @@
     "module": "Rattle.std.specs.Lemmas.Hashed",
     "path": "rattle/library/std/specs/Lemmas/Hashed.antt",
     "line": 226,
-    "statement": "{K V : Type 0} (eq : K → K → Bool) → {A : Type 0} (key : A → K) (adds eq : Map K V → A → Map K V → Type 0) (each : (old : Map K V) (x : A) (new : Map K V) → adds eq old x new → Admits (key x) old new) → {ℓ} → {S : Type 0} (steps : Steps {ℓ} S A) (source : S) (result : Map K V) → Collects (AlwaysTakes (adds eq)) steps StartsEmpty source result → (xs : List A) × Drains steps source xs × ((other : K) → lookup_key result (eq other) ≡ first_key key (eq other) xs)",
+    "statement": "{K V : Type 0} (eq : K → K → Bool) → {A : Type 0} (key : A → K) (adds eq : Map K V → A → Map K V → Type 0) (each : (old : Map K V) (x : A) (new : Map K V) → adds eq old x new → Admits eq (key x) old new) → {ℓ} → {S : Type 0} (steps : Steps {ℓ} S A) (source : S) (result : Map K V) → Collects (AlwaysTakes (adds eq)) steps StartsEmpty source result → (xs : List A) × Drains steps source xs × ((other : K) → lookup_key result (eq other) ≡ first_key key (eq other) xs)",
     "names": [
       "Admits",
       "Rattle.core.specs.Traits.Iterator.Accumulate.AlwaysTakes",
@@ -2067,7 +2067,7 @@
       "×",
       "std.Path.≡"
     ],
-    "fingerprint": "c0bd8ff31c4a5bcb93dace0729d62aef7178b141ab0354313dbb972500087eab",
+    "fingerprint": "683865450db91671e0eccc16116958779f23250fd710c35a4df172089d1e203f",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -3498,7 +3498,7 @@
     "module": "Rattle.std.specs.Lemmas.Numbers",
     "path": "rattle/library/std/specs/Lemmas/Numbers.antt",
     "line": 312,
-    "statement": "(n : ℕ) → {before after closed opened its_owner : ℕ} (own : ℕ) → (o u c : Bool) → u ≡ true → Change before after o u c → Has before closed opened its_owner own → (its_owner ≡ own) × closed < opened",
+    "statement": "(n : ℕ) → {before after closed opened its_owner : ℕ} (own : ℕ) → (o u c : Bool) → u ≡ true → Change before after o u c → Has n before closed opened its_owner own → (its_owner ≡ own) × closed < opened",
     "names": [
       "Prim.Native.Nat.<",
       "std.Bool.Bool",
@@ -3509,7 +3509,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Path.≡"
     ],
-    "fingerprint": "8855a3002b70f7e226fbf5e957f3dad1f00e195dbeae4ce92e0f977dcd527e1f",
+    "fingerprint": "248e69ee8e7eb0041a0f68cee4d914a2d04dad433027946f4e6ded87f5c84300",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -3747,7 +3747,7 @@
     "module": "Rattle.std.specs.Lemmas.Numbers",
     "path": "rattle/library/std/specs/Lemmas/Numbers.antt",
     "line": 521,
-    "statement": "(n : ℕ) → {later : List Event} → OneAtATime later → (earlier : List Event) → times_removed n earlier ≤ count (closes n) (calls_of earlier) → is_unraced_after n earlier later ≡ true",
+    "statement": "(n : ℕ) → {later : List Event} → OneAtATime n later → (earlier : List Event) → times_removed n earlier ≤ count (closes n) (calls_of earlier) → is_unraced_after n earlier later ≡ true",
     "names": [
       "RattleDenotation.Platform.Event",
       "std.List.List",
@@ -3762,7 +3762,7 @@
       "std.Path.≡",
       "Prim.Native.Nat.≤"
     ],
-    "fingerprint": "790df08875df868b57a5578b7bc5bc3808e67ad4b5789d92fcded08be8e07c4d",
+    "fingerprint": "53c5d9fb9990f586c9e2d429b9073d54455a39f2012a16dc6ab6111943ed2031",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],

@@ -26,7 +26,7 @@
       "module": "solver_examples.Adapter",
       "name": "char_zero"
     },
-    "import": "from solver_examples.Adapter use char_zero",
+    "import": "from solver_examples.Adapter {ℓ} {R = R} use char_zero",
     "mount": {
       "solver_examples": "antt/lib/solver/examples"
     }
@@ -55,7 +55,7 @@
       "module": "solver_examples.Adapter",
       "name": "nsmul-eq"
     },
-    "import": "from solver_examples.Adapter use nsmul-eq",
+    "import": "from solver_examples.Adapter {ℓ} {R = R} use nsmul-eq",
     "mount": {
       "solver_examples": "antt/lib/solver/examples"
     }

@@ -64,7 +64,7 @@
     "module": "solver.Tauto",
     "path": "antt/lib/solver/src/Tauto.antt",
     "line": 136,
-    "statement": "{κ} (V : ℕ → Type κ) → {μ} → {A : Type μ} {a : Step} → Sound A a → Sound (¬ A) (negated a)",
+    "statement": "{κ} (V : ℕ → Type κ) → {μ} → {A : Type μ} {a : Step} → Sound V A a → Sound V (¬ A) (negated a)",
     "names": [
       "Sound",
       "solver.Tauto.Step",
@@ -72,7 +72,7 @@
       "¬",
       "Prim.Native.Nat.ℕ"
     ],
-    "fingerprint": "8b802891472b8ca66fce251aef10280d47053e25e7de5ebaa1bee26c4470bdab",
+    "fingerprint": "e8bb31f66ee3846165bbcf7b7f40516851cf04fa54eddc2fda17e1aac94ff08b",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
@@ -86,7 +86,7 @@
     "module": "solver.Tauto",
     "path": "antt/lib/solver/src/Tauto.antt",
     "line": 157,
-    "statement": "{κ} (V : ℕ → Type κ) → {μ} → {A B : Type μ} {a b : Step} → Sound A a → Sound B b → Sound (A ↔ B) (equiv a b)",
+    "statement": "{κ} (V : ℕ → Type κ) → {μ} → {A B : Type μ} {a b : Step} → Sound V A a → Sound V B b → Sound V (A ↔ B) (equiv a b)",
     "names": [
       "Sound",
       "solver.Tauto.Step",
@@ -94,7 +94,7 @@
       "Prim.Native.Nat.ℕ",
       "std.Logic.↔"
     ],
-    "fingerprint": "f03d8cd5597334a5c10a0f75f723bde0087c438d60dab17f32018340429c3165",
+    "fingerprint": "3559b2c7f45bf81173c0a7bbd3d4de7621d59c870cf74f77c1c6f20ad05e1a19",
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "checked": {},
     "sources": [],
