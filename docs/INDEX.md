@@ -44,3 +44,20 @@ identifies a repository, commit, path and line. The optional refresh command
 reviewed.json, sample.json, heads.json, files.json and the pinned clones.
 The snapshot reads file SPDX headers and falls back to known root licence
 texts. Unknown and custom licences stay link only. No proofs are stored.
+
+## Search
+
+```sh
+npx tsx tools/find.mts --name length-take
+npx tsx tools/find.mts --names length,take
+npx tsx tools/find.mts --statement '(xs : List A) → length (reverse xs) ≡ length xs'
+```
+
+The CLI returns up to five JSON results. The shared function
+`createQuery(readIndex())` prepares a reusable search over declarations and
+unmatched families. It ignores reviewed links, provenance and owner counts
+when ranking. An exact fingerprint wins, followed by matching statement
+shapes and then name overlap. Shape matching ignores binder grouping and
+recognizes simple equality reversals and implications of an equivalence.
+Unqualified searches prefer native over std on ties. Specify qualified
+names to distinguish definitions when calculating a fingerprint.
