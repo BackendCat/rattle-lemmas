@@ -1,6 +1,6 @@
 [
   {
-    "id": "std.M.out-hold@41",
+    "id": "std.M.out-hold",
     "name": "out-hold",
     "area": "M",
     "module": "std.M",
@@ -30,7 +30,7 @@
     }
   },
   {
-    "id": "std.M.hold-out@45",
+    "id": "std.M.hold-out",
     "name": "hold-out",
     "area": "M",
     "module": "std.M",
@@ -59,7 +59,7 @@
     }
   },
   {
-    "id": "std.M.out-corec@54",
+    "id": "std.M.out-corec",
     "name": "out-corec",
     "area": "M",
     "module": "std.M",
@@ -89,7 +89,7 @@
     }
   },
   {
-    "id": "std.M.corec-hold@58",
+    "id": "std.M.corec-hold",
     "name": "corec-hold",
     "area": "M",
     "module": "std.M",
@@ -119,7 +119,7 @@
     }
   },
   {
-    "id": "std.M.unique@62",
+    "id": "std.M.unique",
     "name": "unique",
     "area": "M",
     "module": "std.M",
@@ -150,7 +150,7 @@
     }
   },
   {
-    "id": "std.M.out-apo@74",
+    "id": "std.M.out-apo",
     "name": "out-apo",
     "area": "M",
     "module": "std.M",
@@ -183,7 +183,7 @@
     }
   },
   {
-    "id": "std.M.apo-hold@78",
+    "id": "std.M.apo-hold",
     "name": "apo-hold",
     "area": "M",
     "module": "std.M",
@@ -216,7 +216,7 @@
     }
   },
   {
-    "id": "std.M.apo_unique@82",
+    "id": "std.M.apo_unique",
     "name": "apo_unique",
     "area": "M",
     "module": "std.M",
@@ -249,7 +249,7 @@
     }
   },
   {
-    "id": "std.M.coind@93",
+    "id": "std.M.coind",
     "name": "coind",
     "area": "M",
     "module": "std.M",
@@ -280,7 +280,7 @@
     }
   },
   {
-    "id": "std.M.M-prop@101",
+    "id": "std.M.M-prop",
     "name": "M-prop",
     "area": "M",
     "module": "std.M",
@@ -307,7 +307,7 @@
     }
   },
   {
-    "id": "std.M.Indexed.seal-unseal@28",
+    "id": "std.M.Indexed.seal-unseal",
     "name": "seal-unseal",
     "area": "M",
     "module": "std.M.Indexed",
@@ -329,7 +329,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.out-hold@41",
+    "id": "std.M.Indexed.out-hold",
     "name": "out-hold",
     "area": "M",
     "module": "std.M.Indexed",
@@ -360,7 +360,7 @@
     }
   },
   {
-    "id": "std.M.Indexed.hold-out@46",
+    "id": "std.M.Indexed.hold-out",
     "name": "hold-out",
     "area": "M",
     "module": "std.M.Indexed",
@@ -390,7 +390,7 @@
     }
   },
   {
-    "id": "std.M.Indexed.corec-hold@56",
+    "id": "std.M.Indexed.corec-hold",
     "name": "corec-hold",
     "area": "M",
     "module": "std.M.Indexed",
@@ -421,7 +421,7 @@
     }
   },
   {
-    "id": "std.M.Indexed.out-corec@60",
+    "id": "std.M.Indexed.out-corec",
     "name": "out-corec",
     "area": "M",
     "module": "std.M.Indexed",
@@ -452,7 +452,7 @@
     }
   },
   {
-    "id": "std.M.Indexed.unique@63",
+    "id": "std.M.Indexed.unique",
     "name": "unique",
     "area": "M",
     "module": "std.M.Indexed",
@@ -484,7 +484,7 @@
     }
   },
   {
-    "id": "std.M.Indexed.stops@85",
+    "id": "std.M.Indexed.stops",
     "name": "stops",
     "area": "M",
     "module": "std.M.Indexed",
@@ -509,7 +509,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.goes_on@90",
+    "id": "std.M.Indexed.goes_on",
     "name": "goes_on",
     "area": "M",
     "module": "std.M.Indexed",
@@ -534,7 +534,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.out-apo@95",
+    "id": "std.M.Indexed.out-apo",
     "name": "out-apo",
     "area": "M",
     "module": "std.M.Indexed",
@@ -568,7 +568,7 @@
     }
   },
   {
-    "id": "std.M.Indexed.apo-hold@99",
+    "id": "std.M.Indexed.apo-hold",
     "name": "apo-hold",
     "area": "M",
     "module": "std.M.Indexed",
@@ -602,7 +602,7 @@
     }
   },
   {
-    "id": "std.M.Indexed.apo_unique@102",
+    "id": "std.M.Indexed.apo_unique",
     "name": "apo_unique",
     "area": "M",
     "module": "std.M.Indexed",
@@ -636,7 +636,7 @@
     }
   },
   {
-    "id": "std.M.Indexed.commutes@111",
+    "id": "std.M.Indexed.commutes",
     "name": "commutes",
     "area": "M",
     "module": "std.M.Indexed",
@@ -662,7 +662,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.coind@121",
+    "id": "std.M.Indexed.coind",
     "name": "coind",
     "area": "M",
     "module": "std.M.Indexed",
@@ -695,7 +695,7 @@
     }
   },
   {
-    "id": "std.M.Indexed.M-prop@131",
+    "id": "std.M.Indexed.M-prop",
     "name": "M-prop",
     "area": "M",
     "module": "std.M.Indexed",
@@ -724,7 +724,7 @@
     }
   },
   {
-    "id": "std.M.Indexed.square@143",
+    "id": "std.M.Indexed.square",
     "name": "square",
     "area": "M",
     "module": "std.M.Indexed",
@@ -748,7 +748,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.Chain.hold_coh@33",
+    "id": "std.M.Indexed.Chain.hold_coh",
     "name": "hold_coh",
     "area": "M",
     "module": "std.M.Indexed.Chain",
@@ -773,7 +773,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.Chain.co_coh@45",
+    "id": "std.M.Indexed.Chain.co_coh",
     "name": "co_coh",
     "area": "M",
     "module": "std.M.Indexed.Chain",
@@ -797,7 +797,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.Chain.cu_at@52",
+    "id": "std.M.Indexed.Chain.cu_at",
     "name": "cu_at",
     "area": "M",
     "module": "std.M.Indexed.Chain",
@@ -822,7 +822,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.Chain.cu_coh@56",
+    "id": "std.M.Indexed.Chain.cu_coh",
     "name": "cu_coh",
     "area": "M",
     "module": "std.M.Indexed.Chain",
@@ -851,7 +851,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.Chain.corec-hold@64",
+    "id": "std.M.Indexed.Chain.corec-hold",
     "name": "corec-hold",
     "area": "M",
     "module": "std.M.Indexed.Chain",
@@ -874,7 +874,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.Final.al@14",
+    "id": "std.M.Indexed.Final.al",
     "name": "al",
     "area": "M",
     "module": "std.M.Indexed.Final",
@@ -900,7 +900,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.Final.be@21",
+    "id": "std.M.Indexed.Final.be",
     "name": "be",
     "area": "M",
     "module": "std.M.Indexed.Final",
@@ -930,7 +930,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.Final.unique@38",
+    "id": "std.M.Indexed.Final.unique",
     "name": "unique",
     "area": "M",
     "module": "std.M.Indexed.Final",
@@ -954,7 +954,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.Lambek.glue_coh@24",
+    "id": "std.M.Indexed.Lambek.glue_coh",
     "name": "glue_coh",
     "area": "M",
     "module": "std.M.Indexed.Lambek",
@@ -979,7 +979,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.Lambek.go_at@37",
+    "id": "std.M.Indexed.Lambek.go_at",
     "name": "go_at",
     "area": "M",
     "module": "std.M.Indexed.Lambek",
@@ -1003,7 +1003,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.Lambek.go_coh@41",
+    "id": "std.M.Indexed.Lambek.go_coh",
     "name": "go_coh",
     "area": "M",
     "module": "std.M.Indexed.Lambek",
@@ -1031,7 +1031,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.Lambek.glue_of@49",
+    "id": "std.M.Indexed.Lambek.glue_of",
     "name": "glue_of",
     "area": "M",
     "module": "std.M.Indexed.Lambek",
@@ -1054,7 +1054,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.Lambek.rr@53",
+    "id": "std.M.Indexed.Lambek.rr",
     "name": "rr",
     "area": "M",
     "module": "std.M.Indexed.Lambek",
@@ -1075,7 +1075,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.Lambek.qq@57",
+    "id": "std.M.Indexed.Lambek.qq",
     "name": "qq",
     "area": "M",
     "module": "std.M.Indexed.Lambek",
@@ -1099,7 +1099,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.Lambek.zp@63",
+    "id": "std.M.Indexed.Lambek.zp",
     "name": "zp",
     "area": "M",
     "module": "std.M.Indexed.Lambek",
@@ -1120,7 +1120,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.Lambek.zp-zc@67",
+    "id": "std.M.Indexed.Lambek.zp-zc",
     "name": "zp-zc",
     "area": "M",
     "module": "std.M.Indexed.Lambek",
@@ -1143,7 +1143,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.Lambek.out-hold@82",
+    "id": "std.M.Indexed.Lambek.out-hold",
     "name": "out-hold",
     "area": "M",
     "module": "std.M.Indexed.Lambek",
@@ -1166,7 +1166,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.Lambek.hg_at@87",
+    "id": "std.M.Indexed.Lambek.hg_at",
     "name": "hg_at",
     "area": "M",
     "module": "std.M.Indexed.Lambek",
@@ -1193,7 +1193,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.Lambek.hg_coh@91",
+    "id": "std.M.Indexed.Lambek.hg_coh",
     "name": "hg_coh",
     "area": "M",
     "module": "std.M.Indexed.Lambek",
@@ -1225,7 +1225,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.M.Indexed.Lambek.hold-out@99",
+    "id": "std.M.Indexed.Lambek.hold-out",
     "name": "hold-out",
     "area": "M",
     "module": "std.M.Indexed.Lambek",

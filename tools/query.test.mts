@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createQuery, readIndex, withStatus } from "./query.mts";
 import { describe } from "./shape.mts";
+import { disambiguate } from "./card.ts";
 
 const cards = readIndex();
 const query = createQuery(cards);
@@ -61,7 +62,7 @@ test("public aliases resolve to one card and separate proofs prefer a public rou
   assert.deepEqual(alias.publicRoute, { module: "std.List.Sublist", name: "refl" });
   assert.equal("module" in alias && alias.module, "std.List.Basic");
   assert.equal(createQuery([alias])({ name: "refl" })[0].id, alias.id);
-  assert.equal(query({ name: "std.List.append_assoc" })[0].id, "std.List.Basic.append_assoc@30");
+  assert.equal(query({ name: "std.List.append_assoc" })[0].id, "std.List.Basic.append_assoc");
   for (const name of ["add-zero", "lt_irrefl", "mod-le"]) {
     const target = cards.find(c => c.import === "from native.Nat use " + name)!;
     const answers = query({ fingerprint: target.fingerprint });
@@ -132,4 +133,18 @@ test("upstream status follows exact imports exercised by accepted lines", () => 
   }
   assert.equal(query({ name: "native.List.drop-take" })[0].status, "accepted");
   assert.ok(cards.some(c => c.home === "link-only"));
+});
+
+test("upstream and tactic ids are unique across line changes and duplicate names", () => {
+  assert.equal(new Set(cards.map(c => c.id)).size, cards.length);
+  const named = cards.filter(c => "path" in c || c.home === "tactic");
+  const shifted = named.map(c => ({
+    id: ("module" in c ? c.module : "tactic") + "." + c.name,
+    fingerprint: c.fingerprint, line: "line" in c ? c.line + 100 : undefined,
+  }));
+  disambiguate(shifted);
+  assert.deepEqual(shifted.map(c => c.id), named.map(c => c.id));
+  assert.ok(named.some(c => c.id === "native.List.drop-take"));
+  assert.ok(named.some(c => c.id === "tactic.and-left"));
+  assert.equal(named.filter(c => c.id.startsWith("tactic.side~")).length, 2);
 });

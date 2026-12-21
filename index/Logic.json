@@ -1,6 +1,6 @@
 [
   {
-    "id": "std.Logic.↔_prop@53",
+    "id": "std.Logic.↔_prop",
     "name": "↔_prop",
     "area": "Logic",
     "module": "std.Logic",
@@ -27,7 +27,7 @@
     }
   },
   {
-    "id": "std.Logic.eq_comm@57",
+    "id": "std.Logic.eq_comm",
     "name": "eq_comm",
     "area": "Logic",
     "module": "std.Logic",
@@ -54,7 +54,7 @@
     }
   },
   {
-    "id": "std.Logic.Ne-symm@61",
+    "id": "std.Logic.Ne-symm",
     "name": "Ne-symm",
     "area": "Logic",
     "module": "std.Logic",
@@ -80,7 +80,7 @@
     }
   },
   {
-    "id": "std.Logic.ne_comm@65",
+    "id": "std.Logic.ne_comm",
     "name": "ne_comm",
     "area": "Logic",
     "module": "std.Logic",
@@ -107,7 +107,7 @@
     }
   },
   {
-    "id": "std.Logic.∨₁_prop@100",
+    "id": "std.Logic.∨₁_prop",
     "name": "∨₁_prop",
     "area": "Logic",
     "module": "std.Logic",
@@ -134,7 +134,7 @@
     }
   },
   {
-    "id": "std.Logic.or_comm@104",
+    "id": "std.Logic.or_comm",
     "name": "or_comm",
     "area": "Logic",
     "module": "std.Logic",
@@ -161,7 +161,7 @@
     }
   },
   {
-    "id": "std.Logic.not-or@108",
+    "id": "std.Logic.not-or",
     "name": "not-or",
     "area": "Logic",
     "module": "std.Logic",
@@ -190,7 +190,7 @@
     }
   },
   {
-    "id": "std.Logic.or_iff_left_of_imp@112",
+    "id": "std.Logic.or_iff_left_of_imp",
     "name": "or_iff_left_of_imp",
     "area": "Logic",
     "module": "std.Logic",
@@ -218,7 +218,7 @@
     }
   },
   {
-    "id": "std.Logic.or_iff_right_of_imp@115",
+    "id": "std.Logic.or_iff_right_of_imp",
     "name": "or_iff_right_of_imp",
     "area": "Logic",
     "module": "std.Logic",
@@ -246,7 +246,7 @@
     }
   },
   {
-    "id": "std.Logic.true-and@120",
+    "id": "std.Logic.true-and",
     "name": "true-and",
     "area": "Logic",
     "module": "std.Logic",
@@ -274,7 +274,7 @@
     }
   },
   {
-    "id": "std.Logic.and-true@123",
+    "id": "std.Logic.and-true",
     "name": "and-true",
     "area": "Logic",
     "module": "std.Logic",
@@ -302,7 +302,7 @@
     }
   },
   {
-    "id": "std.Logic.implies_true@126",
+    "id": "std.Logic.implies_true",
     "name": "implies_true",
     "area": "Logic",
     "module": "std.Logic",
@@ -329,7 +329,7 @@
     }
   },
   {
-    "id": "std.Logic.true_implies@129",
+    "id": "std.Logic.true_implies",
     "name": "true_implies",
     "area": "Logic",
     "module": "std.Logic",
@@ -356,7 +356,7 @@
     }
   },
   {
-    "id": "std.Logic.∥∥₁_prop@136",
+    "id": "std.Logic.∥∥₁_prop",
     "name": "∥∥₁_prop",
     "area": "Logic",
     "module": "std.Logic",
@@ -384,7 +384,7 @@
     }
   },
   {
-    "id": "std.Logic.apply_dite@180",
+    "id": "std.Logic.apply_dite",
     "name": "apply_dite",
     "area": "Logic",
     "module": "std.Logic",
@@ -413,7 +413,7 @@
     }
   },
   {
-    "id": "std.Logic.apply_ite@186",
+    "id": "std.Logic.apply_ite",
     "name": "apply_ite",
     "area": "Logic",
     "module": "std.Logic",
@@ -441,7 +441,7 @@
     }
   },
   {
-    "id": "std.Logic.dif_pos@192",
+    "id": "std.Logic.dif_pos",
     "name": "dif_pos",
     "area": "Logic",
     "module": "std.Logic",
@@ -471,7 +471,7 @@
     }
   },
   {
-    "id": "std.Logic.dif_neg@198",
+    "id": "std.Logic.dif_neg",
     "name": "dif_neg",
     "area": "Logic",
     "module": "std.Logic",
@@ -500,7 +500,7 @@
     }
   },
   {
-    "id": "std.Logic.if_pos@203",
+    "id": "std.Logic.if_pos",
     "name": "if_pos",
     "area": "Logic",
     "module": "std.Logic",
@@ -528,7 +528,7 @@
     }
   },
   {
-    "id": "std.Logic.if_neg@207",
+    "id": "std.Logic.if_neg",
     "name": "if_neg",
     "area": "Logic",
     "module": "std.Logic",
@@ -557,7 +557,7 @@
     }
   },
   {
-    "id": "std.Logic.Dec-prop@216",
+    "id": "std.Logic.Dec-prop",
     "name": "Dec-prop",
     "area": "Logic",
     "module": "std.Logic",
@@ -584,7 +584,7 @@
     }
   },
   {
-    "id": "std.Logic.Lift-prop@230",
+    "id": "std.Logic.Lift-prop",
     "name": "Lift-prop",
     "area": "Logic",
     "module": "std.Logic",
@@ -611,7 +611,7 @@
     }
   },
   {
-    "id": "std.Logic.Empty-prop@236",
+    "id": "std.Logic.Empty-prop",
     "name": "Empty-prop",
     "area": "Logic",
     "module": "std.Logic",
@@ -638,7 +638,7 @@
     }
   },
   {
-    "id": "std.Logic.eq-Equivalence@253",
+    "id": "std.Logic.eq-Equivalence",
     "name": "eq-Equivalence",
     "area": "Logic",
     "module": "std.Logic",
@@ -666,7 +666,7 @@
     }
   },
   {
-    "id": "std.Logic.Dec.em@18",
+    "id": "std.Logic.Dec.em",
     "name": "em",
     "area": "Logic",
     "module": "std.Logic.Dec",
@@ -694,7 +694,7 @@
     }
   },
   {
-    "id": "std.Logic.Dec.not-not@23",
+    "id": "std.Logic.Dec.not-not",
     "name": "not-not",
     "area": "Logic",
     "module": "std.Logic.Dec",
@@ -722,7 +722,7 @@
     }
   },
   {
-    "id": "std.Logic.Dec.or_iff_not_imp_left@28",
+    "id": "std.Logic.Dec.or_iff_not_imp_left",
     "name": "or_iff_not_imp_left",
     "area": "Logic",
     "module": "std.Logic.Dec",
@@ -752,7 +752,7 @@
     }
   },
   {
-    "id": "std.Logic.Dec.or_iff_not_imp_right@35",
+    "id": "std.Logic.Dec.or_iff_not_imp_right",
     "name": "or_iff_not_imp_right",
     "area": "Logic",
     "module": "std.Logic.Dec",
@@ -782,7 +782,7 @@
     }
   },
   {
-    "id": "std.Logic.Dec.or@47",
+    "id": "std.Logic.Dec.or",
     "name": "or",
     "area": "Logic",
     "module": "std.Logic.Dec",
@@ -809,7 +809,7 @@
     }
   },
   {
-    "id": "std.Logic.Dec.not@52",
+    "id": "std.Logic.Dec.not",
     "name": "not",
     "area": "Logic",
     "module": "std.Logic.Dec",
@@ -836,7 +836,7 @@
     }
   },
   {
-    "id": "std.Logic.Iff.rfl@14",
+    "id": "std.Logic.Iff.rfl",
     "name": "rfl",
     "area": "Logic",
     "module": "std.Logic.Iff",
@@ -862,7 +862,7 @@
     }
   },
   {
-    "id": "std.Logic.Iff.symm@18",
+    "id": "std.Logic.Iff.symm",
     "name": "symm",
     "area": "Logic",
     "module": "std.Logic.Iff",
@@ -888,7 +888,7 @@
     }
   },
   {
-    "id": "std.Logic.Iff.trans@22",
+    "id": "std.Logic.Iff.trans",
     "name": "trans",
     "area": "Logic",
     "module": "std.Logic.Iff",
@@ -914,7 +914,7 @@
     }
   },
   {
-    "id": "std.Logic.Iff.not@26",
+    "id": "std.Logic.Iff.not",
     "name": "not",
     "area": "Logic",
     "module": "std.Logic.Iff",
@@ -941,7 +941,7 @@
     }
   },
   {
-    "id": "std.Logic.Iff.and@30",
+    "id": "std.Logic.Iff.and",
     "name": "and",
     "area": "Logic",
     "module": "std.Logic.Iff",
@@ -968,7 +968,7 @@
     }
   },
   {
-    "id": "std.Logic.Iff.or@35",
+    "id": "std.Logic.Iff.or",
     "name": "or",
     "area": "Logic",
     "module": "std.Logic.Iff",
@@ -995,7 +995,7 @@
     }
   },
   {
-    "id": "std.Logic.Iff.trunc@40",
+    "id": "std.Logic.Iff.trunc",
     "name": "trunc",
     "area": "Logic",
     "module": "std.Logic.Iff",
@@ -1023,7 +1023,7 @@
     }
   },
   {
-    "id": "std.Logic.Iff.dec@44",
+    "id": "std.Logic.Iff.dec",
     "name": "dec",
     "area": "Logic",
     "module": "std.Logic.Iff",
@@ -1050,7 +1050,7 @@
     }
   },
   {
-    "id": "std.Logic.Or.inl@19",
+    "id": "std.Logic.Or.inl",
     "name": "inl",
     "area": "Logic",
     "module": "std.Logic.Or",
@@ -1078,7 +1078,7 @@
     }
   },
   {
-    "id": "std.Logic.Or.inr@22",
+    "id": "std.Logic.Or.inr",
     "name": "inr",
     "area": "Logic",
     "module": "std.Logic.Or",
@@ -1106,7 +1106,7 @@
     }
   },
   {
-    "id": "std.Logic.Or.imp@31",
+    "id": "std.Logic.Or.imp",
     "name": "imp",
     "area": "Logic",
     "module": "std.Logic.Or",
@@ -1134,7 +1134,7 @@
     }
   },
   {
-    "id": "std.Logic.Or.symm@36",
+    "id": "std.Logic.Or.symm",
     "name": "symm",
     "area": "Logic",
     "module": "std.Logic.Or",

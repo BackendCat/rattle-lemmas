@@ -1,7 +1,7 @@
 import { reviewedAnswers } from "./review.mts";
 import { checkAnswers } from "./answer-project.mts";
 import type { Queued } from "./candidates.mts";
-import { ownerCount, signature, type Answer, type Recipe, type Registry, type Upstream } from "./card.ts";
+import { disambiguate, ownerCount, signature, type Answer, type Recipe, type Registry, type Upstream } from "./card.ts";
 import { definitions, harvest } from "./harvest.mts";
 import { areaOf } from "./index-ecosystem.mts";
 import { permissive } from "./licence.mts";
@@ -48,7 +48,7 @@ export function answerCard(row: Queued, targets: Map<string, Registry | Upstream
   const fact = signature(statement, definitions(goal.join("\n")));
   if (fingerprint !== fact.fingerprint) throw new Error("Changed goal or definitions for " + name);
   const card = {
-    id: "answer." + fingerprint, name, area: areaOf(fact.names), ...fact, upstream,
+    id: status === "tactic" ? "tactic." + name : "answer." + fingerprint, name, area: areaOf(fact.names), ...fact, upstream,
     sources, also_proved_by: owners, checked: { [upstream.slice(0, 7)]: "accepted" as const },
     imports, parameters, proof,
   };
@@ -86,6 +86,7 @@ export function checkedAnswers(declarations: Upstream[], registry: Registry[], l
     (card.home === "registry" ? local : standalone).set(name, scratchModule(card));
     cards.push(card);
   }
+  disambiguate(cards);
   checkAnswers(standalone, false);
   checkAnswers(local, true, library);
   return cards;

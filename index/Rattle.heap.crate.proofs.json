@@ -1,6 +1,6 @@
 [
   {
-    "id": "Rattle.heap.crate.proofs.Alloc.Calls.to_header_of@84",
+    "id": "Rattle.heap.crate.proofs.Alloc.Calls.to_header_of",
     "name": "to_header_of",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Alloc.Calls",
@@ -44,7 +44,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Alloc.Calls.to_usual_align@103",
+    "id": "Rattle.heap.crate.proofs.Alloc.Calls.to_usual_align",
     "name": "to_usual_align",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Alloc.Calls",
@@ -88,7 +88,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Alloc.Calls.to_declining@122",
+    "id": "Rattle.heap.crate.proofs.Alloc.Calls.to_declining",
     "name": "to_declining",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Alloc.Calls",
@@ -129,7 +129,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Alloc.Calls.to_padding@140",
+    "id": "Rattle.heap.crate.proofs.Alloc.Calls.to_padding",
     "name": "to_padding",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Alloc.Calls",
@@ -171,7 +171,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Alloc.Calls.to_first_slot@158",
+    "id": "Rattle.heap.crate.proofs.Alloc.Calls.to_first_slot",
     "name": "to_first_slot",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Alloc.Calls",
@@ -213,7 +213,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Alloc.Calls.to_end_slot@176",
+    "id": "Rattle.heap.crate.proofs.Alloc.Calls.to_end_slot",
     "name": "to_end_slot",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Alloc.Calls",
@@ -255,7 +255,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Alloc.Calls.to_room_for@264",
+    "id": "Rattle.heap.crate.proofs.Alloc.Calls.to_room_for",
     "name": "to_room_for",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Alloc.Calls",
@@ -296,7 +296,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Alloc.Contents.is_middle@50",
+    "id": "Rattle.heap.crate.proofs.Alloc.Contents.is_middle",
     "name": "is_middle",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Alloc.Contents",
@@ -321,7 +321,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Alloc.Contents.is_sum@53",
+    "id": "Rattle.heap.crate.proofs.Alloc.Contents.is_sum",
     "name": "is_sum",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Alloc.Contents",
@@ -346,7 +346,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Alloc.Functions.bool_by_model@86",
+    "id": "Rattle.heap.crate.proofs.Alloc.Functions.bool_by_model",
     "name": "bool_by_model",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Alloc.Functions",
@@ -367,7 +367,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Alloc.Functions.as_read@301",
+    "id": "Rattle.heap.crate.proofs.Alloc.Functions.as_read",
     "name": "as_read",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Alloc.Functions",
@@ -394,7 +394,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Alloc.Laws.span_length@57",
+    "id": "Rattle.heap.crate.proofs.Alloc.Laws.span_length",
     "name": "span_length",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Alloc.Laws",
@@ -415,7 +415,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Alloc.Laws.link_fits@66",
+    "id": "Rattle.heap.crate.proofs.Alloc.Laws.link_fits",
     "name": "link_fits",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Alloc.Laws",
@@ -437,7 +437,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Alloc.Laws.link_align@70",
+    "id": "Rattle.heap.crate.proofs.Alloc.Laws.link_align",
     "name": "link_align",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Alloc.Laws",
@@ -459,7 +459,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Alloc.Laws.backing_align@130",
+    "id": "Rattle.heap.crate.proofs.Alloc.Laws.backing_align",
     "name": "backing_align",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Alloc.Laws",
@@ -485,7 +485,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Calling.Bodies.read_back@164",
+    "id": "Rattle.heap.crate.proofs.Calling.Bodies.read_back",
     "name": "read_back",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Calling.Bodies",
@@ -510,7 +510,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Calling.Bodies.as_read@169",
+    "id": "Rattle.heap.crate.proofs.Calling.Bodies.as_read",
     "name": "as_read",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Calling.Bodies",
@@ -538,7 +538,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Calling.Bodies.may_map@206",
+    "id": "Rattle.heap.crate.proofs.Calling.Bodies.may_map",
     "name": "may_map",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Calling.Bodies",
@@ -567,7 +567,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Calling.Bodies.may_unmap@209",
+    "id": "Rattle.heap.crate.proofs.Calling.Bodies.may_unmap",
     "name": "may_unmap",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Calling.Bodies",
@@ -597,7 +597,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Calling.Bodies.is_deep@212",
+    "id": "Rattle.heap.crate.proofs.Calling.Bodies.is_deep",
     "name": "is_deep",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Calling.Bodies",
@@ -627,7 +627,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Calling.Bodies.declares@232",
+    "id": "Rattle.heap.crate.proofs.Calling.Bodies.declares",
     "name": "declares",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Calling.Bodies",
@@ -657,7 +657,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Calling.Bodies.given_out@254",
+    "id": "Rattle.heap.crate.proofs.Calling.Bodies.given_out",
     "name": "given_out",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Calling.Bodies",
@@ -684,7 +684,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Calling.Bodies.one_down@325",
+    "id": "Rattle.heap.crate.proofs.Calling.Bodies.one_down",
     "name": "one_down",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Calling.Bodies",
@@ -720,7 +720,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Calling.Bodies.arguments_read@451",
+    "id": "Rattle.heap.crate.proofs.Calling.Bodies.arguments_read",
     "name": "arguments_read",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Calling.Bodies",
@@ -758,7 +758,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Heap.Cell.at_zero@100",
+    "id": "Rattle.heap.crate.proofs.Heap.Cell.at_zero",
     "name": "at_zero",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Heap.Cell",
@@ -782,7 +782,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Heap.Owning.linked@205",
+    "id": "Rattle.heap.crate.proofs.Heap.Owning.linked",
     "name": "linked",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Heap.Owning",
@@ -810,7 +810,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Basics.each_learn@214",
+    "id": "Rattle.heap.crate.proofs.Laws.Basics.each_learn",
     "name": "each_learn",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Basics",
@@ -838,7 +838,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Basics.differ@228",
+    "id": "Rattle.heap.crate.proofs.Laws.Basics.differ",
     "name": "differ",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Basics",
@@ -866,7 +866,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Basics.take_last@234",
+    "id": "Rattle.heap.crate.proofs.Laws.Basics.take_last",
     "name": "take_last",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Basics",
@@ -901,7 +901,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Basics.not_last@251",
+    "id": "Rattle.heap.crate.proofs.Laws.Basics.not_last",
     "name": "not_last",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Basics",
@@ -932,7 +932,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Basics.at_most@257",
+    "id": "Rattle.heap.crate.proofs.Laws.Basics.at_most",
     "name": "at_most",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Basics",
@@ -964,7 +964,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Basics.cells_meet@404",
+    "id": "Rattle.heap.crate.proofs.Laws.Basics.cells_meet",
     "name": "cells_meet",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Basics",
@@ -995,7 +995,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Basics.cell_agree@411",
+    "id": "Rattle.heap.crate.proofs.Laws.Basics.cell_agree",
     "name": "cell_agree",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Basics",
@@ -1023,7 +1023,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Basics.cell_below@423",
+    "id": "Rattle.heap.crate.proofs.Laws.Basics.cell_below",
     "name": "cell_below",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Basics",
@@ -1052,7 +1052,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Counter.was_claimed@136",
+    "id": "Rattle.heap.crate.proofs.Laws.Counter.was_claimed",
     "name": "was_claimed",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Counter",
@@ -1084,7 +1084,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Counter.not_passed@142",
+    "id": "Rattle.heap.crate.proofs.Laws.Counter.not_passed",
     "name": "not_passed",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Counter",
@@ -1123,7 +1123,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Counter.rises@202",
+    "id": "Rattle.heap.crate.proofs.Laws.Counter.rises",
     "name": "rises",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Counter",
@@ -1165,7 +1165,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Division.usize_quotient@22",
+    "id": "Rattle.heap.crate.proofs.Laws.Division.usize_quotient",
     "name": "usize_quotient",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Division",
@@ -1195,7 +1195,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Division.usize_remainder@32",
+    "id": "Rattle.heap.crate.proofs.Laws.Division.usize_remainder",
     "name": "usize_remainder",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Division",
@@ -1225,7 +1225,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Fields.start_bounds@36",
+    "id": "Rattle.heap.crate.proofs.Laws.Fields.start_bounds",
     "name": "start_bounds",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
@@ -1247,7 +1247,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Fields.field_offset@41",
+    "id": "Rattle.heap.crate.proofs.Laws.Fields.field_offset",
     "name": "field_offset",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
@@ -1273,7 +1273,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Fields.word_bounds@46",
+    "id": "Rattle.heap.crate.proofs.Laws.Fields.word_bounds",
     "name": "word_bounds",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
@@ -1294,7 +1294,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Fields.of_each@50",
+    "id": "Rattle.heap.crate.proofs.Laws.Fields.of_each",
     "name": "of_each",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
@@ -1317,7 +1317,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Fields.few_pages@57",
+    "id": "Rattle.heap.crate.proofs.Laws.Fields.few_pages",
     "name": "few_pages",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
@@ -1340,7 +1340,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Fields.segment_link@73",
+    "id": "Rattle.heap.crate.proofs.Laws.Fields.segment_link",
     "name": "segment_link",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
@@ -1363,7 +1363,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Fields.page_link@77",
+    "id": "Rattle.heap.crate.proofs.Laws.Fields.page_link",
     "name": "page_link",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
@@ -1387,7 +1387,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Fields.masked_inside@81",
+    "id": "Rattle.heap.crate.proofs.Laws.Fields.masked_inside",
     "name": "masked_inside",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
@@ -1414,7 +1414,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Fields.in_header@84",
+    "id": "Rattle.heap.crate.proofs.Laws.Fields.in_header",
     "name": "in_header",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
@@ -1447,7 +1447,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Fields.masked_field@90",
+    "id": "Rattle.heap.crate.proofs.Laws.Fields.masked_field",
     "name": "masked_field",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
@@ -1476,7 +1476,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Fields.masked_page@97",
+    "id": "Rattle.heap.crate.proofs.Laws.Fields.masked_page",
     "name": "masked_page",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
@@ -1502,7 +1502,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Fields.page_index@112",
+    "id": "Rattle.heap.crate.proofs.Laws.Fields.page_index",
     "name": "page_index",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
@@ -1523,7 +1523,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Fields.inside_bounds@118",
+    "id": "Rattle.heap.crate.proofs.Laws.Fields.inside_bounds",
     "name": "inside_bounds",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
@@ -1557,7 +1557,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Fields.masked_within@152",
+    "id": "Rattle.heap.crate.proofs.Laws.Fields.masked_within",
     "name": "masked_within",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
@@ -1583,7 +1583,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Fields.guest_top@158",
+    "id": "Rattle.heap.crate.proofs.Laws.Fields.guest_top",
     "name": "guest_top",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
@@ -1607,7 +1607,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Link.of_one@91",
+    "id": "Rattle.heap.crate.proofs.Laws.Link.of_one",
     "name": "of_one",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Link",
@@ -1630,7 +1630,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Link.of_two@98",
+    "id": "Rattle.heap.crate.proofs.Laws.Link.of_two",
     "name": "of_two",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Link",
@@ -1657,7 +1657,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Link.a_store_needs_none@109",
+    "id": "Rattle.heap.crate.proofs.Laws.Link.a_store_needs_none",
     "name": "a_store_needs_none",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Link",
@@ -1681,7 +1681,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Link.stored@236",
+    "id": "Rattle.heap.crate.proofs.Laws.Link.stored",
     "name": "stored",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Link",
@@ -1711,7 +1711,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Link.writes_it@242",
+    "id": "Rattle.heap.crate.proofs.Laws.Link.writes_it",
     "name": "writes_it",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Link",
@@ -1757,7 +1757,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Links.untagged@48",
+    "id": "Rattle.heap.crate.proofs.Laws.Links.untagged",
     "name": "untagged",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Links",
@@ -1795,7 +1795,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Links.slot_at_start@92",
+    "id": "Rattle.heap.crate.proofs.Laws.Links.slot_at_start",
     "name": "slot_at_start",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Links",
@@ -1819,7 +1819,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Links.slot_in_link@101",
+    "id": "Rattle.heap.crate.proofs.Laws.Links.slot_in_link",
     "name": "slot_in_link",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Links",
@@ -1844,7 +1844,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Lists.in_nothing@23",
+    "id": "Rattle.heap.crate.proofs.Laws.Lists.in_nothing",
     "name": "in_nothing",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Lists",
@@ -1863,7 +1863,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Lists.head_or_tail@27",
+    "id": "Rattle.heap.crate.proofs.Laws.Lists.head_or_tail",
     "name": "head_or_tail",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Lists",
@@ -1885,7 +1885,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Lists.middle_or_around@56",
+    "id": "Rattle.heap.crate.proofs.Laws.Lists.middle_or_around",
     "name": "middle_or_around",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Lists",
@@ -1908,7 +1908,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Lists.length_middle@64",
+    "id": "Rattle.heap.crate.proofs.Laws.Lists.length_middle",
     "name": "length_middle",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Lists",
@@ -1931,7 +1931,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Lists.all_nothing@69",
+    "id": "Rattle.heap.crate.proofs.Laws.Lists.all_nothing",
     "name": "all_nothing",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Lists",
@@ -1949,7 +1949,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Lists.all_with@72",
+    "id": "Rattle.heap.crate.proofs.Laws.Lists.all_with",
     "name": "all_with",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Lists",
@@ -1969,7 +1969,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Lists.all_around@75",
+    "id": "Rattle.heap.crate.proofs.Laws.Lists.all_around",
     "name": "all_around",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Lists",
@@ -1990,7 +1990,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Lists.map_append@81",
+    "id": "Rattle.heap.crate.proofs.Laws.Lists.map_append",
     "name": "map_append",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Lists",
@@ -2011,7 +2011,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Lists.mapped_from@85",
+    "id": "Rattle.heap.crate.proofs.Laws.Lists.mapped_from",
     "name": "mapped_from",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Lists",
@@ -2033,7 +2033,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Lists.in_or_out@92",
+    "id": "Rattle.heap.crate.proofs.Laws.Lists.in_or_out",
     "name": "in_or_out",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Lists",
@@ -2057,7 +2057,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Log.cell_of@68",
+    "id": "Rattle.heap.crate.proofs.Laws.Log.cell_of",
     "name": "cell_of",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Log",
@@ -2088,7 +2088,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Modes.same_mode@32",
+    "id": "Rattle.heap.crate.proofs.Laws.Modes.same_mode",
     "name": "same_mode",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Modes",
@@ -2108,7 +2108,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Names.a_byte@65",
+    "id": "Rattle.heap.crate.proofs.Laws.Names.a_byte",
     "name": "a_byte",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Names",
@@ -2130,7 +2130,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Names.same_field@70",
+    "id": "Rattle.heap.crate.proofs.Laws.Names.same_field",
     "name": "same_field",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Names",
@@ -2154,7 +2154,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Names.one_loan@74",
+    "id": "Rattle.heap.crate.proofs.Laws.Names.one_loan",
     "name": "one_loan",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Names",
@@ -2189,7 +2189,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Names.one_page@127",
+    "id": "Rattle.heap.crate.proofs.Laws.Names.one_page",
     "name": "one_page",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Names",
@@ -2220,7 +2220,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Shapes.shaped@118",
+    "id": "Rattle.heap.crate.proofs.Laws.Shapes.shaped",
     "name": "shaped",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
@@ -2252,7 +2252,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Shapes.laid@126",
+    "id": "Rattle.heap.crate.proofs.Laws.Shapes.laid",
     "name": "laid",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
@@ -2285,7 +2285,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Shapes.one_more@234",
+    "id": "Rattle.heap.crate.proofs.Laws.Shapes.one_more",
     "name": "one_more",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
@@ -2308,7 +2308,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Shapes.some_depth@249",
+    "id": "Rattle.heap.crate.proofs.Laws.Shapes.some_depth",
     "name": "some_depth",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
@@ -2341,7 +2341,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Shapes.by_depth@262",
+    "id": "Rattle.heap.crate.proofs.Laws.Shapes.by_depth",
     "name": "by_depth",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
@@ -2376,7 +2376,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Shapes.array_laid@270",
+    "id": "Rattle.heap.crate.proofs.Laws.Shapes.array_laid",
     "name": "array_laid",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
@@ -2408,7 +2408,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Shapes.link_laid@290",
+    "id": "Rattle.heap.crate.proofs.Laws.Shapes.link_laid",
     "name": "link_laid",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
@@ -2436,7 +2436,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Shapes.page_found@296",
+    "id": "Rattle.heap.crate.proofs.Laws.Shapes.page_found",
     "name": "page_found",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
@@ -2465,7 +2465,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Shapes.pages_laid@302",
+    "id": "Rattle.heap.crate.proofs.Laws.Shapes.pages_laid",
     "name": "pages_laid",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
@@ -2496,7 +2496,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Shapes.segment_found@313",
+    "id": "Rattle.heap.crate.proofs.Laws.Shapes.segment_found",
     "name": "segment_found",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
@@ -2526,7 +2526,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Shapes.local_aligned@364",
+    "id": "Rattle.heap.crate.proofs.Laws.Shapes.local_aligned",
     "name": "local_aligned",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
@@ -2559,7 +2559,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Shares.logged_again@69",
+    "id": "Rattle.heap.crate.proofs.Laws.Shares.logged_again",
     "name": "logged_again",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Shares",
@@ -2580,7 +2580,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Shares.same_page@73",
+    "id": "Rattle.heap.crate.proofs.Laws.Shares.same_page",
     "name": "same_page",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Shares",
@@ -2600,7 +2600,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Shares.same_logged@76",
+    "id": "Rattle.heap.crate.proofs.Laws.Shares.same_logged",
     "name": "same_logged",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Shares",
@@ -2620,7 +2620,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Spans.divides_trans@20",
+    "id": "Rattle.heap.crate.proofs.Laws.Spans.divides_trans",
     "name": "divides_trans",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Spans",
@@ -2640,7 +2640,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Spans.multiple_of_16@25",
+    "id": "Rattle.heap.crate.proofs.Laws.Spans.multiple_of_16",
     "name": "multiple_of_16",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Spans",
@@ -2661,7 +2661,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Spans.padding_less@31",
+    "id": "Rattle.heap.crate.proofs.Laws.Spans.padding_less",
     "name": "padding_less",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Spans",
@@ -2681,7 +2681,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Spans.no_padding@34",
+    "id": "Rattle.heap.crate.proofs.Laws.Spans.no_padding",
     "name": "no_padding",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Spans",
@@ -2701,7 +2701,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Spans.rounded_up@39",
+    "id": "Rattle.heap.crate.proofs.Laws.Spans.rounded_up",
     "name": "rounded_up",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Spans",
@@ -2724,7 +2724,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Spans.page_size_aligned@48",
+    "id": "Rattle.heap.crate.proofs.Laws.Spans.page_size_aligned",
     "name": "page_size_aligned",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Spans",
@@ -2745,7 +2745,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Spans.all_pages@53",
+    "id": "Rattle.heap.crate.proofs.Laws.Spans.all_pages",
     "name": "all_pages",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Spans",
@@ -2767,7 +2767,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Spans.page_start_aligned@58",
+    "id": "Rattle.heap.crate.proofs.Laws.Spans.page_start_aligned",
     "name": "page_start_aligned",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Spans",
@@ -2789,7 +2789,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Spans.page_within@65",
+    "id": "Rattle.heap.crate.proofs.Laws.Spans.page_within",
     "name": "page_within",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Spans",
@@ -2818,7 +2818,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Stacks.even_place@48",
+    "id": "Rattle.heap.crate.proofs.Laws.Stacks.even_place",
     "name": "even_place",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Stacks",
@@ -2842,7 +2842,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Stacks.of_each@56",
+    "id": "Rattle.heap.crate.proofs.Laws.Stacks.of_each",
     "name": "of_each",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Stacks",
@@ -2865,7 +2865,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Laws.Stacks.top_is_even@64",
+    "id": "Rattle.heap.crate.proofs.Laws.Stacks.top_is_even",
     "name": "top_is_even",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Laws.Stacks",
@@ -2892,7 +2892,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Left.Laws.flagged_parked@47",
+    "id": "Rattle.heap.crate.proofs.Left.Laws.flagged_parked",
     "name": "flagged_parked",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Left.Laws",
@@ -2916,7 +2916,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Left.Laws.flagged_queued@52",
+    "id": "Rattle.heap.crate.proofs.Left.Laws.flagged_queued",
     "name": "flagged_queued",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Left.Laws",
@@ -2938,7 +2938,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Left.Laws.some_left@58",
+    "id": "Rattle.heap.crate.proofs.Left.Laws.some_left",
     "name": "some_left",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Left.Laws",
@@ -2969,7 +2969,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Left.Laws.at_page@75",
+    "id": "Rattle.heap.crate.proofs.Left.Laws.at_page",
     "name": "at_page",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Left.Laws",
@@ -2995,7 +2995,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Left.Laws.small_bin@146",
+    "id": "Rattle.heap.crate.proofs.Left.Laws.small_bin",
     "name": "small_bin",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Left.Laws",
@@ -3021,7 +3021,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Left.Laws.parked_shares@214",
+    "id": "Rattle.heap.crate.proofs.Left.Laws.parked_shares",
     "name": "parked_shares",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Left.Laws",
@@ -3058,7 +3058,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Lent.Frees.some_wait@48",
+    "id": "Rattle.heap.crate.proofs.Lent.Frees.some_wait",
     "name": "some_wait",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Lent.Frees",
@@ -3093,7 +3093,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Lent.Laws.first_blank@116",
+    "id": "Rattle.heap.crate.proofs.Lent.Laws.first_blank",
     "name": "first_blank",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Lent.Laws",
@@ -3123,7 +3123,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Lent.Run.waiting_out@77",
+    "id": "Rattle.heap.crate.proofs.Lent.Run.waiting_out",
     "name": "waiting_out",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Lent.Run",
@@ -3159,7 +3159,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Lent.Tally.first_link@53",
+    "id": "Rattle.heap.crate.proofs.Lent.Tally.first_link",
     "name": "first_link",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Lent.Tally",
@@ -3185,7 +3185,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Allocating.has_room@99",
+    "id": "Rattle.heap.crate.proofs.Local.Allocating.has_room",
     "name": "has_room",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Allocating",
@@ -3206,7 +3206,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Allocating.size_by_count@102",
+    "id": "Rattle.heap.crate.proofs.Local.Allocating.size_by_count",
     "name": "size_by_count",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Allocating",
@@ -3228,7 +3228,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Allocating.first_in_bin@109",
+    "id": "Rattle.heap.crate.proofs.Local.Allocating.first_in_bin",
     "name": "first_in_bin",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Allocating",
@@ -3268,7 +3268,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Allocating.with_mapped@155",
+    "id": "Rattle.heap.crate.proofs.Local.Allocating.with_mapped",
     "name": "with_mapped",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Allocating",
@@ -3307,7 +3307,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Allocating.has_some@172",
+    "id": "Rattle.heap.crate.proofs.Local.Allocating.has_some",
     "name": "has_some",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Allocating",
@@ -3329,7 +3329,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Allocating.small_power@176",
+    "id": "Rattle.heap.crate.proofs.Local.Allocating.small_power",
     "name": "small_power",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Allocating",
@@ -3353,7 +3353,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Allocating.divides_block@186",
+    "id": "Rattle.heap.crate.proofs.Local.Allocating.divides_block",
     "name": "divides_block",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Allocating",
@@ -3377,7 +3377,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Books.removed_or_housed@94",
+    "id": "Rattle.heap.crate.proofs.Local.Books.removed_or_housed",
     "name": "removed_or_housed",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Books",
@@ -3405,7 +3405,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Books.removed_or_listed@112",
+    "id": "Rattle.heap.crate.proofs.Local.Books.removed_or_listed",
     "name": "removed_or_listed",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Books",
@@ -3436,7 +3436,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Books.dropped_or_listed@121",
+    "id": "Rattle.heap.crate.proofs.Local.Books.dropped_or_listed",
     "name": "dropped_or_listed",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Books",
@@ -3463,7 +3463,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Books.bin_is_small@149",
+    "id": "Rattle.heap.crate.proofs.Local.Books.bin_is_small",
     "name": "bin_is_small",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Books",
@@ -3490,7 +3490,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Books.restated@297",
+    "id": "Rattle.heap.crate.proofs.Local.Books.restated",
     "name": "restated",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Books",
@@ -3517,7 +3517,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Ends.first_member@94",
+    "id": "Rattle.heap.crate.proofs.Local.Ends.first_member",
     "name": "first_member",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Ends",
@@ -3544,7 +3544,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.FreePage.count_by_shift@72",
+    "id": "Rattle.heap.crate.proofs.Local.FreePage.count_by_shift",
     "name": "count_by_shift",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.FreePage",
@@ -3565,7 +3565,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Handing.block_in_space@168",
+    "id": "Rattle.heap.crate.proofs.Local.Handing.block_in_space",
     "name": "block_in_space",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Handing",
@@ -3594,7 +3594,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Handing.by_cases@174",
+    "id": "Rattle.heap.crate.proofs.Local.Handing.by_cases",
     "name": "by_cases",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Handing",
@@ -3627,7 +3627,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Lifespan.no_pages@94",
+    "id": "Rattle.heap.crate.proofs.Local.Lifespan.no_pages",
     "name": "no_pages",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Lifespan",
@@ -3651,7 +3651,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.State.queue_head@203",
+    "id": "Rattle.heap.crate.proofs.Local.State.queue_head",
     "name": "queue_head",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.State",
@@ -3688,7 +3688,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Sweeping.some_left@64",
+    "id": "Rattle.heap.crate.proofs.Local.Sweeping.some_left",
     "name": "some_left",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Sweeping",
@@ -3719,7 +3719,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Unfilled.first_of@50",
+    "id": "Rattle.heap.crate.proofs.Local.Unfilled.first_of",
     "name": "first_of",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Unfilled",
@@ -3748,7 +3748,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Valid.updated_here@27",
+    "id": "Rattle.heap.crate.proofs.Local.Valid.updated_here",
     "name": "updated_here",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Valid",
@@ -3771,7 +3771,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Valid.updated_else@30",
+    "id": "Rattle.heap.crate.proofs.Local.Valid.updated_else",
     "name": "updated_else",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Valid",
@@ -3795,7 +3795,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Valid.updated_back@36",
+    "id": "Rattle.heap.crate.proofs.Local.Valid.updated_back",
     "name": "updated_back",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Valid",
@@ -3818,7 +3818,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Valid.removed_or_in@65",
+    "id": "Rattle.heap.crate.proofs.Local.Valid.removed_or_in",
     "name": "removed_or_in",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Valid",
@@ -3845,7 +3845,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Valid.not_all_used@83",
+    "id": "Rattle.heap.crate.proofs.Local.Valid.not_all_used",
     "name": "not_all_used",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Valid",
@@ -3868,7 +3868,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Valid.same_used@92",
+    "id": "Rattle.heap.crate.proofs.Local.Valid.same_used",
     "name": "same_used",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Valid",
@@ -3890,7 +3890,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Valid.same_use@98",
+    "id": "Rattle.heap.crate.proofs.Local.Valid.same_use",
     "name": "same_use",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Valid",
@@ -3914,7 +3914,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Valid.test_of_fits@122",
+    "id": "Rattle.heap.crate.proofs.Local.Valid.test_of_fits",
     "name": "test_of_fits",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Valid",
@@ -3937,7 +3937,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Valid.around@147",
+    "id": "Rattle.heap.crate.proofs.Local.Valid.around",
     "name": "around",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Valid",
@@ -3964,7 +3964,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Valid.all_middle@179",
+    "id": "Rattle.heap.crate.proofs.Local.Valid.all_middle",
     "name": "all_middle",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Valid",
@@ -3987,7 +3987,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Valid.not_emptied@261",
+    "id": "Rattle.heap.crate.proofs.Local.Valid.not_emptied",
     "name": "not_emptied",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Valid",
@@ -4015,7 +4015,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Valid.still_emptied@264",
+    "id": "Rattle.heap.crate.proofs.Local.Valid.still_emptied",
     "name": "still_emptied",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Valid",
@@ -4043,7 +4043,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Local.Walk.stepping@127",
+    "id": "Rattle.heap.crate.proofs.Local.Walk.stepping",
     "name": "stepping",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Local.Walk",
@@ -4095,7 +4095,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Mapping.in_block@58",
+    "id": "Rattle.heap.crate.proofs.Mapping.in_block",
     "name": "in_block",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Mapping",
@@ -4118,7 +4118,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Mapping.mapped_block@69",
+    "id": "Rattle.heap.crate.proofs.Mapping.mapped_block",
     "name": "mapped_block",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Mapping",
@@ -4146,7 +4146,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Chains.chain_blocks@78",
+    "id": "Rattle.heap.crate.proofs.Page.Chains.chain_blocks",
     "name": "chain_blocks",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Chains",
@@ -4182,7 +4182,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Laws.next_offset@68",
+    "id": "Rattle.heap.crate.proofs.Page.Laws.next_offset",
     "name": "next_offset",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Laws",
@@ -4204,7 +4204,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Laws.first_offset@71",
+    "id": "Rattle.heap.crate.proofs.Page.Laws.first_offset",
     "name": "first_offset",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Laws",
@@ -4225,7 +4225,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Laws.page_in_space@78",
+    "id": "Rattle.heap.crate.proofs.Page.Laws.page_in_space",
     "name": "page_in_space",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Laws",
@@ -4249,7 +4249,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Laws.count_in_space@85",
+    "id": "Rattle.heap.crate.proofs.Page.Laws.count_in_space",
     "name": "count_in_space",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Laws",
@@ -4275,7 +4275,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Laws.reserved_fits@93",
+    "id": "Rattle.heap.crate.proofs.Page.Laws.reserved_fits",
     "name": "reserved_fits",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Laws",
@@ -4301,7 +4301,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Laws.within_reserved@103",
+    "id": "Rattle.heap.crate.proofs.Page.Laws.within_reserved",
     "name": "within_reserved",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Laws",
@@ -4327,7 +4327,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Laws.few_blocks@110",
+    "id": "Rattle.heap.crate.proofs.Page.Laws.few_blocks",
     "name": "few_blocks",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Laws",
@@ -4352,7 +4352,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Laws.at_next@122",
+    "id": "Rattle.heap.crate.proofs.Page.Laws.at_next",
     "name": "at_next",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Laws",
@@ -4383,7 +4383,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Laws.list_head@228",
+    "id": "Rattle.heap.crate.proofs.Page.Laws.list_head",
     "name": "list_head",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Laws",
@@ -4415,7 +4415,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Laws.list_pop@240",
+    "id": "Rattle.heap.crate.proofs.Page.Laws.list_pop",
     "name": "list_pop",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Laws",
@@ -4449,7 +4449,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Laws.list_empty@252",
+    "id": "Rattle.heap.crate.proofs.Page.Laws.list_empty",
     "name": "list_empty",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Laws",
@@ -4478,7 +4478,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Laws.next_block@280",
+    "id": "Rattle.heap.crate.proofs.Page.Laws.next_block",
     "name": "next_block",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Laws",
@@ -4506,7 +4506,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Laws.one_less@287",
+    "id": "Rattle.heap.crate.proofs.Page.Laws.one_less",
     "name": "one_less",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Laws",
@@ -4534,7 +4534,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Laws.was_cut@354",
+    "id": "Rattle.heap.crate.proofs.Page.Laws.was_cut",
     "name": "was_cut",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Laws",
@@ -4563,7 +4563,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Laws.counts_block@432",
+    "id": "Rattle.heap.crate.proofs.Page.Laws.counts_block",
     "name": "counts_block",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Laws",
@@ -4591,7 +4591,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Lease.proposed@85",
+    "id": "Rattle.heap.crate.proofs.Page.Lease.proposed",
     "name": "proposed",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Lease",
@@ -4613,7 +4613,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Lease.link_extent@95",
+    "id": "Rattle.heap.crate.proofs.Page.Lease.link_extent",
     "name": "link_extent",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Lease",
@@ -4644,7 +4644,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Lease.is_offset@144",
+    "id": "Rattle.heap.crate.proofs.Page.Lease.is_offset",
     "name": "is_offset",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Lease",
@@ -4670,7 +4670,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Lease.in_three@149",
+    "id": "Rattle.heap.crate.proofs.Page.Lease.in_three",
     "name": "in_three",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Lease",
@@ -4696,7 +4696,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Lease.freed_block_back@186",
+    "id": "Rattle.heap.crate.proofs.Page.Lease.freed_block_back",
     "name": "freed_block_back",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Lease",
@@ -4731,7 +4731,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Lease.delayed_block_back@283",
+    "id": "Rattle.heap.crate.proofs.Page.Lease.delayed_block_back",
     "name": "delayed_block_back",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Lease",
@@ -4769,7 +4769,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Remote.added_to_count@72",
+    "id": "Rattle.heap.crate.proofs.Page.Remote.added_to_count",
     "name": "added_to_count",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Remote",
@@ -4798,7 +4798,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Remote.even_first@341",
+    "id": "Rattle.heap.crate.proofs.Page.Remote.even_first",
     "name": "even_first",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Remote",
@@ -4825,7 +4825,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Remote.even@458",
+    "id": "Rattle.heap.crate.proofs.Page.Remote.even",
     "name": "even",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Remote",
@@ -4855,7 +4855,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Shared.in_segment@96",
+    "id": "Rattle.heap.crate.proofs.Page.Shared.in_segment",
     "name": "in_segment",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Shared",
@@ -4880,7 +4880,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Page.Shared.above_end@484",
+    "id": "Rattle.heap.crate.proofs.Page.Shared.above_end",
     "name": "above_end",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Page.Shared",
@@ -4911,7 +4911,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Recent.Laws.no_block@183",
+    "id": "Rattle.heap.crate.proofs.Recent.Laws.no_block",
     "name": "no_block",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Recent.Laws",
@@ -4937,7 +4937,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Segment.Lookups.high_bits@66",
+    "id": "Rattle.heap.crate.proofs.Segment.Lookups.high_bits",
     "name": "high_bits",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Segment.Lookups",
@@ -4964,7 +4964,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Segment.Lookups.rounds_down@73",
+    "id": "Rattle.heap.crate.proofs.Segment.Lookups.rounds_down",
     "name": "rounds_down",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Segment.Lookups",
@@ -4990,7 +4990,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Segment.Lookups.masks@84",
+    "id": "Rattle.heap.crate.proofs.Segment.Lookups.masks",
     "name": "masks",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Segment.Lookups",
@@ -5023,7 +5023,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Segment.Lookups.shifts@94",
+    "id": "Rattle.heap.crate.proofs.Segment.Lookups.shifts",
     "name": "shifts",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Segment.Lookups",
@@ -5049,7 +5049,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Segment.Mapping.shape_bounds@68",
+    "id": "Rattle.heap.crate.proofs.Segment.Mapping.shape_bounds",
     "name": "shape_bounds",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Segment.Mapping",
@@ -5072,7 +5072,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Segment.Mapping.later_start@74",
+    "id": "Rattle.heap.crate.proofs.Segment.Mapping.later_start",
     "name": "later_start",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Segment.Mapping",
@@ -5095,7 +5095,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Segment.Mapping.all_reached@345",
+    "id": "Rattle.heap.crate.proofs.Segment.Mapping.all_reached",
     "name": "all_reached",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Segment.Mapping",
@@ -5121,7 +5121,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Segment.Pages.start_in_space@108",
+    "id": "Rattle.heap.crate.proofs.Segment.Pages.start_in_space",
     "name": "start_in_space",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Segment.Pages",
@@ -5146,7 +5146,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Segment.Pages.by_shift@122",
+    "id": "Rattle.heap.crate.proofs.Segment.Pages.by_shift",
     "name": "by_shift",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Segment.Pages",
@@ -5176,7 +5176,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Segment.Pages.blank_is_used@150",
+    "id": "Rattle.heap.crate.proofs.Segment.Pages.blank_is_used",
     "name": "blank_is_used",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Segment.Pages",
@@ -5205,7 +5205,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Segment.Statuses.nothing_used@26",
+    "id": "Rattle.heap.crate.proofs.Segment.Statuses.nothing_used",
     "name": "nothing_used",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Segment.Statuses",
@@ -5227,7 +5227,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Segment.Statuses.not_used@30",
+    "id": "Rattle.heap.crate.proofs.Segment.Statuses.not_used",
     "name": "not_used",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Segment.Statuses",
@@ -5249,7 +5249,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Segment.Statuses.used_at_most@35",
+    "id": "Rattle.heap.crate.proofs.Segment.Statuses.used_at_most",
     "name": "used_at_most",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Segment.Statuses",
@@ -5270,7 +5270,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Segment.Statuses.status_here@42",
+    "id": "Rattle.heap.crate.proofs.Segment.Statuses.status_here",
     "name": "status_here",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Segment.Statuses",
@@ -5293,7 +5293,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Segment.Statuses.status_elsewhere@45",
+    "id": "Rattle.heap.crate.proofs.Segment.Statuses.status_elsewhere",
     "name": "status_elsewhere",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Segment.Statuses",
@@ -5317,7 +5317,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Segment.Statuses.count_before@49",
+    "id": "Rattle.heap.crate.proofs.Segment.Statuses.count_before",
     "name": "count_before",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Segment.Statuses",
@@ -5342,7 +5342,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Segment.Statuses.count_changed@53",
+    "id": "Rattle.heap.crate.proofs.Segment.Statuses.count_changed",
     "name": "count_changed",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Segment.Statuses",
@@ -5369,7 +5369,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Segment.Statuses.all_unused@64",
+    "id": "Rattle.heap.crate.proofs.Segment.Statuses.all_unused",
     "name": "all_unused",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Segment.Statuses",
@@ -5392,7 +5392,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Shared.all_ones@101",
+    "id": "Rattle.heap.crate.proofs.Shared.all_ones",
     "name": "all_ones",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Shared",
@@ -5423,7 +5423,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Size.word_is_wide@32",
+    "id": "Rattle.heap.crate.proofs.Size.word_is_wide",
     "name": "word_is_wide",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Size",
@@ -5444,7 +5444,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Size.power_bounds@39",
+    "id": "Rattle.heap.crate.proofs.Size.power_bounds",
     "name": "power_bounds",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Size",
@@ -5466,7 +5466,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Size.shift_is_exact@43",
+    "id": "Rattle.heap.crate.proofs.Size.shift_is_exact",
     "name": "shift_is_exact",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Size",
@@ -5492,7 +5492,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Size.direct_size@48",
+    "id": "Rattle.heap.crate.proofs.Size.direct_size",
     "name": "direct_size",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Size",
@@ -5515,7 +5515,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Size.spaced_size@52",
+    "id": "Rattle.heap.crate.proofs.Size.spaced_size",
     "name": "spaced_size",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Size",
@@ -5542,7 +5542,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Size.step_bounds@61",
+    "id": "Rattle.heap.crate.proofs.Size.step_bounds",
     "name": "step_bounds",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Size",
@@ -5570,7 +5570,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Size.step_for@70",
+    "id": "Rattle.heap.crate.proofs.Size.step_for",
     "name": "step_for",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Size",
@@ -5599,7 +5599,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Size.exact@92",
+    "id": "Rattle.heap.crate.proofs.Size.exact",
     "name": "exact",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Size",
@@ -5625,7 +5625,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Size.found_step@101",
+    "id": "Rattle.heap.crate.proofs.Size.found_step",
     "name": "found_step",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Size",
@@ -5657,7 +5657,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Size.enough@154",
+    "id": "Rattle.heap.crate.proofs.Size.enough",
     "name": "enough",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Size",
@@ -5679,7 +5679,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Vacant.Laws.first_spare@37",
+    "id": "Rattle.heap.crate.proofs.Vacant.Laws.first_spare",
     "name": "first_spare",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Vacant.Laws",
@@ -5706,7 +5706,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Vacant.Laws.some_spare@44",
+    "id": "Rattle.heap.crate.proofs.Vacant.Laws.some_spare",
     "name": "some_spare",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Vacant.Laws",
@@ -5734,7 +5734,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Vacant.Laws.spares_out@66",
+    "id": "Rattle.heap.crate.proofs.Vacant.Laws.spares_out",
     "name": "spares_out",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Vacant.Laws",
@@ -5768,7 +5768,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Vacant.Mapping.whole_segments@62",
+    "id": "Rattle.heap.crate.proofs.Vacant.Mapping.whole_segments",
     "name": "whole_segments",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Vacant.Mapping",
@@ -5791,7 +5791,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.heap.crate.proofs.Vacant.Mapping.in_space@67",
+    "id": "Rattle.heap.crate.proofs.Vacant.Mapping.in_space",
     "name": "in_space",
     "area": "Rattle.heap.crate.proofs",
     "module": "Rattle.heap.crate.proofs.Vacant.Mapping",

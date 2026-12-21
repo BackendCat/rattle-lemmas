@@ -1,6 +1,6 @@
 [
   {
-    "id": "solver.Value.of_order_poly@46",
+    "id": "solver.Value.of_order_poly",
     "name": "of_order_poly",
     "area": "Value",
     "module": "solver.Value",
@@ -35,7 +35,7 @@
     }
   },
   {
-    "id": "solver.Value.of_order@55",
+    "id": "solver.Value.of_order",
     "name": "of_order",
     "area": "Value",
     "module": "solver.Value",
@@ -70,7 +70,7 @@
     }
   },
   {
-    "id": "solver.Value.of_order_base@68",
+    "id": "solver.Value.of_order_base",
     "name": "of_order_base",
     "area": "Value",
     "module": "solver.Value",
@@ -97,7 +97,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Value.regroup_mul@86",
+    "id": "solver.Value.regroup_mul",
     "name": "regroup_mul",
     "area": "Value",
     "module": "solver.Value",
@@ -121,7 +121,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Value.regroup_add@90",
+    "id": "solver.Value.regroup_add",
     "name": "regroup_add",
     "area": "Value",
     "module": "solver.Value",
@@ -145,7 +145,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Value.mono-merge@94",
+    "id": "solver.Value.mono-merge",
     "name": "mono-merge",
     "area": "Value",
     "module": "solver.Value",
@@ -178,7 +178,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Value.value-merge@132",
+    "id": "solver.Value.value-merge",
     "name": "value-merge",
     "area": "Value",
     "module": "solver.Value",
@@ -208,7 +208,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Value.value-constant@168",
+    "id": "solver.Value.value-constant",
     "name": "value-constant",
     "area": "Value",
     "module": "solver.Value",
@@ -241,7 +241,7 @@
     }
   },
   {
-    "id": "solver.Value.value-one@171",
+    "id": "solver.Value.value-one",
     "name": "value-one",
     "area": "Value",
     "module": "solver.Value",
@@ -267,7 +267,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Value.value-atom@178",
+    "id": "solver.Value.value-atom",
     "name": "value-atom",
     "area": "Value",
     "module": "solver.Value",
@@ -302,7 +302,7 @@
     }
   },
   {
-    "id": "solver.Value.value-repeat@181",
+    "id": "solver.Value.value-repeat",
     "name": "value-repeat",
     "area": "Value",
     "module": "solver.Value",
@@ -329,7 +329,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Value.powers@186",
+    "id": "solver.Value.powers",
     "name": "powers",
     "area": "Value",
     "module": "solver.Value",
@@ -356,7 +356,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Value.ones@209",
+    "id": "solver.Value.ones",
     "name": "ones",
     "area": "Value",
     "module": "solver.Value",
@@ -381,7 +381,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Value.prime-to@212",
+    "id": "solver.Value.prime-to",
     "name": "prime-to",
     "area": "Value",
     "module": "solver.Value",
@@ -410,7 +410,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Value.primes-to@227",
+    "id": "solver.Value.primes-to",
     "name": "primes-to",
     "area": "Value",
     "module": "solver.Value",
@@ -440,7 +440,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Value.number-to@239",
+    "id": "solver.Value.number-to",
     "name": "number-to",
     "area": "Value",
     "module": "solver.Value",
@@ -469,7 +469,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Value.even@280",
+    "id": "solver.Value.even",
     "name": "even",
     "area": "Value",
     "module": "solver.Value",
@@ -496,7 +496,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Value.mono-signed@284",
+    "id": "solver.Value.mono-signed",
     "name": "mono-signed",
     "area": "Value",
     "module": "solver.Value",
@@ -531,7 +531,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Value.mono-tidy@302",
+    "id": "solver.Value.mono-tidy",
     "name": "mono-tidy",
     "area": "Value",
     "module": "solver.Value",
@@ -557,7 +557,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Value.value-tidy@322",
+    "id": "solver.Value.value-tidy",
     "name": "value-tidy",
     "area": "Value",
     "module": "solver.Value",

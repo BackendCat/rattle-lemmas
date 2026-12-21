@@ -109,11 +109,11 @@ test("the stdio server finds, identifies and explains how to import a lemma", as
     "native-extensions": ["nat"],
   });
 
-  const spec = await call("how_to_import", { id: "Rattle.core.specs.Derive.folded@314" });
+  const spec = await call("how_to_import", { id: "Rattle.core.specs.Derive.folded" });
   assert.match(String(spec.setup), /generated Rattle project/);
   for (const [id, home] of [
     ["family.48", "link-only"],
-    ["reals.Analysis.Atan.arcsine@26", "upstream-hidden"],
+    ["reals.Analysis.Atan.arcsine", "upstream-hidden"],
   ]) {
     const unavailable = await call("how_to_import", { id });
     assert.equal(unavailable.home, home);

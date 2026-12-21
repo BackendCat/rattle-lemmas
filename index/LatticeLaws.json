@@ -1,6 +1,6 @@
 [
   {
-    "id": "solver.LatticeLaws.le_max_left@23",
+    "id": "solver.LatticeLaws.le_max_left",
     "name": "le_max_left",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -28,7 +28,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.le_max_right@26",
+    "id": "solver.LatticeLaws.le_max_right",
     "name": "le_max_right",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -56,7 +56,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.min_le_left@29",
+    "id": "solver.LatticeLaws.min_le_left",
     "name": "min_le_left",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -84,7 +84,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.min_le_right@32",
+    "id": "solver.LatticeLaws.min_le_right",
     "name": "min_le_right",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -112,7 +112,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.max_le@35",
+    "id": "solver.LatticeLaws.max_le",
     "name": "max_le",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -140,7 +140,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.le_min@38",
+    "id": "solver.LatticeLaws.le_min",
     "name": "le_min",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -168,7 +168,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.max_lt@41",
+    "id": "solver.LatticeLaws.max_lt",
     "name": "max_lt",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -196,7 +196,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.lt_min@46",
+    "id": "solver.LatticeLaws.lt_min",
     "name": "lt_min",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -224,7 +224,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.le_max_of_le_left@51",
+    "id": "solver.LatticeLaws.le_max_of_le_left",
     "name": "le_max_of_le_left",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -252,7 +252,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.le_max_of_le_right@54",
+    "id": "solver.LatticeLaws.le_max_of_le_right",
     "name": "le_max_of_le_right",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -280,7 +280,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.lt_max_of_lt_left@57",
+    "id": "solver.LatticeLaws.lt_max_of_lt_left",
     "name": "lt_max_of_lt_left",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -308,7 +308,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.lt_max_of_lt_right@60",
+    "id": "solver.LatticeLaws.lt_max_of_lt_right",
     "name": "lt_max_of_lt_right",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -336,7 +336,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.max_le_max@63",
+    "id": "solver.LatticeLaws.max_le_max",
     "name": "max_le_max",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -364,7 +364,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.min_le_min@66",
+    "id": "solver.LatticeLaws.min_le_min",
     "name": "min_le_min",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -392,7 +392,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.le_abs_self@69",
+    "id": "solver.LatticeLaws.le_abs_self",
     "name": "le_abs_self",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -420,7 +420,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.neg_le_abs@72",
+    "id": "solver.LatticeLaws.neg_le_abs",
     "name": "neg_le_abs",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -449,7 +449,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.abs_nonneg@75",
+    "id": "solver.LatticeLaws.abs_nonneg",
     "name": "abs_nonneg",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -478,7 +478,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.abs_le@80",
+    "id": "solver.LatticeLaws.abs_le",
     "name": "abs_le",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -509,7 +509,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.abs_lt@86",
+    "id": "solver.LatticeLaws.abs_lt",
     "name": "abs_lt",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -540,7 +540,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.abs_pos@92",
+    "id": "solver.LatticeLaws.abs_pos",
     "name": "abs_pos",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -570,7 +570,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.abs_add_le@97",
+    "id": "solver.LatticeLaws.abs_add_le",
     "name": "abs_add_le",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -599,7 +599,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.abs_of_nonneg@102",
+    "id": "solver.LatticeLaws.abs_of_nonneg",
     "name": "abs_of_nonneg",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",
@@ -629,7 +629,7 @@
     }
   },
   {
-    "id": "solver.LatticeLaws.abs_le_abs@107",
+    "id": "solver.LatticeLaws.abs_le_abs",
     "name": "abs_le_abs",
     "area": "LatticeLaws",
     "module": "solver.LatticeLaws",

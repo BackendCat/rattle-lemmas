@@ -1,6 +1,6 @@
 [
   {
-    "id": "text.TextEquality.IsLt-prop@36",
+    "id": "text.TextEquality.IsLt-prop",
     "name": "IsLt-prop",
     "area": "TextEquality",
     "module": "text.TextEquality",
@@ -20,7 +20,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextEquality.both_prop@41",
+    "id": "text.TextEquality.both_prop",
     "name": "both_prop",
     "area": "TextEquality",
     "module": "text.TextEquality",
@@ -40,7 +40,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextEquality.scalar_prop@46",
+    "id": "text.TextEquality.scalar_prop",
     "name": "scalar_prop",
     "area": "TextEquality",
     "module": "text.TextEquality",
@@ -60,7 +60,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextEquality.IsScalar-prop@52",
+    "id": "text.TextEquality.IsScalar-prop",
     "name": "IsScalar-prop",
     "area": "TextEquality",
     "module": "text.TextEquality",
@@ -88,7 +88,7 @@
     }
   },
   {
-    "id": "text.TextEquality.scalar_iff@55",
+    "id": "text.TextEquality.scalar_iff",
     "name": "scalar_iff",
     "area": "TextEquality",
     "module": "text.TextEquality",
@@ -112,7 +112,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextEquality.IsScalar-iff@60",
+    "id": "text.TextEquality.IsScalar-iff",
     "name": "IsScalar-iff",
     "area": "TextEquality",
     "module": "text.TextEquality",
@@ -146,7 +146,7 @@
     }
   },
   {
-    "id": "text.TextEquality.Char-path@64",
+    "id": "text.TextEquality.Char-path",
     "name": "Char-path",
     "area": "TextEquality",
     "module": "text.TextEquality",
@@ -174,7 +174,7 @@
     }
   },
   {
-    "id": "text.TextEquality.lt_is_not-eq@76",
+    "id": "text.TextEquality.lt_is_not-eq",
     "name": "lt_is_not-eq",
     "area": "TextEquality",
     "module": "text.TextEquality",
@@ -195,7 +195,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextEquality.gt_is_not-eq@79",
+    "id": "text.TextEquality.gt_is_not-eq",
     "name": "gt_is_not-eq",
     "area": "TextEquality",
     "module": "text.TextEquality",
@@ -216,7 +216,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextEquality.then_eq@83",
+    "id": "text.TextEquality.then_eq",
     "name": "then_eq",
     "area": "TextEquality",
     "module": "text.TextEquality",
@@ -238,7 +238,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextEquality.numbers_equal@89",
+    "id": "text.TextEquality.numbers_equal",
     "name": "numbers_equal",
     "area": "TextEquality",
     "module": "text.TextEquality",
@@ -259,7 +259,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextEquality.codes_equal@95",
+    "id": "text.TextEquality.codes_equal",
     "name": "codes_equal",
     "area": "TextEquality",
     "module": "text.TextEquality",
@@ -289,7 +289,7 @@
     }
   },
   {
-    "id": "text.TextEquality.path_by_compare@99",
+    "id": "text.TextEquality.path_by_compare",
     "name": "path_by_compare",
     "area": "TextEquality",
     "module": "text.TextEquality",
@@ -318,7 +318,7 @@
     }
   },
   {
-    "id": "text.TextEquality.both_eq@106",
+    "id": "text.TextEquality.both_eq",
     "name": "both_eq",
     "area": "TextEquality",
     "module": "text.TextEquality",
@@ -345,7 +345,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextEquality.is_eq-true@110",
+    "id": "text.TextEquality.is_eq-true",
     "name": "is_eq-true",
     "area": "TextEquality",
     "module": "text.TextEquality",
@@ -367,7 +367,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextEquality.eq_iff@116",
+    "id": "text.TextEquality.eq_iff",
     "name": "eq_iff",
     "area": "TextEquality",
     "module": "text.TextEquality",
@@ -397,7 +397,7 @@
     }
   },
   {
-    "id": "text.TextEquality.fits-prefix@122",
+    "id": "text.TextEquality.fits-prefix",
     "name": "fits-prefix",
     "area": "TextEquality",
     "module": "text.TextEquality",
@@ -420,7 +420,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextEquality.slice-prefix@129",
+    "id": "text.TextEquality.slice-prefix",
     "name": "slice-prefix",
     "area": "TextEquality",
     "module": "text.TextEquality",
@@ -450,7 +450,7 @@
     }
   },
   {
-    "id": "text.TextEquality.starts_with_iff@137",
+    "id": "text.TextEquality.starts_with_iff",
     "name": "starts_with_iff",
     "area": "TextEquality",
     "module": "text.TextEquality",

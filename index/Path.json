@@ -1,6 +1,6 @@
 [
   {
-    "id": "std.Path.refl@28",
+    "id": "std.Path.refl",
     "name": "refl",
     "area": "Path",
     "module": "std.Path",
@@ -26,7 +26,7 @@
     }
   },
   {
-    "id": "std.Path.sym@31",
+    "id": "std.Path.sym",
     "name": "sym",
     "area": "Path",
     "module": "std.Path",
@@ -52,7 +52,7 @@
     }
   },
   {
-    "id": "std.Path.sym'@35",
+    "id": "std.Path.sym'",
     "name": "sym'",
     "area": "Path",
     "module": "std.Path",
@@ -78,7 +78,7 @@
     }
   },
   {
-    "id": "std.Path.◌∙◌@38",
+    "id": "std.Path.◌∙◌",
     "name": "◌∙◌",
     "area": "Path",
     "module": "std.Path",
@@ -104,7 +104,7 @@
     }
   },
   {
-    "id": "std.Path.◌∙⁻¹◌@44",
+    "id": "std.Path.◌∙⁻¹◌",
     "name": "◌∙⁻¹◌",
     "area": "Path",
     "module": "std.Path",
@@ -130,7 +130,7 @@
     }
   },
   {
-    "id": "std.Path.ap@55",
+    "id": "std.Path.ap",
     "name": "ap",
     "area": "Path",
     "module": "std.Path",
@@ -156,7 +156,7 @@
     }
   },
   {
-    "id": "std.Path.ap₂@58",
+    "id": "std.Path.ap₂",
     "name": "ap₂",
     "area": "Path",
     "module": "std.Path",
@@ -182,7 +182,7 @@
     }
   },
   {
-    "id": "std.Path.fun_ext@65",
+    "id": "std.Path.fun_ext",
     "name": "fun_ext",
     "area": "Path",
     "module": "std.Path",
@@ -208,7 +208,7 @@
     }
   },
   {
-    "id": "std.Path.fun_ext⁻@71",
+    "id": "std.Path.fun_ext⁻",
     "name": "fun_ext⁻",
     "area": "Path",
     "module": "std.Path",
@@ -234,7 +234,7 @@
     }
   },
   {
-    "id": "std.Path.Σ_path@77",
+    "id": "std.Path.Σ_path",
     "name": "Σ_path",
     "area": "Path",
     "module": "std.Path",
@@ -262,7 +262,7 @@
     }
   },
   {
-    "id": "std.Path.fst_path@82",
+    "id": "std.Path.fst_path",
     "name": "fst_path",
     "area": "Path",
     "module": "std.Path",
@@ -289,7 +289,7 @@
     }
   },
   {
-    "id": "std.Path.transport_refl@124",
+    "id": "std.Path.transport_refl",
     "name": "transport_refl",
     "area": "Path",
     "module": "std.Path",
@@ -317,7 +317,7 @@
     }
   },
   {
-    "id": "std.Path.subst_refl@128",
+    "id": "std.Path.subst_refl",
     "name": "subst_refl",
     "area": "Path",
     "module": "std.Path",
@@ -345,7 +345,7 @@
     }
   },
   {
-    "id": "std.Path.subst⁻¹_refl@132",
+    "id": "std.Path.subst⁻¹_refl",
     "name": "subst⁻¹_refl",
     "area": "Path",
     "module": "std.Path",
@@ -373,7 +373,7 @@
     }
   },
   {
-    "id": "std.Path.coe-coe@140",
+    "id": "std.Path.coe-coe",
     "name": "coe-coe",
     "area": "Path",
     "module": "std.Path",
@@ -403,7 +403,7 @@
     }
   },
   {
-    "id": "std.Path.transport⁻¹-transport@144",
+    "id": "std.Path.transport⁻¹-transport",
     "name": "transport⁻¹-transport",
     "area": "Path",
     "module": "std.Path",
@@ -431,7 +431,7 @@
     }
   },
   {
-    "id": "std.Path.transport-transport⁻¹@149",
+    "id": "std.Path.transport-transport⁻¹",
     "name": "transport-transport⁻¹",
     "area": "Path",
     "module": "std.Path",
@@ -459,7 +459,7 @@
     }
   },
   {
-    "id": "std.Path.subst⁻¹-subst@154",
+    "id": "std.Path.subst⁻¹-subst",
     "name": "subst⁻¹-subst",
     "area": "Path",
     "module": "std.Path",
@@ -487,7 +487,7 @@
     }
   },
   {
-    "id": "std.Path.subst-subst⁻¹@158",
+    "id": "std.Path.subst-subst⁻¹",
     "name": "subst-subst⁻¹",
     "area": "Path",
     "module": "std.Path",
@@ -515,7 +515,7 @@
     }
   },
   {
-    "id": "std.Path.∙_refl@163",
+    "id": "std.Path.∙_refl",
     "name": "∙_refl",
     "area": "Path",
     "module": "std.Path",
@@ -543,7 +543,7 @@
     }
   },
   {
-    "id": "std.Path.∙⁻¹_refl@166",
+    "id": "std.Path.∙⁻¹_refl",
     "name": "∙⁻¹_refl",
     "area": "Path",
     "module": "std.Path",
@@ -571,7 +571,7 @@
     }
   },
   {
-    "id": "std.Path.contract@192",
+    "id": "std.Path.contract",
     "name": "contract",
     "area": "Path",
     "module": "std.Path",
@@ -600,7 +600,7 @@
     }
   },
   {
-    "id": "std.Path.contract'@210",
+    "id": "std.Path.contract'",
     "name": "contract'",
     "area": "Path",
     "module": "std.Path",
@@ -629,7 +629,7 @@
     }
   },
   {
-    "id": "std.Path.from_path_p@225",
+    "id": "std.Path.from_path_p",
     "name": "from_path_p",
     "area": "Path",
     "module": "std.Path",
@@ -660,7 +660,7 @@
     }
   },
   {
-    "id": "std.Path.to_path_p-from_path_p@244",
+    "id": "std.Path.to_path_p-from_path_p",
     "name": "to_path_p-from_path_p",
     "area": "Path",
     "module": "std.Path",
@@ -690,7 +690,7 @@
     }
   },
   {
-    "id": "std.Path.from_to_refl@256",
+    "id": "std.Path.from_to_refl",
     "name": "from_to_refl",
     "area": "Path",
     "module": "std.Path",
@@ -712,7 +712,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Path.from_path_p-to_path_p@270",
+    "id": "std.Path.from_path_p-to_path_p",
     "name": "from_path_p-to_path_p",
     "area": "Path",
     "module": "std.Path",
@@ -744,7 +744,7 @@
     }
   },
   {
-    "id": "std.Path.subst-∙@279",
+    "id": "std.Path.subst-∙",
     "name": "subst-∙",
     "area": "Path",
     "module": "std.Path",
@@ -772,7 +772,7 @@
     }
   },
   {
-    "id": "std.Path.subst-∙⁻¹@286",
+    "id": "std.Path.subst-∙⁻¹",
     "name": "subst-∙⁻¹",
     "area": "Path",
     "module": "std.Path",
@@ -801,7 +801,7 @@
     }
   },
   {
-    "id": "std.Path.sym_refl@297",
+    "id": "std.Path.sym_refl",
     "name": "sym_refl",
     "area": "Path",
     "module": "std.Path",
@@ -829,7 +829,7 @@
     }
   },
   {
-    "id": "std.Path.refl_∙@300",
+    "id": "std.Path.refl_∙",
     "name": "refl_∙",
     "area": "Path",
     "module": "std.Path",
@@ -857,7 +857,7 @@
     }
   },
   {
-    "id": "std.Path.∙_assoc@303",
+    "id": "std.Path.∙_assoc",
     "name": "∙_assoc",
     "area": "Path",
     "module": "std.Path",
@@ -884,7 +884,7 @@
     }
   },
   {
-    "id": "std.Path.∙_sym@308",
+    "id": "std.Path.∙_sym",
     "name": "∙_sym",
     "area": "Path",
     "module": "std.Path",
@@ -913,7 +913,7 @@
     }
   },
   {
-    "id": "std.Path.sym_∙@311",
+    "id": "std.Path.sym_∙",
     "name": "sym_∙",
     "area": "Path",
     "module": "std.Path",
@@ -942,7 +942,7 @@
     }
   },
   {
-    "id": "std.Path.∙⁻¹_sym@314",
+    "id": "std.Path.∙⁻¹_sym",
     "name": "∙⁻¹_sym",
     "area": "Path",
     "module": "std.Path",
@@ -971,7 +971,7 @@
     }
   },
   {
-    "id": "std.Path.∙⁻¹-∙@321",
+    "id": "std.Path.∙⁻¹-∙",
     "name": "∙⁻¹-∙",
     "area": "Path",
     "module": "std.Path",
@@ -999,7 +999,7 @@
     }
   },
   {
-    "id": "std.Path.∙-∙⁻¹@324",
+    "id": "std.Path.∙-∙⁻¹",
     "name": "∙-∙⁻¹",
     "area": "Path",
     "module": "std.Path",
@@ -1027,7 +1027,7 @@
     }
   },
   {
-    "id": "std.Path.∙_assoc⁻¹@327",
+    "id": "std.Path.∙_assoc⁻¹",
     "name": "∙_assoc⁻¹",
     "area": "Path",
     "module": "std.Path",
@@ -1055,7 +1055,7 @@
     }
   },
   {
-    "id": "std.Path.path_j_refl@338",
+    "id": "std.Path.path_j_refl",
     "name": "path_j_refl",
     "area": "Path",
     "module": "std.Path",
@@ -1083,7 +1083,7 @@
     }
   },
   {
-    "id": "std.Path.path_retract_refl@356",
+    "id": "std.Path.path_retract_refl",
     "name": "path_retract_refl",
     "area": "Path",
     "module": "std.Path",

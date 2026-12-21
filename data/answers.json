@@ -586,7 +586,7 @@
         "k"
       ],
       "proof": "grind (at_offset)",
-      "target": "Rattle.std.specs.Lemmas.Streams.at_offset@63"
+      "target": "Rattle.std.specs.Lemmas.Streams.at_offset"
     }
   },
   {
@@ -985,7 +985,7 @@
         "rest"
       ],
       "proof": "grind (drop_left)",
-      "target": "native.List.drop_left@189"
+      "target": "native.List.drop_left"
     }
   },
   {
@@ -1222,7 +1222,7 @@
         "hyp3"
       ],
       "proof": "grind (append_cancel_right)",
-      "target": "std.List.append_cancel_right@452"
+      "target": "std.List.append_cancel_right"
     }
   },
   {
@@ -1398,7 +1398,7 @@
         "b"
       ],
       "proof": "grind (take_left)",
-      "target": "native.List.take_left@185"
+      "target": "native.List.take_left"
     }
   },
   {
@@ -1662,7 +1662,7 @@
         "hyp3"
       ],
       "proof": "grind (drop_next)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.drop_next@238"
+      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.drop_next"
     }
   },
   {
@@ -1713,7 +1713,7 @@
         "hyp2"
       ],
       "proof": "grind (bit_xor-eq-zero_iff)",
-      "target": "native.Bits.bit_xor-eq-zero_iff@344"
+      "target": "native.Bits.bit_xor-eq-zero_iff"
     }
   },
   {
@@ -1922,7 +1922,7 @@
         "hyp2"
       ],
       "proof": "grind (get_elem?-eq-none)",
-      "target": "native.List.get_elem?-eq-none@225"
+      "target": "native.List.get_elem?-eq-none"
     }
   },
   {
@@ -1968,7 +1968,7 @@
         "hyp3"
       ],
       "proof": "grind (append_cancel_left)",
-      "target": "std.List.append_cancel_left@438"
+      "target": "std.List.append_cancel_left"
     }
   },
   {
@@ -2054,7 +2054,7 @@
         "n"
       ],
       "proof": "grind (bit_and-two-pow-sub-one 3 n)",
-      "target": "native.Bits.bit_and-two-pow-sub-one@459"
+      "target": "native.Bits.bit_and-two-pow-sub-one"
     }
   },
   {
@@ -2139,7 +2139,7 @@
         "hyp2"
       ],
       "proof": "grind (drop_of_length-le)",
-      "target": "native.List.drop_of_length-le@123"
+      "target": "native.List.drop_of_length-le"
     }
   },
   {
@@ -2198,7 +2198,7 @@
         "hyp3"
       ],
       "proof": "grind (drop_next)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.drop_next@238"
+      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.drop_next"
     }
   },
   {
@@ -2295,7 +2295,7 @@
         "hyp3"
       ],
       "proof": "grind (take_at)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.take_at@212"
+      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.take_at"
     }
   },
   {
@@ -2336,7 +2336,7 @@
         "a"
       ],
       "proof": "grind (append-nil)",
-      "target": "std.List.Basic.append-nil@26"
+      "target": "std.List.Basic.append-nil"
     }
   },
   {
@@ -2712,7 +2712,7 @@
         "xs"
       ],
       "proof": "grind (append-nil)",
-      "target": "std.List.Basic.append-nil@26"
+      "target": "std.List.Basic.append-nil"
     }
   },
   {
@@ -2764,7 +2764,7 @@
         "hyp3"
       ],
       "proof": "grind (at_front)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_front@78"
+      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_front"
     }
   },
   {
@@ -2875,7 +2875,7 @@
         "r"
       ],
       "proof": "grind (take_left)",
-      "target": "native.List.take_left@185"
+      "target": "native.List.take_left"
     }
   },
   {
@@ -3260,7 +3260,7 @@
         "b"
       ],
       "proof": "grind (length-append)",
-      "target": "native.List.length-append@65"
+      "target": "native.List.length-append"
     }
   },
   {
@@ -3323,7 +3323,7 @@
         "r"
       ],
       "proof": "grind (drop_left)",
-      "target": "native.List.drop_left@189"
+      "target": "native.List.drop_left"
     }
   },
   {
@@ -3565,7 +3565,7 @@
         "n"
       ],
       "proof": "grind (bit_and-two-pow-sub-one 8 n)",
-      "target": "native.Bits.bit_and-two-pow-sub-one@459"
+      "target": "native.Bits.bit_and-two-pow-sub-one"
     }
   },
   {
@@ -3645,7 +3645,7 @@
         "b"
       ],
       "proof": "grind (reverse-append)",
-      "target": "std.List.reverse-append@547"
+      "target": "std.List.reverse-append"
     }
   },
   {
@@ -3780,7 +3780,7 @@
         "xs"
       ],
       "proof": "grind (list_cmp_itself)",
-      "target": "Rattle.core.specs.Lemmas.Traits.CmpLists.list_cmp_itself@26"
+      "target": "Rattle.core.specs.Lemmas.Traits.CmpLists.list_cmp_itself"
     }
   },
   {
@@ -3822,7 +3822,7 @@
         "x"
       ],
       "proof": "grind (bit_and-two-pow-sub-one 6 x)",
-      "target": "native.Bits.bit_and-two-pow-sub-one@459"
+      "target": "native.Bits.bit_and-two-pow-sub-one"
     }
   },
   {
@@ -3898,7 +3898,7 @@
         "xs"
       ],
       "proof": "grind (drop-take)",
-      "target": "native.List.drop-take@152"
+      "target": "native.List.drop-take"
     }
   },
   {
@@ -3973,7 +3973,7 @@
         "hyp2"
       ],
       "proof": "grind (get_elem?-eq-none)",
-      "target": "native.List.get_elem?-eq-none@225"
+      "target": "native.List.get_elem?-eq-none"
     }
   },
   {
@@ -4019,7 +4019,7 @@
       ],
       "unfold": "replicate",
       "proof": "grind (replicate-append-replicate)",
-      "target": "native.List.replicate-append-replicate@377"
+      "target": "native.List.replicate-append-replicate"
     }
   },
   {
@@ -4184,7 +4184,7 @@
         "hyp3"
       ],
       "proof": "grind (take_next)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.take_next@230"
+      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.take_next"
     }
   },
   {
@@ -4264,7 +4264,7 @@
         "hyp2"
       ],
       "proof": "grind (drop_of_length-le)",
-      "target": "native.List.drop_of_length-le@123"
+      "target": "native.List.drop_of_length-le"
     }
   },
   {
@@ -4496,7 +4496,7 @@
         "hyp3"
       ],
       "proof": "grind (at_front)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_front@78"
+      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_front"
     }
   },
   {
@@ -4566,7 +4566,7 @@
         "hyp2"
       ],
       "proof": "grind (take_of_length-le)",
-      "target": "native.List.take_of_length-le@117"
+      "target": "native.List.take_of_length-le"
     }
   },
   {
@@ -4662,7 +4662,7 @@
         "hyp3"
       ],
       "proof": "grind (at_bound)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_bound@22"
+      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_bound"
     }
   },
   {
@@ -4720,7 +4720,7 @@
         "hyp2"
       ],
       "proof": "grind (get_elem?-eq-get_or)",
-      "target": "native.List.get_elem?-eq-get_or@219"
+      "target": "native.List.get_elem?-eq-get_or"
     }
   },
   {
@@ -4799,7 +4799,7 @@
         "hyp5"
       ],
       "proof": "grind (drop_next)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.drop_next@238"
+      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.drop_next"
     }
   },
   {
@@ -4846,7 +4846,7 @@
         "hyp3"
       ],
       "proof": "grind (drop_left)",
-      "target": "native.List.drop_left@189"
+      "target": "native.List.drop_left"
     }
   },
   {
@@ -4886,7 +4886,7 @@
         "hyp5"
       ],
       "proof": "grind (one_more_between)",
-      "target": "Rattle.alloc.specs.Lemmas.Rules.one_more_between@61"
+      "target": "Rattle.alloc.specs.Lemmas.Rules.one_more_between"
     }
   },
   {
@@ -4962,7 +4962,7 @@
         "hyp4"
       ],
       "proof": "grind (mod-mul-mod)",
-      "target": "native.Nat.mod-mul-mod@988"
+      "target": "native.Nat.mod-mul-mod"
     }
   },
   {
@@ -5135,7 +5135,7 @@
         "l"
       ],
       "proof": "grind (length-take n l)",
-      "target": "native.List.length-take@69"
+      "target": "native.List.length-take"
     }
   },
   {
@@ -5262,7 +5262,7 @@
         "x"
       ],
       "proof": "grind (length-append list [ x ])",
-      "target": "native.List.length-append@65"
+      "target": "native.List.length-append"
     }
   },
   {
@@ -5385,7 +5385,7 @@
         "hyp3"
       ],
       "proof": "grind (bit_xor_cancel_left)",
-      "target": "native.Bits.bit_xor_cancel_left@338"
+      "target": "native.Bits.bit_xor_cancel_left"
     }
   },
   {
@@ -5422,7 +5422,7 @@
         "ys"
       ],
       "proof": "grind (map-append)",
-      "target": "std.List.map-append@3090"
+      "target": "std.List.map-append"
     }
   },
   {
@@ -5468,7 +5468,7 @@
         "hyp4"
       ],
       "proof": "grind (get_elem?-eq-get_or)",
-      "target": "native.List.get_elem?-eq-get_or@219"
+      "target": "native.List.get_elem?-eq-get_or"
     }
   },
   {
@@ -5657,7 +5657,7 @@
         "hyp3"
       ],
       "proof": "grind (take-append_of_le)",
-      "target": "native.List.take-append_of_le@174"
+      "target": "native.List.take-append_of_le"
     }
   },
   {
@@ -5782,7 +5782,7 @@
         "hyp2"
       ],
       "proof": "grind (take_of_length-le)",
-      "target": "native.List.take_of_length-le@117"
+      "target": "native.List.take_of_length-le"
     }
   },
   {
@@ -5831,7 +5831,7 @@
         "hyp4"
       ],
       "proof": "grind (get_elem?-eq-get_or)",
-      "target": "native.List.get_elem?-eq-get_or@219"
+      "target": "native.List.get_elem?-eq-get_or"
     }
   },
   {
@@ -5901,7 +5901,7 @@
         "l"
       ],
       "proof": "grind (drop-drop)",
-      "target": "native.List.drop-drop@141"
+      "target": "native.List.drop-drop"
     }
   },
   {
@@ -5995,7 +5995,7 @@
         "hyp3"
       ],
       "proof": "grind (take_at)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.take_at@212"
+      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.take_at"
     }
   },
   {
@@ -6069,7 +6069,7 @@
         "hyp4"
       ],
       "proof": "grind (get_or-append)",
-      "target": "native.List.get_or-append@230"
+      "target": "native.List.get_or-append"
     }
   },
   {
@@ -6110,7 +6110,7 @@
         "xs"
       ],
       "proof": "grind (take-length)",
-      "target": "native.List.take-length@128"
+      "target": "native.List.take-length"
     }
   },
   {
@@ -6197,7 +6197,7 @@
         "byte"
       ],
       "proof": "grind (length-append read [ byte ])",
-      "target": "native.List.length-append@65"
+      "target": "native.List.length-append"
     }
   },
   {
@@ -6234,7 +6234,7 @@
         "c"
       ],
       "proof": "grind (add_comm)",
-      "target": "std.Nat.add_comm@88"
+      "target": "std.Nat.add_comm"
     }
   },
   {
@@ -6317,7 +6317,7 @@
         "hyp3"
       ],
       "proof": "grind (get_or-eq_default)",
-      "target": "native.List.get_or-eq_default@208"
+      "target": "native.List.get_or-eq_default"
     }
   },
   {
@@ -6471,7 +6471,7 @@
         "hyp2"
       ],
       "proof": "grind (bit_and-le_left a b)",
-      "target": "native.Bits.bit_and-le_left@421"
+      "target": "native.Bits.bit_and-le_left"
     }
   },
   {
@@ -6586,7 +6586,7 @@
         "v"
       ],
       "proof": "grind (drop-set-add)",
-      "target": "native.List.drop-set-add@368"
+      "target": "native.List.drop-set-add"
     }
   },
   {
@@ -6722,7 +6722,7 @@
         "hyp2"
       ],
       "proof": "grind (take-length)",
-      "target": "native.List.take-length@128"
+      "target": "native.List.take-length"
     }
   },
   {
@@ -6766,7 +6766,7 @@
         "hyp2"
       ],
       "proof": "grind (length-take_of_le)",
-      "target": "native.List.length-take_of_le@74"
+      "target": "native.List.length-take_of_le"
     }
   },
   {
@@ -6844,7 +6844,7 @@
         "x"
       ],
       "proof": "grind (reverse-append)",
-      "target": "std.List.reverse-append@547"
+      "target": "std.List.reverse-append"
     }
   },
   {
@@ -7088,7 +7088,7 @@
       ],
       "unfold": "replicate",
       "proof": "grind (replicate-append-replicate)",
-      "target": "native.List.replicate-append-replicate@377"
+      "target": "native.List.replicate-append-replicate"
     }
   },
   {
@@ -7135,7 +7135,7 @@
         "hyp3"
       ],
       "proof": "grind (get_or-append)",
-      "target": "native.List.get_or-append@230"
+      "target": "native.List.get_or-append"
     }
   },
   {
@@ -7179,7 +7179,7 @@
         "hyp1"
       ],
       "proof": "grind (test_out)",
-      "target": "Rattle.core.specs.Lemmas.Text.Str.test_out@177"
+      "target": "Rattle.core.specs.Lemmas.Text.Str.test_out"
     }
   },
   {
@@ -7216,7 +7216,7 @@
         "hyp2"
       ],
       "proof": "grind (take-suc)",
-      "target": "native.List.take-suc@194"
+      "target": "native.List.take-suc"
     }
   },
   {
@@ -7261,7 +7261,7 @@
         "hyp3"
       ],
       "proof": "grind (get_or-eq_default)",
-      "target": "native.List.get_or-eq_default@208"
+      "target": "native.List.get_or-eq_default"
     }
   },
   {
@@ -7308,7 +7308,7 @@
         "hyp3"
       ],
       "proof": "grind (at_front)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_front@78"
+      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_front"
     }
   },
   {
@@ -7470,7 +7470,7 @@
         "zs"
       ],
       "proof": "grind (append_assoc)",
-      "target": "std.List.Basic.append_assoc@30"
+      "target": "std.List.Basic.append_assoc"
     }
   },
   {
@@ -7513,7 +7513,7 @@
         "xs"
       ],
       "proof": "grind (length-map)",
-      "target": "native.List.length-map@440"
+      "target": "native.List.length-map"
     }
   },
   {
@@ -7587,7 +7587,7 @@
         "n"
       ],
       "proof": "grind (take-append-drop)",
-      "target": "native.List.take-append-drop@112"
+      "target": "native.List.take-append-drop"
     }
   },
   {
@@ -7745,7 +7745,7 @@
         "ys"
       ],
       "proof": "grind (take_left)",
-      "target": "native.List.take_left@185"
+      "target": "native.List.take_left"
     }
   },
   {
@@ -7870,7 +7870,7 @@
         "hyp2"
       ],
       "proof": "grind (length-take_of_le)",
-      "target": "native.List.length-take_of_le@74"
+      "target": "native.List.length-take_of_le"
     }
   },
   {
@@ -7920,7 +7920,7 @@
         "r"
       ],
       "proof": "grind (take_left)",
-      "target": "native.List.take_left@185"
+      "target": "native.List.take_left"
     }
   },
   {
@@ -7991,7 +7991,7 @@
         "hyp3"
       ],
       "proof": "grind (take_left)",
-      "target": "native.List.take_left@185"
+      "target": "native.List.take_left"
     }
   },
   {
@@ -8062,7 +8062,7 @@
         "hyp3"
       ],
       "proof": "grind (at_take)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_take@67"
+      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_take"
     }
   },
   {
@@ -8169,7 +8169,7 @@
         "ys"
       ],
       "proof": "grind (take_left)",
-      "target": "native.List.take_left@185"
+      "target": "native.List.take_left"
     }
   },
   {
@@ -8207,7 +8207,7 @@
         "hyp3"
       ],
       "proof": "grind (drop_next)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.drop_next@238"
+      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.drop_next"
     }
   },
   {
@@ -8243,7 +8243,7 @@
         "d"
       ],
       "proof": "grind (drop-take a (a + d) src)",
-      "target": "native.List.drop-take@152"
+      "target": "native.List.drop-take"
     }
   },
   {
@@ -8279,7 +8279,7 @@
         "k"
       ],
       "proof": "grind (mul-sub)",
-      "target": "native.Nat.mul-sub@997"
+      "target": "native.Nat.mul-sub"
     }
   },
   {
@@ -8349,7 +8349,7 @@
         "hyp2"
       ],
       "proof": "grind (take_of_length-le)",
-      "target": "native.List.take_of_length-le@117"
+      "target": "native.List.take_of_length-le"
     }
   },
   {
@@ -8517,7 +8517,7 @@
         "byte"
       ],
       "proof": "grind (length-replicate)",
-      "target": "native.List.length-replicate@87"
+      "target": "native.List.length-replicate"
     }
   },
   {
@@ -8593,7 +8593,7 @@
         "hyp2"
       ],
       "proof": "grind (drop_of_length-le)",
-      "target": "native.List.drop_of_length-le@123"
+      "target": "native.List.drop_of_length-le"
     }
   },
   {
@@ -8629,7 +8629,7 @@
         "hyp2"
       ],
       "proof": "grind (two-pow-lt-two-pow)",
-      "target": "native.Bits.two-pow-lt-two-pow@37"
+      "target": "native.Bits.two-pow-lt-two-pow"
     }
   },
   {
@@ -8676,7 +8676,7 @@
         "hyp2"
       ],
       "proof": "grind (has_some)",
-      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.has_some@27"
+      "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.has_some"
     }
   },
   {
@@ -8749,7 +8749,7 @@
         "l"
       ],
       "proof": "grind (drop-take s (s + k) l)",
-      "target": "native.List.drop-take@152"
+      "target": "native.List.drop-take"
     }
   },
   {
@@ -8823,7 +8823,7 @@
         "v"
       ],
       "proof": "grind (bit_and-two-pow-sub-one 32 v)",
-      "target": "native.Bits.bit_and-two-pow-sub-one@459"
+      "target": "native.Bits.bit_and-two-pow-sub-one"
     }
   },
   {
@@ -8928,7 +8928,7 @@
         "v"
       ],
       "proof": "grind (length-set)",
-      "target": "native.List.length-set@82"
+      "target": "native.List.length-set"
     }
   },
   {
@@ -9131,7 +9131,7 @@
         "bytes"
       ],
       "proof": "grind (length-take count bytes)",
-      "target": "native.List.length-take@69"
+      "target": "native.List.length-take"
     }
   },
   {
@@ -9175,7 +9175,7 @@
         "hyp3"
       ],
       "proof": "grind (take_left)",
-      "target": "native.List.take_left@185"
+      "target": "native.List.take_left"
     }
   },
   {
@@ -9267,7 +9267,7 @@
         "hyp3"
       ],
       "proof": "grind (take-take a b xs)",
-      "target": "native.List.take-take@134"
+      "target": "native.List.take-take"
     }
   },
   {
@@ -9318,7 +9318,7 @@
         "hyp2"
       ],
       "proof": "grind (two-pow-lt-two-pow)",
-      "target": "native.Bits.two-pow-lt-two-pow@37"
+      "target": "native.Bits.two-pow-lt-two-pow"
     }
   },
   {
@@ -9355,7 +9355,7 @@
         "v"
       ],
       "proof": "grind (length-replicate)",
-      "target": "native.List.length-replicate@87"
+      "target": "native.List.length-replicate"
     }
   }
 ]

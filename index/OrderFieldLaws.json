@@ -1,6 +1,6 @@
 [
   {
-    "id": "solver.OrderFieldLaws.recip_pos@26",
+    "id": "solver.OrderFieldLaws.recip_pos",
     "name": "recip_pos",
     "area": "OrderFieldLaws",
     "module": "solver.OrderFieldLaws",
@@ -29,7 +29,7 @@
     }
   },
   {
-    "id": "solver.OrderFieldLaws.recip_nonneg@32",
+    "id": "solver.OrderFieldLaws.recip_nonneg",
     "name": "recip_nonneg",
     "area": "OrderFieldLaws",
     "module": "solver.OrderFieldLaws",
@@ -58,7 +58,7 @@
     }
   },
   {
-    "id": "solver.OrderFieldLaws.recip_ne_zero@37",
+    "id": "solver.OrderFieldLaws.recip_ne_zero",
     "name": "recip_ne_zero",
     "area": "OrderFieldLaws",
     "module": "solver.OrderFieldLaws",
@@ -87,7 +87,7 @@
     }
   },
   {
-    "id": "solver.OrderFieldLaws.div_pos@40",
+    "id": "solver.OrderFieldLaws.div_pos",
     "name": "div_pos",
     "area": "OrderFieldLaws",
     "module": "solver.OrderFieldLaws",
@@ -116,7 +116,7 @@
     }
   },
   {
-    "id": "solver.OrderFieldLaws.div_nonneg@43",
+    "id": "solver.OrderFieldLaws.div_nonneg",
     "name": "div_nonneg",
     "area": "OrderFieldLaws",
     "module": "solver.OrderFieldLaws",
@@ -145,7 +145,7 @@
     }
   },
   {
-    "id": "solver.OrderFieldLaws.div_ne_zero@46",
+    "id": "solver.OrderFieldLaws.div_ne_zero",
     "name": "div_ne_zero",
     "area": "OrderFieldLaws",
     "module": "solver.OrderFieldLaws",
@@ -174,7 +174,7 @@
     }
   },
   {
-    "id": "solver.OrderFieldLaws.cancel@53",
+    "id": "solver.OrderFieldLaws.cancel",
     "name": "cancel",
     "area": "OrderFieldLaws",
     "module": "solver.OrderFieldLaws",
@@ -197,7 +197,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.OrderFieldLaws.cancel'@58",
+    "id": "solver.OrderFieldLaws.cancel'",
     "name": "cancel'",
     "area": "OrderFieldLaws",
     "module": "solver.OrderFieldLaws",
@@ -220,7 +220,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.OrderFieldLaws.recip_le_recip@63",
+    "id": "solver.OrderFieldLaws.recip_le_recip",
     "name": "recip_le_recip",
     "area": "OrderFieldLaws",
     "module": "solver.OrderFieldLaws",
@@ -250,7 +250,7 @@
     }
   },
   {
-    "id": "solver.OrderFieldLaws.recip_lt_recip@69",
+    "id": "solver.OrderFieldLaws.recip_lt_recip",
     "name": "recip_lt_recip",
     "area": "OrderFieldLaws",
     "module": "solver.OrderFieldLaws",
@@ -279,7 +279,7 @@
     }
   },
   {
-    "id": "solver.OrderFieldLaws.div_le_div_right@75",
+    "id": "solver.OrderFieldLaws.div_le_div_right",
     "name": "div_le_div_right",
     "area": "OrderFieldLaws",
     "module": "solver.OrderFieldLaws",
@@ -308,7 +308,7 @@
     }
   },
   {
-    "id": "solver.OrderFieldLaws.div_lt_div_right@79",
+    "id": "solver.OrderFieldLaws.div_lt_div_right",
     "name": "div_lt_div_right",
     "area": "OrderFieldLaws",
     "module": "solver.OrderFieldLaws",
@@ -337,7 +337,7 @@
     }
   },
   {
-    "id": "solver.OrderFieldLaws.div_le_div_left@83",
+    "id": "solver.OrderFieldLaws.div_le_div_left",
     "name": "div_le_div_left",
     "area": "OrderFieldLaws",
     "module": "solver.OrderFieldLaws",
@@ -367,7 +367,7 @@
     }
   },
   {
-    "id": "solver.OrderFieldLaws.div_lt_div_left@87",
+    "id": "solver.OrderFieldLaws.div_lt_div_left",
     "name": "div_lt_div_left",
     "area": "OrderFieldLaws",
     "module": "solver.OrderFieldLaws",
@@ -396,7 +396,7 @@
     }
   },
   {
-    "id": "solver.OrderFieldLaws.div_le_div@91",
+    "id": "solver.OrderFieldLaws.div_le_div",
     "name": "div_le_div",
     "area": "OrderFieldLaws",
     "module": "solver.OrderFieldLaws",

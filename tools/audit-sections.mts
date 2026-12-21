@@ -6,10 +6,11 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rename
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { mountSpecs } from "./answer-project.mts";
+import type { Upstream } from "./card.ts";
 import { indexUpstream } from "./index-upstream.mts";
 import { checkout, root, upstream } from "./paths.mts";
 
-const audit = new Set<string>();
+const audit = new Set<Upstream>();
 const { cards, projects } = indexUpstream(audit);
 const dir = mkdtempSync(join(tmpdir(), "lemma-sections-"));
 
@@ -36,7 +37,7 @@ try {
     copyTree(join(checkout, path, "src"), join(dir, path, "src"));
     copyFileSync(join(checkout, path, "antt-project.json"), join(dir, path, "antt-project.json"));
   }
-  const probes = cards.filter(c => audit.has(c.id));
+  const probes = cards.filter(c => audit.has(c));
   for (const card of probes) {
     const target = join(dir, card.path.replace(/^rattle\/library\//, "Rattle/src/"));
     const levels: string[] = [];

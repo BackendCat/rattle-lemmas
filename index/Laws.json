@@ -1,6 +1,6 @@
 [
   {
-    "id": "solver.Laws.zero-add@22",
+    "id": "solver.Laws.zero-add",
     "name": "zero-add",
     "area": "Laws",
     "module": "solver.Laws",
@@ -29,7 +29,7 @@
     }
   },
   {
-    "id": "solver.Laws.one-mul@25",
+    "id": "solver.Laws.one-mul",
     "name": "one-mul",
     "area": "Laws",
     "module": "solver.Laws",
@@ -58,7 +58,7 @@
     }
   },
   {
-    "id": "solver.Laws.zero-mul@28",
+    "id": "solver.Laws.zero-mul",
     "name": "zero-mul",
     "area": "Laws",
     "module": "solver.Laws",
@@ -87,7 +87,7 @@
     }
   },
   {
-    "id": "solver.Laws.add-mul@31",
+    "id": "solver.Laws.add-mul",
     "name": "add-mul",
     "area": "Laws",
     "module": "solver.Laws",
@@ -116,7 +116,7 @@
     }
   },
   {
-    "id": "solver.Laws.add_left_comm@34",
+    "id": "solver.Laws.add_left_comm",
     "name": "add_left_comm",
     "area": "Laws",
     "module": "solver.Laws",
@@ -144,7 +144,7 @@
     }
   },
   {
-    "id": "solver.Laws.add_right_comm@37",
+    "id": "solver.Laws.add_right_comm",
     "name": "add_right_comm",
     "area": "Laws",
     "module": "solver.Laws",
@@ -172,7 +172,7 @@
     }
   },
   {
-    "id": "solver.Laws.add-add-add_comm@40",
+    "id": "solver.Laws.add-add-add_comm",
     "name": "add-add-add_comm",
     "area": "Laws",
     "module": "solver.Laws",
@@ -200,7 +200,7 @@
     }
   },
   {
-    "id": "solver.Laws.mul_left_comm@44",
+    "id": "solver.Laws.mul_left_comm",
     "name": "mul_left_comm",
     "area": "Laws",
     "module": "solver.Laws",
@@ -228,7 +228,7 @@
     }
   },
   {
-    "id": "solver.Laws.mul_right_comm@47",
+    "id": "solver.Laws.mul_right_comm",
     "name": "mul_right_comm",
     "area": "Laws",
     "module": "solver.Laws",
@@ -256,7 +256,7 @@
     }
   },
   {
-    "id": "solver.Laws.mul-mul-mul_comm@50",
+    "id": "solver.Laws.mul-mul-mul_comm",
     "name": "mul-mul-mul_comm",
     "area": "Laws",
     "module": "solver.Laws",
@@ -284,7 +284,7 @@
     }
   },
   {
-    "id": "solver.Laws.pow-one@54",
+    "id": "solver.Laws.pow-one",
     "name": "pow-one",
     "area": "Laws",
     "module": "solver.Laws",
@@ -312,7 +312,7 @@
     }
   },
   {
-    "id": "solver.Laws.pow-suc'@57",
+    "id": "solver.Laws.pow-suc'",
     "name": "pow-suc'",
     "area": "Laws",
     "module": "solver.Laws",
@@ -343,7 +343,7 @@
     }
   },
   {
-    "id": "solver.Laws.pow-add@60",
+    "id": "solver.Laws.pow-add",
     "name": "pow-add",
     "area": "Laws",
     "module": "solver.Laws",
@@ -374,7 +374,7 @@
     }
   },
   {
-    "id": "solver.Laws.one-pow@69",
+    "id": "solver.Laws.one-pow",
     "name": "one-pow",
     "area": "Laws",
     "module": "solver.Laws",
@@ -403,7 +403,7 @@
     }
   },
   {
-    "id": "solver.Laws.zero-pow@73",
+    "id": "solver.Laws.zero-pow",
     "name": "zero-pow",
     "area": "Laws",
     "module": "solver.Laws",
@@ -433,7 +433,7 @@
     }
   },
   {
-    "id": "solver.Laws.mul-pow@76",
+    "id": "solver.Laws.mul-pow",
     "name": "mul-pow",
     "area": "Laws",
     "module": "solver.Laws",
@@ -463,7 +463,7 @@
     }
   },
   {
-    "id": "solver.Laws.pow-mul@84",
+    "id": "solver.Laws.pow-mul",
     "name": "pow-mul",
     "area": "Laws",
     "module": "solver.Laws",
@@ -493,7 +493,7 @@
     }
   },
   {
-    "id": "solver.Laws.nat-one@94",
+    "id": "solver.Laws.nat-one",
     "name": "nat-one",
     "area": "Laws",
     "module": "solver.Laws",
@@ -521,7 +521,7 @@
     }
   },
   {
-    "id": "solver.Laws.nat-add@97",
+    "id": "solver.Laws.nat-add",
     "name": "nat-add",
     "area": "Laws",
     "module": "solver.Laws",
@@ -551,7 +551,7 @@
     }
   },
   {
-    "id": "solver.Laws.nat-mul@106",
+    "id": "solver.Laws.nat-mul",
     "name": "nat-mul",
     "area": "Laws",
     "module": "solver.Laws",
@@ -581,7 +581,7 @@
     }
   },
   {
-    "id": "solver.Laws.nat-pow@117",
+    "id": "solver.Laws.nat-pow",
     "name": "nat-pow",
     "area": "Laws",
     "module": "solver.Laws",
@@ -611,7 +611,7 @@
     }
   },
   {
-    "id": "solver.Laws.nsmul-eq@126",
+    "id": "solver.Laws.nsmul-eq",
     "name": "nsmul-eq",
     "area": "Laws",
     "module": "solver.Laws",
@@ -645,7 +645,7 @@
     }
   },
   {
-    "id": "solver.Laws.one-ne-zero_of_ne-zero@137",
+    "id": "solver.Laws.one-ne-zero_of_ne-zero",
     "name": "one-ne-zero_of_ne-zero",
     "area": "Laws",
     "module": "solver.Laws",

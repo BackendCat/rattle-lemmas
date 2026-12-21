@@ -1,6 +1,6 @@
 [
   {
-    "id": "solver.RingLaws.neg-add_cancel@19",
+    "id": "solver.RingLaws.neg-add_cancel",
     "name": "neg-add_cancel",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -30,7 +30,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.add-neg_cancel_right@22",
+    "id": "solver.RingLaws.add-neg_cancel_right",
     "name": "add-neg_cancel_right",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -59,7 +59,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.neg-add_cancel_right@25",
+    "id": "solver.RingLaws.neg-add_cancel_right",
     "name": "neg-add_cancel_right",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -88,7 +88,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.add_right_cancel@28",
+    "id": "solver.RingLaws.add_right_cancel",
     "name": "add_right_cancel",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -116,7 +116,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.add_left_cancel@32",
+    "id": "solver.RingLaws.add_left_cancel",
     "name": "add_left_cancel",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -144,7 +144,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.neg-eq_of_add-eq-zero@35",
+    "id": "solver.RingLaws.neg-eq_of_add-eq-zero",
     "name": "neg-eq_of_add-eq-zero",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -174,7 +174,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.neg-zero@38",
+    "id": "solver.RingLaws.neg-zero",
     "name": "neg-zero",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -202,7 +202,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.neg-neg@41",
+    "id": "solver.RingLaws.neg-neg",
     "name": "neg-neg",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -230,7 +230,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.neg-add@44",
+    "id": "solver.RingLaws.neg-add",
     "name": "neg-add",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -259,7 +259,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.mul-neg@49",
+    "id": "solver.RingLaws.mul-neg",
     "name": "mul-neg",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -288,7 +288,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.neg-mul@53",
+    "id": "solver.RingLaws.neg-mul",
     "name": "neg-mul",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -317,7 +317,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.neg-mul-neg@56",
+    "id": "solver.RingLaws.neg-mul-neg",
     "name": "neg-mul-neg",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -346,7 +346,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.neg-one-mul@59",
+    "id": "solver.RingLaws.neg-one-mul",
     "name": "neg-one-mul",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -376,7 +376,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.neg-ne-zero@62",
+    "id": "solver.RingLaws.neg-ne-zero",
     "name": "neg-ne-zero",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -405,7 +405,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.sub_self@65",
+    "id": "solver.RingLaws.sub_self",
     "name": "sub_self",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -434,7 +434,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.sub-zero@68",
+    "id": "solver.RingLaws.sub-zero",
     "name": "sub-zero",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -463,7 +463,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.zero-sub@71",
+    "id": "solver.RingLaws.zero-sub",
     "name": "zero-sub",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -493,7 +493,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.sub-add_cancel@74",
+    "id": "solver.RingLaws.sub-add_cancel",
     "name": "sub-add_cancel",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -522,7 +522,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.add-sub_cancel@77",
+    "id": "solver.RingLaws.add-sub_cancel",
     "name": "add-sub_cancel",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -551,7 +551,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.eq_of_add-neg-eq-zero@80",
+    "id": "solver.RingLaws.eq_of_add-neg-eq-zero",
     "name": "eq_of_add-neg-eq-zero",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -581,7 +581,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.eq_of_sub-eq-zero@83",
+    "id": "solver.RingLaws.eq_of_sub-eq-zero",
     "name": "eq_of_sub-eq-zero",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -610,7 +610,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.nat-add-neg@87",
+    "id": "solver.RingLaws.nat-add-neg",
     "name": "nat-add-neg",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -641,7 +641,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.nat_injective@91",
+    "id": "solver.RingLaws.nat_injective",
     "name": "nat_injective",
     "area": "RingLaws",
     "module": "solver.RingLaws",
@@ -672,7 +672,7 @@
     }
   },
   {
-    "id": "solver.RingLaws.go@94",
+    "id": "solver.RingLaws.go",
     "name": "go",
     "area": "RingLaws",
     "module": "solver.RingLaws",

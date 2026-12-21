@@ -1,6 +1,6 @@
 [
   {
-    "id": "native.Rat.Dec.T-prop@17",
+    "id": "native.Rat.Dec.T-prop",
     "name": "T-prop",
     "area": "Rat",
     "module": "native.Rat.Dec",
@@ -28,7 +28,7 @@
     }
   },
   {
-    "id": "native.Rat.Dec.T-not@21",
+    "id": "native.Rat.Dec.T-not",
     "name": "T-not",
     "area": "Rat",
     "module": "native.Rat.Dec",
@@ -57,7 +57,7 @@
     }
   },
   {
-    "id": "native.Rat.Dec.leb→le@33",
+    "id": "native.Rat.Dec.leb→le",
     "name": "leb→le",
     "area": "Rat",
     "module": "native.Rat.Dec",
@@ -86,7 +86,7 @@
     }
   },
   {
-    "id": "native.Rat.Dec.ltb→lt@39",
+    "id": "native.Rat.Dec.ltb→lt",
     "name": "ltb→lt",
     "area": "Rat",
     "module": "native.Rat.Dec",
@@ -115,7 +115,7 @@
     }
   },
   {
-    "id": "native.Rat.Dec.eqb→eq@49",
+    "id": "native.Rat.Dec.eqb→eq",
     "name": "eqb→eq",
     "area": "Rat",
     "module": "native.Rat.Dec",
@@ -144,7 +144,7 @@
     }
   },
   {
-    "id": "native.Rat.Defs.ℚ_set@20",
+    "id": "native.Rat.Defs.ℚ_set",
     "name": "ℚ_set",
     "area": "Rat",
     "module": "native.Rat.Defs",
@@ -163,7 +163,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Defs.sound@28",
+    "id": "native.Rat.Defs.sound",
     "name": "sound",
     "area": "Rat",
     "module": "native.Rat.Defs",
@@ -184,7 +184,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Defs.lift-mk@42",
+    "id": "native.Rat.Defs.lift-mk",
     "name": "lift-mk",
     "area": "Rat",
     "module": "native.Rat.Defs",
@@ -207,7 +207,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Defs.lift₂-mk@62",
+    "id": "native.Rat.Defs.lift₂-mk",
     "name": "lift₂-mk",
     "area": "Rat",
     "module": "native.Rat.Defs",
@@ -230,7 +230,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Defs.Cosingl-prop@130",
+    "id": "native.Rat.Defs.Cosingl-prop",
     "name": "Cosingl-prop",
     "area": "Rat",
     "module": "native.Rat.Defs",
@@ -249,7 +249,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Defs.reduced-mk@133",
+    "id": "native.Rat.Defs.reduced-mk",
     "name": "reduced-mk",
     "area": "Rat",
     "module": "native.Rat.Defs",
@@ -271,7 +271,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Examples.five@17",
+    "id": "native.Rat.Examples.five",
     "name": "five",
     "area": "Rat",
     "module": "native.Rat.Examples",
@@ -293,7 +293,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Examples.tests@20",
+    "id": "native.Rat.Examples.tests",
     "name": "tests",
     "area": "Rat",
     "module": "native.Rat.Examples",
@@ -317,7 +317,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Examples.sixths@25",
+    "id": "native.Rat.Examples.sixths",
     "name": "sixths",
     "area": "Rat",
     "module": "native.Rat.Examples",
@@ -341,7 +341,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Examples.big@28",
+    "id": "native.Rat.Examples.big",
     "name": "big",
     "area": "Rat",
     "module": "native.Rat.Examples",
@@ -370,7 +370,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Examples.rounded@34",
+    "id": "native.Rat.Examples.rounded",
     "name": "rounded",
     "area": "Rat",
     "module": "native.Rat.Examples",
@@ -396,7 +396,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Examples.two_thirds@42",
+    "id": "native.Rat.Examples.two_thirds",
     "name": "two_thirds",
     "area": "Rat",
     "module": "native.Rat.Examples",
@@ -417,7 +417,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Examples.clauses@50",
+    "id": "native.Rat.Examples.clauses",
     "name": "clauses",
     "area": "Rat",
     "module": "native.Rat.Examples",
@@ -443,7 +443,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.≤_prop@32",
+    "id": "native.Rat.FieldLaws.≤_prop",
     "name": "≤_prop",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -463,7 +463,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.≤_of_Below@36",
+    "id": "native.Rat.FieldLaws.≤_of_Below",
     "name": "≤_of_Below",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -484,7 +484,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.Below-of_≤@40",
+    "id": "native.Rat.FieldLaws.Below-of_≤",
     "name": "Below-of_≤",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -505,7 +505,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.leb→≤@44",
+    "id": "native.Rat.FieldLaws.leb→≤",
     "name": "leb→≤",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -526,7 +526,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.≤_dec@52",
+    "id": "native.Rat.FieldLaws.≤_dec",
     "name": "≤_dec",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -547,7 +547,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.go@56",
+    "id": "native.Rat.FieldLaws.go",
     "name": "go",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -568,7 +568,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.add_assoc@60",
+    "id": "native.Rat.FieldLaws.add_assoc",
     "name": "add_assoc",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -588,7 +588,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.add_comm@64",
+    "id": "native.Rat.FieldLaws.add_comm",
     "name": "add_comm",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -608,7 +608,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.add-zero@68",
+    "id": "native.Rat.FieldLaws.add-zero",
     "name": "add-zero",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -629,7 +629,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.add-neg@72",
+    "id": "native.Rat.FieldLaws.add-neg",
     "name": "add-neg",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -651,7 +651,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.mul_assoc@76",
+    "id": "native.Rat.FieldLaws.mul_assoc",
     "name": "mul_assoc",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -671,7 +671,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.mul_comm@80",
+    "id": "native.Rat.FieldLaws.mul_comm",
     "name": "mul_comm",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -691,7 +691,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.mul-one@84",
+    "id": "native.Rat.FieldLaws.mul-one",
     "name": "mul-one",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -712,7 +712,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.mul-zero@88",
+    "id": "native.Rat.FieldLaws.mul-zero",
     "name": "mul-zero",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -733,7 +733,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.zero-mul@92",
+    "id": "native.Rat.FieldLaws.zero-mul",
     "name": "zero-mul",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -754,7 +754,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.mul-add@95",
+    "id": "native.Rat.FieldLaws.mul-add",
     "name": "mul-add",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -775,7 +775,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.≤_trans@99",
+    "id": "native.Rat.FieldLaws.≤_trans",
     "name": "≤_trans",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -794,7 +794,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.≤_antisymm@104",
+    "id": "native.Rat.FieldLaws.≤_antisymm",
     "name": "≤_antisymm",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -814,7 +814,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.stable@109",
+    "id": "native.Rat.FieldLaws.stable",
     "name": "stable",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -834,7 +834,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.total@112",
+    "id": "native.Rat.FieldLaws.total",
     "name": "total",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -854,7 +854,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.add_mono@117",
+    "id": "native.Rat.FieldLaws.add_mono",
     "name": "add_mono",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -874,7 +874,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.nonneg@125",
+    "id": "native.Rat.FieldLaws.nonneg",
     "name": "nonneg",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -895,7 +895,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.mul_nonneg@133",
+    "id": "native.Rat.FieldLaws.mul_nonneg",
     "name": "mul_nonneg",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -916,7 +916,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.positive@141",
+    "id": "native.Rat.FieldLaws.positive",
     "name": "positive",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -938,7 +938,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.mul-pos@151",
+    "id": "native.Rat.FieldLaws.mul-pos",
     "name": "mul-pos",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -959,7 +959,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.inverse@159",
+    "id": "native.Rat.FieldLaws.inverse",
     "name": "inverse",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -985,7 +985,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.mul-inv@170",
+    "id": "native.Rat.FieldLaws.mul-inv",
     "name": "mul-inv",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -1009,7 +1009,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.inv-zero@174",
+    "id": "native.Rat.FieldLaws.inv-zero",
     "name": "inv-zero",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -1029,7 +1029,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.reduce_lem@178",
+    "id": "native.Rat.FieldLaws.reduce_lem",
     "name": "reduce_lem",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -1049,7 +1049,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.nonpos-leb@181",
+    "id": "native.Rat.FieldLaws.nonpos-leb",
     "name": "nonpos-leb",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -1071,7 +1071,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.is_zero→≡@185",
+    "id": "native.Rat.FieldLaws.is_zero→≡",
     "name": "is_zero→≡",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -1093,7 +1093,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.chosen@193",
+    "id": "native.Rat.FieldLaws.chosen",
     "name": "chosen",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -1116,7 +1116,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.max-eq_right@197",
+    "id": "native.Rat.FieldLaws.max-eq_right",
     "name": "max-eq_right",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -1137,7 +1137,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.max-eq_left@201",
+    "id": "native.Rat.FieldLaws.max-eq_left",
     "name": "max-eq_left",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -1158,7 +1158,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.min-eq_left@205",
+    "id": "native.Rat.FieldLaws.min-eq_left",
     "name": "min-eq_left",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -1179,7 +1179,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.min-eq_right@209",
+    "id": "native.Rat.FieldLaws.min-eq_right",
     "name": "min-eq_right",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -1200,7 +1200,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.nat-add@214",
+    "id": "native.Rat.FieldLaws.nat-add",
     "name": "nat-add",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -1222,7 +1222,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.nat-mul@218",
+    "id": "native.Rat.FieldLaws.nat-mul",
     "name": "nat-mul",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -1244,7 +1244,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.nat_mono@222",
+    "id": "native.Rat.FieldLaws.nat_mono",
     "name": "nat_mono",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -1265,7 +1265,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.nat_reflects@226",
+    "id": "native.Rat.FieldLaws.nat_reflects",
     "name": "nat_reflects",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -1286,7 +1286,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.//-mul@230",
+    "id": "native.Rat.FieldLaws.//-mul",
     "name": "//-mul",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -1309,7 +1309,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.//_nonneg@235",
+    "id": "native.Rat.FieldLaws.//_nonneg",
     "name": "//_nonneg",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -1330,7 +1330,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.whole_part-≤@241",
+    "id": "native.Rat.FieldLaws.whole_part-≤",
     "name": "whole_part-≤",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -1352,7 +1352,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.FieldLaws.<-whole_part@249",
+    "id": "native.Rat.FieldLaws.<-whole_part",
     "name": "<-whole_part",
     "area": "Rat",
     "module": "native.Rat.FieldLaws",
@@ -1374,7 +1374,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Floor.≤-fraction@24",
+    "id": "native.Rat.Floor.≤-fraction",
     "name": "≤-fraction",
     "area": "Rat",
     "module": "native.Rat.Floor",
@@ -1401,7 +1401,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Floor.≤-quotient@32",
+    "id": "native.Rat.Floor.≤-quotient",
     "name": "≤-quotient",
     "area": "Rat",
     "module": "native.Rat.Floor",
@@ -1426,7 +1426,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Floor.quotient-Same@35",
+    "id": "native.Rat.Floor.quotient-Same",
     "name": "quotient-Same",
     "area": "Rat",
     "module": "native.Rat.Floor",
@@ -1447,7 +1447,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Floor.go@38",
+    "id": "native.Rat.Floor.go",
     "name": "go",
     "area": "Rat",
     "module": "native.Rat.Floor",
@@ -1471,7 +1471,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Floor.≤-floor@50",
+    "id": "native.Rat.Floor.≤-floor",
     "name": "≤-floor",
     "area": "Rat",
     "module": "native.Rat.Floor",
@@ -1495,7 +1495,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Floor.floor-<@54",
+    "id": "native.Rat.Floor.floor-<",
     "name": "floor-<",
     "area": "Rat",
     "module": "native.Rat.Floor",
@@ -1519,7 +1519,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Floor.floor-≤@58",
+    "id": "native.Rat.Floor.floor-≤",
     "name": "floor-≤",
     "area": "Rat",
     "module": "native.Rat.Floor",
@@ -1540,7 +1540,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Floor.<-floor-add-one@61",
+    "id": "native.Rat.Floor.<-floor-add-one",
     "name": "<-floor-add-one",
     "area": "Rat",
     "module": "native.Rat.Floor",
@@ -1563,7 +1563,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Floor.floor_unique@64",
+    "id": "native.Rat.Floor.floor_unique",
     "name": "floor_unique",
     "area": "Rat",
     "module": "native.Rat.Floor",
@@ -1589,7 +1589,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Floor.floor_mono@67",
+    "id": "native.Rat.Floor.floor_mono",
     "name": "floor_mono",
     "area": "Rat",
     "module": "native.Rat.Floor",
@@ -1610,7 +1610,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Floor.floor-fraction@70",
+    "id": "native.Rat.Floor.floor-fraction",
     "name": "floor-fraction",
     "area": "Rat",
     "module": "native.Rat.Floor",
@@ -1634,7 +1634,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Floor.floor-eq-num-div-den@76",
+    "id": "native.Rat.Floor.floor-eq-num-div-den",
     "name": "floor-eq-num-div-den",
     "area": "Rat",
     "module": "native.Rat.Floor",
@@ -1658,7 +1658,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Floor.floor-of_int@79",
+    "id": "native.Rat.Floor.floor-of_int",
     "name": "floor-of_int",
     "area": "Rat",
     "module": "native.Rat.Floor",
@@ -1679,7 +1679,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Floor.floor-add-of_int@82",
+    "id": "native.Rat.Floor.floor-add-of_int",
     "name": "floor-add-of_int",
     "area": "Rat",
     "module": "native.Rat.Floor",
@@ -1703,7 +1703,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Floor.up-div@91",
+    "id": "native.Rat.Floor.up-div",
     "name": "up-div",
     "area": "Rat",
     "module": "native.Rat.Floor",
@@ -1727,7 +1727,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Floor.up-floor@101",
+    "id": "native.Rat.Floor.up-floor",
     "name": "up-floor",
     "area": "Rat",
     "module": "native.Rat.Floor",
@@ -1749,7 +1749,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Floor.neg-≤@106",
+    "id": "native.Rat.Floor.neg-≤",
     "name": "neg-≤",
     "area": "Rat",
     "module": "native.Rat.Floor",
@@ -1770,7 +1770,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Floor.ceil-≤@113",
+    "id": "native.Rat.Floor.ceil-≤",
     "name": "ceil-≤",
     "area": "Rat",
     "module": "native.Rat.Floor",
@@ -1794,7 +1794,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Floor.≤-ceil@118",
+    "id": "native.Rat.Floor.≤-ceil",
     "name": "≤-ceil",
     "area": "Rat",
     "module": "native.Rat.Floor",
@@ -1815,7 +1815,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Floor.ceil-of_int@121",
+    "id": "native.Rat.Floor.ceil-of_int",
     "name": "ceil-of_int",
     "area": "Rat",
     "module": "native.Rat.Floor",
@@ -1836,7 +1836,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Frac.Below-trans@102",
+    "id": "native.Rat.Frac.Below-trans",
     "name": "Below-trans",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -1863,7 +1863,7 @@
     }
   },
   {
-    "id": "native.Rat.Frac.Same-trans@106",
+    "id": "native.Rat.Frac.Same-trans",
     "name": "Same-trans",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -1882,7 +1882,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Frac.add-Same_left@109",
+    "id": "native.Rat.Frac.add-Same_left",
     "name": "add-Same_left",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -1910,7 +1910,7 @@
     }
   },
   {
-    "id": "native.Rat.Frac.add-Same_right@112",
+    "id": "native.Rat.Frac.add-Same_right",
     "name": "add-Same_right",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -1938,7 +1938,7 @@
     }
   },
   {
-    "id": "native.Rat.Frac.mul-Same_left@115",
+    "id": "native.Rat.Frac.mul-Same_left",
     "name": "mul-Same_left",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -1966,7 +1966,7 @@
     }
   },
   {
-    "id": "native.Rat.Frac.mul-Same_right@119",
+    "id": "native.Rat.Frac.mul-Same_right",
     "name": "mul-Same_right",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -1994,7 +1994,7 @@
     }
   },
   {
-    "id": "native.Rat.Frac.neg-Same@123",
+    "id": "native.Rat.Frac.neg-Same",
     "name": "neg-Same",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -2022,7 +2022,7 @@
     }
   },
   {
-    "id": "native.Rat.Frac.plus-Same@126",
+    "id": "native.Rat.Frac.plus-Same",
     "name": "plus-Same",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -2044,7 +2044,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Frac.apart@131",
+    "id": "native.Rat.Frac.apart",
     "name": "apart",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -2065,7 +2065,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Frac.over-Same@134",
+    "id": "native.Rat.Frac.over-Same",
     "name": "over-Same",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -2088,7 +2088,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Frac.inv-Same@148",
+    "id": "native.Rat.Frac.inv-Same",
     "name": "inv-Same",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -2116,7 +2116,7 @@
     }
   },
   {
-    "id": "native.Rat.Frac.div-le-div@154",
+    "id": "native.Rat.Frac.div-le-div",
     "name": "div-le-div",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -2138,7 +2138,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Frac.div-eq-div@161",
+    "id": "native.Rat.Frac.div-eq-div",
     "name": "div-eq-div",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -2160,7 +2160,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Frac.whole_part-Same@165",
+    "id": "native.Rat.Frac.whole_part-Same",
     "name": "whole_part-Same",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -2189,7 +2189,7 @@
     }
   },
   {
-    "id": "native.Rat.Frac.Bool-ext@170",
+    "id": "native.Rat.Frac.Bool-ext",
     "name": "Bool-ext",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -2209,7 +2209,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Frac.below-Same_left@176",
+    "id": "native.Rat.Frac.below-Same_left",
     "name": "below-Same_left",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -2238,7 +2238,7 @@
     }
   },
   {
-    "id": "native.Rat.Frac.below-Same_right@181",
+    "id": "native.Rat.Frac.below-Same_right",
     "name": "below-Same_right",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -2267,7 +2267,7 @@
     }
   },
   {
-    "id": "native.Rat.Frac.nonpos-below@186",
+    "id": "native.Rat.Frac.nonpos-below",
     "name": "nonpos-below",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -2297,7 +2297,7 @@
     }
   },
   {
-    "id": "native.Rat.Frac.nonpos-Same@189",
+    "id": "native.Rat.Frac.nonpos-Same",
     "name": "nonpos-Same",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -2326,7 +2326,7 @@
     }
   },
   {
-    "id": "native.Rat.Frac.is_zero-Same@192",
+    "id": "native.Rat.Frac.is_zero-Same",
     "name": "is_zero-Same",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -2355,7 +2355,7 @@
     }
   },
   {
-    "id": "native.Rat.Frac.Lowest-prop@205",
+    "id": "native.Rat.Frac.Lowest-prop",
     "name": "Lowest-prop",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -2383,7 +2383,7 @@
     }
   },
   {
-    "id": "native.Rat.Frac.ext@208",
+    "id": "native.Rat.Frac.ext",
     "name": "ext",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -2410,7 +2410,7 @@
     }
   },
   {
-    "id": "native.Rat.Frac.parts@217",
+    "id": "native.Rat.Frac.parts",
     "name": "parts",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -2432,7 +2432,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Frac.Lowest-unique@223",
+    "id": "native.Rat.Frac.Lowest-unique",
     "name": "Lowest-unique",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -2461,7 +2461,7 @@
     }
   },
   {
-    "id": "native.Rat.Frac.divided@237",
+    "id": "native.Rat.Frac.divided",
     "name": "divided",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -2485,7 +2485,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Frac.go@240",
+    "id": "native.Rat.Frac.go",
     "name": "go",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -2510,7 +2510,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Frac.positive@262",
+    "id": "native.Rat.Frac.positive",
     "name": "positive",
     "area": "Rat",
     "module": "native.Rat.Frac",
@@ -2532,7 +2532,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.LowestTerms.Same-of_eq@15",
+    "id": "native.Rat.LowestTerms.Same-of_eq",
     "name": "Same-of_eq",
     "area": "Rat",
     "module": "native.Rat.LowestTerms",
@@ -2555,7 +2555,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.LowestTerms.LowestForm-prop@21",
+    "id": "native.Rat.LowestTerms.LowestForm-prop",
     "name": "LowestForm-prop",
     "area": "Rat",
     "module": "native.Rat.LowestTerms",
@@ -2575,7 +2575,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.LowestTerms.reduced_form@26",
+    "id": "native.Rat.LowestTerms.reduced_form",
     "name": "reduced_form",
     "area": "Rat",
     "module": "native.Rat.LowestTerms",
@@ -2600,7 +2600,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.LowestTerms.mk-lowest@45",
+    "id": "native.Rat.LowestTerms.mk-lowest",
     "name": "mk-lowest",
     "area": "Rat",
     "module": "native.Rat.LowestTerms",
@@ -2621,7 +2621,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.LowestTerms.lowest-mk@49",
+    "id": "native.Rat.LowestTerms.lowest-mk",
     "name": "lowest-mk",
     "area": "Rat",
     "module": "native.Rat.LowestTerms",
@@ -2643,7 +2643,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.LowestTerms.den-pos@62",
+    "id": "native.Rat.LowestTerms.den-pos",
     "name": "den-pos",
     "area": "Rat",
     "module": "native.Rat.LowestTerms",
@@ -2663,7 +2663,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.LowestTerms.parts_ext@65",
+    "id": "native.Rat.LowestTerms.parts_ext",
     "name": "parts_ext",
     "area": "Rat",
     "module": "native.Rat.LowestTerms",
@@ -2685,7 +2685,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.fraction-zero@41",
+    "id": "native.Rat.Num.fraction-zero",
     "name": "fraction-zero",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -2706,7 +2706,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.zero-fraction@45",
+    "id": "native.Rat.Num.zero-fraction",
     "name": "zero-fraction",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -2728,7 +2728,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.fraction-diff@50",
+    "id": "native.Rat.Num.fraction-diff",
     "name": "fraction-diff",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -2750,7 +2750,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.go@54",
+    "id": "native.Rat.Num.go~362cdb39b5",
     "name": "go",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -2776,7 +2776,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.fraction-of_nat@58",
+    "id": "native.Rat.Num.fraction-of_nat",
     "name": "fraction-of_nat",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -2798,7 +2798,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.fraction-eq_iff@64",
+    "id": "native.Rat.Num.fraction-eq_iff",
     "name": "fraction-eq_iff",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -2823,7 +2823,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.fraction-≤_iff@74",
+    "id": "native.Rat.Num.fraction-≤_iff",
     "name": "fraction-≤_iff",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -2849,7 +2849,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.fraction-<_iff@84",
+    "id": "native.Rat.Num.fraction-<_iff",
     "name": "fraction-<_iff",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -2875,7 +2875,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.add-fraction@92",
+    "id": "native.Rat.Num.add-fraction",
     "name": "add-fraction",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -2902,7 +2902,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.mul-fraction@103",
+    "id": "native.Rat.Num.mul-fraction",
     "name": "mul-fraction",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -2926,7 +2926,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.neg-fraction@112",
+    "id": "native.Rat.Num.neg-fraction",
     "name": "neg-fraction",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -2949,7 +2949,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.inv_at@117",
+    "id": "native.Rat.Num.inv_at",
     "name": "inv_at",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -2974,7 +2974,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.inv-fraction@122",
+    "id": "native.Rat.Num.inv-fraction",
     "name": "inv-fraction",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3000,7 +3000,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.fraction-pow@140",
+    "id": "native.Rat.Num.fraction-pow",
     "name": "fraction-pow",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3024,7 +3024,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.of_int-of_nat@148",
+    "id": "native.Rat.Num.of_int-of_nat",
     "name": "of_int-of_nat",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3046,7 +3046,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.of_int-add@151",
+    "id": "native.Rat.Num.of_int-add",
     "name": "of_int-add",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3068,7 +3068,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.of_int-mul@154",
+    "id": "native.Rat.Num.of_int-mul",
     "name": "of_int-mul",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3090,7 +3090,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.of_int-neg@157",
+    "id": "native.Rat.Num.of_int-neg",
     "name": "of_int-neg",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3112,7 +3112,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.of_int-sub@160",
+    "id": "native.Rat.Num.of_int-sub",
     "name": "of_int-sub",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3134,7 +3134,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.of_int-pow@163",
+    "id": "native.Rat.Num.of_int-pow",
     "name": "of_int-pow",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3157,7 +3157,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.of_int_inj@168",
+    "id": "native.Rat.Num.of_int_inj",
     "name": "of_int_inj",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3177,7 +3177,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.of_int-≤@171",
+    "id": "native.Rat.Num.of_int-≤",
     "name": "of_int-≤",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3199,7 +3199,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.of_int-<@174",
+    "id": "native.Rat.Num.of_int-<",
     "name": "of_int-<",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3221,7 +3221,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.fraction-mul_cancel@177",
+    "id": "native.Rat.Num.fraction-mul_cancel",
     "name": "fraction-mul_cancel",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3246,7 +3246,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.fraction-eq-div@181",
+    "id": "native.Rat.Num.fraction-eq-div",
     "name": "fraction-eq-div",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3270,7 +3270,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.up-num@188",
+    "id": "native.Rat.Num.up-num",
     "name": "up-num",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3292,7 +3292,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.go@192",
+    "id": "native.Rat.Num.go~14c8fc5213",
     "name": "go",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3313,7 +3313,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.down-num@196",
+    "id": "native.Rat.Num.down-num",
     "name": "down-num",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3335,7 +3335,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.go@200",
+    "id": "native.Rat.Num.go~a1fca89b3c",
     "name": "go",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3356,7 +3356,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.fraction-num-den@204",
+    "id": "native.Rat.Num.fraction-num-den",
     "name": "fraction-num-den",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3378,7 +3378,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.lowest-fraction@211",
+    "id": "native.Rat.Num.lowest-fraction",
     "name": "lowest-fraction",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3406,7 +3406,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.num-fraction@219",
+    "id": "native.Rat.Num.num-fraction",
     "name": "num-fraction",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3431,7 +3431,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.den-fraction@225",
+    "id": "native.Rat.Num.den-fraction",
     "name": "den-fraction",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3456,7 +3456,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.ext@229",
+    "id": "native.Rat.Num.ext",
     "name": "ext",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3477,7 +3477,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.mul-den-eq-num@232",
+    "id": "native.Rat.Num.mul-den-eq-num",
     "name": "mul-den-eq-num",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3501,7 +3501,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.num-div-den@237",
+    "id": "native.Rat.Num.num-div-den",
     "name": "num-div-den",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3525,7 +3525,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.eq_iff_cross@240",
+    "id": "native.Rat.Num.eq_iff_cross",
     "name": "eq_iff_cross",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3549,7 +3549,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.≤_iff_cross@244",
+    "id": "native.Rat.Num.≤_iff_cross",
     "name": "≤_iff_cross",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3574,7 +3574,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.<_iff_cross@247",
+    "id": "native.Rat.Num.<_iff_cross",
     "name": "<_iff_cross",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3599,7 +3599,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.num-of_int@250",
+    "id": "native.Rat.Num.num-of_int",
     "name": "num-of_int",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3620,7 +3620,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.den-of_int@253",
+    "id": "native.Rat.Num.den-of_int",
     "name": "den-of_int",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3641,7 +3641,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.of_int-num_of_den-eq-one@256",
+    "id": "native.Rat.Num.of_int-num_of_den-eq-one",
     "name": "of_int-num_of_den-eq-one",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3663,7 +3663,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.neg_lowest@259",
+    "id": "native.Rat.Num.neg_lowest",
     "name": "neg_lowest",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3687,7 +3687,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.num-neg@262",
+    "id": "native.Rat.Num.num-neg",
     "name": "num-neg",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3709,7 +3709,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.den-neg@266",
+    "id": "native.Rat.Num.den-neg",
     "name": "den-neg",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3730,7 +3730,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.num_nonneg@270",
+    "id": "native.Rat.Num.num_nonneg",
     "name": "num_nonneg",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3754,7 +3754,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.num-pos@275",
+    "id": "native.Rat.Num.num-pos",
     "name": "num-pos",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3778,7 +3778,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.num-eq-zero@280",
+    "id": "native.Rat.Num.num-eq-zero",
     "name": "num-eq-zero",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3801,7 +3801,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.divides@290",
+    "id": "native.Rat.Num.divides",
     "name": "divides",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3824,7 +3824,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.whole@293",
+    "id": "native.Rat.Num.whole",
     "name": "whole",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3848,7 +3848,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.positive@296",
+    "id": "native.Rat.Num.positive",
     "name": "positive",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3870,7 +3870,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.divided@299",
+    "id": "native.Rat.Num.divided",
     "name": "divided",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3896,7 +3896,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.go@304",
+    "id": "native.Rat.Num.go~6612d27109",
     "name": "go",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3918,7 +3918,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.num-fraction-eq-div@310",
+    "id": "native.Rat.Num.num-fraction-eq-div",
     "name": "num-fraction-eq-div",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3945,7 +3945,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Num.den-fraction-eq-div@313",
+    "id": "native.Rat.Num.den-fraction-eq-div",
     "name": "den-fraction-eq-div",
     "area": "Rat",
     "module": "native.Rat.Num",
@@ -3971,7 +3971,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Order.≤_refl@19",
+    "id": "native.Rat.Order.≤_refl",
     "name": "≤_refl",
     "area": "Rat",
     "module": "native.Rat.Order",
@@ -3990,7 +3990,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Order.≤_of_≡@22",
+    "id": "native.Rat.Order.≤_of_≡",
     "name": "≤_of_≡",
     "area": "Rat",
     "module": "native.Rat.Order",
@@ -4010,7 +4010,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Order.<_prop@25",
+    "id": "native.Rat.Order.<_prop",
     "name": "<_prop",
     "area": "Rat",
     "module": "native.Rat.Order",
@@ -4030,7 +4030,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Order.<_dec@28",
+    "id": "native.Rat.Order.<_dec",
     "name": "<_dec",
     "area": "Rat",
     "module": "native.Rat.Order",
@@ -4051,7 +4051,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Order.<_irrefl@42",
+    "id": "native.Rat.Order.<_irrefl",
     "name": "<_irrefl",
     "area": "Rat",
     "module": "native.Rat.Order",
@@ -4071,7 +4071,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Order.<_of_≤_of_<@45",
+    "id": "native.Rat.Order.<_of_≤_of_<",
     "name": "<_of_≤_of_<",
     "area": "Rat",
     "module": "native.Rat.Order",
@@ -4091,7 +4091,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Order.<_of_<_of_≤@48",
+    "id": "native.Rat.Order.<_of_<_of_≤",
     "name": "<_of_<_of_≤",
     "area": "Rat",
     "module": "native.Rat.Order",
@@ -4111,7 +4111,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Order.<_trans@51",
+    "id": "native.Rat.Order.<_trans",
     "name": "<_trans",
     "area": "Rat",
     "module": "native.Rat.Order",
@@ -4130,7 +4130,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Order.unit_fraction-pos@54",
+    "id": "native.Rat.Order.unit_fraction-pos",
     "name": "unit_fraction-pos",
     "area": "Rat",
     "module": "native.Rat.Order",
@@ -4152,7 +4152,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Order.zero-lt-one@58",
+    "id": "native.Rat.Order.zero-lt-one",
     "name": "zero-lt-one",
     "area": "Rat",
     "module": "native.Rat.Order",
@@ -4172,7 +4172,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Order.mul-inv_of_pos@61",
+    "id": "native.Rat.Order.mul-inv_of_pos",
     "name": "mul-inv_of_pos",
     "area": "Rat",
     "module": "native.Rat.Order",
@@ -4196,7 +4196,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Order.inv-pos@64",
+    "id": "native.Rat.Order.inv-pos",
     "name": "inv-pos",
     "area": "Rat",
     "module": "native.Rat.Order",
@@ -4217,7 +4217,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Order.go@72",
+    "id": "native.Rat.Order.go",
     "name": "go",
     "area": "Rat",
     "module": "native.Rat.Order",
@@ -4240,7 +4240,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Order.<-middle@79",
+    "id": "native.Rat.Order.<-middle",
     "name": "<-middle",
     "area": "Rat",
     "module": "native.Rat.Order",
@@ -4260,7 +4260,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Order.middle-<@88",
+    "id": "native.Rat.Order.middle-<",
     "name": "middle-<",
     "area": "Rat",
     "module": "native.Rat.Order",
@@ -4280,7 +4280,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Order.sub-one-<@97",
+    "id": "native.Rat.Order.sub-one-<",
     "name": "sub-one-<",
     "area": "Rat",
     "module": "native.Rat.Order",
@@ -4301,7 +4301,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Order.<-add-one@105",
+    "id": "native.Rat.Order.<-add-one",
     "name": "<-add-one",
     "area": "Rat",
     "module": "native.Rat.Order",
@@ -4322,7 +4322,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Order.nat-suc@111",
+    "id": "native.Rat.Order.nat-suc",
     "name": "nat-suc",
     "area": "Rat",
     "module": "native.Rat.Order",
@@ -4345,7 +4345,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Order.half-pos@114",
+    "id": "native.Rat.Order.half-pos",
     "name": "half-pos",
     "area": "Rat",
     "module": "native.Rat.Order",
@@ -4367,7 +4367,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Order.smaller@117",
+    "id": "native.Rat.Order.smaller",
     "name": "smaller",
     "area": "Rat",
     "module": "native.Rat.Order",
@@ -4389,7 +4389,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Universal.of_nat-den-ne-zero@59",
+    "id": "native.Rat.Universal.of_nat-den-ne-zero",
     "name": "of_nat-den-ne-zero",
     "area": "Rat",
     "module": "native.Rat.Universal",
@@ -4410,7 +4410,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Universal.top-add@62",
+    "id": "native.Rat.Universal.top-add",
     "name": "top-add",
     "area": "Rat",
     "module": "native.Rat.Universal",
@@ -4434,7 +4434,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Universal.cross@65",
+    "id": "native.Rat.Universal.cross",
     "name": "cross",
     "area": "Rat",
     "module": "native.Rat.Universal",
@@ -4457,7 +4457,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Universal.mul_left_comm@72",
+    "id": "native.Rat.Universal.mul_left_comm",
     "name": "mul_left_comm",
     "area": "Rat",
     "module": "native.Rat.Universal",
@@ -4483,7 +4483,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Universal.value_lem@78",
+    "id": "native.Rat.Universal.value_lem",
     "name": "value_lem",
     "area": "Rat",
     "module": "native.Rat.Universal",
@@ -4513,7 +4513,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Universal.value_unique@84",
+    "id": "native.Rat.Universal.value_unique",
     "name": "value_unique",
     "area": "Rat",
     "module": "native.Rat.Universal",
@@ -4543,7 +4543,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Universal.extend_respects@87",
+    "id": "native.Rat.Universal.extend_respects",
     "name": "extend_respects",
     "area": "Rat",
     "module": "native.Rat.Universal",
@@ -4571,7 +4571,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Universal.go@95",
+    "id": "native.Rat.Universal.go~d72b524fb8",
     "name": "go",
     "area": "Rat",
     "module": "native.Rat.Universal",
@@ -4597,7 +4597,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Universal.extend-mk@102",
+    "id": "native.Rat.Universal.extend-mk",
     "name": "extend-mk",
     "area": "Rat",
     "module": "native.Rat.Universal",
@@ -4628,7 +4628,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Universal.extend-of_int@106",
+    "id": "native.Rat.Universal.extend-of_int",
     "name": "extend-of_int",
     "area": "Rat",
     "module": "native.Rat.Universal",
@@ -4655,7 +4655,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Universal.extend-add@112",
+    "id": "native.Rat.Universal.extend-add",
     "name": "extend-add",
     "area": "Rat",
     "module": "native.Rat.Universal",
@@ -4684,7 +4684,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Universal.go@122",
+    "id": "native.Rat.Universal.go~f39f3e3a7e",
     "name": "go",
     "area": "Rat",
     "module": "native.Rat.Universal",
@@ -4711,7 +4711,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Universal.extend-mul@126",
+    "id": "native.Rat.Universal.extend-mul",
     "name": "extend-mul",
     "area": "Rat",
     "module": "native.Rat.Universal",
@@ -4740,7 +4740,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Universal.go@135",
+    "id": "native.Rat.Universal.go~26572a4f21",
     "name": "go",
     "area": "Rat",
     "module": "native.Rat.Universal",
@@ -4766,7 +4766,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Universal.extend_unique@146",
+    "id": "native.Rat.Universal.extend_unique",
     "name": "extend_unique",
     "area": "Rat",
     "module": "native.Rat.Universal",
@@ -4795,7 +4795,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Rat.Universal.field_of_fractions@160",
+    "id": "native.Rat.Universal.field_of_fractions",
     "name": "field_of_fractions",
     "area": "Rat",
     "module": "native.Rat.Universal",

@@ -1,6 +1,6 @@
 [
   {
-    "id": "solver.NatOrder.lt_of_compare@17",
+    "id": "solver.NatOrder.lt_of_compare",
     "name": "lt_of_compare",
     "area": "NatOrder",
     "module": "solver.NatOrder",
@@ -30,7 +30,7 @@
     }
   },
   {
-    "id": "solver.NatOrder.add-pos_left@20",
+    "id": "solver.NatOrder.add-pos_left",
     "name": "add-pos_left",
     "area": "NatOrder",
     "module": "solver.NatOrder",
@@ -58,7 +58,7 @@
     }
   },
   {
-    "id": "solver.NatOrder.add-pos_right@23",
+    "id": "solver.NatOrder.add-pos_right",
     "name": "add-pos_right",
     "area": "NatOrder",
     "module": "solver.NatOrder",
@@ -86,7 +86,7 @@
     }
   },
   {
-    "id": "solver.NatOrder.pow-pos@26",
+    "id": "solver.NatOrder.pow-pos",
     "name": "pow-pos",
     "area": "NatOrder",
     "module": "solver.NatOrder",
@@ -114,7 +114,7 @@
     }
   },
   {
-    "id": "solver.NatOrder.pos_of_ne-zero@29",
+    "id": "solver.NatOrder.pos_of_ne-zero",
     "name": "pos_of_ne-zero",
     "area": "NatOrder",
     "module": "solver.NatOrder",
@@ -142,7 +142,7 @@
     }
   },
   {
-    "id": "solver.NatOrder.ne-zero_of_pos@32",
+    "id": "solver.NatOrder.ne-zero_of_pos",
     "name": "ne-zero_of_pos",
     "area": "NatOrder",
     "module": "solver.NatOrder",
@@ -170,7 +170,7 @@
     }
   },
   {
-    "id": "solver.NatOrder.two-mul-mod@35",
+    "id": "solver.NatOrder.two-mul-mod",
     "name": "two-mul-mod",
     "area": "NatOrder",
     "module": "solver.NatOrder",
@@ -199,7 +199,7 @@
     }
   },
   {
-    "id": "solver.NatOrder.suc-le-suc@41",
+    "id": "solver.NatOrder.suc-le-suc",
     "name": "suc-le-suc",
     "area": "NatOrder",
     "module": "solver.NatOrder",
@@ -227,7 +227,7 @@
     }
   },
   {
-    "id": "solver.NatOrder.sub-le-sub@44",
+    "id": "solver.NatOrder.sub-le-sub",
     "name": "sub-le-sub",
     "area": "NatOrder",
     "module": "solver.NatOrder",
@@ -255,7 +255,7 @@
     }
   },
   {
-    "id": "solver.NatOrder.div-le-div_right@47",
+    "id": "solver.NatOrder.div-le-div_right",
     "name": "div-le-div_right",
     "area": "NatOrder",
     "module": "solver.NatOrder",
@@ -312,7 +312,7 @@
     }
   },
   {
-    "id": "solver.NatOrder.go@50",
+    "id": "solver.NatOrder.go",
     "name": "go",
     "area": "NatOrder",
     "module": "solver.NatOrder",
@@ -382,7 +382,7 @@
     "name": "family.46",
     "checked": {},
     "area": "NatOrder",
-    "match": "solver.NatOrder.div-le-div_right@47",
+    "match": "solver.NatOrder.div-le-div_right",
     "home": "upstream",
     "publicRoute": {
       "module": "solver.NatOrder",

@@ -1,6 +1,6 @@
 [
   {
-    "id": "std.Binary.to_ℕᵇ-sucᵇ@55",
+    "id": "std.Binary.to_ℕᵇ-sucᵇ",
     "name": "to_ℕᵇ-sucᵇ",
     "area": "Binary",
     "module": "std.Binary",
@@ -30,7 +30,7 @@
     }
   },
   {
-    "id": "std.Binary.to_ℕᵇ-from_ℕᵇ@60",
+    "id": "std.Binary.to_ℕᵇ-from_ℕᵇ",
     "name": "to_ℕᵇ-from_ℕᵇ",
     "area": "Binary",
     "module": "std.Binary",
@@ -59,7 +59,7 @@
     }
   },
   {
-    "id": "std.Binary.from_ℕᵇ-odd@65",
+    "id": "std.Binary.from_ℕᵇ-odd",
     "name": "from_ℕᵇ-odd",
     "area": "Binary",
     "module": "std.Binary",
@@ -90,7 +90,7 @@
     }
   },
   {
-    "id": "std.Binary.from_ℕᵇ-even@69",
+    "id": "std.Binary.from_ℕᵇ-even",
     "name": "from_ℕᵇ-even",
     "area": "Binary",
     "module": "std.Binary",
@@ -121,7 +121,7 @@
     }
   },
   {
-    "id": "std.Binary.from_ℕᵇ-to_ℕᵇ@73",
+    "id": "std.Binary.from_ℕᵇ-to_ℕᵇ",
     "name": "from_ℕᵇ-to_ℕᵇ",
     "area": "Binary",
     "module": "std.Binary",
@@ -150,7 +150,7 @@
     }
   },
   {
-    "id": "std.Binary.ℕ≡Bin@82",
+    "id": "std.Binary.ℕ≡Bin",
     "name": "ℕ≡Bin",
     "area": "Binary",
     "module": "std.Binary",
@@ -178,7 +178,7 @@
     }
   },
   {
-    "id": "std.Binary.zero_along@86",
+    "id": "std.Binary.zero_along",
     "name": "zero_along",
     "area": "Binary",
     "module": "std.Binary",
@@ -205,7 +205,7 @@
     }
   },
   {
-    "id": "std.Binary.add_along@89",
+    "id": "std.Binary.add_along",
     "name": "add_along",
     "area": "Binary",
     "module": "std.Binary",
@@ -232,7 +232,7 @@
     }
   },
   {
-    "id": "std.Binary.zero_along_1@97",
+    "id": "std.Binary.zero_along_1",
     "name": "zero_along_1",
     "area": "Binary",
     "module": "std.Binary",
@@ -260,7 +260,7 @@
     }
   },
   {
-    "id": "std.Binary.+ᵇ_by_ℕ@101",
+    "id": "std.Binary.+ᵇ_by_ℕ",
     "name": "+ᵇ_by_ℕ",
     "area": "Binary",
     "module": "std.Binary",
@@ -291,7 +291,7 @@
     }
   },
   {
-    "id": "std.Binary.to_ℕᵇ-+ᵇ@104",
+    "id": "std.Binary.to_ℕᵇ-+ᵇ",
     "name": "to_ℕᵇ-+ᵇ",
     "area": "Binary",
     "module": "std.Binary",
@@ -321,7 +321,7 @@
     }
   },
   {
-    "id": "std.Binary.+ᵇ-zero@108",
+    "id": "std.Binary.+ᵇ-zero",
     "name": "+ᵇ-zero",
     "area": "Binary",
     "module": "std.Binary",
@@ -350,7 +350,7 @@
     }
   },
   {
-    "id": "std.Binary.+ᵇ_comm@112",
+    "id": "std.Binary.+ᵇ_comm",
     "name": "+ᵇ_comm",
     "area": "Binary",
     "module": "std.Binary",
@@ -378,7 +378,7 @@
     }
   },
   {
-    "id": "std.Binary.+ᵇ_assoc@115",
+    "id": "std.Binary.+ᵇ_assoc",
     "name": "+ᵇ_assoc",
     "area": "Binary",
     "module": "std.Binary",
@@ -406,7 +406,7 @@
     }
   },
   {
-    "id": "std.Binary.two_plus_three@122",
+    "id": "std.Binary.two_plus_three",
     "name": "two_plus_three",
     "area": "Binary",
     "module": "std.Binary",
@@ -436,7 +436,7 @@
     }
   },
   {
-    "id": "std.Binary.double-+@136",
+    "id": "std.Binary.double-+",
     "name": "double-+",
     "area": "Binary",
     "module": "std.Binary",
@@ -465,7 +465,7 @@
     }
   },
   {
-    "id": "std.Binary.to_ℕᵇ-+ᶠ@141",
+    "id": "std.Binary.to_ℕᵇ-+ᶠ",
     "name": "to_ℕᵇ-+ᶠ",
     "area": "Binary",
     "module": "std.Binary",
@@ -495,7 +495,7 @@
     }
   },
   {
-    "id": "std.Binary.+ᶠ≡+ᵇ@166",
+    "id": "std.Binary.+ᶠ≡+ᵇ",
     "name": "+ᶠ≡+ᵇ",
     "area": "Binary",
     "module": "std.Binary",
@@ -523,7 +523,7 @@
     }
   },
   {
-    "id": "std.Binary.+ᶠ-zero@170",
+    "id": "std.Binary.+ᶠ-zero",
     "name": "+ᶠ-zero",
     "area": "Binary",
     "module": "std.Binary",
@@ -552,7 +552,7 @@
     }
   },
   {
-    "id": "std.Binary.+ᶠ_comm@176",
+    "id": "std.Binary.+ᶠ_comm",
     "name": "+ᶠ_comm",
     "area": "Binary",
     "module": "std.Binary",
@@ -580,7 +580,7 @@
     }
   },
   {
-    "id": "std.Binary.+ᶠ_assoc@179",
+    "id": "std.Binary.+ᶠ_assoc",
     "name": "+ᶠ_assoc",
     "area": "Binary",
     "module": "std.Binary",
@@ -608,7 +608,7 @@
     }
   },
   {
-    "id": "std.Binary.fast_sum@184",
+    "id": "std.Binary.fast_sum",
     "name": "fast_sum",
     "area": "Binary",
     "module": "std.Binary",

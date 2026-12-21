@@ -1,6 +1,6 @@
 [
   {
-    "id": "solver_examples.Casts.nat-sub@32",
+    "id": "solver_examples.Casts.nat-sub",
     "name": "nat-sub",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -31,7 +31,7 @@
     }
   },
   {
-    "id": "solver_examples.Casts.nat-div@35",
+    "id": "solver_examples.Casts.nat-div",
     "name": "nat-div",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -63,7 +63,7 @@
     }
   },
   {
-    "id": "solver_examples.Casts.int-pos@50",
+    "id": "solver_examples.Casts.int-pos",
     "name": "int-pos",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -93,7 +93,7 @@
     }
   },
   {
-    "id": "solver_examples.Casts.int-neg_suc@53",
+    "id": "solver_examples.Casts.int-neg_suc",
     "name": "int-neg_suc",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -125,7 +125,7 @@
     }
   },
   {
-    "id": "solver_examples.Casts.int-add@56",
+    "id": "solver_examples.Casts.int-add",
     "name": "int-add",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -155,7 +155,7 @@
     }
   },
   {
-    "id": "solver_examples.Casts.int-mul@59",
+    "id": "solver_examples.Casts.int-mul",
     "name": "int-mul",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -185,7 +185,7 @@
     }
   },
   {
-    "id": "solver_examples.Casts.int-neg@62",
+    "id": "solver_examples.Casts.int-neg",
     "name": "int-neg",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -215,7 +215,7 @@
     }
   },
   {
-    "id": "solver_examples.Casts.int-sub@65",
+    "id": "solver_examples.Casts.int-sub",
     "name": "int-sub",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -245,7 +245,7 @@
     }
   },
   {
-    "id": "solver_examples.Casts.int-pow@68",
+    "id": "solver_examples.Casts.int-pow",
     "name": "int-pow",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -276,7 +276,7 @@
     }
   },
   {
-    "id": "solver_examples.Casts.rat-add@91",
+    "id": "solver_examples.Casts.rat-add",
     "name": "rat-add",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -306,7 +306,7 @@
     }
   },
   {
-    "id": "solver_examples.Casts.rat-mul@94",
+    "id": "solver_examples.Casts.rat-mul",
     "name": "rat-mul",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -336,7 +336,7 @@
     }
   },
   {
-    "id": "solver_examples.Casts.rat-inv@97",
+    "id": "solver_examples.Casts.rat-inv",
     "name": "rat-inv",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -366,7 +366,7 @@
     }
   },
   {
-    "id": "solver_examples.Casts.rat-int@100",
+    "id": "solver_examples.Casts.rat-int",
     "name": "rat-int",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -396,7 +396,7 @@
     }
   },
   {
-    "id": "solver_examples.Casts.zpow-pos@114",
+    "id": "solver_examples.Casts.zpow-pos",
     "name": "zpow-pos",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -427,7 +427,7 @@
     }
   },
   {
-    "id": "solver_examples.Casts.zpow-neg_suc@117",
+    "id": "solver_examples.Casts.zpow-neg_suc",
     "name": "zpow-neg_suc",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -460,7 +460,7 @@
     }
   },
   {
-    "id": "solver_examples.Casts.zpow-neg@120",
+    "id": "solver_examples.Casts.zpow-neg",
     "name": "zpow-neg",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -491,7 +491,7 @@
     }
   },
   {
-    "id": "solver_examples.Casts.zpow-ne-zero@125",
+    "id": "solver_examples.Casts.zpow-ne-zero",
     "name": "zpow-ne-zero",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -521,7 +521,7 @@
     }
   },
   {
-    "id": "solver_examples.Casts.zpow-sub_nat@129",
+    "id": "solver_examples.Casts.zpow-sub_nat",
     "name": "zpow-sub_nat",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -549,7 +549,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver_examples.Casts.zpow-add@140",
+    "id": "solver_examples.Casts.zpow-add",
     "name": "zpow-add",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -582,7 +582,7 @@
     }
   },
   {
-    "id": "solver_examples.Casts.zpow-sub@146",
+    "id": "solver_examples.Casts.zpow-sub",
     "name": "zpow-sub",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -616,7 +616,7 @@
     }
   },
   {
-    "id": "solver_examples.Casts.from_integers@152",
+    "id": "solver_examples.Casts.from_integers",
     "name": "from_integers",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -648,7 +648,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver_examples.Casts.from_differences@157",
+    "id": "solver_examples.Casts.from_differences",
     "name": "from_differences",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -674,7 +674,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver_examples.Casts.from_fractions@160",
+    "id": "solver_examples.Casts.from_fractions",
     "name": "from_fractions",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -704,7 +704,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver_examples.Casts.at_numerals@165",
+    "id": "solver_examples.Casts.at_numerals",
     "name": "at_numerals",
     "area": "Casts",
     "module": "solver_examples.Casts",
@@ -734,7 +734,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver_examples.Casts.by_laws@168",
+    "id": "solver_examples.Casts.by_laws",
     "name": "by_laws",
     "area": "Casts",
     "module": "solver_examples.Casts",

@@ -31,6 +31,11 @@ imports. Aliases and re-exports can give a definition more than one spelling.
 
 ## Reading a result
 
+Use the returned `id` for follow-up requests. Upstream ids use the defining
+module and name, for example `native.List.drop-take`. Tactic ids use
+`tactic.` and the recipe name. Collisions add a fingerprint prefix and,
+for identical signatures, an occurrence number. Source lines are metadata.
+
 | Home | Next step |
 | --- | --- |
 | `tactic` | Use the checked line with its imports. |

@@ -1,6 +1,6 @@
 [
   {
-    "id": "std.Option.decode@76",
+    "id": "std.Option.decode",
     "name": "decode",
     "area": "Option",
     "module": "std.Option",
@@ -20,7 +20,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Option.decode-encode@83",
+    "id": "std.Option.decode-encode",
     "name": "decode-encode",
     "area": "Option",
     "module": "std.Option",
@@ -41,7 +41,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Option.go@87",
+    "id": "std.Option.go~ed9db259eb",
     "name": "go",
     "area": "Option",
     "module": "std.Option",
@@ -63,7 +63,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Option.code_prop@93",
+    "id": "std.Option.code_prop",
     "name": "code_prop",
     "area": "Option",
     "module": "std.Option",
@@ -84,7 +84,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Option.is_set@101",
+    "id": "std.Option.is_set",
     "name": "is_set",
     "area": "Option",
     "module": "std.Option",
@@ -111,7 +111,7 @@
     }
   },
   {
-    "id": "std.Option.some-injective@108",
+    "id": "std.Option.some-injective",
     "name": "some-injective",
     "area": "Option",
     "module": "std.Option",
@@ -225,7 +225,7 @@
     }
   },
   {
-    "id": "std.Option.some_inj@112",
+    "id": "std.Option.some_inj",
     "name": "some_inj",
     "area": "Option",
     "module": "std.Option",
@@ -255,7 +255,7 @@
     }
   },
   {
-    "id": "std.Option.ap-some-some_injective@117",
+    "id": "std.Option.ap-some-some_injective",
     "name": "ap-some-some_injective",
     "area": "Option",
     "module": "std.Option",
@@ -287,7 +287,7 @@
     }
   },
   {
-    "id": "std.Option.none-ne-some@122",
+    "id": "std.Option.none-ne-some",
     "name": "none-ne-some",
     "area": "Option",
     "module": "std.Option",
@@ -360,7 +360,7 @@
     }
   },
   {
-    "id": "std.Option.some-ne-none@126",
+    "id": "std.Option.some-ne-none",
     "name": "some-ne-none",
     "area": "Option",
     "module": "std.Option",
@@ -390,7 +390,7 @@
     }
   },
   {
-    "id": "std.Option.Path-none_prop@132",
+    "id": "std.Option.Path-none_prop",
     "name": "Path-none_prop",
     "area": "Option",
     "module": "std.Option",
@@ -419,7 +419,7 @@
     }
   },
   {
-    "id": "std.Option.code-none_prop@139",
+    "id": "std.Option.code-none_prop",
     "name": "code-none_prop",
     "area": "Option",
     "module": "std.Option",
@@ -440,7 +440,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Option.Dec-some@145",
+    "id": "std.Option.Dec-some",
     "name": "Dec-some",
     "area": "Option",
     "module": "std.Option",
@@ -470,7 +470,7 @@
     }
   },
   {
-    "id": "std.Option.map-eq-none_iff@167",
+    "id": "std.Option.map-eq-none_iff",
     "name": "map-eq-none_iff",
     "area": "Option",
     "module": "std.Option",
@@ -500,7 +500,7 @@
     }
   },
   {
-    "id": "std.Option.map-eq-some_iff@173",
+    "id": "std.Option.map-eq-some_iff",
     "name": "map-eq-some_iff",
     "area": "Option",
     "module": "std.Option",
@@ -532,7 +532,7 @@
     }
   },
   {
-    "id": "std.Option.bind-eq-some_iff@190",
+    "id": "std.Option.bind-eq-some_iff",
     "name": "bind-eq-some_iff",
     "area": "Option",
     "module": "std.Option",
@@ -563,7 +563,7 @@
     }
   },
   {
-    "id": "std.Option.mem_of_mem-join@214",
+    "id": "std.Option.mem_of_mem-join",
     "name": "mem_of_mem-join",
     "area": "Option",
     "module": "std.Option",
@@ -592,7 +592,7 @@
     }
   },
   {
-    "id": "std.Option.go@219",
+    "id": "std.Option.go~10825c82d9",
     "name": "go",
     "area": "Option",
     "module": "std.Option",
@@ -616,7 +616,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Option.some-get@235",
+    "id": "std.Option.some-get",
     "name": "some-get",
     "area": "Option",
     "module": "std.Option",
@@ -646,7 +646,7 @@
     }
   },
   {
-    "id": "std.Option.map-id@239",
+    "id": "std.Option.map-id",
     "name": "map-id",
     "area": "Option",
     "module": "std.Option",
@@ -674,7 +674,7 @@
     }
   },
   {
-    "id": "std.Option.go@242",
+    "id": "std.Option.go~321a32047c",
     "name": "go",
     "area": "Option",
     "module": "std.Option",
@@ -694,7 +694,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Option.mem_unique@247",
+    "id": "std.Option.mem_unique",
     "name": "mem_unique",
     "area": "Option",
     "module": "std.Option",
@@ -722,7 +722,7 @@
     }
   },
   {
-    "id": "std.Option.map-map@251",
+    "id": "std.Option.map-map",
     "name": "map-map",
     "area": "Option",
     "module": "std.Option",
@@ -750,7 +750,7 @@
     }
   },
   {
-    "id": "std.Option.comp-map@256",
+    "id": "std.Option.comp-map",
     "name": "comp-map",
     "area": "Option",
     "module": "std.Option",
@@ -877,7 +877,7 @@
     "name": "family.3",
     "checked": {},
     "area": "Option",
-    "match": "std.Option.some-injective@108",
+    "match": "std.Option.some-injective",
     "home": "upstream",
     "publicRoute": {
       "module": "std.Option",
@@ -948,7 +948,7 @@
     "name": "family.20",
     "checked": {},
     "area": "Option",
-    "match": "std.Option.none-ne-some@122",
+    "match": "std.Option.none-ne-some",
     "home": "upstream",
     "publicRoute": {
       "module": "std.Option",

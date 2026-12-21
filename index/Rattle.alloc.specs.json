@@ -1,6 +1,6 @@
 [
   {
-    "id": "Rattle.alloc.specs.Lemmas.Allocators.only_allocates@140",
+    "id": "Rattle.alloc.specs.Lemmas.Allocators.only_allocates",
     "name": "only_allocates",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Allocators",
@@ -34,7 +34,7 @@
     }
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Allocators.same_meaning@243",
+    "id": "Rattle.alloc.specs.Lemmas.Allocators.same_meaning",
     "name": "same_meaning",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Allocators",
@@ -58,7 +58,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Allocators.resolved@395",
+    "id": "Rattle.alloc.specs.Lemmas.Allocators.resolved",
     "name": "resolved",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Allocators",
@@ -86,7 +86,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Allocators.found@568",
+    "id": "Rattle.alloc.specs.Lemmas.Allocators.found",
     "name": "found",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Allocators",
@@ -123,7 +123,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Blocks.allocation_of_one@59",
+    "id": "Rattle.alloc.specs.Lemmas.Blocks.allocation_of_one",
     "name": "allocation_of_one",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Blocks",
@@ -157,7 +157,7 @@
     }
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Buffers.buffered_bounds@47",
+    "id": "Rattle.alloc.specs.Lemmas.Buffers.buffered_bounds",
     "name": "buffered_bounds",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Buffers",
@@ -196,7 +196,7 @@
     }
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Clearing.all_of_cons@16",
+    "id": "Rattle.alloc.specs.Lemmas.Clearing.all_of_cons",
     "name": "all_of_cons",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Clearing",
@@ -216,7 +216,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Collecting.from_text@42",
+    "id": "Rattle.alloc.specs.Lemmas.Collecting.from_text",
     "name": "from_text",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Collecting",
@@ -253,7 +253,7 @@
     }
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Global.never_panics@16",
+    "id": "Rattle.alloc.specs.Lemmas.Global.never_panics",
     "name": "never_panics",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Global",
@@ -282,7 +282,7 @@
     }
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Lists.no_models@16",
+    "id": "Rattle.alloc.specs.Lemmas.Lists.no_models",
     "name": "no_models",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Lists",
@@ -311,7 +311,7 @@
     }
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Lists.rest_and_last@20",
+    "id": "Rattle.alloc.specs.Lemmas.Lists.rest_and_last",
     "name": "rest_and_last",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Lists",
@@ -343,7 +343,7 @@
     }
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Lists.drop_next@29",
+    "id": "Rattle.alloc.specs.Lemmas.Lists.drop_next",
     "name": "drop_next",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Lists",
@@ -378,7 +378,7 @@
     }
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Lists.take_next@36",
+    "id": "Rattle.alloc.specs.Lemmas.Lists.take_next",
     "name": "take_next",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Lists",
@@ -410,7 +410,7 @@
     }
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Lists.decoded_from@44",
+    "id": "Rattle.alloc.specs.Lemmas.Lists.decoded_from",
     "name": "decoded_from",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Lists",
@@ -445,7 +445,7 @@
     }
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Lists.decoded_list@52",
+    "id": "Rattle.alloc.specs.Lemmas.Lists.decoded_list",
     "name": "decoded_list",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Lists",
@@ -476,7 +476,7 @@
     }
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Lists.decoded_last@57",
+    "id": "Rattle.alloc.specs.Lemmas.Lists.decoded_last",
     "name": "decoded_last",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Lists",
@@ -506,7 +506,7 @@
     }
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Rules.drop_one@20",
+    "id": "Rattle.alloc.specs.Lemmas.Rules.drop_one",
     "name": "drop_one",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Rules",
@@ -539,7 +539,7 @@
     }
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Rules.found_inserted@25",
+    "id": "Rattle.alloc.specs.Lemmas.Rules.found_inserted",
     "name": "found_inserted",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Rules",
@@ -573,7 +573,7 @@
     }
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Rules.set_inserted@32",
+    "id": "Rattle.alloc.specs.Lemmas.Rules.set_inserted",
     "name": "set_inserted",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Rules",
@@ -608,7 +608,7 @@
     }
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Rules.set_again@39",
+    "id": "Rattle.alloc.specs.Lemmas.Rules.set_again",
     "name": "set_again",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Rules",
@@ -661,7 +661,7 @@
     }
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Rules.none_between@44",
+    "id": "Rattle.alloc.specs.Lemmas.Rules.none_between",
     "name": "none_between",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Rules",
@@ -713,7 +713,7 @@
     }
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Rules.next_between@49",
+    "id": "Rattle.alloc.specs.Lemmas.Rules.next_between",
     "name": "next_between",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Rules",
@@ -740,7 +740,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Rules.one_more_between@61",
+    "id": "Rattle.alloc.specs.Lemmas.Rules.one_more_between",
     "name": "one_more_between",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Rules",
@@ -830,7 +830,7 @@
         ],
         "proof": "grind (one_more_between)",
         "home": "upstream",
-        "target": "Rattle.alloc.specs.Lemmas.Rules.one_more_between@61",
+        "target": "Rattle.alloc.specs.Lemmas.Rules.one_more_between",
         "publicRoute": {
           "module": "Rattle.alloc.specs.Lemmas.Rules",
           "name": "one_more_between"
@@ -845,7 +845,7 @@
     ]
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Rules.repeat_once@68",
+    "id": "Rattle.alloc.specs.Lemmas.Rules.repeat_once",
     "name": "repeat_once",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Rules",
@@ -877,7 +877,7 @@
     }
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Rules.repeat_none@75",
+    "id": "Rattle.alloc.specs.Lemmas.Rules.repeat_none",
     "name": "repeat_none",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Rules",
@@ -907,7 +907,7 @@
     }
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Vectors.global_life@70",
+    "id": "Rattle.alloc.specs.Lemmas.Vectors.global_life",
     "name": "global_life",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Vectors",
@@ -937,7 +937,7 @@
     }
   },
   {
-    "id": "Rattle.alloc.specs.Lemmas.Vectors.global_elements@202",
+    "id": "Rattle.alloc.specs.Lemmas.Vectors.global_elements",
     "name": "global_elements",
     "area": "Rattle.alloc.specs",
     "module": "Rattle.alloc.specs.Lemmas.Vectors",
@@ -1022,7 +1022,7 @@
     "name": "family.81",
     "checked": {},
     "area": "Rattle.alloc.specs",
-    "match": "Rattle.alloc.specs.Lemmas.Rules.none_between@44",
+    "match": "Rattle.alloc.specs.Lemmas.Rules.none_between",
     "home": "upstream",
     "publicRoute": {
       "module": "Rattle.alloc.specs.Lemmas.Rules",
@@ -1074,7 +1074,7 @@
     "name": "family.88",
     "checked": {},
     "area": "Rattle.alloc.specs",
-    "match": "Rattle.alloc.specs.Lemmas.Rules.set_again@39",
+    "match": "Rattle.alloc.specs.Lemmas.Rules.set_again",
     "home": "upstream",
     "publicRoute": {
       "module": "Rattle.alloc.specs.Lemmas.Rules",

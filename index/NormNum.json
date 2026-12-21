@@ -1,6 +1,6 @@
 [
   {
-    "id": "solver.NormNum.apart@44",
+    "id": "solver.NormNum.apart",
     "name": "apart",
     "area": "NormNum",
     "module": "solver.NormNum",
@@ -30,7 +30,7 @@
     }
   },
   {
-    "id": "solver.NormNum.Holds-not@51",
+    "id": "solver.NormNum.Holds-not",
     "name": "Holds-not",
     "area": "NormNum",
     "module": "solver.NormNum",
@@ -51,7 +51,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.NormNum.of_is_number@64",
+    "id": "solver.NormNum.of_is_number",
     "name": "of_is_number",
     "area": "NormNum",
     "module": "solver.NormNum",
@@ -78,7 +78,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.NormNum.of_difference@72",
+    "id": "solver.NormNum.of_difference",
     "name": "of_difference",
     "area": "NormNum",
     "module": "solver.NormNum",
@@ -114,7 +114,7 @@
     }
   },
   {
-    "id": "solver.NormNum.number@105",
+    "id": "solver.NormNum.number",
     "name": "number",
     "area": "NormNum",
     "module": "solver.NormNum",
@@ -142,7 +142,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.NormNum.of_numbers@113",
+    "id": "solver.NormNum.of_numbers",
     "name": "of_numbers",
     "area": "NormNum",
     "module": "solver.NormNum",
@@ -179,7 +179,7 @@
     }
   },
   {
-    "id": "solver.NormNum.Choose.eq-factorial@13",
+    "id": "solver.NormNum.Choose.eq-factorial",
     "name": "eq-factorial",
     "area": "NormNum",
     "module": "solver.NormNum.Choose",
@@ -209,7 +209,7 @@
     }
   },
   {
-    "id": "solver.NormNum.Choose.step@25",
+    "id": "solver.NormNum.Choose.step",
     "name": "step",
     "area": "NormNum",
     "module": "solver.NormNum.Choose",
@@ -232,7 +232,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.NormNum.Choose.next@33",
+    "id": "solver.NormNum.Choose.next",
     "name": "next",
     "area": "NormNum",
     "module": "solver.NormNum.Choose",
@@ -255,7 +255,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.NormNum.Choose.eq-choose@44",
+    "id": "solver.NormNum.Choose.eq-choose",
     "name": "eq-choose",
     "area": "NormNum",
     "module": "solver.NormNum.Choose",
@@ -285,7 +285,7 @@
     }
   },
   {
-    "id": "solver.NormNum.Gcd.dvd-gcd@16",
+    "id": "solver.NormNum.Gcd.dvd-gcd",
     "name": "dvd-gcd",
     "area": "NormNum",
     "module": "solver.NormNum.Gcd",
@@ -305,7 +305,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.NormNum.Gcd.eq-gcd@25",
+    "id": "solver.NormNum.Gcd.eq-gcd",
     "name": "eq-gcd",
     "area": "NormNum",
     "module": "solver.NormNum.Gcd",
@@ -334,7 +334,7 @@
     }
   },
   {
-    "id": "solver.NormNum.Numerals.show_nat-eq@101",
+    "id": "solver.NormNum.Numerals.show_nat-eq",
     "name": "show_nat-eq",
     "area": "NormNum",
     "module": "solver.NormNum.Numerals",
@@ -363,7 +363,7 @@
     }
   },
   {
-    "id": "solver.NormNum.Numerals.show_int-eq@109",
+    "id": "solver.NormNum.Numerals.show_int-eq",
     "name": "show_int-eq",
     "area": "NormNum",
     "module": "solver.NormNum.Numerals",
@@ -393,7 +393,7 @@
     }
   },
   {
-    "id": "solver.NormNum.Numerals.show_ratio-eq@116",
+    "id": "solver.NormNum.Numerals.show_ratio-eq",
     "name": "show_ratio-eq",
     "area": "NormNum",
     "module": "solver.NormNum.Numerals",
@@ -417,7 +417,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.NormNum.Numerals.show_rat-eq@126",
+    "id": "solver.NormNum.Numerals.show_rat-eq",
     "name": "show_rat-eq",
     "area": "NormNum",
     "module": "solver.NormNum.Numerals",
@@ -447,7 +447,7 @@
     }
   },
   {
-    "id": "solver.NormNum.Numerals.natural-eq@136",
+    "id": "solver.NormNum.Numerals.natural-eq",
     "name": "natural-eq",
     "area": "NormNum",
     "module": "solver.NormNum.Numerals",
@@ -479,7 +479,7 @@
     }
   },
   {
-    "id": "solver.NormNum.Numerals.integer-eq@152",
+    "id": "solver.NormNum.Numerals.integer-eq",
     "name": "integer-eq",
     "area": "NormNum",
     "module": "solver.NormNum.Numerals",
@@ -511,7 +511,7 @@
     }
   },
   {
-    "id": "solver.NormNum.Numerals.rational-eq@170",
+    "id": "solver.NormNum.Numerals.rational-eq",
     "name": "rational-eq",
     "area": "NormNum",
     "module": "solver.NormNum.Numerals",
@@ -546,7 +546,7 @@
     }
   },
   {
-    "id": "solver.NormNum.Prime.dvd@16",
+    "id": "solver.NormNum.Prime.dvd",
     "name": "dvd",
     "area": "NormNum",
     "module": "solver.NormNum.Prime",
@@ -575,7 +575,7 @@
     }
   },
   {
-    "id": "solver.NormNum.Prime.not-dvd@19",
+    "id": "solver.NormNum.Prime.not-dvd",
     "name": "not-dvd",
     "area": "NormNum",
     "module": "solver.NormNum.Prime",
@@ -607,7 +607,7 @@
     }
   },
   {
-    "id": "solver.NormNum.Prime.go@51",
+    "id": "solver.NormNum.Prime.go~8ffe5ce022",
     "name": "go",
     "area": "NormNum",
     "module": "solver.NormNum.Prime",
@@ -630,7 +630,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.NormNum.Prime.IsLeastFactor-unique@99",
+    "id": "solver.NormNum.Prime.IsLeastFactor-unique",
     "name": "IsLeastFactor-unique",
     "area": "NormNum",
     "module": "solver.NormNum.Prime",
@@ -658,7 +658,7 @@
     }
   },
   {
-    "id": "solver.NormNum.Prime.go@109",
+    "id": "solver.NormNum.Prime.go~27da16e02b",
     "name": "go",
     "area": "NormNum",
     "module": "solver.NormNum.Prime",
@@ -682,7 +682,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.NormNum.Prime.not-prime_of_factor@113",
+    "id": "solver.NormNum.Prime.not-prime_of_factor",
     "name": "not-prime_of_factor",
     "area": "NormNum",
     "module": "solver.NormNum.Prime",
@@ -717,7 +717,7 @@
     }
   },
   {
-    "id": "solver.NormNum.Prime.not-prime@116",
+    "id": "solver.NormNum.Prime.not-prime",
     "name": "not-prime",
     "area": "NormNum",
     "module": "solver.NormNum.Prime",
@@ -748,7 +748,7 @@
     }
   },
   {
-    "id": "solver.NormNum.Prime.go@121",
+    "id": "solver.NormNum.Prime.go~7942ec8b4b",
     "name": "go",
     "area": "NormNum",
     "module": "solver.NormNum.Prime",
@@ -774,7 +774,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.NormNum.Root.of_is_log@23",
+    "id": "solver.NormNum.Root.of_is_log",
     "name": "of_is_log",
     "area": "NormNum",
     "module": "solver.NormNum.Root",
@@ -808,7 +808,7 @@
     }
   },
   {
-    "id": "solver.NormNum.Root.go@26",
+    "id": "solver.NormNum.Root.go~c501634238",
     "name": "go",
     "area": "NormNum",
     "module": "solver.NormNum.Root",
@@ -835,7 +835,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.NormNum.Root.of_is_sqrt@41",
+    "id": "solver.NormNum.Root.of_is_sqrt",
     "name": "of_is_sqrt",
     "area": "NormNum",
     "module": "solver.NormNum.Root",
@@ -869,7 +869,7 @@
     }
   },
   {
-    "id": "solver.NormNum.Root.go@44",
+    "id": "solver.NormNum.Root.go~c501634238-2",
     "name": "go",
     "area": "NormNum",
     "module": "solver.NormNum.Root",

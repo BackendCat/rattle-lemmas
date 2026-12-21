@@ -1,6 +1,6 @@
 [
   {
-    "id": "solver.Numbers.F.of_compare@69",
+    "id": "solver.Numbers.F.of_compare",
     "name": "of_compare",
     "area": "Numbers",
     "module": "solver.Numbers.F",
@@ -29,7 +29,7 @@
     }
   },
   {
-    "id": "solver.Numbers.F.recip-den@102",
+    "id": "solver.Numbers.F.recip-den",
     "name": "recip-den",
     "area": "Numbers",
     "module": "solver.Numbers.F",
@@ -55,7 +55,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Numbers.F.cast-divided@107",
+    "id": "solver.Numbers.F.cast-divided",
     "name": "cast-divided",
     "area": "Numbers",
     "module": "solver.Numbers.F",
@@ -83,7 +83,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Numbers.F.cast-lowest@117",
+    "id": "solver.Numbers.F.cast-lowest",
     "name": "cast-lowest",
     "area": "Numbers",
     "module": "solver.Numbers.F",
@@ -110,7 +110,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Numbers.N.of_is_zero@43",
+    "id": "solver.Numbers.N.of_is_zero",
     "name": "of_is_zero",
     "area": "Numbers",
     "module": "solver.Numbers.N",
@@ -140,7 +140,7 @@
     }
   },
   {
-    "id": "solver.Numbers.N.product-from@47",
+    "id": "solver.Numbers.N.product-from",
     "name": "product-from",
     "area": "Numbers",
     "module": "solver.Numbers.N",
@@ -162,7 +162,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Numbers.N.product-factors@58",
+    "id": "solver.Numbers.N.product-factors",
     "name": "product-factors",
     "area": "Numbers",
     "module": "solver.Numbers.N",
@@ -192,7 +192,7 @@
     }
   },
   {
-    "id": "solver.Numbers.N.of_compare@61",
+    "id": "solver.Numbers.N.of_compare",
     "name": "of_compare",
     "area": "Numbers",
     "module": "solver.Numbers.N",
@@ -221,7 +221,7 @@
     }
   },
   {
-    "id": "solver.Numbers.Q.of_by_den@104",
+    "id": "solver.Numbers.Q.of_by_den",
     "name": "of_by_den",
     "area": "Numbers",
     "module": "solver.Numbers.Q",
@@ -244,7 +244,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Numbers.Q.of_compare@109",
+    "id": "solver.Numbers.Q.of_compare",
     "name": "of_compare",
     "area": "Numbers",
     "module": "solver.Numbers.Q",
@@ -273,7 +273,7 @@
     }
   },
   {
-    "id": "solver.Numbers.Q.gcd-dvd@113",
+    "id": "solver.Numbers.Q.gcd-dvd",
     "name": "gcd-dvd",
     "area": "Numbers",
     "module": "solver.Numbers.Q",
@@ -303,7 +303,7 @@
     }
   },
   {
-    "id": "solver.Numbers.Q.suc-pred-mul@119",
+    "id": "solver.Numbers.Q.suc-pred-mul",
     "name": "suc-pred-mul",
     "area": "Numbers",
     "module": "solver.Numbers.Q",
@@ -333,7 +333,7 @@
     }
   },
   {
-    "id": "solver.Numbers.Q.suc-pred-mul-suc@123",
+    "id": "solver.Numbers.Q.suc-pred-mul-suc",
     "name": "suc-pred-mul-suc",
     "area": "Numbers",
     "module": "solver.Numbers.Q",
@@ -363,7 +363,7 @@
     }
   },
   {
-    "id": "solver.Numbers.Q.cast-of_int@142",
+    "id": "solver.Numbers.Q.cast-of_int",
     "name": "cast-of_int",
     "area": "Numbers",
     "module": "solver.Numbers.Q",
@@ -394,7 +394,7 @@
     }
   },
   {
-    "id": "solver.Numbers.Q.recip-den@157",
+    "id": "solver.Numbers.Q.recip-den",
     "name": "recip-den",
     "area": "Numbers",
     "module": "solver.Numbers.Q",
@@ -420,7 +420,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Numbers.Q.cast-divided@162",
+    "id": "solver.Numbers.Q.cast-divided",
     "name": "cast-divided",
     "area": "Numbers",
     "module": "solver.Numbers.Q",
@@ -450,7 +450,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Numbers.Q.cast-across@179",
+    "id": "solver.Numbers.Q.cast-across",
     "name": "cast-across",
     "area": "Numbers",
     "module": "solver.Numbers.Q",
@@ -479,7 +479,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Numbers.Q.recip-frac@206",
+    "id": "solver.Numbers.Q.recip-frac",
     "name": "recip-frac",
     "area": "Numbers",
     "module": "solver.Numbers.Q",
@@ -505,7 +505,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Numbers.Z.of_is_zero@97",
+    "id": "solver.Numbers.Z.of_is_zero",
     "name": "of_is_zero",
     "area": "Numbers",
     "module": "solver.Numbers.Z",
@@ -536,7 +536,7 @@
     }
   },
   {
-    "id": "solver.Numbers.Z.of_compare@101",
+    "id": "solver.Numbers.Z.of_compare",
     "name": "of_compare",
     "area": "Numbers",
     "module": "solver.Numbers.Z",
@@ -565,7 +565,7 @@
     }
   },
   {
-    "id": "solver.Numbers.Z.cast-sub_nat@124",
+    "id": "solver.Numbers.Z.cast-sub_nat",
     "name": "cast-sub_nat",
     "area": "Numbers",
     "module": "solver.Numbers.Z",
@@ -591,7 +591,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Numbers.Z.apart@174",
+    "id": "solver.Numbers.Z.apart",
     "name": "apart",
     "area": "Numbers",
     "module": "solver.Numbers.Z",

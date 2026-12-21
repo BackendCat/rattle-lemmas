@@ -1,6 +1,6 @@
 [
   {
-    "id": "Rattle.std.specs.Collections.Walking.reads_all@46",
+    "id": "Rattle.std.specs.Collections.Walking.reads_all",
     "name": "reads_all",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Collections.Walking",
@@ -34,7 +34,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.BTree.always@36",
+    "id": "Rattle.std.specs.Lemmas.BTree.always",
     "name": "always",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.BTree",
@@ -66,7 +66,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.BTree.ties@66",
+    "id": "Rattle.std.specs.Lemmas.BTree.ties",
     "name": "ties",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.BTree",
@@ -98,7 +98,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Debug.both_stated@102",
+    "id": "Rattle.std.specs.Lemmas.Debug.both_stated",
     "name": "both_stated",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Debug",
@@ -121,7 +121,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Debug.item_stated@111",
+    "id": "Rattle.std.specs.Lemmas.Debug.item_stated",
     "name": "item_stated",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Debug",
@@ -144,7 +144,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Debug.first_stated@115",
+    "id": "Rattle.std.specs.Lemmas.Debug.first_stated",
     "name": "first_stated",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Debug",
@@ -169,7 +169,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Debug.list_stated@121",
+    "id": "Rattle.std.specs.Lemmas.Debug.list_stated",
     "name": "list_stated",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Debug",
@@ -201,7 +201,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Descriptors.clashes@107",
+    "id": "Rattle.std.specs.Lemmas.Descriptors.clashes",
     "name": "clashes",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Descriptors",
@@ -228,7 +228,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Descriptors.a_live_number@112",
+    "id": "Rattle.std.specs.Lemmas.Descriptors.a_live_number",
     "name": "a_live_number",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Descriptors",
@@ -248,7 +248,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Descriptors.after_a_stray_close@115",
+    "id": "Rattle.std.specs.Lemmas.Descriptors.after_a_stray_close",
     "name": "after_a_stray_close",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Descriptors",
@@ -269,7 +269,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Descriptors.twice_for_one_close@118",
+    "id": "Rattle.std.specs.Lemmas.Descriptors.twice_for_one_close",
     "name": "twice_for_one_close",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Descriptors",
@@ -293,7 +293,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Descriptors.an_open_stream@122",
+    "id": "Rattle.std.specs.Lemmas.Descriptors.an_open_stream",
     "name": "an_open_stream",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Descriptors",
@@ -313,7 +313,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Descriptors.a_replaced_stream@125",
+    "id": "Rattle.std.specs.Lemmas.Descriptors.a_replaced_stream",
     "name": "a_replaced_stream",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Descriptors",
@@ -335,7 +335,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Descriptors.a_copy_onto_itself@128",
+    "id": "Rattle.std.specs.Lemmas.Descriptors.a_copy_onto_itself",
     "name": "a_copy_onto_itself",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Descriptors",
@@ -357,7 +357,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Descriptors.by_other_calls@131",
+    "id": "Rattle.std.specs.Lemmas.Descriptors.by_other_calls",
     "name": "by_other_calls",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Descriptors",
@@ -379,7 +379,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Descriptors.in_a_buffer@134",
+    "id": "Rattle.std.specs.Lemmas.Descriptors.in_a_buffer",
     "name": "in_a_buffer",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Descriptors",
@@ -401,7 +401,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Descriptors.both_ends_alike@137",
+    "id": "Rattle.std.specs.Lemmas.Descriptors.both_ends_alike",
     "name": "both_ends_alike",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Descriptors",
@@ -422,7 +422,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Descriptors.a_print_reaches_the_stream@145",
+    "id": "Rattle.std.specs.Lemmas.Descriptors.a_print_reaches_the_stream",
     "name": "a_print_reaches_the_stream",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Descriptors",
@@ -443,7 +443,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Descriptors.without_the_assumption@151",
+    "id": "Rattle.std.specs.Lemmas.Descriptors.without_the_assumption",
     "name": "without_the_assumption",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Descriptors",
@@ -473,7 +473,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Descriptors.no_others@175",
+    "id": "Rattle.std.specs.Lemmas.Descriptors.no_others",
     "name": "no_others",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Descriptors",
@@ -496,7 +496,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Descriptors.either@180",
+    "id": "Rattle.std.specs.Lemmas.Descriptors.either",
     "name": "either",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Descriptors",
@@ -525,7 +525,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Descriptors.it_is_in_order@212",
+    "id": "Rattle.std.specs.Lemmas.Descriptors.it_is_in_order",
     "name": "it_is_in_order",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Descriptors",
@@ -547,7 +547,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Descriptors.the_table_is_needed@220",
+    "id": "Rattle.std.specs.Lemmas.Descriptors.the_table_is_needed",
     "name": "the_table_is_needed",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Descriptors",
@@ -577,7 +577,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Descriptors.the_table_is_not_enough@230",
+    "id": "Rattle.std.specs.Lemmas.Descriptors.the_table_is_not_enough",
     "name": "the_table_is_not_enough",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Descriptors",
@@ -602,7 +602,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Distinct.none_counted@40",
+    "id": "Rattle.std.specs.Lemmas.Distinct.none_counted",
     "name": "none_counted",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Distinct",
@@ -626,7 +626,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Distinct.none_found@45",
+    "id": "Rattle.std.specs.Lemmas.Distinct.none_found",
     "name": "none_found",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Distinct",
@@ -650,7 +650,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Distinct.same_size@50",
+    "id": "Rattle.std.specs.Lemmas.Distinct.same_size",
     "name": "same_size",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Distinct",
@@ -680,7 +680,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Distinct.same_count@56",
+    "id": "Rattle.std.specs.Lemmas.Distinct.same_count",
     "name": "same_count",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Distinct",
@@ -703,7 +703,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Distinct.same_found@63",
+    "id": "Rattle.std.specs.Lemmas.Distinct.same_found",
     "name": "same_found",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Distinct",
@@ -729,7 +729,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Distinct.around@84",
+    "id": "Rattle.std.specs.Lemmas.Distinct.around",
     "name": "around",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Distinct",
@@ -753,7 +753,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Distinct.fewer_left@126",
+    "id": "Rattle.std.specs.Lemmas.Distinct.fewer_left",
     "name": "fewer_left",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Distinct",
@@ -787,7 +787,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Distinct.at_most_one@193",
+    "id": "Rattle.std.specs.Lemmas.Distinct.at_most_one",
     "name": "at_most_one",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Distinct",
@@ -812,7 +812,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Distinct.equal_keys@211",
+    "id": "Rattle.std.specs.Lemmas.Distinct.equal_keys",
     "name": "equal_keys",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Distinct",
@@ -844,7 +844,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Distinct.present@238",
+    "id": "Rattle.std.specs.Lemmas.Distinct.present",
     "name": "present",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Distinct",
@@ -882,7 +882,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Distinct.removes@269",
+    "id": "Rattle.std.specs.Lemmas.Distinct.removes",
     "name": "removes",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Distinct",
@@ -923,7 +923,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Distinct.exchanges@294",
+    "id": "Rattle.std.specs.Lemmas.Distinct.exchanges",
     "name": "exchanges",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Distinct",
@@ -963,7 +963,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Distinct.overwrites@323",
+    "id": "Rattle.std.specs.Lemmas.Distinct.overwrites",
     "name": "overwrites",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Distinct",
@@ -1002,7 +1002,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Files.stage_after@25",
+    "id": "Rattle.std.specs.Lemmas.Files.stage_after",
     "name": "stage_after",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Files",
@@ -1033,7 +1033,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Files.stays_misused@30",
+    "id": "Rattle.std.specs.Lemmas.Files.stays_misused",
     "name": "stays_misused",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Files",
@@ -1055,7 +1055,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Files.is_whole@61",
+    "id": "Rattle.std.specs.Lemmas.Files.is_whole",
     "name": "is_whole",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Files",
@@ -1089,7 +1089,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Files.no_more@69",
+    "id": "Rattle.std.specs.Lemmas.Files.no_more",
     "name": "no_more",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Files",
@@ -1114,7 +1114,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Files.still_standard@84",
+    "id": "Rattle.std.specs.Lemmas.Files.still_standard",
     "name": "still_standard",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Files",
@@ -1143,7 +1143,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Files.is_last@134",
+    "id": "Rattle.std.specs.Lemmas.Files.is_last",
     "name": "is_last",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Files",
@@ -1165,7 +1165,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Files.same_last@139",
+    "id": "Rattle.std.specs.Lemmas.Files.same_last",
     "name": "same_last",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Files",
@@ -1186,7 +1186,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Fs.one_print@87",
+    "id": "Rattle.std.specs.Lemmas.Fs.one_print",
     "name": "one_print",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Fs",
@@ -1223,7 +1223,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Fs.same_count@101",
+    "id": "Rattle.std.specs.Lemmas.Fs.same_count",
     "name": "same_count",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Fs",
@@ -1253,7 +1253,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Fs.prints@106",
+    "id": "Rattle.std.specs.Lemmas.Fs.prints",
     "name": "prints",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Fs",
@@ -1288,7 +1288,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Fs.never_goes_on@115",
+    "id": "Rattle.std.specs.Lemmas.Fs.never_goes_on",
     "name": "never_goes_on",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Fs",
@@ -1311,7 +1311,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Fs.no_log@119",
+    "id": "Rattle.std.specs.Lemmas.Fs.no_log",
     "name": "no_log",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Fs",
@@ -1340,7 +1340,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Fs.was_ok@129",
+    "id": "Rattle.std.specs.Lemmas.Fs.was_ok",
     "name": "was_ok",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Fs",
@@ -1373,7 +1373,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Fs.was_error@136",
+    "id": "Rattle.std.specs.Lemmas.Fs.was_error",
     "name": "was_error",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Fs",
@@ -1407,7 +1407,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Fs.its_session@147",
+    "id": "Rattle.std.specs.Lemmas.Fs.its_session",
     "name": "its_session",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Fs",
@@ -1430,7 +1430,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Fs.its_error@153",
+    "id": "Rattle.std.specs.Lemmas.Fs.its_error",
     "name": "its_error",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Fs",
@@ -1455,7 +1455,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Fs.its_descriptor@159",
+    "id": "Rattle.std.specs.Lemmas.Fs.its_descriptor",
     "name": "its_descriptor",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Fs",
@@ -1481,7 +1481,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Fs.did_open@167",
+    "id": "Rattle.std.specs.Lemmas.Fs.did_open",
     "name": "did_open",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Fs",
@@ -1516,7 +1516,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Fs.did_succeed@170",
+    "id": "Rattle.std.specs.Lemmas.Fs.did_succeed",
     "name": "did_succeed",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Fs",
@@ -1553,7 +1553,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Fs.neither_panics@178",
+    "id": "Rattle.std.specs.Lemmas.Fs.neither_panics",
     "name": "neither_panics",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Fs",
@@ -1581,7 +1581,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Fs.counted@187",
+    "id": "Rattle.std.specs.Lemmas.Fs.counted",
     "name": "counted",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Fs",
@@ -1613,7 +1613,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Fs.over_if_failed@212",
+    "id": "Rattle.std.specs.Lemmas.Fs.over_if_failed",
     "name": "over_if_failed",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Fs",
@@ -1646,7 +1646,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Fs.one_scan@252",
+    "id": "Rattle.std.specs.Lemmas.Fs.one_scan",
     "name": "one_scan",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Fs",
@@ -1672,7 +1672,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Hashed.by_option@23",
+    "id": "Rattle.std.specs.Lemmas.Hashed.by_option",
     "name": "by_option",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Hashed",
@@ -1739,7 +1739,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Hashed.search@39",
+    "id": "Rattle.std.specs.Lemmas.Hashed.search",
     "name": "search",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Hashed",
@@ -1773,7 +1773,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Hashed.absent@68",
+    "id": "Rattle.std.specs.Lemmas.Hashed.absent",
     "name": "absent",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Hashed",
@@ -1805,7 +1805,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Hashed.same_value@74",
+    "id": "Rattle.std.specs.Lemmas.Hashed.same_value",
     "name": "same_value",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Hashed",
@@ -1835,7 +1835,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Hashed.no_key@81",
+    "id": "Rattle.std.specs.Lemmas.Hashed.no_key",
     "name": "no_key",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Hashed",
@@ -1867,7 +1867,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Hashed.no_value@89",
+    "id": "Rattle.std.specs.Lemmas.Hashed.no_value",
     "name": "no_value",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Hashed",
@@ -1891,7 +1891,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Hashed.has_value@97",
+    "id": "Rattle.std.specs.Lemmas.Hashed.has_value",
     "name": "has_value",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Hashed",
@@ -1917,7 +1917,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Hashed.like_an_entry@107",
+    "id": "Rattle.std.specs.Lemmas.Hashed.like_an_entry",
     "name": "like_an_entry",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Hashed",
@@ -1942,7 +1942,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Hashed.in_the_whole@117",
+    "id": "Rattle.std.specs.Lemmas.Hashed.in_the_whole",
     "name": "in_the_whole",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Hashed",
@@ -1968,7 +1968,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Hashed.passed_on@125",
+    "id": "Rattle.std.specs.Lemmas.Hashed.passed_on",
     "name": "passed_on",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Hashed",
@@ -1993,7 +1993,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Hashed.own_entries@133",
+    "id": "Rattle.std.specs.Lemmas.Hashed.own_entries",
     "name": "own_entries",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Hashed",
@@ -2018,7 +2018,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Hashed.first_stays@214",
+    "id": "Rattle.std.specs.Lemmas.Hashed.first_stays",
     "name": "first_stays",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Hashed",
@@ -2045,7 +2045,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Hashed.collects_first_keys@226",
+    "id": "Rattle.std.specs.Lemmas.Hashed.collects_first_keys",
     "name": "collects_first_keys",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Hashed",
@@ -2075,7 +2075,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Hashed.first_keys_in_map@255",
+    "id": "Rattle.std.specs.Lemmas.Hashed.first_keys_in_map",
     "name": "first_keys_in_map",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Hashed",
@@ -2116,7 +2116,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Hashed.first_keys_in_set@265",
+    "id": "Rattle.std.specs.Lemmas.Hashed.first_keys_in_set",
     "name": "first_keys_in_set",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Hashed",
@@ -2157,7 +2157,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.InMemory.relayed@31",
+    "id": "Rattle.std.specs.Lemmas.InMemory.relayed",
     "name": "relayed",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.InMemory",
@@ -2187,7 +2187,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.InMemory.copies_all@41",
+    "id": "Rattle.std.specs.Lemmas.InMemory.copies_all",
     "name": "copies_all",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.InMemory",
@@ -2230,7 +2230,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.InMemory.through_within@63",
+    "id": "Rattle.std.specs.Lemmas.InMemory.through_within",
     "name": "through_within",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.InMemory",
@@ -2260,7 +2260,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.InMemory.adds_line@68",
+    "id": "Rattle.std.specs.Lemmas.InMemory.adds_line",
     "name": "adds_line",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.InMemory",
@@ -2294,7 +2294,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.InMemory.slice_copied@88",
+    "id": "Rattle.std.specs.Lemmas.InMemory.slice_copied",
     "name": "slice_copied",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.InMemory",
@@ -2334,7 +2334,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.InMemory.unwrapped@119",
+    "id": "Rattle.std.specs.Lemmas.InMemory.unwrapped",
     "name": "unwrapped",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.InMemory",
@@ -2367,7 +2367,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.append_assoc@22",
+    "id": "Rattle.std.specs.Lemmas.Io.append_assoc",
     "name": "append_assoc",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -2396,7 +2396,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.append_nothing@26",
+    "id": "Rattle.std.specs.Lemmas.Io.append_nothing",
     "name": "append_nothing",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -2425,7 +2425,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.take-drop@30",
+    "id": "Rattle.std.specs.Lemmas.Io.take-drop",
     "name": "take-drop",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -2456,7 +2456,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.length_joined@35",
+    "id": "Rattle.std.specs.Lemmas.Io.length_joined",
     "name": "length_joined",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -2487,7 +2487,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.total_length@39",
+    "id": "Rattle.std.specs.Lemmas.Io.total_length",
     "name": "total_length",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -2520,7 +2520,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.joined_append@44",
+    "id": "Rattle.std.specs.Lemmas.Io.joined_append",
     "name": "joined_append",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -2550,7 +2550,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.joined_parts@49",
+    "id": "Rattle.std.specs.Lemmas.Io.joined_parts",
     "name": "joined_parts",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -2582,7 +2582,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.taken_is_shorter@55",
+    "id": "Rattle.std.specs.Lemmas.Io.taken_is_shorter",
     "name": "taken_is_shorter",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -2614,7 +2614,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.take_front@62",
+    "id": "Rattle.std.specs.Lemmas.Io.take_front",
     "name": "take_front",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -2646,7 +2646,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.or_true@67",
+    "id": "Rattle.std.specs.Lemmas.Io.or_true",
     "name": "or_true",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -2675,7 +2675,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.all_and_one_more@71",
+    "id": "Rattle.std.specs.Lemmas.Io.all_and_one_more",
     "name": "all_and_one_more",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -2707,7 +2707,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.count_is@78",
+    "id": "Rattle.std.specs.Lemmas.Io.count_is",
     "name": "count_is",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -2737,7 +2737,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.gather_one_more@84",
+    "id": "Rattle.std.specs.Lemmas.Io.gather_one_more",
     "name": "gather_one_more",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -2760,7 +2760,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.adds@90",
+    "id": "Rattle.std.specs.Lemmas.Io.adds",
     "name": "adds",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -2786,7 +2786,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.if_it_passes@104",
+    "id": "Rattle.std.specs.Lemmas.Io.if_it_passes",
     "name": "if_it_passes",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -2813,7 +2813,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.is_that_transfer@113",
+    "id": "Rattle.std.specs.Lemmas.Io.is_that_transfer",
     "name": "is_that_transfer",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -2838,7 +2838,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.is_that_list@128",
+    "id": "Rattle.std.specs.Lemmas.Io.is_that_list",
     "name": "is_that_list",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -2864,7 +2864,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.is_a_read@142",
+    "id": "Rattle.std.specs.Lemmas.Io.is_a_read",
     "name": "is_a_read",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -2897,7 +2897,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.read_adds_input@145",
+    "id": "Rattle.std.specs.Lemmas.Io.read_adds_input",
     "name": "read_adds_input",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -2930,7 +2930,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.read_adds_no_output@150",
+    "id": "Rattle.std.specs.Lemmas.Io.read_adds_no_output",
     "name": "read_adds_no_output",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -2962,7 +2962,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.is_a_write@155",
+    "id": "Rattle.std.specs.Lemmas.Io.is_a_write",
     "name": "is_a_write",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -2995,7 +2995,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.write_adds_output@159",
+    "id": "Rattle.std.specs.Lemmas.Io.write_adds_output",
     "name": "write_adds_output",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -3029,7 +3029,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.write_adds_no_input@169",
+    "id": "Rattle.std.specs.Lemmas.Io.write_adds_no_input",
     "name": "write_adds_no_input",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -3061,7 +3061,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.is_a_readv@174",
+    "id": "Rattle.std.specs.Lemmas.Io.is_a_readv",
     "name": "is_a_readv",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -3094,7 +3094,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.readv_adds_input@177",
+    "id": "Rattle.std.specs.Lemmas.Io.readv_adds_input",
     "name": "readv_adds_input",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -3127,7 +3127,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.readv_adds_no_output@183",
+    "id": "Rattle.std.specs.Lemmas.Io.readv_adds_no_output",
     "name": "readv_adds_no_output",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -3159,7 +3159,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.is_a_writev@188",
+    "id": "Rattle.std.specs.Lemmas.Io.is_a_writev",
     "name": "is_a_writev",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -3192,7 +3192,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.writev_adds_output@191",
+    "id": "Rattle.std.specs.Lemmas.Io.writev_adds_output",
     "name": "writev_adds_output",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -3227,7 +3227,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.writev_adds_no_input@197",
+    "id": "Rattle.std.specs.Lemmas.Io.writev_adds_no_input",
     "name": "writev_adds_no_input",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -3259,7 +3259,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.still_nothing_else@202",
+    "id": "Rattle.std.specs.Lemmas.Io.still_nothing_else",
     "name": "still_nothing_else",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -3285,7 +3285,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.writes_transfer@234",
+    "id": "Rattle.std.specs.Lemmas.Io.writes_transfer",
     "name": "writes_transfer",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -3318,7 +3318,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Io.filled_with@250",
+    "id": "Rattle.std.specs.Lemmas.Io.filled_with",
     "name": "filled_with",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Io",
@@ -3350,7 +3350,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Lookups.same_at_entry@15",
+    "id": "Rattle.std.specs.Lemmas.Lookups.same_at_entry",
     "name": "same_at_entry",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Lookups",
@@ -3383,7 +3383,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Numbers.is_not_on@183",
+    "id": "Rattle.std.specs.Lemmas.Numbers.is_not_on",
     "name": "is_not_on",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Numbers",
@@ -3413,7 +3413,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Numbers.after_one@231",
+    "id": "Rattle.std.specs.Lemmas.Numbers.after_one",
     "name": "after_one",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Numbers",
@@ -3437,7 +3437,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Numbers.its_own@240",
+    "id": "Rattle.std.specs.Lemmas.Numbers.its_own",
     "name": "its_own",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Numbers",
@@ -3463,7 +3463,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Numbers.fits@246",
+    "id": "Rattle.std.specs.Lemmas.Numbers.fits",
     "name": "fits",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Numbers",
@@ -3492,7 +3492,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Numbers.is_the_owner@312",
+    "id": "Rattle.std.specs.Lemmas.Numbers.is_the_owner",
     "name": "is_the_owner",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Numbers",
@@ -3517,7 +3517,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Numbers.opens_gives@359",
+    "id": "Rattle.std.specs.Lemmas.Numbers.opens_gives",
     "name": "opens_gives",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Numbers",
@@ -3540,7 +3540,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Numbers.at@362",
+    "id": "Rattle.std.specs.Lemmas.Numbers.at",
     "name": "at",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Numbers",
@@ -3567,7 +3567,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Numbers.opens_once@371",
+    "id": "Rattle.std.specs.Lemmas.Numbers.opens_once",
     "name": "opens_once",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Numbers",
@@ -3591,7 +3591,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Numbers.opened_is_given@377",
+    "id": "Rattle.std.specs.Lemmas.Numbers.opened_is_given",
     "name": "opened_is_given",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Numbers",
@@ -3616,7 +3616,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Numbers.count_after@411",
+    "id": "Rattle.std.specs.Lemmas.Numbers.count_after",
     "name": "count_after",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Numbers",
@@ -3642,7 +3642,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Numbers.up_to_last@416",
+    "id": "Rattle.std.specs.Lemmas.Numbers.up_to_last",
     "name": "up_to_last",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Numbers",
@@ -3672,7 +3672,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Numbers.a_start_is_neither@431",
+    "id": "Rattle.std.specs.Lemmas.Numbers.a_start_is_neither",
     "name": "a_start_is_neither",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Numbers",
@@ -3699,7 +3699,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Numbers.neither@438",
+    "id": "Rattle.std.specs.Lemmas.Numbers.neither",
     "name": "neither",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Numbers",
@@ -3741,7 +3741,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Numbers.stays_unraced@521",
+    "id": "Rattle.std.specs.Lemmas.Numbers.stays_unraced",
     "name": "stays_unraced",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Numbers",
@@ -3770,7 +3770,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Numbers.one_call@541",
+    "id": "Rattle.std.specs.Lemmas.Numbers.one_call",
     "name": "one_call",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Numbers",
@@ -3802,7 +3802,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Ordered.before_all@15",
+    "id": "Rattle.std.specs.Lemmas.Ordered.before_all",
     "name": "before_all",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Ordered",
@@ -3830,7 +3830,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Ordered.lookup-inserted@57",
+    "id": "Rattle.std.specs.Lemmas.Ordered.lookup-inserted",
     "name": "lookup-inserted",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Ordered",
@@ -3866,7 +3866,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Ordered.lookup-removed@64",
+    "id": "Rattle.std.specs.Lemmas.Ordered.lookup-removed",
     "name": "lookup-removed",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Ordered",
@@ -3902,7 +3902,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Ordered.lookup-replaced@72",
+    "id": "Rattle.std.specs.Lemmas.Ordered.lookup-replaced",
     "name": "lookup-replaced",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Ordered",
@@ -3939,7 +3939,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Query.as_owned@14",
+    "id": "Rattle.std.specs.Lemmas.Query.as_owned",
     "name": "as_owned",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Query",
@@ -3966,7 +3966,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Query.same_class@21",
+    "id": "Rattle.std.specs.Lemmas.Query.same_class",
     "name": "same_class",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Query",
@@ -3996,7 +3996,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Query.same_place@30",
+    "id": "Rattle.std.specs.Lemmas.Query.same_place",
     "name": "same_place",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Query",
@@ -4026,7 +4026,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Query.stays_below@33",
+    "id": "Rattle.std.specs.Lemmas.Query.stays_below",
     "name": "stays_below",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Query",
@@ -4058,7 +4058,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Streams.take_least@23",
+    "id": "Rattle.std.specs.Lemmas.Streams.take_least",
     "name": "take_least",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Streams",
@@ -4089,7 +4089,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Streams.drop_least@29",
+    "id": "Rattle.std.specs.Lemmas.Streams.drop_least",
     "name": "drop_least",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Streams",
@@ -4120,7 +4120,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Streams.has_first@37",
+    "id": "Rattle.std.specs.Lemmas.Streams.has_first",
     "name": "has_first",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Streams",
@@ -4181,7 +4181,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Streams.has_none@42",
+    "id": "Rattle.std.specs.Lemmas.Streams.has_none",
     "name": "has_none",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Streams",
@@ -4211,7 +4211,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Streams.is_empty@46",
+    "id": "Rattle.std.specs.Lemmas.Streams.is_empty",
     "name": "is_empty",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Streams",
@@ -4241,7 +4241,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Streams.one_more_copied@51",
+    "id": "Rattle.std.specs.Lemmas.Streams.one_more_copied",
     "name": "one_more_copied",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Streams",
@@ -4278,7 +4278,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Streams.at_offset@63",
+    "id": "Rattle.std.specs.Lemmas.Streams.at_offset",
     "name": "at_offset",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Streams",
@@ -4392,7 +4392,7 @@
         ],
         "proof": "grind (at_offset)",
         "home": "upstream",
-        "target": "Rattle.std.specs.Lemmas.Streams.at_offset@63",
+        "target": "Rattle.std.specs.Lemmas.Streams.at_offset",
         "publicRoute": {
           "module": "Rattle.std.specs.Lemmas.Streams",
           "name": "at_offset"
@@ -4407,7 +4407,7 @@
     ]
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Streams.all_through@85",
+    "id": "Rattle.std.specs.Lemmas.Streams.all_through",
     "name": "all_through",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Streams",
@@ -4438,7 +4438,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Streams.not_in@91",
+    "id": "Rattle.std.specs.Lemmas.Streams.not_in",
     "name": "not_in",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Streams",
@@ -4471,7 +4471,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Streams.ends_through@99",
+    "id": "Rattle.std.specs.Lemmas.Streams.ends_through",
     "name": "ends_through",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Streams",
@@ -4504,7 +4504,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Streams.by_test@106",
+    "id": "Rattle.std.specs.Lemmas.Streams.by_test",
     "name": "by_test",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Streams",
@@ -4535,7 +4535,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Streams.last_of@115",
+    "id": "Rattle.std.specs.Lemmas.Streams.last_of",
     "name": "last_of",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Streams",
@@ -4567,7 +4567,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Streams.through_at@119",
+    "id": "Rattle.std.specs.Lemmas.Streams.through_at",
     "name": "through_at",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Streams",
@@ -4602,7 +4602,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Streams.lacks_more@129",
+    "id": "Rattle.std.specs.Lemmas.Streams.lacks_more",
     "name": "lacks_more",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Streams",
@@ -4637,7 +4637,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Streams.from_element@140",
+    "id": "Rattle.std.specs.Lemmas.Streams.from_element",
     "name": "from_element",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Streams",
@@ -4670,7 +4670,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Streams.through_nothing@149",
+    "id": "Rattle.std.specs.Lemmas.Streams.through_nothing",
     "name": "through_nothing",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Streams",
@@ -4700,7 +4700,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Streams.either@154",
+    "id": "Rattle.std.specs.Lemmas.Streams.either",
     "name": "either",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Streams",
@@ -4722,7 +4722,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Streams.goes_on@159",
+    "id": "Rattle.std.specs.Lemmas.Streams.goes_on",
     "name": "goes_on",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Streams",
@@ -4758,7 +4758,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Streams.stops_at@170",
+    "id": "Rattle.std.specs.Lemmas.Streams.stops_at",
     "name": "stops_at",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Streams",
@@ -4793,7 +4793,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Streams.written_after@185",
+    "id": "Rattle.std.specs.Lemmas.Streams.written_after",
     "name": "written_after",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Streams",
@@ -4828,7 +4828,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.Streams.written_across@200",
+    "id": "Rattle.std.specs.Lemmas.Streams.written_across",
     "name": "written_across",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.Streams",
@@ -4864,7 +4864,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.received@56",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.received",
     "name": "received",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -4896,7 +4896,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.tried@63",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.tried",
     "name": "tried",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -4930,7 +4930,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.refilled@85",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.refilled",
     "name": "refilled",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -4967,7 +4967,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.through_later@122",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.through_later",
     "name": "through_later",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -4991,7 +4991,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.through_here@128",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.through_here",
     "name": "through_here",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -5015,7 +5015,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.lacks_both@134",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.lacks_both",
     "name": "lacks_both",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -5038,7 +5038,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.through_fits@140",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.through_fits",
     "name": "through_fits",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -5060,7 +5060,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.drop_both@144",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.drop_both",
     "name": "drop_both",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -5084,7 +5084,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.passed@153",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.passed",
     "name": "passed",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -5114,7 +5114,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.sent@230",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.sent",
     "name": "sent",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -5146,7 +5146,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.writes_up_to@237",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.writes_up_to",
     "name": "writes_up_to",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -5180,7 +5180,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.drains@252",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.drains",
     "name": "drains",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -5217,7 +5217,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.made_room@260",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.made_room",
     "name": "made_room",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -5247,7 +5247,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.has_room@267",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.has_room",
     "name": "has_room",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -5272,7 +5272,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.sent_keeps@313",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.sent_keeps",
     "name": "sent_keeps",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -5303,7 +5303,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.up_to_keeps@320",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.up_to_keeps",
     "name": "up_to_keeps",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -5335,7 +5335,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.room_keeps@329",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.room_keeps",
     "name": "room_keeps",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -5359,7 +5359,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.adds_up@348",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.adds_up",
     "name": "adds_up",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -5390,7 +5390,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.starts_through@366",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.starts_through",
     "name": "starts_through",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -5413,7 +5413,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.has_delimiter@371",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.has_delimiter",
     "name": "has_delimiter",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -5436,7 +5436,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.shows_unread@402",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.shows_unread",
     "name": "shows_unread",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -5462,7 +5462,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.fails_empty@409",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.fails_empty",
     "name": "fails_empty",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -5488,7 +5488,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.Lemmas.StreamsKnown.passed_over@450",
+    "id": "Rattle.std.specs.Lemmas.StreamsKnown.passed_over",
     "name": "passed_over",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
@@ -5520,7 +5520,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.System.CStrings.ffi-c_string-FromBytesWithNulError-fields@30",
+    "id": "Rattle.std.specs.System.CStrings.ffi-c_string-FromBytesWithNulError-fields",
     "name": "ffi-c_string-FromBytesWithNulError-fields",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.CStrings",
@@ -5551,7 +5551,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Env.env-VarError-fields@94",
+    "id": "Rattle.std.specs.System.Env.env-VarError-fields",
     "name": "env-VarError-fields",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Env",
@@ -5583,7 +5583,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Lemmas.Net.true_or_false@22",
+    "id": "Rattle.std.specs.System.Lemmas.Net.true_or_false",
     "name": "true_or_false",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Lemmas.Net",
@@ -5684,7 +5684,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Lemmas.Net.hex_is_read@26",
+    "id": "Rattle.std.specs.System.Lemmas.Net.hex_is_read",
     "name": "hex_is_read",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Lemmas.Net",
@@ -5707,7 +5707,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.System.Lemmas.Net.zeros_lead@83",
+    "id": "Rattle.std.specs.System.Lemmas.Net.zeros_lead",
     "name": "zeros_lead",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Lemmas.Net",
@@ -5737,7 +5737,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.System.Lemmas.Net.zeros_inside@91",
+    "id": "Rattle.std.specs.System.Lemmas.Net.zeros_inside",
     "name": "zeros_inside",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Lemmas.Net",
@@ -5779,7 +5779,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Lemmas.Net.segments_spell@124",
+    "id": "Rattle.std.specs.System.Lemmas.Net.segments_spell",
     "name": "segments_spell",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Lemmas.Net",
@@ -5810,7 +5810,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Lemmas.Net.ipv4_round_trip@156",
+    "id": "Rattle.std.specs.System.Lemmas.Net.ipv4_round_trip",
     "name": "ipv4_round_trip",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Lemmas.Net",
@@ -5844,7 +5844,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Lemmas.Net.ipv6_round_trip@162",
+    "id": "Rattle.std.specs.System.Lemmas.Net.ipv6_round_trip",
     "name": "ipv6_round_trip",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Lemmas.Net",
@@ -5878,7 +5878,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Lemmas.Net.socket_v4_round_trip@168",
+    "id": "Rattle.std.specs.System.Lemmas.Net.socket_v4_round_trip",
     "name": "socket_v4_round_trip",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Lemmas.Net",
@@ -5912,7 +5912,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Lemmas.Net.socket_v6_round_trip@177",
+    "id": "Rattle.std.specs.System.Lemmas.Net.socket_v6_round_trip",
     "name": "socket_v6_round_trip",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Lemmas.Net",
@@ -5946,7 +5946,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Net.versions@211",
+    "id": "Rattle.std.specs.System.Net.versions",
     "name": "versions",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Net",
@@ -5975,7 +5975,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Net.net-ip-IpAddr-fields@215",
+    "id": "Rattle.std.specs.System.Net.net-ip-IpAddr-fields",
     "name": "net-ip-IpAddr-fields",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Net",
@@ -6005,7 +6005,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Net.net-socket_addr-SocketAddr-fields@218",
+    "id": "Rattle.std.specs.System.Net.net-socket_addr-SocketAddr-fields",
     "name": "net-socket_addr-SocketAddr-fields",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Net",
@@ -6036,7 +6036,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Path.both_tie@55",
+    "id": "Rattle.std.specs.System.Path.both_tie",
     "name": "both_tie",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path",
@@ -6059,7 +6059,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.System.Path.same_texts@58",
+    "id": "Rattle.std.specs.System.Path.same_texts",
     "name": "same_texts",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path",
@@ -6083,7 +6083,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.System.Path.same_components@67",
+    "id": "Rattle.std.specs.System.Path.same_components",
     "name": "same_components",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path",
@@ -6115,7 +6115,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Path.same_hash@70",
+    "id": "Rattle.std.specs.System.Path.same_hash",
     "name": "same_hash",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path",
@@ -6147,7 +6147,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.around@44",
+    "id": "Rattle.std.specs.System.Path.Lemmas.around",
     "name": "around",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6180,7 +6180,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.one_further@52",
+    "id": "Rattle.std.specs.System.Path.Lemmas.one_further",
     "name": "one_further",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6210,7 +6210,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.some_piece@59",
+    "id": "Rattle.std.specs.System.Path.Lemmas.some_piece",
     "name": "some_piece",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6233,7 +6233,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.pieces_around@66",
+    "id": "Rattle.std.specs.System.Path.Lemmas.pieces_around",
     "name": "pieces_around",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6255,7 +6255,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.one_piece@73",
+    "id": "Rattle.std.specs.System.Path.Lemmas.one_piece",
     "name": "one_piece",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6276,7 +6276,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.unskipped_both@77",
+    "id": "Rattle.std.specs.System.Path.Lemmas.unskipped_both",
     "name": "unskipped_both",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6298,7 +6298,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.names_around@81",
+    "id": "Rattle.std.specs.System.Path.Lemmas.names_around",
     "name": "names_around",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6328,7 +6328,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.one_name@84",
+    "id": "Rattle.std.specs.System.Path.Lemmas.one_name",
     "name": "one_name",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6358,7 +6358,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.first_lacks_lead@89",
+    "id": "Rattle.std.specs.System.Path.Lemmas.first_lacks_lead",
     "name": "first_lacks_lead",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6382,7 +6382,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.lead_of_front@111",
+    "id": "Rattle.std.specs.System.Path.Lemmas.lead_of_front",
     "name": "lead_of_front",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6405,7 +6405,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.lead_stays@139",
+    "id": "Rattle.std.specs.System.Path.Lemmas.lead_stays",
     "name": "lead_stays",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6429,7 +6429,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.is_root@161",
+    "id": "Rattle.std.specs.System.Path.Lemmas.is_root",
     "name": "is_root",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6455,7 +6455,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.cut_names@184",
+    "id": "Rattle.std.specs.System.Path.Lemmas.cut_names",
     "name": "cut_names",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6489,7 +6489,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.same_last@205",
+    "id": "Rattle.std.specs.System.Path.Lemmas.same_last",
     "name": "same_last",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6519,7 +6519,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.same_after@215",
+    "id": "Rattle.std.specs.System.Path.Lemmas.same_after",
     "name": "same_after",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6548,7 +6548,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.same_before@219",
+    "id": "Rattle.std.specs.System.Path.Lemmas.same_before",
     "name": "same_before",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6577,7 +6577,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.has_last@225",
+    "id": "Rattle.std.specs.System.Path.Lemmas.has_last",
     "name": "has_last",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6607,7 +6607,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.last_of_both@229",
+    "id": "Rattle.std.specs.System.Path.Lemmas.last_of_both",
     "name": "last_of_both",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6636,7 +6636,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.front_of@235",
+    "id": "Rattle.std.specs.System.Path.Lemmas.front_of",
     "name": "front_of",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6668,7 +6668,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.cut_once@242",
+    "id": "Rattle.std.specs.System.Path.Lemmas.cut_once",
     "name": "cut_once",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6699,7 +6699,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.not_bare@249",
+    "id": "Rattle.std.specs.System.Path.Lemmas.not_bare",
     "name": "not_bare",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6724,7 +6724,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.cut_more@260",
+    "id": "Rattle.std.specs.System.Path.Lemmas.cut_more",
     "name": "cut_more",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6761,7 +6761,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.bare_lead@276",
+    "id": "Rattle.std.specs.System.Path.Lemmas.bare_lead",
     "name": "bare_lead",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6795,7 +6795,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Path.Lemmas.bare_end@285",
+    "id": "Rattle.std.specs.System.Path.Lemmas.bare_end",
     "name": "bare_end",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Lemmas",
@@ -6828,7 +6828,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Path.Remaining.not_longer@17",
+    "id": "Rattle.std.specs.System.Path.Remaining.not_longer",
     "name": "not_longer",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Remaining",
@@ -6858,7 +6858,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Path.Remaining.not_longer_at_end@20",
+    "id": "Rattle.std.specs.System.Path.Remaining.not_longer_at_end",
     "name": "not_longer_at_end",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Remaining",
@@ -6888,7 +6888,7 @@
     }
   },
   {
-    "id": "Rattle.std.specs.System.Path.Remaining.same_left@23",
+    "id": "Rattle.std.specs.System.Path.Remaining.same_left",
     "name": "same_left",
     "area": "Rattle.std.specs",
     "module": "Rattle.std.specs.System.Path.Remaining",
@@ -7004,7 +7004,7 @@
     "name": "family.5",
     "checked": {},
     "area": "Rattle.std.specs",
-    "match": "Rattle.std.specs.System.Lemmas.Net.true_or_false@22",
+    "match": "Rattle.std.specs.System.Lemmas.Net.true_or_false",
     "home": "upstream",
     "publicRoute": {
       "module": "Rattle.std.specs.System.Lemmas.Net",
@@ -7071,7 +7071,7 @@
     "name": "family.37",
     "checked": {},
     "area": "Rattle.std.specs",
-    "match": "Rattle.std.specs.Lemmas.Hashed.by_option@23",
+    "match": "Rattle.std.specs.Lemmas.Hashed.by_option",
     "home": "upstream",
     "publicRoute": {
       "module": "Rattle.std.specs.Lemmas.Hashed",
@@ -7131,7 +7131,7 @@
     "name": "family.54",
     "checked": {},
     "area": "Rattle.std.specs",
-    "match": "Rattle.std.specs.Lemmas.Streams.has_first@37",
+    "match": "Rattle.std.specs.Lemmas.Streams.has_first",
     "home": "upstream",
     "publicRoute": {
       "module": "Rattle.std.specs.Lemmas.Streams",

@@ -1,6 +1,6 @@
 [
   {
-    "id": "native.Bits.two-pow-pos@31",
+    "id": "native.Bits.two-pow-pos",
     "name": "two-pow-pos",
     "area": "Bits",
     "module": "native.Bits",
@@ -50,7 +50,7 @@
     }
   },
   {
-    "id": "native.Bits.two-pow-le-two-pow@34",
+    "id": "native.Bits.two-pow-le-two-pow",
     "name": "two-pow-le-two-pow",
     "area": "Bits",
     "module": "native.Bits",
@@ -100,7 +100,7 @@
     }
   },
   {
-    "id": "native.Bits.two-pow-lt-two-pow@37",
+    "id": "native.Bits.two-pow-lt-two-pow",
     "name": "two-pow-lt-two-pow",
     "area": "Bits",
     "module": "native.Bits",
@@ -172,7 +172,7 @@
         ],
         "proof": "grind (two-pow-lt-two-pow)",
         "home": "upstream",
-        "target": "native.Bits.two-pow-lt-two-pow@37",
+        "target": "native.Bits.two-pow-lt-two-pow",
         "publicRoute": {
           "module": "native.Bits",
           "name": "two-pow-lt-two-pow"
@@ -240,7 +240,7 @@
         ],
         "proof": "grind (two-pow-lt-two-pow)",
         "home": "upstream",
-        "target": "native.Bits.two-pow-lt-two-pow@37",
+        "target": "native.Bits.two-pow-lt-two-pow",
         "publicRoute": {
           "module": "native.Bits",
           "name": "two-pow-lt-two-pow"
@@ -254,7 +254,7 @@
     ]
   },
   {
-    "id": "native.Bits.mul-two-pow-lt-two-pow@41",
+    "id": "native.Bits.mul-two-pow-lt-two-pow",
     "name": "mul-two-pow-lt-two-pow",
     "area": "Bits",
     "module": "native.Bits",
@@ -285,7 +285,7 @@
     }
   },
   {
-    "id": "native.Bits.lt-two-pow_self@45",
+    "id": "native.Bits.lt-two-pow_self",
     "name": "lt-two-pow_self",
     "area": "Bits",
     "module": "native.Bits",
@@ -313,7 +313,7 @@
     }
   },
   {
-    "id": "native.Bits.div-two-pow-suc@49",
+    "id": "native.Bits.div-two-pow-suc",
     "name": "div-two-pow-suc",
     "area": "Bits",
     "module": "native.Bits",
@@ -335,7 +335,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.mul-two-pow-suc@52",
+    "id": "native.Bits.mul-two-pow-suc",
     "name": "mul-two-pow-suc",
     "area": "Bits",
     "module": "native.Bits",
@@ -357,7 +357,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.mod-mul-two@55",
+    "id": "native.Bits.mod-mul-two",
     "name": "mod-mul-two",
     "area": "Bits",
     "module": "native.Bits",
@@ -380,7 +380,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.mod-two-pow-suc@64",
+    "id": "native.Bits.mod-two-pow-suc",
     "name": "mod-two-pow-suc",
     "area": "Bits",
     "module": "native.Bits",
@@ -405,7 +405,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.halvings-bounds@67",
+    "id": "native.Bits.halvings-bounds",
     "name": "halvings-bounds",
     "area": "Bits",
     "module": "native.Bits",
@@ -429,7 +429,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.log2_self-le@74",
+    "id": "native.Bits.log2_self-le",
     "name": "log2_self-le",
     "area": "Bits",
     "module": "native.Bits",
@@ -459,7 +459,7 @@
     }
   },
   {
-    "id": "native.Bits.lt-log2_self@77",
+    "id": "native.Bits.lt-log2_self",
     "name": "lt-log2_self",
     "area": "Bits",
     "module": "native.Bits",
@@ -489,7 +489,7 @@
     }
   },
   {
-    "id": "native.Bits.more@86",
+    "id": "native.Bits.more",
     "name": "more",
     "area": "Bits",
     "module": "native.Bits",
@@ -516,7 +516,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.enough@93",
+    "id": "native.Bits.enough",
     "name": "enough",
     "area": "Bits",
     "module": "native.Bits",
@@ -542,7 +542,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.bitwise_step@97",
+    "id": "native.Bits.bitwise_step",
     "name": "bitwise_step",
     "area": "Bits",
     "module": "native.Bits",
@@ -567,7 +567,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.bit_and_step@102",
+    "id": "native.Bits.bit_and_step",
     "name": "bit_and_step",
     "area": "Bits",
     "module": "native.Bits",
@@ -600,7 +600,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_or_step@105",
+    "id": "native.Bits.bit_or_step",
     "name": "bit_or_step",
     "area": "Bits",
     "module": "native.Bits",
@@ -633,7 +633,7 @@
     }
   },
   {
-    "id": "native.Bits.differ_digits@108",
+    "id": "native.Bits.differ_digits",
     "name": "differ_digits",
     "area": "Bits",
     "module": "native.Bits",
@@ -656,7 +656,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.bit_xor_step@114",
+    "id": "native.Bits.bit_xor_step",
     "name": "bit_xor_step",
     "area": "Bits",
     "module": "native.Bits",
@@ -688,7 +688,7 @@
     }
   },
   {
-    "id": "native.Bits.through_div@121",
+    "id": "native.Bits.through_div",
     "name": "through_div",
     "area": "Bits",
     "module": "native.Bits",
@@ -709,7 +709,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.bit_and-div-two-pow@131",
+    "id": "native.Bits.bit_and-div-two-pow",
     "name": "bit_and-div-two-pow",
     "area": "Bits",
     "module": "native.Bits",
@@ -739,7 +739,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_or-div-two-pow@134",
+    "id": "native.Bits.bit_or-div-two-pow",
     "name": "bit_or-div-two-pow",
     "area": "Bits",
     "module": "native.Bits",
@@ -769,7 +769,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_xor-div-two-pow@137",
+    "id": "native.Bits.bit_xor-div-two-pow",
     "name": "bit_xor-div-two-pow",
     "area": "Bits",
     "module": "native.Bits",
@@ -799,7 +799,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_not-lt-two-pow@144",
+    "id": "native.Bits.bit_not-lt-two-pow",
     "name": "bit_not-lt-two-pow",
     "area": "Bits",
     "module": "native.Bits",
@@ -828,7 +828,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_not_of_lt@147",
+    "id": "native.Bits.bit_not_of_lt",
     "name": "bit_not_of_lt",
     "area": "Bits",
     "module": "native.Bits",
@@ -859,7 +859,7 @@
     }
   },
   {
-    "id": "native.Bits.test_bit_def@156",
+    "id": "native.Bits.test_bit_def",
     "name": "test_bit_def",
     "area": "Bits",
     "module": "native.Bits",
@@ -891,7 +891,7 @@
     }
   },
   {
-    "id": "native.Bits.test_bit-zero@160",
+    "id": "native.Bits.test_bit-zero",
     "name": "test_bit-zero",
     "area": "Bits",
     "module": "native.Bits",
@@ -921,7 +921,7 @@
     }
   },
   {
-    "id": "native.Bits.test_bit-suc@164",
+    "id": "native.Bits.test_bit-suc",
     "name": "test_bit-suc",
     "area": "Bits",
     "module": "native.Bits",
@@ -951,7 +951,7 @@
     }
   },
   {
-    "id": "native.Bits.zero-test_bit@168",
+    "id": "native.Bits.zero-test_bit",
     "name": "zero-test_bit",
     "area": "Bits",
     "module": "native.Bits",
@@ -980,7 +980,7 @@
     }
   },
   {
-    "id": "native.Bits.one-test_bit@172",
+    "id": "native.Bits.one-test_bit",
     "name": "one-test_bit",
     "area": "Bits",
     "module": "native.Bits",
@@ -1009,7 +1009,7 @@
     }
   },
   {
-    "id": "native.Bits.eq_of_test_bit-eq_of_lt@177",
+    "id": "native.Bits.eq_of_test_bit-eq_of_lt",
     "name": "eq_of_test_bit-eq_of_lt",
     "area": "Bits",
     "module": "native.Bits",
@@ -1039,7 +1039,7 @@
     }
   },
   {
-    "id": "native.Bits.eq_of_test_bit-eq@188",
+    "id": "native.Bits.eq_of_test_bit-eq",
     "name": "eq_of_test_bit-eq",
     "area": "Bits",
     "module": "native.Bits",
@@ -1067,7 +1067,7 @@
     }
   },
   {
-    "id": "native.Bits.test_bit-bit_and@193",
+    "id": "native.Bits.test_bit-bit_and",
     "name": "test_bit-bit_and",
     "area": "Bits",
     "module": "native.Bits",
@@ -1097,7 +1097,7 @@
     }
   },
   {
-    "id": "native.Bits.test_bit-bit_or@197",
+    "id": "native.Bits.test_bit-bit_or",
     "name": "test_bit-bit_or",
     "area": "Bits",
     "module": "native.Bits",
@@ -1127,7 +1127,7 @@
     }
   },
   {
-    "id": "native.Bits.test_bit-bit_xor@201",
+    "id": "native.Bits.test_bit-bit_xor",
     "name": "test_bit-bit_xor",
     "area": "Bits",
     "module": "native.Bits",
@@ -1158,7 +1158,7 @@
     }
   },
   {
-    "id": "native.Bits.test_bit-div-two-pow@206",
+    "id": "native.Bits.test_bit-div-two-pow",
     "name": "test_bit-div-two-pow",
     "area": "Bits",
     "module": "native.Bits",
@@ -1189,7 +1189,7 @@
     }
   },
   {
-    "id": "native.Bits.test_bit-mod-two-pow@210",
+    "id": "native.Bits.test_bit-mod-two-pow",
     "name": "test_bit-mod-two-pow",
     "area": "Bits",
     "module": "native.Bits",
@@ -1221,7 +1221,7 @@
     }
   },
   {
-    "id": "native.Bits.test_bit-mul-two-pow@217",
+    "id": "native.Bits.test_bit-mul-two-pow",
     "name": "test_bit-mul-two-pow",
     "area": "Bits",
     "module": "native.Bits",
@@ -1254,7 +1254,7 @@
     }
   },
   {
-    "id": "native.Bits.test_bit-div-two@225",
+    "id": "native.Bits.test_bit-div-two",
     "name": "test_bit-div-two",
     "area": "Bits",
     "module": "native.Bits",
@@ -1284,7 +1284,7 @@
     }
   },
   {
-    "id": "native.Bits.test_bit-mod-two@228",
+    "id": "native.Bits.test_bit-mod-two",
     "name": "test_bit-mod-two",
     "area": "Bits",
     "module": "native.Bits",
@@ -1315,7 +1315,7 @@
     }
   },
   {
-    "id": "native.Bits.test_bit-mul-two@231",
+    "id": "native.Bits.test_bit-mul-two",
     "name": "test_bit-mul-two",
     "area": "Bits",
     "module": "native.Bits",
@@ -1347,7 +1347,7 @@
     }
   },
   {
-    "id": "native.Bits.test_bit-two-pow@234",
+    "id": "native.Bits.test_bit-two-pow",
     "name": "test_bit-two-pow",
     "area": "Bits",
     "module": "native.Bits",
@@ -1377,7 +1377,7 @@
     }
   },
   {
-    "id": "native.Bits.complement@239",
+    "id": "native.Bits.complement",
     "name": "complement",
     "area": "Bits",
     "module": "native.Bits",
@@ -1403,7 +1403,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.test_bit-bit_not@246",
+    "id": "native.Bits.test_bit-bit_not",
     "name": "test_bit-bit_not",
     "area": "Bits",
     "module": "native.Bits",
@@ -1435,7 +1435,7 @@
     }
   },
   {
-    "id": "native.Bits.test_bit-two-pow-sub-one@250",
+    "id": "native.Bits.test_bit-two-pow-sub-one",
     "name": "test_bit-two-pow-sub-one",
     "area": "Bits",
     "module": "native.Bits",
@@ -1466,7 +1466,7 @@
     }
   },
   {
-    "id": "native.Bits.test_bit-cond@256",
+    "id": "native.Bits.test_bit-cond",
     "name": "test_bit-cond",
     "area": "Bits",
     "module": "native.Bits",
@@ -1496,7 +1496,7 @@
     }
   },
   {
-    "id": "native.Bits.test_bit_of_lt-two-pow@261",
+    "id": "native.Bits.test_bit_of_lt-two-pow",
     "name": "test_bit_of_lt-two-pow",
     "area": "Bits",
     "module": "native.Bits",
@@ -1528,7 +1528,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_and-one@266",
+    "id": "native.Bits.bit_and-one",
     "name": "bit_and-one",
     "area": "Bits",
     "module": "native.Bits",
@@ -1558,7 +1558,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_and-two-pow@271",
+    "id": "native.Bits.bit_and-two-pow",
     "name": "bit_and-two-pow",
     "area": "Bits",
     "module": "native.Bits",
@@ -1589,7 +1589,7 @@
     }
   },
   {
-    "id": "native.Bits.zero-bit_and@284",
+    "id": "native.Bits.zero-bit_and",
     "name": "zero-bit_and",
     "area": "Bits",
     "module": "native.Bits",
@@ -1617,7 +1617,7 @@
     }
   },
   {
-    "id": "native.Bits.zero-bit_or@287",
+    "id": "native.Bits.zero-bit_or",
     "name": "zero-bit_or",
     "area": "Bits",
     "module": "native.Bits",
@@ -1645,7 +1645,7 @@
     }
   },
   {
-    "id": "native.Bits.zero-bit_xor@290",
+    "id": "native.Bits.zero-bit_xor",
     "name": "zero-bit_xor",
     "area": "Bits",
     "module": "native.Bits",
@@ -1673,7 +1673,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_and_comm@293",
+    "id": "native.Bits.bit_and_comm",
     "name": "bit_and_comm",
     "area": "Bits",
     "module": "native.Bits",
@@ -1701,7 +1701,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_or_comm@296",
+    "id": "native.Bits.bit_or_comm",
     "name": "bit_or_comm",
     "area": "Bits",
     "module": "native.Bits",
@@ -1729,7 +1729,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_xor_comm@299",
+    "id": "native.Bits.bit_xor_comm",
     "name": "bit_xor_comm",
     "area": "Bits",
     "module": "native.Bits",
@@ -1757,7 +1757,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_and-zero@302",
+    "id": "native.Bits.bit_and-zero",
     "name": "bit_and-zero",
     "area": "Bits",
     "module": "native.Bits",
@@ -1785,7 +1785,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_or-zero@305",
+    "id": "native.Bits.bit_or-zero",
     "name": "bit_or-zero",
     "area": "Bits",
     "module": "native.Bits",
@@ -1813,7 +1813,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_xor-zero@308",
+    "id": "native.Bits.bit_xor-zero",
     "name": "bit_xor-zero",
     "area": "Bits",
     "module": "native.Bits",
@@ -1841,7 +1841,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_and_self@311",
+    "id": "native.Bits.bit_and_self",
     "name": "bit_and_self",
     "area": "Bits",
     "module": "native.Bits",
@@ -1869,7 +1869,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_or_self@314",
+    "id": "native.Bits.bit_or_self",
     "name": "bit_or_self",
     "area": "Bits",
     "module": "native.Bits",
@@ -1897,7 +1897,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_xor_self@317",
+    "id": "native.Bits.bit_xor_self",
     "name": "bit_xor_self",
     "area": "Bits",
     "module": "native.Bits",
@@ -1925,7 +1925,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_and_assoc@320",
+    "id": "native.Bits.bit_and_assoc",
     "name": "bit_and_assoc",
     "area": "Bits",
     "module": "native.Bits",
@@ -1953,7 +1953,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_or_assoc@323",
+    "id": "native.Bits.bit_or_assoc",
     "name": "bit_or_assoc",
     "area": "Bits",
     "module": "native.Bits",
@@ -1981,7 +1981,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_xor_assoc@326",
+    "id": "native.Bits.bit_xor_assoc",
     "name": "bit_xor_assoc",
     "area": "Bits",
     "module": "native.Bits",
@@ -2009,7 +2009,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_and_left_comm@329",
+    "id": "native.Bits.bit_and_left_comm",
     "name": "bit_and_left_comm",
     "area": "Bits",
     "module": "native.Bits",
@@ -2037,7 +2037,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_or_left_comm@332",
+    "id": "native.Bits.bit_or_left_comm",
     "name": "bit_or_left_comm",
     "area": "Bits",
     "module": "native.Bits",
@@ -2065,7 +2065,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_xor_left_comm@335",
+    "id": "native.Bits.bit_xor_left_comm",
     "name": "bit_xor_left_comm",
     "area": "Bits",
     "module": "native.Bits",
@@ -2093,7 +2093,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_xor_cancel_left@338",
+    "id": "native.Bits.bit_xor_cancel_left",
     "name": "bit_xor_cancel_left",
     "area": "Bits",
     "module": "native.Bits",
@@ -2167,7 +2167,7 @@
         ],
         "proof": "grind (bit_xor_cancel_left)",
         "home": "upstream",
-        "target": "native.Bits.bit_xor_cancel_left@338",
+        "target": "native.Bits.bit_xor_cancel_left",
         "publicRoute": {
           "module": "native.Bits",
           "name": "bit_xor_cancel_left"
@@ -2181,7 +2181,7 @@
     ]
   },
   {
-    "id": "native.Bits.bit_xor_cancel_right@341",
+    "id": "native.Bits.bit_xor_cancel_right",
     "name": "bit_xor_cancel_right",
     "area": "Bits",
     "module": "native.Bits",
@@ -2209,7 +2209,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_xor-eq-zero_iff@344",
+    "id": "native.Bits.bit_xor-eq-zero_iff",
     "name": "bit_xor-eq-zero_iff",
     "area": "Bits",
     "module": "native.Bits",
@@ -2312,7 +2312,7 @@
         ],
         "proof": "grind (bit_xor-eq-zero_iff)",
         "home": "upstream",
-        "target": "native.Bits.bit_xor-eq-zero_iff@344",
+        "target": "native.Bits.bit_xor-eq-zero_iff",
         "publicRoute": {
           "module": "native.Bits",
           "name": "bit_xor-eq-zero_iff"
@@ -2326,7 +2326,7 @@
     ]
   },
   {
-    "id": "native.Bits.bit_and-bit_or_distrib_left@349",
+    "id": "native.Bits.bit_and-bit_or_distrib_left",
     "name": "bit_and-bit_or_distrib_left",
     "area": "Bits",
     "module": "native.Bits",
@@ -2355,7 +2355,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_and-bit_or_distrib_right@353",
+    "id": "native.Bits.bit_and-bit_or_distrib_right",
     "name": "bit_and-bit_or_distrib_right",
     "area": "Bits",
     "module": "native.Bits",
@@ -2384,7 +2384,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_and-bit_xor_distrib_left@357",
+    "id": "native.Bits.bit_and-bit_xor_distrib_left",
     "name": "bit_and-bit_xor_distrib_left",
     "area": "Bits",
     "module": "native.Bits",
@@ -2413,7 +2413,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_and-bit_xor_distrib_right@361",
+    "id": "native.Bits.bit_and-bit_xor_distrib_right",
     "name": "bit_and-bit_xor_distrib_right",
     "area": "Bits",
     "module": "native.Bits",
@@ -2442,7 +2442,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_or-bit_and_distrib_left@365",
+    "id": "native.Bits.bit_or-bit_and_distrib_left",
     "name": "bit_or-bit_and_distrib_left",
     "area": "Bits",
     "module": "native.Bits",
@@ -2471,7 +2471,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_or-bit_and_distrib_right@369",
+    "id": "native.Bits.bit_or-bit_and_distrib_right",
     "name": "bit_or-bit_and_distrib_right",
     "area": "Bits",
     "module": "native.Bits",
@@ -2500,7 +2500,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_and-bit_or_self@373",
+    "id": "native.Bits.bit_and-bit_or_self",
     "name": "bit_and-bit_or_self",
     "area": "Bits",
     "module": "native.Bits",
@@ -2529,7 +2529,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_or-bit_and_self@376",
+    "id": "native.Bits.bit_or-bit_and_self",
     "name": "bit_or-bit_and_self",
     "area": "Bits",
     "module": "native.Bits",
@@ -2558,7 +2558,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_not-bit_not@379",
+    "id": "native.Bits.bit_not-bit_not",
     "name": "bit_not-bit_not",
     "area": "Bits",
     "module": "native.Bits",
@@ -2588,7 +2588,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_not-bit_and@382",
+    "id": "native.Bits.bit_not-bit_and",
     "name": "bit_not-bit_and",
     "area": "Bits",
     "module": "native.Bits",
@@ -2618,7 +2618,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_not-bit_or@385",
+    "id": "native.Bits.bit_not-bit_or",
     "name": "bit_not-bit_or",
     "area": "Bits",
     "module": "native.Bits",
@@ -2648,7 +2648,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_and-mod-two-pow@389",
+    "id": "native.Bits.bit_and-mod-two-pow",
     "name": "bit_and-mod-two-pow",
     "area": "Bits",
     "module": "native.Bits",
@@ -2678,7 +2678,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_or-mod-two-pow@392",
+    "id": "native.Bits.bit_or-mod-two-pow",
     "name": "bit_or-mod-two-pow",
     "area": "Bits",
     "module": "native.Bits",
@@ -2708,7 +2708,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_xor-mod-two-pow@395",
+    "id": "native.Bits.bit_xor-mod-two-pow",
     "name": "bit_xor-mod-two-pow",
     "area": "Bits",
     "module": "native.Bits",
@@ -2738,7 +2738,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_and-mul-two-pow@398",
+    "id": "native.Bits.bit_and-mul-two-pow",
     "name": "bit_and-mul-two-pow",
     "area": "Bits",
     "module": "native.Bits",
@@ -2768,7 +2768,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_or-mul-two-pow@401",
+    "id": "native.Bits.bit_or-mul-two-pow",
     "name": "bit_or-mul-two-pow",
     "area": "Bits",
     "module": "native.Bits",
@@ -2798,7 +2798,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_xor-mul-two-pow@404",
+    "id": "native.Bits.bit_xor-mul-two-pow",
     "name": "bit_xor-mul-two-pow",
     "area": "Bits",
     "module": "native.Bits",
@@ -2828,7 +2828,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_or-add-bit_and@409",
+    "id": "native.Bits.bit_or-add-bit_and",
     "name": "bit_or-add-bit_and",
     "area": "Bits",
     "module": "native.Bits",
@@ -2858,7 +2858,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_xor-add-bit_and@415",
+    "id": "native.Bits.bit_xor-add-bit_and",
     "name": "bit_xor-add-bit_and",
     "area": "Bits",
     "module": "native.Bits",
@@ -2889,7 +2889,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_and-le_left@421",
+    "id": "native.Bits.bit_and-le_left",
     "name": "bit_and-le_left",
     "area": "Bits",
     "module": "native.Bits",
@@ -3003,7 +3003,7 @@
         ],
         "proof": "grind (bit_and-le_left a b)",
         "home": "upstream",
-        "target": "native.Bits.bit_and-le_left@421",
+        "target": "native.Bits.bit_and-le_left",
         "publicRoute": {
           "module": "native.Bits",
           "name": "bit_and-le_left"
@@ -3016,7 +3016,7 @@
     ]
   },
   {
-    "id": "native.Bits.bit_and-le_right@426",
+    "id": "native.Bits.bit_and-le_right",
     "name": "bit_and-le_right",
     "area": "Bits",
     "module": "native.Bits",
@@ -3059,7 +3059,7 @@
     }
   },
   {
-    "id": "native.Bits.le-bit_or_left@429",
+    "id": "native.Bits.le-bit_or_left",
     "name": "le-bit_or_left",
     "area": "Bits",
     "module": "native.Bits",
@@ -3087,7 +3087,7 @@
     }
   },
   {
-    "id": "native.Bits.le-bit_or_right@432",
+    "id": "native.Bits.le-bit_or_right",
     "name": "le-bit_or_right",
     "area": "Bits",
     "module": "native.Bits",
@@ -3115,7 +3115,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_xor-le-bit_or@435",
+    "id": "native.Bits.bit_xor-le-bit_or",
     "name": "bit_xor-le-bit_or",
     "area": "Bits",
     "module": "native.Bits",
@@ -3144,7 +3144,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_or-eq-zero_iff@438",
+    "id": "native.Bits.bit_or-eq-zero_iff",
     "name": "bit_or-eq-zero_iff",
     "area": "Bits",
     "module": "native.Bits",
@@ -3189,7 +3189,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_or-lt-two-pow@441",
+    "id": "native.Bits.bit_or-lt-two-pow",
     "name": "bit_or-lt-two-pow",
     "area": "Bits",
     "module": "native.Bits",
@@ -3218,7 +3218,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_xor-lt-two-pow@446",
+    "id": "native.Bits.bit_xor-lt-two-pow",
     "name": "bit_xor-lt-two-pow",
     "area": "Bits",
     "module": "native.Bits",
@@ -3247,7 +3247,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_or-eq-add@450",
+    "id": "native.Bits.bit_or-eq-add",
     "name": "bit_or-eq-add",
     "area": "Bits",
     "module": "native.Bits",
@@ -3277,7 +3277,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_xor-eq-add@453",
+    "id": "native.Bits.bit_xor-eq-add",
     "name": "bit_xor-eq-add",
     "area": "Bits",
     "module": "native.Bits",
@@ -3307,7 +3307,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_and-two-pow-sub-one@459",
+    "id": "native.Bits.bit_and-two-pow-sub-one",
     "name": "bit_and-two-pow-sub-one",
     "area": "Bits",
     "module": "native.Bits",
@@ -3404,7 +3404,7 @@
         ],
         "proof": "grind (bit_and-two-pow-sub-one 3 n)",
         "home": "upstream",
-        "target": "native.Bits.bit_and-two-pow-sub-one@459",
+        "target": "native.Bits.bit_and-two-pow-sub-one",
         "publicRoute": {
           "module": "native.Bits",
           "name": "bit_and-two-pow-sub-one"
@@ -3464,7 +3464,7 @@
         ],
         "proof": "grind (bit_and-two-pow-sub-one 8 n)",
         "home": "upstream",
-        "target": "native.Bits.bit_and-two-pow-sub-one@459",
+        "target": "native.Bits.bit_and-two-pow-sub-one",
         "publicRoute": {
           "module": "native.Bits",
           "name": "bit_and-two-pow-sub-one"
@@ -3525,7 +3525,7 @@
         ],
         "proof": "grind (bit_and-two-pow-sub-one 6 x)",
         "home": "upstream",
-        "target": "native.Bits.bit_and-two-pow-sub-one@459",
+        "target": "native.Bits.bit_and-two-pow-sub-one",
         "publicRoute": {
           "module": "native.Bits",
           "name": "bit_and-two-pow-sub-one"
@@ -3578,7 +3578,7 @@
         ],
         "proof": "grind (bit_and-two-pow-sub-one 32 v)",
         "home": "upstream",
-        "target": "native.Bits.bit_and-two-pow-sub-one@459",
+        "target": "native.Bits.bit_and-two-pow-sub-one",
         "publicRoute": {
           "module": "native.Bits",
           "name": "bit_and-two-pow-sub-one"
@@ -3592,7 +3592,7 @@
     ]
   },
   {
-    "id": "native.Bits.bit_xor-two-pow-sub-one@463",
+    "id": "native.Bits.bit_xor-two-pow-sub-one",
     "name": "bit_xor-two-pow-sub-one",
     "area": "Bits",
     "module": "native.Bits",
@@ -3624,7 +3624,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_and-bit_not-add@467",
+    "id": "native.Bits.bit_and-bit_not-add",
     "name": "bit_and-bit_not-add",
     "area": "Bits",
     "module": "native.Bits",
@@ -3656,7 +3656,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_and-bit_not-two-pow-sub-one@473",
+    "id": "native.Bits.bit_and-bit_not-two-pow-sub-one",
     "name": "bit_and-bit_not-two-pow-sub-one",
     "area": "Bits",
     "module": "native.Bits",
@@ -3690,7 +3690,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_or-bit_and-eq-zero@479",
+    "id": "native.Bits.bit_or-bit_and-eq-zero",
     "name": "bit_or-bit_and-eq-zero",
     "area": "Bits",
     "module": "native.Bits",
@@ -3719,7 +3719,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_and-eq-zero@484",
+    "id": "native.Bits.bit_and-eq-zero",
     "name": "bit_and-eq-zero",
     "area": "Bits",
     "module": "native.Bits",
@@ -3750,7 +3750,7 @@
     }
   },
   {
-    "id": "native.Bits.mul-two-pow-bit_and@492",
+    "id": "native.Bits.mul-two-pow-bit_and",
     "name": "mul-two-pow-bit_and",
     "area": "Bits",
     "module": "native.Bits",
@@ -3781,7 +3781,7 @@
     }
   },
   {
-    "id": "native.Bits.two-pow-mul-bit_and@495",
+    "id": "native.Bits.two-pow-mul-bit_and",
     "name": "two-pow-mul-bit_and",
     "area": "Bits",
     "module": "native.Bits",
@@ -3812,7 +3812,7 @@
     }
   },
   {
-    "id": "native.Bits.mul-two-pow-bit_or@500",
+    "id": "native.Bits.mul-two-pow-bit_or",
     "name": "mul-two-pow-bit_or",
     "area": "Bits",
     "module": "native.Bits",
@@ -3844,7 +3844,7 @@
     }
   },
   {
-    "id": "native.Bits.mul-two-pow-bit_xor@503",
+    "id": "native.Bits.mul-two-pow-bit_xor",
     "name": "mul-two-pow-bit_xor",
     "area": "Bits",
     "module": "native.Bits",
@@ -3876,7 +3876,7 @@
     }
   },
   {
-    "id": "native.Bits.test_bit-mul-two-pow-add_of_lt@506",
+    "id": "native.Bits.test_bit-mul-two-pow-add_of_lt",
     "name": "test_bit-mul-two-pow-add_of_lt",
     "area": "Bits",
     "module": "native.Bits",
@@ -3908,7 +3908,7 @@
     }
   },
   {
-    "id": "native.Bits.test_bit-mul-two-pow-add_of_le@511",
+    "id": "native.Bits.test_bit-mul-two-pow-add_of_le",
     "name": "test_bit-mul-two-pow-add_of_le",
     "area": "Bits",
     "module": "native.Bits",
@@ -3942,7 +3942,7 @@
     }
   },
   {
-    "id": "native.Bits.lowest_bit_even@527",
+    "id": "native.Bits.lowest_bit_even",
     "name": "lowest_bit_even",
     "area": "Bits",
     "module": "native.Bits",
@@ -3966,7 +3966,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.lowest_bit_odd@532",
+    "id": "native.Bits.lowest_bit_odd",
     "name": "lowest_bit_odd",
     "area": "Bits",
     "module": "native.Bits",
@@ -3988,7 +3988,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.doubled@537",
+    "id": "native.Bits.doubled",
     "name": "doubled",
     "area": "Bits",
     "module": "native.Bits",
@@ -4010,7 +4010,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.low_run@542",
+    "id": "native.Bits.low_run",
     "name": "low_run",
     "area": "Bits",
     "module": "native.Bits",
@@ -4033,7 +4033,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.bit_and-sub-one@565",
+    "id": "native.Bits.bit_and-sub-one",
     "name": "bit_and-sub-one",
     "area": "Bits",
     "module": "native.Bits",
@@ -4064,7 +4064,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_and_run@573",
+    "id": "native.Bits.bit_and_run",
     "name": "bit_and_run",
     "area": "Bits",
     "module": "native.Bits",
@@ -4095,7 +4095,7 @@
     }
   },
   {
-    "id": "native.Bits.bit_and-suc_run@598",
+    "id": "native.Bits.bit_and-suc_run",
     "name": "bit_and-suc_run",
     "area": "Bits",
     "module": "native.Bits",
@@ -4127,7 +4127,7 @@
     }
   },
   {
-    "id": "native.Bits.suc-bit_and_run@604",
+    "id": "native.Bits.suc-bit_and_run",
     "name": "suc-bit_and_run",
     "area": "Bits",
     "module": "native.Bits",
@@ -4159,7 +4159,7 @@
     }
   },
   {
-    "id": "native.Bits.mul-bit_and@611",
+    "id": "native.Bits.mul-bit_and",
     "name": "mul-bit_and",
     "area": "Bits",
     "module": "native.Bits",
@@ -4190,7 +4190,7 @@
     }
   },
   {
-    "id": "native.Bits.mul-suc-bit_and@627",
+    "id": "native.Bits.mul-suc-bit_and",
     "name": "mul-suc-bit_and",
     "area": "Bits",
     "module": "native.Bits",
@@ -4222,7 +4222,7 @@
     }
   },
   {
-    "id": "native.Bits.suc-mul-bit_and@630",
+    "id": "native.Bits.suc-mul-bit_and",
     "name": "suc-mul-bit_and",
     "area": "Bits",
     "module": "native.Bits",
@@ -4254,7 +4254,7 @@
     }
   },
   {
-    "id": "native.Bits.a_low_byte@643",
+    "id": "native.Bits.a_low_byte",
     "name": "a_low_byte",
     "area": "Bits",
     "module": "native.Bits",
@@ -4275,7 +4275,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.two_bytes@646",
+    "id": "native.Bits.two_bytes",
     "name": "two_bytes",
     "area": "Bits",
     "module": "native.Bits",
@@ -4298,7 +4298,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.a_flag_is_set@649",
+    "id": "native.Bits.a_flag_is_set",
     "name": "a_flag_is_set",
     "area": "Bits",
     "module": "native.Bits",
@@ -4321,7 +4321,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.a_flag_is_cleared@652",
+    "id": "native.Bits.a_flag_is_cleared",
     "name": "a_flag_is_cleared",
     "area": "Bits",
     "module": "native.Bits",
@@ -4345,7 +4345,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.a_rotation@656",
+    "id": "native.Bits.a_rotation",
     "name": "a_rotation",
     "area": "Bits",
     "module": "native.Bits",
@@ -4370,7 +4370,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.majority@659",
+    "id": "native.Bits.majority",
     "name": "majority",
     "area": "Bits",
     "module": "native.Bits",
@@ -4391,7 +4391,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.another_digit_stays@664",
+    "id": "native.Bits.another_digit_stays",
     "name": "another_digit_stays",
     "area": "Bits",
     "module": "native.Bits",
@@ -4414,7 +4414,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.a_field_is_read_back@668",
+    "id": "native.Bits.a_field_is_read_back",
     "name": "a_field_is_read_back",
     "area": "Bits",
     "module": "native.Bits",
@@ -4444,7 +4444,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.from_hypotheses@676",
+    "id": "native.Bits.from_hypotheses",
     "name": "from_hypotheses",
     "area": "Bits",
     "module": "native.Bits",
@@ -4464,7 +4464,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Bits.halves@680",
+    "id": "native.Bits.halves",
     "name": "halves",
     "area": "Bits",
     "module": "native.Bits",
@@ -4610,7 +4610,7 @@
     "name": "family.98",
     "checked": {},
     "area": "Bits",
-    "match": "native.Bits.two-pow-le-two-pow@34",
+    "match": "native.Bits.two-pow-le-two-pow",
     "home": "upstream",
     "publicRoute": {
       "module": "native.Bits",
@@ -4659,7 +4659,7 @@
     "name": "family.112",
     "checked": {},
     "area": "Bits",
-    "match": "native.Bits.two-pow-pos@31",
+    "match": "native.Bits.two-pow-pos",
     "home": "upstream",
     "publicRoute": {
       "module": "native.Bits",
@@ -4811,7 +4811,7 @@
       "3237c14": "accepted"
     },
     "area": "Bits",
-    "match": "native.Bits.bit_xor-eq-zero_iff@344",
+    "match": "native.Bits.bit_xor-eq-zero_iff",
     "home": "upstream",
     "publicRoute": {
       "module": "native.Bits",
@@ -4891,7 +4891,7 @@
       "3237c14": "accepted"
     },
     "area": "Bits",
-    "match": "native.Bits.bit_and-two-pow-sub-one@459",
+    "match": "native.Bits.bit_and-two-pow-sub-one",
     "home": "upstream",
     "publicRoute": {
       "module": "native.Bits",
@@ -4971,7 +4971,7 @@
     "name": "family.202",
     "checked": {},
     "area": "Bits",
-    "match": "native.Bits.bit_or-eq-zero_iff@438",
+    "match": "native.Bits.bit_or-eq-zero_iff",
     "home": "upstream",
     "publicRoute": {
       "module": "native.Bits",
@@ -5049,7 +5049,7 @@
     "name": "family.205",
     "checked": {},
     "area": "Bits",
-    "match": "native.Bits.bit_and-le_right@426",
+    "match": "native.Bits.bit_and-le_right",
     "home": "upstream",
     "publicRoute": {
       "module": "native.Bits",
@@ -5152,7 +5152,7 @@
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "home": "registry",
     "family": "family.186",
-    "copiedFrom": "Rattle.core.crate.proofs.Values.Bits.fewer_zeros@56",
+    "copiedFrom": "Rattle.core.crate.proofs.Values.Bits.fewer_zeros",
     "publicRoute": {
       "module": "rattle_lemmas.Bits",
       "name": "fewer_zeros"

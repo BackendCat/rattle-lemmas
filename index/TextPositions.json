@@ -1,6 +1,6 @@
 [
   {
-    "id": "text.TextPositions.compare_self@46",
+    "id": "text.TextPositions.compare_self",
     "name": "compare_self",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -29,7 +29,7 @@
     }
   },
   {
-    "id": "text.TextPositions.width-pos@52",
+    "id": "text.TextPositions.width-pos",
     "name": "width-pos",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -52,7 +52,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextPositions.len_utf8-pos@69",
+    "id": "text.TextPositions.len_utf8-pos",
     "name": "len_utf8-pos",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -83,7 +83,7 @@
     }
   },
   {
-    "id": "text.TextPositions.found@72",
+    "id": "text.TextPositions.found",
     "name": "found",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -108,7 +108,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextPositions.len-append@82",
+    "id": "text.TextPositions.len-append",
     "name": "len-append",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -138,7 +138,7 @@
     }
   },
   {
-    "id": "text.TextPositions.fits-not-gt@93",
+    "id": "text.TextPositions.fits-not-gt",
     "name": "fits-not-gt",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -162,7 +162,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextPositions.slice-zero-zero@99",
+    "id": "text.TextPositions.slice-zero-zero",
     "name": "slice-zero-zero",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -191,7 +191,7 @@
     }
   },
   {
-    "id": "text.TextPositions.slice_step@107",
+    "id": "text.TextPositions.slice_step",
     "name": "slice_step",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -217,7 +217,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextPositions.slice-append_left@116",
+    "id": "text.TextPositions.slice-append_left",
     "name": "slice-append_left",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -248,7 +248,7 @@
     }
   },
   {
-    "id": "text.TextPositions.slice_all@125",
+    "id": "text.TextPositions.slice_all",
     "name": "slice_all",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -278,7 +278,7 @@
     }
   },
   {
-    "id": "text.TextPositions.slice_skip@129",
+    "id": "text.TextPositions.slice_skip",
     "name": "slice_skip",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -303,7 +303,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextPositions.q@138",
+    "id": "text.TextPositions.q~f33a6a430d",
     "name": "q",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -328,7 +328,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextPositions.slice-append_middle@142",
+    "id": "text.TextPositions.slice-append_middle",
     "name": "slice-append_middle",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -359,7 +359,7 @@
     }
   },
   {
-    "id": "text.TextPositions.slice-append_right@157",
+    "id": "text.TextPositions.slice-append_right",
     "name": "slice-append_right",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -390,7 +390,7 @@
     }
   },
   {
-    "id": "text.TextPositions.past-zero@164",
+    "id": "text.TextPositions.past-zero",
     "name": "past-zero",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -413,7 +413,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextPositions.past-add@169",
+    "id": "text.TextPositions.past-add",
     "name": "past-add",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -436,7 +436,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextPositions.char_at_skip@176",
+    "id": "text.TextPositions.char_at_skip",
     "name": "char_at_skip",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -461,7 +461,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextPositions.q@184",
+    "id": "text.TextPositions.q~31ee5afb1b",
     "name": "q",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -486,7 +486,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextPositions.char_at_begin@188",
+    "id": "text.TextPositions.char_at_begin",
     "name": "char_at_begin",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -518,7 +518,7 @@
     }
   },
   {
-    "id": "text.TextPositions.compare_refl@198",
+    "id": "text.TextPositions.compare_refl",
     "name": "compare_refl",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -547,7 +547,7 @@
     }
   },
   {
-    "id": "text.TextPositions.eq_refl@205",
+    "id": "text.TextPositions.eq_refl",
     "name": "eq_refl",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -576,7 +576,7 @@
     }
   },
   {
-    "id": "text.TextPositions.boundary-append@209",
+    "id": "text.TextPositions.boundary-append",
     "name": "boundary-append",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -607,7 +607,7 @@
     }
   },
   {
-    "id": "text.TextPositions.boundary-zero@214",
+    "id": "text.TextPositions.boundary-zero",
     "name": "boundary-zero",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -637,7 +637,7 @@
     }
   },
   {
-    "id": "text.TextPositions.boundary-len@219",
+    "id": "text.TextPositions.boundary-len",
     "name": "boundary-len",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -667,7 +667,7 @@
     }
   },
   {
-    "id": "text.TextPositions.starts_with-append@222",
+    "id": "text.TextPositions.starts_with-append",
     "name": "starts_with-append",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -697,7 +697,7 @@
     }
   },
   {
-    "id": "text.TextPositions.starts_with_of_prefix@226",
+    "id": "text.TextPositions.starts_with_of_prefix",
     "name": "starts_with_of_prefix",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -727,7 +727,7 @@
     }
   },
   {
-    "id": "text.TextPositions.is_le-not-gt@229",
+    "id": "text.TextPositions.is_le-not-gt",
     "name": "is_le-not-gt",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -749,7 +749,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextPositions.boundary-append_middle@235",
+    "id": "text.TextPositions.boundary-append_middle",
     "name": "boundary-append_middle",
     "area": "TextPositions",
     "module": "text.TextPositions",
@@ -773,7 +773,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.TextPositions.get?-append_middle@242",
+    "id": "text.TextPositions.get?-append_middle",
     "name": "get?-append_middle",
     "area": "TextPositions",
     "module": "text.TextPositions",

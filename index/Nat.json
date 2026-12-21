@@ -1,6 +1,6 @@
 [
   {
-    "id": "native.Nat.from_ℕ_hom@92",
+    "id": "native.Nat.from_ℕ_hom",
     "name": "from_ℕ_hom",
     "area": "Nat",
     "module": "native.Nat",
@@ -29,7 +29,7 @@
     }
   },
   {
-    "id": "native.Nat.Mathlibℕ≡Nativeℕ@110",
+    "id": "native.Nat.Mathlibℕ≡Nativeℕ",
     "name": "Mathlibℕ≡Nativeℕ",
     "area": "Nat",
     "module": "native.Nat",
@@ -57,7 +57,7 @@
     }
   },
   {
-    "id": "native.Nat.add-zero@366",
+    "id": "native.Nat.add-zero",
     "name": "add-zero",
     "area": "Nat",
     "module": "native.Nat",
@@ -86,7 +86,7 @@
     }
   },
   {
-    "id": "native.Nat.add-suc@369",
+    "id": "native.Nat.add-suc",
     "name": "add-suc",
     "area": "Nat",
     "module": "native.Nat",
@@ -115,7 +115,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-zero@372",
+    "id": "native.Nat.mul-zero",
     "name": "mul-zero",
     "area": "Nat",
     "module": "native.Nat",
@@ -144,7 +144,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-suc@375",
+    "id": "native.Nat.mul-suc",
     "name": "mul-suc",
     "area": "Nat",
     "module": "native.Nat",
@@ -174,7 +174,7 @@
     }
   },
   {
-    "id": "native.Nat.sub-zero@378",
+    "id": "native.Nat.sub-zero",
     "name": "sub-zero",
     "area": "Nat",
     "module": "native.Nat",
@@ -203,7 +203,7 @@
     }
   },
   {
-    "id": "native.Nat.sub-suc@381",
+    "id": "native.Nat.sub-suc",
     "name": "sub-suc",
     "area": "Nat",
     "module": "native.Nat",
@@ -233,7 +233,7 @@
     }
   },
   {
-    "id": "native.Nat.pow-zero@384",
+    "id": "native.Nat.pow-zero",
     "name": "pow-zero",
     "area": "Nat",
     "module": "native.Nat",
@@ -263,7 +263,7 @@
     }
   },
   {
-    "id": "native.Nat.pow-suc@388",
+    "id": "native.Nat.pow-suc",
     "name": "pow-suc",
     "area": "Nat",
     "module": "native.Nat",
@@ -293,7 +293,7 @@
     }
   },
   {
-    "id": "native.Nat.zero-min@391",
+    "id": "native.Nat.zero-min",
     "name": "zero-min",
     "area": "Nat",
     "module": "native.Nat",
@@ -322,7 +322,7 @@
     }
   },
   {
-    "id": "native.Nat.zero-max@394",
+    "id": "native.Nat.zero-max",
     "name": "zero-max",
     "area": "Nat",
     "module": "native.Nat",
@@ -351,7 +351,7 @@
     }
   },
   {
-    "id": "native.Nat.suc-max-suc@397",
+    "id": "native.Nat.suc-max-suc",
     "name": "suc-max-suc",
     "area": "Nat",
     "module": "native.Nat",
@@ -380,7 +380,7 @@
     }
   },
   {
-    "id": "native.Nat.suc-ne-zero@400",
+    "id": "native.Nat.suc-ne-zero",
     "name": "suc-ne-zero",
     "area": "Nat",
     "module": "native.Nat",
@@ -409,7 +409,7 @@
     }
   },
   {
-    "id": "native.Nat.zero-add@403",
+    "id": "native.Nat.zero-add",
     "name": "zero-add",
     "area": "Nat",
     "module": "native.Nat",
@@ -438,7 +438,7 @@
     }
   },
   {
-    "id": "native.Nat.suc-add@406",
+    "id": "native.Nat.suc-add",
     "name": "suc-add",
     "area": "Nat",
     "module": "native.Nat",
@@ -467,7 +467,7 @@
     }
   },
   {
-    "id": "native.Nat.add_assoc@409",
+    "id": "native.Nat.add_assoc",
     "name": "add_assoc",
     "area": "Nat",
     "module": "native.Nat",
@@ -495,7 +495,7 @@
     }
   },
   {
-    "id": "native.Nat.add_comm@412",
+    "id": "native.Nat.add_comm",
     "name": "add_comm",
     "area": "Nat",
     "module": "native.Nat",
@@ -523,7 +523,7 @@
     }
   },
   {
-    "id": "native.Nat.add_left_comm@415",
+    "id": "native.Nat.add_left_comm",
     "name": "add_left_comm",
     "area": "Nat",
     "module": "native.Nat",
@@ -551,7 +551,7 @@
     }
   },
   {
-    "id": "native.Nat.zero-mul@418",
+    "id": "native.Nat.zero-mul",
     "name": "zero-mul",
     "area": "Nat",
     "module": "native.Nat",
@@ -580,7 +580,7 @@
     }
   },
   {
-    "id": "native.Nat.suc-mul@421",
+    "id": "native.Nat.suc-mul",
     "name": "suc-mul",
     "area": "Nat",
     "module": "native.Nat",
@@ -610,7 +610,7 @@
     }
   },
   {
-    "id": "native.Nat.mul_comm@424",
+    "id": "native.Nat.mul_comm",
     "name": "mul_comm",
     "area": "Nat",
     "module": "native.Nat",
@@ -638,7 +638,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-one@427",
+    "id": "native.Nat.mul-one",
     "name": "mul-one",
     "area": "Nat",
     "module": "native.Nat",
@@ -667,7 +667,7 @@
     }
   },
   {
-    "id": "native.Nat.one-mul@431",
+    "id": "native.Nat.one-mul",
     "name": "one-mul",
     "area": "Nat",
     "module": "native.Nat",
@@ -696,7 +696,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-add@435",
+    "id": "native.Nat.mul-add",
     "name": "mul-add",
     "area": "Nat",
     "module": "native.Nat",
@@ -725,7 +725,7 @@
     }
   },
   {
-    "id": "native.Nat.add-mul@438",
+    "id": "native.Nat.add-mul",
     "name": "add-mul",
     "area": "Nat",
     "module": "native.Nat",
@@ -754,7 +754,7 @@
     }
   },
   {
-    "id": "native.Nat.mul_assoc@441",
+    "id": "native.Nat.mul_assoc",
     "name": "mul_assoc",
     "area": "Nat",
     "module": "native.Nat",
@@ -797,7 +797,7 @@
     }
   },
   {
-    "id": "native.Nat.two-mul@444",
+    "id": "native.Nat.two-mul",
     "name": "two-mul",
     "area": "Nat",
     "module": "native.Nat",
@@ -827,7 +827,7 @@
     }
   },
   {
-    "id": "native.Nat.mul_left_comm@448",
+    "id": "native.Nat.mul_left_comm",
     "name": "mul_left_comm",
     "area": "Nat",
     "module": "native.Nat",
@@ -855,7 +855,7 @@
     }
   },
   {
-    "id": "native.Nat.mul_right_comm@451",
+    "id": "native.Nat.mul_right_comm",
     "name": "mul_right_comm",
     "area": "Nat",
     "module": "native.Nat",
@@ -883,7 +883,7 @@
     }
   },
   {
-    "id": "native.Nat.three-mul@454",
+    "id": "native.Nat.three-mul",
     "name": "three-mul",
     "area": "Nat",
     "module": "native.Nat",
@@ -913,7 +913,7 @@
     }
   },
   {
-    "id": "native.Nat.ℕ_set@458",
+    "id": "native.Nat.ℕ_set",
     "name": "ℕ_set",
     "area": "Nat",
     "module": "native.Nat",
@@ -940,7 +940,7 @@
     }
   },
   {
-    "id": "native.Nat.suc_inj@461",
+    "id": "native.Nat.suc_inj",
     "name": "suc_inj",
     "area": "Nat",
     "module": "native.Nat",
@@ -968,7 +968,7 @@
     }
   },
   {
-    "id": "native.Nat.le_of_suc-le-suc@464",
+    "id": "native.Nat.le_of_suc-le-suc",
     "name": "le_of_suc-le-suc",
     "area": "Nat",
     "module": "native.Nat",
@@ -996,7 +996,7 @@
     }
   },
   {
-    "id": "native.Nat.not-suc-le-zero@467",
+    "id": "native.Nat.not-suc-le-zero",
     "name": "not-suc-le-zero",
     "area": "Nat",
     "module": "native.Nat",
@@ -1026,7 +1026,7 @@
     }
   },
   {
-    "id": "native.Nat.suc-le-suc_iff@470",
+    "id": "native.Nat.suc-le-suc_iff",
     "name": "suc-le-suc_iff",
     "area": "Nat",
     "module": "native.Nat",
@@ -1055,7 +1055,7 @@
     }
   },
   {
-    "id": "native.Nat.le_refl@473",
+    "id": "native.Nat.le_refl",
     "name": "le_refl",
     "area": "Nat",
     "module": "native.Nat",
@@ -1082,7 +1082,7 @@
     }
   },
   {
-    "id": "native.Nat.le_of_eq@476",
+    "id": "native.Nat.le_of_eq",
     "name": "le_of_eq",
     "area": "Nat",
     "module": "native.Nat",
@@ -1110,7 +1110,7 @@
     }
   },
   {
-    "id": "native.Nat.eq-or-lt_of_le@479",
+    "id": "native.Nat.eq-or-lt_of_le",
     "name": "eq-or-lt_of_le",
     "area": "Nat",
     "module": "native.Nat",
@@ -1140,7 +1140,7 @@
     }
   },
   {
-    "id": "native.Nat.le_step@482",
+    "id": "native.Nat.le_step",
     "name": "le_step",
     "area": "Nat",
     "module": "native.Nat",
@@ -1168,7 +1168,7 @@
     }
   },
   {
-    "id": "native.Nat.le-suc@485",
+    "id": "native.Nat.le-suc",
     "name": "le-suc",
     "area": "Nat",
     "module": "native.Nat",
@@ -1196,7 +1196,7 @@
     }
   },
   {
-    "id": "native.Nat.le_of_suc-le@488",
+    "id": "native.Nat.le_of_suc-le",
     "name": "le_of_suc-le",
     "area": "Nat",
     "module": "native.Nat",
@@ -1224,7 +1224,7 @@
     }
   },
   {
-    "id": "native.Nat.le_trans@491",
+    "id": "native.Nat.le_trans",
     "name": "le_trans",
     "area": "Nat",
     "module": "native.Nat",
@@ -1251,7 +1251,7 @@
     }
   },
   {
-    "id": "native.Nat.le_antisymm@494",
+    "id": "native.Nat.le_antisymm",
     "name": "le_antisymm",
     "area": "Nat",
     "module": "native.Nat",
@@ -1279,7 +1279,7 @@
     }
   },
   {
-    "id": "native.Nat.lt-suc_self@497",
+    "id": "native.Nat.lt-suc_self",
     "name": "lt-suc_self",
     "area": "Nat",
     "module": "native.Nat",
@@ -1307,7 +1307,7 @@
     }
   },
   {
-    "id": "native.Nat.zero-lt-suc@500",
+    "id": "native.Nat.zero-lt-suc",
     "name": "zero-lt-suc",
     "area": "Nat",
     "module": "native.Nat",
@@ -1336,7 +1336,7 @@
     }
   },
   {
-    "id": "native.Nat.not-suc-le_self@503",
+    "id": "native.Nat.not-suc-le_self",
     "name": "not-suc-le_self",
     "area": "Nat",
     "module": "native.Nat",
@@ -1365,7 +1365,7 @@
     }
   },
   {
-    "id": "native.Nat.lt_irrefl@506",
+    "id": "native.Nat.lt_irrefl",
     "name": "lt_irrefl",
     "area": "Nat",
     "module": "native.Nat",
@@ -1393,7 +1393,7 @@
     }
   },
   {
-    "id": "native.Nat.le_of_lt@509",
+    "id": "native.Nat.le_of_lt",
     "name": "le_of_lt",
     "area": "Nat",
     "module": "native.Nat",
@@ -1421,7 +1421,7 @@
     }
   },
   {
-    "id": "native.Nat.lt_of_lt_of_le@512",
+    "id": "native.Nat.lt_of_lt_of_le",
     "name": "lt_of_lt_of_le",
     "area": "Nat",
     "module": "native.Nat",
@@ -1449,7 +1449,7 @@
     }
   },
   {
-    "id": "native.Nat.lt_of_le_of_lt@515",
+    "id": "native.Nat.lt_of_le_of_lt",
     "name": "lt_of_le_of_lt",
     "area": "Nat",
     "module": "native.Nat",
@@ -1477,7 +1477,7 @@
     }
   },
   {
-    "id": "native.Nat.lt_of_not-le@518",
+    "id": "native.Nat.lt_of_not-le",
     "name": "lt_of_not-le",
     "area": "Nat",
     "module": "native.Nat",
@@ -1506,7 +1506,7 @@
     }
   },
   {
-    "id": "native.Nat.not-le_of_lt@521",
+    "id": "native.Nat.not-le_of_lt",
     "name": "not-le_of_lt",
     "area": "Nat",
     "module": "native.Nat",
@@ -1535,7 +1535,7 @@
     }
   },
   {
-    "id": "native.Nat.le_total@524",
+    "id": "native.Nat.le_total",
     "name": "le_total",
     "area": "Nat",
     "module": "native.Nat",
@@ -1563,7 +1563,7 @@
     }
   },
   {
-    "id": "native.Nat.le-add_right@527",
+    "id": "native.Nat.le-add_right",
     "name": "le-add_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -1591,7 +1591,7 @@
     }
   },
   {
-    "id": "native.Nat.le_intro@530",
+    "id": "native.Nat.le_intro",
     "name": "le_intro",
     "area": "Nat",
     "module": "native.Nat",
@@ -1620,7 +1620,7 @@
     }
   },
   {
-    "id": "native.Nat.le_dest@533",
+    "id": "native.Nat.le_dest",
     "name": "le_dest",
     "area": "Nat",
     "module": "native.Nat",
@@ -1650,7 +1650,7 @@
     }
   },
   {
-    "id": "native.Nat.pos_of_ne-zero@536",
+    "id": "native.Nat.pos_of_ne-zero",
     "name": "pos_of_ne-zero",
     "area": "Nat",
     "module": "native.Nat",
@@ -1679,7 +1679,7 @@
     }
   },
   {
-    "id": "native.Nat.one-le_iff_ne-zero@539",
+    "id": "native.Nat.one-le_iff_ne-zero",
     "name": "one-le_iff_ne-zero",
     "area": "Nat",
     "module": "native.Nat",
@@ -1710,7 +1710,7 @@
     }
   },
   {
-    "id": "native.Nat.suc-pred-eq_of_pos@543",
+    "id": "native.Nat.suc-pred-eq_of_pos",
     "name": "suc-pred-eq_of_pos",
     "area": "Nat",
     "module": "native.Nat",
@@ -1741,7 +1741,7 @@
     }
   },
   {
-    "id": "native.Nat.suc-pred-eq_of_ne-zero@546",
+    "id": "native.Nat.suc-pred-eq_of_ne-zero",
     "name": "suc-pred-eq_of_ne-zero",
     "area": "Nat",
     "module": "native.Nat",
@@ -1772,7 +1772,7 @@
     }
   },
   {
-    "id": "native.Nat.add_right_comm@549",
+    "id": "native.Nat.add_right_comm",
     "name": "add_right_comm",
     "area": "Nat",
     "module": "native.Nat",
@@ -1800,7 +1800,7 @@
     }
   },
   {
-    "id": "native.Nat.add_right_cancel@552",
+    "id": "native.Nat.add_right_cancel",
     "name": "add_right_cancel",
     "area": "Nat",
     "module": "native.Nat",
@@ -1828,7 +1828,7 @@
     }
   },
   {
-    "id": "native.Nat.add_left_cancel@555",
+    "id": "native.Nat.add_left_cancel",
     "name": "add_left_cancel",
     "area": "Nat",
     "module": "native.Nat",
@@ -1856,7 +1856,7 @@
     }
   },
   {
-    "id": "native.Nat.eq_of_mul-eq-mul_left@558",
+    "id": "native.Nat.eq_of_mul-eq-mul_left",
     "name": "eq_of_mul-eq-mul_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -1886,7 +1886,7 @@
     }
   },
   {
-    "id": "native.Nat.eq_of_mul-eq-mul_right@561",
+    "id": "native.Nat.eq_of_mul-eq-mul_right",
     "name": "eq_of_mul-eq-mul_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -1916,7 +1916,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-eq-zero@564",
+    "id": "native.Nat.mul-eq-zero",
     "name": "mul-eq-zero",
     "area": "Nat",
     "module": "native.Nat",
@@ -1947,7 +1947,7 @@
     }
   },
   {
-    "id": "native.Nat.suc-sub-suc@567",
+    "id": "native.Nat.suc-sub-suc",
     "name": "suc-sub-suc",
     "area": "Nat",
     "module": "native.Nat",
@@ -1976,7 +1976,7 @@
     }
   },
   {
-    "id": "native.Nat.sub-lt_left_of_lt-add@570",
+    "id": "native.Nat.sub-lt_left_of_lt-add",
     "name": "sub-lt_left_of_lt-add",
     "area": "Nat",
     "module": "native.Nat",
@@ -2006,7 +2006,7 @@
     }
   },
   {
-    "id": "native.Nat.sub_self@573",
+    "id": "native.Nat.sub_self",
     "name": "sub_self",
     "area": "Nat",
     "module": "native.Nat",
@@ -2035,7 +2035,7 @@
     }
   },
   {
-    "id": "native.Nat.zero-sub@576",
+    "id": "native.Nat.zero-sub",
     "name": "zero-sub",
     "area": "Nat",
     "module": "native.Nat",
@@ -2064,7 +2064,7 @@
     }
   },
   {
-    "id": "native.Nat.add-sub_cancel@579",
+    "id": "native.Nat.add-sub_cancel",
     "name": "add-sub_cancel",
     "area": "Nat",
     "module": "native.Nat",
@@ -2093,7 +2093,7 @@
     }
   },
   {
-    "id": "native.Nat.add-sub_cancel_left@582",
+    "id": "native.Nat.add-sub_cancel_left",
     "name": "add-sub_cancel_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -2122,7 +2122,7 @@
     }
   },
   {
-    "id": "native.Nat.sub-eq-zero_of_le@585",
+    "id": "native.Nat.sub-eq-zero_of_le",
     "name": "sub-eq-zero_of_le",
     "area": "Nat",
     "module": "native.Nat",
@@ -2152,7 +2152,7 @@
     }
   },
   {
-    "id": "native.Nat.le_of_sub-eq-zero@588",
+    "id": "native.Nat.le_of_sub-eq-zero",
     "name": "le_of_sub-eq-zero",
     "area": "Nat",
     "module": "native.Nat",
@@ -2182,7 +2182,7 @@
     }
   },
   {
-    "id": "native.Nat.sub-eq-zero_iff_le@591",
+    "id": "native.Nat.sub-eq-zero_iff_le",
     "name": "sub-eq-zero_iff_le",
     "area": "Nat",
     "module": "native.Nat",
@@ -2213,7 +2213,7 @@
     }
   },
   {
-    "id": "native.Nat.sub-add_cancel@594",
+    "id": "native.Nat.sub-add_cancel",
     "name": "sub-add_cancel",
     "area": "Nat",
     "module": "native.Nat",
@@ -2243,7 +2243,7 @@
     }
   },
   {
-    "id": "native.Nat.add-sub_of_le@597",
+    "id": "native.Nat.add-sub_of_le",
     "name": "add-sub_of_le",
     "area": "Nat",
     "module": "native.Nat",
@@ -2288,7 +2288,7 @@
     }
   },
   {
-    "id": "native.Nat.sub-add-eq@600",
+    "id": "native.Nat.sub-add-eq",
     "name": "sub-add-eq",
     "area": "Nat",
     "module": "native.Nat",
@@ -2317,7 +2317,7 @@
     }
   },
   {
-    "id": "native.Nat.sub_right_comm@603",
+    "id": "native.Nat.sub_right_comm",
     "name": "sub_right_comm",
     "area": "Nat",
     "module": "native.Nat",
@@ -2345,7 +2345,7 @@
     }
   },
   {
-    "id": "native.Nat.add-sub_assoc@606",
+    "id": "native.Nat.add-sub_assoc",
     "name": "add-sub_assoc",
     "area": "Nat",
     "module": "native.Nat",
@@ -2375,7 +2375,7 @@
     }
   },
   {
-    "id": "native.Nat.eq-sub_of_add-eq@609",
+    "id": "native.Nat.eq-sub_of_add-eq",
     "name": "eq-sub_of_add-eq",
     "area": "Nat",
     "module": "native.Nat",
@@ -2404,7 +2404,7 @@
     }
   },
   {
-    "id": "native.Nat.sub-pos_iff_lt@612",
+    "id": "native.Nat.sub-pos_iff_lt",
     "name": "sub-pos_iff_lt",
     "area": "Nat",
     "module": "native.Nat",
@@ -2434,7 +2434,7 @@
     }
   },
   {
-    "id": "native.Nat.pow-succ'@615",
+    "id": "native.Nat.pow-succ'",
     "name": "pow-succ'",
     "area": "Nat",
     "module": "native.Nat",
@@ -2464,7 +2464,7 @@
     }
   },
   {
-    "id": "native.Nat.pow-add@618",
+    "id": "native.Nat.pow-add",
     "name": "pow-add",
     "area": "Nat",
     "module": "native.Nat",
@@ -2494,7 +2494,7 @@
     }
   },
   {
-    "id": "native.Nat.two-pow-succ@621",
+    "id": "native.Nat.two-pow-succ",
     "name": "two-pow-succ",
     "area": "Nat",
     "module": "native.Nat",
@@ -2525,7 +2525,7 @@
     }
   },
   {
-    "id": "native.Nat.le-suc_iff@625",
+    "id": "native.Nat.le-suc_iff",
     "name": "le-suc_iff",
     "area": "Nat",
     "module": "native.Nat",
@@ -2556,7 +2556,7 @@
     }
   },
   {
-    "id": "native.Nat.le-add_left@628",
+    "id": "native.Nat.le-add_left",
     "name": "le-add_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -2584,7 +2584,7 @@
     }
   },
   {
-    "id": "native.Nat.lt_trans@631",
+    "id": "native.Nat.lt_trans",
     "name": "lt_trans",
     "area": "Nat",
     "module": "native.Nat",
@@ -2611,7 +2611,7 @@
     }
   },
   {
-    "id": "native.Nat.ne_of_gt@634",
+    "id": "native.Nat.ne_of_gt",
     "name": "ne_of_gt",
     "area": "Nat",
     "module": "native.Nat",
@@ -2639,7 +2639,7 @@
     }
   },
   {
-    "id": "native.Nat.ne_of_lt@637",
+    "id": "native.Nat.ne_of_lt",
     "name": "ne_of_lt",
     "area": "Nat",
     "module": "native.Nat",
@@ -2667,7 +2667,7 @@
     }
   },
   {
-    "id": "native.Nat.le-pred_of_lt@640",
+    "id": "native.Nat.le-pred_of_lt",
     "name": "le-pred_of_lt",
     "area": "Nat",
     "module": "native.Nat",
@@ -2696,7 +2696,7 @@
     }
   },
   {
-    "id": "native.Nat.suc-lt_of_lt-pred@643",
+    "id": "native.Nat.suc-lt_of_lt-pred",
     "name": "suc-lt_of_lt-pred",
     "area": "Nat",
     "module": "native.Nat",
@@ -2725,7 +2725,7 @@
     }
   },
   {
-    "id": "native.Nat.pred-le@646",
+    "id": "native.Nat.pred-le",
     "name": "pred-le",
     "area": "Nat",
     "module": "native.Nat",
@@ -2753,7 +2753,7 @@
     }
   },
   {
-    "id": "native.Nat.sub-le@649",
+    "id": "native.Nat.sub-le",
     "name": "sub-le",
     "area": "Nat",
     "module": "native.Nat",
@@ -2781,7 +2781,7 @@
     }
   },
   {
-    "id": "native.Nat.pred-le-pred@652",
+    "id": "native.Nat.pred-le-pred",
     "name": "pred-le-pred",
     "area": "Nat",
     "module": "native.Nat",
@@ -2809,7 +2809,7 @@
     }
   },
   {
-    "id": "native.Nat.sub-le-sub_left@655",
+    "id": "native.Nat.sub-le-sub_left",
     "name": "sub-le-sub_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -2837,7 +2837,7 @@
     }
   },
   {
-    "id": "native.Nat.sub-one-sub-lt_of_lt@658",
+    "id": "native.Nat.sub-one-sub-lt_of_lt",
     "name": "sub-one-sub-lt_of_lt",
     "area": "Nat",
     "module": "native.Nat",
@@ -2866,7 +2866,7 @@
     }
   },
   {
-    "id": "native.Nat.add-le-add_iff_right@662",
+    "id": "native.Nat.add-le-add_iff_right",
     "name": "add-le-add_iff_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -2895,7 +2895,7 @@
     }
   },
   {
-    "id": "native.Nat.add-lt-add_iff_right@665",
+    "id": "native.Nat.add-lt-add_iff_right",
     "name": "add-lt-add_iff_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -2924,7 +2924,7 @@
     }
   },
   {
-    "id": "native.Nat.add-le-add@668",
+    "id": "native.Nat.add-le-add",
     "name": "add-le-add",
     "area": "Nat",
     "module": "native.Nat",
@@ -2952,7 +2952,7 @@
     }
   },
   {
-    "id": "native.Nat.add-lt-add_of_lt_of_le@671",
+    "id": "native.Nat.add-lt-add_of_lt_of_le",
     "name": "add-lt-add_of_lt_of_le",
     "area": "Nat",
     "module": "native.Nat",
@@ -2981,7 +2981,7 @@
     }
   },
   {
-    "id": "native.Nat.add-lt-add_of_le_of_lt@674",
+    "id": "native.Nat.add-lt-add_of_le_of_lt",
     "name": "add-lt-add_of_le_of_lt",
     "area": "Nat",
     "module": "native.Nat",
@@ -3010,7 +3010,7 @@
     }
   },
   {
-    "id": "native.Nat.add-pos_iff@677",
+    "id": "native.Nat.add-pos_iff",
     "name": "add-pos_iff",
     "area": "Nat",
     "module": "native.Nat",
@@ -3041,7 +3041,7 @@
     }
   },
   {
-    "id": "native.Nat.one-le-mul@680",
+    "id": "native.Nat.one-le-mul",
     "name": "one-le-mul",
     "area": "Nat",
     "module": "native.Nat",
@@ -3070,7 +3070,7 @@
     }
   },
   {
-    "id": "native.Nat.one-le-pow@684",
+    "id": "native.Nat.one-le-pow",
     "name": "one-le-pow",
     "area": "Nat",
     "module": "native.Nat",
@@ -3101,7 +3101,7 @@
     }
   },
   {
-    "id": "native.Nat.suc-min-suc@688",
+    "id": "native.Nat.suc-min-suc",
     "name": "suc-min-suc",
     "area": "Nat",
     "module": "native.Nat",
@@ -3130,7 +3130,7 @@
     }
   },
   {
-    "id": "native.Nat.min-zero@691",
+    "id": "native.Nat.min-zero",
     "name": "min-zero",
     "area": "Nat",
     "module": "native.Nat",
@@ -3159,7 +3159,7 @@
     }
   },
   {
-    "id": "native.Nat.min-le_left@694",
+    "id": "native.Nat.min-le_left",
     "name": "min-le_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -3187,7 +3187,7 @@
     }
   },
   {
-    "id": "native.Nat.min-le_right@697",
+    "id": "native.Nat.min-le_right",
     "name": "min-le_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -3215,7 +3215,7 @@
     }
   },
   {
-    "id": "native.Nat.le-max_left@700",
+    "id": "native.Nat.le-max_left",
     "name": "le-max_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -3243,7 +3243,7 @@
     }
   },
   {
-    "id": "native.Nat.le-max_right@703",
+    "id": "native.Nat.le-max_right",
     "name": "le-max_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -3271,7 +3271,7 @@
     }
   },
   {
-    "id": "native.Nat.min_comm@706",
+    "id": "native.Nat.min_comm",
     "name": "min_comm",
     "area": "Nat",
     "module": "native.Nat",
@@ -3299,7 +3299,7 @@
     }
   },
   {
-    "id": "native.Nat.max_comm@709",
+    "id": "native.Nat.max_comm",
     "name": "max_comm",
     "area": "Nat",
     "module": "native.Nat",
@@ -3327,7 +3327,7 @@
     }
   },
   {
-    "id": "native.Nat.le-min@712",
+    "id": "native.Nat.le-min",
     "name": "le-min",
     "area": "Nat",
     "module": "native.Nat",
@@ -3355,7 +3355,7 @@
     }
   },
   {
-    "id": "native.Nat.max-le@715",
+    "id": "native.Nat.max-le",
     "name": "max-le",
     "area": "Nat",
     "module": "native.Nat",
@@ -3383,7 +3383,7 @@
     }
   },
   {
-    "id": "native.Nat.max-zero@718",
+    "id": "native.Nat.max-zero",
     "name": "max-zero",
     "area": "Nat",
     "module": "native.Nat",
@@ -3412,7 +3412,7 @@
     }
   },
   {
-    "id": "native.Nat.min-eq_left@721",
+    "id": "native.Nat.min-eq_left",
     "name": "min-eq_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -3441,7 +3441,7 @@
     }
   },
   {
-    "id": "native.Nat.min-eq_right@724",
+    "id": "native.Nat.min-eq_right",
     "name": "min-eq_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -3470,7 +3470,7 @@
     }
   },
   {
-    "id": "native.Nat.max-eq_left@727",
+    "id": "native.Nat.max-eq_left",
     "name": "max-eq_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -3499,7 +3499,7 @@
     }
   },
   {
-    "id": "native.Nat.max-eq_right@730",
+    "id": "native.Nat.max-eq_right",
     "name": "max-eq_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -3528,7 +3528,7 @@
     }
   },
   {
-    "id": "native.Nat.sub-add-eq-max@733",
+    "id": "native.Nat.sub-add-eq-max",
     "name": "sub-add-eq-max",
     "area": "Nat",
     "module": "native.Nat",
@@ -3558,7 +3558,7 @@
     }
   },
   {
-    "id": "native.Nat.sub-add-min_cancel@736",
+    "id": "native.Nat.sub-add-min_cancel",
     "name": "sub-add-min_cancel",
     "area": "Nat",
     "module": "native.Nat",
@@ -3588,7 +3588,7 @@
     }
   },
   {
-    "id": "native.Nat.add-min-add_right@739",
+    "id": "native.Nat.add-min-add_right",
     "name": "add-min-add_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -3617,7 +3617,7 @@
     }
   },
   {
-    "id": "native.Nat.add-max-add_right@742",
+    "id": "native.Nat.add-max-add_right",
     "name": "add-max-add_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -3646,7 +3646,7 @@
     }
   },
   {
-    "id": "native.Nat.max-add-min@745",
+    "id": "native.Nat.max-add-min",
     "name": "max-add-min",
     "area": "Nat",
     "module": "native.Nat",
@@ -3676,7 +3676,7 @@
     }
   },
   {
-    "id": "native.Nat.max-min_distrib_left@748",
+    "id": "native.Nat.max-min_distrib_left",
     "name": "max-min_distrib_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -3705,7 +3705,7 @@
     }
   },
   {
-    "id": "native.Nat.zero-mod@751",
+    "id": "native.Nat.zero-mod",
     "name": "zero-mod",
     "area": "Nat",
     "module": "native.Nat",
@@ -3734,7 +3734,7 @@
     }
   },
   {
-    "id": "native.Nat.mod-zero@754",
+    "id": "native.Nat.mod-zero",
     "name": "mod-zero",
     "area": "Nat",
     "module": "native.Nat",
@@ -3763,7 +3763,7 @@
     }
   },
   {
-    "id": "native.Nat.mod-lt@757",
+    "id": "native.Nat.mod-lt",
     "name": "mod-lt",
     "area": "Nat",
     "module": "native.Nat",
@@ -3792,7 +3792,7 @@
     }
   },
   {
-    "id": "native.Nat.mod-eq_of_lt@760",
+    "id": "native.Nat.mod-eq_of_lt",
     "name": "mod-eq_of_lt",
     "area": "Nat",
     "module": "native.Nat",
@@ -3836,7 +3836,7 @@
     }
   },
   {
-    "id": "native.Nat.mod_self@763",
+    "id": "native.Nat.mod_self",
     "name": "mod_self",
     "area": "Nat",
     "module": "native.Nat",
@@ -3865,7 +3865,7 @@
     }
   },
   {
-    "id": "native.Nat.mod-le@766",
+    "id": "native.Nat.mod-le",
     "name": "mod-le",
     "area": "Nat",
     "module": "native.Nat",
@@ -3893,7 +3893,7 @@
     }
   },
   {
-    "id": "native.Nat.mod-one@769",
+    "id": "native.Nat.mod-one",
     "name": "mod-one",
     "area": "Nat",
     "module": "native.Nat",
@@ -3923,7 +3923,7 @@
     }
   },
   {
-    "id": "native.Nat.suc-mod@773",
+    "id": "native.Nat.suc-mod",
     "name": "suc-mod",
     "area": "Nat",
     "module": "native.Nat",
@@ -3952,7 +3952,7 @@
     }
   },
   {
-    "id": "native.Nat.mod-mod@776",
+    "id": "native.Nat.mod-mod",
     "name": "mod-mod",
     "area": "Nat",
     "module": "native.Nat",
@@ -3980,7 +3980,7 @@
     }
   },
   {
-    "id": "native.Nat.mod-suc@779",
+    "id": "native.Nat.mod-suc",
     "name": "mod-suc",
     "area": "Nat",
     "module": "native.Nat",
@@ -4009,7 +4009,7 @@
     }
   },
   {
-    "id": "native.Nat.mod-add-mod@782",
+    "id": "native.Nat.mod-add-mod",
     "name": "mod-add-mod",
     "area": "Nat",
     "module": "native.Nat",
@@ -4038,7 +4038,7 @@
     }
   },
   {
-    "id": "native.Nat.add-mod-mod@785",
+    "id": "native.Nat.add-mod-mod",
     "name": "add-mod-mod",
     "area": "Nat",
     "module": "native.Nat",
@@ -4067,7 +4067,7 @@
     }
   },
   {
-    "id": "native.Nat.add-mod@788",
+    "id": "native.Nat.add-mod",
     "name": "add-mod",
     "area": "Nat",
     "module": "native.Nat",
@@ -4096,7 +4096,7 @@
     }
   },
   {
-    "id": "native.Nat.add-mod_right@791",
+    "id": "native.Nat.add-mod_right",
     "name": "add-mod_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -4125,7 +4125,7 @@
     }
   },
   {
-    "id": "native.Nat.add-mod_left@794",
+    "id": "native.Nat.add-mod_left",
     "name": "add-mod_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -4154,7 +4154,7 @@
     }
   },
   {
-    "id": "native.Nat.mod-eq-sub-mod@797",
+    "id": "native.Nat.mod-eq-sub-mod",
     "name": "mod-eq-sub-mod",
     "area": "Nat",
     "module": "native.Nat",
@@ -4184,7 +4184,7 @@
     }
   },
   {
-    "id": "native.Nat.eq-zero-or-pos@800",
+    "id": "native.Nat.eq-zero-or-pos",
     "name": "eq-zero-or-pos",
     "area": "Nat",
     "module": "native.Nat",
@@ -4214,7 +4214,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-le-mul_left@803",
+    "id": "native.Nat.mul-le-mul_left",
     "name": "mul-le-mul_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -4264,7 +4264,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-le-mul_right@806",
+    "id": "native.Nat.mul-le-mul_right",
     "name": "mul-le-mul_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -4314,7 +4314,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-lt-mul_of_pos_left@809",
+    "id": "native.Nat.mul-lt-mul_of_pos_left",
     "name": "mul-lt-mul_of_pos_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -4343,7 +4343,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-lt-mul_of_pos_right@812",
+    "id": "native.Nat.mul-lt-mul_of_pos_right",
     "name": "mul-lt-mul_of_pos_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -4372,7 +4372,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-pos@815",
+    "id": "native.Nat.mul-pos",
     "name": "mul-pos",
     "area": "Nat",
     "module": "native.Nat",
@@ -4401,7 +4401,7 @@
     }
   },
   {
-    "id": "native.Nat.le_of_mul-le-mul_left@818",
+    "id": "native.Nat.le_of_mul-le-mul_left",
     "name": "le_of_mul-le-mul_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -4431,7 +4431,7 @@
     }
   },
   {
-    "id": "native.Nat.le_of_mul-le-mul_right@821",
+    "id": "native.Nat.le_of_mul-le-mul_right",
     "name": "le_of_mul-le-mul_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -4461,7 +4461,7 @@
     }
   },
   {
-    "id": "native.Nat.lt_of_mul-lt-mul_left@824",
+    "id": "native.Nat.lt_of_mul-lt-mul_left",
     "name": "lt_of_mul-lt-mul_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -4489,7 +4489,7 @@
     }
   },
   {
-    "id": "native.Nat.lt_of_mul-lt-mul_right@827",
+    "id": "native.Nat.lt_of_mul-lt-mul_right",
     "name": "lt_of_mul-lt-mul_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -4517,7 +4517,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-le-mul@830",
+    "id": "native.Nat.mul-le-mul",
     "name": "mul-le-mul",
     "area": "Nat",
     "module": "native.Nat",
@@ -4560,7 +4560,7 @@
     }
   },
   {
-    "id": "native.Nat.le-mul_of_pos_right@833",
+    "id": "native.Nat.le-mul_of_pos_right",
     "name": "le-mul_of_pos_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -4590,7 +4590,7 @@
     }
   },
   {
-    "id": "native.Nat.pow-le-pow_left@836",
+    "id": "native.Nat.pow-le-pow_left",
     "name": "pow-le-pow_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -4618,7 +4618,7 @@
     }
   },
   {
-    "id": "native.Nat.pow-le-pow_right@839",
+    "id": "native.Nat.pow-le-pow_right",
     "name": "pow-le-pow_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -4648,7 +4648,7 @@
     }
   },
   {
-    "id": "native.Nat.pow-lt-pow_left@842",
+    "id": "native.Nat.pow-lt-pow_left",
     "name": "pow-lt-pow_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -4678,7 +4678,7 @@
     }
   },
   {
-    "id": "native.Nat.mod-add-div'@845",
+    "id": "native.Nat.mod-add-div'",
     "name": "mod-add-div'",
     "area": "Nat",
     "module": "native.Nat",
@@ -4709,7 +4709,7 @@
     }
   },
   {
-    "id": "native.Nat.mod-add-div@848",
+    "id": "native.Nat.mod-add-div",
     "name": "mod-add-div",
     "area": "Nat",
     "module": "native.Nat",
@@ -4740,7 +4740,7 @@
     }
   },
   {
-    "id": "native.Nat.div-add-mod@851",
+    "id": "native.Nat.div-add-mod",
     "name": "div-add-mod",
     "area": "Nat",
     "module": "native.Nat",
@@ -4771,7 +4771,7 @@
     }
   },
   {
-    "id": "native.Nat.div-add-mod'@854",
+    "id": "native.Nat.div-add-mod'",
     "name": "div-add-mod'",
     "area": "Nat",
     "module": "native.Nat",
@@ -4802,7 +4802,7 @@
     }
   },
   {
-    "id": "native.Nat.mod_def@857",
+    "id": "native.Nat.mod_def",
     "name": "mod_def",
     "area": "Nat",
     "module": "native.Nat",
@@ -4833,7 +4833,7 @@
     }
   },
   {
-    "id": "native.Nat.mod-eq-sub-mul-div@860",
+    "id": "native.Nat.mod-eq-sub-mul-div",
     "name": "mod-eq-sub-mul-div",
     "area": "Nat",
     "module": "native.Nat",
@@ -4864,7 +4864,7 @@
     }
   },
   {
-    "id": "native.Nat.mod-eq-sub-div-mul@863",
+    "id": "native.Nat.mod-eq-sub-div-mul",
     "name": "mod-eq-sub-div-mul",
     "area": "Nat",
     "module": "native.Nat",
@@ -4895,7 +4895,7 @@
     }
   },
   {
-    "id": "native.Nat.div-eq_of_lt@866",
+    "id": "native.Nat.div-eq_of_lt",
     "name": "div-eq_of_lt",
     "area": "Nat",
     "module": "native.Nat",
@@ -4925,7 +4925,7 @@
     }
   },
   {
-    "id": "native.Nat.div-eq-sub-div@869",
+    "id": "native.Nat.div-eq-sub-div",
     "name": "div-eq-sub-div",
     "area": "Nat",
     "module": "native.Nat",
@@ -4959,7 +4959,7 @@
     }
   },
   {
-    "id": "native.Nat.div-zero@873",
+    "id": "native.Nat.div-zero",
     "name": "div-zero",
     "area": "Nat",
     "module": "native.Nat",
@@ -4988,7 +4988,7 @@
     }
   },
   {
-    "id": "native.Nat.zero-div@876",
+    "id": "native.Nat.zero-div",
     "name": "zero-div",
     "area": "Nat",
     "module": "native.Nat",
@@ -5017,7 +5017,7 @@
     }
   },
   {
-    "id": "native.Nat.div-one@879",
+    "id": "native.Nat.div-one",
     "name": "div-one",
     "area": "Nat",
     "module": "native.Nat",
@@ -5046,7 +5046,7 @@
     }
   },
   {
-    "id": "native.Nat.div_self@883",
+    "id": "native.Nat.div_self",
     "name": "div_self",
     "area": "Nat",
     "module": "native.Nat",
@@ -5077,7 +5077,7 @@
     }
   },
   {
-    "id": "native.Nat.div-mul-le_self@887",
+    "id": "native.Nat.div-mul-le_self",
     "name": "div-mul-le_self",
     "area": "Nat",
     "module": "native.Nat",
@@ -5106,7 +5106,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-div-le@890",
+    "id": "native.Nat.mul-div-le",
     "name": "mul-div-le",
     "area": "Nat",
     "module": "native.Nat",
@@ -5135,7 +5135,7 @@
     }
   },
   {
-    "id": "native.Nat.le-div_iff_mul-le@893",
+    "id": "native.Nat.le-div_iff_mul-le",
     "name": "le-div_iff_mul-le",
     "area": "Nat",
     "module": "native.Nat",
@@ -5167,7 +5167,7 @@
     }
   },
   {
-    "id": "native.Nat.div-lt_iff_lt-mul@896",
+    "id": "native.Nat.div-lt_iff_lt-mul",
     "name": "div-lt_iff_lt-mul",
     "area": "Nat",
     "module": "native.Nat",
@@ -5198,7 +5198,7 @@
     }
   },
   {
-    "id": "native.Nat.lt-div-mul-add@899",
+    "id": "native.Nat.lt-div-mul-add",
     "name": "lt-div-mul-add",
     "area": "Nat",
     "module": "native.Nat",
@@ -5229,7 +5229,7 @@
     }
   },
   {
-    "id": "native.Nat.lt-mul-div-succ@902",
+    "id": "native.Nat.lt-mul-div-succ",
     "name": "lt-mul-div-succ",
     "area": "Nat",
     "module": "native.Nat",
@@ -5261,7 +5261,7 @@
     }
   },
   {
-    "id": "native.Nat.div-le_self@906",
+    "id": "native.Nat.div-le_self",
     "name": "div-le_self",
     "area": "Nat",
     "module": "native.Nat",
@@ -5289,7 +5289,7 @@
     }
   },
   {
-    "id": "native.Nat.div-lt_self@909",
+    "id": "native.Nat.div-lt_self",
     "name": "div-lt_self",
     "area": "Nat",
     "module": "native.Nat",
@@ -5319,7 +5319,7 @@
     }
   },
   {
-    "id": "native.Nat.pos_of_div-pos@913",
+    "id": "native.Nat.pos_of_div-pos",
     "name": "pos_of_div-pos",
     "area": "Nat",
     "module": "native.Nat",
@@ -5348,7 +5348,7 @@
     }
   },
   {
-    "id": "native.Nat.add-div_right@916",
+    "id": "native.Nat.add-div_right",
     "name": "add-div_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -5380,7 +5380,7 @@
     }
   },
   {
-    "id": "native.Nat.add-div_left@920",
+    "id": "native.Nat.add-div_left",
     "name": "add-div_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -5412,7 +5412,7 @@
     }
   },
   {
-    "id": "native.Nat.add-mul-div_left@924",
+    "id": "native.Nat.add-mul-div_left",
     "name": "add-mul-div_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -5444,7 +5444,7 @@
     }
   },
   {
-    "id": "native.Nat.add-mul-div_right@927",
+    "id": "native.Nat.add-mul-div_right",
     "name": "add-mul-div_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -5476,7 +5476,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-add-div@930",
+    "id": "native.Nat.mul-add-div",
     "name": "mul-add-div",
     "area": "Nat",
     "module": "native.Nat",
@@ -5508,7 +5508,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-add-div_right@933",
+    "id": "native.Nat.mul-add-div_right",
     "name": "mul-add-div_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -5540,7 +5540,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-div_cancel@936",
+    "id": "native.Nat.mul-div_cancel",
     "name": "mul-div_cancel",
     "area": "Nat",
     "module": "native.Nat",
@@ -5571,7 +5571,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-div_cancel_left@939",
+    "id": "native.Nat.mul-div_cancel_left",
     "name": "mul-div_cancel_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -5602,7 +5602,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-div_right@942",
+    "id": "native.Nat.mul-div_right",
     "name": "mul-div_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -5633,7 +5633,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-div_left@945",
+    "id": "native.Nat.mul-div_left",
     "name": "mul-div_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -5664,7 +5664,7 @@
     }
   },
   {
-    "id": "native.Nat.div-eq_of_eq-mul_left@948",
+    "id": "native.Nat.div-eq_of_eq-mul_left",
     "name": "div-eq_of_eq-mul_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -5695,7 +5695,7 @@
     }
   },
   {
-    "id": "native.Nat.div-eq_of_eq-mul_right@951",
+    "id": "native.Nat.div-eq_of_eq-mul_right",
     "name": "div-eq_of_eq-mul_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -5726,7 +5726,7 @@
     }
   },
   {
-    "id": "native.Nat.div-eq_of_lt-le@954",
+    "id": "native.Nat.div-eq_of_lt-le",
     "name": "div-eq_of_lt-le",
     "area": "Nat",
     "module": "native.Nat",
@@ -5759,7 +5759,7 @@
     }
   },
   {
-    "id": "native.Nat.div-le_of_le-mul@958",
+    "id": "native.Nat.div-le_of_le-mul",
     "name": "div-le_of_le-mul",
     "area": "Nat",
     "module": "native.Nat",
@@ -5788,7 +5788,7 @@
     }
   },
   {
-    "id": "native.Nat.div-div-eq-div-mul@961",
+    "id": "native.Nat.div-div-eq-div-mul",
     "name": "div-div-eq-div-mul",
     "area": "Nat",
     "module": "native.Nat",
@@ -5817,7 +5817,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-div-mul_left@964",
+    "id": "native.Nat.mul-div-mul_left",
     "name": "mul-div-mul_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -5848,7 +5848,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-div-mul_right@967",
+    "id": "native.Nat.mul-div-mul_right",
     "name": "mul-div-mul_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -5879,7 +5879,7 @@
     }
   },
   {
-    "id": "native.Nat.add-mul-mod_self_left@970",
+    "id": "native.Nat.add-mul-mod_self_left",
     "name": "add-mul-mod_self_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -5909,7 +5909,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-add-mod_self_left@973",
+    "id": "native.Nat.mul-add-mod_self_left",
     "name": "mul-add-mod_self_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -5939,7 +5939,7 @@
     }
   },
   {
-    "id": "native.Nat.add-mul-mod_self_right@976",
+    "id": "native.Nat.add-mul-mod_self_right",
     "name": "add-mul-mod_self_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -5969,7 +5969,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-add-mod_self_right@979",
+    "id": "native.Nat.mul-add-mod_self_right",
     "name": "mul-add-mod_self_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -5999,7 +5999,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-mod_right@982",
+    "id": "native.Nat.mul-mod_right",
     "name": "mul-mod_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -6029,7 +6029,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-mod_left@985",
+    "id": "native.Nat.mul-mod_left",
     "name": "mul-mod_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -6059,7 +6059,7 @@
     }
   },
   {
-    "id": "native.Nat.mod-mul-mod@988",
+    "id": "native.Nat.mod-mul-mod",
     "name": "mod-mul-mod",
     "area": "Nat",
     "module": "native.Nat",
@@ -6136,7 +6136,7 @@
         ],
         "proof": "grind (mod-mul-mod)",
         "home": "upstream",
-        "target": "native.Nat.mod-mul-mod@988",
+        "target": "native.Nat.mod-mul-mod",
         "publicRoute": {
           "module": "native.Nat",
           "name": "mod-mul-mod"
@@ -6150,7 +6150,7 @@
     ]
   },
   {
-    "id": "native.Nat.mul-mod-mod@991",
+    "id": "native.Nat.mul-mod-mod",
     "name": "mul-mod-mod",
     "area": "Nat",
     "module": "native.Nat",
@@ -6179,7 +6179,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-mod@994",
+    "id": "native.Nat.mul-mod",
     "name": "mul-mod",
     "area": "Nat",
     "module": "native.Nat",
@@ -6208,7 +6208,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-sub@997",
+    "id": "native.Nat.mul-sub",
     "name": "mul-sub",
     "area": "Nat",
     "module": "native.Nat",
@@ -6282,7 +6282,7 @@
         ],
         "proof": "grind (mul-sub)",
         "home": "upstream",
-        "target": "native.Nat.mul-sub@997",
+        "target": "native.Nat.mul-sub",
         "publicRoute": {
           "module": "native.Nat",
           "name": "mul-sub"
@@ -6296,7 +6296,7 @@
     ]
   },
   {
-    "id": "native.Nat.mul-mul-mul_comm@1000",
+    "id": "native.Nat.mul-mul-mul_comm",
     "name": "mul-mul-mul_comm",
     "area": "Nat",
     "module": "native.Nat",
@@ -6339,7 +6339,7 @@
     }
   },
   {
-    "id": "native.Nat.∣_prop@1003",
+    "id": "native.Nat.∣_prop",
     "name": "∣_prop",
     "area": "Nat",
     "module": "native.Nat",
@@ -6367,7 +6367,7 @@
     }
   },
   {
-    "id": "native.Nat.dvd_refl@1006",
+    "id": "native.Nat.dvd_refl",
     "name": "dvd_refl",
     "area": "Nat",
     "module": "native.Nat",
@@ -6394,7 +6394,7 @@
     }
   },
   {
-    "id": "native.Nat.dvd-zero@1009",
+    "id": "native.Nat.dvd-zero",
     "name": "dvd-zero",
     "area": "Nat",
     "module": "native.Nat",
@@ -6422,7 +6422,7 @@
     }
   },
   {
-    "id": "native.Nat.dvd-mul_left@1012",
+    "id": "native.Nat.dvd-mul_left",
     "name": "dvd-mul_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -6450,7 +6450,7 @@
     }
   },
   {
-    "id": "native.Nat.dvd-mul_right@1015",
+    "id": "native.Nat.dvd-mul_right",
     "name": "dvd-mul_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -6478,7 +6478,7 @@
     }
   },
   {
-    "id": "native.Nat.dvd_trans@1018",
+    "id": "native.Nat.dvd_trans",
     "name": "dvd_trans",
     "area": "Nat",
     "module": "native.Nat",
@@ -6505,7 +6505,7 @@
     }
   },
   {
-    "id": "native.Nat.dvd-mul_left_of_dvd@1021",
+    "id": "native.Nat.dvd-mul_left_of_dvd",
     "name": "dvd-mul_left_of_dvd",
     "area": "Nat",
     "module": "native.Nat",
@@ -6533,7 +6533,7 @@
     }
   },
   {
-    "id": "native.Nat.dvd-mul_right_of_dvd@1024",
+    "id": "native.Nat.dvd-mul_right_of_dvd",
     "name": "dvd-mul_right_of_dvd",
     "area": "Nat",
     "module": "native.Nat",
@@ -6561,7 +6561,7 @@
     }
   },
   {
-    "id": "native.Nat.eq-zero_of_zero-dvd@1027",
+    "id": "native.Nat.eq-zero_of_zero-dvd",
     "name": "eq-zero_of_zero-dvd",
     "area": "Nat",
     "module": "native.Nat",
@@ -6590,7 +6590,7 @@
     }
   },
   {
-    "id": "native.Nat.zero-dvd@1030",
+    "id": "native.Nat.zero-dvd",
     "name": "zero-dvd",
     "area": "Nat",
     "module": "native.Nat",
@@ -6620,7 +6620,7 @@
     }
   },
   {
-    "id": "native.Nat.one-dvd@1033",
+    "id": "native.Nat.one-dvd",
     "name": "one-dvd",
     "area": "Nat",
     "module": "native.Nat",
@@ -6648,7 +6648,7 @@
     }
   },
   {
-    "id": "native.Nat.dvd-add@1037",
+    "id": "native.Nat.dvd-add",
     "name": "dvd-add",
     "area": "Nat",
     "module": "native.Nat",
@@ -6676,7 +6676,7 @@
     }
   },
   {
-    "id": "native.Nat.dvd-add_iff_right@1040",
+    "id": "native.Nat.dvd-add_iff_right",
     "name": "dvd-add_iff_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -6705,7 +6705,7 @@
     }
   },
   {
-    "id": "native.Nat.dvd-add_iff_left@1043",
+    "id": "native.Nat.dvd-add_iff_left",
     "name": "dvd-add_iff_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -6734,7 +6734,7 @@
     }
   },
   {
-    "id": "native.Nat.dvd-mod_iff@1046",
+    "id": "native.Nat.dvd-mod_iff",
     "name": "dvd-mod_iff",
     "area": "Nat",
     "module": "native.Nat",
@@ -6763,7 +6763,7 @@
     }
   },
   {
-    "id": "native.Nat.le_of_dvd@1049",
+    "id": "native.Nat.le_of_dvd",
     "name": "le_of_dvd",
     "area": "Nat",
     "module": "native.Nat",
@@ -6793,7 +6793,7 @@
     }
   },
   {
-    "id": "native.Nat.dvd_antisymm@1052",
+    "id": "native.Nat.dvd_antisymm",
     "name": "dvd_antisymm",
     "area": "Nat",
     "module": "native.Nat",
@@ -6821,7 +6821,7 @@
     }
   },
   {
-    "id": "native.Nat.pos_of_dvd_of_pos@1055",
+    "id": "native.Nat.pos_of_dvd_of_pos",
     "name": "pos_of_dvd_of_pos",
     "area": "Nat",
     "module": "native.Nat",
@@ -6850,7 +6850,7 @@
     }
   },
   {
-    "id": "native.Nat.eq-one_of_dvd-one@1058",
+    "id": "native.Nat.eq-one_of_dvd-one",
     "name": "eq-one_of_dvd-one",
     "area": "Nat",
     "module": "native.Nat",
@@ -6879,7 +6879,7 @@
     }
   },
   {
-    "id": "native.Nat.dvd-one@1062",
+    "id": "native.Nat.dvd-one",
     "name": "dvd-one",
     "area": "Nat",
     "module": "native.Nat",
@@ -6909,7 +6909,7 @@
     }
   },
   {
-    "id": "native.Nat.mod-eq-zero_of_dvd@1066",
+    "id": "native.Nat.mod-eq-zero_of_dvd",
     "name": "mod-eq-zero_of_dvd",
     "area": "Nat",
     "module": "native.Nat",
@@ -6939,7 +6939,7 @@
     }
   },
   {
-    "id": "native.Nat.dvd_of_mod-eq-zero@1069",
+    "id": "native.Nat.dvd_of_mod-eq-zero",
     "name": "dvd_of_mod-eq-zero",
     "area": "Nat",
     "module": "native.Nat",
@@ -6969,7 +6969,7 @@
     }
   },
   {
-    "id": "native.Nat.dvd_iff_mod-eq-zero@1072",
+    "id": "native.Nat.dvd_iff_mod-eq-zero",
     "name": "dvd_iff_mod-eq-zero",
     "area": "Nat",
     "module": "native.Nat",
@@ -7000,7 +7000,7 @@
     }
   },
   {
-    "id": "native.Nat.emod_pos_of_not-dvd@1075",
+    "id": "native.Nat.emod_pos_of_not-dvd",
     "name": "emod_pos_of_not-dvd",
     "area": "Nat",
     "module": "native.Nat",
@@ -7031,7 +7031,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-div_cancel'@1078",
+    "id": "native.Nat.mul-div_cancel'",
     "name": "mul-div_cancel'",
     "area": "Nat",
     "module": "native.Nat",
@@ -7061,7 +7061,7 @@
     }
   },
   {
-    "id": "native.Nat.div-mul_cancel@1081",
+    "id": "native.Nat.div-mul_cancel",
     "name": "div-mul_cancel",
     "area": "Nat",
     "module": "native.Nat",
@@ -7091,7 +7091,7 @@
     }
   },
   {
-    "id": "native.Nat.mod-mod_of_dvd@1084",
+    "id": "native.Nat.mod-mod_of_dvd",
     "name": "mod-mod_of_dvd",
     "area": "Nat",
     "module": "native.Nat",
@@ -7120,7 +7120,7 @@
     }
   },
   {
-    "id": "native.Nat.dvd_of_mul-dvd-mul_left@1087",
+    "id": "native.Nat.dvd_of_mul-dvd-mul_left",
     "name": "dvd_of_mul-dvd-mul_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -7150,7 +7150,7 @@
     }
   },
   {
-    "id": "native.Nat.dvd_of_mul-dvd-mul_right@1090",
+    "id": "native.Nat.dvd_of_mul-dvd-mul_right",
     "name": "dvd_of_mul-dvd-mul_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -7180,7 +7180,7 @@
     }
   },
   {
-    "id": "native.Nat.dvd-sub@1093",
+    "id": "native.Nat.dvd-sub",
     "name": "dvd-sub",
     "area": "Nat",
     "module": "native.Nat",
@@ -7208,7 +7208,7 @@
     }
   },
   {
-    "id": "native.Nat.dvd-sub_iff_right@1096",
+    "id": "native.Nat.dvd-sub_iff_right",
     "name": "dvd-sub_iff_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -7238,7 +7238,7 @@
     }
   },
   {
-    "id": "native.Nat.dvd-sub_iff_left@1099",
+    "id": "native.Nat.dvd-sub_iff_left",
     "name": "dvd-sub_iff_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -7268,7 +7268,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-dvd-mul@1102",
+    "id": "native.Nat.mul-dvd-mul",
     "name": "mul-dvd-mul",
     "area": "Nat",
     "module": "native.Nat",
@@ -7296,7 +7296,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-dvd-mul_left@1105",
+    "id": "native.Nat.mul-dvd-mul_left",
     "name": "mul-dvd-mul_left",
     "area": "Nat",
     "module": "native.Nat",
@@ -7324,7 +7324,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-dvd-mul_right@1108",
+    "id": "native.Nat.mul-dvd-mul_right",
     "name": "mul-dvd-mul_right",
     "area": "Nat",
     "module": "native.Nat",
@@ -7352,7 +7352,7 @@
     }
   },
   {
-    "id": "native.Nat.mul-div_assoc@1111",
+    "id": "native.Nat.mul-div_assoc",
     "name": "mul-div_assoc",
     "area": "Nat",
     "module": "native.Nat",
@@ -7382,7 +7382,7 @@
     }
   },
   {
-    "id": "std.Nat.suc-ne-zero@53",
+    "id": "std.Nat.suc-ne-zero",
     "name": "suc-ne-zero",
     "area": "Nat",
     "module": "std.Nat",
@@ -7411,7 +7411,7 @@
     }
   },
   {
-    "id": "std.Nat.zero-add@73",
+    "id": "std.Nat.zero-add",
     "name": "zero-add",
     "area": "Nat",
     "module": "std.Nat",
@@ -7440,7 +7440,7 @@
     }
   },
   {
-    "id": "std.Nat.suc-add@78",
+    "id": "std.Nat.suc-add",
     "name": "suc-add",
     "area": "Nat",
     "module": "std.Nat",
@@ -7469,7 +7469,7 @@
     }
   },
   {
-    "id": "std.Nat.add_assoc@83",
+    "id": "std.Nat.add_assoc",
     "name": "add_assoc",
     "area": "Nat",
     "module": "std.Nat",
@@ -7497,7 +7497,7 @@
     }
   },
   {
-    "id": "std.Nat.add_comm@88",
+    "id": "std.Nat.add_comm",
     "name": "add_comm",
     "area": "Nat",
     "module": "std.Nat",
@@ -7570,7 +7570,7 @@
         ],
         "proof": "grind (add_comm)",
         "home": "upstream",
-        "target": "std.Nat.add_comm@88",
+        "target": "std.Nat.add_comm",
         "publicRoute": {
           "module": "std.Nat",
           "name": "add_comm"
@@ -7583,7 +7583,7 @@
     ]
   },
   {
-    "id": "std.Nat.add_left_comm@93",
+    "id": "std.Nat.add_left_comm",
     "name": "add_left_comm",
     "area": "Nat",
     "module": "std.Nat",
@@ -7611,7 +7611,7 @@
     }
   },
   {
-    "id": "std.Nat.zero-mul@97",
+    "id": "std.Nat.zero-mul",
     "name": "zero-mul",
     "area": "Nat",
     "module": "std.Nat",
@@ -7640,7 +7640,7 @@
     }
   },
   {
-    "id": "std.Nat.suc-mul@102",
+    "id": "std.Nat.suc-mul",
     "name": "suc-mul",
     "area": "Nat",
     "module": "std.Nat",
@@ -7670,7 +7670,7 @@
     }
   },
   {
-    "id": "std.Nat.mul_comm@110",
+    "id": "std.Nat.mul_comm",
     "name": "mul_comm",
     "area": "Nat",
     "module": "std.Nat",
@@ -7698,7 +7698,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-one@115",
+    "id": "std.Nat.mul-one",
     "name": "mul-one",
     "area": "Nat",
     "module": "std.Nat",
@@ -7727,7 +7727,7 @@
     }
   },
   {
-    "id": "std.Nat.one-mul@118",
+    "id": "std.Nat.one-mul",
     "name": "one-mul",
     "area": "Nat",
     "module": "std.Nat",
@@ -7756,7 +7756,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-add@122",
+    "id": "std.Nat.mul-add",
     "name": "mul-add",
     "area": "Nat",
     "module": "std.Nat",
@@ -7785,7 +7785,7 @@
     }
   },
   {
-    "id": "std.Nat.add-mul@127",
+    "id": "std.Nat.add-mul",
     "name": "add-mul",
     "area": "Nat",
     "module": "std.Nat",
@@ -7814,7 +7814,7 @@
     }
   },
   {
-    "id": "std.Nat.mul_assoc@135",
+    "id": "std.Nat.mul_assoc",
     "name": "mul_assoc",
     "area": "Nat",
     "module": "std.Nat",
@@ -7842,7 +7842,7 @@
     }
   },
   {
-    "id": "std.Nat.two-mul@140",
+    "id": "std.Nat.two-mul",
     "name": "two-mul",
     "area": "Nat",
     "module": "std.Nat",
@@ -7872,7 +7872,7 @@
     }
   },
   {
-    "id": "std.Nat.mul_left_comm@145",
+    "id": "std.Nat.mul_left_comm",
     "name": "mul_left_comm",
     "area": "Nat",
     "module": "std.Nat",
@@ -7900,7 +7900,7 @@
     }
   },
   {
-    "id": "std.Nat.mul_right_comm@148",
+    "id": "std.Nat.mul_right_comm",
     "name": "mul_right_comm",
     "area": "Nat",
     "module": "std.Nat",
@@ -7928,7 +7928,7 @@
     }
   },
   {
-    "id": "std.Nat.three-mul@152",
+    "id": "std.Nat.three-mul",
     "name": "three-mul",
     "area": "Nat",
     "module": "std.Nat",
@@ -7958,7 +7958,7 @@
     }
   },
   {
-    "id": "std.Nat.dec_suc@178",
+    "id": "std.Nat.dec_suc",
     "name": "dec_suc",
     "area": "Nat",
     "module": "std.Nat",
@@ -7979,7 +7979,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.ℕ_set@190",
+    "id": "std.Nat.ℕ_set",
     "name": "ℕ_set",
     "area": "Nat",
     "module": "std.Nat",
@@ -8006,7 +8006,7 @@
     }
   },
   {
-    "id": "std.Nat.suc_inj@195",
+    "id": "std.Nat.suc_inj",
     "name": "suc_inj",
     "area": "Nat",
     "module": "std.Nat",
@@ -8034,7 +8034,7 @@
     }
   },
   {
-    "id": "std.Nat.le_of_suc-le-suc@224",
+    "id": "std.Nat.le_of_suc-le-suc",
     "name": "le_of_suc-le-suc",
     "area": "Nat",
     "module": "std.Nat",
@@ -8062,7 +8062,7 @@
     }
   },
   {
-    "id": "std.Nat.not-suc-le-zero@227",
+    "id": "std.Nat.not-suc-le-zero",
     "name": "not-suc-le-zero",
     "area": "Nat",
     "module": "std.Nat",
@@ -8092,7 +8092,7 @@
     }
   },
   {
-    "id": "std.Nat.suc-le-suc_iff@231",
+    "id": "std.Nat.suc-le-suc_iff",
     "name": "suc-le-suc_iff",
     "area": "Nat",
     "module": "std.Nat",
@@ -8121,7 +8121,7 @@
     }
   },
   {
-    "id": "std.Nat.le_prop@235",
+    "id": "std.Nat.le_prop",
     "name": "le_prop",
     "area": "Nat",
     "module": "std.Nat",
@@ -8149,7 +8149,7 @@
     }
   },
   {
-    "id": "std.Nat.Fin-val_path@239",
+    "id": "std.Nat.Fin-val_path",
     "name": "Fin-val_path",
     "area": "Nat",
     "module": "std.Nat",
@@ -8177,7 +8177,7 @@
     }
   },
   {
-    "id": "std.Nat.go@247",
+    "id": "std.Nat.go~9048e81069",
     "name": "go",
     "area": "Nat",
     "module": "std.Nat",
@@ -8200,7 +8200,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.le_refl@252",
+    "id": "std.Nat.le_refl",
     "name": "le_refl",
     "area": "Nat",
     "module": "std.Nat",
@@ -8227,7 +8227,7 @@
     }
   },
   {
-    "id": "std.Nat.le_of_eq@259",
+    "id": "std.Nat.le_of_eq",
     "name": "le_of_eq",
     "area": "Nat",
     "module": "std.Nat",
@@ -8255,7 +8255,7 @@
     }
   },
   {
-    "id": "std.Nat.eq-or-lt_of_le@265",
+    "id": "std.Nat.eq-or-lt_of_le",
     "name": "eq-or-lt_of_le",
     "area": "Nat",
     "module": "std.Nat",
@@ -8285,7 +8285,7 @@
     }
   },
   {
-    "id": "std.Nat.bump@270",
+    "id": "std.Nat.bump",
     "name": "bump",
     "area": "Nat",
     "module": "std.Nat",
@@ -8307,7 +8307,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.le_step@275",
+    "id": "std.Nat.le_step",
     "name": "le_step",
     "area": "Nat",
     "module": "std.Nat",
@@ -8335,7 +8335,7 @@
     }
   },
   {
-    "id": "std.Nat.le-suc@279",
+    "id": "std.Nat.le-suc",
     "name": "le-suc",
     "area": "Nat",
     "module": "std.Nat",
@@ -8363,7 +8363,7 @@
     }
   },
   {
-    "id": "std.Nat.le_of_suc-le@282",
+    "id": "std.Nat.le_of_suc-le",
     "name": "le_of_suc-le",
     "area": "Nat",
     "module": "std.Nat",
@@ -8391,7 +8391,7 @@
     }
   },
   {
-    "id": "std.Nat.le_trans@286",
+    "id": "std.Nat.le_trans",
     "name": "le_trans",
     "area": "Nat",
     "module": "std.Nat",
@@ -8418,7 +8418,7 @@
     }
   },
   {
-    "id": "std.Nat.le_antisymm@290",
+    "id": "std.Nat.le_antisymm",
     "name": "le_antisymm",
     "area": "Nat",
     "module": "std.Nat",
@@ -8446,7 +8446,7 @@
     }
   },
   {
-    "id": "std.Nat.lt-suc_self@304",
+    "id": "std.Nat.lt-suc_self",
     "name": "lt-suc_self",
     "area": "Nat",
     "module": "std.Nat",
@@ -8474,7 +8474,7 @@
     }
   },
   {
-    "id": "std.Nat.zero-lt-suc@307",
+    "id": "std.Nat.zero-lt-suc",
     "name": "zero-lt-suc",
     "area": "Nat",
     "module": "std.Nat",
@@ -8503,7 +8503,7 @@
     }
   },
   {
-    "id": "std.Nat.not-suc-le_self@310",
+    "id": "std.Nat.not-suc-le_self",
     "name": "not-suc-le_self",
     "area": "Nat",
     "module": "std.Nat",
@@ -8532,7 +8532,7 @@
     }
   },
   {
-    "id": "std.Nat.lt_irrefl@314",
+    "id": "std.Nat.lt_irrefl",
     "name": "lt_irrefl",
     "area": "Nat",
     "module": "std.Nat",
@@ -8560,7 +8560,7 @@
     }
   },
   {
-    "id": "std.Nat.le_of_lt@318",
+    "id": "std.Nat.le_of_lt",
     "name": "le_of_lt",
     "area": "Nat",
     "module": "std.Nat",
@@ -8588,7 +8588,7 @@
     }
   },
   {
-    "id": "std.Nat.lt_of_lt_of_le@321",
+    "id": "std.Nat.lt_of_lt_of_le",
     "name": "lt_of_lt_of_le",
     "area": "Nat",
     "module": "std.Nat",
@@ -8616,7 +8616,7 @@
     }
   },
   {
-    "id": "std.Nat.lt_of_le_of_lt@324",
+    "id": "std.Nat.lt_of_le_of_lt",
     "name": "lt_of_le_of_lt",
     "area": "Nat",
     "module": "std.Nat",
@@ -8644,7 +8644,7 @@
     }
   },
   {
-    "id": "std.Nat.dec_le@328",
+    "id": "std.Nat.dec_le",
     "name": "dec_le",
     "area": "Nat",
     "module": "std.Nat",
@@ -8672,7 +8672,7 @@
     }
   },
   {
-    "id": "std.Nat.up@333",
+    "id": "std.Nat.up~f55484838e",
     "name": "up",
     "area": "Nat",
     "module": "std.Nat",
@@ -8694,7 +8694,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.dec_lt@337",
+    "id": "std.Nat.dec_lt",
     "name": "dec_lt",
     "area": "Nat",
     "module": "std.Nat",
@@ -8722,7 +8722,7 @@
     }
   },
   {
-    "id": "std.Nat.lt_of_not-le@341",
+    "id": "std.Nat.lt_of_not-le",
     "name": "lt_of_not-le",
     "area": "Nat",
     "module": "std.Nat",
@@ -8751,7 +8751,7 @@
     }
   },
   {
-    "id": "std.Nat.not-le_of_lt@347",
+    "id": "std.Nat.not-le_of_lt",
     "name": "not-le_of_lt",
     "area": "Nat",
     "module": "std.Nat",
@@ -8780,7 +8780,7 @@
     }
   },
   {
-    "id": "std.Nat.le_total@351",
+    "id": "std.Nat.le_total",
     "name": "le_total",
     "area": "Nat",
     "module": "std.Nat",
@@ -8808,7 +8808,7 @@
     }
   },
   {
-    "id": "std.Nat.split@354",
+    "id": "std.Nat.split",
     "name": "split",
     "area": "Nat",
     "module": "std.Nat",
@@ -8830,7 +8830,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.le-add_right@360",
+    "id": "std.Nat.le-add_right",
     "name": "le-add_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -8858,7 +8858,7 @@
     }
   },
   {
-    "id": "std.Nat.le_intro@364",
+    "id": "std.Nat.le_intro",
     "name": "le_intro",
     "area": "Nat",
     "module": "std.Nat",
@@ -8887,7 +8887,7 @@
     }
   },
   {
-    "id": "std.Nat.le_dest@367",
+    "id": "std.Nat.le_dest",
     "name": "le_dest",
     "area": "Nat",
     "module": "std.Nat",
@@ -8917,7 +8917,7 @@
     }
   },
   {
-    "id": "std.Nat.pos_of_ne-zero@372",
+    "id": "std.Nat.pos_of_ne-zero",
     "name": "pos_of_ne-zero",
     "area": "Nat",
     "module": "std.Nat",
@@ -8946,7 +8946,7 @@
     }
   },
   {
-    "id": "std.Nat.one-le_iff_ne-zero@376",
+    "id": "std.Nat.one-le_iff_ne-zero",
     "name": "one-le_iff_ne-zero",
     "area": "Nat",
     "module": "std.Nat",
@@ -8977,7 +8977,7 @@
     }
   },
   {
-    "id": "std.Nat.pos-ne@379",
+    "id": "std.Nat.pos-ne",
     "name": "pos-ne",
     "area": "Nat",
     "module": "std.Nat",
@@ -8999,7 +8999,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.suc-pred-eq_of_pos@382",
+    "id": "std.Nat.suc-pred-eq_of_pos",
     "name": "suc-pred-eq_of_pos",
     "area": "Nat",
     "module": "std.Nat",
@@ -9030,7 +9030,7 @@
     }
   },
   {
-    "id": "std.Nat.suc-pred-eq_of_ne-zero@385",
+    "id": "std.Nat.suc-pred-eq_of_ne-zero",
     "name": "suc-pred-eq_of_ne-zero",
     "area": "Nat",
     "module": "std.Nat",
@@ -9061,7 +9061,7 @@
     }
   },
   {
-    "id": "std.Nat.add_right_comm@389",
+    "id": "std.Nat.add_right_comm",
     "name": "add_right_comm",
     "area": "Nat",
     "module": "std.Nat",
@@ -9089,7 +9089,7 @@
     }
   },
   {
-    "id": "std.Nat.add_right_cancel@395",
+    "id": "std.Nat.add_right_cancel",
     "name": "add_right_cancel",
     "area": "Nat",
     "module": "std.Nat",
@@ -9117,7 +9117,7 @@
     }
   },
   {
-    "id": "std.Nat.add_left_cancel@399",
+    "id": "std.Nat.add_left_cancel",
     "name": "add_left_cancel",
     "area": "Nat",
     "module": "std.Nat",
@@ -9145,7 +9145,7 @@
     }
   },
   {
-    "id": "std.Nat.eq_of_mul-eq-mul_left@408",
+    "id": "std.Nat.eq_of_mul-eq-mul_left",
     "name": "eq_of_mul-eq-mul_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -9175,7 +9175,7 @@
     }
   },
   {
-    "id": "std.Nat.eq_of_mul-eq-mul_right@416",
+    "id": "std.Nat.eq_of_mul-eq-mul_right",
     "name": "eq_of_mul-eq-mul_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -9205,7 +9205,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-eq-zero@419",
+    "id": "std.Nat.mul-eq-zero",
     "name": "mul-eq-zero",
     "area": "Nat",
     "module": "std.Nat",
@@ -9236,7 +9236,7 @@
     }
   },
   {
-    "id": "std.Nat.to@424",
+    "id": "std.Nat.to~bdef9fb921",
     "name": "to",
     "area": "Nat",
     "module": "std.Nat",
@@ -9258,7 +9258,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.suc-sub-suc@436",
+    "id": "std.Nat.suc-sub-suc",
     "name": "suc-sub-suc",
     "area": "Nat",
     "module": "std.Nat",
@@ -9287,7 +9287,7 @@
     }
   },
   {
-    "id": "std.Nat.sub-lt_left_of_lt-add@442",
+    "id": "std.Nat.sub-lt_left_of_lt-add",
     "name": "sub-lt_left_of_lt-add",
     "area": "Nat",
     "module": "std.Nat",
@@ -9317,7 +9317,7 @@
     }
   },
   {
-    "id": "std.Nat.sub_self@451",
+    "id": "std.Nat.sub_self",
     "name": "sub_self",
     "area": "Nat",
     "module": "std.Nat",
@@ -9346,7 +9346,7 @@
     }
   },
   {
-    "id": "std.Nat.zero-sub@455",
+    "id": "std.Nat.zero-sub",
     "name": "zero-sub",
     "area": "Nat",
     "module": "std.Nat",
@@ -9375,7 +9375,7 @@
     }
   },
   {
-    "id": "std.Nat.add-sub_cancel@460",
+    "id": "std.Nat.add-sub_cancel",
     "name": "add-sub_cancel",
     "area": "Nat",
     "module": "std.Nat",
@@ -9404,7 +9404,7 @@
     }
   },
   {
-    "id": "std.Nat.add-sub_cancel_left@464",
+    "id": "std.Nat.add-sub_cancel_left",
     "name": "add-sub_cancel_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -9433,7 +9433,7 @@
     }
   },
   {
-    "id": "std.Nat.sub-eq-zero_of_le@468",
+    "id": "std.Nat.sub-eq-zero_of_le",
     "name": "sub-eq-zero_of_le",
     "area": "Nat",
     "module": "std.Nat",
@@ -9463,7 +9463,7 @@
     }
   },
   {
-    "id": "std.Nat.le_of_sub-eq-zero@472",
+    "id": "std.Nat.le_of_sub-eq-zero",
     "name": "le_of_sub-eq-zero",
     "area": "Nat",
     "module": "std.Nat",
@@ -9493,7 +9493,7 @@
     }
   },
   {
-    "id": "std.Nat.sub-eq-zero_iff_le@478",
+    "id": "std.Nat.sub-eq-zero_iff_le",
     "name": "sub-eq-zero_iff_le",
     "area": "Nat",
     "module": "std.Nat",
@@ -9524,7 +9524,7 @@
     }
   },
   {
-    "id": "std.Nat.sub-add_cancel@483",
+    "id": "std.Nat.sub-add_cancel",
     "name": "sub-add_cancel",
     "area": "Nat",
     "module": "std.Nat",
@@ -9554,7 +9554,7 @@
     }
   },
   {
-    "id": "std.Nat.eq@490",
+    "id": "std.Nat.eq",
     "name": "eq",
     "area": "Nat",
     "module": "std.Nat",
@@ -9576,7 +9576,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.add-sub_of_le@493",
+    "id": "std.Nat.add-sub_of_le",
     "name": "add-sub_of_le",
     "area": "Nat",
     "module": "std.Nat",
@@ -9606,7 +9606,7 @@
     }
   },
   {
-    "id": "std.Nat.sub-add-eq@499",
+    "id": "std.Nat.sub-add-eq",
     "name": "sub-add-eq",
     "area": "Nat",
     "module": "std.Nat",
@@ -9635,7 +9635,7 @@
     }
   },
   {
-    "id": "std.Nat.sub_right_comm@503",
+    "id": "std.Nat.sub_right_comm",
     "name": "sub_right_comm",
     "area": "Nat",
     "module": "std.Nat",
@@ -9663,7 +9663,7 @@
     }
   },
   {
-    "id": "std.Nat.add-sub_assoc@506",
+    "id": "std.Nat.add-sub_assoc",
     "name": "add-sub_assoc",
     "area": "Nat",
     "module": "std.Nat",
@@ -9693,7 +9693,7 @@
     }
   },
   {
-    "id": "std.Nat.eq-sub_of_add-eq@511",
+    "id": "std.Nat.eq-sub_of_add-eq",
     "name": "eq-sub_of_add-eq",
     "area": "Nat",
     "module": "std.Nat",
@@ -9722,7 +9722,7 @@
     }
   },
   {
-    "id": "std.Nat.sub-pos_iff_lt@514",
+    "id": "std.Nat.sub-pos_iff_lt",
     "name": "sub-pos_iff_lt",
     "area": "Nat",
     "module": "std.Nat",
@@ -9752,7 +9752,7 @@
     }
   },
   {
-    "id": "std.Nat.pow-succ'@530",
+    "id": "std.Nat.pow-succ'",
     "name": "pow-succ'",
     "area": "Nat",
     "module": "std.Nat",
@@ -9782,7 +9782,7 @@
     }
   },
   {
-    "id": "std.Nat.pow-add@534",
+    "id": "std.Nat.pow-add",
     "name": "pow-add",
     "area": "Nat",
     "module": "std.Nat",
@@ -9812,7 +9812,7 @@
     }
   },
   {
-    "id": "std.Nat.two-pow-succ@539",
+    "id": "std.Nat.two-pow-succ",
     "name": "two-pow-succ",
     "area": "Nat",
     "module": "std.Nat",
@@ -9843,7 +9843,7 @@
     }
   },
   {
-    "id": "std.Nat.le-suc_iff@558",
+    "id": "std.Nat.le-suc_iff",
     "name": "le-suc_iff",
     "area": "Nat",
     "module": "std.Nat",
@@ -9874,7 +9874,7 @@
     }
   },
   {
-    "id": "std.Nat.turn@561",
+    "id": "std.Nat.turn",
     "name": "turn",
     "area": "Nat",
     "module": "std.Nat",
@@ -9898,7 +9898,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.back@565",
+    "id": "std.Nat.back",
     "name": "back",
     "area": "Nat",
     "module": "std.Nat",
@@ -9921,7 +9921,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.le-add_left@570",
+    "id": "std.Nat.le-add_left",
     "name": "le-add_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -9949,7 +9949,7 @@
     }
   },
   {
-    "id": "std.Nat.lt_trans@574",
+    "id": "std.Nat.lt_trans",
     "name": "lt_trans",
     "area": "Nat",
     "module": "std.Nat",
@@ -9976,7 +9976,7 @@
     }
   },
   {
-    "id": "std.Nat.ne_of_gt@577",
+    "id": "std.Nat.ne_of_gt",
     "name": "ne_of_gt",
     "area": "Nat",
     "module": "std.Nat",
@@ -10004,7 +10004,7 @@
     }
   },
   {
-    "id": "std.Nat.ne_of_lt@580",
+    "id": "std.Nat.ne_of_lt",
     "name": "ne_of_lt",
     "area": "Nat",
     "module": "std.Nat",
@@ -10032,7 +10032,7 @@
     }
   },
   {
-    "id": "std.Nat.le-pred_of_lt@585",
+    "id": "std.Nat.le-pred_of_lt",
     "name": "le-pred_of_lt",
     "area": "Nat",
     "module": "std.Nat",
@@ -10061,7 +10061,7 @@
     }
   },
   {
-    "id": "std.Nat.suc-lt_of_lt-pred@588",
+    "id": "std.Nat.suc-lt_of_lt-pred",
     "name": "suc-lt_of_lt-pred",
     "area": "Nat",
     "module": "std.Nat",
@@ -10090,7 +10090,7 @@
     }
   },
   {
-    "id": "std.Nat.pred-le@594",
+    "id": "std.Nat.pred-le",
     "name": "pred-le",
     "area": "Nat",
     "module": "std.Nat",
@@ -10118,7 +10118,7 @@
     }
   },
   {
-    "id": "std.Nat.sub-le@598",
+    "id": "std.Nat.sub-le",
     "name": "sub-le",
     "area": "Nat",
     "module": "std.Nat",
@@ -10146,7 +10146,7 @@
     }
   },
   {
-    "id": "std.Nat.pred-le-pred@603",
+    "id": "std.Nat.pred-le-pred",
     "name": "pred-le-pred",
     "area": "Nat",
     "module": "std.Nat",
@@ -10174,7 +10174,7 @@
     }
   },
   {
-    "id": "std.Nat.sub-le-sub_left@608",
+    "id": "std.Nat.sub-le-sub_left",
     "name": "sub-le-sub_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -10202,7 +10202,7 @@
     }
   },
   {
-    "id": "std.Nat.sub-one-sub-lt_of_lt@612",
+    "id": "std.Nat.sub-one-sub-lt_of_lt",
     "name": "sub-one-sub-lt_of_lt",
     "area": "Nat",
     "module": "std.Nat",
@@ -10231,7 +10231,7 @@
     }
   },
   {
-    "id": "std.Nat.add-le-add_iff_right@617",
+    "id": "std.Nat.add-le-add_iff_right",
     "name": "add-le-add_iff_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -10260,7 +10260,7 @@
     }
   },
   {
-    "id": "std.Nat.add-lt-add_iff_right@622",
+    "id": "std.Nat.add-lt-add_iff_right",
     "name": "add-lt-add_iff_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -10289,7 +10289,7 @@
     }
   },
   {
-    "id": "std.Nat.add-le-add@630",
+    "id": "std.Nat.add-le-add",
     "name": "add-le-add",
     "area": "Nat",
     "module": "std.Nat",
@@ -10317,7 +10317,7 @@
     }
   },
   {
-    "id": "std.Nat.add-lt-add_of_lt_of_le@637",
+    "id": "std.Nat.add-lt-add_of_lt_of_le",
     "name": "add-lt-add_of_lt_of_le",
     "area": "Nat",
     "module": "std.Nat",
@@ -10346,7 +10346,7 @@
     }
   },
   {
-    "id": "std.Nat.add-lt-add_of_le_of_lt@642",
+    "id": "std.Nat.add-lt-add_of_le_of_lt",
     "name": "add-lt-add_of_le_of_lt",
     "area": "Nat",
     "module": "std.Nat",
@@ -10375,7 +10375,7 @@
     }
   },
   {
-    "id": "std.Nat.add-pos_iff@647",
+    "id": "std.Nat.add-pos_iff",
     "name": "add-pos_iff",
     "area": "Nat",
     "module": "std.Nat",
@@ -10406,7 +10406,7 @@
     }
   },
   {
-    "id": "std.Nat.le_prop_refl@652",
+    "id": "std.Nat.le_prop_refl",
     "name": "le_prop_refl",
     "area": "Nat",
     "module": "std.Nat",
@@ -10436,7 +10436,7 @@
     }
   },
   {
-    "id": "std.Nat.one-le-mul@656",
+    "id": "std.Nat.one-le-mul",
     "name": "one-le-mul",
     "area": "Nat",
     "module": "std.Nat",
@@ -10465,7 +10465,7 @@
     }
   },
   {
-    "id": "std.Nat.one-le-pow@660",
+    "id": "std.Nat.one-le-pow",
     "name": "one-le-pow",
     "area": "Nat",
     "module": "std.Nat",
@@ -10496,7 +10496,7 @@
     }
   },
   {
-    "id": "std.Nat.suc-min-suc@671",
+    "id": "std.Nat.suc-min-suc",
     "name": "suc-min-suc",
     "area": "Nat",
     "module": "std.Nat",
@@ -10525,7 +10525,7 @@
     }
   },
   {
-    "id": "std.Nat.min-zero@675",
+    "id": "std.Nat.min-zero",
     "name": "min-zero",
     "area": "Nat",
     "module": "std.Nat",
@@ -10554,7 +10554,7 @@
     }
   },
   {
-    "id": "std.Nat.min-le_left@679",
+    "id": "std.Nat.min-le_left",
     "name": "min-le_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -10582,7 +10582,7 @@
     }
   },
   {
-    "id": "std.Nat.min-le_right@684",
+    "id": "std.Nat.min-le_right",
     "name": "min-le_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -10610,7 +10610,7 @@
     }
   },
   {
-    "id": "std.Nat.le-max_left@695",
+    "id": "std.Nat.le-max_left",
     "name": "le-max_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -10638,7 +10638,7 @@
     }
   },
   {
-    "id": "std.Nat.le-max_right@700",
+    "id": "std.Nat.le-max_right",
     "name": "le-max_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -10666,7 +10666,7 @@
     }
   },
   {
-    "id": "std.Nat.min_comm@712",
+    "id": "std.Nat.min_comm",
     "name": "min_comm",
     "area": "Nat",
     "module": "std.Nat",
@@ -10694,7 +10694,7 @@
     }
   },
   {
-    "id": "std.Nat.max_comm@718",
+    "id": "std.Nat.max_comm",
     "name": "max_comm",
     "area": "Nat",
     "module": "std.Nat",
@@ -10722,7 +10722,7 @@
     }
   },
   {
-    "id": "std.Nat.le-min@724",
+    "id": "std.Nat.le-min",
     "name": "le-min",
     "area": "Nat",
     "module": "std.Nat",
@@ -10750,7 +10750,7 @@
     }
   },
   {
-    "id": "std.Nat.max-le@728",
+    "id": "std.Nat.max-le",
     "name": "max-le",
     "area": "Nat",
     "module": "std.Nat",
@@ -10778,7 +10778,7 @@
     }
   },
   {
-    "id": "std.Nat.max-zero@733",
+    "id": "std.Nat.max-zero",
     "name": "max-zero",
     "area": "Nat",
     "module": "std.Nat",
@@ -10807,7 +10807,7 @@
     }
   },
   {
-    "id": "std.Nat.min-eq_left@737",
+    "id": "std.Nat.min-eq_left",
     "name": "min-eq_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -10836,7 +10836,7 @@
     }
   },
   {
-    "id": "std.Nat.min-eq_right@741",
+    "id": "std.Nat.min-eq_right",
     "name": "min-eq_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -10865,7 +10865,7 @@
     }
   },
   {
-    "id": "std.Nat.max-eq_left@747",
+    "id": "std.Nat.max-eq_left",
     "name": "max-eq_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -10894,7 +10894,7 @@
     }
   },
   {
-    "id": "std.Nat.max-eq_right@751",
+    "id": "std.Nat.max-eq_right",
     "name": "max-eq_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -10923,7 +10923,7 @@
     }
   },
   {
-    "id": "std.Nat.sub-add-eq-max@755",
+    "id": "std.Nat.sub-add-eq-max",
     "name": "sub-add-eq-max",
     "area": "Nat",
     "module": "std.Nat",
@@ -10953,7 +10953,7 @@
     }
   },
   {
-    "id": "std.Nat.sub-add-min_cancel@761",
+    "id": "std.Nat.sub-add-min_cancel",
     "name": "sub-add-min_cancel",
     "area": "Nat",
     "module": "std.Nat",
@@ -10983,7 +10983,7 @@
     }
   },
   {
-    "id": "std.Nat.add-min-add_right@767",
+    "id": "std.Nat.add-min-add_right",
     "name": "add-min-add_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -11012,7 +11012,7 @@
     }
   },
   {
-    "id": "std.Nat.add-max-add_right@771",
+    "id": "std.Nat.add-max-add_right",
     "name": "add-max-add_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -11041,7 +11041,7 @@
     }
   },
   {
-    "id": "std.Nat.max-add-min@775",
+    "id": "std.Nat.max-add-min",
     "name": "max-add-min",
     "area": "Nat",
     "module": "std.Nat",
@@ -11071,7 +11071,7 @@
     }
   },
   {
-    "id": "std.Nat.max-min_distrib_left@783",
+    "id": "std.Nat.max-min_distrib_left",
     "name": "max-min_distrib_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -11100,7 +11100,7 @@
     }
   },
   {
-    "id": "std.Nat.mod_helper-le@819",
+    "id": "std.Nat.mod_helper-le",
     "name": "mod_helper-le",
     "area": "Nat",
     "module": "std.Nat",
@@ -11130,7 +11130,7 @@
     }
   },
   {
-    "id": "std.Nat.mod_helper-id@824",
+    "id": "std.Nat.mod_helper-id",
     "name": "mod_helper-id",
     "area": "Nat",
     "module": "std.Nat",
@@ -11152,7 +11152,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.mod_helper_wrap@829",
+    "id": "std.Nat.mod_helper_wrap",
     "name": "mod_helper_wrap",
     "area": "Nat",
     "module": "std.Nat",
@@ -11174,7 +11174,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.mod_helper-le_arg@833",
+    "id": "std.Nat.mod_helper-le_arg",
     "name": "mod_helper-le_arg",
     "area": "Nat",
     "module": "std.Nat",
@@ -11195,7 +11195,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.zero-mod@844",
+    "id": "std.Nat.zero-mod",
     "name": "zero-mod",
     "area": "Nat",
     "module": "std.Nat",
@@ -11224,7 +11224,7 @@
     }
   },
   {
-    "id": "std.Nat.mod-zero@847",
+    "id": "std.Nat.mod-zero",
     "name": "mod-zero",
     "area": "Nat",
     "module": "std.Nat",
@@ -11253,7 +11253,7 @@
     }
   },
   {
-    "id": "std.Nat.mod-lt@851",
+    "id": "std.Nat.mod-lt",
     "name": "mod-lt",
     "area": "Nat",
     "module": "std.Nat",
@@ -11282,7 +11282,7 @@
     }
   },
   {
-    "id": "std.Nat.mod-eq_of_lt@856",
+    "id": "std.Nat.mod-eq_of_lt",
     "name": "mod-eq_of_lt",
     "area": "Nat",
     "module": "std.Nat",
@@ -11311,7 +11311,7 @@
     }
   },
   {
-    "id": "std.Nat.mod_self@862",
+    "id": "std.Nat.mod_self",
     "name": "mod_self",
     "area": "Nat",
     "module": "std.Nat",
@@ -11340,7 +11340,7 @@
     }
   },
   {
-    "id": "std.Nat.mod-le@866",
+    "id": "std.Nat.mod-le",
     "name": "mod-le",
     "area": "Nat",
     "module": "std.Nat",
@@ -11368,7 +11368,7 @@
     }
   },
   {
-    "id": "std.Nat.mod-one@871",
+    "id": "std.Nat.mod-one",
     "name": "mod-one",
     "area": "Nat",
     "module": "std.Nat",
@@ -11398,7 +11398,7 @@
     }
   },
   {
-    "id": "std.Nat.mod_helper_step@880",
+    "id": "std.Nat.mod_helper_step",
     "name": "mod_helper_step",
     "area": "Nat",
     "module": "std.Nat",
@@ -11421,7 +11421,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.suc-mod@891",
+    "id": "std.Nat.suc-mod",
     "name": "suc-mod",
     "area": "Nat",
     "module": "std.Nat",
@@ -11450,7 +11450,7 @@
     }
   },
   {
-    "id": "std.Nat.mod-mod@896",
+    "id": "std.Nat.mod-mod",
     "name": "mod-mod",
     "area": "Nat",
     "module": "std.Nat",
@@ -11478,7 +11478,7 @@
     }
   },
   {
-    "id": "std.Nat.mod-suc@900",
+    "id": "std.Nat.mod-suc",
     "name": "mod-suc",
     "area": "Nat",
     "module": "std.Nat",
@@ -11507,7 +11507,7 @@
     }
   },
   {
-    "id": "std.Nat.mod-add-mod@903",
+    "id": "std.Nat.mod-add-mod",
     "name": "mod-add-mod",
     "area": "Nat",
     "module": "std.Nat",
@@ -11536,7 +11536,7 @@
     }
   },
   {
-    "id": "std.Nat.add-mod-mod@908",
+    "id": "std.Nat.add-mod-mod",
     "name": "add-mod-mod",
     "area": "Nat",
     "module": "std.Nat",
@@ -11565,7 +11565,7 @@
     }
   },
   {
-    "id": "std.Nat.add-mod@914",
+    "id": "std.Nat.add-mod",
     "name": "add-mod",
     "area": "Nat",
     "module": "std.Nat",
@@ -11594,7 +11594,7 @@
     }
   },
   {
-    "id": "std.Nat.add-mod_right@917",
+    "id": "std.Nat.add-mod_right",
     "name": "add-mod_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -11623,7 +11623,7 @@
     }
   },
   {
-    "id": "std.Nat.add-mod_left@920",
+    "id": "std.Nat.add-mod_left",
     "name": "add-mod_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -11652,7 +11652,7 @@
     }
   },
   {
-    "id": "std.Nat.mod-eq-sub-mod@923",
+    "id": "std.Nat.mod-eq-sub-mod",
     "name": "mod-eq-sub-mod",
     "area": "Nat",
     "module": "std.Nat",
@@ -11682,7 +11682,7 @@
     }
   },
   {
-    "id": "std.Nat.eq-zero-or-pos@933",
+    "id": "std.Nat.eq-zero-or-pos",
     "name": "eq-zero-or-pos",
     "area": "Nat",
     "module": "std.Nat",
@@ -11712,7 +11712,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-le-mul_left@938",
+    "id": "std.Nat.mul-le-mul_left",
     "name": "mul-le-mul_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -11740,7 +11740,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-le-mul_right@943",
+    "id": "std.Nat.mul-le-mul_right",
     "name": "mul-le-mul_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -11768,7 +11768,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-lt-mul_of_pos_left@948",
+    "id": "std.Nat.mul-lt-mul_of_pos_left",
     "name": "mul-lt-mul_of_pos_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -11797,7 +11797,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-lt-mul_of_pos_right@953",
+    "id": "std.Nat.mul-lt-mul_of_pos_right",
     "name": "mul-lt-mul_of_pos_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -11826,7 +11826,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-pos@958",
+    "id": "std.Nat.mul-pos",
     "name": "mul-pos",
     "area": "Nat",
     "module": "std.Nat",
@@ -11855,7 +11855,7 @@
     }
   },
   {
-    "id": "std.Nat.le_of_mul-le-mul_left@963",
+    "id": "std.Nat.le_of_mul-le-mul_left",
     "name": "le_of_mul-le-mul_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -11885,7 +11885,7 @@
     }
   },
   {
-    "id": "std.Nat.decide@966",
+    "id": "std.Nat.decide~fe3623655e",
     "name": "decide",
     "area": "Nat",
     "module": "std.Nat",
@@ -11906,7 +11906,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.le_of_mul-le-mul_right@971",
+    "id": "std.Nat.le_of_mul-le-mul_right",
     "name": "le_of_mul-le-mul_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -11936,7 +11936,7 @@
     }
   },
   {
-    "id": "std.Nat.lt_of_mul-lt-mul_left@977",
+    "id": "std.Nat.lt_of_mul-lt-mul_left",
     "name": "lt_of_mul-lt-mul_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -11964,7 +11964,7 @@
     }
   },
   {
-    "id": "std.Nat.decide@980",
+    "id": "std.Nat.decide~b3f3fe340b",
     "name": "decide",
     "area": "Nat",
     "module": "std.Nat",
@@ -11986,7 +11986,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.lt_of_mul-lt-mul_right@984",
+    "id": "std.Nat.lt_of_mul-lt-mul_right",
     "name": "lt_of_mul-lt-mul_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -12014,7 +12014,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-le-mul@992",
+    "id": "std.Nat.mul-le-mul",
     "name": "mul-le-mul",
     "area": "Nat",
     "module": "std.Nat",
@@ -12042,7 +12042,7 @@
     }
   },
   {
-    "id": "std.Nat.le-mul_of_pos_right@995",
+    "id": "std.Nat.le-mul_of_pos_right",
     "name": "le-mul_of_pos_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -12072,7 +12072,7 @@
     }
   },
   {
-    "id": "std.Nat.pow-le-pow_left@998",
+    "id": "std.Nat.pow-le-pow_left",
     "name": "pow-le-pow_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -12100,7 +12100,7 @@
     }
   },
   {
-    "id": "std.Nat.pow-le-pow_right@1002",
+    "id": "std.Nat.pow-le-pow_right",
     "name": "pow-le-pow_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -12130,7 +12130,7 @@
     }
   },
   {
-    "id": "std.Nat.pow-lt-pow_left@1006",
+    "id": "std.Nat.pow-lt-pow_left",
     "name": "pow-lt-pow_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -12160,7 +12160,7 @@
     }
   },
   {
-    "id": "std.Nat.div_helper_acc@1031",
+    "id": "std.Nat.div_helper_acc",
     "name": "div_helper_acc",
     "area": "Nat",
     "module": "std.Nat",
@@ -12181,7 +12181,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.div_helper-id@1037",
+    "id": "std.Nat.div_helper-id",
     "name": "div_helper-id",
     "area": "Nat",
     "module": "std.Nat",
@@ -12202,7 +12202,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.div_helper_shift@1043",
+    "id": "std.Nat.div_helper_shift",
     "name": "div_helper_shift",
     "area": "Nat",
     "module": "std.Nat",
@@ -12224,7 +12224,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.helpers_sum@1047",
+    "id": "std.Nat.helpers_sum",
     "name": "helpers_sum",
     "area": "Nat",
     "module": "std.Nat",
@@ -12248,7 +12248,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.div-suc-eq@1063",
+    "id": "std.Nat.div-suc-eq",
     "name": "div-suc-eq",
     "area": "Nat",
     "module": "std.Nat",
@@ -12271,7 +12271,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.mod-suc-eq@1067",
+    "id": "std.Nat.mod-suc-eq",
     "name": "mod-suc-eq",
     "area": "Nat",
     "module": "std.Nat",
@@ -12294,7 +12294,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.mod-add-div'@1074",
+    "id": "std.Nat.mod-add-div'",
     "name": "mod-add-div'",
     "area": "Nat",
     "module": "std.Nat",
@@ -12325,7 +12325,7 @@
     }
   },
   {
-    "id": "std.Nat.mod-add-div@1081",
+    "id": "std.Nat.mod-add-div",
     "name": "mod-add-div",
     "area": "Nat",
     "module": "std.Nat",
@@ -12356,7 +12356,7 @@
     }
   },
   {
-    "id": "std.Nat.div-add-mod@1084",
+    "id": "std.Nat.div-add-mod",
     "name": "div-add-mod",
     "area": "Nat",
     "module": "std.Nat",
@@ -12387,7 +12387,7 @@
     }
   },
   {
-    "id": "std.Nat.div-add-mod'@1087",
+    "id": "std.Nat.div-add-mod'",
     "name": "div-add-mod'",
     "area": "Nat",
     "module": "std.Nat",
@@ -12418,7 +12418,7 @@
     }
   },
   {
-    "id": "std.Nat.mod_def@1090",
+    "id": "std.Nat.mod_def",
     "name": "mod_def",
     "area": "Nat",
     "module": "std.Nat",
@@ -12449,7 +12449,7 @@
     }
   },
   {
-    "id": "std.Nat.mod-eq-sub-mul-div@1093",
+    "id": "std.Nat.mod-eq-sub-mul-div",
     "name": "mod-eq-sub-mul-div",
     "area": "Nat",
     "module": "std.Nat",
@@ -12480,7 +12480,7 @@
     }
   },
   {
-    "id": "std.Nat.mod-eq-sub-div-mul@1096",
+    "id": "std.Nat.mod-eq-sub-div-mul",
     "name": "mod-eq-sub-div-mul",
     "area": "Nat",
     "module": "std.Nat",
@@ -12511,7 +12511,7 @@
     }
   },
   {
-    "id": "std.Nat.div-eq_of_lt@1101",
+    "id": "std.Nat.div-eq_of_lt",
     "name": "div-eq_of_lt",
     "area": "Nat",
     "module": "std.Nat",
@@ -12541,7 +12541,7 @@
     }
   },
   {
-    "id": "std.Nat.div-eq-sub-div@1106",
+    "id": "std.Nat.div-eq-sub-div",
     "name": "div-eq-sub-div",
     "area": "Nat",
     "module": "std.Nat",
@@ -12575,7 +12575,7 @@
     }
   },
   {
-    "id": "std.Nat.div-zero@1117",
+    "id": "std.Nat.div-zero",
     "name": "div-zero",
     "area": "Nat",
     "module": "std.Nat",
@@ -12604,7 +12604,7 @@
     }
   },
   {
-    "id": "std.Nat.zero-div@1121",
+    "id": "std.Nat.zero-div",
     "name": "zero-div",
     "area": "Nat",
     "module": "std.Nat",
@@ -12633,7 +12633,7 @@
     }
   },
   {
-    "id": "std.Nat.div-one@1124",
+    "id": "std.Nat.div-one",
     "name": "div-one",
     "area": "Nat",
     "module": "std.Nat",
@@ -12662,7 +12662,7 @@
     }
   },
   {
-    "id": "std.Nat.div_self@1131",
+    "id": "std.Nat.div_self",
     "name": "div_self",
     "area": "Nat",
     "module": "std.Nat",
@@ -12693,7 +12693,7 @@
     }
   },
   {
-    "id": "std.Nat.div-mul-le_self@1141",
+    "id": "std.Nat.div-mul-le_self",
     "name": "div-mul-le_self",
     "area": "Nat",
     "module": "std.Nat",
@@ -12722,7 +12722,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-div-le@1144",
+    "id": "std.Nat.mul-div-le",
     "name": "mul-div-le",
     "area": "Nat",
     "module": "std.Nat",
@@ -12751,7 +12751,7 @@
     }
   },
   {
-    "id": "std.Nat.le-div_iff_mul-le@1147",
+    "id": "std.Nat.le-div_iff_mul-le",
     "name": "le-div_iff_mul-le",
     "area": "Nat",
     "module": "std.Nat",
@@ -12783,7 +12783,7 @@
     }
   },
   {
-    "id": "std.Nat.to@1150",
+    "id": "std.Nat.to~ca83cdcb1d",
     "name": "to",
     "area": "Nat",
     "module": "std.Nat",
@@ -12806,7 +12806,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.bound@1153",
+    "id": "std.Nat.bound",
     "name": "bound",
     "area": "Nat",
     "module": "std.Nat",
@@ -12830,7 +12830,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.fro@1159",
+    "id": "std.Nat.fro",
     "name": "fro",
     "area": "Nat",
     "module": "std.Nat",
@@ -12853,7 +12853,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.div-lt_iff_lt-mul@1162",
+    "id": "std.Nat.div-lt_iff_lt-mul",
     "name": "div-lt_iff_lt-mul",
     "area": "Nat",
     "module": "std.Nat",
@@ -12884,7 +12884,7 @@
     }
   },
   {
-    "id": "std.Nat.lt-div-mul-add@1169",
+    "id": "std.Nat.lt-div-mul-add",
     "name": "lt-div-mul-add",
     "area": "Nat",
     "module": "std.Nat",
@@ -12915,7 +12915,7 @@
     }
   },
   {
-    "id": "std.Nat.lt-mul-div-succ@1173",
+    "id": "std.Nat.lt-mul-div-succ",
     "name": "lt-mul-div-succ",
     "area": "Nat",
     "module": "std.Nat",
@@ -12947,7 +12947,7 @@
     }
   },
   {
-    "id": "std.Nat.div-le_self@1178",
+    "id": "std.Nat.div-le_self",
     "name": "div-le_self",
     "area": "Nat",
     "module": "std.Nat",
@@ -12975,7 +12975,7 @@
     }
   },
   {
-    "id": "std.Nat.div-lt_squeeze@1187",
+    "id": "std.Nat.div-lt_squeeze",
     "name": "div-lt_squeeze",
     "area": "Nat",
     "module": "std.Nat",
@@ -12998,7 +12998,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.div-lt_self@1194",
+    "id": "std.Nat.div-lt_self",
     "name": "div-lt_self",
     "area": "Nat",
     "module": "std.Nat",
@@ -13028,7 +13028,7 @@
     }
   },
   {
-    "id": "std.Nat.pos_of_div-pos@1206",
+    "id": "std.Nat.pos_of_div-pos",
     "name": "pos_of_div-pos",
     "area": "Nat",
     "module": "std.Nat",
@@ -13057,7 +13057,7 @@
     }
   },
   {
-    "id": "std.Nat.add-div_right@1210",
+    "id": "std.Nat.add-div_right",
     "name": "add-div_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -13089,7 +13089,7 @@
     }
   },
   {
-    "id": "std.Nat.add-div_left@1214",
+    "id": "std.Nat.add-div_left",
     "name": "add-div_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -13121,7 +13121,7 @@
     }
   },
   {
-    "id": "std.Nat.add-mul-div_left@1217",
+    "id": "std.Nat.add-mul-div_left",
     "name": "add-mul-div_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -13153,7 +13153,7 @@
     }
   },
   {
-    "id": "std.Nat.add-mul-div_right@1224",
+    "id": "std.Nat.add-mul-div_right",
     "name": "add-mul-div_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -13185,7 +13185,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-add-div@1229",
+    "id": "std.Nat.mul-add-div",
     "name": "mul-add-div",
     "area": "Nat",
     "module": "std.Nat",
@@ -13217,7 +13217,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-add-div_right@1233",
+    "id": "std.Nat.mul-add-div_right",
     "name": "mul-add-div_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -13249,7 +13249,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-div_cancel@1237",
+    "id": "std.Nat.mul-div_cancel",
     "name": "mul-div_cancel",
     "area": "Nat",
     "module": "std.Nat",
@@ -13280,7 +13280,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-div_cancel_left@1244",
+    "id": "std.Nat.mul-div_cancel_left",
     "name": "mul-div_cancel_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -13311,7 +13311,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-div_right@1247",
+    "id": "std.Nat.mul-div_right",
     "name": "mul-div_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -13342,7 +13342,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-div_left@1250",
+    "id": "std.Nat.mul-div_left",
     "name": "mul-div_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -13373,7 +13373,7 @@
     }
   },
   {
-    "id": "std.Nat.div-eq_of_eq-mul_left@1253",
+    "id": "std.Nat.div-eq_of_eq-mul_left",
     "name": "div-eq_of_eq-mul_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -13404,7 +13404,7 @@
     }
   },
   {
-    "id": "std.Nat.div-eq_of_eq-mul_right@1256",
+    "id": "std.Nat.div-eq_of_eq-mul_right",
     "name": "div-eq_of_eq-mul_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -13435,7 +13435,7 @@
     }
   },
   {
-    "id": "std.Nat.div-eq_of_lt-le@1259",
+    "id": "std.Nat.div-eq_of_lt-le",
     "name": "div-eq_of_lt-le",
     "area": "Nat",
     "module": "std.Nat",
@@ -13468,7 +13468,7 @@
     }
   },
   {
-    "id": "std.Nat.div-le_of_le-mul@1265",
+    "id": "std.Nat.div-le_of_le-mul",
     "name": "div-le_of_le-mul",
     "area": "Nat",
     "module": "std.Nat",
@@ -13497,7 +13497,7 @@
     }
   },
   {
-    "id": "std.Nat.div-div-eq-div-mul@1270",
+    "id": "std.Nat.div-div-eq-div-mul",
     "name": "div-div-eq-div-mul",
     "area": "Nat",
     "module": "std.Nat",
@@ -13526,7 +13526,7 @@
     }
   },
   {
-    "id": "std.Nat.np@1277",
+    "id": "std.Nat.np",
     "name": "np",
     "area": "Nat",
     "module": "std.Nat",
@@ -13547,7 +13547,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.kp@1280",
+    "id": "std.Nat.kp",
     "name": "kp",
     "area": "Nat",
     "module": "std.Nat",
@@ -13568,7 +13568,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.up@1283",
+    "id": "std.Nat.up~a8cf54d461",
     "name": "up",
     "area": "Nat",
     "module": "std.Nat",
@@ -13592,7 +13592,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.down@1290",
+    "id": "std.Nat.down",
     "name": "down",
     "area": "Nat",
     "module": "std.Nat",
@@ -13616,7 +13616,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.mul-div-mul_left@1299",
+    "id": "std.Nat.mul-div-mul_left",
     "name": "mul-div-mul_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -13647,7 +13647,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-div-mul_right@1303",
+    "id": "std.Nat.mul-div-mul_right",
     "name": "mul-div-mul_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -13678,7 +13678,7 @@
     }
   },
   {
-    "id": "std.Nat.add-mul-mod_self_left@1311",
+    "id": "std.Nat.add-mul-mod_self_left",
     "name": "add-mul-mod_self_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -13708,7 +13708,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-add-mod_self_left@1318",
+    "id": "std.Nat.mul-add-mod_self_left",
     "name": "mul-add-mod_self_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -13738,7 +13738,7 @@
     }
   },
   {
-    "id": "std.Nat.add-mul-mod_self_right@1322",
+    "id": "std.Nat.add-mul-mod_self_right",
     "name": "add-mul-mod_self_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -13768,7 +13768,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-add-mod_self_right@1326",
+    "id": "std.Nat.mul-add-mod_self_right",
     "name": "mul-add-mod_self_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -13798,7 +13798,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-mod_right@1330",
+    "id": "std.Nat.mul-mod_right",
     "name": "mul-mod_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -13828,7 +13828,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-mod_left@1334",
+    "id": "std.Nat.mul-mod_left",
     "name": "mul-mod_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -13858,7 +13858,7 @@
     }
   },
   {
-    "id": "std.Nat.mod-mul-mod@1338",
+    "id": "std.Nat.mod-mul-mod",
     "name": "mod-mul-mod",
     "area": "Nat",
     "module": "std.Nat",
@@ -13887,7 +13887,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-mod-mod@1345",
+    "id": "std.Nat.mul-mod-mod",
     "name": "mul-mod-mod",
     "area": "Nat",
     "module": "std.Nat",
@@ -13916,7 +13916,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-mod@1351",
+    "id": "std.Nat.mul-mod",
     "name": "mul-mod",
     "area": "Nat",
     "module": "std.Nat",
@@ -13945,7 +13945,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-sub@1359",
+    "id": "std.Nat.mul-sub",
     "name": "mul-sub",
     "area": "Nat",
     "module": "std.Nat",
@@ -13974,7 +13974,7 @@
     }
   },
   {
-    "id": "std.Nat.go@1362",
+    "id": "std.Nat.go~439eb60098",
     "name": "go",
     "area": "Nat",
     "module": "std.Nat",
@@ -13999,7 +13999,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.mul-mul-mul_comm@1373",
+    "id": "std.Nat.mul-mul-mul_comm",
     "name": "mul-mul-mul_comm",
     "area": "Nat",
     "module": "std.Nat",
@@ -14027,7 +14027,7 @@
     }
   },
   {
-    "id": "std.Nat.∣_prop@1384",
+    "id": "std.Nat.∣_prop",
     "name": "∣_prop",
     "area": "Nat",
     "module": "std.Nat",
@@ -14055,7 +14055,7 @@
     }
   },
   {
-    "id": "std.Nat.dvd_refl@1389",
+    "id": "std.Nat.dvd_refl",
     "name": "dvd_refl",
     "area": "Nat",
     "module": "std.Nat",
@@ -14082,7 +14082,7 @@
     }
   },
   {
-    "id": "std.Nat.dvd-zero@1392",
+    "id": "std.Nat.dvd-zero",
     "name": "dvd-zero",
     "area": "Nat",
     "module": "std.Nat",
@@ -14110,7 +14110,7 @@
     }
   },
   {
-    "id": "std.Nat.dvd-mul_left@1395",
+    "id": "std.Nat.dvd-mul_left",
     "name": "dvd-mul_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -14138,7 +14138,7 @@
     }
   },
   {
-    "id": "std.Nat.dvd-mul_right@1398",
+    "id": "std.Nat.dvd-mul_right",
     "name": "dvd-mul_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -14166,7 +14166,7 @@
     }
   },
   {
-    "id": "std.Nat.dvd_trans@1401",
+    "id": "std.Nat.dvd_trans",
     "name": "dvd_trans",
     "area": "Nat",
     "module": "std.Nat",
@@ -14193,7 +14193,7 @@
     }
   },
   {
-    "id": "std.Nat.dvd-mul_left_of_dvd@1405",
+    "id": "std.Nat.dvd-mul_left_of_dvd",
     "name": "dvd-mul_left_of_dvd",
     "area": "Nat",
     "module": "std.Nat",
@@ -14221,7 +14221,7 @@
     }
   },
   {
-    "id": "std.Nat.dvd-mul_right_of_dvd@1408",
+    "id": "std.Nat.dvd-mul_right_of_dvd",
     "name": "dvd-mul_right_of_dvd",
     "area": "Nat",
     "module": "std.Nat",
@@ -14249,7 +14249,7 @@
     }
   },
   {
-    "id": "std.Nat.eq-zero_of_zero-dvd@1411",
+    "id": "std.Nat.eq-zero_of_zero-dvd",
     "name": "eq-zero_of_zero-dvd",
     "area": "Nat",
     "module": "std.Nat",
@@ -14278,7 +14278,7 @@
     }
   },
   {
-    "id": "std.Nat.zero-dvd@1414",
+    "id": "std.Nat.zero-dvd",
     "name": "zero-dvd",
     "area": "Nat",
     "module": "std.Nat",
@@ -14308,7 +14308,7 @@
     }
   },
   {
-    "id": "std.Nat.one-dvd@1417",
+    "id": "std.Nat.one-dvd",
     "name": "one-dvd",
     "area": "Nat",
     "module": "std.Nat",
@@ -14336,7 +14336,7 @@
     }
   },
   {
-    "id": "std.Nat.dvd-add@1422",
+    "id": "std.Nat.dvd-add",
     "name": "dvd-add",
     "area": "Nat",
     "module": "std.Nat",
@@ -14364,7 +14364,7 @@
     }
   },
   {
-    "id": "std.Nat.dvd-add_iff_right@1426",
+    "id": "std.Nat.dvd-add_iff_right",
     "name": "dvd-add_iff_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -14393,7 +14393,7 @@
     }
   },
   {
-    "id": "std.Nat.dvd-add_iff_left@1434",
+    "id": "std.Nat.dvd-add_iff_left",
     "name": "dvd-add_iff_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -14422,7 +14422,7 @@
     }
   },
   {
-    "id": "std.Nat.dvd-mod_iff@1439",
+    "id": "std.Nat.dvd-mod_iff",
     "name": "dvd-mod_iff",
     "area": "Nat",
     "module": "std.Nat",
@@ -14451,7 +14451,7 @@
     }
   },
   {
-    "id": "std.Nat.step@1443",
+    "id": "std.Nat.step",
     "name": "step",
     "area": "Nat",
     "module": "std.Nat",
@@ -14477,7 +14477,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.le_of_dvd@1448",
+    "id": "std.Nat.le_of_dvd",
     "name": "le_of_dvd",
     "area": "Nat",
     "module": "std.Nat",
@@ -14507,7 +14507,7 @@
     }
   },
   {
-    "id": "std.Nat.go@1451",
+    "id": "std.Nat.go~1f32301dd0",
     "name": "go",
     "area": "Nat",
     "module": "std.Nat",
@@ -14532,7 +14532,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.dvd_antisymm@1455",
+    "id": "std.Nat.dvd_antisymm",
     "name": "dvd_antisymm",
     "area": "Nat",
     "module": "std.Nat",
@@ -14560,7 +14560,7 @@
     }
   },
   {
-    "id": "std.Nat.pos_of_dvd_of_pos@1461",
+    "id": "std.Nat.pos_of_dvd_of_pos",
     "name": "pos_of_dvd_of_pos",
     "area": "Nat",
     "module": "std.Nat",
@@ -14589,7 +14589,7 @@
     }
   },
   {
-    "id": "std.Nat.eq-one_of_dvd-one@1466",
+    "id": "std.Nat.eq-one_of_dvd-one",
     "name": "eq-one_of_dvd-one",
     "area": "Nat",
     "module": "std.Nat",
@@ -14618,7 +14618,7 @@
     }
   },
   {
-    "id": "std.Nat.dvd-one@1469",
+    "id": "std.Nat.dvd-one",
     "name": "dvd-one",
     "area": "Nat",
     "module": "std.Nat",
@@ -14648,7 +14648,7 @@
     }
   },
   {
-    "id": "std.Nat.mod-eq-zero_of_dvd@1475",
+    "id": "std.Nat.mod-eq-zero_of_dvd",
     "name": "mod-eq-zero_of_dvd",
     "area": "Nat",
     "module": "std.Nat",
@@ -14678,7 +14678,7 @@
     }
   },
   {
-    "id": "std.Nat.dvd_of_mod-eq-zero@1479",
+    "id": "std.Nat.dvd_of_mod-eq-zero",
     "name": "dvd_of_mod-eq-zero",
     "area": "Nat",
     "module": "std.Nat",
@@ -14708,7 +14708,7 @@
     }
   },
   {
-    "id": "std.Nat.dvd_iff_mod-eq-zero@1483",
+    "id": "std.Nat.dvd_iff_mod-eq-zero",
     "name": "dvd_iff_mod-eq-zero",
     "area": "Nat",
     "module": "std.Nat",
@@ -14739,7 +14739,7 @@
     }
   },
   {
-    "id": "std.Nat.dec_dvd@1486",
+    "id": "std.Nat.dec_dvd",
     "name": "dec_dvd",
     "area": "Nat",
     "module": "std.Nat",
@@ -14767,7 +14767,7 @@
     }
   },
   {
-    "id": "std.Nat.go@1489",
+    "id": "std.Nat.go~e043aee3e5",
     "name": "go",
     "area": "Nat",
     "module": "std.Nat",
@@ -14791,7 +14791,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.emod_pos_of_not-dvd@1493",
+    "id": "std.Nat.emod_pos_of_not-dvd",
     "name": "emod_pos_of_not-dvd",
     "area": "Nat",
     "module": "std.Nat",
@@ -14822,7 +14822,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-div_cancel'@1496",
+    "id": "std.Nat.mul-div_cancel'",
     "name": "mul-div_cancel'",
     "area": "Nat",
     "module": "std.Nat",
@@ -14852,7 +14852,7 @@
     }
   },
   {
-    "id": "std.Nat.div-mul_cancel@1502",
+    "id": "std.Nat.div-mul_cancel",
     "name": "div-mul_cancel",
     "area": "Nat",
     "module": "std.Nat",
@@ -14882,7 +14882,7 @@
     }
   },
   {
-    "id": "std.Nat.mod-mod_of_dvd@1505",
+    "id": "std.Nat.mod-mod_of_dvd",
     "name": "mod-mod_of_dvd",
     "area": "Nat",
     "module": "std.Nat",
@@ -14911,7 +14911,7 @@
     }
   },
   {
-    "id": "std.Nat.dvd_of_mul-dvd-mul_left@1516",
+    "id": "std.Nat.dvd_of_mul-dvd-mul_left",
     "name": "dvd_of_mul-dvd-mul_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -14941,7 +14941,7 @@
     }
   },
   {
-    "id": "std.Nat.dvd_of_mul-dvd-mul_right@1520",
+    "id": "std.Nat.dvd_of_mul-dvd-mul_right",
     "name": "dvd_of_mul-dvd-mul_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -14971,7 +14971,7 @@
     }
   },
   {
-    "id": "std.Nat.dvd-sub@1525",
+    "id": "std.Nat.dvd-sub",
     "name": "dvd-sub",
     "area": "Nat",
     "module": "std.Nat",
@@ -14999,7 +14999,7 @@
     }
   },
   {
-    "id": "std.Nat.go@1528",
+    "id": "std.Nat.go~3492138ac7",
     "name": "go",
     "area": "Nat",
     "module": "std.Nat",
@@ -15023,7 +15023,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.dvd-sub_iff_right@1534",
+    "id": "std.Nat.dvd-sub_iff_right",
     "name": "dvd-sub_iff_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -15053,7 +15053,7 @@
     }
   },
   {
-    "id": "std.Nat.dvd-sub_iff_left@1543",
+    "id": "std.Nat.dvd-sub_iff_left",
     "name": "dvd-sub_iff_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -15083,7 +15083,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-dvd-mul@1549",
+    "id": "std.Nat.mul-dvd-mul",
     "name": "mul-dvd-mul",
     "area": "Nat",
     "module": "std.Nat",
@@ -15111,7 +15111,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-dvd-mul_left@1553",
+    "id": "std.Nat.mul-dvd-mul_left",
     "name": "mul-dvd-mul_left",
     "area": "Nat",
     "module": "std.Nat",
@@ -15139,7 +15139,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-dvd-mul_right@1556",
+    "id": "std.Nat.mul-dvd-mul_right",
     "name": "mul-dvd-mul_right",
     "area": "Nat",
     "module": "std.Nat",
@@ -15167,7 +15167,7 @@
     }
   },
   {
-    "id": "std.Nat.mul-div_assoc@1559",
+    "id": "std.Nat.mul-div_assoc",
     "name": "mul-div_assoc",
     "area": "Nat",
     "module": "std.Nat",
@@ -15197,7 +15197,7 @@
     }
   },
   {
-    "id": "std.Nat.go@1562",
+    "id": "std.Nat.go~ab84a2ecd7",
     "name": "go",
     "area": "Nat",
     "module": "std.Nat",
@@ -15223,7 +15223,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.Fin.succ-ne-zero@22",
+    "id": "std.Nat.Fin.succ-ne-zero",
     "name": "succ-ne-zero",
     "area": "Nat",
     "module": "std.Nat.Fin",
@@ -15253,7 +15253,7 @@
     }
   },
   {
-    "id": "std.Nat.Fin.succ_inj@25",
+    "id": "std.Nat.Fin.succ_inj",
     "name": "succ_inj",
     "area": "Nat",
     "module": "std.Nat.Fin",
@@ -15282,7 +15282,7 @@
     }
   },
   {
-    "id": "std.Nat.Identity.example_moved@46",
+    "id": "std.Nat.Identity.example_moved",
     "name": "example_moved",
     "area": "Nat",
     "module": "std.Nat.Identity",
@@ -15305,7 +15305,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Nat.Identity.example_trans@51",
+    "id": "std.Nat.Identity.example_trans",
     "name": "example_trans",
     "area": "Nat",
     "module": "std.Nat.Identity",
@@ -15463,7 +15463,7 @@
     "name": "family.106",
     "checked": {},
     "area": "Nat",
-    "match": "native.Nat.mul-le-mul_right@806",
+    "match": "native.Nat.mul-le-mul_right",
     "home": "upstream",
     "publicRoute": {
       "module": "native.Nat",
@@ -15512,7 +15512,7 @@
     "name": "family.107",
     "checked": {},
     "area": "Nat",
-    "match": "native.Nat.mul-le-mul_left@803",
+    "match": "native.Nat.mul-le-mul_left",
     "home": "upstream",
     "publicRoute": {
       "module": "native.Nat",
@@ -15554,7 +15554,7 @@
     "name": "family.115",
     "checked": {},
     "area": "Nat",
-    "match": "native.Nat.mul-le-mul@830",
+    "match": "native.Nat.mul-le-mul",
     "home": "upstream",
     "publicRoute": {
       "module": "native.Nat",
@@ -15731,7 +15731,7 @@
     "name": "family.136",
     "checked": {},
     "area": "Nat",
-    "match": "native.Nat.add-sub_of_le@597",
+    "match": "native.Nat.add-sub_of_le",
     "home": "upstream",
     "publicRoute": {
       "module": "native.Nat",
@@ -15881,7 +15881,7 @@
     "name": "family.156",
     "checked": {},
     "area": "Nat",
-    "match": "native.Nat.mod-eq_of_lt@760",
+    "match": "native.Nat.mod-eq_of_lt",
     "home": "upstream",
     "publicRoute": {
       "module": "native.Nat",
@@ -16066,7 +16066,7 @@
     "name": "family.199",
     "checked": {},
     "area": "Nat",
-    "match": "native.Nat.mul-mul-mul_comm@1000",
+    "match": "native.Nat.mul-mul-mul_comm",
     "home": "upstream",
     "publicRoute": {
       "module": "native.Nat",
@@ -16142,7 +16142,7 @@
     "name": "family.206",
     "checked": {},
     "area": "Nat",
-    "match": "native.Nat.mul_assoc@441",
+    "match": "native.Nat.mul_assoc",
     "home": "upstream",
     "publicRoute": {
       "module": "native.Nat",
@@ -16572,7 +16572,7 @@
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "home": "registry",
     "family": "family.10",
-    "copiedFrom": "Rattle.core.crate.proofs.Sequences.TwoWay.Cases.cases_lt@14",
+    "copiedFrom": "Rattle.core.crate.proofs.Sequences.TwoWay.Cases.cases_lt",
     "publicRoute": {
       "module": "rattle_lemmas.Nat",
       "name": "cases_lt"
@@ -16675,7 +16675,7 @@
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "home": "registry",
     "family": "family.52",
-    "copiedFrom": "Rattle.std.crate.proofs.Collections.Ordered.Places.Naming.three_ways@211",
+    "copiedFrom": "Rattle.std.crate.proofs.Collections.Ordered.Places.Naming.three_ways",
     "publicRoute": {
       "module": "rattle_lemmas.Nat",
       "name": "three_ways"
@@ -16743,7 +16743,7 @@
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "home": "registry",
     "family": "family.76",
-    "copiedFrom": "Rattle.core.specs.Lemmas.Numbers.Integers.Unsigned.mod-pow-mod@99",
+    "copiedFrom": "Rattle.core.specs.Lemmas.Numbers.Integers.Unsigned.mod-pow-mod",
     "publicRoute": {
       "module": "rattle_lemmas.Nat",
       "name": "mod-pow-mod"
@@ -16805,7 +16805,7 @@
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "home": "registry",
     "family": "family.173",
-    "copiedFrom": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Gaps.one_more_unit@26",
+    "copiedFrom": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Gaps.one_more_unit",
     "publicRoute": {
       "module": "rattle_lemmas.Nat",
       "name": "one_more_unit"
@@ -16860,7 +16860,7 @@
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "home": "registry",
     "family": "family.159",
-    "copiedFrom": "Rattle.core.specs.Lemmas.Traits.Listing.Results.below_or_same@33",
+    "copiedFrom": "Rattle.core.specs.Lemmas.Traits.Listing.Results.below_or_same",
     "publicRoute": {
       "module": "rattle_lemmas.Nat",
       "name": "below_or_same"
@@ -16914,7 +16914,7 @@
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "home": "registry",
     "family": "family.194",
-    "copiedFrom": "Rattle.core.crate.proofs.Numbers.Elementary.Nearest.Powers.order@23",
+    "copiedFrom": "Rattle.core.crate.proofs.Numbers.Elementary.Nearest.Powers.order",
     "publicRoute": {
       "module": "rattle_lemmas.Nat",
       "name": "order"
@@ -17456,7 +17456,7 @@
     "also_proved_by": 2
   },
   {
-    "id": "answer.10c6efe4a5faa8bb3922f570a59f4a2a9128e8ae21852488478ec7148601fd0f",
+    "id": "tactic.some-letters",
     "name": "some-letters",
     "area": "Nat",
     "statement": "(n : ℕ) → eqb (suc n) 0 ≡ false",
@@ -17548,7 +17548,7 @@
     }
   },
   {
-    "id": "answer.65d00e21886cd6b05040e00ff160b0c9d719e4ef0c9c709a939b6d44eae66d37",
+    "id": "tactic.is_same",
     "name": "is_same",
     "area": "Nat",
     "statement": "(a b : ℕ) → eqb a b ≡ true → a ≡ b",
@@ -17648,7 +17648,7 @@
     }
   },
   {
-    "id": "answer.a157c7769aac022f9491b1d573c4d5381f9bfa0468bc8d10451f4e7fc7aa2671",
+    "id": "tactic.counted",
     "name": "counted",
     "area": "Nat",
     "statement": "(test : Bool) → cond test 1 0 ≤ 1",
@@ -17735,7 +17735,7 @@
     }
   },
   {
-    "id": "answer.0121ebec22e462c07a817172486ee6292d9afbcacfa38f7823f3a64ca6dcb8d9",
+    "id": "tactic.ltb-true",
     "name": "ltb-true",
     "area": "Nat",
     "statement": "(a b : ℕ) → ltb a b ≡ true → a < b",
@@ -17822,7 +17822,7 @@
     }
   },
   {
-    "id": "answer.07174ee447f885f7c88437a71d915524abf23b29eb52d709998e6829a988a5a8",
+    "id": "tactic.side~07174ee447",
     "name": "side",
     "area": "Nat",
     "statement": "(x y : ℕ) → x < y + 1 → (x < y) ⊎ (x ≡ y)",
@@ -17914,7 +17914,7 @@
     }
   },
   {
-    "id": "answer.1aaa99182131273c039fb11b8c50afdcb2783502b11b252f40153a2657083422",
+    "id": "tactic.leb-t",
     "name": "leb-t",
     "area": "Nat",
     "statement": "(x y : ℕ) → leb x y ≡ true → x ≤ y",
@@ -17994,7 +17994,7 @@
     }
   },
   {
-    "id": "answer.1c2e0f0ecc4160635b78f4cf7234c41ef9286dd490dfc7fc48503de925853e29",
+    "id": "tactic.eqb-sym",
     "name": "eqb-sym",
     "area": "Nat",
     "statement": "(m n : ℕ) → eqb m n ≡ eqb n m",
@@ -18056,7 +18056,7 @@
     }
   },
   {
-    "id": "answer.1d0c27ae81cbaf89261b313c83a5d6fb41f15514990b2724ade755e7aad1a17e",
+    "id": "tactic.pow256-pos",
     "name": "pow256-pos",
     "area": "Nat",
     "statement": "(n : ℕ) → 0 < 256 ^ n",
@@ -18182,7 +18182,7 @@
     "mount": {}
   },
   {
-    "id": "answer.4a6d3c26a953233bef1e0409f754ceeac70a6f5627ff8e6dacc14c79702a90fc",
+    "id": "tactic.idx_lt",
     "name": "idx_lt",
     "area": "Nat",
     "statement": "(i j n m : ℕ) → i < n → j < m → i * m + j < n * m",
@@ -18237,7 +18237,7 @@
     "mount": {}
   },
   {
-    "id": "answer.55d2404a9cfeddfcb455463f707ed3c4f9e7980e4266a0eba1545ed886e61139",
+    "id": "tactic.lt-true",
     "name": "lt-true",
     "area": "Nat",
     "statement": "{a b : ℕ} → a < b → ltb a b ≡ true",
@@ -18294,7 +18294,7 @@
     }
   },
   {
-    "id": "answer.6e353f10a872f5d525f58c335472b23d6c0c2b6c377bfb9c44eb8b24cbb2572b",
+    "id": "tactic.by-sym",
     "name": "by-sym",
     "area": "Nat",
     "statement": "(a b : ℕ) → eqb a b ≡ false → eqb b a ≡ false",
@@ -18366,7 +18366,7 @@
     }
   },
   {
-    "id": "answer.c06f32d136c901bfeb6d449798c76a3c32c93fb26ba356cfa64eacf0fa21572c",
+    "id": "tactic.less",
     "name": "less",
     "area": "Nat",
     "statement": "{i j : ℕ} → ltb i j ≡ true → i < j",
@@ -18423,7 +18423,7 @@
     }
   },
   {
-    "id": "answer.c0969bcc7053b2b9402c81f0c69db9037f5c59a35638753166e67686862acea1",
+    "id": "tactic.mul-step",
     "name": "mul-step",
     "area": "Nat",
     "statement": "(a b D : ℕ) → a < b → a * D + D ≤ b * D",
@@ -18477,7 +18477,7 @@
     "mount": {}
   },
   {
-    "id": "answer.e30ab5d77949136b608031b21f30c4ef68048c146c4cb9ed4c05d5d2a2158b35",
+    "id": "tactic.true-eqb",
     "name": "true-eqb",
     "area": "Nat",
     "statement": "{a b : ℕ} → a ≡ b → eqb a b ≡ true",
@@ -18540,7 +18540,7 @@
     }
   },
   {
-    "id": "answer.05e392cc288f12a5194d34cde7ce4d11dfb0d5c0be161fb25c9ba1b9419153aa",
+    "id": "tactic.cancelled",
     "name": "cancelled",
     "area": "Nat",
     "statement": "(stop a b : ℕ) → 0 < stop → stop * a ≡ stop * b → a ≡ b",
@@ -18597,7 +18597,7 @@
     }
   },
   {
-    "id": "answer.077d391049bc7bd8ca0feedc4344f4daaf1facf752a5bd04eeb344700e950ff4",
+    "id": "tactic.ltb-true-of-lt",
     "name": "ltb-true-of-lt",
     "area": "Nat",
     "statement": "(a b : ℕ) → a < b → ltb a b ≡ true",
@@ -18656,7 +18656,7 @@
     }
   },
   {
-    "id": "answer.0dbd4aa66d220f6f086eb91045c10a2446066499d646b681b15bdfe6831536fd",
+    "id": "tactic.square_lt",
     "name": "square_lt",
     "area": "Nat",
     "statement": "(x y : ℕ) → x < y → x * x < y * y",
@@ -18707,7 +18707,7 @@
     "mount": {}
   },
   {
-    "id": "answer.15de6958e63efceb6288407abcf2104f30e39e95d09dec6bb742b9beb3ed7050",
+    "id": "tactic.scale-sum",
     "name": "scale-sum",
     "area": "Nat",
     "statement": "(cb a b : ℕ) → cb * a + cb * b ≡ cb * (a + b)",
@@ -18755,7 +18755,7 @@
     }
   },
   {
-    "id": "answer.161c1443eae3cd844e2c56e4af0f1f6e57381e9b10af9066a0e3190cec4eb1c5",
+    "id": "tactic.ltb-false-of-le",
     "name": "ltb-false-of-le",
     "area": "Nat",
     "statement": "(a b : ℕ) → b ≤ a → ltb a b ≡ false",
@@ -18814,7 +18814,7 @@
     }
   },
   {
-    "id": "answer.16bcb4f2a501310dcb47ee3cdaf463d2061520668eff46e79546b23a03745b8e",
+    "id": "tactic.le_of_square_le",
     "name": "le_of_square_le",
     "area": "Nat",
     "statement": "(x y : ℕ) → x * x ≤ y * y → x ≤ y",
@@ -18858,7 +18858,7 @@
     "mount": {}
   },
   {
-    "id": "answer.212b739335acd65e6210ee41eed7cd75f6f76c156df4d6d6f2fe3924a114e734",
+    "id": "tactic.pos_of_eqb_zero_false",
     "name": "pos_of_eqb_zero_false",
     "area": "Nat",
     "statement": "(n : ℕ) → eqb n 0 ≡ false → 0 < n",
@@ -18909,7 +18909,7 @@
     }
   },
   {
-    "id": "answer.23694053c2e87117a0a48388b50b5701d88e31f52e39172fee6a645ff5af3ad5",
+    "id": "tactic.side~23694053c2",
     "name": "side",
     "area": "Nat",
     "statement": "(r t : ℕ) → r ≢ t → (r < t) ⊎ (t < r)",
@@ -18957,7 +18957,7 @@
     }
   },
   {
-    "id": "answer.3148be54b7fe30cd4442405e7c02fc9f3c525f17d7348ef3406baeedcd89eefc",
+    "id": "tactic.row_before",
     "name": "row_before",
     "area": "Nat",
     "statement": "(r R w c : ℕ) → r < R → c < w → r * w + c < R * w",
@@ -19026,7 +19026,7 @@
     "mount": {}
   },
   {
-    "id": "answer.450b9398034dc670d700ed141a20824ca783acf79e0c9d369d60374d60109300",
+    "id": "tactic.grows",
     "name": "grows",
     "area": "Nat",
     "statement": "(acc radix : ℕ) → 1 ≤ radix → acc ≤ acc * radix",
@@ -19070,7 +19070,7 @@
     "mount": {}
   },
   {
-    "id": "answer.489bf8f1c80f50a4cd78dd78a01499ad839aad525a30d51c97593052c62b34f2",
+    "id": "tactic.eqb-true",
     "name": "eqb-true",
     "area": "Nat",
     "statement": "{a b : ℕ} → eqb a b ≡ true → a ≡ b",
@@ -19119,7 +19119,7 @@
     }
   },
   {
-    "id": "answer.50844b403f71f8776d487894a4668aacd42eb0201608228cc4db89553607acbe",
+    "id": "tactic.gap-add",
     "name": "gap-add",
     "area": "Nat",
     "statement": "(a b : ℕ) → a ≤ b → a + (b - a) ≡ b",
@@ -19175,7 +19175,7 @@
     }
   },
   {
-    "id": "answer.5d93833d00a58457dbd395d6e2b862f653298ae834e2f099b419593e97eba41b",
+    "id": "tactic.lt-succ",
     "name": "lt-succ",
     "area": "Nat",
     "statement": "(j i : ℕ) → j < suc i → (j < i) ⊎ (j ≡ i)",
@@ -19252,7 +19252,7 @@
     }
   },
   {
-    "id": "answer.613e5b384450315b492fa94c0281d0bfea836ad4409c880c2c1c0f5953b7ea52",
+    "id": "tactic.pow2_add",
     "name": "pow2_add",
     "area": "Nat",
     "statement": "(a b : ℕ) → 2 ^ (a + b) ≡ 2 ^ a * 2 ^ b",
@@ -19307,7 +19307,7 @@
     }
   },
   {
-    "id": "answer.698721b3faa41eb3d436df6f5b6481cd405cd3e7924560bbf5b8fe9a52ea31a1",
+    "id": "tactic.suc_mul",
     "name": "suc_mul",
     "area": "Nat",
     "statement": "(a n : ℕ) → (a + 1) * n ≡ a * n + n",
@@ -19375,7 +19375,7 @@
     }
   },
   {
-    "id": "answer.6a7866266de00068df70d9e4e3306a2f0329e0a3a927aa130b0d7a8cac0a4704",
+    "id": "tactic.mod_small",
     "name": "mod_small",
     "area": "Nat",
     "statement": "(a b : ℕ) → a < b → a % b ≡ a",
@@ -19423,7 +19423,7 @@
     }
   },
   {
-    "id": "answer.8136a2ddf6781bd06bb3c7e905dbb258105d064cdf518c485e56b849b9b4d0cd",
+    "id": "tactic.bit",
     "name": "bit",
     "area": "Nat",
     "statement": "(x : Bool) → cond x (2 ^ 64) 0 ≡ cond x 1 0 * 2 ^ 64",
@@ -19471,7 +19471,7 @@
     }
   },
   {
-    "id": "answer.819986374ac7d6e4ae7ad247506206926f167baacf513e4f52d5751ab663b997",
+    "id": "tactic.zero-mod",
     "name": "zero-mod",
     "area": "Nat",
     "statement": "(n : ℕ) → 0 % n ≡ 0",
@@ -19516,7 +19516,7 @@
     }
   },
   {
-    "id": "answer.90a9df1e277c15422274494c598b52d3d230a14badadf991246f22cf839ac6b6",
+    "id": "tactic.zero-of",
     "name": "zero-of",
     "area": "Nat",
     "statement": "(v : ℕ) → v % 2 ≢ 1 → v % 2 ≡ 0",
@@ -19578,7 +19578,7 @@
     }
   },
   {
-    "id": "answer.91bec9e1812e87c21eea1f95fd0cfe72579bfebd8f8a1e17c1c80d58dbd5ff0a",
+    "id": "tactic.pos_eq_suc",
     "name": "pos_eq_suc",
     "area": "Nat",
     "statement": "(n : ℕ) → 0 < n → (k : ℕ) × (n ≡ suc k)",
@@ -19633,7 +19633,7 @@
     }
   },
   {
-    "id": "answer.b0bdf7b05bd442b311aaca092d0f3d95b46bcc70c249b09ba634930b69f55fc6",
+    "id": "tactic.sq",
     "name": "sq",
     "area": "Nat",
     "statement": "(a : ℕ) → a * a ≡ a ^ 2",
@@ -19693,7 +19693,7 @@
     }
   },
   {
-    "id": "answer.bc0738289491a5448bd46db07701dfc0fd74851e1bd2b7b1154b66597204e345",
+    "id": "tactic.win_lt",
     "name": "win_lt",
     "area": "Nat",
     "statement": "(t S c q : ℕ) → t <ℕ S → q <ℕ c → t *ℕ c +ℕ q <ℕ S *ℕ c",
@@ -19748,7 +19748,7 @@
     "mount": {}
   },
   {
-    "id": "answer.c7091c890fb062220c54ccac0394c5177ad1532118ed34e97ad2318161e45d6b",
+    "id": "tactic.shl1_mod256",
     "name": "shl1_mod256",
     "area": "Nat",
     "statement": "(i : ℕ) → i < 8 → 1 * 2 ^ i % 2 ^ 8 ≡ 2 ^ i",
@@ -19797,7 +19797,7 @@
     }
   },
   {
-    "id": "answer.c98b9c1adb9dfcaaba4dc44657f5157a8a07a02adf586e49c19110b50762be2c",
+    "id": "tactic.first-power",
     "name": "first-power",
     "area": "Nat",
     "statement": "(n : ℕ) → n ^ 1 ≡ n",
@@ -19842,7 +19842,7 @@
     }
   },
   {
-    "id": "answer.cc3292bfeff59e78cb6dbb7dbf90874345cbdbd2b4dd42dd55146f7d6fee2c7a",
+    "id": "tactic.product-some",
     "name": "product-some",
     "area": "Nat",
     "statement": "(x y : ℕ) → 0 < x → 0 < y → 0 < x * y",
@@ -19922,7 +19922,7 @@
     "mount": {}
   },
   {
-    "id": "answer.d5b07258d8958d0e10055c2e9c12d55fb2b87b58c8ab399003ed9b2c084aefa5",
+    "id": "tactic.square-le",
     "name": "square-le",
     "area": "Nat",
     "statement": "(a b : ℕ) → a ≤ b → a * a ≤ b * b",
@@ -19966,7 +19966,7 @@
     "mount": {}
   },
   {
-    "id": "answer.e8c7395bbb84d622f49597fa6bb962ecc1fac9e2a7a99b1d66c6939fcb1c54ac",
+    "id": "tactic.pow256-suc",
     "name": "pow256-suc",
     "area": "Nat",
     "statement": "(n : ℕ) → 256 ^ suc n ≡ 256 * 256 ^ n",
@@ -20020,7 +20020,7 @@
     }
   },
   {
-    "id": "answer.f8b495a0f1eb224c3ce60b646e8916c1242b879e448e5e4eef647ab2377b4970",
+    "id": "tactic.sucp",
     "name": "sucp",
     "area": "Nat",
     "statement": "(x : ℕ) → 0 < x → x ≡ suc (x - 1)",

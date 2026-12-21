@@ -1,6 +1,6 @@
 [
   {
-    "id": "native.Fin.is_lt@21",
+    "id": "native.Fin.is_lt",
     "name": "is_lt",
     "area": "Fin",
     "module": "native.Fin",
@@ -28,7 +28,7 @@
     }
   },
   {
-    "id": "native.Fin.val_path@30",
+    "id": "native.Fin.val_path",
     "name": "val_path",
     "area": "Fin",
     "module": "native.Fin",
@@ -56,7 +56,7 @@
     }
   },
   {
-    "id": "native.Fin.succ-ne-zero@36",
+    "id": "native.Fin.succ-ne-zero",
     "name": "succ-ne-zero",
     "area": "Fin",
     "module": "native.Fin",
@@ -86,7 +86,7 @@
     }
   },
   {
-    "id": "native.Fin.succ_inj@40",
+    "id": "native.Fin.succ_inj",
     "name": "succ_inj",
     "area": "Fin",
     "module": "native.Fin",
@@ -115,7 +115,7 @@
     }
   },
   {
-    "id": "std.Fin.is_lt@41",
+    "id": "std.Fin.is_lt",
     "name": "is_lt",
     "area": "Fin",
     "module": "std.Fin",
@@ -143,7 +143,7 @@
     }
   },
   {
-    "id": "std.Fin.ext@46",
+    "id": "std.Fin.ext",
     "name": "ext",
     "area": "Fin",
     "module": "std.Fin",
@@ -171,7 +171,7 @@
     }
   },
   {
-    "id": "std.Fin.eq_of_val-eq@49",
+    "id": "std.Fin.eq_of_val-eq",
     "name": "eq_of_val-eq",
     "area": "Fin",
     "module": "std.Fin",
@@ -199,7 +199,7 @@
     }
   },
   {
-    "id": "std.Fin.val-eq_of_eq@52",
+    "id": "std.Fin.val-eq_of_eq",
     "name": "val-eq_of_eq",
     "area": "Fin",
     "module": "std.Fin",
@@ -227,7 +227,7 @@
     }
   },
   {
-    "id": "std.Fin.ext_iff@55",
+    "id": "std.Fin.ext_iff",
     "name": "ext_iff",
     "area": "Fin",
     "module": "std.Fin",
@@ -256,7 +256,7 @@
     }
   },
   {
-    "id": "std.Fin.val_inj@58",
+    "id": "std.Fin.val_inj",
     "name": "val_inj",
     "area": "Fin",
     "module": "std.Fin",
@@ -285,7 +285,7 @@
     }
   },
   {
-    "id": "std.Fin.ne_of_val-ne@61",
+    "id": "std.Fin.ne_of_val-ne",
     "name": "ne_of_val-ne",
     "area": "Fin",
     "module": "std.Fin",
@@ -313,7 +313,7 @@
     }
   },
   {
-    "id": "std.Fin.val-ne_of_ne@64",
+    "id": "std.Fin.val-ne_of_ne",
     "name": "val-ne_of_ne",
     "area": "Fin",
     "module": "std.Fin",
@@ -341,7 +341,7 @@
     }
   },
   {
-    "id": "std.Fin.pos@72",
+    "id": "std.Fin.pos",
     "name": "pos",
     "area": "Fin",
     "module": "std.Fin",
@@ -370,7 +370,7 @@
     }
   },
   {
-    "id": "std.Fin.val-last@79",
+    "id": "std.Fin.val-last",
     "name": "val-last",
     "area": "Fin",
     "module": "std.Fin",
@@ -399,7 +399,7 @@
     }
   },
   {
-    "id": "std.Fin.add-lt-add_right'@105",
+    "id": "std.Fin.add-lt-add_right'",
     "name": "add-lt-add_right'",
     "area": "Fin",
     "module": "std.Fin",
@@ -421,7 +421,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Fin.go@108",
+    "id": "std.Fin.go~2d13faab9b",
     "name": "go",
     "area": "Fin",
     "module": "std.Fin",
@@ -443,7 +443,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Fin.mono@116",
+    "id": "std.Fin.mono",
     "name": "mono",
     "area": "Fin",
     "module": "std.Fin",
@@ -464,7 +464,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Fin.val-cast_lt@121",
+    "id": "std.Fin.val-cast_lt",
     "name": "val-cast_lt",
     "area": "Fin",
     "module": "std.Fin",
@@ -495,7 +495,7 @@
     }
   },
   {
-    "id": "std.Fin.val-cast_le@125",
+    "id": "std.Fin.val-cast_le",
     "name": "val-cast_le",
     "area": "Fin",
     "module": "std.Fin",
@@ -526,7 +526,7 @@
     }
   },
   {
-    "id": "std.Fin.val-cast@128",
+    "id": "std.Fin.val-cast",
     "name": "val-cast",
     "area": "Fin",
     "module": "std.Fin",
@@ -556,7 +556,7 @@
     }
   },
   {
-    "id": "std.Fin.val-cast_add@131",
+    "id": "std.Fin.val-cast_add",
     "name": "val-cast_add",
     "area": "Fin",
     "module": "std.Fin",
@@ -586,7 +586,7 @@
     }
   },
   {
-    "id": "std.Fin.val-cast_succ@134",
+    "id": "std.Fin.val-cast_succ",
     "name": "val-cast_succ",
     "area": "Fin",
     "module": "std.Fin",
@@ -616,7 +616,7 @@
     }
   },
   {
-    "id": "std.Fin.val-succ@137",
+    "id": "std.Fin.val-succ",
     "name": "val-succ",
     "area": "Fin",
     "module": "std.Fin",
@@ -647,7 +647,7 @@
     }
   },
   {
-    "id": "std.Fin.val-zero@140",
+    "id": "std.Fin.val-zero",
     "name": "val-zero",
     "area": "Fin",
     "module": "std.Fin",
@@ -677,7 +677,7 @@
     }
   },
   {
-    "id": "std.Fin.val-add_nat@143",
+    "id": "std.Fin.val-add_nat",
     "name": "val-add_nat",
     "area": "Fin",
     "module": "std.Fin",
@@ -708,7 +708,7 @@
     }
   },
   {
-    "id": "std.Fin.val-nat_add@147",
+    "id": "std.Fin.val-nat_add",
     "name": "val-nat_add",
     "area": "Fin",
     "module": "std.Fin",
@@ -739,7 +739,7 @@
     }
   },
   {
-    "id": "std.Fin.cast_succ-lt-last@155",
+    "id": "std.Fin.cast_succ-lt-last",
     "name": "cast_succ-lt-last",
     "area": "Fin",
     "module": "std.Fin",
@@ -770,7 +770,7 @@
     }
   },
   {
-    "id": "std.Fin.succ-cast_succ@158",
+    "id": "std.Fin.succ-cast_succ",
     "name": "succ-cast_succ",
     "area": "Fin",
     "module": "std.Fin",
@@ -800,7 +800,7 @@
     }
   },
   {
-    "id": "std.Fin.succ-last@161",
+    "id": "std.Fin.succ-last",
     "name": "succ-last",
     "area": "Fin",
     "module": "std.Fin",
@@ -830,7 +830,7 @@
     }
   },
   {
-    "id": "std.Fin.cast_succ-zero@164",
+    "id": "std.Fin.cast_succ-zero",
     "name": "cast_succ-zero",
     "area": "Fin",
     "module": "std.Fin",
@@ -860,7 +860,7 @@
     }
   },
   {
-    "id": "std.Fin.cast_refl@167",
+    "id": "std.Fin.cast_refl",
     "name": "cast_refl",
     "area": "Fin",
     "module": "std.Fin",
@@ -889,7 +889,7 @@
     }
   },
   {
-    "id": "std.Fin.bound@176",
+    "id": "std.Fin.bound~f158dc471b",
     "name": "bound",
     "area": "Fin",
     "module": "std.Fin",
@@ -911,7 +911,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Fin.reflect@179",
+    "id": "std.Fin.reflect",
     "name": "reflect",
     "area": "Fin",
     "module": "std.Fin",
@@ -935,7 +935,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Fin.bound@187",
+    "id": "std.Fin.bound~d046e97981",
     "name": "bound",
     "area": "Fin",
     "module": "std.Fin",
@@ -959,7 +959,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Fin.val-sub_nat@192",
+    "id": "std.Fin.val-sub_nat",
     "name": "val-sub_nat",
     "area": "Fin",
     "module": "std.Fin",
@@ -992,7 +992,7 @@
     }
   },
   {
-    "id": "std.Fin.val-pred@197",
+    "id": "std.Fin.val-pred",
     "name": "val-pred",
     "area": "Fin",
     "module": "std.Fin",
@@ -1026,7 +1026,7 @@
     }
   },
   {
-    "id": "std.Fin.Fin-set@202",
+    "id": "std.Fin.Fin-set",
     "name": "Fin-set",
     "area": "Fin",
     "module": "std.Fin",
@@ -1054,7 +1054,7 @@
     }
   },
   {
-    "id": "std.Fin.split_eq@207",
+    "id": "std.Fin.split_eq",
     "name": "split_eq",
     "area": "Fin",
     "module": "std.Fin",
@@ -1077,7 +1077,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Fin.split_lt@211",
+    "id": "std.Fin.split_lt",
     "name": "split_lt",
     "area": "Fin",
     "module": "std.Fin",
@@ -1099,7 +1099,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Fin.cases_zero@232",
+    "id": "std.Fin.cases_zero",
     "name": "cases_zero",
     "area": "Fin",
     "module": "std.Fin",
@@ -1131,7 +1131,7 @@
     }
   },
   {
-    "id": "std.Fin.cases_succ@237",
+    "id": "std.Fin.cases_succ",
     "name": "cases_succ",
     "area": "Fin",
     "module": "std.Fin",
@@ -1163,7 +1163,7 @@
     }
   },
   {
-    "id": "std.Fin.induction-zero@252",
+    "id": "std.Fin.induction-zero",
     "name": "induction-zero",
     "area": "Fin",
     "module": "std.Fin",
@@ -1196,7 +1196,7 @@
     }
   },
   {
-    "id": "std.Fin.induction-succ@258",
+    "id": "std.Fin.induction-succ",
     "name": "induction-succ",
     "area": "Fin",
     "module": "std.Fin",
@@ -1229,7 +1229,7 @@
     }
   },
   {
-    "id": "std.Fin.on_eq@281",
+    "id": "std.Fin.on_eq",
     "name": "on_eq",
     "area": "Fin",
     "module": "std.Fin",
@@ -1254,7 +1254,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Fin.on_lt@289",
+    "id": "std.Fin.on_lt",
     "name": "on_lt",
     "area": "Fin",
     "module": "std.Fin",
@@ -1279,7 +1279,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Fin.last_cases-last@297",
+    "id": "std.Fin.last_cases-last",
     "name": "last_cases-last",
     "area": "Fin",
     "module": "std.Fin",
@@ -1311,7 +1311,7 @@
     }
   },
   {
-    "id": "std.Fin.last_cases-cast_succ@303",
+    "id": "std.Fin.last_cases-cast_succ",
     "name": "last_cases-cast_succ",
     "area": "Fin",
     "module": "std.Fin",
@@ -1343,7 +1343,7 @@
     }
   },
   {
-    "id": "std.Fin.Fin-one-eq-zero@319",
+    "id": "std.Fin.Fin-one-eq-zero",
     "name": "Fin-one-eq-zero",
     "area": "Fin",
     "module": "std.Fin",
@@ -1373,7 +1373,7 @@
     }
   },
   {
-    "id": "std.Fin.only@322",
+    "id": "std.Fin.only",
     "name": "only",
     "area": "Fin",
     "module": "std.Fin",
@@ -1395,7 +1395,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Fin.Fin-two-eq_of_eq-zero_iff@328",
+    "id": "std.Fin.Fin-two-eq_of_eq-zero_iff",
     "name": "Fin-two-eq_of_eq-zero_iff",
     "area": "Fin",
     "module": "std.Fin",
@@ -1426,7 +1426,7 @@
     }
   },
   {
-    "id": "std.Fin.go@331",
+    "id": "std.Fin.go~4888e58df1",
     "name": "go",
     "area": "Fin",
     "module": "std.Fin",
@@ -1452,7 +1452,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Fin.Fin-one_prop@343",
+    "id": "std.Fin.Fin-one_prop",
     "name": "Fin-one_prop",
     "area": "Fin",
     "module": "std.Fin",
@@ -1480,7 +1480,7 @@
     }
   },
   {
-    "id": "std.Fin.Fin-zero_prop@346",
+    "id": "std.Fin.Fin-zero_prop",
     "name": "Fin-zero_prop",
     "area": "Fin",
     "module": "std.Fin",
@@ -1508,7 +1508,7 @@
     }
   },
   {
-    "id": "std.Fin.forall_Fin-one@349",
+    "id": "std.Fin.forall_Fin-one",
     "name": "forall_Fin-one",
     "area": "Fin",
     "module": "std.Fin",
@@ -1538,7 +1538,7 @@
     }
   },
   {
-    "id": "std.Fin.forall_Fin-two@355",
+    "id": "std.Fin.forall_Fin-two",
     "name": "forall_Fin-two",
     "area": "Fin",
     "module": "std.Fin",
@@ -1571,7 +1571,7 @@
     }
   },
   {
-    "id": "std.Fin.exists_Fin-one@368",
+    "id": "std.Fin.exists_Fin-one",
     "name": "exists_Fin-one",
     "area": "Fin",
     "module": "std.Fin",
@@ -1602,7 +1602,7 @@
     }
   },
   {
-    "id": "std.Fin.exists_Fin-two@372",
+    "id": "std.Fin.exists_Fin-two",
     "name": "exists_Fin-two",
     "area": "Fin",
     "module": "std.Fin",
@@ -1638,7 +1638,7 @@
     }
   },
   {
-    "id": "std.Fin.go@379",
+    "id": "std.Fin.go~6ac59eb209",
     "name": "go",
     "area": "Fin",
     "module": "std.Fin",
@@ -1664,7 +1664,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Fin.val-of_nat@394",
+    "id": "std.Fin.val-of_nat",
     "name": "val-of_nat",
     "area": "Fin",
     "module": "std.Fin",
@@ -1696,7 +1696,7 @@
     }
   },
   {
-    "id": "std.Fin.of_nat-zero@398",
+    "id": "std.Fin.of_nat-zero",
     "name": "of_nat-zero",
     "area": "Fin",
     "module": "std.Fin",
@@ -1728,7 +1728,7 @@
     }
   },
   {
-    "id": "std.Fin.of_nat_self@402",
+    "id": "std.Fin.of_nat_self",
     "name": "of_nat_self",
     "area": "Fin",
     "module": "std.Fin",
@@ -1758,7 +1758,7 @@
     }
   },
   {
-    "id": "std.Fin.of_nat-val-eq_self@406",
+    "id": "std.Fin.of_nat-val-eq_self",
     "name": "of_nat-val-eq_self",
     "area": "Fin",
     "module": "std.Fin",
@@ -1789,7 +1789,7 @@
     }
   },
   {
-    "id": "std.Fin.val-one@410",
+    "id": "std.Fin.val-one",
     "name": "val-one",
     "area": "Fin",
     "module": "std.Fin",
@@ -1822,7 +1822,7 @@
     }
   },
   {
-    "id": "std.Fin.val-two@414",
+    "id": "std.Fin.val-two",
     "name": "val-two",
     "area": "Fin",
     "module": "std.Fin",

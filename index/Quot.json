@@ -1,6 +1,6 @@
 [
   {
-    "id": "std.Quot.Quot-set@59",
+    "id": "std.Quot.Quot-set",
     "name": "Quot-set",
     "area": "Quot",
     "module": "std.Quot",
@@ -29,7 +29,7 @@
     }
   },
   {
-    "id": "std.Quot.ind_beta@64",
+    "id": "std.Quot.ind_beta",
     "name": "ind_beta",
     "area": "Quot",
     "module": "std.Quot",
@@ -61,7 +61,7 @@
     }
   },
   {
-    "id": "std.Quot.lift_beta@72",
+    "id": "std.Quot.lift_beta",
     "name": "lift_beta",
     "area": "Quot",
     "module": "std.Quot",
@@ -92,7 +92,7 @@
     }
   },
   {
-    "id": "std.Quot.lift_prop_prop@106",
+    "id": "std.Quot.lift_prop_prop",
     "name": "lift_prop_prop",
     "area": "Quot",
     "module": "std.Quot",
@@ -125,7 +125,7 @@
     }
   },
   {
-    "id": "std.Quot.Quotient-set@121",
+    "id": "std.Quot.Quotient-set",
     "name": "Quotient-set",
     "area": "Quot",
     "module": "std.Quot",
@@ -155,7 +155,7 @@
     }
   },
   {
-    "id": "std.Quot.Defs.sound@28",
+    "id": "std.Quot.Defs.sound",
     "name": "sound",
     "area": "Quot",
     "module": "std.Quot.Defs",
@@ -186,7 +186,7 @@
     }
   },
   {
-    "id": "std.Quot.Defs.exists_rep@51",
+    "id": "std.Quot.Defs.exists_rep",
     "name": "exists_rep",
     "area": "Quot",
     "module": "std.Quot.Defs",
@@ -220,7 +220,7 @@
     }
   },
   {
-    "id": "std.Quot.Defs.rep@54",
+    "id": "std.Quot.Defs.rep",
     "name": "rep",
     "area": "Quot",
     "module": "std.Quot.Defs",
@@ -246,7 +246,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.Defs.all_p@77",
+    "id": "std.Quot.Defs.all_p",
     "name": "all_p",
     "area": "Quot",
     "module": "std.Quot.Defs",
@@ -268,7 +268,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.Defs.Quotient.sound@27",
+    "id": "std.Quot.Defs.Quotient.sound",
     "name": "sound",
     "area": "Quot",
     "module": "std.Quot.Defs.Quotient",
@@ -298,7 +298,7 @@
     }
   },
   {
-    "id": "std.Quot.Defs.Quotient.exists_rep@54",
+    "id": "std.Quot.Defs.Quotient.exists_rep",
     "name": "exists_rep",
     "area": "Quot",
     "module": "std.Quot.Defs.Quotient",
@@ -331,7 +331,7 @@
     }
   },
   {
-    "id": "std.Quot.Defs.Quotient.lift₂-mk@109",
+    "id": "std.Quot.Defs.Quotient.lift₂-mk",
     "name": "lift₂-mk",
     "area": "Quot",
     "module": "std.Quot.Defs.Quotient",
@@ -361,7 +361,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.ite_self@21",
+    "id": "std.Quot.FinMap.ite_self",
     "name": "ite_self",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -381,7 +381,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.FinMap.ite_shadow@25",
+    "id": "std.Quot.FinMap.ite_shadow",
     "name": "ite_shadow",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -401,7 +401,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.FinMap.ite-ite_comm@30",
+    "id": "std.Quot.FinMap.ite-ite_comm",
     "name": "ite-ite_comm",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -423,7 +423,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.FinMap.update_same@54",
+    "id": "std.Quot.FinMap.update_same",
     "name": "update_same",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -453,7 +453,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.update_other@58",
+    "id": "std.Quot.FinMap.update_other",
     "name": "update_other",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -483,7 +483,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.update_shadow@67",
+    "id": "std.Quot.FinMap.update_shadow",
     "name": "update_shadow",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -512,7 +512,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.update_comm@71",
+    "id": "std.Quot.FinMap.update_comm",
     "name": "update_comm",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -542,7 +542,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.erase_same@84",
+    "id": "std.Quot.FinMap.erase_same",
     "name": "erase_same",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -572,7 +572,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.erase_other@88",
+    "id": "std.Quot.FinMap.erase_other",
     "name": "erase_other",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -602,7 +602,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.erase-update_same@96",
+    "id": "std.Quot.FinMap.erase-update_same",
     "name": "erase-update_same",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -632,7 +632,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.erase-update_other@100",
+    "id": "std.Quot.FinMap.erase-update_other",
     "name": "erase-update_other",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -663,7 +663,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.lookup-drop_key@107",
+    "id": "std.Quot.FinMap.lookup-drop_key",
     "name": "lookup-drop_key",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -687,7 +687,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.FinMap.lookup-place@145",
+    "id": "std.Quot.FinMap.lookup-place",
     "name": "lookup-place",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -711,7 +711,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.FinMap.lookup-sort@167",
+    "id": "std.Quot.FinMap.lookup-sort",
     "name": "lookup-sort",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -742,7 +742,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.below_none@200",
+    "id": "std.Quot.FinMap.below_none",
     "name": "below_none",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -768,7 +768,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.FinMap.lookup-head@207",
+    "id": "std.Quot.FinMap.lookup-head",
     "name": "lookup-head",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -792,7 +792,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.FinMap.heads_not_less@212",
+    "id": "std.Quot.FinMap.heads_not_less",
     "name": "heads_not_less",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -818,7 +818,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.FinMap.tails_agree@223",
+    "id": "std.Quot.FinMap.tails_agree",
     "name": "tails_agree",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -842,7 +842,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.FinMap.Sorted-ext@240",
+    "id": "std.Quot.FinMap.Sorted-ext",
     "name": "Sorted-ext",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -873,7 +873,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.or_else-ite@259",
+    "id": "std.Quot.FinMap.or_else-ite",
     "name": "or_else-ite",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -896,7 +896,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.FinMap.lookup-++@271",
+    "id": "std.Quot.FinMap.lookup-++",
     "name": "lookup-++",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -920,7 +920,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.FinMap.Lookup-set@308",
+    "id": "std.Quot.FinMap.Lookup-set",
     "name": "Lookup-set",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -947,7 +947,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.get-injective@315",
+    "id": "std.Quot.FinMap.get-injective",
     "name": "get-injective",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -976,7 +976,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.Map-ext@319",
+    "id": "std.Quot.FinMap.Map-ext",
     "name": "Map-ext",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1006,7 +1006,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.get-empty@322",
+    "id": "std.Quot.FinMap.get-empty",
     "name": "get-empty",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1037,7 +1037,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.get-insert@326",
+    "id": "std.Quot.FinMap.get-insert",
     "name": "get-insert",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1069,7 +1069,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.get-insert_same@331",
+    "id": "std.Quot.FinMap.get-insert_same",
     "name": "get-insert_same",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1101,7 +1101,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.get-insert_other@336",
+    "id": "std.Quot.FinMap.get-insert_other",
     "name": "get-insert_other",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1133,7 +1133,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.get-insert₂@341",
+    "id": "std.Quot.FinMap.get-insert₂",
     "name": "get-insert₂",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1157,7 +1157,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.FinMap.insert_shadow@345",
+    "id": "std.Quot.FinMap.insert_shadow",
     "name": "insert_shadow",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1187,7 +1187,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.insert_comm@350",
+    "id": "std.Quot.FinMap.insert_comm",
     "name": "insert_comm",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1218,7 +1218,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.get-remove@357",
+    "id": "std.Quot.FinMap.get-remove",
     "name": "get-remove",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1250,7 +1250,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.get-remove_same@362",
+    "id": "std.Quot.FinMap.get-remove_same",
     "name": "get-remove_same",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1282,7 +1282,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.get-remove_other@365",
+    "id": "std.Quot.FinMap.get-remove_other",
     "name": "get-remove_other",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1314,7 +1314,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.get-union@368",
+    "id": "std.Quot.FinMap.get-union",
     "name": "get-union",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1345,7 +1345,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.remove-insert@372",
+    "id": "std.Quot.FinMap.remove-insert",
     "name": "remove-insert",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1376,7 +1376,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.remove-insert_other@379",
+    "id": "std.Quot.FinMap.remove-insert_other",
     "name": "remove-insert_other",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1408,7 +1408,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.entries_set@388",
+    "id": "std.Quot.FinMap.entries_set",
     "name": "entries_set",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1437,7 +1437,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.mk-entries@397",
+    "id": "std.Quot.FinMap.mk-entries",
     "name": "mk-entries",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1467,7 +1467,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.lookup-entries@401",
+    "id": "std.Quot.FinMap.lookup-entries",
     "name": "lookup-entries",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1498,7 +1498,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.sort-Sorted@410",
+    "id": "std.Quot.FinMap.sort-Sorted",
     "name": "sort-Sorted",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1530,7 +1530,7 @@
     }
   },
   {
-    "id": "std.Quot.FinMap.example_at_1@420",
+    "id": "std.Quot.FinMap.example_at_1",
     "name": "example_at_1",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1552,7 +1552,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.FinMap.example_at_2@424",
+    "id": "std.Quot.FinMap.example_at_2",
     "name": "example_at_2",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1574,7 +1574,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.FinMap.example_keys@428",
+    "id": "std.Quot.FinMap.example_keys",
     "name": "example_keys",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1597,7 +1597,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.FinMap.example_union@432",
+    "id": "std.Quot.FinMap.example_union",
     "name": "example_union",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1621,7 +1621,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.FinMap.example_union_at_3@436",
+    "id": "std.Quot.FinMap.example_union_at_3",
     "name": "example_union_at_3",
     "area": "Quot",
     "module": "std.Quot.FinMap",
@@ -1645,7 +1645,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.Int.add-add-add_comm@21",
+    "id": "std.Quot.Int.add-add-add_comm",
     "name": "add-add-add_comm",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -1665,7 +1665,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.Int.~_prop@37",
+    "id": "std.Quot.Int.~_prop",
     "name": "~_prop",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -1693,7 +1693,7 @@
     }
   },
   {
-    "id": "std.Quot.Int.+'_assoc@99",
+    "id": "std.Quot.Int.+'_assoc",
     "name": "+'_assoc",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -1721,7 +1721,7 @@
     }
   },
   {
-    "id": "std.Quot.Int.+'_comm@104",
+    "id": "std.Quot.Int.+'_comm",
     "name": "+'_comm",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -1749,7 +1749,7 @@
     }
   },
   {
-    "id": "std.Quot.Int.+'_idl@108",
+    "id": "std.Quot.Int.+'_idl",
     "name": "+'_idl",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -1778,7 +1778,7 @@
     }
   },
   {
-    "id": "std.Quot.Int.+'_idr@112",
+    "id": "std.Quot.Int.+'_idr",
     "name": "+'_idr",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -1807,7 +1807,7 @@
     }
   },
   {
-    "id": "std.Quot.Int.+'_invl@116",
+    "id": "std.Quot.Int.+'_invl",
     "name": "+'_invl",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -1837,7 +1837,7 @@
     }
   },
   {
-    "id": "std.Quot.Int.+'_invr@122",
+    "id": "std.Quot.Int.+'_invr",
     "name": "+'_invr",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -1867,7 +1867,7 @@
     }
   },
   {
-    "id": "std.Quot.Int.⊖_cancel@151",
+    "id": "std.Quot.Int.⊖_cancel",
     "name": "⊖_cancel",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -1896,7 +1896,7 @@
     }
   },
   {
-    "id": "std.Quot.Int.⊖_resp@157",
+    "id": "std.Quot.Int.⊖_resp",
     "name": "⊖_resp",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -1917,7 +1917,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.Int.to_ℤ-mk@169",
+    "id": "std.Quot.Int.to_ℤ-mk",
     "name": "to_ℤ-mk",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -1947,7 +1947,7 @@
     }
   },
   {
-    "id": "std.Quot.Int.to_ℤ-from_ℤ@188",
+    "id": "std.Quot.Int.to_ℤ-from_ℤ",
     "name": "to_ℤ-from_ℤ",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -1968,7 +1968,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.Int.from_ℤ-⊖@194",
+    "id": "std.Quot.Int.from_ℤ-⊖",
     "name": "from_ℤ-⊖",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -1990,7 +1990,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.Int.ℤ'≡ℤ@207",
+    "id": "std.Quot.Int.ℤ'≡ℤ",
     "name": "ℤ'≡ℤ",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -2018,7 +2018,7 @@
     }
   },
   {
-    "id": "std.Quot.Int.ℤ'-Iso-ℤ_apply@212",
+    "id": "std.Quot.Int.ℤ'-Iso-ℤ_apply",
     "name": "ℤ'-Iso-ℤ_apply",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -2047,7 +2047,7 @@
     }
   },
   {
-    "id": "std.Quot.Int.transport-ℤ'≡ℤ@216",
+    "id": "std.Quot.Int.transport-ℤ'≡ℤ",
     "name": "transport-ℤ'≡ℤ",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -2077,7 +2077,7 @@
     }
   },
   {
-    "id": "std.Quot.Int.carried_sum@227",
+    "id": "std.Quot.Int.carried_sum",
     "name": "carried_sum",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -2098,7 +2098,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.Int.carried_inv@231",
+    "id": "std.Quot.Int.carried_inv",
     "name": "carried_inv",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -2119,7 +2119,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.Int.suc-⊖@236",
+    "id": "std.Quot.Int.suc-⊖",
     "name": "suc-⊖",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -2141,7 +2141,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.Int.⊖-suc@244",
+    "id": "std.Quot.Int.⊖-suc",
     "name": "⊖-suc",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -2163,7 +2163,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.Int.⊖_+pos@252",
+    "id": "std.Quot.Int.⊖_+pos",
     "name": "⊖_+pos",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -2186,7 +2186,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.Int.⊖_+negsuc@256",
+    "id": "std.Quot.Int.⊖_+negsuc",
     "name": "⊖_+negsuc",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -2210,7 +2210,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.Int.⊖-+@260",
+    "id": "std.Quot.Int.⊖-+",
     "name": "⊖-+",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -2232,7 +2232,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.Int.to_ℤ-+'@267",
+    "id": "std.Quot.Int.to_ℤ-+'",
     "name": "to_ℤ-+'",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -2262,7 +2262,7 @@
     }
   },
   {
-    "id": "std.Quot.Int.ℤ'-GroupIso-ℤ_apply@275",
+    "id": "std.Quot.Int.ℤ'-GroupIso-ℤ_apply",
     "name": "ℤ'-GroupIso-ℤ_apply",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -2291,7 +2291,7 @@
     }
   },
   {
-    "id": "std.Quot.Int.carried_+@279",
+    "id": "std.Quot.Int.carried_+",
     "name": "carried_+",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -2320,7 +2320,7 @@
     }
   },
   {
-    "id": "std.Quot.Int.representative_of_5−7@293",
+    "id": "std.Quot.Int.representative_of_5−7",
     "name": "representative_of_5−7",
     "area": "Quot",
     "module": "std.Quot.Int",
@@ -2344,7 +2344,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Quot.Lemmas.effective_equiv@85",
+    "id": "std.Quot.Lemmas.effective_equiv",
     "name": "effective_equiv",
     "area": "Quot",
     "module": "std.Quot.Lemmas",
@@ -2376,7 +2376,7 @@
     }
   },
   {
-    "id": "std.Quot.Lemmas.nf_idempotent@112",
+    "id": "std.Quot.Lemmas.nf_idempotent",
     "name": "nf_idempotent",
     "area": "Quot",
     "module": "std.Quot.Lemmas",
@@ -2403,7 +2403,7 @@
     }
   },
   {
-    "id": "std.Quot.Lemmas.Normal-set@116",
+    "id": "std.Quot.Lemmas.Normal-set",
     "name": "Normal-set",
     "area": "Quot",
     "module": "std.Quot.Lemmas",
@@ -2431,7 +2431,7 @@
     }
   },
   {
-    "id": "std.Quot.Lemmas.mk-representative@131",
+    "id": "std.Quot.Lemmas.mk-representative",
     "name": "mk-representative",
     "area": "Quot",
     "module": "std.Quot.Lemmas",
@@ -2462,7 +2462,7 @@
     }
   },
   {
-    "id": "std.Quot.Lemmas.split_equiv@144",
+    "id": "std.Quot.Lemmas.split_equiv",
     "name": "split_equiv",
     "area": "Quot",
     "module": "std.Quot.Lemmas",
@@ -2492,7 +2492,7 @@
     }
   },
   {
-    "id": "std.Quot.Lemmas.kernel_map-injective@179",
+    "id": "std.Quot.Lemmas.kernel_map-injective",
     "name": "kernel_map-injective",
     "area": "Quot",
     "module": "std.Quot.Lemmas",
@@ -2522,7 +2522,7 @@
     }
   },
   {
-    "id": "std.Quot.Lemmas.kernel_map-lift₂@184",
+    "id": "std.Quot.Lemmas.kernel_map-lift₂",
     "name": "kernel_map-lift₂",
     "area": "Quot",
     "module": "std.Quot.Lemmas",
@@ -2553,7 +2553,7 @@
     }
   },
   {
-    "id": "std.Quot.Lemmas.kernel_map-lift@191",
+    "id": "std.Quot.Lemmas.kernel_map-lift",
     "name": "kernel_map-lift",
     "area": "Quot",
     "module": "std.Quot.Lemmas",

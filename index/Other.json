@@ -1260,7 +1260,7 @@
     "registry": "prelude.drop-off"
   },
   {
-    "id": "answer.8d55fdd9f4c1a95303957bf1ab887bcc1d18e3c5e49d1d0864f3e222fc6afa7b",
+    "id": "tactic.not-true",
     "name": "not-true",
     "area": "Other",
     "statement": "(x : Bool) → (x ≡ true → ⊥) → x ≡ false",
@@ -1363,7 +1363,7 @@
     }
   },
   {
-    "id": "answer.ca0d707afa520852d100d1e965cd6da1f2a1d8c5a9b71a432997077341ab9ae6",
+    "id": "tactic.cond-le",
     "name": "cond-le",
     "area": "Other",
     "statement": "(x : Bool) → cond x 1 0 ≤ 1",
@@ -1435,7 +1435,7 @@
     }
   },
   {
-    "id": "answer.08cb226af40acfc1324b55bf0cdf089fa0f40686c1863168a0ff683ce95041e5",
+    "id": "tactic.bcase",
     "name": "bcase",
     "area": "Other",
     "statement": "(t : Bool) → (t ≡ true) ⊎ (t ≡ false)",
@@ -1498,7 +1498,7 @@
     }
   },
   {
-    "id": "answer.84ab53c66114daf7f0554b2b14da07ea7678195c51de7cd2b565837094bfed73",
+    "id": "tactic.ltb-cases",
     "name": "ltb-cases",
     "area": "Other",
     "statement": "(b : Bool) → (b ≡ true) ⊎ (b ≡ false)",
@@ -1581,7 +1581,7 @@
     }
   },
   {
-    "id": "answer.bce5c1bca93bf224520477471abe9d508cd1d2255c81a82a1d66566dabee4885",
+    "id": "tactic.opt_cases",
     "name": "opt_cases",
     "area": "Other",
     "statement": "{A : Type 0} (o : Option A) → (o ≡ none) ⊎ ((v : A) × (o ≡ some v))",
@@ -1645,7 +1645,7 @@
     }
   },
   {
-    "id": "answer.cebb34fdf71a0b440afd65ae32bcea039aeca1c32b2ac869452f28ab9106a5dc",
+    "id": "tactic.and_true_r",
     "name": "and_true_r",
     "area": "Other",
     "statement": "(a : Bool) → (a && true) ≡ a",
@@ -1704,7 +1704,7 @@
     }
   },
   {
-    "id": "answer.feb8a4c11704bc7a9bfab9822349bc6aac165b4555e66b2df1d4960d6807346c",
+    "id": "tactic.eqb_refl",
     "name": "eqb_refl",
     "area": "Other",
     "statement": "(x : ℕ) → eqb x x ≡ true",
@@ -1777,7 +1777,7 @@
     }
   },
   {
-    "id": "answer.129b6696d42e4f42ad1fb7a62fa43cd1da76f6a54ff6051c07f19aa4aca63488",
+    "id": "tactic.slice-done-b",
     "name": "slice-done-b",
     "area": "Other",
     "statement": "(buf : List ℕ) (i b : ℕ) → b ≤ i → take (b - i) (drop i buf) ≡ []",
@@ -1828,7 +1828,7 @@
     }
   },
   {
-    "id": "answer.15144449d0cc68fa1abfb87038986cd1860b25990a3e9bc2f6d16ae3eb755885",
+    "id": "tactic.leb_false",
     "name": "leb_false",
     "area": "Other",
     "statement": "(x y : ℕ) → y < x → leb x y ≡ false",
@@ -1890,7 +1890,7 @@
     }
   },
   {
-    "id": "answer.1e656387e001f2684d65c45256e5fc8e4b61df6209e0efdab89e69bbf41e990c",
+    "id": "tactic.not_true",
     "name": "not_true",
     "area": "Other",
     "statement": "(b : Bool) → not b ≡ true → b ≡ false",
@@ -1937,7 +1937,7 @@
     }
   },
   {
-    "id": "answer.2fc3bcf402739d5bf1ceaf5b564b15c3f343878a371784be9b6105f27994791b",
+    "id": "tactic.none_some",
     "name": "none_some",
     "area": "Other",
     "statement": "{A : Type 0} (a : A) → None ≡ Some a → ⊥",
@@ -1983,7 +1983,7 @@
     }
   },
   {
-    "id": "answer.38fff74ad94e4132d296688ba8f05981f019392f3667eabb441f06bd3c957d82",
+    "id": "tactic.floor_mono",
     "name": "floor_mono",
     "area": "Other",
     "statement": "(a b d : ℕ) → 0 < d → a ≤ b → a / d ≤ b / d",
@@ -2032,7 +2032,7 @@
     }
   },
   {
-    "id": "answer.4441cd22c00a90c0eef165230eb529a3dbe89ddd094559e0d998aab67fb168f5",
+    "id": "tactic.opt_none",
     "name": "opt_none",
     "area": "Other",
     "statement": "(o : Option ℕ) → ((x : ℕ) → o ≡ Some x → ⊥) → o ≡ None",
@@ -2080,7 +2080,7 @@
     }
   },
   {
-    "id": "answer.478cb0dd81c4818a8c5b710bb06435f33124cc5dd85ecf226b82101aacb7a823",
+    "id": "tactic.then_equal",
     "name": "then_equal",
     "area": "Other",
     "statement": "(r s : Ordering) → and_then r s ≡ Equal → (r ≡ Equal) × (s ≡ Equal)",
@@ -2130,7 +2130,7 @@
     }
   },
   {
-    "id": "answer.5cb9263c7b1200e414c15bf9a4ab1e0760bfece240d21ef5a7bda02de9184bf7",
+    "id": "tactic.ltb_false",
     "name": "ltb_false",
     "area": "Other",
     "statement": "(x y : ℕ) → y ≤ x → ltb x y ≡ false",
@@ -2192,7 +2192,7 @@
     }
   },
   {
-    "id": "answer.64b2b31f43c902f4a59a968fd846d0bff04bf6fe8fee027b6eb2f090db19c331",
+    "id": "tactic.signed_unsigned_32",
     "name": "signed_unsigned_32",
     "area": "Other",
     "statement": "(x : ℤ) → Fits 32 x → signed 32 (unsigned 32 x) ≡ x",
@@ -2241,7 +2241,7 @@
     }
   },
   {
-    "id": "answer.7f5110095086b7084239c678e3ce4ffea6a5c094adbe19634bdb82fd2770fe00",
+    "id": "tactic.some_same",
     "name": "some_same",
     "area": "Other",
     "statement": "{A : Type 0} (a b : A) → Some a ≡ Some b → a ≡ b",
@@ -2288,7 +2288,7 @@
     }
   },
   {
-    "id": "answer.8375241e1009aae3dd2353608ed57254f25ec14f9f8b66ead012fc207b49eacf",
+    "id": "tactic.eqb-self",
     "name": "eqb-self",
     "area": "Other",
     "statement": "(j : ℕ) → eqb j j ≡ true",
@@ -2335,7 +2335,7 @@
     }
   },
   {
-    "id": "answer.927dd9e80a40776ad39aad842d8374fdff3a2eca8e6cd8aaf6ec7913dcbc19bc",
+    "id": "tactic.eqb_false",
     "name": "eqb_false",
     "area": "Other",
     "statement": "(x y : ℕ) → x ≢ y → eqb x y ≡ false",
@@ -2383,7 +2383,7 @@
     }
   },
   {
-    "id": "answer.af8d894025e19434d94e4ecd360a39ca6c6ab9c0a0eb142fe6f062af995f9d89",
+    "id": "tactic.some-inj",
     "name": "some-inj",
     "area": "Other",
     "statement": "{a e : ℕ} → Some a ≡ Some e → a ≡ e",
@@ -2427,7 +2427,7 @@
     }
   },
   {
-    "id": "answer.c231f2fba3485d2e55cb50684adef2d33c0c099604ffdc301179aa2c68246079",
+    "id": "tactic.eq-true",
     "name": "eq-true",
     "area": "Other",
     "statement": "(x c : ℕ) → x ≡ c → eqb x c ≡ true",
@@ -2474,7 +2474,7 @@
     }
   },
   {
-    "id": "answer.d251e9d49894c90c0fd11962a656088df215141abf50cb92d3f6eb24eb2968e2",
+    "id": "tactic.cond_not",
     "name": "cond_not",
     "area": "Other",
     "statement": "(t : Bool) (u v : ℕ) → cond (not t) u v ≡ cond t v u",
@@ -2522,7 +2522,7 @@
     }
   },
   {
-    "id": "answer.d74c71d376d28341a92c4d03fccf66c8317785b875cbdcee5a288bb4067eb8e9",
+    "id": "tactic.mul-suc-le",
     "name": "mul-suc-le",
     "area": "Other",
     "statement": "(a b n : ℕ) → a < b → a * n + n ≤ b * n",
@@ -2571,7 +2571,7 @@
     }
   },
   {
-    "id": "answer.dbe77b05acc8f1390987bc79003ad940e817deff7ba3fcb1b5ab37835562704e",
+    "id": "tactic.pow2_pos",
     "name": "pow2_pos",
     "area": "Other",
     "statement": "(n : ℕ) → 1 ≤ 2 ^ n",
@@ -2622,7 +2622,7 @@
     }
   },
   {
-    "id": "answer.edcf7cd215ef8d71b561c1c49e2c188ce19ed6dccb4e7d414622e6b68a0d6109",
+    "id": "tactic.length-zero",
     "name": "length-zero",
     "area": "Other",
     "statement": "(l : List ℕ) → (0 < length l → ⊥) → l ≡ []",
@@ -2670,7 +2670,7 @@
     }
   },
   {
-    "id": "answer.ee906b3f19759a256a2b400d761487cb3e2c52c4740ff7c78db3a848c5ca9934",
+    "id": "tactic.nat_equal",
     "name": "nat_equal",
     "area": "Other",
     "statement": "(a b : ℕ) → nat_cmp a b ≡ Equal → a ≡ b",

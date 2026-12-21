@@ -1,6 +1,6 @@
 [
   {
-    "id": "solver.OrderLaws.le_refl@32",
+    "id": "solver.OrderLaws.le_refl",
     "name": "le_refl",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -27,7 +27,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.le_trans@35",
+    "id": "solver.OrderLaws.le_trans",
     "name": "le_trans",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -54,7 +54,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.le_of_lt@38",
+    "id": "solver.OrderLaws.le_of_lt",
     "name": "le_of_lt",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -82,7 +82,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.lt_of_lt_of_le@41",
+    "id": "solver.OrderLaws.lt_of_lt_of_le",
     "name": "lt_of_lt_of_le",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -110,7 +110,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.lt_of_le_of_lt@44",
+    "id": "solver.OrderLaws.lt_of_le_of_lt",
     "name": "lt_of_le_of_lt",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -138,7 +138,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.lt_trans@47",
+    "id": "solver.OrderLaws.lt_trans",
     "name": "lt_trans",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -165,7 +165,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.lt_of_le_of_ne@50",
+    "id": "solver.OrderLaws.lt_of_le_of_ne",
     "name": "lt_of_le_of_ne",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -194,7 +194,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.ne_of_gt@53",
+    "id": "solver.OrderLaws.ne_of_gt",
     "name": "ne_of_gt",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -222,7 +222,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.le_of_sub_nonneg@56",
+    "id": "solver.OrderLaws.le_of_sub_nonneg",
     "name": "le_of_sub_nonneg",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -251,7 +251,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.lt_of_sub_pos@60",
+    "id": "solver.OrderLaws.lt_of_sub_pos",
     "name": "lt_of_sub_pos",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -280,7 +280,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.zero_lt_one@66",
+    "id": "solver.OrderLaws.zero_lt_one",
     "name": "zero_lt_one",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -308,7 +308,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.nat_nonneg@69",
+    "id": "solver.OrderLaws.nat_nonneg",
     "name": "nat_nonneg",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -337,7 +337,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.nat_pos@72",
+    "id": "solver.OrderLaws.nat_pos",
     "name": "nat_pos",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -367,7 +367,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.add_nonneg@76",
+    "id": "solver.OrderLaws.add_nonneg",
     "name": "add_nonneg",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -396,7 +396,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.add_pos_of_pos_of_nonneg@79",
+    "id": "solver.OrderLaws.add_pos_of_pos_of_nonneg",
     "name": "add_pos_of_pos_of_nonneg",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -426,7 +426,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.add_pos_of_nonneg_of_pos@82",
+    "id": "solver.OrderLaws.add_pos_of_nonneg_of_pos",
     "name": "add_pos_of_nonneg_of_pos",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -456,7 +456,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.mul_nonneg@85",
+    "id": "solver.OrderLaws.mul_nonneg",
     "name": "mul_nonneg",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -485,7 +485,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.mul_pos@88",
+    "id": "solver.OrderLaws.mul_pos",
     "name": "mul_pos",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -514,7 +514,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.pow_nonneg@91",
+    "id": "solver.OrderLaws.pow_nonneg",
     "name": "pow_nonneg",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -544,7 +544,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.pow_pos@94",
+    "id": "solver.OrderLaws.pow_pos",
     "name": "pow_pos",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -574,7 +574,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.mul_self_nonneg@98",
+    "id": "solver.OrderLaws.mul_self_nonneg",
     "name": "mul_self_nonneg",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -603,7 +603,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.neg_pos@101",
+    "id": "solver.OrderLaws.neg_pos",
     "name": "neg_pos",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -632,7 +632,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.neg_nonneg@104",
+    "id": "solver.OrderLaws.neg_nonneg",
     "name": "neg_nonneg",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -661,7 +661,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.mul_self_pos@107",
+    "id": "solver.OrderLaws.mul_self_pos",
     "name": "mul_self_pos",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -691,7 +691,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.mul_ne_zero@115",
+    "id": "solver.OrderLaws.mul_ne_zero",
     "name": "mul_ne_zero",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -720,7 +720,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.pow_ne_zero@121",
+    "id": "solver.OrderLaws.pow_ne_zero",
     "name": "pow_ne_zero",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -750,7 +750,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.neg_ne_zero@125",
+    "id": "solver.OrderLaws.neg_ne_zero",
     "name": "neg_ne_zero",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -779,7 +779,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.even-pow@128",
+    "id": "solver.OrderLaws.even-pow",
     "name": "even-pow",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -803,7 +803,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.OrderLaws.even_pow_nonneg@131",
+    "id": "solver.OrderLaws.even_pow_nonneg",
     "name": "even_pow_nonneg",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -835,7 +835,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.even_pow_pos@134",
+    "id": "solver.OrderLaws.even_pow_pos",
     "name": "even_pow_pos",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -868,7 +868,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.add_le_add@143",
+    "id": "solver.OrderLaws.add_le_add",
     "name": "add_le_add",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -896,7 +896,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.add_lt_add_of_lt_of_le@148",
+    "id": "solver.OrderLaws.add_lt_add_of_lt_of_le",
     "name": "add_lt_add_of_lt_of_le",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -925,7 +925,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.add_lt_add_of_le_of_lt@153",
+    "id": "solver.OrderLaws.add_lt_add_of_le_of_lt",
     "name": "add_lt_add_of_le_of_lt",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -954,7 +954,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.neg_le_neg@158",
+    "id": "solver.OrderLaws.neg_le_neg",
     "name": "neg_le_neg",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -982,7 +982,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.neg_lt_neg@163",
+    "id": "solver.OrderLaws.neg_lt_neg",
     "name": "neg_lt_neg",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -1010,7 +1010,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.sub_le_sub@167",
+    "id": "solver.OrderLaws.sub_le_sub",
     "name": "sub_le_sub",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -1038,7 +1038,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.sub_lt_sub_of_lt_of_le@171",
+    "id": "solver.OrderLaws.sub_lt_sub_of_lt_of_le",
     "name": "sub_lt_sub_of_lt_of_le",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -1067,7 +1067,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.sub_lt_sub_of_le_of_lt@175",
+    "id": "solver.OrderLaws.sub_lt_sub_of_le_of_lt",
     "name": "sub_lt_sub_of_le_of_lt",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -1096,7 +1096,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.mul_le_mul_left@179",
+    "id": "solver.OrderLaws.mul_le_mul_left",
     "name": "mul_le_mul_left",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -1125,7 +1125,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.mul_le_mul_right@184",
+    "id": "solver.OrderLaws.mul_le_mul_right",
     "name": "mul_le_mul_right",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -1154,7 +1154,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.mul_lt_mul_left@189",
+    "id": "solver.OrderLaws.mul_lt_mul_left",
     "name": "mul_lt_mul_left",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -1183,7 +1183,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.mul_lt_mul_right@194",
+    "id": "solver.OrderLaws.mul_lt_mul_right",
     "name": "mul_lt_mul_right",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -1212,7 +1212,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.mul_le_mul@199",
+    "id": "solver.OrderLaws.mul_le_mul",
     "name": "mul_le_mul",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -1241,7 +1241,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.mul_le_mul'@202",
+    "id": "solver.OrderLaws.mul_le_mul'",
     "name": "mul_le_mul'",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -1270,7 +1270,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.mul_lt_mul_of_lt_of_le@205",
+    "id": "solver.OrderLaws.mul_lt_mul_of_lt_of_le",
     "name": "mul_lt_mul_of_lt_of_le",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -1300,7 +1300,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.mul_lt_mul_of_le_of_lt@208",
+    "id": "solver.OrderLaws.mul_lt_mul_of_le_of_lt",
     "name": "mul_lt_mul_of_le_of_lt",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -1330,7 +1330,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.mul_lt_mul@211",
+    "id": "solver.OrderLaws.mul_lt_mul",
     "name": "mul_lt_mul",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -1360,7 +1360,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.pow_le_pow_left@214",
+    "id": "solver.OrderLaws.pow_le_pow_left",
     "name": "pow_le_pow_left",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -1390,7 +1390,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.pow_lt_pow_left@220",
+    "id": "solver.OrderLaws.pow_lt_pow_left",
     "name": "pow_lt_pow_left",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -1422,7 +1422,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.one_le_pow@227",
+    "id": "solver.OrderLaws.one_le_pow",
     "name": "one_le_pow",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -1452,7 +1452,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.pow_le_pow_right@230",
+    "id": "solver.OrderLaws.pow_le_pow_right",
     "name": "pow_le_pow_right",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -1483,7 +1483,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.nat_le_nat@235",
+    "id": "solver.OrderLaws.nat_le_nat",
     "name": "nat_le_nat",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",
@@ -1512,7 +1512,7 @@
     }
   },
   {
-    "id": "solver.OrderLaws.nat_lt_nat@240",
+    "id": "solver.OrderLaws.nat_lt_nat",
     "name": "nat_lt_nat",
     "area": "OrderLaws",
     "module": "solver.OrderLaws",

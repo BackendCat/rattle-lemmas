@@ -1,6 +1,6 @@
 [
   {
-    "id": "native.List.length-eq-zero_iff@61",
+    "id": "native.List.length-eq-zero_iff",
     "name": "length-eq-zero_iff",
     "area": "List",
     "module": "native.List",
@@ -29,7 +29,7 @@
     }
   },
   {
-    "id": "native.List.length-append@65",
+    "id": "native.List.length-append",
     "name": "length-append",
     "area": "List",
     "module": "native.List",
@@ -183,7 +183,7 @@
         ],
         "proof": "grind (length-append)",
         "home": "upstream",
-        "target": "native.List.length-append@65",
+        "target": "native.List.length-append",
         "publicRoute": {
           "module": "native.List",
           "name": "length-append"
@@ -241,7 +241,7 @@
         ],
         "proof": "grind (length-append list [ x ])",
         "home": "upstream",
-        "target": "native.List.length-append@65",
+        "target": "native.List.length-append",
         "publicRoute": {
           "module": "native.List",
           "name": "length-append"
@@ -307,7 +307,7 @@
         ],
         "proof": "grind (length-append read [ byte ])",
         "home": "upstream",
-        "target": "native.List.length-append@65",
+        "target": "native.List.length-append",
         "publicRoute": {
           "module": "native.List",
           "name": "length-append"
@@ -321,7 +321,7 @@
     ]
   },
   {
-    "id": "native.List.length-take@69",
+    "id": "native.List.length-take",
     "name": "length-take",
     "area": "List",
     "module": "native.List",
@@ -398,7 +398,7 @@
         ],
         "proof": "grind (length-take n l)",
         "home": "upstream",
-        "target": "native.List.length-take@69",
+        "target": "native.List.length-take",
         "publicRoute": {
           "module": "native.List",
           "name": "length-take"
@@ -546,7 +546,7 @@
         ],
         "proof": "grind (length-take count bytes)",
         "home": "upstream",
-        "target": "native.List.length-take@69",
+        "target": "native.List.length-take",
         "publicRoute": {
           "module": "native.List",
           "name": "length-take"
@@ -560,7 +560,7 @@
     ]
   },
   {
-    "id": "native.List.length-take_of_le@74",
+    "id": "native.List.length-take_of_le",
     "name": "length-take_of_le",
     "area": "List",
     "module": "native.List",
@@ -682,7 +682,7 @@
         ],
         "proof": "grind (length-take_of_le)",
         "home": "upstream",
-        "target": "native.List.length-take_of_le@74",
+        "target": "native.List.length-take_of_le",
         "publicRoute": {
           "module": "native.List",
           "name": "length-take_of_le"
@@ -746,7 +746,7 @@
         ],
         "proof": "grind (length-take_of_le)",
         "home": "upstream",
-        "target": "native.List.length-take_of_le@74",
+        "target": "native.List.length-take_of_le",
         "publicRoute": {
           "module": "native.List",
           "name": "length-take_of_le"
@@ -760,7 +760,7 @@
     ]
   },
   {
-    "id": "native.List.length-drop@77",
+    "id": "native.List.length-drop",
     "name": "length-drop",
     "area": "List",
     "module": "native.List",
@@ -813,7 +813,7 @@
     }
   },
   {
-    "id": "native.List.length-set@82",
+    "id": "native.List.length-set",
     "name": "length-set",
     "area": "List",
     "module": "native.List",
@@ -912,7 +912,7 @@
         ],
         "proof": "grind (length-set)",
         "home": "upstream",
-        "target": "native.List.length-set@82",
+        "target": "native.List.length-set",
         "publicRoute": {
           "module": "native.List",
           "name": "length-set"
@@ -926,7 +926,7 @@
     ]
   },
   {
-    "id": "native.List.length-replicate@87",
+    "id": "native.List.length-replicate",
     "name": "length-replicate",
     "area": "List",
     "module": "native.List",
@@ -1030,7 +1030,7 @@
         ],
         "proof": "grind (length-replicate)",
         "home": "upstream",
-        "target": "native.List.length-replicate@87",
+        "target": "native.List.length-replicate",
         "publicRoute": {
           "module": "native.List",
           "name": "length-replicate"
@@ -1086,7 +1086,7 @@
         ],
         "proof": "grind (length-replicate)",
         "home": "upstream",
-        "target": "native.List.length-replicate@87",
+        "target": "native.List.length-replicate",
         "publicRoute": {
           "module": "native.List",
           "name": "length-replicate"
@@ -1100,7 +1100,7 @@
     ]
   },
   {
-    "id": "native.List.length-reverse_aux@92",
+    "id": "native.List.length-reverse_aux",
     "name": "length-reverse_aux",
     "area": "List",
     "module": "native.List",
@@ -1122,7 +1122,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.List.length-reverse@99",
+    "id": "native.List.length-reverse",
     "name": "length-reverse",
     "area": "List",
     "module": "native.List",
@@ -1151,7 +1151,7 @@
     }
   },
   {
-    "id": "native.List.take-nil@104",
+    "id": "native.List.take-nil",
     "name": "take-nil",
     "area": "List",
     "module": "native.List",
@@ -1180,7 +1180,7 @@
     }
   },
   {
-    "id": "native.List.drop-nil@108",
+    "id": "native.List.drop-nil",
     "name": "drop-nil",
     "area": "List",
     "module": "native.List",
@@ -1209,7 +1209,7 @@
     }
   },
   {
-    "id": "native.List.take-append-drop@112",
+    "id": "native.List.take-append-drop",
     "name": "take-append-drop",
     "area": "List",
     "module": "native.List",
@@ -1315,7 +1315,7 @@
         ],
         "proof": "grind (take-append-drop)",
         "home": "upstream",
-        "target": "native.List.take-append-drop@112",
+        "target": "native.List.take-append-drop",
         "publicRoute": {
           "module": "native.List",
           "name": "take-append-drop"
@@ -1329,7 +1329,7 @@
     ]
   },
   {
-    "id": "native.List.take_of_length-le@117",
+    "id": "native.List.take_of_length-le",
     "name": "take_of_length-le",
     "area": "List",
     "module": "native.List",
@@ -1465,7 +1465,7 @@
         ],
         "proof": "grind (take_of_length-le)",
         "home": "upstream",
-        "target": "native.List.take_of_length-le@117",
+        "target": "native.List.take_of_length-le",
         "publicRoute": {
           "module": "native.List",
           "name": "take_of_length-le"
@@ -1530,7 +1530,7 @@
         ],
         "proof": "grind (take_of_length-le)",
         "home": "upstream",
-        "target": "native.List.take_of_length-le@117",
+        "target": "native.List.take_of_length-le",
         "publicRoute": {
           "module": "native.List",
           "name": "take_of_length-le"
@@ -1587,7 +1587,7 @@
         ],
         "proof": "grind (take_of_length-le)",
         "home": "upstream",
-        "target": "native.List.take_of_length-le@117",
+        "target": "native.List.take_of_length-le",
         "publicRoute": {
           "module": "native.List",
           "name": "take_of_length-le"
@@ -1601,7 +1601,7 @@
     ]
   },
   {
-    "id": "native.List.drop_of_length-le@123",
+    "id": "native.List.drop_of_length-le",
     "name": "drop_of_length-le",
     "area": "List",
     "module": "native.List",
@@ -1764,7 +1764,7 @@
         ],
         "proof": "grind (drop_of_length-le)",
         "home": "upstream",
-        "target": "native.List.drop_of_length-le@123",
+        "target": "native.List.drop_of_length-le",
         "publicRoute": {
           "module": "native.List",
           "name": "drop_of_length-le"
@@ -1831,7 +1831,7 @@
         ],
         "proof": "grind (drop_of_length-le)",
         "home": "upstream",
-        "target": "native.List.drop_of_length-le@123",
+        "target": "native.List.drop_of_length-le",
         "publicRoute": {
           "module": "native.List",
           "name": "drop_of_length-le"
@@ -1889,7 +1889,7 @@
         ],
         "proof": "grind (drop_of_length-le)",
         "home": "upstream",
-        "target": "native.List.drop_of_length-le@123",
+        "target": "native.List.drop_of_length-le",
         "publicRoute": {
           "module": "native.List",
           "name": "drop_of_length-le"
@@ -1903,7 +1903,7 @@
     ]
   },
   {
-    "id": "native.List.take-length@128",
+    "id": "native.List.take-length",
     "name": "take-length",
     "area": "List",
     "module": "native.List",
@@ -2026,7 +2026,7 @@
         ],
         "proof": "grind (take-length)",
         "home": "upstream",
-        "target": "native.List.take-length@128",
+        "target": "native.List.take-length",
         "publicRoute": {
           "module": "native.List",
           "name": "take-length"
@@ -2082,7 +2082,7 @@
         ],
         "proof": "grind (take-length)",
         "home": "upstream",
-        "target": "native.List.take-length@128",
+        "target": "native.List.take-length",
         "publicRoute": {
           "module": "native.List",
           "name": "take-length"
@@ -2096,7 +2096,7 @@
     ]
   },
   {
-    "id": "native.List.drop-length@131",
+    "id": "native.List.drop-length",
     "name": "drop-length",
     "area": "List",
     "module": "native.List",
@@ -2154,7 +2154,7 @@
     }
   },
   {
-    "id": "native.List.take-take@134",
+    "id": "native.List.take-take",
     "name": "take-take",
     "area": "List",
     "module": "native.List",
@@ -2238,7 +2238,7 @@
         ],
         "proof": "grind (take-take a b xs)",
         "home": "upstream",
-        "target": "native.List.take-take@134",
+        "target": "native.List.take-take",
         "publicRoute": {
           "module": "native.List",
           "name": "take-take"
@@ -2252,7 +2252,7 @@
     ]
   },
   {
-    "id": "native.List.drop-drop@141",
+    "id": "native.List.drop-drop",
     "name": "drop-drop",
     "area": "List",
     "module": "native.List",
@@ -2378,7 +2378,7 @@
         ],
         "proof": "grind (drop-drop)",
         "home": "upstream",
-        "target": "native.List.drop-drop@141",
+        "target": "native.List.drop-drop",
         "publicRoute": {
           "module": "native.List",
           "name": "drop-drop"
@@ -2392,7 +2392,7 @@
     ]
   },
   {
-    "id": "native.List.take-add@146",
+    "id": "native.List.take-add",
     "name": "take-add",
     "area": "List",
     "module": "native.List",
@@ -2460,7 +2460,7 @@
     }
   },
   {
-    "id": "native.List.drop-take@152",
+    "id": "native.List.drop-take",
     "name": "drop-take",
     "area": "List",
     "module": "native.List",
@@ -2536,7 +2536,7 @@
         ],
         "proof": "grind (drop-take)",
         "home": "upstream",
-        "target": "native.List.drop-take@152",
+        "target": "native.List.drop-take",
         "publicRoute": {
           "module": "native.List",
           "name": "drop-take"
@@ -2593,7 +2593,7 @@
         ],
         "proof": "grind (drop-take a (a + d) src)",
         "home": "upstream",
-        "target": "native.List.drop-take@152",
+        "target": "native.List.drop-take",
         "publicRoute": {
           "module": "native.List",
           "name": "drop-take"
@@ -2650,7 +2650,7 @@
         ],
         "proof": "grind (drop-take s (s + k) l)",
         "home": "upstream",
-        "target": "native.List.drop-take@152",
+        "target": "native.List.drop-take",
         "publicRoute": {
           "module": "native.List",
           "name": "drop-take"
@@ -2664,7 +2664,7 @@
     ]
   },
   {
-    "id": "native.List.take-append@159",
+    "id": "native.List.take-append",
     "name": "take-append",
     "area": "List",
     "module": "native.List",
@@ -2696,7 +2696,7 @@
     }
   },
   {
-    "id": "native.List.drop-append@167",
+    "id": "native.List.drop-append",
     "name": "drop-append",
     "area": "List",
     "module": "native.List",
@@ -2728,7 +2728,7 @@
     }
   },
   {
-    "id": "native.List.take-append_of_le@174",
+    "id": "native.List.take-append_of_le",
     "name": "take-append_of_le",
     "area": "List",
     "module": "native.List",
@@ -2831,7 +2831,7 @@
         ],
         "proof": "grind (take-append_of_le)",
         "home": "upstream",
-        "target": "native.List.take-append_of_le@174",
+        "target": "native.List.take-append_of_le",
         "publicRoute": {
           "module": "native.List",
           "name": "take-append_of_le"
@@ -2845,7 +2845,7 @@
     ]
   },
   {
-    "id": "native.List.drop-append_of_le@180",
+    "id": "native.List.drop-append_of_le",
     "name": "drop-append_of_le",
     "area": "List",
     "module": "native.List",
@@ -2906,7 +2906,7 @@
     }
   },
   {
-    "id": "native.List.take_left@185",
+    "id": "native.List.take_left",
     "name": "take_left",
     "area": "List",
     "module": "native.List",
@@ -3066,7 +3066,7 @@
         ],
         "proof": "grind (take_left)",
         "home": "upstream",
-        "target": "native.List.take_left@185",
+        "target": "native.List.take_left",
         "publicRoute": {
           "module": "native.List",
           "name": "take_left"
@@ -3150,7 +3150,7 @@
         ],
         "proof": "grind (take_left)",
         "home": "upstream",
-        "target": "native.List.take_left@185",
+        "target": "native.List.take_left",
         "publicRoute": {
           "module": "native.List",
           "name": "take_left"
@@ -3207,7 +3207,7 @@
         ],
         "proof": "grind (take_left)",
         "home": "upstream",
-        "target": "native.List.take_left@185",
+        "target": "native.List.take_left",
         "publicRoute": {
           "module": "native.List",
           "name": "take_left"
@@ -3278,7 +3278,7 @@
         ],
         "proof": "grind (take_left)",
         "home": "upstream",
-        "target": "native.List.take_left@185",
+        "target": "native.List.take_left",
         "publicRoute": {
           "module": "native.List",
           "name": "take_left"
@@ -3336,7 +3336,7 @@
         ],
         "proof": "grind (take_left)",
         "home": "upstream",
-        "target": "native.List.take_left@185",
+        "target": "native.List.take_left",
         "publicRoute": {
           "module": "native.List",
           "name": "take_left"
@@ -3393,7 +3393,7 @@
         ],
         "proof": "grind (take_left)",
         "home": "upstream",
-        "target": "native.List.take_left@185",
+        "target": "native.List.take_left",
         "publicRoute": {
           "module": "native.List",
           "name": "take_left"
@@ -3458,7 +3458,7 @@
         ],
         "proof": "grind (take_left)",
         "home": "upstream",
-        "target": "native.List.take_left@185",
+        "target": "native.List.take_left",
         "publicRoute": {
           "module": "native.List",
           "name": "take_left"
@@ -3472,7 +3472,7 @@
     ]
   },
   {
-    "id": "native.List.drop_left@189",
+    "id": "native.List.drop_left",
     "name": "drop_left",
     "area": "List",
     "module": "native.List",
@@ -3632,7 +3632,7 @@
         ],
         "proof": "grind (drop_left)",
         "home": "upstream",
-        "target": "native.List.drop_left@189",
+        "target": "native.List.drop_left",
         "publicRoute": {
           "module": "native.List",
           "name": "drop_left"
@@ -3716,7 +3716,7 @@
         ],
         "proof": "grind (drop_left)",
         "home": "upstream",
-        "target": "native.List.drop_left@189",
+        "target": "native.List.drop_left",
         "publicRoute": {
           "module": "native.List",
           "name": "drop_left"
@@ -3784,7 +3784,7 @@
         ],
         "proof": "grind (drop_left)",
         "home": "upstream",
-        "target": "native.List.drop_left@189",
+        "target": "native.List.drop_left",
         "publicRoute": {
           "module": "native.List",
           "name": "drop_left"
@@ -3798,7 +3798,7 @@
     ]
   },
   {
-    "id": "native.List.take-suc@194",
+    "id": "native.List.take-suc",
     "name": "take-suc",
     "area": "List",
     "module": "native.List",
@@ -3883,7 +3883,7 @@
         ],
         "proof": "grind (take-suc)",
         "home": "upstream",
-        "target": "native.List.take-suc@194",
+        "target": "native.List.take-suc",
         "publicRoute": {
           "module": "native.List",
           "name": "take-suc"
@@ -3897,7 +3897,7 @@
     ]
   },
   {
-    "id": "native.List.drop-eq-get_or-cons@200",
+    "id": "native.List.drop-eq-get_or-cons",
     "name": "drop-eq-get_or-cons",
     "area": "List",
     "module": "native.List",
@@ -3931,7 +3931,7 @@
     }
   },
   {
-    "id": "native.List.get_or-eq_default@208",
+    "id": "native.List.get_or-eq_default",
     "name": "get_or-eq_default",
     "area": "List",
     "module": "native.List",
@@ -4049,7 +4049,7 @@
         ],
         "proof": "grind (get_or-eq_default)",
         "home": "upstream",
-        "target": "native.List.get_or-eq_default@208",
+        "target": "native.List.get_or-eq_default",
         "publicRoute": {
           "module": "native.List",
           "name": "get_or-eq_default"
@@ -4115,7 +4115,7 @@
         ],
         "proof": "grind (get_or-eq_default)",
         "home": "upstream",
-        "target": "native.List.get_or-eq_default@208",
+        "target": "native.List.get_or-eq_default",
         "publicRoute": {
           "module": "native.List",
           "name": "get_or-eq_default"
@@ -4129,7 +4129,7 @@
     ]
   },
   {
-    "id": "native.List.get_or_irrel@214",
+    "id": "native.List.get_or_irrel",
     "name": "get_or_irrel",
     "area": "List",
     "module": "native.List",
@@ -4160,7 +4160,7 @@
     }
   },
   {
-    "id": "native.List.get_elem?-eq-get_or@219",
+    "id": "native.List.get_elem?-eq-get_or",
     "name": "get_elem?-eq-get_or",
     "area": "List",
     "module": "native.List",
@@ -4279,7 +4279,7 @@
         ],
         "proof": "grind (get_elem?-eq-get_or)",
         "home": "upstream",
-        "target": "native.List.get_elem?-eq-get_or@219",
+        "target": "native.List.get_elem?-eq-get_or",
         "publicRoute": {
           "module": "native.List",
           "name": "get_elem?-eq-get_or"
@@ -4348,7 +4348,7 @@
         ],
         "proof": "grind (get_elem?-eq-get_or)",
         "home": "upstream",
-        "target": "native.List.get_elem?-eq-get_or@219",
+        "target": "native.List.get_elem?-eq-get_or",
         "publicRoute": {
           "module": "native.List",
           "name": "get_elem?-eq-get_or"
@@ -4420,7 +4420,7 @@
         ],
         "proof": "grind (get_elem?-eq-get_or)",
         "home": "upstream",
-        "target": "native.List.get_elem?-eq-get_or@219",
+        "target": "native.List.get_elem?-eq-get_or",
         "publicRoute": {
           "module": "native.List",
           "name": "get_elem?-eq-get_or"
@@ -4434,7 +4434,7 @@
     ]
   },
   {
-    "id": "native.List.get_elem?-eq-none@225",
+    "id": "native.List.get_elem?-eq-none",
     "name": "get_elem?-eq-none",
     "area": "List",
     "module": "native.List",
@@ -4544,7 +4544,7 @@
         ],
         "proof": "grind (get_elem?-eq-none)",
         "home": "upstream",
-        "target": "native.List.get_elem?-eq-none@225",
+        "target": "native.List.get_elem?-eq-none",
         "publicRoute": {
           "module": "native.List",
           "name": "get_elem?-eq-none"
@@ -4607,7 +4607,7 @@
         ],
         "proof": "grind (get_elem?-eq-none)",
         "home": "upstream",
-        "target": "native.List.get_elem?-eq-none@225",
+        "target": "native.List.get_elem?-eq-none",
         "publicRoute": {
           "module": "native.List",
           "name": "get_elem?-eq-none"
@@ -4621,7 +4621,7 @@
     ]
   },
   {
-    "id": "native.List.get_or-append@230",
+    "id": "native.List.get_or-append",
     "name": "get_or-append",
     "area": "List",
     "module": "native.List",
@@ -4719,7 +4719,7 @@
         ],
         "proof": "grind (get_or-append)",
         "home": "upstream",
-        "target": "native.List.get_or-append@230",
+        "target": "native.List.get_or-append",
         "publicRoute": {
           "module": "native.List",
           "name": "get_or-append"
@@ -4788,7 +4788,7 @@
         ],
         "proof": "grind (get_or-append)",
         "home": "upstream",
-        "target": "native.List.get_or-append@230",
+        "target": "native.List.get_or-append",
         "publicRoute": {
           "module": "native.List",
           "name": "get_or-append"
@@ -4802,7 +4802,7 @@
     ]
   },
   {
-    "id": "native.List.get_or-append_right@236",
+    "id": "native.List.get_or-append_right",
     "name": "get_or-append_right",
     "area": "List",
     "module": "native.List",
@@ -4835,7 +4835,7 @@
     }
   },
   {
-    "id": "native.List.get_or-take@245",
+    "id": "native.List.get_or-take",
     "name": "get_or-take",
     "area": "List",
     "module": "native.List",
@@ -4881,7 +4881,7 @@
     }
   },
   {
-    "id": "native.List.get_or-drop@252",
+    "id": "native.List.get_or-drop",
     "name": "get_or-drop",
     "area": "List",
     "module": "native.List",
@@ -4941,7 +4941,7 @@
     }
   },
   {
-    "id": "native.List.get_or-replicate@259",
+    "id": "native.List.get_or-replicate",
     "name": "get_or-replicate",
     "area": "List",
     "module": "native.List",
@@ -4986,7 +4986,7 @@
     }
   },
   {
-    "id": "native.List.get_or-reverse@265",
+    "id": "native.List.get_or-reverse",
     "name": "get_or-reverse",
     "area": "List",
     "module": "native.List",
@@ -5019,7 +5019,7 @@
     }
   },
   {
-    "id": "native.List.get_or-mem@273",
+    "id": "native.List.get_or-mem",
     "name": "get_or-mem",
     "area": "List",
     "module": "native.List",
@@ -5050,7 +5050,7 @@
     }
   },
   {
-    "id": "native.List.get_or_of_mem@278",
+    "id": "native.List.get_or_of_mem",
     "name": "get_or_of_mem",
     "area": "List",
     "module": "native.List",
@@ -5085,7 +5085,7 @@
     }
   },
   {
-    "id": "native.List.mem_of_mem-take@285",
+    "id": "native.List.mem_of_mem-take",
     "name": "mem_of_mem-take",
     "area": "List",
     "module": "native.List",
@@ -5114,7 +5114,7 @@
     }
   },
   {
-    "id": "native.List.mem_of_mem-drop@288",
+    "id": "native.List.mem_of_mem-drop",
     "name": "mem_of_mem-drop",
     "area": "List",
     "module": "native.List",
@@ -5143,7 +5143,7 @@
     }
   },
   {
-    "id": "native.List.ext_get_or@292",
+    "id": "native.List.ext_get_or",
     "name": "ext_get_or",
     "area": "List",
     "module": "native.List",
@@ -5174,7 +5174,7 @@
     }
   },
   {
-    "id": "native.List.get_or-set_same@305",
+    "id": "native.List.get_or-set_same",
     "name": "get_or-set_same",
     "area": "List",
     "module": "native.List",
@@ -5206,7 +5206,7 @@
     }
   },
   {
-    "id": "native.List.get_or-set-ne@310",
+    "id": "native.List.get_or-set-ne",
     "name": "get_or-set-ne",
     "area": "List",
     "module": "native.List",
@@ -5237,7 +5237,7 @@
     }
   },
   {
-    "id": "native.List.set-get_or@318",
+    "id": "native.List.set-get_or",
     "name": "set-get_or",
     "area": "List",
     "module": "native.List",
@@ -5267,7 +5267,7 @@
     }
   },
   {
-    "id": "native.List.set-set@323",
+    "id": "native.List.set-set",
     "name": "set-set",
     "area": "List",
     "module": "native.List",
@@ -5296,7 +5296,7 @@
     }
   },
   {
-    "id": "native.List.set_comm@328",
+    "id": "native.List.set_comm",
     "name": "set_comm",
     "area": "List",
     "module": "native.List",
@@ -5326,7 +5326,7 @@
     }
   },
   {
-    "id": "native.List.set_of_length-le@336",
+    "id": "native.List.set_of_length-le",
     "name": "set_of_length-le",
     "area": "List",
     "module": "native.List",
@@ -5357,7 +5357,7 @@
     }
   },
   {
-    "id": "native.List.set-eq-take-append-cons-drop@342",
+    "id": "native.List.set-eq-take-append-cons-drop",
     "name": "set-eq-take-append-cons-drop",
     "area": "List",
     "module": "native.List",
@@ -5393,7 +5393,7 @@
     }
   },
   {
-    "id": "native.List.take-set@349",
+    "id": "native.List.take-set",
     "name": "take-set",
     "area": "List",
     "module": "native.List",
@@ -5423,7 +5423,7 @@
     }
   },
   {
-    "id": "native.List.take-set_of_le@355",
+    "id": "native.List.take-set_of_le",
     "name": "take-set_of_le",
     "area": "List",
     "module": "native.List",
@@ -5476,7 +5476,7 @@
     }
   },
   {
-    "id": "native.List.drop-set_of_lt@362",
+    "id": "native.List.drop-set_of_lt",
     "name": "drop-set_of_lt",
     "area": "List",
     "module": "native.List",
@@ -5522,7 +5522,7 @@
     }
   },
   {
-    "id": "native.List.drop-set-add@368",
+    "id": "native.List.drop-set-add",
     "name": "drop-set-add",
     "area": "List",
     "module": "native.List",
@@ -5602,7 +5602,7 @@
         ],
         "proof": "grind (drop-set-add)",
         "home": "upstream",
-        "target": "native.List.drop-set-add@368",
+        "target": "native.List.drop-set-add",
         "publicRoute": {
           "module": "native.List",
           "name": "drop-set-add"
@@ -5616,7 +5616,7 @@
     ]
   },
   {
-    "id": "native.List.replicate-append-replicate@377",
+    "id": "native.List.replicate-append-replicate",
     "name": "replicate-append-replicate",
     "area": "List",
     "module": "native.List",
@@ -5744,7 +5744,7 @@
         ],
         "proof": "grind (replicate-append-replicate)",
         "home": "upstream",
-        "target": "native.List.replicate-append-replicate@377",
+        "target": "native.List.replicate-append-replicate",
         "publicRoute": {
           "module": "native.List",
           "name": "replicate-append-replicate"
@@ -5802,7 +5802,7 @@
         ],
         "proof": "grind (replicate-append-replicate)",
         "home": "upstream",
-        "target": "native.List.replicate-append-replicate@377",
+        "target": "native.List.replicate-append-replicate",
         "publicRoute": {
           "module": "native.List",
           "name": "replicate-append-replicate"
@@ -5818,7 +5818,7 @@
     ]
   },
   {
-    "id": "native.List.take-replicate@385",
+    "id": "native.List.take-replicate",
     "name": "take-replicate",
     "area": "List",
     "module": "native.List",
@@ -5848,7 +5848,7 @@
     }
   },
   {
-    "id": "native.List.drop-replicate@392",
+    "id": "native.List.drop-replicate",
     "name": "drop-replicate",
     "area": "List",
     "module": "native.List",
@@ -5878,7 +5878,7 @@
     }
   },
   {
-    "id": "native.List.from_ℕ-length@401",
+    "id": "native.List.from_ℕ-length",
     "name": "from_ℕ-length",
     "area": "List",
     "module": "native.List",
@@ -5908,7 +5908,7 @@
     }
   },
   {
-    "id": "native.List.Perm-length-eq@405",
+    "id": "native.List.Perm-length-eq",
     "name": "Perm-length-eq",
     "area": "List",
     "module": "native.List",
@@ -5937,7 +5937,7 @@
     }
   },
   {
-    "id": "native.List.get_or-from_ℕ@409",
+    "id": "native.List.get_or-from_ℕ",
     "name": "get_or-from_ℕ",
     "area": "List",
     "module": "native.List",
@@ -5968,7 +5968,7 @@
     }
   },
   {
-    "id": "native.List.get_elem?-from_ℕ@414",
+    "id": "native.List.get_elem?-from_ℕ",
     "name": "get_elem?-from_ℕ",
     "area": "List",
     "module": "native.List",
@@ -5999,7 +5999,7 @@
     }
   },
   {
-    "id": "native.List.take-from_ℕ@419",
+    "id": "native.List.take-from_ℕ",
     "name": "take-from_ℕ",
     "area": "List",
     "module": "native.List",
@@ -6030,7 +6030,7 @@
     }
   },
   {
-    "id": "native.List.drop-from_ℕ@424",
+    "id": "native.List.drop-from_ℕ",
     "name": "drop-from_ℕ",
     "area": "List",
     "module": "native.List",
@@ -6061,7 +6061,7 @@
     }
   },
   {
-    "id": "native.List.set-from_ℕ@429",
+    "id": "native.List.set-from_ℕ",
     "name": "set-from_ℕ",
     "area": "List",
     "module": "native.List",
@@ -6092,7 +6092,7 @@
     }
   },
   {
-    "id": "native.List.replicate-from_ℕ@434",
+    "id": "native.List.replicate-from_ℕ",
     "name": "replicate-from_ℕ",
     "area": "List",
     "module": "native.List",
@@ -6122,7 +6122,7 @@
     }
   },
   {
-    "id": "native.List.length-map@440",
+    "id": "native.List.length-map",
     "name": "length-map",
     "area": "List",
     "module": "native.List",
@@ -6225,7 +6225,7 @@
         ],
         "proof": "grind (length-map)",
         "home": "upstream",
-        "target": "native.List.length-map@440",
+        "target": "native.List.length-map",
         "publicRoute": {
           "module": "native.List",
           "name": "length-map"
@@ -6240,7 +6240,7 @@
     ]
   },
   {
-    "id": "native.List.get_or-map@444",
+    "id": "native.List.get_or-map",
     "name": "get_or-map",
     "area": "List",
     "module": "native.List",
@@ -6270,7 +6270,7 @@
     }
   },
   {
-    "id": "native.List.get_or-map_of_lt@450",
+    "id": "native.List.get_or-map_of_lt",
     "name": "get_or-map_of_lt",
     "area": "List",
     "module": "native.List",
@@ -6302,7 +6302,7 @@
     }
   },
   {
-    "id": "native.List.map-take@457",
+    "id": "native.List.map-take",
     "name": "map-take",
     "area": "List",
     "module": "native.List",
@@ -6347,7 +6347,7 @@
     }
   },
   {
-    "id": "native.List.map-drop@462",
+    "id": "native.List.map-drop",
     "name": "map-drop",
     "area": "List",
     "module": "native.List",
@@ -6377,7 +6377,7 @@
     }
   },
   {
-    "id": "native.List.map-set@467",
+    "id": "native.List.map-set",
     "name": "map-set",
     "area": "List",
     "module": "native.List",
@@ -6407,7 +6407,7 @@
     }
   },
   {
-    "id": "native.List.get_or-map_same@473",
+    "id": "native.List.get_or-map_same",
     "name": "get_or-map_same",
     "area": "List",
     "module": "native.List",
@@ -6439,7 +6439,7 @@
     }
   },
   {
-    "id": "native.List.length-zip_with@478",
+    "id": "native.List.length-zip_with",
     "name": "length-zip_with",
     "area": "List",
     "module": "native.List",
@@ -6469,7 +6469,7 @@
     }
   },
   {
-    "id": "native.List.a_slice@499",
+    "id": "native.List.a_slice",
     "name": "a_slice",
     "area": "List",
     "module": "native.List",
@@ -6494,7 +6494,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.List.a_write_leaves_the_front@502",
+    "id": "native.List.a_write_leaves_the_front",
     "name": "a_write_leaves_the_front",
     "area": "List",
     "module": "native.List",
@@ -6522,7 +6522,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.List.a_slice_of_a_slice@508",
+    "id": "native.List.a_slice_of_a_slice",
     "name": "a_slice_of_a_slice",
     "area": "List",
     "module": "native.List",
@@ -6546,7 +6546,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.List.carried@513",
+    "id": "native.List.carried",
     "name": "carried",
     "area": "List",
     "module": "native.List",
@@ -6567,7 +6567,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.take_d-zero@193",
+    "id": "std.List.take_d-zero",
     "name": "take_d-zero",
     "area": "List",
     "module": "std.List",
@@ -6596,7 +6596,7 @@
     }
   },
   {
-    "id": "std.List.take_d-suc@197",
+    "id": "std.List.take_d-suc",
     "name": "take_d-suc",
     "area": "List",
     "module": "std.List",
@@ -6629,7 +6629,7 @@
     }
   },
   {
-    "id": "std.List.ne-nil_of_mem@202",
+    "id": "std.List.ne-nil_of_mem",
     "name": "ne-nil_of_mem",
     "area": "List",
     "module": "std.List",
@@ -6657,7 +6657,7 @@
     }
   },
   {
-    "id": "std.List.mem_of_ne_of_mem@205",
+    "id": "std.List.mem_of_ne_of_mem",
     "name": "mem_of_ne_of_mem",
     "area": "List",
     "module": "std.List",
@@ -6686,7 +6686,7 @@
     }
   },
   {
-    "id": "std.List.mem-singleton@212",
+    "id": "std.List.mem-singleton",
     "name": "mem-singleton",
     "area": "List",
     "module": "std.List",
@@ -6715,7 +6715,7 @@
     }
   },
   {
-    "id": "std.List.decidable_b_ex@220",
+    "id": "std.List.decidable_b_ex",
     "name": "decidable_b_ex",
     "area": "List",
     "module": "std.List",
@@ -6746,7 +6746,7 @@
     }
   },
   {
-    "id": "std.List.step@224",
+    "id": "std.List.step~79d7031341",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -6771,7 +6771,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.decidable_b_all@247",
+    "id": "std.List.decidable_b_all",
     "name": "decidable_b_all",
     "area": "List",
     "module": "std.List",
@@ -6799,7 +6799,7 @@
     }
   },
   {
-    "id": "std.List.step@252",
+    "id": "std.List.step~d103ac50b3",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -6821,7 +6821,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.cons-subset@269",
+    "id": "std.List.cons-subset",
     "name": "cons-subset",
     "area": "List",
     "module": "std.List",
@@ -6852,7 +6852,7 @@
     }
   },
   {
-    "id": "std.List.forall_mem-cons@281",
+    "id": "std.List.forall_mem-cons",
     "name": "forall_mem-cons",
     "area": "List",
     "module": "std.List",
@@ -6883,7 +6883,7 @@
     }
   },
   {
-    "id": "std.List.exists_mem-cons@287",
+    "id": "std.List.exists_mem-cons",
     "name": "exists_mem-cons",
     "area": "List",
     "module": "std.List",
@@ -6916,7 +6916,7 @@
     }
   },
   {
-    "id": "std.List.pick@297",
+    "id": "std.List.pick~d2589cc10e",
     "name": "pick",
     "area": "List",
     "module": "std.List",
@@ -6944,7 +6944,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.mem-insert_iff@305",
+    "id": "std.List.mem-insert_iff",
     "name": "mem-insert_iff",
     "area": "List",
     "module": "std.List",
@@ -6976,7 +6976,7 @@
     }
   },
   {
-    "id": "std.List.step@309",
+    "id": "std.List.step~f172fb60c1",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -7005,7 +7005,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.mem-union_iff@323",
+    "id": "std.List.mem-union_iff",
     "name": "mem-union_iff",
     "area": "List",
     "module": "std.List",
@@ -7037,7 +7037,7 @@
     }
   },
   {
-    "id": "std.List.go@327",
+    "id": "std.List.go~a30d242919",
     "name": "go",
     "area": "List",
     "module": "std.List",
@@ -7063,7 +7063,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.reverse_aux-eq@384",
+    "id": "std.List.reverse_aux-eq",
     "name": "reverse_aux-eq",
     "area": "List",
     "module": "std.List",
@@ -7093,7 +7093,7 @@
     }
   },
   {
-    "id": "std.List.reverse-cons@391",
+    "id": "std.List.reverse-cons",
     "name": "reverse-cons",
     "area": "List",
     "module": "std.List",
@@ -7123,7 +7123,7 @@
     }
   },
   {
-    "id": "std.List.heads@406",
+    "id": "std.List.heads",
     "name": "heads",
     "area": "List",
     "module": "std.List",
@@ -7149,7 +7149,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.eq-nil_iff_forall_not-mem@415",
+    "id": "std.List.eq-nil_iff_forall_not-mem",
     "name": "eq-nil_iff_forall_not-mem",
     "area": "List",
     "module": "std.List",
@@ -7179,7 +7179,7 @@
     }
   },
   {
-    "id": "std.List.length-pos_iff@419",
+    "id": "std.List.length-pos_iff",
     "name": "length-pos_iff",
     "area": "List",
     "module": "std.List",
@@ -7210,7 +7210,7 @@
     }
   },
   {
-    "id": "std.List.length-eq-one_iff@424",
+    "id": "std.List.length-eq-one_iff",
     "name": "length-eq-one_iff",
     "area": "List",
     "module": "std.List",
@@ -7242,7 +7242,7 @@
     }
   },
   {
-    "id": "std.List.length-append@432",
+    "id": "std.List.length-append",
     "name": "length-append",
     "area": "List",
     "module": "std.List",
@@ -7272,7 +7272,7 @@
     }
   },
   {
-    "id": "std.List.append_cancel_left@438",
+    "id": "std.List.append_cancel_left",
     "name": "append_cancel_left",
     "area": "List",
     "module": "std.List",
@@ -7384,7 +7384,7 @@
         ],
         "proof": "grind (append_cancel_left)",
         "home": "upstream",
-        "target": "std.List.append_cancel_left@438",
+        "target": "std.List.append_cancel_left",
         "publicRoute": {
           "module": "std.List",
           "name": "append_cancel_left"
@@ -7397,7 +7397,7 @@
     ]
   },
   {
-    "id": "std.List.ne-cons-append_self@443",
+    "id": "std.List.ne-cons-append_self",
     "name": "ne-cons-append_self",
     "area": "List",
     "module": "std.List",
@@ -7419,7 +7419,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.longer@447",
+    "id": "std.List.longer",
     "name": "longer",
     "area": "List",
     "module": "std.List",
@@ -7441,7 +7441,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.append_cancel_right@452",
+    "id": "std.List.append_cancel_right",
     "name": "append_cancel_right",
     "area": "List",
     "module": "std.List",
@@ -7531,7 +7531,7 @@
         ],
         "proof": "grind (append_cancel_right)",
         "home": "upstream",
-        "target": "std.List.append_cancel_right@452",
+        "target": "std.List.append_cancel_right",
         "publicRoute": {
           "module": "std.List",
           "name": "append_cancel_right"
@@ -7544,7 +7544,7 @@
     ]
   },
   {
-    "id": "std.List.cons-ne-nil@471",
+    "id": "std.List.cons-ne-nil",
     "name": "cons-ne-nil",
     "area": "List",
     "module": "std.List",
@@ -7573,7 +7573,7 @@
     }
   },
   {
-    "id": "std.List.append-ne-nil_of_right_ne-nil@475",
+    "id": "std.List.append-ne-nil_of_right_ne-nil",
     "name": "append-ne-nil_of_right_ne-nil",
     "area": "List",
     "module": "std.List",
@@ -7601,7 +7601,7 @@
     }
   },
   {
-    "id": "std.List.ne-nil_of_length-eq-add-one@479",
+    "id": "std.List.ne-nil_of_length-eq-add-one",
     "name": "ne-nil_of_length-eq-add-one",
     "area": "List",
     "module": "std.List",
@@ -7633,7 +7633,7 @@
     }
   },
   {
-    "id": "std.List.get_last_irrel@489",
+    "id": "std.List.get_last_irrel",
     "name": "get_last_irrel",
     "area": "List",
     "module": "std.List",
@@ -7662,7 +7662,7 @@
     }
   },
   {
-    "id": "std.List.get_last-singleton@494",
+    "id": "std.List.get_last-singleton",
     "name": "get_last-singleton",
     "area": "List",
     "module": "std.List",
@@ -7692,7 +7692,7 @@
     }
   },
   {
-    "id": "std.List.get_last-cons@497",
+    "id": "std.List.get_last-cons",
     "name": "get_last-cons",
     "area": "List",
     "module": "std.List",
@@ -7723,7 +7723,7 @@
     }
   },
   {
-    "id": "std.List.concat-ne-nil'@523",
+    "id": "std.List.concat-ne-nil'",
     "name": "concat-ne-nil'",
     "area": "List",
     "module": "std.List",
@@ -7751,7 +7751,7 @@
     }
   },
   {
-    "id": "std.List.concat-ne-nil@528",
+    "id": "std.List.concat-ne-nil",
     "name": "concat-ne-nil",
     "area": "List",
     "module": "std.List",
@@ -7779,7 +7779,7 @@
     }
   },
   {
-    "id": "std.List.concat-eq-append@531",
+    "id": "std.List.concat-eq-append",
     "name": "concat-eq-append",
     "area": "List",
     "module": "std.List",
@@ -7808,7 +7808,7 @@
     }
   },
   {
-    "id": "std.List.reverse_aux-append@542",
+    "id": "std.List.reverse_aux-append",
     "name": "reverse_aux-append",
     "area": "List",
     "module": "std.List",
@@ -7837,7 +7837,7 @@
     }
   },
   {
-    "id": "std.List.reverse-append@547",
+    "id": "std.List.reverse-append",
     "name": "reverse-append",
     "area": "List",
     "module": "std.List",
@@ -7928,7 +7928,7 @@
         ],
         "proof": "grind (reverse-append)",
         "home": "upstream",
-        "target": "std.List.reverse-append@547",
+        "target": "std.List.reverse-append",
         "publicRoute": {
           "module": "std.List",
           "name": "reverse-append"
@@ -7993,7 +7993,7 @@
         ],
         "proof": "grind (reverse-append)",
         "home": "upstream",
-        "target": "std.List.reverse-append@547",
+        "target": "std.List.reverse-append",
         "publicRoute": {
           "module": "std.List",
           "name": "reverse-append"
@@ -8006,7 +8006,7 @@
     ]
   },
   {
-    "id": "std.List.reverse_aux-reverse_aux-nil@551",
+    "id": "std.List.reverse_aux-reverse_aux-nil",
     "name": "reverse_aux-reverse_aux-nil",
     "area": "List",
     "module": "std.List",
@@ -8034,7 +8034,7 @@
     }
   },
   {
-    "id": "std.List.reverse-reverse@556",
+    "id": "std.List.reverse-reverse",
     "name": "reverse-reverse",
     "area": "List",
     "module": "std.List",
@@ -8062,7 +8062,7 @@
     }
   },
   {
-    "id": "std.List.Sublist-prop@561",
+    "id": "std.List.Sublist-prop",
     "name": "Sublist-prop",
     "area": "List",
     "module": "std.List",
@@ -8090,7 +8090,7 @@
     }
   },
   {
-    "id": "std.List.sublist_of_cons-sublist@564",
+    "id": "std.List.sublist_of_cons-sublist",
     "name": "sublist_of_cons-sublist",
     "area": "List",
     "module": "std.List",
@@ -8118,7 +8118,7 @@
     }
   },
   {
-    "id": "std.List.cons-sublist-cons@567",
+    "id": "std.List.cons-sublist-cons",
     "name": "cons-sublist-cons",
     "area": "List",
     "module": "std.List",
@@ -8147,7 +8147,7 @@
     }
   },
   {
-    "id": "std.List.pick@571",
+    "id": "std.List.pick~d486015701",
     "name": "pick",
     "area": "List",
     "module": "std.List",
@@ -8173,7 +8173,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.sublist-nil@575",
+    "id": "std.List.sublist-nil",
     "name": "sublist-nil",
     "area": "List",
     "module": "std.List",
@@ -8202,7 +8202,7 @@
     }
   },
   {
-    "id": "std.List.eq-nil_of_sublist-nil@580",
+    "id": "std.List.eq-nil_of_sublist-nil",
     "name": "eq-nil_of_sublist-nil",
     "area": "List",
     "module": "std.List",
@@ -8230,7 +8230,7 @@
     }
   },
   {
-    "id": "std.List.get-eq-get_elem@608",
+    "id": "std.List.get-eq-get_elem",
     "name": "get-eq-get_elem",
     "area": "List",
     "module": "std.List",
@@ -8261,7 +8261,7 @@
     }
   },
   {
-    "id": "std.List.get_elem-cons-zero@611",
+    "id": "std.List.get_elem-cons-zero",
     "name": "get_elem-cons-zero",
     "area": "List",
     "module": "std.List",
@@ -8293,7 +8293,7 @@
     }
   },
   {
-    "id": "std.List.get_elem-cons-succ@615",
+    "id": "std.List.get_elem-cons-succ",
     "name": "get_elem-cons-succ",
     "area": "List",
     "module": "std.List",
@@ -8328,7 +8328,7 @@
     }
   },
   {
-    "id": "std.List.get_elem?-eq-get_elem@619",
+    "id": "std.List.get_elem?-eq-get_elem",
     "name": "get_elem?-eq-get_elem",
     "area": "List",
     "module": "std.List",
@@ -8361,7 +8361,7 @@
     }
   },
   {
-    "id": "std.List.get_elem?-eq-none_iff@625",
+    "id": "std.List.get_elem?-eq-none_iff",
     "name": "get_elem?-eq-none_iff",
     "area": "List",
     "module": "std.List",
@@ -8394,7 +8394,7 @@
     }
   },
   {
-    "id": "std.List.get_elem?-eq-none@633",
+    "id": "std.List.get_elem?-eq-none",
     "name": "get_elem?-eq-none",
     "area": "List",
     "module": "std.List",
@@ -8426,7 +8426,7 @@
     }
   },
   {
-    "id": "std.List.get_elem?-eq-some_iff@636",
+    "id": "std.List.get_elem?-eq-some_iff",
     "name": "get_elem?-eq-some_iff",
     "area": "List",
     "module": "std.List",
@@ -8461,7 +8461,7 @@
     }
   },
   {
-    "id": "std.List.IsSome-get_elem?@646",
+    "id": "std.List.IsSome-get_elem?",
     "name": "IsSome-get_elem?",
     "area": "List",
     "module": "std.List",
@@ -8493,7 +8493,7 @@
     }
   },
   {
-    "id": "std.List.get_elem-eq-get_elem?-get@652",
+    "id": "std.List.get_elem-eq-get_elem?-get",
     "name": "get_elem-eq-get_elem?-get",
     "area": "List",
     "module": "std.List",
@@ -8527,7 +8527,7 @@
     }
   },
   {
-    "id": "std.List.get_elem_of_mem@660",
+    "id": "std.List.get_elem_of_mem",
     "name": "get_elem_of_mem",
     "area": "List",
     "module": "std.List",
@@ -8562,7 +8562,7 @@
     }
   },
   {
-    "id": "std.List.mem_iff_get_elem@665",
+    "id": "std.List.mem_iff_get_elem",
     "name": "mem_iff_get_elem",
     "area": "List",
     "module": "std.List",
@@ -8598,7 +8598,7 @@
     }
   },
   {
-    "id": "std.List.get_elem?_of_mem@670",
+    "id": "std.List.get_elem?_of_mem",
     "name": "get_elem?_of_mem",
     "area": "List",
     "module": "std.List",
@@ -8632,7 +8632,7 @@
     }
   },
   {
-    "id": "std.List.mem_iff_get_elem?@674",
+    "id": "std.List.mem_iff_get_elem?",
     "name": "mem_iff_get_elem?",
     "area": "List",
     "module": "std.List",
@@ -8667,7 +8667,7 @@
     }
   },
   {
-    "id": "std.List.get-mem@680",
+    "id": "std.List.get-mem",
     "name": "get-mem",
     "area": "List",
     "module": "std.List",
@@ -8697,7 +8697,7 @@
     }
   },
   {
-    "id": "std.List.get_of_mem@683",
+    "id": "std.List.get_of_mem",
     "name": "get_of_mem",
     "area": "List",
     "module": "std.List",
@@ -8731,7 +8731,7 @@
     }
   },
   {
-    "id": "std.List.mem_iff_get@688",
+    "id": "std.List.mem_iff_get",
     "name": "mem_iff_get",
     "area": "List",
     "module": "std.List",
@@ -8766,7 +8766,7 @@
     }
   },
   {
-    "id": "std.List.get_elem-zero@692",
+    "id": "std.List.get_elem-zero",
     "name": "get_elem-zero",
     "area": "List",
     "module": "std.List",
@@ -8800,7 +8800,7 @@
     }
   },
   {
-    "id": "std.List.length-tail@697",
+    "id": "std.List.length-tail",
     "name": "length-tail",
     "area": "List",
     "module": "std.List",
@@ -8831,7 +8831,7 @@
     }
   },
   {
-    "id": "std.List.lt-length_of_lt-length-tail@702",
+    "id": "std.List.lt-length_of_lt-length-tail",
     "name": "lt-length_of_lt-length-tail",
     "area": "List",
     "module": "std.List",
@@ -8863,7 +8863,7 @@
     }
   },
   {
-    "id": "std.List.get_elem-tail@706",
+    "id": "std.List.get_elem-tail",
     "name": "get_elem-tail",
     "area": "List",
     "module": "std.List",
@@ -8898,7 +8898,7 @@
     }
   },
   {
-    "id": "std.List.length-replicate@716",
+    "id": "std.List.length-replicate",
     "name": "length-replicate",
     "area": "List",
     "module": "std.List",
@@ -8927,7 +8927,7 @@
     }
   },
   {
-    "id": "std.List.replicate-append-replicate@720",
+    "id": "std.List.replicate-append-replicate",
     "name": "replicate-append-replicate",
     "area": "List",
     "module": "std.List",
@@ -8957,7 +8957,7 @@
     }
   },
   {
-    "id": "std.List.eq-replicate_of_mem@727",
+    "id": "std.List.eq-replicate_of_mem",
     "name": "eq-replicate_of_mem",
     "area": "List",
     "module": "std.List",
@@ -8987,7 +8987,7 @@
     }
   },
   {
-    "id": "std.List.replicate-sublist-replicate@736",
+    "id": "std.List.replicate-sublist-replicate",
     "name": "replicate-sublist-replicate",
     "area": "List",
     "module": "std.List",
@@ -9017,7 +9017,7 @@
     }
   },
   {
-    "id": "std.List.of@745",
+    "id": "std.List.of~c586e6b098",
     "name": "of",
     "area": "List",
     "module": "std.List",
@@ -9039,7 +9039,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.eq_of_mem-replicate@754",
+    "id": "std.List.eq_of_mem-replicate",
     "name": "eq_of_mem-replicate",
     "area": "List",
     "module": "std.List",
@@ -9069,7 +9069,7 @@
     }
   },
   {
-    "id": "std.List.mem-replicate@757",
+    "id": "std.List.mem-replicate",
     "name": "mem-replicate",
     "area": "List",
     "module": "std.List",
@@ -9103,7 +9103,7 @@
     }
   },
   {
-    "id": "std.List.eq-replicate_iff@762",
+    "id": "std.List.eq-replicate_iff",
     "name": "eq-replicate_iff",
     "area": "List",
     "module": "std.List",
@@ -9137,7 +9137,7 @@
     }
   },
   {
-    "id": "std.List.mem-map@772",
+    "id": "std.List.mem-map",
     "name": "mem-map",
     "area": "List",
     "module": "std.List",
@@ -9170,7 +9170,7 @@
     }
   },
   {
-    "id": "std.List.take-append-drop@804",
+    "id": "std.List.take-append-drop",
     "name": "take-append-drop",
     "area": "List",
     "module": "std.List",
@@ -9201,7 +9201,7 @@
     }
   },
   {
-    "id": "std.List.prefix-append@815",
+    "id": "std.List.prefix-append",
     "name": "prefix-append",
     "area": "List",
     "module": "std.List",
@@ -9229,7 +9229,7 @@
     }
   },
   {
-    "id": "std.List.suffix-append@818",
+    "id": "std.List.suffix-append",
     "name": "suffix-append",
     "area": "List",
     "module": "std.List",
@@ -9257,7 +9257,7 @@
     }
   },
   {
-    "id": "std.List.take-prefix@821",
+    "id": "std.List.take-prefix",
     "name": "take-prefix",
     "area": "List",
     "module": "std.List",
@@ -9286,7 +9286,7 @@
     }
   },
   {
-    "id": "std.List.IsPrefix-mem@824",
+    "id": "std.List.IsPrefix-mem",
     "name": "IsPrefix-mem",
     "area": "List",
     "module": "std.List",
@@ -9314,7 +9314,7 @@
     }
   },
   {
-    "id": "std.List.drop_last-eq-take@827",
+    "id": "std.List.drop_last-eq-take",
     "name": "drop_last-eq-take",
     "area": "List",
     "module": "std.List",
@@ -9346,7 +9346,7 @@
     }
   },
   {
-    "id": "std.List.drop_last-prefix@832",
+    "id": "std.List.drop_last-prefix",
     "name": "drop_last-prefix",
     "area": "List",
     "module": "std.List",
@@ -9374,7 +9374,7 @@
     }
   },
   {
-    "id": "std.List.get_last-mem@838",
+    "id": "std.List.get_last-mem",
     "name": "get_last-mem",
     "area": "List",
     "module": "std.List",
@@ -9403,7 +9403,7 @@
     }
   },
   {
-    "id": "std.List.nil-suffix@847",
+    "id": "std.List.nil-suffix",
     "name": "nil-suffix",
     "area": "List",
     "module": "std.List",
@@ -9430,7 +9430,7 @@
     }
   },
   {
-    "id": "std.List.suffix_refl@850",
+    "id": "std.List.suffix_refl",
     "name": "suffix_refl",
     "area": "List",
     "module": "std.List",
@@ -9457,7 +9457,7 @@
     }
   },
   {
-    "id": "std.List.suffix-cons@853",
+    "id": "std.List.suffix-cons",
     "name": "suffix-cons",
     "area": "List",
     "module": "std.List",
@@ -9485,7 +9485,7 @@
     }
   },
   {
-    "id": "std.List.IsSuffix-trans@856",
+    "id": "std.List.IsSuffix-trans",
     "name": "IsSuffix-trans",
     "area": "List",
     "module": "std.List",
@@ -9512,7 +9512,7 @@
     }
   },
   {
-    "id": "std.List.IsSuffix-length-le@860",
+    "id": "std.List.IsSuffix-length-le",
     "name": "IsSuffix-length-le",
     "area": "List",
     "module": "std.List",
@@ -9541,7 +9541,7 @@
     }
   },
   {
-    "id": "std.List.append_inj@865",
+    "id": "std.List.append_inj",
     "name": "append_inj",
     "area": "List",
     "module": "std.List",
@@ -9571,7 +9571,7 @@
     }
   },
   {
-    "id": "std.List.IsSuffix-eq_of_length@875",
+    "id": "std.List.IsSuffix-eq_of_length",
     "name": "IsSuffix-eq_of_length",
     "area": "List",
     "module": "std.List",
@@ -9600,7 +9600,7 @@
     }
   },
   {
-    "id": "std.List.emptied@880",
+    "id": "std.List.emptied",
     "name": "emptied",
     "area": "List",
     "module": "std.List",
@@ -9619,7 +9619,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.IsSuffix-prop@887",
+    "id": "std.List.IsSuffix-prop",
     "name": "IsSuffix-prop",
     "area": "List",
     "module": "std.List",
@@ -9648,7 +9648,7 @@
     }
   },
   {
-    "id": "std.List.idx_of-nil@911",
+    "id": "std.List.idx_of-nil",
     "name": "idx_of-nil",
     "area": "List",
     "module": "std.List",
@@ -9677,7 +9677,7 @@
     }
   },
   {
-    "id": "std.List.idx_of-cons@914",
+    "id": "std.List.idx_of-cons",
     "name": "idx_of-cons",
     "area": "List",
     "module": "std.List",
@@ -9713,7 +9713,7 @@
     }
   },
   {
-    "id": "std.List.idx_of-cons_self@918",
+    "id": "std.List.idx_of-cons_self",
     "name": "idx_of-cons_self",
     "area": "List",
     "module": "std.List",
@@ -9744,7 +9744,7 @@
     }
   },
   {
-    "id": "std.List.idx_of-eq-length@921",
+    "id": "std.List.idx_of-eq-length",
     "name": "idx_of-eq-length",
     "area": "List",
     "module": "std.List",
@@ -9776,7 +9776,7 @@
     }
   },
   {
-    "id": "std.List.step@926",
+    "id": "std.List.step~51bfcfa48f",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -9805,7 +9805,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.idx_of-lt-length_of_mem@932",
+    "id": "std.List.idx_of-lt-length_of_mem",
     "name": "idx_of-lt-length_of_mem",
     "area": "List",
     "module": "std.List",
@@ -9837,7 +9837,7 @@
     }
   },
   {
-    "id": "std.List.step@937",
+    "id": "std.List.step~67e71c1224",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -9868,7 +9868,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.idx_of-le-length@943",
+    "id": "std.List.idx_of-le-length",
     "name": "idx_of-le-length",
     "area": "List",
     "module": "std.List",
@@ -9899,7 +9899,7 @@
     }
   },
   {
-    "id": "std.List.step@947",
+    "id": "std.List.step~8bef3064bf",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -9929,7 +9929,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.mem_of_idx_of-lt-length@953",
+    "id": "std.List.mem_of_idx_of-lt-length",
     "name": "mem_of_idx_of-lt-length",
     "area": "List",
     "module": "std.List",
@@ -9961,7 +9961,7 @@
     }
   },
   {
-    "id": "std.List.step@958",
+    "id": "std.List.step~0bdf859c37",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -9993,7 +9993,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.idx_of-lt-length_iff@965",
+    "id": "std.List.idx_of-lt-length_iff",
     "name": "idx_of-lt-length_iff",
     "area": "List",
     "module": "std.List",
@@ -10026,7 +10026,7 @@
     }
   },
   {
-    "id": "std.List.get_elem-idx_of@968",
+    "id": "std.List.get_elem-idx_of",
     "name": "get_elem-idx_of",
     "area": "List",
     "module": "std.List",
@@ -10058,7 +10058,7 @@
     }
   },
   {
-    "id": "std.List.step@974",
+    "id": "std.List.step~a4b1a824a5",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -10090,7 +10090,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.length-set@998",
+    "id": "std.List.length-set",
     "name": "length-set",
     "area": "List",
     "module": "std.List",
@@ -10120,7 +10120,7 @@
     }
   },
   {
-    "id": "std.List.get_elem-set-ne@1003",
+    "id": "std.List.get_elem-set-ne",
     "name": "get_elem-set-ne",
     "area": "List",
     "module": "std.List",
@@ -10153,7 +10153,7 @@
     }
   },
   {
-    "id": "std.List.mem-or-eq_of_mem-set@1018",
+    "id": "std.List.mem-or-eq_of_mem-set",
     "name": "mem-or-eq_of_mem-set",
     "area": "List",
     "module": "std.List",
@@ -10184,7 +10184,7 @@
     }
   },
   {
-    "id": "std.List.ext_get_elem?@1028",
+    "id": "std.List.ext_get_elem?",
     "name": "ext_get_elem?",
     "area": "List",
     "module": "std.List",
@@ -10213,7 +10213,7 @@
     }
   },
   {
-    "id": "std.List.ext_get_elem@1035",
+    "id": "std.List.ext_get_elem",
     "name": "ext_get_elem",
     "area": "List",
     "module": "std.List",
@@ -10244,7 +10244,7 @@
     }
   },
   {
-    "id": "std.List.ext_get@1047",
+    "id": "std.List.ext_get",
     "name": "ext_get",
     "area": "List",
     "module": "std.List",
@@ -10275,7 +10275,7 @@
     }
   },
   {
-    "id": "std.List.get_elem-eq-get_or@1053",
+    "id": "std.List.get_elem-eq-get_or",
     "name": "get_elem-eq-get_or",
     "area": "List",
     "module": "std.List",
@@ -10307,7 +10307,7 @@
     }
   },
   {
-    "id": "std.List.get_or-eq-get_elem?-get_or@1061",
+    "id": "std.List.get_or-eq-get_elem?-get_or",
     "name": "get_or-eq-get_elem?-get_or",
     "area": "List",
     "module": "std.List",
@@ -10338,7 +10338,7 @@
     }
   },
   {
-    "id": "std.List.length-sub-one-lt@1068",
+    "id": "std.List.length-sub-one-lt",
     "name": "length-sub-one-lt",
     "area": "List",
     "module": "std.List",
@@ -10369,7 +10369,7 @@
     }
   },
   {
-    "id": "std.List.get_last-eq-get_elem@1072",
+    "id": "std.List.get_last-eq-get_elem",
     "name": "get_last-eq-get_elem",
     "area": "List",
     "module": "std.List",
@@ -10403,7 +10403,7 @@
     }
   },
   {
-    "id": "std.List.length-reverse_aux@1082",
+    "id": "std.List.length-reverse_aux",
     "name": "length-reverse_aux",
     "area": "List",
     "module": "std.List",
@@ -10433,7 +10433,7 @@
     }
   },
   {
-    "id": "std.List.length-reverse@1087",
+    "id": "std.List.length-reverse",
     "name": "length-reverse",
     "area": "List",
     "module": "std.List",
@@ -10462,7 +10462,7 @@
     }
   },
   {
-    "id": "std.List.get_elem_idx_eq@1095",
+    "id": "std.List.get_elem_idx_eq",
     "name": "get_elem_idx_eq",
     "area": "List",
     "module": "std.List",
@@ -10493,7 +10493,7 @@
     }
   },
   {
-    "id": "std.List.get_elem-reverse_aux_right@1105",
+    "id": "std.List.get_elem-reverse_aux_right",
     "name": "get_elem-reverse_aux_right",
     "area": "List",
     "module": "std.List",
@@ -10526,7 +10526,7 @@
     }
   },
   {
-    "id": "std.List.get_elem-reverse_aux_left@1115",
+    "id": "std.List.get_elem-reverse_aux_left",
     "name": "get_elem-reverse_aux_left",
     "area": "List",
     "module": "std.List",
@@ -10560,7 +10560,7 @@
     }
   },
   {
-    "id": "std.List.get_elem-reverse@1129",
+    "id": "std.List.get_elem-reverse",
     "name": "get_elem-reverse",
     "area": "List",
     "module": "std.List",
@@ -10597,7 +10597,7 @@
     }
   },
   {
-    "id": "std.List.length-map@1141",
+    "id": "std.List.length-map",
     "name": "length-map",
     "area": "List",
     "module": "std.List",
@@ -10626,7 +10626,7 @@
     }
   },
   {
-    "id": "std.List.get_elem-map@1145",
+    "id": "std.List.get_elem-map",
     "name": "get_elem-map",
     "area": "List",
     "module": "std.List",
@@ -10658,7 +10658,7 @@
     }
   },
   {
-    "id": "std.List.map-map@1161",
+    "id": "std.List.map-map",
     "name": "map-map",
     "area": "List",
     "module": "std.List",
@@ -10686,7 +10686,7 @@
     }
   },
   {
-    "id": "std.List.map-const'@1166",
+    "id": "std.List.map-const'",
     "name": "map-const'",
     "area": "List",
     "module": "std.List",
@@ -10716,7 +10716,7 @@
     }
   },
   {
-    "id": "std.List.eq-nil-or-concat@1171",
+    "id": "std.List.eq-nil-or-concat",
     "name": "eq-nil-or-concat",
     "area": "List",
     "module": "std.List",
@@ -10746,7 +10746,7 @@
     }
   },
   {
-    "id": "std.List.step@1176",
+    "id": "std.List.step~2cb37a35a4",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -10772,7 +10772,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.foldl-append@1218",
+    "id": "std.List.foldl-append",
     "name": "foldl-append",
     "area": "List",
     "module": "std.List",
@@ -10801,7 +10801,7 @@
     }
   },
   {
-    "id": "std.List.foldr-append@1223",
+    "id": "std.List.foldr-append",
     "name": "foldr-append",
     "area": "List",
     "module": "std.List",
@@ -10830,7 +10830,7 @@
     }
   },
   {
-    "id": "std.List.reverse_aux-eq-foldl@1229",
+    "id": "std.List.reverse_aux-eq-foldl",
     "name": "reverse_aux-eq-foldl",
     "area": "List",
     "module": "std.List",
@@ -10861,7 +10861,7 @@
     }
   },
   {
-    "id": "std.List.filter-eq_self@1250",
+    "id": "std.List.filter-eq_self",
     "name": "filter-eq_self",
     "area": "List",
     "module": "std.List",
@@ -10892,7 +10892,7 @@
     }
   },
   {
-    "id": "std.List.back@1254",
+    "id": "std.List.back",
     "name": "back",
     "area": "List",
     "module": "std.List",
@@ -10914,7 +10914,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.step@1258",
+    "id": "std.List.step~7540178df4",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -10940,7 +10940,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.length-filter-le@1264",
+    "id": "std.List.length-filter-le",
     "name": "length-filter-le",
     "area": "List",
     "module": "std.List",
@@ -10970,7 +10970,7 @@
     }
   },
   {
-    "id": "std.List.step@1268",
+    "id": "std.List.step~c3d7dd81cc",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -10998,7 +10998,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.pw_filter-Sublistᴰ@1278",
+    "id": "std.List.pw_filter-Sublistᴰ",
     "name": "pw_filter-Sublistᴰ",
     "area": "List",
     "module": "std.List",
@@ -11027,7 +11027,7 @@
     }
   },
   {
-    "id": "std.List.step@1282",
+    "id": "std.List.step~7e50044f9f",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -11054,7 +11054,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.pw_filter-sublist@1288",
+    "id": "std.List.pw_filter-sublist",
     "name": "pw_filter-sublist",
     "area": "List",
     "module": "std.List",
@@ -11083,7 +11083,7 @@
     }
   },
   {
-    "id": "std.List.mem-inter_iff@1293",
+    "id": "std.List.mem-inter_iff",
     "name": "mem-inter_iff",
     "area": "List",
     "module": "std.List",
@@ -11115,7 +11115,7 @@
     }
   },
   {
-    "id": "std.List.length-filter_map-le@1298",
+    "id": "std.List.length-filter_map-le",
     "name": "length-filter_map-le",
     "area": "List",
     "module": "std.List",
@@ -11145,7 +11145,7 @@
     }
   },
   {
-    "id": "std.List.step@1303",
+    "id": "std.List.step~9d50ed76dc",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -11171,7 +11171,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.filter_map-cons-none@1312",
+    "id": "std.List.filter_map-cons-none",
     "name": "filter_map-cons-none",
     "area": "List",
     "module": "std.List",
@@ -11202,7 +11202,7 @@
     }
   },
   {
-    "id": "std.List.filter_map-cons-some@1318",
+    "id": "std.List.filter_map-cons-some",
     "name": "filter_map-cons-some",
     "area": "List",
     "module": "std.List",
@@ -11233,7 +11233,7 @@
     }
   },
   {
-    "id": "std.List.filter_map-eq-map@1325",
+    "id": "std.List.filter_map-eq-map",
     "name": "filter_map-eq-map",
     "area": "List",
     "module": "std.List",
@@ -11263,7 +11263,7 @@
     }
   },
   {
-    "id": "std.List.filter_map-append@1330",
+    "id": "std.List.filter_map-append",
     "name": "filter_map-append",
     "area": "List",
     "module": "std.List",
@@ -11293,7 +11293,7 @@
     }
   },
   {
-    "id": "std.List.step@1336",
+    "id": "std.List.step~5ca64a4081",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -11319,7 +11319,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.mem-filter_map@1343",
+    "id": "std.List.mem-filter_map",
     "name": "mem-filter_map",
     "area": "List",
     "module": "std.List",
@@ -11354,7 +11354,7 @@
     }
   },
   {
-    "id": "std.List.step@1357",
+    "id": "std.List.step~3a2cad011d",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -11383,7 +11383,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.filter_map-some@1377",
+    "id": "std.List.filter_map-some",
     "name": "filter_map-some",
     "area": "List",
     "module": "std.List",
@@ -11413,7 +11413,7 @@
     }
   },
   {
-    "id": "std.List.map-filter_map@1383",
+    "id": "std.List.map-filter_map",
     "name": "map-filter_map",
     "area": "List",
     "module": "std.List",
@@ -11444,7 +11444,7 @@
     }
   },
   {
-    "id": "std.List.step@1389",
+    "id": "std.List.step~a8309f5852",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -11471,7 +11471,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.filter_map-map@1399",
+    "id": "std.List.filter_map-map",
     "name": "filter_map-map",
     "area": "List",
     "module": "std.List",
@@ -11501,7 +11501,7 @@
     }
   },
   {
-    "id": "std.List.filter_map-filter_map@1406",
+    "id": "std.List.filter_map-filter_map",
     "name": "filter_map-filter_map",
     "area": "List",
     "module": "std.List",
@@ -11531,7 +11531,7 @@
     }
   },
   {
-    "id": "std.List.step@1412",
+    "id": "std.List.step~49a4f0b24f",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -11557,7 +11557,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.filter_map-eq-filter@1427",
+    "id": "std.List.filter_map-eq-filter",
     "name": "filter_map-eq-filter",
     "area": "List",
     "module": "std.List",
@@ -11588,7 +11588,7 @@
     }
   },
   {
-    "id": "std.List.step@1432",
+    "id": "std.List.step~38fd96b320",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -11620,7 +11620,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.filter-filter_map@1444",
+    "id": "std.List.filter-filter_map",
     "name": "filter-filter_map",
     "area": "List",
     "module": "std.List",
@@ -11652,7 +11652,7 @@
     }
   },
   {
-    "id": "std.List.step@1450",
+    "id": "std.List.step~ba87cbf12e",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -11678,7 +11678,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.inner@1460",
+    "id": "std.List.inner",
     "name": "inner",
     "area": "List",
     "module": "std.List",
@@ -11710,7 +11710,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.filter_map-filter@1472",
+    "id": "std.List.filter_map-filter",
     "name": "filter_map-filter",
     "area": "List",
     "module": "std.List",
@@ -11744,7 +11744,7 @@
     }
   },
   {
-    "id": "std.List.step@1478",
+    "id": "std.List.step~18706281f5",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -11774,7 +11774,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.perm_comm@1505",
+    "id": "std.List.perm_comm",
     "name": "perm_comm",
     "area": "List",
     "module": "std.List",
@@ -11802,7 +11802,7 @@
     }
   },
   {
-    "id": "std.List.perm_append_singleton@1508",
+    "id": "std.List.perm_append_singleton",
     "name": "perm_append_singleton",
     "area": "List",
     "module": "std.List",
@@ -11831,7 +11831,7 @@
     }
   },
   {
-    "id": "std.List.reverse_perm@1512",
+    "id": "std.List.reverse_perm",
     "name": "reverse_perm",
     "area": "List",
     "module": "std.List",
@@ -11859,7 +11859,7 @@
     }
   },
   {
-    "id": "std.List.length-erase_p-add-one@1525",
+    "id": "std.List.length-erase_p-add-one",
     "name": "length-erase_p-add-one",
     "area": "List",
     "module": "std.List",
@@ -11891,7 +11891,7 @@
     }
   },
   {
-    "id": "std.List.step@1531",
+    "id": "std.List.step~3cd532a588",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -11921,7 +11921,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.diff-eq-foldl@1549",
+    "id": "std.List.diff-eq-foldl",
     "name": "diff-eq-foldl",
     "area": "List",
     "module": "std.List",
@@ -11953,7 +11953,7 @@
     }
   },
   {
-    "id": "std.List.diff-sublist@1554",
+    "id": "std.List.diff-sublist",
     "name": "diff-sublist",
     "area": "List",
     "module": "std.List",
@@ -11983,7 +11983,7 @@
     }
   },
   {
-    "id": "std.List.length-erase_idx-add-one@1561",
+    "id": "std.List.length-erase_idx-add-one",
     "name": "length-erase_idx-add-one",
     "area": "List",
     "module": "std.List",
@@ -12015,7 +12015,7 @@
     }
   },
   {
-    "id": "std.List.erase_idx-sublist@1571",
+    "id": "std.List.erase_idx-sublist",
     "name": "erase_idx-sublist",
     "area": "List",
     "module": "std.List",
@@ -12044,7 +12044,7 @@
     }
   },
   {
-    "id": "std.List.mem_of_mem-erase_idx@1579",
+    "id": "std.List.mem_of_mem-erase_idx",
     "name": "mem_of_mem-erase_idx",
     "area": "List",
     "module": "std.List",
@@ -12073,7 +12073,7 @@
     }
   },
   {
-    "id": "std.List.set-perm-cons-erase_idx@1584",
+    "id": "std.List.set-perm-cons-erase_idx",
     "name": "set-perm-cons-erase_idx",
     "area": "List",
     "module": "std.List",
@@ -12106,7 +12106,7 @@
     }
   },
   {
-    "id": "std.List.Disjoint-symm@1592",
+    "id": "std.List.Disjoint-symm",
     "name": "Disjoint-symm",
     "area": "List",
     "module": "std.List",
@@ -12133,7 +12133,7 @@
     }
   },
   {
-    "id": "std.List.Disjoint-comm@1595",
+    "id": "std.List.Disjoint-comm",
     "name": "Disjoint-comm",
     "area": "List",
     "module": "std.List",
@@ -12161,7 +12161,7 @@
     }
   },
   {
-    "id": "std.List.Disjoint-left@1598",
+    "id": "std.List.Disjoint-left",
     "name": "Disjoint-left",
     "area": "List",
     "module": "std.List",
@@ -12191,7 +12191,7 @@
     }
   },
   {
-    "id": "std.List.Disjoint-right@1601",
+    "id": "std.List.Disjoint-right",
     "name": "Disjoint-right",
     "area": "List",
     "module": "std.List",
@@ -12221,7 +12221,7 @@
     }
   },
   {
-    "id": "std.List.foldl-map@1610",
+    "id": "std.List.foldl-map",
     "name": "foldl-map",
     "area": "List",
     "module": "std.List",
@@ -12250,7 +12250,7 @@
     }
   },
   {
-    "id": "std.List.length-pmap@1627",
+    "id": "std.List.length-pmap",
     "name": "length-pmap",
     "area": "List",
     "module": "std.List",
@@ -12280,7 +12280,7 @@
     }
   },
   {
-    "id": "std.List.exists_of_mem-pmap@1634",
+    "id": "std.List.exists_of_mem-pmap",
     "name": "exists_of_mem-pmap",
     "area": "List",
     "module": "std.List",
@@ -12312,7 +12312,7 @@
     }
   },
   {
-    "id": "std.List.mem-pmap_of_mem@1658",
+    "id": "std.List.mem-pmap_of_mem",
     "name": "mem-pmap_of_mem",
     "area": "List",
     "module": "std.List",
@@ -12340,7 +12340,7 @@
     }
   },
   {
-    "id": "std.List.head_eq@1668",
+    "id": "std.List.head_eq",
     "name": "head_eq",
     "area": "List",
     "module": "std.List",
@@ -12365,7 +12365,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.pmap_congr_left@1675",
+    "id": "std.List.pmap_congr_left",
     "name": "pmap_congr_left",
     "area": "List",
     "module": "std.List",
@@ -12394,7 +12394,7 @@
     }
   },
   {
-    "id": "std.List.ap₂∷@1685",
+    "id": "std.List.ap₂∷",
     "name": "ap₂∷",
     "area": "List",
     "module": "std.List",
@@ -12415,7 +12415,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.pmap-eq-map@1690",
+    "id": "std.List.pmap-eq-map",
     "name": "pmap-eq-map",
     "area": "List",
     "module": "std.List",
@@ -12445,7 +12445,7 @@
     }
   },
   {
-    "id": "std.List.map-pmap@1699",
+    "id": "std.List.map-pmap",
     "name": "map-pmap",
     "area": "List",
     "module": "std.List",
@@ -12475,7 +12475,7 @@
     }
   },
   {
-    "id": "std.List.attach_with-map-subtype-val@1715",
+    "id": "std.List.attach_with-map-subtype-val",
     "name": "attach_with-map-subtype-val",
     "area": "List",
     "module": "std.List",
@@ -12506,7 +12506,7 @@
     }
   },
   {
-    "id": "std.List.get_elem-attach_with-val@1722",
+    "id": "std.List.get_elem-attach_with-val",
     "name": "get_elem-attach_with-val",
     "area": "List",
     "module": "std.List",
@@ -12540,7 +12540,7 @@
     }
   },
   {
-    "id": "std.List.length-attach@1738",
+    "id": "std.List.length-attach",
     "name": "length-attach",
     "area": "List",
     "module": "std.List",
@@ -12569,7 +12569,7 @@
     }
   },
   {
-    "id": "std.List.val-Injective@1744",
+    "id": "std.List.val-Injective",
     "name": "val-Injective",
     "area": "List",
     "module": "std.List",
@@ -12598,7 +12598,7 @@
     }
   },
   {
-    "id": "std.List.attach-map-subtype-val@1747",
+    "id": "std.List.attach-map-subtype-val",
     "name": "attach-map-subtype-val",
     "area": "List",
     "module": "std.List",
@@ -12629,7 +12629,7 @@
     }
   },
   {
-    "id": "std.List.filter-map@1753",
+    "id": "std.List.filter-map",
     "name": "filter-map",
     "area": "List",
     "module": "std.List",
@@ -12659,7 +12659,7 @@
     }
   },
   {
-    "id": "std.List.step@1757",
+    "id": "std.List.step~17968e1b46",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -12686,7 +12686,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.filter_congr@1769",
+    "id": "std.List.filter_congr",
     "name": "filter_congr",
     "area": "List",
     "module": "std.List",
@@ -12717,7 +12717,7 @@
     }
   },
   {
-    "id": "std.List.step@1773",
+    "id": "std.List.step~d3d6f1a922",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -12743,7 +12743,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.filter-append@1786",
+    "id": "std.List.filter-append",
     "name": "filter-append",
     "area": "List",
     "module": "std.List",
@@ -12773,7 +12773,7 @@
     }
   },
   {
-    "id": "std.List.step@1790",
+    "id": "std.List.step~e11cbd344c",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -12801,7 +12801,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.filter-filter@1799",
+    "id": "std.List.filter-filter",
     "name": "filter-filter",
     "area": "List",
     "module": "std.List",
@@ -12831,7 +12831,7 @@
     }
   },
   {
-    "id": "std.List.outer@1808",
+    "id": "std.List.outer",
     "name": "outer",
     "area": "List",
     "module": "std.List",
@@ -12859,7 +12859,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.kept@1814",
+    "id": "std.List.kept",
     "name": "kept",
     "area": "List",
     "module": "std.List",
@@ -12889,7 +12889,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.dropped@1821",
+    "id": "std.List.dropped",
     "name": "dropped",
     "area": "List",
     "module": "std.List",
@@ -12919,7 +12919,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count_p-nil@1837",
+    "id": "std.List.count_p-nil",
     "name": "count_p-nil",
     "area": "List",
     "module": "std.List",
@@ -12948,7 +12948,7 @@
     }
   },
   {
-    "id": "std.List.count_p-cons_of_pos@1840",
+    "id": "std.List.count_p-cons_of_pos",
     "name": "count_p-cons_of_pos",
     "area": "List",
     "module": "std.List",
@@ -12980,7 +12980,7 @@
     }
   },
   {
-    "id": "std.List.step@1844",
+    "id": "std.List.step~a65d75ced7",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -13006,7 +13006,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count_p-cons_of_neg@1850",
+    "id": "std.List.count_p-cons_of_neg",
     "name": "count_p-cons_of_neg",
     "area": "List",
     "module": "std.List",
@@ -13037,7 +13037,7 @@
     }
   },
   {
-    "id": "std.List.step@1854",
+    "id": "std.List.step~d4d44611b6",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -13063,7 +13063,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count_p-cons@1859",
+    "id": "std.List.count_p-cons",
     "name": "count_p-cons",
     "area": "List",
     "module": "std.List",
@@ -13099,7 +13099,7 @@
     }
   },
   {
-    "id": "std.List.step@1863",
+    "id": "std.List.step~50cbb3f880",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -13128,7 +13128,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count_p-le-length@1869",
+    "id": "std.List.count_p-le-length",
     "name": "count_p-le-length",
     "area": "List",
     "module": "std.List",
@@ -13158,7 +13158,7 @@
     }
   },
   {
-    "id": "std.List.step@1873",
+    "id": "std.List.step~82461ba326",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -13185,7 +13185,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count_p-le-zero_of_forall_not@1880",
+    "id": "std.List.count_p-le-zero_of_forall_not",
     "name": "count_p-le-zero_of_forall_not",
     "area": "List",
     "module": "std.List",
@@ -13217,7 +13217,7 @@
     }
   },
   {
-    "id": "std.List.step@1886",
+    "id": "std.List.step~359b242740",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -13244,7 +13244,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count_p-pos_of_mem@1893",
+    "id": "std.List.count_p-pos_of_mem",
     "name": "count_p-pos_of_mem",
     "area": "List",
     "module": "std.List",
@@ -13275,7 +13275,7 @@
     }
   },
   {
-    "id": "std.List.step@1897",
+    "id": "std.List.step~714f892b83",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -13305,7 +13305,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.exists_mem_of_count_p_pos@1905",
+    "id": "std.List.exists_mem_of_count_p_pos",
     "name": "exists_mem_of_count_p_pos",
     "area": "List",
     "module": "std.List",
@@ -13339,7 +13339,7 @@
     }
   },
   {
-    "id": "std.List.step@1910",
+    "id": "std.List.step~b36ce3aabd",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -13371,7 +13371,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count_p-pos_iff@1919",
+    "id": "std.List.count_p-pos_iff",
     "name": "count_p-pos_iff",
     "area": "List",
     "module": "std.List",
@@ -13406,7 +13406,7 @@
     }
   },
   {
-    "id": "std.List.count_p-eq-zero@1926",
+    "id": "std.List.count_p-eq-zero",
     "name": "count_p-eq-zero",
     "area": "List",
     "module": "std.List",
@@ -13439,7 +13439,7 @@
     }
   },
   {
-    "id": "std.List.count_p-eq-length@1932",
+    "id": "std.List.count_p-eq-length",
     "name": "count_p-eq-length",
     "area": "List",
     "module": "std.List",
@@ -13471,7 +13471,7 @@
     }
   },
   {
-    "id": "std.List.step@1937",
+    "id": "std.List.step~4ed391c573",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -13501,7 +13501,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count_p-append@1954",
+    "id": "std.List.count_p-append",
     "name": "count_p-append",
     "area": "List",
     "module": "std.List",
@@ -13532,7 +13532,7 @@
     }
   },
   {
-    "id": "std.List.step@1959",
+    "id": "std.List.step~0232d5c14b",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -13561,7 +13561,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.length-eq-count_p-add-count_p@1971",
+    "id": "std.List.length-eq-count_p-add-count_p",
     "name": "length-eq-count_p-add-count_p",
     "area": "List",
     "module": "std.List",
@@ -13594,7 +13594,7 @@
     }
   },
   {
-    "id": "std.List.step@1980",
+    "id": "std.List.step~8db6f17d47",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -13624,7 +13624,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count_p_congr@1991",
+    "id": "std.List.count_p_congr",
     "name": "count_p_congr",
     "area": "List",
     "module": "std.List",
@@ -13655,7 +13655,7 @@
     }
   },
   {
-    "id": "std.List.step@1995",
+    "id": "std.List.step~5479116255",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -13681,7 +13681,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count_p-filter@2010",
+    "id": "std.List.count_p-filter",
     "name": "count_p-filter",
     "area": "List",
     "module": "std.List",
@@ -13713,7 +13713,7 @@
     }
   },
   {
-    "id": "std.List.in_q@2022",
+    "id": "std.List.in_q~8f6e7c12be",
     "name": "in_q",
     "area": "List",
     "module": "std.List",
@@ -13742,7 +13742,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.out_q@2030",
+    "id": "std.List.out_q~28b11f04c2",
     "name": "out_q",
     "area": "List",
     "module": "std.List",
@@ -13772,7 +13772,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.step@2036",
+    "id": "std.List.step~d0919d9304",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -13802,7 +13802,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count_p-eq-count_p-filter-add@2042",
+    "id": "std.List.count_p-eq-count_p-filter-add",
     "name": "count_p-eq-count_p-filter-add",
     "area": "List",
     "module": "std.List",
@@ -13835,7 +13835,7 @@
     }
   },
   {
-    "id": "std.List.in_q@2056",
+    "id": "std.List.in_q~c76b6d2248",
     "name": "in_q",
     "area": "List",
     "module": "std.List",
@@ -13864,7 +13864,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.out_q@2064",
+    "id": "std.List.out_q~17f3bf152d",
     "name": "out_q",
     "area": "List",
     "module": "std.List",
@@ -13893,7 +13893,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.step@2072",
+    "id": "std.List.step~89d99d04c9",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -13925,7 +13925,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count-nil@2081",
+    "id": "std.List.count-nil",
     "name": "count-nil",
     "area": "List",
     "module": "std.List",
@@ -13954,7 +13954,7 @@
     }
   },
   {
-    "id": "std.List.count-cons@2084",
+    "id": "std.List.count-cons",
     "name": "count-cons",
     "area": "List",
     "module": "std.List",
@@ -13990,7 +13990,7 @@
     }
   },
   {
-    "id": "std.List.count-cons_self@2088",
+    "id": "std.List.count-cons_self",
     "name": "count-cons_self",
     "area": "List",
     "module": "std.List",
@@ -14022,7 +14022,7 @@
     }
   },
   {
-    "id": "std.List.count-cons_of_ne@2091",
+    "id": "std.List.count-cons_of_ne",
     "name": "count-cons_of_ne",
     "area": "List",
     "module": "std.List",
@@ -14053,7 +14053,7 @@
     }
   },
   {
-    "id": "std.List.count-le-length@2094",
+    "id": "std.List.count-le-length",
     "name": "count-le-length",
     "area": "List",
     "module": "std.List",
@@ -14084,7 +14084,7 @@
     }
   },
   {
-    "id": "std.List.count-eq-length-filter@2097",
+    "id": "std.List.count-eq-length-filter",
     "name": "count-eq-length-filter",
     "area": "List",
     "module": "std.List",
@@ -14116,7 +14116,7 @@
     }
   },
   {
-    "id": "std.List.count-pos_iff@2102",
+    "id": "std.List.count-pos_iff",
     "name": "count-pos_iff",
     "area": "List",
     "module": "std.List",
@@ -14149,7 +14149,7 @@
     }
   },
   {
-    "id": "std.List.count-eq-zero@2110",
+    "id": "std.List.count-eq-zero",
     "name": "count-eq-zero",
     "area": "List",
     "module": "std.List",
@@ -14182,7 +14182,7 @@
     }
   },
   {
-    "id": "std.List.not-pos_of_eq-zero@2115",
+    "id": "std.List.not-pos_of_eq-zero",
     "name": "not-pos_of_eq-zero",
     "area": "List",
     "module": "std.List",
@@ -14205,7 +14205,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.zero_of_not-pos@2119",
+    "id": "std.List.zero_of_not-pos",
     "name": "zero_of_not-pos",
     "area": "List",
     "module": "std.List",
@@ -14228,7 +14228,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count-le-zero_of_not-mem@2124",
+    "id": "std.List.count-le-zero_of_not-mem",
     "name": "count-le-zero_of_not-mem",
     "area": "List",
     "module": "std.List",
@@ -14261,7 +14261,7 @@
     }
   },
   {
-    "id": "std.List.count-le-count-cons@2130",
+    "id": "std.List.count-le-count-cons",
     "name": "count-le-count-cons",
     "area": "List",
     "module": "std.List",
@@ -14292,7 +14292,7 @@
     }
   },
   {
-    "id": "std.List.count-append@2136",
+    "id": "std.List.count-append",
     "name": "count-append",
     "area": "List",
     "module": "std.List",
@@ -14323,7 +14323,7 @@
     }
   },
   {
-    "id": "std.List.erase-cons-head@2143",
+    "id": "std.List.erase-cons-head",
     "name": "erase-cons-head",
     "area": "List",
     "module": "std.List",
@@ -14353,7 +14353,7 @@
     }
   },
   {
-    "id": "std.List.erase-cons-tail@2147",
+    "id": "std.List.erase-cons-tail",
     "name": "erase-cons-tail",
     "area": "List",
     "module": "std.List",
@@ -14384,7 +14384,7 @@
     }
   },
   {
-    "id": "std.List.erase_of_not-mem@2150",
+    "id": "std.List.erase_of_not-mem",
     "name": "erase_of_not-mem",
     "area": "List",
     "module": "std.List",
@@ -14415,7 +14415,7 @@
     }
   },
   {
-    "id": "std.List.step@2155",
+    "id": "std.List.step~6dea4de36f",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -14442,7 +14442,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.mem_of_mem-erase@2162",
+    "id": "std.List.mem_of_mem-erase",
     "name": "mem_of_mem-erase",
     "area": "List",
     "module": "std.List",
@@ -14472,7 +14472,7 @@
     }
   },
   {
-    "id": "std.List.mem-erase_of_ne@2165",
+    "id": "std.List.mem-erase_of_ne",
     "name": "mem-erase_of_ne",
     "area": "List",
     "module": "std.List",
@@ -14504,7 +14504,7 @@
     }
   },
   {
-    "id": "std.List.go@2168",
+    "id": "std.List.go~fb304116d1",
     "name": "go",
     "area": "List",
     "module": "std.List",
@@ -14528,7 +14528,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.step@2172",
+    "id": "std.List.step~e422350f7b",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -14558,7 +14558,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count-erase_self@2180",
+    "id": "std.List.count-erase_self",
     "name": "count-erase_self",
     "area": "List",
     "module": "std.List",
@@ -14589,7 +14589,7 @@
     }
   },
   {
-    "id": "std.List.step@2184",
+    "id": "std.List.step~6aa445899a",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -14620,7 +14620,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count-erase_of_ne@2191",
+    "id": "std.List.count-erase_of_ne",
     "name": "count-erase_of_ne",
     "area": "List",
     "module": "std.List",
@@ -14651,7 +14651,7 @@
     }
   },
   {
-    "id": "std.List.step@2196",
+    "id": "std.List.step~7ea51987df",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -14680,7 +14680,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count-diff@2207",
+    "id": "std.List.count-diff",
     "name": "count-diff",
     "area": "List",
     "module": "std.List",
@@ -14711,7 +14711,7 @@
     }
   },
   {
-    "id": "std.List.step@2213",
+    "id": "std.List.step~4007aacccc",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -14742,7 +14742,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count-filter@2234",
+    "id": "std.List.count-filter",
     "name": "count-filter",
     "area": "List",
     "module": "std.List",
@@ -14772,7 +14772,7 @@
     }
   },
   {
-    "id": "std.List.drop@2241",
+    "id": "std.List.drop",
     "name": "drop",
     "area": "List",
     "module": "std.List",
@@ -14801,7 +14801,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.step@2248",
+    "id": "std.List.step~a55087be76",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -14831,7 +14831,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count-filter_of_neg@2255",
+    "id": "std.List.count-filter_of_neg",
     "name": "count-filter_of_neg",
     "area": "List",
     "module": "std.List",
@@ -14863,7 +14863,7 @@
     }
   },
   {
-    "id": "std.List.keep@2262",
+    "id": "std.List.keep",
     "name": "keep",
     "area": "List",
     "module": "std.List",
@@ -14891,7 +14891,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.step@2268",
+    "id": "std.List.step~38ff131b7e",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -14919,7 +14919,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Pairwise-of_forall@2274",
+    "id": "std.List.Pairwise-of_forall",
     "name": "Pairwise-of_forall",
     "area": "List",
     "module": "std.List",
@@ -14946,7 +14946,7 @@
     }
   },
   {
-    "id": "std.List.Pairwise-singleton@2280",
+    "id": "std.List.Pairwise-singleton",
     "name": "Pairwise-singleton",
     "area": "List",
     "module": "std.List",
@@ -14972,7 +14972,7 @@
     }
   },
   {
-    "id": "std.List.Pairwise-and_iff@2285",
+    "id": "std.List.Pairwise-and_iff",
     "name": "Pairwise-and_iff",
     "area": "List",
     "module": "std.List",
@@ -15001,7 +15001,7 @@
     }
   },
   {
-    "id": "std.List.Pairwise-pair@2294",
+    "id": "std.List.Pairwise-pair",
     "name": "Pairwise-pair",
     "area": "List",
     "module": "std.List",
@@ -15029,7 +15029,7 @@
     }
   },
   {
-    "id": "std.List.Pairwise-map@2302",
+    "id": "std.List.Pairwise-map",
     "name": "Pairwise-map",
     "area": "List",
     "module": "std.List",
@@ -15059,7 +15059,7 @@
     }
   },
   {
-    "id": "std.List.Nodup-nil@2308",
+    "id": "std.List.Nodup-nil",
     "name": "Nodup-nil",
     "area": "List",
     "module": "std.List",
@@ -15085,7 +15085,7 @@
     }
   },
   {
-    "id": "std.List.mem_of_mem-tail@2313",
+    "id": "std.List.mem_of_mem-tail",
     "name": "mem_of_mem-tail",
     "area": "List",
     "module": "std.List",
@@ -15113,7 +15113,7 @@
     }
   },
   {
-    "id": "std.List.mem-reverse_aux@2321",
+    "id": "std.List.mem-reverse_aux",
     "name": "mem-reverse_aux",
     "area": "List",
     "module": "std.List",
@@ -15143,7 +15143,7 @@
     }
   },
   {
-    "id": "std.List.mem-reverse@2342",
+    "id": "std.List.mem-reverse",
     "name": "mem-reverse",
     "area": "List",
     "module": "std.List",
@@ -15172,7 +15172,7 @@
     }
   },
   {
-    "id": "std.List.Pairwise-reverse_aux@2353",
+    "id": "std.List.Pairwise-reverse_aux",
     "name": "Pairwise-reverse_aux",
     "area": "List",
     "module": "std.List",
@@ -15204,7 +15204,7 @@
     }
   },
   {
-    "id": "std.List.fwd@2363",
+    "id": "std.List.fwd~837b1b6350",
     "name": "fwd",
     "area": "List",
     "module": "std.List",
@@ -15230,7 +15230,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.bwd@2381",
+    "id": "std.List.bwd~783b7e2071",
     "name": "bwd",
     "area": "List",
     "module": "std.List",
@@ -15256,7 +15256,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Pairwise-reverse@2398",
+    "id": "std.List.Pairwise-reverse",
     "name": "Pairwise-reverse",
     "area": "List",
     "module": "std.List",
@@ -15286,7 +15286,7 @@
     }
   },
   {
-    "id": "std.List.build@2412",
+    "id": "std.List.build",
     "name": "build",
     "area": "List",
     "module": "std.List",
@@ -15310,7 +15310,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Pairwise-replicate@2428",
+    "id": "std.List.Pairwise-replicate",
     "name": "Pairwise-replicate",
     "area": "List",
     "module": "std.List",
@@ -15343,7 +15343,7 @@
     }
   },
   {
-    "id": "std.List.of_rel@2437",
+    "id": "std.List.of_rel",
     "name": "of_rel",
     "area": "List",
     "module": "std.List",
@@ -15365,7 +15365,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Pairwise-append_comm@2452",
+    "id": "std.List.Pairwise-append_comm",
     "name": "Pairwise-append_comm",
     "area": "List",
     "module": "std.List",
@@ -15395,7 +15395,7 @@
     }
   },
   {
-    "id": "std.List.Pairwise-middle@2466",
+    "id": "std.List.Pairwise-middle",
     "name": "Pairwise-middle",
     "area": "List",
     "module": "std.List",
@@ -15426,7 +15426,7 @@
     }
   },
   {
-    "id": "std.List.fwd@2470",
+    "id": "std.List.fwd~d7729f4f8d",
     "name": "fwd",
     "area": "List",
     "module": "std.List",
@@ -15450,7 +15450,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.bwd@2481",
+    "id": "std.List.bwd~ecf6a64619",
     "name": "bwd",
     "area": "List",
     "module": "std.List",
@@ -15474,7 +15474,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.singleton-sublist@2495",
+    "id": "std.List.singleton-sublist",
     "name": "singleton-sublist",
     "area": "List",
     "module": "std.List",
@@ -15503,7 +15503,7 @@
     }
   },
   {
-    "id": "std.List.go@2498",
+    "id": "std.List.go~506119107c",
     "name": "go",
     "area": "List",
     "module": "std.List",
@@ -15524,7 +15524,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Nodup-of_get_elem_inj@2504",
+    "id": "std.List.Nodup-of_get_elem_inj",
     "name": "Nodup-of_get_elem_inj",
     "area": "List",
     "module": "std.List",
@@ -15556,7 +15556,7 @@
     }
   },
   {
-    "id": "std.List.mem-concat@2516",
+    "id": "std.List.mem-concat",
     "name": "mem-concat",
     "area": "List",
     "module": "std.List",
@@ -15587,7 +15587,7 @@
     }
   },
   {
-    "id": "std.List.Nodup-concat@2535",
+    "id": "std.List.Nodup-concat",
     "name": "Nodup-concat",
     "area": "List",
     "module": "std.List",
@@ -15619,7 +15619,7 @@
     }
   },
   {
-    "id": "std.List.mem-attach_with@2557",
+    "id": "std.List.mem-attach_with",
     "name": "mem-attach_with",
     "area": "List",
     "module": "std.List",
@@ -15650,7 +15650,7 @@
     }
   },
   {
-    "id": "std.List.Nodup-attach_with@2573",
+    "id": "std.List.Nodup-attach_with",
     "name": "Nodup-attach_with",
     "area": "List",
     "module": "std.List",
@@ -15681,7 +15681,7 @@
     }
   },
   {
-    "id": "std.List.Nodup-attach_iff@2591",
+    "id": "std.List.Nodup-attach_iff",
     "name": "Nodup-attach_iff",
     "area": "List",
     "module": "std.List",
@@ -15710,7 +15710,7 @@
     }
   },
   {
-    "id": "std.List.Forall₂-cons@2606",
+    "id": "std.List.Forall₂-cons",
     "name": "Forall₂-cons",
     "area": "List",
     "module": "std.List",
@@ -15740,7 +15740,7 @@
     }
   },
   {
-    "id": "std.List.Forall₂-prop@2614",
+    "id": "std.List.Forall₂-prop",
     "name": "Forall₂-prop",
     "area": "List",
     "module": "std.List",
@@ -15768,7 +15768,7 @@
     }
   },
   {
-    "id": "std.List.tail-sublist@2621",
+    "id": "std.List.tail-sublist",
     "name": "tail-sublist",
     "area": "List",
     "module": "std.List",
@@ -15796,7 +15796,7 @@
     }
   },
   {
-    "id": "std.List.IsChain-of_IsChain-cons@2638",
+    "id": "std.List.IsChain-of_IsChain-cons",
     "name": "IsChain-of_IsChain-cons",
     "area": "List",
     "module": "std.List",
@@ -15824,7 +15824,7 @@
     }
   },
   {
-    "id": "std.List.IsChain-prop@2643",
+    "id": "std.List.IsChain-prop",
     "name": "IsChain-prop",
     "area": "List",
     "module": "std.List",
@@ -15852,7 +15852,7 @@
     }
   },
   {
-    "id": "std.List.Lex-prop@2659",
+    "id": "std.List.Lex-prop",
     "name": "Lex-prop",
     "area": "List",
     "module": "std.List",
@@ -15880,7 +15880,7 @@
     }
   },
   {
-    "id": "std.List.not-Lex-nil@2662",
+    "id": "std.List.not-Lex-nil",
     "name": "not-Lex-nil",
     "area": "List",
     "module": "std.List",
@@ -15908,7 +15908,7 @@
     }
   },
   {
-    "id": "std.List.not-nil-Lex_iff@2665",
+    "id": "std.List.not-nil-Lex_iff",
     "name": "not-nil-Lex_iff",
     "area": "List",
     "module": "std.List",
@@ -15938,7 +15938,7 @@
     }
   },
   {
-    "id": "std.List.cons-Lex-cons_iff@2672",
+    "id": "std.List.cons-Lex-cons_iff",
     "name": "cons-Lex-cons_iff",
     "area": "List",
     "module": "std.List",
@@ -15970,7 +15970,7 @@
     }
   },
   {
-    "id": "std.List.pick@2680",
+    "id": "std.List.pick~51861d6680",
     "name": "pick",
     "area": "List",
     "module": "std.List",
@@ -15997,7 +15997,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Lex-irrefl@2684",
+    "id": "std.List.Lex-irrefl",
     "name": "Lex-irrefl",
     "area": "List",
     "module": "std.List",
@@ -16025,7 +16025,7 @@
     }
   },
   {
-    "id": "std.List.perm_ext_iff_of_Nodup@2689",
+    "id": "std.List.perm_ext_iff_of_Nodup",
     "name": "perm_ext_iff_of_Nodup",
     "area": "List",
     "module": "std.List",
@@ -16055,7 +16055,7 @@
     }
   },
   {
-    "id": "std.List.go@2694",
+    "id": "std.List.go~5c9ebc22f9",
     "name": "go",
     "area": "List",
     "module": "std.List",
@@ -16077,7 +16077,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.perm-cons@2739",
+    "id": "std.List.perm-cons",
     "name": "perm-cons",
     "area": "List",
     "module": "std.List",
@@ -16106,7 +16106,7 @@
     }
   },
   {
-    "id": "std.List.sublist-or-mem_of_sublist@2742",
+    "id": "std.List.sublist-or-mem_of_sublist",
     "name": "sublist-or-mem_of_sublist",
     "area": "List",
     "module": "std.List",
@@ -16137,7 +16137,7 @@
     }
   },
   {
-    "id": "std.List.sublist-append_left@2753",
+    "id": "std.List.sublist-append_left",
     "name": "sublist-append_left",
     "area": "List",
     "module": "std.List",
@@ -16165,7 +16165,7 @@
     }
   },
   {
-    "id": "std.List.sublist-append_right@2757",
+    "id": "std.List.sublist-append_right",
     "name": "sublist-append_right",
     "area": "List",
     "module": "std.List",
@@ -16193,7 +16193,7 @@
     }
   },
   {
-    "id": "std.List.IsSuffix-sublist@2761",
+    "id": "std.List.IsSuffix-sublist",
     "name": "IsSuffix-sublist",
     "area": "List",
     "module": "std.List",
@@ -16221,7 +16221,7 @@
     }
   },
   {
-    "id": "std.List.sublist-insert@2766",
+    "id": "std.List.sublist-insert",
     "name": "sublist-insert",
     "area": "List",
     "module": "std.List",
@@ -16251,7 +16251,7 @@
     }
   },
   {
-    "id": "std.List.go@2769",
+    "id": "std.List.go~d64e5d9454",
     "name": "go",
     "area": "List",
     "module": "std.List",
@@ -16278,7 +16278,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.perm_cons_erase@2780",
+    "id": "std.List.perm_cons_erase",
     "name": "perm_cons_erase",
     "area": "List",
     "module": "std.List",
@@ -16310,7 +16310,7 @@
     }
   },
   {
-    "id": "std.List.step@2785",
+    "id": "std.List.step~8b785d2f11",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -16340,7 +16340,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.map-id@2797",
+    "id": "std.List.map-id",
     "name": "map-id",
     "area": "List",
     "module": "std.List",
@@ -16368,7 +16368,7 @@
     }
   },
   {
-    "id": "std.List.foldr_congr_mem@2803",
+    "id": "std.List.foldr_congr_mem",
     "name": "foldr_congr_mem",
     "area": "List",
     "module": "std.List",
@@ -16397,7 +16397,7 @@
     }
   },
   {
-    "id": "std.List.perm_append_comm@2815",
+    "id": "std.List.perm_append_comm",
     "name": "perm_append_comm",
     "area": "List",
     "module": "std.List",
@@ -16425,7 +16425,7 @@
     }
   },
   {
-    "id": "std.List.Subperm-append_left@2823",
+    "id": "std.List.Subperm-append_left",
     "name": "Subperm-append_left",
     "area": "List",
     "module": "std.List",
@@ -16454,7 +16454,7 @@
     }
   },
   {
-    "id": "std.List.Subperm-append_right@2829",
+    "id": "std.List.Subperm-append_right",
     "name": "Subperm-append_right",
     "area": "List",
     "module": "std.List",
@@ -16483,7 +16483,7 @@
     }
   },
   {
-    "id": "std.List.perm-append_left_iff@2841",
+    "id": "std.List.perm-append_left_iff",
     "name": "perm-append_left_iff",
     "area": "List",
     "module": "std.List",
@@ -16512,7 +16512,7 @@
     }
   },
   {
-    "id": "std.List.perm-append_right_iff@2847",
+    "id": "std.List.perm-append_right_iff",
     "name": "perm-append_right_iff",
     "area": "List",
     "module": "std.List",
@@ -16541,7 +16541,7 @@
     }
   },
   {
-    "id": "std.List.pos_of_cons@2861",
+    "id": "std.List.pos_of_cons",
     "name": "pos_of_cons",
     "area": "List",
     "module": "std.List",
@@ -16566,7 +16566,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count-eq-suc-count-erase@2867",
+    "id": "std.List.count-eq-suc-count-erase",
     "name": "count-eq-suc-count-erase",
     "area": "List",
     "module": "std.List",
@@ -16591,7 +16591,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.perm_iff_count@2873",
+    "id": "std.List.perm_iff_count",
     "name": "perm_iff_count",
     "area": "List",
     "module": "std.List",
@@ -16622,7 +16622,7 @@
     }
   },
   {
-    "id": "std.List.of@2876",
+    "id": "std.List.of~2936b267f2",
     "name": "of",
     "area": "List",
     "module": "std.List",
@@ -16644,7 +16644,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.rest@2886",
+    "id": "std.List.rest~28a94ce5b6",
     "name": "rest",
     "area": "List",
     "module": "std.List",
@@ -16668,7 +16668,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Subperm-iff_count@2898",
+    "id": "std.List.Subperm-iff_count",
     "name": "Subperm-iff_count",
     "area": "List",
     "module": "std.List",
@@ -16700,7 +16700,7 @@
     }
   },
   {
-    "id": "std.List.rest@2910",
+    "id": "std.List.rest~74b8201267",
     "name": "rest",
     "area": "List",
     "module": "std.List",
@@ -16725,7 +16725,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.cons-perm_iff_perm-erase@2928",
+    "id": "std.List.cons-perm_iff_perm-erase",
     "name": "cons-perm_iff_perm-erase",
     "area": "List",
     "module": "std.List",
@@ -16759,7 +16759,7 @@
     }
   },
   {
-    "id": "std.List.to@2933",
+    "id": "std.List.to",
     "name": "to",
     "area": "List",
     "module": "std.List",
@@ -16786,7 +16786,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.decidable_perm@2938",
+    "id": "std.List.decidable_perm",
     "name": "decidable_perm",
     "area": "List",
     "module": "std.List",
@@ -16815,7 +16815,7 @@
     }
   },
   {
-    "id": "std.List.Subperm-ext_iff@2949",
+    "id": "std.List.Subperm-ext_iff",
     "name": "Subperm-ext_iff",
     "area": "List",
     "module": "std.List",
@@ -16848,7 +16848,7 @@
     }
   },
   {
-    "id": "std.List.everywhere@2955",
+    "id": "std.List.everywhere",
     "name": "everywhere",
     "area": "List",
     "module": "std.List",
@@ -16872,7 +16872,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count_p-map@2990",
+    "id": "std.List.count_p-map",
     "name": "count_p-map",
     "area": "List",
     "module": "std.List",
@@ -16902,7 +16902,7 @@
     }
   },
   {
-    "id": "std.List.step@2994",
+    "id": "std.List.step~6c41986ed3",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -16929,7 +16929,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count_p-attach@3006",
+    "id": "std.List.count_p-attach",
     "name": "count_p-attach",
     "area": "List",
     "module": "std.List",
@@ -16961,7 +16961,7 @@
     }
   },
   {
-    "id": "std.List.perm-replicate@3019",
+    "id": "std.List.perm-replicate",
     "name": "perm-replicate",
     "area": "List",
     "module": "std.List",
@@ -16993,7 +16993,7 @@
     }
   },
   {
-    "id": "std.List.count-replicate@3028",
+    "id": "std.List.count-replicate",
     "name": "count-replicate",
     "area": "List",
     "module": "std.List",
@@ -17026,7 +17026,7 @@
     }
   },
   {
-    "id": "std.List.go@3032",
+    "id": "std.List.go~92d3b5284a",
     "name": "go",
     "area": "List",
     "module": "std.List",
@@ -17053,7 +17053,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.ite_same@3035",
+    "id": "std.List.ite_same",
     "name": "ite_same",
     "area": "List",
     "module": "std.List",
@@ -17078,7 +17078,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.count-replicate_self@3044",
+    "id": "std.List.count-replicate_self",
     "name": "count-replicate_self",
     "area": "List",
     "module": "std.List",
@@ -17108,7 +17108,7 @@
     }
   },
   {
-    "id": "std.List.self@3047",
+    "id": "std.List.self",
     "name": "self",
     "area": "List",
     "module": "std.List",
@@ -17133,7 +17133,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.replicate-sublist_of_le-count@3052",
+    "id": "std.List.replicate-sublist_of_le-count",
     "name": "replicate-sublist_of_le-count",
     "area": "List",
     "module": "std.List",
@@ -17158,7 +17158,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.at_nil@3056",
+    "id": "std.List.at_nil",
     "name": "at_nil",
     "area": "List",
     "module": "std.List",
@@ -17183,7 +17183,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.at_cons@3063",
+    "id": "std.List.at_cons",
     "name": "at_cons",
     "area": "List",
     "module": "std.List",
@@ -17211,7 +17211,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.replicate-sublist_iff@3080",
+    "id": "std.List.replicate-sublist_iff",
     "name": "replicate-sublist_iff",
     "area": "List",
     "module": "std.List",
@@ -17245,7 +17245,7 @@
     }
   },
   {
-    "id": "std.List.map-append@3090",
+    "id": "std.List.map-append",
     "name": "map-append",
     "area": "List",
     "module": "std.List",
@@ -17342,7 +17342,7 @@
         ],
         "proof": "grind (map-append)",
         "home": "upstream",
-        "target": "std.List.map-append@3090",
+        "target": "std.List.map-append",
         "publicRoute": {
           "module": "std.List",
           "name": "map-append"
@@ -17355,7 +17355,7 @@
     ]
   },
   {
-    "id": "std.List.length-fin_range@3117",
+    "id": "std.List.length-fin_range",
     "name": "length-fin_range",
     "area": "List",
     "module": "std.List",
@@ -17384,7 +17384,7 @@
     }
   },
   {
-    "id": "std.List.mem-fin_range@3127",
+    "id": "std.List.mem-fin_range",
     "name": "mem-fin_range",
     "area": "List",
     "module": "std.List",
@@ -17413,7 +17413,7 @@
     }
   },
   {
-    "id": "std.List.go@3132",
+    "id": "std.List.go~a94c0bd874",
     "name": "go",
     "area": "List",
     "module": "std.List",
@@ -17439,7 +17439,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Pairwise-lt-fin_range@3145",
+    "id": "std.List.Pairwise-lt-fin_range",
     "name": "Pairwise-lt-fin_range",
     "area": "List",
     "module": "std.List",
@@ -17469,7 +17469,7 @@
     }
   },
   {
-    "id": "std.List.Nodup-fin_range@3158",
+    "id": "std.List.Nodup-fin_range",
     "name": "Nodup-fin_range",
     "area": "List",
     "module": "std.List",
@@ -17497,7 +17497,7 @@
     }
   },
   {
-    "id": "std.List.get_elem_congr@3174",
+    "id": "std.List.get_elem_congr",
     "name": "get_elem_congr",
     "area": "List",
     "module": "std.List",
@@ -17528,7 +17528,7 @@
     }
   },
   {
-    "id": "std.List.get_elem-append_left@3182",
+    "id": "std.List.get_elem-append_left",
     "name": "get_elem-append_left",
     "area": "List",
     "module": "std.List",
@@ -17560,7 +17560,7 @@
     }
   },
   {
-    "id": "std.List.get_elem-append_right@3190",
+    "id": "std.List.get_elem-append_right",
     "name": "get_elem-append_right",
     "area": "List",
     "module": "std.List",
@@ -17594,7 +17594,7 @@
     }
   },
   {
-    "id": "std.List.length-take@3203",
+    "id": "std.List.length-take",
     "name": "length-take",
     "area": "List",
     "module": "std.List",
@@ -17625,7 +17625,7 @@
     }
   },
   {
-    "id": "std.List.get_elem-take@3208",
+    "id": "std.List.get_elem-take",
     "name": "get_elem-take",
     "area": "List",
     "module": "std.List",
@@ -17657,7 +17657,7 @@
     }
   },
   {
-    "id": "std.List.drop-eq-get_elem-cons@3216",
+    "id": "std.List.drop-eq-get_elem-cons",
     "name": "drop-eq-get_elem-cons",
     "area": "List",
     "module": "std.List",
@@ -17692,7 +17692,7 @@
     }
   },
   {
-    "id": "std.List.length-of_fn@3236",
+    "id": "std.List.length-of_fn",
     "name": "length-of_fn",
     "area": "List",
     "module": "std.List",
@@ -17722,7 +17722,7 @@
     }
   },
   {
-    "id": "std.List.get_elem-of_fn@3240",
+    "id": "std.List.get_elem-of_fn",
     "name": "get_elem-of_fn",
     "area": "List",
     "module": "std.List",
@@ -17754,7 +17754,7 @@
     }
   },
   {
-    "id": "std.List.of_fn-eq-nil_iff@3250",
+    "id": "std.List.of_fn-eq-nil_iff",
     "name": "of_fn-eq-nil_iff",
     "area": "List",
     "module": "std.List",
@@ -17785,7 +17785,7 @@
     }
   },
   {
-    "id": "std.List.of_fn-eq-map@3256",
+    "id": "std.List.of_fn-eq-map",
     "name": "of_fn-eq-map",
     "area": "List",
     "module": "std.List",
@@ -17816,7 +17816,7 @@
     }
   },
   {
-    "id": "std.List.mem-of_fn@3264",
+    "id": "std.List.mem-of_fn",
     "name": "mem-of_fn",
     "area": "List",
     "module": "std.List",
@@ -17850,7 +17850,7 @@
     }
   },
   {
-    "id": "std.List.of_fn-id@3275",
+    "id": "std.List.of_fn-id",
     "name": "of_fn-id",
     "area": "List",
     "module": "std.List",
@@ -17880,7 +17880,7 @@
     }
   },
   {
-    "id": "std.List.map-of_fn@3279",
+    "id": "std.List.map-of_fn",
     "name": "map-of_fn",
     "area": "List",
     "module": "std.List",
@@ -17910,7 +17910,7 @@
     }
   },
   {
-    "id": "std.List.get_elem-fin_range@3286",
+    "id": "std.List.get_elem-fin_range",
     "name": "get_elem-fin_range",
     "area": "List",
     "module": "std.List",
@@ -17941,7 +17941,7 @@
     }
   },
   {
-    "id": "std.List.range-zero@3310",
+    "id": "std.List.range-zero",
     "name": "range-zero",
     "area": "List",
     "module": "std.List",
@@ -17969,7 +17969,7 @@
     }
   },
   {
-    "id": "std.List.length-range'@3314",
+    "id": "std.List.length-range'",
     "name": "length-range'",
     "area": "List",
     "module": "std.List",
@@ -17998,7 +17998,7 @@
     }
   },
   {
-    "id": "std.List.range'_1_concat@3319",
+    "id": "std.List.range'_1_concat",
     "name": "range'_1_concat",
     "area": "List",
     "module": "std.List",
@@ -18030,7 +18030,7 @@
     }
   },
   {
-    "id": "std.List.range_loop-range'@3326",
+    "id": "std.List.range_loop-range'",
     "name": "range_loop-range'",
     "area": "List",
     "module": "std.List",
@@ -18062,7 +18062,7 @@
     }
   },
   {
-    "id": "std.List.range-eq-range'@3332",
+    "id": "std.List.range-eq-range'",
     "name": "range-eq-range'",
     "area": "List",
     "module": "std.List",
@@ -18093,7 +18093,7 @@
     }
   },
   {
-    "id": "std.List.length-range@3336",
+    "id": "std.List.length-range",
     "name": "length-range",
     "area": "List",
     "module": "std.List",
@@ -18122,7 +18122,7 @@
     }
   },
   {
-    "id": "std.List.range-succ@3339",
+    "id": "std.List.range-succ",
     "name": "range-succ",
     "area": "List",
     "module": "std.List",
@@ -18152,7 +18152,7 @@
     }
   },
   {
-    "id": "std.List.mem-range'_1@3347",
+    "id": "std.List.mem-range'_1",
     "name": "mem-range'_1",
     "area": "List",
     "module": "std.List",
@@ -18186,7 +18186,7 @@
     }
   },
   {
-    "id": "std.List.assemble@3352",
+    "id": "std.List.assemble",
     "name": "assemble",
     "area": "List",
     "module": "std.List",
@@ -18215,7 +18215,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.step@3364",
+    "id": "std.List.step~1fb59d69b2",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -18243,7 +18243,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.mem-range@3370",
+    "id": "std.List.mem-range",
     "name": "mem-range",
     "area": "List",
     "module": "std.List",
@@ -18273,7 +18273,7 @@
     }
   },
   {
-    "id": "std.List.Nodup-range'@3382",
+    "id": "std.List.Nodup-range'",
     "name": "Nodup-range'",
     "area": "List",
     "module": "std.List",
@@ -18302,7 +18302,7 @@
     }
   },
   {
-    "id": "std.List.Nodup-range@3390",
+    "id": "std.List.Nodup-range",
     "name": "Nodup-range",
     "area": "List",
     "module": "std.List",
@@ -18330,7 +18330,7 @@
     }
   },
   {
-    "id": "std.List.not-mem-range_self@3394",
+    "id": "std.List.not-mem-range_self",
     "name": "not-mem-range_self",
     "area": "List",
     "module": "std.List",
@@ -18359,7 +18359,7 @@
     }
   },
   {
-    "id": "std.List.self_mem-range-succ@3397",
+    "id": "std.List.self_mem-range-succ",
     "name": "self_mem-range-succ",
     "area": "List",
     "module": "std.List",
@@ -18388,7 +18388,7 @@
     }
   },
   {
-    "id": "std.List.range-subset@3402",
+    "id": "std.List.range-subset",
     "name": "range-subset",
     "area": "List",
     "module": "std.List",
@@ -18418,7 +18418,7 @@
     }
   },
   {
-    "id": "std.List.decide@3406",
+    "id": "std.List.decide",
     "name": "decide",
     "area": "List",
     "module": "std.List",
@@ -18441,7 +18441,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.get_elem-range'_1@3413",
+    "id": "std.List.get_elem-range'_1",
     "name": "get_elem-range'_1",
     "area": "List",
     "module": "std.List",
@@ -18474,7 +18474,7 @@
     }
   },
   {
-    "id": "std.List.get_elem-range@3420",
+    "id": "std.List.get_elem-range",
     "name": "get_elem-range",
     "area": "List",
     "module": "std.List",
@@ -18505,7 +18505,7 @@
     }
   },
   {
-    "id": "std.List.h₁@3426",
+    "id": "std.List.h₁",
     "name": "h₁",
     "area": "List",
     "module": "std.List",
@@ -18529,7 +18529,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.range'_1_append@3432",
+    "id": "std.List.range'_1_append",
     "name": "range'_1_append",
     "area": "List",
     "module": "std.List",
@@ -18560,7 +18560,7 @@
     }
   },
   {
-    "id": "std.List.map-add-range'_1@3440",
+    "id": "std.List.map-add-range'_1",
     "name": "map-add-range'_1",
     "area": "List",
     "module": "std.List",
@@ -18591,7 +18591,7 @@
     }
   },
   {
-    "id": "std.List.range-add@3445",
+    "id": "std.List.range-add",
     "name": "range-add",
     "area": "List",
     "module": "std.List",
@@ -18622,7 +18622,7 @@
     }
   },
   {
-    "id": "std.List.range'_1_succ_left@3458",
+    "id": "std.List.range'_1_succ_left",
     "name": "range'_1_succ_left",
     "area": "List",
     "module": "std.List",
@@ -18653,7 +18653,7 @@
     }
   },
   {
-    "id": "std.List.range-succ-eq-map@3464",
+    "id": "std.List.range-succ-eq-map",
     "name": "range-succ-eq-map",
     "area": "List",
     "module": "std.List",
@@ -18685,7 +18685,7 @@
     }
   },
   {
-    "id": "std.List.map-coe-fin_range-eq-range@3470",
+    "id": "std.List.map-coe-fin_range-eq-range",
     "name": "map-coe-fin_range-eq-range",
     "area": "List",
     "module": "std.List",
@@ -18716,7 +18716,7 @@
     }
   },
   {
-    "id": "std.List.any-eq-true@3510",
+    "id": "std.List.any-eq-true",
     "name": "any-eq-true",
     "area": "List",
     "module": "std.List",
@@ -18750,7 +18750,7 @@
     }
   },
   {
-    "id": "std.List.append-eq-nil_iff@3526",
+    "id": "std.List.append-eq-nil_iff",
     "name": "append-eq-nil_iff",
     "area": "List",
     "module": "std.List",
@@ -18795,7 +18795,7 @@
     }
   },
   {
-    "id": "std.List.mem_of_get_elem@3531",
+    "id": "std.List.mem_of_get_elem",
     "name": "mem_of_get_elem",
     "area": "List",
     "module": "std.List",
@@ -18827,7 +18827,7 @@
     }
   },
   {
-    "id": "std.List.mem_of_get_elem?@3537",
+    "id": "std.List.mem_of_get_elem?",
     "name": "mem_of_get_elem?",
     "area": "List",
     "module": "std.List",
@@ -18858,7 +18858,7 @@
     }
   },
   {
-    "id": "std.List.length-drop@3542",
+    "id": "std.List.length-drop",
     "name": "length-drop",
     "area": "List",
     "module": "std.List",
@@ -18889,7 +18889,7 @@
     }
   },
   {
-    "id": "std.List.drop_of_length-le@3547",
+    "id": "std.List.drop_of_length-le",
     "name": "drop_of_length-le",
     "area": "List",
     "module": "std.List",
@@ -18920,7 +18920,7 @@
     }
   },
   {
-    "id": "std.List.map-eq-nil_iff@3554",
+    "id": "std.List.map-eq-nil_iff",
     "name": "map-eq-nil_iff",
     "area": "List",
     "module": "std.List",
@@ -18949,7 +18949,7 @@
     }
   },
   {
-    "id": "std.List.map_congr_left@3559",
+    "id": "std.List.map_congr_left",
     "name": "map_congr_left",
     "area": "List",
     "module": "std.List",
@@ -18978,7 +18978,7 @@
     }
   },
   {
-    "id": "std.List.filter_map-eq-nil_iff@3566",
+    "id": "std.List.filter_map-eq-nil_iff",
     "name": "filter_map-eq-nil_iff",
     "area": "List",
     "module": "std.List",
@@ -19010,7 +19010,7 @@
     }
   },
   {
-    "id": "std.List.step@3573",
+    "id": "std.List.step~240c5b7da6",
     "name": "step",
     "area": "List",
     "module": "std.List",
@@ -19038,7 +19038,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.sum-append-nat@3650",
+    "id": "std.List.sum-append-nat",
     "name": "sum-append-nat",
     "area": "List",
     "module": "std.List",
@@ -19071,7 +19071,7 @@
     }
   },
   {
-    "id": "std.List.sum-replicate-nat@3653",
+    "id": "std.List.sum-replicate-nat",
     "name": "sum-replicate-nat",
     "area": "List",
     "module": "std.List",
@@ -19103,7 +19103,7 @@
     }
   },
   {
-    "id": "std.List.sum-le-sum-nat@3660",
+    "id": "std.List.sum-le-sum-nat",
     "name": "sum-le-sum-nat",
     "area": "List",
     "module": "std.List",
@@ -19136,7 +19136,7 @@
     }
   },
   {
-    "id": "std.List.sum-lt-sum-nat@3672",
+    "id": "std.List.sum-lt-sum-nat",
     "name": "sum-lt-sum-nat",
     "area": "List",
     "module": "std.List",
@@ -19173,7 +19173,7 @@
     }
   },
   {
-    "id": "std.List.Base.mem-cast@43",
+    "id": "std.List.Base.mem-cast",
     "name": "mem-cast",
     "area": "List",
     "module": "std.List.Base",
@@ -19202,7 +19202,7 @@
     }
   },
   {
-    "id": "std.List.Base.mem-append_left@46",
+    "id": "std.List.Base.mem-append_left",
     "name": "mem-append_left",
     "area": "List",
     "module": "std.List.Base",
@@ -19231,7 +19231,7 @@
     }
   },
   {
-    "id": "std.List.Base.mem-append@49",
+    "id": "std.List.Base.mem-append",
     "name": "mem-append",
     "area": "List",
     "module": "std.List.Base",
@@ -19262,7 +19262,7 @@
     }
   },
   {
-    "id": "std.List.Base.split@54",
+    "id": "std.List.Base.split~613e690483",
     "name": "split",
     "area": "List",
     "module": "std.List.Base",
@@ -19286,7 +19286,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Base.get_elem-mem@59",
+    "id": "std.List.Base.get_elem-mem",
     "name": "get_elem-mem",
     "area": "List",
     "module": "std.List.Base",
@@ -19318,7 +19318,7 @@
     }
   },
   {
-    "id": "std.List.Base.mem-map_of_mem@63",
+    "id": "std.List.Base.mem-map_of_mem",
     "name": "mem-map_of_mem",
     "area": "List",
     "module": "std.List.Base",
@@ -19347,7 +19347,7 @@
     }
   },
   {
-    "id": "std.List.Base.exists_of_mem-map@66",
+    "id": "std.List.Base.exists_of_mem-map",
     "name": "exists_of_mem-map",
     "area": "List",
     "module": "std.List.Base",
@@ -19380,7 +19380,7 @@
     }
   },
   {
-    "id": "std.List.Base.filter-Sublistᴰ@73",
+    "id": "std.List.Base.filter-Sublistᴰ",
     "name": "filter-Sublistᴰ",
     "area": "List",
     "module": "std.List.Base",
@@ -19410,7 +19410,7 @@
     }
   },
   {
-    "id": "std.List.Base.step@77",
+    "id": "std.List.Base.step~008237f384",
     "name": "step",
     "area": "List",
     "module": "std.List.Base",
@@ -19437,7 +19437,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Base.filter-sublist@83",
+    "id": "std.List.Base.filter-sublist",
     "name": "filter-sublist",
     "area": "List",
     "module": "std.List.Base",
@@ -19467,7 +19467,7 @@
     }
   },
   {
-    "id": "std.List.Base.not-mem-filter_of_not@87",
+    "id": "std.List.Base.not-mem-filter_of_not",
     "name": "not-mem-filter_of_not",
     "area": "List",
     "module": "std.List.Base",
@@ -19498,7 +19498,7 @@
     }
   },
   {
-    "id": "std.List.Base.step@91",
+    "id": "std.List.Base.step~0801021f7a",
     "name": "step",
     "area": "List",
     "module": "std.List.Base",
@@ -19527,7 +19527,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Base.mem-filter_of_mem'@98",
+    "id": "std.List.Base.mem-filter_of_mem'",
     "name": "mem-filter_of_mem'",
     "area": "List",
     "module": "std.List.Base",
@@ -19557,7 +19557,7 @@
     }
   },
   {
-    "id": "std.List.Base.step@102",
+    "id": "std.List.Base.step~2f0e75e148",
     "name": "step",
     "area": "List",
     "module": "std.List.Base",
@@ -19585,7 +19585,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Base.erase_p-Sublistᴰ@114",
+    "id": "std.List.Base.erase_p-Sublistᴰ",
     "name": "erase_p-Sublistᴰ",
     "area": "List",
     "module": "std.List.Base",
@@ -19615,7 +19615,7 @@
     }
   },
   {
-    "id": "std.List.Base.step@118",
+    "id": "std.List.Base.step~6c99406976",
     "name": "step",
     "area": "List",
     "module": "std.List.Base",
@@ -19642,7 +19642,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Base.erase_p-sublist@124",
+    "id": "std.List.Base.erase_p-sublist",
     "name": "erase_p-sublist",
     "area": "List",
     "module": "std.List.Base",
@@ -19672,7 +19672,7 @@
     }
   },
   {
-    "id": "std.List.Base.erase-sublist@129",
+    "id": "std.List.Base.erase-sublist",
     "name": "erase-sublist",
     "area": "List",
     "module": "std.List.Base",
@@ -19703,7 +19703,7 @@
     }
   },
   {
-    "id": "std.List.Base.Pairwise-cons@137",
+    "id": "std.List.Base.Pairwise-cons",
     "name": "Pairwise-cons",
     "area": "List",
     "module": "std.List.Base",
@@ -19735,7 +19735,7 @@
     }
   },
   {
-    "id": "std.List.Base.split@141",
+    "id": "std.List.Base.split~987ff49de1",
     "name": "split",
     "area": "List",
     "module": "std.List.Base",
@@ -19759,7 +19759,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Base.Pairwise-append@150",
+    "id": "std.List.Base.Pairwise-append",
     "name": "Pairwise-append",
     "area": "List",
     "module": "std.List.Base",
@@ -19792,7 +19792,7 @@
     }
   },
   {
-    "id": "std.List.Base.step@157",
+    "id": "std.List.Base.step~3e52a4e7ec",
     "name": "step",
     "area": "List",
     "module": "std.List.Base",
@@ -19820,7 +19820,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Base.Nodup-cons@185",
+    "id": "std.List.Base.Nodup-cons",
     "name": "Nodup-cons",
     "area": "List",
     "module": "std.List.Base",
@@ -19853,7 +19853,7 @@
     }
   },
   {
-    "id": "std.List.Base.Nodup-append@190",
+    "id": "std.List.Base.Nodup-append",
     "name": "Nodup-append",
     "area": "List",
     "module": "std.List.Base",
@@ -19885,7 +19885,7 @@
     }
   },
   {
-    "id": "std.List.Basic.append-nil@26",
+    "id": "std.List.Basic.append-nil",
     "name": "append-nil",
     "area": "List",
     "module": "std.List.Basic",
@@ -19999,7 +19999,7 @@
         ],
         "proof": "grind (append-nil)",
         "home": "upstream",
-        "target": "std.List.Basic.append-nil@26",
+        "target": "std.List.Basic.append-nil",
         "publicRoute": {
           "module": "std.List",
           "name": "append-nil"
@@ -20072,7 +20072,7 @@
         ],
         "proof": "grind (append-nil)",
         "home": "upstream",
-        "target": "std.List.Basic.append-nil@26",
+        "target": "std.List.Basic.append-nil",
         "publicRoute": {
           "module": "std.List",
           "name": "append-nil"
@@ -20086,7 +20086,7 @@
     ]
   },
   {
-    "id": "std.List.Basic.append_assoc@30",
+    "id": "std.List.Basic.append_assoc",
     "name": "append_assoc",
     "area": "List",
     "module": "std.List.Basic",
@@ -20201,7 +20201,7 @@
         ],
         "proof": "grind (append_assoc)",
         "home": "upstream",
-        "target": "std.List.Basic.append_assoc@30",
+        "target": "std.List.Basic.append_assoc",
         "publicRoute": {
           "module": "std.List",
           "name": "append_assoc"
@@ -20215,7 +20215,7 @@
     ]
   },
   {
-    "id": "std.List.Basic.decode@50",
+    "id": "std.List.Basic.decode",
     "name": "decode",
     "area": "List",
     "module": "std.List.Basic",
@@ -20235,7 +20235,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Basic.decode_refl@57",
+    "id": "std.List.Basic.decode_refl",
     "name": "decode_refl",
     "area": "List",
     "module": "std.List.Basic",
@@ -20257,7 +20257,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Basic.decode-encode@63",
+    "id": "std.List.Basic.decode-encode",
     "name": "decode-encode",
     "area": "List",
     "module": "std.List.Basic",
@@ -20278,7 +20278,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Basic.code_prop@69",
+    "id": "std.List.Basic.code_prop",
     "name": "code_prop",
     "area": "List",
     "module": "std.List.Basic",
@@ -20299,7 +20299,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Basic.is_set@76",
+    "id": "std.List.Basic.is_set",
     "name": "is_set",
     "area": "List",
     "module": "std.List.Basic",
@@ -20326,7 +20326,7 @@
     }
   },
   {
-    "id": "std.List.Basic.nil≢cons@83",
+    "id": "std.List.Basic.nil≢cons",
     "name": "nil≢cons",
     "area": "List",
     "module": "std.List.Basic",
@@ -20355,7 +20355,7 @@
     }
   },
   {
-    "id": "std.List.Basic.cons≢nil@87",
+    "id": "std.List.Basic.cons≢nil",
     "name": "cons≢nil",
     "area": "List",
     "module": "std.List.Basic",
@@ -20384,7 +20384,7 @@
     }
   },
   {
-    "id": "std.List.Basic.head-eq_of_cons-eq@91",
+    "id": "std.List.Basic.head-eq_of_cons-eq",
     "name": "head-eq_of_cons-eq",
     "area": "List",
     "module": "std.List.Basic",
@@ -20435,7 +20435,7 @@
     }
   },
   {
-    "id": "std.List.Basic.tail-eq_of_cons-eq@95",
+    "id": "std.List.Basic.tail-eq_of_cons-eq",
     "name": "tail-eq_of_cons-eq",
     "area": "List",
     "module": "std.List.Basic",
@@ -20486,7 +20486,7 @@
     }
   },
   {
-    "id": "std.List.Basic.cons-eq-cons@99",
+    "id": "std.List.Basic.cons-eq-cons",
     "name": "cons-eq-cons",
     "area": "List",
     "module": "std.List.Basic",
@@ -20532,7 +20532,7 @@
     }
   },
   {
-    "id": "std.List.Basic.length-eq-zero_iff@103",
+    "id": "std.List.Basic.length-eq-zero_iff",
     "name": "length-eq-zero_iff",
     "area": "List",
     "module": "std.List.Basic",
@@ -20562,7 +20562,7 @@
     }
   },
   {
-    "id": "std.List.Basic.Sublistᴰ-refl@109",
+    "id": "std.List.Basic.Sublistᴰ-refl",
     "name": "Sublistᴰ-refl",
     "area": "List",
     "module": "std.List.Basic",
@@ -20589,7 +20589,7 @@
     }
   },
   {
-    "id": "std.List.Basic.Sublist-refl@113",
+    "id": "std.List.Basic.Sublist-refl",
     "name": "Sublist-refl",
     "area": "List",
     "module": "std.List.Basic",
@@ -20616,7 +20616,7 @@
     }
   },
   {
-    "id": "std.List.Basic.count_p-eq-length-filter@117",
+    "id": "std.List.Basic.count_p-eq-length-filter",
     "name": "count_p-eq-length-filter",
     "area": "List",
     "module": "std.List.Basic",
@@ -20647,7 +20647,7 @@
     }
   },
   {
-    "id": "std.List.Basic.step@121",
+    "id": "std.List.Basic.step~035bf7fee1",
     "name": "step",
     "area": "List",
     "module": "std.List.Basic",
@@ -20677,7 +20677,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Basic.erase_comm@130",
+    "id": "std.List.Basic.erase_comm",
     "name": "erase_comm",
     "area": "List",
     "module": "std.List.Basic",
@@ -20706,7 +20706,7 @@
     }
   },
   {
-    "id": "std.List.Basic.step@135",
+    "id": "std.List.Basic.step~9fbbb88e60",
     "name": "step",
     "area": "List",
     "module": "std.List.Basic",
@@ -20734,7 +20734,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.Forall2.eq-nil_right@24",
+    "id": "std.List.Defs.Forall2.eq-nil_right",
     "name": "eq-nil_right",
     "area": "List",
     "module": "std.List.Defs.Forall2",
@@ -20762,7 +20762,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Forall2.eq-nil_left@28",
+    "id": "std.List.Defs.Forall2.eq-nil_left",
     "name": "eq-nil_left",
     "area": "List",
     "module": "std.List.Defs.Forall2",
@@ -20790,7 +20790,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Forall2.length-eq@33",
+    "id": "std.List.Defs.Forall2.length-eq",
     "name": "length-eq",
     "area": "List",
     "module": "std.List.Defs.Forall2",
@@ -20819,7 +20819,7 @@
     }
   },
   {
-    "id": "std.List.Defs.IsChainCore.imp@20",
+    "id": "std.List.Defs.IsChainCore.imp",
     "name": "imp",
     "area": "List",
     "module": "std.List.Defs.IsChainCore",
@@ -20846,7 +20846,7 @@
     }
   },
   {
-    "id": "std.List.Defs.IsChainMore.cons_of_imp@13",
+    "id": "std.List.Defs.IsChainMore.cons_of_imp",
     "name": "cons_of_imp",
     "area": "List",
     "module": "std.List.Defs.IsChainMore",
@@ -20874,7 +20874,7 @@
     }
   },
   {
-    "id": "std.List.Defs.LexD.not-nil@22",
+    "id": "std.List.Defs.LexD.not-nil",
     "name": "not-nil",
     "area": "List",
     "module": "std.List.Defs.LexD",
@@ -20902,7 +20902,7 @@
     }
   },
   {
-    "id": "std.List.Defs.LexD.cases_cons-cons@27",
+    "id": "std.List.Defs.LexD.cases_cons-cons",
     "name": "cases_cons-cons",
     "area": "List",
     "module": "std.List.Defs.LexD",
@@ -20933,7 +20933,7 @@
     }
   },
   {
-    "id": "std.List.Defs.LexD.irrefl@33",
+    "id": "std.List.Defs.LexD.irrefl",
     "name": "irrefl",
     "area": "List",
     "module": "std.List.Defs.LexD",
@@ -20962,7 +20962,7 @@
     }
   },
   {
-    "id": "std.List.Defs.LexD.step@37",
+    "id": "std.List.Defs.LexD.step",
     "name": "step",
     "area": "List",
     "module": "std.List.Defs.LexD",
@@ -20986,7 +20986,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.MemD.not-nil@34",
+    "id": "std.List.Defs.MemD.not-nil",
     "name": "not-nil",
     "area": "List",
     "module": "std.List.Defs.MemD",
@@ -21013,7 +21013,7 @@
     }
   },
   {
-    "id": "std.List.Defs.MemD.cases_cons@37",
+    "id": "std.List.Defs.MemD.cases_cons",
     "name": "cases_cons",
     "area": "List",
     "module": "std.List.Defs.MemD",
@@ -21043,7 +21043,7 @@
     }
   },
   {
-    "id": "std.List.Defs.MemD.cast@44",
+    "id": "std.List.Defs.MemD.cast",
     "name": "cast",
     "area": "List",
     "module": "std.List.Defs.MemD",
@@ -21071,7 +21071,7 @@
     }
   },
   {
-    "id": "std.List.Defs.MemD.append_left@48",
+    "id": "std.List.Defs.MemD.append_left",
     "name": "append_left",
     "area": "List",
     "module": "std.List.Defs.MemD",
@@ -21099,7 +21099,7 @@
     }
   },
   {
-    "id": "std.List.Defs.MemD.append_right@52",
+    "id": "std.List.Defs.MemD.append_right",
     "name": "append_right",
     "area": "List",
     "module": "std.List.Defs.MemD",
@@ -21127,7 +21127,7 @@
     }
   },
   {
-    "id": "std.List.Defs.MemD.append_cases@56",
+    "id": "std.List.Defs.MemD.append_cases",
     "name": "append_cases",
     "area": "List",
     "module": "std.List.Defs.MemD",
@@ -21156,7 +21156,7 @@
     }
   },
   {
-    "id": "std.List.Defs.MemD.descend@61",
+    "id": "std.List.Defs.MemD.descend",
     "name": "descend",
     "area": "List",
     "module": "std.List.Defs.MemD",
@@ -21180,7 +21180,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.MemD.step@65",
+    "id": "std.List.Defs.MemD.step~6e43aec069",
     "name": "step",
     "area": "List",
     "module": "std.List.Defs.MemD",
@@ -21206,7 +21206,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.MemD.eq_of_singleton@72",
+    "id": "std.List.Defs.MemD.eq_of_singleton",
     "name": "eq_of_singleton",
     "area": "List",
     "module": "std.List.Defs.MemD",
@@ -21234,7 +21234,7 @@
     }
   },
   {
-    "id": "std.List.Defs.MemD.of_get_elem@77",
+    "id": "std.List.Defs.MemD.of_get_elem",
     "name": "of_get_elem",
     "area": "List",
     "module": "std.List.Defs.MemD",
@@ -21265,7 +21265,7 @@
     }
   },
   {
-    "id": "std.List.Defs.MemD.get_elem@82",
+    "id": "std.List.Defs.MemD.get_elem",
     "name": "get_elem",
     "area": "List",
     "module": "std.List.Defs.MemD",
@@ -21298,7 +21298,7 @@
     }
   },
   {
-    "id": "std.List.Defs.MemD.eq_of_replicate@90",
+    "id": "std.List.Defs.MemD.eq_of_replicate",
     "name": "eq_of_replicate",
     "area": "List",
     "module": "std.List.Defs.MemD",
@@ -21327,7 +21327,7 @@
     }
   },
   {
-    "id": "std.List.Defs.MemD.step@95",
+    "id": "std.List.Defs.MemD.step~2b8b116fab",
     "name": "step",
     "area": "List",
     "module": "std.List.Defs.MemD",
@@ -21351,7 +21351,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.MemD.map@100",
+    "id": "std.List.Defs.MemD.map",
     "name": "map",
     "area": "List",
     "module": "std.List.Defs.MemD",
@@ -21379,7 +21379,7 @@
     }
   },
   {
-    "id": "std.List.Defs.MemD.of_map@104",
+    "id": "std.List.Defs.MemD.of_map",
     "name": "of_map",
     "area": "List",
     "module": "std.List.Defs.MemD",
@@ -21409,7 +21409,7 @@
     }
   },
   {
-    "id": "std.List.Defs.MemD.step@109",
+    "id": "std.List.Defs.MemD.step~b567c597a3",
     "name": "step",
     "area": "List",
     "module": "std.List.Defs.MemD",
@@ -21436,7 +21436,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.Nodup.sublist@38",
+    "id": "std.List.Defs.Nodup.sublist",
     "name": "sublist",
     "area": "List",
     "module": "std.List.Defs.Nodup",
@@ -21465,7 +21465,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Nodup.of_append_left@43",
+    "id": "std.List.Defs.Nodup.of_append_left",
     "name": "of_append_left",
     "area": "List",
     "module": "std.List.Defs.Nodup",
@@ -21494,7 +21494,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Nodup.of_append_right@46",
+    "id": "std.List.Defs.Nodup.of_append_right",
     "name": "of_append_right",
     "area": "List",
     "module": "std.List.Defs.Nodup",
@@ -21523,7 +21523,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Nodup.get_elem_inj@50",
+    "id": "std.List.Defs.Nodup.get_elem_inj",
     "name": "get_elem_inj",
     "area": "List",
     "module": "std.List.Defs.Nodup",
@@ -21556,7 +21556,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Nodup.tri@56",
+    "id": "std.List.Defs.Nodup.tri",
     "name": "tri",
     "area": "List",
     "module": "std.List.Defs.Nodup",
@@ -21579,7 +21579,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.Nodup.mem-erase_iff@85",
+    "id": "std.List.Defs.Nodup.mem-erase_iff",
     "name": "mem-erase_iff",
     "area": "List",
     "module": "std.List.Defs.Nodup",
@@ -21614,7 +21614,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Nodup.k₀@90",
+    "id": "std.List.Defs.Nodup.k₀",
     "name": "k₀",
     "area": "List",
     "module": "std.List.Defs.Nodup",
@@ -21640,7 +21640,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.Nodup.step@93",
+    "id": "std.List.Defs.Nodup.step",
     "name": "step",
     "area": "List",
     "module": "std.List.Defs.Nodup",
@@ -21673,7 +21673,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.Nodup.mem-diff_iff@110",
+    "id": "std.List.Defs.Nodup.mem-diff_iff",
     "name": "mem-diff_iff",
     "area": "List",
     "module": "std.List.Defs.Nodup",
@@ -21708,7 +21708,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Pairwise.of_cons@24",
+    "id": "std.List.Defs.Pairwise.of_cons",
     "name": "of_cons",
     "area": "List",
     "module": "std.List.Defs.Pairwise",
@@ -21736,7 +21736,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Pairwise.tail@27",
+    "id": "std.List.Defs.Pairwise.tail",
     "name": "tail",
     "area": "List",
     "module": "std.List.Defs.Pairwise",
@@ -21764,7 +21764,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Pairwise.imp@32",
+    "id": "std.List.Defs.Pairwise.imp",
     "name": "imp",
     "area": "List",
     "module": "std.List.Defs.Pairwise",
@@ -21791,7 +21791,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Pairwise.imp_of_mem@40",
+    "id": "std.List.Defs.Pairwise.imp_of_mem",
     "name": "imp_of_mem",
     "area": "List",
     "module": "std.List.Defs.Pairwise",
@@ -21819,7 +21819,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Pairwise.and@50",
+    "id": "std.List.Defs.Pairwise.and",
     "name": "and",
     "area": "List",
     "module": "std.List.Defs.Pairwise",
@@ -21847,7 +21847,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Pairwise.sublistᴰ@60",
+    "id": "std.List.Defs.Pairwise.sublistᴰ",
     "name": "sublistᴰ",
     "area": "List",
     "module": "std.List.Defs.Pairwise",
@@ -21875,7 +21875,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Pairwise.imp₂@68",
+    "id": "std.List.Defs.Pairwise.imp₂",
     "name": "imp₂",
     "area": "List",
     "module": "std.List.Defs.Pairwise",
@@ -21902,7 +21902,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Pairwise.iff_of_mem@75",
+    "id": "std.List.Defs.Pairwise.iff_of_mem",
     "name": "iff_of_mem",
     "area": "List",
     "module": "std.List.Defs.Pairwise",
@@ -21931,7 +21931,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Pairwise.iff@81",
+    "id": "std.List.Defs.Pairwise.iff",
     "name": "iff",
     "area": "List",
     "module": "std.List.Defs.Pairwise",
@@ -21959,7 +21959,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Pairwise.and-mem@86",
+    "id": "std.List.Defs.Pairwise.and-mem",
     "name": "and-mem",
     "area": "List",
     "module": "std.List.Defs.Pairwise",
@@ -21989,7 +21989,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Pairwise.imp_mem@90",
+    "id": "std.List.Defs.Pairwise.imp_mem",
     "name": "imp_mem",
     "area": "List",
     "module": "std.List.Defs.Pairwise",
@@ -22018,7 +22018,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Pairwise.of_map'@96",
+    "id": "std.List.Defs.Pairwise.of_map'",
     "name": "of_map'",
     "area": "List",
     "module": "std.List.Defs.Pairwise",
@@ -22046,7 +22046,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Pairwise.map'@102",
+    "id": "std.List.Defs.Pairwise.map'",
     "name": "map'",
     "area": "List",
     "module": "std.List.Defs.Pairwise",
@@ -22075,7 +22075,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Pairwise.of_map@113",
+    "id": "std.List.Defs.Pairwise.of_map",
     "name": "of_map",
     "area": "List",
     "module": "std.List.Defs.Pairwise",
@@ -22103,7 +22103,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Pairwise.map@119",
+    "id": "std.List.Defs.Pairwise.map",
     "name": "map",
     "area": "List",
     "module": "std.List.Defs.Pairwise",
@@ -22132,7 +22132,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Pairwise.sublist@127",
+    "id": "std.List.Defs.Pairwise.sublist",
     "name": "sublist",
     "area": "List",
     "module": "std.List.Defs.Pairwise",
@@ -22161,7 +22161,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Pairwise.filter@172",
+    "id": "std.List.Defs.Pairwise.filter",
     "name": "filter",
     "area": "List",
     "module": "std.List.Defs.Pairwise",
@@ -22190,7 +22190,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Pairwise.step@178",
+    "id": "std.List.Defs.Pairwise.step",
     "name": "step",
     "area": "List",
     "module": "std.List.Defs.Pairwise",
@@ -22217,7 +22217,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.Pairwise.is_chain@187",
+    "id": "std.List.Defs.Pairwise.is_chain",
     "name": "is_chain",
     "area": "List",
     "module": "std.List.Defs.Pairwise",
@@ -22245,7 +22245,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Pairwise.go@191",
+    "id": "std.List.Defs.Pairwise.go",
     "name": "go",
     "area": "List",
     "module": "std.List.Defs.Pairwise",
@@ -22267,7 +22267,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.PermD.refl@30",
+    "id": "std.List.Defs.PermD.refl",
     "name": "refl",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22294,7 +22294,7 @@
     }
   },
   {
-    "id": "std.List.Defs.PermD.symm@34",
+    "id": "std.List.Defs.PermD.symm",
     "name": "symm",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22321,7 +22321,7 @@
     }
   },
   {
-    "id": "std.List.Defs.PermD.mem@41",
+    "id": "std.List.Defs.PermD.mem",
     "name": "mem",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22349,7 +22349,7 @@
     }
   },
   {
-    "id": "std.List.Defs.PermD.length-eq@54",
+    "id": "std.List.Defs.PermD.length-eq",
     "name": "length-eq",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22378,7 +22378,7 @@
     }
   },
   {
-    "id": "std.List.Defs.PermD.append_right@60",
+    "id": "std.List.Defs.PermD.append_right",
     "name": "append_right",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22406,7 +22406,7 @@
     }
   },
   {
-    "id": "std.List.Defs.PermD.append_left@66",
+    "id": "std.List.Defs.PermD.append_left",
     "name": "append_left",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22434,7 +22434,7 @@
     }
   },
   {
-    "id": "std.List.Defs.PermD.middle@70",
+    "id": "std.List.Defs.PermD.middle",
     "name": "middle",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22463,7 +22463,7 @@
     }
   },
   {
-    "id": "std.List.Defs.PermD.append-nil@75",
+    "id": "std.List.Defs.PermD.append-nil",
     "name": "append-nil",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22491,7 +22491,7 @@
     }
   },
   {
-    "id": "std.List.Defs.PermD.reverse_aux@79",
+    "id": "std.List.Defs.PermD.reverse_aux",
     "name": "reverse_aux",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22520,7 +22520,7 @@
     }
   },
   {
-    "id": "std.List.Defs.PermD.reverse@83",
+    "id": "std.List.Defs.PermD.reverse",
     "name": "reverse",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22548,7 +22548,7 @@
     }
   },
   {
-    "id": "std.List.Defs.PermD.fcong@89",
+    "id": "std.List.Defs.PermD.fcong",
     "name": "fcong",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22567,7 +22567,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.PermD.pw@95",
+    "id": "std.List.Defs.PermD.pw",
     "name": "pw",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22589,7 +22589,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.PermD.pmap@103",
+    "id": "std.List.Defs.PermD.pmap",
     "name": "pmap",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22619,7 +22619,7 @@
     }
   },
   {
-    "id": "std.List.Defs.PermD.mb₁@118",
+    "id": "std.List.Defs.PermD.mb₁",
     "name": "mb₁",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22642,7 +22642,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.PermD.mb₂@121",
+    "id": "std.List.Defs.PermD.mb₂",
     "name": "mb₂",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22665,7 +22665,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.PermD.pairwise@136",
+    "id": "std.List.Defs.PermD.pairwise",
     "name": "pairwise",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22694,7 +22694,7 @@
     }
   },
   {
-    "id": "std.List.Defs.PermD.exists_sublist@153",
+    "id": "std.List.Defs.PermD.exists_sublist",
     "name": "exists_sublist",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22723,7 +22723,7 @@
     }
   },
   {
-    "id": "std.List.Defs.PermD.filter@177",
+    "id": "std.List.Defs.PermD.filter",
     "name": "filter",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22752,7 +22752,7 @@
     }
   },
   {
-    "id": "std.List.Defs.PermD.step@181",
+    "id": "std.List.Defs.PermD.step~b3a6065214",
     "name": "step",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22780,7 +22780,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.PermD.step@195",
+    "id": "std.List.Defs.PermD.step~04980dce2c",
     "name": "step",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22808,7 +22808,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.PermD.map@221",
+    "id": "std.List.Defs.PermD.map",
     "name": "map",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22836,7 +22836,7 @@
     }
   },
   {
-    "id": "std.List.Defs.PermD.on_head@233",
+    "id": "std.List.Defs.PermD.on_head",
     "name": "on_head",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22858,7 +22858,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.PermD.sw@241",
+    "id": "std.List.Defs.PermD.sw",
     "name": "sw",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22879,7 +22879,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.PermD.filter_map@248",
+    "id": "std.List.Defs.PermD.filter_map",
     "name": "filter_map",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22908,7 +22908,7 @@
     }
   },
   {
-    "id": "std.List.Defs.PermD.append_comm@260",
+    "id": "std.List.Defs.PermD.append_comm",
     "name": "append_comm",
     "area": "List",
     "module": "std.List.Defs.PermD",
@@ -22936,7 +22936,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Sublist.cons@37",
+    "id": "std.List.Defs.Sublist.cons",
     "name": "cons",
     "area": "List",
     "module": "std.List.Defs.Sublist",
@@ -22965,7 +22965,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Sublist.cons-cons@40",
+    "id": "std.List.Defs.Sublist.cons-cons",
     "name": "cons-cons",
     "area": "List",
     "module": "std.List.Defs.Sublist",
@@ -22994,7 +22994,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Sublist.trans@44",
+    "id": "std.List.Defs.Sublist.trans",
     "name": "trans",
     "area": "List",
     "module": "std.List.Defs.Sublist",
@@ -23022,7 +23022,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Sublist.append@50",
+    "id": "std.List.Defs.Sublist.append",
     "name": "append",
     "area": "List",
     "module": "std.List.Defs.Sublist",
@@ -23051,7 +23051,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Sublist.length-le@54",
+    "id": "std.List.Defs.Sublist.length-le",
     "name": "length-le",
     "area": "List",
     "module": "std.List.Defs.Sublist",
@@ -23081,7 +23081,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Sublist.eq_of_length@60",
+    "id": "std.List.Defs.Sublist.eq_of_length",
     "name": "eq_of_length",
     "area": "List",
     "module": "std.List.Defs.Sublist",
@@ -23112,7 +23112,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Sublist.eq_of_length-le@63",
+    "id": "std.List.Defs.Sublist.eq_of_length-le",
     "name": "eq_of_length-le",
     "area": "List",
     "module": "std.List.Defs.Sublist",
@@ -23144,7 +23144,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Sublist.length-eq@66",
+    "id": "std.List.Defs.Sublist.length-eq",
     "name": "length-eq",
     "area": "List",
     "module": "std.List.Defs.Sublist",
@@ -23176,7 +23176,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Sublist.filter@70",
+    "id": "std.List.Defs.Sublist.filter",
     "name": "filter",
     "area": "List",
     "module": "std.List.Defs.Sublist",
@@ -23206,7 +23206,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Sublist.filter_map@75",
+    "id": "std.List.Defs.Sublist.filter_map",
     "name": "filter_map",
     "area": "List",
     "module": "std.List.Defs.Sublist",
@@ -23236,7 +23236,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Sublist.erase_p@81",
+    "id": "std.List.Defs.Sublist.erase_p",
     "name": "erase_p",
     "area": "List",
     "module": "std.List.Defs.Sublist",
@@ -23266,7 +23266,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Sublist.erase@90",
+    "id": "std.List.Defs.Sublist.erase",
     "name": "erase",
     "area": "List",
     "module": "std.List.Defs.Sublist",
@@ -23297,7 +23297,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Sublist.count_p-le@95",
+    "id": "std.List.Defs.Sublist.count_p-le",
     "name": "count_p-le",
     "area": "List",
     "module": "std.List.Defs.Sublist",
@@ -23328,7 +23328,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Sublist.count-le@99",
+    "id": "std.List.Defs.Sublist.count-le",
     "name": "count-le",
     "area": "List",
     "module": "std.List.Defs.Sublist",
@@ -23360,7 +23360,7 @@
     }
   },
   {
-    "id": "std.List.Defs.Sublist.exists_perm_append@107",
+    "id": "std.List.Defs.Sublist.exists_perm_append",
     "name": "exists_perm_append",
     "area": "List",
     "module": "std.List.Defs.Sublist",
@@ -23393,7 +23393,7 @@
     }
   },
   {
-    "id": "std.List.Defs.SublistD.nil-sublist@35",
+    "id": "std.List.Defs.SublistD.nil-sublist",
     "name": "nil-sublist",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -23420,7 +23420,7 @@
     }
   },
   {
-    "id": "std.List.Defs.SublistD.eq-nil@39",
+    "id": "std.List.Defs.SublistD.eq-nil",
     "name": "eq-nil",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -23448,7 +23448,7 @@
     }
   },
   {
-    "id": "std.List.Defs.SublistD.cases_cons@42",
+    "id": "std.List.Defs.SublistD.cases_cons",
     "name": "cases_cons",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -23479,7 +23479,7 @@
     }
   },
   {
-    "id": "std.List.Defs.SublistD.cases_cons-cons@48",
+    "id": "std.List.Defs.SublistD.cases_cons-cons",
     "name": "cases_cons-cons",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -23510,7 +23510,7 @@
     }
   },
   {
-    "id": "std.List.Defs.SublistD.length-le@54",
+    "id": "std.List.Defs.SublistD.length-le",
     "name": "length-le",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -23539,7 +23539,7 @@
     }
   },
   {
-    "id": "std.List.Defs.SublistD.eq_of_length@59",
+    "id": "std.List.Defs.SublistD.eq_of_length",
     "name": "eq_of_length",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -23568,7 +23568,7 @@
     }
   },
   {
-    "id": "std.List.Defs.SublistD.trans@72",
+    "id": "std.List.Defs.SublistD.trans",
     "name": "trans",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -23595,7 +23595,7 @@
     }
   },
   {
-    "id": "std.List.Defs.SublistD.append@81",
+    "id": "std.List.Defs.SublistD.append",
     "name": "append",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -23623,7 +23623,7 @@
     }
   },
   {
-    "id": "std.List.Defs.SublistD.filter@90",
+    "id": "std.List.Defs.SublistD.filter",
     "name": "filter",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -23652,7 +23652,7 @@
     }
   },
   {
-    "id": "std.List.Defs.SublistD.skip@94",
+    "id": "std.List.Defs.SublistD.skip~f840444dbd",
     "name": "skip",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -23679,7 +23679,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.SublistD.both@103",
+    "id": "std.List.Defs.SublistD.both~71843fb599",
     "name": "both",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -23707,7 +23707,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.SublistD.filter_map@116",
+    "id": "std.List.Defs.SublistD.filter_map",
     "name": "filter_map",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -23736,7 +23736,7 @@
     }
   },
   {
-    "id": "std.List.Defs.SublistD.skip@122",
+    "id": "std.List.Defs.SublistD.skip~f7415872b8",
     "name": "skip",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -23760,7 +23760,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.SublistD.both@131",
+    "id": "std.List.Defs.SublistD.both~b0378d74e1",
     "name": "both",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -23785,7 +23785,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.SublistD.erase_p@145",
+    "id": "std.List.Defs.SublistD.erase_p",
     "name": "erase_p",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -23814,7 +23814,7 @@
     }
   },
   {
-    "id": "std.List.Defs.SublistD.step@151",
+    "id": "std.List.Defs.SublistD.step~1aac92074d",
     "name": "step",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -23841,7 +23841,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.SublistD.step@161",
+    "id": "std.List.Defs.SublistD.step~cb52eb04d7",
     "name": "step",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -23869,7 +23869,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.SublistD.count_p-le@173",
+    "id": "std.List.Defs.SublistD.count_p-le",
     "name": "count_p-le",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -23899,7 +23899,7 @@
     }
   },
   {
-    "id": "std.List.Defs.SublistD.step@177",
+    "id": "std.List.Defs.SublistD.step~12fc18170c",
     "name": "step",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -23926,7 +23926,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.SublistD.step@185",
+    "id": "std.List.Defs.SublistD.step~afd07d88a5",
     "name": "step",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -23954,7 +23954,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Defs.SublistD.or-mem@198",
+    "id": "std.List.Defs.SublistD.or-mem",
     "name": "or-mem",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -23985,7 +23985,7 @@
     }
   },
   {
-    "id": "std.List.Defs.SublistD.exists_perm_append@211",
+    "id": "std.List.Defs.SublistD.exists_perm_append",
     "name": "exists_perm_append",
     "area": "List",
     "module": "std.List.Defs.SublistD",
@@ -24015,7 +24015,7 @@
     }
   },
   {
-    "id": "std.List.Defs.SubpermCore.length-le@34",
+    "id": "std.List.Defs.SubpermCore.length-le",
     "name": "length-le",
     "area": "List",
     "module": "std.List.Defs.SubpermCore",
@@ -24045,7 +24045,7 @@
     }
   },
   {
-    "id": "std.List.Defs.SubpermCore.perm_of_length_le@40",
+    "id": "std.List.Defs.SubpermCore.perm_of_length_le",
     "name": "perm_of_length_le",
     "area": "List",
     "module": "std.List.Defs.SubpermCore",
@@ -24076,7 +24076,7 @@
     }
   },
   {
-    "id": "std.List.Defs.SubpermCore.antisymm@49",
+    "id": "std.List.Defs.SubpermCore.antisymm",
     "name": "antisymm",
     "area": "List",
     "module": "std.List.Defs.SubpermCore",
@@ -24105,7 +24105,7 @@
     }
   },
   {
-    "id": "std.List.Defs.SubpermCore.count_p-le@67",
+    "id": "std.List.Defs.SubpermCore.count_p-le",
     "name": "count_p-le",
     "area": "List",
     "module": "std.List.Defs.SubpermCore",
@@ -24136,7 +24136,7 @@
     }
   },
   {
-    "id": "std.List.Defs.SubpermCore.count-le@73",
+    "id": "std.List.Defs.SubpermCore.count-le",
     "name": "count-le",
     "area": "List",
     "module": "std.List.Defs.SubpermCore",
@@ -24168,7 +24168,7 @@
     }
   },
   {
-    "id": "std.List.Lemmas.nil-sublist@33",
+    "id": "std.List.Lemmas.nil-sublist",
     "name": "nil-sublist",
     "area": "List",
     "module": "std.List.Lemmas",
@@ -24195,7 +24195,7 @@
     }
   },
   {
-    "id": "std.List.Lemmas.sublist-cons_self@36",
+    "id": "std.List.Lemmas.sublist-cons_self",
     "name": "sublist-cons_self",
     "area": "List",
     "module": "std.List.Lemmas",
@@ -24223,7 +24223,7 @@
     }
   },
   {
-    "id": "std.List.Lemmas.mem-filter@40",
+    "id": "std.List.Lemmas.mem-filter",
     "name": "mem-filter",
     "area": "List",
     "module": "std.List.Lemmas",
@@ -24254,7 +24254,7 @@
     }
   },
   {
-    "id": "std.List.Lemmas.IsChain-cons-cons@47",
+    "id": "std.List.Lemmas.IsChain-cons-cons",
     "name": "IsChain-cons-cons",
     "area": "List",
     "module": "std.List.Lemmas",
@@ -24284,7 +24284,7 @@
     }
   },
   {
-    "id": "std.List.Membership.Mem-prop@30",
+    "id": "std.List.Membership.Mem-prop",
     "name": "Mem-prop",
     "area": "List",
     "module": "std.List.Membership",
@@ -24313,7 +24313,7 @@
     }
   },
   {
-    "id": "std.List.Membership.not-mem-nil@35",
+    "id": "std.List.Membership.not-mem-nil",
     "name": "not-mem-nil",
     "area": "List",
     "module": "std.List.Membership",
@@ -24341,7 +24341,7 @@
     }
   },
   {
-    "id": "std.List.Membership.mem-cons@38",
+    "id": "std.List.Membership.mem-cons",
     "name": "mem-cons",
     "area": "List",
     "module": "std.List.Membership",
@@ -24373,7 +24373,7 @@
     }
   },
   {
-    "id": "std.List.Membership.lift@44",
+    "id": "std.List.Membership.lift",
     "name": "lift",
     "area": "List",
     "module": "std.List.Membership",
@@ -24398,7 +24398,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Membership.mem-cons_self@48",
+    "id": "std.List.Membership.mem-cons_self",
     "name": "mem-cons_self",
     "area": "List",
     "module": "std.List.Membership",
@@ -24427,7 +24427,7 @@
     }
   },
   {
-    "id": "std.List.Membership.mem-cons_of_mem@51",
+    "id": "std.List.Membership.mem-cons_of_mem",
     "name": "mem-cons_of_mem",
     "area": "List",
     "module": "std.List.Membership",
@@ -24456,7 +24456,7 @@
     }
   },
   {
-    "id": "std.List.Membership.eq-or-mem_of_mem-cons@54",
+    "id": "std.List.Membership.eq-or-mem_of_mem-cons",
     "name": "eq-or-mem_of_mem-cons",
     "area": "List",
     "module": "std.List.Membership",
@@ -24487,7 +24487,7 @@
     }
   },
   {
-    "id": "std.List.Membership.mem-append_right@57",
+    "id": "std.List.Membership.mem-append_right",
     "name": "mem-append_right",
     "area": "List",
     "module": "std.List.Membership",
@@ -24516,7 +24516,7 @@
     }
   },
   {
-    "id": "std.List.Membership.dec_mem@66",
+    "id": "std.List.Membership.dec_mem",
     "name": "dec_mem",
     "area": "List",
     "module": "std.List.Membership",
@@ -24546,7 +24546,7 @@
     }
   },
   {
-    "id": "std.List.Membership.step@70",
+    "id": "std.List.Membership.step",
     "name": "step",
     "area": "List",
     "module": "std.List.Membership",
@@ -24571,7 +24571,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Membership.insert_of_mem@78",
+    "id": "std.List.Membership.insert_of_mem",
     "name": "insert_of_mem",
     "area": "List",
     "module": "std.List.Membership",
@@ -24602,7 +24602,7 @@
     }
   },
   {
-    "id": "std.List.Membership.insert_of_not-mem@81",
+    "id": "std.List.Membership.insert_of_not-mem",
     "name": "insert_of_not-mem",
     "area": "List",
     "module": "std.List.Membership",
@@ -24635,7 +24635,7 @@
     }
   },
   {
-    "id": "std.List.Membership.Pairwise-prop@112",
+    "id": "std.List.Membership.Pairwise-prop",
     "name": "Pairwise-prop",
     "area": "List",
     "module": "std.List.Membership",
@@ -24664,7 +24664,7 @@
     }
   },
   {
-    "id": "std.List.Membership.append_of_mem@122",
+    "id": "std.List.Membership.append_of_mem",
     "name": "append_of_mem",
     "area": "List",
     "module": "std.List.Membership",
@@ -24698,7 +24698,7 @@
     }
   },
   {
-    "id": "std.List.Membership.go@126",
+    "id": "std.List.Membership.go",
     "name": "go",
     "area": "List",
     "module": "std.List.Membership",
@@ -24723,7 +24723,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.More.Subperm-cons@18",
+    "id": "std.List.More.Subperm-cons",
     "name": "Subperm-cons",
     "area": "List",
     "module": "std.List.More",
@@ -24752,7 +24752,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.Perm-prop@41",
+    "id": "std.List.Permutation.Perm-prop",
     "name": "Perm-prop",
     "area": "List",
     "module": "std.List.Permutation",
@@ -24780,7 +24780,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.refl@45",
+    "id": "std.List.Permutation.refl",
     "name": "refl",
     "area": "List",
     "module": "std.List.Permutation",
@@ -24807,7 +24807,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.rfl@48",
+    "id": "std.List.Permutation.rfl",
     "name": "rfl",
     "area": "List",
     "module": "std.List.Permutation",
@@ -24834,7 +24834,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.cons@54",
+    "id": "std.List.Permutation.cons",
     "name": "cons",
     "area": "List",
     "module": "std.List.Permutation",
@@ -24862,7 +24862,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.swap@57",
+    "id": "std.List.Permutation.swap",
     "name": "swap",
     "area": "List",
     "module": "std.List.Permutation",
@@ -24890,7 +24890,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.trans@60",
+    "id": "std.List.Permutation.trans",
     "name": "trans",
     "area": "List",
     "module": "std.List.Permutation",
@@ -24917,7 +24917,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.symm@63",
+    "id": "std.List.Permutation.symm",
     "name": "symm",
     "area": "List",
     "module": "std.List.Permutation",
@@ -24944,7 +24944,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.mem_iff@66",
+    "id": "std.List.Permutation.mem_iff",
     "name": "mem_iff",
     "area": "List",
     "module": "std.List.Permutation",
@@ -24973,7 +24973,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.length-eq@74",
+    "id": "std.List.Permutation.length-eq",
     "name": "length-eq",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25002,7 +25002,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.append_right@78",
+    "id": "std.List.Permutation.append_right",
     "name": "append_right",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25030,7 +25030,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.append_left@81",
+    "id": "std.List.Permutation.append_left",
     "name": "append_left",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25058,7 +25058,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.append@84",
+    "id": "std.List.Permutation.append",
     "name": "append",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25086,7 +25086,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.perm_middle@88",
+    "id": "std.List.Permutation.perm_middle",
     "name": "perm_middle",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25115,7 +25115,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.eq-nil@91",
+    "id": "std.List.Permutation.eq-nil",
     "name": "eq-nil",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25143,7 +25143,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.nil-eq@94",
+    "id": "std.List.Permutation.nil-eq",
     "name": "nil-eq",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25171,7 +25171,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.get_elem-cons-erase_idx-perm@98",
+    "id": "std.List.Permutation.get_elem-cons-erase_idx-perm",
     "name": "get_elem-cons-erase_idx-perm",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25204,7 +25204,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.pmap@109",
+    "id": "std.List.Permutation.pmap",
     "name": "pmap",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25234,7 +25234,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.Pairwise-iff@128",
+    "id": "std.List.Permutation.Pairwise-iff",
     "name": "Pairwise-iff",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25264,7 +25264,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.pairwise@135",
+    "id": "std.List.Permutation.pairwise",
     "name": "pairwise",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25293,7 +25293,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.Nodup-iff@140",
+    "id": "std.List.Permutation.Nodup-iff",
     "name": "Nodup-iff",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25322,7 +25322,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.nodup@143",
+    "id": "std.List.Permutation.nodup",
     "name": "nodup",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25350,7 +25350,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.eqv@147",
+    "id": "std.List.Permutation.eqv",
     "name": "eqv",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25377,7 +25377,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.exists_perm_cons_of_mem@152",
+    "id": "std.List.Permutation.exists_perm_cons_of_mem",
     "name": "exists_perm_cons_of_mem",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25409,7 +25409,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.Subperm-prop@164",
+    "id": "std.List.Permutation.Subperm-prop",
     "name": "Subperm-prop",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25437,7 +25437,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.exists_perm_sublist@167",
+    "id": "std.List.Permutation.exists_perm_sublist",
     "name": "exists_perm_sublist",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25468,7 +25468,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.Subperm-left@175",
+    "id": "std.List.Permutation.Subperm-left",
     "name": "Subperm-left",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25497,7 +25497,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.Subperm-right@183",
+    "id": "std.List.Permutation.Subperm-right",
     "name": "Subperm-right",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25526,7 +25526,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.cons'@194",
+    "id": "std.List.Permutation.cons'",
     "name": "cons'",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25555,7 +25555,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.append_cons_eq@198",
+    "id": "std.List.Permutation.append_cons_eq",
     "name": "append_cons_eq",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25585,7 +25585,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.inv_core@211",
+    "id": "std.List.Permutation.inv_core",
     "name": "inv_core",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25608,7 +25608,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Permutation.perm_inv_core@331",
+    "id": "std.List.Permutation.perm_inv_core",
     "name": "perm_inv_core",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25637,7 +25637,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.cons_inv@338",
+    "id": "std.List.Permutation.cons_inv",
     "name": "cons_inv",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25665,7 +25665,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.cons-cons_cases@344",
+    "id": "std.List.Permutation.cons-cons_cases",
     "name": "cons-cons_cases",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25696,7 +25696,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.go@350",
+    "id": "std.List.Permutation.go",
     "name": "go",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25725,7 +25725,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Permutation.filter@369",
+    "id": "std.List.Permutation.filter",
     "name": "filter",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25754,7 +25754,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.insert@375",
+    "id": "std.List.Permutation.insert",
     "name": "insert",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25784,7 +25784,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.step@380",
+    "id": "std.List.Permutation.step~e8e55de6a5",
     "name": "step",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25812,7 +25812,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Permutation.perm_insert_swap@389",
+    "id": "std.List.Permutation.perm_insert_swap",
     "name": "perm_insert_swap",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25842,7 +25842,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.of_eq@398",
+    "id": "std.List.Permutation.of_eq~c8e43af843",
     "name": "of_eq",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25863,7 +25863,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Permutation.step@401",
+    "id": "std.List.Permutation.step~d1bbf398d5",
     "name": "step",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25888,7 +25888,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Permutation.union_left@433",
+    "id": "std.List.Permutation.union_left",
     "name": "union_left",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25918,7 +25918,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.union_rightᴰ@439",
+    "id": "std.List.Permutation.union_rightᴰ",
     "name": "union_rightᴰ",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25941,7 +25941,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Permutation.union_right@462",
+    "id": "std.List.Permutation.union_right",
     "name": "union_right",
     "area": "List",
     "module": "std.List.Permutation",
@@ -25971,7 +25971,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.union@469",
+    "id": "std.List.Permutation.union",
     "name": "union",
     "area": "List",
     "module": "std.List.Permutation",
@@ -26001,7 +26001,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.eraseᴰ@477",
+    "id": "std.List.Permutation.eraseᴰ",
     "name": "eraseᴰ",
     "area": "List",
     "module": "std.List.Permutation",
@@ -26024,7 +26024,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Permutation.step@482",
+    "id": "std.List.Permutation.step~df09ab2ba9",
     "name": "step",
     "area": "List",
     "module": "std.List.Permutation",
@@ -26054,7 +26054,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Permutation.of_eq@498",
+    "id": "std.List.Permutation.of_eq~c8e43af843-2",
     "name": "of_eq",
     "area": "List",
     "module": "std.List.Permutation",
@@ -26075,7 +26075,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Permutation.step@501",
+    "id": "std.List.Permutation.step~718cc1894e",
     "name": "step",
     "area": "List",
     "module": "std.List.Permutation",
@@ -26106,7 +26106,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Permutation.erase@528",
+    "id": "std.List.Permutation.erase",
     "name": "erase",
     "area": "List",
     "module": "std.List.Permutation",
@@ -26136,7 +26136,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.diff_right@534",
+    "id": "std.List.Permutation.diff_right",
     "name": "diff_right",
     "area": "List",
     "module": "std.List.Permutation",
@@ -26166,7 +26166,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.diff_leftᴰ@541",
+    "id": "std.List.Permutation.diff_leftᴰ",
     "name": "diff_leftᴰ",
     "area": "List",
     "module": "std.List.Permutation",
@@ -26188,7 +26188,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Permutation.diff_left@552",
+    "id": "std.List.Permutation.diff_left",
     "name": "diff_left",
     "area": "List",
     "module": "std.List.Permutation",
@@ -26218,7 +26218,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.diff@558",
+    "id": "std.List.Permutation.diff",
     "name": "diff",
     "area": "List",
     "module": "std.List.Permutation",
@@ -26248,7 +26248,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.map@568",
+    "id": "std.List.Permutation.map",
     "name": "map",
     "area": "List",
     "module": "std.List.Permutation",
@@ -26276,7 +26276,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.filter_map@576",
+    "id": "std.List.Permutation.filter_map",
     "name": "filter_map",
     "area": "List",
     "module": "std.List.Permutation",
@@ -26305,7 +26305,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.foldr_eqᴰ@587",
+    "id": "std.List.Permutation.foldr_eqᴰ",
     "name": "foldr_eqᴰ",
     "area": "List",
     "module": "std.List.Permutation",
@@ -26327,7 +26327,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.List.Permutation.foldr-eq@594",
+    "id": "std.List.Permutation.foldr-eq",
     "name": "foldr-eq",
     "area": "List",
     "module": "std.List.Permutation",
@@ -26357,7 +26357,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.count_p-eq@599",
+    "id": "std.List.Permutation.count_p-eq",
     "name": "count_p-eq",
     "area": "List",
     "module": "std.List.Permutation",
@@ -26387,7 +26387,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.count-eq@604",
+    "id": "std.List.Permutation.count-eq",
     "name": "count-eq",
     "area": "List",
     "module": "std.List.Permutation",
@@ -26417,7 +26417,7 @@
     }
   },
   {
-    "id": "std.List.Permutation.count@607",
+    "id": "std.List.Permutation.count",
     "name": "count",
     "area": "List",
     "module": "std.List.Permutation",
@@ -26545,7 +26545,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "native.List.drop_of_length-le@123",
+    "match": "native.List.drop_of_length-le",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -26647,7 +26647,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "native.List.drop_left@189",
+    "match": "native.List.drop_left",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -26749,7 +26749,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "native.List.take_left@185",
+    "match": "native.List.take_left",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -26838,7 +26838,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "native.List.take_of_length-le@117",
+    "match": "native.List.take_of_length-le",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -26919,7 +26919,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "native.List.length-append@65",
+    "match": "native.List.length-append",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -27000,7 +27000,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "native.List.drop-drop@141",
+    "match": "native.List.drop-drop",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -27074,7 +27074,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "native.List.take-length@128",
+    "match": "native.List.take-length",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -27139,7 +27139,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "std.List.Basic.append-nil@26",
+    "match": "std.List.Basic.append-nil",
     "home": "upstream",
     "publicRoute": {
       "module": "std.List",
@@ -27207,7 +27207,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "native.List.length-take_of_le@74",
+    "match": "native.List.length-take_of_le",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -27274,7 +27274,7 @@
     "name": "family.35",
     "checked": {},
     "area": "List",
-    "match": "native.List.take-add@146",
+    "match": "native.List.take-add",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -27344,7 +27344,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "native.List.get_or-eq_default@208",
+    "match": "native.List.get_or-eq_default",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -27404,7 +27404,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "native.List.replicate-append-replicate@377",
+    "match": "native.List.replicate-append-replicate",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -27464,7 +27464,7 @@
     "name": "family.45",
     "checked": {},
     "area": "List",
-    "match": "native.List.drop-append_of_le@180",
+    "match": "native.List.drop-append_of_le",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -27521,7 +27521,7 @@
     "name": "family.47",
     "checked": {},
     "area": "List",
-    "match": "native.List.drop-length@131",
+    "match": "native.List.drop-length",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -27735,7 +27735,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "std.List.Basic.append_assoc@30",
+    "match": "std.List.Basic.append_assoc",
     "home": "upstream",
     "publicRoute": {
       "module": "std.List",
@@ -27796,7 +27796,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "native.List.take-append-drop@112",
+    "match": "native.List.take-append-drop",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -27854,7 +27854,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "std.List.append_cancel_left@438",
+    "match": "std.List.append_cancel_left",
     "home": "upstream",
     "publicRoute": {
       "module": "std.List",
@@ -27913,7 +27913,7 @@
     "name": "family.65",
     "checked": {},
     "area": "List",
-    "match": "native.List.get_or-drop@252",
+    "match": "native.List.get_or-drop",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -27965,7 +27965,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "native.List.length-replicate@87",
+    "match": "native.List.length-replicate",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -28020,7 +28020,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "native.List.take-append_of_le@174",
+    "match": "native.List.take-append_of_le",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -28072,7 +28072,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "native.List.length-map@440",
+    "match": "native.List.length-map",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -28167,7 +28167,7 @@
     "name": "family.79",
     "checked": {},
     "area": "List",
-    "match": "std.List.Basic.head-eq_of_cons-eq@91",
+    "match": "std.List.Basic.head-eq_of_cons-eq",
     "home": "upstream",
     "publicRoute": {
       "module": "std.List",
@@ -28217,7 +28217,7 @@
     "name": "family.80",
     "checked": {},
     "area": "List",
-    "match": "std.List.Basic.tail-eq_of_cons-eq@95",
+    "match": "std.List.Basic.tail-eq_of_cons-eq",
     "home": "upstream",
     "publicRoute": {
       "module": "std.List",
@@ -28315,7 +28315,7 @@
     "name": "family.84",
     "checked": {},
     "area": "List",
-    "match": "native.List.length-drop@77",
+    "match": "native.List.length-drop",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -28498,7 +28498,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "native.List.get_elem?-eq-none@225",
+    "match": "native.List.get_elem?-eq-none",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -28550,7 +28550,7 @@
     "name": "family.91",
     "checked": {},
     "area": "List",
-    "match": "native.List.take-set_of_le@355",
+    "match": "native.List.take-set_of_le",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -28690,7 +28690,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "std.List.map-append@3090",
+    "match": "std.List.map-append",
     "home": "upstream",
     "publicRoute": {
       "module": "std.List",
@@ -28790,7 +28790,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "native.List.length-set@82",
+    "match": "native.List.length-set",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -28879,7 +28879,7 @@
     "name": "family.125",
     "checked": {},
     "area": "List",
-    "match": "std.List.Basic.cons-eq-cons@99",
+    "match": "std.List.Basic.cons-eq-cons",
     "home": "upstream",
     "publicRoute": {
       "module": "std.List",
@@ -29078,7 +29078,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "native.List.get_elem?-eq-get_or@219",
+    "match": "native.List.get_elem?-eq-get_or",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -29308,7 +29308,7 @@
     "name": "family.152",
     "checked": {},
     "area": "List",
-    "match": "std.List.append-eq-nil_iff@3526",
+    "match": "std.List.append-eq-nil_iff",
     "home": "upstream",
     "publicRoute": {
       "module": "std.List",
@@ -29425,7 +29425,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "native.List.get_or-append@230",
+    "match": "native.List.get_or-append",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -29510,7 +29510,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "std.List.reverse-append@547",
+    "match": "std.List.reverse-append",
     "home": "upstream",
     "publicRoute": {
       "module": "std.List",
@@ -29555,7 +29555,7 @@
     "name": "family.168",
     "checked": {},
     "area": "List",
-    "match": "native.List.drop-set_of_lt@362",
+    "match": "native.List.drop-set_of_lt",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -29746,7 +29746,7 @@
     "name": "family.181",
     "checked": {},
     "area": "List",
-    "match": "native.List.map-take@457",
+    "match": "native.List.map-take",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -29827,7 +29827,7 @@
     "name": "family.187",
     "checked": {},
     "area": "List",
-    "match": "native.List.get_or-take@245",
+    "match": "native.List.get_or-take",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -29908,7 +29908,7 @@
     "name": "family.193",
     "checked": {},
     "area": "List",
-    "match": "native.List.get_or-replicate@259",
+    "match": "native.List.get_or-replicate",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -30178,7 +30178,7 @@
       "3237c14": "accepted"
     },
     "area": "List",
-    "match": "native.List.replicate-append-replicate@377",
+    "match": "native.List.replicate-append-replicate",
     "home": "upstream",
     "publicRoute": {
       "module": "native.List",
@@ -30939,7 +30939,7 @@
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "home": "registry",
     "family": "family.32",
-    "copiedFrom": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Testing.same_parts@29",
+    "copiedFrom": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Testing.same_parts",
     "publicRoute": {
       "module": "rattle_lemmas.List",
       "name": "same_parts"
@@ -31148,7 +31148,7 @@
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "home": "registry",
     "family": "family.58",
-    "copiedFrom": "Rattle.core.crate.proofs.Traits.InBulk.front_of_front@53",
+    "copiedFrom": "Rattle.core.crate.proofs.Traits.InBulk.front_of_front",
     "publicRoute": {
       "module": "rattle_lemmas.List",
       "name": "front_of_front"
@@ -31216,7 +31216,7 @@
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "home": "registry",
     "family": "family.207",
-    "copiedFrom": "Rattle.std.crate.proofs.Text.four_more@180",
+    "copiedFrom": "Rattle.std.crate.proofs.Text.four_more",
     "publicRoute": {
       "module": "rattle_lemmas.List",
       "name": "four_more"
@@ -31275,7 +31275,7 @@
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "home": "registry",
     "family": "family.105",
-    "copiedFrom": "Rattle.std.crate.proofs.Integer.drop_set@34",
+    "copiedFrom": "Rattle.std.crate.proofs.Integer.drop_set",
     "publicRoute": {
       "module": "rattle_lemmas.List",
       "name": "drop_set"
@@ -31335,7 +31335,7 @@
     "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "home": "registry",
     "family": "family.169",
-    "copiedFrom": "Rattle.core.crate.proofs.Sequences.Slice.Cutting.joined@47",
+    "copiedFrom": "Rattle.core.crate.proofs.Sequences.Slice.Cutting.joined",
     "publicRoute": {
       "module": "rattle_lemmas.List",
       "name": "joined"
@@ -32074,7 +32074,7 @@
     "also_proved_by": 2
   },
   {
-    "id": "answer.0825a09fe7f9f40f02d300a7a52259ffad3a7f2f5970c9cef2b414cbb9d7efd0",
+    "id": "tactic.empty",
     "name": "empty",
     "area": "List",
     "statement": "(s : List ℕ) → length s < 1 → s ≡ []",
@@ -32139,7 +32139,7 @@
     }
   },
   {
-    "id": "answer.01e4ec3654fe576c88700aaa7da575b51bef131c936ee3aa7d1a7d44e3134f8e",
+    "id": "tactic.nil-append",
     "name": "nil-append",
     "area": "List",
     "statement": "(a b : List ℕ) → a ++ b ≡ [] → a ≡ []",
@@ -32188,7 +32188,7 @@
     }
   },
   {
-    "id": "answer.4f8c099357025f7b7b55d5b1e1938deeefc6802ac61ca14ee5b3c728c3b0ce7c",
+    "id": "tactic.list5_eq",
     "name": "list5_eq",
     "area": "List",
     "statement": "(xs : List ℕ) (a b c d e : ℕ) → length xs ≡ 5 → get_elem? xs 0 ≡ some a → get_elem? xs 1 ≡ some b → get_elem? xs 2 ≡ some c → get_elem? xs 3 ≡ some d → get_elem? xs 4 ≡ some e → xs ≡ a ∷ b ∷ c ∷ d ∷ e ∷ []",
@@ -32252,7 +32252,7 @@
     }
   },
   {
-    "id": "answer.520635f03baff664d427f3f9e4bf7ddffcd9182a1d21666415a7688b2f4f558f",
+    "id": "tactic.eta4",
     "name": "eta4",
     "area": "List",
     "statement": "(l : List ℕ) → length l ≡ 4 → l ≡ [ get_or l 0 0, get_or l 1 0, get_or l 2 0, get_or l 3 0 ]",
@@ -32310,7 +32310,7 @@
     }
   },
   {
-    "id": "answer.6bb3f0ca0e83dbdac0c772d6b32d8df798d84f69da011e7a94eb5cd7645f9180",
+    "id": "tactic.pushed-some",
     "name": "pushed-some",
     "area": "List",
     "statement": "(front : List ℕ) (byte : ℕ) → front ++ [ byte ] ≢ []",
@@ -32365,7 +32365,7 @@
     }
   },
   {
-    "id": "answer.ae88cf5ed9eee7f46945dc2fccf53ef34c65e3425a69d800805434f2e8a4a5f7",
+    "id": "tactic.take-zero",
     "name": "take-zero",
     "area": "List",
     "statement": "{A : Type 0} (xs : List A) → take 0 xs ≡ []",
@@ -32411,7 +32411,7 @@
     }
   },
   {
-    "id": "answer.bfd7d57654a63fbf9f9bc71578801dc8d6847345588fd8d10b4acad7cd5059c9",
+    "id": "tactic.nil-cons",
     "name": "nil-cons",
     "area": "List",
     "statement": "(c : ℕ) (w : List ℕ) → [] ≡ c ∷ w → ⊥",
@@ -32468,7 +32468,7 @@
     }
   },
   {
-    "id": "answer.d7b354730b647a7f151e6bc2c390598ec9dd018383d63e6590e8650300ee2181",
+    "id": "tactic.nil-app",
     "name": "nil-app",
     "area": "List",
     "statement": "(v : List ℕ) → [] ++ v ≡ v",

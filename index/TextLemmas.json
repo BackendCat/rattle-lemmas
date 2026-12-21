@@ -1,6 +1,6 @@
 [
   {
-    "id": "text.TextLemmas.of_list_hom@51",
+    "id": "text.TextLemmas.of_list_hom",
     "name": "of_list_hom",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -30,7 +30,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.MathlibText≡NativeText@61",
+    "id": "text.TextLemmas.MathlibText≡NativeText",
     "name": "MathlibText≡NativeText",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -58,7 +58,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.nil-append@107",
+    "id": "text.TextLemmas.nil-append",
     "name": "nil-append",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -86,7 +86,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.cons-append@110",
+    "id": "text.TextLemmas.cons-append",
     "name": "cons-append",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -116,7 +116,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.length-nil@113",
+    "id": "text.TextLemmas.length-nil",
     "name": "length-nil",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -144,7 +144,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.length-cons@116",
+    "id": "text.TextLemmas.length-cons",
     "name": "length-cons",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -175,7 +175,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.append-nil@119",
+    "id": "text.TextLemmas.append-nil",
     "name": "append-nil",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -203,7 +203,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.append_assoc@122",
+    "id": "text.TextLemmas.append_assoc",
     "name": "append_assoc",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -231,7 +231,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.nil≢cons@125",
+    "id": "text.TextLemmas.nil≢cons",
     "name": "nil≢cons",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -261,7 +261,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.cons≢nil@128",
+    "id": "text.TextLemmas.cons≢nil",
     "name": "cons≢nil",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -291,7 +291,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.head-eq_of_cons-eq@131",
+    "id": "text.TextLemmas.head-eq_of_cons-eq",
     "name": "head-eq_of_cons-eq",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -321,7 +321,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.tail-eq_of_cons-eq@134",
+    "id": "text.TextLemmas.tail-eq_of_cons-eq",
     "name": "tail-eq_of_cons-eq",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -351,7 +351,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.cons-eq-cons@137",
+    "id": "text.TextLemmas.cons-eq-cons",
     "name": "cons-eq-cons",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -383,7 +383,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.length-eq-zero_iff@141",
+    "id": "text.TextLemmas.length-eq-zero_iff",
     "name": "length-eq-zero_iff",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -413,7 +413,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.length-pos_iff@144",
+    "id": "text.TextLemmas.length-pos_iff",
     "name": "length-pos_iff",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -444,7 +444,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.length-eq-one_iff@147",
+    "id": "text.TextLemmas.length-eq-one_iff",
     "name": "length-eq-one_iff",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -477,7 +477,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.length-append@150",
+    "id": "text.TextLemmas.length-append",
     "name": "length-append",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -507,7 +507,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.append_cancel_left@153",
+    "id": "text.TextLemmas.append_cancel_left",
     "name": "append_cancel_left",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -535,7 +535,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.append_cancel_right@156",
+    "id": "text.TextLemmas.append_cancel_right",
     "name": "append_cancel_right",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -563,7 +563,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.cons-ne-nil@159",
+    "id": "text.TextLemmas.cons-ne-nil",
     "name": "cons-ne-nil",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -593,7 +593,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.append-ne-nil_of_right_ne-nil@162",
+    "id": "text.TextLemmas.append-ne-nil_of_right_ne-nil",
     "name": "append-ne-nil_of_right_ne-nil",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -621,7 +621,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.ne-nil_of_length-eq-add-one@165",
+    "id": "text.TextLemmas.ne-nil_of_length-eq-add-one",
     "name": "ne-nil_of_length-eq-add-one",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -653,7 +653,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.concat-ne-nil@168",
+    "id": "text.TextLemmas.concat-ne-nil",
     "name": "concat-ne-nil",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -682,7 +682,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.prefix-append@171",
+    "id": "text.TextLemmas.prefix-append",
     "name": "prefix-append",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -710,7 +710,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.suffix-append@174",
+    "id": "text.TextLemmas.suffix-append",
     "name": "suffix-append",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -738,7 +738,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.nil-suffix@177",
+    "id": "text.TextLemmas.nil-suffix",
     "name": "nil-suffix",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -765,7 +765,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.suffix_refl@180",
+    "id": "text.TextLemmas.suffix_refl",
     "name": "suffix_refl",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -792,7 +792,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.suffix-cons@183",
+    "id": "text.TextLemmas.suffix-cons",
     "name": "suffix-cons",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -821,7 +821,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.IsSuffix-trans@186",
+    "id": "text.TextLemmas.IsSuffix-trans",
     "name": "IsSuffix-trans",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -848,7 +848,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.IsSuffix-length-le@190",
+    "id": "text.TextLemmas.IsSuffix-length-le",
     "name": "IsSuffix-length-le",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -877,7 +877,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.append_inj@193",
+    "id": "text.TextLemmas.append_inj",
     "name": "append_inj",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -907,7 +907,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.IsSuffix-eq_of_length@197",
+    "id": "text.TextLemmas.IsSuffix-eq_of_length",
     "name": "IsSuffix-eq_of_length",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -936,7 +936,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.length-sub-one-lt@200",
+    "id": "text.TextLemmas.length-sub-one-lt",
     "name": "length-sub-one-lt",
     "area": "TextLemmas",
     "module": "text.TextLemmas",
@@ -967,7 +967,7 @@
     }
   },
   {
-    "id": "text.TextLemmas.append-eq-nil_iff@209",
+    "id": "text.TextLemmas.append-eq-nil_iff",
     "name": "append-eq-nil_iff",
     "area": "TextLemmas",
     "module": "text.TextLemmas",

@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join, posix } from "node:path";
-import { signature, type Route, type Upstream } from "./card.ts";
+import { disambiguate, signature, type Route, type Upstream } from "./card.ts";
 import { definitions, harvest, stripComments } from "./harvest.mts";
 import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts";
 
@@ -127,7 +127,7 @@ function publicImports(files: Module[]) {
   };
 }
 
-export function indexUpstream(audit?: Set<string>) {
+export function indexUpstream(audit?: Set<Upstream>) {
   const { files, projects } = modules();
   const checked = audit ? undefined :
     readJson<{ upstream: string; hidden: string[] }>(join(root, "data/unprintable.json"));
@@ -141,15 +141,17 @@ export function indexUpstream(audit?: Set<string>) {
     for (const { name, statement, line, exported, context } of harvest(file.source)) {
       const route = exported && resolve(file, name);
       const card = {
-        id: file.name + "." + name + "@" + line, name, area: file.area, module: file.name,
+        id: file.name + "." + name, name, area: file.area, module: file.name,
         path: file.path, line, ...signature(statement, names), upstream, checked: {}, sources: [], also_proved_by: 0,
       };
+      const declaration: Upstream = route ? { ...card, home: "upstream", ...route } : { ...card, home: "upstream-hidden" };
       if (route && (parameterized || context.some(c => /^mod(?:ule)? _ .+ where$/.test(c)))) {
-        audit?.add(card.id);
+        audit?.add(declaration);
         if (hidden.has(file.name + "." + name)) continue;
       }
-      cards.push(route ? { ...card, home: "upstream", ...route } : { ...card, home: "upstream-hidden" });
+      cards.push(declaration);
     }
   }
+  disambiguate(cards);
   return { cards, projects };
 }

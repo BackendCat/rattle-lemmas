@@ -1,6 +1,6 @@
 [
   {
-    "id": "solver.Order.of_alike@314",
+    "id": "solver.Order.of_alike",
     "name": "of_alike",
     "area": "Order",
     "module": "solver.Order",
@@ -21,7 +21,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.of_beq@326",
+    "id": "solver.Order.of_beq",
     "name": "of_beq",
     "area": "Order",
     "module": "solver.Order",
@@ -42,7 +42,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.of_alike_node@331",
+    "id": "solver.Order.of_alike_node",
     "name": "of_alike_node",
     "area": "Order",
     "module": "solver.Order",
@@ -63,7 +63,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.le_of_eq@380",
+    "id": "solver.Order.le_of_eq",
     "name": "le_of_eq",
     "area": "Order",
     "module": "solver.Order",
@@ -84,7 +84,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.join_ge@384",
+    "id": "solver.Order.join_ge",
     "name": "join_ge",
     "area": "Order",
     "module": "solver.Order",
@@ -106,7 +106,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.meet_le@387",
+    "id": "solver.Order.meet_le",
     "name": "meet_le",
     "area": "Order",
     "module": "solver.Order",
@@ -128,7 +128,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.not-le-join@390",
+    "id": "solver.Order.not-le-join",
     "name": "not-le-join",
     "area": "Order",
     "module": "solver.Order",
@@ -153,7 +153,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.not-meet-le@401",
+    "id": "solver.Order.not-meet-le",
     "name": "not-meet-le",
     "area": "Order",
     "module": "solver.Order",
@@ -178,7 +178,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.sound-link@436",
+    "id": "solver.Order.sound-link",
     "name": "sound-link",
     "area": "Order",
     "module": "solver.Order",
@@ -206,7 +206,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.sound-under@449",
+    "id": "solver.Order.sound-under",
     "name": "sound-under",
     "area": "Order",
     "module": "solver.Order",
@@ -234,7 +234,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.sound-each@462",
+    "id": "solver.Order.sound-each",
     "name": "sound-each",
     "area": "Order",
     "module": "solver.Order",
@@ -265,7 +265,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.sound-at_most@471",
+    "id": "solver.Order.sound-at_most",
     "name": "sound-at_most",
     "area": "Order",
     "module": "solver.Order",
@@ -293,7 +293,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.sound-strictly@489",
+    "id": "solver.Order.sound-strictly",
     "name": "sound-strictly",
     "area": "Order",
     "module": "solver.Order",
@@ -321,7 +321,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.sound-equal@498",
+    "id": "solver.Order.sound-equal",
     "name": "sound-equal",
     "area": "Order",
     "module": "solver.Order",
@@ -349,7 +349,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.provided_of@518",
+    "id": "solver.Order.provided_of",
     "name": "provided_of",
     "area": "Order",
     "module": "solver.Order",
@@ -380,7 +380,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.both_of@524",
+    "id": "solver.Order.both_of",
     "name": "both_of",
     "area": "Order",
     "module": "solver.Order",
@@ -403,7 +403,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.parts_of@527",
+    "id": "solver.Order.parts_of",
     "name": "parts_of",
     "area": "Order",
     "module": "solver.Order",
@@ -430,7 +430,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.laws_of@536",
+    "id": "solver.Order.laws_of",
     "name": "laws_of",
     "area": "Order",
     "module": "solver.Order",
@@ -456,7 +456,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.rule_ind@542",
+    "id": "solver.Order.rule_ind",
     "name": "rule_ind",
     "area": "Order",
     "module": "solver.Order",
@@ -487,7 +487,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.valid-rule_of@554",
+    "id": "solver.Order.valid-rule_of",
     "name": "valid-rule_of",
     "area": "Order",
     "module": "solver.Order",
@@ -515,7 +515,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.valid-rules@576",
+    "id": "solver.Order.valid-rules",
     "name": "valid-rules",
     "area": "Order",
     "module": "solver.Order",
@@ -541,7 +541,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.refuted@580",
+    "id": "solver.Order.refuted",
     "name": "refuted",
     "area": "Order",
     "module": "solver.Order",
@@ -573,7 +573,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Order.of_follows@697",
+    "id": "solver.Order.of_follows",
     "name": "of_follows",
     "area": "Order",
     "module": "solver.Order",

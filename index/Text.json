@@ -1,6 +1,6 @@
 [
   {
-    "id": "text.Text.equal@53",
+    "id": "text.Text.equal",
     "name": "equal",
     "area": "Text",
     "module": "text.Text",
@@ -21,7 +21,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.Text.not_equal@56",
+    "id": "text.Text.not_equal",
     "name": "not_equal",
     "area": "Text",
     "module": "text.Text",
@@ -43,7 +43,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.Text.starts@59",
+    "id": "text.Text.starts",
     "name": "starts",
     "area": "Text",
     "module": "text.Text",
@@ -65,7 +65,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.Text.the_empty_text_starts_with_itself@62",
+    "id": "text.Text.the_empty_text_starts_with_itself",
     "name": "the_empty_text_starts_with_itself",
     "area": "Text",
     "module": "text.Text",
@@ -86,7 +86,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.Text.does_not_start@65",
+    "id": "text.Text.does_not_start",
     "name": "does_not_start",
     "area": "Text",
     "module": "text.Text",
@@ -108,7 +108,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.Text.a_longer_text_starts_none@68",
+    "id": "text.Text.a_longer_text_starts_none",
     "name": "a_longer_text_starts_none",
     "area": "Text",
     "module": "text.Text",
@@ -130,7 +130,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.Text.the_beginning_is_a_boundary@71",
+    "id": "text.Text.the_beginning_is_a_boundary",
     "name": "the_beginning_is_a_boundary",
     "area": "Text",
     "module": "text.Text",
@@ -151,7 +151,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.Text.inside_a_character_is_no_boundary@74",
+    "id": "text.Text.inside_a_character_is_no_boundary",
     "name": "inside_a_character_is_no_boundary",
     "area": "Text",
     "module": "text.Text",
@@ -172,7 +172,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.Text.the_end_is_a_boundary@77",
+    "id": "text.Text.the_end_is_a_boundary",
     "name": "the_end_is_a_boundary",
     "area": "Text",
     "module": "text.Text",
@@ -193,7 +193,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.Text.past_the_end_is_no_boundary@80",
+    "id": "text.Text.past_the_end_is_no_boundary",
     "name": "past_the_end_is_no_boundary",
     "area": "Text",
     "module": "text.Text",
@@ -214,7 +214,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.Text.got@83",
+    "id": "text.Text.got",
     "name": "got",
     "area": "Text",
     "module": "text.Text",
@@ -236,7 +236,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.Text.cut@86",
+    "id": "text.Text.cut",
     "name": "cut",
     "area": "Text",
     "module": "text.Text",
@@ -257,7 +257,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.Text.backward@89",
+    "id": "text.Text.backward",
     "name": "backward",
     "area": "Text",
     "module": "text.Text",
@@ -278,7 +278,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.Text.past_the_end@92",
+    "id": "text.Text.past_the_end",
     "name": "past_the_end",
     "area": "Text",
     "module": "text.Text",
@@ -299,7 +299,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.Text.a_character@95",
+    "id": "text.Text.a_character",
     "name": "a_character",
     "area": "Text",
     "module": "text.Text",
@@ -321,7 +321,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.Text.no_character_at_the_end@98",
+    "id": "text.Text.no_character_at_the_end",
     "name": "no_character_at_the_end",
     "area": "Text",
     "module": "text.Text",
@@ -342,7 +342,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.Text.no_character_inside_one@101",
+    "id": "text.Text.no_character_inside_one",
     "name": "no_character_inside_one",
     "area": "Text",
     "module": "text.Text",
@@ -363,7 +363,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.Text.found@104",
+    "id": "text.Text.found",
     "name": "found",
     "area": "Text",
     "module": "text.Text",
@@ -385,7 +385,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.Text.not_found@107",
+    "id": "text.Text.not_found",
     "name": "not_found",
     "area": "Text",
     "module": "text.Text",
@@ -407,7 +407,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "text.Text.the_empty_text_is_found_in_the_empty_text@110",
+    "id": "text.Text.the_empty_text_is_found_in_the_empty_text",
     "name": "the_empty_text_is_found_in_the_empty_text",
     "area": "Text",
     "module": "text.Text",

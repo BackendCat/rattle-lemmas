@@ -19,7 +19,9 @@ function scanOrder(a: Lemma, b: Lemma): number {
   }
   if ("path" in a) return -1;
   if ("path" in b) return 1;
-  return a.id.localeCompare(b.id, "en", { numeric: true });
+  // Preserve the original tie order independently of display names.
+  const key = (c: Lemma) => c.home === "tactic" ? "answer." + c.fingerprint : c.id;
+  return key(a).localeCompare(key(b), "en", { numeric: true });
 }
 
 export function readIndex(area?: string): Lemma[] {

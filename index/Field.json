@@ -1,6 +1,6 @@
 [
   {
-    "id": "reals.Field.Approximation.sum_le@23",
+    "id": "reals.Field.Approximation.sum_le",
     "name": "sum_le",
     "area": "Field",
     "module": "reals.Field.Approximation",
@@ -22,7 +22,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Approximation.more@28",
+    "id": "reals.Field.Approximation.more",
     "name": "more",
     "area": "Field",
     "module": "reals.Field.Approximation",
@@ -44,7 +44,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Approximation.glue@42",
+    "id": "reals.Field.Approximation.glue",
     "name": "glue",
     "area": "Field",
     "module": "reals.Field.Approximation",
@@ -66,7 +66,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.CompleteField.Archimedean_prop@145",
+    "id": "reals.Field.CompleteField.Archimedean_prop",
     "name": "Archimedean_prop",
     "area": "Field",
     "module": "reals.Field.CompleteField",
@@ -95,7 +95,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.add_assoc@21",
+    "id": "reals.Field.FieldLaws.add_assoc",
     "name": "add_assoc",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -123,7 +123,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.add_comm@25",
+    "id": "reals.Field.FieldLaws.add_comm",
     "name": "add_comm",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -151,7 +151,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.add-zero@29",
+    "id": "reals.Field.FieldLaws.add-zero",
     "name": "add-zero",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -180,7 +180,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.add-neg@33",
+    "id": "reals.Field.FieldLaws.add-neg",
     "name": "add-neg",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -210,7 +210,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.mul_assoc@37",
+    "id": "reals.Field.FieldLaws.mul_assoc",
     "name": "mul_assoc",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -238,7 +238,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.mul_comm@41",
+    "id": "reals.Field.FieldLaws.mul_comm",
     "name": "mul_comm",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -266,7 +266,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.mul-one@45",
+    "id": "reals.Field.FieldLaws.mul-one",
     "name": "mul-one",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -295,7 +295,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.mul-add@49",
+    "id": "reals.Field.FieldLaws.mul-add",
     "name": "mul-add",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -324,7 +324,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.mul-inv@53",
+    "id": "reals.Field.FieldLaws.mul-inv",
     "name": "mul-inv",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -356,7 +356,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.rat-add@61",
+    "id": "reals.Field.FieldLaws.rat-add",
     "name": "rat-add",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -387,7 +387,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.rat-mul@65",
+    "id": "reals.Field.FieldLaws.rat-mul",
     "name": "rat-mul",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -418,7 +418,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.<_prop@69",
+    "id": "reals.Field.FieldLaws.<_prop",
     "name": "<_prop",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -446,7 +446,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.<_irrefl@73",
+    "id": "reals.Field.FieldLaws.<_irrefl",
     "name": "<_irrefl",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -474,7 +474,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.<_trans@77",
+    "id": "reals.Field.FieldLaws.<_trans",
     "name": "<_trans",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -501,7 +501,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.<_cotrans@81",
+    "id": "reals.Field.FieldLaws.<_cotrans",
     "name": "<_cotrans",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -531,7 +531,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.≤_prop@85",
+    "id": "reals.Field.FieldLaws.≤_prop",
     "name": "≤_prop",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -559,7 +559,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.≤_iff@89",
+    "id": "reals.Field.FieldLaws.≤_iff",
     "name": "≤_iff",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -589,7 +589,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.≤_antisymm@93",
+    "id": "reals.Field.FieldLaws.≤_antisymm",
     "name": "≤_antisymm",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -617,7 +617,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.add-lt-add@97",
+    "id": "reals.Field.FieldLaws.add-lt-add",
     "name": "add-lt-add",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -646,7 +646,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.mul-lt-mul@101",
+    "id": "reals.Field.FieldLaws.mul-lt-mul",
     "name": "mul-lt-mul",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -675,7 +675,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.max-le@105",
+    "id": "reals.Field.FieldLaws.max-le",
     "name": "max-le",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -705,7 +705,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.le-min@109",
+    "id": "reals.Field.FieldLaws.le-min",
     "name": "le-min",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -735,7 +735,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.lt_of_add@113",
+    "id": "reals.Field.FieldLaws.lt_of_add",
     "name": "lt_of_add",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -767,7 +767,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.≤_of_not-lt@120",
+    "id": "reals.Field.FieldLaws.≤_of_not-lt",
     "name": "≤_of_not-lt",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -796,7 +796,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.not-lt_of_≤@123",
+    "id": "reals.Field.FieldLaws.not-lt_of_≤",
     "name": "not-lt_of_≤",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -825,7 +825,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.not-≤_of_<@126",
+    "id": "reals.Field.FieldLaws.not-≤_of_<",
     "name": "not-≤_of_<",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -854,7 +854,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.≤_refl@129",
+    "id": "reals.Field.FieldLaws.≤_refl",
     "name": "≤_refl",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -881,7 +881,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.≤_of_<@132",
+    "id": "reals.Field.FieldLaws.≤_of_<",
     "name": "≤_of_<",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -909,7 +909,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.<_of_<_of_≤@135",
+    "id": "reals.Field.FieldLaws.<_of_<_of_≤",
     "name": "<_of_<_of_≤",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -937,7 +937,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.<_of_≤_of_<@140",
+    "id": "reals.Field.FieldLaws.<_of_≤_of_<",
     "name": "<_of_≤_of_<",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -965,7 +965,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.≤_trans@145",
+    "id": "reals.Field.FieldLaws.≤_trans",
     "name": "≤_trans",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -992,7 +992,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.≤_stable@148",
+    "id": "reals.Field.FieldLaws.≤_stable",
     "name": "≤_stable",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1020,7 +1020,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.≤_of_not-≤@151",
+    "id": "reals.Field.FieldLaws.≤_of_not-≤",
     "name": "≤_of_not-≤",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1048,7 +1048,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.mul-zero@154",
+    "id": "reals.Field.FieldLaws.mul-zero",
     "name": "mul-zero",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1077,7 +1077,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.mul-pos@163",
+    "id": "reals.Field.FieldLaws.mul-pos",
     "name": "mul-pos",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1106,7 +1106,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.mul_nonneg@166",
+    "id": "reals.Field.FieldLaws.mul_nonneg",
     "name": "mul_nonneg",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1135,7 +1135,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.rat-lt@180",
+    "id": "reals.Field.FieldLaws.rat-lt",
     "name": "rat-lt",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1166,7 +1166,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.rat_mono@184",
+    "id": "reals.Field.FieldLaws.rat_mono",
     "name": "rat_mono",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1196,7 +1196,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.rat-pos@187",
+    "id": "reals.Field.FieldLaws.rat-pos",
     "name": "rat-pos",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1228,7 +1228,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.rat_reflects@190",
+    "id": "reals.Field.FieldLaws.rat_reflects",
     "name": "rat_reflects",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1258,7 +1258,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.add_mono@193",
+    "id": "reals.Field.FieldLaws.add_mono",
     "name": "add_mono",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1286,7 +1286,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.mul-not-≤@196",
+    "id": "reals.Field.FieldLaws.mul-not-≤",
     "name": "mul-not-≤",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1316,7 +1316,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.max-eq_right@200",
+    "id": "reals.Field.FieldLaws.max-eq_right",
     "name": "max-eq_right",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1345,7 +1345,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.max-eq_left@204",
+    "id": "reals.Field.FieldLaws.max-eq_left",
     "name": "max-eq_left",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1374,7 +1374,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.min-eq_left@208",
+    "id": "reals.Field.FieldLaws.min-eq_left",
     "name": "min-eq_left",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1403,7 +1403,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.min-eq_right@212",
+    "id": "reals.Field.FieldLaws.min-eq_right",
     "name": "min-eq_right",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1432,7 +1432,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.add_left_comm@255",
+    "id": "reals.Field.FieldLaws.add_left_comm",
     "name": "add_left_comm",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1460,7 +1460,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.mul_left_comm@258",
+    "id": "reals.Field.FieldLaws.mul_left_comm",
     "name": "mul_left_comm",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1488,7 +1488,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.zero-add@261",
+    "id": "reals.Field.FieldLaws.zero-add",
     "name": "zero-add",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1517,7 +1517,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.one-mul@264",
+    "id": "reals.Field.FieldLaws.one-mul",
     "name": "one-mul",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1546,7 +1546,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.zero-mul@267",
+    "id": "reals.Field.FieldLaws.zero-mul",
     "name": "zero-mul",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1575,7 +1575,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.add-mul@270",
+    "id": "reals.Field.FieldLaws.add-mul",
     "name": "add-mul",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1604,7 +1604,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.add_right_cancel@273",
+    "id": "reals.Field.FieldLaws.add_right_cancel",
     "name": "add_right_cancel",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1632,7 +1632,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.fold-add@276",
+    "id": "reals.Field.FieldLaws.fold-add",
     "name": "fold-add",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1665,7 +1665,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.fold-mul@280",
+    "id": "reals.Field.FieldLaws.fold-mul",
     "name": "fold-mul",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1698,7 +1698,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.fold-neg@284",
+    "id": "reals.Field.FieldLaws.fold-neg",
     "name": "fold-neg",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1731,7 +1731,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.fold-rat@287",
+    "id": "reals.Field.FieldLaws.fold-rat",
     "name": "fold-rat",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1764,7 +1764,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.fold-≤@290",
+    "id": "reals.Field.FieldLaws.fold-≤",
     "name": "fold-≤",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1801,7 +1801,7 @@
     }
   },
   {
-    "id": "reals.Field.FieldLaws.<_of_gap@298",
+    "id": "reals.Field.FieldLaws.<_of_gap",
     "name": "<_of_gap",
     "area": "Field",
     "module": "reals.Field.FieldLaws",
@@ -1831,7 +1831,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.apart_of_mul@25",
+    "id": "reals.Field.RatField.apart_of_mul",
     "name": "apart_of_mul",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -1863,7 +1863,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.go@31",
+    "id": "reals.Field.RatField.go",
     "name": "go",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -1886,7 +1886,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.RatField.<_cotrans@36",
+    "id": "reals.Field.RatField.<_cotrans",
     "name": "<_cotrans",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -1916,7 +1916,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.add-lt-add@42",
+    "id": "reals.Field.RatField.add-lt-add",
     "name": "add-lt-add",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -1945,7 +1945,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.forth@45",
+    "id": "reals.Field.RatField.forth",
     "name": "forth",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -1965,7 +1965,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.RatField.back@48",
+    "id": "reals.Field.RatField.back",
     "name": "back",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -1985,7 +1985,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.RatField.mul-lt-mul@51",
+    "id": "reals.Field.RatField.mul-lt-mul",
     "name": "mul-lt-mul",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -2014,7 +2014,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.rat_self@102",
+    "id": "reals.Field.RatField.rat_self",
     "name": "rat_self",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -2043,7 +2043,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.rat-add@115",
+    "id": "reals.Field.RatField.rat-add",
     "name": "rat-add",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -2073,7 +2073,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.rat-mul@119",
+    "id": "reals.Field.RatField.rat-mul",
     "name": "rat-mul",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -2103,7 +2103,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.rat-neg@123",
+    "id": "reals.Field.RatField.rat-neg",
     "name": "rat-neg",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -2133,7 +2133,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.rat-lt@127",
+    "id": "reals.Field.RatField.rat-lt",
     "name": "rat-lt",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -2163,7 +2163,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.rat-le@131",
+    "id": "reals.Field.RatField.rat-le",
     "name": "rat-le",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -2193,7 +2193,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.rat-rat@136",
+    "id": "reals.Field.RatField.rat-rat",
     "name": "rat-rat",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -2222,7 +2222,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.rat-sub@139",
+    "id": "reals.Field.RatField.rat-sub",
     "name": "rat-sub",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -2252,7 +2252,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.rat-^@142",
+    "id": "reals.Field.RatField.rat-^",
     "name": "rat-^",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -2283,7 +2283,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.rat-max@146",
+    "id": "reals.Field.RatField.rat-max",
     "name": "rat-max",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -2313,7 +2313,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.rat-min@156",
+    "id": "reals.Field.RatField.rat-min",
     "name": "rat-min",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -2343,7 +2343,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.rat-abs@166",
+    "id": "reals.Field.RatField.rat-abs",
     "name": "rat-abs",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -2373,7 +2373,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.rat-#@169",
+    "id": "reals.Field.RatField.rat-#",
     "name": "rat-#",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -2403,7 +2403,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.rat-inv@173",
+    "id": "reals.Field.RatField.rat-inv",
     "name": "rat-inv",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -2435,7 +2435,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.rat-sum@178",
+    "id": "reals.Field.RatField.rat-sum",
     "name": "rat-sum",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -2466,7 +2466,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.rat-≤±@183",
+    "id": "reals.Field.RatField.rat-≤±",
     "name": "rat-≤±",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -2496,7 +2496,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.near@187",
+    "id": "reals.Field.RatField.near",
     "name": "near",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -2519,7 +2519,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.RatField.Converges-rat@191",
+    "id": "reals.Field.RatField.Converges-rat",
     "name": "Converges-rat",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -2550,7 +2550,7 @@
     }
   },
   {
-    "id": "reals.Field.RatField.Cauchy-rat@196",
+    "id": "reals.Field.RatField.Cauchy-rat",
     "name": "Cauchy-rat",
     "area": "Field",
     "module": "reals.Field.RatField",
@@ -2581,7 +2581,7 @@
     }
   },
   {
-    "id": "reals.Field.Sequence.Converges-const@32",
+    "id": "reals.Field.Sequence.Converges-const",
     "name": "Converges-const",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -2609,7 +2609,7 @@
     }
   },
   {
-    "id": "reals.Field.Sequence.Converges-add@35",
+    "id": "reals.Field.Sequence.Converges-add",
     "name": "Converges-add",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -2639,7 +2639,7 @@
     }
   },
   {
-    "id": "reals.Field.Sequence.go@43",
+    "id": "reals.Field.Sequence.go~06de2f6701",
     "name": "go",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -2664,7 +2664,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sequence.Converges-neg@50",
+    "id": "reals.Field.Sequence.Converges-neg",
     "name": "Converges-neg",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -2694,7 +2694,7 @@
     }
   },
   {
-    "id": "reals.Field.Sequence.turn@53",
+    "id": "reals.Field.Sequence.turn",
     "name": "turn",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -2716,7 +2716,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sequence.Converges-sub@58",
+    "id": "reals.Field.Sequence.Converges-sub",
     "name": "Converges-sub",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -2746,7 +2746,7 @@
     }
   },
   {
-    "id": "reals.Field.Sequence.Converges-later@63",
+    "id": "reals.Field.Sequence.Converges-later",
     "name": "Converges-later",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -2776,7 +2776,7 @@
     }
   },
   {
-    "id": "reals.Field.Sequence.Converges-shift@69",
+    "id": "reals.Field.Sequence.Converges-shift",
     "name": "Converges-shift",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -2806,7 +2806,7 @@
     }
   },
   {
-    "id": "reals.Field.Sequence.Converges-of_tail@72",
+    "id": "reals.Field.Sequence.Converges-of_tail",
     "name": "Converges-of_tail",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -2836,7 +2836,7 @@
     }
   },
   {
-    "id": "reals.Field.Sequence.squeeze@79",
+    "id": "reals.Field.Sequence.squeeze",
     "name": "squeeze",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -2867,7 +2867,7 @@
     }
   },
   {
-    "id": "reals.Field.Sequence.between@87",
+    "id": "reals.Field.Sequence.between",
     "name": "between",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -2889,7 +2889,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sequence.powers_fall@97",
+    "id": "reals.Field.Sequence.powers_fall",
     "name": "powers_fall",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -2917,7 +2917,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sequence.base@100",
+    "id": "reals.Field.Sequence.base",
     "name": "base",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -2942,7 +2942,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sequence.step@105",
+    "id": "reals.Field.Sequence.step",
     "name": "step",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -2967,7 +2967,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sequence.Converges-unit_fraction@117",
+    "id": "reals.Field.Sequence.Converges-unit_fraction",
     "name": "Converges-unit_fraction",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -2999,7 +2999,7 @@
     }
   },
   {
-    "id": "reals.Field.Sequence.go@123",
+    "id": "reals.Field.Sequence.go~ca1c77c8ba",
     "name": "go",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -3022,7 +3022,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sequence.Converges-within@130",
+    "id": "reals.Field.Sequence.Converges-within",
     "name": "Converges-within",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -3060,7 +3060,7 @@
     }
   },
   {
-    "id": "reals.Field.Sequence.nearly@150",
+    "id": "reals.Field.Sequence.nearly",
     "name": "nearly",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -3085,7 +3085,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sequence.late@155",
+    "id": "reals.Field.Sequence.late",
     "name": "late",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -3115,7 +3115,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sequence.Converges-unique@160",
+    "id": "reals.Field.Sequence.Converges-unique",
     "name": "Converges-unique",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -3146,7 +3146,7 @@
     }
   },
   {
-    "id": "reals.Field.Sequence.back@163",
+    "id": "reals.Field.Sequence.back",
     "name": "back",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -3169,7 +3169,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sequence.below@166",
+    "id": "reals.Field.Sequence.below",
     "name": "below",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -3192,7 +3192,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sequence.Converges-le@172",
+    "id": "reals.Field.Sequence.Converges-le",
     "name": "Converges-le",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -3223,7 +3223,7 @@
     }
   },
   {
-    "id": "reals.Field.Sequence.go@180",
+    "id": "reals.Field.Sequence.go~21524f2534",
     "name": "go",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -3249,7 +3249,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sequence.Converges-mul@185",
+    "id": "reals.Field.Sequence.Converges-mul",
     "name": "Converges-mul",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -3280,7 +3280,7 @@
     }
   },
   {
-    "id": "reals.Field.Sequence.split@201",
+    "id": "reals.Field.Sequence.split",
     "name": "split",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -3304,7 +3304,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sequence.gather@204",
+    "id": "reals.Field.Sequence.gather",
     "name": "gather",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -3329,7 +3329,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sequence.Converges-^@217",
+    "id": "reals.Field.Sequence.Converges-^",
     "name": "Converges-^",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -3363,7 +3363,7 @@
     }
   },
   {
-    "id": "reals.Field.Sequence.less_zero@230",
+    "id": "reals.Field.Sequence.less_zero",
     "name": "less_zero",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -3386,7 +3386,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sequence.small@234",
+    "id": "reals.Field.Sequence.small",
     "name": "small",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -3412,7 +3412,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sequence.limit_prop@251",
+    "id": "reals.Field.Sequence.limit_prop",
     "name": "limit_prop",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -3444,7 +3444,7 @@
     }
   },
   {
-    "id": "reals.Field.Sequence.Complete_prop@254",
+    "id": "reals.Field.Sequence.Complete_prop",
     "name": "Complete_prop",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -3474,7 +3474,7 @@
     }
   },
   {
-    "id": "reals.Field.Sequence.Converges-lim@262",
+    "id": "reals.Field.Sequence.Converges-lim",
     "name": "Converges-lim",
     "area": "Field",
     "module": "reals.Field.Sequence",
@@ -3506,7 +3506,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.≤_of_≡@37",
+    "id": "reals.Field.Size.≤_of_≡",
     "name": "≤_of_≡",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -3535,7 +3535,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.≡_stable@40",
+    "id": "reals.Field.Size.≡_stable",
     "name": "≡_stable",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -3564,7 +3564,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.≤±_stable@45",
+    "id": "reals.Field.Size.≤±_stable",
     "name": "≤±_stable",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -3593,7 +3593,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.≤±_nonneg@51",
+    "id": "reals.Field.Size.≤±_nonneg",
     "name": "≤±_nonneg",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -3623,7 +3623,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.≤±_self@55",
+    "id": "reals.Field.Size.≤±_self",
     "name": "≤±_self",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -3653,7 +3653,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.≤±_more@61",
+    "id": "reals.Field.Size.≤±_more",
     "name": "≤±_more",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -3682,7 +3682,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.≤±-add@70",
+    "id": "reals.Field.Size.≤±-add",
     "name": "≤±-add",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -3711,7 +3711,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.≤±-neg@79",
+    "id": "reals.Field.Size.≤±-neg",
     "name": "≤±-neg",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -3740,7 +3740,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.≤±-mul@86",
+    "id": "reals.Field.Size.≤±-mul",
     "name": "≤±-mul",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -3769,7 +3769,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.≤±-abs@99",
+    "id": "reals.Field.Size.≤±-abs",
     "name": "≤±-abs",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -3798,7 +3798,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.turn@102",
+    "id": "reals.Field.Size.turn~ed49ac5de6",
     "name": "turn",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -3819,7 +3819,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Size.abs-≤@105",
+    "id": "reals.Field.Size.abs-≤",
     "name": "abs-≤",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -3849,7 +3849,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.turn@108",
+    "id": "reals.Field.Size.turn~51b63df21f",
     "name": "turn",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -3870,7 +3870,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Size.≤±_of_abs-≤@111",
+    "id": "reals.Field.Size.≤±_of_abs-≤",
     "name": "≤±_of_abs-≤",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -3900,7 +3900,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.≤±-sub_self@114",
+    "id": "reals.Field.Size.≤±-sub_self",
     "name": "≤±-sub_self",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -3931,7 +3931,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.≤±-sub_comm@119",
+    "id": "reals.Field.Size.≤±-sub_comm",
     "name": "≤±-sub_comm",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -3960,7 +3960,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.≤±_of_halves@125",
+    "id": "reals.Field.Size.≤±_of_halves",
     "name": "≤±_of_halves",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -3992,7 +3992,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.≤±_of_≤-add@132",
+    "id": "reals.Field.Size.≤±_of_≤-add",
     "name": "≤±_of_≤-add",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4023,7 +4023,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.≤_of_sub_nonpos@142",
+    "id": "reals.Field.Size.≤_of_sub_nonpos",
     "name": "≤_of_sub_nonpos",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4053,7 +4053,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.sub-add-≤@146",
+    "id": "reals.Field.Size.sub-add-≤",
     "name": "sub-add-≤",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4083,7 +4083,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.neg-add-≤@149",
+    "id": "reals.Field.Size.neg-add-≤",
     "name": "neg-add-≤",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4114,7 +4114,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.not-≤-sub@152",
+    "id": "reals.Field.Size.not-≤-sub",
     "name": "not-≤-sub",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4146,7 +4146,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.eq-zero_of_neg@157",
+    "id": "reals.Field.Size.eq-zero_of_neg",
     "name": "eq-zero_of_neg",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4176,7 +4176,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.add_nonneg@162",
+    "id": "reals.Field.Size.add_nonneg",
     "name": "add_nonneg",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4206,7 +4206,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.add-le-add@166",
+    "id": "reals.Field.Size.add-le-add",
     "name": "add-le-add",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4235,7 +4235,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.mul-neg@169",
+    "id": "reals.Field.Size.mul-neg",
     "name": "mul-neg",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4265,7 +4265,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.neg-mul@172",
+    "id": "reals.Field.Size.neg-mul",
     "name": "neg-mul",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4295,7 +4295,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.mul-sub@175",
+    "id": "reals.Field.Size.mul-sub",
     "name": "mul-sub",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4325,7 +4325,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.square_nonneg@178",
+    "id": "reals.Field.Size.square_nonneg",
     "name": "square_nonneg",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4355,7 +4355,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.≤±-square@183",
+    "id": "reals.Field.Size.≤±-square",
     "name": "≤±-square",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4384,7 +4384,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.≤±-one_plus_square@186",
+    "id": "reals.Field.Size.≤±-one_plus_square",
     "name": "≤±-one_plus_square",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4415,7 +4415,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.≤±-zero@192",
+    "id": "reals.Field.Size.≤±-zero",
     "name": "≤±-zero",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4445,7 +4445,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.mul_mono@196",
+    "id": "reals.Field.Size.mul_mono",
     "name": "mul_mono",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4475,7 +4475,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.mul_cancel@200",
+    "id": "reals.Field.Size.mul_cancel",
     "name": "mul_cancel",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4506,7 +4506,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.≤±_cancel@209",
+    "id": "reals.Field.Size.≤±_cancel",
     "name": "≤±_cancel",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4537,7 +4537,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.zero-≤-one@219",
+    "id": "reals.Field.Size.zero-≤-one",
     "name": "zero-≤-one",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4567,7 +4567,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.^_nonneg@223",
+    "id": "reals.Field.Size.^_nonneg",
     "name": "^_nonneg",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4598,7 +4598,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.≤±-^@227",
+    "id": "reals.Field.Size.≤±-^",
     "name": "≤±-^",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4628,7 +4628,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.^-le-one@231",
+    "id": "reals.Field.Size.^-le-one",
     "name": "^-le-one",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4660,7 +4660,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.^-add@240",
+    "id": "reals.Field.Size.^-add",
     "name": "^-add",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4692,7 +4692,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.whole-add@250",
+    "id": "reals.Field.Size.whole-add",
     "name": "whole-add",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4724,7 +4724,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.whole-mul@253",
+    "id": "reals.Field.Size.whole-mul",
     "name": "whole-mul",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4756,7 +4756,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.whole-suc@256",
+    "id": "reals.Field.Size.whole-suc",
     "name": "whole-suc",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4789,7 +4789,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.whole_mono@260",
+    "id": "reals.Field.Size.whole_mono",
     "name": "whole_mono",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4820,7 +4820,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.whole_nonneg@263",
+    "id": "reals.Field.Size.whole_nonneg",
     "name": "whole_nonneg",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4851,7 +4851,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.whole-pos@266",
+    "id": "reals.Field.Size.whole-pos",
     "name": "whole-pos",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4883,7 +4883,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.½-pos@269",
+    "id": "reals.Field.Size.½-pos",
     "name": "½-pos",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4913,7 +4913,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.½_nonneg@272",
+    "id": "reals.Field.Size.½_nonneg",
     "name": "½_nonneg",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4943,7 +4943,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.halved@276",
+    "id": "reals.Field.Size.halved",
     "name": "halved",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -4969,7 +4969,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Size.halves_fall@289",
+    "id": "reals.Field.Size.halves_fall",
     "name": "halves_fall",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -5004,7 +5004,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.^_mono@296",
+    "id": "reals.Field.Size.^_mono",
     "name": "^_mono",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -5035,7 +5035,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.whole-^@308",
+    "id": "reals.Field.Size.whole-^",
     "name": "whole-^",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -5067,7 +5067,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.bernoulli@315",
+    "id": "reals.Field.Size.bernoulli",
     "name": "bernoulli",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -5102,7 +5102,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.base@318",
+    "id": "reals.Field.Size.base",
     "name": "base",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -5126,7 +5126,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Size.step@322",
+    "id": "reals.Field.Size.step",
     "name": "step",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -5151,7 +5151,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Size.≤_of_small@328",
+    "id": "reals.Field.Size.≤_of_small",
     "name": "≤_of_small",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -5185,7 +5185,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.below_whole@332",
+    "id": "reals.Field.Size.below_whole",
     "name": "below_whole",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -5219,7 +5219,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.part@342",
+    "id": "reals.Field.Size.part",
     "name": "part",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -5256,7 +5256,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.go@349",
+    "id": "reals.Field.Size.go~9742524af1",
     "name": "go",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -5279,7 +5279,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Size.halves_pass@356",
+    "id": "reals.Field.Size.halves_pass",
     "name": "halves_pass",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -5317,7 +5317,7 @@
     }
   },
   {
-    "id": "reals.Field.Size.go@366",
+    "id": "reals.Field.Size.go~f489bff5b8",
     "name": "go",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -5341,7 +5341,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Size.below_halves@376",
+    "id": "reals.Field.Size.below_halves",
     "name": "below_halves",
     "area": "Field",
     "module": "reals.Field.Size",
@@ -5375,7 +5375,7 @@
     }
   },
   {
-    "id": "reals.Field.Solve.identity@60",
+    "id": "reals.Field.Solve.identity",
     "name": "identity",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5398,7 +5398,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.product@63",
+    "id": "reals.Field.Solve.product",
     "name": "product",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5419,7 +5419,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.products@67",
+    "id": "reals.Field.Solve.products",
     "name": "products",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5441,7 +5441,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.by_a_square@72",
+    "id": "reals.Field.Solve.by_a_square",
     "name": "by_a_square",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5462,7 +5462,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.two_sided@77",
+    "id": "reals.Field.Solve.two_sided",
     "name": "two_sided",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5483,7 +5483,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.no_fact@82",
+    "id": "reals.Field.Solve.no_fact",
     "name": "no_fact",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5504,7 +5504,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.cancel@86",
+    "id": "reals.Field.Solve.cancel",
     "name": "cancel",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5525,7 +5525,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.cancel_inv@92",
+    "id": "reals.Field.Solve.cancel_inv",
     "name": "cancel_inv",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5548,7 +5548,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.atoms@98",
+    "id": "reals.Field.Solve.atoms",
     "name": "atoms",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5570,7 +5570,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.power@105",
+    "id": "reals.Field.Solve.power",
     "name": "power",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5594,7 +5594,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.weak@112",
+    "id": "reals.Field.Solve.weak",
     "name": "weak",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5616,7 +5616,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.from_<@118",
+    "id": "reals.Field.Solve.from_<",
     "name": "from_<",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5639,7 +5639,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.middle@124",
+    "id": "reals.Field.Solve.middle",
     "name": "middle",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5661,7 +5661,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.grows@129",
+    "id": "reals.Field.Solve.grows",
     "name": "grows",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5683,7 +5683,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.sorted@135",
+    "id": "reals.Field.Solve.sorted",
     "name": "sorted",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5703,7 +5703,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.closed@140",
+    "id": "reals.Field.Solve.closed",
     "name": "closed",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5726,7 +5726,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.closed_≤@143",
+    "id": "reals.Field.Solve.closed_≤",
     "name": "closed_≤",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5749,7 +5749,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.closed_<@147",
+    "id": "reals.Field.Solve.closed_<",
     "name": "closed_<",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5771,7 +5771,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.long_power@154",
+    "id": "reals.Field.Solve.long_power",
     "name": "long_power",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5794,7 +5794,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.count@159",
+    "id": "reals.Field.Solve.count",
     "name": "count",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5817,7 +5817,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.at_ℚ@165",
+    "id": "reals.Field.Solve.at_ℚ",
     "name": "at_ℚ",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5838,7 +5838,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.step_up@170",
+    "id": "reals.Field.Solve.step_up",
     "name": "step_up",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5860,7 +5860,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.go@173",
+    "id": "reals.Field.Solve.go",
     "name": "go",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5881,7 +5881,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Solve.sixths@178",
+    "id": "reals.Field.Solve.sixths",
     "name": "sixths",
     "area": "Field",
     "module": "reals.Field.Solve",
@@ -5901,7 +5901,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Stable.¬_stable@13",
+    "id": "reals.Field.Stable.¬_stable",
     "name": "¬_stable",
     "area": "Field",
     "module": "reals.Field.Stable",
@@ -5928,7 +5928,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.whole-suc-pos@33",
+    "id": "reals.Field.Strict.whole-suc-pos",
     "name": "whole-suc-pos",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -5960,7 +5960,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.zero-lt-one@36",
+    "id": "reals.Field.Strict.zero-lt-one",
     "name": "zero-lt-one",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -5990,7 +5990,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.#_prop@40",
+    "id": "reals.Field.Strict.#_prop",
     "name": "#_prop",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6019,7 +6019,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.^-pos@52",
+    "id": "reals.Field.Strict.^-pos",
     "name": "^-pos",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6050,7 +6050,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.sub-pos@56",
+    "id": "reals.Field.Strict.sub-pos",
     "name": "sub-pos",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6080,7 +6080,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.<_of_same_gap@60",
+    "id": "reals.Field.Strict.<_of_same_gap",
     "name": "<_of_same_gap",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6111,7 +6111,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.pos_of_apart@67",
+    "id": "reals.Field.Strict.pos_of_apart",
     "name": "pos_of_apart",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6142,7 +6142,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.pos_of_mul-pos@71",
+    "id": "reals.Field.Strict.pos_of_mul-pos",
     "name": "pos_of_mul-pos",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6173,7 +6173,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.go@76",
+    "id": "reals.Field.Strict.go~9e56709d21",
     "name": "go",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6197,7 +6197,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Strict.<_of_part_of_gap@82",
+    "id": "reals.Field.Strict.<_of_part_of_gap",
     "name": "<_of_part_of_gap",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6230,7 +6230,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.go@88",
+    "id": "reals.Field.Strict.go~a621eb4f67",
     "name": "go",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6252,7 +6252,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Strict.square-pos@91",
+    "id": "reals.Field.Strict.square-pos",
     "name": "square-pos",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6283,7 +6283,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.go@94",
+    "id": "reals.Field.Strict.go~e92810ce1c",
     "name": "go",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6306,7 +6306,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Strict.go@101",
+    "id": "reals.Field.Strict.go~3cfc9c5d44",
     "name": "go",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6328,7 +6328,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Strict.add-lt-add_of_<_of_≤@106",
+    "id": "reals.Field.Strict.add-lt-add_of_<_of_≤",
     "name": "add-lt-add_of_<_of_≤",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6358,7 +6358,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.inv-pos@111",
+    "id": "reals.Field.Strict.inv-pos",
     "name": "inv-pos",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6389,7 +6389,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.go@116",
+    "id": "reals.Field.Strict.go~db86a804bd",
     "name": "go",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6414,7 +6414,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Strict.inv_unique@120",
+    "id": "reals.Field.Strict.inv_unique",
     "name": "inv_unique",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6447,7 +6447,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.go@123",
+    "id": "reals.Field.Strict.go~1bc7eefbfb",
     "name": "go",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6469,7 +6469,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Strict.inv_irrelevant@130",
+    "id": "reals.Field.Strict.inv_irrelevant",
     "name": "inv_irrelevant",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6500,7 +6500,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.inv_anti@133",
+    "id": "reals.Field.Strict.inv_anti",
     "name": "inv_anti",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6532,7 +6532,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.go@138",
+    "id": "reals.Field.Strict.go~0e669ca4b2",
     "name": "go",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6556,7 +6556,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Strict.inv-lt-inv@145",
+    "id": "reals.Field.Strict.inv-lt-inv",
     "name": "inv-lt-inv",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6587,7 +6587,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.go@152",
+    "id": "reals.Field.Strict.go~199de012e6",
     "name": "go",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6612,7 +6612,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Strict.lt_of_mul-lt-mul@157",
+    "id": "reals.Field.Strict.lt_of_mul-lt-mul",
     "name": "lt_of_mul-lt-mul",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6642,7 +6642,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.cancel@162",
+    "id": "reals.Field.Strict.cancel",
     "name": "cancel",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6667,7 +6667,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Strict.not-<-max@166",
+    "id": "reals.Field.Strict.not-<-max",
     "name": "not-<-max",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6689,7 +6689,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Strict.not-min-<@171",
+    "id": "reals.Field.Strict.not-min-<",
     "name": "not-min-<",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6711,7 +6711,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Strict.max-<@176",
+    "id": "reals.Field.Strict.max-<",
     "name": "max-<",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6740,7 +6740,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.<-min@184",
+    "id": "reals.Field.Strict.<-min",
     "name": "<-min",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6769,7 +6769,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.<-max@192",
+    "id": "reals.Field.Strict.<-max",
     "name": "<-max",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6801,7 +6801,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.min-<@200",
+    "id": "reals.Field.Strict.min-<",
     "name": "min-<",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6833,7 +6833,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.clamp-≤@212",
+    "id": "reals.Field.Strict.clamp-≤",
     "name": "clamp-≤",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6862,7 +6862,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.≤-clamp@217",
+    "id": "reals.Field.Strict.≤-clamp",
     "name": "≤-clamp",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6891,7 +6891,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.clamp_inside@227",
+    "id": "reals.Field.Strict.clamp_inside",
     "name": "clamp_inside",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6921,7 +6921,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.extend_inside@235",
+    "id": "reals.Field.Strict.extend_inside",
     "name": "extend_inside",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6952,7 +6952,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.clamp-≤-add@244",
+    "id": "reals.Field.Strict.clamp-≤-add",
     "name": "clamp-≤-add",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6975,7 +6975,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Strict.more@254",
+    "id": "reals.Field.Strict.more",
     "name": "more",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -6997,7 +6997,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Strict.less@258",
+    "id": "reals.Field.Strict.less",
     "name": "less",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -7019,7 +7019,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Strict.over'@262",
+    "id": "reals.Field.Strict.over'",
     "name": "over'",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -7041,7 +7041,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Strict.back@265",
+    "id": "reals.Field.Strict.back",
     "name": "back",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -7063,7 +7063,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Strict.clamp_mono@268",
+    "id": "reals.Field.Strict.clamp_mono",
     "name": "clamp_mono",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -7092,7 +7092,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.add@271",
+    "id": "reals.Field.Strict.add",
     "name": "add",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -7114,7 +7114,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Strict.drop@274",
+    "id": "reals.Field.Strict.drop",
     "name": "drop",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -7136,7 +7136,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Strict.clamp_lipschitz@277",
+    "id": "reals.Field.Strict.clamp_lipschitz",
     "name": "clamp_lipschitz",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -7166,7 +7166,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.split@283",
+    "id": "reals.Field.Strict.split",
     "name": "split",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -7190,7 +7190,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Strict.positive_below@289",
+    "id": "reals.Field.Strict.positive_below",
     "name": "positive_below",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -7227,7 +7227,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.just_above@292",
+    "id": "reals.Field.Strict.just_above",
     "name": "just_above",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -7265,7 +7265,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.go@297",
+    "id": "reals.Field.Strict.go~ac6fa6d375",
     "name": "go",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -7289,7 +7289,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Strict.just_below@302",
+    "id": "reals.Field.Strict.just_below",
     "name": "just_below",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -7327,7 +7327,7 @@
     }
   },
   {
-    "id": "reals.Field.Strict.go@307",
+    "id": "reals.Field.Strict.go~c670f5e57e",
     "name": "go",
     "area": "Field",
     "module": "reals.Field.Strict",
@@ -7350,7 +7350,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sum.sum_mono@26",
+    "id": "reals.Field.Sum.sum_mono",
     "name": "sum_mono",
     "area": "Field",
     "module": "reals.Field.Sum",
@@ -7380,7 +7380,7 @@
     }
   },
   {
-    "id": "reals.Field.Sum.sum_nonneg@31",
+    "id": "reals.Field.Sum.sum_nonneg",
     "name": "sum_nonneg",
     "area": "Field",
     "module": "reals.Field.Sum",
@@ -7411,7 +7411,7 @@
     }
   },
   {
-    "id": "reals.Field.Sum.≤±-sum@36",
+    "id": "reals.Field.Sum.≤±-sum",
     "name": "≤±-sum",
     "area": "Field",
     "module": "reals.Field.Sum",
@@ -7441,7 +7441,7 @@
     }
   },
   {
-    "id": "reals.Field.Sum.abs-sum@41",
+    "id": "reals.Field.Sum.abs-sum",
     "name": "abs-sum",
     "area": "Field",
     "module": "reals.Field.Sum",
@@ -7471,7 +7471,7 @@
     }
   },
   {
-    "id": "reals.Field.Sum.sum-add@44",
+    "id": "reals.Field.Sum.sum-add",
     "name": "sum-add",
     "area": "Field",
     "module": "reals.Field.Sum",
@@ -7501,7 +7501,7 @@
     }
   },
   {
-    "id": "reals.Field.Sum.regroup@49",
+    "id": "reals.Field.Sum.regroup",
     "name": "regroup",
     "area": "Field",
     "module": "reals.Field.Sum",
@@ -7521,7 +7521,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sum.sum-scale@52",
+    "id": "reals.Field.Sum.sum-scale",
     "name": "sum-scale",
     "area": "Field",
     "module": "reals.Field.Sum",
@@ -7551,7 +7551,7 @@
     }
   },
   {
-    "id": "reals.Field.Sum.sum-const@57",
+    "id": "reals.Field.Sum.sum-const",
     "name": "sum-const",
     "area": "Field",
     "module": "reals.Field.Sum",
@@ -7582,7 +7582,7 @@
     }
   },
   {
-    "id": "reals.Field.Sum.sum-split@62",
+    "id": "reals.Field.Sum.sum-split",
     "name": "sum-split",
     "area": "Field",
     "module": "reals.Field.Sum",
@@ -7613,7 +7613,7 @@
     }
   },
   {
-    "id": "reals.Field.Sum.sum_telescopes@69",
+    "id": "reals.Field.Sum.sum_telescopes",
     "name": "sum_telescopes",
     "area": "Field",
     "module": "reals.Field.Sum",
@@ -7644,7 +7644,7 @@
     }
   },
   {
-    "id": "reals.Field.Sum.step@74",
+    "id": "reals.Field.Sum.step~b536976b4a",
     "name": "step",
     "area": "Field",
     "module": "reals.Field.Sum",
@@ -7665,7 +7665,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sum.sum-^@77",
+    "id": "reals.Field.Sum.sum-^",
     "name": "sum-^",
     "area": "Field",
     "module": "reals.Field.Sum",
@@ -7698,7 +7698,7 @@
     }
   },
   {
-    "id": "reals.Field.Sum.step@82",
+    "id": "reals.Field.Sum.step~d771a51eb3",
     "name": "step",
     "area": "Field",
     "module": "reals.Field.Sum",
@@ -7721,7 +7721,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sum.≤±-sum-sub@88",
+    "id": "reals.Field.Sum.≤±-sum-sub",
     "name": "≤±-sum-sub",
     "area": "Field",
     "module": "reals.Field.Sum",
@@ -7752,7 +7752,7 @@
     }
   },
   {
-    "id": "reals.Field.Sum.step@95",
+    "id": "reals.Field.Sum.step~814d6582f4",
     "name": "step",
     "area": "Field",
     "module": "reals.Field.Sum",
@@ -7773,7 +7773,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sum.go@100",
+    "id": "reals.Field.Sum.go",
     "name": "go",
     "area": "Field",
     "module": "reals.Field.Sum",
@@ -7799,7 +7799,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sum.cross_term@104",
+    "id": "reals.Field.Sum.cross_term",
     "name": "cross_term",
     "area": "Field",
     "module": "reals.Field.Sum",
@@ -7823,7 +7823,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sum.base@110",
+    "id": "reals.Field.Sum.base",
     "name": "base",
     "area": "Field",
     "module": "reals.Field.Sum",
@@ -7846,7 +7846,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sum.step@114",
+    "id": "reals.Field.Sum.step~0cdbe87e66",
     "name": "step",
     "area": "Field",
     "module": "reals.Field.Sum",
@@ -7868,7 +7868,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "reals.Field.Sum.cauchy_schwarz@121",
+    "id": "reals.Field.Sum.cauchy_schwarz",
     "name": "cauchy_schwarz",
     "area": "Field",
     "module": "reals.Field.Sum",
@@ -7898,7 +7898,7 @@
     }
   },
   {
-    "id": "reals.Field.Sum.step@129",
+    "id": "reals.Field.Sum.step~f28f24bc6b",
     "name": "step",
     "area": "Field",
     "module": "reals.Field.Sum",
@@ -7920,7 +7920,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Field.denied@124",
+    "id": "solver.Field.denied",
     "name": "denied",
     "area": "Field",
     "module": "solver.Field",
@@ -7951,7 +7951,7 @@
     }
   },
   {
-    "id": "solver.Field.side-mul@325",
+    "id": "solver.Field.side-mul",
     "name": "side-mul",
     "area": "Field",
     "module": "solver.Field",
@@ -7974,7 +7974,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Field.side-recip@329",
+    "id": "solver.Field.side-recip",
     "name": "side-recip",
     "area": "Field",
     "module": "solver.Field",
@@ -7998,7 +7998,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Field.side-neg@333",
+    "id": "solver.Field.side-neg",
     "name": "side-neg",
     "area": "Field",
     "module": "solver.Field",
@@ -8021,7 +8021,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Field.side-pow@337",
+    "id": "solver.Field.side-pow",
     "name": "side-pow",
     "area": "Field",
     "module": "solver.Field",
@@ -8047,7 +8047,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Field.of_norm@354",
+    "id": "solver.Field.of_norm",
     "name": "of_norm",
     "area": "Field",
     "module": "solver.Field",
@@ -8076,7 +8076,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Field.of_insert@371",
+    "id": "solver.Field.of_insert",
     "name": "of_insert",
     "area": "Field",
     "module": "solver.Field",
@@ -8106,7 +8106,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Field.go@378",
+    "id": "solver.Field.go",
     "name": "go",
     "area": "Field",
     "module": "solver.Field",
@@ -8138,7 +8138,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Field.value-one@435",
+    "id": "solver.Field.value-one",
     "name": "value-one",
     "area": "Field",
     "module": "solver.Field",
@@ -8165,7 +8165,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Field.value-as_poly@438",
+    "id": "solver.Field.value-as_poly",
     "name": "value-as_poly",
     "area": "Field",
     "module": "solver.Field",
@@ -8193,7 +8193,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Field.value-expand@442",
+    "id": "solver.Field.value-expand",
     "name": "value-expand",
     "area": "Field",
     "module": "solver.Field",
@@ -8220,7 +8220,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Field.mono-pow@451",
+    "id": "solver.Field.mono-pow",
     "name": "mono-pow",
     "area": "Field",
     "module": "solver.Field",
@@ -8249,7 +8249,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Field.is-common@476",
+    "id": "solver.Field.is-common",
     "name": "is-common",
     "area": "Field",
     "module": "solver.Field",
@@ -8282,7 +8282,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Field.is-at_side@582",
+    "id": "solver.Field.is-at_side",
     "name": "is-at_side",
     "area": "Field",
     "module": "solver.Field",
@@ -8315,7 +8315,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Field.is-fraction@589",
+    "id": "solver.Field.is-fraction",
     "name": "is-fraction",
     "area": "Field",
     "module": "solver.Field",
@@ -8346,7 +8346,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver.Field.field@681",
+    "id": "solver.Field.field",
     "name": "field",
     "area": "Field",
     "module": "solver.Field",
@@ -8382,7 +8382,7 @@
     }
   },
   {
-    "id": "solver.Field.any_field@690",
+    "id": "solver.Field.any_field",
     "name": "any_field",
     "area": "Field",
     "module": "solver.Field",

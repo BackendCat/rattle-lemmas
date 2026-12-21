@@ -1,6 +1,6 @@
 [
   {
-    "id": "native.Int.Bridge.to_ℤ-from_ℤ@30",
+    "id": "native.Int.Bridge.to_ℤ-from_ℤ",
     "name": "to_ℤ-from_ℤ",
     "area": "Int",
     "module": "native.Int.Bridge",
@@ -29,7 +29,7 @@
     }
   },
   {
-    "id": "native.Int.Bridge.from_ℤ-to_ℤ@35",
+    "id": "native.Int.Bridge.from_ℤ-to_ℤ",
     "name": "from_ℤ-to_ℤ",
     "area": "Int",
     "module": "native.Int.Bridge",
@@ -58,7 +58,7 @@
     }
   },
   {
-    "id": "native.Int.Bridge.Stdℤ≃ℤ@42",
+    "id": "native.Int.Bridge.Stdℤ≃ℤ",
     "name": "Stdℤ≃ℤ",
     "area": "Int",
     "module": "native.Int.Bridge",
@@ -86,7 +86,7 @@
     }
   },
   {
-    "id": "native.Int.Bridge.Stdℤ≡ℤ@46",
+    "id": "native.Int.Bridge.Stdℤ≡ℤ",
     "name": "Stdℤ≡ℤ",
     "area": "Int",
     "module": "native.Int.Bridge",
@@ -114,7 +114,7 @@
     }
   },
   {
-    "id": "native.Int.Bridge.from_ℤ-suc_ℤ@50",
+    "id": "native.Int.Bridge.from_ℤ-suc_ℤ",
     "name": "from_ℤ-suc_ℤ",
     "area": "Int",
     "module": "native.Int.Bridge",
@@ -144,7 +144,7 @@
     }
   },
   {
-    "id": "native.Int.Bridge.from_ℤ-pred_ℤ@55",
+    "id": "native.Int.Bridge.from_ℤ-pred_ℤ",
     "name": "from_ℤ-pred_ℤ",
     "area": "Int",
     "module": "native.Int.Bridge",
@@ -174,7 +174,7 @@
     }
   },
   {
-    "id": "native.Int.Bridge.from_ℤ-neg_ℤ@60",
+    "id": "native.Int.Bridge.from_ℤ-neg_ℤ",
     "name": "from_ℤ-neg_ℤ",
     "area": "Int",
     "module": "native.Int.Bridge",
@@ -204,7 +204,7 @@
     }
   },
   {
-    "id": "native.Int.Bridge.from_ℤ-+ℤ@66",
+    "id": "native.Int.Bridge.from_ℤ-+ℤ",
     "name": "from_ℤ-+ℤ",
     "area": "Int",
     "module": "native.Int.Bridge",
@@ -234,7 +234,7 @@
     }
   },
   {
-    "id": "native.Int.Bridge.once_more@75",
+    "id": "native.Int.Bridge.once_more",
     "name": "once_more",
     "area": "Int",
     "module": "native.Int.Bridge",
@@ -256,7 +256,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Bridge.once_less@78",
+    "id": "native.Int.Bridge.once_less",
     "name": "once_less",
     "area": "Int",
     "module": "native.Int.Bridge",
@@ -278,7 +278,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Bridge.from_ℤ-*ℤ@81",
+    "id": "native.Int.Bridge.from_ℤ-*ℤ",
     "name": "from_ℤ-*ℤ",
     "area": "Int",
     "module": "native.Int.Bridge",
@@ -308,7 +308,7 @@
     }
   },
   {
-    "id": "native.Int.Bridge.from_ℕ-nat_abs@94",
+    "id": "native.Int.Bridge.from_ℕ-nat_abs",
     "name": "from_ℕ-nat_abs",
     "area": "Int",
     "module": "native.Int.Bridge",
@@ -339,7 +339,7 @@
     }
   },
   {
-    "id": "native.Int.Bridge.from_ℤ-pow@99",
+    "id": "native.Int.Bridge.from_ℤ-pow",
     "name": "from_ℤ-pow",
     "area": "Int",
     "module": "native.Int.Bridge",
@@ -371,7 +371,7 @@
     }
   },
   {
-    "id": "native.Int.Defs.Diff-set@24",
+    "id": "native.Int.Defs.Diff-set",
     "name": "Diff-set",
     "area": "Int",
     "module": "native.Int.Defs",
@@ -390,7 +390,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Defs.ℤ_set@34",
+    "id": "native.Int.Defs.ℤ_set",
     "name": "ℤ_set",
     "area": "Int",
     "module": "native.Int.Defs",
@@ -409,7 +409,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Defs.nf_lem@44",
+    "id": "native.Int.Defs.nf_lem",
     "name": "nf_lem",
     "area": "Int",
     "module": "native.Int.Defs",
@@ -433,7 +433,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Defs.nf_respects@49",
+    "id": "native.Int.Defs.nf_respects",
     "name": "nf_respects",
     "area": "Int",
     "module": "native.Int.Defs",
@@ -454,7 +454,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Defs.diff-eq@96",
+    "id": "native.Int.Defs.diff-eq",
     "name": "diff-eq",
     "area": "Int",
     "module": "native.Int.Defs",
@@ -475,7 +475,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Defs.Id-prop@153",
+    "id": "native.Int.Defs.Id-prop",
     "name": "Id-prop",
     "area": "Int",
     "module": "native.Int.Defs",
@@ -495,7 +495,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Defs.through@157",
+    "id": "native.Int.Defs.through",
     "name": "through",
     "area": "Int",
     "module": "native.Int.Defs",
@@ -518,7 +518,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Defs.View-prop@160",
+    "id": "native.Int.Defs.View-prop",
     "name": "View-prop",
     "area": "Int",
     "module": "native.Int.Defs",
@@ -538,7 +538,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Defs.diff-up-down@266",
+    "id": "native.Int.Defs.diff-up-down",
     "name": "diff-up-down",
     "area": "Int",
     "module": "native.Int.Defs",
@@ -560,7 +560,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Defs.of_parts@272",
+    "id": "native.Int.Defs.of_parts",
     "name": "of_parts",
     "area": "Int",
     "module": "native.Int.Defs",
@@ -582,7 +582,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Defs.parts_of_eq@275",
+    "id": "native.Int.Defs.parts_of_eq",
     "name": "parts_of_eq",
     "area": "Int",
     "module": "native.Int.Defs",
@@ -604,7 +604,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Defs.dec_le@282",
+    "id": "native.Int.Defs.dec_le",
     "name": "dec_le",
     "area": "Int",
     "module": "native.Int.Defs",
@@ -624,7 +624,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Defs.dec_lt@286",
+    "id": "native.Int.Defs.dec_lt",
     "name": "dec_lt",
     "area": "Int",
     "module": "native.Int.Defs",
@@ -644,7 +644,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.of_nat-div@29",
+    "id": "native.Int.Div.of_nat-div",
     "name": "of_nat-div",
     "area": "Int",
     "module": "native.Int.Div",
@@ -666,7 +666,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.of_nat-div-neg_succ@32",
+    "id": "native.Int.Div.of_nat-div-neg_succ",
     "name": "of_nat-div-neg_succ",
     "area": "Int",
     "module": "native.Int.Div",
@@ -691,7 +691,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.neg_succ-div-of_nat@35",
+    "id": "native.Int.Div.neg_succ-div-of_nat",
     "name": "neg_succ-div-of_nat",
     "area": "Int",
     "module": "native.Int.Div",
@@ -715,7 +715,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.neg_succ-div-neg_succ@38",
+    "id": "native.Int.Div.neg_succ-div-neg_succ",
     "name": "neg_succ-div-neg_succ",
     "area": "Int",
     "module": "native.Int.Div",
@@ -739,7 +739,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.of_nat-mod@41",
+    "id": "native.Int.Div.of_nat-mod",
     "name": "of_nat-mod",
     "area": "Int",
     "module": "native.Int.Div",
@@ -761,7 +761,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.of_nat-mod-eq@44",
+    "id": "native.Int.Div.of_nat-mod-eq",
     "name": "of_nat-mod-eq",
     "area": "Int",
     "module": "native.Int.Div",
@@ -785,7 +785,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.neg_succ-mod-eq@47",
+    "id": "native.Int.Div.neg_succ-mod-eq",
     "name": "neg_succ-mod-eq",
     "area": "Int",
     "module": "native.Int.Div",
@@ -811,7 +811,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.div-zero@50",
+    "id": "native.Int.Div.div-zero",
     "name": "div-zero",
     "area": "Int",
     "module": "native.Int.Div",
@@ -832,7 +832,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.mod_nonneg@55",
+    "id": "native.Int.Div.mod_nonneg",
     "name": "mod_nonneg",
     "area": "Int",
     "module": "native.Int.Div",
@@ -854,7 +854,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.mod-lt-abs@60",
+    "id": "native.Int.Div.mod-lt-abs",
     "name": "mod-lt-abs",
     "area": "Int",
     "module": "native.Int.Div",
@@ -877,7 +877,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.sum_is@70",
+    "id": "native.Int.Div.sum_is",
     "name": "sum_is",
     "area": "Int",
     "module": "native.Int.Div",
@@ -900,7 +900,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.mul-div-add-mod@73",
+    "id": "native.Int.Div.mul-div-add-mod",
     "name": "mul-div-add-mod",
     "area": "Int",
     "module": "native.Int.Div",
@@ -923,7 +923,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.mod-eq-sub-mul-div@93",
+    "id": "native.Int.Div.mod-eq-sub-mul-div",
     "name": "mod-eq-sub-mul-div",
     "area": "Int",
     "module": "native.Int.Div",
@@ -946,7 +946,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.go@96",
+    "id": "native.Int.Div.go~efaf6056c6",
     "name": "go",
     "area": "Int",
     "module": "native.Int.Div",
@@ -967,7 +967,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.mod-zero@99",
+    "id": "native.Int.Div.mod-zero",
     "name": "mod-zero",
     "area": "Int",
     "module": "native.Int.Div",
@@ -988,7 +988,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.small@103",
+    "id": "native.Int.Div.small",
     "name": "small",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1011,7 +1011,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.go@106",
+    "id": "native.Int.Div.go~de12c9fe2a",
     "name": "go",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1032,7 +1032,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.div-mod_unique@111",
+    "id": "native.Int.Div.div-mod_unique",
     "name": "div-mod_unique",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1060,7 +1060,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.near@121",
+    "id": "native.Int.Div.near",
     "name": "near",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1088,7 +1088,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.rest@131",
+    "id": "native.Int.Div.rest",
     "name": "rest",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1109,7 +1109,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.zero-div@134",
+    "id": "native.Int.Div.zero-div",
     "name": "zero-div",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1130,7 +1130,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.add-mul-div_left@138",
+    "id": "native.Int.Div.add-mul-div_left",
     "name": "add-mul-div_left",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1154,7 +1154,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.add-mul-mod_self_left@143",
+    "id": "native.Int.Div.add-mul-mod_self_left",
     "name": "add-mul-mod_self_left",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1176,7 +1176,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.zero-mod@151",
+    "id": "native.Int.Div.zero-mod",
     "name": "zero-mod",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1197,7 +1197,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.mul-div_cancel_left@154",
+    "id": "native.Int.Div.mul-div_cancel_left",
     "name": "mul-div_cancel_left",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1220,7 +1220,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.mul-div_cancel@158",
+    "id": "native.Int.Div.mul-div_cancel",
     "name": "mul-div_cancel",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1243,7 +1243,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.mul-mod_right@161",
+    "id": "native.Int.Div.mul-mod_right",
     "name": "mul-mod_right",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1265,7 +1265,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.div-one@164",
+    "id": "native.Int.Div.div-one",
     "name": "div-one",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1286,7 +1286,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.mod-eq_of_<@167",
+    "id": "native.Int.Div.mod-eq_of_<",
     "name": "mod-eq_of_<",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1310,7 +1310,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.mod-neg@170",
+    "id": "native.Int.Div.mod-neg",
     "name": "mod-neg",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1331,7 +1331,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.div-neg@175",
+    "id": "native.Int.Div.div-neg",
     "name": "div-neg",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1352,7 +1352,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.≤-div_iff_mul-≤@184",
+    "id": "native.Int.Div.≤-div_iff_mul-≤",
     "name": "≤-div_iff_mul-≤",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1376,7 +1376,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.under@193",
+    "id": "native.Int.Div.under",
     "name": "under",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1398,7 +1398,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.over@196",
+    "id": "native.Int.Div.over",
     "name": "over",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1421,7 +1421,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.div-<_iff_<-mul@199",
+    "id": "native.Int.Div.div-<_iff_<-mul",
     "name": "div-<_iff_<-mul",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1444,7 +1444,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.mod_parts@204",
+    "id": "native.Int.Div.mod_parts",
     "name": "mod_parts",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1473,7 +1473,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.div_parts@216",
+    "id": "native.Int.Div.div_parts",
     "name": "div_parts",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1501,7 +1501,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.∣_prop@226",
+    "id": "native.Int.Div.∣_prop",
     "name": "∣_prop",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1521,7 +1521,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.dvd_refl@229",
+    "id": "native.Int.Div.dvd_refl",
     "name": "dvd_refl",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1540,7 +1540,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.dvd-zero@232",
+    "id": "native.Int.Div.dvd-zero",
     "name": "dvd-zero",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1560,7 +1560,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.dvd-mul_right@235",
+    "id": "native.Int.Div.dvd-mul_right",
     "name": "dvd-mul_right",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1580,7 +1580,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.dvd_trans@238",
+    "id": "native.Int.Div.dvd_trans",
     "name": "dvd_trans",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1599,7 +1599,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.dvd-add@241",
+    "id": "native.Int.Div.dvd-add",
     "name": "dvd-add",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1619,7 +1619,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.dvd-neg@244",
+    "id": "native.Int.Div.dvd-neg",
     "name": "dvd-neg",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1639,7 +1639,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.mod-eq-zero_of_dvd@247",
+    "id": "native.Int.Div.mod-eq-zero_of_dvd",
     "name": "mod-eq-zero_of_dvd",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1661,7 +1661,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.dvd_of_mod-eq-zero@250",
+    "id": "native.Int.Div.dvd_of_mod-eq-zero",
     "name": "dvd_of_mod-eq-zero",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1683,7 +1683,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.dec_dvd@254",
+    "id": "native.Int.Div.dec_dvd",
     "name": "dec_dvd",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1703,7 +1703,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.mul-div_cancel'@260",
+    "id": "native.Int.Div.mul-div_cancel'",
     "name": "mul-div_cancel'",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1725,7 +1725,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.div-mul_cancel@264",
+    "id": "native.Int.Div.div-mul_cancel",
     "name": "div-mul_cancel",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1747,7 +1747,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.nat_abs-dvd-nat_abs@267",
+    "id": "native.Int.Div.nat_abs-dvd-nat_abs",
     "name": "nat_abs-dvd-nat_abs",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1769,7 +1769,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.signed@271",
+    "id": "native.Int.Div.signed",
     "name": "signed",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1795,7 +1795,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Div.nat_abs-div@279",
+    "id": "native.Int.Div.nat_abs-div",
     "name": "nat_abs-div",
     "area": "Int",
     "module": "native.Int.Div",
@@ -1818,7 +1818,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Examples.five_minus_three@18",
+    "id": "native.Int.Examples.five_minus_three",
     "name": "five_minus_three",
     "area": "Int",
     "module": "native.Int.Examples",
@@ -1839,7 +1839,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Examples.three_minus_five@21",
+    "id": "native.Int.Examples.three_minus_five",
     "name": "three_minus_five",
     "area": "Int",
     "module": "native.Int.Examples",
@@ -1860,7 +1860,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Examples.product@24",
+    "id": "native.Int.Examples.product",
     "name": "product",
     "area": "Int",
     "module": "native.Int.Examples",
@@ -1881,7 +1881,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Examples.euclid@29",
+    "id": "native.Int.Examples.euclid",
     "name": "euclid",
     "area": "Int",
     "module": "native.Int.Examples",
@@ -1905,7 +1905,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Examples.powers@36",
+    "id": "native.Int.Examples.powers",
     "name": "powers",
     "area": "Int",
     "module": "native.Int.Examples",
@@ -1927,7 +1927,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Examples.tests@39",
+    "id": "native.Int.Examples.tests",
     "name": "tests",
     "area": "Int",
     "module": "native.Int.Examples",
@@ -1960,7 +1960,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Examples.steps@48",
+    "id": "native.Int.Examples.steps",
     "name": "steps",
     "area": "Int",
     "module": "native.Int.Examples",
@@ -1983,7 +1983,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Examples.clauses@52",
+    "id": "native.Int.Examples.clauses",
     "name": "clauses",
     "area": "Int",
     "module": "native.Int.Examples",
@@ -2018,7 +2018,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Examples.between@65",
+    "id": "native.Int.Examples.between",
     "name": "between",
     "area": "Int",
     "module": "native.Int.Examples",
@@ -2041,7 +2041,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Examples.scaled@68",
+    "id": "native.Int.Examples.scaled",
     "name": "scaled",
     "area": "Int",
     "module": "native.Int.Examples",
@@ -2064,7 +2064,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Examples.flipped@71",
+    "id": "native.Int.Examples.flipped",
     "name": "flipped",
     "area": "Int",
     "module": "native.Int.Examples",
@@ -2086,7 +2086,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Examples.numerals@74",
+    "id": "native.Int.Examples.numerals",
     "name": "numerals",
     "area": "Int",
     "module": "native.Int.Examples",
@@ -2111,7 +2111,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Examples.odd@77",
+    "id": "native.Int.Examples.odd",
     "name": "odd",
     "area": "Int",
     "module": "native.Int.Examples",
@@ -2134,7 +2134,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Examples.spread@80",
+    "id": "native.Int.Examples.spread",
     "name": "spread",
     "area": "Int",
     "module": "native.Int.Examples",
@@ -2157,7 +2157,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Examples.tested@83",
+    "id": "native.Int.Examples.tested",
     "name": "tested",
     "area": "Int",
     "module": "native.Int.Examples",
@@ -2180,7 +2180,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Examples.halves@86",
+    "id": "native.Int.Examples.halves",
     "name": "halves",
     "area": "Int",
     "module": "native.Int.Examples",
@@ -2204,7 +2204,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Examples.rounded@89",
+    "id": "native.Int.Examples.rounded",
     "name": "rounded",
     "area": "Int",
     "module": "native.Int.Examples",
@@ -2226,7 +2226,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Examples.units@92",
+    "id": "native.Int.Examples.units",
     "name": "units",
     "area": "Int",
     "module": "native.Int.Examples",
@@ -2250,7 +2250,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Examples.square@95",
+    "id": "native.Int.Examples.square",
     "name": "square",
     "area": "Int",
     "module": "native.Int.Examples",
@@ -2272,7 +2272,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Examples.binomial@98",
+    "id": "native.Int.Examples.binomial",
     "name": "binomial",
     "area": "Int",
     "module": "native.Int.Examples",
@@ -2294,7 +2294,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Examples.either@101",
+    "id": "native.Int.Examples.either",
     "name": "either",
     "area": "Int",
     "module": "native.Int.Examples",
@@ -2315,7 +2315,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.≤_prop@19",
+    "id": "native.Int.Order.≤_prop",
     "name": "≤_prop",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2335,7 +2335,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.<_prop@22",
+    "id": "native.Int.Order.<_prop",
     "name": "<_prop",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2355,7 +2355,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.≤_refl@25",
+    "id": "native.Int.Order.≤_refl",
     "name": "≤_refl",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2374,7 +2374,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.≤_of_≡@28",
+    "id": "native.Int.Order.≤_of_≡",
     "name": "≤_of_≡",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2394,7 +2394,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.≤_trans@31",
+    "id": "native.Int.Order.≤_trans",
     "name": "≤_trans",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2413,7 +2413,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.≤_antisymm@34",
+    "id": "native.Int.Order.≤_antisymm",
     "name": "≤_antisymm",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2433,7 +2433,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.<_irrefl@37",
+    "id": "native.Int.Order.<_irrefl",
     "name": "<_irrefl",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2453,7 +2453,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.<_trans@40",
+    "id": "native.Int.Order.<_trans",
     "name": "<_trans",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2472,7 +2472,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.≤_of_<@43",
+    "id": "native.Int.Order.≤_of_<",
     "name": "≤_of_<",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2492,7 +2492,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.<_of_<_of_≤@46",
+    "id": "native.Int.Order.<_of_<_of_≤",
     "name": "<_of_<_of_≤",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2512,7 +2512,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.<_of_≤_of_<@49",
+    "id": "native.Int.Order.<_of_≤_of_<",
     "name": "<_of_≤_of_<",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2532,7 +2532,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.<_of_not-≤@52",
+    "id": "native.Int.Order.<_of_not-≤",
     "name": "<_of_not-≤",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2553,7 +2553,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.not-≤_of_<@55",
+    "id": "native.Int.Order.not-≤_of_<",
     "name": "not-≤_of_<",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2574,7 +2574,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.≤_of_not-<@58",
+    "id": "native.Int.Order.≤_of_not-<",
     "name": "≤_of_not-<",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2595,7 +2595,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.≢_of_<@61",
+    "id": "native.Int.Order.≢_of_<",
     "name": "≢_of_<",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2615,7 +2615,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.<_of_≤_of_≢@64",
+    "id": "native.Int.Order.<_of_≤_of_≢",
     "name": "<_of_≤_of_≢",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2636,7 +2636,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.≤-or-<@67",
+    "id": "native.Int.Order.≤-or-<",
     "name": "≤-or-<",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2657,7 +2657,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.≤_total@70",
+    "id": "native.Int.Order.≤_total",
     "name": "≤_total",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2677,7 +2677,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.<_trichotomy@73",
+    "id": "native.Int.Order.<_trichotomy",
     "name": "<_trichotomy",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2698,7 +2698,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.leb-eq-true_iff@79",
+    "id": "native.Int.Order.leb-eq-true_iff",
     "name": "leb-eq-true_iff",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2721,7 +2721,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.leb-eq-false_iff@82",
+    "id": "native.Int.Order.leb-eq-false_iff",
     "name": "leb-eq-false_iff",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2744,7 +2744,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.ltb-eq-true_iff@85",
+    "id": "native.Int.Order.ltb-eq-true_iff",
     "name": "ltb-eq-true_iff",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2767,7 +2767,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.ltb-eq-false_iff@88",
+    "id": "native.Int.Order.ltb-eq-false_iff",
     "name": "ltb-eq-false_iff",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2790,7 +2790,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.eqb-eq-true_iff@91",
+    "id": "native.Int.Order.eqb-eq-true_iff",
     "name": "eqb-eq-true_iff",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2812,7 +2812,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.eqb-eq-false_iff@94",
+    "id": "native.Int.Order.eqb-eq-false_iff",
     "name": "eqb-eq-false_iff",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2835,7 +2835,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.of_nat-≤@98",
+    "id": "native.Int.Order.of_nat-≤",
     "name": "of_nat-≤",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2857,7 +2857,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.of_nat-<@101",
+    "id": "native.Int.Order.of_nat-<",
     "name": "of_nat-<",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2879,7 +2879,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.diff-le-diff@104",
+    "id": "native.Int.Order.diff-le-diff",
     "name": "diff-le-diff",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2902,7 +2902,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.of_nat_nonneg@107",
+    "id": "native.Int.Order.of_nat_nonneg",
     "name": "of_nat_nonneg",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2923,7 +2923,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.neg_succ-lt-zero@110",
+    "id": "native.Int.Order.neg_succ-lt-zero",
     "name": "neg_succ-lt-zero",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2944,7 +2944,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.zero-lt-one@113",
+    "id": "native.Int.Order.zero-lt-one",
     "name": "zero-lt-one",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2964,7 +2964,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.of_nat-up@116",
+    "id": "native.Int.Order.of_nat-up",
     "name": "of_nat-up",
     "area": "Int",
     "module": "native.Int.Order",
@@ -2987,7 +2987,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.≤_dest@119",
+    "id": "native.Int.Order.≤_dest",
     "name": "≤_dest",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3011,7 +3011,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.≤_intro@122",
+    "id": "native.Int.Order.≤_intro",
     "name": "≤_intro",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3034,7 +3034,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.add-le-add@126",
+    "id": "native.Int.Order.add-le-add",
     "name": "add-le-add",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3054,7 +3054,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.add-le-add_left@129",
+    "id": "native.Int.Order.add-le-add_left",
     "name": "add-le-add_left",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3074,7 +3074,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.add-le-add_right@132",
+    "id": "native.Int.Order.add-le-add_right",
     "name": "add-le-add_right",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3094,7 +3094,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.add-lt-add_right@135",
+    "id": "native.Int.Order.add-lt-add_right",
     "name": "add-lt-add_right",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3114,7 +3114,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.neg-le-neg@138",
+    "id": "native.Int.Order.neg-le-neg",
     "name": "neg-le-neg",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3134,7 +3134,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.neg-lt-neg@141",
+    "id": "native.Int.Order.neg-lt-neg",
     "name": "neg-lt-neg",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3154,7 +3154,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.sub_nonneg@144",
+    "id": "native.Int.Order.sub_nonneg",
     "name": "sub_nonneg",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3176,7 +3176,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.sub-pos@147",
+    "id": "native.Int.Order.sub-pos",
     "name": "sub-pos",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3198,7 +3198,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.mul_nonneg@150",
+    "id": "native.Int.Order.mul_nonneg",
     "name": "mul_nonneg",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3219,7 +3219,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.mul-pos@153",
+    "id": "native.Int.Order.mul-pos",
     "name": "mul-pos",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3240,7 +3240,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.mul-le-mul_right@158",
+    "id": "native.Int.Order.mul-le-mul_right",
     "name": "mul-le-mul_right",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3261,7 +3261,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.mul-le-mul_left@162",
+    "id": "native.Int.Order.mul-le-mul_left",
     "name": "mul-le-mul_left",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3282,7 +3282,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.mul-lt-mul_right@165",
+    "id": "native.Int.Order.mul-lt-mul_right",
     "name": "mul-lt-mul_right",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3303,7 +3303,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.mul-lt-mul_left@169",
+    "id": "native.Int.Order.mul-lt-mul_left",
     "name": "mul-lt-mul_left",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3324,7 +3324,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.le_of_mul-le-mul_right@172",
+    "id": "native.Int.Order.le_of_mul-le-mul_right",
     "name": "le_of_mul-le-mul_right",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3346,7 +3346,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.lt_of_mul-lt-mul_right@175",
+    "id": "native.Int.Order.lt_of_mul-lt-mul_right",
     "name": "lt_of_mul-lt-mul_right",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3368,7 +3368,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.abs_nonneg@179",
+    "id": "native.Int.Order.abs_nonneg",
     "name": "abs_nonneg",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3389,7 +3389,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.≤-abs@182",
+    "id": "native.Int.Order.≤-abs",
     "name": "≤-abs",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3409,7 +3409,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.neg-le-abs@185",
+    "id": "native.Int.Order.neg-le-abs",
     "name": "neg-le-abs",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3430,7 +3430,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.abs_of_nonneg@188",
+    "id": "native.Int.Order.abs_of_nonneg",
     "name": "abs_of_nonneg",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3452,7 +3452,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.abs_of_nonpos@191",
+    "id": "native.Int.Order.abs_of_nonpos",
     "name": "abs_of_nonpos",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3475,7 +3475,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.abs-eq-max@194",
+    "id": "native.Int.Order.abs-eq-max",
     "name": "abs-eq-max",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3497,7 +3497,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.abs-neg@197",
+    "id": "native.Int.Order.abs-neg",
     "name": "abs-neg",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3518,7 +3518,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.abs-mul@200",
+    "id": "native.Int.Order.abs-mul",
     "name": "abs-mul",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3539,7 +3539,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.nat_abs-add-le@203",
+    "id": "native.Int.Order.nat_abs-add-le",
     "name": "nat_abs-add-le",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3561,7 +3561,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.abs-add-≤@206",
+    "id": "native.Int.Order.abs-add-≤",
     "name": "abs-add-≤",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3582,7 +3582,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.sign-zero@209",
+    "id": "native.Int.Order.sign-zero",
     "name": "sign-zero",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3602,7 +3602,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.sign_of_pos@213",
+    "id": "native.Int.Order.sign_of_pos",
     "name": "sign_of_pos",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3625,7 +3625,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.sign_of_neg@220",
+    "id": "native.Int.Order.sign_of_neg",
     "name": "sign_of_neg",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3649,7 +3649,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.sign-mul-abs@225",
+    "id": "native.Int.Order.sign-mul-abs",
     "name": "sign-mul-abs",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3671,7 +3671,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.mul-sign_self@232",
+    "id": "native.Int.Order.mul-sign_self",
     "name": "mul-sign_self",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3693,7 +3693,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.min-≤_left@240",
+    "id": "native.Int.Order.min-≤_left",
     "name": "min-≤_left",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3713,7 +3713,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.min-≤_right@243",
+    "id": "native.Int.Order.min-≤_right",
     "name": "min-≤_right",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3733,7 +3733,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.≤-min@246",
+    "id": "native.Int.Order.≤-min",
     "name": "≤-min",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3753,7 +3753,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.min-eq_left@249",
+    "id": "native.Int.Order.min-eq_left",
     "name": "min-eq_left",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3774,7 +3774,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.min-eq_right@252",
+    "id": "native.Int.Order.min-eq_right",
     "name": "min-eq_right",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3795,7 +3795,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.≤-max_left@255",
+    "id": "native.Int.Order.≤-max_left",
     "name": "≤-max_left",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3815,7 +3815,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.≤-max_right@258",
+    "id": "native.Int.Order.≤-max_right",
     "name": "≤-max_right",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3835,7 +3835,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.max-≤@261",
+    "id": "native.Int.Order.max-≤",
     "name": "max-≤",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3855,7 +3855,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.max-eq_left@264",
+    "id": "native.Int.Order.max-eq_left",
     "name": "max-eq_left",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3876,7 +3876,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Order.max-eq_right@267",
+    "id": "native.Int.Order.max-eq_right",
     "name": "max-eq_right",
     "area": "Int",
     "module": "native.Int.Order",
@@ -3897,7 +3897,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.up-of_nat@21",
+    "id": "native.Int.Parts.up-of_nat",
     "name": "up-of_nat",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -3918,7 +3918,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.down-of_nat@24",
+    "id": "native.Int.Parts.down-of_nat",
     "name": "down-of_nat",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -3939,7 +3939,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.up-neg_succ@27",
+    "id": "native.Int.Parts.up-neg_succ",
     "name": "up-neg_succ",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -3960,7 +3960,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.down-neg_succ@30",
+    "id": "native.Int.Parts.down-neg_succ",
     "name": "down-neg_succ",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -3982,7 +3982,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.up-diff@33",
+    "id": "native.Int.Parts.up-diff",
     "name": "up-diff",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4004,7 +4004,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.down-diff@36",
+    "id": "native.Int.Parts.down-diff",
     "name": "down-diff",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4026,7 +4026,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.one_part@39",
+    "id": "native.Int.Parts.one_part",
     "name": "one_part",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4048,7 +4048,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.up-neg@42",
+    "id": "native.Int.Parts.up-neg",
     "name": "up-neg",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4070,7 +4070,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.down-neg@45",
+    "id": "native.Int.Parts.down-neg",
     "name": "down-neg",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4092,7 +4092,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.succ_parts@48",
+    "id": "native.Int.Parts.succ_parts",
     "name": "succ_parts",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4116,7 +4116,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.pred_parts@51",
+    "id": "native.Int.Parts.pred_parts",
     "name": "pred_parts",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4140,7 +4140,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.nat_abs-eq-add@54",
+    "id": "native.Int.Parts.nat_abs-eq-add",
     "name": "nat_abs-eq-add",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4163,7 +4163,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.nat_abs-eq-max@58",
+    "id": "native.Int.Parts.nat_abs-eq-max",
     "name": "nat_abs-eq-max",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4186,7 +4186,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.add_parts@61",
+    "id": "native.Int.Parts.add_parts",
     "name": "add_parts",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4209,7 +4209,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.mul_parts@67",
+    "id": "native.Int.Parts.mul_parts",
     "name": "mul_parts",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4234,7 +4234,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.diff_parts@74",
+    "id": "native.Int.Parts.diff_parts",
     "name": "diff_parts",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4257,7 +4257,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.up-mul@77",
+    "id": "native.Int.Parts.up-mul",
     "name": "up-mul",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4281,7 +4281,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.down-mul@80",
+    "id": "native.Int.Parts.down-mul",
     "name": "down-mul",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4305,7 +4305,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.of_nat-mul_parts@84",
+    "id": "native.Int.Parts.of_nat-mul_parts",
     "name": "of_nat-mul_parts",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4331,7 +4331,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.mul-of_nat_parts@88",
+    "id": "native.Int.Parts.mul-of_nat_parts",
     "name": "mul-of_nat_parts",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4357,7 +4357,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.neg_of_nat-mul_parts@92",
+    "id": "native.Int.Parts.neg_of_nat-mul_parts",
     "name": "neg_of_nat-mul_parts",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4383,7 +4383,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.mul-neg_of_nat_parts@97",
+    "id": "native.Int.Parts.mul-neg_of_nat_parts",
     "name": "mul-neg_of_nat_parts",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4409,7 +4409,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.neg_succ-mul_parts@102",
+    "id": "native.Int.Parts.neg_succ-mul_parts",
     "name": "neg_succ-mul_parts",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4436,7 +4436,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.mul-neg_succ_parts@106",
+    "id": "native.Int.Parts.mul-neg_succ_parts",
     "name": "mul-neg_succ_parts",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4463,7 +4463,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.of_nat-mul-mul_parts@111",
+    "id": "native.Int.Parts.of_nat-mul-mul_parts",
     "name": "of_nat-mul-mul_parts",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4489,7 +4489,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.mul-mul-of_nat_parts@115",
+    "id": "native.Int.Parts.mul-mul-of_nat_parts",
     "name": "mul-mul-of_nat_parts",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4515,7 +4515,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.parts_of_leb@123",
+    "id": "native.Int.Parts.parts_of_leb",
     "name": "parts_of_leb",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4540,7 +4540,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.parts_of_not-leb@126",
+    "id": "native.Int.Parts.parts_of_not-leb",
     "name": "parts_of_not-leb",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4565,7 +4565,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.parts_of_ltb@129",
+    "id": "native.Int.Parts.parts_of_ltb",
     "name": "parts_of_ltb",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4590,7 +4590,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.parts_of_not-ltb@132",
+    "id": "native.Int.Parts.parts_of_not-ltb",
     "name": "parts_of_not-ltb",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4615,7 +4615,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.parts_of_eqb@135",
+    "id": "native.Int.Parts.parts_of_eqb",
     "name": "parts_of_eqb",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4639,7 +4639,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.parts_of_not-eqb@138",
+    "id": "native.Int.Parts.parts_of_not-eqb",
     "name": "parts_of_not-eqb",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4664,7 +4664,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.leb_of_parts@141",
+    "id": "native.Int.Parts.leb_of_parts",
     "name": "leb_of_parts",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4689,7 +4689,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.ltb_of_parts@144",
+    "id": "native.Int.Parts.ltb_of_parts",
     "name": "ltb_of_parts",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4714,7 +4714,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.eqb_of_parts@147",
+    "id": "native.Int.Parts.eqb_of_parts",
     "name": "eqb_of_parts",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4738,7 +4738,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.not-leb_of_parts@150",
+    "id": "native.Int.Parts.not-leb_of_parts",
     "name": "not-leb_of_parts",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4763,7 +4763,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.not-ltb_of_parts@153",
+    "id": "native.Int.Parts.not-ltb_of_parts",
     "name": "not-ltb_of_parts",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4788,7 +4788,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.not-eqb_of_parts@156",
+    "id": "native.Int.Parts.not-eqb_of_parts",
     "name": "not-eqb_of_parts",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4813,7 +4813,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.min_parts@159",
+    "id": "native.Int.Parts.min_parts",
     "name": "min_parts",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4837,7 +4837,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.go@164",
+    "id": "native.Int.Parts.go~e275873ae0",
     "name": "go",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4864,7 +4864,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.max_parts@171",
+    "id": "native.Int.Parts.max_parts",
     "name": "max_parts",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4888,7 +4888,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.go@176",
+    "id": "native.Int.Parts.go~5ed0d5d72d",
     "name": "go",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4915,7 +4915,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.parts_of_ne@183",
+    "id": "native.Int.Parts.parts_of_ne",
     "name": "parts_of_ne",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4937,7 +4937,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Parts.parts_of_not-≤@186",
+    "id": "native.Int.Parts.parts_of_not-≤",
     "name": "parts_of_not-≤",
     "area": "Int",
     "module": "native.Int.Parts",
@@ -4961,7 +4961,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.add_comm@19",
+    "id": "native.Int.Ring.add_comm",
     "name": "add_comm",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -4981,7 +4981,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.add_assoc@22",
+    "id": "native.Int.Ring.add_assoc",
     "name": "add_assoc",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5001,7 +5001,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.add_left_comm@25",
+    "id": "native.Int.Ring.add_left_comm",
     "name": "add_left_comm",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5021,7 +5021,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.add_right_comm@28",
+    "id": "native.Int.Ring.add_right_comm",
     "name": "add_right_comm",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5041,7 +5041,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.add-zero@31",
+    "id": "native.Int.Ring.add-zero",
     "name": "add-zero",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5062,7 +5062,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.zero-add@34",
+    "id": "native.Int.Ring.zero-add",
     "name": "zero-add",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5083,7 +5083,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.add-neg@37",
+    "id": "native.Int.Ring.add-neg",
     "name": "add-neg",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5105,7 +5105,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.neg-add_cancel@40",
+    "id": "native.Int.Ring.neg-add_cancel",
     "name": "neg-add_cancel",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5127,7 +5127,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.neg-zero@43",
+    "id": "native.Int.Ring.neg-zero",
     "name": "neg-zero",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5147,7 +5147,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.neg-neg@46",
+    "id": "native.Int.Ring.neg-neg",
     "name": "neg-neg",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5167,7 +5167,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.neg-add@49",
+    "id": "native.Int.Ring.neg-add",
     "name": "neg-add",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5188,7 +5188,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.add_left_cancel@52",
+    "id": "native.Int.Ring.add_left_cancel",
     "name": "add_left_cancel",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5208,7 +5208,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.add_right_cancel@55",
+    "id": "native.Int.Ring.add_right_cancel",
     "name": "add_right_cancel",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5228,7 +5228,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.add-sub_cancel@58",
+    "id": "native.Int.Ring.add-sub_cancel",
     "name": "add-sub_cancel",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5249,7 +5249,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.sub-add_cancel@61",
+    "id": "native.Int.Ring.sub-add_cancel",
     "name": "sub-add_cancel",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5270,7 +5270,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.eq_of_sub-eq-zero@64",
+    "id": "native.Int.Ring.eq_of_sub-eq-zero",
     "name": "eq_of_sub-eq-zero",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5291,7 +5291,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.mul_comm@67",
+    "id": "native.Int.Ring.mul_comm",
     "name": "mul_comm",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5311,7 +5311,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.mul_assoc@70",
+    "id": "native.Int.Ring.mul_assoc",
     "name": "mul_assoc",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5331,7 +5331,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.mul_left_comm@73",
+    "id": "native.Int.Ring.mul_left_comm",
     "name": "mul_left_comm",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5351,7 +5351,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.mul_right_comm@76",
+    "id": "native.Int.Ring.mul_right_comm",
     "name": "mul_right_comm",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5371,7 +5371,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.mul-one@79",
+    "id": "native.Int.Ring.mul-one",
     "name": "mul-one",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5392,7 +5392,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.one-mul@82",
+    "id": "native.Int.Ring.one-mul",
     "name": "one-mul",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5413,7 +5413,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.mul-zero@85",
+    "id": "native.Int.Ring.mul-zero",
     "name": "mul-zero",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5434,7 +5434,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.zero-mul@88",
+    "id": "native.Int.Ring.zero-mul",
     "name": "zero-mul",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5455,7 +5455,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.mul-neg@91",
+    "id": "native.Int.Ring.mul-neg",
     "name": "mul-neg",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5476,7 +5476,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.neg-mul@94",
+    "id": "native.Int.Ring.neg-mul",
     "name": "neg-mul",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5497,7 +5497,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.mul-add@97",
+    "id": "native.Int.Ring.mul-add",
     "name": "mul-add",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5518,7 +5518,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.add-mul@100",
+    "id": "native.Int.Ring.add-mul",
     "name": "add-mul",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5539,7 +5539,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.mul-sub@108",
+    "id": "native.Int.Ring.mul-sub",
     "name": "mul-sub",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5560,7 +5560,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.sub-mul@111",
+    "id": "native.Int.Ring.sub-mul",
     "name": "sub-mul",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5581,7 +5581,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.of_nat_inj@146",
+    "id": "native.Int.Ring.of_nat_inj",
     "name": "of_nat_inj",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5601,7 +5601,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.neg_succ_inj@149",
+    "id": "native.Int.Ring.neg_succ_inj",
     "name": "neg_succ_inj",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5621,7 +5621,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.of_nat-ne-neg_succ@152",
+    "id": "native.Int.Ring.of_nat-ne-neg_succ",
     "name": "of_nat-ne-neg_succ",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5642,7 +5642,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.zero-ne-one@155",
+    "id": "native.Int.Ring.zero-ne-one",
     "name": "zero-ne-one",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5662,7 +5662,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.of_nat-add@158",
+    "id": "native.Int.Ring.of_nat-add",
     "name": "of_nat-add",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5684,7 +5684,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.of_nat-suc@161",
+    "id": "native.Int.Ring.of_nat-suc",
     "name": "of_nat-suc",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5707,7 +5707,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.of_nat-mul@164",
+    "id": "native.Int.Ring.of_nat-mul",
     "name": "of_nat-mul",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5729,7 +5729,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.neg_succ-eq@167",
+    "id": "native.Int.Ring.neg_succ-eq",
     "name": "neg_succ-eq",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5753,7 +5753,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.diff-eq-sub@171",
+    "id": "native.Int.Ring.diff-eq-sub",
     "name": "diff-eq-sub",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5775,7 +5775,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.diff-add-diff@174",
+    "id": "native.Int.Ring.diff-add-diff",
     "name": "diff-add-diff",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5797,7 +5797,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.neg-diff@177",
+    "id": "native.Int.Ring.neg-diff",
     "name": "neg-diff",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5818,7 +5818,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.diff-mul-diff@180",
+    "id": "native.Int.Ring.diff-mul-diff",
     "name": "diff-mul-diff",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5841,7 +5841,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.diff-mul-of_nat@183",
+    "id": "native.Int.Ring.diff-mul-of_nat",
     "name": "diff-mul-of_nat",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5864,7 +5864,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.nat_abs-of_nat@187",
+    "id": "native.Int.Ring.nat_abs-of_nat",
     "name": "nat_abs-of_nat",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5885,7 +5885,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.nat_abs-neg_succ@190",
+    "id": "native.Int.Ring.nat_abs-neg_succ",
     "name": "nat_abs-neg_succ",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5907,7 +5907,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.nat_abs-neg@193",
+    "id": "native.Int.Ring.nat_abs-neg",
     "name": "nat_abs-neg",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5928,7 +5928,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.nat_abs-mul@196",
+    "id": "native.Int.Ring.nat_abs-mul",
     "name": "nat_abs-mul",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5950,7 +5950,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.eq-zero_of_nat_abs-eq-zero@199",
+    "id": "native.Int.Ring.eq-zero_of_nat_abs-eq-zero",
     "name": "eq-zero_of_nat_abs-eq-zero",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5971,7 +5971,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.nat_abs-pos@202",
+    "id": "native.Int.Ring.nat_abs-pos",
     "name": "nat_abs-pos",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -5993,7 +5993,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.eq-zero_of_mul-eq-zero@205",
+    "id": "native.Int.Ring.eq-zero_of_mul-eq-zero",
     "name": "eq-zero_of_mul-eq-zero",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -6015,7 +6015,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.eq-zero-or-eq-zero@210",
+    "id": "native.Int.Ring.eq-zero-or-eq-zero",
     "name": "eq-zero-or-eq-zero",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -6037,7 +6037,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.eq_of_mul-eq-mul_left@216",
+    "id": "native.Int.Ring.eq_of_mul-eq-mul_left",
     "name": "eq_of_mul-eq-mul_left",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -6059,7 +6059,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.eq_of_mul-eq-mul_right@221",
+    "id": "native.Int.Ring.eq_of_mul-eq-mul_right",
     "name": "eq_of_mul-eq-mul_right",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -6081,7 +6081,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.pow-zero@225",
+    "id": "native.Int.Ring.pow-zero",
     "name": "pow-zero",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -6102,7 +6102,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.of_nat-pow@229",
+    "id": "native.Int.Ring.of_nat-pow",
     "name": "of_nat-pow",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -6124,7 +6124,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.times@233",
+    "id": "native.Int.Ring.times",
     "name": "times",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -6150,7 +6150,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.pow-suc@240",
+    "id": "native.Int.Ring.pow-suc",
     "name": "pow-suc",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -6173,7 +6173,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.go@249",
+    "id": "native.Int.Ring.go",
     "name": "go",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -6199,7 +6199,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.pow-add@258",
+    "id": "native.Int.Ring.pow-add",
     "name": "pow-add",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -6222,7 +6222,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Ring.nat_abs-pow@263",
+    "id": "native.Int.Ring.nat_abs-pow",
     "name": "nat_abs-pow",
     "area": "Int",
     "module": "native.Int.Ring",
@@ -6245,7 +6245,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.diff-eq_iff@20",
+    "id": "native.Int.Universal.diff-eq_iff",
     "name": "diff-eq_iff",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6267,7 +6267,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.lift-diff@23",
+    "id": "native.Int.Universal.lift-diff",
     "name": "lift-diff",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6291,7 +6291,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.ℤ≃Normal@33",
+    "id": "native.Int.Universal.ℤ≃Normal",
     "name": "ℤ≃Normal",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6312,7 +6312,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.cases-of_nat@41",
+    "id": "native.Int.Universal.cases-of_nat",
     "name": "cases-of_nat",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6336,7 +6336,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.cases-neg_succ@44",
+    "id": "native.Int.Universal.cases-neg_succ",
     "name": "cases-neg_succ",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6360,7 +6360,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.succ-eq-add-one@48",
+    "id": "native.Int.Universal.succ-eq-add-one",
     "name": "succ-eq-add-one",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6382,7 +6382,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.pred-eq-sub-one@51",
+    "id": "native.Int.Universal.pred-eq-sub-one",
     "name": "pred-eq-sub-one",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6404,7 +6404,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.succ-pred@54",
+    "id": "native.Int.Universal.succ-pred",
     "name": "succ-pred",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6425,7 +6425,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.pred-succ@57",
+    "id": "native.Int.Universal.pred-succ",
     "name": "pred-succ",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6446,7 +6446,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.succ_equiv@60",
+    "id": "native.Int.Universal.succ_equiv",
     "name": "succ_equiv",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6465,7 +6465,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.induction-zero@80",
+    "id": "native.Int.Universal.induction-zero",
     "name": "induction-zero",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6491,7 +6491,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.induction-succ@84",
+    "id": "native.Int.Universal.induction-succ",
     "name": "induction-succ",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6517,7 +6517,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.induction-pred@88",
+    "id": "native.Int.Universal.induction-pred",
     "name": "induction-pred",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6543,7 +6543,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.succ_equiv_ind-zero@109",
+    "id": "native.Int.Universal.succ_equiv_ind-zero",
     "name": "succ_equiv_ind-zero",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6566,7 +6566,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.succ_equiv_ind-succ@113",
+    "id": "native.Int.Universal.succ_equiv_ind-succ",
     "name": "succ_equiv_ind-succ",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6590,7 +6590,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.cancel@129",
+    "id": "native.Int.Universal.cancel",
     "name": "cancel",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6611,7 +6611,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.uncancel@132",
+    "id": "native.Int.Universal.uncancel",
     "name": "uncancel",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6632,7 +6632,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.over@136",
+    "id": "native.Int.Universal.over",
     "name": "over",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6653,7 +6653,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.swap@140",
+    "id": "native.Int.Universal.swap",
     "name": "swap",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6676,7 +6676,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.extend_respects@144",
+    "id": "native.Int.Universal.extend_respects",
     "name": "extend_respects",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6702,7 +6702,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.sum@150",
+    "id": "native.Int.Universal.sum",
     "name": "sum",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6727,7 +6727,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.extend-diff@163",
+    "id": "native.Int.Universal.extend-diff",
     "name": "extend-diff",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6753,7 +6753,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.extend-of_nat@167",
+    "id": "native.Int.Universal.extend-of_nat",
     "name": "extend-of_nat",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6777,7 +6777,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.extend_unique@178",
+    "id": "native.Int.Universal.extend_unique",
     "name": "extend_unique",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6803,7 +6803,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "native.Int.Universal.completion@185",
+    "id": "native.Int.Universal.completion",
     "name": "completion",
     "area": "Int",
     "module": "native.Int.Universal",
@@ -6828,7 +6828,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver_examples.Int.rat-add@36",
+    "id": "solver_examples.Int.rat-add",
     "name": "rat-add",
     "area": "Int",
     "module": "solver_examples.Int",
@@ -6850,7 +6850,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver_examples.Int.rat-mul@40",
+    "id": "solver_examples.Int.rat-mul",
     "name": "rat-mul",
     "area": "Int",
     "module": "solver_examples.Int",
@@ -6872,7 +6872,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver_examples.Int.rat-neg@44",
+    "id": "solver_examples.Int.rat-neg",
     "name": "rat-neg",
     "area": "Int",
     "module": "solver_examples.Int",
@@ -6894,7 +6894,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver_examples.Int.rat-pos@48",
+    "id": "solver_examples.Int.rat-pos",
     "name": "rat-pos",
     "area": "Int",
     "module": "solver_examples.Int",
@@ -6916,7 +6916,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver_examples.Int.back@52",
+    "id": "solver_examples.Int.back",
     "name": "back",
     "area": "Int",
     "module": "solver_examples.Int",
@@ -6936,7 +6936,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "solver_examples.Int.add_assoc@61",
+    "id": "solver_examples.Int.add_assoc",
     "name": "add_assoc",
     "area": "Int",
     "module": "solver_examples.Int",
@@ -6964,7 +6964,7 @@
     }
   },
   {
-    "id": "solver_examples.Int.add_comm@64",
+    "id": "solver_examples.Int.add_comm",
     "name": "add_comm",
     "area": "Int",
     "module": "solver_examples.Int",
@@ -6992,7 +6992,7 @@
     }
   },
   {
-    "id": "solver_examples.Int.add-zero@67",
+    "id": "solver_examples.Int.add-zero",
     "name": "add-zero",
     "area": "Int",
     "module": "solver_examples.Int",
@@ -7021,7 +7021,7 @@
     }
   },
   {
-    "id": "solver_examples.Int.add-neg@70",
+    "id": "solver_examples.Int.add-neg",
     "name": "add-neg",
     "area": "Int",
     "module": "solver_examples.Int",
@@ -7051,7 +7051,7 @@
     }
   },
   {
-    "id": "solver_examples.Int.mul_assoc@73",
+    "id": "solver_examples.Int.mul_assoc",
     "name": "mul_assoc",
     "area": "Int",
     "module": "solver_examples.Int",
@@ -7079,7 +7079,7 @@
     }
   },
   {
-    "id": "solver_examples.Int.mul_comm@76",
+    "id": "solver_examples.Int.mul_comm",
     "name": "mul_comm",
     "area": "Int",
     "module": "solver_examples.Int",
@@ -7107,7 +7107,7 @@
     }
   },
   {
-    "id": "solver_examples.Int.mul-one@79",
+    "id": "solver_examples.Int.mul-one",
     "name": "mul-one",
     "area": "Int",
     "module": "solver_examples.Int",
@@ -7136,7 +7136,7 @@
     }
   },
   {
-    "id": "solver_examples.Int.mul-zero@82",
+    "id": "solver_examples.Int.mul-zero",
     "name": "mul-zero",
     "area": "Int",
     "module": "solver_examples.Int",
@@ -7165,7 +7165,7 @@
     }
   },
   {
-    "id": "solver_examples.Int.mul-add@85",
+    "id": "solver_examples.Int.mul-add",
     "name": "mul-add",
     "area": "Int",
     "module": "solver_examples.Int",
@@ -7194,7 +7194,7 @@
     }
   },
   {
-    "id": "solver_examples.Int.pos-suc@88",
+    "id": "solver_examples.Int.pos-suc",
     "name": "pos-suc",
     "area": "Int",
     "module": "solver_examples.Int",
@@ -7224,7 +7224,7 @@
     }
   },
   {
-    "id": "solver_examples.Int.pow-zero@91",
+    "id": "solver_examples.Int.pow-zero",
     "name": "pow-zero",
     "area": "Int",
     "module": "solver_examples.Int",
@@ -7254,7 +7254,7 @@
     }
   },
   {
-    "id": "solver_examples.Int.pow-suc@95",
+    "id": "solver_examples.Int.pow-suc",
     "name": "pow-suc",
     "area": "Int",
     "module": "solver_examples.Int",
@@ -7285,7 +7285,7 @@
     }
   },
   {
-    "id": "solver_examples.Int.sub-eq@99",
+    "id": "solver_examples.Int.sub-eq",
     "name": "sub-eq",
     "area": "Int",
     "module": "solver_examples.Int",
@@ -7315,7 +7315,7 @@
     }
   },
   {
-    "id": "std.Int.suc-pred@37",
+    "id": "std.Int.suc-pred",
     "name": "suc-pred",
     "area": "Int",
     "module": "std.Int",
@@ -7344,7 +7344,7 @@
     }
   },
   {
-    "id": "std.Int.pred-suc@42",
+    "id": "std.Int.pred-suc",
     "name": "pred-suc",
     "area": "Int",
     "module": "std.Int",
@@ -7373,7 +7373,7 @@
     }
   },
   {
-    "id": "std.Int.two_minus_five@60",
+    "id": "std.Int.two_minus_five",
     "name": "two_minus_five",
     "area": "Int",
     "module": "std.Int",
@@ -7396,7 +7396,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Int.minus_one_plus_three@64",
+    "id": "std.Int.minus_one_plus_three",
     "name": "minus_one_plus_three",
     "area": "Int",
     "module": "std.Int",
@@ -7419,7 +7419,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Int.+ℤ-suc_ℤ@68",
+    "id": "std.Int.+ℤ-suc_ℤ",
     "name": "+ℤ-suc_ℤ",
     "area": "Int",
     "module": "std.Int",
@@ -7448,7 +7448,7 @@
     }
   },
   {
-    "id": "std.Int.+ℤ-pred_ℤ@73",
+    "id": "std.Int.+ℤ-pred_ℤ",
     "name": "+ℤ-pred_ℤ",
     "area": "Int",
     "module": "std.Int",
@@ -7477,7 +7477,7 @@
     }
   },
   {
-    "id": "std.Int.suc_ℤ-+ℤ@78",
+    "id": "std.Int.suc_ℤ-+ℤ",
     "name": "suc_ℤ-+ℤ",
     "area": "Int",
     "module": "std.Int",
@@ -7506,7 +7506,7 @@
     }
   },
   {
-    "id": "std.Int.pred_ℤ-+ℤ@85",
+    "id": "std.Int.pred_ℤ-+ℤ",
     "name": "pred_ℤ-+ℤ",
     "area": "Int",
     "module": "std.Int",
@@ -7535,7 +7535,7 @@
     }
   },
   {
-    "id": "std.Int.+ℤ_idl@93",
+    "id": "std.Int.+ℤ_idl",
     "name": "+ℤ_idl",
     "area": "Int",
     "module": "std.Int",
@@ -7565,7 +7565,7 @@
     }
   },
   {
-    "id": "std.Int.+ℤ_assoc@99",
+    "id": "std.Int.+ℤ_assoc",
     "name": "+ℤ_assoc",
     "area": "Int",
     "module": "std.Int",
@@ -7593,7 +7593,7 @@
     }
   },
   {
-    "id": "std.Int.pos_suc+negsuc@106",
+    "id": "std.Int.pos_suc+negsuc",
     "name": "pos_suc+negsuc",
     "area": "Int",
     "module": "std.Int",
@@ -7617,7 +7617,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Int.negsuc+pos_suc@113",
+    "id": "std.Int.negsuc+pos_suc",
     "name": "negsuc+pos_suc",
     "area": "Int",
     "module": "std.Int",
@@ -7641,7 +7641,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Int.+ℤ_invr@120",
+    "id": "std.Int.+ℤ_invr",
     "name": "+ℤ_invr",
     "area": "Int",
     "module": "std.Int",
@@ -7672,7 +7672,7 @@
     }
   },
   {
-    "id": "std.Int.+ℤ_invl@125",
+    "id": "std.Int.+ℤ_invl",
     "name": "+ℤ_invl",
     "area": "Int",
     "module": "std.Int",
@@ -7703,7 +7703,7 @@
     }
   },
   {
-    "id": "std.Int.+ℤ_comm@130",
+    "id": "std.Int.+ℤ_comm",
     "name": "+ℤ_comm",
     "area": "Int",
     "module": "std.Int",
@@ -7731,7 +7731,7 @@
     }
   },
   {
-    "id": "std.Int.neg_ℤ-neg_ℤ@162",
+    "id": "std.Int.neg_ℤ-neg_ℤ",
     "name": "neg_ℤ-neg_ℤ",
     "area": "Int",
     "module": "std.Int",
@@ -7759,7 +7759,7 @@
     }
   },
   {
-    "id": "std.Int.neg_ℤ-suc_ℤ@167",
+    "id": "std.Int.neg_ℤ-suc_ℤ",
     "name": "neg_ℤ-suc_ℤ",
     "area": "Int",
     "module": "std.Int",
@@ -7789,7 +7789,7 @@
     }
   },
   {
-    "id": "std.Int.neg_ℤ-pred_ℤ@173",
+    "id": "std.Int.neg_ℤ-pred_ℤ",
     "name": "neg_ℤ-pred_ℤ",
     "area": "Int",
     "module": "std.Int",
@@ -7819,7 +7819,7 @@
     }
   },
   {
-    "id": "std.Int.neg_ℤ-+ℤ@180",
+    "id": "std.Int.neg_ℤ-+ℤ",
     "name": "neg_ℤ-+ℤ",
     "area": "Int",
     "module": "std.Int",
@@ -7848,7 +7848,7 @@
     }
   },
   {
-    "id": "std.Int.+ℤ-neg_ℤ_cancel@189",
+    "id": "std.Int.+ℤ-neg_ℤ_cancel",
     "name": "+ℤ-neg_ℤ_cancel",
     "area": "Int",
     "module": "std.Int",
@@ -7877,7 +7877,7 @@
     }
   },
   {
-    "id": "std.Int.-ℤ-+ℤ_cancel@192",
+    "id": "std.Int.-ℤ-+ℤ_cancel",
     "name": "-ℤ-+ℤ_cancel",
     "area": "Int",
     "module": "std.Int",
@@ -7906,7 +7906,7 @@
     }
   },
   {
-    "id": "std.Int.pos-+ℤ-pos@196",
+    "id": "std.Int.pos-+ℤ-pos",
     "name": "pos-+ℤ-pos",
     "area": "Int",
     "module": "std.Int",
@@ -7936,7 +7936,7 @@
     }
   },
   {
-    "id": "std.Int.negsuc-eq@201",
+    "id": "std.Int.negsuc-eq",
     "name": "negsuc-eq",
     "area": "Int",
     "module": "std.Int",
@@ -7968,7 +7968,7 @@
     }
   },
   {
-    "id": "std.Int.*ℤ-one@214",
+    "id": "std.Int.*ℤ-one",
     "name": "*ℤ-one",
     "area": "Int",
     "module": "std.Int",
@@ -7997,7 +7997,7 @@
     }
   },
   {
-    "id": "std.Int.zero-*ℤ@219",
+    "id": "std.Int.zero-*ℤ",
     "name": "zero-*ℤ",
     "area": "Int",
     "module": "std.Int",
@@ -8027,7 +8027,7 @@
     }
   },
   {
-    "id": "std.Int.*ℤ-negsuc@226",
+    "id": "std.Int.*ℤ-negsuc",
     "name": "*ℤ-negsuc",
     "area": "Int",
     "module": "std.Int",
@@ -8060,7 +8060,7 @@
     }
   },
   {
-    "id": "std.Int.pos-*ℤ-pos@231",
+    "id": "std.Int.pos-*ℤ-pos",
     "name": "pos-*ℤ-pos",
     "area": "Int",
     "module": "std.Int",
@@ -8090,7 +8090,7 @@
     }
   },
   {
-    "id": "std.Int.pos-*ℤ-negsuc@236",
+    "id": "std.Int.pos-*ℤ-negsuc",
     "name": "pos-*ℤ-negsuc",
     "area": "Int",
     "module": "std.Int",
@@ -8123,7 +8123,7 @@
     }
   },
   {
-    "id": "std.Int.suc_ℤ-*ℤ@240",
+    "id": "std.Int.suc_ℤ-*ℤ",
     "name": "suc_ℤ-*ℤ",
     "area": "Int",
     "module": "std.Int",
@@ -8153,7 +8153,7 @@
     }
   },
   {
-    "id": "std.Int.pred_ℤ-*ℤ@266",
+    "id": "std.Int.pred_ℤ-*ℤ",
     "name": "pred_ℤ-*ℤ",
     "area": "Int",
     "module": "std.Int",
@@ -8183,7 +8183,7 @@
     }
   },
   {
-    "id": "std.Int.*ℤ_comm@272",
+    "id": "std.Int.*ℤ_comm",
     "name": "*ℤ_comm",
     "area": "Int",
     "module": "std.Int",
@@ -8211,7 +8211,7 @@
     }
   },
   {
-    "id": "std.Int.negsuc-*ℤ-pos@280",
+    "id": "std.Int.negsuc-*ℤ-pos",
     "name": "negsuc-*ℤ-pos",
     "area": "Int",
     "module": "std.Int",
@@ -8244,7 +8244,7 @@
     }
   },
   {
-    "id": "std.Int.negsuc-*ℤ-negsuc@287",
+    "id": "std.Int.negsuc-*ℤ-negsuc",
     "name": "negsuc-*ℤ-negsuc",
     "area": "Int",
     "module": "std.Int",
@@ -8276,7 +8276,7 @@
     }
   },
   {
-    "id": "std.Int.pos-ne-negsuc@306",
+    "id": "std.Int.pos-ne-negsuc",
     "name": "pos-ne-negsuc",
     "area": "Int",
     "module": "std.Int",
@@ -8305,7 +8305,7 @@
     }
   },
   {
-    "id": "std.Int.dec_pos@310",
+    "id": "std.Int.dec_pos",
     "name": "dec_pos",
     "area": "Int",
     "module": "std.Int",
@@ -8326,7 +8326,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Int.dec_negsuc@315",
+    "id": "std.Int.dec_negsuc",
     "name": "dec_negsuc",
     "area": "Int",
     "module": "std.Int",
@@ -8347,7 +8347,7 @@
     "home": "upstream-hidden"
   },
   {
-    "id": "std.Int.ℤ_set@327",
+    "id": "std.Int.ℤ_set",
     "name": "ℤ_set",
     "area": "Int",
     "module": "std.Int",
@@ -8374,7 +8374,7 @@
     }
   },
   {
-    "id": "std.Int.pow-succ'@336",
+    "id": "std.Int.pow-succ'",
     "name": "pow-succ'",
     "area": "Int",
     "module": "std.Int",

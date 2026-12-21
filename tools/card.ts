@@ -175,3 +175,19 @@ export function signature(statement: string, definitions?: ReadonlyMap<string, s
 export function ownerCount(sources: Source[]): number {
   return new Set(sources.map(s => s.repo.split("/")[0])).size;
 }
+
+// Keep the natural module.name when it is unique. Private helpers can
+// repeat even the same type, so break remaining ties in source order.
+export function disambiguate(cards: { id: string; fingerprint: string }[]) {
+  const counts = new Map<string, number>();
+  for (const { id } of cards) counts.set(id, (counts.get(id) ?? 0) + 1);
+  const used = new Set(counts.keys());
+  for (const card of cards) {
+    if (counts.get(card.id) === 1) continue;
+    const base = card.id + "~" + card.fingerprint.slice(0, 10);
+    let id = base;
+    for (let i = 2; used.has(id); i++) id = base + "-" + i;
+    card.id = id;
+    used.add(id);
+  }
+}
