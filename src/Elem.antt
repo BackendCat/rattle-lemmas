@@ -8,10 +8,13 @@
 -- rattle/library/std/proofs/Collections/Linked/Nodes.antt
 -- rattle/library/core/proofs/Values/Text/Lines.antt
 -- rattle/library/core/proofs/Sequences/Slice/ByWords/Sameness.antt
+-- rattle/library/core/proofs/Numbers/Simd/Floats.antt
+-- rattle/library/std/proofs/Collections/Deque/Editing.antt
 
 from Prim.Native.Nat use suc, zero, ℕ, ◌+◌, ◌-◌, ◌<◌, ◌≤◌
-from native.List use drop, get_elem?, get_elem?-eq-none, get_or, length, lengths
-from std.List use List, [], ◌++◌, ◌∷◌
+from native.List use drop, get_elem?, get_elem?-eq-none, get_or, length, lengths, set, take, take-length
+from std.List use List, [], map, ◌++◌, ◌∷◌
+from std.Logic use ◌≢◌
 from std.Option use some
 from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
 
@@ -67,3 +70,40 @@ alike (_ ∷ _) [] as_long _ = absurd (omega only as_long)
 alike (_ ∷ one) (_ ∷ other) as_long each =
     let later = alike one other (omega only as_long) λ i below. each (suc i) (omega only below) in
     λ j. each 0 omega j ∷ later j
+
+mod _ {A B : Type 0} where
+  pub at_map : (f : A → B) (list : List A) (i : ℕ) (x : A)
+      → get_elem? list i ≡ some x
+      → get_elem? (map f list) i ≡ some (f x)
+  at_map _ [] _ _ found = absurd (grind only found)
+  at_map _ (_ ∷ _) zero _ found = grind only found
+  at_map f (_ ∷ rest) (suc i) x found = at_map f rest i x found
+
+inside : (xs : List ℕ) (i x : ℕ) → get_elem? xs i ≡ some x → i < length xs
+inside [] i x e = absurd (cc only e)
+inside (_ ∷ _) zero x e = omega only
+inside (_ ∷ xs) (suc i) x e = omega only (inside xs i x e)
+
+up_to : (xs : List ℕ) (i x : ℕ) → get_elem? xs i ≡ some x → take (i + 1) xs ≡ take i xs ++ [ x ]
+up_to [] i x e = absurd (cc only e)
+up_to (y ∷ xs) zero x e = cc only e
+up_to (y ∷ xs) (suc i) x e =
+    let next : suc i + 1 ≡ suc (i + 1) = omega only in
+    ap (λ k. take k (y ∷ xs)) next ∙ ap (λ rest. y ∷ rest) (up_to xs i x e)
+
+pub ends_with : (xs : List ℕ) (x : ℕ) → get_elem? xs (length xs - 1) ≡ some x → xs ≡ take (length xs - 1) xs ++ [ x ]
+ends_with xs x e =
+    let all : length xs - 1 + 1 ≡ length xs = omega only (inside xs _ x e) in
+    sym (take-length xs) ∙ ap (λ k. take k xs) (sym all) ∙ up_to xs _ x e
+
+mod _ {A : Type 0} where
+  at_set_other : (list : List A) (i k : ℕ) (v : A) → k ≢ i → get_elem? (set list i v) k ≡ get_elem? list k
+  at_set_other [] _ _ _ _ = refl
+  at_set_other (_ ∷ _) zero zero _ differs = absurd (differs refl)
+  at_set_other (_ ∷ _) zero (suc _) _ _ = refl
+  at_set_other (_ ∷ _) (suc _) zero _ _ = refl
+  at_set_other (_ ∷ rest) (suc i) (suc k) v differs = at_set_other rest i k v λ e. differs (ap suc e)
+
+mod _ {A : Type 0} (list : List A) where
+  pub after_set : (i : ℕ) (x : A) → drop (i + 1) (set list i x) ≡ drop (i + 1) list
+  after_set i x = same_elements _ _ λ k. grind only (by_index, at_set_other list i (i + 1 + k) x)

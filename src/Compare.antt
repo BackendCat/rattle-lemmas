@@ -1,0 +1,11 @@
+-- Copyright 2026 Anthropic PBC
+-- SPDX-License-Identifier: Apache-2.0
+-- Adapted for standalone import from anthropics/rattle (see UPSTREAM)
+-- rattle/library/core/proofs/Numbers/Floats/Tie.antt
+
+from Prim.Native.Nat use ℕ
+from Rattle.core.specs.Traits.Cmp use Equal, nat_cmp
+from std.Path use ◌≡◌
+
+pub was_equal : (a b : ℕ) → nat_cmp a b ≡ Equal → a ≡ b
+was_equal a b h = grind_qf

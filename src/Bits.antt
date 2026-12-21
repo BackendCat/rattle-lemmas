@@ -1,0 +1,13 @@
+-- Copyright 2026 Anthropic PBC
+-- SPDX-License-Identifier: Apache-2.0
+-- Adapted for standalone import from anthropics/rattle (see UPSTREAM)
+-- rattle/library/core/proofs/Values/Bits.antt
+
+from Prim.Native.Nat use ℕ, ◌%◌, ◌^◌, ◌≤◌
+from native.Bits use eq_of_test_bit-eq, test_bit-mod-two-pow, zero-test_bit
+from std.Path use ◌≡◌
+
+pub fewer_zeros : (few many n : ℕ) → few ≤ many → n % 2 ^ many ≡ 0 → n % 2 ^ few ≡ 0
+fewer_zeros few many n h e =
+    eq_of_test_bit-eq _ _
+      λ i. grind_qf (test_bit-mod-two-pow few n i, test_bit-mod-two-pow many n i, zero-test_bit i)

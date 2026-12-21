@@ -5,8 +5,11 @@
 -- rattle/library/std/proofs/Collections/Ordered/Places/Naming.antt
 -- rattle/library/core/specs/Lemmas/Numbers/Integers/Unsigned.antt
 -- rattle/library/std/proofs/Collections/Ordered/Walks/Gaps.antt
+-- rattle/library/core/specs/Lemmas/Traits/Listing/Results.antt
+-- rattle/library/core/proofs/Numbers/Elementary/Nearest/Powers.antt
 
 from Prim.Native.Nat use suc, zero, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌<◌, ◌^◌, ◌≤◌
+from native.Decide use dec_le
 from native.Nat use add-mul, mod-mul-mod, mul-le-mul_right, mul-mod-mod, pow-succ', pow-zero
 from std.Logic use inl, inr, ◌⊎◌
 from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
@@ -37,3 +40,9 @@ pub one_more_unit : (unit i j : ℕ) → i < j → i * unit + unit ≤ j * unit
 one_more_unit unit i j less =
     let scaled : (i + 1) * unit ≤ j * unit = mul-le-mul_right unit (omega only less) in
     omega only (scaled, add-mul i 1 unit)
+
+pub below_or_same : (j i : ℕ) → j < suc i → (j < i) ⊎ (j ≡ i)
+below_or_same _ _ below = grind only below
+
+pub order : (a b : ℕ) → (a ≤ b) ⊎ (b < a)
+order a b = elim (dec_le a b) [ yes h ↦ inl h | no h ↦ inr (omega only h) ]

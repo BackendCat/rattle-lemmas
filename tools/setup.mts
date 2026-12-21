@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, realpathSync, renameSync, symlinkSync } from "node:fs";
 import { join } from "node:path";
+import { extractCore } from "./core.mts";
 import { checkout, root, upstream } from "./paths.mts";
 
 const path = realpathSync(checkout);
@@ -12,3 +13,4 @@ const link = join(cache, "upstream");
 const temporary = link + "." + process.pid;
 symlinkSync(path, temporary, "dir");
 renameSync(temporary, link);
+extractCore();

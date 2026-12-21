@@ -5,9 +5,11 @@
 -- rattle/library/std/proofs/Collections/Ordered/Walks/Testing.antt
 -- rattle/library/core/proofs/Traits/InBulk.antt
 -- rattle/library/std/proofs/Text.antt
+-- rattle/library/std/proofs/Integer.antt
+-- rattle/library/core/proofs/Sequences/Slice/Cutting.antt
 
-from Prim.Native.Nat use suc, zero, ℕ, ◌≤◌
-from native.List use drop, length, take, take-take
+from Prim.Native.Nat use suc, zero, ℕ, ◌+◌, ◌<◌, ◌≤◌
+from native.List use drop, length, set, take, take-take
 from native.Nat use min-eq_left
 from std.List use List, [], append_assoc, ◌++◌, ◌∷◌
 from std.Path use ap, refl, ◌∙◌, ◌≡◌
@@ -43,3 +45,14 @@ three_more old a b c = ap (λ it. it ++ [ c ]) (two_more old a b) ∙ append_ass
 
 pub four_more : (old : List ℕ) (a b c d : ℕ) → (((old ++ [ a ]) ++ [ b ]) ++ [ c ]) ++ [ d ] ≡ old ++ [ a, b, c, d ]
 four_more old a b c d = ap (λ it. it ++ [ d ]) (three_more old a b c) ∙ append_assoc old [ a, b, c ] [ d ]
+
+pub drop_set : (bytes : List ℕ) (index byte : ℕ)
+    → index < length bytes
+    → drop index (set bytes index byte) ≡ byte ∷ drop (index + 1) bytes
+drop_set [] _ _ h = absurd (grind only h)
+drop_set (_ ∷ _) zero _ _ = refl
+drop_set (_ ∷ rest) (suc index) byte h = grind only (drop_set rest index byte (grind only h))
+
+mod _ {A : Type 0} where
+  pub joined : {a b c d : List A} → a ≡ b → c ≡ d → a ++ c ≡ b ++ d
+  joined left right = λ i. left i ++ right i

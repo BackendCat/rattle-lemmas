@@ -1,5 +1,8 @@
+pub mod Bits
 pub mod Bool
 pub mod Bytes
+pub mod Compare
 pub mod Elem
+pub mod Endian
 pub mod List
 pub mod Nat

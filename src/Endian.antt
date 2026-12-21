@@ -1,0 +1,19 @@
+-- Copyright 2026 Anthropic PBC
+-- SPDX-License-Identifier: Apache-2.0
+-- Adapted for standalone import from anthropics/rattle (see UPSTREAM)
+-- rattle/library/std/proofs/System/Net/Addresses.antt
+-- rattle/library/core/proofs/Numbers/Integers/Wide.antt
+
+from Prim.Native.Nat use suc, zero, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌/◌, ◌<◌, ◌^◌
+from Rattle.core.specs.Numbers.Bits use big_endian, little_endian, of_big_endian, of_little_endian
+from native.Nat use pow-suc
+from std.Path use ap, ◌∙◌, ◌≡◌
+
+pub joined_again : (count n : ℕ) → n < 256 ^ count → of_little_endian (little_endian count n) ≡ n
+joined_again zero n fits = omega only fits
+joined_again (suc count) n fits =
+    let more = pow-suc 256 count in
+    ap (λ k. n % 256 + 256 * k) (joined_again count (n / 256) (omega only (fits, more))) ∙ omega
+
+pub half_again : (n : ℕ) → n < 2 ^ 64 → of_big_endian (big_endian 8 n) ≡ n
+half_again n fits = omega only fits

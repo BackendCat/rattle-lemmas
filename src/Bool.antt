@@ -2,10 +2,16 @@
 -- SPDX-License-Identifier: Apache-2.0
 -- Adapted for standalone import from anthropics/rattle (see UPSTREAM)
 -- rattle/library/std/proofs/Concurrency/Sync/Mutex.antt
+-- rattle/library/core/specs/Lemmas/Objects/TypeIds.antt
 
 from std.Bool use Bool, false, true
-from std.Path use refl, ◌≡◌
+from std.Path use refl, sym, ◌≡◌
 
 pub never_true : (b : Bool) → (b ≡ true → ⊥) → false ≡ b
 never_true false _ = refl
 never_true true never = absurd (never refl)
+
+pub both_ways : (a b : Bool) → (a ≡ true → b ≡ true) → (b ≡ true → a ≡ true) → a ≡ b
+both_ways true _ there _ = sym (there refl)
+both_ways false true _ back = back refl
+both_ways false false _ _ = refl
