@@ -26,22 +26,26 @@ function sourceLink(card: Lemma): string {
   return "[" + code(card.name) + "](" + url + "#L" + source.line + ")";
 }
 
-function markdown(cards: Lemma[]): string {
-  const lines = [
-    "# Lemmas", "", "Pinned upstream " + code(upstream) + ".",
-    "", "Import routes are inferred from exports. No checker was run.",
-    "Family rows link to ecosystem witnesses. Hidden rows have no public import.",
-    "Mount paths in lemmas.json are relative to the checkout. Rattle specs",
-    "require the generated Rattle project. See docs/INDEX.md for setup.", "",
-  ];
+function groupByArea(cards: Lemma[]) {
   const areas = new Map<string, Lemma[]>();
   for (const card of cards) {
     if (!areas.has(card.area)) areas.set(card.area, []);
     areas.get(card.area)!.push(card);
   }
-  for (const area of [...areas.keys()].sort()) {
+  return [...areas.entries()].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
+}
+
+function markdown(areas: [string, Lemma[]][]): string {
+  const lines = [
+    "# Lemmas", "", "Pinned upstream " + code(upstream) + ".",
+    "", "Import routes are inferred from exports. No checker was run.",
+    "Family rows link to ecosystem witnesses. Hidden rows have no public import.",
+    "Mount paths in the area files are relative to the checkout. Rattle specs",
+    "require the generated Rattle project. See docs/INDEX.md for setup.", "",
+  ];
+  for (const [area, cards] of areas) {
     lines.push("## " + area, "", "| Name | Home | Import | Statement | Owners |", "|---|---|---|---|---:|");
-    for (const card of areas.get(area)!) {
+    for (const card of cards) {
       const route = card.import ? code(card.import) : "-";
       const statement = card.statement ? code(card.statement) : "Link only";
       lines.push("| " + [sourceLink(card), card.home, route, statement, card.also_proved_by].join(" | ") + " |");
@@ -53,11 +57,15 @@ function markdown(cards: Lemma[]): string {
 
 const declarations = indexUpstream();
 const families = indexEcosystem(declarations);
-const cards = [...declarations, ...families];
+const areas = groupByArea([...declarations, ...families]);
 const directory = join(root, "index");
 mkdirSync(directory, { recursive: true });
-writeFileSync(join(directory, "lemmas.json"), JSON.stringify(cards, null, 2) + "\n");
-writeFileSync(join(directory, "LEMMAS.md"), markdown(cards));
+for (const [area, cards] of areas) {
+  writeFileSync(join(directory, area + ".json"), JSON.stringify(cards, null, 2) + "\n");
+}
+const manifest = areas.map(([area]) => area);
+writeFileSync(join(directory, "areas.json"), JSON.stringify(manifest, null, 2) + "\n");
+writeFileSync(join(directory, "LEMMAS.md"), markdown(areas));
 const imports = declarations.filter(c => c.home === "upstream").length;
 console.log(declarations.length, "upstream lemmas,", imports, "importable,",
   declarations.length - imports, "hidden,", families.length, "ecosystem families");

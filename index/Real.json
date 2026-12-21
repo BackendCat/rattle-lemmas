@@ -1,0 +1,65 @@
+[
+  {
+    "id": "solver_examples.Real.whole-suc@21",
+    "name": "whole-suc",
+    "area": "Real",
+    "module": "solver_examples.Real",
+    "path": "antt/lib/solver/examples/src/Real.antt",
+    "line": 21,
+    "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (n : ℕ) → whole {R = R} (suc n) ≡ whole n + 𝟙",
+    "names": [
+      "reals.Field.CompleteField.+",
+      "reals.Field.CompleteField.OrderedField",
+      "Prim.Native.Nat.suc",
+      "reals.Field.CompleteField.whole",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "reals.Field.CompleteField.𝟙"
+    ],
+    "fingerprint": "4e5f17ed8a48ce4865076cb01007f35abe0eda5c43affbcf98165e75bd8ba06f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Real",
+      "name": "whole-suc"
+    },
+    "import": "from solver_examples.Real use whole-suc",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  },
+  {
+    "id": "solver_examples.Real.char_zero@62",
+    "name": "char_zero",
+    "area": "Real",
+    "module": "solver_examples.Real",
+    "path": "antt/lib/solver/examples/src/Real.antt",
+    "line": 62,
+    "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (n : ℕ) → whole {R = R} (suc n) ≢ 𝟘",
+    "names": [
+      "reals.Field.CompleteField.OrderedField",
+      "Prim.Native.Nat.suc",
+      "reals.Field.CompleteField.whole",
+      "Prim.Native.Nat.ℕ",
+      "std.Logic.≢",
+      "reals.Field.CompleteField.𝟘"
+    ],
+    "fingerprint": "ef205b1ca490b360ba4e102d8660b5d125575e6a54657bb35206e678c9ecccc9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Real",
+      "name": "char_zero"
+    },
+    "import": "from solver_examples.Real use char_zero",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  }
+]

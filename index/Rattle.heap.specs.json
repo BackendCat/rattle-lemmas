@@ -1,0 +1,97 @@
+[
+  {
+    "id": "Rattle.heap.specs.Label.one_loan@76",
+    "name": "one_loan",
+    "area": "Rattle.heap.specs",
+    "module": "Rattle.heap.specs.Label",
+    "path": "rattle/library/heap/specs/Label.antt",
+    "line": 76,
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (a m n : ℕ) (α β : Lifetime) (σ τ : Token) → σ.lifetime ⊑ α → τ.lifetime ⊑ β → Update borrow_world (fractured_loan α (lent_under a m) ∗ fractured_loan β (lent_under a n) ∗ alive σ ∗ alive τ) (truth (m ≡ n))",
+    "names": [
+      "RattleOwnership.Lifetime.Lifetime",
+      "RattleAssertions.Assertion.Resources",
+      "RattleOwnership.Setting.Setting",
+      "RattleOwnership.Tokens.Token",
+      "RattleAssertions.Derived.Update",
+      "RattleOwnership.Alive.alive",
+      "RattleOwnership.Stored.World.borrow_world",
+      "RattleOwnership.Setting.fractured_loan",
+      "Rattle.heap.specs.Label.lent_under",
+      "RattleAssertions.Quantifiers.truth",
+      "Prim.Native.Nat.ℕ",
+      "RattleAssertions.Assertion.∗",
+      "std.Path.≡",
+      "RattleOwnership.Lifetime.⊑"
+    ],
+    "fingerprint": "3210db8d59be598df324a98e15f29ec7087fe554f11ff412520e0ca16ed0ca27",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "Rattle.heap.specs.Label.one_borrow@128",
+    "name": "one_borrow",
+    "area": "Rattle.heap.specs",
+    "module": "Rattle.heap.specs.Label",
+    "path": "rattle/library/heap/specs/Label.antt",
+    "line": 128,
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (a m n : ℕ) → Update borrow_world (fractured [] (lent_under a m) ∗ fractured [] (lent_under a n)) (truth (m ≡ n))",
+    "names": [
+      "RattleAssertions.Assertion.Resources",
+      "RattleOwnership.Setting.Setting",
+      "RattleAssertions.Derived.Update",
+      "RattleOwnership.Stored.World.borrow_world",
+      "RattleOwnership.Setting.fractured",
+      "Rattle.heap.specs.Label.lent_under",
+      "RattleAssertions.Quantifiers.truth",
+      "Prim.Native.Nat.ℕ",
+      "RattleAssertions.Assertion.∗",
+      "std.Path.≡"
+    ],
+    "fingerprint": "7244850cbc08f0dd90753cba8eb574f598e31bf03cece4da284fad187a086c6b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "Rattle.heap.specs.Label.labels_agree@163",
+    "name": "labels_agree",
+    "area": "Rattle.heap.specs",
+    "module": "Rattle.heap.specs.Label",
+    "path": "rattle/library/heap/specs/Label.antt",
+    "line": 163,
+    "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (s : StaticId) → (G : Assertion) (m n : ℕ) → Update (world G) (mean (labeled s m) ∗ mean (labeled s n)) (truth (m ≡ n))",
+    "names": [
+      "RattleAssertions.Assertion.Assertion",
+      "RattleAssertions.Assertion.Resources",
+      "RattleOwnership.Setting.Setting",
+      "RattleLanguage.Syntax.StaticId",
+      "RattleAssertions.Derived.Update",
+      "Rattle.heap.specs.Label.labeled",
+      "RattleOwnership.Meaning.mean",
+      "RattleAssertions.Quantifiers.truth",
+      "RattleOwnership.Stored.World.world",
+      "Prim.Native.Nat.ℕ",
+      "RattleAssertions.Assertion.∗",
+      "std.Path.≡"
+    ],
+    "fingerprint": "909717c1988a0dca87af166377859ebd3d6d4319033982a8a690059e075a9ad7",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "Rattle.heap.specs.Label",
+      "name": "labels_agree"
+    },
+    "import": "from Rattle.heap.specs.Label {𝓁} use labels_agree",
+    "mount": {
+      "Rattle.heap.specs": "rattle/library/heap/specs"
+    }
+  }
+]

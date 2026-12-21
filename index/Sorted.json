@@ -1,0 +1,1347 @@
+[
+  {
+    "id": "std.Sorted.over-id@34",
+    "name": "over-id",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 34,
+    "statement": "(I : Type 0) → {ℓ} → (X : I → Type ℓ) (n : List I) (v : Row I X n) → over I X X (λ i x. x) n v ≡ v",
+    "names": [
+      "std.List.List",
+      "Row",
+      "over",
+      "std.Path.≡"
+    ],
+    "fingerprint": "8eb48115bf878545aef4fe5834fa6f8943e681762291d05fb0743d6192e1e94d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "over-id"
+    },
+    "import": "from std.Sorted use over-id",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.over-over@38",
+    "name": "over-over",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 38,
+    "statement": "(I : Type 0) → {ℓ κ μ} → (X : I → Type ℓ) (Y : I → Type κ) (Z : I → Type μ) (h : (i : I) → X i → Y i) (k : (i : I) → Y i → Z i) (n : List I) (v : Row I X n) → over I Y Z k n (over I X Y h n v) ≡ over I X Z (λ i x. k i (h i x)) n v",
+    "names": [
+      "std.List.List",
+      "Row",
+      "over",
+      "std.Path.≡"
+    ],
+    "fingerprint": "6b1ffb8a6f193802261919e1c6174cdac7aef4cb76efaa82bb9fe35e3ddd6102",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "over-over"
+    },
+    "import": "from std.Sorted use over-over",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.over-one@45",
+    "name": "over-one",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 45,
+    "statement": "(I : Type 0) → {ℓ κ} → (X : I → Type ℓ) (Y : I → Type κ) (h : (i : I) → X i → Y i) (n : List I) (v w : Row I X n) → All I X (λ i x. (y : X i) → h i x ≡ h i y → x ≡ y) n v → over I X Y h n v ≡ over I X Y h n w → v ≡ w",
+    "names": [
+      "All",
+      "std.List.List",
+      "Row",
+      "over",
+      "std.Path.≡"
+    ],
+    "fingerprint": "95d9e38a4321bf92da5f0448b8b6ee63a044077f4cc4dd751b2e682b60e9fdef",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "over-one"
+    },
+    "import": "from std.Sorted use over-one",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.tabulate-nth@63",
+    "name": "tabulate-nth",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 63,
+    "statement": "(I : Type 0) → {ℓ κ} → (X : I → Type κ) (n : List I) (v : Row I X n) → tabulate {ℓ, κ} X n (nth X n v) ≡ v",
+    "names": [
+      "std.List.List",
+      "Row",
+      "nth",
+      "tabulate",
+      "std.Path.≡"
+    ],
+    "fingerprint": "af647ec35f6614d2295d0a03364f06e65419aa8109e68d3c3701f7f2de7ca67c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "tabulate-nth"
+    },
+    "import": "from std.Sorted use tabulate-nth",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.over-tabulate@68",
+    "name": "over-tabulate",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 68,
+    "statement": "(I : Type 0) → {ℓ κ μ} → (X : I → Type κ) (Y : I → Type μ) (h : (i : I) → X i → Y i) (n : List I) (k : (i : I) → At {ℓ} I n i → X i) → over I X Y h n (tabulate X n k) ≡ tabulate Y n λ i p. h i (k i p)",
+    "names": [
+      "At",
+      "std.List.List",
+      "over",
+      "tabulate",
+      "std.Path.≡"
+    ],
+    "fingerprint": "5dddeb4989b7f213838ba0c9ee9c18d974faa9b88341ffb2b2ceae7ac53c7926",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "over-tabulate"
+    },
+    "import": "from std.Sorted use over-tabulate",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.nth-All@82",
+    "name": "nth-All",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 82,
+    "statement": "(I : Type 0) → {ℓ κ μ} → (X : I → Type κ) (P : (i : I) → X i → Type μ) (n : List I) (v : Row I X n) → ((i : I) (p : At {ℓ} I n i) → P i (nth X n v i p)) → All I X P n v",
+    "names": [
+      "All",
+      "At",
+      "std.List.List",
+      "Row",
+      "nth"
+    ],
+    "fingerprint": "6b0c4b04cf2bad18cdb948e2828e30c3a717d760e34fa9e87e6ab7a5050311d9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "nth-All"
+    },
+    "import": "from std.Sorted use nth-All",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.All-map@88",
+    "name": "All-map",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 88,
+    "statement": "(I : Type 0) → {ℓ κ μ} → (X : I → Type ℓ) (P : (i : I) → X i → Type κ) (Q : (i : I) → X i → Type μ) → ((i : I) (x : X i) → P i x → Q i x) → (n : List I) (v : Row I X n) → All I X P n v → All I X Q n v",
+    "names": [
+      "All",
+      "std.List.List",
+      "Row"
+    ],
+    "fingerprint": "adc1e0a5f8a8a49b77c6f09224398a4733e88e03ca387524b9f1ffa0e6137b96",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "All-map"
+    },
+    "import": "from std.Sorted use All-map",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.over-proved@102",
+    "name": "over-proved",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 102,
+    "statement": "(I : Type 0) → {ℓ κ} → (X : I → Type ℓ) (P : (i : I) → X i → Type κ) (n : List I) (v : Row I X n) (a : All I X P n v) → over I (λ i. (x : X i) × P i x) X (λ i e. e.0) n (proved X P n v a) ≡ v",
+    "names": [
+      "All",
+      "std.List.List",
+      "Row",
+      "over",
+      "proved",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "09d043af68081a2e63f35f0e159082343fc2bc25971f131209860997fbea02f1",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "over-proved"
+    },
+    "import": "from std.Sorted use over-proved",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.build-children@138",
+    "name": "build-children",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 138,
+    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (x : f.Of X) → build X (f.shape X x) (children X x) ≡ x",
+    "names": [
+      "Sorted",
+      "std.Sorted.build",
+      "std.Sorted.children",
+      "std.Path.≡"
+    ],
+    "fingerprint": "b1f18cce1e9701f87d13687d06c247a8ffc83d90f5a655ad4873cc71d8acd117",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "build-children"
+    },
+    "import": "from std.Sorted use build-children",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.children-build@141",
+    "name": "children-build",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 141,
+    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (a : f.Shape) (v : Row I X (arity a)) → ◌≡◌ {A = (b : f.Shape) × Row I X (arity b)} (f.shape X (build X a v), children X (build X a v)) (a, v)",
+    "names": [
+      "A",
+      "Row",
+      "Sorted",
+      "std.Sorted.arity",
+      "std.Sorted.build",
+      "std.Sorted.children",
+      "×",
+      "◌≡◌"
+    ],
+    "fingerprint": "f5af2fb0ca6f31cd1c9d4ac9196ef10428bff125817aaf117bc2d138d14e7db8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "children-build"
+    },
+    "import": "from std.Sorted use children-build",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.map-build@147",
+    "name": "map-build",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 147,
+    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (a : f.Shape) (v : Row I X (arity a)) → f.map X Y h (build X a v) ≡ build Y a (over I X Y h (arity a) v)",
+    "names": [
+      "Row",
+      "Sorted",
+      "std.Sorted.arity",
+      "std.Sorted.build",
+      "over",
+      "std.Path.≡"
+    ],
+    "fingerprint": "fffd4d0e107e4c7f98cf7005b9af8fd5a71be4ade7d37cbec312288dd64c5aea",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "map-build"
+    },
+    "import": "from std.Sorted use map-build",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.map-children@151",
+    "name": "map-children",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 151,
+    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (x : f.Of X) → f.map X Y h x ≡ build Y (f.shape X x) (over I X Y h (arity (f.shape X x)) (children X x))",
+    "names": [
+      "Sorted",
+      "std.Sorted.arity",
+      "std.Sorted.build",
+      "std.Sorted.children",
+      "over",
+      "std.Path.≡"
+    ],
+    "fingerprint": "b364f34d987d3268f915fd0376d93d4d4423d00ef0dfb098ca9312c807733335",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "map-children"
+    },
+    "import": "from std.Sorted use map-children",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.shape-map@156",
+    "name": "shape-map",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 156,
+    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (x : f.Of X) → f.shape Y (f.map X Y h x) ≡ f.shape X x",
+    "names": [
+      "Sorted",
+      "std.Path.≡"
+    ],
+    "fingerprint": "786eb78a95c9f473b0b3dd6d858beceea7aeb96e0ff110bfb5432a33f9ec565a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "shape-map"
+    },
+    "import": "from std.Sorted use shape-map",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.map-id@161",
+    "name": "map-id",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 161,
+    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (x : f.Of X) → f.map X X (λ i y. y) x ≡ x",
+    "names": [
+      "Sorted",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2e14e3a008ff7519ada98849d100fe3d5c9d218e36aa9d08e5e2641eacb86cd6",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "map-id"
+    },
+    "import": "from std.Sorted use map-id",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.map-map@167",
+    "name": "map-map",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 167,
+    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X Y Z : I → Type ℓ) (h : (i : I) → X i → Y i) (k : (i : I) → Y i → Z i) (x : f.Of X) → f.map Y Z k (f.map X Y h x) ≡ f.map X Z (λ i y. k i (h i y)) x",
+    "names": [
+      "Sorted",
+      "std.Path.≡"
+    ],
+    "fingerprint": "c26ac8a2ee72313b87eca17430e97feb7fa3cfbbb9deac65bc89e030656be030",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "map-map"
+    },
+    "import": "from std.Sorted use map-map",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.build-one@176",
+    "name": "build-one",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 176,
+    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X C : I → Type ℓ) (c : (i : I) → X i → C i) (a b : f.Shape) (v : Row I X (arity a)) (w : Row I X (arity b)) → All I X (λ i x. (y : X i) → c i x ≡ c i y → x ≡ y) (arity a) v → build C a (over I X C c (arity a) v) ≡ build C b (over I X C c (arity b) w) → ◌≡◌ {A = (s : f.Shape) × Row I X (arity s)} (a, v) (b, w)",
+    "names": [
+      "A",
+      "All",
+      "Row",
+      "Sorted",
+      "std.Sorted.arity",
+      "std.Sorted.build",
+      "over",
+      "×",
+      "std.Path.≡",
+      "◌≡◌"
+    ],
+    "fingerprint": "9983a54b9d28dc286657180a44ad068088c940439fe5e98ae26804462778f61b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "build-one"
+    },
+    "import": "from std.Sorted use build-one",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.map-positions@198",
+    "name": "map-positions",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 198,
+    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (a : f.Shape) (v : Row I X (arity a)) → f.map (At I (arity a)) X (nth I X (arity a) v) (positions a) ≡ build X a v",
+    "names": [
+      "At",
+      "Row",
+      "Sorted",
+      "std.Sorted.arity",
+      "std.Sorted.build",
+      "nth",
+      "std.Sorted.positions",
+      "std.Path.≡"
+    ],
+    "fingerprint": "835008f155231b21df8a1b803f37168307dc2b0a0e7ba3687d8e04fa14cefa3c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "map-positions"
+    },
+    "import": "from std.Sorted use map-positions",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.with_proofs@207",
+    "name": "with_proofs",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 207,
+    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (P : (i : I) → X i → Type ℓ) (a : f.Shape) (v : Row I X (arity a)) → All I X P (arity a) v → (y : f.Of λ i. (x : X i) × P i x) × (f.map (λ i. (x : X i) × P i x) X (λ i e. e.0) y ≡ build X a v)",
+    "names": [
+      "All",
+      "Row",
+      "Sorted",
+      "std.Sorted.arity",
+      "std.Sorted.build",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "0eb144b5f2477a88aa5e487d4d3cb794dc1982b78362ec72637dc8b1d2d92dc9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "with_proofs"
+    },
+    "import": "from std.Sorted use with_proofs",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.lift@216",
+    "name": "lift",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 216,
+    "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (P : (i : I) → X i → Type ℓ) (x : f.Of X) → All I X P (arity (f.shape X x)) (children X x) → (y : f.Of λ i. (z : X i) × P i z) × (f.map (λ i. (z : X i) × P i z) X (λ i e. e.0) y ≡ x)",
+    "names": [
+      "All",
+      "Sorted",
+      "std.Sorted.arity",
+      "std.Sorted.children",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "ee3a8214db3c3c35d60f9e0cb58b3785c718329b5bd4c3e48c1f655e1490f2ca",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "lift"
+    },
+    "import": "from std.Sorted use lift",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.pair-get-put@258",
+    "name": "pair-get-put",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 258,
+    "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X : I → Type ℓ) (p : f.Of X × g.Of X) (n : List I) (t : Row I X n) → pair_then X (g.shape X p.1) n ( f.get X (f.shape X p.0) (g.count (g.shape X p.1) n) (f.put X p.0 (g.count (g.shape X p.1) n) (g.put X p.1 n t))) ≡ (p, t)",
+    "names": [
+      "std.List.List",
+      "Row",
+      "Sorted",
+      "std.Sorted.pair_then",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "8e86b9492b5e7303d6dc78b7e20e8ef5ffac0cd88994e64a1bdacb87d679d9e5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "pair-get-put"
+    },
+    "import": "from std.Sorted use pair-get-put",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.pair-put-get@276",
+    "name": "pair-put-get",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 276,
+    "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X : I → Type ℓ) (a : f.Shape) (b : g.Shape) (n : List I) (v : Row I X (f.count a (g.count b n))) → let r : f.Of X × Row I X (g.count b n) = f.get X a (g.count b n) v in pair_under X n r.0 (g.shape X (g.get X b n r.1).0, g.put X (g.get X b n r.1).0 n (g.get X b n r.1).1) ≡ ((a, b), v)",
+    "names": [
+      ".0",
+      ".1",
+      "std.List.List",
+      "Row",
+      "Sorted",
+      "in",
+      "let",
+      "std.Sorted.pair_under",
+      "r",
+      "r.0",
+      "r.1",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "b54ee23cf5f2ad2cb84aae1749f1e15ad54e1dfbc980e27c62b0abfc7ba8c02c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "pair-put-get"
+    },
+    "import": "from std.Sorted use pair-put-get",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.pair-get-map@288",
+    "name": "pair-get-map",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 288,
+    "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (a : f.Shape) (b : g.Shape) (n : List I) (v : Row I X (f.count a (g.count b n))) → let r : (f.Of X × g.Of X) × Row I X n = pair_then X b n (f.get X a (g.count b n) v) in pair_then Y b n (f.get Y a (g.count b n) (over I X Y h (f.count a (g.count b n)) v)) ≡ ((f.map X Y h r.0.0, g.map X Y h r.0.1), over I X Y h n r.1)",
+    "names": [
+      "std.List.List",
+      "Row",
+      "Sorted",
+      "in",
+      "let",
+      "over",
+      "std.Sorted.pair_then",
+      "r",
+      "r.0.0",
+      "r.0.1",
+      "r.1",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "55875daddde245c163d0faa3303137cb6fd038bdaa67063ab01ea20ce34e8f47",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "pair-get-map"
+    },
+    "import": "from std.Sorted use pair-get-map",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.or_get-put@337",
+    "name": "or_get-put",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 337,
+    "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X : I → Type ℓ) (x : f.Of X ⊎ g.Of X) (n : List I) (t : Row I X n) → or_get X (or_shape X x) n (or_put X x n t) ≡ (x, t)",
+    "names": [
+      "std.List.List",
+      "Row",
+      "Sorted",
+      "std.Sorted.or_get",
+      "std.Sorted.or_put",
+      "std.Sorted.or_shape",
+      "std.Path.≡",
+      "std.Logic.⊎"
+    ],
+    "fingerprint": "d5a24817224dd5f0d3673dd8f4c15844494eca5e92144948496ce9d87e0a1d21",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "or_get-put"
+    },
+    "import": "from std.Sorted use or_get-put",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.or_put-get@342",
+    "name": "or_put-get",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 342,
+    "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X : I → Type ℓ) (a : f.Shape ⊎ g.Shape) (n : List I) (v : Row I X (or_count a n)) → ◌≡◌ {A = (b : f.Shape ⊎ g.Shape) × Row I X (or_count b n)} (or_shape X (or_get X a n v).0, or_put X (or_get X a n v).0 n (or_get X a n v).1) (a, v)",
+    "names": [
+      ".0",
+      ".1",
+      "A",
+      "std.List.List",
+      "Row",
+      "Sorted",
+      "std.Sorted.or_count",
+      "std.Sorted.or_get",
+      "std.Sorted.or_put",
+      "std.Sorted.or_shape",
+      "×",
+      "std.Logic.⊎",
+      "◌≡◌"
+    ],
+    "fingerprint": "400e8fb2ec9c9f9e85a3bcf5c84ad901a7ed502613f23648a1e194d4b03bfaab",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "or_put-get"
+    },
+    "import": "from std.Sorted use or_put-get",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.or_get-map@350",
+    "name": "or_get-map",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 350,
+    "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (a : f.Shape ⊎ g.Shape) (n : List I) (v : Row I X (or_count a n)) → or_get Y a n (over I X Y h (or_count a n) v) ≡ (or_map X Y h (or_get X a n v).0, over I X Y h n (or_get X a n v).1)",
+    "names": [
+      ".0",
+      ".1",
+      "std.List.List",
+      "Row",
+      "Sorted",
+      "std.Sorted.or_count",
+      "std.Sorted.or_get",
+      "std.Sorted.or_map",
+      "over",
+      "std.Path.≡",
+      "std.Logic.⊎"
+    ],
+    "fingerprint": "443d102a01661553611a5affd6eab87cbe0a60797397514d1f39f112c2c2fd56",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "or_get-map"
+    },
+    "import": "from std.Sorted use or_get-map",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.row_get-put@426",
+    "name": "row_get-put",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 426,
+    "statement": "{ℓ} (I : Type 0) (g : Sorted {ℓ} I) → (X : I → Type ℓ) (m : Count) (ys : One.Row (g.Of X) m) (n : List I) (t : Row I X n) → row_get X m (One.over (g.shape X) m ys) n (row_put X m ys n t) ≡ (ys, t)",
+    "names": [
+      "std.Former.Count",
+      "std.List.List",
+      "One.Row",
+      "One.over",
+      "Row",
+      "Sorted",
+      "std.Sorted.row_get",
+      "std.Sorted.row_put",
+      "std.Path.≡"
+    ],
+    "fingerprint": "cff7efbc710114f7c3721f32e9a8186fc1cee2e5b2bd2dc2cbd47fa82729e4d6",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "row_get-put"
+    },
+    "import": "from std.Sorted use row_get-put",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.row_put-get@441",
+    "name": "row_put-get",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 441,
+    "statement": "{ℓ} (I : Type 0) (g : Sorted {ℓ} I) → (X : I → Type ℓ) (m : Count) (as' : One.Row g.Shape m) (n : List I) (v : Row I X (row_count m as' n)) → ◌≡◌ {A = (b : One.Row g.Shape m) × Row I X (row_count m b n)} (One.over (g.shape X) m (row_get X m as' n v).0, row_put X m (row_get X m as' n v).0 n (row_get X m as' n v).1) (as', v)",
+    "names": [
+      ".0",
+      ".1",
+      "A",
+      "std.Former.Count",
+      "std.List.List",
+      "One.Row",
+      "One.over",
+      "Row",
+      "Sorted",
+      "std.Sorted.row_count",
+      "std.Sorted.row_get",
+      "std.Sorted.row_put",
+      "×",
+      "◌≡◌"
+    ],
+    "fingerprint": "453a8c303ea4de4b589df00728b22cfb2398a5b4fce49b828eb56cc51b7dd91e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "row_put-get"
+    },
+    "import": "from std.Sorted use row_put-get",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.row_get-map@455",
+    "name": "row_get-map",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 455,
+    "statement": "{ℓ} (I : Type 0) (g : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (m : Count) (as' : One.Row g.Shape m) (n : List I) (v : Row I X (row_count m as' n)) → row_get Y m as' n (over I X Y h (row_count m as' n) v) ≡ (One.over (g.map X Y h) m (row_get X m as' n v).0, over I X Y h n (row_get X m as' n v).1)",
+    "names": [
+      ".0",
+      ".1",
+      "std.Former.Count",
+      "std.List.List",
+      "One.Row",
+      "One.over",
+      "Row",
+      "Sorted",
+      "over",
+      "std.Sorted.row_count",
+      "std.Sorted.row_get",
+      "std.Path.≡"
+    ],
+    "fingerprint": "1e539af750221a5d574ff5ce23a2e5369b9230ee15bc80475083143024865624",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "row_get-map"
+    },
+    "import": "from std.Sorted use row_get-map",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.to_of_row@613",
+    "name": "to_of_row",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 613,
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) → (n : List I) (v : Row I (Mu I s) n) → to_row n (of_row n v) ≡ v",
+    "names": [
+      "std.List.List",
+      "Mu",
+      "Row",
+      "Sig",
+      "std.Sorted.of_row",
+      "std.Sorted.to_row",
+      "std.Path.≡"
+    ],
+    "fingerprint": "bd20a2d4a4a210c640fd198a4128f40edf882e8851c5f08fa1c48f365675ded0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "to_of_row"
+    },
+    "import": "from std.Sorted use to_of_row",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.of_to_row@617",
+    "name": "of_to_row",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 617,
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) → (n : List I) (k : Mus I s n) → of_row n (to_row n k) ≡ k",
+    "names": [
+      "std.List.List",
+      "Mus",
+      "Sig",
+      "std.Sorted.of_row",
+      "std.Sorted.to_row",
+      "std.Path.≡"
+    ],
+    "fingerprint": "4dc89dfd755278ef73ed341779c06c40e9bd1794571fc15c79274e68ae44a749",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "of_to_row"
+    },
+    "import": "from std.Sorted use of_to_row",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.runs-of_row@637",
+    "name": "runs-of_row",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 637,
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) → {κ} (A : I → Type κ) (step : (i : I) (a : (s i).Shape) → Row I (Mu I s) ((s i).count a []) → Row I A ((s i).count a []) → A i) → (n : List I) (v : Row I (Mu I s) n) → runs n (of_row n v) ≡ over I (Mu I s) A run n v",
+    "names": [
+      ".Shape",
+      ".count",
+      "std.List.List",
+      "Mu",
+      "Row",
+      "Sig",
+      "std.Sorted.of_row",
+      "over",
+      "std.Sorted.run",
+      "std.Sorted.runs",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2f3bf09b378a698332b9242e09c9e0436748d6f5ce6ca4312583680356307ccf",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "std.Sorted.out-roll@660",
+    "name": "out-roll",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 660,
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (i : I) (x : (b i).Of (Mu I s)) → out i (roll i x) ≡ x",
+    "names": [
+      ".Of",
+      "Body",
+      "Mu",
+      "Sig",
+      "std.Sorted.out",
+      "std.Sorted.roll",
+      "std.Path.≡"
+    ],
+    "fingerprint": "a4046c00306eb2cdab30bf6795d332dc07e1768381edca2d7a8b157063fdfa17",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "out-roll"
+    },
+    "import": "from std.Sorted use out-roll",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.roll-out@667",
+    "name": "roll-out",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 667,
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (i : I) (t : Mu I s i) → roll i (out i t) ≡ t",
+    "names": [
+      "Body",
+      "Mu",
+      "Sig",
+      "std.Sorted.out",
+      "std.Sorted.roll",
+      "std.Path.≡"
+    ],
+    "fingerprint": "0dc49ed9b85de5d0ce354ab8ab12e93b8180d88f0ea3a574c6b94a9f8d789575",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "roll-out"
+    },
+    "import": "from std.Sorted use roll-out",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.shape-roll@674",
+    "name": "shape-roll",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 674,
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (i : I) (x : (b i).Of (Mu I s)) → shape_of I s i (roll i x) ≡ (b i).shape (Mu I s) x",
+    "names": [
+      ".Of",
+      ".shape",
+      "Body",
+      "Mu",
+      "Sig",
+      "std.Sorted.roll",
+      "std.Sorted.shape_of",
+      "std.Path.≡"
+    ],
+    "fingerprint": "3a934fd608c19f92d482f2bb3125aab3722729d492501bb2c19d0e0ecf06392a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "shape-roll"
+    },
+    "import": "from std.Sorted use shape-roll",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.shape-out@679",
+    "name": "shape-out",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 679,
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (i : I) (t : Mu I s i) → (b i).shape (Mu I s) (out i t) ≡ shape_of I s i t",
+    "names": [
+      ".shape",
+      "Body",
+      "Mu",
+      "Sig",
+      "std.Sorted.out",
+      "std.Sorted.shape_of",
+      "std.Path.≡"
+    ],
+    "fingerprint": "5ce48251050bfb0cee55ed3e48ac36af00c8889ef435925efe10dbab6079415c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "shape-out"
+    },
+    "import": "from std.Sorted use shape-out",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.rec-roll@687",
+    "name": "rec-roll",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 687,
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → {κ} (A : I → Type κ) (step : (i : I) (a : (s i).Shape) → Row I (Mu I s) ((s i).count a []) → Row I A ((s i).count a []) → A i) → (i : I) (x : (b i).Of (Mu I s)) → rec I s A step i (roll i x) ≡ step i ((b i).shape (Mu I s) x) (children I (at i) (Mu I s) x) (over I (Mu I s) A (rec I s A step) _ (children I (at i) (Mu I s) x))",
+    "names": [
+      ".Of",
+      ".Shape",
+      ".count",
+      ".shape",
+      "Body",
+      "Mu",
+      "Row",
+      "Sig",
+      "std.Sorted.at",
+      "std.Sorted.children",
+      "over",
+      "std.Sorted.rec",
+      "std.Sorted.roll",
+      "std.Path.≡"
+    ],
+    "fingerprint": "0db798ca93aa18f3167f7377cd10b50a0f663052a88cae701d09afba3e41eda1",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "rec-roll"
+    },
+    "import": "from std.Sorted use rec-roll",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.inds@713",
+    "name": "inds",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 713,
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → {κ} (P : (i : I) → Mu I s i → Type κ) (step : (i : I) (x : (b i).Of (Mu I s)) → All I (Mu I s) P _ (children I (at i) (Mu I s) x) → P i (roll i x)) → (n : List I) (k : Mus I s n) → All I (Mu I s) P n (to_row I s n k)",
+    "names": [
+      ".Of",
+      "All",
+      "Body",
+      "std.List.List",
+      "Mu",
+      "Mus",
+      "Sig",
+      "std.Sorted.at",
+      "std.Sorted.children",
+      "std.Sorted.roll",
+      "std.Sorted.to_row"
+    ],
+    "fingerprint": "4d942e87b4b9cd8f9aaf7429089d950091b9d544e14e8c3ffd56d8f5e2eb5522",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "inds"
+    },
+    "import": "from std.Sorted use inds",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.fold-roll@721",
+    "name": "fold-roll",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 721,
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (A : I → Type ℓ) (alg : (i : I) → (b i).Of A → A i) → (i : I) (x : (b i).Of (Mu I s)) → fold i (roll i x) ≡ alg i ((b i).map (Mu I s) A fold x)",
+    "names": [
+      ".Of",
+      ".map",
+      "Body",
+      "Mu",
+      "Sig",
+      "std.Sorted.fold",
+      "std.Sorted.roll",
+      "std.Path.≡"
+    ],
+    "fingerprint": "ba9f13d2c1d16eccf07262dfa9e8d5768dc00aa1a0417a60060a960d69f4de42",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "fold-roll"
+    },
+    "import": "from std.Sorted use fold-roll",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.over-agree@728",
+    "name": "over-agree",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 728,
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (A : I → Type ℓ) (alg : (i : I) → (b i).Of A → A i) → (h k : (i : I) → Mu I s i → A i) (n : List I) (v : Row I (Mu I s) n) → All I (Mu I s) (λ i t. h i t ≡ k i t) n v → over I (Mu I s) A h n v ≡ over I (Mu I s) A k n v",
+    "names": [
+      ".Of",
+      "All",
+      "Body",
+      "std.List.List",
+      "Mu",
+      "Row",
+      "Sig",
+      "over",
+      "std.Path.≡"
+    ],
+    "fingerprint": "5f700aa8fa13621803b7f964f6986d15df2f6f7e79e3abf9b2db4245062862f4",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "std.Sorted.fold_unique@734",
+    "name": "fold_unique",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 734,
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (A : I → Type ℓ) (alg : (i : I) → (b i).Of A → A i) → (h : (i : I) → Mu I s i → A i) → ((i : I) (x : (b i).Of (Mu I s)) → h i (roll i x) ≡ alg i ((b i).map (Mu I s) A h x)) → (i : I) (t : Mu I s i) → h i t ≡ fold i t",
+    "names": [
+      ".Of",
+      ".map",
+      "Body",
+      "Mu",
+      "Sig",
+      "std.Sorted.fold",
+      "std.Sorted.roll",
+      "std.Path.≡"
+    ],
+    "fingerprint": "ca23c7bf2271cf09615bc0862e15e25ab709c019b3c7ebc448b0104fc27d4792",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "fold_unique"
+    },
+    "import": "from std.Sorted use fold_unique",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Sorted.beside-over@752",
+    "name": "beside-over",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 752,
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (A : I → Type ℓ) (alg : (i : I) → (b i).Of (λ j. Mu I s j × A j) → A i) → (h : (i : I) → Mu I s i → A i) (n : List I) (v : Row I (Mu I s) n) → beside I s A n v (over I (Mu I s) A h n v) ≡ over I (Mu I s) (λ j. Mu I s j × A j) (λ i t. (t, h i t)) n v",
+    "names": [
+      ".Of",
+      "Body",
+      "std.List.List",
+      "Mu",
+      "Row",
+      "Sig",
+      "std.Sorted.beside",
+      "over",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "96b1f2e464223239578e8f9d09b942ad50f02e4bb348873d5c815cb8099a78e6",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "std.Sorted.para-roll@758",
+    "name": "para-roll",
+    "area": "Sorted",
+    "module": "std.Sorted",
+    "path": "antt/lib/src/Sorted.antt",
+    "line": 758,
+    "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (A : I → Type ℓ) (alg : (i : I) → (b i).Of (λ j. Mu I s j × A j) → A i) → (i : I) (x : (b i).Of (Mu I s)) → para i (roll i x) ≡ alg i ((b i).map (Mu I s) (λ j. Mu I s j × A j) (λ j t. (t, para j t)) x)",
+    "names": [
+      ".Of",
+      ".map",
+      "Body",
+      "Mu",
+      "Sig",
+      "std.Sorted.para",
+      "std.Sorted.roll",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "b0eb3151f46f074e035e4f0101d17a8689afcb978ef4362323116aad43a75d4b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Sorted",
+      "name": "para-roll"
+    },
+    "import": "from std.Sorted use para-roll",
+    "mount": {
+      "std": "antt/lib"
+    }
+  }
+]

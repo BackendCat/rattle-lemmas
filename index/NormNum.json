@@ -1,0 +1,1261 @@
+[
+  {
+    "id": "solver.NormNum.apart@44",
+    "name": "apart",
+    "area": "NormNum",
+    "module": "solver.NormNum",
+    "path": "antt/lib/solver/src/NormNum.antt",
+    "line": 44,
+    "statement": "{ℓ} → {R : Type ℓ} ⦃D : Apart R⦄ {s t : R} (q : Read D.T s t) → Passes (D.differ (norm D.T q.2) (norm D.T q.3)) → s ≢ t",
+    "names": [
+      "Apart",
+      "solver.Facts.Passes",
+      "solver.Ring.Read",
+      "solver.Ring.norm",
+      "std.Logic.≢"
+    ],
+    "fingerprint": "2762bceb81ce80ae938eb8c858e27072405b5caf6df081542219759b731fff28",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum",
+      "name": "apart"
+    },
+    "import": "from solver.NormNum use apart",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Holds-not@51",
+    "name": "Holds-not",
+    "area": "NormNum",
+    "module": "solver.NormNum",
+    "path": "antt/lib/solver/src/NormNum.antt",
+    "line": 51,
+    "statement": "(b : Bool) → Holds (not b) → ¬ Holds b",
+    "names": [
+      "std.Bool.Bool",
+      "solver.Algebra.Holds",
+      "std.Bool.not",
+      "¬"
+    ],
+    "fingerprint": "954cf3a3dc1760a810053b64805234c4d33ee5675e32c530e19076013ed4ec3d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.NormNum.of_is_number@64",
+    "name": "of_is_number",
+    "area": "NormNum",
+    "module": "solver.NormNum",
+    "path": "antt/lib/solver/src/NormNum.antt",
+    "line": 64,
+    "statement": "{ℓ} {R : Type ℓ} (T : Setting R) (add-neg : (x : R) → T.S.◌+◌ x (T.neg x) ≡ T.S.𝟘) (cast-ne-zero : (c : T.C) → ¬ Holds (T.K.is_zero c) → T.φ.cast c ≢ T.S.𝟘) → (ρ : List R) (σ : List ℕ) (p : Poly T.C) → Holds (is_number T.K p) → value T.φ ρ σ p ≢ T.S.𝟘",
+    "names": [
+      "solver.Algebra.Holds",
+      "std.List.List",
+      "solver.Poly.Poly",
+      "solver.Ring.Setting",
+      "solver.NormNum.is_number",
+      "solver.Value.value",
+      "¬",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "std.Logic.≢"
+    ],
+    "fingerprint": "7bace01a03f4a3d8d8f119d234ec37e50f29f0268b7c29c0fdb11f6d84ccf525",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.NormNum.of_difference@72",
+    "name": "of_difference",
+    "area": "NormNum",
+    "module": "solver.NormNum",
+    "path": "antt/lib/solver/src/NormNum.antt",
+    "line": 72,
+    "statement": "{ℓ} {R : Type ℓ} (T : Setting R) (add-neg : (x : R) → T.S.◌+◌ x (T.neg x) ≡ T.S.𝟘) (cast-ne-zero : (c : T.C) → ¬ Holds (T.K.is_zero c) → T.φ.cast c ≢ T.S.𝟘) → (ρ : List R) (σ : List ℕ) (p q : Poly T.C) → Holds (is_number T.K (Poly.add T.K p (T.minus q))) → value T.φ ρ σ p ≢ value T.φ ρ σ q",
+    "names": [
+      "solver.Algebra.Holds",
+      "std.List.List",
+      "solver.Poly.Poly",
+      "Poly.add",
+      "solver.Ring.Setting",
+      "solver.NormNum.is_number",
+      "solver.Value.value",
+      "¬",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "std.Logic.≢"
+    ],
+    "fingerprint": "ec9646e18d61a297a10f1e232cc6913f973dc8ae2fe4c251431f411464d309e7",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum",
+      "name": "of_difference"
+    },
+    "import": "from solver.NormNum use of_difference",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.number@105",
+    "name": "number",
+    "area": "NormNum",
+    "module": "solver.NormNum",
+    "path": "antt/lib/solver/src/NormNum.antt",
+    "line": 105,
+    "statement": "{ℓ} {R : Type ℓ} (S : Semiring R) → (ρ : List R) (σ : List ℕ) (p : Poly ℕ) (k : ℕ → Bool) → Holds (as_number p k) → (c : ℕ) × Holds (k c) × (value (N.casts S) ρ σ p ≡ S.nat c)",
+    "names": [
+      "std.Bool.Bool",
+      "solver.Algebra.Holds",
+      "std.List.List",
+      "N.casts",
+      "solver.Poly.Poly",
+      "solver.Algebra.Semiring",
+      "solver.NormNum.as_number",
+      "solver.Value.value",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "67db2292ed23c03b2637228ec50cfae9b5c6c9b9f8aeb6f38b8db697fca6ed35",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.NormNum.of_numbers@113",
+    "name": "of_numbers",
+    "area": "NormNum",
+    "module": "solver.NormNum",
+    "path": "antt/lib/solver/src/NormNum.antt",
+    "line": 113,
+    "statement": "{ℓ} {R : Type ℓ} (S : Semiring R) → ((m n : ℕ) → S.nat m ≡ S.nat n → m ≡ n) → (ρ : List R) (σ : List ℕ) (p q : Poly ℕ) → Holds (as_number p λ m. as_number q λ n. not (eqb m n)) → value (N.casts S) ρ σ p ≢ value (N.casts S) ρ σ q",
+    "names": [
+      "solver.Algebra.Holds",
+      "std.List.List",
+      "N.casts",
+      "solver.Poly.Poly",
+      "solver.Algebra.Semiring",
+      "solver.NormNum.as_number",
+      "native.Bool.eqb",
+      "std.Bool.not",
+      "solver.Value.value",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "std.Logic.≢"
+    ],
+    "fingerprint": "73f4a7437c2f17811094e544ae56c8a4a4ec0873f5c512923a2b40d9ca1994ab",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum",
+      "name": "of_numbers"
+    },
+    "import": "from solver.NormNum use of_numbers",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Choose.eq-factorial@13",
+    "name": "eq-factorial",
+    "area": "NormNum",
+    "module": "solver.NormNum.Choose",
+    "path": "antt/lib/solver/src/NormNum/Choose.antt",
+    "line": 13,
+    "statement": "(f : ℕ → ℕ) → f 0 ≡ 1 → ((n : ℕ) → f (suc n) ≡ suc n * f n) → (n : ℕ) → f n ≡ factorial n",
+    "names": [
+      "Prim.Native.Nat.*",
+      "solver.NormNum.Choose.factorial",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "0bb45c80a50b21455eef0f561f419a15773b6148a0f4ae2e57506478ffbd7c8c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Choose",
+      "name": "eq-factorial"
+    },
+    "import": "from solver.NormNum.Choose use eq-factorial",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Choose.step@25",
+    "name": "step",
+    "area": "NormNum",
+    "module": "solver.NormNum.Choose",
+    "path": "antt/lib/solver/src/NormNum/Choose.antt",
+    "line": 25,
+    "statement": "(c : ℕ → ℕ → ℕ) (at-zero : (n : ℕ) → c n 0 ≡ 1) (zero-suc : (k : ℕ) → c 0 (suc k) ≡ 0) (suc-suc : (n k : ℕ) → c (suc n) (suc k) ≡ c n k + c n (suc k)) → (x y z k d : ℕ) → y * suc k ≡ x * d → z * suc (suc k) ≡ y * (d - 1) → (y + z) * suc (suc k) ≡ (x + y) * d",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "8a7d9025b22631cff51701f46d42418203e952c1080c3927b7171329f2dd848f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.NormNum.Choose.next@33",
+    "name": "next",
+    "area": "NormNum",
+    "module": "solver.NormNum.Choose",
+    "path": "antt/lib/solver/src/NormNum/Choose.antt",
+    "line": 33,
+    "statement": "(c : ℕ → ℕ → ℕ) (at-zero : (n : ℕ) → c n 0 ≡ 1) (zero-suc : (k : ℕ) → c 0 (suc k) ≡ 0) (suc-suc : (n k : ℕ) → c (suc n) (suc k) ≡ c n k + c n (suc k)) → (n k : ℕ) → c n (suc k) * suc k ≡ c n k * (n - k)",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "c5bc3cd006c48b3608de8852e70f121a19a711ab373d74c0f4f135537879c7b8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.NormNum.Choose.eq-choose@44",
+    "name": "eq-choose",
+    "area": "NormNum",
+    "module": "solver.NormNum.Choose",
+    "path": "antt/lib/solver/src/NormNum/Choose.antt",
+    "line": 44,
+    "statement": "(c : ℕ → ℕ → ℕ) (at-zero : (n : ℕ) → c n 0 ≡ 1) (zero-suc : (k : ℕ) → c 0 (suc k) ≡ 0) (suc-suc : (n k : ℕ) → c (suc n) (suc k) ≡ c n k + c n (suc k)) → (n k : ℕ) → c n k ≡ choose n k",
+    "names": [
+      "Prim.Native.Nat.+",
+      "solver.NormNum.Choose.choose",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "8277b83b8a7dba4af6debd0555366b11296b4b5030eaf7a8ef1d23b47f880d39",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Choose",
+      "name": "eq-choose"
+    },
+    "import": "from solver.NormNum.Choose use eq-choose",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Gcd.dvd-gcd@16",
+    "name": "dvd-gcd",
+    "area": "NormNum",
+    "module": "solver.NormNum.Gcd",
+    "path": "antt/lib/solver/src/NormNum/Gcd.antt",
+    "line": 16,
+    "statement": "(k a b c : ℕ) → c ∣ a → c ∣ b → c ∣ Q.gcd k a b",
+    "names": [
+      "Q.gcd",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.∣"
+    ],
+    "fingerprint": "b993604e5d35f950af962bc521a13e3868675a356f053fd605f574139d2c5d0f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.NormNum.Gcd.eq-gcd@25",
+    "name": "eq-gcd",
+    "area": "NormNum",
+    "module": "solver.NormNum.Gcd",
+    "path": "antt/lib/solver/src/NormNum/Gcd.antt",
+    "line": 25,
+    "statement": "(g a b : ℕ) → IsGcd g a b → g ≡ gcd a b",
+    "names": [
+      "solver.NormNum.Gcd.IsGcd",
+      "solver.NormNum.Gcd.gcd",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "0317ced12e59604ee6747b9c8c6de4650c98163726f445737753cfef72f3f003",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Gcd",
+      "name": "eq-gcd"
+    },
+    "import": "from solver.NormNum.Gcd use eq-gcd",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Numerals.of_zero@38",
+    "name": "of_zero",
+    "area": "NormNum",
+    "module": "solver.NormNum.Numerals",
+    "path": "antt/lib/solver/src/NormNum/Numerals.antt",
+    "line": 38,
+    "statement": "{ℓ} {R : Type ℓ} ⦃W : Numerals R⦄ → T.S.𝟘 ≡ number nil",
+    "names": [
+      "Numerals",
+      "T.S.𝟘",
+      "solver.Poly.nil",
+      "solver.NormNum.Numerals.number",
+      "std.Path.≡"
+    ],
+    "fingerprint": "54dca396dff5e3ea1b5f5b0d196af9b93d42908defa9c1aee4f439f0901cbbc0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Numerals",
+      "name": "of_zero"
+    },
+    "import": "from solver.NormNum.Numerals use of_zero",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Numerals.of_one@41",
+    "name": "of_one",
+    "area": "NormNum",
+    "module": "solver.NormNum.Numerals",
+    "path": "antt/lib/solver/src/NormNum/Numerals.antt",
+    "line": 41,
+    "statement": "{ℓ} {R : Type ℓ} ⦃W : Numerals R⦄ → T.S.𝟙 ≡ number (norm T Expr.one)",
+    "names": [
+      "Expr.one",
+      "Numerals",
+      "solver.NormNum.Numerals.T",
+      "T.S.𝟙",
+      "solver.Ring.norm",
+      "solver.NormNum.Numerals.number",
+      "std.Path.≡"
+    ],
+    "fingerprint": "443283aab3048edf345cb3e0cc8d6bf262d334ade441e941500ad8ef0d899359",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Numerals",
+      "name": "of_one"
+    },
+    "import": "from solver.NormNum.Numerals use of_one",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Numerals.of_nat@45",
+    "name": "of_nat",
+    "area": "NormNum",
+    "module": "solver.NormNum.Numerals",
+    "path": "antt/lib/solver/src/NormNum/Numerals.antt",
+    "line": 45,
+    "statement": "{ℓ} {R : Type ℓ} ⦃W : Numerals R⦄ → (n : ℕ) → compare n n ≡ Ordering.eq → T.S.nat n ≡ number (norm T (Expr.lit n))",
+    "names": [
+      "Expr.lit",
+      "Numerals",
+      "Ordering.eq",
+      "solver.NormNum.Numerals.T",
+      "T.S.nat",
+      "Prim.Native.Nat.compare",
+      "solver.Ring.norm",
+      "solver.NormNum.Numerals.number",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "e3a1fc60fb270d2a18b57e417f7c79e25f2a18a9e1e4b917f2097edc88063c27",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Numerals",
+      "name": "of_nat"
+    },
+    "import": "from solver.NormNum.Numerals use of_nat",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Numerals.fold-add@48",
+    "name": "fold-add",
+    "area": "NormNum",
+    "module": "solver.NormNum.Numerals",
+    "path": "antt/lib/solver/src/NormNum/Numerals.antt",
+    "line": 48,
+    "statement": "{ℓ} {R : Type ℓ} ⦃W : Numerals R⦄ → (p q : Poly T.C) → T.S.◌+◌ (number p) (number q) ≡ number (Poly.add T.K p q)",
+    "names": [
+      "Numerals",
+      "solver.Poly.Poly",
+      "Poly.add",
+      "T.C",
+      "T.K",
+      "T.S.◌+◌",
+      "solver.NormNum.Numerals.number",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2fce7db0912262a521b34e4cccd306e76783576cc1129cf36ca58dbee429c93a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Numerals",
+      "name": "fold-add"
+    },
+    "import": "from solver.NormNum.Numerals use fold-add",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Numerals.fold-mul@52",
+    "name": "fold-mul",
+    "area": "NormNum",
+    "module": "solver.NormNum.Numerals",
+    "path": "antt/lib/solver/src/NormNum/Numerals.antt",
+    "line": 52,
+    "statement": "{ℓ} {R : Type ℓ} ⦃W : Numerals R⦄ → (p q : Poly T.C) → T.S.◌*◌ (number p) (number q) ≡ number (Poly.mul T.K p q)",
+    "names": [
+      "Numerals",
+      "solver.Poly.Poly",
+      "Poly.mul",
+      "T.C",
+      "T.K",
+      "T.S.◌*◌",
+      "solver.NormNum.Numerals.number",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2057aacb86e96e27a132200cfdcaf487c31d17782a50f2eaadc21fe7cafb55e5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Numerals",
+      "name": "fold-mul"
+    },
+    "import": "from solver.NormNum.Numerals use fold-mul",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Numerals.fold-pow@57",
+    "name": "fold-pow",
+    "area": "NormNum",
+    "module": "solver.NormNum.Numerals",
+    "path": "antt/lib/solver/src/NormNum/Numerals.antt",
+    "line": 57,
+    "statement": "{ℓ} {R : Type ℓ} ⦃W : Numerals R⦄ → (p : Poly T.C) (n : ℕ) → compare n n ≡ Ordering.eq → T.S.◌^◌ (number p) n ≡ number (Poly.pow T.K p (exps_nat n))",
+    "names": [
+      "Numerals",
+      "Ordering.eq",
+      "solver.Poly.Poly",
+      "Poly.pow",
+      "T.C",
+      "T.K",
+      "T.S.◌^◌",
+      "Prim.Native.Nat.compare",
+      "solver.Poly.exps_nat",
+      "solver.NormNum.Numerals.number",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "b463e47e2ff03b80e75bc671c1348e7db4a45d7d8e27f59dfa6f169add3f9159",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Numerals",
+      "name": "fold-pow"
+    },
+    "import": "from solver.NormNum.Numerals use fold-pow",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Numerals.fold-neg@64",
+    "name": "fold-neg",
+    "area": "NormNum",
+    "module": "solver.NormNum.Numerals",
+    "path": "antt/lib/solver/src/NormNum/Numerals.antt",
+    "line": 64,
+    "statement": "{ℓ} {R : Type ℓ} ⦃W : Numerals R⦄ → (p : Poly T.C) → T.neg (number p) ≡ number (T.minus p)",
+    "names": [
+      "Numerals",
+      "solver.Poly.Poly",
+      "T.C",
+      "T.minus",
+      "T.neg",
+      "solver.NormNum.Numerals.number",
+      "std.Path.≡"
+    ],
+    "fingerprint": "3e0935b5328e498662c4d099e48c59c22e3a39d417fec3ef61af483859aa1b1d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Numerals",
+      "name": "fold-neg"
+    },
+    "import": "from solver.NormNum.Numerals use fold-neg",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Numerals.fold-recip@67",
+    "name": "fold-recip",
+    "area": "NormNum",
+    "module": "solver.NormNum.Numerals",
+    "path": "antt/lib/solver/src/NormNum/Numerals.antt",
+    "line": 67,
+    "statement": "{ℓ} {R : Type ℓ} ⦃W : Numerals R⦄ → (p : Poly T.C) → T.S.recip (number p) ≡ number (T.inverse p)",
+    "names": [
+      "Numerals",
+      "solver.Poly.Poly",
+      "T.C",
+      "T.S.recip",
+      "T.inverse",
+      "solver.NormNum.Numerals.number",
+      "std.Path.≡"
+    ],
+    "fingerprint": "59ce33768a14246239501f0027435b309a8b179374057258fde68e19700d579c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Numerals",
+      "name": "fold-recip"
+    },
+    "import": "from solver.NormNum.Numerals use fold-recip",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Numerals.fold-sub@70",
+    "name": "fold-sub",
+    "area": "NormNum",
+    "module": "solver.NormNum.Numerals",
+    "path": "antt/lib/solver/src/NormNum/Numerals.antt",
+    "line": 70,
+    "statement": "{ℓ} {R : Type ℓ} ⦃W : Numerals R⦄ → (p q : Poly T.C) → T.sub (number p) (number q) ≡ number (Poly.add T.K p (T.minus q))",
+    "names": [
+      "Numerals",
+      "solver.Poly.Poly",
+      "Poly.add",
+      "T.C",
+      "T.K",
+      "T.minus",
+      "T.sub",
+      "solver.NormNum.Numerals.number",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d112fe432de982cb493f51589d9366aebbefaf424a532b75819097fcee6bf6eb",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Numerals",
+      "name": "fold-sub"
+    },
+    "import": "from solver.NormNum.Numerals use fold-sub",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Numerals.fold-div@74",
+    "name": "fold-div",
+    "area": "NormNum",
+    "module": "solver.NormNum.Numerals",
+    "path": "antt/lib/solver/src/NormNum/Numerals.antt",
+    "line": 74,
+    "statement": "{ℓ} {R : Type ℓ} ⦃W : Numerals R⦄ → (p q : Poly T.C) → T.div (number p) (number q) ≡ number (Poly.mul T.K p (T.inverse q))",
+    "names": [
+      "Numerals",
+      "solver.Poly.Poly",
+      "Poly.mul",
+      "T.C",
+      "T.K",
+      "T.div",
+      "T.inverse",
+      "solver.NormNum.Numerals.number",
+      "std.Path.≡"
+    ],
+    "fingerprint": "c8d1469bca758840636bba579d27ca3956fa7107b76ffc2608902d0177bde39e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Numerals",
+      "name": "fold-div"
+    },
+    "import": "from solver.NormNum.Numerals use fold-div",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Numerals.number-shown@83",
+    "name": "number-shown",
+    "area": "NormNum",
+    "module": "solver.NormNum.Numerals",
+    "path": "antt/lib/solver/src/NormNum/Numerals.antt",
+    "line": 83,
+    "statement": "{ℓ} {R : Type ℓ} ⦃W : Numerals R⦄ → (p : Poly T.C) → number p ≡ shown p",
+    "names": [
+      "Numerals",
+      "solver.Poly.Poly",
+      "T.C",
+      "solver.NormNum.Numerals.number",
+      "solver.NormNum.Numerals.shown",
+      "std.Path.≡"
+    ],
+    "fingerprint": "4ba55f04c92c8270aa3df21865c2a5576babe425f5024b9e525a89db805a2f42",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Numerals",
+      "name": "number-shown"
+    },
+    "import": "from solver.NormNum.Numerals use number-shown",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Numerals.show_nat-eq@101",
+    "name": "show_nat-eq",
+    "area": "NormNum",
+    "module": "solver.NormNum.Numerals",
+    "path": "antt/lib/solver/src/NormNum/Numerals.antt",
+    "line": 101,
+    "statement": "{ℓ} {R : Type ℓ} → (S : Semiring R) (n : ℕ) → show_nat S n ≡ S.nat n",
+    "names": [
+      "solver.Algebra.Semiring",
+      "solver.NormNum.Numerals.show_nat",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "a903f3a02d4b437aa61453768acb7e663e617f232c0a56b0998b394e8ff5966e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Numerals",
+      "name": "show_nat-eq"
+    },
+    "import": "from solver.NormNum.Numerals use show_nat-eq",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Numerals.show_int-eq@109",
+    "name": "show_int-eq",
+    "area": "NormNum",
+    "module": "solver.NormNum.Numerals",
+    "path": "antt/lib/solver/src/NormNum/Numerals.antt",
+    "line": 109,
+    "statement": "{ℓ} {R : Type ℓ} → (A : Ring R) (c : Z) → show_int A c ≡ Z.cast A c",
+    "names": [
+      "solver.Algebra.Ring",
+      "solver.Numbers.Z.Z",
+      "Z.cast",
+      "solver.NormNum.Numerals.show_int",
+      "std.Path.≡"
+    ],
+    "fingerprint": "9706cfb2273ac42854ac4ceee8a2c5bab3811278eda2f7a76e219589a596a9fc",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Numerals",
+      "name": "show_int-eq"
+    },
+    "import": "from solver.NormNum.Numerals use show_int-eq",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Numerals.show_ratio-eq@116",
+    "name": "show_ratio-eq",
+    "area": "NormNum",
+    "module": "solver.NormNum.Numerals",
+    "path": "antt/lib/solver/src/NormNum/Numerals.antt",
+    "line": 116,
+    "statement": "{ℓ} {R : Type ℓ} → (F : Field R) (n d : ℕ) → show_ratio F n d ≡ Q.cast F (frac (pos n) d)",
+    "names": [
+      "solver.Algebra.Field",
+      "Q.cast",
+      "solver.Numbers.Q.frac",
+      "solver.Numbers.Z.pos",
+      "solver.NormNum.Numerals.show_ratio",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "cb54294a40f566d153870faad43da1880b9a62522e8009584bdf6ac18470e1b0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.NormNum.Numerals.show_rat-eq@126",
+    "name": "show_rat-eq",
+    "area": "NormNum",
+    "module": "solver.NormNum.Numerals",
+    "path": "antt/lib/solver/src/NormNum/Numerals.antt",
+    "line": 126,
+    "statement": "{ℓ} {R : Type ℓ} → (F : Field R) (c : Q) → show_rat F c ≡ Q.cast F c",
+    "names": [
+      "solver.Algebra.Field",
+      "solver.Numbers.Q.Q",
+      "Q.cast",
+      "solver.NormNum.Numerals.show_rat",
+      "std.Path.≡"
+    ],
+    "fingerprint": "868857ed18eff8d628ce0cfbfe800184fc759e801c3310471464ffb066d00d82",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Numerals",
+      "name": "show_rat-eq"
+    },
+    "import": "from solver.NormNum.Numerals use show_rat-eq",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Numerals.natural-eq@136",
+    "name": "natural-eq",
+    "area": "NormNum",
+    "module": "solver.NormNum.Numerals",
+    "path": "antt/lib/solver/src/NormNum/Numerals.antt",
+    "line": 136,
+    "statement": "{ℓ} {R : Type ℓ} → (S : Semiring R) (p : Poly ℕ) → natural S p ≡ value (N.casts S) [] [] p",
+    "names": [
+      "N.casts",
+      "solver.Poly.Poly",
+      "solver.Algebra.Semiring",
+      "solver.NormNum.Numerals.natural",
+      "solver.Value.value",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "7801ee761d7e573fedd60983d648be35e4c6ef02953024e23d0f4ed20242567f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Numerals",
+      "name": "natural-eq"
+    },
+    "import": "from solver.NormNum.Numerals use natural-eq",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Numerals.integer-eq@152",
+    "name": "integer-eq",
+    "area": "NormNum",
+    "module": "solver.NormNum.Numerals",
+    "path": "antt/lib/solver/src/NormNum/Numerals.antt",
+    "line": 152,
+    "statement": "{ℓ} {R : Type ℓ} → (A : Ring R) (p : Poly Z) → integer A p ≡ value (Z.casts A) [] [] p",
+    "names": [
+      "solver.Poly.Poly",
+      "solver.Algebra.Ring",
+      "solver.Numbers.Z.Z",
+      "Z.casts",
+      "solver.NormNum.Numerals.integer",
+      "solver.Value.value",
+      "std.Path.≡"
+    ],
+    "fingerprint": "07a78029b6461ea9369b41e6a605c8c5aa54b2874a06c466cf693a68185378e8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Numerals",
+      "name": "integer-eq"
+    },
+    "import": "from solver.NormNum.Numerals use integer-eq",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Numerals.rational-eq@170",
+    "name": "rational-eq",
+    "area": "NormNum",
+    "module": "solver.NormNum.Numerals",
+    "path": "antt/lib/solver/src/NormNum/Numerals.antt",
+    "line": 170,
+    "statement": "{ℓ} {R : Type ℓ} (F : Field R) (char_zero : (n : ℕ) → F.ring.semiring.nat (suc n) ≢ F.ring.semiring.𝟘) → (p : Poly Q) → rational p ≡ value (Q.casts F char_zero) [] [] p",
+    "names": [
+      "solver.Algebra.Field",
+      "solver.Poly.Poly",
+      "solver.Numbers.Q.Q",
+      "Q.casts",
+      "solver.NormNum.Numerals.rational",
+      "Prim.Native.Nat.suc",
+      "solver.Value.value",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "std.Logic.≢"
+    ],
+    "fingerprint": "936977c6c322543348056a1884de81b1da62586e7d0c890549892e96c853aaaf",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Numerals",
+      "name": "rational-eq"
+    },
+    "import": "from solver.NormNum.Numerals use rational-eq",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Prime.dvd@16",
+    "name": "dvd",
+    "area": "NormNum",
+    "module": "solver.NormNum.Prime",
+    "path": "antt/lib/solver/src/NormNum/Prime.antt",
+    "line": 16,
+    "statement": "(m n : ℕ) → n % m ≡ 0 → m ∣ n",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.∣",
+      "std.Path.≡"
+    ],
+    "fingerprint": "7bc4e7d448d7ac615b309b40bf4209c372dbb34d383c2a52f1b57297752f1968",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Prime",
+      "name": "dvd"
+    },
+    "import": "from solver.NormNum.Prime use dvd",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Prime.not-dvd@19",
+    "name": "not-dvd",
+    "area": "NormNum",
+    "module": "solver.NormNum.Prime",
+    "path": "antt/lib/solver/src/NormNum/Prime.antt",
+    "line": 19,
+    "statement": "(m n : ℕ) → eqb (n % m) 0 ≡ false → ¬ (m ∣ n)",
+    "names": [
+      "Prim.Native.Nat.%",
+      "native.Bool.eqb",
+      "std.Bool.false",
+      "¬",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.∣",
+      "std.Path.≡"
+    ],
+    "fingerprint": "19b57c8234b56e812d135b880d12963db051fd0194561b99d0103067e23a798c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Prime",
+      "name": "not-dvd"
+    },
+    "import": "from solver.NormNum.Prime use not-dvd",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Prime.go@51",
+    "name": "go",
+    "area": "NormNum",
+    "module": "solver.NormNum.Prime",
+    "path": "antt/lib/solver/src/NormNum/Prime.antt",
+    "line": 51,
+    "statement": "(c : ℕ) → c * m ≡ n → ⊥",
+    "names": [
+      "Prim.Native.Nat.*",
+      "m",
+      "n",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "⊥"
+    ],
+    "fingerprint": "8ffe5ce022615551aceca4f9b5fa500c84b40ee3d7b14d4984dfe50fa940afe9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.NormNum.Prime.IsLeastFactor-unique@99",
+    "name": "IsLeastFactor-unique",
+    "area": "NormNum",
+    "module": "solver.NormNum.Prime",
+    "path": "antt/lib/solver/src/NormNum/Prime.antt",
+    "line": 99,
+    "statement": "(f g n : ℕ) → IsLeastFactor f n → IsLeastFactor g n → f ≡ g",
+    "names": [
+      "solver.NormNum.Prime.IsLeastFactor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "884b882807c46add526df0e272282941c81684428dcbd4611286ddfd83c91a62",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Prime",
+      "name": "IsLeastFactor-unique"
+    },
+    "import": "from solver.NormNum.Prime use IsLeastFactor-unique",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Prime.go@109",
+    "name": "go",
+    "area": "NormNum",
+    "module": "solver.NormNum.Prime",
+    "path": "antt/lib/solver/src/NormNum/Prime.antt",
+    "line": 109,
+    "statement": "(x : Bool) (f : ℕ) → x && eqb f n ≡ true → f ≡ n",
+    "names": [
+      "std.Bool.&&",
+      "std.Bool.Bool",
+      "native.Bool.eqb",
+      "n",
+      "std.Bool.true",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "27da16e02bba24e26ebdb07385727986239c6e21531721ecb7df6c3a7c4ef046",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.NormNum.Prime.not-prime_of_factor@113",
+    "name": "not-prime_of_factor",
+    "area": "NormNum",
+    "module": "solver.NormNum.Prime",
+    "path": "antt/lib/solver/src/NormNum/Prime.antt",
+    "line": 113,
+    "statement": "(f n : ℕ) → leb 2 f && ltb f n && eqb (n % f) 0 ≡ true → ¬ Prime n",
+    "names": [
+      "Prim.Native.Nat.%",
+      "std.Bool.&&",
+      "solver.NormNum.Prime.Prime",
+      "native.Bool.eqb",
+      "native.Bool.leb",
+      "native.Bool.ltb",
+      "std.Bool.true",
+      "¬",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "4033dfd937b2bb616d79c0b74955cd03b696334ed3c837851306b0bf14ccc20a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Prime",
+      "name": "not-prime_of_factor"
+    },
+    "import": "from solver.NormNum.Prime use not-prime_of_factor",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Prime.not-prime@116",
+    "name": "not-prime",
+    "area": "NormNum",
+    "module": "solver.NormNum.Prime",
+    "path": "antt/lib/solver/src/NormNum/Prime.antt",
+    "line": 116,
+    "statement": "(n : ℕ) → is_prime n ≡ false → ¬ Prime n",
+    "names": [
+      "solver.NormNum.Prime.Prime",
+      "std.Bool.false",
+      "solver.NormNum.Prime.is_prime",
+      "¬",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "fff55ba19faf91d1e4c6f8fb1add670eddf3cc9c71e246f7e11a56ab19b38593",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Prime",
+      "name": "not-prime"
+    },
+    "import": "from solver.NormNum.Prime use not-prime",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Prime.go@121",
+    "name": "go",
+    "area": "NormNum",
+    "module": "solver.NormNum.Prime",
+    "path": "antt/lib/solver/src/NormNum/Prime.antt",
+    "line": 121,
+    "statement": "(f : ℕ) → leb 2 n && eqb f n ≡ false → f ≤ n → f < n",
+    "names": [
+      "std.Bool.&&",
+      "Prim.Native.Nat.<",
+      "native.Bool.eqb",
+      "std.Bool.false",
+      "native.Bool.leb",
+      "n",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "7942ec8b4b33c885fa26c4b9e16217e0a3e094f43bb6e5cba6f5da34fd2d79e0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.NormNum.Root.of_is_log@23",
+    "name": "of_is_log",
+    "area": "NormNum",
+    "module": "solver.NormNum.Root",
+    "path": "antt/lib/solver/src/NormNum/Root.antt",
+    "line": 23,
+    "statement": "(b n k : ℕ) → is_log b n k ≡ true → (b ^ k ≤ n) × (n < b ^ suc k)",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "solver.NormNum.Root.is_log",
+      "Prim.Native.Nat.suc",
+      "std.Bool.true",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "be04bd0f97c0edcdb49ef2f49056d8c4bec575d5fc49a2d661ea04961f69dd4d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Root",
+      "name": "of_is_log"
+    },
+    "import": "from solver.NormNum.Root use of_is_log",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Root.go@26",
+    "name": "go",
+    "area": "NormNum",
+    "module": "solver.NormNum.Root",
+    "path": "antt/lib/solver/src/NormNum/Root.antt",
+    "line": 26,
+    "statement": "(x y : ℕ) → leb x n && ltb n y ≡ true → (x ≤ n) × (n < y)",
+    "names": [
+      "std.Bool.&&",
+      "Prim.Native.Nat.<",
+      "native.Bool.leb",
+      "native.Bool.ltb",
+      "n",
+      "std.Bool.true",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "c5016342382a273951e98fd87232373deaa202472b01eac90f11b9a70a5e5fb5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.NormNum.Root.of_is_sqrt@41",
+    "name": "of_is_sqrt",
+    "area": "NormNum",
+    "module": "solver.NormNum.Root",
+    "path": "antt/lib/solver/src/NormNum/Root.antt",
+    "line": 41,
+    "statement": "(n r : ℕ) → is_sqrt n r ≡ true → (r * r ≤ n) × (n < suc r * suc r)",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.<",
+      "solver.NormNum.Root.is_sqrt",
+      "Prim.Native.Nat.suc",
+      "std.Bool.true",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "89dafe5a73a845a115688b1656115196d7c1052725ca6c76a899b8690a410f9e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.NormNum.Root",
+      "name": "of_is_sqrt"
+    },
+    "import": "from solver.NormNum.Root use of_is_sqrt",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.NormNum.Root.go@44",
+    "name": "go",
+    "area": "NormNum",
+    "module": "solver.NormNum.Root",
+    "path": "antt/lib/solver/src/NormNum/Root.antt",
+    "line": 44,
+    "statement": "(x y : ℕ) → leb x n && ltb n y ≡ true → (x ≤ n) × (n < y)",
+    "names": [
+      "std.Bool.&&",
+      "Prim.Native.Nat.<",
+      "native.Bool.leb",
+      "native.Bool.ltb",
+      "n",
+      "std.Bool.true",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "c5016342382a273951e98fd87232373deaa202472b01eac90f11b9a70a5e5fb5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  }
+]

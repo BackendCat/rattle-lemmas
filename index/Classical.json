@@ -1,0 +1,309 @@
+[
+  {
+    "id": "reals_classical.Classical.Least-prop@33",
+    "name": "Least-prop",
+    "area": "Classical",
+    "module": "reals_classical.Classical",
+    "path": "antt/lib/reals-classical/src/Classical.antt",
+    "line": 33,
+    "statement": "{κ} (P : ℕ → Type κ) → IsProp Least",
+    "names": [
+      "IsProp",
+      "reals_classical.Classical.Least",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "81c1bf83b033b7b467b32626363cc5a3613d246f98c740e72a42b95338e6383b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals_classical.Classical.<-or-≤@83",
+    "name": "<-or-≤",
+    "area": "Classical",
+    "module": "reals_classical.Classical",
+    "path": "antt/lib/reals-classical/src/Classical.antt",
+    "line": 83,
+    "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → (x < y) ⊎ (y ≤ x)",
+    "names": [
+      "reals.Field.CompleteField.<",
+      "reals.Field.CompleteField.OrderedField",
+      "reals.Field.CompleteField.≤",
+      "std.Logic.⊎"
+    ],
+    "fingerprint": "8d7adecc2275e7b6b640a6f8360df7e2cf40e379994e69eaabb28ab336bda2be",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals_classical.Classical",
+      "name": "<-or-≤"
+    },
+    "import": "from reals_classical.Classical use <-or-≤",
+    "mount": {
+      "reals_classical": "antt/lib/reals-classical"
+    }
+  },
+  {
+    "id": "reals_classical.Classical.<_of_not-≤@86",
+    "name": "<_of_not-≤",
+    "area": "Classical",
+    "module": "reals_classical.Classical",
+    "path": "antt/lib/reals-classical/src/Classical.antt",
+    "line": 86,
+    "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → ¬ (y ≤ x) → x < y",
+    "names": [
+      "reals.Field.CompleteField.<",
+      "reals.Field.CompleteField.OrderedField",
+      "¬",
+      "reals.Field.CompleteField.≤"
+    ],
+    "fingerprint": "722c0d699324bad0dce1213a36947bf3be0dabfc99009291192257dc14e3b645",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals_classical.Classical",
+      "name": "<_of_not-≤"
+    },
+    "import": "from reals_classical.Classical use <_of_not-≤",
+    "mount": {
+      "reals_classical": "antt/lib/reals-classical"
+    }
+  },
+  {
+    "id": "reals_classical.Classical.≤_total@89",
+    "name": "≤_total",
+    "area": "Classical",
+    "module": "reals_classical.Classical",
+    "path": "antt/lib/reals-classical/src/Classical.antt",
+    "line": 89,
+    "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → (x ≤ y) ⊎ (y ≤ x)",
+    "names": [
+      "reals.Field.CompleteField.OrderedField",
+      "reals.Field.CompleteField.≤",
+      "std.Logic.⊎"
+    ],
+    "fingerprint": "752b8b6bf4505ff107ebc1481de57922616a91d8f1b6d1139c1e8585f9eb3b45",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals_classical.Classical",
+      "name": "≤_total"
+    },
+    "import": "from reals_classical.Classical use ≤_total",
+    "mount": {
+      "reals_classical": "antt/lib/reals-classical"
+    }
+  },
+  {
+    "id": "reals_classical.Classical.trichotomy@92",
+    "name": "trichotomy",
+    "area": "Classical",
+    "module": "reals_classical.Classical",
+    "path": "antt/lib/reals-classical/src/Classical.antt",
+    "line": 92,
+    "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → (x < y) ⊎ ((x ≡ y) ⊎ (y < x))",
+    "names": [
+      "reals.Field.CompleteField.<",
+      "reals.Field.CompleteField.OrderedField",
+      "std.Path.≡",
+      "std.Logic.⊎"
+    ],
+    "fingerprint": "c2318d83ed8a8714d933ba2a2c552bc7872eadfa6818c998e9f13e0a3139b792",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals_classical.Classical",
+      "name": "trichotomy"
+    },
+    "import": "from reals_classical.Classical use trichotomy",
+    "mount": {
+      "reals_classical": "antt/lib/reals-classical"
+    }
+  },
+  {
+    "id": "reals_classical.Classical.mul-⁻¹@108",
+    "name": "mul-⁻¹",
+    "area": "Classical",
+    "module": "reals_classical.Classical",
+    "path": "antt/lib/reals-classical/src/Classical.antt",
+    "line": 108,
+    "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → ¬ (x ≡ 𝟘) → x * x ⁻¹ ≡ 𝟙",
+    "names": [
+      "reals.Field.CompleteField.*",
+      "reals.Field.CompleteField.OrderedField",
+      "¬",
+      "⁻¹",
+      "std.Path.≡",
+      "reals.Field.CompleteField.𝟘",
+      "reals.Field.CompleteField.𝟙"
+    ],
+    "fingerprint": "68772a816db4d50fdb00bbb9f0a313602a8e1dc18f4fe88a617c0d7ef0a6d876",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals_classical.Classical",
+      "name": "mul-⁻¹"
+    },
+    "import": "from reals_classical.Classical use mul-⁻¹",
+    "mount": {
+      "reals_classical": "antt/lib/reals-classical"
+    }
+  },
+  {
+    "id": "reals_classical.Classical.go@112",
+    "name": "go",
+    "area": "Classical",
+    "module": "reals_classical.Classical",
+    "path": "antt/lib/reals-classical/src/Classical.antt",
+    "line": 112,
+    "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (w : (x < 𝟘) ⊎ ((x ≡ 𝟘) ⊎ (𝟘 < x))) → x * inv_by x w ≡ 𝟙",
+    "names": [
+      "reals.Field.CompleteField.*",
+      "reals.Field.CompleteField.<",
+      "reals.Field.CompleteField.OrderedField",
+      "inv_by",
+      "x",
+      "std.Path.≡",
+      "std.Logic.⊎",
+      "reals.Field.CompleteField.𝟘",
+      "reals.Field.CompleteField.𝟙"
+    ],
+    "fingerprint": "1290312b30e54dbb1f4ac1e660715a43a621a71171ec7493f71894d54fe86de3",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals_classical.Classical.⁻¹-zero@118",
+    "name": "⁻¹-zero",
+    "area": "Classical",
+    "module": "reals_classical.Classical",
+    "path": "antt/lib/reals-classical/src/Classical.antt",
+    "line": 118,
+    "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → 𝟘 {R = R} ⁻¹ ≡ 𝟘",
+    "names": [
+      "reals.Field.CompleteField.OrderedField",
+      "⁻¹",
+      "std.Path.≡",
+      "reals.Field.CompleteField.𝟘"
+    ],
+    "fingerprint": "fe9a00b22bcc10121aea7bae03f4379c1d8bb60978d8ef763c66b2d11bc0733f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals_classical.Classical",
+      "name": "⁻¹-zero"
+    },
+    "import": "from reals_classical.Classical use ⁻¹-zero",
+    "mount": {
+      "reals_classical": "antt/lib/reals-classical"
+    }
+  },
+  {
+    "id": "reals_classical.Classical.go@122",
+    "name": "go",
+    "area": "Classical",
+    "module": "reals_classical.Classical",
+    "path": "antt/lib/reals-classical/src/Classical.antt",
+    "line": 122,
+    "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (w : (𝟘 {R = R} < 𝟘) ⊎ ((𝟘 {R = R} ≡ 𝟘) ⊎ (𝟘 {R = R} < 𝟘))) → inv_by 𝟘 w ≡ 𝟘",
+    "names": [
+      "reals.Field.CompleteField.<",
+      "reals.Field.CompleteField.OrderedField",
+      "inv_by",
+      "std.Path.≡",
+      "std.Logic.⊎",
+      "reals.Field.CompleteField.𝟘"
+    ],
+    "fingerprint": "9a6c6dcc307f8606bc223079edbe76a59d830c7bf565869d4e08dbc30a79a016",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals_classical.Classical.whole_part@128",
+    "name": "whole_part",
+    "area": "Classical",
+    "module": "reals_classical.Classical",
+    "path": "antt/lib/reals-classical/src/Classical.antt",
+    "line": 128,
+    "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (x : R) → 𝟘 ≤ x → (n : ℕ) × (whole n ≤ x) × (x < whole (suc n))",
+    "names": [
+      "reals.Field.CompleteField.<",
+      "reals.Field.CompleteField.Archimedean",
+      "reals.Field.CompleteField.OrderedField",
+      "Prim.Native.Nat.suc",
+      "reals.Field.CompleteField.whole",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "reals.Field.CompleteField.≤",
+      "reals.Field.CompleteField.𝟘"
+    ],
+    "fingerprint": "1c47f21ac180521002d2e8e6cb1280193286bd4f02a24d52ddbe1f188bef097e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals_classical.Classical",
+      "name": "whole_part"
+    },
+    "import": "from reals_classical.Classical use whole_part",
+    "mount": {
+      "reals_classical": "antt/lib/reals-classical"
+    }
+  },
+  {
+    "id": "reals_classical.Classical.go@135",
+    "name": "go",
+    "area": "Classical",
+    "module": "reals_classical.Classical",
+    "path": "antt/lib/reals-classical/src/Classical.antt",
+    "line": 135,
+    "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (n : ℕ) → x < whole n → ∥ ((m : ℕ) × ((whole m ≤ x) × (x < whole (suc m)))) ∥₁",
+    "names": [
+      "reals.Field.CompleteField.<",
+      "reals.Field.CompleteField.Archimedean",
+      "reals.Field.CompleteField.OrderedField",
+      "Prim.Native.Nat.suc",
+      "reals.Field.CompleteField.whole",
+      "x",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "∥",
+      "∥₁",
+      "reals.Field.CompleteField.≤"
+    ],
+    "fingerprint": "5130b2d64711f3a51e2ae3599c715d649429ff93b33b5eac6a7ee0535defb3dd",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  }
+]

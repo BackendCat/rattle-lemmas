@@ -6,6 +6,13 @@ import { describe } from "./shape.mts";
 const cards = readIndex();
 const query = createQuery(cards);
 
+test("an area can be searched alone in the same order as the full index", () => {
+  const list = readIndex("List");
+  assert.deepEqual(list, cards.filter(c => c.area === "List"));
+  assert.equal(createQuery(list)({ name: "append_assoc" })[0].import, "from std.List use append_assoc");
+  assert.throws(() => readIndex("../package"), /Unknown lemma area/);
+});
+
 test("lookup by name follows re-exports and respects proof visibility", () => {
   const [found] = query({ name: "append_assoc" });
   assert.equal(found.import, "from std.List use append_assoc");

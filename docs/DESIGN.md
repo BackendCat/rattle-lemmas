@@ -68,10 +68,11 @@ antt-project.json         the library is a plain AnTT project
 src/Lib.antt              root module; re-exports every area
 src/<Area>.antt           one module per area: List, Elem, Nat, Bits, Bytes, ...
 cards/<id>.json           one card per lemma (format below)
-index/lemmas.json         generated: every card plus every indexed upstream lemma
+index/areas.json          generated: list of area names
+index/<area>.json         generated: cards and upstream lemmas for one area
 index/LEMMAS.md           generated: one table per area, grep-friendly
 tools/                    TypeScript: harvester, checker runner, index builder, query CLI
-mcp/                      TypeScript MCP server over index/lemmas.json
+mcp/                      TypeScript MCP server over the same area files as the CLI
 UPSTREAM                  the pinned anthropics/rattle commit
 ```
 

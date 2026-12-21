@@ -1,0 +1,181 @@
+[
+  {
+    "id": "solver.Linarith.square@90",
+    "name": "square",
+    "area": "Linarith",
+    "module": "solver.Linarith",
+    "path": "antt/lib/solver/src/Linarith.antt",
+    "line": 90,
+    "statement": "{ℓ κ} → {R : Type ℓ} (L : Linear {ℓ, κ} R) (x : R) → L.O.◌≤◌ L.T.S.𝟘 (L.T.S.◌*◌ x x)",
+    "names": [
+      "Linear"
+    ],
+    "fingerprint": "7747fd1b5df0bc400e53c6d2ee2beabd9a70adfec0e32eb77b05065975aa8f09",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.Linarith",
+      "name": "square"
+    },
+    "import": "from solver.Linarith use square",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.Linarith.nat_le_of@93",
+    "name": "nat_le_of",
+    "area": "Linarith",
+    "module": "solver.Linarith",
+    "path": "antt/lib/solver/src/Linarith.antt",
+    "line": 93,
+    "statement": "(m n : ℕ) → ¬ (n N.< m) → m N.≤ n",
+    "names": [
+      "N.<",
+      "N.≤",
+      "¬",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "7ae9e0f2ab3e3698e8ea97b6f01275391931ed55a9b3b90b85567cfa51ef8df0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.Linarith.nat_eq_of@96",
+    "name": "nat_eq_of",
+    "area": "Linarith",
+    "module": "solver.Linarith",
+    "path": "antt/lib/solver/src/Linarith.antt",
+    "line": 96,
+    "statement": "(m n : ℕ) → ¬ (n N.< m) → ¬ (m N.< n) → m ≡ n",
+    "names": [
+      "N.<",
+      "¬",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d33a43c41eb163a8e51a8e05775a6c917bc1332461a8c33fbef97f593cf725cf",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.Linarith.gap_le@200",
+    "name": "gap_le",
+    "area": "Linarith",
+    "module": "solver.Linarith",
+    "path": "antt/lib/solver/src/Linarith.antt",
+    "line": 200,
+    "statement": "{ℓ κ} {R : Type ℓ} (L : Linear {ℓ, κ} R) → (ρ : List R) (σ : List ℕ) → (a b : Expr) → run T ρ σ a ≤ run T ρ σ b → True O T.φ ρ σ (gap false a b)",
+    "names": [
+      "solver.Ring.Expr",
+      "Linear",
+      "std.List.List",
+      "solver.Linarith.O",
+      "solver.Linarith.T",
+      "T.φ",
+      "solver.Linear.True",
+      "std.Bool.false",
+      "solver.Linarith.gap",
+      "solver.Ring.run",
+      "Prim.Native.Nat.ℕ",
+      "≤"
+    ],
+    "fingerprint": "e98c265e980017beede41dd81984ce430589df1b1d5ae0f568a7c1f12db0f5d8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.Linarith.gap_lt@203",
+    "name": "gap_lt",
+    "area": "Linarith",
+    "module": "solver.Linarith",
+    "path": "antt/lib/solver/src/Linarith.antt",
+    "line": 203,
+    "statement": "{ℓ κ} {R : Type ℓ} (L : Linear {ℓ, κ} R) → (ρ : List R) (σ : List ℕ) → (a b : Expr) → run T ρ σ a < run T ρ σ b → True O T.φ ρ σ (gap true a b)",
+    "names": [
+      "<",
+      "solver.Ring.Expr",
+      "Linear",
+      "std.List.List",
+      "solver.Linarith.O",
+      "solver.Linarith.T",
+      "T.φ",
+      "solver.Linear.True",
+      "solver.Linarith.gap",
+      "solver.Ring.run",
+      "std.Bool.true",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "f73f65f2fc9196a4559e1d0f5f149ec338d80aed1be0d60e032c85e90073e5eb",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.Linarith.gap_nat@208",
+    "name": "gap_nat",
+    "area": "Linarith",
+    "module": "solver.Linarith",
+    "path": "antt/lib/solver/src/Linarith.antt",
+    "line": 208,
+    "statement": "{ℓ κ} {R : Type ℓ} (L : Linear {ℓ, κ} R) → (ρ : List R) (σ : List ℕ) → (a b : CastExpr) → run_cast σ a N.≤ run_cast σ b → True O T.φ ρ σ (nat_gap a b)",
+    "names": [
+      "solver.Ring.CastExpr",
+      "Linear",
+      "std.List.List",
+      "N.≤",
+      "solver.Linarith.O",
+      "T.φ",
+      "solver.Linear.True",
+      "solver.Linarith.nat_gap",
+      "solver.Ring.run_cast",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "d3b6794005ad13202e851c5619198d77c2df55e0a604dc9b585922d1e56b192a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.Linarith.True-fact@211",
+    "name": "True-fact",
+    "area": "Linarith",
+    "module": "solver.Linarith",
+    "path": "antt/lib/solver/src/Linarith.antt",
+    "line": 211,
+    "statement": "{ℓ κ} {R : Type ℓ} (L : Linear {ℓ, κ} R) → (ρ : List R) (σ : List ℕ) → (p : Order) → says ρ σ p → True O T.φ ρ σ (fact p)",
+    "names": [
+      "Linear",
+      "std.List.List",
+      "solver.Linarith.O",
+      "solver.Linarith.Order",
+      "T.φ",
+      "solver.Linear.True",
+      "solver.Linarith.fact",
+      "solver.Linarith.says",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "32261d496688374a813769c5ee75ea7fc27552ee5ae29a0b9193959712e20c34",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  }
+]

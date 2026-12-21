@@ -1,0 +1,711 @@
+[
+  {
+    "id": "native.Bridge.to_ℕ-from_ℕ@36",
+    "name": "to_ℕ-from_ℕ",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 36,
+    "statement": "(n : M.ℕ) → to_ℕ (from_ℕ n) ≡ n",
+    "names": [
+      "M.ℕ",
+      "native.Bridge.from_ℕ",
+      "native.Bridge.to_ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "95ef02ea4a1002fd46dfd9d3264ade9e68964cd7c6e3c282d903680873fc486e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "to_ℕ-from_ℕ"
+    },
+    "import": "from native.Bridge use to_ℕ-from_ℕ",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.from_ℕ-to_ℕ@41",
+    "name": "from_ℕ-to_ℕ",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 41,
+    "statement": "(m : ℕ) → from_ℕ (to_ℕ m) ≡ m",
+    "names": [
+      "native.Bridge.from_ℕ",
+      "native.Bridge.to_ℕ",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d420a30fd4b38ea5d9e0566bd0bdcfb6c32428fc9a67ce4dddf179533a50e1a0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "from_ℕ-to_ℕ"
+    },
+    "import": "from native.Bridge use from_ℕ-to_ℕ",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.ℕ≃@49",
+    "name": "ℕ≃",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 49,
+    "statement": "M.ℕ ≃ ℕ",
+    "names": [
+      "M.ℕ",
+      "Prim.Native.Nat.ℕ",
+      "std.Equiv.≃"
+    ],
+    "fingerprint": "f76924f5090db3b1e611d17610cb76bacf7524d763b83997727e834ba553770b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "ℕ≃"
+    },
+    "import": "from native.Bridge use ℕ≃",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.to_ℕ-pred@54",
+    "name": "to_ℕ-pred",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 54,
+    "statement": "(n : ℕ) → to_ℕ (pred n) ≡ M.pred (to_ℕ n)",
+    "names": [
+      "M.pred",
+      "Prim.Native.Nat.pred",
+      "native.Bridge.to_ℕ",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "6f0f224697601869ce45d915879eb44f1b49ff95128049da9c904700797e9f12",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "to_ℕ-pred"
+    },
+    "import": "from native.Bridge use to_ℕ-pred",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.to_ℕ-+@59",
+    "name": "to_ℕ-+",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 59,
+    "statement": "(m n : ℕ) → to_ℕ (m + n) ≡ M.◌+◌ (to_ℕ m) (to_ℕ n)",
+    "names": [
+      "Prim.Native.Nat.+",
+      "M.◌+◌",
+      "native.Bridge.to_ℕ",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "e49bb5cdc7b3891126ea6aa5f7f7cb3bb16d5739590b995423094e76a987465b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "to_ℕ-+"
+    },
+    "import": "from native.Bridge use to_ℕ-+",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.to_ℕ-*@64",
+    "name": "to_ℕ-*",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 64,
+    "statement": "(m n : ℕ) → to_ℕ (m * n) ≡ M.◌*◌ (to_ℕ m) (to_ℕ n)",
+    "names": [
+      "Prim.Native.Nat.*",
+      "M.◌*◌",
+      "native.Bridge.to_ℕ",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "c22029b50bed28beabdf1558b97d5c0f0df531f8951da4aa1d9f56e2a3786363",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "to_ℕ-*"
+    },
+    "import": "from native.Bridge use to_ℕ-*",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.to_ℕ-^@81",
+    "name": "to_ℕ-^",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 81,
+    "statement": "(n m : ℕ) → to_ℕ (n ^ m) ≡ M.◌^◌ (to_ℕ n) (to_ℕ m)",
+    "names": [
+      "M.◌^◌",
+      "Prim.Native.Nat.^",
+      "native.Bridge.to_ℕ",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "c9823592dd228df2c8bd2babda0d7df7a945dbe181227a55da0a7b34873924ee",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "to_ℕ-^"
+    },
+    "import": "from native.Bridge use to_ℕ-^",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.to_ℕ-min@87",
+    "name": "to_ℕ-min",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 87,
+    "statement": "(a b : ℕ) → to_ℕ (min a b) ≡ M.min (to_ℕ a) (to_ℕ b)",
+    "names": [
+      "M.min",
+      "Prim.Native.Nat.min",
+      "native.Bridge.to_ℕ",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "5d94959ab4aaf23357f4196c75155c38ce92149b989b51bda69f5a6dcfa8df75",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "to_ℕ-min"
+    },
+    "import": "from native.Bridge use to_ℕ-min",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.to_ℕ-max@93",
+    "name": "to_ℕ-max",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 93,
+    "statement": "(a b : ℕ) → to_ℕ (max a b) ≡ M.max (to_ℕ a) (to_ℕ b)",
+    "names": [
+      "M.max",
+      "Prim.Native.Nat.max",
+      "native.Bridge.to_ℕ",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "788d104c5b64ff4941ac2dbe5217d9d8e5d7008c16745868f13a2b1903e2d72f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "to_ℕ-max"
+    },
+    "import": "from native.Bridge use to_ℕ-max",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.from_hom₁@100",
+    "name": "from_hom₁",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 100,
+    "statement": "(f : M.ℕ → M.ℕ) (g : ℕ → ℕ) → ((a : ℕ) → to_ℕ (g a) ≡ f (to_ℕ a)) → (m : M.ℕ) → from_ℕ (f m) ≡ g (from_ℕ m)",
+    "names": [
+      "M.ℕ",
+      "native.Bridge.from_ℕ",
+      "native.Bridge.to_ℕ",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "75351a915bc0a352757e1d81d5ce7fc247d8e9547c67b93e34c3eff0a1bdea01",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "from_hom₁"
+    },
+    "import": "from native.Bridge use from_hom₁",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.from_hom₂@106",
+    "name": "from_hom₂",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 106,
+    "statement": "(f : M.ℕ → M.ℕ → M.ℕ) (g : ℕ → ℕ → ℕ) → ((a b : ℕ) → to_ℕ (g a b) ≡ f (to_ℕ a) (to_ℕ b)) → (m n : M.ℕ) → from_ℕ (f m n) ≡ g (from_ℕ m) (from_ℕ n)",
+    "names": [
+      "M.ℕ",
+      "native.Bridge.from_ℕ",
+      "native.Bridge.to_ℕ",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "b9bfca6623417ea6da64f6282a5b520440e36872dca951350e9dbe02488888db",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "from_hom₂"
+    },
+    "import": "from native.Bridge use from_hom₂",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.from_ℕ-pred@113",
+    "name": "from_ℕ-pred",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 113,
+    "statement": "(n : M.ℕ) → from_ℕ (M.pred n) ≡ pred (from_ℕ n)",
+    "names": [
+      "M.pred",
+      "M.ℕ",
+      "native.Bridge.from_ℕ",
+      "Prim.Native.Nat.pred",
+      "std.Path.≡"
+    ],
+    "fingerprint": "282d2007887be824a4b91004e886a6e8fad24b4fd93deedc5594b79450ea4434",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "from_ℕ-pred"
+    },
+    "import": "from native.Bridge use from_ℕ-pred",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.from_ℕ-+@116",
+    "name": "from_ℕ-+",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 116,
+    "statement": "(m n : M.ℕ) → from_ℕ (M.◌+◌ m n) ≡ from_ℕ m + from_ℕ n",
+    "names": [
+      "Prim.Native.Nat.+",
+      "M.ℕ",
+      "M.◌+◌",
+      "native.Bridge.from_ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "ff32860a05b00ae5fe701b4b9138b7774480aa6239456be4cc0f64bf9a6656e7",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "from_ℕ-+"
+    },
+    "import": "from native.Bridge use from_ℕ-+",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.from_ℕ-*@119",
+    "name": "from_ℕ-*",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 119,
+    "statement": "(m n : M.ℕ) → from_ℕ (M.◌*◌ m n) ≡ from_ℕ m * from_ℕ n",
+    "names": [
+      "Prim.Native.Nat.*",
+      "M.ℕ",
+      "M.◌*◌",
+      "native.Bridge.from_ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "7d4cb11c70866db7af3cf2ad9a150878fc7fdeee8cadd10da556fb46cb6be4d3",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "from_ℕ-*"
+    },
+    "import": "from native.Bridge use from_ℕ-*",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.from_ℕ-^@125",
+    "name": "from_ℕ-^",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 125,
+    "statement": "(m n : M.ℕ) → from_ℕ (M.◌^◌ m n) ≡ from_ℕ m ^ from_ℕ n",
+    "names": [
+      "M.ℕ",
+      "M.◌^◌",
+      "Prim.Native.Nat.^",
+      "native.Bridge.from_ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d91d72a694addcf8971ed9bdff5b4a9aa427b6651be9fe6099fffae36d991f37",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "from_ℕ-^"
+    },
+    "import": "from native.Bridge use from_ℕ-^",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.from_ℕ-min@128",
+    "name": "from_ℕ-min",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 128,
+    "statement": "(m n : M.ℕ) → from_ℕ (M.min m n) ≡ min (from_ℕ m) (from_ℕ n)",
+    "names": [
+      "M.min",
+      "M.ℕ",
+      "native.Bridge.from_ℕ",
+      "Prim.Native.Nat.min",
+      "std.Path.≡"
+    ],
+    "fingerprint": "28814da587b6aabc288c636e5a0f13d2d06ea40726416c6eb994c3f8ff561a0d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "from_ℕ-min"
+    },
+    "import": "from native.Bridge use from_ℕ-min",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.from_ℕ-max@131",
+    "name": "from_ℕ-max",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 131,
+    "statement": "(m n : M.ℕ) → from_ℕ (M.max m n) ≡ max (from_ℕ m) (from_ℕ n)",
+    "names": [
+      "M.max",
+      "M.ℕ",
+      "native.Bridge.from_ℕ",
+      "Prim.Native.Nat.max",
+      "std.Path.≡"
+    ],
+    "fingerprint": "e5b8d2d9274c2683b00905d48f82634125918cfd231f51b1d4f86e3994018ec9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "from_ℕ-max"
+    },
+    "import": "from native.Bridge use from_ℕ-max",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.le_prop@135",
+    "name": "le_prop",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 135,
+    "statement": "{n m : ℕ} → IsProp (n ≤ m)",
+    "names": [
+      "IsProp",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "98b28151a3c7243bb86e8fb1ee8e9994ab78dd2df696bf60f8a067e61368f74d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "le_prop"
+    },
+    "import": "from native.Bridge use le_prop",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.unsuc@140",
+    "name": "unsuc",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 140,
+    "statement": "{n m : ℕ} → suc n ≤ suc m → n ≤ m",
+    "names": [
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "cb1e78a0f00bc828f7249a0be4fc115a5cb2031db00c47ae2d80b80020d20f0c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "unsuc"
+    },
+    "import": "from native.Bridge use unsuc",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.no_suc-le-zero@143",
+    "name": "no_suc-le-zero",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 143,
+    "statement": "{n : ℕ} → ¬ (suc n ≤ zero)",
+    "names": [
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.zero",
+      "¬",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "f7c53ceecea5da9cef55e91042dcdd2c611596e9570e41113e0705823a4e2d8c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "no_suc-le-zero"
+    },
+    "import": "from native.Bridge use no_suc-le-zero",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.from_le@146",
+    "name": "from_le",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 146,
+    "statement": "{x y : M.ℕ} → M.◌≤◌ x y → from_ℕ x ≤ from_ℕ y",
+    "names": [
+      "M.ℕ",
+      "M.◌≤◌",
+      "native.Bridge.from_ℕ",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "58aa56fca7b673088b299d4ac6fedf9f47b3c9dc9758b96ae21aa11694c2dbef",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "from_le"
+    },
+    "import": "from native.Bridge use from_le",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.from_le⁻¹@150",
+    "name": "from_le⁻¹",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 150,
+    "statement": "(x y : M.ℕ) → from_ℕ x ≤ from_ℕ y → M.◌≤◌ x y",
+    "names": [
+      "M.ℕ",
+      "M.◌≤◌",
+      "native.Bridge.from_ℕ",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "5116b1be104853cb7c1aa8974c4538ccfd7a8a57a7d19a7150a40157c097eedc",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "from_le⁻¹"
+    },
+    "import": "from native.Bridge use from_le⁻¹",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.le≃@156",
+    "name": "le≃",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 156,
+    "statement": "(x y : M.ℕ) → M.◌≤◌ x y ≃ (from_ℕ x ≤ from_ℕ y)",
+    "names": [
+      "M.ℕ",
+      "M.◌≤◌",
+      "native.Bridge.from_ℕ",
+      "std.Equiv.≃",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "c46fd8c0ba26a62377c9d7d8d4dcb3b0e3460eb533ee8ca4879fa39066fc6e50",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "le≃"
+    },
+    "import": "from native.Bridge use le≃",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bridge.le_by_compare@171",
+    "name": "le_by_compare",
+    "area": "Bridge",
+    "module": "native.Bridge",
+    "path": "antt/lib/native/src/Bridge.antt",
+    "line": 171,
+    "statement": "(m n : ℕ) → IsLe (compare m n) → m ≤ n",
+    "names": [
+      "native.Bridge.IsLe",
+      "Prim.Native.Nat.compare",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "16061a9fecf44bf2df4db1655f1a68cf132c72b6c4163dc07b9341558a709a05",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bridge",
+      "name": "le_by_compare"
+    },
+    "import": "from native.Bridge use le_by_compare",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  }
+]

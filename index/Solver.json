@@ -1,0 +1,3152 @@
+[
+  {
+    "id": "reals.Solver.Examples.strict@14",
+    "name": "strict",
+    "area": "Solver",
+    "module": "reals.Solver.Examples",
+    "path": "antt/lib/reals/src/Solver/Examples.antt",
+    "line": 14,
+    "statement": "(x y : ℚ) → 𝟘 ≤ x → x < y → 𝟘 < x + nat 2 * y",
+    "names": [
+      "reals.Rational.Rat.*",
+      "reals.Rational.Rat.+",
+      "reals.Rational.Rat.<",
+      "reals.Rational.Rat.nat",
+      "reals.Rational.Rat.ℚ",
+      "reals.Rational.Rat.≤",
+      "reals.Rational.Rat.𝟘"
+    ],
+    "fingerprint": "41f2fefd33f343db5eddc293b40330f591c51b2eb26bddbfd76584eb37e82902",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Examples.squares@19",
+    "name": "squares",
+    "area": "Solver",
+    "module": "reals.Solver.Examples",
+    "path": "antt/lib/reals/src/Solver/Examples.antt",
+    "line": 19,
+    "statement": "(x y : ℚ) → (x + y) * (x - y) ≡ x * x - y * y",
+    "names": [
+      "reals.Rational.Rat.*",
+      "reals.Rational.Rat.+",
+      "reals.Rational.Rat.-",
+      "reals.Rational.Rat.ℚ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "06b388e8cbe1e483aeae2093a493adfd113303b64be9f7a1dd2e51220c626c46",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Examples.product@22",
+    "name": "product",
+    "area": "Solver",
+    "module": "reals.Solver.Examples",
+    "path": "antt/lib/reals/src/Solver/Examples.antt",
+    "line": 22,
+    "statement": "(x y z : ℚ) → 𝟘 ≤ z → x ≤ y → x * z ≤ y * z",
+    "names": [
+      "reals.Rational.Rat.*",
+      "reals.Rational.Rat.ℚ",
+      "reals.Rational.Rat.≤",
+      "reals.Rational.Rat.𝟘"
+    ],
+    "fingerprint": "04e695af5386fac483dd67b1e07f55f6075320021ba3e4db0811fc0cb5e6fdcb",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Examples.several@25",
+    "name": "several",
+    "area": "Solver",
+    "module": "reals.Solver.Examples",
+    "path": "antt/lib/reals/src/Solver/Examples.antt",
+    "line": 25,
+    "statement": "(x y z : ℚ) → (neg z ≤ x) × (x ≤ z) → x ≡ y + 1 // 3 → (y ≤ z) × (neg z - 𝟙 < y)",
+    "names": [
+      "reals.Rational.Rat.+",
+      "reals.Rational.Rat.-",
+      "reals.Rational.Rat.//",
+      "reals.Rational.Rat.<",
+      "reals.Rational.Rat.neg",
+      "×",
+      "reals.Rational.Rat.ℚ",
+      "std.Path.≡",
+      "reals.Rational.Rat.≤",
+      "reals.Rational.Rat.𝟙"
+    ],
+    "fingerprint": "23fe10fb9ed48e4a431531340856b14df48b883c59199d422ae20f80667b5992",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Examples.gram@35",
+    "name": "gram",
+    "area": "Solver",
+    "module": "reals.Solver.Examples",
+    "path": "antt/lib/reals/src/Solver/Examples.antt",
+    "line": 35,
+    "statement": "(a b c d e f g h i : ℚ) → det a b c d e f g h i * det a b c d e f g h i ≡ det (a * a + b * b + c * c) (a * d + b * e + c * f) (a * g + b * h + c * i) (a * d + b * e + c * f) (d * d + e * e + f * f) (d * g + e * h + f * i) (a * g + b * h + c * i) (d * g + e * h + f * i) (g * g + h * h + i * i)",
+    "names": [
+      "reals.Rational.Rat.*",
+      "reals.Rational.Rat.+",
+      "reals.Solver.Examples.det",
+      "reals.Rational.Rat.ℚ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "02e8eaa83123d7d6c9fc0db15f7c06867ef4918f914f8a073ce79c7123b449be",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Examples.in_place@49",
+    "name": "in_place",
+    "area": "Solver",
+    "module": "reals.Solver.Examples",
+    "path": "antt/lib/reals/src/Solver/Examples.antt",
+    "line": 49,
+    "statement": "(f : ℚ → ℚ) (x : ℚ) → ((y : ℚ) → y ≤ f y) → x ≤ f (f x)",
+    "names": [
+      "reals.Rational.Rat.ℚ",
+      "reals.Rational.Rat.≤"
+    ],
+    "fingerprint": "7f102d8fea7ce9c35047fd6b62310a7e368a077e26add08313fb1b8a0d8061db",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Linear.or_cases@33",
+    "name": "or_cases",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 33,
+    "statement": "(a b : Bool) → T (a || b) → ¬ T a → ¬ ¬ T b",
+    "names": [
+      "std.Bool.Bool",
+      "reals.Rational.Dec.T",
+      "std.Bool.||",
+      "¬"
+    ],
+    "fingerprint": "13b81d956a3aab4d143a6c7a7138a8a9a627640359b2cb12d0ca4c0a7a19cec6",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Linear.not-unless_one@37",
+    "name": "not-unless_one",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 37,
+    "statement": "(m : Monomial) (k : Monomial → Bool) → ((n : Monomial) → ¬ T (k n)) → ¬ T (unless_one m k)",
+    "names": [
+      "std.Bool.Bool",
+      "reals.Solver.Poly.Monomial",
+      "reals.Rational.Dec.T",
+      "reals.Solver.Poly.unless_one",
+      "¬"
+    ],
+    "fingerprint": "d90fac4aaa2acc2dd45f2eb57fc619d480344c76ded6b96d6ce9a62cb4a1d758",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Linear.≤_refl@54",
+    "name": "≤_refl",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 54,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → x ≤ x",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "≤"
+    ],
+    "fingerprint": "2d07566cc9c182d4221781d66e2231a132753bacb4399ca77507cc8c76700b97",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Linear",
+      "name": "≤_refl"
+    },
+    "import": "from reals.Solver.Linear use ≤_refl",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Linear.≤_of_≡@57",
+    "name": "≤_of_≡",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 57,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y : R) → x ≡ y → x ≤ y",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "std.Path.≡",
+      "≤"
+    ],
+    "fingerprint": "bd934cbcb68978c7a8415ce9144aff811bf077b748c3fef11cbf41cf0d94968f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Linear",
+      "name": "≤_of_≡"
+    },
+    "import": "from reals.Solver.Linear use ≤_of_≡",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Linear.weaken@65",
+    "name": "weaken",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 65,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (k : Kind) (x : R) → Means k x → rat Rat.𝟘 ≤ x",
+    "names": [
+      "reals.Solver.Poly.Kind",
+      "reals.Solver.Linear.Means",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "Rat.𝟘",
+      "rat",
+      "≤"
+    ],
+    "fingerprint": "0472ef159e8286cb52a59b3d842387afc900a259b62b9d0ec796ebfca749df65",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Linear.eq-zero_of_Means@70",
+    "name": "eq-zero_of_Means",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 70,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → Means zero_is x → x ≡ rat Rat.𝟘",
+    "names": [
+      "reals.Solver.Linear.Means",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "Rat.𝟘",
+      "rat",
+      "reals.Solver.Poly.zero_is",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2b462477cefcde2afae7ca73d3ce27715dc0f66e75e7ea1e8a2a5360b46eeedd",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Linear.≤-add_left@76",
+    "name": "≤-add_left",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 76,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y : R) → rat Rat.𝟘 ≤ x → y ≤ x + y",
+    "names": [
+      "+",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "Rat.𝟘",
+      "rat",
+      "≤"
+    ],
+    "fingerprint": "c4fa9f98280b2fb0bf6de3ace8bbbe81065a2f81871c9e6cd0f639b41af8503a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Linear.≤-add_right@79",
+    "name": "≤-add_right",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 79,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y : R) → rat Rat.𝟘 ≤ y → x ≤ x + y",
+    "names": [
+      "+",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "Rat.𝟘",
+      "rat",
+      "≤"
+    ],
+    "fingerprint": "d4c77b3b87e02019009135dadd4830eca0927e73c247f3a8cf815fd83f1de9f2",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Linear.≤→sub@102",
+    "name": "≤→sub",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 102,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y : R) → x ≤ y → rat Rat.𝟘 ≤ y + neg x",
+    "names": [
+      "+",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "Rat.𝟘",
+      "neg",
+      "rat",
+      "≤"
+    ],
+    "fingerprint": "f55bd79543e51e203e7ccccc22bcf65e5af6bd70ad45efcf32213843ed8cca64",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Linear.sub→≤@105",
+    "name": "sub→≤",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 105,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y : R) → rat Rat.𝟘 ≤ y + neg x → x ≤ y",
+    "names": [
+      "+",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "Rat.𝟘",
+      "neg",
+      "rat",
+      "≤"
+    ],
+    "fingerprint": "7b5ddb19e014b5262dcd15787b8a938b82df477be53c3a493ed18977e3b6874c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Linear.neg-≤@111",
+    "name": "neg-≤",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 111,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → rat Rat.𝟘 ≤ x → neg x ≤ rat Rat.𝟘",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "Rat.𝟘",
+      "neg",
+      "rat",
+      "≤"
+    ],
+    "fingerprint": "6e8ab9657f005df3f684827e491a8dee2edefcfcdd025634c28963e64a5d42b0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Linear.≤_of_neg-≤@114",
+    "name": "≤_of_neg-≤",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 114,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → neg x ≤ rat Rat.𝟘 → rat Rat.𝟘 ≤ x",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "Rat.𝟘",
+      "neg",
+      "rat",
+      "≤"
+    ],
+    "fingerprint": "210acb99d78e57209837f7f516d411371b4c7a2ec3acf8d12bb52e03671c6196",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Linear.≤-neg@120",
+    "name": "≤-neg",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 120,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → x ≤ rat Rat.𝟘 → rat Rat.𝟘 ≤ neg x",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "Rat.𝟘",
+      "neg",
+      "rat",
+      "≤"
+    ],
+    "fingerprint": "b7ae15cbb3e034cf18beef1288c52bf4b4ce7724ba85933b096935daa101f4f6",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Linear.square_nonneg@123",
+    "name": "square_nonneg",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 123,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → rat Rat.𝟘 ≤ x * x",
+    "names": [
+      "*",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "Rat.𝟘",
+      "rat",
+      "≤"
+    ],
+    "fingerprint": "ebafd20015c44e37a45d7501dbe39e2b2119c9c0ed2faab8fb525a8db026fbf9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Linear",
+      "name": "square_nonneg"
+    },
+    "import": "from reals.Solver.Linear use square_nonneg",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Linear.false_of_lem@151",
+    "name": "false_of_lem",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 151,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (k : Kind) (c : ℚ) → T (false_of k c) → ¬ Means k (rat c)",
+    "names": [
+      "reals.Solver.Poly.Kind",
+      "reals.Solver.Linear.Means",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "reals.Rational.Dec.T",
+      "reals.Solver.Poly.false_of",
+      "rat",
+      "¬",
+      "reals.Rational.Rat.ℚ"
+    ],
+    "fingerprint": "aafa78754829192f6cdc1fcd9dab9360c6b4433975cbb08153ac2cd38fa016bb",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Linear.is_false_lem@159",
+    "name": "is_false_lem",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 159,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (k : Kind) (p : Poly) → T (is_false k p) → ¬ Means k (value 𝓡 ρ p)",
+    "names": [
+      "reals.Solver.Poly.Kind",
+      "std.List.List",
+      "reals.Solver.Linear.Means",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "reals.Solver.Poly.Poly",
+      "R",
+      "reals.Rational.Dec.T",
+      "reals.Solver.Poly.is_false",
+      "reals.Solver.Ring.value",
+      "¬"
+    ],
+    "fingerprint": "6800804349f484d13998c6e456f3eef2497719fa750c1d3e885c09e5e54b2780",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Linear.any_false_lem@166",
+    "name": "any_false_lem",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 166,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (fs : List Fact) → AllTrue ρ fs → ¬ T (any_false fs)",
+    "names": [
+      "reals.Solver.Linear.AllTrue",
+      "reals.Solver.Poly.Fact",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Rational.Dec.T",
+      "reals.Solver.Poly.any_false",
+      "¬"
+    ],
+    "fingerprint": "52bc7a9742bce88913b4505d877bd4feb57528f67ebc3d77e1315a5f0c40d3e3",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Linear.value-eliminate@176",
+    "name": "value-eliminate",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 176,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (e p : Poly) → Means zero_is (value 𝓡 ρ e) → value 𝓡 ρ (eliminate e p) ≡ value 𝓡 ρ p",
+    "names": [
+      "std.List.List",
+      "reals.Solver.Linear.Means",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "reals.Solver.Poly.Poly",
+      "R",
+      "reals.Solver.Poly.eliminate",
+      "reals.Solver.Ring.value",
+      "reals.Solver.Poly.zero_is",
+      "std.Path.≡"
+    ],
+    "fingerprint": "286724b745152eac290df5c96b5aa986ed21cc6cf5be4e6e74e32f8fe8d61e7d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Linear.value-solve@192",
+    "name": "value-solve",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 192,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (es : List Poly) (p : Poly) → AllZero ρ es → value 𝓡 ρ (solve es p) ≡ value 𝓡 ρ p",
+    "names": [
+      "reals.Solver.Linear.AllZero",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "reals.Solver.Poly.Poly",
+      "R",
+      "reals.Solver.Poly.solve",
+      "reals.Solver.Ring.value",
+      "std.Path.≡"
+    ],
+    "fingerprint": "0cd83d2111a4f7c22466c3ebf9074035ceed723e1e6657ba39e076e8e033d050",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Linear.not-fourier@302",
+    "name": "not-fourier",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 302,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (t : Tally) (fs : List Fact) → AllTrue ρ fs → ¬ T (fourier t fs)",
+    "names": [
+      "reals.Solver.Linear.AllTrue",
+      "reals.Solver.Poly.Fact",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Rational.Dec.T",
+      "reals.Solver.Poly.Tally",
+      "reals.Solver.Poly.fourier",
+      "¬"
+    ],
+    "fingerprint": "6de552ce8a4b218dc26d3410430a7ba28b4a1a90e0995e59988dd370bd8e9c7c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Linear.not-rounds@311",
+    "name": "not-rounds",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 311,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (fs : List Fact) → AllTrue ρ fs → ¬ T (rounds fs)",
+    "names": [
+      "reals.Solver.Linear.AllTrue",
+      "reals.Solver.Poly.Fact",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Rational.Dec.T",
+      "reals.Solver.Poly.rounds",
+      "¬"
+    ],
+    "fingerprint": "a4354302e741ff5d23b5b3b775bb42e9923fe96fe34435f6bab84b05eb689224",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Linear.not-refutes@315",
+    "name": "not-refutes",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 315,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (fs : List Fact) → AllTrue ρ fs → ¬ T (refutes fs)",
+    "names": [
+      "reals.Solver.Linear.AllTrue",
+      "reals.Solver.Poly.Fact",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Rational.Dec.T",
+      "reals.Solver.Poly.refutes",
+      "¬"
+    ],
+    "fingerprint": "bd0129fd44d630ce8f3442fb90b66b6f2029bddc1288fe74256ca2c96ea3fba4",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Linear.at_least@344",
+    "name": "at_least",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 344,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (fs : List Fact) (e : Expr) → AllTrue ρ fs → T (refutes (put positive (norm (⊖ e)) fs)) → rat Rat.𝟘 ≤ eval 𝓡 ρ e",
+    "names": [
+      "reals.Solver.Linear.AllTrue",
+      "reals.Solver.Poly.Expr",
+      "reals.Solver.Poly.Fact",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "Rat.𝟘",
+      "reals.Rational.Dec.T",
+      "reals.Solver.Ring.eval",
+      "reals.Solver.Poly.norm",
+      "reals.Solver.Poly.positive",
+      "reals.Solver.Poly.put",
+      "rat",
+      "reals.Solver.Poly.refutes",
+      "≤",
+      "reals.Solver.Poly.⊖"
+    ],
+    "fingerprint": "109f322b77199038a56cd265539c0636db8e9cd33b5c0a3c8c02e8b7277f70fb",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Linear.fold-add@391",
+    "name": "fold-add",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 391,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (a b : Expr) → eval 𝓡 ρ a + eval 𝓡 ρ b ≡ eval 𝓡 ρ (a ⊕ b)",
+    "names": [
+      "+",
+      "reals.Solver.Poly.Expr",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Ring.eval",
+      "std.Path.≡",
+      "reals.Solver.Poly.⊕"
+    ],
+    "fingerprint": "9bddc44ccab1ae9848d13c3263da1c50f1164f674c4c9c0deb46c03e04e97700",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Linear",
+      "name": "fold-add"
+    },
+    "import": "from reals.Solver.Linear use fold-add",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Linear.fold-mul@395",
+    "name": "fold-mul",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 395,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (a b : Expr) → eval 𝓡 ρ a * eval 𝓡 ρ b ≡ eval 𝓡 ρ (a ⊗ b)",
+    "names": [
+      "*",
+      "reals.Solver.Poly.Expr",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Ring.eval",
+      "std.Path.≡",
+      "reals.Solver.Poly.⊗"
+    ],
+    "fingerprint": "aedb960d1e807e9417edb44dd2ef4c53d856a6b71859202d2990c944cecab72e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Linear",
+      "name": "fold-mul"
+    },
+    "import": "from reals.Solver.Linear use fold-mul",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Linear.fold-neg@399",
+    "name": "fold-neg",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 399,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (a : Expr) → neg (eval 𝓡 ρ a) ≡ eval 𝓡 ρ (⊖ a)",
+    "names": [
+      "reals.Solver.Poly.Expr",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Ring.eval",
+      "neg",
+      "std.Path.≡",
+      "reals.Solver.Poly.⊖"
+    ],
+    "fingerprint": "bab66d5a54649dadaf80da18a13221ac4d8be57c780e712c2e7aebef06be99d2",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Linear",
+      "name": "fold-neg"
+    },
+    "import": "from reals.Solver.Linear use fold-neg",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Linear.fold-rat@403",
+    "name": "fold-rat",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 403,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (q : ℚ) → rat q ≡ eval 𝓡 ρ (con q)",
+    "names": [
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Poly.con",
+      "reals.Solver.Ring.eval",
+      "rat",
+      "reals.Rational.Rat.ℚ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "ff7d51af08a147d99c63c7649ff34ffcaf8e78b68b83e6b90e6dabeb3a6ca9c0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Linear",
+      "name": "fold-rat"
+    },
+    "import": "from reals.Solver.Linear use fold-rat",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Linear.fold-//@407",
+    "name": "fold-//",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 407,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (a b : ℕ) → rat (Rat.◌//◌ a b) ≡ eval 𝓡 ρ (lit a b)",
+    "names": [
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "Rat.◌//◌",
+      "reals.Solver.Ring.eval",
+      "reals.Solver.Poly.lit",
+      "rat",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "123e7ee5782a91411c996b79c88b0759ed22289136c8c8887a19119ba5c895be",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Linear",
+      "name": "fold-//"
+    },
+    "import": "from reals.Solver.Linear use fold-//",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Linear.fold-≤@411",
+    "name": "fold-≤",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 411,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (a b : Expr) → (eval 𝓡 ρ a ≤ eval 𝓡 ρ b) ↔ Holds ρ (claim nonneg (b ⊕ ⊖ a))",
+    "names": [
+      "reals.Solver.Poly.Expr",
+      "Holds",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Poly.claim",
+      "reals.Solver.Ring.eval",
+      "reals.Solver.Poly.nonneg",
+      "std.Logic.↔",
+      "≤",
+      "reals.Solver.Poly.⊕",
+      "reals.Solver.Poly.⊖"
+    ],
+    "fingerprint": "fbc96f495cf2a9a08bbd1faa68d57af0586649313d779dc2aa7a14a2961ab51c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Linear",
+      "name": "fold-≤"
+    },
+    "import": "from reals.Solver.Linear use fold-≤",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Linear.lin@475",
+    "name": "lin",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 475,
+    "statement": "{ℓ} {𝓡 : OrderedAlgebra {ℓ}} → {ρ : List R} {a b : Claim} → Holds 𝓡 ρ a → Passes (follows a b) → Holds 𝓡 ρ b",
+    "names": [
+      "reals.Solver.Poly.Claim",
+      "Holds",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "reals.Solver.Poly.Passes",
+      "R",
+      "reals.Solver.Poly.follows"
+    ],
+    "fingerprint": "83b5fead0038fef36ad56e34a9c274ef2af6ceca1bf1ec6d41bacfb3a21d81a6",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Linear",
+      "name": "lin"
+    },
+    "import": "from reals.Solver.Linear use lin",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Linear.decide@480",
+    "name": "decide",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 480,
+    "statement": "{ℓ} {𝓡 : OrderedAlgebra {ℓ}} → {ρ : List R} {b : Claim} → Passes (follows always b) → Holds 𝓡 ρ b",
+    "names": [
+      "reals.Solver.Poly.Claim",
+      "Holds",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "reals.Solver.Poly.Passes",
+      "R",
+      "reals.Solver.Poly.always",
+      "reals.Solver.Poly.follows"
+    ],
+    "fingerprint": "b37ca71041e0be8714be2c628fed2d304c944f6845d003d690833e44f6c1d67e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Linear",
+      "name": "decide"
+    },
+    "import": "from reals.Solver.Linear use decide",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Linear.refute@483",
+    "name": "refute",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 483,
+    "statement": "{ℓ} {𝓡 : OrderedAlgebra {ℓ}} → {ρ : List R} {a : Claim} → Holds 𝓡 ρ a → ¬ Passes (follows a never)",
+    "names": [
+      "reals.Solver.Poly.Claim",
+      "Holds",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "reals.Solver.Poly.Passes",
+      "R",
+      "reals.Solver.Poly.follows",
+      "reals.Solver.Poly.never",
+      "¬"
+    ],
+    "fingerprint": "3e1b71f5ae0281e79ca7ef95e777a07299a9ac4aa29512f5ad981d16e77eba2c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Linear",
+      "name": "refute"
+    },
+    "import": "from reals.Solver.Linear use refute",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Linear.square@487",
+    "name": "square",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 487,
+    "statement": "{ℓ} {𝓡 : OrderedAlgebra {ℓ}} → {ρ : List R} (e : Expr) → Holds 𝓡 ρ (claim nonneg (e ⊗ e))",
+    "names": [
+      "reals.Solver.Poly.Expr",
+      "Holds",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Poly.claim",
+      "reals.Solver.Poly.nonneg",
+      "reals.Solver.Poly.⊗"
+    ],
+    "fingerprint": "a75214c7aea78ea8a8c44eb144779660f54bbb0ff0e987b0248575a4106b06f5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Linear",
+      "name": "square"
+    },
+    "import": "from reals.Solver.Linear use square",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Linear.multiple@491",
+    "name": "multiple",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 491,
+    "statement": "{ℓ} {𝓡 : OrderedAlgebra {ℓ}} → {ρ : List R} {a : Expr} (e : Expr) → Holds 𝓡 ρ (claim zero_is a) → Holds 𝓡 ρ (claim zero_is (a ⊗ e))",
+    "names": [
+      "reals.Solver.Poly.Expr",
+      "Holds",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Poly.claim",
+      "reals.Solver.Poly.zero_is",
+      "reals.Solver.Poly.⊗"
+    ],
+    "fingerprint": "5159ae56c68c9a58460d275925559cb2d59896725decad21b5761ac7a4acedc2",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Linear",
+      "name": "multiple"
+    },
+    "import": "from reals.Solver.Linear use multiple",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Linear.◌✕◌@501",
+    "name": "◌✕◌",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 501,
+    "statement": "{ℓ} {𝓡 : OrderedAlgebra {ℓ}} → {ρ : List R} {a b : Claim} → Holds 𝓡 ρ a → Holds 𝓡 ρ b → Holds 𝓡 ρ (claims_times a b)",
+    "names": [
+      "reals.Solver.Poly.Claim",
+      "Holds",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Poly.claims_times"
+    ],
+    "fingerprint": "fffd28566bacc96cbc29994cafb29207f361eed4e36e6c1b7aaf1ff5d6b0fdfc",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Linear",
+      "name": "◌✕◌"
+    },
+    "import": "from reals.Solver.Linear use ◌✕◌",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Linear.of_≡@505",
+    "name": "of_≡",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 505,
+    "statement": "{ℓ} {𝓡 : OrderedAlgebra {ℓ}} → {ρ : List R} {a b : Expr} → eval 𝓡 ρ a ≡ eval 𝓡 ρ b → Holds 𝓡 ρ (claim zero_is (b ⊕ ⊖ a))",
+    "names": [
+      "reals.Solver.Poly.Expr",
+      "Holds",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Poly.claim",
+      "reals.Solver.Ring.eval",
+      "reals.Solver.Poly.zero_is",
+      "std.Path.≡",
+      "reals.Solver.Poly.⊕",
+      "reals.Solver.Poly.⊖"
+    ],
+    "fingerprint": "c214e7213b15a85257cb7cb2ccee2e54ee1e0114038ead6d1c1504c9cb7990e1",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Linear",
+      "name": "of_≡"
+    },
+    "import": "from reals.Solver.Linear use of_≡",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Linear.to_≡@512",
+    "name": "to_≡",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 512,
+    "statement": "{ℓ} {𝓡 : OrderedAlgebra {ℓ}} → {ρ : List R} {a b : Expr} → Holds 𝓡 ρ (claim zero_is (b ⊕ ⊖ a)) → eval 𝓡 ρ a ≡ eval 𝓡 ρ b",
+    "names": [
+      "reals.Solver.Poly.Expr",
+      "Holds",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Poly.claim",
+      "reals.Solver.Ring.eval",
+      "reals.Solver.Poly.zero_is",
+      "std.Path.≡",
+      "reals.Solver.Poly.⊕",
+      "reals.Solver.Poly.⊖"
+    ],
+    "fingerprint": "a8a6852ab0f460c29f6c860c7984e5b8eb9db8c43c475cb1d4e308ef0c240794",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Linear",
+      "name": "to_≡"
+    },
+    "import": "from reals.Solver.Linear use to_≡",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Linear.of_<@520",
+    "name": "of_<",
+    "area": "Solver",
+    "module": "reals.Solver.Linear",
+    "path": "antt/lib/reals/src/Solver/Linear.antt",
+    "line": 520,
+    "statement": "{ℓ} {𝓡 : OrderedAlgebra {ℓ}} → {ρ : List R} {a : Expr} → ¬ Holds 𝓡 ρ (claim nonneg a) → Holds 𝓡 ρ (claim positive (⊖ a))",
+    "names": [
+      "reals.Solver.Poly.Expr",
+      "Holds",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Poly.claim",
+      "reals.Solver.Poly.nonneg",
+      "reals.Solver.Poly.positive",
+      "¬",
+      "reals.Solver.Poly.⊖"
+    ],
+    "fingerprint": "7e2b3a76b11c67cd07f3e2adc86f34a03758a70ecabb5f84e7fd6528971d8c15",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Linear",
+      "name": "of_<"
+    },
+    "import": "from reals.Solver.Linear use of_<",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.by_cases@31",
+    "name": "by_cases",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 31,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → {κ} → (P : Type κ) {a b : R} → (P → a ≤ b) → (¬ P → a ≤ b) → a ≤ b",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "¬",
+      "≤"
+    ],
+    "fingerprint": "c694be286c7017cfb1aee519f4b5442a7b2f0064252785b5d2caced2eeb39eac",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "by_cases"
+    },
+    "import": "from reals.Solver.Order use by_cases",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.≤_cases@34",
+    "name": "≤_cases",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 34,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y : R) {a b : R} → (x ≤ y → a ≤ b) → (y ≤ x → a ≤ b) → a ≤ b",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "≤"
+    ],
+    "fingerprint": "786ee613b4114b2c58c996579657799abab69b4f0a14126528e138b1ed2835f1",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "≤_cases"
+    },
+    "import": "from reals.Solver.Order use ≤_cases",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.add-le-add@37",
+    "name": "add-le-add",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 37,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (a b c d : R) → a ≤ b → c ≤ d → a + c ≤ b + d",
+    "names": [
+      "+",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "≤"
+    ],
+    "fingerprint": "c5051e2586f17ea6918f72651cdfe9fd6f92050b9e1a10f78184aaa16a95710f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "add-le-add"
+    },
+    "import": "from reals.Solver.Order use add-le-add",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.neg_anti@40",
+    "name": "neg_anti",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 40,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (a b : R) → a ≤ b → neg b ≤ neg a",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "neg",
+      "≤"
+    ],
+    "fingerprint": "28ed19d2f43bfd759fc8a6dfa1a8c7cb1330f880ca8b57b597b5b74feb1f4b14",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "neg_anti"
+    },
+    "import": "from reals.Solver.Order use neg_anti",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.neg-neg@43",
+    "name": "neg-neg",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 43,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (a : R) → neg (neg a) ≡ a",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "neg",
+      "std.Path.≡"
+    ],
+    "fingerprint": "a5515e5941bd0fb3eb5e2fece83ca3feb070188b788ced0407f4f37915951af1",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "neg-neg"
+    },
+    "import": "from reals.Solver.Order use neg-neg",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.mul_mono@46",
+    "name": "mul_mono",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 46,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (a b c : R) → 𝟘 ≤ c → a ≤ b → a * c ≤ b * c",
+    "names": [
+      "*",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "≤",
+      "reals.Solver.Order.𝟘"
+    ],
+    "fingerprint": "0c1f42af7a08a460ca0c5c2a6b68598b5413cbae498637ec09abf5fc3f50c2ba",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "mul_mono"
+    },
+    "import": "from reals.Solver.Order use mul_mono",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.mul_mono₂@49",
+    "name": "mul_mono₂",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 49,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (a b c d : R) → 𝟘 ≤ a → 𝟘 ≤ c → a ≤ b → c ≤ d → a * c ≤ b * d",
+    "names": [
+      "*",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "≤",
+      "reals.Solver.Order.𝟘"
+    ],
+    "fingerprint": "8aa7df98f51b1ebb8f28101aac2b76c66342ce46eac67d306b23a93106cd4ac8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "mul_mono₂"
+    },
+    "import": "from reals.Solver.Order use mul_mono₂",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.mul_cancel@54",
+    "name": "mul_cancel",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 54,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (a b c : R) → 𝟘 < c → a * c ≤ b * c → a ≤ b",
+    "names": [
+      "*",
+      "<",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "≤",
+      "reals.Solver.Order.𝟘"
+    ],
+    "fingerprint": "0e981b295927be6273d03e8bb0f40a857d0bdf6cb2e5f73b23ff6a4746cd1126",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "mul_cancel"
+    },
+    "import": "from reals.Solver.Order use mul_cancel",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.go@57",
+    "name": "go",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 57,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (a b c : R) → 𝟘 < c → a * c ≤ b * c → ¬ (b < a)",
+    "names": [
+      "*",
+      "<",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "¬",
+      "≤",
+      "reals.Solver.Order.𝟘"
+    ],
+    "fingerprint": "cb2cb7ca0a3a83d90a1f288a32e6139fe579543d8894e66c9884c58e34a8ac20",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Order.≤_of_squares@62",
+    "name": "≤_of_squares",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 62,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (a b : R) → 𝟘 ≤ b → a * a ≤ b * b → a ≤ b",
+    "names": [
+      "*",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "≤",
+      "reals.Solver.Order.𝟘"
+    ],
+    "fingerprint": "a542e8170ae9a6509a254a174f905f7e44e60df649130c892245a8b66826bf48",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "≤_of_squares"
+    },
+    "import": "from reals.Solver.Order use ≤_of_squares",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.go@65",
+    "name": "go",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 65,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (a b : R) → 𝟘 ≤ b → a * a ≤ b * b → ¬ (b < a)",
+    "names": [
+      "*",
+      "<",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "¬",
+      "≤",
+      "reals.Solver.Order.𝟘"
+    ],
+    "fingerprint": "a17df26895355608794bb34bfd155adb7764fc5ffc148e5d2784a4a82d5ec168",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Order.≤-max_left@71",
+    "name": "≤-max_left",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 71,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y : R) → x ≤ max x y",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "max",
+      "≤"
+    ],
+    "fingerprint": "7e7669d58bf152e6344e14207f64970e5d25f0cd91408fae7dc101f014f32c55",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "≤-max_left"
+    },
+    "import": "from reals.Solver.Order use ≤-max_left",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.≤-max_right@76",
+    "name": "≤-max_right",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 76,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y : R) → y ≤ max x y",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "max",
+      "≤"
+    ],
+    "fingerprint": "52ac5e86e57c9cdc6e1cca6b27569ce78b0bf155b1ca14b157b3e194513cda3c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "≤-max_right"
+    },
+    "import": "from reals.Solver.Order use ≤-max_right",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.max-≤@81",
+    "name": "max-≤",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 81,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y z : R) → x ≤ z → y ≤ z → max x y ≤ z",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "max",
+      "≤"
+    ],
+    "fingerprint": "a71a2e29ab6ae6531557d66f4fa81273b21bef75bdb6b75c3b4bbaaacc93a8a0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "max-≤"
+    },
+    "import": "from reals.Solver.Order use max-≤",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.min-≤_left@86",
+    "name": "min-≤_left",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 86,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y : R) → min x y ≤ x",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "min",
+      "≤"
+    ],
+    "fingerprint": "f407c4a4fa139f567167346573a2bcba8246d8e514e6d8939bab6e94ea2be321",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "min-≤_left"
+    },
+    "import": "from reals.Solver.Order use min-≤_left",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.min-≤_right@91",
+    "name": "min-≤_right",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 91,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y : R) → min x y ≤ y",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "min",
+      "≤"
+    ],
+    "fingerprint": "6a71f3972a7d61af9afced1ff0c13a8059512a8608e703f4a47a521d2edd8611",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "min-≤_right"
+    },
+    "import": "from reals.Solver.Order use min-≤_right",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.≤-min@96",
+    "name": "≤-min",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 96,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y z : R) → z ≤ x → z ≤ y → z ≤ min x y",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "min",
+      "≤"
+    ],
+    "fingerprint": "51494cf0f76d6d2fc7ce4740b2141deb87e0d5d49ee8e1ca7046e99a4ec67bcf",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "≤-min"
+    },
+    "import": "from reals.Solver.Order use ≤-min",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.≤-abs@101",
+    "name": "≤-abs",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 101,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → x ≤ abs x",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Order.abs",
+      "≤"
+    ],
+    "fingerprint": "0afa0355d030ccbbc6e50163db6d0179a1d4671d3f3fee9f48efa12a91e6d937",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "≤-abs"
+    },
+    "import": "from reals.Solver.Order use ≤-abs",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.neg-≤-abs@104",
+    "name": "neg-≤-abs",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 104,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → neg x ≤ abs x",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Order.abs",
+      "neg",
+      "≤"
+    ],
+    "fingerprint": "1900bc23fe3d2522772f8f21ab6086e264d1fd498913913c419834eefc279779",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "neg-≤-abs"
+    },
+    "import": "from reals.Solver.Order use neg-≤-abs",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.abs-≤@107",
+    "name": "abs-≤",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 107,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x e : R) → x ≤ e → neg x ≤ e → abs x ≤ e",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Order.abs",
+      "neg",
+      "≤"
+    ],
+    "fingerprint": "809615a7847ed892aa0c643a7fd26a8de6cc0540c7abe38a356ee7678d838470",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "abs-≤"
+    },
+    "import": "from reals.Solver.Order use abs-≤",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.abs_nonneg@110",
+    "name": "abs_nonneg",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 110,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → 𝟘 ≤ abs x",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Order.abs",
+      "≤",
+      "reals.Solver.Order.𝟘"
+    ],
+    "fingerprint": "47d08182bee01abeb713d7948c7dd07c0b2147cfed1616a82e0307e3d893dfd8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "abs_nonneg"
+    },
+    "import": "from reals.Solver.Order use abs_nonneg",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.go@113",
+    "name": "go",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 113,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x a : R) → x ≤ a → neg x ≤ a → 𝟘 ≤ a",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "neg",
+      "≤",
+      "reals.Solver.Order.𝟘"
+    ],
+    "fingerprint": "19a061f9e197fbc9aca97ab56ac8703373b5cd4502fbbbd214fbaef7dcddbd06",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Order.abs_of_nonneg@116",
+    "name": "abs_of_nonneg",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 116,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → 𝟘 ≤ x → abs x ≡ x",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Order.abs",
+      "std.Path.≡",
+      "≤",
+      "reals.Solver.Order.𝟘"
+    ],
+    "fingerprint": "e3ec9c512dc5e8d1b3f9e4fd3b3ded42b2b3b9b085ab7a1aaef3e3c7f972c6c7",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "abs_of_nonneg"
+    },
+    "import": "from reals.Solver.Order use abs_of_nonneg",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.go@119",
+    "name": "go",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 119,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → 𝟘 ≤ x → neg x ≤ x",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "neg",
+      "≤",
+      "reals.Solver.Order.𝟘"
+    ],
+    "fingerprint": "d92a73aff323dc4935d3eca9d53a65216e4ec68d29d9ec48a8557feba0cf4910",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Order.abs_of_nonpos@122",
+    "name": "abs_of_nonpos",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 122,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → x ≤ 𝟘 → abs x ≡ neg x",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Order.abs",
+      "neg",
+      "std.Path.≡",
+      "≤",
+      "reals.Solver.Order.𝟘"
+    ],
+    "fingerprint": "9ecc557c50702b2f5834cc283a2000b00cdc0e2d32d765144943f80eb180333e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "abs_of_nonpos"
+    },
+    "import": "from reals.Solver.Order use abs_of_nonpos",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.go@125",
+    "name": "go",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 125,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → x ≤ 𝟘 → x ≤ neg x",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "neg",
+      "≤",
+      "reals.Solver.Order.𝟘"
+    ],
+    "fingerprint": "249927222deb8fd69c1717bbe75355516d741cd5480bbaaffc800fbe6a4a5278",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Order.abs-neg@128",
+    "name": "abs-neg",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 128,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → abs (neg x) ≡ abs x",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Order.abs",
+      "neg",
+      "std.Path.≡"
+    ],
+    "fingerprint": "8dddf530c068920dce54777b628def459a36c8ea6209b504cb6a1bbcf5cd4e70",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "abs-neg"
+    },
+    "import": "from reals.Solver.Order use abs-neg",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.abs-add@133",
+    "name": "abs-add",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 133,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y : R) → abs (x + y) ≤ abs x + abs y",
+    "names": [
+      "+",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Order.abs",
+      "≤"
+    ],
+    "fingerprint": "28c2f819b1c07c560e1b53ce37c52ec735ce6fcef6e47f1d1b1a35ed1954db34",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "abs-add"
+    },
+    "import": "from reals.Solver.Order use abs-add",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.go@137",
+    "name": "go",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 137,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y a b : R) → neg x ≤ a → neg y ≤ b → neg (x + y) ≤ a + b",
+    "names": [
+      "+",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "neg",
+      "≤"
+    ],
+    "fingerprint": "dd914993864115c03094506e373a930e20d5bdb52668697d147beae55727f29a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Order.mul_sizes@141",
+    "name": "mul_sizes",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 141,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y a b : R) → x ≤ a → neg x ≤ a → y ≤ b → neg y ≤ b → (x * y ≤ a * b) × (neg (x * y) ≤ a * b)",
+    "names": [
+      "*",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "neg",
+      "×",
+      "≤"
+    ],
+    "fingerprint": "85eca7b5329657b376061575c3faf800ddf6edec13452768ad00103e2a8951b9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "mul_sizes"
+    },
+    "import": "from reals.Solver.Order use mul_sizes",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.abs-square@150",
+    "name": "abs-square",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 150,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → abs x * abs x ≡ x * x",
+    "names": [
+      "*",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Order.abs",
+      "std.Path.≡"
+    ],
+    "fingerprint": "f9864a0ddd0d80a2492781648d1363f7c0ea68c14fd003d7791a3a727b32a11e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "abs-square"
+    },
+    "import": "from reals.Solver.Order use abs-square",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.go@157",
+    "name": "go",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 157,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → neg x * neg x ≡ x * x",
+    "names": [
+      "*",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "neg",
+      "std.Path.≡"
+    ],
+    "fingerprint": "f40f5003d502863cc968716a6d5a526627346bb051c1e0c0749bd483dee5dde2",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Order.abs-mul@160",
+    "name": "abs-mul",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 160,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y : R) → abs (x * y) ≡ abs x * abs y",
+    "names": [
+      "*",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Order.abs",
+      "std.Path.≡"
+    ],
+    "fingerprint": "a98473239cf80470587e01b4314bce381b52c505120a26b888a40f2d0a9addc1",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Order",
+      "name": "abs-mul"
+    },
+    "import": "from reals.Solver.Order use abs-mul",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Order.go@167",
+    "name": "go",
+    "area": "Solver",
+    "module": "reals.Solver.Order",
+    "path": "antt/lib/reals/src/Solver/Order.antt",
+    "line": 167,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y a b c : R) → a * a ≡ x * x → b * b ≡ y * y → c * c ≡ x * y * (x * y) → a * b * (a * b) ≤ c * c",
+    "names": [
+      "*",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "std.Path.≡",
+      "≤"
+    ],
+    "fingerprint": "d953f35908771bb1da839c3c91bb41cbb2d0eb5cc2a73e98b0537a85f4e7602c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Poly.Empty-prop@115",
+    "name": "Empty-prop",
+    "area": "Solver",
+    "module": "reals.Solver.Poly",
+    "path": "antt/lib/reals/src/Solver/Poly.antt",
+    "line": 115,
+    "statement": "IsProp Empty",
+    "names": [
+      "reals.Solver.Poly.Empty",
+      "IsProp"
+    ],
+    "fingerprint": "bfdb7e815f9abe225ddf909400d07f2272702010111a879ceed139e9e68d5ca9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Poly",
+      "name": "Empty-prop"
+    },
+    "import": "from reals.Solver.Poly use Empty-prop",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.RatSolve.fold-add@16",
+    "name": "fold-add",
+    "area": "Solver",
+    "module": "reals.Solver.RatSolve",
+    "path": "antt/lib/reals/src/Solver/RatSolve.antt",
+    "line": 16,
+    "statement": "(ρ : List ℚ) (a b : Expr) → eval ℚ_algebra ρ a + eval ℚ_algebra ρ b ≡ eval ℚ_algebra ρ (a ⊕ b)",
+    "names": [
+      "reals.Rational.Rat.+",
+      "reals.Solver.Poly.Expr",
+      "std.List.List",
+      "reals.Solver.Ring.eval",
+      "reals.Rational.Rat.ℚ",
+      "reals.Rational.RatLaws.ℚ_algebra",
+      "std.Path.≡",
+      "reals.Solver.Poly.⊕"
+    ],
+    "fingerprint": "16c75858c7ddaf66f14e07c47ed07f17aa598469dbeca64a9add1c43b950c428",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.RatSolve",
+      "name": "fold-add"
+    },
+    "import": "from reals.Solver.RatSolve use fold-add",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.RatSolve.fold-mul@20",
+    "name": "fold-mul",
+    "area": "Solver",
+    "module": "reals.Solver.RatSolve",
+    "path": "antt/lib/reals/src/Solver/RatSolve.antt",
+    "line": 20,
+    "statement": "(ρ : List ℚ) (a b : Expr) → eval ℚ_algebra ρ a * eval ℚ_algebra ρ b ≡ eval ℚ_algebra ρ (a ⊗ b)",
+    "names": [
+      "reals.Rational.Rat.*",
+      "reals.Solver.Poly.Expr",
+      "std.List.List",
+      "reals.Solver.Ring.eval",
+      "reals.Rational.Rat.ℚ",
+      "reals.Rational.RatLaws.ℚ_algebra",
+      "std.Path.≡",
+      "reals.Solver.Poly.⊗"
+    ],
+    "fingerprint": "ad073de25bcc4f4bea5bb23dd332190deea3bbd1bd52e5b4dc9f070481453d3c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.RatSolve",
+      "name": "fold-mul"
+    },
+    "import": "from reals.Solver.RatSolve use fold-mul",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.RatSolve.fold-neg@24",
+    "name": "fold-neg",
+    "area": "Solver",
+    "module": "reals.Solver.RatSolve",
+    "path": "antt/lib/reals/src/Solver/RatSolve.antt",
+    "line": 24,
+    "statement": "(ρ : List ℚ) (a : Expr) → neg (eval ℚ_algebra ρ a) ≡ eval ℚ_algebra ρ (⊖ a)",
+    "names": [
+      "reals.Solver.Poly.Expr",
+      "std.List.List",
+      "reals.Solver.Ring.eval",
+      "reals.Rational.Rat.neg",
+      "reals.Rational.Rat.ℚ",
+      "reals.Rational.RatLaws.ℚ_algebra",
+      "std.Path.≡",
+      "reals.Solver.Poly.⊖"
+    ],
+    "fingerprint": "e42619cbd1c5e5516eb3c2449b3ad178dd33ee0490054ba585d32b9a926d1802",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.RatSolve",
+      "name": "fold-neg"
+    },
+    "import": "from reals.Solver.RatSolve use fold-neg",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.RatSolve.fold-//@27",
+    "name": "fold-//",
+    "area": "Solver",
+    "module": "reals.Solver.RatSolve",
+    "path": "antt/lib/reals/src/Solver/RatSolve.antt",
+    "line": 27,
+    "statement": "(ρ : List ℚ) (a b : ℕ) → a // b ≡ eval ℚ_algebra ρ (lit a b)",
+    "names": [
+      "reals.Rational.Rat.//",
+      "std.List.List",
+      "reals.Solver.Ring.eval",
+      "reals.Solver.Poly.lit",
+      "Prim.Native.Nat.ℕ",
+      "reals.Rational.Rat.ℚ",
+      "reals.Rational.RatLaws.ℚ_algebra",
+      "std.Path.≡"
+    ],
+    "fingerprint": "df62fb8210cb583d298990c74a5e6ef14beae97dd5889912d073ff2a067606a9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.RatSolve",
+      "name": "fold-//"
+    },
+    "import": "from reals.Solver.RatSolve use fold-//",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.RatSolve.fold-≤@30",
+    "name": "fold-≤",
+    "area": "Solver",
+    "module": "reals.Solver.RatSolve",
+    "path": "antt/lib/reals/src/Solver/RatSolve.antt",
+    "line": 30,
+    "statement": "(ρ : List ℚ) (a b : Expr) → (eval ℚ_algebra ρ a ≤ eval ℚ_algebra ρ b) ↔ Holds ℚ_algebra ρ (claim nonneg (b ⊕ ⊖ a))",
+    "names": [
+      "reals.Solver.Poly.Expr",
+      "reals.Solver.Linear.Holds",
+      "std.List.List",
+      "reals.Solver.Poly.claim",
+      "reals.Solver.Ring.eval",
+      "reals.Solver.Poly.nonneg",
+      "reals.Rational.Rat.ℚ",
+      "reals.Rational.RatLaws.ℚ_algebra",
+      "std.Logic.↔",
+      "reals.Rational.Rat.≤",
+      "reals.Solver.Poly.⊕",
+      "reals.Solver.Poly.⊖"
+    ],
+    "fingerprint": "5aee18cca6ec43f79ecc82ff2249f6fb576e36efb92aec4ea1e26940ec2163e6",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.RatSolve",
+      "name": "fold-≤"
+    },
+    "import": "from reals.Solver.RatSolve use fold-≤",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Ring.computed_lem@40",
+    "name": "computed_lem",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 40,
+    "statement": "{ℓ} → {B : Type ℓ} (p : Poly) (k : Poly → B) → computed p k ≡ k p",
+    "names": [
+      "reals.Solver.Poly.Poly",
+      "reals.Solver.Poly.computed",
+      "std.Path.≡"
+    ],
+    "fingerprint": "02b04f39ffe1adea427dcf266407e9a8dc33e6bcac512ac5ba33faa98e5344a9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Ring",
+      "name": "computed_lem"
+    },
+    "import": "from reals.Solver.Ring use computed_lem",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Ring.order-eq@46",
+    "name": "order-eq",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 46,
+    "statement": "(m n : Monomial) → T (is_eq (order m n)) → m ≡ n",
+    "names": [
+      "reals.Solver.Poly.Monomial",
+      "reals.Rational.Dec.T",
+      "reals.Rational.Dec.is_eq",
+      "reals.Solver.Poly.order",
+      "std.Path.≡"
+    ],
+    "fingerprint": "75b81c3d8afd34b3807f31225d992150e875823bddbbe2e57b08eff947ed95e3",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Ring.add_left_comm@62",
+    "name": "add_left_comm",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 62,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y z : R) → x + (y + z) ≡ y + (x + z)",
+    "names": [
+      "+",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "std.Path.≡"
+    ],
+    "fingerprint": "92363fab4ffddced5616fc70cca4c66352bd18dda1b3a1fe954b853c8d809db1",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Ring",
+      "name": "add_left_comm"
+    },
+    "import": "from reals.Solver.Ring use add_left_comm",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Ring.mul_left_comm@65",
+    "name": "mul_left_comm",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 65,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y z : R) → x * (y * z) ≡ y * (x * z)",
+    "names": [
+      "*",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "std.Path.≡"
+    ],
+    "fingerprint": "63677bd24b283f00344385fa236bc76f24667c1ad9523bfbf39751089cb0cb88",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Ring",
+      "name": "mul_left_comm"
+    },
+    "import": "from reals.Solver.Ring use mul_left_comm",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Ring.zero-add@68",
+    "name": "zero-add",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 68,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → rat Rat.𝟘 + x ≡ x",
+    "names": [
+      "+",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "Rat.𝟘",
+      "rat",
+      "std.Path.≡"
+    ],
+    "fingerprint": "3d9e504a47b28e5da8134de75a3cd9a0d9c6ce1f05404bb808a1f9f2579c97ef",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Ring",
+      "name": "zero-add"
+    },
+    "import": "from reals.Solver.Ring use zero-add",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Ring.one-mul@71",
+    "name": "one-mul",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 71,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → rat Rat.𝟙 * x ≡ x",
+    "names": [
+      "*",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "Rat.𝟙",
+      "rat",
+      "std.Path.≡"
+    ],
+    "fingerprint": "7ef0ba9411f12afd4d47c761f2af0613c76c4db96d907b6c6b859e1b8c0a0ef8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Ring",
+      "name": "one-mul"
+    },
+    "import": "from reals.Solver.Ring use one-mul",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Ring.add-mul@74",
+    "name": "add-mul",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 74,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y z : R) → (x + y) * z ≡ x * z + y * z",
+    "names": [
+      "*",
+      "+",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "std.Path.≡"
+    ],
+    "fingerprint": "ab460d1fb6a3537997457d4182abe94333ec84c6afc5f2ac5af1659cde7a4546",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Ring",
+      "name": "add-mul"
+    },
+    "import": "from reals.Solver.Ring use add-mul",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Ring.add_right_cancel@77",
+    "name": "add_right_cancel",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 77,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y z : R) → x + z ≡ y + z → x ≡ y",
+    "names": [
+      "+",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "std.Path.≡"
+    ],
+    "fingerprint": "b956f42d11ad2e9e6cc4f8529ec5c0f94c4a4dd5a8f20802723c4884e9107408",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Ring",
+      "name": "add_right_cancel"
+    },
+    "import": "from reals.Solver.Ring use add_right_cancel",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Ring.mul-zero@83",
+    "name": "mul-zero",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 83,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → x * rat Rat.𝟘 ≡ rat Rat.𝟘",
+    "names": [
+      "*",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "Rat.𝟘",
+      "rat",
+      "std.Path.≡"
+    ],
+    "fingerprint": "ac409cfcc79472226726c8fbf60757c32f76cb8cfeb72a6a795e3253cb4c9c0d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Ring",
+      "name": "mul-zero"
+    },
+    "import": "from reals.Solver.Ring use mul-zero",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Ring.zero-mul@88",
+    "name": "zero-mul",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 88,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → rat Rat.𝟘 * x ≡ rat Rat.𝟘",
+    "names": [
+      "*",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "Rat.𝟘",
+      "rat",
+      "std.Path.≡"
+    ],
+    "fingerprint": "fd7141921e4ff8d0b5951b26ff3d87c6c4289f0ad39185ccb30f055aef5e05f3",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Ring",
+      "name": "zero-mul"
+    },
+    "import": "from reals.Solver.Ring use zero-mul",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Ring.rat-neg@91",
+    "name": "rat-neg",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 91,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (p : ℚ) → rat (Rat.neg p) ≡ neg (rat p)",
+    "names": [
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "Rat.neg",
+      "neg",
+      "rat",
+      "reals.Rational.Rat.ℚ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "468494f21fd3d959f010f025f594a562676af280165cca20e6f92abdf2a5508c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Ring",
+      "name": "rat-neg"
+    },
+    "import": "from reals.Solver.Ring use rat-neg",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Ring.neg-one-mul@99",
+    "name": "neg-one-mul",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 99,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → rat (Rat.neg Rat.𝟙) * x ≡ neg x",
+    "names": [
+      "*",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "Rat.neg",
+      "Rat.𝟙",
+      "neg",
+      "rat",
+      "std.Path.≡"
+    ],
+    "fingerprint": "6452ae9f3ecf0578fc832332ea3710d99fb10cb28c29f453e39822a69669c34e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Ring.monomial-insert@129",
+    "name": "monomial-insert",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 129,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (i : ℕ) (n : Monomial) → monomial ρ (insert i n) ≡ at ρ i * monomial ρ n",
+    "names": [
+      "*",
+      "std.List.List",
+      "reals.Solver.Poly.Monomial",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Ring.at",
+      "reals.Solver.Poly.insert",
+      "reals.Solver.Ring.monomial",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "c1b4fe06e06ebf18c8207c1e1118593885d45261c2dc8cab1dbb935b0931beaa",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Ring.monomial-product@138",
+    "name": "monomial-product",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 138,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (m n : Monomial) → monomial ρ (product m n) ≡ monomial ρ m * monomial ρ n",
+    "names": [
+      "*",
+      "std.List.List",
+      "reals.Solver.Poly.Monomial",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Ring.monomial",
+      "reals.Solver.Poly.product",
+      "std.Path.≡"
+    ],
+    "fingerprint": "56f72ce6844c7d03c810eb9ba8100179d0e673e8de043a718a76f157912b84e2",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Ring.regroup@147",
+    "name": "regroup",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 147,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (a b c d : R) → a * b * (c * d) ≡ a * c * (b * d)",
+    "names": [
+      "*",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "std.Path.≡"
+    ],
+    "fingerprint": "bc14e92116d3ec41e735d45cc4bdae166e4d9fd9c5ac869db5244ef01811e705",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Ring.value-constant@150",
+    "name": "value-constant",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 150,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (c : ℚ) → value ρ (term c [] nil) ≡ rat c",
+    "names": [
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Poly.nil",
+      "rat",
+      "reals.Solver.Poly.term",
+      "reals.Solver.Ring.value",
+      "reals.Rational.Rat.ℚ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "42118b3adb3eca6b241a2a42ba15486b7eaa505d02d09683f84ce4ae2f3a2c83",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Ring",
+      "name": "value-constant"
+    },
+    "import": "from reals.Solver.Ring use value-constant",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Ring.value-keep@153",
+    "name": "value-keep",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 153,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (c : ℚ) (m : Monomial) (p : Poly) → value ρ (keep c m p) ≡ value ρ (term c m p)",
+    "names": [
+      "std.List.List",
+      "reals.Solver.Poly.Monomial",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "reals.Solver.Poly.Poly",
+      "R",
+      "reals.Solver.Poly.keep",
+      "reals.Solver.Poly.term",
+      "reals.Solver.Ring.value",
+      "reals.Rational.Rat.ℚ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "f950d3cdd7b6f923053ec4da48e68e67bb2c7163a37f59fa259b2f0549ebb3c3",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Ring.shuffle@165",
+    "name": "shuffle",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 165,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (a b v w : R) → a + b + (v + w) ≡ a + v + (b + w)",
+    "names": [
+      "+",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "std.Path.≡"
+    ],
+    "fingerprint": "3b1feb61ac29cca57143d0b1e39f3b24e6646c7e8e88112878ee7417a7a26aaf",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Ring.value-merge@168",
+    "name": "value-merge",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 168,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (c : ℚ) (m : Monomial) (f : Poly → Poly) (v : R) → ((q : Poly) → value ρ (f q) ≡ v + value ρ q) → (q : Poly) → value ρ (merge c m f q) ≡ rat c * monomial ρ m + v + value ρ q",
+    "names": [
+      "*",
+      "+",
+      "std.List.List",
+      "reals.Solver.Poly.Monomial",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "reals.Solver.Poly.Poly",
+      "R",
+      "reals.Solver.Poly.merge",
+      "reals.Solver.Ring.monomial",
+      "rat",
+      "reals.Solver.Ring.value",
+      "reals.Rational.Rat.ℚ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "ba838b8f998cb6bf67fa4bb073f89b0a40c556ca44589668a88faf4e1a51e8b5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Ring.value-add@187",
+    "name": "value-add",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 187,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (p q : Poly) → value ρ (Poly.add p q) ≡ value ρ p + value ρ q",
+    "names": [
+      "+",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "reals.Solver.Poly.Poly",
+      "Poly.add",
+      "R",
+      "reals.Solver.Ring.value",
+      "std.Path.≡"
+    ],
+    "fingerprint": "b934111dc573fb5c4fc343b7afc08fc692ebe93b32378dd42e2eabf5eeb9ca6e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Ring",
+      "name": "value-add"
+    },
+    "import": "from reals.Solver.Ring use value-add",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Ring.value-times@192",
+    "name": "value-times",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 192,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (c : ℚ) (m : Monomial) (p : Poly) → value ρ (times c m p) ≡ rat c * monomial ρ m * value ρ p",
+    "names": [
+      "*",
+      "std.List.List",
+      "reals.Solver.Poly.Monomial",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "reals.Solver.Poly.Poly",
+      "R",
+      "reals.Solver.Ring.monomial",
+      "rat",
+      "reals.Solver.Poly.times",
+      "reals.Solver.Ring.value",
+      "reals.Rational.Rat.ℚ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "432d56d1e3b9ee9ada6403b6d114b144108d8e8e0e176eb41ba898117201174d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Ring.value-times-nil@203",
+    "name": "value-times-nil",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 203,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (c : ℚ) (p : Poly) → value ρ (times c [] p) ≡ rat c * value ρ p",
+    "names": [
+      "*",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "reals.Solver.Poly.Poly",
+      "R",
+      "rat",
+      "reals.Solver.Poly.times",
+      "reals.Solver.Ring.value",
+      "reals.Rational.Rat.ℚ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "1c6ea06a09b0e3d712a17f1eb7ee9d04ba151d12268c94cf7a2e0380324c1869",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Ring",
+      "name": "value-times-nil"
+    },
+    "import": "from reals.Solver.Ring use value-times-nil",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Ring.value-scale@206",
+    "name": "value-scale",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 206,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (c : ℚ) (p : Poly) → value ρ (scale c p) ≡ rat c * value ρ p",
+    "names": [
+      "*",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "reals.Solver.Poly.Poly",
+      "R",
+      "rat",
+      "reals.Solver.Poly.scale",
+      "reals.Solver.Ring.value",
+      "reals.Rational.Rat.ℚ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "34f5224ff64a675755ca4b19a7d97ae354eb7901c716e24d49a84cf7568fbf42",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Ring",
+      "name": "value-scale"
+    },
+    "import": "from reals.Solver.Ring use value-scale",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Ring.value-mul@210",
+    "name": "value-mul",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 210,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (p q : Poly) → value ρ (Poly.mul p q) ≡ value ρ p * value ρ q",
+    "names": [
+      "*",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "reals.Solver.Poly.Poly",
+      "Poly.mul",
+      "R",
+      "reals.Solver.Ring.value",
+      "std.Path.≡"
+    ],
+    "fingerprint": "c6b52f48c8e9eccf3d3c0d5fefd4b2c92db038215989c3d306816ea5d465cd25",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Ring.value-norm@219",
+    "name": "value-norm",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 219,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (e : Expr) → value ρ (norm e) ≡ eval ρ e",
+    "names": [
+      "reals.Solver.Poly.Expr",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "R",
+      "reals.Solver.Ring.eval",
+      "reals.Solver.Poly.norm",
+      "reals.Solver.Ring.value",
+      "std.Path.≡"
+    ],
+    "fingerprint": "cf624d220f337838245903a86a9740a3ef43eec8da72ea05b7fb429122077164",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Ring",
+      "name": "value-norm"
+    },
+    "import": "from reals.Solver.Ring use value-norm",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  },
+  {
+    "id": "reals.Solver.Ring.value-nil@231",
+    "name": "value-nil",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 231,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (p : Poly) → Passes (vanishes p) → value ρ p ≡ rat Rat.𝟘",
+    "names": [
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "reals.Solver.Poly.Passes",
+      "reals.Solver.Poly.Poly",
+      "R",
+      "Rat.𝟘",
+      "rat",
+      "reals.Solver.Ring.value",
+      "reals.Solver.Poly.vanishes",
+      "std.Path.≡"
+    ],
+    "fingerprint": "7e15e9d63cce76b61696342386d9827a739ba659b771fbedec08eccfd1b0a188",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals.Solver.Ring.ring@239",
+    "name": "ring",
+    "area": "Solver",
+    "module": "reals.Solver.Ring",
+    "path": "antt/lib/reals/src/Solver/Ring.antt",
+    "line": 239,
+    "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (a b : Expr) → Passes (alike a b) → eval ρ a ≡ eval ρ b",
+    "names": [
+      "reals.Solver.Poly.Expr",
+      "std.List.List",
+      "reals.Solver.Ordered.OrderedAlgebra",
+      "reals.Solver.Poly.Passes",
+      "R",
+      "reals.Solver.Poly.alike",
+      "reals.Solver.Ring.eval",
+      "std.Path.≡"
+    ],
+    "fingerprint": "1398ef1b6232ccf4d934350ded0156b2403585273efedf181480c789c2cba0eb",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals.Solver.Ring",
+      "name": "ring"
+    },
+    "import": "from reals.Solver.Ring use ring",
+    "mount": {
+      "reals": "antt/lib/reals"
+    }
+  }
+]

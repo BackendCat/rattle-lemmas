@@ -1,0 +1,1177 @@
+[
+  {
+    "id": "std.Former.over-id@45",
+    "name": "over-id",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 45,
+    "statement": "{ℓ} → (X : Type ℓ) (n : Count) (v : Row X n) → over (λ (x : X). x) n v ≡ v",
+    "names": [
+      "std.Former.Count",
+      "Row",
+      "over",
+      "std.Path.≡"
+    ],
+    "fingerprint": "adfe3160a5bf982646ad0e04c89c2576d87ce40fa7b3d735cb636e6477499fe2",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "over-id"
+    },
+    "import": "from std.Former use over-id",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.over-over@49",
+    "name": "over-over",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 49,
+    "statement": "{ℓ κ μ} → (X : Type ℓ) (Y : Type κ) (Z : Type μ) (h : X → Y) (k : Y → Z) (n : Count) (v : Row X n) → over k n (over h n v) ≡ over (λ (x : X). k (h x)) n v",
+    "names": [
+      "std.Former.Count",
+      "Row",
+      "over",
+      "std.Path.≡"
+    ],
+    "fingerprint": "9989423a47ab1a778d616ade13ccfe246a0db1ddc417bde555b04f8e4e31f655",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "over-over"
+    },
+    "import": "from std.Former use over-over",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.over-one@60",
+    "name": "over-one",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 60,
+    "statement": "{ℓ κ} → (X : Type ℓ) (Y : Type κ) (h : X → Y) (n : Count) (v w : Row X n) → All (λ x. (y : X) → h x ≡ h y → x ≡ y) n v → over h n v ≡ over h n w → v ≡ w",
+    "names": [
+      "All",
+      "std.Former.Count",
+      "Row",
+      "over",
+      "std.Path.≡"
+    ],
+    "fingerprint": "f37fc67ca9fbf1d97926e51cb6e0876765fa01f15c5c48f1e15cbeda41ace9f7",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "over-one"
+    },
+    "import": "from std.Former use over-one",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.tabulate-nth@82",
+    "name": "tabulate-nth",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 82,
+    "statement": "{ℓ κ} → (X : Type κ) (n : Count) (v : Row X n) → tabulate {ℓ, κ} X n (nth X n v) ≡ v",
+    "names": [
+      "std.Former.Count",
+      "Row",
+      "nth",
+      "tabulate",
+      "std.Path.≡"
+    ],
+    "fingerprint": "7cc25547b5e2052d0aeda621f944d1c9469f4d6e3077b5442399f0f96f8e3f9f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "tabulate-nth"
+    },
+    "import": "from std.Former use tabulate-nth",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.over-tabulate@87",
+    "name": "over-tabulate",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 87,
+    "statement": "{ℓ κ μ} → (X : Type κ) (Y : Type μ) (h : X → Y) (n : Count) (k : At {ℓ} n → X) → over h n (tabulate X n k) ≡ tabulate Y n λ p. h (k p)",
+    "names": [
+      "At",
+      "std.Former.Count",
+      "over",
+      "tabulate",
+      "std.Path.≡"
+    ],
+    "fingerprint": "1f76f85d78012f45301b2e875ae153555bde9a9697b4a02d66202fb88805ec86",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "over-tabulate"
+    },
+    "import": "from std.Former use over-tabulate",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.nth-All@98",
+    "name": "nth-All",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 98,
+    "statement": "{ℓ κ μ} → (X : Type κ) (P : X → Type μ) (n : Count) (v : Row X n) → ((p : At {ℓ} n) → P (nth X n v p)) → All P n v",
+    "names": [
+      "All",
+      "At",
+      "std.Former.Count",
+      "Row",
+      "nth"
+    ],
+    "fingerprint": "2bd40f2796451921d2386f5dc2a2bd72e3c01dab9af13588b94a6b1d5db0ff60",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "nth-All"
+    },
+    "import": "from std.Former use nth-All",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.All-map@104",
+    "name": "All-map",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 104,
+    "statement": "{ℓ κ μ} → (X : Type ℓ) (P : X → Type κ) (Q : X → Type μ) → ((x : X) → P x → Q x) → (n : Count) (v : Row X n) → All P n v → All Q n v",
+    "names": [
+      "All",
+      "std.Former.Count",
+      "Row"
+    ],
+    "fingerprint": "68a900e9c4b4ca5b3db60ca00d3daab730744cf35312f86e8042b90527476094",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "All-map"
+    },
+    "import": "from std.Former use All-map",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.over-proved@116",
+    "name": "over-proved",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 116,
+    "statement": "{ℓ κ} → (X : Type ℓ) (P : X → Type κ) (n : Count) (v : Row X n) (a : All P n v) → over (λ (e : (x : X) × P x). e.0) n (proved X P n v a) ≡ v",
+    "names": [
+      "All",
+      "std.Former.Count",
+      "Row",
+      "over",
+      "proved",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "44c3ddad897a749047a4f8018f86a2b483fe0a362aa83aba9e031745231181e5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "over-proved"
+    },
+    "import": "from std.Former use over-proved",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.units_equal@121",
+    "name": "units_equal",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 121,
+    "statement": "{ℓ} → (n : Count) (v w : Row (Unit {ℓ}) n) → v ≡ w",
+    "names": [
+      "std.Former.Count",
+      "Row",
+      "Unit",
+      "std.Path.≡"
+    ],
+    "fingerprint": "c2ea611e5f80e95e1f26755468442329dbf29a6f060897e2808d29a0d4deda21",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "units_equal"
+    },
+    "import": "from std.Former use units_equal",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.build-children@153",
+    "name": "build-children",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 153,
+    "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (x : f.Of X) → build X (f.shape X x) (children X x) ≡ x",
+    "names": [
+      "Former",
+      "std.Former.build",
+      "std.Former.children",
+      "std.Path.≡"
+    ],
+    "fingerprint": "3b7f6d6379870e997d048e4793449c31382d50210fa3824b62a918e308059a7a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "build-children"
+    },
+    "import": "from std.Former use build-children",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.children-build@156",
+    "name": "children-build",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 156,
+    "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (a : f.Shape) (v : Row X (arity a)) → ◌≡◌ {A = (b : f.Shape) × Row X (arity b)} (f.shape X (build X a v), children X (build X a v)) (a, v)",
+    "names": [
+      "A",
+      "Former",
+      "Row",
+      "std.Former.arity",
+      "std.Former.build",
+      "std.Former.children",
+      "×",
+      "◌≡◌"
+    ],
+    "fingerprint": "fa6ac5096563adfc057128ca268aa4924d987f536d1e836e9ba75cf074fbe2a5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "children-build"
+    },
+    "import": "from std.Former use children-build",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.map-build@162",
+    "name": "map-build",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 162,
+    "statement": "{ℓ} (f : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (a : f.Shape) (v : Row X (arity a)) → f.map X Y h (build X a v) ≡ build Y a (over h (arity a) v)",
+    "names": [
+      "Former",
+      "Row",
+      "std.Former.arity",
+      "std.Former.build",
+      "over",
+      "std.Path.≡"
+    ],
+    "fingerprint": "f666da5cb1ffe7575f823af660d39fe94fae053a9e299b43f485027a0f1a709d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "map-build"
+    },
+    "import": "from std.Former use map-build",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.map-children@166",
+    "name": "map-children",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 166,
+    "statement": "{ℓ} (f : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (x : f.Of X) → f.map X Y h x ≡ build Y (f.shape X x) (over h (arity (f.shape X x)) (children X x))",
+    "names": [
+      "Former",
+      "std.Former.arity",
+      "std.Former.build",
+      "std.Former.children",
+      "over",
+      "std.Path.≡"
+    ],
+    "fingerprint": "5e9aa15d8df077fbcb9cf12bfcef79ac7776c1487e0c11e29d0be29d88fb913a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "map-children"
+    },
+    "import": "from std.Former use map-children",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.shape-map@171",
+    "name": "shape-map",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 171,
+    "statement": "{ℓ} (f : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (x : f.Of X) → f.shape Y (f.map X Y h x) ≡ f.shape X x",
+    "names": [
+      "Former",
+      "std.Path.≡"
+    ],
+    "fingerprint": "7113f58031a521ba80c6508e3e428caad3b21a54c116d7af61f0b80ab617d853",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "shape-map"
+    },
+    "import": "from std.Former use shape-map",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.map-id@175",
+    "name": "map-id",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 175,
+    "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (x : f.Of X) → f.map X X (λ y. y) x ≡ x",
+    "names": [
+      "Former",
+      "std.Path.≡"
+    ],
+    "fingerprint": "837d929689e63d57946f133da31f3e14f691dfa57942d02f3cc9115369d49362",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "map-id"
+    },
+    "import": "from std.Former use map-id",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.map-map@181",
+    "name": "map-map",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 181,
+    "statement": "{ℓ} (f : Former {ℓ}) → (X Y Z : Type ℓ) (h : X → Y) (k : Y → Z) (x : f.Of X) → f.map Y Z k (f.map X Y h x) ≡ f.map X Z (λ y. k (h y)) x",
+    "names": [
+      "Former",
+      "std.Path.≡"
+    ],
+    "fingerprint": "af8480a4f0cdf7a66c92736703bd1fd521cd6c5d2cf3be8146a28b2b2cb9247f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "map-map"
+    },
+    "import": "from std.Former use map-map",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.build-one@190",
+    "name": "build-one",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 190,
+    "statement": "{ℓ} (f : Former {ℓ}) → (X C : Type ℓ) (c : X → C) (a b : f.Shape) (v : Row X (arity a)) (w : Row X (arity b)) → All (λ x. (y : X) → c x ≡ c y → x ≡ y) (arity a) v → build C a (over c (arity a) v) ≡ build C b (over c (arity b) w) → ◌≡◌ {A = (s : f.Shape) × Row X (arity s)} (a, v) (b, w)",
+    "names": [
+      "A",
+      "All",
+      "Former",
+      "Row",
+      "std.Former.arity",
+      "std.Former.build",
+      "over",
+      "×",
+      "std.Path.≡",
+      "◌≡◌"
+    ],
+    "fingerprint": "060d36620eb4add31829996a0b5396cb79357d937c64b581293e63c9f27faa4b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "build-one"
+    },
+    "import": "from std.Former use build-one",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.map-positions@212",
+    "name": "map-positions",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 212,
+    "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (a : f.Shape) (v : Row X (arity a)) → f.map (At (arity a)) X (nth X (arity a) v) (positions a) ≡ build X a v",
+    "names": [
+      "At",
+      "Former",
+      "Row",
+      "std.Former.arity",
+      "std.Former.build",
+      "nth",
+      "std.Former.positions",
+      "std.Path.≡"
+    ],
+    "fingerprint": "cfdf721d3bf2e312e622d54f94449e05d20c52dec6eeea8fdc57da4cbdf39056",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "map-positions"
+    },
+    "import": "from std.Former use map-positions",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.with_proofs@221",
+    "name": "with_proofs",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 221,
+    "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (P : X → Type ℓ) (a : f.Shape) (v : Row X (arity a)) → All P (arity a) v → (y : f.Of ((x : X) × P x)) × (f.map ((x : X) × P x) X (λ e. e.0) y ≡ build X a v)",
+    "names": [
+      "All",
+      "Former",
+      "Row",
+      "std.Former.arity",
+      "std.Former.build",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "6bbca805688b0453484b4be545920fe6d29d58eebcf5887a50f41c169977f80a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "with_proofs"
+    },
+    "import": "from std.Former use with_proofs",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.lift@228",
+    "name": "lift",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 228,
+    "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (P : X → Type ℓ) (x : f.Of X) → All P (arity (f.shape X x)) (children X x) → (y : f.Of ((x : X) × P x)) × (f.map ((x : X) × P x) X (λ e. e.0) y ≡ x)",
+    "names": [
+      "All",
+      "Former",
+      "std.Former.arity",
+      "std.Former.children",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "8e34eb63eafb6864ddffb59d13a8da81c4858e41647e9db24726cca9961b426b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "lift"
+    },
+    "import": "from std.Former use lift",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.shape-emptied@238",
+    "name": "shape-emptied",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 238,
+    "statement": "{ℓ} (f : Former {ℓ}) → (a : f.Shape) → f.shape Unit (emptied a) ≡ a",
+    "names": [
+      "Former",
+      "Unit",
+      "std.Former.emptied",
+      "std.Path.≡"
+    ],
+    "fingerprint": "10133c2bebb5756b6a14e48e58297ad64162b20e6f80aa0d72111ced02a2b80e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "shape-emptied"
+    },
+    "import": "from std.Former use shape-emptied",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.emptied-shape@241",
+    "name": "emptied-shape",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 241,
+    "statement": "{ℓ} (f : Former {ℓ}) → (x : f.Of Unit) → emptied (f.shape Unit x) ≡ x",
+    "names": [
+      "Former",
+      "Unit",
+      "std.Former.emptied",
+      "std.Path.≡"
+    ],
+    "fingerprint": "15621412e34afd9d1197b9fb367b60624f3bf5ddfe99a3b8ea1afed4da7eb336",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "emptied-shape"
+    },
+    "import": "from std.Former use emptied-shape",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.pair-get-put@284",
+    "name": "pair-get-put",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 284,
+    "statement": "{ℓ} (f g : Former {ℓ}) → (X : Type ℓ) (p : f.Of X × g.Of X) (n : Count) (t : Row X n) → pair_then X (g.shape X p.1) n ( f.get X (f.shape X p.0) (g.count (g.shape X p.1) n) (f.put X p.0 (g.count (g.shape X p.1) n) (g.put X p.1 n t))) ≡ (p, t)",
+    "names": [
+      "std.Former.Count",
+      "Former",
+      "Row",
+      "std.Former.pair_then",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "b872bbff0bd2b13ec4bd902cbf46b0308b70e7d794502a8cd410652c9a58a86b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "pair-get-put"
+    },
+    "import": "from std.Former use pair-get-put",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.pair-put-get@302",
+    "name": "pair-put-get",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 302,
+    "statement": "{ℓ} (f g : Former {ℓ}) → (X : Type ℓ) (a : f.Shape) (b : g.Shape) (n : Count) (v : Row X (f.count a (g.count b n))) → let r : f.Of X × Row X (g.count b n) = f.get X a (g.count b n) v in pair_under X n r.0 (g.shape X (g.get X b n r.1).0, g.put X (g.get X b n r.1).0 n (g.get X b n r.1).1) ≡ ((a, b), v)",
+    "names": [
+      ".0",
+      ".1",
+      "std.Former.Count",
+      "Former",
+      "Row",
+      "in",
+      "let",
+      "std.Former.pair_under",
+      "r",
+      "r.0",
+      "r.1",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "be3e62a03a57255ed45a689e6fbcbe50d5e28566c9acc107f954b8f66ee43d1a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "pair-put-get"
+    },
+    "import": "from std.Former use pair-put-get",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.pair-get-map@313",
+    "name": "pair-get-map",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 313,
+    "statement": "{ℓ} (f g : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (a : f.Shape) (b : g.Shape) (n : Count) (v : Row X (f.count a (g.count b n))) → let r : (f.Of X × g.Of X) × Row X n = pair_then X b n (f.get X a (g.count b n) v) in pair_then Y b n (f.get Y a (g.count b n) (over h (f.count a (g.count b n)) v)) ≡ ((f.map X Y h r.0.0, g.map X Y h r.0.1), over h n r.1)",
+    "names": [
+      "std.Former.Count",
+      "Former",
+      "Row",
+      "in",
+      "let",
+      "over",
+      "std.Former.pair_then",
+      "r",
+      "r.0.0",
+      "r.0.1",
+      "r.1",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "49895ff11556333c0fc5be5e6a3a433dc17407e31e47487bf3bb8d613ba647cd",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "pair-get-map"
+    },
+    "import": "from std.Former use pair-get-map",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.or_get-put@361",
+    "name": "or_get-put",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 361,
+    "statement": "{ℓ} (f g : Former {ℓ}) → (X : Type ℓ) (x : f.Of X ⊎ g.Of X) (n : Count) (t : Row X n) → or_get X (or_shape X x) n (or_put X x n t) ≡ (x, t)",
+    "names": [
+      "std.Former.Count",
+      "Former",
+      "Row",
+      "std.Former.or_get",
+      "std.Former.or_put",
+      "std.Former.or_shape",
+      "std.Path.≡",
+      "std.Logic.⊎"
+    ],
+    "fingerprint": "1292c98ccec1b0f61c3bd0b2fa73d6fc1967acf34e9d2d383172b425a0df513f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "or_get-put"
+    },
+    "import": "from std.Former use or_get-put",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.or_put-get@366",
+    "name": "or_put-get",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 366,
+    "statement": "{ℓ} (f g : Former {ℓ}) → (X : Type ℓ) (a : f.Shape ⊎ g.Shape) (n : Count) (v : Row X (or_count a n)) → ◌≡◌ {A = (b : f.Shape ⊎ g.Shape) × Row X (or_count b n)} (or_shape X (or_get X a n v).0, or_put X (or_get X a n v).0 n (or_get X a n v).1) (a, v)",
+    "names": [
+      ".0",
+      ".1",
+      "A",
+      "std.Former.Count",
+      "Former",
+      "Row",
+      "std.Former.or_count",
+      "std.Former.or_get",
+      "std.Former.or_put",
+      "std.Former.or_shape",
+      "×",
+      "std.Logic.⊎",
+      "◌≡◌"
+    ],
+    "fingerprint": "01f3c5d2b8b2cc1b342b73631a26f79f6780a1d4d6a7b16c5cbae81f29075c1d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "or_put-get"
+    },
+    "import": "from std.Former use or_put-get",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.or_get-map@373",
+    "name": "or_get-map",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 373,
+    "statement": "{ℓ} (f g : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (a : f.Shape ⊎ g.Shape) (n : Count) (v : Row X (or_count a n)) → or_get Y a n (over h (or_count a n) v) ≡ (or_map X Y h (or_get X a n v).0, over h n (or_get X a n v).1)",
+    "names": [
+      ".0",
+      ".1",
+      "std.Former.Count",
+      "Former",
+      "Row",
+      "std.Former.or_count",
+      "std.Former.or_get",
+      "std.Former.or_map",
+      "over",
+      "std.Path.≡",
+      "std.Logic.⊎"
+    ],
+    "fingerprint": "da521c2bdec5ebd6e8181e18bae0b3310e373529a4af4ff7b6e02cccf92b2287",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "or_get-map"
+    },
+    "import": "from std.Former use or_get-map",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.along@424",
+    "name": "along",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 424,
+    "statement": "{ℓ} → (A B : Type ℓ) (C : A → Type ℓ) → ((a : A) → IsProp (C a)) → (u w : ((a : A) × C a) × B) → ◌≡◌ {A = A × B} (u.0.0, u.1) (w.0.0, w.1) → u ≡ w",
+    "names": [
+      "IsProp",
+      "×",
+      "std.Path.≡",
+      "◌≡◌"
+    ],
+    "fingerprint": "b596bbae95f0a8afce92086e22421ab8f5df7205e3114a60614868ad8bd4a5ed",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "along"
+    },
+    "import": "from std.Former use along",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.option_join-split@476",
+    "name": "option_join-split",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 476,
+    "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (o : Option (g.Of X)) → option_join X (option_split X o) ≡ o",
+    "names": [
+      "Former",
+      "std.Option.Option",
+      "std.Former.option_join",
+      "std.Former.option_split",
+      "std.Path.≡"
+    ],
+    "fingerprint": "01bcdbe64438622a5b16fbd61d964c9e3a4c3a40a1f5bbd0bc0ab41bc44651af",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "option_join-split"
+    },
+    "import": "from std.Former use option_join-split",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.option_split-join@480",
+    "name": "option_split-join",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 480,
+    "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (x : Unit ⊎ g.Of X) → option_split X (option_join X x) ≡ x",
+    "names": [
+      "Former",
+      "Unit",
+      "std.Former.option_join",
+      "std.Former.option_split",
+      "std.Path.≡",
+      "std.Logic.⊎"
+    ],
+    "fingerprint": "4c3e469ed0185d974e5dad6276beaaedf35ec6b1eb8b9a085cdb86f9a6db88a8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "option_split-join"
+    },
+    "import": "from std.Former use option_split-join",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.list_get-put@511",
+    "name": "list_get-put",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 511,
+    "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (ys : List (g.Of X)) (n : Count) (t : Row X n) → list_get X (list_map (g.shape X) ys) n (list_put X ys n t) ≡ (ys, t)",
+    "names": [
+      "std.Former.Count",
+      "Former",
+      "std.List.List",
+      "Row",
+      "std.Former.list_get",
+      "std.List.map",
+      "std.Former.list_put",
+      "std.Path.≡"
+    ],
+    "fingerprint": "4439e6c0f61e1ec45c95a9a463d52589d0cf7a7f961d0fcb43a353665148e084",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "list_get-put"
+    },
+    "import": "from std.Former use list_get-put",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.list_put-get@525",
+    "name": "list_put-get",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 525,
+    "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (as' : List g.Shape) (n : Count) (v : Row X (list_count as' n)) → ◌≡◌ {A = (b : List g.Shape) × Row X (list_count b n)} (list_map (g.shape X) (list_get X as' n v).0, list_put X (list_get X as' n v).0 n (list_get X as' n v).1) (as', v)",
+    "names": [
+      ".0",
+      ".1",
+      "A",
+      "std.Former.Count",
+      "Former",
+      "std.List.List",
+      "Row",
+      "std.Former.list_count",
+      "std.Former.list_get",
+      "std.List.map",
+      "std.Former.list_put",
+      "×",
+      "◌≡◌"
+    ],
+    "fingerprint": "b887151c70f2c1d8051b916cc1fdc866f377bfd952a25c107e53e522ace5bc22",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "list_put-get"
+    },
+    "import": "from std.Former use list_put-get",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.list_get-map@537",
+    "name": "list_get-map",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 537,
+    "statement": "{ℓ} (g : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (as' : List g.Shape) (n : Count) (v : Row X (list_count as' n)) → list_get Y as' n (over h (list_count as' n) v) ≡ (list_map (g.map X Y h) (list_get X as' n v).0, over h n (list_get X as' n v).1)",
+    "names": [
+      ".0",
+      ".1",
+      "std.Former.Count",
+      "Former",
+      "std.List.List",
+      "Row",
+      "std.Former.list_count",
+      "std.Former.list_get",
+      "std.List.map",
+      "over",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2204b07023c272ddd0b08246c274281eefeb7785babb1cf5d63a007112b2df6f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "list_get-map"
+    },
+    "import": "from std.Former use list_get-map",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.row_get-put@586",
+    "name": "row_get-put",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 586,
+    "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (m : Count) (ys : Row (g.Of X) m) (n : Count) (t : Row X n) → row_get X m (over (g.shape X) m ys) n (row_put X m ys n t) ≡ (ys, t)",
+    "names": [
+      "std.Former.Count",
+      "Former",
+      "Row",
+      "over",
+      "std.Former.row_get",
+      "std.Former.row_put",
+      "std.Path.≡"
+    ],
+    "fingerprint": "432b1956f29175b46aaa0b6d6fcc0699717ead2d3fb8fbe3c2fb0111cfacf2ad",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "row_get-put"
+    },
+    "import": "from std.Former use row_get-put",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.row_put-get@600",
+    "name": "row_put-get",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 600,
+    "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (m : Count) (as' : Row g.Shape m) (n : Count) (v : Row X (row_count m as' n)) → ◌≡◌ {A = (b : Row g.Shape m) × Row X (row_count m b n)} (over (g.shape X) m (row_get X m as' n v).0, row_put X m (row_get X m as' n v).0 n (row_get X m as' n v).1) (as', v)",
+    "names": [
+      ".0",
+      ".1",
+      "A",
+      "std.Former.Count",
+      "Former",
+      "Row",
+      "over",
+      "std.Former.row_count",
+      "std.Former.row_get",
+      "std.Former.row_put",
+      "×",
+      "◌≡◌"
+    ],
+    "fingerprint": "e240c086f23a0fd1ba92d812d7ffd81a4598e5f3839dec8a047937a664f0c91e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "row_put-get"
+    },
+    "import": "from std.Former use row_put-get",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Former.row_get-map@613",
+    "name": "row_get-map",
+    "area": "Former",
+    "module": "std.Former",
+    "path": "antt/lib/src/Former.antt",
+    "line": 613,
+    "statement": "{ℓ} (g : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (m : Count) (as' : Row g.Shape m) (n : Count) (v : Row X (row_count m as' n)) → row_get Y m as' n (over h (row_count m as' n) v) ≡ (over (g.map X Y h) m (row_get X m as' n v).0, over h n (row_get X m as' n v).1)",
+    "names": [
+      ".0",
+      ".1",
+      "std.Former.Count",
+      "Former",
+      "Row",
+      "over",
+      "std.Former.row_count",
+      "std.Former.row_get",
+      "std.Path.≡"
+    ],
+    "fingerprint": "eb1f99cdb97a439aa4ee55c33e862d908caabf9a35375d44bdef8ab85545d2d1",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Former",
+      "name": "row_get-map"
+    },
+    "import": "from std.Former use row_get-map",
+    "mount": {
+      "std": "antt/lib"
+    }
+  }
+]

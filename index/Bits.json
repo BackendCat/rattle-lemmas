@@ -1,0 +1,4462 @@
+[
+  {
+    "id": "native.Bits.two-pow-pos@31",
+    "name": "two-pow-pos",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 31,
+    "statement": "(k : ℕ) → 0 < 2 ^ k",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "65a65c082eea9012a0ffe7608b1ea96595325cb6416b9591a204951b5e606759",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [
+      {
+        "repo": "apenugon/rattle-seeds",
+        "path": "bitset/proofs/Lib.antt",
+        "line": 75,
+        "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "jiayaoqijia/ethereum_ssz-rattle",
+        "path": "ssz/specs/Lemmas/Hashed.antt",
+        "line": 24,
+        "commit": "e68d729c59542f3cee72e8e069ba64dc98032cf7",
+        "licence": "GPL-3.0-only"
+      },
+      {
+        "repo": "jpg/roarproof",
+        "path": "specs/Lemmas/Readers.antt",
+        "line": 161,
+        "commit": "0ddd7414d003347061e0128bd0663d27fa19a198",
+        "licence": "Apache-2.0"
+      }
+    ],
+    "also_proved_by": 3,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "two-pow-pos"
+    },
+    "import": "from native.Bits use two-pow-pos",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.two-pow-le-two-pow@34",
+    "name": "two-pow-le-two-pow",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 34,
+    "statement": "(i j : ℕ) → i ≤ j → 2 ^ i ≤ 2 ^ j",
+    "names": [
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "f48e54d32b6cdf7abe2264dc33e92b1c075c3bc3ba3abc26b9bc10db303cae40",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [
+      {
+        "repo": "apenugon/rattle-seeds",
+        "path": "cron/proofs/Lib.antt",
+        "line": 93,
+        "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "BuiltByGoat/rattle-bip39",
+        "path": "proofs/Lib.antt",
+        "line": 122,
+        "commit": "42cb6a7d3c7df4bae5e9ad35030f0cc0a5226c4c",
+        "licence": "MIT"
+      },
+      {
+        "repo": "jiayaoqijia/rbtree-rattle",
+        "path": "rbtree/proofs/Methods.antt",
+        "line": 46,
+        "commit": "317b83734cb48fa0fee6f60f3837fe50f118dc80",
+        "licence": "GPL-3.0-only"
+      }
+    ],
+    "also_proved_by": 3,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "two-pow-le-two-pow"
+    },
+    "import": "from native.Bits use two-pow-le-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.two-pow-lt-two-pow@37",
+    "name": "two-pow-lt-two-pow",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 37,
+    "statement": "(i j : ℕ) → i < j → 2 ^ i < 2 ^ j",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "7f5f07d08e1551a2a8120aceac3ab700d56c6f9120ad82dd44eaa905e81d78e4",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "two-pow-lt-two-pow"
+    },
+    "import": "from native.Bits use two-pow-lt-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.mul-two-pow-lt-two-pow@41",
+    "name": "mul-two-pow-lt-two-pow",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 41,
+    "statement": "(n k w a : ℕ) → a < 2 ^ n → n + k ≤ w → a * 2 ^ k < 2 ^ w",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "e421c537425b1ecd0bfc69059167a519f2716073b5c50248262e59ec2b9dce44",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "mul-two-pow-lt-two-pow"
+    },
+    "import": "from native.Bits use mul-two-pow-lt-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.lt-two-pow_self@45",
+    "name": "lt-two-pow_self",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 45,
+    "statement": "(n : ℕ) → n < 2 ^ n",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "bfd89133f6bf3d251a6d218472f90b9c9d6e14790947cff39e97705dfedf2203",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "lt-two-pow_self"
+    },
+    "import": "from native.Bits use lt-two-pow_self",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.div-two-pow-suc@49",
+    "name": "div-two-pow-suc",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 49,
+    "statement": "(n k : ℕ) → n / 2 ^ suc k ≡ n / 2 / 2 ^ k",
+    "names": [
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "f347ad18de0ae73d381685a23ab96998f4a373d2bcdd185b10dc718c20ce8c47",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.mul-two-pow-suc@52",
+    "name": "mul-two-pow-suc",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 52,
+    "statement": "(n k : ℕ) → n * 2 ^ suc k ≡ n * 2 ^ k * 2",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "1a0164749661788e1cd73c53b9e81b5632c4d6b037124b1a0ed670364769af22",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.mod-mul-two@55",
+    "name": "mod-mul-two",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 55,
+    "statement": "(n c : ℕ) → n % (c * 2) ≡ n / 2 % c * 2 + n % 2",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "250e488740b9ae88a52ff9bf5f227d520bb154b14587c91dbef4eeeb7cf40ab9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.mod-two-pow-suc@64",
+    "name": "mod-two-pow-suc",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 64,
+    "statement": "(n k : ℕ) → n % 2 ^ suc k ≡ n / 2 % 2 ^ k * 2 + n % 2",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "69f162d4e1c871ff4599dd2254cf0e8fb648081ea03f737441313c5677abfbc6",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.halvings-bounds@67",
+    "name": "halvings-bounds",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 67,
+    "statement": "(f n : ℕ) → n ≤ f → 0 < n → (2 ^ halvings f n ≤ n) × (n < 2 * 2 ^ halvings f n)",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.halvings",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "cff9c87e3a8a30c10d5bcd0ef301c2e47b0baaee934aa3bf522ab37d4103b0bc",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.log2_self-le@74",
+    "name": "log2_self-le",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 74,
+    "statement": "(n : ℕ) → 0 < n → 2 ^ log2 n ≤ n",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.log2",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "d219e051fa20a6176565a7fa3432375f575429b45b4ded31ca5da34cb3ebc383",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "log2_self-le"
+    },
+    "import": "from native.Bits use log2_self-le",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.lt-log2_self@77",
+    "name": "lt-log2_self",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 77,
+    "statement": "(n : ℕ) → n < 2 ^ suc (log2 n)",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.log2",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "9c772bd8787411981b2654d01b633c4eea2b88e03db3c91e3b83a8d6a6a8b8ed",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "lt-log2_self"
+    },
+    "import": "from native.Bits use lt-log2_self",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.more@86",
+    "name": "more",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 86,
+    "statement": "(z : ℕ → ℕ) (f : ℕ → ℕ → ℕ) (rest : (b : ℕ) → z b ≡ z (b / 2) * 2 + f zero (b % 2)) → (n a b : ℕ) → a ≤ n → digits z f (suc n) a b ≡ digits z f n a b",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.digits",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.zero",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "71c2d204eba1ef03a3d24204d3e973d233c66ce9078532ed19729d5d048b140a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.enough@93",
+    "name": "enough",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 93,
+    "statement": "(z : ℕ → ℕ) (f : ℕ → ℕ → ℕ) (rest : (b : ℕ) → z b ≡ z (b / 2) * 2 + f zero (b % 2)) → (n a b : ℕ) → a ≤ n → digits z f n a b ≡ digits z f a a b",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.digits",
+      "Prim.Native.Nat.zero",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "579d27c4e41a32fddd5451c7c82fc5ef91c56febf96b446068731ee340dc7f2c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.bitwise_step@97",
+    "name": "bitwise_step",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 97,
+    "statement": "(z : ℕ → ℕ) (f : ℕ → ℕ → ℕ) (rest : (b : ℕ) → z b ≡ z (b / 2) * 2 + f zero (b % 2)) → (a b : ℕ) → bitwise z f a b ≡ bitwise z f (a / 2) (b / 2) * 2 + f (a % 2) (b % 2)",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.bitwise",
+      "Prim.Native.Nat.zero",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "3a4d51083ddc605eeba424951f7ca64d7103c7aa7767b9c5cae36b4886c9433f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.bit_and_step@102",
+    "name": "bit_and_step",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 102,
+    "statement": "(a b : ℕ) → bit_and a b ≡ bit_and (a / 2) (b / 2) * 2 + min (a % 2) (b % 2)",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.min",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "1cc53d5a2ed5358c5c898eda242bf6b14e69b5a0c197686259ccf6fc423c4afb",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and_step"
+    },
+    "import": "from native.Bits use bit_and_step",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_or_step@105",
+    "name": "bit_or_step",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 105,
+    "statement": "(a b : ℕ) → bit_or a b ≡ bit_or (a / 2) (b / 2) * 2 + max (a % 2) (b % 2)",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.max",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "aae7f4bed0788cd163a6bf788980e6c0638cd806f3fade1718efdc5675c7e33a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_or_step"
+    },
+    "import": "from native.Bits use bit_or_step",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.differ_digits@108",
+    "name": "differ_digits",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 108,
+    "statement": "(x y : ℕ) → x < 2 → y < 2 → differ x y ≡ (x + y) % 2",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.differ",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "aa2e674354ed1d19a2afe481d0416a024d97bb97384a2fcdffed37e55e3e5156",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.bit_xor_step@114",
+    "name": "bit_xor_step",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 114,
+    "statement": "(a b : ℕ) → bit_xor a b ≡ bit_xor (a / 2) (b / 2) * 2 + (a % 2 + b % 2) % 2",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "bc125bc834ab131f880f6a136c7e57f7322b509f7cdd21097c8c2eef3cc54cdc",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_xor_step"
+    },
+    "import": "from native.Bits use bit_xor_step",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.through_div@121",
+    "name": "through_div",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 121,
+    "statement": "(op : ℕ → ℕ → ℕ) → ((a b : ℕ) → op a b / 2 ≡ op (a / 2) (b / 2)) → (k a b : ℕ) → op a b / 2 ^ k ≡ op (a / 2 ^ k) (b / 2 ^ k)",
+    "names": [
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "b0e9e1d967a2e3c19109bf34b95aa7ade25f7f9603a6c917635eefaa0a96336e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.bit_and-div-two-pow@131",
+    "name": "bit_and-div-two-pow",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 131,
+    "statement": "(k a b : ℕ) → bit_and a b / 2 ^ k ≡ bit_and (a / 2 ^ k) (b / 2 ^ k)",
+    "names": [
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "57577f6807c905694bbbd3c680af4ca16e38e5ecf241fe8e64eb733f047ef0e8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-div-two-pow"
+    },
+    "import": "from native.Bits use bit_and-div-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_or-div-two-pow@134",
+    "name": "bit_or-div-two-pow",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 134,
+    "statement": "(k a b : ℕ) → bit_or a b / 2 ^ k ≡ bit_or (a / 2 ^ k) (b / 2 ^ k)",
+    "names": [
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "a38e991a66466a141bc18238cebef82a15335675faa0b1af4c4c2209d9fd35cc",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_or-div-two-pow"
+    },
+    "import": "from native.Bits use bit_or-div-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_xor-div-two-pow@137",
+    "name": "bit_xor-div-two-pow",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 137,
+    "statement": "(k a b : ℕ) → bit_xor a b / 2 ^ k ≡ bit_xor (a / 2 ^ k) (b / 2 ^ k)",
+    "names": [
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "dd6b54fb6a205308717cc52cc8bb6894539a6838e5836253fe7baac5f1095c54",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_xor-div-two-pow"
+    },
+    "import": "from native.Bits use bit_xor-div-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_not-lt-two-pow@144",
+    "name": "bit_not-lt-two-pow",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 144,
+    "statement": "(w n : ℕ) → bit_not w n < 2 ^ w",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "native.Bits.bit_not",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "33bfa53fd1f0ee295160d38fd72894ced522242539177ad34ea00f088ec18d43",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_not-lt-two-pow"
+    },
+    "import": "from native.Bits use bit_not-lt-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_not_of_lt@147",
+    "name": "bit_not_of_lt",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 147,
+    "statement": "(w n : ℕ) → n < 2 ^ w → bit_not w n ≡ 2 ^ w - 1 - n",
+    "names": [
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "native.Bits.bit_not",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "24f3f444f19c19a2d3be5725529875d0eeb68d74554a24e3f788c61797afbfb1",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_not_of_lt"
+    },
+    "import": "from native.Bits use bit_not_of_lt",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.test_bit_def@156",
+    "name": "test_bit_def",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 156,
+    "statement": "(n i : ℕ) → test_bit n i ≡ eqb (n / 2 ^ i % 2) 1",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.^",
+      "native.Bool.eqb",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "f3a0b43202d68e2594ae7e2f5b862d396802907a568aa962d6fd89f0a0a78fd8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "test_bit_def"
+    },
+    "import": "from native.Bits use test_bit_def",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.test_bit-zero@160",
+    "name": "test_bit-zero",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 160,
+    "statement": "(n : ℕ) → test_bit n 0 ≡ eqb (n % 2) 1",
+    "names": [
+      "Prim.Native.Nat.%",
+      "native.Bool.eqb",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "09f7507499599d505724e7e33d69f3c3f18db12550ce62b0b4385c9cb9ac3388",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "test_bit-zero"
+    },
+    "import": "from native.Bits use test_bit-zero",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.test_bit-suc@164",
+    "name": "test_bit-suc",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 164,
+    "statement": "(n i : ℕ) → test_bit n (suc i) ≡ test_bit (n / 2) i",
+    "names": [
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.suc",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "22c85bed8973ba00b30507e5b45edd9781c968fd59d9fe472077a871266b9e02",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "test_bit-suc"
+    },
+    "import": "from native.Bits use test_bit-suc",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.zero-test_bit@168",
+    "name": "zero-test_bit",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 168,
+    "statement": "(i : ℕ) → test_bit 0 i ≡ false",
+    "names": [
+      "std.Bool.false",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "8386606a2f38fe4a78f52e1ad861f20bea22f280d9110cbcfd1b3823d90947b0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "zero-test_bit"
+    },
+    "import": "from native.Bits use zero-test_bit",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.one-test_bit@172",
+    "name": "one-test_bit",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 172,
+    "statement": "(i : ℕ) → test_bit 1 i ≡ eqb i 0",
+    "names": [
+      "native.Bool.eqb",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "aff98f137be32c0b6de307e7f934a7974a4cd7c4e86a34ce76189a8af0469c21",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "one-test_bit"
+    },
+    "import": "from native.Bits use one-test_bit",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.eq_of_test_bit-eq_of_lt@177",
+    "name": "eq_of_test_bit-eq_of_lt",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 177,
+    "statement": "(w a b : ℕ) → a < 2 ^ w → b < 2 ^ w → ((i : ℕ) → i < w → test_bit a i ≡ test_bit b i) → a ≡ b",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "4b789a813823a9e44eff33b6776d9f7b055a5f1da2a0a061064acacd1a09e8cf",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "eq_of_test_bit-eq_of_lt"
+    },
+    "import": "from native.Bits use eq_of_test_bit-eq_of_lt",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.eq_of_test_bit-eq@188",
+    "name": "eq_of_test_bit-eq",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 188,
+    "statement": "(a b : ℕ) → ((i : ℕ) → test_bit a i ≡ test_bit b i) → a ≡ b",
+    "names": [
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d5a258722418706792e4305adfa1f3f5f204540e9999775bf9813c137024c77d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "eq_of_test_bit-eq"
+    },
+    "import": "from native.Bits use eq_of_test_bit-eq",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.test_bit-bit_and@193",
+    "name": "test_bit-bit_and",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 193,
+    "statement": "(a b i : ℕ) → test_bit (bit_and a b) i ≡ (test_bit a i && test_bit b i)",
+    "names": [
+      "std.Bool.&&",
+      "Prim.Native.Nat.bit_and",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "3b75f638a494443100d432709786d290203a2ce0c5d07e39f62977e743b693dd",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "test_bit-bit_and"
+    },
+    "import": "from native.Bits use test_bit-bit_and",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.test_bit-bit_or@197",
+    "name": "test_bit-bit_or",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 197,
+    "statement": "(a b i : ℕ) → test_bit (bit_or a b) i ≡ (test_bit a i || test_bit b i)",
+    "names": [
+      "Prim.Native.Nat.bit_or",
+      "native.Bits.test_bit",
+      "std.Bool.||",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "716dce2f41714f1dbb3a100f3efcddb899329e3a809d210f2441a75b5b066bd7",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "test_bit-bit_or"
+    },
+    "import": "from native.Bits use test_bit-bit_or",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.test_bit-bit_xor@201",
+    "name": "test_bit-bit_xor",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 201,
+    "statement": "(a b i : ℕ) → test_bit (bit_xor a b) i ≡ not (beq (test_bit a i) (test_bit b i))",
+    "names": [
+      "std.Bool.beq",
+      "Prim.Native.Nat.bit_xor",
+      "std.Bool.not",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2b7fbc6f0d186c25beb1b33d9d1a7f42ddc47e254ca2aca26d03466e8531176b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "test_bit-bit_xor"
+    },
+    "import": "from native.Bits use test_bit-bit_xor",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.test_bit-div-two-pow@206",
+    "name": "test_bit-div-two-pow",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 206,
+    "statement": "(k n i : ℕ) → test_bit (n / 2 ^ k) i ≡ test_bit n (k + i)",
+    "names": [
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.^",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "3e53ff232fa39d8adc304047a4e263d12872dec05f01b88fee576901d0b79cca",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "test_bit-div-two-pow"
+    },
+    "import": "from native.Bits use test_bit-div-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.test_bit-mod-two-pow@210",
+    "name": "test_bit-mod-two-pow",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 210,
+    "statement": "(k n i : ℕ) → test_bit (n % 2 ^ k) i ≡ (ltb i k && test_bit n i)",
+    "names": [
+      "Prim.Native.Nat.%",
+      "std.Bool.&&",
+      "Prim.Native.Nat.^",
+      "native.Bool.ltb",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "f4310a364640322c06873e40015e3ede9afc46306d933af9c97ff620e331551a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "test_bit-mod-two-pow"
+    },
+    "import": "from native.Bits use test_bit-mod-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.test_bit-mul-two-pow@217",
+    "name": "test_bit-mul-two-pow",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 217,
+    "statement": "(k n i : ℕ) → test_bit (n * 2 ^ k) i ≡ (leb k i && test_bit n (i - k))",
+    "names": [
+      "std.Bool.&&",
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat.^",
+      "native.Bool.leb",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "280c0e731c7728f70b1421748a15a143cee4d80966f1b73499e5883760d9eec6",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "test_bit-mul-two-pow"
+    },
+    "import": "from native.Bits use test_bit-mul-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.test_bit-div-two@225",
+    "name": "test_bit-div-two",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 225,
+    "statement": "(n i : ℕ) → test_bit (n / 2) i ≡ test_bit n (1 + i)",
+    "names": [
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat./",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "f0addaf7a41263159c8fbfde16c9c7ebd90ea4f678eecd43db0b95139e4978f5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "test_bit-div-two"
+    },
+    "import": "from native.Bits use test_bit-div-two",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.test_bit-mod-two@228",
+    "name": "test_bit-mod-two",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 228,
+    "statement": "(n i : ℕ) → test_bit (n % 2) i ≡ (ltb i 1 && test_bit n i)",
+    "names": [
+      "Prim.Native.Nat.%",
+      "std.Bool.&&",
+      "native.Bool.ltb",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "a3c7f856ea93fba1b2f5435df808271c19e7102bc7667fb138613b0e2d7efe1e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "test_bit-mod-two"
+    },
+    "import": "from native.Bits use test_bit-mod-two",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.test_bit-mul-two@231",
+    "name": "test_bit-mul-two",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 231,
+    "statement": "(n i : ℕ) → test_bit (n * 2) i ≡ (leb 1 i && test_bit n (i - 1))",
+    "names": [
+      "std.Bool.&&",
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.-",
+      "native.Bool.leb",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "c22eb32e9d27e38191a2c2b5f490c1ad4d51dfb3efca7df1653c65127f76f52d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "test_bit-mul-two"
+    },
+    "import": "from native.Bits use test_bit-mul-two",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.test_bit-two-pow@234",
+    "name": "test_bit-two-pow",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 234,
+    "statement": "(k i : ℕ) → test_bit (2 ^ k) i ≡ eqb i k",
+    "names": [
+      "Prim.Native.Nat.^",
+      "native.Bool.eqb",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "82d91dc066548dbc221132b7f4b2ec75cbf89de4bc9ca2a07f5865afc33825e0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "test_bit-two-pow"
+    },
+    "import": "from native.Bits use test_bit-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.complement@239",
+    "name": "complement",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 239,
+    "statement": "(w n i : ℕ) → n < 2 ^ w → test_bit (2 ^ w - 1 - n) i ≡ (ltb i w && not (test_bit n i))",
+    "names": [
+      "std.Bool.&&",
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "native.Bool.ltb",
+      "std.Bool.not",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "5c3269f091d6e028abdcc87ba9aaf2953acb370ce57f48e2f38226ad55694fd5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.test_bit-bit_not@246",
+    "name": "test_bit-bit_not",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 246,
+    "statement": "(w n i : ℕ) → test_bit (bit_not w n) i ≡ (ltb i w && not (test_bit n i))",
+    "names": [
+      "std.Bool.&&",
+      "native.Bits.bit_not",
+      "native.Bool.ltb",
+      "std.Bool.not",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "a6bf91f5b5d60d49501e173b13af7f02579c6dc9aa0d38736c697f9db0678ceb",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "test_bit-bit_not"
+    },
+    "import": "from native.Bits use test_bit-bit_not",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.test_bit-two-pow-sub-one@250",
+    "name": "test_bit-two-pow-sub-one",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 250,
+    "statement": "(k i : ℕ) → test_bit (2 ^ k - 1) i ≡ ltb i k",
+    "names": [
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat.^",
+      "native.Bool.ltb",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "3f609661f9cbb373bffc02f781d29304997838f67e22e641940f99ebda5eeb42",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "test_bit-two-pow-sub-one"
+    },
+    "import": "from native.Bits use test_bit-two-pow-sub-one",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.test_bit-cond@256",
+    "name": "test_bit-cond",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 256,
+    "statement": "(b : Bool) (m n i : ℕ) → test_bit (cond b m n) i ≡ cond b (test_bit m i) (test_bit n i)",
+    "names": [
+      "std.Bool.Bool",
+      "std.Bool.cond",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "6922a2789e4d5bc04759611a7063e028df31c55c141b859a00bebd82f3dca51b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "test_bit-cond"
+    },
+    "import": "from native.Bits use test_bit-cond",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.test_bit_of_lt-two-pow@261",
+    "name": "test_bit_of_lt-two-pow",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 261,
+    "statement": "(k n i : ℕ) → n < 2 ^ k → k ≤ i → test_bit n i ≡ false",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "std.Bool.false",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "72f1ca3cd9f1de4509f67f08dfc86db3fae0aba2e6303dc7d8dcda26b2f92b4c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "test_bit_of_lt-two-pow"
+    },
+    "import": "from native.Bits use test_bit_of_lt-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and-one@266",
+    "name": "bit_and-one",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 266,
+    "statement": "(n : ℕ) → bit_and n 1 ≡ cond (test_bit n 0) 1 0",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "std.Bool.cond",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "a4baa6331c36da9dbfc4e226bbfb08c0d311eebabaadb80e8cebe7b19ace3df2",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-one"
+    },
+    "import": "from native.Bits use bit_and-one",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and-two-pow@271",
+    "name": "bit_and-two-pow",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 271,
+    "statement": "(k n : ℕ) → bit_and n (2 ^ k) ≡ cond (test_bit n k) (2 ^ k) 0",
+    "names": [
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_and",
+      "std.Bool.cond",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "fb2fe97ac28d3e32bafbbb563c819bdc0ca14b33f9c34dfb768762a1f1f98263",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-two-pow"
+    },
+    "import": "from native.Bits use bit_and-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.zero-bit_and@284",
+    "name": "zero-bit_and",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 284,
+    "statement": "(a : ℕ) → bit_and 0 a ≡ 0",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "863215afb98c587229e54425113aeedd551e4c1cb015c7ddc62de57847d13a61",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "zero-bit_and"
+    },
+    "import": "from native.Bits use zero-bit_and",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.zero-bit_or@287",
+    "name": "zero-bit_or",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 287,
+    "statement": "(a : ℕ) → bit_or 0 a ≡ a",
+    "names": [
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "8fb431395955668e3bb27b7cc48297102b4ffd6a73f7e06c9bf1e6164d35c85a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "zero-bit_or"
+    },
+    "import": "from native.Bits use zero-bit_or",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.zero-bit_xor@290",
+    "name": "zero-bit_xor",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 290,
+    "statement": "(a : ℕ) → bit_xor 0 a ≡ a",
+    "names": [
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "ebfaa95dc51c2426303e49820fe5ac624973975cf6c063f0c4384bb09bc7e9b0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "zero-bit_xor"
+    },
+    "import": "from native.Bits use zero-bit_xor",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and_comm@293",
+    "name": "bit_and_comm",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 293,
+    "statement": "(a b : ℕ) → bit_and a b ≡ bit_and b a",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2dde1d72549cf8ed812bd864f21f72f2cf66f7239ba2e9499e6940386d17c272",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and_comm"
+    },
+    "import": "from native.Bits use bit_and_comm",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_or_comm@296",
+    "name": "bit_or_comm",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 296,
+    "statement": "(a b : ℕ) → bit_or a b ≡ bit_or b a",
+    "names": [
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "e6b1ff225635c6e116514df4697afc5b275ffab491eb52d97e017b42ee7ed4d3",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_or_comm"
+    },
+    "import": "from native.Bits use bit_or_comm",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_xor_comm@299",
+    "name": "bit_xor_comm",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 299,
+    "statement": "(a b : ℕ) → bit_xor a b ≡ bit_xor b a",
+    "names": [
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "355b634e01b256e0854b047093d11900a9e67567e6b18cfe79f52283fc23cfaf",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_xor_comm"
+    },
+    "import": "from native.Bits use bit_xor_comm",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and-zero@302",
+    "name": "bit_and-zero",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 302,
+    "statement": "(a : ℕ) → bit_and a 0 ≡ 0",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d273acc20d7e24ee4b7b6e7b720c4e97d41a94534cd63ee8b714b061c9a69bc5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-zero"
+    },
+    "import": "from native.Bits use bit_and-zero",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_or-zero@305",
+    "name": "bit_or-zero",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 305,
+    "statement": "(a : ℕ) → bit_or a 0 ≡ a",
+    "names": [
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2b6d158c424a487decc73a193d6221feb0a81e1867ab90c2998a363b1faaeef3",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_or-zero"
+    },
+    "import": "from native.Bits use bit_or-zero",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_xor-zero@308",
+    "name": "bit_xor-zero",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 308,
+    "statement": "(a : ℕ) → bit_xor a 0 ≡ a",
+    "names": [
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "41ab531775ae343395ec9e70ce9440929278b6e979fbab976cc9eb69cbca267b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_xor-zero"
+    },
+    "import": "from native.Bits use bit_xor-zero",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and_self@311",
+    "name": "bit_and_self",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 311,
+    "statement": "(a : ℕ) → bit_and a a ≡ a",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "6732d6be006572d0c76569ca6c80bad3e9dba47fd8b0e3a1e11234d3bd648c1a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and_self"
+    },
+    "import": "from native.Bits use bit_and_self",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_or_self@314",
+    "name": "bit_or_self",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 314,
+    "statement": "(a : ℕ) → bit_or a a ≡ a",
+    "names": [
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d060753208c5cf1825ff330c20f0e49f2c4a8499c2ceb965031832795ce408ec",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_or_self"
+    },
+    "import": "from native.Bits use bit_or_self",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_xor_self@317",
+    "name": "bit_xor_self",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 317,
+    "statement": "(a : ℕ) → bit_xor a a ≡ 0",
+    "names": [
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "61e13bcb8a631b95943856cc2437b0db12bf67ef3d2ba7211d953666f17941e9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_xor_self"
+    },
+    "import": "from native.Bits use bit_xor_self",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and_assoc@320",
+    "name": "bit_and_assoc",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 320,
+    "statement": "(a b c : ℕ) → bit_and (bit_and a b) c ≡ bit_and a (bit_and b c)",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "f8cd9d7e46e8b1b2cefb1f17a5f4024b70fd5e4055694cd1ae5f1a31aeeaff00",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and_assoc"
+    },
+    "import": "from native.Bits use bit_and_assoc",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_or_assoc@323",
+    "name": "bit_or_assoc",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 323,
+    "statement": "(a b c : ℕ) → bit_or (bit_or a b) c ≡ bit_or a (bit_or b c)",
+    "names": [
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "e85e2cc4322f8c11dc334286d8fdb6aad567ca7b32b8b572917eb35429aeaed9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_or_assoc"
+    },
+    "import": "from native.Bits use bit_or_assoc",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_xor_assoc@326",
+    "name": "bit_xor_assoc",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 326,
+    "statement": "(a b c : ℕ) → bit_xor (bit_xor a b) c ≡ bit_xor a (bit_xor b c)",
+    "names": [
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "a89c93561ebb9200c4e3a4932ebbbd1380eedeaab3bfc76c5ca36abb77aa3088",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_xor_assoc"
+    },
+    "import": "from native.Bits use bit_xor_assoc",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and_left_comm@329",
+    "name": "bit_and_left_comm",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 329,
+    "statement": "(a b c : ℕ) → bit_and a (bit_and b c) ≡ bit_and b (bit_and a c)",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "bddc9de1bef77090414f164a5ee5d5b00984b918d45aed78f19f0e9cda6750c7",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and_left_comm"
+    },
+    "import": "from native.Bits use bit_and_left_comm",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_or_left_comm@332",
+    "name": "bit_or_left_comm",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 332,
+    "statement": "(a b c : ℕ) → bit_or a (bit_or b c) ≡ bit_or b (bit_or a c)",
+    "names": [
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "5a903c857f56fddcd6c61eeb967098f499ed266112a0a69a00d3c92b8ffd106a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_or_left_comm"
+    },
+    "import": "from native.Bits use bit_or_left_comm",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_xor_left_comm@335",
+    "name": "bit_xor_left_comm",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 335,
+    "statement": "(a b c : ℕ) → bit_xor a (bit_xor b c) ≡ bit_xor b (bit_xor a c)",
+    "names": [
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "efc50e41b666f2bc931b2957d9b122deb34977f0344a4e5a3999b9232b898fd0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_xor_left_comm"
+    },
+    "import": "from native.Bits use bit_xor_left_comm",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_xor_cancel_left@338",
+    "name": "bit_xor_cancel_left",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 338,
+    "statement": "(a b : ℕ) → bit_xor a (bit_xor a b) ≡ b",
+    "names": [
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "4db42c8fe3dbc3663fe994612a9c084556aee26deadcf5106db1c65e5f3da5fb",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_xor_cancel_left"
+    },
+    "import": "from native.Bits use bit_xor_cancel_left",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_xor_cancel_right@341",
+    "name": "bit_xor_cancel_right",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 341,
+    "statement": "(a b : ℕ) → bit_xor (bit_xor a b) b ≡ a",
+    "names": [
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "4dd0e2fd8b4600126d5e69516770153d62a480a015f57d0b1b5aef81144fc9e9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_xor_cancel_right"
+    },
+    "import": "from native.Bits use bit_xor_cancel_right",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_xor-eq-zero_iff@344",
+    "name": "bit_xor-eq-zero_iff",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 344,
+    "statement": "(a b : ℕ) → (bit_xor a b ≡ 0) ↔ (a ≡ b)",
+    "names": [
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Logic.↔",
+      "std.Path.≡"
+    ],
+    "fingerprint": "4e179cf4d2abe397a74a50326a5f9fc013ec2f0d3b490789585e1486b38fb667",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [
+      {
+        "repo": "iluebbe/coilmend",
+        "path": "coilmend/proofs/DistanceLaws.antt",
+        "line": 179,
+        "commit": "359ba97071dc0195124dbdb5684c42af012b323c",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "mikolalysenko/ratdis",
+        "path": "proofs/Lib.antt",
+        "line": 4389,
+        "commit": "8737aa7f76fc2e4756281ce4e940e79b63349995",
+        "licence": null
+      }
+    ],
+    "also_proved_by": 2,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_xor-eq-zero_iff"
+    },
+    "import": "from native.Bits use bit_xor-eq-zero_iff",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and-bit_or_distrib_left@349",
+    "name": "bit_and-bit_or_distrib_left",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 349,
+    "statement": "(a b c : ℕ) → bit_and a (bit_or b c) ≡ bit_or (bit_and a b) (bit_and a c)",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "f8d38c463f4555e9309923dc86d40191e348da9291c1949afe0fc6225d057df8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-bit_or_distrib_left"
+    },
+    "import": "from native.Bits use bit_and-bit_or_distrib_left",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and-bit_or_distrib_right@353",
+    "name": "bit_and-bit_or_distrib_right",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 353,
+    "statement": "(a b c : ℕ) → bit_and (bit_or a b) c ≡ bit_or (bit_and a c) (bit_and b c)",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "e35793ca71642a4739aa3cb5a14655d0f0af061b3c38ce2df11e09202b05685d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-bit_or_distrib_right"
+    },
+    "import": "from native.Bits use bit_and-bit_or_distrib_right",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and-bit_xor_distrib_left@357",
+    "name": "bit_and-bit_xor_distrib_left",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 357,
+    "statement": "(a b c : ℕ) → bit_and a (bit_xor b c) ≡ bit_xor (bit_and a b) (bit_and a c)",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "7567d8fdf00929b0ea0ed20926779d6505cae2876ccc0d86fb5a4a512c6562c9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-bit_xor_distrib_left"
+    },
+    "import": "from native.Bits use bit_and-bit_xor_distrib_left",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and-bit_xor_distrib_right@361",
+    "name": "bit_and-bit_xor_distrib_right",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 361,
+    "statement": "(a b c : ℕ) → bit_and (bit_xor a b) c ≡ bit_xor (bit_and a c) (bit_and b c)",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "676887a809f4ca60446f93cda3532a2073e8514e44cddc3f2ef88322120d1954",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-bit_xor_distrib_right"
+    },
+    "import": "from native.Bits use bit_and-bit_xor_distrib_right",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_or-bit_and_distrib_left@365",
+    "name": "bit_or-bit_and_distrib_left",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 365,
+    "statement": "(a b c : ℕ) → bit_or a (bit_and b c) ≡ bit_and (bit_or a b) (bit_or a c)",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "7d07192a2008a381147d98b3580a4b31c62b25193f896779f1f1c75cb6aa5c79",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_or-bit_and_distrib_left"
+    },
+    "import": "from native.Bits use bit_or-bit_and_distrib_left",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_or-bit_and_distrib_right@369",
+    "name": "bit_or-bit_and_distrib_right",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 369,
+    "statement": "(a b c : ℕ) → bit_or (bit_and a b) c ≡ bit_and (bit_or a c) (bit_or b c)",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "1186ec75773bc77543e5a10a97d01d75cd441cee3ee254528f7dc16d1768c5cb",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_or-bit_and_distrib_right"
+    },
+    "import": "from native.Bits use bit_or-bit_and_distrib_right",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and-bit_or_self@373",
+    "name": "bit_and-bit_or_self",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 373,
+    "statement": "(a b : ℕ) → bit_and a (bit_or a b) ≡ a",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "e316c55f89d171a0defb174cb4c46ea95504a11c214a026cd8ef2f16dcb81761",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-bit_or_self"
+    },
+    "import": "from native.Bits use bit_and-bit_or_self",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_or-bit_and_self@376",
+    "name": "bit_or-bit_and_self",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 376,
+    "statement": "(a b : ℕ) → bit_or a (bit_and a b) ≡ a",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "20dec9099ab18f3ac90056285b939097d758e317bb568f883af72eb5f073799c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_or-bit_and_self"
+    },
+    "import": "from native.Bits use bit_or-bit_and_self",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_not-bit_not@379",
+    "name": "bit_not-bit_not",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 379,
+    "statement": "(w n : ℕ) → bit_not w (bit_not w n) ≡ n % 2 ^ w",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.^",
+      "native.Bits.bit_not",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "92447c31df94bda4ffa4a95c2fd4ddfaca458436556a9b843e9891f74086cc1d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_not-bit_not"
+    },
+    "import": "from native.Bits use bit_not-bit_not",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_not-bit_and@382",
+    "name": "bit_not-bit_and",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 382,
+    "statement": "(w a b : ℕ) → bit_not w (bit_and a b) ≡ bit_or (bit_not w a) (bit_not w b)",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "native.Bits.bit_not",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "4969c0247afc52b19b845654eee26ea0da581de1dfa3bb195dca8c1e307593ac",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_not-bit_and"
+    },
+    "import": "from native.Bits use bit_not-bit_and",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_not-bit_or@385",
+    "name": "bit_not-bit_or",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 385,
+    "statement": "(w a b : ℕ) → bit_not w (bit_or a b) ≡ bit_and (bit_not w a) (bit_not w b)",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "native.Bits.bit_not",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "e71a919ac4504639d4178822dc96219f4e2f552d29d3cfa51d7c461da1a330e6",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_not-bit_or"
+    },
+    "import": "from native.Bits use bit_not-bit_or",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and-mod-two-pow@389",
+    "name": "bit_and-mod-two-pow",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 389,
+    "statement": "(k a b : ℕ) → bit_and a b % 2 ^ k ≡ bit_and (a % 2 ^ k) (b % 2 ^ k)",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "5e9dc957cb38ad7bc4da85fea874ef63b9cc82a60069128d697fc6eabf064cbe",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-mod-two-pow"
+    },
+    "import": "from native.Bits use bit_and-mod-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_or-mod-two-pow@392",
+    "name": "bit_or-mod-two-pow",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 392,
+    "statement": "(k a b : ℕ) → bit_or a b % 2 ^ k ≡ bit_or (a % 2 ^ k) (b % 2 ^ k)",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "fd92b0329f0bc2d64812b675b037a8722ff167d412fdbc9163e3cd34ad2a12d3",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_or-mod-two-pow"
+    },
+    "import": "from native.Bits use bit_or-mod-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_xor-mod-two-pow@395",
+    "name": "bit_xor-mod-two-pow",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 395,
+    "statement": "(k a b : ℕ) → bit_xor a b % 2 ^ k ≡ bit_xor (a % 2 ^ k) (b % 2 ^ k)",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "5f6e916cb5695aded419661975f66bf332d3250c68589ec086a132e3f65215f4",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_xor-mod-two-pow"
+    },
+    "import": "from native.Bits use bit_xor-mod-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and-mul-two-pow@398",
+    "name": "bit_and-mul-two-pow",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 398,
+    "statement": "(k a b : ℕ) → bit_and a b * 2 ^ k ≡ bit_and (a * 2 ^ k) (b * 2 ^ k)",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "f18bff839a2dabb31c310f909e288ce2fb32aa14ee7a26c3b61053dd0a193240",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-mul-two-pow"
+    },
+    "import": "from native.Bits use bit_and-mul-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_or-mul-two-pow@401",
+    "name": "bit_or-mul-two-pow",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 401,
+    "statement": "(k a b : ℕ) → bit_or a b * 2 ^ k ≡ bit_or (a * 2 ^ k) (b * 2 ^ k)",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "227bbfcfe87ae14769ea66ec7d33fe02f8ce5caf0cff800075cd609ac65bf3ac",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_or-mul-two-pow"
+    },
+    "import": "from native.Bits use bit_or-mul-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_xor-mul-two-pow@404",
+    "name": "bit_xor-mul-two-pow",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 404,
+    "statement": "(k a b : ℕ) → bit_xor a b * 2 ^ k ≡ bit_xor (a * 2 ^ k) (b * 2 ^ k)",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "04328280a16ffd759265428b37987fd9e1449d9530acabd62fb4d8a81993e316",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_xor-mul-two-pow"
+    },
+    "import": "from native.Bits use bit_xor-mul-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_or-add-bit_and@409",
+    "name": "bit_or-add-bit_and",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 409,
+    "statement": "(a b : ℕ) → bit_or a b + bit_and a b ≡ a + b",
+    "names": [
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "87006b980adf87bb9673ee0273799b0d1152b31e1a007d772df148a4c2aa23bc",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_or-add-bit_and"
+    },
+    "import": "from native.Bits use bit_or-add-bit_and",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_xor-add-bit_and@415",
+    "name": "bit_xor-add-bit_and",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 415,
+    "statement": "(a b : ℕ) → bit_xor a b + 2 * bit_and a b ≡ a + b",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "c729604c75b2fc48355d4697d153f83f5a944f5cc1e624c9dac2c19a1449bfe1",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_xor-add-bit_and"
+    },
+    "import": "from native.Bits use bit_xor-add-bit_and",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and-le_left@421",
+    "name": "bit_and-le_left",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 421,
+    "statement": "(a b : ℕ) → bit_and a b ≤ a",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "be659c9ba8bf45bf1182714fcc8b931fd10848de8fa3f7c1d02ef4204351133a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-le_left"
+    },
+    "import": "from native.Bits use bit_and-le_left",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and-le_right@426",
+    "name": "bit_and-le_right",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 426,
+    "statement": "(a b : ℕ) → bit_and a b ≤ b",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "a61df306b9caa06769ada525c7cf80c85ea1d9e366aa0571f93daafaf2d94987",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [
+      {
+        "repo": "apenugon/rattle-seeds",
+        "path": "memchr/proofs/Lib.antt",
+        "line": 305,
+        "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "liubf21/rattle-bpe",
+        "path": "proofs/FastTheorems.antt",
+        "line": 54,
+        "commit": "8761961ec01643613521d0fca5c5af848131c9eb",
+        "licence": "Apache-2.0"
+      }
+    ],
+    "also_proved_by": 2,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-le_right"
+    },
+    "import": "from native.Bits use bit_and-le_right",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.le-bit_or_left@429",
+    "name": "le-bit_or_left",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 429,
+    "statement": "(a b : ℕ) → a ≤ bit_or a b",
+    "names": [
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "baa112d79c20fe1cb5ec0b101c8950dc1a06982f03d0f5a719a357731d0cbe08",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "le-bit_or_left"
+    },
+    "import": "from native.Bits use le-bit_or_left",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.le-bit_or_right@432",
+    "name": "le-bit_or_right",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 432,
+    "statement": "(a b : ℕ) → b ≤ bit_or a b",
+    "names": [
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "b954d6ab80915629f9d0e76c036256e8bb87b497d28a91b13d1fe3efae3f6a16",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "le-bit_or_right"
+    },
+    "import": "from native.Bits use le-bit_or_right",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_xor-le-bit_or@435",
+    "name": "bit_xor-le-bit_or",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 435,
+    "statement": "(a b : ℕ) → bit_xor a b ≤ bit_or a b",
+    "names": [
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "15ded8d6801e83c3ae3cae9e10c4e5ec94ecf93d1e6765207c1899f1b3476230",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_xor-le-bit_or"
+    },
+    "import": "from native.Bits use bit_xor-le-bit_or",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_or-eq-zero_iff@438",
+    "name": "bit_or-eq-zero_iff",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 438,
+    "statement": "(a b : ℕ) → (bit_or a b ≡ 0) ↔ ((a ≡ 0) × (b ≡ 0))",
+    "names": [
+      "Prim.Native.Nat.bit_or",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "std.Logic.↔",
+      "std.Path.≡"
+    ],
+    "fingerprint": "66f3545a9785e00868005aea2ed972cc671218e10da25e503062555f87976916",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [
+      {
+        "repo": "apenugon/rattle-seeds",
+        "path": "memchr/proofs/Lib.antt",
+        "line": 199,
+        "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "mikolalysenko/ratdis",
+        "path": "proofs/Lib.antt",
+        "line": 4380,
+        "commit": "8737aa7f76fc2e4756281ce4e940e79b63349995",
+        "licence": null
+      }
+    ],
+    "also_proved_by": 2,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_or-eq-zero_iff"
+    },
+    "import": "from native.Bits use bit_or-eq-zero_iff",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_or-lt-two-pow@441",
+    "name": "bit_or-lt-two-pow",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 441,
+    "statement": "(k a b : ℕ) → a < 2 ^ k → b < 2 ^ k → bit_or a b < 2 ^ k",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "6a690dd0fe46331d4e6df79c4abb3d0cc350f1bc1c2251ed238cec9d23444425",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_or-lt-two-pow"
+    },
+    "import": "from native.Bits use bit_or-lt-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_xor-lt-two-pow@446",
+    "name": "bit_xor-lt-two-pow",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 446,
+    "statement": "(k a b : ℕ) → a < 2 ^ k → b < 2 ^ k → bit_xor a b < 2 ^ k",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "02d87ba43c4234970faf0aa517ac1b2d47c8267fa1a49aebb6b0aa2366c95d01",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_xor-lt-two-pow"
+    },
+    "import": "from native.Bits use bit_xor-lt-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_or-eq-add@450",
+    "name": "bit_or-eq-add",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 450,
+    "statement": "(a b : ℕ) → bit_and a b ≡ 0 → bit_or a b ≡ a + b",
+    "names": [
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "e006a78b72221688437f9284e994457f74e6aa4841b3d22b9acf1751684fe45a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_or-eq-add"
+    },
+    "import": "from native.Bits use bit_or-eq-add",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_xor-eq-add@453",
+    "name": "bit_xor-eq-add",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 453,
+    "statement": "(a b : ℕ) → bit_and a b ≡ 0 → bit_xor a b ≡ a + b",
+    "names": [
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "0025ebdc6175a3ea3dc01c09fedb58d552ddaae2d0a26e6d9b7522ca47601ae2",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_xor-eq-add"
+    },
+    "import": "from native.Bits use bit_xor-eq-add",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and-two-pow-sub-one@459",
+    "name": "bit_and-two-pow-sub-one",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 459,
+    "statement": "(k n : ℕ) → bit_and n (2 ^ k - 1) ≡ n % 2 ^ k",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "9e70b3b3362e666ca26f3550c4083cc5fc04e0bc16df9d3994237b01dc1638de",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [
+      {
+        "repo": "apenugon/rattle-seeds",
+        "path": "hex/proofs/Lib.antt",
+        "line": 55,
+        "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "quinneydavid/exunique",
+        "path": "core/proofs/Hosts.antt",
+        "line": 419,
+        "commit": "cd78a0658e2b4b176ec3629171f141f2910ecf1d",
+        "licence": "Apache-2.0"
+      }
+    ],
+    "also_proved_by": 2,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-two-pow-sub-one"
+    },
+    "import": "from native.Bits use bit_and-two-pow-sub-one",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_xor-two-pow-sub-one@463",
+    "name": "bit_xor-two-pow-sub-one",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 463,
+    "statement": "(w n : ℕ) → bit_xor (n % 2 ^ w) (2 ^ w - 1) ≡ bit_not w n",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat.^",
+      "native.Bits.bit_not",
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "059b6e32fa0869e27f87ecdc855f98080cbdec324a3a2020b3c56c578b9d0184",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_xor-two-pow-sub-one"
+    },
+    "import": "from native.Bits use bit_xor-two-pow-sub-one",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and-bit_not-add@467",
+    "name": "bit_and-bit_not-add",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 467,
+    "statement": "(w n m : ℕ) → bit_and n (bit_not w m) + bit_and n m % 2 ^ w ≡ n % 2 ^ w",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_and",
+      "native.Bits.bit_not",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "f591c616ca62d7780fd53b03e0d78fd3bfeb7c8f4c38ee92eb137f22920191d8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-bit_not-add"
+    },
+    "import": "from native.Bits use bit_and-bit_not-add",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and-bit_not-two-pow-sub-one@473",
+    "name": "bit_and-bit_not-two-pow-sub-one",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 473,
+    "statement": "(w k n : ℕ) → n < 2 ^ w → bit_and n (bit_not w (2 ^ k - 1)) ≡ n / 2 ^ k * 2 ^ k",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_and",
+      "native.Bits.bit_not",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "f251354f3fac76fa4fa7475b8f448d14fe6cf053b24afe49cb1432906932f08f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-bit_not-two-pow-sub-one"
+    },
+    "import": "from native.Bits use bit_and-bit_not-two-pow-sub-one",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_or-bit_and-eq-zero@479",
+    "name": "bit_or-bit_and-eq-zero",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 479,
+    "statement": "(a b c : ℕ) → bit_and a c ≡ 0 → bit_and b c ≡ 0 → bit_and (bit_or a b) c ≡ 0",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "e1e366152a74c0f85c222539b1d46525fe94528e12b19deb6cc397afd6a490f1",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_or-bit_and-eq-zero"
+    },
+    "import": "from native.Bits use bit_or-bit_and-eq-zero",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and-eq-zero@484",
+    "name": "bit_and-eq-zero",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 484,
+    "statement": "(k a b : ℕ) → a % 2 ^ k ≡ 0 → b < 2 ^ k → bit_and a b ≡ 0",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d4244b1b4335c2faa2cd3e58a1a8644e05411bafe7801ba22b330d1fac1037e0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-eq-zero"
+    },
+    "import": "from native.Bits use bit_and-eq-zero",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.mul-two-pow-bit_and@492",
+    "name": "mul-two-pow-bit_and",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 492,
+    "statement": "(k a b : ℕ) → b < 2 ^ k → bit_and (a * 2 ^ k) b ≡ 0",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "00e6b1c2661092b43ef414cce9a24669d4ffbe40330d175dcdcd710d7e43f86b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "mul-two-pow-bit_and"
+    },
+    "import": "from native.Bits use mul-two-pow-bit_and",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.two-pow-mul-bit_and@495",
+    "name": "two-pow-mul-bit_and",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 495,
+    "statement": "(k a b : ℕ) → b < 2 ^ k → bit_and (2 ^ k * a) b ≡ 0",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "0f7961038fcf16c71ff956a2d0f34da1ab5475b76293a79da89b616ac472e564",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "two-pow-mul-bit_and"
+    },
+    "import": "from native.Bits use two-pow-mul-bit_and",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.mul-two-pow-bit_or@500",
+    "name": "mul-two-pow-bit_or",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 500,
+    "statement": "(k a b : ℕ) → b < 2 ^ k → bit_or (a * 2 ^ k) b ≡ a * 2 ^ k + b",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "f22a698edc2c1aa9dde419a023343e2c78931df7100f1cb039a04af08fbfa145",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "mul-two-pow-bit_or"
+    },
+    "import": "from native.Bits use mul-two-pow-bit_or",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.mul-two-pow-bit_xor@503",
+    "name": "mul-two-pow-bit_xor",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 503,
+    "statement": "(k a b : ℕ) → b < 2 ^ k → bit_xor (a * 2 ^ k) b ≡ a * 2 ^ k + b",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "8c92cd5f31ccb9317ace22afcfa15aacc5646a1b32c9d628eeb82448b039e895",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "mul-two-pow-bit_xor"
+    },
+    "import": "from native.Bits use mul-two-pow-bit_xor",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.test_bit-mul-two-pow-add_of_lt@506",
+    "name": "test_bit-mul-two-pow-add_of_lt",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 506,
+    "statement": "(k a b i : ℕ) → i < k → test_bit (a * 2 ^ k + b) i ≡ test_bit b i",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "f28b36db12994538d9fbb3fa50ce42fb52ba0d2cf9b23e94368119571d823fec",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "test_bit-mul-two-pow-add_of_lt"
+    },
+    "import": "from native.Bits use test_bit-mul-two-pow-add_of_lt",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.test_bit-mul-two-pow-add_of_le@511",
+    "name": "test_bit-mul-two-pow-add_of_le",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 511,
+    "statement": "(k a b i : ℕ) → b < 2 ^ k → k ≤ i → test_bit (a * 2 ^ k + b) i ≡ test_bit a (i - k)",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "477219688bff2842f3141938a3a8db5a6acbb592c6c22d5cd36ec517dc1019cb",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "test_bit-mul-two-pow-add_of_le"
+    },
+    "import": "from native.Bits use test_bit-mul-two-pow-add_of_le",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.lowest_bit_even@527",
+    "name": "lowest_bit_even",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 527,
+    "statement": "(n : ℕ) → n % 2 < 1 → lowest_bit n ≡ lowest_bit (n / 2) * 2",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.<",
+      "native.Bits.lowest_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "0d27b8588f18572e95b28ddd124c4ce37285b17055a87483288b45a2746a0c66",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.lowest_bit_odd@532",
+    "name": "lowest_bit_odd",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 532,
+    "statement": "(n : ℕ) → 1 ≤ n % 2 → lowest_bit n ≡ 1",
+    "names": [
+      "Prim.Native.Nat.%",
+      "native.Bits.lowest_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "5a3b1aa5d9ee5feef94a437ad3308b3bd5c03d44e2f6108fce3e448a0034b5aa",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.doubled@537",
+    "name": "doubled",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 537,
+    "statement": "(n m : ℕ) → bit_and n (m * 2) ≡ bit_and (n / 2) m * 2",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "e00e9af1c1316c629c67fd425a5e95999bfdef9022ee15428ec2c1e322bc3496",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.low_run@542",
+    "name": "low_run",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 542,
+    "statement": "(n m : ℕ) → bit_and n m ≡ bit_and n (bit_and m (m + 1)) + n % lowest_bit (m + 1)",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.bit_and",
+      "native.Bits.lowest_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d89250606399556ca5555a3daed46a3ff52b8a67fdea0b426ab95c7e3bf529e6",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.bit_and-sub-one@565",
+    "name": "bit_and-sub-one",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 565,
+    "statement": "(n c : ℕ) → 0 < c → bit_and c (c - 1) ≡ 0 → bit_and n (c - 1) ≡ n % c",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "cbd235dbc47bac01abc35b1bacd3b518892c75b1a48324ecc5af9504a80e096d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-sub-one"
+    },
+    "import": "from native.Bits use bit_and-sub-one",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and_run@573",
+    "name": "bit_and_run",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 573,
+    "statement": "(n m : ℕ) → bit_and n m + n % lowest_bit m ≡ bit_and n (bit_and m (m + lowest_bit m)) + n % lowest_bit (m + lowest_bit m)",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.bit_and",
+      "native.Bits.lowest_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "547d3e06eb73b0fb251df244c75043c855502b3ce6524fa05f0dc233f57912b5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and_run"
+    },
+    "import": "from native.Bits use bit_and_run",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.bit_and-suc_run@598",
+    "name": "bit_and-suc_run",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 598,
+    "statement": "(n m : ℕ) → bit_and n (suc m) + n % lowest_bit (suc m) ≡ bit_and n (bit_and (suc m) (suc m + lowest_bit (suc m))) + n % lowest_bit (suc m + lowest_bit (suc m))",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.bit_and",
+      "native.Bits.lowest_bit",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "52a993db78204a81152c0a6575ab2bb9ecdd4ae19b582dd05c9525d611f9615c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-suc_run"
+    },
+    "import": "from native.Bits use bit_and-suc_run",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.suc-bit_and_run@604",
+    "name": "suc-bit_and_run",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 604,
+    "statement": "(m n : ℕ) → bit_and (suc m) n + n % lowest_bit (suc m) ≡ bit_and n (bit_and (suc m) (suc m + lowest_bit (suc m))) + n % lowest_bit (suc m + lowest_bit (suc m))",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.bit_and",
+      "native.Bits.lowest_bit",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "5f622fded8ee6992cf9bedda54107a100edef3e4489a648be560c7e6fe7f2403",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "suc-bit_and_run"
+    },
+    "import": "from native.Bits use suc-bit_and_run",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.mul-bit_and@611",
+    "name": "mul-bit_and",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 611,
+    "statement": "(a m b : ℕ) → b < lowest_bit m → bit_and (a * m) b ≡ 0",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.bit_and",
+      "native.Bits.lowest_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "c5cb55b30bdc7ee63fabd258dc12836e36338428080b99fb7653f6742bfa9658",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "mul-bit_and"
+    },
+    "import": "from native.Bits use mul-bit_and",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.mul-suc-bit_and@627",
+    "name": "mul-suc-bit_and",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 627,
+    "statement": "(a m b : ℕ) → b < lowest_bit (suc m) → bit_and (a * suc m) b ≡ 0",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.bit_and",
+      "native.Bits.lowest_bit",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "0787cf2e195ae972acdd5d279e037c95f9f4338edd03ad647f84815e95747f1e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "mul-suc-bit_and"
+    },
+    "import": "from native.Bits use mul-suc-bit_and",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.suc-mul-bit_and@630",
+    "name": "suc-mul-bit_and",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 630,
+    "statement": "(m a b : ℕ) → b < lowest_bit (suc m) → bit_and (suc m * a) b ≡ 0",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.bit_and",
+      "native.Bits.lowest_bit",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "7640b3a7b8ac4245acf0f6893b8b34708bb627f6a7c9c01285ab651ee1bec13d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "suc-mul-bit_and"
+    },
+    "import": "from native.Bits use suc-mul-bit_and",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.Bits.a_low_byte@643",
+    "name": "a_low_byte",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 643,
+    "statement": "(x : ℕ) → bit_and x 255 ≡ x % 256",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "7fe77460a339d0b4ce517cb452a60d3841a2a0b29c493716aca7e926e9ccbb3f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.two_bytes@646",
+    "name": "two_bytes",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 646,
+    "statement": "(hi lo : ℕ) → lo < 256 → bit_and (bit_or (hi * 256) lo) 255 ≡ lo",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "3dade35056438204ec765d7208d9e0a7328329087628a7b37afab255bfd23509",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.a_flag_is_set@649",
+    "name": "a_flag_is_set",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 649,
+    "statement": "(b : ℕ) → b < 64 → bit_or 0x80 b ≡ 128 + b",
+    "names": [
+      "Prim.Native.Nat.+",
+      "0x80",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "bf78706205a571a7f69e1fc366737801d9a3186a0b16e6277fd331bf70800f45",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.a_flag_is_cleared@652",
+    "name": "a_flag_is_cleared",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 652,
+    "statement": "(b : ℕ) → test_bit (bit_and b (bit_not 8 0x10)) 4 ≡ false",
+    "names": [
+      "0x10",
+      "Prim.Native.Nat.bit_and",
+      "native.Bits.bit_not",
+      "std.Bool.false",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d576a3131656eb0ee5cfea4213172c1884bbfa61d2b5ff5fd4364b1ba90c8ff3",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.a_rotation@656",
+    "name": "a_rotation",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 656,
+    "statement": "(x : ℕ) → x < 256 → bit_or (x * 8 % 256) (x / 32) ≡ x * 8 % 256 + x / 32",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "96668e93f863181d0aaca3305938d9bb778f35eeaaf4b725569b24f6887f0cf9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.majority@659",
+    "name": "majority",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 659,
+    "statement": "(x y z : ℕ) → bit_xor y (bit_and (bit_xor x y) (bit_xor y z)) ≡ bit_xor (bit_xor (bit_and x y) (bit_and x z)) (bit_and y z)",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "299b632eeca6c244266d587d0f547192611b47a6eff032eb9d8461dc26eefcc2",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.another_digit_stays@664",
+    "name": "another_digit_stays",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 664,
+    "statement": "(x k i : ℕ) → i ≢ k → test_bit (bit_or x (2 ^ k)) i ≡ test_bit x i",
+    "names": [
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_or",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "std.Logic.≢"
+    ],
+    "fingerprint": "7e4a47d2424d92333a33464e1b8281f60d28d6468775f533ce1af111fb6b03f5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.a_field_is_read_back@668",
+    "name": "a_field_is_read_back",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 668,
+    "statement": "(w x at n v : ℕ) → at + n ≤ w → v < 2 ^ n → bit_or (bit_and x (bit_not w ((2 ^ n - 1) * 2 ^ at))) (v * 2 ^ at) / 2 ^ at % 2 ^ n ≡ v",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_and",
+      "native.Bits.bit_not",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "8b6911a57208447991176ac3fd2d3f9a0923dd4bbba4e78a82916c87f99ec707",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.from_hypotheses@676",
+    "name": "from_hypotheses",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 676,
+    "statement": "(x m k : ℕ) → bit_and x m ≡ 0 → bit_and k m ≡ k → bit_and x k ≡ 0",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "e86609f22c1f60688dea1cf296ee0eae02ae40c5223e1dbab8c065f9d1b8d338",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.Bits.halves@680",
+    "name": "halves",
+    "area": "Bits",
+    "module": "native.Bits",
+    "path": "antt/lib/native/src/Bits.antt",
+    "line": 680,
+    "statement": "(a b : ℕ) → bit_and (bit_xor a b / 16) (a / 16) ≡ bit_and a (bit_xor a b) / 16",
+    "names": [
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "3835cf34f990d24f2228ea9ab36eb8f4378344eaa48b4a2ed64ed1ec295544e3",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "family.56",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(a b c d : ℕ) → bit_xor (bit_xor a b) (bit_xor c d) ≡ bit_xor (bit_xor a c) (bit_xor b d)",
+    "witness": 0,
+    "fingerprint": "5319b64429e617735c5413c70d902b6cb01c9b30998d4a1fa418c6b5272b2307",
+    "names": [
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "sources": [
+      {
+        "repo": "apenugon/rattle-seeds",
+        "path": "crc32/proofs/Lib.antt",
+        "line": 44,
+        "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "hikashop-nicolas/rattle-web",
+        "path": "tls/proofs/Ghash.antt",
+        "line": 140,
+        "commit": "c4e4c3abb37acf3ab1b73ce7d2327117f6eefcb3",
+        "licence": "MIT"
+      },
+      {
+        "repo": "iluebbe/coilmend",
+        "path": "coilmend/specs/Lemmas/Field.antt",
+        "line": 73,
+        "commit": "359ba97071dc0195124dbdb5684c42af012b323c",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "jiayaoqijia/discv5-rattle",
+        "path": "crypto/aes_core/proofs/Inverse.antt",
+        "line": 78,
+        "commit": "2ad3f67a1a4fff5af8e98690dda6ec81a1850826",
+        "licence": "GPL-3.0-only"
+      }
+    ],
+    "also_proved_by": 4,
+    "name": "family.56",
+    "checked": {},
+    "area": "Bits",
+    "home": "none"
+  },
+  {
+    "id": "family.74",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(a b p : ℕ) → bit_xor (bit_xor a p) (bit_xor b p) ≡ bit_xor a b",
+    "witness": 0,
+    "fingerprint": "b83c52fa6b27e5a6a9835b03cf62b18cce4805674fddaa1cb6682e8fddd16962",
+    "names": [
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "sources": [
+      {
+        "repo": "apenugon/rattle-seeds",
+        "path": "crc32/proofs/Lib.antt",
+        "line": 50,
+        "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "iluebbe/coilmend",
+        "path": "coilmend/specs/Lemmas/Code.antt",
+        "line": 230,
+        "commit": "359ba97071dc0195124dbdb5684c42af012b323c",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "jiayaoqijia/reed-solomon-erasure-rattle",
+        "path": "reed_solomon_erasure/proofs/Lib.antt",
+        "line": 66,
+        "commit": "64f5594552a067b5c5839cff9ef35eb406b3dda0",
+        "licence": "GPL-3.0-only"
+      }
+    ],
+    "also_proved_by": 3,
+    "name": "family.74",
+    "checked": {},
+    "area": "Bits",
+    "home": "none"
+  },
+  {
+    "id": "family.98",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(a b : ℕ) → a ≤ b → 2 ^ a ≤ 2 ^ b",
+    "witness": 0,
+    "fingerprint": "49362a9112adb3a6b3f50ccc7b3488e2515eb78d64f712c3a4cd40714ddbecd7",
+    "names": [
+      "RattleGenerated.Prelude.^",
+      "Prim.Native.Nat.ℕ",
+      "RattleGenerated.Prelude.≤"
+    ],
+    "sources": [
+      {
+        "repo": "apenugon/rattle-seeds",
+        "path": "cron/proofs/Lib.antt",
+        "line": 93,
+        "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "BuiltByGoat/rattle-bip39",
+        "path": "proofs/Lib.antt",
+        "line": 122,
+        "commit": "42cb6a7d3c7df4bae5e9ad35030f0cc0a5226c4c",
+        "licence": "MIT"
+      },
+      {
+        "repo": "jiayaoqijia/rbtree-rattle",
+        "path": "rbtree/proofs/Methods.antt",
+        "line": 46,
+        "commit": "317b83734cb48fa0fee6f60f3837fe50f118dc80",
+        "licence": "GPL-3.0-only"
+      }
+    ],
+    "also_proved_by": 3,
+    "name": "family.98",
+    "checked": {},
+    "area": "Bits",
+    "match": "native.Bits.two-pow-le-two-pow@34",
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "two-pow-le-two-pow"
+    },
+    "import": "from native.Bits use two-pow-le-two-pow",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "family.112",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(n : ℕ) → 0 < 2 ^ n",
+    "witness": 0,
+    "fingerprint": "65a65c082eea9012a0ffe7608b1ea96595325cb6416b9591a204951b5e606759",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "sources": [
+      {
+        "repo": "apenugon/rattle-seeds",
+        "path": "bitset/proofs/Lib.antt",
+        "line": 75,
+        "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "jiayaoqijia/ethereum_ssz-rattle",
+        "path": "ssz/specs/Lemmas/Hashed.antt",
+        "line": 24,
+        "commit": "e68d729c59542f3cee72e8e069ba64dc98032cf7",
+        "licence": "GPL-3.0-only"
+      },
+      {
+        "repo": "jpg/roarproof",
+        "path": "specs/Lemmas/Readers.antt",
+        "line": 161,
+        "commit": "0ddd7414d003347061e0128bd0663d27fa19a198",
+        "licence": "Apache-2.0"
+      }
+    ],
+    "also_proved_by": 3,
+    "name": "family.112",
+    "checked": {},
+    "area": "Bits",
+    "match": "native.Bits.two-pow-pos@31",
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "two-pow-pos"
+    },
+    "import": "from native.Bits use two-pow-pos",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "family.118",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(w j : ℕ) → not (eqb (bit_and w (2 ^ j)) 0) ≡ test_bit w j",
+    "witness": 0,
+    "fingerprint": "145a34e44775de66a4091208da83dd787134bcb923c8104912048fc8805be473",
+    "names": [
+      "RattleGenerated.Prelude.^",
+      "RattleGenerated.Prelude.bit_and",
+      "RattleGenerated.Prelude.eqb",
+      "RattleGenerated.Prelude.not",
+      "native.Bits.test_bit",
+      "RattleGenerated.Prelude.ℕ",
+      "RattleGenerated.Prelude.≡"
+    ],
+    "sources": [
+      {
+        "repo": "jpg/roarproof",
+        "path": "specs/Lemmas/Bits.antt",
+        "line": 220,
+        "commit": "0ddd7414d003347061e0128bd0663d27fa19a198",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "LJ-XRPL/challenger",
+        "path": "experimental/rattle/xrpl-archive-rattle/proofs/BloomTheorems.antt",
+        "line": 15,
+        "commit": "145923371e3ec2de58f3178f507870a60905c66c",
+        "licence": "MIT"
+      }
+    ],
+    "also_proved_by": 2,
+    "name": "family.118",
+    "checked": {},
+    "area": "Bits",
+    "home": "none"
+  },
+  {
+    "id": "family.123",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(k a b : ℕ) → a % 2 ^ k ≡ 0 → b < 2 ^ k → bit_or a b ≡ a + b",
+    "witness": 0,
+    "fingerprint": "6ef9dcacdcbe43d3ce33d3db4c21e185055fa62e7dbdf37c5d10c4347e7b0bea",
+    "names": [
+      "RattleGenerated.Prelude.%",
+      "RattleGenerated.Prelude.+",
+      "RattleGenerated.Prelude.<",
+      "RattleGenerated.Prelude.^",
+      "RattleGenerated.Prelude.bit_or",
+      "RattleGenerated.Prelude.ℕ",
+      "RattleGenerated.Prelude.≡"
+    ],
+    "sources": [
+      {
+        "repo": "LJ-XRPL/challenger",
+        "path": "experimental/rattle/xrpl-light-rattle/proofs/Words.antt",
+        "line": 32,
+        "commit": "145923371e3ec2de58f3178f507870a60905c66c",
+        "licence": "MIT"
+      },
+      {
+        "repo": "zifter/lang-bench",
+        "path": "02-base64/rattle/agent-runs/20261220T121857Z-r0/solution/proofs/Quads.antt",
+        "line": 18,
+        "commit": "9b49aa86ac3f629f40c7f70818ec7cfc4a21d594",
+        "licence": "Apache-2.0"
+      }
+    ],
+    "also_proved_by": 2,
+    "name": "family.123",
+    "checked": {},
+    "area": "Bits",
+    "home": "none"
+  },
+  {
+    "id": "family.130",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(v : ℕ) → v < 256 → bit_and v 255 ≡ v",
+    "witness": 0,
+    "fingerprint": "0dfdfcf3c6ba3b829920df8e8856cdcf7762fdc61be5d9027438edd2e97ec607",
+    "names": [
+      "RattleGenerated.Prelude.<",
+      "RattleGenerated.Prelude.bit_and",
+      "RattleGenerated.Prelude.ℕ",
+      "RattleGenerated.Prelude.≡"
+    ],
+    "sources": [
+      {
+        "repo": "hikashop-nicolas/rattle-web",
+        "path": "tls/proofs/Lib.antt",
+        "line": 3821,
+        "commit": "c4e4c3abb37acf3ab1b73ce7d2327117f6eefcb3",
+        "licence": "MIT"
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/lift/proofs/AbsProofs.antt",
+        "line": 63,
+        "commit": "eb2ca0edc18639bb5ba47a8aa2475708222f5a3b",
+        "licence": null
+      }
+    ],
+    "also_proved_by": 2,
+    "name": "family.130",
+    "checked": {},
+    "area": "Bits",
+    "home": "none"
+  },
+  {
+    "id": "family.142",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(a b : ℕ) → bit_xor a b ≡ 0 → a ≡ b",
+    "witness": 0,
+    "fingerprint": "129b549ac7106fb9bea5fae311263ac88ec234d982c567bc7eee9ae6e4bc5968",
+    "names": [
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "sources": [
+      {
+        "repo": "iluebbe/coilmend",
+        "path": "coilmend/proofs/DistanceLaws.antt",
+        "line": 179,
+        "commit": "359ba97071dc0195124dbdb5684c42af012b323c",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "mikolalysenko/ratdis",
+        "path": "proofs/Lib.antt",
+        "line": 4389,
+        "commit": "8737aa7f76fc2e4756281ce4e940e79b63349995",
+        "licence": null
+      }
+    ],
+    "also_proved_by": 2,
+    "name": "family.142",
+    "checked": {},
+    "area": "Bits",
+    "match": "native.Bits.bit_xor-eq-zero_iff@344",
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_xor-eq-zero_iff"
+    },
+    "import": "from native.Bits use bit_xor-eq-zero_iff",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "family.155",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(v : ℕ) → v % 2 ≡ cond (test_bit v 0) 1 0",
+    "witness": 0,
+    "fingerprint": "5dcf5aced39cb801caab5facba4c39ccf4cec1e5f764ef53631be9412b010c49",
+    "names": [
+      "RattleGenerated.Prelude.%",
+      "RattleGenerated.Prelude.cond",
+      "native.Bits.test_bit",
+      "RattleGenerated.Prelude.ℕ",
+      "RattleGenerated.Prelude.≡"
+    ],
+    "sources": [
+      {
+        "repo": "hikashop-nicolas/rattle-web",
+        "path": "tls/proofs/Lib.antt",
+        "line": 726,
+        "commit": "c4e4c3abb37acf3ab1b73ce7d2327117f6eefcb3",
+        "licence": "MIT"
+      },
+      {
+        "repo": "mikekelly/rattle-mlkem",
+        "path": "mlkem/proofs/Cbd.antt",
+        "line": 63,
+        "commit": "c07d341cbe9a042732c0facbbde678053daf823f",
+        "licence": "MIT"
+      }
+    ],
+    "also_proved_by": 2,
+    "name": "family.155",
+    "checked": {},
+    "area": "Bits",
+    "home": "none"
+  },
+  {
+    "id": "family.167",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(x : ℕ) → bit_and x 15 ≡ x % 16",
+    "witness": 0,
+    "fingerprint": "eb12c4acdc513b22bfc1f6138406d823f1f8fdf4c1782e5842c4ce307cd509fd",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "sources": [
+      {
+        "repo": "apenugon/rattle-seeds",
+        "path": "hex/proofs/Lib.antt",
+        "line": 55,
+        "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "quinneydavid/exunique",
+        "path": "core/proofs/Hosts.antt",
+        "line": 419,
+        "commit": "cd78a0658e2b4b176ec3629171f141f2910ecf1d",
+        "licence": "Apache-2.0"
+      }
+    ],
+    "also_proved_by": 2,
+    "name": "family.167",
+    "checked": {},
+    "area": "Bits",
+    "match": "native.Bits.bit_and-two-pow-sub-one@459",
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-two-pow-sub-one"
+    },
+    "import": "from native.Bits use bit_and-two-pow-sub-one",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "family.175",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(m k : ℕ) → bit_and (m / 2 ^ k) 1 ≡ cond (test_bit m k) 1 0",
+    "witness": 0,
+    "fingerprint": "cd814f232efdb9780584cfb670a1197ba8ba9f1a898ca645de8fb6a3a9d8af54",
+    "names": [
+      "RattleGenerated.Prelude./",
+      "RattleGenerated.Prelude.^",
+      "RattleGenerated.Prelude.bit_and",
+      "RattleGenerated.Prelude.cond",
+      "native.Bits.test_bit",
+      "RattleGenerated.Prelude.ℕ",
+      "RattleGenerated.Prelude.≡"
+    ],
+    "sources": [
+      {
+        "repo": "jpg/roarproof",
+        "path": "proofs/ArrayKernels.antt",
+        "line": 339,
+        "commit": "0ddd7414d003347061e0128bd0663d27fa19a198",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "mikekelly/rattle-x25519",
+        "path": "rfc7748/lemmas/Bits.antt",
+        "line": 13,
+        "commit": "2298630f408c52690fbb888ad4e416020ef838e8",
+        "licence": "MIT"
+      }
+    ],
+    "also_proved_by": 2,
+    "name": "family.175",
+    "checked": {},
+    "area": "Bits",
+    "home": "none"
+  },
+  {
+    "id": "family.202",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(a b : ℕ) → (bit_or a b ≡ 0) → (a ≡ 0) × (b ≡ 0)",
+    "witness": 0,
+    "fingerprint": "6e1bfce4db81870c9cde4e9e5fd1961bd32c4b1533a9a706210fb478dd3d56d5",
+    "names": [
+      "Prim.Native.Nat.bit_or",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "sources": [
+      {
+        "repo": "apenugon/rattle-seeds",
+        "path": "memchr/proofs/Lib.antt",
+        "line": 199,
+        "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "mikolalysenko/ratdis",
+        "path": "proofs/Lib.antt",
+        "line": 4380,
+        "commit": "8737aa7f76fc2e4756281ce4e940e79b63349995",
+        "licence": null
+      }
+    ],
+    "also_proved_by": 2,
+    "name": "family.202",
+    "checked": {},
+    "area": "Bits",
+    "match": "native.Bits.bit_or-eq-zero_iff@438",
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_or-eq-zero_iff"
+    },
+    "import": "from native.Bits use bit_or-eq-zero_iff",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "family.203",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(x : ℕ) → x ≡ bit_xor (x / 256 * 256) (x % 256)",
+    "witness": 0,
+    "fingerprint": "05e16a03a4a5aeab6fa8f03a89b62889fc805f7bd4221660807e60e33b0b04ba",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "sources": [
+      {
+        "repo": "apenugon/rattle-seeds",
+        "path": "crc32/proofs/Lib.antt",
+        "line": 164,
+        "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "mikolalysenko/ratdis",
+        "path": "specs/Checksum.antt",
+        "line": 80,
+        "commit": "8737aa7f76fc2e4756281ce4e940e79b63349995",
+        "licence": null
+      }
+    ],
+    "also_proved_by": 2,
+    "name": "family.203",
+    "checked": {},
+    "area": "Bits",
+    "home": "none"
+  },
+  {
+    "id": "family.205",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(a b : ℕ) → bit_and a b ≤ b",
+    "witness": 0,
+    "fingerprint": "a61df306b9caa06769ada525c7cf80c85ea1d9e366aa0571f93daafaf2d94987",
+    "names": [
+      "Prim.Native.Nat.bit_and",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.≤"
+    ],
+    "sources": [
+      {
+        "repo": "apenugon/rattle-seeds",
+        "path": "memchr/proofs/Lib.antt",
+        "line": 305,
+        "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "liubf21/rattle-bpe",
+        "path": "proofs/FastTheorems.antt",
+        "line": 54,
+        "commit": "8761961ec01643613521d0fca5c5af848131c9eb",
+        "licence": "Apache-2.0"
+      }
+    ],
+    "also_proved_by": 2,
+    "name": "family.205",
+    "checked": {},
+    "area": "Bits",
+    "match": "native.Bits.bit_and-le_right@426",
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.Bits",
+      "name": "bit_and-le_right"
+    },
+    "import": "from native.Bits use bit_and-le_right",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  }
+]

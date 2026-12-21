@@ -1,0 +1,291 @@
+[
+  {
+    "id": "solver.Ideal.cancel_one@48",
+    "name": "cancel_one",
+    "area": "Ideal",
+    "module": "solver.Ideal",
+    "path": "antt/lib/solver/src/Ideal.antt",
+    "line": 48,
+    "statement": "{ℓ} → {R : Type ℓ} (A : Ring R) (k : Z) → Holds (is_one k) → (x : R) → A.semiring.◌*◌ (Z.cast A k) x ≡ A.semiring.𝟘 → x ≡ A.semiring.𝟘",
+    "names": [
+      "solver.Algebra.Holds",
+      "solver.Algebra.Ring",
+      "solver.Numbers.Z.Z",
+      "Z.cast",
+      "solver.Ideal.is_one",
+      "std.Path.≡"
+    ],
+    "fingerprint": "56dd65647a18aef6db98c11932abc2810e586ef4c9ed407c8da1b65d62acf9cc",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.Ideal",
+      "name": "cancel_one"
+    },
+    "import": "from solver.Ideal use cancel_one",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.Ideal.cancel_pos@71",
+    "name": "cancel_pos",
+    "area": "Ideal",
+    "module": "solver.Ideal",
+    "path": "antt/lib/solver/src/Ideal.antt",
+    "line": 71,
+    "statement": "{ℓ} {R : Type ℓ} (A : Ring R) (h : (n : ℕ) (x : R) → A.semiring.◌*◌ (A.semiring.nat (suc n)) x ≡ A.semiring.𝟘 → x ≡ A.semiring.𝟘) → (k : Z) → Holds (Z.is_pos k) → (x : R) → A.semiring.◌*◌ (Z.cast A k) x ≡ A.semiring.𝟘 → x ≡ A.semiring.𝟘",
+    "names": [
+      "solver.Algebra.Holds",
+      "solver.Algebra.Ring",
+      "solver.Numbers.Z.Z",
+      "Z.cast",
+      "Z.is_pos",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "181b7db1b47eb24ced4277f1a8d086b1ae1132217fba7937b159f84c708deb4f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.Ideal",
+      "name": "cancel_pos"
+    },
+    "import": "from solver.Ideal use cancel_pos",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.Ideal.cancel_nonzero@91",
+    "name": "cancel_nonzero",
+    "area": "Ideal",
+    "module": "solver.Ideal",
+    "path": "antt/lib/solver/src/Ideal.antt",
+    "line": 91,
+    "statement": "{ℓ} {R : Type ℓ} (F : Field R) (char_zero : (n : ℕ) → F.ring.semiring.nat (suc n) ≢ F.ring.semiring.𝟘) → (k : Q.Q) → Holds (not (Q.is_zero k)) → (x : R) → F.ring.semiring.◌*◌ (Q.cast F k) x ≡ F.ring.semiring.𝟘 → x ≡ F.ring.semiring.𝟘",
+    "names": [
+      "solver.Algebra.Field",
+      "solver.Algebra.Holds",
+      "Q.Q",
+      "Q.cast",
+      "Q.is_zero",
+      "std.Bool.not",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "std.Logic.≢"
+    ],
+    "fingerprint": "47ae4b6787c50fec606c35081b2363110b28f0c18b87e8a624d74aa16e5e19dc",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.Ideal",
+      "name": "cancel_nonzero"
+    },
+    "import": "from solver.Ideal use cancel_nonzero",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.Ideal.not_both@100",
+    "name": "not_both",
+    "area": "Ideal",
+    "module": "solver.Ideal",
+    "path": "antt/lib/solver/src/Ideal.antt",
+    "line": 100,
+    "statement": "{ℓ} {R : Type ℓ} (F : Field R) (char_zero : (n : ℕ) → F.ring.semiring.nat (suc n) ≢ F.ring.semiring.𝟘) → (b : Bool) → Holds (not b) → ¬ Holds b",
+    "names": [
+      "std.Bool.Bool",
+      "solver.Algebra.Field",
+      "solver.Algebra.Holds",
+      "std.Bool.not",
+      "Prim.Native.Nat.suc",
+      "¬",
+      "Prim.Native.Nat.ℕ",
+      "std.Logic.≢"
+    ],
+    "fingerprint": "b37108c8e3212ce062e8865dec2083eafbfc8a38384a6fdaa1bf262c2a3cb191",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.Ideal.of_sums@129",
+    "name": "of_sums",
+    "area": "Ideal",
+    "module": "solver.Ideal",
+    "path": "antt/lib/solver/src/Ideal.antt",
+    "line": 129,
+    "statement": "{ℓ} {R : Type ℓ} (I : Ideals R) → {a b l r : R} → l ≡ r → a + r ≡ b + l → a ≡ b",
+    "names": [
+      "+",
+      "Ideals",
+      "std.Path.≡"
+    ],
+    "fingerprint": "97c97c596d117ccc9928fb0043d10d716a6778e5dbe22bc97aaa8b1f608133ea",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.Ideal",
+      "name": "of_sums"
+    },
+    "import": "from solver.Ideal use of_sums",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.Ideal.value-total@151",
+    "name": "value-total",
+    "area": "Ideal",
+    "module": "solver.Ideal",
+    "path": "antt/lib/solver/src/Ideal.antt",
+    "line": 151,
+    "statement": "{ℓ} {R : Type ℓ} (I : Ideals R) → (ρ : List R) (σ : List ℕ) → (cs : List (Poly T.C)) (f : Equations) → say ρ σ f → value T.φ ρ σ (total cs (facts f)) ≡ 𝟘",
+    "names": [
+      "solver.Ideal.Equations",
+      "Ideals",
+      "std.List.List",
+      "solver.Poly.Poly",
+      "T.C",
+      "T.φ",
+      "solver.Ideal.facts",
+      "solver.Ideal.say",
+      "solver.Ideal.total",
+      "solver.Value.value",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "𝟘"
+    ],
+    "fingerprint": "3b65591d6c44b5bd18664cde5f6a2d241e95bb76829b943a90e11aae4bef7973",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.Ideal.of_checks@166",
+    "name": "of_checks",
+    "area": "Ideal",
+    "module": "solver.Ideal",
+    "path": "antt/lib/solver/src/Ideal.antt",
+    "line": 166,
+    "statement": "{ℓ} {R : Type ℓ} (I : Ideals R) → (ρ : List R) (σ : List ℕ) → (a b : Expr) (f : Equations) (c : Combination T.C) → say ρ σ f → Holds (checks (norm T (sub a b)) (facts f) c) → run T ρ σ a ≡ run T ρ σ b",
+    "names": [
+      "solver.Groebner.Combination",
+      "solver.Ideal.Equations",
+      "solver.Ring.Expr",
+      "solver.Algebra.Holds",
+      "Ideals",
+      "std.List.List",
+      "solver.Ideal.T",
+      "T.C",
+      "solver.Ideal.checks",
+      "solver.Ideal.facts",
+      "solver.Ring.norm",
+      "solver.Ring.run",
+      "solver.Ideal.say",
+      "solver.Ring.sub",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "55cddbe96dd00dcf3afae66e583b835a6a0bbc393cc5e35b5990f6874d3bd4f7",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.Ideal",
+      "name": "of_checks"
+    },
+    "import": "from solver.Ideal use of_checks",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.Ideal.combination@195",
+    "name": "combination",
+    "area": "Ideal",
+    "module": "solver.Ideal",
+    "path": "antt/lib/solver/src/Ideal.antt",
+    "line": 195,
+    "statement": "{ℓ} → {R : Type ℓ} ⦃I : Ideals R⦄ {a b l r : R} → l ≡ r → (q : Read I.T (I.T.S.◌+◌ a r) (I.T.S.◌+◌ b l)) → Alike I.T (norm I.T q.2) (norm I.T q.3) → a ≡ b",
+    "names": [
+      "solver.Ring.Alike",
+      "Ideals",
+      "solver.Ring.Read",
+      "solver.Ring.norm",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2fb374c894c8bc97a0b5a8191cd468febbf95715e821fe8d776303935104b011",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.Ideal",
+      "name": "combination"
+    },
+    "import": "from solver.Ideal use combination",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.Ideal.ideal@201",
+    "name": "ideal",
+    "area": "Ideal",
+    "module": "solver.Ideal",
+    "path": "antt/lib/solver/src/Ideal.antt",
+    "line": 201,
+    "statement": "{ℓ} → {R : Type ℓ} {I : Ideals R} {F : Type ℓ} {s t : R} → Facts I F → (q : ReadAll I F s t) (c : Found (Groebner.search I.T.K I.T.minus I.pair (norm I.T (sub q.3 q.4)) (facts I q.2))) → Passes (checks I (norm I.T (sub q.3 q.4)) (facts I q.2) c.value) → s ≡ t",
+    "names": [
+      "solver.Facts.Facts",
+      "solver.Facts.Found",
+      "Groebner.search",
+      "Ideals",
+      "solver.Facts.Passes",
+      "solver.Ideal.ReadAll",
+      "solver.Ideal.checks",
+      "solver.Ideal.facts",
+      "solver.Ring.norm",
+      "solver.Ring.sub",
+      "std.Path.≡"
+    ],
+    "fingerprint": "b70dee194f0a496e54764106010887ee2cd45a963e44c55e50aa7bbcf0c9781c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.Ideal",
+      "name": "ideal"
+    },
+    "import": "from solver.Ideal use ideal",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  }
+]

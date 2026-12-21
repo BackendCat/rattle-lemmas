@@ -1,0 +1,34 @@
+[
+  {
+    "id": "solver.FieldLaws.recip-neg@19",
+    "name": "recip-neg",
+    "area": "FieldLaws",
+    "module": "solver.FieldLaws",
+    "path": "antt/lib/solver/src/FieldLaws.antt",
+    "line": 19,
+    "statement": "𝟙 ≢ 𝟘 → (x : R) → recip (neg x) ≡ neg (recip x)",
+    "names": [
+      "R",
+      "neg",
+      "recip",
+      "std.Path.≡",
+      "std.Logic.≢",
+      "𝟘",
+      "𝟙"
+    ],
+    "fingerprint": "3721ba8ab006c427c4fc29a60780f1471e96fc7577aa52125fd7a01cf0fba04b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.FieldLaws",
+      "name": "recip-neg"
+    },
+    "import": "from solver.FieldLaws F use recip-neg",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  }
+]

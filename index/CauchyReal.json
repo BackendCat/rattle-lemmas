@@ -1,0 +1,147 @@
+[
+  {
+    "id": "reals_classical.CauchyReal.rat-near@31",
+    "name": "rat-near",
+    "area": "CauchyReal",
+    "module": "reals_classical.CauchyReal",
+    "path": "antt/lib/reals-classical/src/CauchyReal.antt",
+    "line": 31,
+    "statement": "(p q ε : ℚ) → (Q.abs (p -ℚ q) ≤ℚ ε) ↔ (rat {R = ℝ} p - rat q ≤± rat ε)",
+    "names": [
+      "reals.Field.CompleteField.-",
+      "reals.Rational.Rat.-",
+      "Q.abs",
+      "R",
+      "reals.Field.CompleteField.rat",
+      "reals.Rational.Rat.ℚ",
+      "reals.Dedekind.ℝ",
+      "std.Logic.↔",
+      "reals.Field.Size.≤±",
+      "reals.Rational.Rat.≤"
+    ],
+    "fingerprint": "f5597705ff079225e657ca8b4b1a8fa71583c6ea38593174020f9d3f2ebe5691",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals_classical.CauchyReal.flip@43",
+    "name": "flip",
+    "area": "CauchyReal",
+    "module": "reals_classical.CauchyReal",
+    "path": "antt/lib/reals-classical/src/CauchyReal.antt",
+    "line": 43,
+    "statement": "(u ε : ℚ) → (Q.neg u ≤ℚ ε → Q.neg ε ≤ℚ u) × (Q.neg ε ≤ℚ u → Q.neg u ≤ℚ ε)",
+    "names": [
+      "Q.neg",
+      "×",
+      "reals.Rational.Rat.ℚ",
+      "reals.Rational.Rat.≤"
+    ],
+    "fingerprint": "ef87a6484867f6601d1096618833ab9e6570df92917b205c9ec5ec1cd72f8727",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "reals_classical.CauchyReal.Converges-of_CloseFrom@77",
+    "name": "Converges-of_CloseFrom",
+    "area": "CauchyReal",
+    "module": "reals_classical.CauchyReal",
+    "path": "antt/lib/reals-classical/src/CauchyReal.antt",
+    "line": 77,
+    "statement": "(s t : ℕ → ℚ) (x : ℝ) → CloseFrom s t → Converges (λ n. rat (t n)) x → Converges (λ n. rat (s n)) x",
+    "names": [
+      "reals_classical.CauchyReal.CloseFrom",
+      "reals.Field.CompleteField.Converges",
+      "reals.Field.CompleteField.rat",
+      "Prim.Native.Nat.ℕ",
+      "reals.Rational.Rat.ℚ",
+      "reals.Dedekind.ℝ"
+    ],
+    "fingerprint": "87cfb78872433a61c6b3768cd9dbadcad22c98dae69cc7216f9329b9d2ced52b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals_classical.CauchyReal",
+      "name": "Converges-of_CloseFrom"
+    },
+    "import": "from reals_classical.CauchyReal use Converges-of_CloseFrom",
+    "mount": {
+      "reals_classical": "antt/lib/reals-classical"
+    }
+  },
+  {
+    "id": "reals_classical.CauchyReal.ℝ≃Cauchy@93",
+    "name": "ℝ≃Cauchy",
+    "area": "CauchyReal",
+    "module": "reals_classical.CauchyReal",
+    "path": "antt/lib/reals-classical/src/CauchyReal.antt",
+    "line": 93,
+    "statement": "ℝ ≃ Quot λ (s t : (u : ℕ → ℚ) × CloseFrom u u). CloseFrom s.0 t.0",
+    "names": [
+      "reals_classical.CauchyReal.CloseFrom",
+      "std.Quot.Quot",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "reals.Rational.Rat.ℚ",
+      "reals.Dedekind.ℝ",
+      "std.Equiv.≃"
+    ],
+    "fingerprint": "b2a5b4a57f17951ff718bfa6132e6aa80f62dd7dc9bc0405a50ca07cf93a350f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals_classical.CauchyReal",
+      "name": "ℝ≃Cauchy"
+    },
+    "import": "from reals_classical.CauchyReal use ℝ≃Cauchy",
+    "mount": {
+      "reals_classical": "antt/lib/reals-classical"
+    }
+  },
+  {
+    "id": "reals_classical.CauchyReal.ℝ≃Cauchy-limit@107",
+    "name": "ℝ≃Cauchy-limit",
+    "area": "CauchyReal",
+    "module": "reals_classical.CauchyReal",
+    "path": "antt/lib/reals-classical/src/CauchyReal.antt",
+    "line": 107,
+    "statement": "(x : ℝ) (s : ℕ → ℚ) (c : CloseFrom s s) → Converges (λ n. rat (s n)) x → ℝ≃Cauchy.0 x ≡ mk (s, c)",
+    "names": [
+      "reals_classical.CauchyReal.CloseFrom",
+      "reals.Field.CompleteField.Converges",
+      "std.Quot.mk",
+      "reals.Field.CompleteField.rat",
+      "Prim.Native.Nat.ℕ",
+      "reals.Rational.Rat.ℚ",
+      "reals.Dedekind.ℝ",
+      "ℝ≃Cauchy.0",
+      "std.Path.≡"
+    ],
+    "fingerprint": "0c343def381e95d5802be4ad3e057cbce5fa986770794ed7921e3cac5a17925a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "reals_classical.CauchyReal",
+      "name": "ℝ≃Cauchy-limit"
+    },
+    "import": "from reals_classical.CauchyReal use ℝ≃Cauchy-limit",
+    "mount": {
+      "reals_classical": "antt/lib/reals-classical"
+    }
+  }
+]

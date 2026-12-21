@@ -1,0 +1,30 @@
+[
+  {
+    "id": "std.SetTrunc.∥∥₂_set@17",
+    "name": "∥∥₂_set",
+    "area": "SetTrunc",
+    "module": "std.SetTrunc",
+    "path": "antt/lib/src/SetTrunc.antt",
+    "line": 17,
+    "statement": "{ℓ} → {A : Type ℓ} → IsSet ∥ A ∥₂",
+    "names": [
+      "IsSet",
+      "∥",
+      "∥₂"
+    ],
+    "fingerprint": "c9281ce93cf3881fcd124d8256dacaf8c7216afcf9265df7f1035f7653931186",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.SetTrunc",
+      "name": "∥∥₂_set"
+    },
+    "import": "from std.SetTrunc use ∥∥₂_set",
+    "mount": {
+      "std": "antt/lib"
+    }
+  }
+]

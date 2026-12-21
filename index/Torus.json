@@ -1,0 +1,262 @@
+[
+  {
+    "id": "std.Torus.torus_circles_torus@42",
+    "name": "torus_circles_torus",
+    "area": "Torus",
+    "module": "std.Torus",
+    "path": "antt/lib/src/Torus.antt",
+    "line": 42,
+    "statement": "(t : T²) → circles_to_torus (torus_to_circles t) ≡ t",
+    "names": [
+      "std.Torus.T²",
+      "std.Torus.circles_to_torus",
+      "std.Torus.torus_to_circles",
+      "std.Path.≡"
+    ],
+    "fingerprint": "ef21aa679e3a25833c0882fb66d5764186d5167055666e8ce0e88eca45d1e20d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Torus",
+      "name": "torus_circles_torus"
+    },
+    "import": "from std.Torus use torus_circles_torus",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Torus.c2t-t2c@49",
+    "name": "c2t-t2c",
+    "area": "Torus",
+    "module": "std.Torus",
+    "path": "antt/lib/src/Torus.antt",
+    "line": 49,
+    "statement": "(x y : S¹) → torus_to_circles (c2t x y) ≡ (x, y)",
+    "names": [
+      "std.Circle.S¹",
+      "c2t",
+      "std.Torus.torus_to_circles",
+      "std.Path.≡"
+    ],
+    "fingerprint": "f39774656fdb4985519f716a77c5286d875c370f7256771ec96cf7b745bd7c81",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "std.Torus.circles_torus_circles@56",
+    "name": "circles_torus_circles",
+    "area": "Torus",
+    "module": "std.Torus",
+    "path": "antt/lib/src/Torus.antt",
+    "line": 56,
+    "statement": "(xy : S¹ × S¹) → torus_to_circles (circles_to_torus xy) ≡ xy",
+    "names": [
+      "std.Circle.S¹",
+      "std.Torus.circles_to_torus",
+      "std.Torus.torus_to_circles",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "5ccb4dac6fc73be8da733ddeae3d0a282ccd61594e532d4be31e4077ab787ec5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Torus",
+      "name": "circles_torus_circles"
+    },
+    "import": "from std.Torus use circles_torus_circles",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Torus.T²≃S¹×S¹@69",
+    "name": "T²≃S¹×S¹",
+    "area": "Torus",
+    "module": "std.Torus",
+    "path": "antt/lib/src/Torus.antt",
+    "line": 69,
+    "statement": "T² ≃ S¹ × S¹",
+    "names": [
+      "std.Circle.S¹",
+      "std.Torus.T²",
+      "×",
+      "std.Equiv.≃"
+    ],
+    "fingerprint": "41030fc46c3530cd8db528f4d1ed6ff43c00fdf054ba839a102a2c474db097d5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Torus",
+      "name": "T²≃S¹×S¹"
+    },
+    "import": "from std.Torus use T²≃S¹×S¹",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Torus.diagonal@82",
+    "name": "diagonal",
+    "area": "Torus",
+    "module": "std.Torus",
+    "path": "antt/lib/src/Torus.antt",
+    "line": 82,
+    "statement": "point ≡ point",
+    "names": [
+      "point",
+      "std.Path.≡"
+    ],
+    "fingerprint": "e63f7950fba84284c3d8d318187f851712941135143480102f8cf5508310d9c0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Torus",
+      "name": "diagonal"
+    },
+    "import": "from std.Torus use diagonal",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Torus.diagonal'@85",
+    "name": "diagonal'",
+    "area": "Torus",
+    "module": "std.Torus",
+    "path": "antt/lib/src/Torus.antt",
+    "line": 85,
+    "statement": "Path (S¹ × S¹) (base, base) (base, base)",
+    "names": [
+      "std.Path.Path",
+      "std.Circle.S¹",
+      "std.Circle.base",
+      "×"
+    ],
+    "fingerprint": "312260f2d1ddfd134b646c364908a2d61d71139e6aec4fda4f0f3df760c30f84",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Torus",
+      "name": "diagonal'"
+    },
+    "import": "from std.Torus use diagonal'",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Torus.windings_of_diagonal@89",
+    "name": "windings_of_diagonal",
+    "area": "Torus",
+    "module": "std.Torus",
+    "path": "antt/lib/src/Torus.antt",
+    "line": 89,
+    "statement": "Path (ℤ × ℤ) (winding λ i. (diagonal' i).0, winding λ i. (diagonal' i).1) (one, one)",
+    "names": [
+      ".0",
+      ".1",
+      "std.Path.Path",
+      "std.Torus.diagonal'",
+      "std.Torus.one",
+      "std.Circle.LoopSpace.winding",
+      "×",
+      "std.Int.ℤ"
+    ],
+    "fingerprint": "f71c94800e45ad9e563cf20c5d5ad921a9f32f3bb18001d38e6d128dd7994614",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Torus",
+      "name": "windings_of_diagonal"
+    },
+    "import": "from std.Torus use windings_of_diagonal",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Torus.back@94",
+    "name": "back",
+    "area": "Torus",
+    "module": "std.Torus",
+    "path": "antt/lib/src/Torus.antt",
+    "line": 94,
+    "statement": "point ≡ point",
+    "names": [
+      "point",
+      "std.Path.≡"
+    ],
+    "fingerprint": "e63f7950fba84284c3d8d318187f851712941135143480102f8cf5508310d9c0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Torus",
+      "name": "back"
+    },
+    "import": "from std.Torus use back",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Torus.windings_of_back@98",
+    "name": "windings_of_back",
+    "area": "Torus",
+    "module": "std.Torus",
+    "path": "antt/lib/src/Torus.antt",
+    "line": 98,
+    "statement": "Path (ℤ × ℤ) (winding λ i. (torus_to_circles (back i)).0, winding λ i. (torus_to_circles (back i)).1) (two, one)",
+    "names": [
+      ".0",
+      ".1",
+      "std.Path.Path",
+      "std.Torus.back",
+      "std.Torus.one",
+      "std.Torus.torus_to_circles",
+      "std.Torus.two",
+      "std.Circle.LoopSpace.winding",
+      "×",
+      "std.Int.ℤ"
+    ],
+    "fingerprint": "a78a0add642641fafbca0c007e23a624b83689b172426fafb2402377b172b2bd",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Torus",
+      "name": "windings_of_back"
+    },
+    "import": "from std.Torus use windings_of_back",
+    "mount": {
+      "std": "antt/lib"
+    }
+  }
+]

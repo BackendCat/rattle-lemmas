@@ -1,0 +1,217 @@
+[
+  {
+    "id": "solver.OrderSearch.of_eqb@321",
+    "name": "of_eqb",
+    "area": "OrderSearch",
+    "module": "solver.OrderSearch",
+    "path": "antt/lib/solver/src/OrderSearch.antt",
+    "line": 321,
+    "statement": "(m n : ℕ) → Holds (eqb m n) → m ≡ n",
+    "names": [
+      "solver.Algebra.Holds",
+      "native.Bool.eqb",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "e244d3d8426908195250f49d5d446adb47530dd1f76c460ccb702e448d64c6fb",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.OrderSearch.go@324",
+    "name": "go",
+    "area": "OrderSearch",
+    "module": "solver.OrderSearch",
+    "path": "antt/lib/solver/src/OrderSearch.antt",
+    "line": 324,
+    "statement": "(b : Bool) → eqb m n ≡ b → Holds b → m ≡ n",
+    "names": [
+      "std.Bool.Bool",
+      "solver.Algebra.Holds",
+      "native.Bool.eqb",
+      "m",
+      "n",
+      "std.Path.≡"
+    ],
+    "fingerprint": "6bf3a33f551ad58cc91355f32253b161e7deb5b63e56f51aaef5060e224fec32",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.OrderSearch.no_clash@374",
+    "name": "no_clash",
+    "area": "OrderSearch",
+    "module": "solver.OrderSearch",
+    "path": "antt/lib/solver/src/OrderSearch.antt",
+    "line": 374,
+    "statement": "{κ} → (l : List Cell) (Q : ℕ → ℕ → Type κ) → Cells l Q → ¬ Holds (clash l)",
+    "names": [
+      "solver.OrderSearch.Cell",
+      "Cells",
+      "solver.Algebra.Holds",
+      "std.List.List",
+      "solver.OrderSearch.clash",
+      "¬",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "d648c511de42de728d84e6a43f9ece7b44c3b62e0f5e4011f778721e36262a7f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.OrderSearch.no_merged@421",
+    "name": "no_merged",
+    "area": "OrderSearch",
+    "module": "solver.OrderSearch",
+    "path": "antt/lib/solver/src/OrderSearch.antt",
+    "line": 421,
+    "statement": "{κ} (R : ℕ → ℕ → Type κ) (P : ℕ → Type κ) → (l : List Cell) → Cells l R → (u : List (ℕ × ℕ)) → All Apart u → ¬ Holds (merged l u)",
+    "names": [
+      "All",
+      "solver.OrderSearch.Apart",
+      "solver.OrderSearch.Cell",
+      "Cells",
+      "solver.Algebra.Holds",
+      "std.List.List",
+      "solver.OrderSearch.merged",
+      "¬",
+      "×",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "9d5f8dde7b83ab1ceac94ae5f4b084a57d6856663c59668e5268c4d6adde2473",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.OrderSearch.sound-split@500",
+    "name": "sound-split",
+    "area": "OrderSearch",
+    "module": "solver.OrderSearch",
+    "path": "antt/lib/solver/src/OrderSearch.antt",
+    "line": 500,
+    "statement": "{κ} (R : ℕ → ℕ → Type κ) (P : ℕ → Type κ) → (trans : (i j k : ℕ) → R i j → R j k → R i k) → (rest : Known → Bool) → Refutes rest → (k : Known) → Good k → (c : Choice) → Chosen c → ¬ Holds (split rest k c)",
+    "names": [
+      "std.Bool.Bool",
+      "solver.OrderSearch.Choice",
+      "solver.OrderSearch.Chosen",
+      "solver.OrderSearch.Good",
+      "solver.Algebra.Holds",
+      "solver.OrderSearch.Known",
+      "solver.OrderSearch.Refutes",
+      "solver.OrderSearch.split",
+      "¬",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "6df6e7230c9c1db45e99e84c7a65a21a154ab8049c9f560ddb12f81a6a3953de",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.OrderSearch.sound-fire@513",
+    "name": "sound-fire",
+    "area": "OrderSearch",
+    "module": "solver.OrderSearch",
+    "path": "antt/lib/solver/src/OrderSearch.antt",
+    "line": 513,
+    "statement": "{κ} (R : ℕ → ℕ → Type κ) (P : ℕ → Type κ) → (trans : (i j k : ℕ) → R i j → R j k → R i k) → (rest : Known → Bool) → Refutes rest → (k : Known) → Good k → (o : Option (ℕ × ℕ)) → Due o → ¬ Holds (fire rest k o)",
+    "names": [
+      "std.Bool.Bool",
+      "solver.OrderSearch.Due",
+      "solver.OrderSearch.Good",
+      "solver.Algebra.Holds",
+      "solver.OrderSearch.Known",
+      "std.Option.Option",
+      "solver.OrderSearch.Refutes",
+      "solver.OrderSearch.fire",
+      "¬",
+      "×",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "a31c5228ce48ba6f030c238306d00d811dd7c820b30b794f8174bd1aeae85c9e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.OrderSearch.of_refutes@527",
+    "name": "of_refutes",
+    "area": "OrderSearch",
+    "module": "solver.OrderSearch",
+    "path": "antt/lib/solver/src/OrderSearch.antt",
+    "line": 527,
+    "statement": "{κ} (R : ℕ → ℕ → Type κ) (P : ℕ → Type κ) → (trans : (i j k : ℕ) → R i j → R j k → R i k) → ((i : ℕ) → R i i) → (n : ℕ) (r : List Rule) → All valid r → (t : Tree) → Holds (refutes n r t) → ¬ means t",
+    "names": [
+      "All",
+      "solver.Algebra.Holds",
+      "std.List.List",
+      "solver.OrderSearch.Rule",
+      "solver.OrderSearch.Tree",
+      "solver.OrderSearch.means",
+      "solver.OrderSearch.refutes",
+      "solver.OrderSearch.valid",
+      "¬",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "25669461145787834efbf438847ba85fcc9a537d08e283eec6f4b45286838ed0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.OrderSearch",
+      "name": "of_refutes"
+    },
+    "import": "from solver.OrderSearch use of_refutes",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.OrderSearch.sound-negated@566",
+    "name": "sound-negated",
+    "area": "OrderSearch",
+    "module": "solver.OrderSearch",
+    "path": "antt/lib/solver/src/OrderSearch.antt",
+    "line": 566,
+    "statement": "{κ} (R : ℕ → ℕ → Type κ) (P : ℕ → Type κ) → {μ} → {A : Type μ} {a : Both} → Sound A a → Sound (¬ A) (negated a)",
+    "names": [
+      "solver.OrderSearch.Both",
+      "Sound",
+      "solver.OrderSearch.negated",
+      "¬",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "2da8bfb589bf05930bbf90a515a54af4d20c4b91a2558b7828efa20c2af50090",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.OrderSearch",
+      "name": "sound-negated"
+    },
+    "import": "from solver.OrderSearch use sound-negated",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  }
+]

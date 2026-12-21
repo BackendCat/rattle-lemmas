@@ -1,0 +1,763 @@
+[
+  {
+    "id": "solver_examples.Casts.nat-sub@32",
+    "name": "nat-sub",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 32,
+    "statement": "(m n : ℕ) → n N.≤ m → nat (m N.- n) ≡ nat m - nat n",
+    "names": [
+      "-",
+      "N.-",
+      "N.≤",
+      "nat",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "297eecfab3361aae16bcdc0366998603b669cf6bf790588d65e841e8c6d2c679",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Casts",
+      "name": "nat-sub"
+    },
+    "import": "from solver_examples.Casts use nat-sub",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  },
+  {
+    "id": "solver_examples.Casts.nat-div@35",
+    "name": "nat-div",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 35,
+    "statement": "(m n : ℕ) → 0 N.< n → m N.% n ≡ 0 → nat (m N./ n) ≡ nat m / nat n",
+    "names": [
+      "/",
+      "N.%",
+      "N./",
+      "N.<",
+      "nat",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "e0b7df3d30e670255a41c1dd79f585036e9b0afd5c0137a8b524bd97fe116e0d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Casts",
+      "name": "nat-div"
+    },
+    "import": "from solver_examples.Casts use nat-div",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  },
+  {
+    "id": "solver_examples.Casts.int-pos@50",
+    "name": "int-pos",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 50,
+    "statement": "(n : ℕ) → int (pos n) ≡ nat n",
+    "names": [
+      "solver_examples.Casts.int",
+      "nat",
+      "solver.Numbers.Z.pos",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "a9d76e00bcdc1262cdc08b1b7adf2c800155b54273f18deb5b9f1e81c1d8ccda",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Casts",
+      "name": "int-pos"
+    },
+    "import": "from solver_examples.Casts use int-pos",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  },
+  {
+    "id": "solver_examples.Casts.int-neg_suc@53",
+    "name": "int-neg_suc",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 53,
+    "statement": "(n : ℕ) → int (neg_suc n) ≡ neg (nat (suc n))",
+    "names": [
+      "solver_examples.Casts.int",
+      "nat",
+      "neg",
+      "solver.Numbers.Z.neg_suc",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "6bdd2266e30aae04de1b189407ca02282bfa5677d69c1d61d6a896e3eb45d3cf",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Casts",
+      "name": "int-neg_suc"
+    },
+    "import": "from solver_examples.Casts use int-neg_suc",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  },
+  {
+    "id": "solver_examples.Casts.int-add@56",
+    "name": "int-add",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 56,
+    "statement": "(a b : Z) → int (Int.add a b) ≡ int a + int b",
+    "names": [
+      "+",
+      "Int.add",
+      "solver.Numbers.Z.Z",
+      "solver_examples.Casts.int",
+      "std.Path.≡"
+    ],
+    "fingerprint": "84668d5742cc174f2251134aee158e3c58ec2c88ba61f8d1cece223ec6d41f14",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Casts",
+      "name": "int-add"
+    },
+    "import": "from solver_examples.Casts use int-add",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  },
+  {
+    "id": "solver_examples.Casts.int-mul@59",
+    "name": "int-mul",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 59,
+    "statement": "(a b : Z) → int (Int.mul a b) ≡ int a * int b",
+    "names": [
+      "*",
+      "Int.mul",
+      "solver.Numbers.Z.Z",
+      "solver_examples.Casts.int",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d13967d275232e882fbeb92a0a2b17807bd538481ee70789c4b57712b3a879ef",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Casts",
+      "name": "int-mul"
+    },
+    "import": "from solver_examples.Casts use int-mul",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  },
+  {
+    "id": "solver_examples.Casts.int-neg@62",
+    "name": "int-neg",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 62,
+    "statement": "(a : Z) → int (Int.neg a) ≡ neg (int a)",
+    "names": [
+      "Int.neg",
+      "solver.Numbers.Z.Z",
+      "solver_examples.Casts.int",
+      "neg",
+      "std.Path.≡"
+    ],
+    "fingerprint": "638f50b92e211ae48c058d34b11d6a11f4f086162ad6d3442d4e876f41450e19",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Casts",
+      "name": "int-neg"
+    },
+    "import": "from solver_examples.Casts use int-neg",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  },
+  {
+    "id": "solver_examples.Casts.int-sub@65",
+    "name": "int-sub",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 65,
+    "statement": "(a b : Z) → int (Int.sub a b) ≡ int a - int b",
+    "names": [
+      "-",
+      "Int.sub",
+      "solver.Numbers.Z.Z",
+      "solver_examples.Casts.int",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d9e8f5d990ed93694e145c9f15aad707a7a8cb6944633bac0fb1ff11fbeaccdf",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Casts",
+      "name": "int-sub"
+    },
+    "import": "from solver_examples.Casts use int-sub",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  },
+  {
+    "id": "solver_examples.Casts.int-pow@68",
+    "name": "int-pow",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 68,
+    "statement": "(a : Z) (n : ℕ) → int (Int.pow a n) ≡ int a ^ n",
+    "names": [
+      "Int.pow",
+      "solver.Numbers.Z.Z",
+      "^",
+      "solver_examples.Casts.int",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "45aae42b122aa987f95bad70718fbd631cb7362c7b9b398e048170e43c16e93c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Casts",
+      "name": "int-pow"
+    },
+    "import": "from solver_examples.Casts use int-pow",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  },
+  {
+    "id": "solver_examples.Casts.rat-add@91",
+    "name": "rat-add",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 91,
+    "statement": "(p q : Q) → rat (add_rat p q) ≡ rat p + rat q",
+    "names": [
+      "+",
+      "solver.Numbers.Q.Q",
+      "solver_examples.Casts.add_rat",
+      "solver_examples.Casts.rat",
+      "std.Path.≡"
+    ],
+    "fingerprint": "b30b5ef6b15c01397955895faa3b71a147f05f76ed33a5158c4c83775d210474",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Casts",
+      "name": "rat-add"
+    },
+    "import": "from solver_examples.Casts use rat-add",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  },
+  {
+    "id": "solver_examples.Casts.rat-mul@94",
+    "name": "rat-mul",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 94,
+    "statement": "(p q : Q) → rat (mul_rat p q) ≡ rat p * rat q",
+    "names": [
+      "*",
+      "solver.Numbers.Q.Q",
+      "solver_examples.Casts.mul_rat",
+      "solver_examples.Casts.rat",
+      "std.Path.≡"
+    ],
+    "fingerprint": "c54947eaff770c871c2390aba62531d47c5107f679a52b2cd9e3502a156a5cf3",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Casts",
+      "name": "rat-mul"
+    },
+    "import": "from solver_examples.Casts use rat-mul",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  },
+  {
+    "id": "solver_examples.Casts.rat-inv@97",
+    "name": "rat-inv",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 97,
+    "statement": "(p : Q) → rat (inv_rat p) ≡ recip (rat p)",
+    "names": [
+      "solver.Numbers.Q.Q",
+      "solver_examples.Casts.inv_rat",
+      "solver_examples.Casts.rat",
+      "recip",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2f8b630813760c30aadf54e5406d28a3d7a042cce98577c1f24c6e878e23200e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Casts",
+      "name": "rat-inv"
+    },
+    "import": "from solver_examples.Casts use rat-inv",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  },
+  {
+    "id": "solver_examples.Casts.rat-int@100",
+    "name": "rat-int",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 100,
+    "statement": "(a : Z) → rat (int_rat a) ≡ int a",
+    "names": [
+      "solver.Numbers.Z.Z",
+      "solver_examples.Casts.int",
+      "solver_examples.Casts.int_rat",
+      "solver_examples.Casts.rat",
+      "std.Path.≡"
+    ],
+    "fingerprint": "a9aea989803093ceb5b2c70d2b471ea98f0c887366b64f419af346fa0cad2178",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Casts",
+      "name": "rat-int"
+    },
+    "import": "from solver_examples.Casts use rat-int",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  },
+  {
+    "id": "solver_examples.Casts.zpow-pos@114",
+    "name": "zpow-pos",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 114,
+    "statement": "(x : R) (n : ℕ) → x ^ᶻ pos n ≡ x ^ n",
+    "names": [
+      "R",
+      "^",
+      "^ᶻ",
+      "solver.Numbers.Z.pos",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "712a7ce3ffff3d14fbe0f465086beca200127e111cbd024309bb62b8c3b94689",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Casts",
+      "name": "zpow-pos"
+    },
+    "import": "from solver_examples.Casts use zpow-pos",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  },
+  {
+    "id": "solver_examples.Casts.zpow-neg_suc@117",
+    "name": "zpow-neg_suc",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 117,
+    "statement": "(x : R) (n : ℕ) → x ^ᶻ neg_suc n ≡ recip (x ^ suc n)",
+    "names": [
+      "R",
+      "^",
+      "^ᶻ",
+      "solver.Numbers.Z.neg_suc",
+      "recip",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "6b861b81f6840a1e4296bf6f95437c41b27a735b0acb9c48f24e13933437c810",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Casts",
+      "name": "zpow-neg_suc"
+    },
+    "import": "from solver_examples.Casts use zpow-neg_suc",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  },
+  {
+    "id": "solver_examples.Casts.zpow-neg@120",
+    "name": "zpow-neg",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 120,
+    "statement": "(x : R) (a : Z) → x ^ᶻ Int.neg a ≡ recip (x ^ᶻ a)",
+    "names": [
+      "Int.neg",
+      "R",
+      "solver.Numbers.Z.Z",
+      "^ᶻ",
+      "recip",
+      "std.Path.≡"
+    ],
+    "fingerprint": "ec0bb1709d929cde16d003efdf15a73061b7eb3b94957336610072d2cef1db00",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Casts",
+      "name": "zpow-neg"
+    },
+    "import": "from solver_examples.Casts use zpow-neg",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  },
+  {
+    "id": "solver_examples.Casts.zpow-ne-zero@125",
+    "name": "zpow-ne-zero",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 125,
+    "statement": "{x : R} → x ≢ 𝟘 → (a : Z) → x ^ᶻ a ≢ 𝟘",
+    "names": [
+      "R",
+      "solver.Numbers.Z.Z",
+      "^ᶻ",
+      "std.Logic.≢",
+      "𝟘"
+    ],
+    "fingerprint": "ee4fc46d0703b76ef2285c533eb157ffc3bd68bfed66c7f60976644fe1a6abcc",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Casts",
+      "name": "zpow-ne-zero"
+    },
+    "import": "from solver_examples.Casts use zpow-ne-zero",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  },
+  {
+    "id": "solver_examples.Casts.zpow-sub_nat@129",
+    "name": "zpow-sub_nat",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 129,
+    "statement": "{x : R} → x ≢ 𝟘 → (m n k : ℕ) → n N.- m ≡ k → x ^ᶻ Z.sub_nat m n k ≡ x ^ m * recip (x ^ n)",
+    "names": [
+      "*",
+      "N.-",
+      "R",
+      "Z.sub_nat",
+      "^",
+      "^ᶻ",
+      "recip",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "std.Logic.≢",
+      "𝟘"
+    ],
+    "fingerprint": "0c69a577cd2ba57ec5a02e50eaea1271654c5ab65911c47a26d314e2c1b0e64d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver_examples.Casts.zpow-add@140",
+    "name": "zpow-add",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 140,
+    "statement": "{x : R} → x ≢ 𝟘 → (a b : Z) → x ^ᶻ Int.add a b ≡ x ^ᶻ a * x ^ᶻ b",
+    "names": [
+      "*",
+      "Int.add",
+      "R",
+      "solver.Numbers.Z.Z",
+      "^ᶻ",
+      "std.Path.≡",
+      "std.Logic.≢",
+      "𝟘"
+    ],
+    "fingerprint": "867b9c5e53f90bc51a0c07a007b01fae33ce59313f6854e6d8383794d8b913d0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Casts",
+      "name": "zpow-add"
+    },
+    "import": "from solver_examples.Casts use zpow-add",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  },
+  {
+    "id": "solver_examples.Casts.zpow-sub@146",
+    "name": "zpow-sub",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 146,
+    "statement": "{x : R} → x ≢ 𝟘 → (a b : Z) → x ^ᶻ Int.sub a b ≡ x ^ᶻ a * recip (x ^ᶻ b)",
+    "names": [
+      "*",
+      "Int.sub",
+      "R",
+      "solver.Numbers.Z.Z",
+      "^ᶻ",
+      "recip",
+      "std.Path.≡",
+      "std.Logic.≢",
+      "𝟘"
+    ],
+    "fingerprint": "b53d5a26c6f0971122b2e9d12fc7bf1bd71af42d433ecb8c0aad43b3a954f05c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Casts",
+      "name": "zpow-sub"
+    },
+    "import": "from solver_examples.Casts use zpow-sub",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  },
+  {
+    "id": "solver_examples.Casts.from_integers@152",
+    "name": "from_integers",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 152,
+    "statement": "(a b : Z) (n : ℕ) → int (Int.mul (Int.sub a (pos n)) (Int.add a (pos n))) + int (Int.pow b 2) ≡ int a ^ 2 - nat (n N.* n) + int b * int b",
+    "names": [
+      "*",
+      "+",
+      "-",
+      "Int.add",
+      "Int.mul",
+      "Int.pow",
+      "Int.sub",
+      "N.*",
+      "solver.Numbers.Z.Z",
+      "^",
+      "solver_examples.Casts.int",
+      "nat",
+      "solver.Numbers.Z.pos",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "5b417f5df7defbaf963ea879609ae36122ff7c70dd1ab92e837d876c4049671e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver_examples.Casts.from_differences@157",
+    "name": "from_differences",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 157,
+    "statement": "(m n : ℕ) → n N.≤ m → nat ((m N.- n) N.* 2) + nat n ≡ nat 2 * nat m - nat n",
+    "names": [
+      "*",
+      "+",
+      "-",
+      "N.*",
+      "N.-",
+      "N.≤",
+      "nat",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "72ff485af52f1b2b4891950744932edf2eceea83871477d05277c505b947c18e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver_examples.Casts.from_fractions@160",
+    "name": "from_fractions",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 160,
+    "statement": "(p : Q) (a : Z) → rat (mul_rat (add_rat p (int_rat a)) (inv_rat (int_rat (pos 2)))) ≡ rat p / nat 2 + int a / nat 2",
+    "names": [
+      "+",
+      "/",
+      "solver.Numbers.Q.Q",
+      "solver.Numbers.Z.Z",
+      "solver_examples.Casts.add_rat",
+      "solver_examples.Casts.int",
+      "solver_examples.Casts.int_rat",
+      "solver_examples.Casts.inv_rat",
+      "solver_examples.Casts.mul_rat",
+      "nat",
+      "solver.Numbers.Z.pos",
+      "solver_examples.Casts.rat",
+      "std.Path.≡"
+    ],
+    "fingerprint": "0d1fb52d82a39b023ef01d8a346861b46f177e9943e4f39a1b61668d87d28a88",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver_examples.Casts.at_numerals@165",
+    "name": "at_numerals",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 165,
+    "statement": "(x : R) → x ≢ 𝟘 → x ^ᶻ Int.neg (pos 2) * x ^ 3 + x ^ᶻ neg_suc 0 ≡ x + 𝟙 / x",
+    "names": [
+      "*",
+      "+",
+      "/",
+      "Int.neg",
+      "R",
+      "^",
+      "^ᶻ",
+      "solver.Numbers.Z.neg_suc",
+      "solver.Numbers.Z.pos",
+      "std.Path.≡",
+      "std.Logic.≢",
+      "𝟘",
+      "𝟙"
+    ],
+    "fingerprint": "b3e8ddb4e92ff16a019a151de838fe3ddda11d6698c01dda65fc6f74a874e670",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver_examples.Casts.by_laws@168",
+    "name": "by_laws",
+    "area": "Casts",
+    "module": "solver_examples.Casts",
+    "path": "antt/lib/solver/examples/src/Casts.antt",
+    "line": 168,
+    "statement": "(x : R) (a b : Z) → x ≢ 𝟘 → x ^ᶻ Int.add (Int.sub a b) (pos 1) * x ^ᶻ b ≡ x * x ^ᶻ a",
+    "names": [
+      "*",
+      "Int.add",
+      "Int.sub",
+      "R",
+      "solver.Numbers.Z.Z",
+      "^ᶻ",
+      "solver.Numbers.Z.pos",
+      "std.Path.≡",
+      "std.Logic.≢",
+      "𝟘"
+    ],
+    "fingerprint": "8960e5e2d5129a97853dd1445157547bb85e6be4054c69d26eabe40d6f5b98e3",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  }
+]

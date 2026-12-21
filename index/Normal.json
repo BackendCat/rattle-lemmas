@@ -1,0 +1,69 @@
+[
+  {
+    "id": "solver.Normal.value-written@85",
+    "name": "value-written",
+    "area": "Normal",
+    "module": "solver.Normal",
+    "path": "antt/lib/solver/src/Normal.antt",
+    "line": 85,
+    "statement": "{ℓ} {R : Type ℓ} (T : Setting R) → (ρ : List R) (σ : List ℕ) (a : Expr) (p : Poly T.C) → Writes a p → value T.φ ρ σ p ≡ run T ρ σ a",
+    "names": [
+      "solver.Ring.Expr",
+      "std.List.List",
+      "solver.Poly.Poly",
+      "solver.Ring.Setting",
+      "solver.Normal.Writes",
+      "solver.Ring.run",
+      "solver.Value.value",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "9e2ca7d0d7adf2aee06247bad1468c98f68582ce2b4e96a94c7fcb5e559dafb5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.Normal",
+      "name": "value-written"
+    },
+    "import": "from solver.Normal use value-written",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.Normal.normal@91",
+    "name": "normal",
+    "area": "Normal",
+    "module": "solver.Normal",
+    "path": "antt/lib/solver/src/Normal.antt",
+    "line": 91,
+    "statement": "{ℓ} {R : Type ℓ} ⦃T : Setting R⦄ → (t : R) (q : ReadOne T t) (c : Found (back T.ratio (norm T q.2))) ⦃h : Writes T c.value (norm T q.2)⦄ → t ≡ run T q.0 q.1 c.value",
+    "names": [
+      "solver.Facts.Found",
+      "solver.Normal.ReadOne",
+      "solver.Ring.Setting",
+      "solver.Normal.Writes",
+      "solver.Normal.back",
+      "solver.Ring.norm",
+      "solver.Ring.run",
+      "std.Path.≡"
+    ],
+    "fingerprint": "9e85bd7e761157037b851dd5ddfc71a82a2e13190f808c63bf93f217add938cd",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.Normal",
+      "name": "normal"
+    },
+    "import": "from solver.Normal use normal",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  }
+]

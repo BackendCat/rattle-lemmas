@@ -1,0 +1,153 @@
+[
+  {
+    "id": "text.TextBridge.to_list-of_list@28",
+    "name": "to_list-of_list",
+    "area": "TextBridge",
+    "module": "text.TextBridge",
+    "path": "antt/lib/native-text/src/TextBridge.antt",
+    "line": 28,
+    "statement": "(l : List Char) → to_list (of_list l) ≡ l",
+    "names": [
+      "Prim.Native.Char.Char",
+      "std.List.List",
+      "text.TextBridge.of_list",
+      "text.TextBridge.to_list",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2604fbe4bdcbfe65883081ed8634e1a98372c64b9843fc8a9bb3b6ae9d70f880",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "text.TextBridge",
+      "name": "to_list-of_list"
+    },
+    "import": "from text.TextBridge use to_list-of_list",
+    "mount": {
+      "text": "antt/lib/native-text"
+    }
+  },
+  {
+    "id": "text.TextBridge.of_list-to_list@33",
+    "name": "of_list-to_list",
+    "area": "TextBridge",
+    "module": "text.TextBridge",
+    "path": "antt/lib/native-text/src/TextBridge.antt",
+    "line": 33,
+    "statement": "(s : String) → of_list (to_list s) ≡ s",
+    "names": [
+      "Prim.Native.String.String",
+      "text.TextBridge.of_list",
+      "text.TextBridge.to_list",
+      "std.Path.≡"
+    ],
+    "fingerprint": "db522ca78c5affdeae72083771bbf36f27b57f8fd0fc2f014ffed91c2d6e8652",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "text.TextBridge",
+      "name": "of_list-to_list"
+    },
+    "import": "from text.TextBridge use of_list-to_list",
+    "mount": {
+      "text": "antt/lib/native-text"
+    }
+  },
+  {
+    "id": "text.TextBridge.Text≃@41",
+    "name": "Text≃",
+    "area": "TextBridge",
+    "module": "text.TextBridge",
+    "path": "antt/lib/native-text/src/TextBridge.antt",
+    "line": 41,
+    "statement": "List Char ≃ String",
+    "names": [
+      "Prim.Native.Char.Char",
+      "std.List.List",
+      "Prim.Native.String.String",
+      "std.Equiv.≃"
+    ],
+    "fingerprint": "fbf5285c9c340203dcddea8fcfb16e1fd47111ef1c3dfb04972899104548a192",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "text.TextBridge",
+      "name": "Text≃"
+    },
+    "import": "from text.TextBridge use Text≃",
+    "mount": {
+      "text": "antt/lib/native-text"
+    }
+  },
+  {
+    "id": "text.TextBridge.of_list-++@45",
+    "name": "of_list-++",
+    "area": "TextBridge",
+    "module": "text.TextBridge",
+    "path": "antt/lib/native-text/src/TextBridge.antt",
+    "line": 45,
+    "statement": "(l m : List Char) → of_list (l ++ᴸ m) ≡ of_list l ++ of_list m",
+    "names": [
+      "Prim.Native.String.++",
+      "std.List.++",
+      "Prim.Native.Char.Char",
+      "std.List.List",
+      "text.TextBridge.of_list",
+      "std.Path.≡"
+    ],
+    "fingerprint": "dec459f70c32b327afa1b9de96141b27372e70a581f21e650f88809319169a51",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "text.TextBridge",
+      "name": "of_list-++"
+    },
+    "import": "from text.TextBridge use of_list-++",
+    "mount": {
+      "text": "antt/lib/native-text"
+    }
+  },
+  {
+    "id": "text.TextBridge.of_list-length@50",
+    "name": "of_list-length",
+    "area": "TextBridge",
+    "module": "text.TextBridge",
+    "path": "antt/lib/native-text/src/TextBridge.antt",
+    "line": 50,
+    "statement": "(l : List Char) → from_ℕ (length l) ≡ count (of_list l)",
+    "names": [
+      "Prim.Native.Char.Char",
+      "std.List.List",
+      "Prim.Native.String.count",
+      "native.Bridge.from_ℕ",
+      "std.List.length",
+      "text.TextBridge.of_list",
+      "std.Path.≡"
+    ],
+    "fingerprint": "3e1f1f8d27a8ef246fa37f4d7f223847356a0daf1bb7e26fdfbdb341c02cef94",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "text.TextBridge",
+      "name": "of_list-length"
+    },
+    "import": "from text.TextBridge use of_list-length",
+    "mount": {
+      "text": "antt/lib/native-text"
+    }
+  }
+]

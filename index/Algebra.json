@@ -1,0 +1,88 @@
+[
+  {
+    "id": "std.Algebra.loop_group@46",
+    "name": "loop_group",
+    "area": "Algebra",
+    "module": "std.Algebra",
+    "path": "antt/lib/src/Algebra.antt",
+    "line": 46,
+    "statement": "{A : Type ℓ} (a : A) → IsSet (a ≡ a) → Group (a ≡ a)",
+    "names": [
+      "Group",
+      "IsSet",
+      "ℓ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2161548d10f3d4a713823ad5919e2eb24daf9d62dc34f3a9801b86c8d8281e8d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Algebra",
+      "name": "loop_group"
+    },
+    "import": "from std.Algebra use loop_group",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Algebra.Ring.RingHom-ext@34",
+    "name": "RingHom-ext",
+    "area": "Algebra",
+    "module": "std.Algebra.Ring",
+    "path": "antt/lib/src/Algebra/Ring.antt",
+    "line": 34,
+    "statement": "{ℓ κ} → {R : Type ℓ} {S : Type κ} {𝓡 : CommRing R} {𝓢 : CommRing S} (f g : RingHom 𝓡 𝓢) → ((x : R) → f.fun x ≡ g.fun x) → f ≡ g",
+    "names": [
+      "CommRing",
+      "RingHom",
+      "std.Path.≡"
+    ],
+    "fingerprint": "4974dc44610f016348805d563bb2ff7584869dada2beb6cd74752c15ddbe7f79",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Algebra.Ring",
+      "name": "RingHom-ext"
+    },
+    "import": "from std.Algebra.Ring use RingHom-ext",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Algebra.Ring.IsUnit-cancel@55",
+    "name": "IsUnit-cancel",
+    "area": "Algebra",
+    "module": "std.Algebra.Ring",
+    "path": "antt/lib/src/Algebra/Ring.antt",
+    "line": 55,
+    "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) → {u : R} → IsUnit u → (x y : R) → x * u ≡ y * u → x ≡ y",
+    "names": [
+      "*",
+      "CommRing",
+      "std.Algebra.Ring.IsUnit",
+      "std.Path.≡"
+    ],
+    "fingerprint": "cf747c8276f4361d89d10852e754b1eaaccf94b57c6abbe38f498aa7f311c6e5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Algebra.Ring",
+      "name": "IsUnit-cancel"
+    },
+    "import": "from std.Algebra.Ring use IsUnit-cancel",
+    "mount": {
+      "std": "antt/lib"
+    }
+  }
+]

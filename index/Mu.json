@@ -1,0 +1,451 @@
+[
+  {
+    "id": "std.Mu.to_of_row@49",
+    "name": "to_of_row",
+    "area": "Mu",
+    "module": "std.Mu",
+    "path": "antt/lib/src/Mu.antt",
+    "line": 49,
+    "statement": "{ℓ} (f : Former {ℓ}) → (n : Count) (v : Row (Mu f) n) → to_row n (of_row n v) ≡ v",
+    "names": [
+      "std.Former.Count",
+      "std.Former.Former",
+      "Mu",
+      "std.Former.Row",
+      "std.Mu.of_row",
+      "std.Mu.to_row",
+      "std.Path.≡"
+    ],
+    "fingerprint": "eadd68bb09b912bfe1d4ea320e1fe56e6dd0f29a96737de9beadd28259eed994",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Mu",
+      "name": "to_of_row"
+    },
+    "import": "from std.Mu use to_of_row",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Mu.of_to_row@53",
+    "name": "of_to_row",
+    "area": "Mu",
+    "module": "std.Mu",
+    "path": "antt/lib/src/Mu.antt",
+    "line": 53,
+    "statement": "{ℓ} (f : Former {ℓ}) → (n : Count) (k : Mus f n) → of_row n (to_row n k) ≡ k",
+    "names": [
+      "std.Former.Count",
+      "std.Former.Former",
+      "Mus",
+      "std.Mu.of_row",
+      "std.Mu.to_row",
+      "std.Path.≡"
+    ],
+    "fingerprint": "5d34ad67a15202e2251e1680bcbe6b83ddb839e931f0afb3a48e4696487cec05",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Mu",
+      "name": "of_to_row"
+    },
+    "import": "from std.Mu use of_to_row",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Mu.out-roll@63",
+    "name": "out-roll",
+    "area": "Mu",
+    "module": "std.Mu",
+    "path": "antt/lib/src/Mu.antt",
+    "line": 63,
+    "statement": "{ℓ} (f : Former {ℓ}) → (x : f.Of (Mu f)) → out (roll x) ≡ x",
+    "names": [
+      "std.Former.Former",
+      "Mu",
+      "std.Mu.out",
+      "std.Mu.roll",
+      "std.Path.≡"
+    ],
+    "fingerprint": "0b050497ea6d5e562238491b2f764967825750215a8b930dd996817cbc297b69",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Mu",
+      "name": "out-roll"
+    },
+    "import": "from std.Mu use out-roll",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Mu.roll-out@69",
+    "name": "roll-out",
+    "area": "Mu",
+    "module": "std.Mu",
+    "path": "antt/lib/src/Mu.antt",
+    "line": 69,
+    "statement": "{ℓ} (f : Former {ℓ}) → (t : Mu f) → roll (out t) ≡ t",
+    "names": [
+      "std.Former.Former",
+      "Mu",
+      "std.Mu.out",
+      "std.Mu.roll",
+      "std.Path.≡"
+    ],
+    "fingerprint": "328d86aade544f7548b8d4bb27ea9cb50ceaf6b97dd9d87e4b7b19d578329a41",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Mu",
+      "name": "roll-out"
+    },
+    "import": "from std.Mu use roll-out",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Mu.shape-roll@79",
+    "name": "shape-roll",
+    "area": "Mu",
+    "module": "std.Mu",
+    "path": "antt/lib/src/Mu.antt",
+    "line": 79,
+    "statement": "{ℓ} (f : Former {ℓ}) → (x : f.Of (Mu f)) → shape_of (roll x) ≡ f.shape (Mu f) x",
+    "names": [
+      "std.Former.Former",
+      "Mu",
+      "std.Mu.roll",
+      "std.Mu.shape_of",
+      "std.Path.≡"
+    ],
+    "fingerprint": "eedf3caf77169e4012e957fc01e5ebab30c860b4ed4bcacf59e1af9c823fc41e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Mu",
+      "name": "shape-roll"
+    },
+    "import": "from std.Mu use shape-roll",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Mu.shape-out@83",
+    "name": "shape-out",
+    "area": "Mu",
+    "module": "std.Mu",
+    "path": "antt/lib/src/Mu.antt",
+    "line": 83,
+    "statement": "{ℓ} (f : Former {ℓ}) → (t : Mu f) → f.shape (Mu f) (out t) ≡ shape_of t",
+    "names": [
+      "std.Former.Former",
+      "Mu",
+      "std.Mu.out",
+      "std.Mu.shape_of",
+      "std.Path.≡"
+    ],
+    "fingerprint": "00233d040af4efd61dae1213a4559d9a3f3732a5666d0dd2dba7d33e9ef297b1",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Mu",
+      "name": "shape-out"
+    },
+    "import": "from std.Mu use shape-out",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Mu.runs-of_row@96",
+    "name": "runs-of_row",
+    "area": "Mu",
+    "module": "std.Mu",
+    "path": "antt/lib/src/Mu.antt",
+    "line": 96,
+    "statement": "{ℓ} (f : Former {ℓ}) → {κ} (A : Type κ) (step : (a : f.Shape) → Row (Mu f) (arity f a) → Row A (arity f a) → A) → (n : Count) (v : Row (Mu f) n) → runs n (of_row n v) ≡ over run n v",
+    "names": [
+      "std.Former.Count",
+      "std.Former.Former",
+      "Mu",
+      "std.Former.Row",
+      "std.Former.arity",
+      "std.Mu.of_row",
+      "std.Former.over",
+      "std.Mu.run",
+      "std.Mu.runs",
+      "std.Path.≡"
+    ],
+    "fingerprint": "3a7dd500efa33c770e70a953934231741f82ebb91def05694353b601eaa29964",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "std.Mu.rec-roll@103",
+    "name": "rec-roll",
+    "area": "Mu",
+    "module": "std.Mu",
+    "path": "antt/lib/src/Mu.antt",
+    "line": 103,
+    "statement": "{ℓ} (f : Former {ℓ}) → {κ} (A : Type κ) (step : (a : f.Shape) → Row (Mu f) (arity f a) → Row A (arity f a) → A) → (x : f.Of (Mu f)) → rec (roll x) ≡ step (f.shape (Mu f) x) (children f (Mu f) x) (over rec _ (children f (Mu f) x))",
+    "names": [
+      "std.Former.Former",
+      "Mu",
+      "std.Former.Row",
+      "std.Former.arity",
+      "std.Former.children",
+      "std.Former.over",
+      "std.Mu.rec",
+      "std.Mu.roll",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d33e9d7f44d64bc58bce51f026136710197f559ffd4a9a5096b66238474bce2a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Mu",
+      "name": "rec-roll"
+    },
+    "import": "from std.Mu use rec-roll",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Mu.inds@122",
+    "name": "inds",
+    "area": "Mu",
+    "module": "std.Mu",
+    "path": "antt/lib/src/Mu.antt",
+    "line": 122,
+    "statement": "{ℓ} (f : Former {ℓ}) → {κ} (P : Mu f → Type κ) (step : (x : f.Of (Mu f)) → All P _ (children f (Mu f) x) → P (roll x)) → (n : Count) (k : Mus f n) → All P n (to_row n k)",
+    "names": [
+      "std.Former.All",
+      "std.Former.Count",
+      "std.Former.Former",
+      "Mu",
+      "Mus",
+      "std.Former.children",
+      "std.Mu.roll",
+      "std.Mu.to_row"
+    ],
+    "fingerprint": "0ab1b56adaad0f87ba5a0e1210001e5752f34f6991419f3fbacf26a21a6ac14e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Mu",
+      "name": "inds"
+    },
+    "import": "from std.Mu use inds",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Mu.fold-roll@130",
+    "name": "fold-roll",
+    "area": "Mu",
+    "module": "std.Mu",
+    "path": "antt/lib/src/Mu.antt",
+    "line": 130,
+    "statement": "{ℓ} (f : Former {ℓ}) → (A : Type ℓ) (alg : f.Of A → A) → (x : f.Of (Mu f)) → fold (roll x) ≡ alg (f.map (Mu f) A fold x)",
+    "names": [
+      "std.Former.Former",
+      "Mu",
+      "std.Mu.fold",
+      "std.Mu.roll",
+      "std.Path.≡"
+    ],
+    "fingerprint": "37736f1f8a4cdffc6d47c618fa9d118ca0c5b1e043428eecddddf9ae38c890da",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Mu",
+      "name": "fold-roll"
+    },
+    "import": "from std.Mu use fold-roll",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Mu.over-agree@135",
+    "name": "over-agree",
+    "area": "Mu",
+    "module": "std.Mu",
+    "path": "antt/lib/src/Mu.antt",
+    "line": 135,
+    "statement": "{ℓ} (f : Former {ℓ}) → (A : Type ℓ) (alg : f.Of A → A) → (h k : Mu f → A) (n : Count) (v : Row (Mu f) n) → All (λ t. h t ≡ k t) n v → over h n v ≡ over k n v",
+    "names": [
+      "std.Former.All",
+      "std.Former.Count",
+      "std.Former.Former",
+      "Mu",
+      "std.Former.Row",
+      "std.Former.over",
+      "std.Path.≡"
+    ],
+    "fingerprint": "390dabae82686e27cba09f5cf9d6b920e6d5749a3cb179cef9384fd6392a2a61",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "std.Mu.fold_unique@141",
+    "name": "fold_unique",
+    "area": "Mu",
+    "module": "std.Mu",
+    "path": "antt/lib/src/Mu.antt",
+    "line": 141,
+    "statement": "{ℓ} (f : Former {ℓ}) → (A : Type ℓ) (alg : f.Of A → A) → (h : Mu f → A) → ((x : f.Of (Mu f)) → h (roll x) ≡ alg (f.map (Mu f) A h x)) → (t : Mu f) → h t ≡ fold t",
+    "names": [
+      "std.Former.Former",
+      "Mu",
+      "std.Mu.fold",
+      "std.Mu.roll",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d133c177131c612ed67f3298651f041b6b6664758dd1c556615f16f3a0d33e33",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Mu",
+      "name": "fold_unique"
+    },
+    "import": "from std.Mu use fold_unique",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Mu.initial@155",
+    "name": "initial",
+    "area": "Mu",
+    "module": "std.Mu",
+    "path": "antt/lib/src/Mu.antt",
+    "line": 155,
+    "statement": "{ℓ} (f : Former {ℓ}) → (A : Type ℓ) (alg : f.Of A → A) → IsSet A → IsContr ((h : Mu f → A) × ((x : f.Of (Mu f)) → h (roll x) ≡ alg (f.map (Mu f) A h x)))",
+    "names": [
+      "std.Former.Former",
+      "IsContr",
+      "IsSet",
+      "Mu",
+      "std.Mu.roll",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "317ebad6db1c3525827dc7f4bacd1597dd8c33221290551f53516d0f7ca47bf5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Mu",
+      "name": "initial"
+    },
+    "import": "from std.Mu use initial",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Mu.beside-over@170",
+    "name": "beside-over",
+    "area": "Mu",
+    "module": "std.Mu",
+    "path": "antt/lib/src/Mu.antt",
+    "line": 170,
+    "statement": "{ℓ} (f : Former {ℓ}) → (A : Type ℓ) (alg : f.Of (Mu f × A) → A) → (h : Mu f → A) (n : Count) (v : Row (Mu f) n) → beside A n v (over h n v) ≡ over (λ (t : Mu f). (t, h t)) n v",
+    "names": [
+      "std.Former.Count",
+      "std.Former.Former",
+      "Mu",
+      "std.Former.Row",
+      "std.Mu.beside",
+      "std.Former.over",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "478b032206183cd124cbe6a2befb829a35bdbcb6363483e618b4c5e97ea775c8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "std.Mu.para-roll@175",
+    "name": "para-roll",
+    "area": "Mu",
+    "module": "std.Mu",
+    "path": "antt/lib/src/Mu.antt",
+    "line": 175,
+    "statement": "{ℓ} (f : Former {ℓ}) → (A : Type ℓ) (alg : f.Of (Mu f × A) → A) → (x : f.Of (Mu f)) → para (roll x) ≡ alg (f.map (Mu f) (Mu f × A) (λ t. (t, para t)) x)",
+    "names": [
+      "std.Former.Former",
+      "Mu",
+      "std.Mu.para",
+      "std.Mu.roll",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "ec44aa45c256ed0b25e472839dbeb836a579b51b416fdd32a25bca4f8b70ee4a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Mu",
+      "name": "para-roll"
+    },
+    "import": "from std.Mu use para-roll",
+    "mount": {
+      "std": "antt/lib"
+    }
+  }
+]

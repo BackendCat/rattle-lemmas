@@ -10,8 +10,24 @@ export interface Query {
   fingerprint?: string;
 }
 
-export function readIndex(): Lemma[] {
-  return readJson(join(root, "index/lemmas.json"));
+// Stable ranking breaks ties in the original scan order, even across areas.
+function scanOrder(a: Lemma, b: Lemma): number {
+  if ("path" in a && "path" in b) {
+    if (a.path === b.path) return a.line - b.line;
+    return a.path < b.path ? -1 : 1;
+  }
+  if ("path" in a) return -1;
+  if ("path" in b) return 1;
+  return a.id.localeCompare(b.id, "en", { numeric: true });
+}
+
+export function readIndex(area?: string): Lemma[] {
+  const directory = join(root, "index");
+  const areas = readJson<string[]>(join(directory, "areas.json"));
+  const readArea = (name: string) => readJson<Lemma[]>(join(directory, name + ".json"));
+  if (area === undefined) return areas.flatMap(readArea).sort(scanOrder);
+  if (!areas.includes(area)) throw new Error("Unknown lemma area: " + area);
+  return readArea(area);
 }
 
 function prepare(card: Lemma) {

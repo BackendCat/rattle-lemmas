@@ -4,7 +4,7 @@ Pinned upstream `3237c1496bb7566637d2bacf51c67d8c984d4e56`.
 
 Import routes are inferred from exports. No checker was run.
 Family rows link to ecosystem witnesses. Hidden rows have no public import.
-Mount paths in lemmas.json are relative to the checkout. Rattle specs
+Mount paths in the area files are relative to the checkout. Rattle specs
 require the generated Rattle project. See docs/INDEX.md for setup.
 
 ## Adapter

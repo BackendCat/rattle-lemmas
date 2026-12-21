@@ -1,0 +1,63 @@
+[
+  {
+    "id": "solver_examples.Adapter.char_zero@56",
+    "name": "char_zero",
+    "area": "Adapter",
+    "module": "solver_examples.Adapter",
+    "path": "antt/lib/solver/examples/src/Adapter.antt",
+    "line": 56,
+    "statement": "(c : Field R) → CharZero R ⦃i = c.to_nat_cast⦄ → (n : ℕ) → c.to_nat_cast.nat_cast (suc n) ≢ c.to_zero.zero",
+    "names": [
+      "solver_examples.Classes.CharZero",
+      "solver_examples.Classes.Field",
+      "R",
+      "i",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Logic.≢"
+    ],
+    "fingerprint": "bd5c877d8f9d8a52a9254db515ad92733bb560b36eed3397c1caeddfc8952fe0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Adapter",
+      "name": "char_zero"
+    },
+    "import": "from solver_examples.Adapter use char_zero",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  },
+  {
+    "id": "solver_examples.Adapter.nsmul-eq@61",
+    "name": "nsmul-eq",
+    "area": "Adapter",
+    "module": "solver_examples.Adapter",
+    "path": "antt/lib/solver/examples/src/Adapter.antt",
+    "line": 61,
+    "statement": "(c : CommSemiring R) (n : ℕ) (x : R) → c.nsmul n x ≡ c.to_mul.mul (c.to_nat_cast.nat_cast n) x",
+    "names": [
+      "solver_examples.Classes.CommSemiring",
+      "R",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "1aa6266ce365bf01a5bfa9790c35a52a5df2b409460cd7f2ec911041b27a0cf1",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver_examples.Adapter",
+      "name": "nsmul-eq"
+    },
+    "import": "from solver_examples.Adapter use nsmul-eq",
+    "mount": {
+      "solver_examples": "antt/lib/solver/examples"
+    }
+  }
+]

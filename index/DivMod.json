@@ -1,0 +1,406 @@
+[
+  {
+    "id": "native.DivMod.div_small@19",
+    "name": "div_small",
+    "area": "DivMod",
+    "module": "native.DivMod",
+    "path": "antt/lib/native/src/DivMod.antt",
+    "line": 19,
+    "statement": "(k m n j : ℕ) → n ≤ j → div_helper k m n j ≡ k",
+    "names": [
+      "Prim.Native.Nat.div_helper",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "f4469562e00db0be74ca56690606e5f60ed04a450d05bb995f5275d6556de027",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.DivMod.div_big@25",
+    "name": "div_big",
+    "area": "DivMod",
+    "module": "native.DivMod",
+    "path": "antt/lib/native/src/DivMod.antt",
+    "line": 25,
+    "statement": "(k m n j : ℕ) → j < n → div_helper k m n j ≡ div_helper (suc k) m (n - suc j) m",
+    "names": [
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.div_helper",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "1e4d79852f6c1b4a5c71101fd203c355d605f493f154f64ea2823f44e936fb41",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.DivMod.div_acc@34",
+    "name": "div_acc",
+    "area": "DivMod",
+    "module": "native.DivMod",
+    "path": "antt/lib/native/src/DivMod.antt",
+    "line": 34,
+    "statement": "(k m n j : ℕ) → div_helper (suc k) m n j ≡ suc (div_helper k m n j)",
+    "names": [
+      "Prim.Native.Nat.div_helper",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "e6c580aa21d3b3e77f279cd45f691000e35c5feb32a61027b97cc36ac346b8e9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.DivMod.+-zero@39",
+    "name": "+-zero",
+    "area": "DivMod",
+    "module": "native.DivMod",
+    "path": "antt/lib/native/src/DivMod.antt",
+    "line": 39,
+    "statement": "(n : ℕ) → n + zero ≡ n",
+    "names": [
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.zero",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "0c5da4755a946eb85e46042006f637644d37bfeed69913b9ce7996c14c3f6b4a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.DivMod.+-suc@43",
+    "name": "+-suc",
+    "area": "DivMod",
+    "module": "native.DivMod",
+    "path": "antt/lib/native/src/DivMod.antt",
+    "line": 43,
+    "statement": "(n k : ℕ) → n + suc k ≡ suc (n + k)",
+    "names": [
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "aeb1f01c0580be055070737c251b1a587e6c443d6adf82d64ecf9cf59b7bc01f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.DivMod.mod_small@47",
+    "name": "mod_small",
+    "area": "DivMod",
+    "module": "native.DivMod",
+    "path": "antt/lib/native/src/DivMod.antt",
+    "line": 47,
+    "statement": "(k m n j : ℕ) → n ≤ j → mod_helper k m n j ≡ n + k",
+    "names": [
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.mod_helper",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "ff420407e8fca471f6430f690d9bc4d28d66abdafc32e55c840eec182fa12811",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.DivMod.mod_big@52",
+    "name": "mod_big",
+    "area": "DivMod",
+    "module": "native.DivMod",
+    "path": "antt/lib/native/src/DivMod.antt",
+    "line": 52,
+    "statement": "(k m n j : ℕ) → j < n → mod_helper k m n j ≡ mod_helper zero m (n - suc j) m",
+    "names": [
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.mod_helper",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.zero",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "ead6b13c1f3b2a425d8746234b6bf375c040d2f8c00351cde7cf52aa1c2b6027",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "native.DivMod.small@70",
+    "name": "small",
+    "area": "DivMod",
+    "module": "native.DivMod",
+    "path": "antt/lib/native/src/DivMod.antt",
+    "line": 70,
+    "statement": "(F : M.ℕ → M.ℕ → M.ℕ) (G : ℕ → ℕ → ℕ) (bᴹ sᴹ : M.ℕ → M.ℕ) (b s : ℕ → ℕ) (hom_b : (x : M.ℕ) → from_ℕ (bᴹ x) ≡ b (from_ℕ x)) (hom_s : (x : M.ℕ) → from_ℕ (sᴹ x) ≡ s (from_ℕ x)) (at_zero : (x : M.ℕ) → from_ℕ (F x M.zero) ≡ G (from_ℕ x) zero) (F_small : (x m : M.ℕ) → M.◌≤◌ x m → F x (M.suc m) ≡ bᴹ x) (F_big : (x m : M.ℕ) → M.◌≤◌ (M.suc m) x → F x (M.suc m) ≡ sᴹ (F (M.◌-◌ x (M.suc m)) (M.suc m))) (G_small : (a m : ℕ) → a ≤ m → G a (suc m) ≡ b a) (G_big : (a m : ℕ) → m < a → G a (suc m) ≡ s (G (a - suc m) (suc m))) → (x m : M.ℕ) → M.◌≤◌ x m → from_ℕ (F x (M.suc m)) ≡ G (from_ℕ x) (suc (from_ℕ m))",
+    "names": [
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat.<",
+      "M.suc",
+      "M.zero",
+      "M.ℕ",
+      "M.◌-◌",
+      "M.◌≤◌",
+      "native.Bridge.from_ℕ",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.zero",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "d7ee146bedbe325d1b3fd4098dfdadaa98e06f2806161e66af08cdf6a14ba46f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.DivMod",
+      "name": "small"
+    },
+    "import": "from native.DivMod use small",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.DivMod.big@74",
+    "name": "big",
+    "area": "DivMod",
+    "module": "native.DivMod",
+    "path": "antt/lib/native/src/DivMod.antt",
+    "line": 74,
+    "statement": "(F : M.ℕ → M.ℕ → M.ℕ) (G : ℕ → ℕ → ℕ) (bᴹ sᴹ : M.ℕ → M.ℕ) (b s : ℕ → ℕ) (hom_b : (x : M.ℕ) → from_ℕ (bᴹ x) ≡ b (from_ℕ x)) (hom_s : (x : M.ℕ) → from_ℕ (sᴹ x) ≡ s (from_ℕ x)) (at_zero : (x : M.ℕ) → from_ℕ (F x M.zero) ≡ G (from_ℕ x) zero) (F_small : (x m : M.ℕ) → M.◌≤◌ x m → F x (M.suc m) ≡ bᴹ x) (F_big : (x m : M.ℕ) → M.◌≤◌ (M.suc m) x → F x (M.suc m) ≡ sᴹ (F (M.◌-◌ x (M.suc m)) (M.suc m))) (G_small : (a m : ℕ) → a ≤ m → G a (suc m) ≡ b a) (G_big : (a m : ℕ) → m < a → G a (suc m) ≡ s (G (a - suc m) (suc m))) → (x m : M.ℕ) → M.◌≤◌ (M.suc m) x → from_ℕ (F (M.◌-◌ x (M.suc m)) (M.suc m)) ≡ G (from_ℕ (M.◌-◌ x (M.suc m))) (suc (from_ℕ m)) → from_ℕ (F x (M.suc m)) ≡ G (from_ℕ x) (suc (from_ℕ m))",
+    "names": [
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat.<",
+      "M.suc",
+      "M.zero",
+      "M.ℕ",
+      "M.◌-◌",
+      "M.◌≤◌",
+      "native.Bridge.from_ℕ",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.zero",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "87180921d8e616d66246524e0345d5389b804a9b88d4c28002ab3ee6c95470ac",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.DivMod",
+      "name": "big"
+    },
+    "import": "from native.DivMod use big",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.DivMod.split@85",
+    "name": "split",
+    "area": "DivMod",
+    "module": "native.DivMod",
+    "path": "antt/lib/native/src/DivMod.antt",
+    "line": 85,
+    "statement": "(F : M.ℕ → M.ℕ → M.ℕ) (G : ℕ → ℕ → ℕ) (bᴹ sᴹ : M.ℕ → M.ℕ) (b s : ℕ → ℕ) (hom_b : (x : M.ℕ) → from_ℕ (bᴹ x) ≡ b (from_ℕ x)) (hom_s : (x : M.ℕ) → from_ℕ (sᴹ x) ≡ s (from_ℕ x)) (at_zero : (x : M.ℕ) → from_ℕ (F x M.zero) ≡ G (from_ℕ x) zero) (F_small : (x m : M.ℕ) → M.◌≤◌ x m → F x (M.suc m) ≡ bᴹ x) (F_big : (x m : M.ℕ) → M.◌≤◌ (M.suc m) x → F x (M.suc m) ≡ sᴹ (F (M.◌-◌ x (M.suc m)) (M.suc m))) (G_small : (a m : ℕ) → a ≤ m → G a (suc m) ≡ b a) (G_big : (a m : ℕ) → m < a → G a (suc m) ≡ s (G (a - suc m) (suc m))) → (x m : M.ℕ) → Dec (M.◌≤◌ (M.suc m) x) → from_ℕ (F (M.◌-◌ x (M.suc m)) (M.suc m)) ≡ G (from_ℕ (M.◌-◌ x (M.suc m))) (suc (from_ℕ m)) → from_ℕ (F x (M.suc m)) ≡ G (from_ℕ x) (suc (from_ℕ m))",
+    "names": [
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat.<",
+      "Dec",
+      "M.suc",
+      "M.zero",
+      "M.ℕ",
+      "M.◌-◌",
+      "M.◌≤◌",
+      "native.Bridge.from_ℕ",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.zero",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "090dc3c3b05168f29bb2754bbeb6d56b9e314c3af4c71c325a7d1672d31fed49",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.DivMod",
+      "name": "split"
+    },
+    "import": "from native.DivMod use split",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.DivMod.bounded@93",
+    "name": "bounded",
+    "area": "DivMod",
+    "module": "native.DivMod",
+    "path": "antt/lib/native/src/DivMod.antt",
+    "line": 93,
+    "statement": "(F : M.ℕ → M.ℕ → M.ℕ) (G : ℕ → ℕ → ℕ) (bᴹ sᴹ : M.ℕ → M.ℕ) (b s : ℕ → ℕ) (hom_b : (x : M.ℕ) → from_ℕ (bᴹ x) ≡ b (from_ℕ x)) (hom_s : (x : M.ℕ) → from_ℕ (sᴹ x) ≡ s (from_ℕ x)) (at_zero : (x : M.ℕ) → from_ℕ (F x M.zero) ≡ G (from_ℕ x) zero) (F_small : (x m : M.ℕ) → M.◌≤◌ x m → F x (M.suc m) ≡ bᴹ x) (F_big : (x m : M.ℕ) → M.◌≤◌ (M.suc m) x → F x (M.suc m) ≡ sᴹ (F (M.◌-◌ x (M.suc m)) (M.suc m))) (G_small : (a m : ℕ) → a ≤ m → G a (suc m) ≡ b a) (G_big : (a m : ℕ) → m < a → G a (suc m) ≡ s (G (a - suc m) (suc m))) → (f x y : M.ℕ) → M.◌≤◌ x f → from_ℕ (F x y) ≡ G (from_ℕ x) (from_ℕ y)",
+    "names": [
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat.<",
+      "M.suc",
+      "M.zero",
+      "M.ℕ",
+      "M.◌-◌",
+      "M.◌≤◌",
+      "native.Bridge.from_ℕ",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.zero",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "74030b1d6c4669015015c4ce07f1231fe49d0f370eb6729c5acffd776003b5b4",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.DivMod",
+      "name": "bounded"
+    },
+    "import": "from native.DivMod use bounded",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.DivMod.by_recurrence@101",
+    "name": "by_recurrence",
+    "area": "DivMod",
+    "module": "native.DivMod",
+    "path": "antt/lib/native/src/DivMod.antt",
+    "line": 101,
+    "statement": "(F : M.ℕ → M.ℕ → M.ℕ) (G : ℕ → ℕ → ℕ) (bᴹ sᴹ : M.ℕ → M.ℕ) (b s : ℕ → ℕ) (hom_b : (x : M.ℕ) → from_ℕ (bᴹ x) ≡ b (from_ℕ x)) (hom_s : (x : M.ℕ) → from_ℕ (sᴹ x) ≡ s (from_ℕ x)) (at_zero : (x : M.ℕ) → from_ℕ (F x M.zero) ≡ G (from_ℕ x) zero) (F_small : (x m : M.ℕ) → M.◌≤◌ x m → F x (M.suc m) ≡ bᴹ x) (F_big : (x m : M.ℕ) → M.◌≤◌ (M.suc m) x → F x (M.suc m) ≡ sᴹ (F (M.◌-◌ x (M.suc m)) (M.suc m))) (G_small : (a m : ℕ) → a ≤ m → G a (suc m) ≡ b a) (G_big : (a m : ℕ) → m < a → G a (suc m) ≡ s (G (a - suc m) (suc m))) → (x y : M.ℕ) → from_ℕ (F x y) ≡ G (from_ℕ x) (from_ℕ y)",
+    "names": [
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat.<",
+      "M.suc",
+      "M.zero",
+      "M.ℕ",
+      "M.◌-◌",
+      "M.◌≤◌",
+      "native.Bridge.from_ℕ",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.zero",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "124cad1e9e360a220456118e028910e9ce03d9d6cd9d80041e840406196b56d0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.DivMod",
+      "name": "by_recurrence"
+    },
+    "import": "from native.DivMod use by_recurrence",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.DivMod.from_ℕ-/@104",
+    "name": "from_ℕ-/",
+    "area": "DivMod",
+    "module": "native.DivMod",
+    "path": "antt/lib/native/src/DivMod.antt",
+    "line": 104,
+    "statement": "(x y : M.ℕ) → from_ℕ (M.◌/◌ x y) ≡ from_ℕ x / from_ℕ y",
+    "names": [
+      "Prim.Native.Nat./",
+      "M.ℕ",
+      "M.◌/◌",
+      "native.Bridge.from_ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "8fe386f31c65a512df70e8b748ebd76b38696f2914e2417bc78db5869a563bd3",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.DivMod",
+      "name": "from_ℕ-/"
+    },
+    "import": "from native.DivMod use from_ℕ-/",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  },
+  {
+    "id": "native.DivMod.from_ℕ-%@116",
+    "name": "from_ℕ-%",
+    "area": "DivMod",
+    "module": "native.DivMod",
+    "path": "antt/lib/native/src/DivMod.antt",
+    "line": 116,
+    "statement": "(x y : M.ℕ) → from_ℕ (M.◌%◌ x y) ≡ from_ℕ x % from_ℕ y",
+    "names": [
+      "Prim.Native.Nat.%",
+      "M.ℕ",
+      "M.◌%◌",
+      "native.Bridge.from_ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "eaf13db6bf8003f0f3c5e9cb15eda9f98a252999dd563c66eb3a7ef572333b38",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "native.DivMod",
+      "name": "from_ℕ-%"
+    },
+    "import": "from native.DivMod use from_ℕ-%",
+    "mount": {
+      "native": "antt/lib/native"
+    }
+  }
+]

@@ -1,0 +1,127 @@
+[
+  {
+    "id": "text.TextExamples.four@15",
+    "name": "four",
+    "area": "TextExamples",
+    "module": "text.TextExamples",
+    "path": "antt/lib/native-text/src/TextExamples.antt",
+    "line": 15,
+    "statement": "(a b c d : String) → ((a ++ b) ++ c) ++ d ≡ a ++ (b ++ (c ++ d))",
+    "names": [
+      "Prim.Native.String.++",
+      "Prim.Native.String.String",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d046811f14e9e83a104147adcfe37cd7ee97739b842dd7cf3829fb6751684326",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "text.TextExamples.counted@18",
+    "name": "counted",
+    "area": "TextExamples",
+    "module": "text.TextExamples",
+    "path": "antt/lib/native-text/src/TextExamples.antt",
+    "line": 18,
+    "statement": "(s t : String) → count ((s ++ t) ++ []) ≡ count s + count t",
+    "names": [
+      "Prim.Native.Nat.+",
+      "Prim.Native.String.++",
+      "Prim.Native.String.String",
+      "Prim.Native.String.count",
+      "std.Path.≡"
+    ],
+    "fingerprint": "50da077bcab2d929bf6f863d3859f08f92c09197038e5783ab140474c4e15db7",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "text.TextExamples.after_a_greeting@22",
+    "name": "after_a_greeting",
+    "area": "TextExamples",
+    "module": "text.TextExamples",
+    "path": "antt/lib/native-text/src/TextExamples.antt",
+    "line": 22,
+    "statement": "(s t : String) → \"hello, \" ++ s ≡ \"hello, \" ++ t → s ≡ t",
+    "names": [
+      "\"",
+      "\"hello",
+      "Prim.Native.String.++",
+      "Prim.Native.String.String",
+      "std.Path.≡"
+    ],
+    "fingerprint": "81844149c57dddf3e951fce4828664af23809975d7c9b5841fe75cb96ecacc7f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "text.TextExamples.begins@25",
+    "name": "begins",
+    "area": "TextExamples",
+    "module": "text.TextExamples",
+    "path": "antt/lib/native-text/src/TextExamples.antt",
+    "line": 25,
+    "statement": "(s : String) → IsPrefix \"aλ\" (\"aλ\" ++ s)",
+    "names": [
+      "\"aλ\"",
+      "Prim.Native.String.++",
+      "text.TextBridge.IsPrefix",
+      "Prim.Native.String.String"
+    ],
+    "fingerprint": "42e497a8f21c068bbef633163d3a6f08496c5d29721154cd5bfa7a1b9074aa8e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "text.TextExamples.ends@29",
+    "name": "ends",
+    "area": "TextExamples",
+    "module": "text.TextExamples",
+    "path": "antt/lib/native-text/src/TextExamples.antt",
+    "line": 29,
+    "statement": "IsSuffix \"λb\" \"aλb\"",
+    "names": [
+      "\"aλb\"",
+      "\"λb\"",
+      "text.TextBridge.IsSuffix"
+    ],
+    "fingerprint": "c21bca2a683397081d5f3bae03056491b9f3b82dc64b02cdf77b22f96814e966",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "text.TextExamples.ends_twice@32",
+    "name": "ends_twice",
+    "area": "TextExamples",
+    "module": "text.TextExamples",
+    "path": "antt/lib/native-text/src/TextExamples.antt",
+    "line": 32,
+    "statement": "IsSuffix \"b\" \"aλb\"",
+    "names": [
+      "\"aλb\"",
+      "\"b\"",
+      "text.TextBridge.IsSuffix"
+    ],
+    "fingerprint": "f6fd02be97c779d0448224d8c1b0c20b1ecdab204bc883a22087c32a75e6cb33",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  }
+]

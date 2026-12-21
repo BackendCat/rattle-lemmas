@@ -1,4 +1,4 @@
-# M1 index
+# Lemma index
 
 Use Node 22 or newer with npm. In a fresh clone run `npm ci`. The builder
 reads the local checkout pinned in `UPSTREAM`. It defaults to
@@ -11,8 +11,11 @@ npx tsc --noEmit
 npm test
 ```
 
-The builder writes an array of cards to `index/lemmas.json` and tables to
-`index/LEMMAS.md`. It uses declaration signatures with equations and a
+The builder lists area names in `index/areas.json` and writes an array of
+cards per area, e.g. `index/List.json`. Use `readIndex("List")` to load
+one area or grep `index/LEMMAS.md` for all of them.
+
+The builder uses declaration signatures with equations and a
 syntactic test of the conclusion, adapted from the demand scan. This can
 miss unfamiliar predicates or include data definitions. The fingerprint
 uses normalized binders and names from local definitions and explicit
@@ -30,7 +33,8 @@ imports. Aliases and re-exports can give a definition more than one spelling.
   directory alone lacks the generated types. Parameterized modules
   require the indicated level or arguments in scope.
 - A public import may go through a re-export such as `std.List`.
-  The module and path fields always identify the original declaration.
+  The module and path fields identify the original declaration.
+  `publicRoute` gives the exported module and name.
   Private declarations, local helpers and crate proof trees are hidden.
   M1 infers visibility from source. It leaves checker results empty.
 

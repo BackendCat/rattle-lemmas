@@ -1,0 +1,558 @@
+[
+  {
+    "id": "text.TextBytes.code-lt@22",
+    "name": "code-lt",
+    "area": "TextBytes",
+    "module": "text.TextBytes",
+    "path": "antt/lib/native-text/src/TextBytes.antt",
+    "line": 22,
+    "statement": "(c : Char) → code c < 0x110000",
+    "names": [
+      "0x110000",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Char.Char",
+      "Prim.Native.Char.code"
+    ],
+    "fingerprint": "cd45212531d53e15d51b4818f2f2ee3dde5acfa453aada7ff8eebc3052c7bf5a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "text.TextBytes",
+      "name": "code-lt"
+    },
+    "import": "from text.TextBytes use code-lt",
+    "mount": {
+      "text": "antt/lib/native-text"
+    }
+  },
+  {
+    "id": "text.TextBytes.under_the_gap@26",
+    "name": "under_the_gap",
+    "area": "TextBytes",
+    "module": "text.TextBytes",
+    "path": "antt/lib/native-text/src/TextBytes.antt",
+    "line": 26,
+    "statement": "0xd800 ≤ 0x110000",
+    "names": [
+      "0x110000",
+      "0xd800",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "3b0526630fd9bf04e8f56e7464204f9a9d6b9ee010fe7661a47efe3031dc3437",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "text.TextBytes.encode_utf8_of_lt@56",
+    "name": "encode_utf8_of_lt",
+    "area": "TextBytes",
+    "module": "text.TextBytes",
+    "path": "antt/lib/native-text/src/TextBytes.antt",
+    "line": 56,
+    "statement": "(c : Char) → code c < 0x80 → encode_utf8 c ≡ code c ∷ᴸ []ᴸ",
+    "names": [
+      "0x80",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Char.Char",
+      "Prim.Native.Char.code",
+      "text.TextBytes.encode_utf8",
+      "ᴸ",
+      "std.List.∷",
+      "std.Path.≡"
+    ],
+    "fingerprint": "5b47e9fb4cb257ca9ac80d9292cd103cc12e8b5dc455ce5f4f638e20e3e64520",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "text.TextBytes",
+      "name": "encode_utf8_of_lt"
+    },
+    "import": "from text.TextBytes use encode_utf8_of_lt",
+    "mount": {
+      "text": "antt/lib/native-text"
+    }
+  },
+  {
+    "id": "text.TextBytes.shifted@81",
+    "name": "shifted",
+    "area": "TextBytes",
+    "module": "text.TextBytes",
+    "path": "antt/lib/native-text/src/TextBytes.antt",
+    "line": 81,
+    "statement": "(n m : ℕ) → n < m * 64 → n / 64 < m",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "1ecd16387841b33a0e293b1757fb638de40e3dd046f7ba23aa0766a5f30925fd",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "text.TextBytes.lead_of_three@84",
+    "name": "lead_of_three",
+    "area": "TextBytes",
+    "module": "text.TextBytes",
+    "path": "antt/lib/native-text/src/TextBytes.antt",
+    "line": 84,
+    "statement": "(n : ℕ) → n < 0x10000 → n / 64 / 64 < 16",
+    "names": [
+      "Prim.Native.Nat./",
+      "0x10000",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "e21524cbfd426d92f4ff38c93430326eb79018e30efb749184d6ba07d29f74b1",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "text.TextBytes.lead_of_four@87",
+    "name": "lead_of_four",
+    "area": "TextBytes",
+    "module": "text.TextBytes",
+    "path": "antt/lib/native-text/src/TextBytes.antt",
+    "line": 87,
+    "statement": "(n : ℕ) → n < 0x110000 → n / 64 / 64 / 64 < 5",
+    "names": [
+      "Prim.Native.Nat./",
+      "0x110000",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "7dda3de86bd199c77d7b34f83a018fb3f27d16011d1ef4e37fd047205c7bb650",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "text.TextBytes.length-encode_utf8@98",
+    "name": "length-encode_utf8",
+    "area": "TextBytes",
+    "module": "text.TextBytes",
+    "path": "antt/lib/native-text/src/TextBytes.antt",
+    "line": 98,
+    "statement": "(c : Char) → length (encode_utf8 c) ≡ len_utf8 c",
+    "names": [
+      "Prim.Native.Char.Char",
+      "text.TextBytes.encode_utf8",
+      "Prim.Native.Char.len_utf8",
+      "native.List.length",
+      "std.Path.≡"
+    ],
+    "fingerprint": "acc49270f29b319e62b249b7300a1d2d0027ac18d4751339b0f7f60136b9b842",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "text.TextBytes",
+      "name": "length-encode_utf8"
+    },
+    "import": "from text.TextBytes use length-encode_utf8",
+    "mount": {
+      "text": "antt/lib/native-text"
+    }
+  },
+  {
+    "id": "text.TextBytes.get_or-encode_utf8-lt@101",
+    "name": "get_or-encode_utf8-lt",
+    "area": "TextBytes",
+    "module": "text.TextBytes",
+    "path": "antt/lib/native-text/src/TextBytes.antt",
+    "line": 101,
+    "statement": "(c : Char) (i : ℕ) → get_or (encode_utf8 c) i 0 < 256",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Char.Char",
+      "text.TextBytes.encode_utf8",
+      "native.List.get_or",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "334527a30f4d9e35b0f7f43cf372705a9554efd2d22595e0cbab6d2dc4199ad8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "text.TextBytes",
+      "name": "get_or-encode_utf8-lt"
+    },
+    "import": "from text.TextBytes use get_or-encode_utf8-lt",
+    "mount": {
+      "text": "antt/lib/native-text"
+    }
+  },
+  {
+    "id": "text.TextBytes.length-bytes@104",
+    "name": "length-bytes",
+    "area": "TextBytes",
+    "module": "text.TextBytes",
+    "path": "antt/lib/native-text/src/TextBytes.antt",
+    "line": 104,
+    "statement": "(s : String) → length (bytes s) ≡ len s",
+    "names": [
+      "Prim.Native.String.String",
+      "text.TextBytes.bytes",
+      "Prim.Native.String.len",
+      "native.List.length",
+      "std.Path.≡"
+    ],
+    "fingerprint": "60a9c5414bb6b89f6c22043570523214891634cddde75412a5eb959621c5018d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "text.TextBytes",
+      "name": "length-bytes"
+    },
+    "import": "from text.TextBytes use length-bytes",
+    "mount": {
+      "text": "antt/lib/native-text"
+    }
+  },
+  {
+    "id": "text.TextBytes.bytes-append@110",
+    "name": "bytes-append",
+    "area": "TextBytes",
+    "module": "text.TextBytes",
+    "path": "antt/lib/native-text/src/TextBytes.antt",
+    "line": 110,
+    "statement": "(s t : String) → bytes (s ++ t) ≡ bytes s ++ᴸ bytes t",
+    "names": [
+      "Prim.Native.String.++",
+      "std.List.++",
+      "Prim.Native.String.String",
+      "text.TextBytes.bytes",
+      "std.Path.≡"
+    ],
+    "fingerprint": "a1fa93289099fabc5624f4ed8ba86796a457ebee83443bfbcc63fdbb28d0f150",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "text.TextBytes",
+      "name": "bytes-append"
+    },
+    "import": "from text.TextBytes use bytes-append",
+    "mount": {
+      "text": "antt/lib/native-text"
+    }
+  },
+  {
+    "id": "text.TextBytes.get_or-bytes-lt@117",
+    "name": "get_or-bytes-lt",
+    "area": "TextBytes",
+    "module": "text.TextBytes",
+    "path": "antt/lib/native-text/src/TextBytes.antt",
+    "line": 117,
+    "statement": "(s : String) (i : ℕ) → get_or (bytes s) i 0 < 256",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.String.String",
+      "text.TextBytes.bytes",
+      "native.List.get_or",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "fd9bb7eca6af70c12235120853f0672ae17596d967cdc8c9751b3da35ae44d36",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "text.TextBytes",
+      "name": "get_or-bytes-lt"
+    },
+    "import": "from text.TextBytes use get_or-bytes-lt",
+    "mount": {
+      "text": "antt/lib/native-text"
+    }
+  },
+  {
+    "id": "text.TextBytes.lt_of_mem-bytes@123",
+    "name": "lt_of_mem-bytes",
+    "area": "TextBytes",
+    "module": "text.TextBytes",
+    "path": "antt/lib/native-text/src/TextBytes.antt",
+    "line": 123,
+    "statement": "(s : String) {b : ℕ} → Mem b (bytes s) → b < 256",
+    "names": [
+      "Prim.Native.Nat.<",
+      "std.List.Mem",
+      "Prim.Native.String.String",
+      "text.TextBytes.bytes",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "af8993e6afad7a335300c72fe3871023dc4faa1e227eee4e3788d1c2af51a13b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "text.TextBytes",
+      "name": "lt_of_mem-bytes"
+    },
+    "import": "from text.TextBytes use lt_of_mem-bytes",
+    "mount": {
+      "text": "antt/lib/native-text"
+    }
+  },
+  {
+    "id": "text.TextBytes.joined-continuation@132",
+    "name": "joined-continuation",
+    "area": "TextBytes",
+    "module": "text.TextBytes",
+    "path": "antt/lib/native-text/src/TextBytes.antt",
+    "line": 132,
+    "statement": "(n : ℕ) → joined (n / 64) (continuation n) ≡ n",
+    "names": [
+      "Prim.Native.Nat./",
+      "text.TextBytes.continuation",
+      "joined",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "4082d1df98ef3b3b0e3186962d1a431ab80878ed8346dd79527f1bd082542c76",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "text.TextBytes.first_of_two@146",
+    "name": "first_of_two",
+    "area": "TextBytes",
+    "module": "text.TextBytes",
+    "path": "antt/lib/native-text/src/TextBytes.antt",
+    "line": 146,
+    "statement": "(n : ℕ) (l : List ℕ) → n / 64 < 32 → first_code (two_bytes n ++ᴸ l) ≡ (n, l)",
+    "names": [
+      "std.List.++",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "text.TextBytes.first_code",
+      "text.TextBytes.two_bytes",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2b35124a285176ac5d652e29bd5ccc50110e7b6ba1cd33a620206026a2c5cbaa",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "text.TextBytes.first_of_three@149",
+    "name": "first_of_three",
+    "area": "TextBytes",
+    "module": "text.TextBytes",
+    "path": "antt/lib/native-text/src/TextBytes.antt",
+    "line": 149,
+    "statement": "(n : ℕ) (l : List ℕ) → n / 64 / 64 < 16 → first_code (three_bytes n ++ᴸ l) ≡ (n, l)",
+    "names": [
+      "std.List.++",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "text.TextBytes.first_code",
+      "text.TextBytes.three_bytes",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "c22461420d943f73de4b54c706dbe64826430eefb594109e4f8e1dc1461faf43",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "text.TextBytes.first_of_four@152",
+    "name": "first_of_four",
+    "area": "TextBytes",
+    "module": "text.TextBytes",
+    "path": "antt/lib/native-text/src/TextBytes.antt",
+    "line": 152,
+    "statement": "(n : ℕ) (l : List ℕ) → first_code (four_bytes n ++ᴸ l) ≡ (n, l)",
+    "names": [
+      "std.List.++",
+      "std.List.List",
+      "text.TextBytes.first_code",
+      "text.TextBytes.four_bytes",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "b7aac18b725737f2e616436d2ad0dc785696f7dbe9262276230fa8b9e1c14ad9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "text.TextBytes.first_of_form@157",
+    "name": "first_of_form",
+    "area": "TextBytes",
+    "module": "text.TextBytes",
+    "path": "antt/lib/native-text/src/TextBytes.antt",
+    "line": 157,
+    "statement": "(n k : ℕ) (e l : List ℕ) → Form n e k → first_code (e ++ᴸ l) ≡ (n, l)",
+    "names": [
+      "std.List.++",
+      "text.TextBytes.Form",
+      "std.List.List",
+      "text.TextBytes.first_code",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d567d266af57401cc3e82888a18c1a12bc4129d4d657b1af86ac175fbb8acd8b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "text.TextBytes.first_code-encode_utf8@163",
+    "name": "first_code-encode_utf8",
+    "area": "TextBytes",
+    "module": "text.TextBytes",
+    "path": "antt/lib/native-text/src/TextBytes.antt",
+    "line": 163,
+    "statement": "(c : Char) (l : List ℕ) → first_code (encode_utf8 c ++ᴸ l) ≡ (code c, l)",
+    "names": [
+      "std.List.++",
+      "Prim.Native.Char.Char",
+      "std.List.List",
+      "Prim.Native.Char.code",
+      "text.TextBytes.encode_utf8",
+      "text.TextBytes.first_code",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "91faa5e82e9d6c77cc1ef57728ba3ee25cbf3e18b4bd4fa8242fce0b4c7ebd92",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "text.TextBytes.encode_utf8-append_inj@167",
+    "name": "encode_utf8-append_inj",
+    "area": "TextBytes",
+    "module": "text.TextBytes",
+    "path": "antt/lib/native-text/src/TextBytes.antt",
+    "line": 167,
+    "statement": "(c d : Char) (l m : List ℕ) → encode_utf8 c ++ᴸ l ≡ encode_utf8 d ++ᴸ m → (c ≡ d) × (l ≡ m)",
+    "names": [
+      "std.List.++",
+      "Prim.Native.Char.Char",
+      "std.List.List",
+      "text.TextBytes.encode_utf8",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "6deb0678eee2a45d8f8dfbda4d5c22ed4df3ece99548316be02b15250a194610",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "text.TextBytes",
+      "name": "encode_utf8-append_inj"
+    },
+    "import": "from text.TextBytes use encode_utf8-append_inj",
+    "mount": {
+      "text": "antt/lib/native-text"
+    }
+  },
+  {
+    "id": "text.TextBytes.bytes_inj@173",
+    "name": "bytes_inj",
+    "area": "TextBytes",
+    "module": "text.TextBytes",
+    "path": "antt/lib/native-text/src/TextBytes.antt",
+    "line": 173,
+    "statement": "(s t : String) → bytes s ≡ bytes t → s ≡ t",
+    "names": [
+      "Prim.Native.String.String",
+      "text.TextBytes.bytes",
+      "std.Path.≡"
+    ],
+    "fingerprint": "3fabc3b6c61e7adf8a748cf73197470cdf09cde11075b1daa8e448e8de8fa67f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "text.TextBytes",
+      "name": "bytes_inj"
+    },
+    "import": "from text.TextBytes use bytes_inj",
+    "mount": {
+      "text": "antt/lib/native-text"
+    }
+  },
+  {
+    "id": "text.TextBytes.at_a_literal@181",
+    "name": "at_a_literal",
+    "area": "TextBytes",
+    "module": "text.TextBytes",
+    "path": "antt/lib/native-text/src/TextBytes.antt",
+    "line": 181,
+    "statement": "bytes \"aλ€\" ≡ 0x61 ∷ᴸ 0xce ∷ᴸ 0xbb ∷ᴸ 0xe2 ∷ᴸ 0x82 ∷ᴸ 0xac ∷ᴸ []ᴸ",
+    "names": [
+      "\"aλ€\"",
+      "0x61",
+      "0x82",
+      "0xac",
+      "0xbb",
+      "0xce",
+      "0xe2",
+      "text.TextBytes.bytes",
+      "ᴸ",
+      "std.List.∷",
+      "std.Path.≡"
+    ],
+    "fingerprint": "a3fe0d333dd6f26d9d57f140c613d926a125eab980bed0f0d8a213b1d68fb138",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  }
+]

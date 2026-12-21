@@ -1,0 +1,216 @@
+[
+  {
+    "id": "solver.Tauto.halves@94",
+    "name": "halves",
+    "area": "Tauto",
+    "module": "solver.Tauto",
+    "path": "antt/lib/solver/src/Tauto.antt",
+    "line": 94,
+    "statement": "(a b : Bool) → Holds (a && b) → Holds a × Holds b",
+    "names": [
+      "std.Bool.&&",
+      "std.Bool.Bool",
+      "solver.Algebra.Holds",
+      "×"
+    ],
+    "fingerprint": "c4fa223ee08028d66e57f3d0930579d5436d5e21df12ae98e976a5c5855734cb",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.Tauto",
+      "name": "halves"
+    },
+    "import": "from solver.Tauto use halves",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.Tauto.second@98",
+    "name": "second",
+    "area": "Tauto",
+    "module": "solver.Tauto",
+    "path": "antt/lib/solver/src/Tauto.antt",
+    "line": 98,
+    "statement": "(a b : Bool) → Holds (a || b) → ¬ Holds a → Holds b",
+    "names": [
+      "std.Bool.Bool",
+      "solver.Algebra.Holds",
+      "std.Bool.||",
+      "¬"
+    ],
+    "fingerprint": "1551ae70c64c73584c42b4c0777d92bae5b9c79a696bd6ff05dd0e12d5562129",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.Tauto",
+      "name": "second"
+    },
+    "import": "from solver.Tauto use second",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.Tauto.sound-negated@136",
+    "name": "sound-negated",
+    "area": "Tauto",
+    "module": "solver.Tauto",
+    "path": "antt/lib/solver/src/Tauto.antt",
+    "line": 136,
+    "statement": "{κ} (V : ℕ → Type κ) → {μ} → {A : Type μ} {a : Step} → Sound A a → Sound (¬ A) (negated a)",
+    "names": [
+      "Sound",
+      "solver.Tauto.Step",
+      "solver.Tauto.negated",
+      "¬",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "8b802891472b8ca66fce251aef10280d47053e25e7de5ebaa1bee26c4470bdab",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.Tauto.sound-equiv@157",
+    "name": "sound-equiv",
+    "area": "Tauto",
+    "module": "solver.Tauto",
+    "path": "antt/lib/solver/src/Tauto.antt",
+    "line": 157,
+    "statement": "{κ} (V : ℕ → Type κ) → {μ} → {A B : Type μ} {a b : Step} → Sound A a → Sound B b → Sound (A ↔ B) (equiv a b)",
+    "names": [
+      "Sound",
+      "solver.Tauto.Step",
+      "solver.Tauto.equiv",
+      "Prim.Native.Nat.ℕ",
+      "std.Logic.↔"
+    ],
+    "fingerprint": "f03d8cd5597334a5c10a0f75f723bde0087c438d60dab17f32018340429c3165",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.Tauto.of_IfStable@277",
+    "name": "of_IfStable",
+    "area": "Tauto",
+    "module": "solver.Tauto",
+    "path": "antt/lib/solver/src/Tauto.antt",
+    "line": 277,
+    "statement": "(b : Bool) (A : Type 0) → IfStable b A → Holds b × A",
+    "names": [
+      "std.Bool.Bool",
+      "solver.Algebra.Holds",
+      "solver.Tauto.IfStable",
+      "×"
+    ],
+    "fingerprint": "68d9b38f8d015fbdf71ddff31e8219399abb58e020a923e93f1a37c42a2c5307",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.Tauto",
+      "name": "of_IfStable"
+    },
+    "import": "from solver.Tauto use of_IfStable",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.Tauto.of_follows@361",
+    "name": "of_follows",
+    "area": "Tauto",
+    "module": "solver.Tauto",
+    "path": "antt/lib/solver/src/Tauto.antt",
+    "line": 361,
+    "statement": "{ℓ κ} {Ω : Type ℓ} (L : Logic {ℓ, κ} Ω) → (ρ : List Ω) (τ : List (Type κ)) → {μ} → (f g : Claims) → Holds (follows f g) → say {0} ρ τ f → ¬ ¬ say {μ} ρ τ g",
+    "names": [
+      "solver.Tauto.Claims",
+      "solver.Algebra.Holds",
+      "std.List.List",
+      "Logic",
+      "solver.Tauto.follows",
+      "say",
+      "¬"
+    ],
+    "fingerprint": "5968c14a36d62773613dffe99d40b7bc5a7f397bb908bbc63f4a1d2a1eed36c0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "solver.Tauto.not_not@395",
+    "name": "not_not",
+    "area": "Tauto",
+    "module": "solver.Tauto",
+    "path": "antt/lib/solver/src/Tauto.antt",
+    "line": 395,
+    "statement": "{ℓ κ μ} → {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {F : Type κ} {G : Type μ} → Facts L F → (q : Read L F G) → Passes (follows q.2 q.3) → ¬ ¬ G",
+    "names": [
+      "solver.Facts.Facts",
+      "Logic",
+      "solver.Facts.Passes",
+      "Read",
+      "solver.Tauto.follows",
+      "¬"
+    ],
+    "fingerprint": "206ec5fede92b144c875ca3635a5d3f3be4acca66af0163dec9e203b3a19d538",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.Tauto",
+      "name": "not_not"
+    },
+    "import": "from solver.Tauto use not_not",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  },
+  {
+    "id": "solver.Tauto.El-types@451",
+    "name": "El-types",
+    "area": "Tauto",
+    "module": "solver.Tauto",
+    "path": "antt/lib/solver/src/Tauto.antt",
+    "line": 451,
+    "statement": "{κ} → (p : Stable {κ}) → types.El p ↔ p.type",
+    "names": [
+      "Stable",
+      "types.El",
+      "std.Logic.↔"
+    ],
+    "fingerprint": "8b3fe8c16af11580184f5eae068ebad1ce68ed9209313e51291529afbdc09b72",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "solver.Tauto",
+      "name": "El-types"
+    },
+    "import": "from solver.Tauto use El-types",
+    "mount": {
+      "solver": "antt/lib/solver"
+    }
+  }
+]

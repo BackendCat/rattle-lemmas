@@ -1,0 +1,535 @@
+[
+  {
+    "id": "std.Equiv.id_equiv@40",
+    "name": "id_equiv",
+    "area": "Equiv",
+    "module": "std.Equiv",
+    "path": "antt/lib/src/Equiv.antt",
+    "line": 40,
+    "statement": "{ℓ} → (A : Type ℓ) → A ≃ A",
+    "names": [
+      "≃"
+    ],
+    "fingerprint": "8d9bf00d83769b82a067631852a4a6d0e291a2fa48a113cb837c01ba54a7a0d0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Equiv",
+      "name": "id_equiv"
+    },
+    "import": "from std.Equiv use id_equiv",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Equiv.Fiber-path@64",
+    "name": "Fiber-path",
+    "area": "Equiv",
+    "module": "std.Equiv",
+    "path": "antt/lib/src/Equiv.antt",
+    "line": 64,
+    "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} (I : Iso A B) {b : B} (fib₀ fib₁ : Fiber I.fun b) → fib₀ ≡ fib₁",
+    "names": [
+      "Fiber",
+      "Iso",
+      "std.Path.≡"
+    ],
+    "fingerprint": "e1b5285f5acb3c5c0ca68b901e95790d5843106d1c13814864629efdd667a1db",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Equiv",
+      "name": "Fiber-path"
+    },
+    "import": "from std.Equiv use Fiber-path",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Equiv.iso_to_equiv@79",
+    "name": "iso_to_equiv",
+    "area": "Equiv",
+    "module": "std.Equiv",
+    "path": "antt/lib/src/Equiv.antt",
+    "line": 79,
+    "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} → Iso A B → A ≃ B",
+    "names": [
+      "Iso",
+      "≃"
+    ],
+    "fingerprint": "218e90388db83526d41f00b32381d08a38ac41387cacab92b187144b2a548e5a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Equiv",
+      "name": "iso_to_equiv"
+    },
+    "import": "from std.Equiv use iso_to_equiv",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Equiv.inv_equiv@110",
+    "name": "inv_equiv",
+    "area": "Equiv",
+    "module": "std.Equiv",
+    "path": "antt/lib/src/Equiv.antt",
+    "line": 110,
+    "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} → A ≃ B → B ≃ A",
+    "names": [
+      "≃"
+    ],
+    "fingerprint": "051964bb38e55a525f8622990f30e850a34f0dd9de7b9d9866439fae5a1405d1",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Equiv",
+      "name": "inv_equiv"
+    },
+    "import": "from std.Equiv use inv_equiv",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Equiv.comp_equiv@113",
+    "name": "comp_equiv",
+    "area": "Equiv",
+    "module": "std.Equiv",
+    "path": "antt/lib/src/Equiv.antt",
+    "line": 113,
+    "statement": "{ℓ ℓ' ℓ''} → {A : Type ℓ} {B : Type ℓ'} {C : Type ℓ''} → A ≃ B → B ≃ C → A ≃ C",
+    "names": [
+      "≃"
+    ],
+    "fingerprint": "c57351a05b44608cf04ac5483a50c57241b0f9912f6bff8f489a52d859e70b2f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Equiv",
+      "name": "comp_equiv"
+    },
+    "import": "from std.Equiv use comp_equiv",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Equiv.fun_ext_equiv@119",
+    "name": "fun_ext_equiv",
+    "area": "Equiv",
+    "module": "std.Equiv",
+    "path": "antt/lib/src/Equiv.antt",
+    "line": 119,
+    "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) ≃ (f ≡ g)",
+    "names": [
+      "≃",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2b37ac3572b0f3d0fcf3633b54318f803dea968ebae8ec457420e9f8cb7d953f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Equiv",
+      "name": "fun_ext_equiv"
+    },
+    "import": "from std.Equiv use fun_ext_equiv",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Equiv.Σ_path_equiv@125",
+    "name": "Σ_path_equiv",
+    "area": "Equiv",
+    "module": "std.Equiv",
+    "path": "antt/lib/src/Equiv.antt",
+    "line": 125,
+    "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : A → Type ℓ'} {u v : (x : A) × B x} → ((p : u.0 ≡ v.0) × PathP (λ i. B (p i)) u.1 v.1) ≃ (u ≡ v)",
+    "names": [
+      "std.Path.PathP",
+      "×",
+      "≃",
+      "std.Path.≡"
+    ],
+    "fingerprint": "a9beec6ef1e91d3513ea66d7d7f80bea41b8156f655ceecf46990b4c07b52556",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Equiv",
+      "name": "Σ_path_equiv"
+    },
+    "import": "from std.Equiv use Σ_path_equiv",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Equiv.PathP-Iso-Path@150",
+    "name": "PathP-Iso-Path",
+    "area": "Equiv",
+    "module": "std.Equiv",
+    "path": "antt/lib/src/Equiv.antt",
+    "line": 150,
+    "statement": "{ℓ} → (A : 𝕀 → Type ℓ) (a : A 0) (b : A 1) → Iso (PathP A a b) (coe 0 1 (k. A k) a ≡ b)",
+    "names": [
+      "Iso",
+      "std.Path.PathP",
+      "coe",
+      "k",
+      "k.",
+      "std.Path.≡",
+      "𝕀"
+    ],
+    "fingerprint": "83355c22ca29c25fa124219a21b5559022f62d1f408c1e156dcc3cdad88a6f18",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Equiv",
+      "name": "PathP-Iso-Path"
+    },
+    "import": "from std.Equiv use PathP-Iso-Path",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Equiv.PathP≃Path@159",
+    "name": "PathP≃Path",
+    "area": "Equiv",
+    "module": "std.Equiv",
+    "path": "antt/lib/src/Equiv.antt",
+    "line": 159,
+    "statement": "{ℓ} → (A : 𝕀 → Type ℓ) (a : A 0) (b : A 1) → PathP A a b ≃ (coe 0 1 (k. A k) a ≡ b)",
+    "names": [
+      "std.Path.PathP",
+      "coe",
+      "k",
+      "k.",
+      "≃",
+      "std.Path.≡",
+      "𝕀"
+    ],
+    "fingerprint": "e523bca7dcf4c4e9db8d4a14b3237bce63bcda3a7c5d8f2f77982f793d66120e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Equiv",
+      "name": "PathP≃Path"
+    },
+    "import": "from std.Equiv use PathP≃Path",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Equiv.Σ_cong_equiv_snd@166",
+    "name": "Σ_cong_equiv_snd",
+    "area": "Equiv",
+    "module": "std.Equiv",
+    "path": "antt/lib/src/Equiv.antt",
+    "line": 166,
+    "statement": "{ℓ ℓ' ℓ''} → {A : Type ℓ} {B : A → Type ℓ'} {C : A → Type ℓ''} → ((x : A) → B x ≃ C x) → ((x : A) × B x) ≃ ((x : A) × C x)",
+    "names": [
+      "×",
+      "≃"
+    ],
+    "fingerprint": "519ceb7146251d9269e74505df755afe1440ffbde7f400e1f7f53e122dfbe7fe",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Equiv",
+      "name": "Σ_cong_equiv_snd"
+    },
+    "import": "from std.Equiv use Σ_cong_equiv_snd",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Equiv.Σ_cong_equiv_fst@183",
+    "name": "Σ_cong_equiv_fst",
+    "area": "Equiv",
+    "module": "std.Equiv",
+    "path": "antt/lib/src/Equiv.antt",
+    "line": 183,
+    "statement": "{ℓ ℓ' ℓ''} → {A : Type ℓ} {A' : Type ℓ'} (B : A' → Type ℓ'') (e : A ≃ A') → ((x : A) × B (e.0 x)) ≃ ((y : A') × B y)",
+    "names": [
+      "×",
+      "≃"
+    ],
+    "fingerprint": "30570fe6c9e1fdba79d6493ed5f439ce60c824a20f5b252ae9f09744dc46829b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Equiv",
+      "name": "Σ_cong_equiv_fst"
+    },
+    "import": "from std.Equiv use Σ_cong_equiv_fst",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Equiv.contr→prop@203",
+    "name": "contr→prop",
+    "area": "Equiv",
+    "module": "std.Equiv",
+    "path": "antt/lib/src/Equiv.antt",
+    "line": 203,
+    "statement": "{ℓ} → {A : Type ℓ} → IsContr A → IsProp A",
+    "names": [
+      "IsContr",
+      "IsProp"
+    ],
+    "fingerprint": "f29804db390695699bc7bd1dfc66cdfd7317a8c26809883a98e31d4f8283f6d8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Equiv",
+      "name": "contr→prop"
+    },
+    "import": "from std.Equiv use contr→prop",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Equiv.prop_square@208",
+    "name": "prop_square",
+    "area": "Equiv",
+    "module": "std.Equiv",
+    "path": "antt/lib/src/Equiv.antt",
+    "line": 208,
+    "statement": "{ℓ} → {A : Type ℓ} (h : IsProp A) (a : A) {l₀ l₁ r₀ r₁ : A} (l : l₀ ≡ l₁) (r : r₀ ≡ r₁) (b : l₀ ≡ r₀) (t : l₁ ≡ r₁) → PathP (λ j. l j ≡ r j) b t",
+    "names": [
+      "IsProp",
+      "std.Path.PathP",
+      "std.Path.≡"
+    ],
+    "fingerprint": "ddc23d595166609f783b7c68212f1971fa14bed40032aa49b1d56494e05b389b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "std.Equiv.IsContr-prop@222",
+    "name": "IsContr-prop",
+    "area": "Equiv",
+    "module": "std.Equiv",
+    "path": "antt/lib/src/Equiv.antt",
+    "line": 222,
+    "statement": "{ℓ} → {A : Type ℓ} → IsProp (IsContr A)",
+    "names": [
+      "IsContr",
+      "IsProp"
+    ],
+    "fingerprint": "b608353d468ef67eda820b32da1eea1c41628db99fc8a5fa1c251e0d6830cccf",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Equiv",
+      "name": "IsContr-prop"
+    },
+    "import": "from std.Equiv use IsContr-prop",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Equiv.IsEquiv-prop@229",
+    "name": "IsEquiv-prop",
+    "area": "Equiv",
+    "module": "std.Equiv",
+    "path": "antt/lib/src/Equiv.antt",
+    "line": 229,
+    "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} (f : A → B) → IsProp (IsEquiv f)",
+    "names": [
+      "IsEquiv",
+      "IsProp"
+    ],
+    "fingerprint": "8607e933d30db79ad4f6ded04e450be7eb916caad3ac4d357769ff0552a52e2a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Equiv",
+      "name": "IsEquiv-prop"
+    },
+    "import": "from std.Equiv use IsEquiv-prop",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Equiv.equiv_eq@232",
+    "name": "equiv_eq",
+    "area": "Equiv",
+    "module": "std.Equiv",
+    "path": "antt/lib/src/Equiv.antt",
+    "line": 232,
+    "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} {e f : A ≃ B} → e.0 ≡ f.0 → e ≡ f",
+    "names": [
+      "≃",
+      "std.Path.≡"
+    ],
+    "fingerprint": "29d3fadfee3c4db4cfc349b516c060f3787e205754e97cad7954c6df1cf6e6b8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Equiv",
+      "name": "equiv_eq"
+    },
+    "import": "from std.Equiv use equiv_eq",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Equiv.prop→contr_path@248",
+    "name": "prop→contr_path",
+    "area": "Equiv",
+    "module": "std.Equiv",
+    "path": "antt/lib/src/Equiv.antt",
+    "line": 248,
+    "statement": "{ℓ} → {A : Type ℓ} → IsProp A → (x y : A) → IsContr (x ≡ y)",
+    "names": [
+      "IsContr",
+      "IsProp",
+      "std.Path.≡"
+    ],
+    "fingerprint": "ea8679b999875493d442cb7bdcdd6c04cc77a1f542f601729d876cd02c6aff97",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Equiv",
+      "name": "prop→contr_path"
+    },
+    "import": "from std.Equiv use prop→contr_path",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Equiv.contr→contr_path@251",
+    "name": "contr→contr_path",
+    "area": "Equiv",
+    "module": "std.Equiv",
+    "path": "antt/lib/src/Equiv.antt",
+    "line": 251,
+    "statement": "{ℓ} → {A : Type ℓ} → IsContr A → (x y : A) → IsContr (x ≡ y)",
+    "names": [
+      "IsContr",
+      "std.Path.≡"
+    ],
+    "fingerprint": "73c91adbaf5a93606cc3e908ecd0d106271e260cd8b49abe801b8f34bc4b41a2",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream",
+    "publicRoute": {
+      "module": "std.Equiv",
+      "name": "contr→contr_path"
+    },
+    "import": "from std.Equiv use contr→contr_path",
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "id": "std.Equiv.from_image@278",
+    "name": "from_image",
+    "area": "Equiv",
+    "module": "std.Equiv",
+    "path": "antt/lib/src/Equiv.antt",
+    "line": 278,
+    "statement": "{ℓ ℓ' ℓ''} {T : Type ℓ} {P : T → Type ℓ'} {Q : T → Type ℓ''} (f : (t : T) → P t → Q t) (cP : IsContr ((t : T) × P t)) (cQ : IsContr ((t : T) × Q t)) → (z : (t : T) × Q t) → image ≡ z",
+    "names": [
+      "IsContr",
+      "std.Equiv.image",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "0ac69bc14567a48df2da793694350b2cf264277799d1bed00d07621ab2a440c5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  },
+  {
+    "id": "std.Equiv.back-image@284",
+    "name": "back-image",
+    "area": "Equiv",
+    "module": "std.Equiv",
+    "path": "antt/lib/src/Equiv.antt",
+    "line": 284,
+    "statement": "{ℓ ℓ' ℓ''} {T : Type ℓ} {P : T → Type ℓ'} {Q : T → Type ℓ''} (f : (t : T) → P t → Q t) (cP : IsContr ((t : T) × P t)) (cQ : IsContr ((t : T) × Q t)) → back image ≡ cP.0.1",
+    "names": [
+      "IsContr",
+      "back",
+      "std.Equiv.image",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "089ebeffbc8ab2e9bef8ba01a499c4a3c33f48eecf2e3f04f75f44e8f391a3a4",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": {},
+    "sources": [],
+    "also_proved_by": 0,
+    "home": "upstream-hidden"
+  }
+]
