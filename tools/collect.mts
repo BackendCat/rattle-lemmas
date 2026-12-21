@@ -1,0 +1,108 @@
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { parseArgs } from "node:util";
+import { group } from "./candidates.mts";
+import { scanTree, withClone, type Scan } from "./corpus.mts";
+import { discover, github, stamp, validateRepo, type Push } from "./github.mts";
+import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts";
+import { readIndex } from "./query.mts";
+import { initial, record, schedule, type State } from "./state.mts";
+
+const { values } = parseArgs({ options: { seed: { type: "string" }, landscape: { type: "string" } } });
+const cache = join(root, ".cache/harvest.json");
+const queue = join(root, "data/queue.json");
+mkdirSync(join(root, ".cache"), { recursive: true });
+const state = existsSync(cache) ? readJson<State>(cache) : initial();
+const cards = readIndex();
+
+function write(path: string, data: unknown, indent?: number) {
+  const temporary = path + "." + process.pid;
+  writeFileSync(temporary, JSON.stringify(data, null, indent) + "\n");
+  renameSync(temporary, path);
+}
+
+verifyCheckout();
+const tree = execFileSync("git", ["ls-tree", "-r", upstream], { cwd: checkout, encoding: "utf8", maxBuffer: 64 << 20 });
+const pinned = new Set(tree.split("\n").filter(line => line.endsWith(".antt")).map(line => line.slice(12, 52)));
+function families() {
+  return group(Object.values(state.seen).flatMap(row => row.candidates), cards);
+}
+
+// Import the previous sample from its local Git objects, without a GitHub request.
+if (values.seed) {
+  if (existsSync(cache)) throw new Error("Cannot seed an existing harvest");
+  const sample = readJson<(Push & { rev: string })[]>(join(values.seed, "sample.json"));
+  for (const row of sample) {
+    const directory = join(values.seed, "clones", validateRepo(row.repo).replace("/", "__"));
+    record(state, row, scanTree(directory, row.repo, row.rev, pinned));
+  }
+  state.baseline = families().map(row => row.fingerprint);
+  write(cache, state);
+  console.log("Seeded", sample.length, "heads and", state.baseline.length, "repeated fingerprints");
+  process.exit(0);
+}
+
+const local = new Map<string, { pushed: string; commit: string }>();
+if (values.landscape) {
+  const pushes = readJson<{ fullName: string; pushedAt: string }[]>(
+    join(values.landscape, "clones/.landscape-search.json"));
+  const dates = new Map(pushes.map(p => [p.fullName, p.pushedAt]));
+  const text = readFileSync(join(values.landscape, "landscape.md"), "utf8");
+  for (const [, repo, commit] of text.matchAll(/github\.com\/([\w.-]+\/[\w.-]+)\/tree\/([a-f0-9]{40})/g)) {
+    const pushed = dates.get(repo);
+    if (pushed) local.set(repo, { pushed, commit });
+  }
+}
+
+const until = stamp(Date.now());
+const found = await discover(state.since, until);
+const batch = schedule(state, found, until);
+write(cache, state);
+console.log("Discovered", found.length, "repos through", until, "pending", state.pending.length);
+const updated: Scan[] = [];
+let reused = 0, cloned = 0, unchanged = 0;
+async function scan(push: Push) {
+  const { repo, pushed } = push;
+  const previous = state.seen[repo.toLowerCase()];
+  const cached = local.get(repo);
+  if (cached?.pushed === pushed && values.landscape) {
+    reused++;
+    return scanTree(join(values.landscape, "clones", repo.replace("/", "__")), repo, cached.commit, pinned);
+  }
+  if (previous) {
+    const response = await github("repos/" + validateRepo(repo) + "/commits/HEAD", "application/vnd.github.sha");
+    if ((await response.text()).trim() === previous.commit) return previous;
+  }
+  cloned++;
+  return withClone(repo, (directory, commit) => scanTree(directory, repo, commit, pinned));
+}
+
+const failures: string[] = [];
+for (let i = 0; i < batch.length; i += 2) {
+  const pair = batch.slice(i, i + 2);
+  const scans = await Promise.allSettled(pair.map(scan));
+  for (const [j, result] of scans.entries()) {
+    const push = pair[j];
+    if (result.status === "rejected") {
+      failures.push(push.repo);
+      console.error("Pending retry:", push.repo, result.reason.message.split("\n")[0]);
+    } else if (record(state, push, result.value)) updated.push(result.value);
+    else unchanged++;
+  }
+  write(cache, state);
+  if ((i + pair.length) % 20 === 0) console.log(i + pair.length, "of", batch.length);
+}
+const baseline = new Set(state.baseline);
+const rows = families().filter(row => !baseline.has(row.fingerprint));
+write(queue, rows, 2);
+console.log({ seen: batch.length, changed: updated.length, unchanged, reused, cloned, failures: failures.length,
+  pending: state.pending.length, files: updated.reduce((n, r) => n + r.files, 0),
+  candidates: updated.reduce((n, r) => n + r.candidates.length, 0), families: rows.length });
+for (const status of ["new", "upstream", "registry", "link-only"]) {
+  console.log(status, rows.filter(row => row.status === status).length);
+}
+for (const reason of new Set(updated.flatMap(row => row.skipped.map(file => file.reason)))) {
+  console.log(reason, updated.flatMap(row => row.skipped).filter(file => file.reason === reason).length);
+}
+if (failures.length) process.exitCode = 1;

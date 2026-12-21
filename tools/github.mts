@@ -1,0 +1,107 @@
+import { setTimeout as sleep } from "node:timers/promises";
+
+export interface Push {
+  repo: string;
+  pushed: string;
+}
+
+export function validateRepo(repo: string) {
+  if (!/^[\w-]+\/(?!\.+$)[\w.-]+$/.test(repo)) throw new Error("Invalid GitHub repository");
+  return repo;
+}
+
+export function retryTime(headers: Headers, now: number) {
+  const wait = headers.get("retry-after");
+  const retry = wait && !/^\d+$/.test(wait) ? Date.parse(wait) : now + Number(wait) * 1000;
+  const reset = headers.get("x-ratelimit-remaining") === "0"
+    ? Number(headers.get("x-ratelimit-reset")) * 1000 + 1000 : 0;
+  return Math.max(now, retry || 0, reset);
+}
+
+let resume = 0;
+
+// All API reads are serialized, including pages and rate limit retries.
+let requests = Promise.resolve();
+export function github(path: string, accept = "application/vnd.github+json") {
+  const next = requests.then(() => request(path, accept));
+  requests = next.then(() => {}, () => {});
+  return next;
+}
+
+async function request(path: string, accept: string) {
+  const token = process.env.GITHUB_TOKEN;
+  if (!token) throw new Error("GITHUB_TOKEN required");
+  for (let attempt = 0; ; attempt++) {
+    if (resume > Date.now()) await sleep(resume - Date.now());
+    const response = await fetch("https://api.github.com/" + path, {
+      headers: { Authorization: "Bearer " + token, Accept: accept, "User-Agent": "rattle-lemmas" },
+      redirect: "error", signal: AbortSignal.timeout(60000),
+    }).catch(() => undefined);
+    if (response) {
+      resume = retryTime(response.headers, Date.now());
+      if (response.ok) return response;
+      await response.body?.cancel();
+      if (![403, 429].includes(response.status) && response.status < 500) {
+        throw new Error("GitHub HTTP " + response.status + " for " + path);
+      }
+    }
+    if (attempt >= 4) throw new Error("GitHub retries exhausted for " + path);
+    const throttled = response?.status === 403 || response?.status === 429;
+    resume = Math.max(resume, Date.now() + (throttled ? 60000 : 2000) * 2 ** attempt);
+  }
+}
+
+interface Repository {
+  full_name: string;
+  pushed_at: string;
+  private: boolean;
+}
+
+const queries = ["rattle", "Rattle AnTT in:readme", '"anthropics/rattle" in:readme', "topic:rattle"];
+// The landscape also tracks selected forks omitted by default from search.
+const extra = [
+  "ari92p/rattle-arm64", "bruce3401/rattle-arm64", "i098/rattle.wasm", "irvinebroque/rattle",
+  "New1Direction/rattle", "openrattleorg/rattle", "orbitalronin94/rattle", "pmarreck/rattle",
+  "punnerud/rattle-macos", "Ralpberry-Labs/rattle", "rattlelang/rattle", "RattleSolana/boros",
+  "s-0-a-r/rattle-macos", "SamG-Coder/rattle", "wcygan/rattle", "xymoxy/rattle", "zwade/antt-vscode",
+  "zwade/rattle", "LJ-XRPL/challenger",
+];
+
+export function stamp(ms: number) {
+  return new Date(ms).toISOString().slice(0, 19) + "Z";
+}
+
+export async function discover(since: string, until: string) {
+  const found = new Map<string, Push>();
+  function remember({ full_name, pushed_at, private: restricted }: Repository) {
+    if (restricted !== false || !pushed_at || pushed_at < since || pushed_at > until) return;
+    const key = validateRepo(full_name).toLowerCase();
+    if (key !== "anthropics/rattle") found.set(key, { repo: full_name, pushed: pushed_at });
+  }
+  async function search(query: string, first: number, last: number): Promise<void> {
+    const range = stamp(first) + ".." + stamp(last);
+    const q = encodeURIComponent(query + " is:public created:>=2026-12-17 pushed:" + range);
+    for (let page = 1; ; page++) {
+      const response = await github("search/repositories?q=" + q + "&per_page=100&page=" + page);
+      const result: { items: Repository[]; total_count: number; incomplete_results: boolean } = await response.json();
+      if (result.incomplete_results || result.total_count > 1000) {
+        if (last <= first) throw new Error("Incomplete GitHub search for " + range);
+        const mid = Math.floor((first + last) / 2000) * 1000;
+        await search(query, first, mid);
+        await search(query, mid + 1000, last);
+        return;
+      }
+      result.items.forEach(remember);
+      if (page * 100 >= result.total_count) return;
+    }
+  }
+  for (const query of queries) await search(query, Date.parse(since), Date.parse(until));
+  for (const repo of extra) {
+    if (found.has(repo.toLowerCase())) continue;
+    const response = await github("repos/" + repo).catch(error => {
+      if (!String(error).includes("HTTP 404")) throw error;
+    });
+    if (response) remember(await response.json());
+  }
+  return [...found.values()];
+}
