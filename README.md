@@ -56,8 +56,9 @@ Abbreviated:
   `link-only`. A `tactic` card carries the checked proof line and its imports;
   the others carry an `import` line.
 - `status: accepted` means the checker ran this answer at the pinned revision.
-  `unchecked` on an upstream card means the import route was read from the
-  source tree, not run.
+  `inferred` on an upstream card means the import route was read from the
+  source tree, not run. Hidden and link-only cards have no public import, and
+  their evidence is `unchecked`.
 - `also_proved_by` counts the distinct owners whose repositories prove it.
 - When nothing matches well, the answer says so (`No confident match`) and lists
   the closest hits separately, instead of passing them off as answers.
