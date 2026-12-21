@@ -1,0 +1,49 @@
+{
+  "id": "list.extend_prefix",
+  "name": "extend_prefix",
+  "area": "List",
+  "module": "rattle_lemmas.List",
+  "line": 94,
+  "statement": "(bytes : List ℕ) (start end : ℕ) → start ≤ end → take start bytes ++ drop start (take end bytes) ≡ take end bytes",
+  "names": [
+    "std.List.++",
+    "std.List.List",
+    "native.List.drop",
+    "native.List.take",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡",
+    "Prim.Native.Nat.≤"
+  ],
+  "fingerprint": "6384d44c99dc789f708e4e2153be008678c95c4167bf9239c85622cd3c2fcff9",
+  "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "home": "registry",
+  "family": "harvest.6384d44c99dc789f708e4e2153be008678c95c4167bf9239c85622cd3c2fcff9",
+  "publicRoute": {
+    "module": "rattle_lemmas.List",
+    "name": "extend_prefix"
+  },
+  "import": "from rattle_lemmas.List use extend_prefix",
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": {
+    "3237c14": "accepted"
+  },
+  "sources": [
+    {
+      "repo": "3vilM33pl3/rattle-sctp",
+      "commit": "9cae3a569b7ade15b8910ea41f4deba12737a8b3",
+      "path": "rattle/library/sctp_control/specs/Lib.antt",
+      "line": 55,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "mikolalysenko/ratdis",
+      "path": "specs/Codec.antt",
+      "commit": "8737aa7f76fc2e4756281ce4e940e79b63349995",
+      "licence": null,
+      "line": 238
+    }
+  ],
+  "also_proved_by": 2
+}

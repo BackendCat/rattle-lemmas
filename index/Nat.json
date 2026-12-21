@@ -15975,11 +15975,102 @@
     }
   },
   {
+    "id": "harvest.08ba1ec55ecccc02c5e5c1e1f4543487ba230c17bc195c1f13fbf0dccef43e21",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(a b : ℕ) → gcd b (a % b) ≡ gcd a b",
+    "names": [
+      "Prim.Native.Nat.%",
+      "native.Gcd.gcd",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "08ba1ec55ecccc02c5e5c1e1f4543487ba230c17bc195c1f13fbf0dccef43e21",
+    "sources": [
+      {
+        "repo": "ndokutovich/definitely-proved",
+        "path": "ports/use-arithmetic/proofs/Lib.antt",
+        "commit": "130ecf79951e754cdb097b771a75b377f41b0a09",
+        "licence": "Apache-2.0",
+        "line": 16
+      },
+      {
+        "repo": "jiayaoqijia/num-bigint-rattle",
+        "path": "num_bigint/lemmas/Divisors.antt",
+        "commit": "3e3c03df4f7bd8861b09ac89dc5d1764797c4ff8",
+        "licence": "GPL-3.0-only",
+        "line": 37
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/movie/proofs/Time.antt",
+        "commit": "48892d4de4e88e8f7e80ab6ce6b042b70ac29b25",
+        "licence": null,
+        "line": 33
+      }
+    ],
+    "witness": 0,
+    "also_proved_by": 3,
+    "name": "harvest.08ba1ec55ecccc02c5e5c1e1f4543487ba230c17bc195c1f13fbf0dccef43e21",
+    "checked": {},
+    "area": "Nat",
+    "home": "none",
+    "registry": "nat.gcd_step"
+  },
+  {
+    "id": "harvest.2a2a7ddd8269ae50fcc7137c60418c4dae48827e62a6eaa0d727d8df78587c33",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(a m k : ℕ) → a ^ (m * k) ≡ (a ^ m) ^ k",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2a2a7ddd8269ae50fcc7137c60418c4dae48827e62a6eaa0d727d8df78587c33",
+    "sources": [
+      {
+        "repo": "bigthonk/exograph",
+        "path": "rattle/rt/crates/exo_x25519/proofs/Pratt.antt",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "licence": "Apache-2.0",
+        "line": 32
+      },
+      {
+        "repo": "bigthonk/exograph",
+        "path": "rattle/rt/crates/exo_ecdsa/proofs/Pocklington.antt",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "licence": "Apache-2.0",
+        "line": 29
+      },
+      {
+        "repo": "jiayaoqijia/num-traits-rattle",
+        "path": "num_traits/proofs/Powers.antt",
+        "commit": "a5fde3a01be8c9fd695b779a59857d39540c82bf",
+        "licence": "GPL-3.0-only",
+        "line": 24
+      },
+      {
+        "repo": "jiayaoqijia/num-bigint-rattle",
+        "path": "digits/lemmas/Places.antt",
+        "commit": "3e3c03df4f7bd8861b09ac89dc5d1764797c4ff8",
+        "licence": "GPL-3.0-only",
+        "line": 150
+      }
+    ],
+    "witness": 0,
+    "also_proved_by": 2,
+    "name": "harvest.2a2a7ddd8269ae50fcc7137c60418c4dae48827e62a6eaa0d727d8df78587c33",
+    "checked": {},
+    "area": "Nat",
+    "home": "none",
+    "registry": "nat.pow-mul"
+  },
+  {
     "id": "nat.cases_lt",
     "name": "cases_lt",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 17,
+    "line": 20,
     "statement": "(a b : ℕ) → (a < b) ⊎ (b ≤ a)",
     "names": [
       "Prim.Native.Nat.<",
@@ -16082,7 +16173,7 @@
     "name": "three_ways",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 20,
+    "line": 23,
     "statement": "(m n : ℕ) → m < n ⊎ ((m ≡ n) ⊎ n < m)",
     "names": [
       "Prim.Native.Nat.<",
@@ -16150,7 +16241,7 @@
     "name": "mod-pow-mod",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 29,
+    "line": 32,
     "statement": "(limit base n : ℕ) → (base % limit) ^ n % limit ≡ base ^ n % limit",
     "names": [
       "Prim.Native.Nat.%",
@@ -16211,7 +16302,7 @@
     "name": "one_more_unit",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 39,
+    "line": 42,
     "statement": "(unit i j : ℕ) → i < j → i * unit + unit ≤ j * unit",
     "names": [
       "Prim.Native.Nat.*",
@@ -16266,7 +16357,7 @@
     "name": "below_or_same",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 44,
+    "line": 47,
     "statement": "(j i : ℕ) → j < suc i → (j < i) ⊎ (j ≡ i)",
     "names": [
       "Prim.Native.Nat.<",
@@ -16321,7 +16412,7 @@
     "name": "order",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 47,
+    "line": 50,
     "statement": "(a b : ℕ) → (a ≤ b) ⊎ (b < a)",
     "names": [
       "Prim.Native.Nat.<",
@@ -16366,6 +16457,119 @@
         "line": 49,
         "commit": "2ad3f67a1a4fff5af8e98690dda6ec81a1850826",
         "licence": "GPL-3.0-only"
+      }
+    ],
+    "also_proved_by": 2
+  },
+  {
+    "id": "nat.gcd_step",
+    "name": "gcd_step",
+    "area": "Nat",
+    "module": "rattle_lemmas.Nat",
+    "line": 54,
+    "statement": "(a b : ℕ) → gcd b (a % b) ≡ gcd a b",
+    "names": [
+      "Prim.Native.Nat.%",
+      "native.Gcd.gcd",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "08ba1ec55ecccc02c5e5c1e1f4543487ba230c17bc195c1f13fbf0dccef43e21",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "home": "registry",
+    "family": "harvest.08ba1ec55ecccc02c5e5c1e1f4543487ba230c17bc195c1f13fbf0dccef43e21",
+    "publicRoute": {
+      "module": "rattle_lemmas.Nat",
+      "name": "gcd_step"
+    },
+    "import": "from rattle_lemmas.Nat use gcd_step",
+    "mount": {
+      "rattle_lemmas": "."
+    },
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "sources": [
+      {
+        "repo": "ndokutovich/definitely-proved",
+        "commit": "130ecf79951e754cdb097b771a75b377f41b0a09",
+        "path": "ports/use-arithmetic/proofs/Lib.antt",
+        "line": 16,
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "jiayaoqijia/num-bigint-rattle",
+        "path": "num_bigint/lemmas/Divisors.antt",
+        "commit": "3e3c03df4f7bd8861b09ac89dc5d1764797c4ff8",
+        "licence": "GPL-3.0-only",
+        "line": 37
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/movie/proofs/Time.antt",
+        "commit": "48892d4de4e88e8f7e80ab6ce6b042b70ac29b25",
+        "licence": null,
+        "line": 33
+      }
+    ],
+    "also_proved_by": 3
+  },
+  {
+    "id": "nat.pow-mul",
+    "name": "pow-mul",
+    "area": "Nat",
+    "module": "rattle_lemmas.Nat",
+    "line": 64,
+    "statement": "(a m k : ℕ) → a ^ (m * k) ≡ (a ^ m) ^ k",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2a2a7ddd8269ae50fcc7137c60418c4dae48827e62a6eaa0d727d8df78587c33",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "home": "registry",
+    "family": "harvest.2a2a7ddd8269ae50fcc7137c60418c4dae48827e62a6eaa0d727d8df78587c33",
+    "publicRoute": {
+      "module": "rattle_lemmas.Nat",
+      "name": "pow-mul"
+    },
+    "import": "from rattle_lemmas.Nat use pow-mul",
+    "mount": {
+      "rattle_lemmas": "."
+    },
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "sources": [
+      {
+        "repo": "bigthonk/exograph",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "path": "rattle/rt/crates/exo_x25519/proofs/Pratt.antt",
+        "line": 32,
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "bigthonk/exograph",
+        "path": "rattle/rt/crates/exo_ecdsa/proofs/Pocklington.antt",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "licence": "Apache-2.0",
+        "line": 29
+      },
+      {
+        "repo": "jiayaoqijia/num-traits-rattle",
+        "path": "num_traits/proofs/Powers.antt",
+        "commit": "a5fde3a01be8c9fd695b779a59857d39540c82bf",
+        "licence": "GPL-3.0-only",
+        "line": 24
+      },
+      {
+        "repo": "jiayaoqijia/num-bigint-rattle",
+        "path": "digits/lemmas/Places.antt",
+        "commit": "3e3c03df4f7bd8861b09ac89dc5d1764797c4ff8",
+        "licence": "GPL-3.0-only",
+        "line": 150
       }
     ],
     "also_proved_by": 2

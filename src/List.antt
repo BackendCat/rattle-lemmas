@@ -8,6 +8,10 @@
 -- rattle/library/std/proofs/Integer.antt
 -- rattle/library/core/proofs/Sequences/Slice/Cutting.antt
 
+from std.Option use none-ne-some, some-injective
+from native.List use replicate
+from native.List use take-append-drop
+from std.Path use sym
 from native.List use get_or
 from native.List use get_elem?
 from std.Option use some
@@ -85,3 +89,28 @@ pub get_or_at {ℓ} : {A : Type ℓ} (l : List A) (i : ℕ) (v d : A) → get_el
 get_or_at [] i v d h = grind
 get_or_at (x ∷ xs) zero v d h = grind
 get_or_at (x ∷ xs) (suc i) v d h = get_or_at xs i v d h
+
+-- Author: 3vilM33pl3/rattle-sctp 9cae3a569b7ade15b8910ea41f4deba12737a8b3 rattle/library/sctp_control/specs/Lib.antt (line 55, Apache-2.0)
+pub extend_prefix : (bytes : List ℕ) (start end : ℕ) → start ≤ end →
+    take start bytes ++ drop start (take end bytes) ≡ take end bytes
+extend_prefix bytes start end ordered =
+    let same = take-take start end bytes ∙ ap (λ n. take n bytes) (min-eq_left ordered) in
+    ap (λ xs. xs ++ drop start (take end bytes)) (sym same)
+        ∙ take-append-drop start (take end bytes)
+
+-- Author: aeyakovenko/svm-antt 0257302fc7e4acd4704ca69f3fd8af4973deaf75 src/Bytes.antt (line 65, Apache-2.0)
+pub get_or-zeros : (L o : ℕ) → get_or (replicate L zero) o zero ≡ zero
+unfolding replicate
+get_or-zeros zero o = refl
+get_or-zeros (suc L) zero = refl
+get_or-zeros (suc L) (suc o) = get_or-zeros L o
+
+-- Author: scadastrangelove/rattle-in-peace 038168b6a831985e5207c03d1d59645c70310be6 companion/runs/K2-length/author-2/proofs-post/Decimal.antt (line 194, Apache-2.0)
+pub read-at : (xs : List ℕ) (i x : ℕ)
+    → get_elem? xs i ≡ some x
+    → (i < length xs) × (get_or xs i 0 ≡ x)
+read-at [] i x e = absurd (none-ne-some x e)
+read-at (y ∷ ys) zero x e = (omega, some-injective y x e)
+read-at (y ∷ ys) (suc i) x e =
+  let rest = read-at ys i x e in
+  (omega rest.0, rest.1)

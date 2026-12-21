@@ -3,7 +3,7 @@
   "name": "order",
   "area": "Nat",
   "module": "rattle_lemmas.Nat",
-  "line": 47,
+  "line": 50,
   "statement": "(a b : ℕ) → (a ≤ b) ⊎ (b < a)",
   "names": [
     "Prim.Native.Nat.<",

@@ -1,0 +1,58 @@
+{
+  "id": "list.read-at",
+  "name": "read-at",
+  "area": "List",
+  "module": "rattle_lemmas.List",
+  "line": 109,
+  "statement": "(xs : List ℕ) (i x : ℕ) → get_elem? xs i ≡ some x → (i < length xs) × (get_or xs i 0 ≡ x)",
+  "names": [
+    "Prim.Native.Nat.<",
+    "std.List.List",
+    "native.List.get_elem?",
+    "native.List.get_or",
+    "native.List.length",
+    "std.Option.some",
+    "×",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "b5f21c8810943f3ecc16271d06ac7e0c0d7c900a63223e649fdf7e35fc78fc80",
+  "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "home": "registry",
+  "family": "harvest.b5f21c8810943f3ecc16271d06ac7e0c0d7c900a63223e649fdf7e35fc78fc80",
+  "publicRoute": {
+    "module": "rattle_lemmas.List",
+    "name": "read-at"
+  },
+  "import": "from rattle_lemmas.List use read-at",
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": {
+    "3237c14": "accepted"
+  },
+  "sources": [
+    {
+      "repo": "scadastrangelove/rattle-in-peace",
+      "commit": "038168b6a831985e5207c03d1d59645c70310be6",
+      "path": "companion/runs/K2-length/author-2/proofs-post/Decimal.antt",
+      "line": 194,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "scadastrangelove/rattle-in-peace",
+      "path": "companion/runs/K2-length/author-2/proofs/Decimal.antt",
+      "commit": "038168b6a831985e5207c03d1d59645c70310be6",
+      "licence": "Apache-2.0",
+      "line": 194
+    },
+    {
+      "repo": "mmurshed/biginteger-rattle",
+      "path": "mul/specs/States.antt",
+      "commit": "23d5fac173aad53d96fad862c31412243e30dcb2",
+      "licence": "MIT",
+      "line": 35
+    }
+  ],
+  "also_proved_by": 2
+}

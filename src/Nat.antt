@@ -8,6 +8,9 @@
 -- rattle/library/core/specs/Lemmas/Traits/Listing/Results.antt
 -- rattle/library/core/proofs/Numbers/Elementary/Nearest/Powers.antt
 
+from native.Nat use pow-add, pow-suc
+from native.Nat use dvd-mod_iff, dvd_antisymm
+from native.Gcd use gcd, gcd-dvd_left, gcd-dvd_right, dvd-gcd
 from Prim.Native.Nat use suc, zero, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌<◌, ◌^◌, ◌≤◌
 from native.Decide use dec_le
 from native.Nat use add-mul, mod-mul-mod, mul-le-mul_right, mul-mod-mod, pow-succ', pow-zero
@@ -46,3 +49,22 @@ below_or_same _ _ below = grind only below
 
 pub order : (a b : ℕ) → (a ≤ b) ⊎ (b < a)
 order a b = elim (dec_le a b) [ yes h ↦ inl h | no h ↦ inr (omega only h) ]
+
+-- Author: ndokutovich/definitely-proved 130ecf79951e754cdb097b771a75b377f41b0a09 ports/use-arithmetic/proofs/Lib.antt (line 16, Apache-2.0)
+pub gcd_step : (a b : ℕ) → gcd b (a % b) ≡ gcd a b
+gcd_step a b = dvd_antisymm
+  (dvd-gcd (gcd b (a % b)) a b
+    ((dvd-mod_iff (gcd b (a % b)) (gcd-dvd_left b (a % b))).0 (gcd-dvd_right b (a % b)))
+    (gcd-dvd_left b (a % b)))
+  (dvd-gcd (gcd a b) b (a % b)
+    (gcd-dvd_right a b)
+    ((dvd-mod_iff (gcd a b) (gcd-dvd_right a b)).1 (gcd-dvd_left a b)))
+
+-- Author: bigthonk/exograph 814532774a27b2a352b0b5467f7a15168a7f0cc6 rattle/rt/crates/exo_x25519/proofs/Pratt.antt (line 32, Apache-2.0)
+pub pow-mul : (a m k : ℕ) → a ^ (m * k) ≡ (a ^ m) ^ k
+pow-mul a m zero =
+  let e : m * zero ≡ zero = omega in ap (λ t. a ^ t) e ∙ pow-zero a ∙ sym (pow-zero (a ^ m))
+pow-mul a m (suc k) =
+  let e : m * suc k ≡ m * k + m = omega in
+  ap (λ t. a ^ t) e ∙ pow-add a (m * k) m ∙ ap (λ t. t * a ^ m) (pow-mul a m k)
+    ∙ sym (pow-suc (a ^ m) k)
