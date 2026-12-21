@@ -16,7 +16,7 @@ function originalPath(path: string): string {
   return originalPaths.get(path)!;
 }
 
-function sourceLink(card: Lemma): string {
+function sourceLink(card: Lemma | Answer): string {
   if ("family" in card) {
     return "[" + code(card.name) + "](../src/" + card.area + ".antt#L" + card.line + ")";
   }
@@ -48,11 +48,14 @@ function markdown(areas: [string, Lemma[]][]): string {
   for (const [area, cards] of areas) {
     lines.push("## " + area, "", "| Name | Home | Import or proof | Statement | Owners |", "|---|---|---|---|---:|");
     for (const card of cards) {
-      const lines = "proof" in card ? [...card.imports, ...(card.unfold ? ["unfolding " + card.unfold] : []), card.proof]
-        : card.import ? [card.import] : [];
-      const route = lines.map(code).join("<br>") || "-";
-      const statement = card.statement ? code(card.statement) : "Link only";
-      lines.push("| " + [sourceLink(card), card.home, route, statement, card.also_proved_by].join(" | ") + " |");
+      const applications = "applications" in card ? card.applications ?? [] : [];
+      for (const item of [card, ...applications]) {
+        const steps = "proof" in item ? [...item.imports, ...(item.unfold ? ["unfolding " + item.unfold] : []), item.proof]
+          : item.import ? [item.import] : [];
+        const route = steps.map(code).join("<br>") || "-";
+        const statement = item.statement ? code(item.statement) : "Link only";
+        lines.push("| " + [sourceLink(item), item.home, route, statement, item.also_proved_by].join(" | ") + " |");
+      }
     }
     lines.push("");
   }
@@ -61,7 +64,18 @@ function markdown(areas: [string, Lemma[]][]): string {
 
 export function writeIndex(declarations: Upstream[], projects: ReturnType<typeof indexUpstream>["projects"],
     families: Family[], registry: Registry[], answers: Answer[]) {
-  const areas = groupByArea([...declarations, ...families, ...registry, ...answers]);
+  const targets = new Map([...declarations, ...registry].map(card => [card.id, card]));
+  const cards: Lemma[] = [...declarations, ...families, ...registry];
+  for (const answer of answers) {
+    if (answer.home === "tactic") {
+      cards.push(answer);
+      continue;
+    }
+    const target = targets.get(answer.target);
+    if (!target?.import) throw new Error("Missing declaration " + answer.target);
+    (target.applications ??= []).push(answer);
+  }
+  const areas = groupByArea(cards);
   const directory = join(root, "index");
   mkdirSync(directory, { recursive: true });
   for (const [area, cards] of areas) {

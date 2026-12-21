@@ -4306,7 +4306,103 @@
     "import": "from Rattle.std.specs.Lemmas.Streams use at_offset",
     "mount": {
       "Rattle.std.specs": "rattle/library/std/specs"
-    }
+    },
+    "applications": [
+      {
+        "id": "answer.9e64e3f9225bc8c614fe3908a5b192dac27ee5da080b9adb1b2088286bc22744",
+        "name": "at_shift",
+        "area": "List",
+        "statement": "(l : List ℕ) (s k : ℕ) → get_elem? (drop s l) k ≡ get_elem? l (s + k)",
+        "names": [
+          "RattleGenerated.Prelude.+",
+          "RattleGenerated.Prelude.List",
+          "RattleGenerated.Prelude.drop",
+          "native.List.get_elem?",
+          "RattleGenerated.Prelude.ℕ",
+          "RattleGenerated.Prelude.≡"
+        ],
+        "fingerprint": "9e64e3f9225bc8c614fe3908a5b192dac27ee5da080b9adb1b2088286bc22744",
+        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "sources": [
+          {
+            "repo": "LJ-XRPL/challenger",
+            "path": "experimental/rattle/xrpl-base58-rattle/proofs/Digits.antt",
+            "commit": "86386b7f4b98ec2155e551c5e779339d6d8e7527",
+            "licence": "MIT",
+            "line": 265
+          },
+          {
+            "repo": "LJ-XRPL/challenger",
+            "path": "experimental/rattle/xrpl-light-rattle/proofs/MerkleLemmas.antt",
+            "commit": "86386b7f4b98ec2155e551c5e779339d6d8e7527",
+            "licence": "MIT",
+            "line": 92
+          },
+          {
+            "repo": "LJ-XRPL/challenger",
+            "path": "experimental/rattle/xrpl-shamap-rattle/proofs/Lists.antt",
+            "commit": "86386b7f4b98ec2155e551c5e779339d6d8e7527",
+            "licence": "MIT",
+            "line": 20
+          },
+          {
+            "repo": "bigthonk/exograph",
+            "path": "rattle/rt/crates/exo_graph/proofs/Unique.antt",
+            "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+            "licence": "Apache-2.0",
+            "line": 89
+          },
+          {
+            "repo": "telotonet/rattle-msgpack",
+            "path": "proofs/Lib.antt",
+            "commit": "36bc76179b31904cb3291e029721dc4535fee2d5",
+            "licence": "Apache-2.0",
+            "line": 24
+          },
+          {
+            "repo": "greglum/kurokeep-rattle",
+            "path": "crates/chacha20poly1305/proofs/Poly.antt",
+            "commit": "d0c0b38b31634c7415a20875220d88fc6dbc8d2f",
+            "licence": null,
+            "line": 60
+          },
+          {
+            "repo": "jsl/cascabel",
+            "path": "concurrency/proofs/Lemmas.antt",
+            "commit": "c98f0d210e99fdefc5e9ce252f82a96ff72ec60b",
+            "licence": null,
+            "line": 399
+          }
+        ],
+        "also_proved_by": 5,
+        "checked": {
+          "3237c14": "accepted"
+        },
+        "imports": [
+          "from RattleGenerated.Prelude use ◌+◌, List, drop, ℕ, ◌≡◌",
+          "from native.List use get_elem?",
+          "from Rattle.std.specs.Lemmas.Streams use at_offset"
+        ],
+        "parameters": [
+          "l",
+          "s",
+          "k"
+        ],
+        "proof": "grind (at_offset)",
+        "home": "upstream",
+        "target": "Rattle.std.specs.Lemmas.Streams.at_offset@63",
+        "publicRoute": {
+          "module": "Rattle.std.specs.Lemmas.Streams",
+          "name": "at_offset"
+        },
+        "import": "from Rattle.std.specs.Lemmas.Streams use at_offset",
+        "mount": {
+          "RattleGenerated": "rattle/logic/generated",
+          "native": "antt/lib/native",
+          "Rattle.std.specs": "rattle/library/std/specs"
+        }
+      }
+    ]
   },
   {
     "id": "Rattle.std.specs.Lemmas.Streams.all_through@85",

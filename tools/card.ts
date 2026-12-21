@@ -37,6 +37,7 @@ export interface Route {
 }
 
 interface Importable {
+  applications?: Application[];
   publicRoute: Route;
   import: string;
   mount: Record<string, string>;
@@ -76,12 +77,27 @@ export interface Recipe {
   target?: string;
 }
 
-export type Answer = Card & Recipe & { statement: string } & (
-  | ({ home: "tactic"; target?: never; import?: never; publicRoute?: never; mount: Record<string, string> })
-  | (({ home: "upstream" } | { home: "registry" }) & { target: string; copiedFrom?: never } & Importable)
-);
+interface CheckedGoal extends Card, Recipe {
+  statement: string;
+  mount: Record<string, string>;
+}
 
-export type Lemma = Upstream | Family | Registry | Answer;
+export interface Tactic extends CheckedGoal {
+  home: "tactic";
+  target?: never;
+  import?: never;
+  publicRoute?: never;
+}
+
+export interface Application extends CheckedGoal {
+  home: "upstream" | "registry";
+  target: string;
+  import: string;
+  publicRoute: Route;
+}
+
+export type Answer = Tactic | Application;
+export type Lemma = Upstream | Family | Registry | Tactic;
 
 export const arrow = "\u2192";
 const lambda = "\u03bb";

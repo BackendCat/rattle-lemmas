@@ -31,8 +31,11 @@ the goal. No library lemma is needed. For example, searching for
 `(p q : Bool) → p || q ≡ true → (p ≡ true) ⊎ (q ≡ true)` returns
 the line `grind`. The card lists `p`, `q` and `hyp2` in `parameters`.
 
-An `upstream` or `registry` answer with a `proof` applies the public
-declaration identified by `target`. Copy all of `imports`, including
+A declaration has one result even when several goals match. Its
+`application` field gives the matched goal, checked status and proof
+line for that use of the declaration. The full card and setup guide
+list all checked `applications`. The declaration's own statement and
+status stay separate. Copy all of the application's `imports`, including
 the target import. Use the explicit `parameters` in order, or rename
 them consistently in the proof. If `unfold` is present, put the directive
 `unfolding <name>` immediately below the signature. For mixed mounts,

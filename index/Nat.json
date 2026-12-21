@@ -6085,7 +6085,67 @@
     "import": "from native.Nat use mod-mul-mod",
     "mount": {
       "native": "antt/lib/native"
-    }
+    },
+    "applications": [
+      {
+        "id": "answer.3fd0a646c2674eaee26178407cfb1b63c9048e81d6861709b199197c96d3dccc",
+        "name": "same-product",
+        "area": "Nat",
+        "statement": "(x a b m : ℕ) → a % m ≡ b % m → (x * a) % m ≡ (x * b) % m",
+        "names": [
+          "Prim.Native.Nat.%",
+          "Prim.Native.Nat.*",
+          "Prim.Native.Nat.ℕ",
+          "std.Path.≡"
+        ],
+        "fingerprint": "3fd0a646c2674eaee26178407cfb1b63c9048e81d6861709b199197c96d3dccc",
+        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "sources": [
+          {
+            "repo": "punnerud/rattle-macos",
+            "path": "rattle/tools/arm64-port/M7-products/src/Lib.antt",
+            "commit": "17431130cd8103af03390b793ef2c0dbd9bf125d",
+            "licence": "Apache-2.0",
+            "line": 122
+          },
+          {
+            "repo": "oddurs/sidewinder",
+            "path": "spec/specs/Poly1305.antt",
+            "commit": "ae24b5f51bfb1f8639d04a66a81c2a2c61ebac58",
+            "licence": "MIT",
+            "line": 529
+          }
+        ],
+        "also_proved_by": 2,
+        "checked": {
+          "3237c14": "accepted"
+        },
+        "imports": [
+          "from Prim.Native.Nat use ◌%◌, ◌*◌, ℕ",
+          "from std.Path use ◌≡◌",
+          "from native.Nat use mod-mul-mod"
+        ],
+        "parameters": [
+          "x",
+          "a",
+          "b",
+          "m",
+          "hyp4"
+        ],
+        "proof": "grind (mod-mul-mod)",
+        "home": "upstream",
+        "target": "native.Nat.mod-mul-mod@988",
+        "publicRoute": {
+          "module": "native.Nat",
+          "name": "mod-mul-mod"
+        },
+        "import": "from native.Nat use mod-mul-mod",
+        "mount": {
+          "std": "antt/lib",
+          "native": "antt/lib/native"
+        }
+      }
+    ]
   },
   {
     "id": "native.Nat.mul-mod-mod@991",
@@ -6172,7 +6232,64 @@
     "import": "from native.Nat use mul-sub",
     "mount": {
       "native": "antt/lib/native"
-    }
+    },
+    "applications": [
+      {
+        "id": "answer.d0269fd528dabc3e72ef64b1fbcee18001e803513f980bee57223c132d551506",
+        "name": "sub-mul",
+        "area": "Other",
+        "statement": "(m n k : ℕ) → (m - n) * k ≡ m * k - n * k",
+        "names": [
+          "RattleGenerated.Prelude.*",
+          "RattleGenerated.Prelude.-",
+          "RattleGenerated.Prelude.ℕ",
+          "RattleGenerated.Prelude.≡"
+        ],
+        "fingerprint": "d0269fd528dabc3e72ef64b1fbcee18001e803513f980bee57223c132d551506",
+        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "sources": [
+          {
+            "repo": "ZW471/ml-with-rattle",
+            "path": "crates/rt_tensor/specs/Lib.antt",
+            "commit": "1a5abb042afaebf0bb3996f31bef2174509c0153",
+            "licence": "Apache-2.0",
+            "line": 55
+          },
+          {
+            "repo": "jsl/cascabel",
+            "path": "money/proofs/Lemmas.antt",
+            "commit": "c98f0d210e99fdefc5e9ce252f82a96ff72ec60b",
+            "licence": null,
+            "line": 60
+          }
+        ],
+        "also_proved_by": 2,
+        "checked": {
+          "3237c14": "accepted"
+        },
+        "imports": [
+          "from RattleGenerated.Prelude use ◌*◌, ◌-◌, ℕ, ◌≡◌",
+          "from native.Nat use mul-sub"
+        ],
+        "parameters": [
+          "m",
+          "n",
+          "k"
+        ],
+        "proof": "grind (mul-sub)",
+        "home": "upstream",
+        "target": "native.Nat.mul-sub@997",
+        "publicRoute": {
+          "module": "native.Nat",
+          "name": "mul-sub"
+        },
+        "import": "from native.Nat use mul-sub",
+        "mount": {
+          "RattleGenerated": "rattle/logic/generated",
+          "native": "antt/lib/native"
+        }
+      }
+    ]
   },
   {
     "id": "native.Nat.mul-mul-mul_comm@1000",
@@ -7401,7 +7518,63 @@
     "import": "from std.Nat use add_comm",
     "mount": {
       "std": "antt/lib"
-    }
+    },
+    "applications": [
+      {
+        "id": "answer.70a6d290925ff8cbe7fda8254413e5f8ff90af984a81bc2e4c9d6f91de58d98e",
+        "name": "add_reverse",
+        "area": "Other",
+        "statement": "(a b c : ℕ) → (a + b) + c ≡ c + (b + a)",
+        "names": [
+          "std.Nat.+",
+          "std.Nat.ℕ",
+          "std.Path.≡"
+        ],
+        "fingerprint": "70a6d290925ff8cbe7fda8254413e5f8ff90af984a81bc2e4c9d6f91de58d98e",
+        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "sources": [
+          {
+            "repo": "Mereithhh/rattle-playground",
+            "path": "content/sources/demos/08-symbolic-math/main.antt",
+            "commit": "7609aa1ee631022f357a67d2ee1e387fa6057429",
+            "licence": "Apache-2.0",
+            "line": 21
+          },
+          {
+            "repo": "AzrielTheHellrazor/rattle-starter",
+            "path": "examples/antt/src/PathProofs.antt",
+            "commit": "d01fc70d60696725f547b65f33fa56692d108b97",
+            "licence": "Apache-2.0",
+            "line": 22
+          }
+        ],
+        "also_proved_by": 2,
+        "checked": {
+          "3237c14": "accepted"
+        },
+        "imports": [
+          "from std.Nat use ◌+◌, ℕ",
+          "from std.Path use ◌≡◌",
+          "from std.Nat use add_comm"
+        ],
+        "parameters": [
+          "a",
+          "b",
+          "c"
+        ],
+        "proof": "grind (add_comm)",
+        "home": "upstream",
+        "target": "std.Nat.add_comm@88",
+        "publicRoute": {
+          "module": "std.Nat",
+          "name": "add_comm"
+        },
+        "import": "from std.Nat use add_comm",
+        "mount": {
+          "std": "antt/lib"
+        }
+      }
+    ]
   },
   {
     "id": "std.Nat.add_left_comm@93",
@@ -16883,7 +17056,71 @@
         "line": 150
       }
     ],
-    "also_proved_by": 2
+    "also_proved_by": 2,
+    "applications": [
+      {
+        "id": "answer.038b741384fe71f94f413b7bb96bd4e58768adf242126a85833335497448aefc",
+        "name": "square-pow",
+        "area": "Nat",
+        "statement": "(b m : ℕ) → (b * b) ^ m ≡ b ^ (2 * m)",
+        "names": [
+          "Prim.Native.Nat.*",
+          "Prim.Native.Nat.^",
+          "Prim.Native.Nat.ℕ",
+          "std.Path.≡"
+        ],
+        "fingerprint": "038b741384fe71f94f413b7bb96bd4e58768adf242126a85833335497448aefc",
+        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "sources": [
+          {
+            "repo": "crutcher/jattle",
+            "path": "crates/facts/lemmas/Arith.antt",
+            "commit": "b35ea42a304724e36a1da2a2154d4873902793b9",
+            "licence": "MIT",
+            "line": 15
+          },
+          {
+            "repo": "iluebbe/coilbig",
+            "path": "coilbig/proofs/PowerLaws.antt",
+            "commit": "c2ae22abfa47b87f1933ec2916aee8d4fe0e962a",
+            "licence": "Apache-2.0",
+            "line": 11
+          },
+          {
+            "repo": "robryanx/net",
+            "path": "crates/bignum/proofs/Mod.antt",
+            "commit": "29aeb224cd68fcfb6946cf4069c8ea7ff1cac9a1",
+            "licence": null,
+            "line": 43
+          }
+        ],
+        "also_proved_by": 3,
+        "checked": {
+          "3237c14": "accepted"
+        },
+        "imports": [
+          "from Prim.Native.Nat use ◌*◌, ◌^◌, ℕ",
+          "from std.Path use ◌≡◌",
+          "from rattle_lemmas.Nat use pow-mul"
+        ],
+        "parameters": [
+          "b",
+          "m"
+        ],
+        "proof": "grind (pow-mul)",
+        "home": "registry",
+        "target": "nat.pow-mul",
+        "publicRoute": {
+          "module": "rattle_lemmas.Nat",
+          "name": "pow-mul"
+        },
+        "import": "from rattle_lemmas.Nat use pow-mul",
+        "mount": {
+          "std": "antt/lib",
+          "rattle_lemmas": "."
+        }
+      }
+    ]
   },
   {
     "id": "nat.count_ones-le-width",
@@ -17751,68 +17988,6 @@
     }
   },
   {
-    "id": "answer.038b741384fe71f94f413b7bb96bd4e58768adf242126a85833335497448aefc",
-    "name": "square-pow",
-    "area": "Nat",
-    "statement": "(b m : ℕ) → (b * b) ^ m ≡ b ^ (2 * m)",
-    "names": [
-      "Prim.Native.Nat.*",
-      "Prim.Native.Nat.^",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "038b741384fe71f94f413b7bb96bd4e58768adf242126a85833335497448aefc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "sources": [
-      {
-        "repo": "crutcher/jattle",
-        "path": "crates/facts/lemmas/Arith.antt",
-        "commit": "b35ea42a304724e36a1da2a2154d4873902793b9",
-        "licence": "MIT",
-        "line": 15
-      },
-      {
-        "repo": "iluebbe/coilbig",
-        "path": "coilbig/proofs/PowerLaws.antt",
-        "commit": "c2ae22abfa47b87f1933ec2916aee8d4fe0e962a",
-        "licence": "Apache-2.0",
-        "line": 11
-      },
-      {
-        "repo": "robryanx/net",
-        "path": "crates/bignum/proofs/Mod.antt",
-        "commit": "29aeb224cd68fcfb6946cf4069c8ea7ff1cac9a1",
-        "licence": null,
-        "line": 43
-      }
-    ],
-    "also_proved_by": 3,
-    "checked": {
-      "3237c14": "accepted"
-    },
-    "imports": [
-      "from Prim.Native.Nat use ◌*◌, ◌^◌, ℕ",
-      "from std.Path use ◌≡◌",
-      "from rattle_lemmas.Nat use pow-mul"
-    ],
-    "parameters": [
-      "b",
-      "m"
-    ],
-    "proof": "grind (pow-mul)",
-    "home": "registry",
-    "target": "nat.pow-mul",
-    "publicRoute": {
-      "module": "rattle_lemmas.Nat",
-      "name": "pow-mul"
-    },
-    "import": "from rattle_lemmas.Nat use pow-mul",
-    "mount": {
-      "std": "antt/lib",
-      "rattle_lemmas": "."
-    }
-  },
-  {
     "id": "answer.1c2e0f0ecc4160635b78f4cf7234c41ef9286dd490dfc7fc48503de925853e29",
     "name": "eqb-sym",
     "area": "Nat",
@@ -18182,151 +18357,6 @@
     "mount": {
       "native": "antt/lib/native",
       "std": "antt/lib"
-    }
-  },
-  {
-    "id": "answer.969e8c4a6681298892d8c7feddb1affa9870fd804c05165f7794e4aaa4b1dadb",
-    "name": "two-pow-eight",
-    "area": "Nat",
-    "statement": "(c : ℕ) → 2 ^ (8 * c) ≡ 256 ^ c",
-    "names": [
-      "Prim.Native.Nat.*",
-      "Prim.Native.Nat.^",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "969e8c4a6681298892d8c7feddb1affa9870fd804c05165f7794e4aaa4b1dadb",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "sources": [
-      {
-        "repo": "bigthonk/exograph",
-        "path": "rattle/rt/crates/exo_bignum/proofs/Invariants/Bytes.antt",
-        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
-        "licence": "Apache-2.0",
-        "line": 29
-      },
-      {
-        "repo": "bigthonk/exograph",
-        "path": "rattle/rt/crates/exo_ecdsa/proofs/Bytes.antt",
-        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
-        "licence": "Apache-2.0",
-        "line": 31
-      },
-      {
-        "repo": "jiayaoqijia/uuid-rattle",
-        "path": "uuid/specs/Lemmas/Numbers.antt",
-        "commit": "13b7ea7168b1ce84eb322bfbef8df5ee770d2b24",
-        "licence": "GPL-3.0-only",
-        "line": 25
-      },
-      {
-        "repo": "jiayaoqijia/byteorder-rattle",
-        "path": "byteorder/specs/Lemmas.antt",
-        "commit": "2d70b9827d943816cea0ca49905e09386d55a834",
-        "licence": "GPL-3.0-only",
-        "line": 131
-      },
-      {
-        "repo": "jiayaoqijia/discv5-rattle",
-        "path": "crypto/aes_gcm/proofs/Numbers.antt",
-        "commit": "2ad3f67a1a4fff5af8e98690dda6ec81a1850826",
-        "licence": "GPL-3.0-only",
-        "line": 56
-      },
-      {
-        "repo": "jiayaoqijia/openssl-rattle",
-        "path": "crypto/aes_gcm/proofs/Numbers.antt",
-        "commit": "43cc3746b402e8f8d1c53a0adc402b763df2dcdb",
-        "licence": "GPL-3.0-only",
-        "line": 56
-      },
-      {
-        "repo": "joshuaTTL/evm-rattle",
-        "path": "precompiles/lemmas/ModularPowers.antt",
-        "commit": "1d129db617c9990e59bea24f4829e3adf5fc7452",
-        "licence": null,
-        "line": 124
-      },
-      {
-        "repo": "jiayaoqijia/alloy-rlp-rattle",
-        "path": "word/specs/Lemmas/Bytes.antt",
-        "commit": "193e020c09c78fb8b2d3b657ec659f1a15f0c120",
-        "licence": "GPL-3.0-only",
-        "line": 43
-      },
-      {
-        "repo": "jiayaoqijia/alloy-trie-rattle",
-        "path": "word/specs/Lemmas/Bytes.antt",
-        "commit": "599b9a83d3b66e89ceef1e29d6e64e36dfdb7fb5",
-        "licence": "GPL-3.0-only",
-        "line": 43
-      },
-      {
-        "repo": "jiayaoqijia/evm-rattle",
-        "path": "word/specs/Lemmas/Bytes.antt",
-        "commit": "745e131821ae58249bf32c09c76a6ba25eca1c29",
-        "licence": "GPL-3.0",
-        "line": 40
-      },
-      {
-        "repo": "jiayaoqijia/k256-rattle",
-        "path": "word/specs/Lemmas/Bytes.antt",
-        "commit": "ee9b8ccbfd0856b18cc72f90080d3d16c2915864",
-        "licence": "GPL-3.0",
-        "line": 40
-      },
-      {
-        "repo": "jiayaoqijia/modexp-rattle",
-        "path": "modexp/specs/Lemmas/Bytes.antt",
-        "commit": "011fdcc2bf5024f88e8c23ab23cf49e4d05f7400",
-        "licence": "GPL-3.0",
-        "line": 40
-      },
-      {
-        "repo": "jiayaoqijia/p256-rattle",
-        "path": "word/specs/Lemmas/Bytes.antt",
-        "commit": "4e7228af839fcf79f6dfa78d1a72acbc0143d337",
-        "licence": "GPL-3.0",
-        "line": 40
-      },
-      {
-        "repo": "jiayaoqijia/ruint-rattle",
-        "path": "ruint/specs/Lemmas/Bytes.antt",
-        "commit": "cc566dc0b235065ec8672c9529049428289cec1b",
-        "licence": "GPL-3.0",
-        "line": 40
-      },
-      {
-        "repo": "jiayaoqijia/substrate-bn-rattle",
-        "path": "word/specs/Lemmas/Bytes.antt",
-        "commit": "e1d028a3b131c02b6b173a59bf74c3a61e1a3aa9",
-        "licence": "GPL-3.0",
-        "line": 40
-      }
-    ],
-    "also_proved_by": 3,
-    "checked": {
-      "3237c14": "accepted"
-    },
-    "imports": [
-      "from Prim.Native.Nat use ◌*◌, ◌^◌, ℕ",
-      "from std.Path use ◌≡◌",
-      "from rattle_lemmas.Powers use pow256"
-    ],
-    "parameters": [
-      "c"
-    ],
-    "proof": "grind (pow256)",
-    "home": "registry",
-    "target": "powers.pow256",
-    "publicRoute": {
-      "module": "rattle_lemmas.Powers",
-      "name": "pow256"
-    },
-    "import": "from rattle_lemmas.Powers use pow256",
-    "mount": {
-      "std": "antt/lib",
-      "rattle_lemmas": "."
     }
   },
   {
@@ -18988,64 +19018,6 @@
     "proof": "grind",
     "home": "tactic",
     "mount": {}
-  },
-  {
-    "id": "answer.3fd0a646c2674eaee26178407cfb1b63c9048e81d6861709b199197c96d3dccc",
-    "name": "same-product",
-    "area": "Nat",
-    "statement": "(x a b m : ℕ) → a % m ≡ b % m → (x * a) % m ≡ (x * b) % m",
-    "names": [
-      "Prim.Native.Nat.%",
-      "Prim.Native.Nat.*",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "3fd0a646c2674eaee26178407cfb1b63c9048e81d6861709b199197c96d3dccc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "sources": [
-      {
-        "repo": "punnerud/rattle-macos",
-        "path": "rattle/tools/arm64-port/M7-products/src/Lib.antt",
-        "commit": "17431130cd8103af03390b793ef2c0dbd9bf125d",
-        "licence": "Apache-2.0",
-        "line": 122
-      },
-      {
-        "repo": "oddurs/sidewinder",
-        "path": "spec/specs/Poly1305.antt",
-        "commit": "ae24b5f51bfb1f8639d04a66a81c2a2c61ebac58",
-        "licence": "MIT",
-        "line": 529
-      }
-    ],
-    "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
-    "imports": [
-      "from Prim.Native.Nat use ◌%◌, ◌*◌, ℕ",
-      "from std.Path use ◌≡◌",
-      "from native.Nat use mod-mul-mod"
-    ],
-    "parameters": [
-      "x",
-      "a",
-      "b",
-      "m",
-      "hyp4"
-    ],
-    "proof": "grind (mod-mul-mod)",
-    "home": "upstream",
-    "target": "native.Nat.mod-mul-mod@988",
-    "publicRoute": {
-      "module": "native.Nat",
-      "name": "mod-mul-mod"
-    },
-    "import": "from native.Nat use mod-mul-mod",
-    "mount": {
-      "std": "antt/lib",
-      "native": "antt/lib/native"
-    }
   },
   {
     "id": "answer.450b9398034dc670d700ed141a20824ca783acf79e0c9d369d60374d60109300",
@@ -19988,59 +19960,6 @@
     "mount": {}
   },
   {
-    "id": "answer.e08894d6bc553dd49a520f8e6a29a17de6d641b9300826e5c29bf2a77648abd0",
-    "name": "pow-lt-index",
-    "area": "Nat",
-    "statement": "(i j : ℕ) → 2 ^ i < 2 ^ j → i < j",
-    "names": [
-      "Prim.Native.Nat.<",
-      "Prim.Native.Nat.^",
-      "Prim.Native.Nat.ℕ"
-    ],
-    "fingerprint": "e08894d6bc553dd49a520f8e6a29a17de6d641b9300826e5c29bf2a77648abd0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "sources": [
-      {
-        "repo": "crutcher/jattle",
-        "path": "crates/facts/lemmas/Floats.antt",
-        "commit": "b35ea42a304724e36a1da2a2154d4873902793b9",
-        "licence": "MIT",
-        "line": 124
-      },
-      {
-        "repo": "jiayaoqijia/blake3-rattle",
-        "path": "blake3/proofs/Stack.antt",
-        "commit": "914329844e79c4cb918f4176ede1ab09b8a17188",
-        "licence": "GPL-3.0-only",
-        "line": 30
-      }
-    ],
-    "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
-    "imports": [
-      "from Prim.Native.Nat use ◌<◌, ◌^◌, ℕ",
-      "from native.Bits use two-pow-lt-two-pow"
-    ],
-    "parameters": [
-      "i",
-      "j",
-      "hyp2"
-    ],
-    "proof": "grind (two-pow-lt-two-pow)",
-    "home": "upstream",
-    "target": "native.Bits.two-pow-lt-two-pow@37",
-    "publicRoute": {
-      "module": "native.Bits",
-      "name": "two-pow-lt-two-pow"
-    },
-    "import": "from native.Bits use two-pow-lt-two-pow",
-    "mount": {
-      "native": "antt/lib/native"
-    }
-  },
-  {
     "id": "answer.e8c7395bbb84d622f49597fa6bb962ecc1fac9e2a7a99b1d66c6939fcb1c54ac",
     "name": "pow256-suc",
     "area": "Nat",
@@ -20154,75 +20073,6 @@
     "home": "tactic",
     "mount": {
       "std": "antt/lib"
-    }
-  },
-  {
-    "id": "answer.f9fec1e98b57e91e57ce7a771006d35c07936018ddeef63e0ccfeb97e26c4ab5",
-    "name": "same-power",
-    "area": "Nat",
-    "statement": "(a b : ℕ) → 2 ^ a ≡ 2 ^ b → a ≡ b",
-    "names": [
-      "Prim.Native.Nat.^",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "f9fec1e98b57e91e57ce7a771006d35c07936018ddeef63e0ccfeb97e26c4ab5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "sources": [
-      {
-        "repo": "mmurshed/biginteger-rattle",
-        "path": "mul/specs/Nodes.antt",
-        "commit": "23d5fac173aad53d96fad862c31412243e30dcb2",
-        "licence": "MIT",
-        "line": 33
-      },
-      {
-        "repo": "mmurshed/biginteger-rattle",
-        "path": "mul/specs/Blocks.antt",
-        "commit": "23d5fac173aad53d96fad862c31412243e30dcb2",
-        "licence": "MIT",
-        "line": 140
-      },
-      {
-        "repo": "jiayaoqijia/num-traits-rattle",
-        "path": "num_traits/proofs/Bits.antt",
-        "commit": "a5fde3a01be8c9fd695b779a59857d39540c82bf",
-        "licence": "GPL-3.0-only",
-        "line": 80
-      },
-      {
-        "repo": "jiayaoqijia/num-traits-rattle",
-        "path": "num_traits/proofs/Lib.antt",
-        "commit": "a5fde3a01be8c9fd695b779a59857d39540c82bf",
-        "licence": "GPL-3.0-only",
-        "line": 34
-      }
-    ],
-    "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
-    "imports": [
-      "from Prim.Native.Nat use ◌^◌, ℕ",
-      "from std.Path use ◌≡◌",
-      "from native.Bits use two-pow-lt-two-pow"
-    ],
-    "parameters": [
-      "a",
-      "b",
-      "hyp2"
-    ],
-    "proof": "grind (two-pow-lt-two-pow)",
-    "home": "upstream",
-    "target": "native.Bits.two-pow-lt-two-pow@37",
-    "publicRoute": {
-      "module": "native.Bits",
-      "name": "two-pow-lt-two-pow"
-    },
-    "import": "from native.Bits use two-pow-lt-two-pow",
-    "mount": {
-      "std": "antt/lib",
-      "native": "antt/lib/native"
     }
   }
 ]

@@ -76,10 +76,14 @@ test("the stdio server finds, identifies and explains how to import a lemma", as
   const app = await call("find_lemma", { name: "replicate_next" });
   assert.ok(Array.isArray(app.cards));
   const step = await call("how_to_import", { id: app.cards[0].id });
-  assert.equal(step.unfold, "replicate");
+  assert.equal(app.cards[0].application.unfold, "replicate");
+  assert.equal(app.cards[0].application.status, "accepted");
+  assert.equal(app.cards[0].id, app.cards[0].application.target);
+  assert.ok(Array.isArray(step.applications));
+  const match = step.applications.find(goal => goal.name === "replicate_next");
   assert.equal(step.import, "from native.List use replicate-append-replicate");
-  assert.equal(step.proof, "grind (replicate-append-replicate)");
-  assert.match(String(step.setup), /unfolding replicate/);
+  assert.equal(match.proof, "grind (replicate-append-replicate)");
+  assert.match(String(match.setup), /unfolding replicate/);
 
   const registry = await call("how_to_import", { id: "elem.is_found" });
   assert.equal(registry.import, "from rattle_lemmas.Elem use is_found");

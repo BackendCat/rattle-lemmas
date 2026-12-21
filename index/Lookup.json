@@ -160,7 +160,70 @@
         "licence": "GPL-3.0-only"
       }
     ],
-    "also_proved_by": 3
+    "also_proved_by": 3,
+    "applications": [
+      {
+        "id": "answer.f4fa223904dfb4cb06eb462dc06ea835ae61d223e8cdeb32a7aa757127e9f6ff",
+        "name": "zero_slot",
+        "area": "List",
+        "statement": "(count read found : ℕ) → get_elem? (replicate count 0) read ≡ some found → found ≡ 0",
+        "names": [
+          "native.List.get_elem?",
+          "native.List.replicate",
+          "std.Option.some",
+          "Prim.Native.Nat.ℕ",
+          "std.Path.≡"
+        ],
+        "fingerprint": "f4fa223904dfb4cb06eb462dc06ea835ae61d223e8cdeb32a7aa757127e9f6ff",
+        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "sources": [
+          {
+            "repo": "UmutVci/rattle-raft",
+            "path": "raft-lab/proofs/NativeClients.antt",
+            "commit": "096f3afb68edbdb527a3ec613694e32d92f1b673",
+            "licence": "Apache-2.0",
+            "line": 41
+          },
+          {
+            "repo": "jiayaoqijia/strsim-rattle",
+            "path": "strsim/proofs/Partners.antt",
+            "commit": "953c74373cb709ef136631bf5bdc5602d67ba9ad",
+            "licence": "GPL-3.0-only",
+            "line": 23
+          }
+        ],
+        "also_proved_by": 2,
+        "checked": {
+          "3237c14": "accepted"
+        },
+        "imports": [
+          "from native.List use get_elem?, replicate",
+          "from std.Option use some",
+          "from Prim.Native.Nat use ℕ",
+          "from std.Path use ◌≡◌",
+          "from rattle_lemmas.Lookup use replicate-items"
+        ],
+        "parameters": [
+          "count",
+          "read",
+          "found",
+          "hyp3"
+        ],
+        "proof": "grind (replicate-items)",
+        "home": "registry",
+        "target": "lookup.replicate-items",
+        "publicRoute": {
+          "module": "rattle_lemmas.Lookup",
+          "name": "replicate-items"
+        },
+        "import": "from rattle_lemmas.Lookup use replicate-items",
+        "mount": {
+          "native": "antt/lib/native",
+          "std": "antt/lib",
+          "rattle_lemmas": "."
+        }
+      }
+    ]
   },
   {
     "id": "lookup.get-front",

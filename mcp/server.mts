@@ -3,9 +3,9 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod/v4";
-import type { Lemma } from "../tools/card.ts";
+import type { Answer, Lemma } from "../tools/card.ts";
 import { readJson, root } from "../tools/paths.mts";
-import { createQuery, proofSteps, readIndex, summary, withStatus } from "../tools/query.mts";
+import { applicationSummary, createQuery, proofSteps, readIndex, summary, withStatus } from "../tools/query.mts";
 
 const cards = readIndex();
 const query = createQuery(cards);
@@ -27,36 +27,44 @@ function registryGuide(card: Extract<Lemma, { home: "registry" }>) {
   };
 }
 
+function proofGuide(card: Answer) {
+  const generated = Object.keys(card.mount).some(key => key.startsWith("Rattle"));
+  const setup = [
+    card.home === "registry" && "Run npx tsx tools/setup.mts in rattle-lemmas with RATTLE_UPSTREAM set. Mount rattle_lemmas at that root.",
+    generated && "Use the generated Rattle project for Rattle specs and Prelude imports.",
+    "Resolve upstream mounts from the pinned checkout. Enable nat. Copy imports and use the proof with the listed parameters.",
+    card.unfold && "Put unfolding " + card.unfold + " under the signature.",
+  ].filter(Boolean).join(" ");
+  return {
+    setup,
+    ...(!generated && { project: {
+      mounts: { std: "antt/lib", native: "antt/lib/native", ...card.mount },
+      "native-extensions": ["nat"],
+    } }),
+  };
+}
+
 function importGuide(card: Lemma) {
-  const { id, home, upstream, status, mount } = withStatus(card);
-  const info = { id, home, upstream, status };
   if ("registry" in card && card.registry) {
     const proof = byId.get(card.registry);
-    if (proof?.home === "registry") return registryGuide(proof);
+    if (proof?.home === "registry") card = proof;
   }
+  const route = declarationGuide(card);
+  if (!("applications" in card) || !card.applications) return route;
+  const applications = card.applications.map(goal => ({ ...applicationSummary(goal), ...proofGuide(goal) }));
+  return { ...route, applications };
+}
+
+function declarationGuide(card: Lemma) {
+  const { id, home, upstream, status, mount } = withStatus(card);
+  const info = { id, home, upstream, status };
   if (home === "upstream-hidden") {
     return { ...info, reason: "No public import. Look for a public equivalent or prove it locally." };
   }
   if (home === "none") {
     return { ...info, reason: "No indexed import. Prove the fact locally." };
   }
-  if ("proof" in card) {
-    const generated = Object.keys(card.mount).some(key => key.startsWith("Rattle"));
-    const registry = card.home === "registry";
-    const setup = [
-      registry && "Run npx tsx tools/setup.mts in rattle-lemmas with RATTLE_UPSTREAM set. Mount rattle_lemmas at that root.",
-      generated && "Use the generated Rattle project for Rattle specs and Prelude imports.",
-      "Resolve upstream mounts from the pinned checkout. Enable nat. Copy imports and use the proof with the listed parameters.",
-      card.unfold && "Put unfolding " + card.unfold + " under the signature.",
-    ].filter(Boolean).join(" ");
-    return {
-      ...info, import: card.import, mount, ...proofSteps(card), setup,
-      ...(!generated && { project: {
-        mounts: { std: "antt/lib", native: "antt/lib/native", ...mount },
-        "native-extensions": ["nat"],
-      } }),
-    };
-  }
+  if (card.home === "tactic") return { ...info, mount, ...proofSteps(card), ...proofGuide(card) };
   const route = { ...info, import: card.import, mount };
   if (card.home === "registry") return registryGuide(card);
   const [namespace] = Object.keys(mount);

@@ -21252,7 +21252,75 @@
     "import": "from Rattle.core.specs.Lemmas.Text.Str use test_out",
     "mount": {
       "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    },
+    "applications": [
+      {
+        "id": "answer.956bcaed9c69d942d1b8ecef22d57824f86643ed3c1d6f8f125a8b7be23130a9",
+        "name": "utf8-no",
+        "area": "Other",
+        "statement": "(b : List ℕ) → (IsUtf8 b → ⊥) → is_utf8 b ≡ false",
+        "names": [
+          "Rattle.core.specs.Text.Utf8.IsUtf8",
+          "RattleGenerated.Prelude.List",
+          "RattleGenerated.Prelude.false",
+          "Rattle.core.specs.Text.Str.is_utf8",
+          "RattleGenerated.Prelude.ℕ",
+          "RattleGenerated.Prelude.≡",
+          "⊥"
+        ],
+        "fingerprint": "956bcaed9c69d942d1b8ecef22d57824f86643ed3c1d6f8f125a8b7be23130a9",
+        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "sources": [
+          {
+            "repo": "bigthonk/exograph",
+            "path": "rattle/rt/crates/exo_notes_gate/proofs/Facts.antt",
+            "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+            "licence": "Apache-2.0",
+            "line": 167
+          },
+          {
+            "repo": "bigthonk/exograph",
+            "path": "rattle/rt/crates/exo_notes/proofs/Resolve.antt",
+            "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+            "licence": "Apache-2.0",
+            "line": 44
+          },
+          {
+            "repo": "benelog/keratine",
+            "path": "kera-json/proofs/Steps.antt",
+            "commit": "fbf75ebf15ba8be4b3591ba26fb4892d422ae2a5",
+            "licence": "MIT",
+            "line": 258
+          }
+        ],
+        "also_proved_by": 2,
+        "checked": {
+          "3237c14": "accepted"
+        },
+        "imports": [
+          "from Rattle.core.specs.Text.Utf8 use IsUtf8",
+          "from RattleGenerated.Prelude use List, false, ℕ, ◌≡◌",
+          "from Rattle.core.specs.Text.Str use is_utf8",
+          "from Rattle.core.specs.Lemmas.Text.Str use test_out"
+        ],
+        "parameters": [
+          "b",
+          "hyp1"
+        ],
+        "proof": "grind (test_out)",
+        "home": "upstream",
+        "target": "Rattle.core.specs.Lemmas.Text.Str.test_out@177",
+        "publicRoute": {
+          "module": "Rattle.core.specs.Lemmas.Text.Str",
+          "name": "test_out"
+        },
+        "import": "from Rattle.core.specs.Lemmas.Text.Str use test_out",
+        "mount": {
+          "Rattle.core.specs": "rattle/library/core/specs",
+          "RattleGenerated": "rattle/logic/generated"
+        }
+      }
+    ]
   },
   {
     "id": "Rattle.core.specs.Lemmas.Text.Str.joined@180",
@@ -23754,7 +23822,66 @@
     "import": "from Rattle.core.specs.Lemmas.Traits.CmpLists use list_cmp_itself",
     "mount": {
       "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    },
+    "applications": [
+      {
+        "id": "answer.0967d012bf0cd170c83b8148e14b18750fa047be34e2122f81b45fdabc1df02e",
+        "name": "text_cmp_refl",
+        "area": "List",
+        "statement": "(xs : List ℕ) → text_cmp xs xs ≡ Equal",
+        "names": [
+          "Rattle.core.specs.Traits.Cmp.Equal",
+          "std.List.List",
+          "Rattle.core.specs.Traits.Cmp.text_cmp",
+          "Prim.Native.Nat.ℕ",
+          "std.Path.≡"
+        ],
+        "fingerprint": "0967d012bf0cd170c83b8148e14b18750fa047be34e2122f81b45fdabc1df02e",
+        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "sources": [
+          {
+            "repo": "umairhaider/rattle-api",
+            "path": "crates/json_parse/proofs/Object.antt",
+            "commit": "3bc4acde9e0b717b5270923e0ac5260fded3137b",
+            "licence": "MIT",
+            "line": 59
+          },
+          {
+            "repo": "jiayaoqijia/uuid-rattle",
+            "path": "uuid/specs/Lemmas/Equal.antt",
+            "commit": "13b7ea7168b1ce84eb322bfbef8df5ee770d2b24",
+            "licence": "GPL-3.0-only",
+            "line": 16
+          }
+        ],
+        "also_proved_by": 2,
+        "checked": {
+          "3237c14": "accepted"
+        },
+        "imports": [
+          "from Rattle.core.specs.Traits.Cmp use Equal, text_cmp",
+          "from std.List use List",
+          "from Prim.Native.Nat use ℕ",
+          "from std.Path use ◌≡◌",
+          "from Rattle.core.specs.Lemmas.Traits.CmpLists use list_cmp_itself"
+        ],
+        "parameters": [
+          "xs"
+        ],
+        "proof": "grind (list_cmp_itself)",
+        "home": "upstream",
+        "target": "Rattle.core.specs.Lemmas.Traits.CmpLists.list_cmp_itself@26",
+        "publicRoute": {
+          "module": "Rattle.core.specs.Lemmas.Traits.CmpLists",
+          "name": "list_cmp_itself"
+        },
+        "import": "from Rattle.core.specs.Lemmas.Traits.CmpLists use list_cmp_itself",
+        "mount": {
+          "Rattle.core.specs": "rattle/library/core/specs",
+          "std": "antt/lib"
+        }
+      }
+    ]
   },
   {
     "id": "Rattle.core.specs.Lemmas.Traits.CmpLists.same_if_list_eq@31",
@@ -28321,7 +28448,70 @@
     "import": "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_bound",
     "mount": {
       "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    },
+    "applications": [
+      {
+        "id": "answer.31e97aa6ba3b0c1ace8569fe3943c956320aee91368a0d234568552081821ad2",
+        "name": "get_length",
+        "area": "List",
+        "statement": "{A : Type 0} → (xs : List A) (i : ℕ) (x : A) → get_elem? xs i ≡ Some x → i < length xs",
+        "names": [
+          "RattleGenerated.Prelude.<",
+          "RattleGenerated.Prelude.List",
+          "RattleGenerated.Prelude.Some",
+          "native.List.get_elem?",
+          "RattleGenerated.Prelude.length",
+          "RattleGenerated.Prelude.ℕ",
+          "RattleGenerated.Prelude.≡"
+        ],
+        "fingerprint": "31e97aa6ba3b0c1ace8569fe3943c956320aee91368a0d234568552081821ad2",
+        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "sources": [
+          {
+            "repo": "ryogrid/JomoDB_rattle",
+            "path": "crates/jomodb/proofs/RepeatableRead.antt",
+            "commit": "9f34d27f776001da025286c76758296ea12fdecb",
+            "licence": "MIT",
+            "line": 353
+          },
+          {
+            "repo": "ErikGoldman/Uroko",
+            "path": "rattle/snapshot/proofs/Pairs.antt",
+            "commit": "47aadced8a124b2a24b24a70f26568e1bb6284b3",
+            "licence": null,
+            "line": 29
+          }
+        ],
+        "also_proved_by": 2,
+        "checked": {
+          "3237c14": "accepted"
+        },
+        "imports": [
+          "from RattleGenerated.Prelude use ◌<◌, List, Some, length, ℕ, ◌≡◌",
+          "from native.List use get_elem?",
+          "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_bound"
+        ],
+        "parameters": [
+          "xs",
+          "i",
+          "x",
+          "hyp3"
+        ],
+        "proof": "grind (at_bound)",
+        "home": "upstream",
+        "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_bound@22",
+        "publicRoute": {
+          "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
+          "name": "at_bound"
+        },
+        "import": "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_bound",
+        "mount": {
+          "RattleGenerated": "rattle/logic/generated",
+          "native": "antt/lib/native",
+          "Rattle.core.specs": "rattle/library/core/specs"
+        }
+      }
+    ]
   },
   {
     "id": "Rattle.core.specs.Lemmas.Unsafe.Elements.has_some@27",
@@ -28390,7 +28580,80 @@
     "import": "from Rattle.core.specs.Lemmas.Unsafe.Elements use has_some",
     "mount": {
       "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    },
+    "applications": [
+      {
+        "id": "answer.e21ed35968a3ad9c04769aec1c0edf274cefef7f828019c6ce07cd3ad900d881",
+        "name": "elem_at",
+        "area": "List",
+        "statement": "(xs : List ℕ) (i : ℕ) → i < length xs → (x : ℕ) × (get_elem? xs i ≡ some x)",
+        "names": [
+          "Prim.Native.Nat.<",
+          "std.List.List",
+          "native.List.get_elem?",
+          "native.List.length",
+          "std.Option.some",
+          "×",
+          "Prim.Native.Nat.ℕ",
+          "std.Path.≡"
+        ],
+        "fingerprint": "e21ed35968a3ad9c04769aec1c0edf274cefef7f828019c6ce07cd3ad900d881",
+        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "sources": [
+          {
+            "repo": "quinneydavid/exunique",
+            "path": "core/proofs/Canon.antt",
+            "commit": "cd78a0658e2b4b176ec3629171f141f2910ecf1d",
+            "licence": "Apache-2.0",
+            "line": 111
+          },
+          {
+            "repo": "bigthonk/exograph",
+            "path": "rattle/rt/crates/exo_text/specs/Index.antt",
+            "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+            "licence": "Apache-2.0",
+            "line": 411
+          },
+          {
+            "repo": "quinneydavid/exunique",
+            "path": "core/proofs/Hosts.antt",
+            "commit": "cd78a0658e2b4b176ec3629171f141f2910ecf1d",
+            "licence": "Apache-2.0",
+            "line": 552
+          }
+        ],
+        "also_proved_by": 2,
+        "checked": {
+          "3237c14": "accepted"
+        },
+        "imports": [
+          "from Prim.Native.Nat use ◌<◌, ℕ",
+          "from std.List use List",
+          "from native.List use get_elem?, length",
+          "from std.Option use some",
+          "from std.Path use ◌≡◌",
+          "from Rattle.core.specs.Lemmas.Unsafe.Elements use has_some"
+        ],
+        "parameters": [
+          "xs",
+          "i",
+          "hyp2"
+        ],
+        "proof": "grind (has_some)",
+        "home": "upstream",
+        "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.has_some@27",
+        "publicRoute": {
+          "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
+          "name": "has_some"
+        },
+        "import": "from Rattle.core.specs.Lemmas.Unsafe.Elements use has_some",
+        "mount": {
+          "std": "antt/lib",
+          "native": "antt/lib/native",
+          "Rattle.core.specs": "rattle/library/core/specs"
+        }
+      }
+    ]
   },
   {
     "id": "Rattle.core.specs.Lemmas.Unsafe.Elements.same_elements@32",
@@ -28746,7 +29009,69 @@
     "import": "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_take",
     "mount": {
       "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    },
+    "applications": [
+      {
+        "id": "answer.cac0e7ff0c8f737803fad74400a0755df01c19d1a2164411fe814acc08eaa88a",
+        "name": "get_take",
+        "area": "List",
+        "statement": "(xs : List ℕ) (b t : ℕ) → t < b → get_elem? (take b xs) t ≡ get_elem? xs t",
+        "names": [
+          "RattleGenerated.Prelude.<",
+          "RattleGenerated.Prelude.List",
+          "native.List.get_elem?",
+          "RattleGenerated.Prelude.take",
+          "RattleGenerated.Prelude.ℕ",
+          "RattleGenerated.Prelude.≡"
+        ],
+        "fingerprint": "cac0e7ff0c8f737803fad74400a0755df01c19d1a2164411fe814acc08eaa88a",
+        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "sources": [
+          {
+            "repo": "bigthonk/exograph",
+            "path": "rattle/rt/crates/exo_graph/proofs/Unique.antt",
+            "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+            "licence": "Apache-2.0",
+            "line": 83
+          },
+          {
+            "repo": "jsl/cascabel",
+            "path": "concurrency/proofs/Lemmas.antt",
+            "commit": "c98f0d210e99fdefc5e9ce252f82a96ff72ec60b",
+            "licence": null,
+            "line": 393
+          }
+        ],
+        "also_proved_by": 2,
+        "checked": {
+          "3237c14": "accepted"
+        },
+        "imports": [
+          "from RattleGenerated.Prelude use ◌<◌, List, take, ℕ, ◌≡◌",
+          "from native.List use get_elem?",
+          "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_take"
+        ],
+        "parameters": [
+          "xs",
+          "b",
+          "t",
+          "hyp3"
+        ],
+        "proof": "grind (at_take)",
+        "home": "upstream",
+        "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_take@67",
+        "publicRoute": {
+          "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
+          "name": "at_take"
+        },
+        "import": "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_take",
+        "mount": {
+          "RattleGenerated": "rattle/logic/generated",
+          "native": "antt/lib/native",
+          "Rattle.core.specs": "rattle/library/core/specs"
+        }
+      }
+    ]
   },
   {
     "id": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_drop@73",
@@ -28844,7 +29169,217 @@
     "import": "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_front",
     "mount": {
       "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    },
+    "applications": [
+      {
+        "id": "answer.a42f5d08cf5e7ace60e1e6a357eecc9aac9d4a2c2100c198504e4235ff881853",
+        "name": "get_left",
+        "area": "List",
+        "statement": "{A : Type 0} (xs ys : List A) (i : ℕ) → i < length xs → get_elem? (xs ++ ys) i ≡ get_elem? xs i",
+        "names": [
+          "RattleGenerated.Prelude.++",
+          "RattleGenerated.Prelude.<",
+          "RattleGenerated.Prelude.List",
+          "native.List.get_elem?",
+          "RattleGenerated.Prelude.length",
+          "RattleGenerated.Prelude.ℕ",
+          "RattleGenerated.Prelude.≡"
+        ],
+        "fingerprint": "a42f5d08cf5e7ace60e1e6a357eecc9aac9d4a2c2100c198504e4235ff881853",
+        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "sources": [
+          {
+            "repo": "jpg/roarproof",
+            "path": "specs/Lemmas/InPlace.antt",
+            "commit": "0ddd7414d003347061e0128bd0663d27fa19a198",
+            "licence": "Apache-2.0",
+            "line": 202
+          },
+          {
+            "repo": "bigthonk/exograph",
+            "path": "rattle/rt/crates/exo_fetch/proofs/Connect.antt",
+            "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+            "licence": "Apache-2.0",
+            "line": 33
+          },
+          {
+            "repo": "bigthonk/exograph",
+            "path": "rattle/rt/crates/exo_vault/proofs/Frontmatter.antt",
+            "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+            "licence": "Apache-2.0",
+            "line": 171
+          },
+          {
+            "repo": "jsl/cascabel",
+            "path": "json/proofs/DecodeHelpers.antt",
+            "commit": "c98f0d210e99fdefc5e9ce252f82a96ff72ec60b",
+            "licence": null,
+            "line": 26
+          }
+        ],
+        "also_proved_by": 3,
+        "checked": {
+          "3237c14": "accepted"
+        },
+        "imports": [
+          "from RattleGenerated.Prelude use ◌++◌, ◌<◌, List, length, ℕ, ◌≡◌",
+          "from native.List use get_elem?",
+          "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_front"
+        ],
+        "parameters": [
+          "xs",
+          "ys",
+          "i",
+          "hyp3"
+        ],
+        "proof": "grind (at_front)",
+        "home": "upstream",
+        "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_front@78",
+        "publicRoute": {
+          "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
+          "name": "at_front"
+        },
+        "import": "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_front",
+        "mount": {
+          "RattleGenerated": "rattle/logic/generated",
+          "native": "antt/lib/native",
+          "Rattle.core.specs": "rattle/library/core/specs"
+        }
+      },
+      {
+        "id": "answer.2734d786cb2cea26c0f5d9ebcc82f965ca8dbccd60c396b6325671d5b6914f1b",
+        "name": "get_app_lt",
+        "area": "List",
+        "statement": "{A : Type 0} (xs ys : List A) (j : ℕ) → j < length xs → get_elem? (xs ++ ys) j ≡ get_elem? xs j",
+        "names": [
+          "std.List.++",
+          "Prim.Native.Nat.<",
+          "std.List.List",
+          "native.List.get_elem?",
+          "native.List.length",
+          "Prim.Native.Nat.ℕ",
+          "std.Path.≡"
+        ],
+        "fingerprint": "2734d786cb2cea26c0f5d9ebcc82f965ca8dbccd60c396b6325671d5b6914f1b",
+        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "sources": [
+          {
+            "repo": "bigthonk/exograph",
+            "path": "rattle/rt/crates/exo_config/proofs/Flat.antt",
+            "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+            "licence": "Apache-2.0",
+            "line": 270
+          },
+          {
+            "repo": "wcygan/rattle",
+            "path": "rattle/compiler/backend/refinement/arm64/src/ExprCompiler.antt",
+            "commit": "02ea19c125823f1d4cf46880b03e409fd852e521",
+            "licence": "Apache-2.0",
+            "line": 321
+          }
+        ],
+        "also_proved_by": 2,
+        "checked": {
+          "3237c14": "accepted"
+        },
+        "imports": [
+          "from std.List use ◌++◌, List",
+          "from Prim.Native.Nat use ◌<◌, ℕ",
+          "from native.List use get_elem?, length",
+          "from std.Path use ◌≡◌",
+          "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_front"
+        ],
+        "parameters": [
+          "xs",
+          "ys",
+          "j",
+          "hyp3"
+        ],
+        "proof": "grind (at_front)",
+        "home": "upstream",
+        "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_front@78",
+        "publicRoute": {
+          "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
+          "name": "at_front"
+        },
+        "import": "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_front",
+        "mount": {
+          "std": "antt/lib",
+          "native": "antt/lib/native",
+          "Rattle.core.specs": "rattle/library/core/specs"
+        }
+      },
+      {
+        "id": "answer.abaaf9160f31f97255518dfae97c738dd1d51864b2a7b7bdb4e47801ff16e401",
+        "name": "ge_app_left",
+        "area": "List",
+        "statement": "(l r : List ℕ) (i : ℕ) → i < length l → get_elem? (l ++ r) i ≡ get_elem? l i",
+        "names": [
+          "std.List.++",
+          "Prim.Native.Nat.<",
+          "std.List.List",
+          "native.List.get_elem?",
+          "native.List.length",
+          "Prim.Native.Nat.ℕ",
+          "std.Path.≡"
+        ],
+        "fingerprint": "abaaf9160f31f97255518dfae97c738dd1d51864b2a7b7bdb4e47801ff16e401",
+        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "sources": [
+          {
+            "repo": "bigthonk/exograph",
+            "path": "rattle/rt/crates/exo_text/specs/Index.antt",
+            "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+            "licence": "Apache-2.0",
+            "line": 401
+          },
+          {
+            "repo": "apenugon/rattle-seeds",
+            "path": "bencode/proofs/Lib.antt",
+            "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+            "licence": "Apache-2.0",
+            "line": 101
+          },
+          {
+            "repo": "apenugon/rattle-seeds",
+            "path": "semver/proofs/Lib.antt",
+            "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+            "licence": "Apache-2.0",
+            "line": 106
+          }
+        ],
+        "also_proved_by": 2,
+        "checked": {
+          "3237c14": "accepted"
+        },
+        "imports": [
+          "from std.List use ◌++◌, List",
+          "from Prim.Native.Nat use ◌<◌, ℕ",
+          "from native.List use get_elem?, length",
+          "from std.Path use ◌≡◌",
+          "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_front"
+        ],
+        "parameters": [
+          "l",
+          "r",
+          "i",
+          "hyp3"
+        ],
+        "proof": "grind (at_front)",
+        "home": "upstream",
+        "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_front@78",
+        "publicRoute": {
+          "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
+          "name": "at_front"
+        },
+        "import": "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_front",
+        "mount": {
+          "std": "antt/lib",
+          "native": "antt/lib/native",
+          "Rattle.core.specs": "rattle/library/core/specs"
+        }
+      }
+    ]
   },
   {
     "id": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_back@83",
@@ -29323,7 +29858,151 @@
     "import": "from Rattle.core.specs.Lemmas.Unsafe.Elements use take_at",
     "mount": {
       "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    },
+    "applications": [
+      {
+        "id": "answer.639f060788d0926f48e586331861c5fc92f8b57872ecbd4763eea5316e1175bb",
+        "name": "take-next",
+        "area": "List",
+        "statement": "{A : Type 0} (items : List A) (i : ℕ) (it : A) → get_elem? items i ≡ some it → take (suc i) items ≡ take i items ++ [ it ]",
+        "names": [
+          "std.List.++",
+          "std.List.List",
+          "native.List.get_elem?",
+          "std.Option.some",
+          "Prim.Native.Nat.suc",
+          "native.List.take",
+          "Prim.Native.Nat.ℕ",
+          "std.Path.≡"
+        ],
+        "fingerprint": "639f060788d0926f48e586331861c5fc92f8b57872ecbd4763eea5316e1175bb",
+        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "sources": [
+          {
+            "repo": "iluebbe/coilproto",
+            "path": "coilproto/proofs/RunLaws.antt",
+            "commit": "d060e380b7cb191b413326cb5909b7e6d1b017b1",
+            "licence": "Apache-2.0",
+            "line": 154
+          },
+          {
+            "repo": "ozanerdem/sattle",
+            "path": "rup/proofs/Logic.antt",
+            "commit": "92f73a1ee690224a52740c3bee1ac4093693df15",
+            "licence": "MIT",
+            "line": 48
+          },
+          {
+            "repo": "jiayaoqijia/md-5-rattle",
+            "path": "md5/proofs/Messages.antt",
+            "commit": "508c4e815fabe7bae2c6841eb19646d07e24a083",
+            "licence": "GPL-3.0-only",
+            "line": 46
+          },
+          {
+            "repo": "jiayaoqijia/sha1-rattle",
+            "path": "sha1/proofs/Messages.antt",
+            "commit": "d23acdce10edf92ad27954ca85fd4c40cbd6daed",
+            "licence": "GPL-3.0-only",
+            "line": 46
+          }
+        ],
+        "also_proved_by": 3,
+        "checked": {
+          "3237c14": "accepted"
+        },
+        "imports": [
+          "from std.List use ◌++◌, List, [], ◌∷◌",
+          "from native.List use get_elem?, take",
+          "from std.Option use some",
+          "from Prim.Native.Nat use suc, ℕ",
+          "from std.Path use ◌≡◌",
+          "from Rattle.core.specs.Lemmas.Unsafe.Elements use take_at"
+        ],
+        "parameters": [
+          "items",
+          "i",
+          "it",
+          "hyp3"
+        ],
+        "proof": "grind (take_at)",
+        "home": "upstream",
+        "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.take_at@212",
+        "publicRoute": {
+          "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
+          "name": "take_at"
+        },
+        "import": "from Rattle.core.specs.Lemmas.Unsafe.Elements use take_at",
+        "mount": {
+          "std": "antt/lib",
+          "native": "antt/lib/native",
+          "Rattle.core.specs": "rattle/library/core/specs"
+        }
+      },
+      {
+        "id": "answer.6a497b939cc2622af354212023dafbbf8399217fef5c2d33df04325388efec28",
+        "name": "take_next",
+        "area": "List",
+        "statement": "{A : Type 0} (xs : List A) (i : ℕ) (x : A) → get_elem? xs i ≡ Some x → take (suc i) xs ≡ take i xs ++ [ x ]",
+        "names": [
+          "RattleGenerated.Prelude.++",
+          "RattleGenerated.Prelude.List",
+          "RattleGenerated.Prelude.Some",
+          "native.List.get_elem?",
+          "Prim.Native.Nat.suc",
+          "RattleGenerated.Prelude.take",
+          "RattleGenerated.Prelude.ℕ",
+          "RattleGenerated.Prelude.≡"
+        ],
+        "fingerprint": "6a497b939cc2622af354212023dafbbf8399217fef5c2d33df04325388efec28",
+        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "sources": [
+          {
+            "repo": "bigthonk/exograph",
+            "path": "rattle/rt/crates/exo_access/proofs/Texts.antt",
+            "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+            "licence": "Apache-2.0",
+            "line": 179
+          },
+          {
+            "repo": "ryogrid/JomoDB_rattle",
+            "path": "crates/jomodb/proofs/Algebra.antt",
+            "commit": "9f34d27f776001da025286c76758296ea12fdecb",
+            "licence": "MIT",
+            "line": 13694
+          }
+        ],
+        "also_proved_by": 2,
+        "checked": {
+          "3237c14": "accepted"
+        },
+        "imports": [
+          "from RattleGenerated.Prelude use ◌++◌, List, Some, take, ℕ, ◌≡◌, [], ◌∷◌",
+          "from native.List use get_elem?",
+          "from Prim.Native.Nat use suc",
+          "from Rattle.core.specs.Lemmas.Unsafe.Elements use take_at"
+        ],
+        "parameters": [
+          "xs",
+          "i",
+          "x",
+          "hyp3"
+        ],
+        "proof": "grind (take_at)",
+        "home": "upstream",
+        "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.take_at@212",
+        "publicRoute": {
+          "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
+          "name": "take_at"
+        },
+        "import": "from Rattle.core.specs.Lemmas.Unsafe.Elements use take_at",
+        "mount": {
+          "RattleGenerated": "rattle/logic/generated",
+          "native": "antt/lib/native",
+          "Rattle.core.specs": "rattle/library/core/specs"
+        }
+      }
+    ]
   },
   {
     "id": "Rattle.core.specs.Lemmas.Unsafe.Elements.take_written@218",
@@ -29462,7 +30141,71 @@
     "import": "from Rattle.core.specs.Lemmas.Unsafe.Elements use take_next",
     "mount": {
       "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    },
+    "applications": [
+      {
+        "id": "answer.168c0435ad3bb3f96c80a1fa7dd402343e22f96c225bad5d3905768a9a709112",
+        "name": "take-suc-get",
+        "area": "List",
+        "statement": "{A : Type 0} (xs : List A) (i : ℕ) (e : A) → get_elem? xs i ≡ Some e → take (i + 1) xs ≡ take i xs ++ [ e ]",
+        "names": [
+          "RattleGenerated.Prelude.+",
+          "RattleGenerated.Prelude.++",
+          "RattleGenerated.Prelude.List",
+          "RattleGenerated.Prelude.Some",
+          "native.List.get_elem?",
+          "RattleGenerated.Prelude.take",
+          "RattleGenerated.Prelude.ℕ",
+          "RattleGenerated.Prelude.≡"
+        ],
+        "fingerprint": "168c0435ad3bb3f96c80a1fa7dd402343e22f96c225bad5d3905768a9a709112",
+        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "sources": [
+          {
+            "repo": "bigthonk/exograph",
+            "path": "rattle/rt/crates/exo_text/proofs/Run.antt",
+            "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+            "licence": "Apache-2.0",
+            "line": 253
+          },
+          {
+            "repo": "ErikGoldman/Uroko",
+            "path": "rattle/persist/proofs/Names.antt",
+            "commit": "47aadced8a124b2a24b24a70f26568e1bb6284b3",
+            "licence": null,
+            "line": 59
+          }
+        ],
+        "also_proved_by": 2,
+        "checked": {
+          "3237c14": "accepted"
+        },
+        "imports": [
+          "from RattleGenerated.Prelude use ◌+◌, ◌++◌, List, Some, take, ℕ, ◌≡◌, [], ◌∷◌",
+          "from native.List use get_elem?",
+          "from Rattle.core.specs.Lemmas.Unsafe.Elements use take_next"
+        ],
+        "parameters": [
+          "xs",
+          "i",
+          "e",
+          "hyp3"
+        ],
+        "proof": "grind (take_next)",
+        "home": "upstream",
+        "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.take_next@230",
+        "publicRoute": {
+          "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
+          "name": "take_next"
+        },
+        "import": "from Rattle.core.specs.Lemmas.Unsafe.Elements use take_next",
+        "mount": {
+          "RattleGenerated": "rattle/logic/generated",
+          "native": "antt/lib/native",
+          "Rattle.core.specs": "rattle/library/core/specs"
+        }
+      }
+    ]
   },
   {
     "id": "Rattle.core.specs.Lemmas.Unsafe.Elements.written_next@234",
@@ -29529,7 +30272,300 @@
     "import": "from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next",
     "mount": {
       "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    },
+    "applications": [
+      {
+        "id": "answer.0b83150573e201bd99ecaabad3332ea918aa2d8519dda96c8e4b6ec01b228401",
+        "name": "drop_cons",
+        "area": "List",
+        "statement": "{A : Type 0} (xs : List A) (k : ℕ) (v : A) → get_elem? xs k ≡ some v → drop k xs ≡ v ∷ drop (k + 1) xs",
+        "names": [
+          "Prim.Native.Nat.+",
+          "std.List.List",
+          "native.List.drop",
+          "native.List.get_elem?",
+          "std.Option.some",
+          "Prim.Native.Nat.ℕ",
+          "std.List.∷",
+          "std.Path.≡"
+        ],
+        "fingerprint": "0b83150573e201bd99ecaabad3332ea918aa2d8519dda96c8e4b6ec01b228401",
+        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "sources": [
+          {
+            "repo": "apenugon/rattle-seeds",
+            "path": "csv/proofs/Lib.antt",
+            "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+            "licence": "Apache-2.0",
+            "line": 63
+          },
+          {
+            "repo": "braininahat/vespr",
+            "path": "app/proofs/Helpers.antt",
+            "commit": "918f334b64a08558f31bc801daeaa448a2955e85",
+            "licence": "Apache-2.0",
+            "line": 25
+          },
+          {
+            "repo": "braininahat/vespr",
+            "path": "json/proofs/Fields.antt",
+            "commit": "918f334b64a08558f31bc801daeaa448a2955e85",
+            "licence": "Apache-2.0",
+            "line": 13
+          },
+          {
+            "repo": "JackDanger/danger",
+            "path": "rattle/rattle/library/std/proofs/System/Fs/Answers.antt",
+            "commit": "2e9abfa068fa926bebb0715e3f15f1d349f61a4f",
+            "licence": "Apache-2.0",
+            "line": 113
+          }
+        ],
+        "also_proved_by": 3,
+        "checked": {
+          "3237c14": "accepted"
+        },
+        "imports": [
+          "from Prim.Native.Nat use ◌+◌, ℕ",
+          "from std.List use List, ◌∷◌",
+          "from native.List use drop, get_elem?",
+          "from std.Option use some",
+          "from std.Path use ◌≡◌",
+          "from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next"
+        ],
+        "parameters": [
+          "xs",
+          "k",
+          "v",
+          "hyp3"
+        ],
+        "proof": "grind (drop_next)",
+        "home": "upstream",
+        "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.drop_next@238",
+        "publicRoute": {
+          "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
+          "name": "drop_next"
+        },
+        "import": "from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next",
+        "mount": {
+          "std": "antt/lib",
+          "native": "antt/lib/native",
+          "Rattle.core.specs": "rattle/library/core/specs"
+        }
+      },
+      {
+        "id": "answer.5b415b4016a54fd9727ed694db9fb9985915bd0041f3ddbc8e75a6fbaf7ebf74",
+        "name": "drop-elem",
+        "area": "List",
+        "statement": "{A : Type 0} (l : List A) (p : ℕ) (b : A) → get_elem? l p ≡ Some b → drop p l ≡ b ∷ drop (p + 1) l",
+        "names": [
+          "RattleGenerated.Prelude.+",
+          "RattleGenerated.Prelude.List",
+          "RattleGenerated.Prelude.Some",
+          "RattleGenerated.Prelude.drop",
+          "native.List.get_elem?",
+          "RattleGenerated.Prelude.ℕ",
+          "RattleGenerated.Prelude.∷",
+          "RattleGenerated.Prelude.≡"
+        ],
+        "fingerprint": "5b415b4016a54fd9727ed694db9fb9985915bd0041f3ddbc8e75a6fbaf7ebf74",
+        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "sources": [
+          {
+            "repo": "bigthonk/exograph",
+            "path": "rattle/rt/crates/exo_notes_gate/proofs/Facts.antt",
+            "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+            "licence": "Apache-2.0",
+            "line": 23
+          },
+          {
+            "repo": "jsl/cascabel",
+            "path": "api/proofs/Lemmas.antt",
+            "commit": "c98f0d210e99fdefc5e9ce252f82a96ff72ec60b",
+            "licence": null,
+            "line": 24
+          },
+          {
+            "repo": "jsl/cascabel",
+            "path": "assets/proofs/Lemmas.antt",
+            "commit": "c98f0d210e99fdefc5e9ce252f82a96ff72ec60b",
+            "licence": null,
+            "line": 27
+          },
+          {
+            "repo": "jsl/cascabel",
+            "path": "deploy/proofs/Lemmas.antt",
+            "commit": "c98f0d210e99fdefc5e9ce252f82a96ff72ec60b",
+            "licence": null,
+            "line": 21
+          },
+          {
+            "repo": "greglum/kurokeep-rattle",
+            "path": "crates/json/proofs/Lists.antt",
+            "commit": "d0c0b38b31634c7415a20875220d88fc6dbc8d2f",
+            "licence": null,
+            "line": 33
+          }
+        ],
+        "also_proved_by": 3,
+        "checked": {
+          "3237c14": "accepted"
+        },
+        "imports": [
+          "from RattleGenerated.Prelude use ◌+◌, List, Some, drop, ℕ, ◌∷◌, ◌≡◌",
+          "from native.List use get_elem?",
+          "from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next"
+        ],
+        "parameters": [
+          "l",
+          "p",
+          "b",
+          "hyp3"
+        ],
+        "proof": "grind (drop_next)",
+        "home": "upstream",
+        "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.drop_next@238",
+        "publicRoute": {
+          "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
+          "name": "drop_next"
+        },
+        "import": "from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next",
+        "mount": {
+          "RattleGenerated": "rattle/logic/generated",
+          "native": "antt/lib/native",
+          "Rattle.core.specs": "rattle/library/core/specs"
+        }
+      },
+      {
+        "id": "answer.3ba6847998ff44d53ebf3a4dd32c7d3f0e681ee1b04373c6a165ca2113519b30",
+        "name": "at2",
+        "area": "List",
+        "statement": "(b : List ℕ) (i c d : ℕ) → get_elem? b i ≡ some c → get_elem? b (i + 1) ≡ some d → drop i b ≡ c ∷ d ∷ drop (i + 2) b",
+        "names": [
+          "Prim.Native.Nat.+",
+          "std.List.List",
+          "native.List.drop",
+          "native.List.get_elem?",
+          "std.Option.some",
+          "Prim.Native.Nat.ℕ",
+          "std.List.∷",
+          "std.Path.≡"
+        ],
+        "fingerprint": "3ba6847998ff44d53ebf3a4dd32c7d3f0e681ee1b04373c6a165ca2113519b30",
+        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "sources": [
+          {
+            "repo": "AnshulDesai/rjq",
+            "path": "proved/uri/proofs/Lib.antt",
+            "commit": "a248455f8abeb69638139f10387354e9dd29180a",
+            "licence": "MIT",
+            "line": 111
+          },
+          {
+            "repo": "jiayaoqijia/percent-encoding-rattle",
+            "path": "percent_encoding/proofs/Reading.antt",
+            "commit": "34b6df0f8349cf8b18faa7a63048a6ce5805ec79",
+            "licence": "GPL-3.0-only",
+            "line": 78
+          }
+        ],
+        "also_proved_by": 2,
+        "checked": {
+          "3237c14": "accepted"
+        },
+        "imports": [
+          "from Prim.Native.Nat use ◌+◌, ℕ",
+          "from std.List use List, ◌∷◌",
+          "from native.List use drop, get_elem?",
+          "from std.Option use some",
+          "from std.Path use ◌≡◌",
+          "from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next"
+        ],
+        "parameters": [
+          "b",
+          "i",
+          "c",
+          "d",
+          "hyp4",
+          "hyp5"
+        ],
+        "proof": "grind (drop_next)",
+        "home": "upstream",
+        "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.drop_next@238",
+        "publicRoute": {
+          "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
+          "name": "drop_next"
+        },
+        "import": "from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next",
+        "mount": {
+          "std": "antt/lib",
+          "native": "antt/lib/native",
+          "Rattle.core.specs": "rattle/library/core/specs"
+        }
+      },
+      {
+        "id": "answer.cccf4ffa34c30bf28dd6a993a3be4b6b675f77d741052e9e884a1de44885f85f",
+        "name": "drop-pair",
+        "area": "List",
+        "statement": "(xs : List ℕ) (i : ℕ) {a b : ℕ} → get_elem? xs i ≡ Some a → get_elem? xs (i + 1) ≡ Some b → drop i xs ≡ a ∷ b ∷ drop (i + 2) xs",
+        "names": [
+          "RattleGenerated.Prelude.+",
+          "RattleGenerated.Prelude.List",
+          "RattleGenerated.Prelude.Some",
+          "RattleGenerated.Prelude.drop",
+          "native.List.get_elem?",
+          "RattleGenerated.Prelude.ℕ",
+          "RattleGenerated.Prelude.∷",
+          "RattleGenerated.Prelude.≡"
+        ],
+        "fingerprint": "cccf4ffa34c30bf28dd6a993a3be4b6b675f77d741052e9e884a1de44885f85f",
+        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "sources": [
+          {
+            "repo": "sadra-allahyari/rle-compare",
+            "path": "rattle/proofs/Lib.antt",
+            "commit": "66b179a441a0c349e28424ab1fc46f9912aa6697",
+            "licence": "MIT",
+            "line": 62
+          },
+          {
+            "repo": "greglum/kurokeep-rattle",
+            "path": "crates/hex/proofs/Lib.antt",
+            "commit": "d0c0b38b31634c7415a20875220d88fc6dbc8d2f",
+            "licence": null,
+            "line": 30
+          }
+        ],
+        "also_proved_by": 2,
+        "checked": {
+          "3237c14": "accepted"
+        },
+        "imports": [
+          "from RattleGenerated.Prelude use ◌+◌, List, Some, drop, ℕ, ◌∷◌, ◌≡◌",
+          "from native.List use get_elem?",
+          "from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next"
+        ],
+        "parameters": [
+          "xs",
+          "i",
+          "hyp2",
+          "hyp3"
+        ],
+        "proof": "grind (drop_next)",
+        "home": "upstream",
+        "target": "Rattle.core.specs.Lemmas.Unsafe.Elements.drop_next@238",
+        "publicRoute": {
+          "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
+          "name": "drop_next"
+        },
+        "import": "from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next",
+        "mount": {
+          "RattleGenerated": "rattle/logic/generated",
+          "native": "antt/lib/native",
+          "Rattle.core.specs": "rattle/library/core/specs"
+        }
+      }
+    ]
   },
   {
     "id": "Rattle.core.specs.Lemmas.Unsafe.Elements.is_nil@242",

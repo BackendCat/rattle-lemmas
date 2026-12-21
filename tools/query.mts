@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { fingerprint, type Lemma } from "./card.ts";
+import { fingerprint, type Application, type Lemma } from "./card.ts";
 import { readJson, root } from "./paths.mts";
 import { describe, shortName } from "./shape.mts";
 
@@ -30,14 +30,15 @@ export function readIndex(area?: string): Lemma[] {
   return readArea(area).sort(scanOrder);
 }
 
-function prepare(card: Lemma) {
+function prepare(declaration: Lemma, application?: Application) {
+  const card = application ?? declaration;
   const shape = card.statement ? describe(card.statement) : undefined;
   const names = new Set(card.names.map(shortName));
   const qualified = "module" in card ? card.module + "." + card.name : card.name;
   // An application cites its target. It does not declare the target's name.
   const route = "proof" in card ? undefined : card.publicRoute;
   const alias = route && route.module + "." + route.name;
-  return { card, shape, names, qualified, alias, route };
+  return { card, declaration, application, shape, names, qualified, alias, route };
 }
 
 function overlap(wanted: Set<string>, found: Set<string>): number {
@@ -137,29 +138,38 @@ function compare(a: number[], b: number[]): number {
   return 0;
 }
 
-export function withStatus(card: Lemma) {
+export function withStatus(card: Lemma, application?: Application) {
   const status = card.checked[card.upstream.slice(0, 7)] ?? "unchecked";
-  return { ...card, status };
+  return { ...card, status, ...(application && { application }) };
 }
 
-export function proofSteps(card: Lemma) {
+export function proofSteps(card: Lemma | Application) {
   if (!("proof" in card)) return {};
   const { imports, parameters, unfold, proof, target } = card;
   return { imports, parameters, unfold, proof, target };
+}
+
+export function applicationSummary(card: Application) {
+  const { name, statement, fingerprint, mount, checked, upstream } = card;
+  return { name, statement, fingerprint, mount, status: checked[upstream.slice(0, 7)], ...proofSteps(card) };
 }
 
 export function summary(card: ReturnType<typeof withStatus>) {
   const { id, name, home, mount, statement, status, upstream, also_proved_by } = card;
   return {
     id, name, home, import: card.import, mount, statement, status, upstream, also_proved_by,
-    ...proofSteps(card),
+    ...proofSteps(card), application: card.application && applicationSummary(card.application),
     source: statement === null ? card.sources[0] : undefined,
   };
 }
 
 export function createQuery(cards: Lemma[]) {
   // A reviewed family is evidence for a declaration, never an answer key.
-  const entries = cards.filter(card => !("match" in card) && !("registry" in card)).map(prepare);
+  const entries = cards.flatMap(card => {
+    if ("match" in card || "registry" in card) return [];
+    const goals = "applications" in card ? card.applications ?? [] : [];
+    return [prepare(card), ...goals.map(goal => prepare(card, goal))];
+  });
 
   return function query(input: Query) {
     const name = input.name?.trim();
@@ -181,9 +191,15 @@ export function createQuery(cards: Lemma[]) {
       if (!name && !exact && !similarity && !match) continue;
       const comparison = { entry, shape, qualifiedNames, name, exact, exactName, match, similarity };
       const rank = criteria.map(criterion => criterion.score(comparison));
-      ranked.push({ card, rank });
+      ranked.push({ entry, rank });
     }
     ranked.sort((a, b) => compare(a.rank, b.rank));
-    return ranked.slice(0, 5).map(({ card }) => withStatus(card));
+    // Score every checked statement, then keep the best match per declaration.
+    const hits = new Map<string, ReturnType<typeof withStatus>>();
+    for (const { entry: { declaration, application } } of ranked) {
+      if (!hits.has(declaration.id)) hits.set(declaration.id, withStatus(declaration, application));
+      if (hits.size === 5) break;
+    }
+    return [...hits.values()];
   };
 }
