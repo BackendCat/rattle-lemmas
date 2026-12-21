@@ -1,4 +1,4 @@
-import { setTimeout as sleep } from "node:timers/promises";
+import timers from "node:timers/promises";
 
 export interface Push {
   repo: string;
@@ -28,25 +28,39 @@ export function github(path: string, accept = "application/vnd.github+json") {
   return next;
 }
 
+async function rateLimited(response: Response) {
+  if (response.status === 429) return true;
+  if (response.status !== 403) return false;
+  if (response.headers.get("x-ratelimit-remaining") === "0" || response.headers.has("retry-after")) return true;
+  // A secondary limit can leave quota available and omit Retry-After.
+  // Inspect the message locally. Never include it in an error.
+  const body = await response.text().catch(() => "");
+  return /\b(?:secondary rate limit|rate limit exceeded|abuse detection mechanism)\b/i.test(body);
+}
+
 async function request(path: string, accept: string) {
   const token = process.env.GITHUB_TOKEN;
   if (!token) throw new Error("GITHUB_TOKEN required");
   for (let attempt = 0; ; attempt++) {
-    if (resume > Date.now()) await sleep(resume - Date.now());
+    if (resume > Date.now()) await timers.setTimeout(resume - Date.now());
     const response = await fetch("https://api.github.com/" + path, {
       headers: { Authorization: "Bearer " + token, Accept: accept, "User-Agent": "rattle-lemmas" },
       redirect: "error", signal: AbortSignal.timeout(60000),
     }).catch(() => undefined);
+    let throttled = false;
     if (response) {
       resume = retryTime(response.headers, Date.now());
       if (response.ok) return response;
-      await response.body?.cancel();
-      if (![403, 429].includes(response.status) && response.status < 500) {
-        throw new Error("GitHub HTTP " + response.status + " for " + path);
+      throttled = await rateLimited(response);
+      if (!response.bodyUsed) await response.body?.cancel();
+      if (!throttled && response.status < 500) {
+        if (response.status === 403) {
+          throw new Error("GitHub HTTP 403. Check token permissions and repository access.");
+        }
+        throw new Error("GitHub HTTP " + response.status);
       }
     }
-    if (attempt >= 4) throw new Error("GitHub retries exhausted for " + path);
-    const throttled = response?.status === 403 || response?.status === 429;
+    if (attempt >= 4) throw new Error(throttled ? "GitHub rate limit retries exhausted" : "GitHub retries exhausted");
     resume = Math.max(resume, Date.now() + (throttled ? 60000 : 2000) * 2 ** attempt);
   }
 }
