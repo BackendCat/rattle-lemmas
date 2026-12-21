@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { group } from "./candidates.mts";
-import { scanTree, withClone, type Scan } from "./corpus.mts";
+import { cloneAndScan, scanTree, type Scan } from "./corpus.mts";
 import { discover, github, stamp, validateRepo, type Push } from "./github.mts";
 import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts";
 import { readIndex } from "./query.mts";
@@ -82,12 +82,12 @@ async function scan(push: Push) {
     reused++;
     return scanTree(join(values.landscape, "clones", repo.replace("/", "__")), repo, cached.commit, pinned);
   }
-  if (previous) {
+  if (previous?.commit) {
     const response = await github("repos/" + validateRepo(repo) + "/commits/HEAD", "application/vnd.github.sha");
     if ((await response.text()).trim() === previous.commit) return previous;
   }
   cloned++;
-  return withClone(repo, (directory, commit) => scanTree(directory, repo, commit, pinned));
+  return cloneAndScan(repo, pinned);
 }
 
 const failures: string[] = [];
@@ -99,8 +99,10 @@ for (let i = 0; i < batch.length; i += 2) {
     if (result.status === "rejected") {
       failures.push(push.repo);
       console.error("Pending retry:", push.repo, result.reason.message.split("\n")[0]);
-    } else if (record(state, push, result.value)) updated.push(result.value);
-    else unchanged++;
+    } else if (record(state, push, result.value)) {
+      if (!result.value.commit) console.log("Empty repository:", push.repo);
+      updated.push(result.value);
+    } else unchanged++;
   }
   write(cache, state);
   if ((i + pair.length) % 20 === 0) console.log(i + pair.length, "of", batch.length);
