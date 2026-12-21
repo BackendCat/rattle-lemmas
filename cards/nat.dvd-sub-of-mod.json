@@ -3,7 +3,7 @@
   "name": "dvd-sub-of-mod",
   "area": "Nat",
   "module": "rattle_lemmas.Nat",
-  "line": 90,
+  "line": 91,
   "statement": "(r x y : ℕ) → x % r ≡ y % r → r ∣ x - y",
   "names": [
     "Prim.Native.Nat.%",

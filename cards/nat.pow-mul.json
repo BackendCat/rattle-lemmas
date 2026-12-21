@@ -3,7 +3,7 @@
   "name": "pow-mul",
   "area": "Nat",
   "module": "rattle_lemmas.Nat",
-  "line": 74,
+  "line": 75,
   "statement": "(a m k : ℕ) → a ^ (m * k) ≡ (a ^ m) ^ k",
   "names": [
     "Prim.Native.Nat.*",

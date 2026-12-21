@@ -8,6 +8,7 @@
 -- rattle/library/core/specs/Lemmas/Traits/Listing/Results.antt
 -- rattle/library/core/proofs/Numbers/Elementary/Nearest/Powers.antt
 
+from native.Nat use mod-mod, mul-mod, one-mul
 from native.Nat use mul-div_cancel, mul-le-mul
 from std.List use ◌∷◌
 from Rattle.core.specs.Numbers.Bits use big_endian, of_big_endian
@@ -156,3 +157,24 @@ shifted-back a q d r p positive kept less =
     | inr over ↦ absurd (omega (mul-le-mul {n₁ = suc a} {m₁ = p} {n₂ = q * d} {m₂ = p} over omega, kept))
     ] in
     (omega (out), omega (out, size))
+
+-- Author: mikekelly/rattle-ed448 b54961643988ccb9aed80e916afd2c6ebfd58cb1 ed448spec/lemmas/Pocklington.antt (line 70, MIT)
+one-pow : (n : ℕ) → 1 ^ n ≡ 1
+one-pow zero = pow-zero 1
+one-pow (suc n) = pow-suc 1 n ∙ omega only (one-pow n)
+
+-- Author: mikekelly/rattle-ed448 b54961643988ccb9aed80e916afd2c6ebfd58cb1 ed448spec/lemmas/Pocklington.antt (line 74, MIT)
+pow-one-mod : (r y c : ℕ) → 1 < r → y % r ≡ 1 → y ^ c % r ≡ 1
+pow-one-mod r y c lt h = sym (mod-pow-mod r y c) ∙ ap (λ t. t ^ c % r) h ∙ ap (λ t. t % r) (one-pow c) ∙ mod-eq_of_lt lt
+
+-- Author: mikekelly/rattle-ed448 b54961643988ccb9aed80e916afd2c6ebfd58cb1 ed448spec/lemmas/Pocklington.antt (line 78, MIT)
+pub pow-rem : (r x a b : ℕ) → 1 < r → x ^ a % r ≡ 1 → x ^ b % r ≡ 1 → x ^ (a % b) % r ≡ 1
+pow-rem r x a b lt ha hb =
+    let q = a / b in
+    let e1 : x ^ a ≡ (x ^ b) ^ q * x ^ (a % b) =
+        ap (λ t. x ^ t) (sym (div-add-mod a b)) ∙ pow-add x (b * q) (a % b) ∙ ap (λ t. t * x ^ (a % b)) (pow-mul x b q) in
+    let e2 : (x ^ b) ^ q % r ≡ 1 = pow-one-mod r (x ^ b) q lt hb in
+    let e3 : x ^ a % r ≡ x ^ (a % b) % r =
+        ap (λ t. t % r) e1 ∙ mul-mod ((x ^ b) ^ q) (x ^ (a % b)) r ∙ ap (λ t. t * (x ^ (a % b) % r) % r) e2
+        ∙ ap (λ t. t % r) (one-mul (x ^ (a % b) % r)) ∙ mod-mod (x ^ (a % b)) r in
+    sym e3 ∙ ha

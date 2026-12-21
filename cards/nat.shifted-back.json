@@ -3,7 +3,7 @@
   "name": "shifted-back",
   "area": "Nat",
   "module": "rattle_lemmas.Nat",
-  "line": 139,
+  "line": 140,
   "statement": "(a q d r p : ℕ) → 0 < p → a * p ≡ q * (d * p) + r → r < d * p → (a ≡ q * d + r / p) × (r / p < d)",
   "names": [
     "Prim.Native.Nat.*",

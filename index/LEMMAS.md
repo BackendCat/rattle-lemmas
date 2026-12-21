@@ -4199,18 +4199,20 @@ require the generated Rattle project. See docs/INDEX.md for setup.
 | [`harvest.de89401e7c5504ada693523f7ddb9235afd62bc312c910e2ba7830d3784fc0a3`](https://github.com/hikashop-nicolas/rattle-web/blob/661ff0706c3bc0c74a7ebbe90891b0d2decfdbf2/http/proofs/Grammar.antt#L51) | none | - | `(m r : List ℕ) (c : ℕ) → drop (suc (length m)) (m ++ (c ∷ r)) ≡ r` | 2 |
 | [`harvest.f7da4a28dd3c956a756b26e6029e10088fc3e093017ba3fb690bb34a83f09a39`](https://github.com/bigthonk/exograph/blob/814532774a27b2a352b0b5467f7a15168a7f0cc6/rattle/rt/crates/exo_bignum/proofs/Invariants/Bytes.antt#L51) | none | - | `(count n : ℕ) → of_big_endian (big_endian count n) ≡ n % 256 ^ count` | 2 |
 | [`harvest.4cf7c9f6d443dc11f041c72aa2f664ace105353119d84a8e9831dc373c6968d0`](https://github.com/mmurshed/biginteger-rattle/blob/23d5fac173aad53d96fad862c31412243e30dcb2/div/specs/Limb.antt#L181) | none | - | `(a q d r p : ℕ) → 0 < p → a * p ≡ q * (d * p) + r → r < d * p → (a ≡ q * d + r / p) × (r / p < d)` | 2 |
-| [`cases_lt`](../src/Nat.antt#L30) | registry | `from rattle_lemmas.Nat use cases_lt` | `(a b : ℕ) → (a < b) ⊎ (b ≤ a)` | 9 |
-| [`three_ways`](../src/Nat.antt#L33) | registry | `from rattle_lemmas.Nat use three_ways` | `(m n : ℕ) → m < n ⊎ ((m ≡ n) ⊎ n < m)` | 4 |
-| [`mod-pow-mod`](../src/Nat.antt#L42) | registry | `from rattle_lemmas.Nat use mod-pow-mod` | `(limit base n : ℕ) → (base % limit) ^ n % limit ≡ base ^ n % limit` | 3 |
-| [`one_more_unit`](../src/Nat.antt#L52) | registry | `from rattle_lemmas.Nat use one_more_unit` | `(unit i j : ℕ) → i < j → i * unit + unit ≤ j * unit` | 2 |
-| [`below_or_same`](../src/Nat.antt#L57) | registry | `from rattle_lemmas.Nat use below_or_same` | `(j i : ℕ) → j < suc i → (j < i) ⊎ (j ≡ i)` | 2 |
-| [`order`](../src/Nat.antt#L60) | registry | `from rattle_lemmas.Nat use order` | `(a b : ℕ) → (a ≤ b) ⊎ (b < a)` | 2 |
-| [`gcd_step`](../src/Nat.antt#L64) | registry | `from rattle_lemmas.Nat use gcd_step` | `(a b : ℕ) → gcd b (a % b) ≡ gcd a b` | 3 |
-| [`pow-mul`](../src/Nat.antt#L74) | registry | `from rattle_lemmas.Nat use pow-mul` | `(a m k : ℕ) → a ^ (m * k) ≡ (a ^ m) ^ k` | 2 |
-| [`count_ones-le-width`](../src/Nat.antt#L83) | registry | `from rattle_lemmas.Nat use count_ones-le-width` | `(w n : ℕ) → count_ones w n ≤ w` | 2 |
-| [`dvd-sub-of-mod`](../src/Nat.antt#L90) | registry | `from rattle_lemmas.Nat use dvd-sub-of-mod` | `(r x y : ℕ) → x % r ≡ y % r → r ∣ x - y` | 2 |
-| [`of_big_endian-big_endian`](../src/Nat.antt#L126) | registry | `from rattle_lemmas.Nat use of_big_endian-big_endian` | `(count n : ℕ) → of_big_endian (big_endian count n) ≡ n % 256 ^ count` | 2 |
-| [`shifted-back`](../src/Nat.antt#L139) | registry | `from rattle_lemmas.Nat use shifted-back` | `(a q d r p : ℕ) → 0 < p → a * p ≡ q * (d * p) + r → r < d * p → (a ≡ q * d + r / p) × (r / p < d)` | 2 |
+| [`harvest.4dbb3d8143df53d82f0296b028b355e938e3d1202675b5cf5ece720ebb29b052`](https://github.com/mikekelly/rattle-ed448/blob/b54961643988ccb9aed80e916afd2c6ebfd58cb1/ed448spec/lemmas/Pocklington.antt#L78) | none | - | `(r x a b : ℕ) → 1 < r → x ^ a % r ≡ 1 → x ^ b % r ≡ 1 → x ^ (a % b) % r ≡ 1` | 2 |
+| [`cases_lt`](../src/Nat.antt#L31) | registry | `from rattle_lemmas.Nat use cases_lt` | `(a b : ℕ) → (a < b) ⊎ (b ≤ a)` | 9 |
+| [`three_ways`](../src/Nat.antt#L34) | registry | `from rattle_lemmas.Nat use three_ways` | `(m n : ℕ) → m < n ⊎ ((m ≡ n) ⊎ n < m)` | 4 |
+| [`mod-pow-mod`](../src/Nat.antt#L43) | registry | `from rattle_lemmas.Nat use mod-pow-mod` | `(limit base n : ℕ) → (base % limit) ^ n % limit ≡ base ^ n % limit` | 3 |
+| [`one_more_unit`](../src/Nat.antt#L53) | registry | `from rattle_lemmas.Nat use one_more_unit` | `(unit i j : ℕ) → i < j → i * unit + unit ≤ j * unit` | 2 |
+| [`below_or_same`](../src/Nat.antt#L58) | registry | `from rattle_lemmas.Nat use below_or_same` | `(j i : ℕ) → j < suc i → (j < i) ⊎ (j ≡ i)` | 2 |
+| [`order`](../src/Nat.antt#L61) | registry | `from rattle_lemmas.Nat use order` | `(a b : ℕ) → (a ≤ b) ⊎ (b < a)` | 2 |
+| [`gcd_step`](../src/Nat.antt#L65) | registry | `from rattle_lemmas.Nat use gcd_step` | `(a b : ℕ) → gcd b (a % b) ≡ gcd a b` | 3 |
+| [`pow-mul`](../src/Nat.antt#L75) | registry | `from rattle_lemmas.Nat use pow-mul` | `(a m k : ℕ) → a ^ (m * k) ≡ (a ^ m) ^ k` | 2 |
+| [`count_ones-le-width`](../src/Nat.antt#L84) | registry | `from rattle_lemmas.Nat use count_ones-le-width` | `(w n : ℕ) → count_ones w n ≤ w` | 2 |
+| [`dvd-sub-of-mod`](../src/Nat.antt#L91) | registry | `from rattle_lemmas.Nat use dvd-sub-of-mod` | `(r x y : ℕ) → x % r ≡ y % r → r ∣ x - y` | 2 |
+| [`of_big_endian-big_endian`](../src/Nat.antt#L127) | registry | `from rattle_lemmas.Nat use of_big_endian-big_endian` | `(count n : ℕ) → of_big_endian (big_endian count n) ≡ n % 256 ^ count` | 2 |
+| [`shifted-back`](../src/Nat.antt#L140) | registry | `from rattle_lemmas.Nat use shifted-back` | `(a q d r p : ℕ) → 0 < p → a * p ≡ q * (d * p) + r → r < d * p → (a ≡ q * d + r / p) × (r / p < d)` | 2 |
+| [`pow-rem`](../src/Nat.antt#L171) | registry | `from rattle_lemmas.Nat use pow-rem` | `(r x a b : ℕ) → 1 < r → x ^ a % r ≡ 1 → x ^ b % r ≡ 1 → x ^ (a % b) % r ≡ 1` | 2 |
 
 ## NatOrder
 

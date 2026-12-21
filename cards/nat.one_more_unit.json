@@ -3,7 +3,7 @@
   "name": "one_more_unit",
   "area": "Nat",
   "module": "rattle_lemmas.Nat",
-  "line": 52,
+  "line": 53,
   "statement": "(unit i j : ℕ) → i < j → i * unit + unit ≤ j * unit",
   "names": [
     "Prim.Native.Nat.*",
