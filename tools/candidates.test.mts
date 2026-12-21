@@ -27,7 +27,7 @@ test("distinct owners, definitions and proof texts matter, binder spelling does 
   assert.equal(group([a, b], [])[0].source.repo, "a/r");
   const cards = readIndex();
   for (const home of ["registry", "upstream", "upstream-hidden"]) {
-    const card = cards.find(c => c.home === home)!;
+    const card = cards.find(c => c.home === home && !("proof" in c))!;
     const rows = [a, b].map(c => ({ ...c, fingerprint: card.fingerprint }));
     assert.equal(group(rows, [card])[0].status, home === "registry" ? home : "upstream");
   }
@@ -106,4 +106,17 @@ test("promotion walks pinned directories and respects nested licences", async ()
   assert.equal(fallback, "Apache-2.0");
   trees[0][1].mode = "120000";
   await assert.rejects(readWitness(row, request), /directory/);
+});
+
+test("reharvesting retains a checked answer only for the same goal and witness", () => {
+  const a = example("a", "MIT", "refl"), b = example("b", "MIT", "grind");
+  const rows = group([a, b], []);
+  rows[0].status = "tactic";
+  rows[0].answer = { name: "fact", imports: [], parameters: ["n"], proof: "grind" };
+  assert.deepEqual(group([b, a], [], rows), rows);
+  const changed = { ...a, source: { ...a.source, line: 42 } };
+  assert.equal(group([changed, b], [], rows)[0].status, "new");
+  const restricted = group([example("a", null, "refl"), example("b", null, "grind")], [], rows)[0];
+  assert.equal(restricted.status, "link-only");
+  assert.equal(restricted.answer, undefined);
 });

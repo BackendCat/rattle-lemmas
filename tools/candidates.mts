@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { signature, type Lemma, type Source } from "./card.ts";
+import { signature, type Lemma, type Recipe, type Source } from "./card.ts";
 import { clean, definitions, harvest, type Head } from "./harvest.mts";
 import { fileLicence, permissive } from "./licence.mts";
 
@@ -17,7 +17,8 @@ export interface Queued {
   owners: number;
   witnesses: Source[];
   source: Source;
-  status: "new" | "registry" | "upstream" | "link-only";
+  status: "new" | "registry" | "upstream" | "link-only" | "tactic";
+  answer?: Recipe;
 }
 
 export function proofBlock(lines: string[], head: Head) {
@@ -107,8 +108,9 @@ function compare(a: Candidate, b: Candidate) {
     (left < right ? -1 : left > right ? 1 : x.line - y.line);
 }
 
-export function group(candidates: Candidate[], cards: Lemma[]): Queued[] {
-  const registry = new Set(cards.filter(c => c.home === "registry").map(c => c.fingerprint));
+export function group(candidates: Candidate[], cards: Lemma[], prior: Queued[] = []): Queued[] {
+  const reviewed = new Map(prior.filter(r => r.answer).map(r => [r.fingerprint, r]));
+  const registry = new Set(cards.filter(c => c.home === "registry" && !("proof" in c)).map(c => c.fingerprint));
   const upstream = new Set(cards.filter(c => "path" in c).map(c => c.fingerprint));
   const families = new Map<string, Candidate[]>();
   for (const candidate of candidates) {
@@ -124,7 +126,15 @@ export function group(candidates: Candidate[], cards: Lemma[]): Queued[] {
     const status = registry.has(fingerprint) ? "registry" : upstream.has(fingerprint) ? "upstream" :
       statement ? "new" : "link-only";
     const witnesses = rows.slice(1).map(row => row.source);
-    queue.push({ fingerprint, statement, owners, source, witnesses, status });
+    const row: Queued = { fingerprint, statement, owners, source, witnesses, status };
+    const old = reviewed.get(fingerprint);
+    if (status === "new" && old?.statement === statement && old.answer &&
+        old.source.repo === source.repo && old.source.path === source.path && old.source.commit === source.commit &&
+        old.source.line === source.line) {
+      row.status = old.status;
+      row.answer = old.answer;
+    }
+    queue.push(row);
   }
   return queue.sort((a, b) => b.owners - a.owners || (a.fingerprint < b.fingerprint ? -1 : 1));
 }

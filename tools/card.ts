@@ -67,7 +67,21 @@ export interface Registry extends Card, Importable {
   copiedFrom?: string;
 }
 
-export type Lemma = Upstream | Family | Registry;
+export interface Recipe {
+  name: string;
+  imports: string[];
+  parameters: string[];
+  unfold?: string;
+  proof: string;
+  target?: string;
+}
+
+export type Answer = Card & Recipe & { statement: string } & (
+  | ({ home: "tactic"; target?: never; import?: never; publicRoute?: never; mount: Record<string, string> })
+  | (({ home: "upstream" } | { home: "registry" }) & { target: string; copiedFrom?: never } & Importable)
+);
+
+export type Lemma = Upstream | Family | Registry | Answer;
 
 export const arrow = "\u2192";
 const lambda = "\u03bb";

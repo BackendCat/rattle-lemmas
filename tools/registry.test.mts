@@ -7,7 +7,7 @@ import { createQuery, readIndex, withStatus } from "./query.mts";
 import { verifyCard } from "./registry.mts";
 
 const cards = readIndex();
-const registry = cards.filter(c => c.home === "registry");
+const registry = cards.filter(c => "family" in c);
 
 test("each proof has one public card and copies preserve the upstream fingerprint", () => {
   assert.equal(registry.length, 41 + promoted().length);

@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { group } from "./candidates.mts";
+import { group, type Queued } from "./candidates.mts";
 import { cloneAndScan, scanTree, type Scan } from "./corpus.mts";
 import { discover, github, stamp, validateRepo, type Push } from "./github.mts";
 import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts";
@@ -17,6 +17,7 @@ const queue = join(root, "data/queue.json");
 mkdirSync(join(root, ".cache"), { recursive: true });
 const state = existsSync(cache) ? readJson<State>(cache) : initial();
 const cards = readIndex();
+const prior = existsSync(queue) ? readJson<Queued[]>(queue) : [];
 
 function write(path: string, data: unknown, indent?: number) {
   const temporary = path + "." + process.pid;
@@ -28,7 +29,7 @@ verifyCheckout();
 const tree = execFileSync("git", ["ls-tree", "-rz", upstream], { cwd: checkout, encoding: "utf8", maxBuffer: 64 << 20 });
 const pinned = new Set(tree.split("\0").filter(line => line.endsWith(".antt")).map(line => line.slice(12, line.indexOf("\t"))));
 function families() {
-  return group(Object.values(state.seen).flatMap(row => row.candidates), cards);
+  return group(Object.values(state.seen).flatMap(row => row.candidates), cards, prior);
 }
 
 // Import the previous sample from its local Git objects, without a GitHub request.
@@ -113,7 +114,7 @@ write(queue, rows, 2);
 console.log({ seen: batch.length, changed: updated.length, unchanged, reused, cloned, failures: failures.length,
   pending: state.pending.length, files: updated.reduce((n, r) => n + r.files, 0),
   candidates: updated.reduce((n, r) => n + r.candidates.length, 0), families: rows.length });
-for (const status of ["new", "upstream", "registry", "link-only"]) {
+for (const status of ["new", "upstream", "registry", "tactic", "link-only"]) {
   console.log(status, rows.filter(row => row.status === status).length);
 }
 for (const reason of new Set(updated.flatMap(row => row.skipped.map(file => file.reason)))) {
