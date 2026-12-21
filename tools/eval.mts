@@ -46,7 +46,7 @@ function score(row: Snapshot) {
   return { id: row.id, target, rank, first: answers[0]?.id ?? "(no result)" };
 }
 
-function evaluate(label: string, cases: Snapshot[]) {
+function evaluate(label: string, cases: Snapshot[], listMisses = true) {
   const results = cases.map(score);
   const available = results.filter(r => r.target.import);
   const misses = results.filter(r => !r.target.import || r.rank !== 1);
@@ -58,6 +58,7 @@ function evaluate(label: string, cases: Snapshot[]) {
       "| importable targets only", rate(imports, available.length),
       "| declaration including hidden", rate(hits.length, results.length));
   }
+  if (!listMisses) return;
   console.log("All top-1 import misses (" + misses.length + "). A dash means outside the top five.");
   console.log("Family | Target visibility | Target rank | Expected | First answer");
   for (const { id, target, rank, first } of misses) {
@@ -66,6 +67,9 @@ function evaluate(label: string, cases: Snapshot[]) {
   console.log();
 }
 
-evaluate("Second-owner holdout (same families)", secondOwners());
+const holdout = secondOwners();
+const different = holdout.filter(w => w.statement !== rows.find(r => r.id === w.id)!.statement);
+evaluate("Second-owner holdout (same families)", holdout);
+evaluate("Second-owner subset with different text (misses listed above)", different, false);
 evaluate("Original permissive statement queries", rows.filter(r => r.statement !== null));
 evaluate("Link-only queries by names and fingerprint", rows.filter(r => r.statement === null));
