@@ -1,0 +1,447 @@
+[
+  {
+    "id": "family.1",
+    "witness": 1,
+    "statement": "(t : List ℕ) (p x : ℕ) → get_elem? t p ≡ Some x → get_or t p 0 ≡ x"
+  },
+  {
+    "id": "family.2",
+    "witness": 2,
+    "statement": "(bytes : List ℕ) → length bytes ≡ 0 → bytes ≡ []"
+  },
+  {
+    "id": "family.3",
+    "witness": 1,
+    "statement": "{A : Type 0} (a b : A) → Some a ≡ Some b → a ≡ b"
+  },
+  {
+    "id": "family.4",
+    "witness": 3,
+    "statement": "{A : Type 0} (n : ℕ) (xs : List A) → length xs ≤ n → drop n xs ≡ []"
+  },
+  {
+    "id": "family.5",
+    "witness": 2,
+    "statement": "(b : Bool) → (b ≡ true) ⊎ (b ≡ false)"
+  },
+  {
+    "id": "family.6",
+    "witness": 1,
+    "statement": "{A : Type 0} (front rest : List A) → drop (length front) (front ++ rest) ≡ rest"
+  },
+  {
+    "id": "family.7",
+    "witness": 1,
+    "statement": "{A : Type 0} (front rest : List A) → take (length front) (front ++ rest) ≡ front"
+  },
+  {
+    "id": "family.8",
+    "witness": 3,
+    "statement": "(a b : Bool) → (a && b) ≡ true → (a ≡ true) × (b ≡ true)"
+  },
+  {
+    "id": "family.9",
+    "witness": 2,
+    "statement": "{A : Type 0} (l : List A) (j : ℕ) (v : A) → get_elem? l j ≡ Some v → j < length l"
+  },
+  {
+    "id": "family.10",
+    "witness": 1,
+    "statement": "(a b : ℕ) → (a < b) ⊎ (b ≤ a)"
+  },
+  {
+    "id": "family.11",
+    "witness": 3,
+    "statement": "{A : Type 0} (l : List A) (s i : ℕ) → get_elem? (drop s l) i ≡ get_elem? l (s + i)"
+  },
+  {
+    "id": "family.12",
+    "witness": 1,
+    "statement": "{A : Type 0} (list : List A) (n : ℕ) → length list ≤ n → take n list ≡ list"
+  },
+  {
+    "id": "family.13",
+    "witness": 3,
+    "statement": "(out : List ℕ) (k x : ℕ) → k < length out → take (k + 1) (set out k x) ≡ take k out ++ [ x ]"
+  },
+  {
+    "id": "family.15",
+    "witness": 2,
+    "statement": "{A : Type 0} (l : List A) (i j : ℕ) (a : A) → ¬ (j ≡ i) → get_elem? (set l i a) j ≡ get_elem? l j"
+  },
+  {
+    "id": "family.16",
+    "witness": 1,
+    "statement": "(xs ys : List ℕ) → length (xs ++ ys) ≡ length xs + length ys"
+  },
+  {
+    "id": "family.17",
+    "witness": 5,
+    "statement": "(a b : Bool) → (a && b) ≡ true → a ≡ true"
+  },
+  {
+    "id": "family.18",
+    "witness": 5,
+    "statement": "(a b : Bool) → (a && b) ≡ true → b ≡ true"
+  },
+  {
+    "id": "family.19",
+    "witness": 1,
+    "statement": "(bytes : List ℕ) (at k j : ℕ) → j ≡ at + k → drop k (drop at bytes) ≡ drop j bytes"
+  },
+  {
+    "id": "family.20",
+    "witness": 3,
+    "statement": "(v : ℕ) → None ≡ Some v → ⊥"
+  },
+  {
+    "id": "family.21",
+    "witness": 1,
+    "statement": "(list : List ℕ) (i item : ℕ) → get_elem? list i ≡ some item → take (suc i) list ≡ take i list ++ [ item ]"
+  },
+  {
+    "id": "family.22",
+    "witness": 2,
+    "statement": "(a b : ℕ) → ¬ (a ≡ b) → eqb a b ≡ false"
+  },
+  {
+    "id": "family.24",
+    "witness": 1,
+    "statement": "{A : Type 0} (l : List A) (i : ℕ) (a : A) → i < length l → get_elem? (set l i a) i ≡ Some a"
+  },
+  {
+    "id": "family.25",
+    "witness": 2,
+    "statement": "{A : Type 0} (nodes : List A) → take (length nodes) nodes ≡ nodes"
+  },
+  {
+    "id": "family.26",
+    "witness": 1,
+    "statement": "(word : List (Option ℕ)) (j : ℕ) (element : Option ℕ) → get_elem? word j ≡ some element → drop j word ≡ element ∷ drop (suc j) word"
+  },
+  {
+    "id": "family.27",
+    "witness": 3,
+    "statement": "{a b : ℕ} → eqb a b ≡ true → a ≡ b"
+  },
+  {
+    "id": "family.28",
+    "witness": 2,
+    "statement": "{A : Type 0} (xs : List A) (x : A) → get_elem? (xs ++ [ x ]) (length xs) ≡ Some x"
+  },
+  {
+    "id": "family.29",
+    "witness": 1,
+    "statement": "{A : Type 0} (xs : List A) → xs ++ [] ≡ xs"
+  },
+  {
+    "id": "family.30",
+    "witness": 2,
+    "statement": "(a : Bool) → (a && true) ≡ a"
+  },
+  {
+    "id": "family.31",
+    "witness": 2,
+    "statement": "(b : Bool) → (b ≡ true → ⊥) → b ≡ false"
+  },
+  {
+    "id": "family.32",
+    "witness": 2,
+    "statement": "(xs ys t1 t2 : List ℕ) → length xs ≡ length ys → xs ++ t1 ≡ ys ++ t2 → (xs ≡ ys) × (t1 ≡ t2)"
+  },
+  {
+    "id": "family.33",
+    "witness": 2,
+    "statement": "{A : Type 0} (n : ℕ) (xs : List A) → n ≤ length xs → length (take n xs) ≡ n"
+  },
+  {
+    "id": "family.34",
+    "witness": 2,
+    "statement": "(xs : List ℕ) (b0 b1 b2 b3 : ℕ) → length xs ≡ 4 → get_elem? xs 0 ≡ Some b0 → get_elem? xs 1 ≡ Some b1 → get_elem? xs 2 ≡ Some b2 → get_elem? xs 3 ≡ Some b3 → xs ≡ [ b0, b1, b2, b3 ]"
+  },
+  {
+    "id": "family.35",
+    "witness": 3,
+    "statement": "(a b : ℕ) (xs : List ℕ) → take (a + b) xs ≡ take a xs ++ take b (drop a xs)"
+  },
+  {
+    "id": "family.37",
+    "witness": 1,
+    "statement": "{A : Type 0} → (o : Option A) → (o ≡ None) ⊎ ((x : A) × (o ≡ Some x))"
+  },
+  {
+    "id": "family.38",
+    "witness": 2,
+    "statement": "{A : Type 0} (xs ys : List A) (i : ℕ) → i < length xs → get_elem? (xs ++ ys) i ≡ get_elem? xs i"
+  },
+  {
+    "id": "family.39",
+    "witness": 2,
+    "statement": "(xs : List ℕ) (i : ℕ) → length xs ≤ i → get_or xs i 0 ≡ 0"
+  },
+  {
+    "id": "family.40",
+    "witness": 3,
+    "statement": "{A : Type 0} → (xs : List A) (i : ℕ) → i < length xs → (v : A) × (get_elem? xs i ≡ Some v)"
+  },
+  {
+    "id": "family.41",
+    "witness": 1,
+    "statement": "(b : Bool) → (b && false) ≡ false"
+  },
+  {
+    "id": "family.42",
+    "witness": 1,
+    "statement": "(n a : ℕ) → replicate n a ++ [ a ] ≡ replicate (suc n) a"
+  },
+  {
+    "id": "family.43",
+    "witness": 1,
+    "statement": "(a b : Bool) → a ≡ true → b ≡ true → (a && b) ≡ true"
+  },
+  {
+    "id": "family.45",
+    "witness": 1,
+    "statement": "(at : ℕ) (buf more : List ℕ) → at ≤ length buf → drop at (buf ++ more) ≡ drop at buf ++ more"
+  },
+  {
+    "id": "family.47",
+    "witness": 2,
+    "statement": "{A : Type 0} (xs : List A) → drop (length xs) xs ≡ []"
+  },
+  {
+    "id": "family.50",
+    "witness": 1,
+    "statement": "{A : Type 0} → (xs ys : List A) → length xs ≡ length ys → ((i : ℕ) → i < length xs → get_elem? xs i ≡ get_elem? ys i) → xs ≡ ys"
+  },
+  {
+    "id": "family.52",
+    "witness": 1,
+    "statement": "(a b : ℕ) → (a < b) ⊎ ((a ≡ b) ⊎ (b < a))"
+  },
+  {
+    "id": "family.54",
+    "witness": 2,
+    "statement": "{A : Type 0} (l : List A) (x : A) → get_elem? l 0 ≡ Some x → l ≡ x ∷ drop 1 l"
+  },
+  {
+    "id": "family.57",
+    "witness": 1,
+    "statement": "{A : Type 0} (xs ys zs : List A) → (xs ++ ys) ++ zs ≡ xs ++ (ys ++ zs)"
+  },
+  {
+    "id": "family.58",
+    "witness": 3,
+    "statement": "(a b : ℕ) (xs : List ℕ) → a ≤ b → take a (take b xs) ≡ take a xs"
+  },
+  {
+    "id": "family.59",
+    "witness": 2,
+    "statement": "{A : Type 0} (n : ℕ) (items : List A) → take n items ++ drop n items ≡ items"
+  },
+  {
+    "id": "family.60",
+    "witness": 2,
+    "statement": "(a u v : List ℕ) → a ++ u ≡ a ++ v → u ≡ v"
+  },
+  {
+    "id": "family.63",
+    "witness": 2,
+    "statement": "{A : Type 0} → (n i : ℕ) (xs : List A) → i < n → get_elem? (take n xs) i ≡ get_elem? xs i"
+  },
+  {
+    "id": "family.65",
+    "witness": 1,
+    "statement": "(n : ℕ) (xs : List ℕ) (i : ℕ) → get_or (drop n xs) i 0 ≡ get_or xs (n + i) 0"
+  },
+  {
+    "id": "family.67",
+    "witness": 1,
+    "statement": "(a b c : Bool) → (a && (b && c)) ≡ ((a && b) && c)"
+  },
+  {
+    "id": "family.69",
+    "witness": 2,
+    "statement": "false ≡ true → ⊥"
+  },
+  {
+    "id": "family.70",
+    "witness": 2,
+    "statement": "(l : List ℕ) (v0 v1 v2 v3 v4 v5 v6 v7 : ℕ) → length l ≡ 8 → get_elem? l 0 ≡ Some v0 → get_elem? l 1 ≡ Some v1 → get_elem? l 2 ≡ Some v2 → get_elem? l 3 ≡ Some v3 → get_elem? l 4 ≡ Some v4 → get_elem? l 5 ≡ Some v5 → get_elem? l 6 ≡ Some v6 → get_elem? l 7 ≡ Some v7 → l ≡ [ v0, v1, v2, v3, v4, v5, v6, v7 ]"
+  },
+  {
+    "id": "family.75",
+    "witness": 2,
+    "statement": "(a b : ℕ) → ltb a b ≡ true → a < b"
+  },
+  {
+    "id": "family.76",
+    "witness": 2,
+    "statement": "(a k n : ℕ) → (a % n) ^ k % n ≡ a ^ k % n"
+  },
+  {
+    "id": "family.77",
+    "witness": 1,
+    "statement": "(f : List ℕ → List ℕ) (vectors : List (List ℕ)) → length (map f vectors) ≡ length vectors"
+  },
+  {
+    "id": "family.79",
+    "witness": 1,
+    "statement": "{x y : ℕ} {xs ys : List ℕ} → x ∷ xs ≡ y ∷ ys → x ≡ y"
+  },
+  {
+    "id": "family.80",
+    "witness": 1,
+    "statement": "{x y : ℕ} {xs ys : List ℕ} → x ∷ xs ≡ y ∷ ys → xs ≡ ys"
+  },
+  {
+    "id": "family.81",
+    "witness": 1,
+    "statement": "(text : List ℕ) (place : ℕ) → drop place (take place text) ≡ []"
+  },
+  {
+    "id": "family.84",
+    "witness": 1,
+    "statement": "{A : Type 0} (n : ℕ) (xs : List A) → length (drop n xs) ≡ length xs - n"
+  },
+  {
+    "id": "family.88",
+    "witness": 2,
+    "statement": "{A : Type 0} (xs : List A) (i : ℕ) {x : A} → get_elem? xs i ≡ Some x → set xs i x ≡ xs"
+  },
+  {
+    "id": "family.89",
+    "witness": 2,
+    "statement": "{A : Type 0} → (xs : List A) (i : ℕ) → length xs ≤ i → get_elem? xs i ≡ None"
+  },
+  {
+    "id": "family.91",
+    "witness": 1,
+    "statement": "(l : List ℕ) (a k v : ℕ) → a ≤ k → take a (set l k v) ≡ take a l"
+  },
+  {
+    "id": "family.92",
+    "witness": 2,
+    "statement": "{a b : ℕ} → a ≡ b → eqb a b ≡ true"
+  },
+  {
+    "id": "family.98",
+    "witness": 1,
+    "statement": "(k m : ℕ) → k ≤ m → 2 ^ k ≤ 2 ^ m"
+  },
+  {
+    "id": "family.99",
+    "witness": 1,
+    "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} (f : A → B) (xs ys : List A) → map f (xs ++ ys) ≡ map f xs ++ map f ys"
+  },
+  {
+    "id": "family.102",
+    "witness": 2,
+    "statement": "(a b : Bool) → (a && b) ≡ (b && a)"
+  },
+  {
+    "id": "family.103",
+    "witness": 1,
+    "statement": "{A : Type 0} (xs ys : List A) (i : ℕ) → length xs ≤ i → get_elem? (xs ++ ys) i ≡ get_elem? ys (i - length xs)"
+  },
+  {
+    "id": "family.106",
+    "witness": 1,
+    "statement": "(a c k : ℕ) → (a ≤ c) → a * k ≤ c * k"
+  },
+  {
+    "id": "family.107",
+    "witness": 1,
+    "statement": "(a b c : ℕ) → (b ≤ c) → a * b ≤ a * c"
+  },
+  {
+    "id": "family.108",
+    "witness": 1,
+    "statement": "{A : Type 0} → (xs : List A) (i : ℕ) (v : A) → length (set xs i v) ≡ length xs"
+  },
+  {
+    "id": "family.112",
+    "witness": 2,
+    "statement": "(n : ℕ) → 0 < 2 ^ n"
+  },
+  {
+    "id": "family.113",
+    "witness": 1,
+    "statement": "(b : Bool) → (b || true) ≡ true"
+  },
+  {
+    "id": "family.137",
+    "witness": 1,
+    "statement": "(a b : ℕ) → a < b → ltb a b ≡ true"
+  },
+  {
+    "id": "family.138",
+    "witness": 1,
+    "statement": "(a b : ℕ) → b ≤ a → ltb a b ≡ false"
+  },
+  {
+    "id": "family.156",
+    "witness": 1,
+    "statement": "(a n : ℕ) → a < n → a % n ≡ a"
+  },
+  {
+    "id": "family.161",
+    "witness": 1,
+    "statement": "(xs ys : List ℕ) (i : ℕ) → i < length xs → get_or (xs ++ ys) i 0 ≡ get_or xs i 0"
+  },
+  {
+    "id": "family.162",
+    "witness": 1,
+    "statement": "{A : Type 0} (xs : List A) (x : A) → get_elem? (xs ++ [ x ]) (length (xs ++ [ x ]) - 1) ≡ Some x"
+  },
+  {
+    "id": "family.167",
+    "witness": 1,
+    "statement": "(x : ℕ) → bit_and x 15 ≡ x % 16"
+  },
+  {
+    "id": "family.168",
+    "witness": 1,
+    "statement": "(xs : List ℕ) (k n v : ℕ) → n < k → drop k (set xs n v) ≡ drop k xs"
+  },
+  {
+    "id": "family.173",
+    "witness": 1,
+    "statement": "(i n m : ℕ) → i < m → i * n + n ≤ m * n"
+  },
+  {
+    "id": "family.189",
+    "witness": 1,
+    "statement": "{A : Type 0} (list : List A) → drop 0 list ≡ list"
+  },
+  {
+    "id": "family.195",
+    "witness": 1,
+    "statement": "(xs ys : List ℕ) → length xs ≡ length ys → ((i : ℕ) → i < length xs → get_or xs i 0 ≡ get_or ys i 0) → xs ≡ ys"
+  },
+  {
+    "id": "family.199",
+    "witness": 1,
+    "statement": "(a sa b sb : ℕ) → (a * sa) * (b * sb) ≡ (a * b) * (sa * sb)"
+  },
+  {
+    "id": "family.205",
+    "witness": 1,
+    "statement": "(a b : ℕ) → bit_and a b ≤ b"
+  },
+  {
+    "id": "family.206",
+    "witness": 1,
+    "statement": "(a b s : ℕ) → a * (b * s) ≡ (a * b) * s"
+  },
+  {
+    "id": "family.207",
+    "witness": 1,
+    "statement": "(xs : List ℕ) (a b c d : ℕ) → (((xs ++ [ a ]) ++ [ b ]) ++ [ c ]) ++ [ d ] ≡ xs ++ [ a, b, c, d ]"
+  },
+  {
+    "id": "family.210",
+    "witness": 1,
+    "statement": "(a b x : ℕ) → replicate (a + b) x ≡ replicate a x ++ replicate b x"
+  }
+]

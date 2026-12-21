@@ -88,3 +88,17 @@ if (rows.length !== 212 || rows.filter(row => row.expected).length !== 123) {
   throw new Error("Expected the 212 reviewed families and 123 covered targets");
 }
 writeFileSync(join(root, "data/families.json"), JSON.stringify(rows, null, 2) + "\n");
+
+// Select a second independent owner in the original review order, without
+// excluding statements that happen to repeat the first witness verbatim.
+const holdout = [];
+for (const [index, row] of rows.entries()) {
+  if (!row.expected || row.witness === null) continue;
+  const first = row.sources[row.witness].repo.split("/")[0];
+  const witness = row.sources.findIndex(source =>
+    source.repo.split("/")[0] !== first && permissive.has(source.licence ?? ""));
+  if (witness === -1) continue;
+  const head = heads[reviews[index].w[witness]];
+  holdout.push({ id: row.id, witness, statement: statementOf(head.context, head.pre, head.type) });
+}
+writeFileSync(join(root, "data/holdout.json"), JSON.stringify(holdout, null, 2) + "\n");

@@ -61,3 +61,19 @@ shapes and then name overlap. Shape matching ignores binder grouping and
 recognizes simple equality reversals and implications of an equivalence.
 Unqualified searches prefer native over std on ties. Specify qualified
 names to distinguish definitions when calculating a fingerprint.
+
+## Evaluation
+
+Run `npx tsx tools/eval.mts`. The evaluator checks the exact upstream
+declaration by file, line and name. Public re-exports share that identity.
+Separate proofs count separately even if their statements are identical.
+Hidden declarations can score a declaration hit but always miss the
+import metric. The output lists every top-one import miss, the expected
+declaration's rank if present and the actual first result.
+
+The 123 reviewed targets split into 122 statement queries and one
+names-plus-fingerprint query. The supplementary `data/holdout.json`
+uses the next permissive independent owner in scan order where available.
+These are new witnesses for previously evaluated families. Ranking was
+frozen at `5dd9ad4` before generating the supplementary set. Repeated
+statement text stays in the evaluation.

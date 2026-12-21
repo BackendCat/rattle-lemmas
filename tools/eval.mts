@@ -1,0 +1,71 @@
+import { join } from "node:path";
+import { readSnapshot, type Snapshot } from "./index-ecosystem.mts";
+import { readJson, root } from "./paths.mts";
+import { createQuery, readIndex } from "./query.mts";
+
+const cards = readIndex();
+const query = createQuery(cards);
+const rows = readSnapshot().filter(row => row.expected);
+if (rows.length !== 123) throw new Error("Expected all 123 covered families");
+
+interface Witness {
+  id: string;
+  witness: number;
+  statement: string;
+}
+
+function secondOwners(): Snapshot[] {
+  const extra = readJson<Witness[]>(join(root, "data/holdout.json"));
+  if (new Set(extra.map(w => w.id)).size !== 89 || extra.length !== 89) {
+    throw new Error("Expected 89 independent second-owner queries");
+  }
+  return extra.map(({ id, witness, statement }) => {
+    const row = rows.find(r => r.id === id);
+    const source = row?.sources[witness];
+    if (!row || row.witness === null || !source || !["MIT", "Apache-2.0"].includes(source.licence ?? "") ||
+        source.repo.split("/")[0] === row.sources[row.witness].repo.split("/")[0]) {
+      throw new Error("Invalid second witness for " + id);
+    }
+    return { ...row, statement, witness };
+  });
+}
+
+function rate(n: number, total: number): string {
+  return n + "/" + total + " (" + (100 * n / total).toFixed(1) + "%)";
+}
+
+function score(row: Snapshot) {
+  const expected = row.expected!;
+  const target = cards.find(c => "path" in c && c.path === expected.path &&
+    c.line === expected.line && c.name === expected.name);
+  if (!target) throw new Error("Missing upstream target for " + row.id);
+  const answers = query(row.statement
+    ? { statement: row.statement }
+    : { names: row.names, fingerprint: row.fingerprint });
+  const rank = answers.findIndex(answer => answer.id === target.id) + 1;
+  return { id: row.id, target, rank, first: answers[0]?.id ?? "(no result)" };
+}
+
+function evaluate(label: string, cases: Snapshot[]) {
+  const results = cases.map(score);
+  const available = results.filter(r => r.target.import);
+  const misses = results.filter(r => !r.target.import || r.rank !== 1);
+  console.log(label);
+  for (const k of [5, 1]) {
+    const hits = results.filter(r => r.rank > 0 && r.rank <= k);
+    const imports = hits.filter(r => r.target.import).length;
+    console.log("Top-" + k + " import pass rate", rate(imports, results.length),
+      "| importable targets only", rate(imports, available.length),
+      "| declaration including hidden", rate(hits.length, results.length));
+  }
+  console.log("All top-1 import misses (" + misses.length + "). A dash means outside the top five.");
+  console.log("Family | Target visibility | Target rank | Expected | First answer");
+  for (const { id, target, rank, first } of misses) {
+    console.log([id, target.home, rank || "-", target.id, first].join(" | "));
+  }
+  console.log();
+}
+
+evaluate("Second-owner holdout (same families)", secondOwners());
+evaluate("Original permissive statement queries", rows.filter(r => r.statement !== null));
+evaluate("Link-only queries by names and fingerprint", rows.filter(r => r.statement === null));
