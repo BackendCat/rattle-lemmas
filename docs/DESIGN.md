@@ -9,16 +9,17 @@ helper lemmas by hand. The official skill expects twenty checker runs or more pe
 proof. A scan of 300 recent Rattle repositories with proofs on (170 owners, 7,671
 AnTT files, pinned commits, 2026-12-21) found:
 
-- 4,451 explicit lemmas over shared names (std, native, Rattle.core), not over an
+- 4,450 explicit lemmas over shared names (std, native, Rattle.core), not over an
   author's own definitions;
 - 212 lemma families proved independently by two or more owners;
 - 123 of those 212 already exist upstream, 28 of the 30 most repeated among them.
   The most repeated one (a value out of a successful `get_elem?`) was re-proved by
-  16 owners;
+  18 owners;
 - 12 families with real inductive proofs from two or more owners have no upstream
   equivalent.
 
-Source: `~/Develop/workbench/rattle-lemma-demand/report.md`.
+See the opening counts and "Top 30 by distinct owners" (row 1) in
+`~/Develop/workbench/rattle-lemma-demand/report.md`.
 
 So the main pain is not missing lemmas. It is that writers, mostly agents, do not
 find the lemmas that exist, or cannot import them because they live inside another
