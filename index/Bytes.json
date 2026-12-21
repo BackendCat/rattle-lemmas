@@ -58,7 +58,7 @@
     "name": "four",
     "area": "Bytes",
     "module": "rattle_lemmas.Bytes",
-    "line": 24,
+    "line": 25,
     "statement": "(list : List ℕ) (a b c d : ℕ) → length list ≡ 4 → get_elem? list 0 ≡ some a → get_elem? list 1 ≡ some b → get_elem? list 2 ≡ some c → get_elem? list 3 ≡ some d → list ≡ [ a, b, c, d ]",
     "names": [
       "std.List.List",
@@ -135,7 +135,7 @@
     "name": "eight",
     "area": "Bytes",
     "module": "rattle_lemmas.Bytes",
-    "line": 35,
+    "line": 36,
     "statement": "(list : List ℕ) (a b c d e f g h : ℕ) → length list ≡ 8 → get_elem? list 0 ≡ some a → get_elem? list 1 ≡ some b → get_elem? list 2 ≡ some c → get_elem? list 3 ≡ some d → get_elem? list 4 ≡ some e → get_elem? list 5 ≡ some f → get_elem? list 6 ≡ some g → get_elem? list 7 ≡ some h → list ≡ [ a, b, c, d, e, f, g, h ]",
     "names": [
       "std.List.List",

@@ -3,7 +3,7 @@
   "name": "take_at_suc",
   "area": "List",
   "module": "rattle_lemmas.List",
-  "line": 76,
+  "line": 79,
   "statement": "{ℓ} → {A : Type ℓ} (l : List A) (i : ℕ) (v : A) → get_elem? l i ≡ some v → take (suc i) l ≡ take i l ++ [ v ]",
   "names": [
     "std.List.++",

@@ -3,7 +3,7 @@
   "name": "ends_with",
   "area": "Elem",
   "module": "rattle_lemmas.Elem",
-  "line": 94,
+  "line": 97,
   "statement": "(xs : List ℕ) (x : ℕ) → get_elem? xs (length xs - 1) ≡ some x → xs ≡ take (length xs - 1) xs ++ [ x ]",
   "names": [
     "std.List.++",

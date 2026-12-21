@@ -3,7 +3,7 @@
   "name": "last_of",
   "area": "Elem",
   "module": "rattle_lemmas.Elem",
-  "line": 57,
+  "line": 58,
   "statement": "(front : List ℕ) (x : ℕ) → get_elem? (front ++ [ x ]) (length (front ++ [ x ]) - 1) ≡ some x",
   "names": [
     "std.List.++",

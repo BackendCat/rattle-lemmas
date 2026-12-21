@@ -13,6 +13,7 @@ pub drop_none : (list : List ℕ) → drop 0 list ≡ list
 unfolding drop
 drop_none _ = refl
 
+-- Author: anthropics/rattle 3237c1496bb7566637d2bacf51c67d8c984d4e56 rattle/library/std/proofs/System/Net/Words.antt (line 20, Apache-2.0)
 drop_at : (list : List ℕ) (index n : ℕ)
     → get_elem? list index ≡ some n
     → drop index list ≡ n ∷ drop (index + 1) list

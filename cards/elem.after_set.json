@@ -3,7 +3,7 @@
   "name": "after_set",
   "area": "Elem",
   "module": "rattle_lemmas.Elem",
-  "line": 108,
+  "line": 112,
   "statement": "{A : Type 0} (list : List A) → (i : ℕ) (x : A) → drop (i + 1) (set list i x) ≡ drop (i + 1) list",
   "names": [
     "Prim.Native.Nat.+",

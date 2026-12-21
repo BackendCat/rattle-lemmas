@@ -1,13 +1,42 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import test from "node:test";
 import { requireAccepted } from "./check.mts";
+import { harvest, stripComments } from "./harvest.mts";
 import { promoted } from "./index-ecosystem.mts";
-import { upstream } from "./paths.mts";
+import { root, upstream } from "./paths.mts";
 import { createQuery, readIndex, withStatus } from "./query.mts";
-import { verifyCard } from "./registry.mts";
+import { author, verifyCard } from "./registry.mts";
 
 const cards = readIndex();
 const registry = cards.filter(c => "family" in c);
+
+test("private Rattle helpers cite the pinned declaration and its exact signature", () => {
+  const helpers = {
+    Bytes: ["drop_at"],
+    Elem: ["same_elements", "inside", "up_to", "at_set_other"],
+    List: ["takes_front", "two_more", "three_more"],
+  };
+  for (const [area, names] of Object.entries(helpers)) {
+    const text = readFileSync(join(root, "src", area + ".antt"), "utf8");
+    const lines = text.split("\n");
+    const heads = harvest(stripComments(text));
+    for (const name of names) {
+      const local = heads.find(h => h.name === name && !h.exported);
+      assert.ok(local, name);
+      const source = author(lines[local.line - 2]?.trim());
+      assert.ok(source, "Missing attribution for " + name);
+      assert.equal(source.repo, "anthropics/rattle");
+      assert.equal(source.commit, upstream);
+      assert.equal(source.licence, "Apache-2.0");
+      const original = cards.find(c => "path" in c && c.upstream === upstream &&
+        c.path === source.path && c.line === source.line);
+      assert.equal(original?.name, name);
+      assert.equal(original.statement, local.statement, name);
+    }
+  }
+});
 
 test("each proof has one public card and copies preserve the upstream fingerprint", () => {
   assert.equal(registry.length, 41 + promoted().length);

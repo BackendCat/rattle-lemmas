@@ -3,7 +3,7 @@
   "name": "at_map",
   "area": "Elem",
   "module": "rattle_lemmas.Elem",
-  "line": 75,
+  "line": 76,
   "statement": "{A B : Type 0} → (f : A → B) (list : List A) (i : ℕ) (x : A) → get_elem? list i ≡ some x → get_elem? (map f list) i ≡ some (f x)",
   "names": [
     "std.List.List",

@@ -833,7 +833,7 @@
     "name": "same_lists",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
-    "line": 52,
+    "line": 53,
     "statement": "{A : Type 0} {one other : List A} → length one ≡ length other → ((i : ℕ) → i < length one → get_elem? one i ≡ get_elem? other i) → one ≡ other",
     "names": [
       "Prim.Native.Nat.<",
@@ -903,7 +903,7 @@
     "name": "last_of",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
-    "line": 57,
+    "line": 58,
     "statement": "(front : List ℕ) (x : ℕ) → get_elem? (front ++ [ x ]) (length (front ++ [ x ]) - 1) ≡ some x",
     "names": [
       "std.List.++",
@@ -961,7 +961,7 @@
     "name": "alike",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
-    "line": 63,
+    "line": 64,
     "statement": "(one other : List ℕ) → length one ≡ length other → ((i : ℕ) → i < length one → get_or one i 0 ≡ get_or other i 0) → one ≡ other",
     "names": [
       "Prim.Native.Nat.<",
@@ -1017,7 +1017,7 @@
     "name": "at_map",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
-    "line": 75,
+    "line": 76,
     "statement": "{A B : Type 0} → (f : A → B) (list : List A) (i : ℕ) (x : A) → get_elem? list i ≡ some x → get_elem? (map f list) i ≡ some (f x)",
     "names": [
       "std.List.List",
@@ -1208,7 +1208,7 @@
     "name": "ends_with",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
-    "line": 94,
+    "line": 97,
     "statement": "(xs : List ℕ) (x : ℕ) → get_elem? xs (length xs - 1) ≡ some x → xs ≡ take (length xs - 1) xs ++ [ x ]",
     "names": [
       "std.List.++",
@@ -1274,7 +1274,7 @@
     "name": "after_set",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
-    "line": 108,
+    "line": 112,
     "statement": "{A : Type 0} (list : List A) → (i : ℕ) (x : A) → drop (i + 1) (set list i x) ≡ drop (i + 1) list",
     "names": [
       "Prim.Native.Nat.+",

@@ -3,7 +3,7 @@
   "name": "same_lists",
   "area": "Elem",
   "module": "rattle_lemmas.Elem",
-  "line": 52,
+  "line": 53,
   "statement": "{A : Type 0} {one other : List A} → length one ≡ length other → ((i : ℕ) → i < length one → get_elem? one i ≡ get_elem? other i) → one ≡ other",
   "names": [
     "Prim.Native.Nat.<",

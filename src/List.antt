@@ -20,6 +20,7 @@ from std.Option use none-ne-some, some, some-injective
 from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
 
 mod _ {A : Type 0} where
+  -- Author: anthropics/rattle 3237c1496bb7566637d2bacf51c67d8c984d4e56 rattle/library/std/proofs/Collections/Ordered/Walks/Runs.antt (line 16, Apache-2.0)
   takes_front : (front back : List A) (count : ℕ)
       → count ≡ length front
       → (take count (front ++ back) ≡ front) × (drop count (front ++ back) ≡ back)
@@ -42,9 +43,11 @@ pub front_of_front : {A : Type 0} (count more : ℕ) (items : List A)
 front_of_front count more items fits =
     take-take count more items ∙ ap (λ n. take n items) (min-eq_left fits)
 
+-- Author: anthropics/rattle 3237c1496bb7566637d2bacf51c67d8c984d4e56 rattle/library/std/proofs/Text.antt (line 174, Apache-2.0)
 two_more : (old : List ℕ) (a b : ℕ) → (old ++ [ a ]) ++ [ b ] ≡ old ++ [ a, b ]
 two_more old a b = append_assoc old [ a ] [ b ]
 
+-- Author: anthropics/rattle 3237c1496bb7566637d2bacf51c67d8c984d4e56 rattle/library/std/proofs/Text.antt (line 177, Apache-2.0)
 three_more : (old : List ℕ) (a b c : ℕ) → ((old ++ [ a ]) ++ [ b ]) ++ [ c ] ≡ old ++ [ a, b, c ]
 three_more old a b c = ap (λ it. it ++ [ c ]) (two_more old a b) ∙ append_assoc old [ a, b ] [ c ]
 

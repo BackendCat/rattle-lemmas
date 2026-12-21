@@ -3,7 +3,7 @@
   "name": "alike",
   "area": "Elem",
   "module": "rattle_lemmas.Elem",
-  "line": 63,
+  "line": 64,
   "statement": "(one other : List ℕ) → length one ≡ length other → ((i : ℕ) → i < length one → get_or one i 0 ≡ get_or other i 0) → one ≡ other",
   "names": [
     "Prim.Native.Nat.<",
