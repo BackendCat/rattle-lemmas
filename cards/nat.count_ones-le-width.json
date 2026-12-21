@@ -1,0 +1,45 @@
+{
+  "id": "nat.count_ones-le-width",
+  "name": "count_ones-le-width",
+  "area": "Nat",
+  "module": "rattle_lemmas.Nat",
+  "line": 77,
+  "statement": "(w n : ℕ) → count_ones w n ≤ w",
+  "names": [
+    "Rattle.core.specs.Numbers.Bits.count_ones",
+    "Prim.Native.Nat.ℕ",
+    "Prim.Native.Nat.≤"
+  ],
+  "fingerprint": "55489060f989371be53dd672c2de92466b55a049086c8e82a45e49a930a0d658",
+  "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "home": "registry",
+  "family": "harvest.55489060f989371be53dd672c2de92466b55a049086c8e82a45e49a930a0d658",
+  "publicRoute": {
+    "module": "rattle_lemmas.Nat",
+    "name": "count_ones-le-width"
+  },
+  "import": "from rattle_lemmas.Nat use count_ones-le-width",
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": {
+    "3237c14": "accepted"
+  },
+  "sources": [
+    {
+      "repo": "yazzang-homelab/gjc-rattle",
+      "commit": "be78ec9a148cb88f9e857a4bd74ada9761e13754",
+      "path": "proofs/Lib.antt",
+      "line": 214,
+      "licence": "MIT"
+    },
+    {
+      "repo": "crutcher/jattle",
+      "path": "crates/facts/lemmas/Bits.antt",
+      "commit": "b35ea42a304724e36a1da2a2154d4873902793b9",
+      "licence": "MIT",
+      "line": 54
+    }
+  ],
+  "also_proved_by": 2
+}

@@ -8,6 +8,10 @@
 -- rattle/library/core/specs/Lemmas/Traits/Listing/Results.antt
 -- rattle/library/core/proofs/Numbers/Elementary/Nearest/Powers.antt
 
+from Prim.Native.Nat use ◌-◌, ◌/◌, ◌∣◌
+from native.Nat use div-add-mod, dvd-mul_right, dvd-sub
+from std.Path use subst
+from Rattle.core.specs.Numbers.Bits use count_ones
 from native.Nat use pow-add, pow-suc
 from native.Nat use dvd-mod_iff, dvd_antisymm
 from native.Gcd use gcd, gcd-dvd_left, gcd-dvd_right, dvd-gcd
@@ -68,3 +72,18 @@ pow-mul a m (suc k) =
   let e : m * suc k ≡ m * k + m = omega in
   ap (λ t. a ^ t) e ∙ pow-add a (m * k) m ∙ ap (λ t. t * a ^ m) (pow-mul a m k)
     ∙ sym (pow-suc (a ^ m) k)
+
+-- Author: yazzang-homelab/gjc-rattle be78ec9a148cb88f9e857a4bd74ada9761e13754 proofs/Lib.antt (line 214, MIT)
+pub count_ones-le-width : (w n : ℕ) → count_ones w n ≤ w
+count_ones-le-width zero _ = omega
+count_ones-le-width (suc w) n =
+    let ih = count_ones-le-width w n in
+    grind_qf only (ih)
+
+-- Author: mikekelly/rattle-ed448 b54961643988ccb9aed80e916afd2c6ebfd58cb1 ed448spec/lemmas/Primes.antt (line 45, MIT)
+pub dvd-sub-of-mod : (r x y : ℕ) → x % r ≡ y % r → r ∣ x - y
+dvd-sub-of-mod r x y h =
+    let ex : r * (x / r) + x % r ≡ x = div-add-mod x r in
+    let ey : r * (y / r) + y % r ≡ y = div-add-mod y r in
+    let e : x - y ≡ r * (x / r) - r * (y / r) = omega only (ex, ey, h) in
+    subst (λ t. r ∣ t) (sym e) (dvd-sub r (dvd-mul_right r (x / r)) (dvd-mul_right r (y / r)))

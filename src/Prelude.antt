@@ -1,3 +1,5 @@
+from RattleGenerated.Prelude use drop, ◌-◌
+from native.List use drop-append, drop_of_length-le
 from RattleGenerated.Prelude use ◌*◌, ◌+◌
 from Rattle.core.specs.Numbers.Bits use of_little_endian
 from native.List use replicate
@@ -37,3 +39,11 @@ unfolding of_little_endian replicate
 le_replicate0 zero = refl
 le_replicate0 (suc n) =
     ap (λ v. 0 + 256 * v) (le_replicate0 n) ∙ omega
+
+-- Author: mikekelly/rattle-http1 035478dda4948a3703af4dfe3f744a85e7e7af43 rfc9112/theorems/lemmas/Sendable.antt (line 54, MIT)
+pub drop-off : (a b : List ℕ) (k : ℕ) → drop (length a + k) (a ++ b) ≡ drop k b
+drop-off a b k =
+    let e : length a + k - length a ≡ k = omega in
+    drop-append (length a + k) a b
+      ∙ ap (λ w. w ++ drop (length a + k - length a) b) (drop_of_length-le a {i = length a + k} (omega))
+      ∙ ap (λ j. drop j b) e

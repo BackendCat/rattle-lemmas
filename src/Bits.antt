@@ -3,6 +3,10 @@
 -- Adapted for standalone import from anthropics/rattle (see UPSTREAM)
 -- rattle/library/core/proofs/Values/Bits.antt
 
+from Prim.Native.Nat use bit_and, ◌+◌, ◌/◌
+from native.Bits use bit_and-one, test_bit, test_bit-div-two-pow
+from std.Bool use cond
+from std.Path use ap, ◌∙◌
 from Prim.Native.Nat use ℕ, ◌%◌, ◌^◌, ◌≤◌
 from native.Bits use eq_of_test_bit-eq, test_bit-mod-two-pow, zero-test_bit
 from std.Path use ◌≡◌
@@ -11,3 +15,9 @@ pub fewer_zeros : (few many n : ℕ) → few ≤ many → n % 2 ^ many ≡ 0 →
 fewer_zeros few many n h e =
     eq_of_test_bit-eq _ _
       λ i. grind_qf (test_bit-mod-two-pow few n i, test_bit-mod-two-pow many n i, zero-test_bit i)
+
+-- Author: mikekelly/rattle-x25519 ea26aec2742b2e7912277d69ffac4de0197cc6a7 rfc7748/lemmas/Bits.antt (line 13, MIT)
+pub bit-test : (n t : ℕ) → bit_and (n / 2 ^ t) 1 ≡ cond (test_bit n t) 1 0
+bit-test n t =
+    let e : t + 0 ≡ t = omega in
+    bit_and-one (n / 2 ^ t) ∙ ap (λ c. cond c 1 0) (test_bit-div-two-pow t n 0 ∙ ap (test_bit n) e)

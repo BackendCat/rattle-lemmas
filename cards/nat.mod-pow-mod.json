@@ -3,7 +3,7 @@
   "name": "mod-pow-mod",
   "area": "Nat",
   "module": "rattle_lemmas.Nat",
-  "line": 32,
+  "line": 36,
   "statement": "(limit base n : ℕ) → (base % limit) ^ n % limit ≡ base ^ n % limit",
   "names": [
     "Prim.Native.Nat.%",

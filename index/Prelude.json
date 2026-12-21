@@ -4,7 +4,7 @@
     "name": "little_endian-length",
     "area": "Prelude",
     "module": "rattle_lemmas.Prelude",
-    "line": 17,
+    "line": 19,
     "statement": "(n v : ℕ) → length (little_endian n v) ≡ n",
     "names": [
       "RattleGenerated.Prelude.length",
@@ -64,7 +64,7 @@
     "name": "encode_all_append",
     "area": "Prelude",
     "module": "rattle_lemmas.Prelude",
-    "line": 22,
+    "line": 24,
     "statement": "(xs ys : List ℕ) → encode_all (xs ++ ys) ≡ encode_all xs ++ encode_all ys",
     "names": [
       "RattleGenerated.Prelude.++",
@@ -111,7 +111,7 @@
     "name": "get_map",
     "area": "Prelude",
     "module": "rattle_lemmas.Prelude",
-    "line": 28,
+    "line": 30,
     "statement": "{A B : Type 0} (f : A → B) (xs : List A) (i : ℕ) (y : B) → get_elem? (map f xs) i ≡ Some y → (x : A) × (get_elem? xs i ≡ Some x) × (y ≡ f x)",
     "names": [
       "RattleGenerated.Prelude.List",
@@ -160,7 +160,7 @@
     "name": "le_replicate0",
     "area": "Prelude",
     "module": "rattle_lemmas.Prelude",
-    "line": 35,
+    "line": 37,
     "statement": "(n : ℕ) → of_little_endian (replicate n 0) ≡ 0",
     "names": [
       "Rattle.core.specs.Numbers.Bits.of_little_endian",
@@ -197,6 +197,55 @@
         "commit": "d0c0b38b31634c7415a20875220d88fc6dbc8d2f",
         "licence": null,
         "line": 54
+      }
+    ],
+    "also_proved_by": 2
+  },
+  {
+    "id": "prelude.drop-off",
+    "name": "drop-off",
+    "area": "Prelude",
+    "module": "rattle_lemmas.Prelude",
+    "line": 44,
+    "statement": "(a b : List ℕ) (k : ℕ) → drop (length a + k) (a ++ b) ≡ drop k b",
+    "names": [
+      "RattleGenerated.Prelude.+",
+      "RattleGenerated.Prelude.++",
+      "RattleGenerated.Prelude.List",
+      "RattleGenerated.Prelude.drop",
+      "RattleGenerated.Prelude.length",
+      "RattleGenerated.Prelude.ℕ",
+      "RattleGenerated.Prelude.≡"
+    ],
+    "fingerprint": "6c075c2482ee523eb4a243f2e6974160f26a210d9e683993ff5eaf7a357ec361",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "home": "registry",
+    "family": "harvest.6c075c2482ee523eb4a243f2e6974160f26a210d9e683993ff5eaf7a357ec361",
+    "publicRoute": {
+      "module": "rattle_lemmas.Prelude",
+      "name": "drop-off"
+    },
+    "import": "from rattle_lemmas.Prelude use drop-off",
+    "mount": {
+      "rattle_lemmas": "."
+    },
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "sources": [
+      {
+        "repo": "mikekelly/rattle-http1",
+        "commit": "035478dda4948a3703af4dfe3f744a85e7e7af43",
+        "path": "rfc9112/theorems/lemmas/Sendable.antt",
+        "line": 54,
+        "licence": "MIT"
+      },
+      {
+        "repo": "jsl/cascabel",
+        "path": "core/proofs/Incremental.antt",
+        "commit": "c98f0d210e99fdefc5e9ce252f82a96ff72ec60b",
+        "licence": null,
+        "line": 60
       }
     ],
     "also_proved_by": 2
