@@ -1,0 +1,69 @@
+-- Copyright 2026 Anthropic PBC
+-- SPDX-License-Identifier: Apache-2.0
+-- Adapted for standalone import from anthropics/rattle (see UPSTREAM)
+-- rattle/library/core/proofs/Numbers/Elementary/Proofs/Lanes/Lists.antt
+-- rattle/library/std/proofs/Collections/Deque/Lists.antt
+-- rattle/library/core/proofs/Numbers/Simd/Moves.antt
+-- rattle/library/core/specs/Lemmas/Unsafe/Elements.antt
+-- rattle/library/std/proofs/Collections/Linked/Nodes.antt
+-- rattle/library/core/proofs/Values/Text/Lines.antt
+-- rattle/library/core/proofs/Sequences/Slice/ByWords/Sameness.antt
+
+from Prim.Native.Nat use suc, zero, ℕ, ◌+◌, ◌-◌, ◌<◌, ◌≤◌
+from native.List use drop, get_elem?, get_elem?-eq-none, get_or, length, lengths
+from std.List use List, [], ◌++◌, ◌∷◌
+from std.Option use some
+from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
+
+pub is_found :
+    {A : Type 0} (v : List A) (i : ℕ) (x or : A) → get_elem? v i ≡ some x → get_or v i or ≡ x
+unfolding get_elem? get_or
+is_found [] i x or h = grind
+is_found (a ∷ _) zero x or h = grind
+is_found (_ ∷ rest) (suc i) x or h = is_found rest i x or h
+
+mod _ {A : Type 0} where
+  pub at_dropped : (list : List A) (n i : ℕ) → get_elem? (drop n list) i ≡ get_elem? list (n + i)
+  at_dropped list zero i = ap (get_elem? list) omega
+  at_dropped [] (suc _) _ = refl
+  at_dropped (x ∷ rest) (suc n) i =
+      let later : suc (n + i) ≡ suc n + i = omega in
+      at_dropped rest n i ∙ ap (get_elem? (x ∷ rest)) later
+
+  pub in_second : (first second : List A) (k : ℕ)
+      → length first ≤ k
+      → get_elem? (first ++ second) k ≡ get_elem? second (k - length first)
+  in_second [] second _ _ = ap (get_elem? second) (omega only)
+  in_second (_ ∷ _) _ zero past = absurd (omega only past)
+  in_second (_ ∷ rest) second (suc k) past =
+      in_second rest second k (omega only past) ∙ ap (get_elem? second) (omega only)
+
+  same_elements : (one other : List A) → ((i : ℕ) → get_elem? one i ≡ get_elem? other i) → one ≡ other
+  same_elements [] [] _ = refl
+  same_elements [] (_ ∷ _) each = absurd (grind only (each 0))
+  same_elements (_ ∷ _) [] each = absurd (grind only (each 0))
+  same_elements (_ ∷ one) (_ ∷ other) each = grind only (each 0, same_elements one other λ i. each (suc i))
+
+ruleset by_index = (lengths, at_dropped, get_elem?-eq-none)
+
+pub same_lists : {A : Type 0} {one other : List A} → length one ≡ length other
+    → ((i : ℕ) → i < length one → get_elem? one i ≡ get_elem? other i)
+    → one ≡ other
+same_lists {one} {other} is each = same_elements one other λ i. grind only (by_index, is, each i)
+
+pub last_of : (front : List ℕ) (x : ℕ) → get_elem? (front ++ [ x ]) (length (front ++ [ x ]) - 1) ≡ some x
+last_of [] x = refl
+last_of (y ∷ front) x =
+    let e : suc (length (front ++ [ x ]) - 1) ≡ length (y ∷ (front ++ [ x ])) - 1 = grind only lengths in
+    ap (get_elem? (y ∷ (front ++ [ x ]))) (sym e) ∙ last_of front x
+
+pub alike : (one other : List ℕ)
+    → length one ≡ length other
+    → ((i : ℕ) → i < length one → get_or one i 0 ≡ get_or other i 0)
+    → one ≡ other
+alike [] [] _ _ = refl
+alike [] (_ ∷ _) as_long _ = absurd (omega only as_long)
+alike (_ ∷ _) [] as_long _ = absurd (omega only as_long)
+alike (_ ∷ one) (_ ∷ other) as_long each =
+    let later = alike one other (omega only as_long) λ i below. each (suc i) (omega only below) in
+    λ j. each 0 omega j ∷ later j

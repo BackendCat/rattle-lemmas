@@ -1,0 +1,39 @@
+-- Copyright 2026 Anthropic PBC
+-- SPDX-License-Identifier: Apache-2.0
+-- Adapted for standalone import from anthropics/rattle (see UPSTREAM)
+-- rattle/library/core/proofs/Sequences/TwoWay/Cases.antt
+-- rattle/library/std/proofs/Collections/Ordered/Places/Naming.antt
+-- rattle/library/core/specs/Lemmas/Numbers/Integers/Unsigned.antt
+-- rattle/library/std/proofs/Collections/Ordered/Walks/Gaps.antt
+
+from Prim.Native.Nat use suc, zero, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌<◌, ◌^◌, ◌≤◌
+from native.Nat use add-mul, mod-mul-mod, mul-le-mul_right, mul-mod-mod, pow-succ', pow-zero
+from std.Logic use inl, inr, ◌⊎◌
+from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
+
+pub cases_lt : (a b : ℕ) → (a < b) ⊎ (b ≤ a)
+cases_lt _ _ = grind
+
+pub three_ways : (m n : ℕ) → m < n ⊎ ((m ≡ n) ⊎ n < m)
+three_ways zero zero = inr (inl refl)
+three_ways zero (suc _) = inl (omega only)
+three_ways (suc _) zero = inr (inr (omega only))
+three_ways (suc m) (suc n) = elim (three_ways m n) [
+  | inl less ↦ inl (omega only less)
+  | inr other ↦ elim other [ inl same ↦ inr (inl (omega only same)) | inr more ↦ inr (inr (omega only more)) ]
+]
+
+pub mod-pow-mod : (limit base n : ℕ) → (base % limit) ^ n % limit ≡ base ^ n % limit
+mod-pow-mod limit base zero = ap (λ it. it % limit) (pow-zero (base % limit) ∙ sym (pow-zero base))
+mod-pow-mod limit base (suc n) =
+    ap (λ it. it % limit) (pow-succ' (base % limit) n)
+    ∙ mod-mul-mod base _ limit
+    ∙ sym (mul-mod-mod base _ limit)
+    ∙ ap (λ it. base * it % limit) (mod-pow-mod limit base n)
+    ∙ mul-mod-mod base _ limit
+    ∙ ap (λ it. it % limit) (sym (pow-succ' base n))
+
+pub one_more_unit : (unit i j : ℕ) → i < j → i * unit + unit ≤ j * unit
+one_more_unit unit i j less =
+    let scaled : (i + 1) * unit ≤ j * unit = mul-le-mul_right unit (omega only less) in
+    omega only (scaled, add-mul i 1 unit)

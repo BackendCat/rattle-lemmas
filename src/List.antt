@@ -1,0 +1,45 @@
+-- Copyright 2026 Anthropic PBC
+-- SPDX-License-Identifier: Apache-2.0
+-- Adapted for standalone import from anthropics/rattle (see UPSTREAM)
+-- rattle/library/std/proofs/Collections/Ordered/Walks/Runs.antt
+-- rattle/library/std/proofs/Collections/Ordered/Walks/Testing.antt
+-- rattle/library/core/proofs/Traits/InBulk.antt
+-- rattle/library/std/proofs/Text.antt
+
+from Prim.Native.Nat use suc, zero, ℕ, ◌≤◌
+from native.List use drop, length, take, take-take
+from native.Nat use min-eq_left
+from std.List use List, [], append_assoc, ◌++◌, ◌∷◌
+from std.Path use ap, refl, ◌∙◌, ◌≡◌
+
+mod _ {A : Type 0} where
+  takes_front : (front back : List A) (count : ℕ)
+      → count ≡ length front
+      → (take count (front ++ back) ≡ front) × (drop count (front ++ back) ≡ back)
+  takes_front [] _ zero _ = (refl, refl)
+  takes_front [] _ (suc _) is = absurd (grind only is)
+  takes_front (_ ∷ _) _ zero is = absurd (grind only is)
+  takes_front (first ∷ rest) back (suc count) is =
+      let others = takes_front rest back count (grind only is) in
+      (ap (λ it. first ∷ it) others.0, others.1)
+
+  pub same_parts : (front back one other : List A)
+      → front ++ back ≡ one ++ other
+      → length front ≡ length one
+      → (front ≡ one) × (back ≡ other)
+  same_parts front back one other same count =
+      grind only (same, takes_front front back _ refl, takes_front one other _ count)
+
+pub front_of_front : {A : Type 0} (count more : ℕ) (items : List A)
+    → count ≤ more → take count (take more items) ≡ take count items
+front_of_front count more items fits =
+    take-take count more items ∙ ap (λ n. take n items) (min-eq_left fits)
+
+two_more : (old : List ℕ) (a b : ℕ) → (old ++ [ a ]) ++ [ b ] ≡ old ++ [ a, b ]
+two_more old a b = append_assoc old [ a ] [ b ]
+
+three_more : (old : List ℕ) (a b c : ℕ) → ((old ++ [ a ]) ++ [ b ]) ++ [ c ] ≡ old ++ [ a, b, c ]
+three_more old a b c = ap (λ it. it ++ [ c ]) (two_more old a b) ∙ append_assoc old [ a, b ] [ c ]
+
+pub four_more : (old : List ℕ) (a b c d : ℕ) → (((old ++ [ a ]) ++ [ b ]) ++ [ c ]) ++ [ d ] ≡ old ++ [ a, b, c, d ]
+four_more old a b c d = ap (λ it. it ++ [ d ]) (three_more old a b c) ∙ append_assoc old [ a, b, c ] [ d ]

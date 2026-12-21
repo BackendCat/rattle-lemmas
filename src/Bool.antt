@@ -1,0 +1,11 @@
+-- Copyright 2026 Anthropic PBC
+-- SPDX-License-Identifier: Apache-2.0
+-- Adapted for standalone import from anthropics/rattle (see UPSTREAM)
+-- rattle/library/std/proofs/Concurrency/Sync/Mutex.antt
+
+from std.Bool use Bool, false, true
+from std.Path use refl, ◌≡◌
+
+pub never_true : (b : Bool) → (b ≡ true → ⊥) → false ≡ b
+never_true false _ = refl
+never_true true never = absurd (never refl)

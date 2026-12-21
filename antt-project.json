@@ -1,0 +1,8 @@
+{
+  "name": "rattle_lemmas",
+  "mounts": {
+    "std": ".cache/upstream/antt/lib",
+    "native": ".cache/upstream/antt/lib/native"
+  },
+  "native-extensions": ["nat"]
+}

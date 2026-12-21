@@ -1,0 +1,49 @@
+-- Copyright 2026 Anthropic PBC
+-- SPDX-License-Identifier: Apache-2.0
+-- Adapted for standalone import from anthropics/rattle (see UPSTREAM)
+-- rattle/library/std/proofs/System/Net/Words.antt
+
+from Prim.Native.Nat use suc, zero, ℕ, ◌+◌
+from native.List use drop, drop_of_length-le, get_elem?, length
+from std.List use List, [], ◌∷◌
+from std.Option use some
+from std.Path use refl, ◌≡◌
+
+pub drop_none : (list : List ℕ) → drop 0 list ≡ list
+unfolding drop
+drop_none _ = refl
+
+drop_at : (list : List ℕ) (index n : ℕ)
+    → get_elem? list index ≡ some n
+    → drop index list ≡ n ∷ drop (index + 1) list
+unfolding drop get_elem?
+drop_at [] _ _ e = absurd (grind only e)
+drop_at (_ ∷ _) zero _ e = grind only e
+drop_at (_ ∷ rest) (suc index) n e = grind only (drop_at rest index n e)
+
+pub four : (list : List ℕ) (a b c d : ℕ)
+    → length list ≡ 4
+    → get_elem? list 0 ≡ some a
+    → get_elem? list 1 ≡ some b
+    → get_elem? list 2 ≡ some c
+    → get_elem? list 3 ≡ some d
+    → list ≡ [ a, b, c, d ]
+four list _ _ _ _ all at_a at_b at_c at_d = cc only (
+    drop_none list, drop_of_length-le list {i = 4} (omega only all),
+    drop_at list 0 _ at_a, drop_at list 1 _ at_b, drop_at list 2 _ at_c, drop_at list 3 _ at_d)
+
+pub eight : (list : List ℕ) (a b c d e f g h : ℕ)
+    → length list ≡ 8
+    → get_elem? list 0 ≡ some a
+    → get_elem? list 1 ≡ some b
+    → get_elem? list 2 ≡ some c
+    → get_elem? list 3 ≡ some d
+    → get_elem? list 4 ≡ some e
+    → get_elem? list 5 ≡ some f
+    → get_elem? list 6 ≡ some g
+    → get_elem? list 7 ≡ some h
+    → list ≡ [ a, b, c, d, e, f, g, h ]
+eight list _ _ _ _ _ _ _ _ all at_a at_b at_c at_d at_e at_f at_g at_h = cc only (
+    drop_none list, drop_of_length-le list {i = 8} (omega only all),
+    drop_at list 0 _ at_a, drop_at list 1 _ at_b, drop_at list 2 _ at_c, drop_at list 3 _ at_d,
+    drop_at list 4 _ at_e, drop_at list 5 _ at_f, drop_at list 6 _ at_g, drop_at list 7 _ at_h)
