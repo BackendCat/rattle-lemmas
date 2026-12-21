@@ -1,3 +1,5 @@
+import "./setup.mts";
+import { indexRegistry } from "./registry.mts";
 import { mkdirSync, realpathSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import type { Lemma } from "./card.ts";
@@ -18,6 +20,9 @@ function originalPath(path: string): string {
 }
 
 function sourceLink(card: Lemma): string {
+  if (card.home === "registry") {
+    return "[" + code(card.name) + "](../src/" + card.area + ".antt#L" + card.line + ")";
+  }
   const source = "path" in card
     ? { repo: "anthropics/rattle", commit: upstream, path: originalPath(card.path), line: card.line }
     : card.sources["witness" in card ? card.witness ?? 0 : 0];
@@ -38,9 +43,9 @@ function groupByArea(cards: Lemma[]) {
 function markdown(areas: [string, Lemma[]][]): string {
   const lines = [
     "# Lemmas", "", "Pinned upstream " + code(upstream) + ".",
-    "", "Import routes are inferred from exports. No checker was run.",
+    "", "Registry imports are checked. Upstream routes are inferred from exports.",
     "Family rows link to ecosystem witnesses. Hidden rows have no public import.",
-    "Mount paths in the area files are relative to the checkout. Rattle specs",
+    "Registry mounts use this repository. Upstream mounts use the Rattle checkout. Rattle specs",
     "require the generated Rattle project. See docs/INDEX.md for setup.", "",
   ];
   for (const [area, cards] of areas) {
@@ -57,7 +62,8 @@ function markdown(areas: [string, Lemma[]][]): string {
 
 const { cards: declarations, projects } = indexUpstream();
 const families = indexEcosystem(declarations);
-const areas = groupByArea([...declarations, ...families]);
+const registry = indexRegistry(declarations, families);
+const areas = groupByArea([...declarations, ...families, ...registry]);
 const directory = join(root, "index");
 mkdirSync(directory, { recursive: true });
 for (const [area, cards] of areas) {
@@ -70,4 +76,4 @@ writeFileSync(join(directory, "areas.json"), JSON.stringify(manifest, null, 2) +
 writeFileSync(join(directory, "LEMMAS.md"), markdown(areas));
 const imports = declarations.filter(c => c.home === "upstream").length;
 console.log(declarations.length, "upstream lemmas,", imports, "importable,",
-  declarations.length - imports, "hidden,", families.length, "ecosystem families");
+  declarations.length - imports, "hidden,", families.length, "ecosystem families,", registry.length, "checked registry lemmas");

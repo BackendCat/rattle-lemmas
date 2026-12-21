@@ -1,0 +1,58 @@
+{
+  "id": "lookup.get_elem?-append-singleton",
+  "name": "get_elem?-append-singleton",
+  "area": "Lookup",
+  "module": "rattle_lemmas.Lookup",
+  "line": 43,
+  "statement": "{A : Type 0} (xs : List A) (y : A) (i : ℕ) {x : A} → get_elem? (xs ++ [ y ]) i ≡ some x → (get_elem? xs i ≡ some x) ⊎ ((i ≡ length xs) × (x ≡ y))",
+  "names": [
+    "std.List.++",
+    "std.List.List",
+    "native.List.get_elem?",
+    "native.List.length",
+    "std.Option.some",
+    "×",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡",
+    "std.Logic.⊎"
+  ],
+  "fingerprint": "52441e47860bbd0d99705bf5f97e8e27427646142f47f35379cf2441235061c8",
+  "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "home": "registry",
+  "family": "family.101",
+  "publicRoute": {
+    "module": "rattle_lemmas.Lookup",
+    "name": "get_elem?-append-singleton"
+  },
+  "import": "from rattle_lemmas.Lookup use get_elem?-append-singleton",
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": {
+    "3237c14": "accepted"
+  },
+  "sources": [
+    {
+      "repo": "Dicklesworthstone/beads_rattle",
+      "path": "beads_rattle/proofs/Laws.antt",
+      "line": 466,
+      "commit": "77f42f670f884931966de7f6cf0b6679d0ce909f",
+      "licence": "custom"
+    },
+    {
+      "repo": "mikolalysenko/ratdis",
+      "path": "specs/Sweep.antt",
+      "line": 70,
+      "commit": "8737aa7f76fc2e4756281ce4e940e79b63349995",
+      "licence": null
+    },
+    {
+      "repo": "mraad/rattle-geo",
+      "path": "geometry/proofs/Fits.antt",
+      "line": 11,
+      "commit": "cb4d53cc8edadfef69e504de30dee0493c645aae",
+      "licence": "LGPL-2.1"
+    }
+  ],
+  "also_proved_by": 3
+}

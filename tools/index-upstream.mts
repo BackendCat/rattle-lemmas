@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join, posix } from "node:path";
 import { signature, type Route, type Upstream } from "./card.ts";
 import { definitions, harvest, stripComments } from "./harvest.mts";
-import { checkout, readJson, upstream } from "./paths.mts";
+import { checkout, readJson, upstream, verifyCheckout } from "./paths.mts";
 
 interface Module {
   path: string;
@@ -42,9 +42,7 @@ function modules() {
   const git = (...args: string[]) => execFileSync("git", ["-C", checkout, ...args], {
     encoding: "utf8", maxBuffer: 8 * 1024 * 1024,
   }).trim();
-  if (git("rev-parse", "HEAD") !== upstream || git("diff", "--name-only", "HEAD", "--", "antt", "rattle/library")) {
-    throw new Error("Expected a clean upstream checkout at " + upstream);
-  }
+  verifyCheckout();
   const projects = new Map<string, Project>();
   const result: Module[] = [];
   for (const path of git("ls-files", "antt/lib", "rattle/library").split("\n")) {

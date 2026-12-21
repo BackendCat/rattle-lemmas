@@ -33026,7 +33026,8 @@
     "checked": {},
     "area": "Rattle.std.crate.proofs",
     "match": "Rattle.std.crate.proofs.Collections.Deque.Lists.at_dropped@18",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "elem.at_dropped"
   },
   {
     "id": "family.31",
@@ -33083,7 +33084,8 @@
     "checked": {},
     "area": "Rattle.std.crate.proofs",
     "match": "Rattle.std.crate.proofs.Concurrency.Sync.Mutex.never_true@137",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "bool.never_true"
   },
   {
     "id": "family.32",
@@ -33141,7 +33143,8 @@
     "checked": {},
     "area": "Rattle.std.crate.proofs",
     "match": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Testing.same_parts@29",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "list.same_parts"
   },
   {
     "id": "family.34",
@@ -33200,7 +33203,8 @@
     "checked": {},
     "area": "Rattle.std.crate.proofs",
     "match": "Rattle.std.crate.proofs.System.Net.Words.four@36",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "bytes.four"
   },
   {
     "id": "family.50",
@@ -33251,7 +33255,8 @@
     "checked": {},
     "area": "Rattle.std.crate.proofs",
     "match": "Rattle.std.crate.proofs.Collections.Linked.Nodes.same_lists@139",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "elem.same_lists"
   },
   {
     "id": "family.52",
@@ -33300,7 +33305,8 @@
     "checked": {},
     "area": "Rattle.std.crate.proofs",
     "match": "Rattle.std.crate.proofs.Collections.Ordered.Places.Naming.three_ways@211",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "nat.three_ways"
   },
   {
     "id": "family.70",
@@ -33344,7 +33350,8 @@
     "checked": {},
     "area": "Rattle.std.crate.proofs",
     "match": "Rattle.std.crate.proofs.System.Net.Words.eight@47",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "bytes.eight"
   },
   {
     "id": "family.105",
@@ -33391,7 +33398,8 @@
     "checked": {},
     "area": "Rattle.std.crate.proofs",
     "match": "Rattle.std.crate.proofs.Integer.drop_set@34",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "list.drop_set"
   },
   {
     "id": "family.110",
@@ -33435,7 +33443,8 @@
     "checked": {},
     "area": "Rattle.std.crate.proofs",
     "match": "Rattle.std.crate.proofs.System.Net.Addresses.joined_again@68",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "endian.joined_again"
   },
   {
     "id": "family.163",
@@ -33473,7 +33482,8 @@
     "checked": {},
     "area": "Rattle.std.crate.proofs",
     "match": "Rattle.std.crate.proofs.Collections.Deque.Editing.after_set@38",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "elem.after_set"
   },
   {
     "id": "family.173",
@@ -33509,7 +33519,8 @@
     "checked": {},
     "area": "Rattle.std.crate.proofs",
     "match": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Gaps.one_more_unit@26",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "nat.one_more_unit"
   },
   {
     "id": "family.189",
@@ -33544,7 +33555,8 @@
     "checked": {},
     "area": "Rattle.std.crate.proofs",
     "match": "Rattle.std.crate.proofs.System.Net.Words.drop_none@16",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "bytes.drop_none"
   },
   {
     "id": "family.207",
@@ -33578,6 +33590,7 @@
     "checked": {},
     "area": "Rattle.std.crate.proofs",
     "match": "Rattle.std.crate.proofs.Text.four_more@180",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "list.four_more"
   }
 ]

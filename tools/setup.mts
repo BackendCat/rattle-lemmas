@@ -1,16 +1,18 @@
-import { execFileSync } from "node:child_process";
 import { mkdirSync, realpathSync, renameSync, symlinkSync } from "node:fs";
 import { join } from "node:path";
 import { extractCore } from "./core.mts";
-import { checkout, root, upstream } from "./paths.mts";
+import { checkout, root, verifyCheckout } from "./paths.mts";
 
-const path = realpathSync(checkout);
-const revision = execFileSync("git", ["rev-parse", "HEAD"], { cwd: path, encoding: "utf8" }).trim();
-if (revision !== upstream) throw new Error("Expected Rattle " + upstream + ", got " + revision);
 const cache = join(root, ".cache");
+
+function mount(name: string, directory: string) {
+  const link = join(cache, name);
+  const temporary = link + "." + process.pid;
+  symlinkSync(realpathSync(directory), temporary, "dir");
+  renameSync(temporary, link);
+}
+
+verifyCheckout();
 mkdirSync(cache, { recursive: true });
-const link = join(cache, "upstream");
-const temporary = link + "." + process.pid;
-symlinkSync(path, temporary, "dir");
-renameSync(temporary, link);
-extractCore();
+mount("upstream", checkout);
+mount("core", process.env.RATTLE_CORE ?? extractCore());

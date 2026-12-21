@@ -1,0 +1,54 @@
+{
+  "id": "lookup.replicate-items",
+  "name": "replicate-items",
+  "area": "Lookup",
+  "module": "rattle_lemmas.Lookup",
+  "line": 25,
+  "statement": "{A : Type 0} (n : ℕ) (x : A) (m : ℕ) (e : A) → get_elem? (replicate n x) m ≡ some e → e ≡ x",
+  "names": [
+    "native.List.get_elem?",
+    "native.List.replicate",
+    "std.Option.some",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "78c59c81ede1b55dd46bc650236b7694e78377a2bf8d556825c697a3b7de12b6",
+  "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "home": "registry",
+  "family": "family.93",
+  "publicRoute": {
+    "module": "rattle_lemmas.Lookup",
+    "name": "replicate-items"
+  },
+  "import": "from rattle_lemmas.Lookup use replicate-items",
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": {
+    "3237c14": "accepted"
+  },
+  "sources": [
+    {
+      "repo": "mikekelly/rattle-p384",
+      "commit": "86aa436ab98bb17e439175556b90ce2774a7024c",
+      "path": "p384/proofs/Tables.antt",
+      "line": 15,
+      "licence": "MIT"
+    },
+    {
+      "repo": "Daiius/rattle-tests",
+      "path": "httpd/servers/epoll/proofs/Table.antt",
+      "line": 128,
+      "commit": "889f6a96ba898b80af985b3b426f68e7b31043bf",
+      "licence": null
+    },
+    {
+      "repo": "jiayaoqijia/crc-rattle",
+      "path": "crc/proofs/Tables.antt",
+      "line": 49,
+      "commit": "b111da2cc9439c70fa25141576f701008decfb51",
+      "licence": "GPL-3.0-only"
+    }
+  ],
+  "also_proved_by": 3
+}

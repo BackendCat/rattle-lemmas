@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -10,4 +11,11 @@ export const checkout = process.env.RATTLE_UPSTREAM ??
 
 export function readJson<T>(path: string): T {
   return JSON.parse(readFileSync(path, "utf8"));
+}
+
+export function verifyCheckout() {
+  const git = (...args: string[]) => execFileSync("git", args, { cwd: checkout, encoding: "utf8" }).trim();
+  if (git("rev-parse", "HEAD") !== upstream || git("diff", "--name-only", "HEAD", "--", "antt", "rattle/library")) {
+    throw new Error("Expected a clean upstream checkout at " + upstream);
+  }
 }

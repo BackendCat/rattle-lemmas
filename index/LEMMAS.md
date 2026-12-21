@@ -2,9 +2,9 @@
 
 Pinned upstream `3237c1496bb7566637d2bacf51c67d8c984d4e56`.
 
-Import routes are inferred from exports. No checker was run.
+Registry imports are checked. Upstream routes are inferred from exports.
 Family rows link to ecosystem witnesses. Hidden rows have no public import.
-Mount paths in the area files are relative to the checkout. Rattle specs
+Registry mounts use this repository. Upstream mounts use the Rattle checkout. Rattle specs
 require the generated Rattle project. See docs/INDEX.md for setup.
 
 ## Adapter
@@ -951,6 +951,7 @@ require the generated Rattle project. See docs/INDEX.md for setup.
 | [`family.202`](https://github.com/apenugon/rattle-seeds/blob/93962b78623c50eece71e7803cc2682968bd0d36/memchr/proofs/Lib.antt#L199) | upstream | `from native.Bits use bit_or-eq-zero_iff` | `(a b : ℕ) → (bit_or a b ≡ 0) → (a ≡ 0) × (b ≡ 0)` | 2 |
 | [`family.203`](https://github.com/apenugon/rattle-seeds/blob/93962b78623c50eece71e7803cc2682968bd0d36/crc32/proofs/Lib.antt#L164) | none | - | `(x : ℕ) → x ≡ bit_xor (x / 256 * 256) (x % 256)` | 2 |
 | [`family.205`](https://github.com/apenugon/rattle-seeds/blob/93962b78623c50eece71e7803cc2682968bd0d36/memchr/proofs/Lib.antt#L305) | upstream | `from native.Bits use bit_and-le_right` | `(a b : ℕ) → bit_and a b ≤ b` | 2 |
+| [`fewer_zeros`](../src/Bits.antt#L10) | registry | `from rattle_lemmas.Bits use fewer_zeros` | `(few many n : ℕ) → few ≤ many → n % 2 ^ many ≡ 0 → n % 2 ^ few ≡ 0` | 2 |
 
 ## Bool
 
@@ -1027,6 +1028,8 @@ require the generated Rattle project. See docs/INDEX.md for setup.
 | [`family.138`](https://github.com/mikekelly/rattle-ed448/blob/466766c4e57b90e1aadfe9986b7930e39eeaf180/ed448/proofs/Bytes.antt#L80) | upstream | `from native.Bool use ltb-eq-false_iff` | `{a b : ℕ} → b ≤ a → ltb a b ≡ false` | 2 |
 | [`family.147`](https://github.com/mikekelly/rattle-pki/blob/bfd6d0f8449fd9e2f8e62d82622ac225a903be90/spec/lemmas/DecodeModel.antt#L171) | upstream | `from native.Bool use leb-eq-true_iff` | `(x y : ℕ) → leb x y ≡ true → x ≤ y` | 2 |
 | [`family.148`](https://github.com/mikekelly/rattle-pki/blob/bfd6d0f8449fd9e2f8e62d82622ac225a903be90/spec/lemmas/DecodeRoles.antt#L253) | upstream | `from native.Bool use leb-eq-true_iff` | `(x y : ℕ) → x ≤ y → leb x y ≡ true` | 2 |
+| [`never_true`](../src/Bool.antt#L10) | registry | `from rattle_lemmas.Bool use never_true` | `(b : Bool) → (b ≡ true → ⊥) → false ≡ b` | 5 |
+| [`both_ways`](../src/Bool.antt#L14) | registry | `from rattle_lemmas.Bool use both_ways` | `(a b : Bool) → (a ≡ true → b ≡ true) → (b ≡ true → a ≡ true) → a ≡ b` | 3 |
 
 ## Bridge
 
@@ -1056,6 +1059,14 @@ require the generated Rattle project. See docs/INDEX.md for setup.
 | [`from_le⁻¹`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/lib/native/src/Bridge.antt#L150) | upstream | `from native.Bridge use from_le⁻¹` | `(x y : M.ℕ) → from_ℕ x ≤ from_ℕ y → M.◌≤◌ x y` | 0 |
 | [`le≃`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/lib/native/src/Bridge.antt#L156) | upstream | `from native.Bridge use le≃` | `(x y : M.ℕ) → M.◌≤◌ x y ≃ (from_ℕ x ≤ from_ℕ y)` | 0 |
 | [`le_by_compare`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/lib/native/src/Bridge.antt#L171) | upstream | `from native.Bridge use le_by_compare` | `(m n : ℕ) → IsLe (compare m n) → m ≤ n` | 0 |
+
+## Bytes
+
+| Name | Home | Import | Statement | Owners |
+|---|---|---|---|---:|
+| [`drop_none`](../src/Bytes.antt#L12) | registry | `from rattle_lemmas.Bytes use drop_none` | `(list : List ℕ) → drop 0 list ≡ list` | 2 |
+| [`four`](../src/Bytes.antt#L24) | registry | `from rattle_lemmas.Bytes use four` | `(list : List ℕ) (a b c d : ℕ) → length list ≡ 4 → get_elem? list 0 ≡ some a → get_elem? list 1 ≡ some b → get_elem? list 2 ≡ some c → get_elem? list 3 ≡ some d → list ≡ [ a, b, c, d ]` | 5 |
+| [`eight`](../src/Bytes.antt#L35) | registry | `from rattle_lemmas.Bytes use eight` | `(list : List ℕ) (a b c d e f g h : ℕ) → length list ≡ 8 → get_elem? list 0 ≡ some a → get_elem? list 1 ≡ some b → get_elem? list 2 ≡ some c → get_elem? list 3 ≡ some d → get_elem? list 4 ≡ some e → get_elem? list 5 ≡ some f → get_elem? list 6 ≡ some g → get_elem? list 7 ≡ some h → list ≡ [ a, b, c, d, e, f, g, h ]` | 3 |
 
 ## Casts
 
@@ -1156,6 +1167,12 @@ require the generated Rattle project. See docs/INDEX.md for setup.
 | [`ivt`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/lib/reals-classical/src/Compact.antt#L123) | upstream | `from reals_classical.Compact use ivt` | `(a b : ℝ) (f : ℝ → ℝ) → a ≤ b → Pointwise a b f → f a ≤ 𝟘 → 𝟘 ≤ f b → (x : ℝ) × In a b x × (f x ≡ 𝟘)` | 0 |
 | [`evt`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/lib/reals-classical/src/Compact.antt#L143) | upstream | `from reals_classical.Compact use evt` | `(a b : ℝ) (f : ℝ → ℝ) → a ≤ b → Pointwise a b f → (x : ℝ) × In a b x × ((y : ℝ) → In a b y → f y ≤ f x)` | 0 |
 
+## Compare
+
+| Name | Home | Import | Statement | Owners |
+|---|---|---|---|---:|
+| [`was_equal`](../src/Compare.antt#L10) | registry | `from rattle_lemmas.Compare use was_equal` | `(a b : ℕ) → nat_cmp a b ≡ Equal → a ≡ b` | 2 |
+
 ## Decide
 
 | Name | Home | Import | Statement | Owners |
@@ -1170,6 +1187,12 @@ require the generated Rattle project. See docs/INDEX.md for setup.
 | [`repeat-suc`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/lib/native/src/Decide.antt#L110) | upstream | `from native.Decide use repeat-suc` | `{ℓ} → {α : Type ℓ} (f : α → α) (n : ℕ) (a : α) → repeat f (suc n) a ≡ f (repeat f n a)` | 0 |
 | [`le_prop_refl`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/lib/native/src/Decide.antt#L115) | upstream | `from native.Decide use le_prop_refl` | `{n m : ℕ} (h : n ≤ m) → le_prop h h ≡ refl` | 0 |
 | [`go`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/lib/native/src/Decide.antt#L122) | upstream-hidden | - | `Dec (x.val ≡ y.val) → Dec (x ≡ y)` | 0 |
+
+## Decimal
+
+| Name | Home | Import | Statement | Owners |
+|---|---|---|---|---:|
+| [`length-digits_within`](../src/Decimal.antt#L7) | registry | `from rattle_lemmas.Decimal use length-digits_within` | `(fuel n : ℕ) → length (digits_within fuel n) ≤ suc fuel` | 2 |
 
 ## Dedekind
 
@@ -1354,6 +1377,27 @@ require the generated Rattle project. See docs/INDEX.md for setup.
 | [`by_recurrence`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/lib/native/src/DivMod.antt#L101) | upstream | `from native.DivMod use by_recurrence` | `(F : M.ℕ → M.ℕ → M.ℕ) (G : ℕ → ℕ → ℕ) (bᴹ sᴹ : M.ℕ → M.ℕ) (b s : ℕ → ℕ) (hom_b : (x : M.ℕ) → from_ℕ (bᴹ x) ≡ b (from_ℕ x)) (hom_s : (x : M.ℕ) → from_ℕ (sᴹ x) ≡ s (from_ℕ x)) (at_zero : (x : M.ℕ) → from_ℕ (F x M.zero) ≡ G (from_ℕ x) zero) (F_small : (x m : M.ℕ) → M.◌≤◌ x m → F x (M.suc m) ≡ bᴹ x) (F_big : (x m : M.ℕ) → M.◌≤◌ (M.suc m) x → F x (M.suc m) ≡ sᴹ (F (M.◌-◌ x (M.suc m)) (M.suc m))) (G_small : (a m : ℕ) → a ≤ m → G a (suc m) ≡ b a) (G_big : (a m : ℕ) → m < a → G a (suc m) ≡ s (G (a - suc m) (suc m))) → (x y : M.ℕ) → from_ℕ (F x y) ≡ G (from_ℕ x) (from_ℕ y)` | 0 |
 | [`from_ℕ-/`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/lib/native/src/DivMod.antt#L104) | upstream | `from native.DivMod use from_ℕ-/` | `(x y : M.ℕ) → from_ℕ (M.◌/◌ x y) ≡ from_ℕ x / from_ℕ y` | 0 |
 | [`from_ℕ-%`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/lib/native/src/DivMod.antt#L116) | upstream | `from native.DivMod use from_ℕ-%` | `(x y : M.ℕ) → from_ℕ (M.◌%◌ x y) ≡ from_ℕ x % from_ℕ y` | 0 |
+
+## Elem
+
+| Name | Home | Import | Statement | Owners |
+|---|---|---|---|---:|
+| [`is_found`](../src/Elem.antt#L21) | registry | `from rattle_lemmas.Elem use is_found` | `{A : Type 0} (v : List A) (i : ℕ) (x or : A) → get_elem? v i ≡ some x → get_or v i or ≡ x` | 18 |
+| [`at_dropped`](../src/Elem.antt#L29) | registry | `from rattle_lemmas.Elem use at_dropped` | `{A : Type 0} → (list : List A) (n i : ℕ) → get_elem? (drop n list) i ≡ get_elem? list (n + i)` | 8 |
+| [`in_second`](../src/Elem.antt#L36) | registry | `from rattle_lemmas.Elem use in_second` | `{A : Type 0} → (first second : List A) (k : ℕ) → length first ≤ k → get_elem? (first ++ second) k ≡ get_elem? second (k - length first)` | 3 |
+| [`same_lists`](../src/Elem.antt#L52) | registry | `from rattle_lemmas.Elem use same_lists` | `{A : Type 0} {one other : List A} → length one ≡ length other → ((i : ℕ) → i < length one → get_elem? one i ≡ get_elem? other i) → one ≡ other` | 4 |
+| [`last_of`](../src/Elem.antt#L57) | registry | `from rattle_lemmas.Elem use last_of` | `(front : List ℕ) (x : ℕ) → get_elem? (front ++ [ x ]) (length (front ++ [ x ]) - 1) ≡ some x` | 2 |
+| [`alike`](../src/Elem.antt#L63) | registry | `from rattle_lemmas.Elem use alike` | `(one other : List ℕ) → length one ≡ length other → ((i : ℕ) → i < length one → get_or one i 0 ≡ get_or other i 0) → one ≡ other` | 2 |
+| [`at_map`](../src/Elem.antt#L75) | registry | `from rattle_lemmas.Elem use at_map` | `{A B : Type 0} → (f : A → B) (list : List A) (i : ℕ) (x : A) → get_elem? list i ≡ some x → get_elem? (map f list) i ≡ some (f x)` | 3 |
+| [`ends_with`](../src/Elem.antt#L94) | registry | `from rattle_lemmas.Elem use ends_with` | `(xs : List ℕ) (x : ℕ) → get_elem? xs (length xs - 1) ≡ some x → xs ≡ take (length xs - 1) xs ++ [ x ]` | 3 |
+| [`after_set`](../src/Elem.antt#L108) | registry | `from rattle_lemmas.Elem use after_set` | `{A : Type 0} (list : List A) → (i : ℕ) (x : A) → drop (i + 1) (set list i x) ≡ drop (i + 1) list` | 2 |
+
+## Endian
+
+| Name | Home | Import | Statement | Owners |
+|---|---|---|---|---:|
+| [`joined_again`](../src/Endian.antt#L12) | registry | `from rattle_lemmas.Endian use joined_again` | `(count n : ℕ) → n < 256 ^ count → of_little_endian (little_endian count n) ≡ n` | 3 |
+| [`half_again`](../src/Endian.antt#L18) | registry | `from rattle_lemmas.Endian use half_again` | `(n : ℕ) → n < 2 ^ 64 → of_big_endian (big_endian 8 n) ≡ n` | 2 |
 
 ## Equiv
 
@@ -3359,6 +3403,11 @@ require the generated Rattle project. See docs/INDEX.md for setup.
 | [`family.204`](https://github.com/liubf21/rattle-lz4/blob/fb57570f54c17d80dd889d09ef2da71cabb0e51e/proofs/DecodeFast.antt#L228) | none | - | `(xs : List ℕ) (a b c : ℕ) → length xs ≡ 3 → get_elem? xs 0 ≡ Some a → get_elem? xs 1 ≡ Some b → get_elem? xs 2 ≡ Some c → xs ≡ [ a, b, c ]` | 2 |
 | [`family.208`](https://github.com/apenugon/rattle-seeds/blob/93962b78623c50eece71e7803cc2682968bd0d36/url/proofs/Lib.antt#L199) | none | - | `{A : Type 0} → (xs : List A) → (a b c d e : A) → ((((xs ++ [ a ]) ++ [ b ]) ++ [ c ]) ++ [ d ]) ++ [ e ] ≡ xs ++ [ a, b, c, d, e ]` | 2 |
 | [`family.210`](https://github.com/lee-lou2/rattle-short/blob/67e2675bc36cffd191df59a61ff48e5678ab635a/crates/codec/proofs/Md5.antt#L616) | upstream | `from native.List use replicate-append-replicate` | `(a b v : ℕ) → replicate (a + b) v ≡ replicate a v ++ replicate b v` | 2 |
+| [`same_parts`](../src/List.antt#L28) | registry | `from rattle_lemmas.List use same_parts` | `{A : Type 0} → (front back one other : List A) → front ++ back ≡ one ++ other → length front ≡ length one → (front ≡ one) × (back ≡ other)` | 5 |
+| [`front_of_front`](../src/List.antt#L35) | registry | `from rattle_lemmas.List use front_of_front` | `{A : Type 0} (count more : ℕ) (items : List A) → count ≤ more → take count (take more items) ≡ take count items` | 4 |
+| [`four_more`](../src/List.antt#L46) | registry | `from rattle_lemmas.List use four_more` | `(old : List ℕ) (a b c d : ℕ) → (((old ++ [ a ]) ++ [ b ]) ++ [ c ]) ++ [ d ] ≡ old ++ [ a, b, c, d ]` | 2 |
+| [`drop_set`](../src/List.antt#L49) | registry | `from rattle_lemmas.List use drop_set` | `(bytes : List ℕ) (index byte : ℕ) → index < length bytes → drop index (set bytes index byte) ≡ byte ∷ drop (index + 1) bytes` | 3 |
+| [`joined`](../src/List.antt#L57) | registry | `from rattle_lemmas.List use joined` | `{A : Type 0} → {a b c d : List A} → a ≡ b → c ≡ d → a ++ c ≡ b ++ d` | 2 |
 
 ## Logic
 
@@ -3406,6 +3455,17 @@ require the generated Rattle project. See docs/INDEX.md for setup.
 | [`inr`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/third_party/lean4/lib/src/Logic/Or.antt#L22) | upstream | `from std.Logic.Or use inr` | `{A : Type ℓ} {B : Type ℓ'} → B → A ∨₁ B` | 0 |
 | [`imp`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/third_party/lean4/lib/src/Logic/Or.antt#L31) | upstream | `from std.Logic.Or use imp` | `{κ κ'} → {A : Type ℓ} {B : Type ℓ'} {C : Type κ} {D : Type κ'} → (A → C) → (B → D) → A ∨₁ B → C ∨₁ D` | 0 |
 | [`symm`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/third_party/lean4/lib/src/Logic/Or.antt#L36) | upstream | `from std.Logic.Or use symm` | `{A : Type ℓ} {B : Type ℓ'} → A ∨₁ B → B ∨₁ A` | 0 |
+
+## Lookup
+
+| Name | Home | Import | Statement | Owners |
+|---|---|---|---|---:|
+| [`take-le`](../src/Lookup.antt#L14) | registry | `from rattle_lemmas.Lookup use take-le` | `{A : Type 0} (m : ℕ) (xs : List A) → length (take m xs) ≤ m` | 3 |
+| [`set-mid`](../src/Lookup.antt#L20) | registry | `from rattle_lemmas.Lookup use set-mid` | `{A : Type 0} (a : List A) (c v : A) (t : List A) → set (a ++ c ∷ t) (length a) v ≡ a ++ v ∷ t` | 3 |
+| [`replicate-items`](../src/Lookup.antt#L25) | registry | `from rattle_lemmas.Lookup use replicate-items` | `{A : Type 0} (n : ℕ) (x : A) (m : ℕ) (e : A) → get_elem? (replicate n x) m ≡ some e → e ≡ x` | 3 |
+| [`get-front`](../src/Lookup.antt#L32) | registry | `from rattle_lemmas.Lookup use get-front` | `{A : Type 0} (xs : List A) (y z : A) (k : ℕ) → get_elem? xs k ≡ some z → get_elem? (xs ++ [ y ]) k ≡ some z` | 2 |
+| [`same-elem`](../src/Lookup.antt#L38) | registry | `from rattle_lemmas.Lookup use same-elem` | `{A : Type 0} (l : List A) (i : ℕ) (v w : A) → get_elem? (set l i v) i ≡ some w → w ≡ v` | 2 |
+| [`get_elem?-append-singleton`](../src/Lookup.antt#L43) | registry | `from rattle_lemmas.Lookup use get_elem?-append-singleton` | `{A : Type 0} (xs : List A) (y : A) (i : ℕ) {x : A} → get_elem? (xs ++ [ y ]) i ≡ some x → (get_elem? xs i ≡ some x) ⊎ ((i ≡ length xs) × (x ≡ y))` | 3 |
 
 ## M
 
@@ -4100,6 +4160,12 @@ require the generated Rattle project. See docs/INDEX.md for setup.
 | [`family.199`](https://github.com/oddurs/sidewinder/blob/ae24b5f51bfb1f8639d04a66a81c2a2c61ebac58/spec/specs/Poly1305.antt#L371) | upstream | `from native.Nat use mul-mul-mul_comm` | `(c1 a c2 q : ℕ) → (c1 * a) * (c2 * q) ≡ (c1 * c2) * (a * q)` | 2 |
 | [`family.201`](https://github.com/0xHayd3n/threert/blob/cb87451aba61c2e3884c7caf07473875f49376ea/verify-antt/src/AtmosphereLut.antt#L7) | none | - | `(w h x y : ℕ) → x < w → y < h → y * w + x < h * w` | 2 |
 | [`family.206`](https://github.com/apenugon/rattle-seeds/blob/93962b78623c50eece71e7803cc2682968bd0d36/radix_sort/proofs/Lib.antt#L743) | upstream | `from native.Nat use mul_assoc` | `(a b c : ℕ) → (a * b) * c ≡ a * (b * c)` | 2 |
+| [`cases_lt`](../src/Nat.antt#L17) | registry | `from rattle_lemmas.Nat use cases_lt` | `(a b : ℕ) → (a < b) ⊎ (b ≤ a)` | 9 |
+| [`three_ways`](../src/Nat.antt#L20) | registry | `from rattle_lemmas.Nat use three_ways` | `(m n : ℕ) → m < n ⊎ ((m ≡ n) ⊎ n < m)` | 4 |
+| [`mod-pow-mod`](../src/Nat.antt#L29) | registry | `from rattle_lemmas.Nat use mod-pow-mod` | `(limit base n : ℕ) → (base % limit) ^ n % limit ≡ base ^ n % limit` | 3 |
+| [`one_more_unit`](../src/Nat.antt#L39) | registry | `from rattle_lemmas.Nat use one_more_unit` | `(unit i j : ℕ) → i < j → i * unit + unit ≤ j * unit` | 2 |
+| [`below_or_same`](../src/Nat.antt#L44) | registry | `from rattle_lemmas.Nat use below_or_same` | `(j i : ℕ) → j < suc i → (j < i) ⊎ (j ≡ i)` | 2 |
+| [`order`](../src/Nat.antt#L47) | registry | `from rattle_lemmas.Nat use order` | `(a b : ℕ) → (a ≤ b) ⊎ (b < a)` | 2 |
 
 ## NatOrder
 
@@ -4732,6 +4798,12 @@ require the generated Rattle project. See docs/INDEX.md for setup.
 | [`∙_assoc⁻¹`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/third_party/redtt/lib/src/Path.antt#L327) | upstream | `from std.Path use ∙_assoc⁻¹` | `{ℓ} → {A : Type ℓ} {a b c d : A} (p : a ≡ b) (q : b ≡ c) (r : d ≡ c) → p ∙ (q ∙⁻¹ r) ≡ (p ∙ q) ∙⁻¹ r` | 0 |
 | [`path_j_refl`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/third_party/redtt/lib/src/Path.antt#L338) | upstream | `from std.Path use path_j_refl` | `{ℓ ℓ'} → {A : Type ℓ} {x : A} (P : (y : A) → x ≡ y → Type ℓ') (d : P x refl) → path_j P d refl ≡ d` | 0 |
 | [`path_retract_refl`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/third_party/redtt/lib/src/Path.antt#L356) | upstream | `from std.Path use path_retract_refl` | `{ℓ ℓ'} → {A : Type ℓ} (R : A → A → Type ℓ') (s : (x y : A) → R x y → x ≡ y) (r : (x y : A) → x ≡ y → R x y) (α : (x y : A) (u : R x y) → r x y (s x y u) ≡ u) (x : A) → s x x (r x x refl) ≡ refl` | 0 |
+
+## Powers
+
+| Name | Home | Import | Statement | Owners |
+|---|---|---|---|---:|
+| [`pow256`](../src/Powers.antt#L9) | registry | `from rattle_lemmas.Powers use pow256` | `(n : ℕ) → 256 ^ n ≡ 2 ^ (8 * n)` | 2 |
 
 ## Quot
 
@@ -11287,6 +11359,15 @@ require the generated Rattle project. See docs/INDEX.md for setup.
 | [`carrier`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/lib/src/Sip/Binary.antt#L58) | upstream | `from std.Sip.Binary use carrier` | `ℕ ≡ Bin` | 0 |
 | [`one_along`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/lib/src/Sip/Binary.antt#L62) | upstream | `from std.Sip.Binary use one_along` | `transport carrier (suc zero) ≡ b1 b0` | 0 |
 | [`comm_1_2`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/lib/src/Sip/Binary.antt#L69) | upstream | `from std.Sip.Binary use comm_1_2` | `Bin-laws.comm (b1 b0) (b2 b0) ≡ refl` | 0 |
+
+## Slice
+
+| Name | Home | Import | Statement | Owners |
+|---|---|---|---|---:|
+| [`drop_take_swap`](../src/Slice.antt#L12) | registry | `from rattle_lemmas.Slice use drop_take_swap` | `{A : Type 0} → (a b : ℕ) → (xs : List A) → drop a (take (a + b) xs) ≡ take b (drop a xs)` | 4 |
+| [`take-append-add`](../src/Slice.antt#L21) | registry | `from rattle_lemmas.Slice use take-append-add` | `{A : Type 0} (xs ys : List A) (n : ℕ) → take (length xs + n) (xs ++ ys) ≡ xs ++ take n ys` | 3 |
+| [`take_add`](../src/Slice.antt#L26) | registry | `from rattle_lemmas.Slice use take_add` | `{A : Type 0} (a b : ℕ) (xs : List A) → a ≤ b → take a xs ++ take (b - a) (drop a xs) ≡ take b xs` | 3 |
+| [`drop-split`](../src/Slice.antt#L36) | registry | `from rattle_lemmas.Slice use drop-split` | `{A : Type 0} (word : List A) (j : ℕ) → j < length word → (x : A) × (drop j word ≡ x ∷ drop (suc j) word)` | 2 |
 
 ## Solver
 

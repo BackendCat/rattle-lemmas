@@ -15631,7 +15631,8 @@
     "name": "family.149",
     "checked": {},
     "area": "Nat",
-    "home": "none"
+    "home": "none",
+    "registry": "powers.pow256"
   },
   {
     "id": "family.150",
@@ -15972,5 +15973,401 @@
     "mount": {
       "native": "antt/lib/native"
     }
+  },
+  {
+    "id": "nat.cases_lt",
+    "name": "cases_lt",
+    "area": "Nat",
+    "module": "rattle_lemmas.Nat",
+    "line": 17,
+    "statement": "(a b : ℕ) → (a < b) ⊎ (b ≤ a)",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.≤",
+      "std.Logic.⊎"
+    ],
+    "fingerprint": "b88ef9e8488ab3e13490270e468b95c26f9f9b37e50aa5e4661b4f00312c836a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "home": "registry",
+    "family": "family.10",
+    "copiedFrom": "Rattle.core.crate.proofs.Sequences.TwoWay.Cases.cases_lt@14",
+    "publicRoute": {
+      "module": "rattle_lemmas.Nat",
+      "name": "cases_lt"
+    },
+    "import": "from rattle_lemmas.Nat use cases_lt",
+    "mount": {
+      "rattle_lemmas": "."
+    },
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "sources": [
+      {
+        "repo": "anthropics/rattle",
+        "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "path": "rattle/library/core/proofs/Sequences/TwoWay/Cases.antt",
+        "line": 14,
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "apenugon/rattle-seeds",
+        "path": "url/proofs/Lib.antt",
+        "line": 392,
+        "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "BuiltByGoat/rattle-bip39",
+        "path": "proofs/Lib.antt",
+        "line": 23,
+        "commit": "42cb6a7d3c7df4bae5e9ad35030f0cc0a5226c4c",
+        "licence": "MIT"
+      },
+      {
+        "repo": "Daiius/rattle-tests",
+        "path": "httpd/parts/request/lemmas/Headers.antt",
+        "line": 76,
+        "commit": "889f6a96ba898b80af985b3b426f68e7b31043bf",
+        "licence": null
+      },
+      {
+        "repo": "hikashop-nicolas/rattle-web",
+        "path": "tlsweb/proofs/Lib.antt",
+        "line": 638,
+        "commit": "c4e4c3abb37acf3ab1b73ce7d2327117f6eefcb3",
+        "licence": "MIT"
+      },
+      {
+        "repo": "iluebbe/coildiff",
+        "path": "coildiff/proofs/RowLaws.antt",
+        "line": 15,
+        "commit": "1a052f1c72b817a86cb57b978f34cf6adeb25760",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "jpg/roarproof",
+        "path": "specs/EncoderShortcuts.antt",
+        "line": 44,
+        "commit": "0ddd7414d003347061e0128bd0663d27fa19a198",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "mikekelly/rattle-cat",
+        "path": "app/dispatch/specs/Lemmas.antt",
+        "line": 303,
+        "commit": "3f9a28cef624e4b6f27d701adce809c989475a6c",
+        "licence": "MIT"
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/lift/proofs/CertCheckProofs.antt",
+        "line": 1194,
+        "commit": "eb2ca0edc18639bb5ba47a8aa2475708222f5a3b",
+        "licence": null
+      },
+      {
+        "repo": "princedotrs/pmamm-antt",
+        "path": "src/Bet/Launch.antt",
+        "line": 91,
+        "commit": "f6428adf2649e44b59c877835528e594bbfe025c",
+        "licence": "Apache-2.0"
+      }
+    ],
+    "also_proved_by": 9
+  },
+  {
+    "id": "nat.three_ways",
+    "name": "three_ways",
+    "area": "Nat",
+    "module": "rattle_lemmas.Nat",
+    "line": 20,
+    "statement": "(m n : ℕ) → m < n ⊎ ((m ≡ n) ⊎ n < m)",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "std.Logic.⊎"
+    ],
+    "fingerprint": "adb4973350403fffdd58a758a3c688893366396108d90dfc9dfaf25c6c1bb845",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "home": "registry",
+    "family": "family.52",
+    "copiedFrom": "Rattle.std.crate.proofs.Collections.Ordered.Places.Naming.three_ways@211",
+    "publicRoute": {
+      "module": "rattle_lemmas.Nat",
+      "name": "three_ways"
+    },
+    "import": "from rattle_lemmas.Nat use three_ways",
+    "mount": {
+      "rattle_lemmas": "."
+    },
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "sources": [
+      {
+        "repo": "anthropics/rattle",
+        "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "path": "rattle/library/std/proofs/Collections/Ordered/Places/Naming.antt",
+        "line": 211,
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "Ephemeral6/OpenSciLang",
+        "path": "kernel/cooling/proofs/Lib.antt",
+        "line": 229,
+        "commit": "a6df137cc2fadd9067f62d00e89928d6a8ce501d",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "iluebbe/coilregex",
+        "path": "coilregex/proofs/SearchLaws.antt",
+        "line": 18,
+        "commit": "5699f986b129d503f6bdb610dc2fe2850ac99053",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "jpg/roarproof",
+        "path": "proofs/RunCount.antt",
+        "line": 35,
+        "commit": "0ddd7414d003347061e0128bd0663d27fa19a198",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/search/proofs/Invariants/Table.antt",
+        "line": 537,
+        "commit": "eb2ca0edc18639bb5ba47a8aa2475708222f5a3b",
+        "licence": null
+      }
+    ],
+    "also_proved_by": 4
+  },
+  {
+    "id": "nat.mod-pow-mod",
+    "name": "mod-pow-mod",
+    "area": "Nat",
+    "module": "rattle_lemmas.Nat",
+    "line": 29,
+    "statement": "(limit base n : ℕ) → (base % limit) ^ n % limit ≡ base ^ n % limit",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "96250cbca0ee0fbd70d38210c60a67f31556614b8ac76be0da8184fca9d151f3",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "home": "registry",
+    "family": "family.76",
+    "copiedFrom": "Rattle.core.specs.Lemmas.Numbers.Integers.Unsigned.mod-pow-mod@99",
+    "publicRoute": {
+      "module": "rattle_lemmas.Nat",
+      "name": "mod-pow-mod"
+    },
+    "import": "from rattle_lemmas.Nat use mod-pow-mod",
+    "mount": {
+      "rattle_lemmas": "."
+    },
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "sources": [
+      {
+        "repo": "anthropics/rattle",
+        "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "path": "rattle/library/core/specs/Lemmas/Numbers/Integers/Unsigned.antt",
+        "line": 99,
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "iluebbe/coilbig",
+        "path": "coilbig/proofs/PowerLaws.antt",
+        "line": 35,
+        "commit": "c2ae22abfa47b87f1933ec2916aee8d4fe0e962a",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "jiayaoqijia/evm-rattle",
+        "path": "modexp/proofs/Whole.antt",
+        "line": 40,
+        "commit": "745e131821ae58249bf32c09c76a6ba25eca1c29",
+        "licence": "GPL-3.0"
+      },
+      {
+        "repo": "mikekelly/rattle-ed448",
+        "path": "ed448spec/lemmas/Pow.antt",
+        "line": 19,
+        "commit": "466766c4e57b90e1aadfe9986b7930e39eeaf180",
+        "licence": "MIT"
+      }
+    ],
+    "also_proved_by": 3
+  },
+  {
+    "id": "nat.one_more_unit",
+    "name": "one_more_unit",
+    "area": "Nat",
+    "module": "rattle_lemmas.Nat",
+    "line": 39,
+    "statement": "(unit i j : ℕ) → i < j → i * unit + unit ≤ j * unit",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "a31dd3bbfb0959116e7a6830f575b954d91824b44312f9d1de7f78561541284e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "home": "registry",
+    "family": "family.173",
+    "copiedFrom": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Gaps.one_more_unit@26",
+    "publicRoute": {
+      "module": "rattle_lemmas.Nat",
+      "name": "one_more_unit"
+    },
+    "import": "from rattle_lemmas.Nat use one_more_unit",
+    "mount": {
+      "rattle_lemmas": "."
+    },
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "sources": [
+      {
+        "repo": "anthropics/rattle",
+        "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "path": "rattle/library/std/proofs/Collections/Ordered/Walks/Gaps.antt",
+        "line": 26,
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "0xHayd3n/threert",
+        "path": "verify-antt/src/DrawSort.antt",
+        "line": 110,
+        "commit": "cb87451aba61c2e3884c7caf07473875f49376ea",
+        "licence": "MIT"
+      },
+      {
+        "repo": "mikekelly/rattle-mlkem",
+        "path": "mlkem/proofs/Encoding.antt",
+        "line": 391,
+        "commit": "c07d341cbe9a042732c0facbbde678053daf823f",
+        "licence": "MIT"
+      }
+    ],
+    "also_proved_by": 2
+  },
+  {
+    "id": "nat.below_or_same",
+    "name": "below_or_same",
+    "area": "Nat",
+    "module": "rattle_lemmas.Nat",
+    "line": 44,
+    "statement": "(j i : ℕ) → j < suc i → (j < i) ⊎ (j ≡ i)",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "std.Logic.⊎"
+    ],
+    "fingerprint": "e921e3e97025bdb8142eca83ea10ad462691596142bb0d364e1c2a4500dfbc8a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "home": "registry",
+    "family": "family.159",
+    "copiedFrom": "Rattle.core.specs.Lemmas.Traits.Listing.Results.below_or_same@33",
+    "publicRoute": {
+      "module": "rattle_lemmas.Nat",
+      "name": "below_or_same"
+    },
+    "import": "from rattle_lemmas.Nat use below_or_same",
+    "mount": {
+      "rattle_lemmas": "."
+    },
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "sources": [
+      {
+        "repo": "anthropics/rattle",
+        "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "path": "rattle/library/core/specs/Lemmas/Traits/Listing/Results.antt",
+        "line": 33,
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "Daiius/rattle-tests",
+        "path": "httpd/servers/epoll/proofs/News.antt",
+        "line": 26,
+        "commit": "889f6a96ba898b80af985b3b426f68e7b31043bf",
+        "licence": null
+      },
+      {
+        "repo": "hikashop-nicolas/rattle-web",
+        "path": "tlsweb/proofs/Deadline.antt",
+        "line": 35,
+        "commit": "c4e4c3abb37acf3ab1b73ce7d2327117f6eefcb3",
+        "licence": "MIT"
+      }
+    ],
+    "also_proved_by": 2
+  },
+  {
+    "id": "nat.order",
+    "name": "order",
+    "area": "Nat",
+    "module": "rattle_lemmas.Nat",
+    "line": 47,
+    "statement": "(a b : ℕ) → (a ≤ b) ⊎ (b < a)",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.≤",
+      "std.Logic.⊎"
+    ],
+    "fingerprint": "553607652980f52f9b0e5732950b7e9537396a84af1a8dde1921b7b875c85bca",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "home": "registry",
+    "family": "family.194",
+    "copiedFrom": "Rattle.core.crate.proofs.Numbers.Elementary.Nearest.Powers.order@23",
+    "publicRoute": {
+      "module": "rattle_lemmas.Nat",
+      "name": "order"
+    },
+    "import": "from rattle_lemmas.Nat use order",
+    "mount": {
+      "rattle_lemmas": "."
+    },
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "sources": [
+      {
+        "repo": "anthropics/rattle",
+        "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "path": "rattle/library/core/proofs/Numbers/Elementary/Nearest/Powers.antt",
+        "line": 23,
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "Ephemeral6/OpenSciLang",
+        "path": "kernel/boyle/proofs/Lib.antt",
+        "line": 89,
+        "commit": "a6df137cc2fadd9067f62d00e89928d6a8ce501d",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "jiayaoqijia/discv5-rattle",
+        "path": "crypto/aes_gcm/proofs/Law.antt",
+        "line": 49,
+        "commit": "2ad3f67a1a4fff5af8e98690dda6ec81a1850826",
+        "licence": "GPL-3.0-only"
+      }
+    ],
+    "also_proved_by": 2
   }
 ]

@@ -5,7 +5,7 @@ import { checkout, root } from "./paths.mts";
 // Like rattle/reference/mounts, expose only the closure of the definitions
 // standalone AnTT needs. Copy the actual declarations, including equations.
 export function extractCore() {
-  const core = join(root, ".cache/core");
+  const core = join(root, ".cache/extracted-core");
   function write(file: string, content: string) {
     const path = join(core, file);
     mkdirSync(dirname(path), { recursive: true });
@@ -42,4 +42,5 @@ export function extractCore() {
     ["digit", "digits_within"]);
   extract("Traits/Cmp", ["Prim.Native.Nat", "native.Bool", "std.Bool"],
     ["Ordering", "by_tests", "nat_cmp"]);
+  return core;
 }

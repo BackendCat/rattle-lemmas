@@ -53,12 +53,21 @@ export type Upstream = Located & (
   | ({ home: "upstream-hidden" } & Unavailable)
 );
 
-export type Family = Card & { witness: number | null } & (
+export type Family = Card & { witness: number | null; registry?: string } & (
   | ({ home: "none" } & Unavailable)
   | ({ home: "upstream"; match: string } & Importable)
   | ({ home: "upstream-hidden"; match: string } & Unavailable)
 );
-export type Lemma = Upstream | Family | (Card & Importable & { home: "registry" });
+export interface Registry extends Card, Importable {
+  home: "registry";
+  statement: string;
+  module: string;
+  line: number;
+  family: string;
+  copiedFrom?: string;
+}
+
+export type Lemma = Upstream | Family | Registry;
 
 export const arrow = "\u2192";
 const lambda = "\u03bb";

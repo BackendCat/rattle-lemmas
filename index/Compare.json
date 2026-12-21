@@ -1,0 +1,56 @@
+[
+  {
+    "id": "compare.was_equal",
+    "name": "was_equal",
+    "area": "Compare",
+    "module": "rattle_lemmas.Compare",
+    "line": 10,
+    "statement": "(a b : ℕ) → nat_cmp a b ≡ Equal → a ≡ b",
+    "names": [
+      "Rattle.core.specs.Traits.Cmp.Equal",
+      "Rattle.core.specs.Traits.Cmp.nat_cmp",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2da2b4983a2c7dd603592ab49f07df465a98f6730bd48d087f3785b884191e7a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "home": "registry",
+    "family": "family.146",
+    "copiedFrom": "Rattle.core.crate.proofs.Numbers.Floats.Tie.was_equal@58",
+    "publicRoute": {
+      "module": "rattle_lemmas.Compare",
+      "name": "was_equal"
+    },
+    "import": "from rattle_lemmas.Compare use was_equal",
+    "mount": {
+      "rattle_lemmas": "."
+    },
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "sources": [
+      {
+        "repo": "anthropics/rattle",
+        "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "path": "rattle/library/core/proofs/Numbers/Floats/Tie.antt",
+        "line": 58,
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "iluebbe/coildate",
+        "path": "coildate/proofs/CalendarLaws.antt",
+        "line": 197,
+        "commit": "8b7fda01b8ae2db22d994af95a8b46a501a85995",
+        "licence": "Apache-2.0"
+      },
+      {
+        "repo": "jiayaoqijia/slashing-protection-rattle",
+        "path": "slashing_protection/specs/Maps.antt",
+        "line": 24,
+        "commit": "08ff4bcabe9afbc93803586da88f0aa35fa1da3d",
+        "licence": "GPL-3.0-only"
+      }
+    ],
+    "also_proved_by": 2
+  }
+]

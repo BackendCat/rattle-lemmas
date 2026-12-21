@@ -1,0 +1,63 @@
+{
+  "id": "endian.joined_again",
+  "name": "joined_again",
+  "area": "Endian",
+  "module": "rattle_lemmas.Endian",
+  "line": 12,
+  "statement": "(count n : ℕ) → n < 256 ^ count → of_little_endian (little_endian count n) ≡ n",
+  "names": [
+    "Prim.Native.Nat.<",
+    "Prim.Native.Nat.^",
+    "Rattle.core.specs.Numbers.Bits.little_endian",
+    "Rattle.core.specs.Numbers.Bits.of_little_endian",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "dfb0b55389845c8daf31ed006aab9b6c5c2e040d7967a199f09cde3d87c280ba",
+  "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "home": "registry",
+  "family": "family.110",
+  "copiedFrom": "Rattle.std.crate.proofs.System.Net.Addresses.joined_again@68",
+  "publicRoute": {
+    "module": "rattle_lemmas.Endian",
+    "name": "joined_again"
+  },
+  "import": "from rattle_lemmas.Endian use joined_again",
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": {
+    "3237c14": "accepted"
+  },
+  "sources": [
+    {
+      "repo": "anthropics/rattle",
+      "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "path": "rattle/library/std/proofs/System/Net/Addresses.antt",
+      "line": 68,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "jiayaoqijia/x25519-dalek-rattle",
+      "path": "x25519_dalek/specs/Lemmas/Bytes.antt",
+      "line": 178,
+      "commit": "dfebfe20910df773034c4a8795cb7296be8b1f21",
+      "licence": "GPL-3.0-only"
+    },
+    {
+      "repo": "mikolalysenko/ratnes",
+      "path": "crates/apu/proofs/Codec.antt",
+      "line": 18,
+      "commit": "eb2ca0edc18639bb5ba47a8aa2475708222f5a3b",
+      "licence": null
+    },
+    {
+      "repo": "RattleSolana/boros",
+      "path": "rattle/checkpoint/proofs/Roundtrip.antt",
+      "line": 22,
+      "commit": "09a130a8bb7bd44781cc690d7bc270a6489f7969",
+      "licence": "Apache-2.0"
+    }
+  ],
+  "also_proved_by": 3
+}

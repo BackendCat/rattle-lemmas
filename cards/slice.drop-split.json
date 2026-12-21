@@ -1,0 +1,51 @@
+{
+  "id": "slice.drop-split",
+  "name": "drop-split",
+  "area": "Slice",
+  "module": "rattle_lemmas.Slice",
+  "line": 36,
+  "statement": "{A : Type 0} (word : List A) (j : ℕ) → j < length word → (x : A) × (drop j word ≡ x ∷ drop (suc j) word)",
+  "names": [
+    "Prim.Native.Nat.<",
+    "std.List.List",
+    "native.List.drop",
+    "native.List.length",
+    "Prim.Native.Nat.suc",
+    "×",
+    "Prim.Native.Nat.ℕ",
+    "std.List.∷",
+    "std.Path.≡"
+  ],
+  "fingerprint": "d97326a6187cccf2413b1eab99c32a40953ce932605dd889b1281ac298b89fa8",
+  "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "home": "registry",
+  "family": "family.144",
+  "publicRoute": {
+    "module": "rattle_lemmas.Slice",
+    "name": "drop-split"
+  },
+  "import": "from rattle_lemmas.Slice use drop-split",
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": {
+    "3237c14": "accepted"
+  },
+  "sources": [
+    {
+      "repo": "iluebbe/coilmend",
+      "commit": "359ba97071dc0195124dbdb5684c42af012b323c",
+      "path": "coilmend/proofs/LoopLaws.antt",
+      "line": 580,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "apenugon/rattle-seeds",
+      "path": "csv/proofs/Lib.antt",
+      "line": 68,
+      "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+      "licence": "Apache-2.0"
+    }
+  ],
+  "also_proved_by": 2
+}

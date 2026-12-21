@@ -27,7 +27,7 @@ export function readIndex(area?: string): Lemma[] {
   const readArea = (name: string) => readJson<Lemma[]>(join(directory, name + ".json"));
   if (area === undefined) return areas.flatMap(readArea).sort(scanOrder);
   if (!areas.includes(area)) throw new Error("Unknown lemma area: " + area);
-  return readArea(area);
+  return readArea(area).sort(scanOrder);
 }
 
 function prepare(card: Lemma) {
@@ -151,7 +151,7 @@ export function summary(card: ReturnType<typeof withStatus>) {
 
 export function createQuery(cards: Lemma[]) {
   // A reviewed family is evidence for a declaration, never an answer key.
-  const entries = cards.filter(card => !("match" in card)).map(prepare);
+  const entries = cards.filter(card => !("match" in card) && !("registry" in card)).map(prepare);
 
   return function query(input: Query) {
     const name = input.name?.trim();

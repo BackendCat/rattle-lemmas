@@ -1,0 +1,90 @@
+import { isDeepStrictEqual } from "node:util";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { signature, type Family, type Registry, type Source, type Upstream } from "./card.ts";
+import { checkImports, checkLibrary } from "./check.mts";
+import { definitions, harvest, stripComments } from "./harvest.mts";
+import { readJson, root, upstream } from "./paths.mts";
+
+// Reviewed family numbers for proofs with no upstream declaration.
+const recursive = new Map([
+  ["drop_take_swap", 51], ["take-append-add", 78], ["take_add", 82], ["take-le", 85],
+  ["set-mid", 87], ["replicate-items", 93], ["get_elem?-append-singleton", 101],
+  ["get-front", 129], ["drop-split", 144], ["pow256", 149], ["same-elem", 176],
+  ["length-digits_within", 185],
+]);
+
+function author(comment: string): Source | undefined {
+  const match = /^-- Author: (\S+) ([a-f0-9]{40}) (.+) \(line (\d+), (MIT|Apache-2.0)\)$/.exec(comment);
+  if (!match) return;
+  const [, repo, commit, path, line, licence] = match;
+  return { repo, commit, path, line: Number(line), licence };
+}
+
+function sourcesOf(family: Family, original: Upstream | undefined, comment: string): Source[] {
+  const source = original ? {
+    repo: "anthropics/rattle", commit: upstream, path: original.path, line: original.line, licence: "Apache-2.0",
+  } : author(comment);
+  if (!source) {
+    if (family.witness !== null) throw new Error("Missing attribution for " + family.id);
+    return family.sources;
+  }
+  return [source, ...family.sources.filter(s => !isDeepStrictEqual(s, source))];
+}
+
+export function checkedCards(declarations: Upstream[], families: Family[]): Registry[] {
+  const checked = checkLibrary();
+  const originals = declarations.filter(c => c.home === "upstream-hidden" && c.sources.length > 0);
+  const cards: Registry[] = [];
+  const directory = join(root, "src");
+  for (const file of readdirSync(directory).filter(f => f.endsWith(".antt")).sort()) {
+    const area = file.slice(0, -5);
+    const module = "rattle_lemmas." + area;
+    const text = readFileSync(join(directory, file), "utf8");
+    const lines = text.split("\n");
+    const source = stripComments(text);
+    const names = definitions(source, module);
+    for (const { name, statement, line, exported } of harvest(source)) {
+      if (!exported) continue;
+      const id = area.toLowerCase() + "." + name;
+      if (!checked[module]?.includes(name)) throw new Error("Missing declaration for " + id);
+      const fact = signature(statement, names);
+      const original = originals.find(c => c.name === name && c.fingerprint === fact.fingerprint);
+      const family = original
+        ? families.find(f => "match" in f && f.match === original.id)
+        : families.find(f => f.id === "family." + recursive.get(name) && f.home === "none");
+      if (!family || family.registry) throw new Error("Missing or duplicate family for " + id);
+      family.registry = id;
+      cards.push({
+        id, name, area, module, line, ...fact, upstream, home: "registry",
+        family: family.id, ...(original && { copiedFrom: original.id }),
+        publicRoute: { module, name }, import: "from " + module + " use " + name,
+        mount: { rattle_lemmas: "." }, checked: { [upstream.slice(0, 7)]: "accepted" },
+        sources: sourcesOf(family, original, lines[line - 2]),
+        also_proved_by: family.also_proved_by,
+      });
+    }
+  }
+  if (cards.length !== originals.length + recursive.size) throw new Error("Incomplete registry");
+  checkImports(cards.map(card => card.import));
+  return cards;
+}
+
+export function verifyCard(stored: Registry, actual: Registry) {
+  if (stored.checked?.[upstream.slice(0, 7)] !== "accepted") {
+    throw new Error("Registry card not accepted: " + actual.id);
+  }
+  if (!isDeepStrictEqual(stored, actual)) throw new Error("Stale registry card: " + actual.id);
+}
+
+export function indexRegistry(declarations: Upstream[], families: Family[]) {
+  const cards = checkedCards(declarations, families);
+  const directory = join(root, "cards");
+  for (const card of cards) {
+    verifyCard(readJson(join(directory, card.id + ".json")), card);
+  }
+  if (readdirSync(directory).filter(f => f.endsWith(".json")).length !== cards.length) {
+    throw new Error("Unexpected registry cards");
+  }
+  return cards;
+}

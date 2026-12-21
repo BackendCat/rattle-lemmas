@@ -79326,7 +79326,8 @@
     "checked": {},
     "area": "Rattle.core.crate.proofs",
     "match": "Rattle.core.crate.proofs.Numbers.Elementary.Proofs.Lanes.Lists.is_found@56",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "elem.is_found"
   },
   {
     "id": "family.10",
@@ -79410,7 +79411,8 @@
     "checked": {},
     "area": "Rattle.core.crate.proofs",
     "match": "Rattle.core.crate.proofs.Sequences.TwoWay.Cases.cases_lt@14",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "nat.cases_lt"
   },
   {
     "id": "family.58",
@@ -79460,7 +79462,8 @@
     "checked": {},
     "area": "Rattle.core.crate.proofs",
     "match": "Rattle.core.crate.proofs.Traits.InBulk.front_of_front@53",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "list.front_of_front"
   },
   {
     "id": "family.90",
@@ -79504,7 +79507,8 @@
     "checked": {},
     "area": "Rattle.core.crate.proofs",
     "match": "Rattle.core.crate.proofs.Numbers.Simd.Floats.at_map@22",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "elem.at_map"
   },
   {
     "id": "family.103",
@@ -79550,7 +79554,8 @@
     "checked": {},
     "area": "Rattle.core.crate.proofs",
     "match": "Rattle.core.crate.proofs.Numbers.Simd.Moves.in_second@38",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "elem.in_second"
   },
   {
     "id": "family.111",
@@ -79597,7 +79602,8 @@
     "checked": {},
     "area": "Rattle.core.crate.proofs",
     "match": "Rattle.core.crate.proofs.Values.Text.Lines.ends_with@54",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "elem.ends_with"
   },
   {
     "id": "family.146",
@@ -79632,7 +79638,8 @@
     "checked": {},
     "area": "Rattle.core.crate.proofs",
     "match": "Rattle.core.crate.proofs.Numbers.Floats.Tie.was_equal@58",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "compare.was_equal"
   },
   {
     "id": "family.162",
@@ -79670,7 +79677,8 @@
     "checked": {},
     "area": "Rattle.core.crate.proofs",
     "match": "Rattle.core.crate.proofs.Values.Text.Lines.last_of@59",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "elem.last_of"
   },
   {
     "id": "family.169",
@@ -79705,7 +79713,8 @@
     "checked": {},
     "area": "Rattle.core.crate.proofs",
     "match": "Rattle.core.crate.proofs.Sequences.Slice.Cutting.joined@47",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "list.joined"
   },
   {
     "id": "family.186",
@@ -79741,7 +79750,8 @@
     "checked": {},
     "area": "Rattle.core.crate.proofs",
     "match": "Rattle.core.crate.proofs.Values.Bits.fewer_zeros@56",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "bits.fewer_zeros"
   },
   {
     "id": "family.194",
@@ -79776,7 +79786,8 @@
     "checked": {},
     "area": "Rattle.core.crate.proofs",
     "match": "Rattle.core.crate.proofs.Numbers.Elementary.Nearest.Powers.order@23",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "nat.order"
   },
   {
     "id": "family.195",
@@ -79813,7 +79824,8 @@
     "checked": {},
     "area": "Rattle.core.crate.proofs",
     "match": "Rattle.core.crate.proofs.Sequences.Slice.ByWords.Sameness.alike@29",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "elem.alike"
   },
   {
     "id": "family.212",
@@ -79850,6 +79862,7 @@
     "checked": {},
     "area": "Rattle.core.crate.proofs",
     "match": "Rattle.core.crate.proofs.Numbers.Integers.Wide.half_again@93",
-    "home": "upstream-hidden"
+    "home": "upstream-hidden",
+    "registry": "endian.half_again"
   }
 ]

@@ -1,0 +1,55 @@
+{
+  "id": "bits.fewer_zeros",
+  "name": "fewer_zeros",
+  "area": "Bits",
+  "module": "rattle_lemmas.Bits",
+  "line": 10,
+  "statement": "(few many n : ℕ) → few ≤ many → n % 2 ^ many ≡ 0 → n % 2 ^ few ≡ 0",
+  "names": [
+    "Prim.Native.Nat.%",
+    "Prim.Native.Nat.^",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡",
+    "Prim.Native.Nat.≤"
+  ],
+  "fingerprint": "79018f6da59f28e158ba4106ee4b97428318253ad42777eb66b4ce04754a8293",
+  "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "home": "registry",
+  "family": "family.186",
+  "copiedFrom": "Rattle.core.crate.proofs.Values.Bits.fewer_zeros@56",
+  "publicRoute": {
+    "module": "rattle_lemmas.Bits",
+    "name": "fewer_zeros"
+  },
+  "import": "from rattle_lemmas.Bits use fewer_zeros",
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": {
+    "3237c14": "accepted"
+  },
+  "sources": [
+    {
+      "repo": "anthropics/rattle",
+      "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "path": "rattle/library/core/proofs/Values/Bits.antt",
+      "line": 56,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "apenugon/rattle-seeds",
+      "path": "lz4/proofs/Lib.antt",
+      "line": 188,
+      "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "jiayaoqijia/ipnet-rattle",
+      "path": "ipnet/proofs/Numbers.antt",
+      "line": 81,
+      "commit": "bf79dcfa18972bbee18286709b5b7c0ec8b9b056",
+      "licence": "GPL-3.0-only"
+    }
+  ],
+  "also_proved_by": 2
+}

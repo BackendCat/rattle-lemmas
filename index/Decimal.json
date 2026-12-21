@@ -1,0 +1,49 @@
+[
+  {
+    "id": "decimal.length-digits_within",
+    "name": "length-digits_within",
+    "area": "Decimal",
+    "module": "rattle_lemmas.Decimal",
+    "line": 7,
+    "statement": "(fuel n : ℕ) → length (digits_within fuel n) ≤ suc fuel",
+    "names": [
+      "Rattle.core.specs.Numbers.Decimal.digits_within",
+      "native.List.length",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "2df53f651e826b19494f6763e1f7817b5885f50e1df59e34cf2e5dbbb025f792",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "home": "registry",
+    "family": "family.185",
+    "publicRoute": {
+      "module": "rattle_lemmas.Decimal",
+      "name": "length-digits_within"
+    },
+    "import": "from rattle_lemmas.Decimal use length-digits_within",
+    "mount": {
+      "rattle_lemmas": "."
+    },
+    "checked": {
+      "3237c14": "accepted"
+    },
+    "sources": [
+      {
+        "repo": "jiayaoqijia/sfv-rattle",
+        "path": "sfv/specs/Laws/BareItems.antt",
+        "line": 60,
+        "commit": "1e699c49c5fd8994903c507f70183e0fdb91d627",
+        "licence": "GPL-3.0-only"
+      },
+      {
+        "repo": "mikolalysenko/ratdis",
+        "path": "specs/Routing.antt",
+        "line": 96,
+        "commit": "8737aa7f76fc2e4756281ce4e940e79b63349995",
+        "licence": null
+      }
+    ],
+    "also_proved_by": 2
+  }
+]
