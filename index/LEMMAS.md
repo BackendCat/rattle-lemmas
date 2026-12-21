@@ -3415,6 +3415,8 @@ require the generated Rattle project. See docs/INDEX.md for setup.
 | [`harvest.c6d3cc2d03a7b1eda89aefd7e9b7d3f3a111428f0661c006b119008aeb43fe05`](https://github.com/openrattleorg/rattle/blob/e1df765de96c3e2d42bfffa58b7c9e45b7ac2528/rattle/examples/http/grammar/src/Values.antt#L66) | none | - | `(text : List ℕ) → (text ≡ []) ⊎ ((front : List ℕ) × (last : ℕ) × (text ≡ front ++ [ last ]))` | 2 |
 | [`harvest.c573a816256f545e02513fd1fdd5a4d95d78f3a2998852f607b7fefd7ac2caa7`](https://github.com/bigthonk/exograph/blob/814532774a27b2a352b0b5467f7a15168a7f0cc6/rattle/rt/crates/exo_bignum/proofs/Invariants/Bytes.antt#L22) | none | - | `(xs : List ℕ) (x : ℕ) → of_big_endian (xs ++ [ x ]) ≡ of_big_endian xs * 256 + x` | 2 |
 | [`harvest.d9c1e83d35d043186beabfdbbb0eca4684f1862dc9db0718b1c57474c982a02b`](https://github.com/aeyakovenko/svm-antt/blob/0257302fc7e4acd4704ca69f3fd8af4973deaf75/src/sBPF/CpiDec.antt#L560) | none | - | `(n o k : ℕ) (l : List ℕ) → o + n ≤ k → take n (drop o (take k l)) ≡ take n (drop o l)` | 2 |
+| [`harvest.8f233dca202137d9daac1c942208c563036ccfeb6feea03ee476066756ebff62`](https://github.com/bigthonk/exograph/blob/814532774a27b2a352b0b5467f7a15168a7f0cc6/rattle/rt/crates/exo_access/proofs/Texts.antt#L168) | none | - | `{A B : Type 0} (f : A → B) (xs : List A) (i : ℕ) (y : B) → get_elem? (map f xs) i ≡ Some y → (x : A) × (get_elem? xs i ≡ Some x) × (y ≡ f x)` | 2 |
+| [`harvest.a019d76dba1ea0f533de2f10f3efe88061f470e86c4685dd5798a8322a8deb74`](https://github.com/bigthonk/exograph/blob/814532774a27b2a352b0b5467f7a15168a7f0cc6/rattle/rt/crates/exo_chacha/proofs/Poly.antt#L525) | none | - | `(n : ℕ) → of_little_endian (replicate n 0) ≡ 0` | 2 |
 | [`same_parts`](../src/List.antt#L42) | registry | `from rattle_lemmas.List use same_parts` | `{A : Type 0} → (front back one other : List A) → front ++ back ≡ one ++ other → length front ≡ length one → (front ≡ one) × (back ≡ other)` | 5 |
 | [`front_of_front`](../src/List.antt#L49) | registry | `from rattle_lemmas.List use front_of_front` | `{A : Type 0} (count more : ℕ) (items : List A) → count ≤ more → take count (take more items) ≡ take count items` | 4 |
 | [`four_more`](../src/List.antt#L60) | registry | `from rattle_lemmas.List use four_more` | `(old : List ℕ) (a b c d : ℕ) → (((old ++ [ a ]) ++ [ b ]) ++ [ c ]) ++ [ d ] ≡ old ++ [ a, b, c, d ]` | 2 |
@@ -4781,6 +4783,8 @@ require the generated Rattle project. See docs/INDEX.md for setup.
 | [`family.192`](https://github.com/jpg/roarproof/blob/0ddd7414d003347061e0128bd0663d27fa19a198/specs/Lemmas/View.antt#L265) | none | - | `(a b : ℕ) → eqb a b ≡ eqb b a` | 2 |
 | [`family.209`](https://github.com/AzrielTheHellrazor/rattle-starter/blob/d01fc70d60696725f547b65f33fa56692d108b97/examples/antt/src/PathProofs.antt#L14) | none | - | `{ℓ} → {A : Type ℓ} {a b : A} (p : a ≡ b) → sym (sym p) ≡ p` | 2 |
 | [`family.211`](https://github.com/lee-lou2/rattle-short/blob/67e2675bc36cffd191df59a61ff48e5678ab635a/crates/pg_wire/proofs/Lib.antt#L67) | none | - | `(n : ℕ) → n < 2 ^ 16 → of_big_endian (big_endian 2 n) ≡ n` | 2 |
+| [`harvest.166436a06cc7f7143f04270a7e3243edf35f99729b31a09790e07f954c5ff8c3`](https://github.com/bigthonk/exograph/blob/814532774a27b2a352b0b5467f7a15168a7f0cc6/rattle/rt/crates/exo_text/proofs/Run.antt#L21) | none | - | `(n v : ℕ) → length (little_endian n v) ≡ n` | 4 |
+| [`harvest.4fa27c26a79208fc1a3591e01f2d3f205ea5f11ba139219ac7535b2c05f0fff6`](https://github.com/bigthonk/exograph/blob/814532774a27b2a352b0b5467f7a15168a7f0cc6/rattle/rt/crates/exo_text/proofs/Plan.antt#L188) | none | - | `(xs ys : List ℕ) → encode_all (xs ++ ys) ≡ encode_all xs ++ encode_all ys` | 2 |
 
 ## Path
 
@@ -4832,6 +4836,15 @@ require the generated Rattle project. See docs/INDEX.md for setup.
 | Name | Home | Import | Statement | Owners |
 |---|---|---|---|---:|
 | [`pow256`](../src/Powers.antt#L9) | registry | `from rattle_lemmas.Powers use pow256` | `(n : ℕ) → 256 ^ n ≡ 2 ^ (8 * n)` | 2 |
+
+## Prelude
+
+| Name | Home | Import | Statement | Owners |
+|---|---|---|---|---:|
+| [`little_endian-length`](../src/Prelude.antt#L17) | registry | `from rattle_lemmas.Prelude use little_endian-length` | `(n v : ℕ) → length (little_endian n v) ≡ n` | 4 |
+| [`encode_all_append`](../src/Prelude.antt#L22) | registry | `from rattle_lemmas.Prelude use encode_all_append` | `(xs ys : List ℕ) → encode_all (xs ++ ys) ≡ encode_all xs ++ encode_all ys` | 2 |
+| [`get_map`](../src/Prelude.antt#L28) | registry | `from rattle_lemmas.Prelude use get_map` | `{A B : Type 0} (f : A → B) (xs : List A) (i : ℕ) (y : B) → get_elem? (map f xs) i ≡ Some y → (x : A) × (get_elem? xs i ≡ Some x) × (y ≡ f x)` | 2 |
+| [`le_replicate0`](../src/Prelude.antt#L35) | registry | `from rattle_lemmas.Prelude use le_replicate0` | `(n : ℕ) → of_little_endian (replicate n 0) ≡ 0` | 2 |
 
 ## Quot
 

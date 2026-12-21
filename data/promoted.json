@@ -602,5 +602,147 @@
     "witness": 0,
     "also_proved_by": 2,
     "expected": null
+  },
+  {
+    "id": "harvest.166436a06cc7f7143f04270a7e3243edf35f99729b31a09790e07f954c5ff8c3",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(n v : ℕ) → length (little_endian n v) ≡ n",
+    "names": [
+      "RattleGenerated.Prelude.length",
+      "Rattle.core.specs.Numbers.Bits.little_endian",
+      "RattleGenerated.Prelude.ℕ",
+      "RattleGenerated.Prelude.≡"
+    ],
+    "fingerprint": "166436a06cc7f7143f04270a7e3243edf35f99729b31a09790e07f954c5ff8c3",
+    "sources": [
+      {
+        "repo": "bigthonk/exograph",
+        "path": "rattle/rt/crates/exo_text/proofs/Run.antt",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "licence": "Apache-2.0",
+        "line": 21
+      },
+      {
+        "repo": "saggl/rattle-wasm-runtime",
+        "path": "proofs/CoreMemory.antt",
+        "commit": "dc29a3feaaf38cd045d04fc7482bd3d958e754dd",
+        "licence": "Apache-2.0",
+        "line": 151
+      },
+      {
+        "repo": "ErikGoldman/Uroko",
+        "path": "rattle/persist/proofs/Bytes.antt",
+        "commit": "47aadced8a124b2a24b24a70f26568e1bb6284b3",
+        "licence": null,
+        "line": 11
+      },
+      {
+        "repo": "greglum/kurokeep-rattle",
+        "path": "crates/chacha20poly1305/lemmas/Opening.antt",
+        "commit": "d0c0b38b31634c7415a20875220d88fc6dbc8d2f",
+        "licence": null,
+        "line": 36
+      }
+    ],
+    "witness": 0,
+    "also_proved_by": 4,
+    "expected": null
+  },
+  {
+    "id": "harvest.4fa27c26a79208fc1a3591e01f2d3f205ea5f11ba139219ac7535b2c05f0fff6",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(xs ys : List ℕ) → encode_all (xs ++ ys) ≡ encode_all xs ++ encode_all ys",
+    "names": [
+      "RattleGenerated.Prelude.++",
+      "RattleGenerated.Prelude.List",
+      "Rattle.core.specs.Text.Utf8.encode_all",
+      "RattleGenerated.Prelude.ℕ",
+      "RattleGenerated.Prelude.≡"
+    ],
+    "fingerprint": "4fa27c26a79208fc1a3591e01f2d3f205ea5f11ba139219ac7535b2c05f0fff6",
+    "sources": [
+      {
+        "repo": "bigthonk/exograph",
+        "path": "rattle/rt/crates/exo_text/proofs/Plan.antt",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "licence": "Apache-2.0",
+        "line": 188
+      },
+      {
+        "repo": "jiayaoqijia/unicode-bidi-rattle",
+        "path": "unicode_bidi/proofs/Whole.antt",
+        "commit": "e0d15a59821139ef4ce48a209f882e0bab4a9a1f",
+        "licence": "GPL-3.0-only",
+        "line": 229
+      }
+    ],
+    "witness": 0,
+    "also_proved_by": 2,
+    "expected": null
+  },
+  {
+    "id": "harvest.8f233dca202137d9daac1c942208c563036ccfeb6feea03ee476066756ebff62",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A B : Type 0} (f : A → B) (xs : List A) (i : ℕ) (y : B) → get_elem? (map f xs) i ≡ Some y → (x : A) × (get_elem? xs i ≡ Some x) × (y ≡ f x)",
+    "names": [
+      "RattleGenerated.Prelude.List",
+      "RattleGenerated.Prelude.Some",
+      "native.List.get_elem?",
+      "std.List.map",
+      "×",
+      "RattleGenerated.Prelude.ℕ",
+      "RattleGenerated.Prelude.≡"
+    ],
+    "fingerprint": "8f233dca202137d9daac1c942208c563036ccfeb6feea03ee476066756ebff62",
+    "sources": [
+      {
+        "repo": "bigthonk/exograph",
+        "path": "rattle/rt/crates/exo_access/proofs/Texts.antt",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "licence": "Apache-2.0",
+        "line": 168
+      },
+      {
+        "repo": "mikekelly/rattle-mldsa",
+        "path": "mldsa/proofs/VerifyTwin.antt",
+        "commit": "69823756d10ff24c7a8e2e420477f68d9b54f634",
+        "licence": "MIT",
+        "line": 46
+      }
+    ],
+    "witness": 0,
+    "also_proved_by": 2,
+    "expected": null
+  },
+  {
+    "id": "harvest.a019d76dba1ea0f533de2f10f3efe88061f470e86c4685dd5798a8322a8deb74",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(n : ℕ) → of_little_endian (replicate n 0) ≡ 0",
+    "names": [
+      "Rattle.core.specs.Numbers.Bits.of_little_endian",
+      "native.List.replicate",
+      "RattleGenerated.Prelude.ℕ",
+      "RattleGenerated.Prelude.≡"
+    ],
+    "fingerprint": "a019d76dba1ea0f533de2f10f3efe88061f470e86c4685dd5798a8322a8deb74",
+    "sources": [
+      {
+        "repo": "bigthonk/exograph",
+        "path": "rattle/rt/crates/exo_chacha/proofs/Poly.antt",
+        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+        "licence": "Apache-2.0",
+        "line": 525
+      },
+      {
+        "repo": "greglum/kurokeep-rattle",
+        "path": "crates/chacha20poly1305/proofs/Bytes.antt",
+        "commit": "d0c0b38b31634c7415a20875220d88fc6dbc8d2f",
+        "licence": null,
+        "line": 54
+      }
+    ],
+    "witness": 0,
+    "also_proved_by": 2,
+    "expected": null
   }
 ]

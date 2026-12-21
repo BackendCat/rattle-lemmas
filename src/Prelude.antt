@@ -1,0 +1,39 @@
+from RattleGenerated.Prelude use ◌*◌, ◌+◌
+from Rattle.core.specs.Numbers.Bits use of_little_endian
+from native.List use replicate
+from RattleGenerated.Prelude use Some
+from native.List use get_elem?
+from std.List use map
+from Rattle.core.specs.Text.Utf8 use encode, encode_all
+from std.List use append_assoc
+from RattleGenerated.Prelude use List, [], ◌++◌, ◌∷◌
+from std.Path use sym, ◌∙◌
+from Rattle.core.specs.Numbers.Bits use little_endian
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use length, refl, ℕ, ◌/◌, ◌≡◌
+from std.Path use ap
+
+-- Author: bigthonk/exograph 814532774a27b2a352b0b5467f7a15168a7f0cc6 rattle/rt/crates/exo_text/proofs/Run.antt (line 21, Apache-2.0)
+pub little_endian-length : (n v : ℕ) → length (little_endian n v) ≡ n
+little_endian-length zero v = refl
+little_endian-length (suc n) v = ap suc (little_endian-length n (v / 256))
+
+-- Author: bigthonk/exograph 814532774a27b2a352b0b5467f7a15168a7f0cc6 rattle/rt/crates/exo_text/proofs/Plan.antt (line 188, Apache-2.0)
+pub encode_all_append : (xs ys : List ℕ) → encode_all (xs ++ ys) ≡ encode_all xs ++ encode_all ys
+encode_all_append [] _ = refl
+encode_all_append (x ∷ xs) ys =
+    ap (λ r. encode x ++ r) (encode_all_append xs ys) ∙ sym (append_assoc (encode x) (encode_all xs) (encode_all ys))
+
+-- Author: bigthonk/exograph 814532774a27b2a352b0b5467f7a15168a7f0cc6 rattle/rt/crates/exo_access/proofs/Texts.antt (line 168, Apache-2.0)
+pub get_map : {A B : Type 0} (f : A → B) (xs : List A) (i : ℕ) (y : B)
+    → get_elem? (map f xs) i ≡ Some y → (x : A) × (get_elem? xs i ≡ Some x) × (y ≡ f x)
+get_map _ [] _ _ g = absurd (grind (g))
+get_map f (x ∷ xs) zero y g = (x, refl, grind (g))
+get_map f (x ∷ xs) (suc i) y g = get_map f xs i y g
+
+-- Author: bigthonk/exograph 814532774a27b2a352b0b5467f7a15168a7f0cc6 rattle/rt/crates/exo_chacha/proofs/Poly.antt (line 525, Apache-2.0)
+pub le_replicate0 : (n : ℕ) → of_little_endian (replicate n 0) ≡ 0
+unfolding of_little_endian replicate
+le_replicate0 zero = refl
+le_replicate0 (suc n) =
+    ap (λ v. 0 + 256 * v) (le_replicate0 n) ∙ omega
