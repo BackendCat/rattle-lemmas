@@ -117,8 +117,8 @@ export function fingerprint(statement: string, names = mentioned(normalize(state
   return createHash("sha256").update(JSON.stringify(identity)).digest("hex");
 }
 
-export function signature(statement: string): Signature & { statement: string } {
-  const names = mentioned(normalize(statement));
+export function signature(statement: string, definitions?: ReadonlyMap<string, string>): Signature & { statement: string } {
+  const names = mentioned(normalize(statement)).map(name => definitions?.get(name) ?? name);
   return { statement, names, fingerprint: fingerprint(statement, names) };
 }
 

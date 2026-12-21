@@ -1,0 +1,135 @@
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { signature, type Upstream } from "./card.ts";
+import { definitions, harvest, stripComments } from "./harvest.mts";
+import { checkout, readJson, upstream } from "./paths.mts";
+
+interface Module {
+  path: string;
+  name: string;
+  area: string;
+  mount: Record<string, string>;
+  source: string;
+  args: string;
+  root: boolean;
+}
+
+function moduleArgs(source: string, rattle: boolean): string {
+  const params = /^mod [^_\s]\S* (.+) where$/m.exec(source)?.[1] ?? "";
+  if (rattle && params.includes("\u{1d4c1}")) return " {\u{1d4c1}}";
+  return [...params.matchAll(/\((\w+) :/g)].map(m => " " + m[1]).join("");
+}
+
+function modules(): Module[] {
+  const git = (...args: string[]) => execFileSync("git", ["-C", checkout, ...args], {
+    encoding: "utf8", maxBuffer: 8 * 1024 * 1024,
+  }).trim();
+  if (git("rev-parse", "HEAD") !== upstream || git("diff", "--name-only", "HEAD", "--", "antt", "rattle/library")) {
+    throw new Error("Expected a clean upstream checkout at " + upstream);
+  }
+  const projects = new Map<string, string>();
+  const result: Module[] = [];
+  for (const path of git("ls-files", "antt/lib", "rattle/library").split("\n")) {
+    const lib = /^(antt\/lib(?:\/[^/]+)*)\/src\/(.+)\.antt$/.exec(path);
+    const crate = /^rattle\/library\/([^/]+)\/(proofs|specs)\/(.+)\.antt$/.exec(path);
+    if (!lib && !crate) continue;
+    let prefix: string;
+    let mount: Record<string, string>;
+    if (lib) {
+      const directory = lib[1];
+      if (!projects.has(directory)) {
+        const config = readJson<{ name: string }>(join(checkout, directory, "antt-project.json"));
+        projects.set(directory, config.name);
+      }
+      prefix = projects.get(directory)!;
+      mount = { [prefix]: directory };
+    } else {
+      prefix = "Rattle." + crate![1] + (crate![2] === "proofs" ? ".crate.proofs" : ".specs");
+      mount = { Rattle: "rattle/library" };
+    }
+    const relative = lib ? lib[2] : crate![3];
+    const root = relative === "Lib";
+    const name = root ? prefix : prefix + "." + relative.replaceAll("/", ".");
+    const source = stripComments(readFileSync(join(checkout, path), "utf8"));
+    const area = lib ? relative.split("/")[0] : prefix;
+    const args = moduleArgs(source, !!crate);
+    result.push({ path, name, source, mount, area, args, root });
+  }
+  return result;
+}
+
+interface Route {
+  module: string;
+  name: string;
+}
+
+// Private files such as std.List.Basic export individual lemmas via std.List.
+// Follow both module aliases and named re-exports, retaining the original path.
+function publicImports(files: Module[]) {
+  const byName = new Map(files.map(file => [file.name, file]));
+  const paths = new Map<string, string>();
+  const exports = new Map<string, Route[]>();
+  for (const file of files) {
+    if (file.root && !file.path.includes("/proofs/")) paths.set(file.name, file.name);
+    const reexport = /^(?:unfoldable |abbrev )?pub from (\S+)[^\n]*? use[ \t]*((?:[^\n]*)(?:\n[ \t]+[^\n]*)*)/gm;
+    for (const [, from, list] of file.source.matchAll(reexport)) {
+      for (const item of list.split(",")) {
+        const [name, alias = name] = item.trim().split(/\s+as\s+/);
+        const key = from + "." + name;
+        if (!exports.has(key)) exports.set(key, []);
+        exports.get(key)!.push({ module: file.name, name: alias });
+      }
+    }
+  }
+  // Prefer the defining module when it is public, even if a shorter alias
+  // appears earlier in the traversal.
+  for (const [name] of paths) {
+    const file = byName.get(name)!;
+    for (const [, child] of file.source.matchAll(/^pub mod (\S+)/gm)) {
+      const target = name + "." + child;
+      if (byName.has(target)) paths.set(target, target);
+    }
+  }
+  for (const [name, path] of paths) {
+    const file = byName.get(name);
+    if (!file) continue;
+    for (const [, kind, target, alias] of file.source.matchAll(/^pub (mod|use) (\S+)(?: as (\S+))?/gm)) {
+      const child = kind === "mod" ? name + "." + target : target;
+      if (!paths.has(child)) paths.set(child, path + "." + (alias ?? target.split(".").at(-1)));
+    }
+  }
+  return (file: Module, name: string) => {
+    const routes: Route[] = [{ module: file.name, name }];
+    const seen = new Set<string>();
+    for (const route of routes) {
+      const key = route.module + "." + route.name;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const path = paths.get(route.module);
+      if (path) {
+        const target = byName.get(route.module)!;
+        return { import: "from " + path + target.args + " use " + route.name, mount: target.mount };
+      }
+      routes.push(...exports.get(key) ?? []);
+    }
+  };
+}
+
+export function indexUpstream(): Upstream[] {
+  const files = modules();
+  const resolve = publicImports(files);
+  const cards: Upstream[] = [];
+  for (const file of files) {
+    const names = definitions(file.source, file.name);
+    for (const { name, statement, line, exported } of harvest(file.source)) {
+      const route = exported && resolve(file, name);
+      const card = {
+        id: file.name + "." + name + "@" + line, name, area: file.area, module: file.name,
+        path: file.path, line, ...signature(statement, names), upstream, checked: {}, sources: [], also_proved_by: 0,
+      };
+      cards.push(route ? { ...card, home: "upstream", ...route } : { ...card, home: "upstream-hidden" });
+    }
+  }
+  return cards;
+}
