@@ -46,7 +46,7 @@ function modules(): Module[] {
       mount = { [prefix]: directory };
     } else {
       prefix = "Rattle." + crate![1] + (crate![2] === "proofs" ? ".crate.proofs" : ".specs");
-      mount = { Rattle: "rattle/library" };
+      mount = { [prefix]: "rattle/library/" + crate![1] + "/" + crate![2] };
     }
     const relative = lib ? lib[2] : crate![3];
     const root = relative === "Lib";
