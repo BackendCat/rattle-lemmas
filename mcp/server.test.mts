@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
@@ -11,9 +13,9 @@ test("the stdio server finds, identifies and explains how to import a lemma", as
   const client = new Client({ name: "rattle-lemmas-test", version: "1.0.0" });
   t.after(() => client.close());
   await client.connect(new StdioClientTransport({
-    command: process.execPath,
-    args: ["--import", "tsx", "mcp/server.mts"],
-    cwd: root,
+    command: join(root, "node_modules/.bin/tsx"),
+    args: [join(root, "mcp/server.mts")],
+    cwd: tmpdir(),
   }));
 
   const { tools } = await client.listTools();

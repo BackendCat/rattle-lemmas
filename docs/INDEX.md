@@ -218,8 +218,16 @@ names to distinguish definitions when calculating a fingerprint.
 
 ## MCP and skill
 
-After `npm ci`, the stdio server starts with `npx tsx mcp/server.mts`
-from the repository root. Search uses the committed index and needs no
+After `npm ci`, run this command from the repository root to register the
+stdio server with Claude. The shell expands both absolute paths at install
+time, so the client can start in another directory.
+
+```sh
+claude mcp add rattle-lemmas -- "$PWD/node_modules/.bin/tsx" "$PWD/mcp/server.mts"
+```
+
+For other clients use the first absolute path as the executable and
+the second as its sole argument. Search uses the committed index and needs no
 upstream checkout. `find_lemma` takes a statement, an array of names or a
 lemma name and returns the same summaries as the CLI under `cards`.
 Pass a result's exact id to `lemma` for the full card or `how_to_import`
