@@ -8,10 +8,10 @@ jobs:
     env:
       RATTLE_UPSTREAM: ${{ github.workspace }}/.cache/rattle
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -20,14 +20,14 @@ jobs:
         run: |
           grep -Ex '[0-9a-f]{40}' UPSTREAM
           echo "revision=$(cat UPSTREAM)" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: anthropics/rattle
           ref: ${{ steps.pin.outputs.revision }}
           path: .cache/rattle
           fetch-depth: 1
           persist-credentials: false
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: |
             .cache/rattle/antt/target/release/antt
