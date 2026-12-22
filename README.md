@@ -80,8 +80,8 @@ Abbreviated:
 ```
 
 - `home` is one of `tactic`, `upstream`, `upstream-hidden`, `registry` or
-  `link-only`. A `tactic` card carries the checked proof line and its imports;
-  the others carry an `import` line.
+  `link-only`. A `tactic` card carries the checked proof line and its imports.
+  Public `upstream` and `registry` hits carry an `import` line.
 - `status: accepted` means the checker ran this answer at the pinned revision.
   `inferred` on an upstream card means the import route was read from the
   source tree, not run. Hidden and link-only cards have no public import, and
