@@ -28,7 +28,7 @@ jobs:
         run: |
           changed=$(git diff --name-only HEAD -- data/queue.jsonl data/harvest-witnesses.json data/review-retirements.json)
           if [[ -n "$changed" ]]; then
-            npx tsx tools/numbers.mts --refresh
+            npx tsx scripts/harvest/numbers.mts --refresh
             npm run ci
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
@@ -51,7 +51,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/proposal/data"
           cp data/{queue.jsonl,harvest-witnesses.json,harvest-summary.json,review-retirements.json} "$RUNNER_TEMP/proposal/data/"
-          npx tsx tools/harvest-pr.mts > "$RUNNER_TEMP/proposal/harvest.md"
+          npx tsx scripts/harvest/harvest-pr.mts > "$RUNNER_TEMP/proposal/harvest.md"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         id: proposal
         if: steps.queue.outputs.changed == 'true'

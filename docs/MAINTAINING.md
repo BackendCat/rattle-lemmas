@@ -55,11 +55,12 @@ Git checkout locally. The text reader has no access to the index. It
 uses the printed file and project names, settings and commands. The
 separate batch audit checks every import, example and application.
 
-The [area manifest](../index/areas.json) maps each area to the number of
+The [area manifest](../data/index/areas.json) maps each area to the number of
 records in its file, including linked evidence. For example, `List` gives
-the count for [index/List.jsonl](../index/List.jsonl). Browse [index/LEMMAS.md](../index/LEMMAS.md)
-to see all areas together. In TypeScript, import `readIndex` and
-`createQuery` from [tools/query.mts](../tools/query.mts). Use
+the count for [data/index/List.jsonl](../data/index/List.jsonl). Browse [data/index/LEMMAS.md](../data/index/LEMMAS.md)
+to see all areas together. In TypeScript, import `readIndex` from
+[cli/catalog/read-index.mts](../cli/catalog/read-index.mts) and `createQuery`
+from [cli/search/search.mts](../cli/search/search.mts). Use
 `readIndex("List")` for one area or `createQuery(readIndex())` for
 repeated searches across the index. See [DESIGN.md](DESIGN.md) for how the index
 resolves names and ranks results, and [the release guide](#releasing-rattle-lemmas) for
@@ -67,7 +68,7 @@ release checks.
 
 ### Record files
 
-Use [tools/jsonl.mts](../tools/jsonl.mts) for the area files, queue, proof
+Use [cli/catalog/jsonl.mts](../cli/catalog/jsonl.mts) for the area files, queue, proof
 digests, family snapshot, reviewed answers and site listings. Store one
 compact JSON object per line in UTF-8. Preserve field and record order.
 End every line with LF, including the last. Remove obsolete JSON copies.
@@ -93,7 +94,7 @@ The builder runs `antt check --no-cache src` and
 `antt report --declared --no-cache src`. It checks the verdict, kernel
 checks, declaration names and absence of holes and axioms. It tests each
 library import from another project and compares the generated cards
-against `cards/*.json`. The native `nat` extension is trusted.
+against `data/cards/*.json`. The native `nat` extension is trusted.
 
 Each reviewed proof line in [data/answers.jsonl](../data/answers.jsonl)
 gets its own module with the recorded imports and parameters. The builder
@@ -105,10 +106,10 @@ library.
 ### Changing the Rattle revision
 
 1. Update `UPSTREAM` and the checkout together. Build both checkers from
-   the new revision. Run `npx tsx tools/vendor.mts` to extract the core
+   the new revision. Run `npx tsx scripts/index/vendor.mts` to extract the core
    and Prelude files. Review headers, paths, equations and NOTICE. Setup
    and CI compare the whole extracted tree with the pin.
-2. Run `npx tsx tools/audit-sections.mts` and review the exclusions in
+2. Run `npx tsx scripts/checks/audit-sections.mts` and review the exclusions in
    [data/unprintable.json](../data/unprintable.json). The audit tries
    aliases outside anonymous sections and imports named parameterized
    modules from separate consumers. A failure in a dependency also
@@ -351,7 +352,7 @@ revision.
 
 ## Harvest counts
 
-Run `npx tsx tools/numbers.mts` to recompute the counts. After a harvest
+Run `npx tsx scripts/harvest/numbers.mts` to recompute the counts. After a harvest
 or review, run `npm run regenerate` to update
 [data/harvest-summary.json](../data/harvest-summary.json). It takes the
 scan details from `.cache/harvest-result.json` when present and otherwise
@@ -365,7 +366,7 @@ the reviewed outcome in place of the original status. A promotion counts
 as `registry`. Each family can have only one review. Search uses the
 rebuilt index, so a queue addition alone doesn't create a result.
 
-Use [the generated counts](../index/counts.json) for the user docs.
+Use [the generated counts](../data/index/counts.json) for the user docs.
 The build updates the README from the same numbers. Counts distinguish
 public Rattle imports, private declarations, library lemmas and link-only
 lemmas eligible for goal search. The checked example count adds tactics
@@ -377,7 +378,7 @@ alternatives to private declarations. Preserve historical targets in
 the ledger and translate them when building the examples.
 
 Generate the site data in an empty staging directory with
-`npx tsx tools/site.mts .cache/site`. Under `api/v1/`, `lemma/{slug}.json`
+`npx tsx scripts/index/site.mts .cache/site`. Under `api/v1/`, `lemma/{slug}.json`
 is the output of `show --json`. Each line of `kind/{kind}.jsonl` is one
 listing in the same order as the former `results` array. The manifest
 `kinds.json` holds `version`, `rattle` and a `counts` map. Pass
@@ -391,7 +392,7 @@ browse assets outside `api/`.
 `npm run ci` prints these results from a fresh run. Each check must report
 a positive total and pass every item. CI fails if a result is missing,
 reported twice or different from this table. After an intentional change,
-run `npx tsx tools/acceptance.mts --write` to run the checks and refresh
+run `npx tsx scripts/checks/acceptance.mts --write` to run the checks and refresh
 both tables. Review and commit the changes before running CI again.
 
 | Promise | Total | Passed | Command |
@@ -399,23 +400,23 @@ both tables. Review and commit the changes before running CI again.
 | Named imports present and accepted by AnTT | 4349 | 4349 | `npm run pack-test` |
 | Named examples declared and accepted by AnTT | 216 | 216 | `npm run pack-test` |
 | Named family applications declared and accepted by AnTT | 99 | 99 | `npm run pack-test` |
-| Public and private declarations agree with AnTT exports | 10941 | 10941 | `npx tsx tools/ci.mts` |
+| Public and private declarations agree with AnTT exports | 10941 | 10941 | `npx tsx scripts/checks/ci.mts` |
 | Installed show statements and imports match public declarations (15 checked in defining scope) | 4002 | 4002 | `npm run pack-test` |
-| Library statements match checked declarations | 54 | 54 | `npx tsx tools/ci.mts` |
-| Public statements list exactly the definitions resolved by AnTT | 4056 | 4056 | `npx tsx tools/ci.mts` |
-| Indexed public aliases agree with AnTT exports, including the generated Prelude | 2201 | 2201 | `npx tsx tools/ci.mts` |
+| Library statements match checked declarations | 54 | 54 | `npx tsx scripts/checks/ci.mts` |
+| Public statements list exactly the definitions resolved by AnTT | 4056 | 4056 | `npx tsx scripts/checks/ci.mts` |
+| Indexed public aliases agree with AnTT exports, including the generated Prelude | 2201 | 2201 | `npx tsx scripts/checks/ci.mts` |
 | Qualified and short definition queries return genuine matches (338 non-words listed separately) | 11793 | 11793 | `npm test` |
 | Complete definition matches rank before partial matches (distinct pairs and triples from show) | 5700 | 5700 | `npm test` |
 | Absence advice agrees with definitions and visible statements and examples (sample of pairs covering every searchable term) | 82554 | 82554 | `npm test` |
 | Visible ids and names rank first | 11294 | 11294 | `npm test` |
 | Checker excerpts and holes return the intended id in five (sample) | 7 | 7 | `npm test` |
-| Pinned source lines declare the name with a reviewed licence | 10887 | 10887 | `npx tsx tools/ci.mts` |
-| Private statements match the types extracted from pinned sources | 6885 | 6885 | `npx tsx tools/ci.mts` |
-| Vendored files and SeekFrom constructors match pinned extractions | 16 | 16 | `npx tsx tools/ci.mts` |
+| Pinned source lines declare the name with a reviewed licence | 10887 | 10887 | `npx tsx scripts/checks/ci.mts` |
+| Private statements match the types extracted from pinned sources | 6885 | 6885 | `npx tsx scripts/checks/ci.mts` |
+| Vendored files and SeekFrom constructors match pinned extractions | 16 | 16 | `npx tsx scripts/checks/ci.mts` |
 | CLI text, JSON and MCP agree for find and show by id | 11294 | 11294 | `npm run pack-test` |
 | Printed directions work for every answer kind | 38 | 38 | `npm run pack-test` |
 | Commands from README, USING and the skill (sample of 23) | 23 | 23 | `npm run pack-test` |
-| Ids, names, commands, flags, exits and fields are compatible (public.json, no published baseline) | 631 | 631 | `npx tsx tools/ci.mts` |
+| Ids, names, commands, flags, exits and fields are compatible (public.json, no published baseline) | 631 | 631 | `npx tsx scripts/checks/ci.mts` |
 | Installed archive matches the release candidate | 1 | 1 | `npm run pack-test` |
 | Release commands pass only the tested archive to npm | 2 | 2 | `npm test` |
 
@@ -427,7 +428,7 @@ For upstream types, the printed signature and imports must match the
 pinned declaration and route exactly, including universe parameters.
 AnTT then checks a definition with that displayed type and the public
 name as its body. Some types mention private abbreviations
-that AnTT reports as out of scope. [The audit](../tools/audit-consumers.mts)
+that AnTT reports as out of scope. [The audit](../scripts/checks/audit-consumers.mts)
 lists each id and missing name in `privateSupport`. It checks those aliases
 in copies of the defining modules and tests their public imports separately.
 A new failure blocks CI. Library cards must match the declarations in the
@@ -490,7 +491,7 @@ for npm, including tampered archives.
 
 ## Evaluation
 
-Run `npx tsx tools/eval.mts`. The evaluator resolves the original
+Run `npx tsx scripts/checks/eval.mts`. The evaluator resolves the original
 targets by file, line and name. For comparable measurements it counts
 the checked specializations of merged lemmas separately, then also
 reports the actual ranking after grouping by import. The [second owner
@@ -504,7 +505,7 @@ as a context and goal, and as a declaration with a hole. A hit must return
 the target id. The run groups misses by input handling, lack of a match,
 variable goals and equalities between variables, other conclusions shared
 by more than five importable ids, and other ranking losses.
-The checker sample in tools/planner.test.mts uses four excerpts from the
+The checker sample in cli/query/plan.test.mts uses four excerpts from the
 pinned checker (type mismatch, two unsolved terms and a displayed meta)
 and three arithmetic goals with _, ? and ?0.
 
@@ -558,11 +559,11 @@ Review those separately when changing the pin or serializer.
 1. Choose a new qualified name in a different module. Check for collisions
    in Rattle, std, native and the library. Move the proof with its credits
    and keep the exact statement. Keep the old module exported in `src/Lib.antt`.
-2. In [tools/renames.mts](../tools/renames.mts), add an entry such as
+2. In [cli/catalog/renames.mts](../cli/catalog/renames.mts), add an entry such as
    `{ old: "rattle_lemmas.Old.first", new: "rattle_lemmas.New.second", version: "0.2.0" }`.
    Point any earlier aliases directly at the new definition. Update the
-   proof's reviewed mapping if it uses a name in `tools/registry.mts`.
-   Move `cards/<old>.json` to `cards/<new>.json` before regenerating.
+   proof's reviewed mapping if it uses a name in `scripts/library/registry.mts`.
+   Move `data/cards/<old>.json` to `data/cards/<new>.json` before regenerating.
    Update any earlier re-export lines to use the final destination.
 3. Run the [regeneration command](#keeping-the-library-current). The
    card writer adds `pub from rattle_lemmas.New use second as first` to
@@ -575,7 +576,7 @@ Review those separately when changing the pin or serializer.
    CI compares with the last release. The first baseline is 0.1.1.
 5. To retire the name after a full minor release as an alias, remove both
    the entry and re-export in a minor release and repeat the checks.
-   Keep historical review targets resolvable in `tools/answers.mts`
+   Keep historical review targets resolvable in `scripts/library/answers.mts`
    without editing the queue or its proofs. Follow the [compatibility policy](USING.md#compatibility).
 
 ### Prepare a version

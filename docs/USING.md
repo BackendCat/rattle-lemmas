@@ -373,7 +373,7 @@ results may improve. A tactic id stays reserved for its original statement,
 even when a review temporarily hides the proof from search. Rattle's own
 declaration ids can change with the Rattle revision. Evidence ids
 (`family.*` and `harvest.*`) refer to snapshots and are outside the
-compatibility promise. The files under `index/` are internal.
+compatibility promise. The files under `data/index/` are internal.
 
 A module you copied stays unchanged. npm installs the version you choose.
 Use an exact version and keep your lockfile to reproduce that choice.

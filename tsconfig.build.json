@@ -3,8 +3,8 @@
   "compilerOptions": {
     "noEmit": false,
     "rewriteRelativeImportExtensions": true,
-    "rootDir": ".",
+    "rootDir": "cli",
     "outDir": "dist"
   },
-  "include": ["tools/cli.mts"]
+  "include": ["cli/cli.mts"]
 }

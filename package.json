@@ -12,7 +12,7 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "rattle-lemmas": "dist/tools/cli.mjs"
+    "rattle-lemmas": "dist/cli.mjs"
   },
   "exports": { "./package.json": "./package.json" },
   "imports": {
@@ -20,11 +20,11 @@
   },
   "files": [
     "dist/",
-    "index/*.jsonl",
-    "index/areas.json",
-    "index/counts.json",
-    "index/projects.json",
-    "index/reexports.json",
+    "data/index/*.jsonl",
+    "data/index/areas.json",
+    "data/index/counts.json",
+    "data/index/projects.json",
+    "data/index/reexports.json",
     "data/review-retirements.json",
     "src/",
     "antt-project.json",
@@ -41,12 +41,12 @@
     "prebuild": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
     "build": "tsc -p tsconfig.build.json",
     "prepack": "npm run build",
-    "test": "tsx --test tools/*.test.mts mcp/*.test.mts",
-    "harvest": "tsx tools/collect.mts",
-    "promote": "tsx tools/promote.mts",
-    "regenerate": "tsx tools/write-cards.mts && tsx tools/build-index.mts && tsx tools/public.mts && tsx tools/numbers.mts --refresh",
-    "ci": "tsx tools/check-queue.mts && tsc --noEmit && tsx tools/acceptance.mts || (echo 'For stale generated files, run npm run regenerate' && exit 1)",
-    "pack-test": "tsx tools/pack-test.mts"
+    "test": "tsx --test 'cli/**/*.test.mts' 'scripts/**/*.test.mts'",
+    "harvest": "tsx scripts/harvest/collect.mts",
+    "promote": "tsx scripts/library/promote.mts",
+    "regenerate": "tsx scripts/library/write-cards.mts && tsx scripts/index/build-index.mts && tsx scripts/release/public.mts && tsx scripts/harvest/numbers.mts --refresh",
+    "ci": "tsx scripts/harvest/check-queue.mts && tsc --noEmit && tsx scripts/checks/acceptance.mts || (echo 'For stale generated files, run npm run regenerate' && exit 1)",
+    "pack-test": "tsx scripts/release/pack-test.mts"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

@@ -33,13 +33,13 @@ See [usage](USING.md) and [maintenance](MAINTAINING.md).
 
 ## Trust and distribution
 
-The builder compares the checked registry with `cards/`, checks every
+The builder compares the checked registry with `data/cards/`, checks every
 import from a consumer, and verifies recipes in separate scratch modules.
 A successful check covers the recorded goal, definitions and pin. A public
 route inferred from source can still require a generated project, extensions
 or module arguments. Mount and assumption metadata travel with the index.
 
-Area files, the project catalogue and `reexports.json` under `index/` are
+Area files, the project catalogue and `reexports.json` under `data/index/` are
 committed together. The builder follows named and module re-exports to
 their original definitions. A qualified search term can match another
 spelling only through that mapping.
