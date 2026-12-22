@@ -83,6 +83,23 @@ export function witnessSources(row: Queued, saved: Witness[]) {
   return [row.source, ...row.witnesses, ...extra];
 }
 
+export function checkRetirementHeads({ fingerprint, scan, extractionChange }: Retirement, rows: Queued[], saved: Witness[]) {
+  const row = rows.find(row => row.fingerprint === fingerprint);
+  if (!row) throw new Error("Unknown retired family " + fingerprint);
+  const sources = witnessSources(row, saved);
+  if (sources.some(s => !Object.hasOwn(scan.heads, s.repo.toLowerCase()))) {
+    throw new Error("Missing retirement witness heads for " + fingerprint);
+  }
+  // A fork at the same commit also contains the recorded files.
+  const revisions = new Set(sources.map(s => s.commit));
+  for (const [repo, head] of Object.entries(scan.heads)) {
+    if (head && revisions.has(head) && !extractionChange) {
+      throw new Error("Retirement at witness revision " + repo + "@" + head + " for " + fingerprint +
+        " requires a documented extraction change");
+    }
+  }
+}
+
 export function requireComplete(state: State, row: Queued, saved: Witness[]) {
   const sources = witnessSources(row, saved);
   if (!state.discovered || state.lookups.length || state.pending.length || sources.some(s => {

@@ -275,6 +275,8 @@ test("retirement keeps evidence, rejects promoted or live families without write
   writeFileSync(cache, JSON.stringify(state));
   const live = allFiles();
   assert.match(run("tools/collect.mts", "--review-retire", key).stderr, /still present/);
+  assert.match(run("tools/collect.mts", "--review-retire", key, "--extraction-change", "Changed rule").stderr,
+    /still present/);
   assert.deepEqual(allFiles(), live);
 });
 
@@ -505,6 +507,53 @@ test("a failed manual retry starts quarantine at the attempt time without advanc
   assert.equal(next.since, now);
   assert.ok(!("baseline" in next));
   assert.deepEqual(next.pending, failed.pending);
+});
+
+test("retirement at a witness revision requires a recorded extraction change", t => {
+  const cwd = fixture(t, letters);
+  const path = join(cwd, "data/review-retirements.json");
+  const entry = retirement(letters);
+  const { source, fingerprint } = letters;
+  const run = (...args: string[]) => spawnSync(process.execPath, ["--import", "tsx", ...args], {
+    cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM: root },
+  });
+  const refresh = () => run("tools/numbers.mts", "--refresh");
+  const extra = { ...source, repo: "extra/r", commit: "e".repeat(40) };
+  const heads: Record<string, string | null> = entry.scan.heads;
+  for (const witness of [source, letters.witnesses[0], extra, { ...extra, commit: source.commit }]) {
+    if (witness === extra) {
+      writeFileSync(join(cwd, "data/harvest-witnesses.json"), JSON.stringify([{ fingerprint, source: extra }]));
+      entry.scan.repositoriesSeen++;
+    }
+    heads[witness.repo.toLowerCase()] = witness.commit;
+    writeFileSync(path, JSON.stringify([entry]));
+    const refused = refresh();
+    assert.notEqual(refused.status, 0);
+    assert.match(refused.stderr, /witness revision/);
+    heads[witness.repo.toLowerCase()] = null;
+  }
+  heads[source.repo] = "f".repeat(40);
+  writeFileSync(path, JSON.stringify([entry]));
+  assert.equal(refresh().status, 0);
+  heads[source.repo] = source.commit;
+  writeFileSync(path, JSON.stringify([{ ...entry, extractionChange: "  " }]));
+  assert.notEqual(refresh().status, 0);
+  writeFileSync(path, "[]");
+  const state = initial();
+  state.discovered = true;
+  for (const [repo, commit] of Object.entries(heads)) {
+    record(state, { repo, pushed: state.since }, { commit, files: 0, skipped: [], candidates: [] });
+  }
+  writeFileSync(join(cwd, ".cache/harvest.json"), JSON.stringify(state));
+  const retire = (...args: string[]) => run("tools/collect.mts", "--review-retire", fingerprint, ...args);
+  assert.match(retire().stderr, /witness revision/);
+  assert.notEqual(retire("--extraction-change", "  ").status, 0);
+  assert.deepEqual(readJson(path), []);
+  const note = "The scanner now excludes generated declarations.";
+  const result = retire("--extraction-change", note);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(readJson<{ extractionChange: string }[]>(path)[0].extractionChange, note);
+  assert.equal(refresh().status, 0);
 });
 
 test("count refresh rejects incomplete retirements and checks every recorded witness repo", t => {

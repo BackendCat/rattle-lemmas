@@ -5,21 +5,26 @@ import { parseArgs } from "node:util";
 import { group, type Queued } from "./candidates.mts";
 import { validateState } from "./checkpoint.mts";
 import { cloneAndScan, scanTree, type Scan } from "./corpus.mts";
+import { retirement } from "./evidence.mts";
 import { discover, github, stamp, validateRepo, type Push } from "./github.mts";
 import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts";
 import { promoted } from "./index-ecosystem.mts";
 import { readAllCards } from "./query.mts";
-import { checkLocations, propose, readRetirements, retirementsPath, requireComplete, reviewedAnswers, witnessesPath, type Witness } from "./review.mts";
+import { checkLocations, checkRetirementHeads, propose, readRetirements, retirementsPath, requireComplete,
+  reviewedAnswers, witnessesPath, type Witness } from "./review.mts";
 import { failedRead, initial, record, reviewedBaseline, scanResult, schedule } from "./state.mts";
 
-const { values } = parseArgs({ options: {
+const { values: { "extraction-change": extractionChange, ...values } } = parseArgs({ options: {
   weekly: { type: "boolean" }, "review-update": { type: "string" },
   "review-retire": { type: "string" }, "review-remove": { type: "string" },
+  "extraction-change": { type: "string" },
   seed: { type: "string" }, landscape: { type: "string" }, retry: { type: "string", multiple: true },
 } });
 const cache = join(root, ".cache/harvest.json");
 const queue = join(root, "data/queue.json");
 const weekly = values.weekly ?? false;
+const retire = values["review-retire"] ?? values["review-remove"];
+if (extractionChange !== undefined && !retire) throw new Error("--extraction-change requires retirement");
 if (weekly && Object.keys(values).length !== 1) throw new Error("Weekly discovery takes no local inputs");
 const state = !weekly && existsSync(cache) ? validateState(readJson(cache)) : initial();
 const cards = readAllCards();
@@ -46,7 +51,6 @@ const candidates = () => Object.values(state.seen).flatMap(row => row.candidates
 const families = () => group(candidates(), cards, new Set(reviewedBaseline));
 
 const reviewed = reviewedAnswers();
-const retire = values["review-retire"] ?? values["review-remove"];
 const key = retire ?? values["review-update"];
 if (key !== undefined) {
   const row = prior.find(r => r.fingerprint === key);
@@ -59,8 +63,10 @@ if (key !== undefined) {
   const scan = requireComplete(state, row, saved);
   if (retire) {
     if (candidates().some(c => c.fingerprint === key)) throw new Error("Family still present");
-    write(retirementsPath, [...retirements, { fingerprint: key, date: stamp(Date.now()),
-      reason: "no witnesses found in a complete scan", scan }], 2);
+    const entry = retirement.parse({ fingerprint: key, date: stamp(Date.now()),
+      reason: "no witnesses found in a complete scan", scan, extractionChange });
+    checkRetirementHeads(entry, prior, saved);
+    write(retirementsPath, [...retirements, entry], 2);
   } else {
     const current = families().find(r => r.fingerprint === key);
     if (!current || reviewed.some(r => r.fingerprint === key)) throw new Error("Expected an unreviewed live family");

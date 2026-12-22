@@ -15,8 +15,9 @@ export const reviewEvidence = z.array(z.strictObject({
   fingerprint: hash, source, proofSha256: hash, normalizedLength: z.int().positive(),
 }));
 
-const retirement = z.strictObject({
+export const retirement = z.strictObject({
   fingerprint: hash, date, reason: z.literal("no witnesses found in a complete scan"),
+  extractionChange: z.string().trim().min(1).optional(),
   scan: z.strictObject({
     through: date, repositoriesSeen: z.int().positive(), heads: z.record(repo, commit.nullable()),
   }),

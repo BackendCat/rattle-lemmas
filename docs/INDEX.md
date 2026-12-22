@@ -223,8 +223,19 @@ of these commands with the full fingerprint.
 Commit [the retirements](../data/review-retirements.json) with the date,
 reason, scan cursor, repository count and a head for each witness
 repository (null for an empty repository). Count verification checks
-these records against the queue and additional locations. The queue,
-reviewed answers and extra locations stay intact. CLI and MCP hide retired proof lines and
+these records against the queue and additional locations.
+
+Retirement and count verification reject any scan head that matches
+a recorded witness commit for that family, even in a fork. Inspect the
+source and repeat the complete scan with a fresh checkpoint. If a change
+to the extraction rules deliberately excludes the proof, document why
+the same revision no longer qualifies with
+`npm run harvest -- --review-retire "$fingerprint" --extraction-change "$explanation"`.
+Review the nonempty `extractionChange` explanation in the retirement record.
+This exception still requires a complete scan with no surviving witnesses.
+
+The queue, reviewed answers and extra locations stay intact.
+CLI and MCP hide retired proof lines and
 unresolved family cards. Independent declarations remain available.
 Restart a running MCP server after a retirement or revival.
 One witness can lift retirement after a successful read in a later local
