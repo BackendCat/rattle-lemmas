@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { writeSite } from "./site.mts";
 import { join } from "node:path";
 import test from "node:test";
 import { createShow } from "./guide.mts";
+import { records } from "./jsonl.mts";
 import { readJson, root } from "./paths.mts";
-import { createSearch, readIndex } from "./query.mts";
+import { createSearch, readIndex, release } from "./query.mts";
 
 const cards = readIndex();
 const show = createShow(cards);
@@ -63,7 +64,16 @@ test("family URLs resolve without duplicating the declaration in site listings",
   writeSite(dir, [family, target].map(id => cards.find(c => c.id === id)!));
   const api = join(dir, "api/v1");
   assert.deepEqual(readJson(join(api, "lemma", family + ".json")), show(family));
-  const { results } = readJson<{ results: { id: string; evidence?: unknown }[] }>(join(api, "kind/rattle-lemmas.json"));
+  assert.deepEqual(readJson(join(api, "kinds.json")), { ...release, counts: { "rattle-lemmas": 1 } });
+  const results = records<{ id: string; evidence?: unknown }>(join(api, "kind/rattle-lemmas.jsonl"), { count: 1 });
   assert.deepEqual(results.map(row => row.id), [target]);
   assert.equal(results[0].evidence, undefined);
+});
+
+test("old JSON site listings require a clean output directory", t => {
+  const dir = mkdtempSync(join(tmpdir(), "site-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  writeSite(dir, []);
+  writeFileSync(join(dir, "api/v1/kind/tactic.json"), "{}");
+  assert.throws(() => writeSite(dir, cards), /Old site listing .*tactic.json/);
 });

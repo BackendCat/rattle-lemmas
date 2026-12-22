@@ -1,8 +1,9 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { sha256, type Lemma } from "./card.ts";
 import { createShow } from "./guide.mts";
-import { envelope, listing } from "./output.mts";
+import { writeRecords } from "./jsonl.mts";
+import { listing } from "./output.mts";
 import { readIndex, release } from "./query.mts";
 import { createResolver } from "./rank.mts";
 import { renames } from "./renames.mts";
@@ -13,6 +14,10 @@ export function slug(id: string) {
 }
 
 export function writeSite(directory: string, cards: Lemma[]) {
+  const listings = join(directory, "api/v1/kind");
+  mkdirSync(listings, { recursive: true });
+  const old = readdirSync(listings).find(name => name.endsWith(".json"));
+  if (old) throw new Error("Old site listing " + join(listings, old) + ". Build in a clean directory.");
   const show = createShow(cards);
   const resolve = createResolver(cards);
   const kinds = new Map<string, ReturnType<typeof listing>[]>();
@@ -32,7 +37,12 @@ export function writeSite(directory: string, cards: Lemma[]) {
     rows.push(row);
     kinds.set(row.kind, rows);
   }
-  for (const [kind, results] of kinds) write("api/v1/kind/" + kind + ".json", envelope(release, results));
+  const counts: Record<string, number> = {};
+  for (const [kind, results] of kinds) {
+    writeRecords(join(listings, kind + ".jsonl"), results);
+    counts[kind] = results.length;
+  }
+  write("api/v1/kinds.json", { ...release, counts });
   write("redirects.json", Object.fromEntries(renames.map(r => [slug(r.old), slug(r.new)])));
 }
 
