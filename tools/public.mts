@@ -12,10 +12,12 @@ import { readJson, root } from "./paths.mts";
 import { readIndex, release } from "./query.mts";
 import { createResolver, searchOutput } from "./rank.mts";
 import { notice, renames } from "./renames.mts";
-import { commands, exits, flags } from "./search-cli.mts";
+import { limit, maxDepth, maxIdentifier, modes } from "./input.mts";
+import { cli, exits } from "./search-cli.mts";
 
 type Fields = Record<string, string>;
-type Surface = Record<"lemmas" | "aliases" | "modules" | "commands" | "flags" | "exits" | "mcp" | "json", Fields>;
+type Surface = Record<"lemmas" | "aliases" | "modules" | "commands" | "flags" | "exits" | "mcp" | "json" |
+  "exports" | "definitions" | "limits" | "choices", Fields>;
 
 export function aliases(directory: string, write = false) {
   for (const r of renames) {
@@ -37,59 +39,113 @@ export function aliases(directory: string, write = false) {
   }
 }
 
-// Walk actual serialized values, including optional fields and array items.
-function observe(fields: Fields, key: string, value: unknown) {
-  const type = value === null ? "null" : Array.isArray(value) ? "array" : typeof value;
-  const types = new Set(fields[key]?.split("|"));
-  types.add(type);
-  fields[key] = [...types].sort().join("|");
-  if (Array.isArray(value)) for (const item of value) observe(fields, key + "[]", item);
-  else if (value && typeof value === "object") {
-    for (const [name, item] of Object.entries(value)) {
-      observe(fields, key + "." + (key.endsWith(".mounts") ? "*" : name), item);
+// Exercise the serializers independently of which projects and witnesses are indexed.
+function outputs() {
+  const fields: Fields = {};
+  const counts = new Map<string, number>();
+  function observe(key: string, value: unknown) {
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+    const type = /\.(kind|match|readAs)$/.test(key) ? JSON.stringify(value) :
+      value === null ? "null" : Array.isArray(value) ? "array" : typeof value;
+    const types = new Set(fields[key]?.split("|"));
+    types.add(type);
+    fields[key] = [...types].sort().join("|");
+    if (Array.isArray(value)) for (const item of value) observe(key + "[]", item);
+    else if (value && typeof value === "object") {
+      for (const [name, item] of Object.entries(value)) {
+        observe(key + "." + (key.endsWith(".mounts") ? "*" : name), item);
+      }
     }
   }
+  const source = { repo: "a/b", commit: "c", path: "A.antt", line: 1, licence: "MIT" };
+  const common = { name: "a", statement: "Bool", fingerprint: "f", names: ["Bool"], area: "A",
+    checked: true, rattle: "r", also_proved_by: 1, sources: [source, { ...source, licence: null }] };
+  const location = { module: "A", path: source.path, line: 1 };
+  const route = { publicRoute: { module: "A", name: "a" }, imports: ["from Rattle.std.specs.Lemmas.Fs use a"],
+    mount: { "Rattle.std": "std" } };
+  const cards: Lemma[] = [
+    { ...common, ...location, ...route, id: "public", kind: "rattle" },
+    { ...common, ...location, id: "hidden", kind: "rattle-private" },
+    { ...common, ...location, ...route, id: "library", kind: "rattle-lemmas", family: "family" },
+    { ...common, id: "proof", kind: "tactic", statement: "True", copiedFrom: "hidden",
+      mount: {}, imports: ["from A use a"], parameters: [], proof: "a" },
+    { ...common, ...location, id: "private", kind: "rattle-private" },
+    { ...common, ...location, ...route, id: "copy", kind: "rattle-lemmas", family: "other", copiedFrom: "private" },
+    { ...common, id: "simple", kind: "tactic", mount: {}, imports: [], parameters: [], proof: "a" },
+    { ...common, id: "restricted", kind: "link-only", witness: null, statement: null },
+    { ...common, id: "family", kind: "rattle", declaration: "public", demonstration: "a", witness: 0 },
+    { ...common, id: "other", kind: "rattle-private", declaration: "hidden", witness: 0,
+      statement: "True", fingerprint: "g" },
+    { ...common, id: "closed", kind: "rattle", declaration: "public", witness: null, statement: null },
+  ];
+  const show = createShow(cards, { native: { mounts: { std: "std" }, axioms: ["choice"] } });
+  const resolve = createResolver(cards);
+  observe("find", searchOutput(release, {}, [], "No results"));
+  for (const card of cards) {
+    const resolved = resolve(card);
+    const alias = notice(card.id === "library" ? { old: "old", new: card.id, version: "0.1.1" } : undefined);
+    observe("show", { ...show(card.id), ...alias });
+    observe("kind", envelope(release, [listing(resolved)]));
+    for (const input of [{ name: "a" }, { statement: "Bool" }, { names: ["a"] }, { statement: "Nat" }]) {
+      const hit = result({ ...card, match: input.names ? "names" : "exact" }, input, resolved);
+      observe("find", searchOutput(release, input, [{ ...hit, ...alias }]));
+    }
+  }
+  for (const [key, count] of counts) {
+    const parent = key.slice(0, key.lastIndexOf("."));
+    if (!key.endsWith("[]") && count < (counts.get(parent) ?? 0)) fields[key] += "?";
+  }
+  return fields;
 }
 
-function exportedModules(path: string, prefix = "rattle_lemmas"): string[] {
+function exportsOf(api: Surface, path: string, prefix = "rattle_lemmas") {
   const file = existsSync(path + ".antt") ? path + ".antt" : join(path, "Lib.antt");
-  const text = readFileSync(file, "utf8");
-  return [...text.matchAll(/^pub mod (\w+)/gm)].flatMap(([, name]) => {
+  const text = stripComments(readFileSync(file, "utf8"));
+  const add = (name: string) => api.exports[prefix + "." + name] = "present";
+  for (const [, name] of text.matchAll(/^[ \t]*(?:abbrev )?pub (?!mod |from )(?:data )?(\S+)/gm)) add(name);
+  for (const [, body] of text.matchAll(/^pub data .*where((?:\n[ \t]+.*)+)/gm)) {
+    for (const [, name] of body.matchAll(/^\s+(\S+) :/gm)) add(name);
+  }
+  for (const [, names] of text.matchAll(/^pub from \S+ use\s+((?:[^,\n]+,\s*)*[^,\n]+)/gm)) {
+    for (const name of names.split(",")) add(name.trim().split(/\s+as\s+/).at(-1)!);
+  }
+  for (const [, name] of text.matchAll(/^pub mod (\w+)/gm)) {
     const id = prefix + "." + name;
-    return [id, ...exportedModules(join(path, name), id)];
-  });
+    api.modules[id] = "present";
+    exportsOf(api, join(path, name), id);
+  }
 }
 
 export function surface(cards: Lemma[], directory = root): Surface {
   aliases(directory);
-  const names = (keys: string[]): Fields => Object.fromEntries(keys.map(k => [k, "present"]));
-  const modules = names(exportedModules(join(directory, "src")));
-  const api: Surface = { modules, lemmas: {}, aliases: {}, commands: names(Object.keys(commands)),
-    flags: names(Object.keys(flags)), exits: Object.fromEntries(exits.entries()), mcp: {}, json: {} };
+  const api: Surface = { modules: {}, exports: {}, definitions: {}, lemmas: {}, aliases: {}, commands: {}, flags: {},
+    exits: Object.fromEntries(exits.entries()), mcp: {}, json: outputs(), choices: { "--as": modes.join("|") },
+    limits: { query: String(limit), id: String(maxIdentifier), depth: String(maxDepth) } };
+  exportsOf(api, join(directory, "src"));
+  for (const [name, action, scope] of cli) {
+    if (scope === "command") api.commands[name] = action;
+    else api.flags[name] = action + " " + scope;
+  }
   for (const { name, inputSchema } of tools) {
     api.mcp[name] = inputSchema.type;
     for (const [field, schema] of Object.entries(inputSchema.properties!)) {
-      const { type, enum: values } = schema as { type: string; enum?: string[] };
-      api.mcp[name + "." + field] = type + (inputSchema.required?.includes(field) ? "" : "?");
-      for (const value of values ?? []) api.mcp[name + "." + field + "=" + value] = type;
+      const { type, enum: values, maxLength } = schema as { type: string; enum?: string[]; maxLength?: number };
+      const key = name + "." + field;
+      api.mcp[key] = type + (inputSchema.required?.includes(field) ? "" : "?");
+      if (maxLength !== undefined) api.limits[key] = String(maxLength);
+      if (values) api.choices[key] = values.join("|");
     }
   }
-  const show = createShow(cards);
-  const resolve = createResolver(cards);
-  observe(api.json, "find", searchOutput(release, {}, [], "No results"));
   for (const card of cards) {
-    if (card.kind === "rattle-lemmas") api.lemmas[card.id] = card.statement;
-    const copy = resolve(card);
-    const row = result({ ...card, match: "exact" }, {}, copy);
-    observe(api.json, "find.results[]", row);
-    observe(api.json, "kind", envelope(release, [listing(copy)]));
-    observe(api.json, "show", show(card.id));
+    if (card.kind !== "rattle-lemmas") continue;
+    api.lemmas[card.id] = card.statement;
+    api.definitions[card.id] = JSON.stringify(card.names);
   }
-  for (const key of ["find.results[]", "show"]) observe(api.json, key, notice({ old: "", new: "", version: "" }));
   for (const r of renames) {
     assert.ok(api.modules[r.old.slice(0, r.old.lastIndexOf("."))], "Unexported alias " + r.old);
     assert.ok(api.lemmas[r.new] && !api.lemmas[r.old], "Invalid rename " + r.old);
     api.lemmas[r.old] = api.lemmas[r.new];
+    api.definitions[r.old] = api.definitions[r.new];
     api.aliases[r.old] = r.version;
   }
   return api;
@@ -100,10 +156,25 @@ export function compare(before: Surface, after: Surface, version: string) {
   for (const [id, since] of Object.entries(after.aliases)) {
     if (!before.aliases[id]) assert.equal(since, version, id + " must be introduced in " + version);
   }
+  for (const [key, type] of Object.entries(after.mcp)) {
+    if (key.includes(".") && before.mcp[key.split(".")[0]] && !before.mcp[key]) {
+      assert.ok(type.endsWith("?"), "New required input " + key);
+    }
+  }
+  for (const section of ["limits", "choices"] as const) {
+    for (const [key, value] of Object.entries(after[section])) {
+      if (key.includes(".") && !before.mcp[key]) continue;
+      const old = before[section][key];
+      assert.ok(old && (section === "limits" ? Number(value) >= Number(old) :
+        old.split("|").every(v => value.split("|").includes(v))), "Tighter input " + key);
+    }
+  }
   for (const section of Object.keys(before) as (keyof Surface)[]) {
+    if (section === "limits" || section === "choices") continue;
     for (const [key, value] of Object.entries(before[section])) {
+      if (section === "mcp" && after.mcp[key] === value + "?") continue;
       const since = before.aliases[key];
-      if ((section === "lemmas" || section === "aliases") && since && !after.lemmas[key] &&
+      if (["lemmas", "aliases", "definitions", "exports"].includes(section) && since && !after.lemmas[key] &&
           version.endsWith(".0") && minor(version) > minor(since) + Number(!since.endsWith(".0"))) continue;
       assert.equal(after[section][key], value, "Removed or changed " + section + " " + key);
     }

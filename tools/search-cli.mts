@@ -4,26 +4,31 @@ import { createSearch, readIndex, release } from "./query.mts";
 import { createShow, unknownId } from "./guide.mts";
 import type { fields } from "./output.mts";
 
-export const commands = {
-  find: "<query>    search by goal, lemma name or definitions",
-  show: "<id>       imports, project settings, examples and sources",
-  setup: "<path>    link the library to your Rattle checkout",
-  mcp: "            start the MCP server on stdio",
-  help: "           show this help",
-};
-export const flags = {
-  "--as": "goal|name|uses   how to read the query, if the guess is wrong (find)",
-  "--json": "               print JSON (find, show)",
-  "--generated": "<path>    core specs of a generated Rattle project (setup)",
-  "--help": "               show this help", "-h": "                   show this help",
-  "--version": "            print the package version and Rattle revision",
-};
+// Spelling, action, accepted context and help.
+export const cli = [
+  ["find", "find", "command", "<query>    search by goal, lemma name or definitions"],
+  ["show", "show", "command", "<id>       imports, project settings, examples and sources"],
+  ["setup", "setup", "command", "<path>    link the library to your Rattle checkout"],
+  ["mcp", "mcp", "command", "            start the MCP server on stdio"],
+  ["help", "help", "command", "           show this help"],
+  ["--as", "mode", "find", modes.join("|") + "   how to read the query, if the guess is wrong (find)"],
+  ["--json", "json", "find show", "               print JSON (find, show)"],
+  ["--generated", "generated", "setup", "<path>    core specs of a generated Rattle project (setup)"],
+  ["--help", "help", "*", "               show this help"],
+  ["-h", "help", "*", "                   show this help"],
+  ["--version", "version", "root", "            print the package version and Rattle revision"],
+  ["--", "literal", "find show setup mcp", "                   treat remaining words literally"],
+] as const;
+function action(token: string, command?: string) {
+  return cli.find(([name, , scope]) => name === token && (scope === "*" ||
+    (command ? scope.split(" ").includes(command) : scope === "root" || scope === "command")))?.[1];
+}
 export const exits = ["found", "nothing found", "wrong input", "cannot run"];
 const title = "rattle-lemmas " + release.version + " (Rattle " + release.rattle.slice(0, 7) + ")";
 const help = title + `
 Find out whether a Rattle or AnTT lemma is already proved, and how to use it.
 
-${Object.entries(commands).map(([name, text]) => "  rattle-lemmas " + name + " " + text).join("\n")}
+${cli.filter(([, , scope]) => scope === "command").map(([name, , , text]) => "  rattle-lemmas " + name + " " + text).join("\n")}
 
 Examples
   ${shell("rattle-lemmas", "find", "(xs : List A) -> length (reverse xs) = length xs")}
@@ -31,7 +36,7 @@ Examples
   ${shell("rattle-lemmas", "find", "length", "take")}
 
 Options
-${Object.entries(flags).map(([name, text]) => "  " + name + " " + text).join("\n")}
+${cli.filter(([, , scope]) => scope !== "command").map(([name, , , text]) => "  " + name + " " + text).join("\n")}
 
 Exit codes: ${exits.map((text, code) => code + " " + text).join(", ")}`;
 
@@ -56,22 +61,24 @@ function invalid(message: string, usage = false) {
   process.exitCode = 2;
 }
 
-export async function main([command, ...args]: string[]) {
-  if (!command || command === "help" || command === "-h" || command === "--help") return console.log(help);
-  if (command === "--version") return console.log(title);
-  if (!Object.hasOwn(commands, command)) return invalid("Unknown command " + command + ".", true);
+export async function main([token, ...args]: string[]) {
+  const command = action(token);
+  if (!token || command === "help") return console.log(help);
+  if (command === "version") return console.log(title);
+  if (!command) return invalid("Unknown command " + token + ".", true);
   const words: string[] = [];
   let json = false, generated, as;
   for (let i = 0; i < args.length; i++) {
     const option = args[i];
-    if (option === "-h" || option === "--help") return console.log(help);
-    if (option === "--") { words.push(...args.slice(i + 1)); break; }
-    if (option === "--json" && ["find", "show"].includes(command)) json = true;
-    else if (option === "--as" && command === "find" && !as) {
+    const flag = action(option, command);
+    if (flag === "help") return console.log(help);
+    if (flag === "literal") { words.push(...args.slice(i + 1)); break; }
+    if (flag === "json") json = true;
+    else if (flag === "mode" && !as) {
       const mode = args[++i];
       as = modes.find(m => m === mode);
       if (!as) return invalid("Choose goal, name or uses for --as.");
-    } else if (option === "--generated" && command === "setup" && !generated) {
+    } else if (flag === "generated" && !generated) {
       generated = args[++i];
       if (!generated) return invalid("Give the generated core specs path.");
     } else if (/^--|^-[a-z]/i.test(option)) return invalid("Unknown option " + option + ".", true);

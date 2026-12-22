@@ -71,7 +71,14 @@ try {
   execFileSync(antt, ["check", "src"], { cwd: standalone, stdio: "inherit",
     env: { ...process.env, ANTT_CACHE_DIR: join(cwd, "antt-cache") } });
 
-  assert.match(execFileSync(bin, ["--help"], { cwd, encoding: "utf8" }), /^rattle-lemmas /);
+  const run = (...args: string[]) => execFileSync(bin, args, { cwd, encoding: "utf8" });
+  const help = run("help");
+  assert.equal(run("-h"), help);
+  assert.equal(run("--help"), help);
+  assert.equal(run("--version").trim(), help.split("\n")[0]);
+  const goal = "(t : Bool) \u2192 (t \u2261 true) \u228e (t \u2261 false)";
+  assert.equal(JSON.parse(run("find", "--json", goal)).results[0].match, "similar");
+  assert.equal(spawnSync(bin, ["find", "--as", "name", "--", "--help"], { cwd }).status, 1);
   for (const args of [["unknown"], ["setup"], ["setup", "missing"], ["find", "--limit"], ["show", "drop_take_swap"]]) {
     const run = spawnSync(bin, args, { cwd, encoding: "utf8" });
     assert.equal(run.status, 2, run.stderr);
@@ -107,6 +114,7 @@ try {
   const [list] = (await show("std.List.append_inj")).sources as Source[];
   assert.equal(list.path, "antt/third_party/lean4/lib/src/List.antt");
   const guide = await show(swap);
+  assert.deepEqual(JSON.parse(run("show", "--json", swap)), guide);
   assert.deepEqual(guide.imports, [route(swap)]);
   const steps = guide.steps as string[];
   assert.equal(steps[0], "npm install rattle-lemmas@" + readJson<{ version: string }>(join(installed, "package.json")).version);

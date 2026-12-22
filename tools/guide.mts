@@ -12,7 +12,7 @@ const projects = readJson<Record<string, Project>>(join(root, "index/projects.js
 const clone = shell("git", "clone", "--depth", "1", "--revision", release.rattle, "--no-tags", "https://github.com/anthropics/rattle.git", "rattle");
 const library = "node_modules/rattle-lemmas";
 
-function settings(card: Lemma, evidence?: { application?: string }): { project: Project; steps: string[]; requires?: string } {
+function settings(bases: typeof projects, card: Lemma, evidence?: { application?: string }): { project: Project; steps: string[]; requires?: string } {
   if (!card.mount) return { project: { mounts: {} }, steps: [] };
   const mounts: Record<string, string> = {};
   const application = evidence?.application;
@@ -22,7 +22,7 @@ function settings(card: Lemma, evidence?: { application?: string }): { project: 
   const generated = specs || keys.includes("RattleGenerated") || application?.includes("from RattleGenerated.");
   const install = card.kind === "rattle-lemmas" || specs;
   if (card.kind === "rattle-lemmas") mounts.rattle_lemmas = library;
-  const base = projects[Object.keys(card.mount)[0]] ?? projects.native;
+  const base = bases[Object.keys(card.mount)[0]] ?? bases.native;
   for (const [key, path] of Object.entries(base.mounts)) mounts[key] = "rattle/" + path;
   if (application || applications.length || generated || card.kind === "tactic") {
     mounts.std = "rattle/antt/lib";
@@ -39,7 +39,7 @@ function settings(card: Lemma, evidence?: { application?: string }): { project: 
   }) };
 }
 
-export function createShow(cards: Lemma[]) {
+export function createShow(cards: Lemma[], bases = projects) {
   const byId = new Map(cards.map(card => [card.id, card]));
   const resolve = createResolver(cards);
   return (raw: string) => {
@@ -49,7 +49,7 @@ export function createShow(cards: Lemma[]) {
     if (!card) return;
     const resolved = resolve(card);
     const item = detail(release, resolved);
-    return { ...item, ...settings(resolved.copy ?? resolved.card, item.evidence), ...notice(rename) };
+    return { ...item, ...settings(bases, resolved.copy ?? resolved.card, item.evidence), ...notice(rename) };
   };
 }
 

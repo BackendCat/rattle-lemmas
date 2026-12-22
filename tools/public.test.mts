@@ -1,3 +1,4 @@
+import { readIndex } from "./query.mts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -30,4 +31,31 @@ test("moving the last Powers lemma removes just the obsolete area", t => {
   writeAreas(dir, [["Powers", []]]);
   writeAreas(dir, [["Exponent", []]]);
   assert.deepEqual(readdirSync(dir).sort(), ["Exponent.json", "areas.json", "other.json"]);
+});
+
+test("the contract includes CLI dispatch, closed results, limits and exported names", () => {
+  const api = surface(readIndex());
+  assert.equal(api.flags["--version"], "version root");
+  assert.equal(api.json["find.results[].match"], '"name"|"same"|"similar"|"uses"');
+  assert.equal(api.json["find.readAs"], '"goal"|"name"|"uses"');
+  assert.equal(api.json["show.kind"], '"link-only"|"rattle"|"rattle-lemmas"|"rattle-private"|"tactic"');
+  assert.equal(api.json["show.exampleSources[].copiedFrom"], "string?");
+  assert.equal(api.json["show.instead.statement"], "string?");
+  assert.equal(api.json["show.requires"], "string?");
+  assert.equal(api.exports["rattle_lemmas.Vendor.RattleGenerated.Prelude.Some"], "present");
+  assert.equal(api.exports["rattle_lemmas.Vendor.Rattle.core.specs.Traits.Cmp.Less"], "present");
+  assert.ok(Object.keys(api.lemmas).every(id => api.exports[id] && api.definitions[id]));
+  assert.equal(api.limits["find_lemma.query"], "4096");
+  assert.throws(() => compare(api, { ...api, limits: { ...api.limits, "find_lemma.query": "128" } }, "0.1.2"));
+  assert.throws(() => compare(api, { ...api, mcp: { ...api.mcp, "find_lemma.new": "string" } }, "0.1.2"));
+  compare(api, { ...api, limits: { ...api.limits, "find_lemma.query": "8192" },
+    mcp: { ...api.mcp, "find_lemma.query": "string?", "show_lemma.extra": "string?" } }, "0.1.2");
+});
+
+test("removing projects and opening restricted statements leave the contract intact", () => {
+  const cards = readIndex();
+  const before = surface(cards);
+  compare(before, surface(cards.filter(c => !c.mount?.reals_classical && !c.mount?.solver_examples)), "0.1.2");
+  for (const c of cards) c.statement ??= "released";
+  compare(before, surface(cards), "0.1.2");
 });

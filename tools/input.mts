@@ -6,6 +6,7 @@ import type { Query } from "./rank.mts";
 export const maxIdentifier = 256;
 
 export const modes = ["goal", "name", "uses"] as const;
+export const maxDepth = 64;
 export const limit = 4096;
 export const missing = "Give a goal, a lemma name or definitions to search for.";
 export function searchError(query: string) {
@@ -14,7 +15,7 @@ export function searchError(query: string) {
   let depth = 0;
   for (const char of query) {
     depth = Math.max(0, depth + depthChange(char));
-    if (depth > 64) return "The goal has more than 64 nested brackets.";
+    if (depth > maxDepth) return `The goal has more than ${maxDepth} nested brackets.`;
   }
 }
 

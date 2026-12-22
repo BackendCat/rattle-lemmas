@@ -370,6 +370,22 @@ environment before releasing. Use a stable package version and the matching
 `v<version>` tag on reviewed main history. Verify the commit, workflow and
 successful Release check before approving any deployment.
 
+### Public surface
+
+[public.json](../public.json) records library statements with resolved
+names, alias versions, public modules and exported names (including
+bundled dependencies), CLI commands, flag contexts, exits, input limits,
+MCP arguments and choices. Fixed serialization fixtures cover find, show
+and site kind JSON. Quoted values list closed alternatives. A final `?`
+marks an optional field. Add a fixture for each new output variant.
+The comparison rejects tighter inputs and allows relaxed limits, extra
+input choices and optional arguments. CI also exercises the installed CLI
+and checks old imports in a separate AnTT project.
+
+The file does not capture prose, ranking, result counts, individual
+upstream ids, mount keys, proof bodies or types of vendored exports.
+Review those separately when changing the pin or serializer.
+
 ### Rename a lemma
 
 1. Choose a new qualified name in a different module. Check for collisions
@@ -381,7 +397,7 @@ successful Release check before approving any deployment.
    proof's reviewed mapping if it uses a name in `tools/registry.mts`.
    Move `cards/<old>.json` to `cards/<new>.json` before regenerating.
    Update any earlier re-export lines to use the final destination.
-3. Run the [regeneration commands](#keeping-the-library-current). The
+3. Run the [regeneration command](#keeping-the-library-current). The
    card writer adds `pub from rattle_lemmas.New use second as first` to
    the old module. This re-export preserves implicit arguments, grind
    hints and rulesets. A self-import creates a cycle. Use a separate
