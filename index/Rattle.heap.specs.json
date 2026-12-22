@@ -24,11 +24,11 @@
       "RattleOwnership.Lifetime.⊑"
     ],
     "fingerprint": "3210db8d59be598df324a98e15f29ec7087fe554f11ff412520e0ca16ed0ca27",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.heap.specs.Label.one_borrow",
@@ -51,11 +51,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "7244850cbc08f0dd90753cba8eb574f598e31bf03cece4da284fad187a086c6b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.heap.specs.Label.labels_agree",
@@ -80,16 +80,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "909717c1988a0dca87af166377859ebd3d6d4319033982a8a690059e075a9ad7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "Rattle.heap.specs.Label",
       "name": "labels_agree"
     },
-    "import": "from Rattle.heap.specs.Label {𝓁} use labels_agree",
+    "imports": [
+      "from Rattle.heap.specs.Label {𝓁} use labels_agree"
+    ],
     "mount": {
       "Rattle.heap.specs": "rattle/library/heap/specs"
     }

@@ -1,0 +1,60 @@
+{
+  "id": "rattle_lemmas.Nat.pow-mul",
+  "name": "pow-mul",
+  "area": "Nat",
+  "module": "rattle_lemmas.Nat",
+  "line": 70,
+  "statement": "(a m k : ℕ) → a ^ (m * k) ≡ (a ^ m) ^ k",
+  "names": [
+    "Prim.Native.Nat.*",
+    "Prim.Native.Nat.^",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "2a2a7ddd8269ae50fcc7137c60418c4dae48827e62a6eaa0d727d8df78587c33",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "harvest.2a2a7ddd8269ae50fcc7137c60418c4dae48827e62a6eaa0d727d8df78587c33",
+  "publicRoute": {
+    "module": "rattle_lemmas.Nat",
+    "name": "pow-mul"
+  },
+  "imports": [
+    "from rattle_lemmas.Nat use pow-mul"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "bigthonk/exograph",
+      "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+      "path": "rattle/rt/crates/exo_x25519/proofs/Pratt.antt",
+      "line": 32,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "bigthonk/exograph",
+      "path": "rattle/rt/crates/exo_ecdsa/proofs/Pocklington.antt",
+      "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+      "licence": "Apache-2.0",
+      "line": 29
+    },
+    {
+      "repo": "jiayaoqijia/num-traits-rattle",
+      "path": "num_traits/proofs/Powers.antt",
+      "commit": "a5fde3a01be8c9fd695b779a59857d39540c82bf",
+      "licence": "GPL-3.0-only",
+      "line": 24
+    },
+    {
+      "repo": "jiayaoqijia/num-bigint-rattle",
+      "path": "digits/lemmas/Places.antt",
+      "commit": "3e3c03df4f7bd8861b09ac89dc5d1764797c4ff8",
+      "licence": "GPL-3.0-only",
+      "line": 150
+    }
+  ],
+  "also_proved_by": 2
+}

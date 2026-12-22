@@ -1,0 +1,56 @@
+{
+  "id": "rattle_lemmas.Elem.alike",
+  "name": "alike",
+  "area": "Elem",
+  "module": "rattle_lemmas.Elem",
+  "line": 64,
+  "statement": "(one other : List ℕ) → length one ≡ length other → ((i : ℕ) → i < length one → get_or one i 0 ≡ get_or other i 0) → one ≡ other",
+  "names": [
+    "Prim.Native.Nat.<",
+    "std.List.List",
+    "native.List.get_or",
+    "native.List.length",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "f2995982595f0246ca101ef9042794a9ac33f7fb90c1239e02422f876d80eca2",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "family.195",
+  "copiedFrom": "Rattle.core.crate.proofs.Sequences.Slice.ByWords.Sameness.alike",
+  "publicRoute": {
+    "module": "rattle_lemmas.Elem",
+    "name": "alike"
+  },
+  "imports": [
+    "from rattle_lemmas.Elem use alike"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "anthropics/rattle",
+      "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "path": "rattle/library/core/proofs/Sequences/Slice/ByWords/Sameness.antt",
+      "line": 29,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "Ephemeral6/OpenSciLang",
+      "path": "kernel/heat_io/app/proofs/Events.antt",
+      "line": 107,
+      "commit": "a6df137cc2fadd9067f62d00e89928d6a8ce501d",
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "oddurs/sidewinder",
+      "path": "aead/proofs/Lib.antt",
+      "line": 51,
+      "commit": "ae24b5f51bfb1f8639d04a66a81c2a2c61ebac58",
+      "licence": "MIT"
+    }
+  ],
+  "also_proved_by": 2
+}

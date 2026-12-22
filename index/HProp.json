@@ -11,16 +11,18 @@
       "IsProp"
     ],
     "fingerprint": "d2523c1286c7ba6cc31a1a3d6217be4ed4e39ea4b124ac0bf2dc362b3c66bb2e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HProp",
       "name": "IsProp-prop"
     },
-    "import": "from std.HProp use IsProp-prop",
+    "imports": [
+      "from std.HProp use IsProp-prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -38,16 +40,18 @@
       "IsSet"
     ],
     "fingerprint": "900f8e088098c81781f9a089fec274473effe484fa9fbb69dd944676e0d40b91",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HProp",
       "name": "IsSet-prop"
     },
-    "import": "from std.HProp use IsSet-prop",
+    "imports": [
+      "from std.HProp use IsSet-prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -65,16 +69,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "ad3a987090b4245fb6b1718ae69318e4a01900b062158b9658e6c55ca8b9130f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HProp",
       "name": "h_prop_ext"
     },
-    "import": "from std.HProp use h_prop_ext",
+    "imports": [
+      "from std.HProp use h_prop_ext"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -92,16 +98,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "1091b7ecfcd9a375ed6c2a3802190629de2a5e783da6504349332c5e1ac2bde5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HProp",
       "name": "HProp-ext"
     },
-    "import": "from std.HProp use HProp-ext",
+    "imports": [
+      "from std.HProp use HProp-ext"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -120,16 +128,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "283456ff76c2f27ddd38d602c2eb7a86829bc2e34ff51cf61bca87bd9ae4d9a6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HProp",
       "name": "HProp-ext_iff"
     },
-    "import": "from std.HProp use HProp-ext_iff",
+    "imports": [
+      "from std.HProp use HProp-ext_iff"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -148,11 +158,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "2acda00045c8cee28fee95793ab3da0a70e004f6ace4496433acdde5c90040fa",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.HProp.collapse",
@@ -167,16 +177,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "20b2c3d196aaee3150242d91f81dcca46436f6e2fba9b4c282868fe7b2fdbd8c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HProp",
       "name": "collapse"
     },
-    "import": "from std.HProp use collapse",
+    "imports": [
+      "from std.HProp use collapse"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -194,16 +206,18 @@
       "IsSet"
     ],
     "fingerprint": "5ee4384001b2c338e3c97e6d1112edfe41c26f0f7848933f88395d9b6bf602cb",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HProp",
       "name": "HProp-set"
     },
-    "import": "from std.HProp use HProp-set",
+    "imports": [
+      "from std.HProp use HProp-set"
+    ],
     "mount": {
       "std": "antt/lib"
     }

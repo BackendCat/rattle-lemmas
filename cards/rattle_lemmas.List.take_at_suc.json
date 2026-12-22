@@ -1,0 +1,57 @@
+{
+  "id": "rattle_lemmas.List.take_at_suc",
+  "name": "take_at_suc",
+  "area": "List",
+  "module": "rattle_lemmas.List",
+  "line": 80,
+  "statement": "{ℓ} → {A : Type ℓ} (l : List A) (i : ℕ) (v : A) → get_elem? l i ≡ some v → take (suc i) l ≡ take i l ++ [ v ]",
+  "names": [
+    "std.List.++",
+    "std.List.List",
+    "native.List.get_elem?",
+    "std.Option.some",
+    "Prim.Native.Nat.suc",
+    "native.List.take",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "f9b1c1009ce076f679fac1b20a38392e6fd42566f4dee3c77c63b9152da2a513",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "harvest.f9b1c1009ce076f679fac1b20a38392e6fd42566f4dee3c77c63b9152da2a513",
+  "publicRoute": {
+    "module": "rattle_lemmas.List",
+    "name": "take_at_suc"
+  },
+  "imports": [
+    "from rattle_lemmas.List use take_at_suc"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "braininahat/vespr",
+      "commit": "918f334b64a08558f31bc801daeaa448a2955e85",
+      "path": "tables/proofs/Lists.antt",
+      "line": 24,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "braininahat/vespr",
+      "path": "tokenizer/proofs/Lists.antt",
+      "commit": "918f334b64a08558f31bc801daeaa448a2955e85",
+      "licence": "Apache-2.0",
+      "line": 24
+    },
+    {
+      "repo": "jiayaoqijia/ethereum_ssz-rattle",
+      "path": "sha256/proofs/Loads.antt",
+      "commit": "e68d729c59542f3cee72e8e069ba64dc98032cf7",
+      "licence": "GPL-3.0-only",
+      "line": 35
+    }
+  ],
+  "also_proved_by": 2
+}

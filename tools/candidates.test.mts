@@ -31,10 +31,10 @@ test("distinct owners, definitions and proof texts matter, binder spelling does 
   assert.deepEqual(group([a, b], []), group([b, a], []));
   assert.equal(group([a, b], [])[0].source.repo, "a/r");
   const cards = readAllCards();
-  for (const home of ["registry", "upstream", "upstream-hidden"]) {
-    const card = cards.find(c => c.home === home && !("proof" in c))!;
+  for (const home of ["rattle-lemmas", "rattle", "rattle-private"]) {
+    const card = cards.find(c => c.kind === home && !("proof" in c))!;
     const rows = [a, b].map(c => ({ ...c, fingerprint: card.fingerprint }));
-    assert.equal(group(rows, [card])[0].status, home === "registry" ? home : "upstream");
+    assert.equal(group(rows, [card])[0].status, home === "rattle-lemmas" ? "registry" : "upstream");
   }
 });
 
@@ -216,7 +216,7 @@ test("cold harvests recognize baseline fingerprints and the registry link for fa
   const [row] = group(copies, cards);
   assert.equal(row.status, "known");
   assert.equal(row.family, "family.78");
-  assert.equal(row.target, "slice.take-append-add");
+  assert.equal(row.target, "rattle_lemmas.Slice.take-append-add");
   assert.throws(() => select([row], fingerprint, cards, []));
   assert.equal(group(copies, [], new Set(baseline))[0].status, "known");
 });
@@ -225,8 +225,8 @@ test("known evidence needs a permissive source and no current answer to enter pr
   const pair = [example("a", "MIT", "refl"), example("b", "MIT", "grind")];
   const known = pair[0].fingerprint;
   const baseline = new Set([known]);
-  const link = { id: "family.1", name: "family.1", home: "link-only" as const, fingerprint: "a".repeat(64),
-    witness: null, statement: null, area: "Other", names: [], checked: {}, upstream: "b".repeat(40),
+  const link = { id: "family.1", name: "family.1", kind: "link-only" as const, fingerprint: "a".repeat(64),
+    witness: null, statement: null, area: "Other", names: [], checked: false, rattle: "b".repeat(40),
     sources: [], also_proved_by: 0 };
   const catalog = [link];
   for (const fingerprint of [known, link.fingerprint]) {
@@ -241,13 +241,13 @@ test("known evidence needs a permissive source and no current answer to enter pr
   }
   const [base] = group(pair, []);
   assert.throws(() => select([{ ...base, fingerprint: link.fingerprint }], link.fingerprint,
-    [{ ...link, registry: "test.fact" }], []), /answer/);
+    [{ ...link, library: "test.fact" }], []), /answer/);
 });
 
 test("indexed families, declarations and tactics block promotion", () => {
   const cards = readAllCards();
   const [base] = group([example("a", "MIT", "refl"), example("b", "MIT", "grind")], []);
-  for (const id of ["family.78", "slice.take-append-add", "native.List.take-length", "tactic.and-right"]) {
+  for (const id of ["family.78", "rattle_lemmas.Slice.take-append-add", "native.List.take-length", "tactic.and-right"]) {
     const { fingerprint } = cards.find(c => c.id === id)!;
     assert.throws(() => select([{ ...base, fingerprint, status: "known" }], fingerprint, cards, []), /answer/);
   }

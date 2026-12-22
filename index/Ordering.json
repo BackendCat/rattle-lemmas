@@ -13,16 +13,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "6cae06fefe390a52b8f49e711dff96b2f1499dca02d115bb6c16a6f9b3f3915f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Ordering",
       "name": "lt≢eq"
     },
-    "import": "from std.Ordering use lt≢eq",
+    "imports": [
+      "from std.Ordering use lt≢eq"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -41,16 +43,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "b6054eab7b694eb78fbda7d0356d777f89177150305e8f4dd4b747f5a7347a2e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Ordering",
       "name": "lt≢gt"
     },
-    "import": "from std.Ordering use lt≢gt",
+    "imports": [
+      "from std.Ordering use lt≢gt"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -69,16 +73,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "e9b1a55d54a7d64b0749523e92f045208b5a309b0b6f692998f3ac524eae0d53",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Ordering",
       "name": "eq≢lt"
     },
-    "import": "from std.Ordering use eq≢lt",
+    "imports": [
+      "from std.Ordering use eq≢lt"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -97,16 +103,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "cb6abd4d5bf9e9ba133e9061fec6597e3613dacff1087cfb3cade29b168d5e1b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Ordering",
       "name": "eq≢gt"
     },
-    "import": "from std.Ordering use eq≢gt",
+    "imports": [
+      "from std.Ordering use eq≢gt"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -125,16 +133,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "15911f7bd7e87d2de96f39fd46dbad083a106f0381faff544bb55c14ad4778de",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Ordering",
       "name": "gt≢lt"
     },
-    "import": "from std.Ordering use gt≢lt",
+    "imports": [
+      "from std.Ordering use gt≢lt"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -153,16 +163,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "b7a5b20af2f95cd5e1c591aee8a0b2b40876212e8a24393353b9c3a7e647029a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Ordering",
       "name": "gt≢eq"
     },
-    "import": "from std.Ordering use gt≢eq",
+    "imports": [
+      "from std.Ordering use gt≢eq"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -180,16 +192,18 @@
       "std.Ordering.Ordering"
     ],
     "fingerprint": "70c14a7eef9c98c668135426203d5541120604026e8ada882e6799e6370c343a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Ordering",
       "name": "Ordering-set"
     },
-    "import": "from std.Ordering use Ordering-set",
+    "imports": [
+      "from std.Ordering use Ordering-set"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -210,16 +224,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "7730bda0b15a93d536475467d3fc9c08ca1b1bee609549c017ecb502b90918c9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Ordering",
       "name": "compare_of_less_and_eq-eq-lt"
     },
-    "import": "from std.Ordering use compare_of_less_and_eq-eq-lt",
+    "imports": [
+      "from std.Ordering use compare_of_less_and_eq-eq-lt"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -242,16 +258,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "f19e76473d1df87fd037289c4926ce34fe849ebfd33e1e9720f0e892be110111",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Ordering",
       "name": "compare_of_less_and_eq-eq-eq"
     },
-    "import": "from std.Ordering use compare_of_less_and_eq-eq-eq",
+    "imports": [
+      "from std.Ordering use compare_of_less_and_eq-eq-eq"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -274,16 +292,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "5951073b17655e81a88e7ec7cdbed352df5f7ec07200ab8949dd85013bfb2d94",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Ordering",
       "name": "compare_of_less_and_eq-eq-gt"
     },
-    "import": "from std.Ordering use compare_of_less_and_eq-eq-gt",
+    "imports": [
+      "from std.Ordering use compare_of_less_and_eq-eq-gt"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -302,16 +322,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "13ddd3e3eac315a5fdf1fbe6e3d0398852f7f85fa6bc286893084eef6a2be32f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Ordering",
       "name": "compare_of_less_and_eq_congr"
     },
-    "import": "from std.Ordering use compare_of_less_and_eq_congr",
+    "imports": [
+      "from std.Ordering use compare_of_less_and_eq_congr"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -330,16 +352,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "42ea8b7c7c8253f7e1fa487acbb9c6ecf2c02660785560d6585a61060fd2a915",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Ordering",
       "name": "swap-swap"
     },
-    "import": "from std.Ordering use swap-swap",
+    "imports": [
+      "from std.Ordering use swap-swap"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -359,16 +383,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "9562540af5eff3e675736ca16ec3fc191cbefaf65361cf1a5fcb4db058ba92c9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Ordering",
       "name": "swap_inj"
     },
-    "import": "from std.Ordering use swap_inj",
+    "imports": [
+      "from std.Ordering use swap_inj"
+    ],
     "mount": {
       "std": "antt/lib"
     }

@@ -15,16 +15,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "2604fbe4bdcbfe65883081ed8634e1a98372c64b9843fc8a9bb3b6ae9d70f880",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextBridge",
       "name": "to_list-of_list"
     },
-    "import": "from text.TextBridge use to_list-of_list",
+    "imports": [
+      "from text.TextBridge use to_list-of_list"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -44,16 +46,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "db522ca78c5affdeae72083771bbf36f27b57f8fd0fc2f014ffed91c2d6e8652",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextBridge",
       "name": "of_list-to_list"
     },
-    "import": "from text.TextBridge use of_list-to_list",
+    "imports": [
+      "from text.TextBridge use of_list-to_list"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -73,16 +77,18 @@
       "std.Equiv.≃"
     ],
     "fingerprint": "fbf5285c9c340203dcddea8fcfb16e1fd47111ef1c3dfb04972899104548a192",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextBridge",
       "name": "Text≃"
     },
-    "import": "from text.TextBridge use Text≃",
+    "imports": [
+      "from text.TextBridge use Text≃"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -104,16 +110,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "dec459f70c32b327afa1b9de96141b27372e70a581f21e650f88809319169a51",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextBridge",
       "name": "of_list-++"
     },
-    "import": "from text.TextBridge use of_list-++",
+    "imports": [
+      "from text.TextBridge use of_list-++"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -136,16 +144,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "3e1f1f8d27a8ef246fa37f4d7f223847356a0daf1bb7e26fdfbdb341c02cef94",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextBridge",
       "name": "of_list-length"
     },
-    "import": "from text.TextBridge use of_list-length",
+    "imports": [
+      "from text.TextBridge use of_list-length"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }

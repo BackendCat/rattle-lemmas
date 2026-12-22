@@ -14,16 +14,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "c8a8e7c2b62948ffd10cb8a9fcb9f88a2783a3790b5571d7e09b4c59d73a50e8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Exponent",
       "name": "of_compare"
     },
-    "import": "from solver.Exponent use of_compare",
+    "imports": [
+      "from solver.Exponent use of_compare"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -43,16 +45,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "f99333f7da5e5bc182aef1f68d108816add6ceb45ad1093725a9b99b76a29efe",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Exponent",
       "name": "of_order_exp"
     },
-    "import": "from solver.Exponent use of_order_exp",
+    "imports": [
+      "from solver.Exponent use of_order_exp"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -76,11 +80,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "c57667115bd43f73ef7f83100d9b6e256aee21493be0c74d7875bd7e67f2ea0d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Exponent.exp-mul",
@@ -100,16 +104,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "905b22846884c3d1f7746a9d9ba0b64f348e12588dde2ddd120b91b40e75449a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Exponent",
       "name": "exp-mul"
     },
-    "import": "from solver.Exponent use exp-mul",
+    "imports": [
+      "from solver.Exponent use exp-mul"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -130,16 +136,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "8274d2954570a28444bf139005528f711d0c3b356c0ab9ed137f934d4f9e534e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Exponent",
       "name": "exps-nat"
     },
-    "import": "from solver.Exponent use exps-nat",
+    "imports": [
+      "from solver.Exponent use exps-nat"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -162,16 +170,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "ad2a44a47f3449224af31cdab4c500fd2db76878878ab3ac5a329d34807c6f12",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Exponent",
       "name": "exps-add"
     },
-    "import": "from solver.Exponent use exps-add",
+    "imports": [
+      "from solver.Exponent use exps-add"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -193,11 +203,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "5540f65551fb94456fb16ffa2384a082ed83336db7ed0dac28fb0883e5799918",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Exponent.exps-times",
@@ -220,11 +230,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "dee8408a1f9ec229d1fb22070d6e96ef7782fd48913face814e9ab174fe2b59a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Exponent.exps-mul",
@@ -244,16 +254,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "e4908db35810a942315cfee464f60501efc21675912c3ec13f4aa670da7627b4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Exponent",
       "name": "exps-mul"
     },
-    "import": "from solver.Exponent use exps-mul",
+    "imports": [
+      "from solver.Exponent use exps-mul"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -276,16 +288,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "78e953bddf8a1825627066a84e32581a17ebd5a0c603800a5a3f7f4b851edd9d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Exponent",
       "name": "exps-pow"
     },
-    "import": "from solver.Exponent use exps-pow",
+    "imports": [
+      "from solver.Exponent use exps-pow"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }

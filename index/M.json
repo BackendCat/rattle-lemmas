@@ -15,16 +15,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "5febbd8e107afca6479ddd6161d0d78209ea406a686e5d49eb9a57e6797aa03b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.M",
       "name": "out-hold"
     },
-    "import": "from std.M use out-hold",
+    "imports": [
+      "from std.M use out-hold"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -44,16 +46,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "2ac0a76f36f7dbb4c3b32f211f2058d6abdc72d5094634201019ef3ff86b5622",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.M",
       "name": "hold-out"
     },
-    "import": "from std.M use hold-out",
+    "imports": [
+      "from std.M use hold-out"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -74,16 +78,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "2e5b01bcf9cec22f5035f14d3b7481810e16da325472a65eb74406f92a19c626",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.M",
       "name": "out-corec"
     },
-    "import": "from std.M use out-corec",
+    "imports": [
+      "from std.M use out-corec"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -104,16 +110,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "6c4842b3dce7ce2f04523c141181d09afd9eea1408971049027b110c59fcd459",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.M",
       "name": "corec-hold"
     },
-    "import": "from std.M use corec-hold",
+    "imports": [
+      "from std.M use corec-hold"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -135,16 +143,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "516280f5b3a36c145c3fbfaa79c9e784e84ba5fcbe1b0e10f0e3b26e9c330c8f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.M",
       "name": "unique"
     },
-    "import": "from std.M use unique",
+    "imports": [
+      "from std.M use unique"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -168,16 +178,18 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "5748ae6338578643c94fbbbe5502ed07cb59d53238750c37c808c7bab0a4c39c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.M",
       "name": "out-apo"
     },
-    "import": "from std.M use out-apo",
+    "imports": [
+      "from std.M use out-apo"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -201,16 +213,18 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "2ed14c49c31594254cdfa975a037a4370f75668b55f6228608c701ac44c7d225",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.M",
       "name": "apo-hold"
     },
-    "import": "from std.M use apo-hold",
+    "imports": [
+      "from std.M use apo-hold"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -234,16 +248,18 @@
       "std.Logic.⊎_elim"
     ],
     "fingerprint": "5406389432f0bb067499bd89cd8b2d3bb4cd79d805d1737a7518b07b6e86b64e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.M",
       "name": "apo_unique"
     },
-    "import": "from std.M use apo_unique",
+    "imports": [
+      "from std.M use apo_unique"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -265,16 +281,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "d82d62b4ac443f14e1a1f27773c3e5f231aa80894d08888deec56ea3689a8696",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.M",
       "name": "coind"
     },
-    "import": "from std.M use coind",
+    "imports": [
+      "from std.M use coind"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -292,16 +310,18 @@
       "std.M.M"
     ],
     "fingerprint": "b53718f983383ed2d009ceba461234f47ca6501847b8aaceaf134bfe14f07d1d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.M",
       "name": "M-prop"
     },
-    "import": "from std.M use M-prop",
+    "imports": [
+      "from std.M use M-prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -322,11 +342,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "600e2138eb7cdaa178f9688a1045981ad577bfcf887fc8d2785cae8333c46032",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.out-hold",
@@ -345,16 +365,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "8811e298563be4776637440c6d8945748e7e7a9f2a36c1dc59424b9b3060e6cf",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.M.Indexed",
       "name": "out-hold"
     },
-    "import": "from std.M.Indexed S P next use out-hold",
+    "imports": [
+      "from std.M.Indexed S P next use out-hold"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -375,16 +397,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "fd8a87732d34d5c6e929a5bd5795728efbe4233afa6963879097bbfcd4bccc7c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.M.Indexed",
       "name": "hold-out"
     },
-    "import": "from std.M.Indexed S P next use hold-out",
+    "imports": [
+      "from std.M.Indexed S P next use hold-out"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -406,16 +430,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "994d88e9909f2301b95428e92baa4c33177a116b4c310ca76c1fc9e8358388b1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.M.Indexed",
       "name": "corec-hold"
     },
-    "import": "from std.M.Indexed S P next use corec-hold",
+    "imports": [
+      "from std.M.Indexed S P next use corec-hold"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -437,16 +463,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "b242d5cc580cd1a1e1e5d2c06314355f49575ab3bf92fbe9ddff0f6bb582d8bf",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.M.Indexed",
       "name": "out-corec"
     },
-    "import": "from std.M.Indexed S P next use out-corec",
+    "imports": [
+      "from std.M.Indexed S P next use out-corec"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -469,16 +497,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "453920736cc4c2a69dcfe21d8cb711ebd03e53d2392b6b52a9df1dbddbff4416",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.M.Indexed",
       "name": "unique"
     },
-    "import": "from std.M.Indexed S P next use unique",
+    "imports": [
+      "from std.M.Indexed S P next use unique"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -502,11 +532,11 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "de92ffc357a7767074302bfdb2939b573a57b8cfd288d328430a43f324e5cd52",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.goes_on",
@@ -527,11 +557,11 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "32ad3908cf76e08906eafc1e91eff7dd7a0421c3aeb9ac46bd21f7bf3e2675f0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.out-apo",
@@ -553,16 +583,18 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "13166f74929941e4cd626f1bc40069065556463f0fe27b997879f730384c276e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.M.Indexed",
       "name": "out-apo"
     },
-    "import": "from std.M.Indexed S P next use out-apo",
+    "imports": [
+      "from std.M.Indexed S P next use out-apo"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -587,16 +619,18 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "9ed7f730daa07bc705c38354fcb34bd42d879b590a87dff6eef5a38d99818fc4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.M.Indexed",
       "name": "apo-hold"
     },
-    "import": "from std.M.Indexed S P next use apo-hold",
+    "imports": [
+      "from std.M.Indexed S P next use apo-hold"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -621,16 +655,18 @@
       "std.Logic.⊎_elim"
     ],
     "fingerprint": "4155e55b93d7a91124271df8534297809a8d7283fc846d0611242d94395a1efe",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.M.Indexed",
       "name": "apo_unique"
     },
-    "import": "from std.M.Indexed S P next use apo_unique",
+    "imports": [
+      "from std.M.Indexed S P next use apo_unique"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -655,11 +691,11 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "9301d60ed50cc45c62274322191118adc5a4eea806b720d2facb3f806dd3c627",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.coind",
@@ -680,16 +716,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "b5fc86916d39e688681a66bef21b55af217cba8659f6d7b5bdcdf0262389f8d6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.M.Indexed",
       "name": "coind"
     },
-    "import": "from std.M.Indexed S P next use coind",
+    "imports": [
+      "from std.M.Indexed S P next use coind"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -709,16 +747,18 @@
       "S"
     ],
     "fingerprint": "e343dfd9f6d1254f0984d85a1f8a49c3250c6eb018bd723c161e4aa3bb57b645",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.M.Indexed",
       "name": "M-prop"
     },
-    "import": "from std.M.Indexed S P next use M-prop",
+    "imports": [
+      "from std.M.Indexed S P next use M-prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -741,11 +781,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "396ce85702733dbc1294feb4952ae55660329eb32a381f42771ed49fa92d8733",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.Chain.hold_coh",
@@ -766,11 +806,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "ece997bc8c487696d141cfd384f2d4281ffcf781e391a878e82df8f48dfd1dc5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.Chain.co_coh",
@@ -790,11 +830,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "846a28e27a530eabc84147604fe695fc1b8d12488030babd6ff4eae9b5450856",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.Chain.cu_at",
@@ -815,11 +855,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "bd2af2b316ccab73e5d03e3a07c22061d89691de971dab9b210bdc160328a74f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.Chain.cu_coh",
@@ -844,11 +884,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "b836d4b8aba96fa7c1c3924eafde006389b5e8d7580b147380494ffd21e79dbb",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.Chain.corec-hold",
@@ -867,11 +907,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "dad13f6caa739b4c916bd7c6cfdcc87fd6af48e8581084ada03b99746fb9ce64",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.Final.al",
@@ -893,11 +933,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "a9f5cb2166e4831f8444b6147916be847ba10fc55cefe9c83e6eb9fa4a5f1823",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.Final.be",
@@ -923,11 +963,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "cace79efa11e6851d3ea1d280db88c4be9e51ef7704cb8957b8f2482582c4145",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.Final.unique",
@@ -947,11 +987,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "2766e7e0f971215a6c5229544db9378a14de11191a810c496c3187a61fb4a940",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.Lambek.glue_coh",
@@ -972,11 +1012,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "6cdce59597d25343c5e932f0fc5d9872bc57793c375e15e04183e9959087c975",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.Lambek.go_at",
@@ -996,11 +1036,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "574c0bc7309e238da888b31211fbac2566874de93d318ec0fc4542900b61c82e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.Lambek.go_coh",
@@ -1024,11 +1064,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "633bcf1e624c51925716273df47ae94464266775712624498f2242884e49bd82",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.Lambek.glue_of",
@@ -1047,11 +1087,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "6c0f14da7c1a4bf9518469aad33bb47cfb4beab6bd1c598697f1c3dd19d564d2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.Lambek.rr",
@@ -1068,11 +1108,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "f3ae0b9323eced4c1213d61631133928a5013cf6dae03c7cf88d06e4641457c1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.Lambek.qq",
@@ -1092,11 +1132,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "2b3e5a3fc48c048247814320005e2df9d8ad4d6f55ee215f8da2e193dda35474",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.Lambek.zp",
@@ -1113,11 +1153,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "df9ad81c6105431ca594e016b2b540ee5dada2ad29c7adbe7c4bea92614b63ff",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.Lambek.zp-zc",
@@ -1136,11 +1176,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "020b850230ba51f5a23b29baba924422cb231f8ab574424877c3047243031d30",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.Lambek.out-hold",
@@ -1159,11 +1199,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "c2ab472a29f8c3a211639089698fb054ab933ed38e823d074a9789c272d63165",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.Lambek.hg_at",
@@ -1186,11 +1226,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "937d3a03ce1a7eb9c09f3f23a9d5d9878fc7746ac113bc01fc00516cc7f7c331",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.Lambek.hg_coh",
@@ -1218,11 +1258,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "61713ae8093acf0740077e9403962bc853fd09308009f51382de2fd9ca8c56f4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.M.Indexed.Lambek.hold-out",
@@ -1240,10 +1280,10 @@
       "std.Path.≡"
     ],
     "fingerprint": "04dc10a553297201c42c22bca4f14ee59648b76d9c05eca265a78afabe09539c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   }
 ]

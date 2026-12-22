@@ -20,16 +20,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "e31d17b00344e42a20f1bfdd842d878c9d57842eb60230ac058125fd865dd233",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Value",
       "name": "of_order_poly"
     },
-    "import": "from solver.Value use of_order_poly",
+    "imports": [
+      "from solver.Value use of_order_poly"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -55,16 +57,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "cdf9fbdeaa407e7a22d31f83ab0e204d793b90acf310654c4136b6be55723310",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Value",
       "name": "of_order"
     },
-    "import": "from solver.Value use of_order",
+    "imports": [
+      "from solver.Value use of_order"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -90,11 +94,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "2d3be26cff5e76eb96c755a6789472a1212ed30b8d5833a6ec76951d599deda0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Value.regroup_mul",
@@ -114,11 +118,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "edf5711803ecf159ade4863e7d57eb7b829b960acbcce530cb64432299606218",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Value.regroup_add",
@@ -138,11 +142,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "cfdfd38bd3e7e7b31b85a3f2ca60bd343c09676ee0906e06058e045d6793c876",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Value.mono-merge",
@@ -171,11 +175,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "c89a8cc854825f6e300c89b22d7b0fdf0412124329ba7d72e89a2f7fc952b51a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Value.value-merge",
@@ -201,11 +205,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "b4b5f138ce3c1134c7863d9be4d977b8909131276970addce4928d0213902393",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Value.value-constant",
@@ -226,16 +230,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "0cfa393be07d5c1399d5eb7cfef2cb01ef011d499e3403e2c72bbe7fe11ab7db",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Value",
       "name": "value-constant"
     },
-    "import": "from solver.Value use value-constant",
+    "imports": [
+      "from solver.Value use value-constant"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -260,11 +266,11 @@
       "𝟙"
     ],
     "fingerprint": "fbeb479a03dd710072e44ddde2e31262499fd0605888b0397cb9df54304c64e4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Value.value-atom",
@@ -287,16 +293,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "ee197e027fa7fccb5d6f4cd3115db83cf4bb76a381a79e3cb69d046ef46ddb1e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Value",
       "name": "value-atom"
     },
-    "import": "from solver.Value use value-atom",
+    "imports": [
+      "from solver.Value use value-atom"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -322,11 +330,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "bbbb3e9fa01d4216afcdf56dcbff71ebd7cb00e5f55e9970ee82cd2d4e1e8c18",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Value.powers",
@@ -349,11 +357,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "fe8491833ec716ac31d112951366a22542a2d7ab39a63744c96434ed620706db",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Value.ones",
@@ -374,11 +382,11 @@
       "𝟙"
     ],
     "fingerprint": "bc779c2854dda36686fb209fdc577950bdc8721473c010a7431bf5d4732bfda8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Value.prime-to",
@@ -403,11 +411,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "5f2f50c157039cbe48574764c589752cf549fe4ce9261b0d10cc415b398de9d8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Value.primes-to",
@@ -433,11 +441,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "3f15659be6bec8562be01e3e9040d4ed6585072c1b23eddf5a3c665ebea65ef9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Value.number-to",
@@ -462,11 +470,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "8aea69e86cf33c0cee33eb47225329b94abeec7a1eaf17b339c2cdce0a15b134",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Value.even",
@@ -489,11 +497,11 @@
       "𝟙"
     ],
     "fingerprint": "e3a190570415d5df89efed8c8529548fdf493184d6354ef9f7b848bf0a24be9d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Value.mono-signed",
@@ -524,11 +532,11 @@
       "𝟙"
     ],
     "fingerprint": "db6f29253722df3d5f3f26e7ba9bf6b5f12892e167c55864990ee962046fd131",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Value.mono-tidy",
@@ -550,11 +558,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "e875ff353605b8b4ce36bcf2c03225f407300d37fef438256b93dcc814b93bb8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Value.value-tidy",
@@ -576,16 +584,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "76174b8ec4950e8d711a9e5bd3e04c3383f00e473013b9ab7aec4a6b49c0ccf6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Value",
       "name": "value-tidy"
     },
-    "import": "from solver.Value use value-tidy",
+    "imports": [
+      "from solver.Value use value-tidy"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }

@@ -42,16 +42,16 @@ test("empty results suggest a specific next query", () => {
 
 test("hidden and family hits point to their checked registry import", () => {
   for (const card of cards) {
-    if (card.home !== "registry") continue;
-    const expected = { id: card.id, imports: [card.import] };
+    if (card.kind !== "rattle-lemmas") continue;
+    const expected = { id: card.id, imports: card.imports };
     for (const name of [card.family, card.copiedFrom]) {
       if (name) assert.deepEqual(search({ name }).results[0].instead, expected, name);
     }
   }
-  const copy = cards.find(c => c.home === "registry" && c.copiedFrom);
-  assert.ok(copy && copy.home === "registry");
+  const copy = cards.find(c => c.kind === "rattle-lemmas" && c.copiedFrom);
+  assert.ok(copy && copy.kind === "rattle-lemmas");
   const hidden = cards.find(c => c.id === copy.copiedFrom)!;
-  for (const changed of [{ ...copy, checked: {} }, { ...copy, fingerprint: "different" }]) {
+  for (const changed of [{ ...copy, checked: false }, { ...copy, fingerprint: "different" }]) {
     const lookup = createSearch([changed, hidden]);
     assert.equal(lookup({ name: hidden.id }).results[0].instead, undefined);
   }

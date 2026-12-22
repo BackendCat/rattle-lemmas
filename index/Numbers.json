@@ -14,16 +14,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "06caa93c3b8337c5b0827af2de3d4e5e03a2a3d4727c89b261108e65fa6e8d76",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Numbers.F",
       "name": "of_compare"
     },
-    "import": "from solver.Numbers.F use of_compare",
+    "imports": [
+      "from solver.Numbers.F use of_compare"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -48,11 +50,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "7c0ad5beb68575f0d40620b1f9d2c4eed9195551da1a2e42d2c1363e8aeb4c94",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Numbers.F.cast-divided",
@@ -76,11 +78,11 @@
       "𝟘"
     ],
     "fingerprint": "2890e2282851c66b7706ddedae2867909603a4189a9dd23faf4f61a1fc5b75f7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Numbers.F.cast-lowest",
@@ -103,11 +105,11 @@
       "𝟘"
     ],
     "fingerprint": "95b5c87b4efadd637216bc03dcb97f0025bc56bf597cea9301bb9aeff5034a6f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Numbers.N.of_is_zero",
@@ -125,16 +127,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "d6156fe8caa9ab16d5b8b2371894c944b776c9d7cfff30f5bf298a4ee3dbb458",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Numbers.N",
       "name": "of_is_zero"
     },
-    "import": "from solver.Numbers.N use of_is_zero",
+    "imports": [
+      "from solver.Numbers.N use of_is_zero"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -155,11 +159,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "cacedf5c30cc14f4417825031a799502bcefa934daccf34fd53e11c3266bfce3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Numbers.N.product-factors",
@@ -177,16 +181,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "d690362f8749169a6b2d2a29e526edd8c100834d0655f81aa665a4da79638546",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Numbers.N",
       "name": "product-factors"
     },
-    "import": "from solver.Numbers.N use product-factors",
+    "imports": [
+      "from solver.Numbers.N use product-factors"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -206,16 +212,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "c8a8e7c2b62948ffd10cb8a9fcb9f88a2783a3790b5571d7e09b4c59d73a50e8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Numbers.N",
       "name": "of_compare"
     },
-    "import": "from solver.Numbers.N use of_compare",
+    "imports": [
+      "from solver.Numbers.N use of_compare"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -237,11 +245,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "df663b82ea989dd26e0080925beef7fc7254571f90118eb5731ca031cdcd663e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Numbers.Q.of_compare",
@@ -258,16 +266,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "91b13cd222beb7d42d4b165afd96e844311d27523b77a5c373f53bf26cf682b8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Numbers.Q",
       "name": "of_compare"
     },
-    "import": "from solver.Numbers.Q use of_compare",
+    "imports": [
+      "from solver.Numbers.Q use of_compare"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -288,16 +298,18 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "8f1746b431514b09b8448a70ff644b3d53a95cac989714ebfc8014d58225c6a1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Numbers.Q",
       "name": "gcd-dvd"
     },
-    "import": "from solver.Numbers.Q use gcd-dvd",
+    "imports": [
+      "from solver.Numbers.Q use gcd-dvd"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -318,16 +330,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "f736b84f4d9f82528c3189ceeb81ff66ca9c1467e88058112249e281cacd1e17",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Numbers.Q",
       "name": "suc-pred-mul"
     },
-    "import": "from solver.Numbers.Q use suc-pred-mul",
+    "imports": [
+      "from solver.Numbers.Q use suc-pred-mul"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -348,16 +362,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "46497965a739e5acbeda489d199883905dec02580d0cdbf618581cd6d3989340",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Numbers.Q",
       "name": "suc-pred-mul-suc"
     },
-    "import": "from solver.Numbers.Q use suc-pred-mul-suc",
+    "imports": [
+      "from solver.Numbers.Q use suc-pred-mul-suc"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -379,16 +395,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "4f64aa8206db6cec5ce05b39e712a18c4bbe24a200cf0ef45a78066c3cb3c759",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Numbers.Q",
       "name": "cast-of_int"
     },
-    "import": "from solver.Numbers.Q use cast-of_int",
+    "imports": [
+      "from solver.Numbers.Q use cast-of_int"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -413,11 +431,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "abd07d6b6d96423a20e81098aefcf99fdb2750d2d0838ebe893d849a73bf6caa",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Numbers.Q.cast-divided",
@@ -443,11 +461,11 @@
       "𝟘"
     ],
     "fingerprint": "ea60700c1dff76ea275f0492a3316e75c5ab2c0df370f598a6baeae40b9be044",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Numbers.Q.cast-across",
@@ -472,11 +490,11 @@
       "𝟘"
     ],
     "fingerprint": "02f69b6e89934ab541b8454aaeb872adc6a4940d0784389eb92ea8de61bff72c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Numbers.Q.recip-frac",
@@ -498,11 +516,11 @@
       "𝟘"
     ],
     "fingerprint": "ef32872c473aa47da55de0711b78cc25f91c7ee8bbe39fead6e013f8d88d98f0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Numbers.Z.of_is_zero",
@@ -521,16 +539,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "626e82bdb556ddff7b9efb9ee52893701bbf122bdb2a5731284dbd1bf7e917c3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Numbers.Z",
       "name": "of_is_zero"
     },
-    "import": "from solver.Numbers.Z use of_is_zero",
+    "imports": [
+      "from solver.Numbers.Z use of_is_zero"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -550,16 +570,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "9343362b096c8714a44140eda4d9ec3fa9444f94cb503a7c1265a98f9fb29557",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Numbers.Z",
       "name": "of_compare"
     },
-    "import": "from solver.Numbers.Z use of_compare",
+    "imports": [
+      "from solver.Numbers.Z use of_compare"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -584,11 +606,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "d7112d29133635ce09f269ed1d196e7b426b4c48d5663df5eeb7a12be38a07c0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Numbers.Z.apart",
@@ -608,10 +630,10 @@
       "𝟘"
     ],
     "fingerprint": "4966e8b4e4f8cd3a1aac6635f14c709a3821e8cbe1e0959cb839c254e2b46501",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   }
 ]

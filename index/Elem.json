@@ -1,6 +1,6 @@
 [
   {
-    "id": "elem.is_found",
+    "id": "rattle_lemmas.Elem.is_found",
     "name": "is_found",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
@@ -15,21 +15,21 @@
       "std.Path.≡"
     ],
     "fingerprint": "9238fbd6addb292877e4ee729c427987083a78a3867db48714eedcd38694c32f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "home": "registry",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "kind": "rattle-lemmas",
     "family": "family.1",
     "copiedFrom": "Rattle.core.crate.proofs.Numbers.Elementary.Proofs.Lanes.Lists.is_found",
     "publicRoute": {
       "module": "rattle_lemmas.Elem",
       "name": "is_found"
     },
-    "import": "from rattle_lemmas.Elem use is_found",
+    "imports": [
+      "from rattle_lemmas.Elem use is_found"
+    ],
     "mount": {
       "rattle_lemmas": "."
     },
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "sources": [
       {
         "repo": "anthropics/rattle",
@@ -181,7 +181,7 @@
           "RattleGenerated.Prelude.≡"
         ],
         "fingerprint": "acc029e342d63422101d9d352e39ff19a5f9f40911c5e91c20e34a2612b6f86e",
-        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
         "sources": [
           {
             "repo": "bigthonk/exograph",
@@ -227,9 +227,7 @@
           }
         ],
         "also_proved_by": 4,
-        "checked": {
-          "3237c14": "accepted"
-        },
+        "checked": true,
         "imports": [
           "from RattleGenerated.Prelude use List, Some, ℕ, ◌≡◌",
           "from native.List use get_elem?, get_or",
@@ -243,13 +241,12 @@
           "hyp4"
         ],
         "proof": "grind (is_found)",
-        "home": "registry",
-        "target": "elem.is_found",
+        "kind": "rattle-lemmas",
+        "target": "rattle_lemmas.Elem.is_found",
         "publicRoute": {
           "module": "rattle_lemmas.Elem",
           "name": "is_found"
         },
-        "import": "from rattle_lemmas.Elem use is_found",
         "mount": {
           "RattleGenerated": "rattle/logic/generated",
           "native": "antt/lib/native",
@@ -270,7 +267,7 @@
           "std.Path.≡"
         ],
         "fingerprint": "f490c614721d203356922a7d959a94721a6a74aa0f319fdc81678fb38bea02dd",
-        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
         "sources": [
           {
             "repo": "JackDanger/danger",
@@ -302,9 +299,7 @@
           }
         ],
         "also_proved_by": 3,
-        "checked": {
-          "3237c14": "accepted"
-        },
+        "checked": true,
         "imports": [
           "from std.List use List",
           "from native.List use get_elem?, get_or",
@@ -321,13 +316,12 @@
           "hyp4"
         ],
         "proof": "grind (is_found)",
-        "home": "registry",
-        "target": "elem.is_found",
+        "kind": "rattle-lemmas",
+        "target": "rattle_lemmas.Elem.is_found",
         "publicRoute": {
           "module": "rattle_lemmas.Elem",
           "name": "is_found"
         },
-        "import": "from rattle_lemmas.Elem use is_found",
         "mount": {
           "std": "antt/lib",
           "native": "antt/lib/native",
@@ -348,7 +342,7 @@
           "std.Path.≡"
         ],
         "fingerprint": "4e9781a12913768e70c9efdfa2e6e3565d5aaa315afb0fedcb2bd0b7acc820b6",
-        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
         "sources": [
           {
             "repo": "ZW471/ml-with-rattle",
@@ -366,9 +360,7 @@
           }
         ],
         "also_proved_by": 2,
-        "checked": {
-          "3237c14": "accepted"
-        },
+        "checked": true,
         "imports": [
           "from std.List use List",
           "from native.List use get_elem?, get_or",
@@ -385,13 +377,12 @@
           "hyp4"
         ],
         "proof": "grind (is_found)",
-        "home": "registry",
-        "target": "elem.is_found",
+        "kind": "rattle-lemmas",
+        "target": "rattle_lemmas.Elem.is_found",
         "publicRoute": {
           "module": "rattle_lemmas.Elem",
           "name": "is_found"
         },
-        "import": "from rattle_lemmas.Elem use is_found",
         "mount": {
           "std": "antt/lib",
           "native": "antt/lib/native",
@@ -412,7 +403,7 @@
           "std.Path.≡"
         ],
         "fingerprint": "9276de982ef8e3e7d966cafcafebd28e5e97fdcdcba4ea8b1b4f302c413fa821",
-        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
         "sources": [
           {
             "repo": "ZW471/ml-with-rattle",
@@ -437,9 +428,7 @@
           }
         ],
         "also_proved_by": 2,
-        "checked": {
-          "3237c14": "accepted"
-        },
+        "checked": true,
         "imports": [
           "from std.List use List",
           "from native.List use get_elem?, get_or",
@@ -456,13 +445,12 @@
           "hyp4"
         ],
         "proof": "grind (is_found)",
-        "home": "registry",
-        "target": "elem.is_found",
+        "kind": "rattle-lemmas",
+        "target": "rattle_lemmas.Elem.is_found",
         "publicRoute": {
           "module": "rattle_lemmas.Elem",
           "name": "is_found"
         },
-        "import": "from rattle_lemmas.Elem use is_found",
         "mount": {
           "std": "antt/lib",
           "native": "antt/lib/native",
@@ -483,7 +471,7 @@
           "RattleGenerated.Prelude.≡"
         ],
         "fingerprint": "b2563153ae5904687090786f7e59a57f6363eb2019ddf01681af8ec1f4c93fd9",
-        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
         "sources": [
           {
             "repo": "bigthonk/exograph",
@@ -501,9 +489,7 @@
           }
         ],
         "also_proved_by": 2,
-        "checked": {
-          "3237c14": "accepted"
-        },
+        "checked": true,
         "imports": [
           "from RattleGenerated.Prelude use List, Some, ℕ, ◌≡◌",
           "from native.List use get_elem?, get_or",
@@ -517,13 +503,12 @@
           "hyp4"
         ],
         "proof": "grind (is_found)",
-        "home": "registry",
-        "target": "elem.is_found",
+        "kind": "rattle-lemmas",
+        "target": "rattle_lemmas.Elem.is_found",
         "publicRoute": {
           "module": "rattle_lemmas.Elem",
           "name": "is_found"
         },
-        "import": "from rattle_lemmas.Elem use is_found",
         "mount": {
           "RattleGenerated": "rattle/logic/generated",
           "native": "antt/lib/native",
@@ -544,7 +529,7 @@
           "std.Path.≡"
         ],
         "fingerprint": "c19d063641f537854ddcb45cb4115ea11c4502811bf56afe39bc47362f9482ce",
-        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
         "sources": [
           {
             "repo": "crutcher/jattle",
@@ -569,9 +554,7 @@
           }
         ],
         "also_proved_by": 2,
-        "checked": {
-          "3237c14": "accepted"
-        },
+        "checked": true,
         "imports": [
           "from std.List use List",
           "from native.List use get_elem?, get_or",
@@ -587,13 +570,12 @@
           "hyp3"
         ],
         "proof": "grind (is_found)",
-        "home": "registry",
-        "target": "elem.is_found",
+        "kind": "rattle-lemmas",
+        "target": "rattle_lemmas.Elem.is_found",
         "publicRoute": {
           "module": "rattle_lemmas.Elem",
           "name": "is_found"
         },
-        "import": "from rattle_lemmas.Elem use is_found",
         "mount": {
           "std": "antt/lib",
           "native": "antt/lib/native",
@@ -603,7 +585,7 @@
     ]
   },
   {
-    "id": "elem.at_dropped",
+    "id": "rattle_lemmas.Elem.at_dropped",
     "name": "at_dropped",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
@@ -618,21 +600,21 @@
       "std.Path.≡"
     ],
     "fingerprint": "ad1166afcd67b3a08c4d530a248d0c66372925cecbe8a44b6891556b97d204e4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "home": "registry",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "kind": "rattle-lemmas",
     "family": "family.11",
     "copiedFrom": "Rattle.std.crate.proofs.Collections.Deque.Lists.at_dropped",
     "publicRoute": {
       "module": "rattle_lemmas.Elem",
       "name": "at_dropped"
     },
-    "import": "from rattle_lemmas.Elem use at_dropped",
+    "imports": [
+      "from rattle_lemmas.Elem use at_dropped"
+    ],
     "mount": {
       "rattle_lemmas": "."
     },
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "sources": [
       {
         "repo": "anthropics/rattle",
@@ -714,7 +696,7 @@
           "std.Path.≡"
         ],
         "fingerprint": "237c62fceb302788a7d2dc933400efa63e9e4558e75f91c7a59b5f06f12d4cc9",
-        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
         "sources": [
           {
             "repo": "bigthonk/exograph",
@@ -732,9 +714,7 @@
           }
         ],
         "also_proved_by": 2,
-        "checked": {
-          "3237c14": "accepted"
-        },
+        "checked": true,
         "imports": [
           "from Prim.Native.Nat use ◌+◌, ℕ",
           "from std.List use List",
@@ -748,13 +728,12 @@
           "k"
         ],
         "proof": "grind (at_dropped)",
-        "home": "registry",
-        "target": "elem.at_dropped",
+        "kind": "rattle-lemmas",
+        "target": "rattle_lemmas.Elem.at_dropped",
         "publicRoute": {
           "module": "rattle_lemmas.Elem",
           "name": "at_dropped"
         },
-        "import": "from rattle_lemmas.Elem use at_dropped",
         "mount": {
           "std": "antt/lib",
           "native": "antt/lib/native",
@@ -764,7 +743,7 @@
     ]
   },
   {
-    "id": "elem.in_second",
+    "id": "rattle_lemmas.Elem.in_second",
     "name": "in_second",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
@@ -781,21 +760,21 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "ffb22af2f766bf95a7018608b4dbee07baf420712685e8536e2b559fccf3deca",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "home": "registry",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "kind": "rattle-lemmas",
     "family": "family.103",
     "copiedFrom": "Rattle.core.crate.proofs.Numbers.Simd.Moves.in_second",
     "publicRoute": {
       "module": "rattle_lemmas.Elem",
       "name": "in_second"
     },
-    "import": "from rattle_lemmas.Elem use in_second",
+    "imports": [
+      "from rattle_lemmas.Elem use in_second"
+    ],
     "mount": {
       "rattle_lemmas": "."
     },
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "sources": [
       {
         "repo": "anthropics/rattle",
@@ -829,7 +808,7 @@
     "also_proved_by": 3
   },
   {
-    "id": "elem.same_lists",
+    "id": "rattle_lemmas.Elem.same_lists",
     "name": "same_lists",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
@@ -844,21 +823,21 @@
       "std.Path.≡"
     ],
     "fingerprint": "390d0978fb6807a959424e48f938805c492a3e40e19bed700da8c0a46b9f8d1d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "home": "registry",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "kind": "rattle-lemmas",
     "family": "family.50",
     "copiedFrom": "Rattle.std.crate.proofs.Collections.Linked.Nodes.same_lists",
     "publicRoute": {
       "module": "rattle_lemmas.Elem",
       "name": "same_lists"
     },
-    "import": "from rattle_lemmas.Elem use same_lists",
+    "imports": [
+      "from rattle_lemmas.Elem use same_lists"
+    ],
     "mount": {
       "rattle_lemmas": "."
     },
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "sources": [
       {
         "repo": "anthropics/rattle",
@@ -899,7 +878,7 @@
     "also_proved_by": 4
   },
   {
-    "id": "elem.last_of",
+    "id": "rattle_lemmas.Elem.last_of",
     "name": "last_of",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
@@ -916,21 +895,21 @@
       "std.Path.≡"
     ],
     "fingerprint": "c5edcca5cc869acdf4897ee70dd85a4dce604f172168112da3a1a9995f0fcf66",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "home": "registry",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "kind": "rattle-lemmas",
     "family": "family.162",
     "copiedFrom": "Rattle.core.crate.proofs.Values.Text.Lines.last_of",
     "publicRoute": {
       "module": "rattle_lemmas.Elem",
       "name": "last_of"
     },
-    "import": "from rattle_lemmas.Elem use last_of",
+    "imports": [
+      "from rattle_lemmas.Elem use last_of"
+    ],
     "mount": {
       "rattle_lemmas": "."
     },
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "sources": [
       {
         "repo": "anthropics/rattle",
@@ -957,7 +936,7 @@
     "also_proved_by": 2
   },
   {
-    "id": "elem.alike",
+    "id": "rattle_lemmas.Elem.alike",
     "name": "alike",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
@@ -972,21 +951,21 @@
       "std.Path.≡"
     ],
     "fingerprint": "f2995982595f0246ca101ef9042794a9ac33f7fb90c1239e02422f876d80eca2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "home": "registry",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "kind": "rattle-lemmas",
     "family": "family.195",
     "copiedFrom": "Rattle.core.crate.proofs.Sequences.Slice.ByWords.Sameness.alike",
     "publicRoute": {
       "module": "rattle_lemmas.Elem",
       "name": "alike"
     },
-    "import": "from rattle_lemmas.Elem use alike",
+    "imports": [
+      "from rattle_lemmas.Elem use alike"
+    ],
     "mount": {
       "rattle_lemmas": "."
     },
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "sources": [
       {
         "repo": "anthropics/rattle",
@@ -1013,7 +992,7 @@
     "also_proved_by": 2
   },
   {
-    "id": "elem.at_map",
+    "id": "rattle_lemmas.Elem.at_map",
     "name": "at_map",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
@@ -1028,21 +1007,21 @@
       "std.Path.≡"
     ],
     "fingerprint": "2af9c0d94ce56bafd4ba79ad17e572a89be618ee573654e81dfb2d3bb027c34e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "home": "registry",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "kind": "rattle-lemmas",
     "family": "family.90",
     "copiedFrom": "Rattle.core.crate.proofs.Numbers.Simd.Floats.at_map",
     "publicRoute": {
       "module": "rattle_lemmas.Elem",
       "name": "at_map"
     },
-    "import": "from rattle_lemmas.Elem use at_map",
+    "imports": [
+      "from rattle_lemmas.Elem use at_map"
+    ],
     "mount": {
       "rattle_lemmas": "."
     },
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "sources": [
       {
         "repo": "anthropics/rattle",
@@ -1089,7 +1068,7 @@
           "std.Path.≡"
         ],
         "fingerprint": "5dc25473fb9cb30ea76b539e53e2e26f3cd0b2c0263c45cf21b31d91f5c4944e",
-        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
         "sources": [
           {
             "repo": "JackDanger/danger",
@@ -1107,9 +1086,7 @@
           }
         ],
         "also_proved_by": 2,
-        "checked": {
-          "3237c14": "accepted"
-        },
+        "checked": true,
         "imports": [
           "from std.List use List, map",
           "from native.List use get_elem?",
@@ -1125,13 +1102,12 @@
           "hyp3"
         ],
         "proof": "grind (at_map)",
-        "home": "registry",
-        "target": "elem.at_map",
+        "kind": "rattle-lemmas",
+        "target": "rattle_lemmas.Elem.at_map",
         "publicRoute": {
           "module": "rattle_lemmas.Elem",
           "name": "at_map"
         },
-        "import": "from rattle_lemmas.Elem use at_map",
         "mount": {
           "std": "antt/lib",
           "native": "antt/lib/native",
@@ -1152,7 +1128,7 @@
           "RattleGenerated.Prelude.≡"
         ],
         "fingerprint": "608a3e7f3c13afb1d5dff3c41bf8d243c5db83b5eb71968648993330cf1f95ac",
-        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
         "sources": [
           {
             "repo": "mikekelly/rattle-mldsa",
@@ -1170,9 +1146,7 @@
           }
         ],
         "also_proved_by": 2,
-        "checked": {
-          "3237c14": "accepted"
-        },
+        "checked": true,
         "imports": [
           "from RattleGenerated.Prelude use List, Some, ℕ, ◌≡◌",
           "from native.List use get_elem?",
@@ -1187,13 +1161,12 @@
           "hyp4"
         ],
         "proof": "grind (at_map)",
-        "home": "registry",
-        "target": "elem.at_map",
+        "kind": "rattle-lemmas",
+        "target": "rattle_lemmas.Elem.at_map",
         "publicRoute": {
           "module": "rattle_lemmas.Elem",
           "name": "at_map"
         },
-        "import": "from rattle_lemmas.Elem use at_map",
         "mount": {
           "RattleGenerated": "rattle/logic/generated",
           "native": "antt/lib/native",
@@ -1204,7 +1177,7 @@
     ]
   },
   {
-    "id": "elem.ends_with",
+    "id": "rattle_lemmas.Elem.ends_with",
     "name": "ends_with",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
@@ -1222,21 +1195,21 @@
       "std.Path.≡"
     ],
     "fingerprint": "b4476d08f75a6b493bd94cbe4af74e25d62596394375665a7f9286100dae9251",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "home": "registry",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "kind": "rattle-lemmas",
     "family": "family.111",
     "copiedFrom": "Rattle.core.crate.proofs.Values.Text.Lines.ends_with",
     "publicRoute": {
       "module": "rattle_lemmas.Elem",
       "name": "ends_with"
     },
-    "import": "from rattle_lemmas.Elem use ends_with",
+    "imports": [
+      "from rattle_lemmas.Elem use ends_with"
+    ],
     "mount": {
       "rattle_lemmas": "."
     },
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "sources": [
       {
         "repo": "anthropics/rattle",
@@ -1270,7 +1243,7 @@
     "also_proved_by": 3
   },
   {
-    "id": "elem.after_set",
+    "id": "rattle_lemmas.Elem.after_set",
     "name": "after_set",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
@@ -1285,21 +1258,21 @@
       "std.Path.≡"
     ],
     "fingerprint": "2e55ac3979603cc1fcde4396cd8843784af6a8c0d42ecdd0989319d90095314d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "home": "registry",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "kind": "rattle-lemmas",
     "family": "family.163",
     "copiedFrom": "Rattle.std.crate.proofs.Collections.Deque.Editing.after_set",
     "publicRoute": {
       "module": "rattle_lemmas.Elem",
       "name": "after_set"
     },
-    "import": "from rattle_lemmas.Elem use after_set",
+    "imports": [
+      "from rattle_lemmas.Elem use after_set"
+    ],
     "mount": {
       "rattle_lemmas": "."
     },
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "sources": [
       {
         "repo": "anthropics/rattle",

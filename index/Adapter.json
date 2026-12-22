@@ -17,16 +17,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "bd5c877d8f9d8a52a9254db515ad92733bb560b36eed3397c1caeddfc8952fe0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver_examples.Adapter",
       "name": "char_zero"
     },
-    "import": "from solver_examples.Adapter {ℓ} {R = R} use char_zero",
+    "imports": [
+      "from solver_examples.Adapter {ℓ} {R = R} use char_zero"
+    ],
     "mount": {
       "solver_examples": "antt/lib/solver/examples"
     }
@@ -46,16 +48,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "1aa6266ce365bf01a5bfa9790c35a52a5df2b409460cd7f2ec911041b27a0cf1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver_examples.Adapter",
       "name": "nsmul-eq"
     },
-    "import": "from solver_examples.Adapter {ℓ} {R = R} use nsmul-eq",
+    "imports": [
+      "from solver_examples.Adapter {ℓ} {R = R} use nsmul-eq"
+    ],
     "mount": {
       "solver_examples": "antt/lib/solver/examples"
     }

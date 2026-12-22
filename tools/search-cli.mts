@@ -34,7 +34,7 @@ Exit codes: ${exits.map((text, code) => code + " " + text).join(", ")}`;
 
 function format(item: ReturnType<typeof fields> & { examples: string[] }) {
   const { id, kind, checked, statement, imports, examples, instead } = item;
-  const note = checked ? ", checked" : kind === "upstream" ? ", import not tried here" : ", no public import";
+  const note = checked ? ", checked" : kind === "rattle" ? ", import not tried here" : ", no public import";
   return [id + "   " + kind + note, "  " + (statement ?? "See the source for the statement."),
     ...(!examples.length ? imports.map(line => "  " + line) : examples.map(text => "\n" + text)),
     ...(instead ? ["  Use " + instead.id + " instead.", ...instead.imports.map(line => "  " + line)] : [])].join("\n");

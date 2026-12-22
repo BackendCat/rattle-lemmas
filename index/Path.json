@@ -11,16 +11,18 @@
       "≡"
     ],
     "fingerprint": "016d83129c0316d22d15b9a353d2bc3b35a828ed449afeae132ed89ca8d660db",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "refl"
     },
-    "import": "from std.Path use refl",
+    "imports": [
+      "from std.Path use refl"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -37,16 +39,18 @@
       "≡"
     ],
     "fingerprint": "a90cc45f09cd0b562cce3a5f8d137af9a523276f4cd01a5b101303a31ec67cd3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "sym"
     },
-    "import": "from std.Path use sym",
+    "imports": [
+      "from std.Path use sym"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -63,16 +67,18 @@
       "≡"
     ],
     "fingerprint": "a90cc45f09cd0b562cce3a5f8d137af9a523276f4cd01a5b101303a31ec67cd3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "sym'"
     },
-    "import": "from std.Path use sym'",
+    "imports": [
+      "from std.Path use sym'"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -89,16 +95,18 @@
       "≡"
     ],
     "fingerprint": "88a97788d857f6c377c405a1e8902ebd62d331b80d091c6d9ba15bbfe0484910",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "◌∙◌"
     },
-    "import": "from std.Path use ◌∙◌",
+    "imports": [
+      "from std.Path use ◌∙◌"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -115,16 +123,18 @@
       "≡"
     ],
     "fingerprint": "202c02912717280d565861655588075f2b7b9880255ec08202d42ecc8903670d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "◌∙⁻¹◌"
     },
-    "import": "from std.Path use ◌∙⁻¹◌",
+    "imports": [
+      "from std.Path use ◌∙⁻¹◌"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -141,16 +151,18 @@
       "≡"
     ],
     "fingerprint": "2e7292467b6d454becf96192b66b8637b7bf4eea783fd373a3bb04d99a5be231",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "ap"
     },
-    "import": "from std.Path use ap",
+    "imports": [
+      "from std.Path use ap"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -167,16 +179,18 @@
       "≡"
     ],
     "fingerprint": "bc8c38610ec03d02c638388ab06f1a3c23616ed2e0479fc6fd068e7499fe74d7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "ap₂"
     },
-    "import": "from std.Path use ap₂",
+    "imports": [
+      "from std.Path use ap₂"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -193,16 +207,18 @@
       "≡"
     ],
     "fingerprint": "04cb8cef8c9ff6754861c6dacd72f0319c09312eabc81abec79bc9bb101013f2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "fun_ext"
     },
-    "import": "from std.Path use fun_ext",
+    "imports": [
+      "from std.Path use fun_ext"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -219,16 +235,18 @@
       "≡"
     ],
     "fingerprint": "18da624cbe0d5a98af5be8f916da331c51653c275199dcc4287bc66c5aed965d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "fun_ext⁻"
     },
-    "import": "from std.Path use fun_ext⁻",
+    "imports": [
+      "from std.Path use fun_ext⁻"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -247,16 +265,18 @@
       "≡"
     ],
     "fingerprint": "100f156fb708a2ad711a325e8669e682fe56cc4e0b300ebc9eb1cfcbe1ef6490",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "Σ_path"
     },
-    "import": "from std.Path use Σ_path",
+    "imports": [
+      "from std.Path use Σ_path"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -274,16 +294,18 @@
       "≡"
     ],
     "fingerprint": "40dd4d2cdeae63358847b079354679df152493f924f6a56e9f1745278ae8f697",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "fst_path"
     },
-    "import": "from std.Path use fst_path",
+    "imports": [
+      "from std.Path use fst_path"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -302,16 +324,18 @@
       "≡"
     ],
     "fingerprint": "c0ae777120e244548e28f4c1752894c1b400141bcff64ae973c8a6040603fc15",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "transport_refl"
     },
-    "import": "from std.Path use transport_refl",
+    "imports": [
+      "from std.Path use transport_refl"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -330,16 +354,18 @@
       "≡"
     ],
     "fingerprint": "53f9cb1732658e56a6c2827d10f9c68f633faaeecef43d38fe36ab1ed01e4c91",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "subst_refl"
     },
-    "import": "from std.Path use subst_refl",
+    "imports": [
+      "from std.Path use subst_refl"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -358,16 +384,18 @@
       "≡"
     ],
     "fingerprint": "f0ab64327ac65e5c877b284af09e5312774e8e0d9f85c5b2a44de887d86f723b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "subst⁻¹_refl"
     },
-    "import": "from std.Path use subst⁻¹_refl",
+    "imports": [
+      "from std.Path use subst⁻¹_refl"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -388,16 +416,18 @@
       "𝕀"
     ],
     "fingerprint": "696ae7fb45b511e045a63131d0d2bf2558715ebcc0558cd072fe4b733c370fc5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "coe-coe"
     },
-    "import": "from std.Path use coe-coe",
+    "imports": [
+      "from std.Path use coe-coe"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -416,16 +446,18 @@
       "≡"
     ],
     "fingerprint": "2d01e6afab89bb6cbdbb1e0a1ee9c88af80a85c211334cf326f7077572d54585",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "transport⁻¹-transport"
     },
-    "import": "from std.Path use transport⁻¹-transport",
+    "imports": [
+      "from std.Path use transport⁻¹-transport"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -444,16 +476,18 @@
       "≡"
     ],
     "fingerprint": "df015aad115a58c84d561d4411cc7faf37311164da7d3de96be16d2d2b91dff8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "transport-transport⁻¹"
     },
-    "import": "from std.Path use transport-transport⁻¹",
+    "imports": [
+      "from std.Path use transport-transport⁻¹"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -472,16 +506,18 @@
       "≡"
     ],
     "fingerprint": "ec436cfae32a8e981cc60a6884359e6f406735366b4ee83b2e57489bd1530cca",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "subst⁻¹-subst"
     },
-    "import": "from std.Path use subst⁻¹-subst",
+    "imports": [
+      "from std.Path use subst⁻¹-subst"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -500,16 +536,18 @@
       "≡"
     ],
     "fingerprint": "1f3f42434109f099ed6ff4f3474960dcc170f16ab4781090463cae90b17c54c4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "subst-subst⁻¹"
     },
-    "import": "from std.Path use subst-subst⁻¹",
+    "imports": [
+      "from std.Path use subst-subst⁻¹"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -528,16 +566,18 @@
       "≡"
     ],
     "fingerprint": "d5de79a0448b90f91bdfeb6a433ee25df99a57f9f596a5993b264f3598ac065b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "∙_refl"
     },
-    "import": "from std.Path use ∙_refl",
+    "imports": [
+      "from std.Path use ∙_refl"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -556,16 +596,18 @@
       "≡"
     ],
     "fingerprint": "a6cd66fe2b4b4706d1dc0360891c596b4bc39abaae8f21cc88421b2f62d772ff",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "∙⁻¹_refl"
     },
-    "import": "from std.Path use ∙⁻¹_refl",
+    "imports": [
+      "from std.Path use ∙⁻¹_refl"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -585,16 +627,18 @@
       "≡"
     ],
     "fingerprint": "37486520fa27baf23e3ae4d7c1e6bfedb218aef63880a10a9f59249bafbe8096",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "contract"
     },
-    "import": "from std.Path use contract",
+    "imports": [
+      "from std.Path use contract"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -614,16 +658,18 @@
       "≡"
     ],
     "fingerprint": "b090d0cd9a8a746f459451cb8da6a31d688edee420950f97439441d053aa223f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "contract'"
     },
-    "import": "from std.Path use contract'",
+    "imports": [
+      "from std.Path use contract'"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -645,16 +691,18 @@
       "𝕀"
     ],
     "fingerprint": "a562436f391f8762d7fcda55722bcf8285cd7aa1d45b41f7a5d4a07fd061fcd9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "from_path_p"
     },
-    "import": "from std.Path use from_path_p",
+    "imports": [
+      "from std.Path use from_path_p"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -675,16 +723,18 @@
       "𝕀"
     ],
     "fingerprint": "9367a09674af5d21318d923d7cfdf0f3e1ff5b93ebc58f4093eebdf99663b159",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "to_path_p-from_path_p"
     },
-    "import": "from std.Path use to_path_p-from_path_p",
+    "imports": [
+      "from std.Path use to_path_p-from_path_p"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -705,11 +755,11 @@
       "𝕀"
     ],
     "fingerprint": "c9727fdfcf0da2e25a75e1c326121f69099c3887502e02a304cfe11a5ab2f6c4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Path.from_path_p-to_path_p",
@@ -729,16 +779,18 @@
       "𝕀"
     ],
     "fingerprint": "4a0e4a148a916b530ca0ad9364ff48a145a4c3a7fd4782630ee76a4a47fb5df9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "from_path_p-to_path_p"
     },
-    "import": "from std.Path use from_path_p-to_path_p",
+    "imports": [
+      "from std.Path use from_path_p-to_path_p"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -757,16 +809,18 @@
       "≡"
     ],
     "fingerprint": "098df02a1261c261054128a1caf1ed7627c6884174406067d74dd6a7df636eb6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "subst-∙"
     },
-    "import": "from std.Path use subst-∙",
+    "imports": [
+      "from std.Path use subst-∙"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -786,16 +840,18 @@
       "≡"
     ],
     "fingerprint": "69db29877236368a1c920493c282b101a140674b78d861df66fea5c0ede9117d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "subst-∙⁻¹"
     },
-    "import": "from std.Path use subst-∙⁻¹",
+    "imports": [
+      "from std.Path use subst-∙⁻¹"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -814,16 +870,18 @@
       "≡"
     ],
     "fingerprint": "caaf929c7a8c5241bebb118ca11f30cca5c25f424c83920864cc19a0ea3ad36b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "sym_refl"
     },
-    "import": "from std.Path use sym_refl",
+    "imports": [
+      "from std.Path use sym_refl"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -842,16 +900,18 @@
       "≡"
     ],
     "fingerprint": "7e74a31d9e18d5681c94f0b368cc19bd23589d0918be8e551f1c413f119a8579",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "refl_∙"
     },
-    "import": "from std.Path use refl_∙",
+    "imports": [
+      "from std.Path use refl_∙"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -869,16 +929,18 @@
       "≡"
     ],
     "fingerprint": "88ef07643e1396935de22db2d8d723dd82ea31ce721339ad0a61eb28684e06aa",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "∙_assoc"
     },
-    "import": "from std.Path use ∙_assoc",
+    "imports": [
+      "from std.Path use ∙_assoc"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -898,16 +960,18 @@
       "≡"
     ],
     "fingerprint": "e2f7bea015608317c5002f2182de7381d685bd50049c068563f7ad9f439f0e67",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "∙_sym"
     },
-    "import": "from std.Path use ∙_sym",
+    "imports": [
+      "from std.Path use ∙_sym"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -927,16 +991,18 @@
       "≡"
     ],
     "fingerprint": "841736afb5f7fd24ff732ea89f157de55af913557ee0e37a5b3242d8d2e9fbb5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "sym_∙"
     },
-    "import": "from std.Path use sym_∙",
+    "imports": [
+      "from std.Path use sym_∙"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -956,16 +1022,18 @@
       "≡"
     ],
     "fingerprint": "1524a9b1d9908d6512d7452b022cc720f3ee1b95303a064458645356e3048a0d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "∙⁻¹_sym"
     },
-    "import": "from std.Path use ∙⁻¹_sym",
+    "imports": [
+      "from std.Path use ∙⁻¹_sym"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -984,16 +1052,18 @@
       "≡"
     ],
     "fingerprint": "60a64e62c3d034c9ff6989d466b126806598789cc543bf30b3ff3321971512b7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "∙⁻¹-∙"
     },
-    "import": "from std.Path use ∙⁻¹-∙",
+    "imports": [
+      "from std.Path use ∙⁻¹-∙"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1012,16 +1082,18 @@
       "≡"
     ],
     "fingerprint": "4d4a46c1076da21d6b62fc6784f06fc146ff2a82220a5f987a239fb067636f68",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "∙-∙⁻¹"
     },
-    "import": "from std.Path use ∙-∙⁻¹",
+    "imports": [
+      "from std.Path use ∙-∙⁻¹"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1040,16 +1112,18 @@
       "≡"
     ],
     "fingerprint": "3aa9c9aae8da7ab455bd53f4b6bdee60809c57775032aa02df691632d3776f39",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "∙_assoc⁻¹"
     },
-    "import": "from std.Path use ∙_assoc⁻¹",
+    "imports": [
+      "from std.Path use ∙_assoc⁻¹"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1068,16 +1142,18 @@
       "≡"
     ],
     "fingerprint": "322c5a7298f4b58494338b294b347be33116cbdaa3880df688f4b463a93092c2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "path_j_refl"
     },
-    "import": "from std.Path use path_j_refl",
+    "imports": [
+      "from std.Path use path_j_refl"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1095,16 +1171,18 @@
       "≡"
     ],
     "fingerprint": "0ab94fc1654f04534aa56287fe1709caea47f76ff9f437e11f165eabc5219d24",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Path",
       "name": "path_retract_refl"
     },
-    "import": "from std.Path use path_retract_refl",
+    "imports": [
+      "from std.Path use path_retract_refl"
+    ],
     "mount": {
       "std": "antt/lib"
     }

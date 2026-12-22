@@ -14,16 +14,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "8fb0aec90ed6d5cd70825485722ea9113109746920abab617ef3e3fe4b1eb6e3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Numerals",
       "name": "add-one"
     },
-    "import": "from native.Numerals use add-one",
+    "imports": [
+      "from native.Numerals use add-one"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -43,16 +45,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "f1505f894ebe5eebcac083a2b1cb1f390816a0ad67f094d54da9cb6383523342",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Numerals",
       "name": "add-two"
     },
-    "import": "from native.Numerals use add-two",
+    "imports": [
+      "from native.Numerals use add-two"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -72,16 +76,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "2c5ee9294fe6f6a28b889bb54a8de8140bcfe16d6aa27bb0310d9dbd25d25272",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Numerals",
       "name": "add-three"
     },
-    "import": "from native.Numerals use add-three",
+    "imports": [
+      "from native.Numerals use add-three"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -101,16 +107,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "ba6d8c446c11d84a24d70df74ecb27277517401b20a1e4b8e21bf39fc1f8e40a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Numerals",
       "name": "add-four"
     },
-    "import": "from native.Numerals use add-four",
+    "imports": [
+      "from native.Numerals use add-four"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -130,16 +138,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "6438adb7e3586bfcfeaf5da1021d3f8aaa08b0f448d0138966b1e6db20f69719",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Numerals",
       "name": "add_five"
     },
-    "import": "from native.Numerals use add_five",
+    "imports": [
+      "from native.Numerals use add_five"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -159,16 +169,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "6f333188579b2cc48c9cbfa128a77add2321ff4631d7e030d8e8e15c3b9f5815",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Numerals",
       "name": "add_six"
     },
-    "import": "from native.Numerals use add_six",
+    "imports": [
+      "from native.Numerals use add_six"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -188,16 +200,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "cc81f6a9fb11de8571b563f46a05ace8d2aee5c46e0d7ac0cc678a709983bd37",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Numerals",
       "name": "add_seven"
     },
-    "import": "from native.Numerals use add_seven",
+    "imports": [
+      "from native.Numerals use add_seven"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -217,16 +231,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "b25ee6f40c17e88ada646aa68c5a13c35fffc37348af41b1efad9f7198dd3c72",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Numerals",
       "name": "add_eight"
     },
-    "import": "from native.Numerals use add_eight",
+    "imports": [
+      "from native.Numerals use add_eight"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -246,16 +262,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "ae7fd81259d5ca8888160e1a1a1c15fd868e1a18669243875f10e706c358ce61",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Numerals",
       "name": "one-add"
     },
-    "import": "from native.Numerals use one-add",
+    "imports": [
+      "from native.Numerals use one-add"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -275,16 +293,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "93018e7f608ee3db4f7b2e1a0cfbd956682cd2d4b237bc7f38a2e3dcb7ca50a7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Numerals",
       "name": "suc-eq-add-one"
     },
-    "import": "from native.Numerals use suc-eq-add-one",
+    "imports": [
+      "from native.Numerals use suc-eq-add-one"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -304,16 +324,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "db11f2e0ec50e30a61785d1a56348d26baf316d60a6d7bdb44bd1779f3ade131",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Numerals",
       "name": "sub-one"
     },
-    "import": "from native.Numerals use sub-one",
+    "imports": [
+      "from native.Numerals use sub-one"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -332,16 +354,18 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "35f63550725ce7edf20bedc21a829ada0e8ee0bd9eadf4515d75b3216aeadaad",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Numerals",
       "name": "lt-add-one"
     },
-    "import": "from native.Numerals use lt-add-one",
+    "imports": [
+      "from native.Numerals use lt-add-one"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -361,8 +385,8 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "bae3294eac1440282c8a7baa244d4b4e620c272a3a9d118ea92f314c3f07a7d8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [
       {
         "repo": "ANRGUSC/antt2lean",
@@ -387,12 +411,14 @@
       }
     ],
     "also_proved_by": 3,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Numerals",
       "name": "add-one-le"
     },
-    "import": "from native.Numerals use add-one-le",
+    "imports": [
+      "from native.Numerals use add-one-le"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -412,16 +438,18 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "a70e34a856206d17034805c7df0bf49af0961c91c1014b8e71ff2516c0c5c405",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Numerals",
       "name": "sub-suc-lt"
     },
-    "import": "from native.Numerals use sub-suc-lt",
+    "imports": [
+      "from native.Numerals use sub-suc-lt"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -441,16 +469,18 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "d2ff7662553ed37376840842a7fb3273a2f5ff21a56c9b72dc416c24430787c4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Numerals",
       "name": "add-one-dec"
     },
-    "import": "from native.Numerals use add-one-dec",
+    "imports": [
+      "from native.Numerals use add-one-dec"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -470,11 +500,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "492b7632e45ae7f298b049aa4390f50cbe5419399a54f788e4e529828b91ea70",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.at_a_larger_one",
@@ -491,11 +521,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "0b29aff6f302be4e4142c79ac295f2cd972ee7cd1d49ea8ddc29c625e2acac93",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.a_sum_at_a_successor",
@@ -512,11 +542,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "5805f6feae6cd9d3cfda6af7a3fdab70ef149453195307d79089ce9ff116b82c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.less_nothing",
@@ -532,11 +562,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "490a64f06e44f51f76f560880e595621c5dc8cd589bf184562ab14d658b0b95b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.a_power_at_a_successor",
@@ -555,11 +585,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "ca4983bf5451a6215873de3942b41e9704dd12cdc3e2e5c8dfaffcf5e2848f2f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.a_product_at_a_successor",
@@ -577,11 +607,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "91d5d3a227f3fa1015a91dff9d02093f6ede085f3a78726cf79c05af76c1e269",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.one_more",
@@ -599,11 +629,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "a5ce7189a43e4c31ca2198194976ced9b4175a1a6424eccad09fc790f0337af5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.the_largest_that_has_a_law",
@@ -620,11 +650,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "553a977ee75b454eb59141749ee865552aaa484f121c8c45a9b4830270d8e693",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.a_difference_of_successors",
@@ -641,11 +671,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "862ed034e4e6e1c79df65e9a43e0e1dc680b384ff0ae9e4a48ab8d34679fbc1d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.under_a_limit",
@@ -661,11 +691,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "80bd25ed244a6d7369ba1d36cfdf37fbfb4fa541342858027acb238f10ba6502",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.once_for_each_place",
@@ -681,11 +711,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "37fd8c8b74ca25e014c2d04d45a884fd300fab6a0bf5a70cdf6f6016a4a93b2c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.a_strict_bound_loses_nothing",
@@ -701,11 +731,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "982ee2791acf10b3b8048686688d4723e2b982a0d7f780a8636d9b59fa074440",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.under_a_product",
@@ -722,11 +752,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "eebcb12bfb0f668a74b9f5d194fb2aa7e2b7acbfc413f23777365bc89ca04f79",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.through_another_variable",
@@ -744,11 +774,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "0249d42a15c41b60f9b8584056c9acfcf45399ba1ffd368ce8f19534a25c1dba",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.from_below",
@@ -765,11 +795,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "5835e618641d2e5a40d4c8c6b5f61cc682a688f6d925189ea43c1aed8548f661",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.lt_of_le_of_ne",
@@ -786,16 +816,18 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "da1e3658252a48664b4a9062e485a7ef0bb14c2f11e8dbb0d5d1bdff06ea8773",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Numerals",
       "name": "lt_of_le_of_ne"
     },
-    "import": "from native.Numerals use lt_of_le_of_ne",
+    "imports": [
+      "from native.Numerals use lt_of_le_of_ne"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -816,11 +848,11 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "46021a440d31a91e25f9e7c8c385bc5fc3f7b2952d22029f6c02e33e1ee8f745",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.a_chain",
@@ -836,11 +868,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "ce26aec005d1696711a18c58bffc2721faed6035bcf77bb1dc20c6d630fbbcc1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.the_next_index",
@@ -857,11 +889,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "be1723c4aec5b34ea81938f94fc8b15eb3ac46a525f994c4e37cd0f4073c6127",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.the_measure_falls",
@@ -878,11 +910,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "0697e61dfad956b7d3be24be26d37afd479ea8f9bdebcc8a1e311363b0f7f0d0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.not_yet_the_last",
@@ -899,11 +931,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "506afc550cd4c894526a5bc41ad0007a4a8259c44b35d09fe42c00439f2d4011",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.both_ways",
@@ -919,11 +951,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "00865adb5599b26efdcd04a8bdb2ff55f427f16bf75a5f37bef68d298ebab9b4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.from_nothing",
@@ -939,11 +971,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "e47bf43222d891320bccf93efbf4e50df7468c4768ad2fd8ee374c12bb2b5257",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.something_is_left",
@@ -959,11 +991,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "d7b151a5260999a1a2de05a36b7f29bb0b7660fb82bcf87c0dea8cc5943da8e0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.up_to_the_last",
@@ -980,11 +1012,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "bcd1236d484b110248f953ea0b033e06e1dda06e0062101caf356915d2cf0d8f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.one_less",
@@ -1000,11 +1032,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "d1d10db74d3193c07f917627876ce73e308477b3b75455b27e27973f2f1c3d2a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Numerals.regrouped_by_hand",
@@ -1021,15 +1053,14 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "428b70b90c8f77fbade6ea139a9a72c27274ef7303191d7819caf98be2c88eda",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "family.68",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(used cap : ℕ) → used < cap → used + 1 ≤ cap",
     "witness": 1,
     "fingerprint": "be1723c4aec5b34ea81938f94fc8b15eb3ac46a525f994c4e37cd0f4073c6127",
@@ -1064,15 +1095,18 @@
     ],
     "also_proved_by": 3,
     "name": "family.68",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Numerals",
-    "match": "native.Numerals.add-one-le",
-    "home": "upstream",
+    "declaration": "native.Numerals.add-one-le",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Numerals",
       "name": "add-one-le"
     },
-    "import": "from native.Numerals use add-one-le",
+    "imports": [
+      "from native.Numerals use add-one-le"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }

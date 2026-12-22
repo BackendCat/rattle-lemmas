@@ -14,16 +14,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "8eb48115bf878545aef4fe5834fa6f8943e681762291d05fb0743d6192e1e94d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "over-id"
     },
-    "import": "from std.Sorted use over-id",
+    "imports": [
+      "from std.Sorted use over-id"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -43,16 +45,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "6b1ffb8a6f193802261919e1c6174cdac7aef4cb76efaa82bb9fe35e3ddd6102",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "over-over"
     },
-    "import": "from std.Sorted use over-over",
+    "imports": [
+      "from std.Sorted use over-over"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -73,16 +77,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "95d9e38a4321bf92da5f0448b8b6ee63a044077f4cc4dd751b2e682b60e9fdef",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "over-one"
     },
-    "import": "from std.Sorted use over-one",
+    "imports": [
+      "from std.Sorted use over-one"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -103,16 +109,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "540f722bf0068b6fd7252bf17702f8fd6057bb0deb68123d5b13ef1b7bc8b026",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "tabulate-nth"
     },
-    "import": "from std.Sorted use tabulate-nth",
+    "imports": [
+      "from std.Sorted use tabulate-nth"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -133,16 +141,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "cf1fee0e7dc73465d4e1d733af0f1c1afce17d2b68a84943551f90c872804933",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "over-tabulate"
     },
-    "import": "from std.Sorted use over-tabulate",
+    "imports": [
+      "from std.Sorted use over-tabulate"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -163,16 +173,18 @@
       "nth"
     ],
     "fingerprint": "b8d3187c59a91bb3a1e099fdb429794a3602f11faa2fa97ff0cb063352f34dd5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "nth-All"
     },
-    "import": "from std.Sorted use nth-All",
+    "imports": [
+      "from std.Sorted use nth-All"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -191,16 +203,18 @@
       "Row"
     ],
     "fingerprint": "adc1e0a5f8a8a49b77c6f09224398a4733e88e03ca387524b9f1ffa0e6137b96",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "All-map"
     },
-    "import": "from std.Sorted use All-map",
+    "imports": [
+      "from std.Sorted use All-map"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -223,16 +237,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "855ecf6cbe721445ab98970101f306f3637e3f433e87467e0958f99e3d8d7229",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "over-proved"
     },
-    "import": "from std.Sorted use over-proved",
+    "imports": [
+      "from std.Sorted use over-proved"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -252,16 +268,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "8fed7b5745790fb22f5b9975f997906130661e64b96ceb942df90241fc1f2784",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "build-children"
     },
-    "import": "from std.Sorted use build-children",
+    "imports": [
+      "from std.Sorted use build-children"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -285,16 +303,18 @@
       "◌≡◌"
     ],
     "fingerprint": "bed49333b32caa1f48a57ebd27286da757ee55611fc3a6bcfaf20d07dc545c07",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "children-build"
     },
-    "import": "from std.Sorted use children-build",
+    "imports": [
+      "from std.Sorted use children-build"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -316,16 +336,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "ee7eff2ca9ee37ddbaa5eb642a58ced585d3e09dd9e441188e556c0f6486e906",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "map-build"
     },
-    "import": "from std.Sorted use map-build",
+    "imports": [
+      "from std.Sorted use map-build"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -347,16 +369,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "2e91f0addb81b872fba03a0b7445c2d5db4067280be48fad153213d92454a92f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "map-children"
     },
-    "import": "from std.Sorted use map-children",
+    "imports": [
+      "from std.Sorted use map-children"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -374,16 +398,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "786eb78a95c9f473b0b3dd6d858beceea7aeb96e0ff110bfb5432a33f9ec565a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "shape-map"
     },
-    "import": "from std.Sorted use shape-map",
+    "imports": [
+      "from std.Sorted use shape-map"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -401,16 +427,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "2e14e3a008ff7519ada98849d100fe3d5c9d218e36aa9d08e5e2641eacb86cd6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "map-id"
     },
-    "import": "from std.Sorted use map-id",
+    "imports": [
+      "from std.Sorted use map-id"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -428,16 +456,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "c26ac8a2ee72313b87eca17430e97feb7fa3cfbbb9deac65bc89e030656be030",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "map-map"
     },
-    "import": "from std.Sorted use map-map",
+    "imports": [
+      "from std.Sorted use map-map"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -463,16 +493,18 @@
       "◌≡◌"
     ],
     "fingerprint": "69d0703280cbf66a313b857a40803345665785e11f1bc5b9b716b7d9a5036eca",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "build-one"
     },
-    "import": "from std.Sorted use build-one",
+    "imports": [
+      "from std.Sorted use build-one"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -496,16 +528,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "638eefddaf02475633d4b0f3cae1c08cbea8306251ce71633a50bf6952391d88",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "map-positions"
     },
-    "import": "from std.Sorted use map-positions",
+    "imports": [
+      "from std.Sorted use map-positions"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -528,16 +562,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "1a345458af432787421e7f3b8a3cfe391f4fdbeb80bf52c7cff7f9cb19a91ab1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "with_proofs"
     },
-    "import": "from std.Sorted use with_proofs",
+    "imports": [
+      "from std.Sorted use with_proofs"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -559,16 +595,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "d3ea8b6c68b696d8e124af919b4fa94a6f55dd246741391d1b307a930f537f1c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "lift"
     },
-    "import": "from std.Sorted use lift",
+    "imports": [
+      "from std.Sorted use lift"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -590,16 +628,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "15a4efeab30d345e4fd3a0b120da153186a02647df4e83ffbf12a99619858cf1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "pair-get-put"
     },
-    "import": "from std.Sorted use pair-get-put",
+    "imports": [
+      "from std.Sorted use pair-get-put"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -628,16 +668,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "15fe6badb649115a8311ff4882da7305fd387d05eb1a914c8b9bb2d5a65a3502",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "pair-put-get"
     },
-    "import": "from std.Sorted use pair-put-get",
+    "imports": [
+      "from std.Sorted use pair-put-get"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -666,16 +708,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "9783666f16e751c6e1d4239aa1ddf9466434d1241cadcf28ec9822fdc3091730",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "pair-get-map"
     },
-    "import": "from std.Sorted use pair-get-map",
+    "imports": [
+      "from std.Sorted use pair-get-map"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -699,16 +743,18 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "1b6fb08c5977be94e50ee2a8001732b2352d63e7f79b068023b0860a1ce509f2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "or_get-put"
     },
-    "import": "from std.Sorted use or_get-put",
+    "imports": [
+      "from std.Sorted use or_get-put"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -737,16 +783,18 @@
       "◌≡◌"
     ],
     "fingerprint": "f8fbb57c74a10fb675e92e6e3e36664cb26157e34421e6971cdccef10975fd64",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "or_put-get"
     },
-    "import": "from std.Sorted use or_put-get",
+    "imports": [
+      "from std.Sorted use or_put-get"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -773,16 +821,18 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "fa9ee471625a61322fe5caed869ce17c0ef89dce1c00406a2038f4d3a6567ea0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "or_get-map"
     },
-    "import": "from std.Sorted use or_get-map",
+    "imports": [
+      "from std.Sorted use or_get-map"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -807,16 +857,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "37713ac2a482d0705aff21f556fdccb3fc01bfdc940dad6ffdc83ba8f935c4de",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "row_get-put"
     },
-    "import": "from std.Sorted use row_get-put",
+    "imports": [
+      "from std.Sorted use row_get-put"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -846,16 +898,18 @@
       "◌≡◌"
     ],
     "fingerprint": "ed88fe8b0dbd3eb9263515becc45ecca9c818c9ebdaa8d2299700d0ad6605530",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "row_put-get"
     },
-    "import": "from std.Sorted use row_put-get",
+    "imports": [
+      "from std.Sorted use row_put-get"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -883,16 +937,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "5449be2efdc89fbdb12018c69b33e44eda41fb44ccb52b61d2346c614d3ef81a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "row_get-map"
     },
-    "import": "from std.Sorted use row_get-map",
+    "imports": [
+      "from std.Sorted use row_get-map"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -915,16 +971,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "0e73a2ccda96d8b27db4a25ee8a54a436b8e671154373b8f0f314ab4dddb2e7b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "to_of_row"
     },
-    "import": "from std.Sorted use to_of_row",
+    "imports": [
+      "from std.Sorted use to_of_row"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -946,16 +1004,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "438e0be2b307bfeb33de228d67bf8cb916d1cbc174558f4034aca0eaac74cedd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "of_to_row"
     },
-    "import": "from std.Sorted use of_to_row",
+    "imports": [
+      "from std.Sorted use of_to_row"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -982,11 +1042,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "127a7b1a34e596c21383e10c1f472fa2f96378c7733ddec39233d57555019012",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Sorted.out-roll",
@@ -1006,16 +1066,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "91a876ec1b2fbe0c591081325dc26a67580a074b4ca684a0d382e594bd65fa64",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "out-roll"
     },
-    "import": "from std.Sorted use out-roll",
+    "imports": [
+      "from std.Sorted use out-roll"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1037,16 +1099,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "c1e4f312de18211c72a5dcd25a3d065cf861957e6587d488ee5fa6ef9dead1dd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "roll-out"
     },
-    "import": "from std.Sorted use roll-out",
+    "imports": [
+      "from std.Sorted use roll-out"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1070,16 +1134,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "bb3605f82b192c8d1fc7347d462e99d237cedbaeead987dc65aa54c0e2662ce2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "shape-roll"
     },
-    "import": "from std.Sorted use shape-roll",
+    "imports": [
+      "from std.Sorted use shape-roll"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1102,16 +1168,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "1865d97ef8ba7003ef9060b281e2eee26304477653ebeb1facaa0151bf57be14",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "shape-out"
     },
-    "import": "from std.Sorted use shape-out",
+    "imports": [
+      "from std.Sorted use shape-out"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1141,16 +1209,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "60b486a3f09738ac5db692326c5e227efe54e9f0c9324910f29c3251a3a39905",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "rec-roll"
     },
-    "import": "from std.Sorted use rec-roll",
+    "imports": [
+      "from std.Sorted use rec-roll"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1177,16 +1247,18 @@
       "std.Sorted.to_row"
     ],
     "fingerprint": "8dd6d957af5021464394b265d869e3fecf6c5d2d61acb3efad12ddc03e4be7c9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "inds"
     },
-    "import": "from std.Sorted use inds",
+    "imports": [
+      "from std.Sorted use inds"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1210,16 +1282,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "39b6282dcbc136ffc3b159b9e38196bbf9c2dcf472dd1ebe0594a8a34dd75bb4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "fold-roll"
     },
-    "import": "from std.Sorted use fold-roll",
+    "imports": [
+      "from std.Sorted use fold-roll"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1244,11 +1318,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "5f700aa8fa13621803b7f964f6986d15df2f6f7e79e3abf9b2db4245062862f4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Sorted.fold_unique",
@@ -1269,16 +1343,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "8a3c1e9c7ea142f2c6313ae67f4ddbee4eb1ecb03ffce436d4c2624de31b44ed",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "fold_unique"
     },
-    "import": "from std.Sorted use fold_unique",
+    "imports": [
+      "from std.Sorted use fold_unique"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1304,11 +1380,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "96b1f2e464223239578e8f9d09b942ad50f02e4bb348873d5c815cb8099a78e6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Sorted.para-roll",
@@ -1330,16 +1406,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "18fa133aed954734440695af9ff0da844fa369111d0344f779bb87bd9f80fbc9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sorted",
       "name": "para-roll"
     },
-    "import": "from std.Sorted use para-roll",
+    "imports": [
+      "from std.Sorted use para-roll"
+    ],
     "mount": {
       "std": "antt/lib"
     }

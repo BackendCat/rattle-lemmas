@@ -17,7 +17,7 @@ import { initial, record, reviewedBaseline } from "./state.mts";
 
 const tactic = reviewedAnswers().find(row => row.answer?.name === "either")!;
 const letters = reviewedAnswers().find(row => row.answer?.name === "some-letters")!;
-const promotion = readAllCards("Elem").find(card => card.id === "elem.is_found")!;
+const promotion = readAllCards("Elem").find(card => card.id === "rattle_lemmas.Elem.is_found")!;
 const declaration: Queued = { fingerprint: promotion.fingerprint, statement: promotion.statement,
   source: promotion.sources[0], witnesses: [], proofs: ["a".repeat(64)], owners: 1, status: "new" };
 
@@ -75,7 +75,7 @@ for (const name of ["either", "at_shift", "get-or-of"]) {
     const search = runTool(cwd, "tools/find.mts", "--json", name);
     assert.equal(search.status, 0, search.stderr);
     const [hit] = JSON.parse(search.stdout).results;
-    assert.equal(hit.home, answer.status);
+    assert.equal(hit.kind, answer.status === "registry" ? "rattle-lemmas" : answer.status === "upstream" ? "rattle" : "tactic");
     assert.equal(hit.checked, true);
     assert.ok(hit.examples[0].endsWith(answer.answer!.proof));
     assert.equal(readFileSync(queue, "utf8"), frozen);
@@ -356,6 +356,7 @@ test("weekly discovery revives an offline proof once and ignores a later push wi
   // Supply one blob to the real tree scanner without cloning a remote repository.
   writeFileSync(join(cwd, "git"), `#!/bin/sh
 case "$1 $2" in
+  "rev-parse --show-toplevel") pwd -P; cat "$(dirname "$0")/UPSTREAM" ;;
   "rev-parse HEAD") cat "$(dirname "$0")/UPSTREAM" ;;
   "diff --name-only"|"ls-tree -rz") ;;
   "-c core.hooksPath=/dev/null")

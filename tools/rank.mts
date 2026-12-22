@@ -24,14 +24,14 @@ function lexical(name: string) {
 function vocabulary(cards: (Lemma | Application)[]) {
   const known = new Set<string>();
   for (const card of cards) {
-    if (!card.statement || card.home === "link-only") continue;
+    if (!card.statement || card.kind === "link-only") continue;
     const raw = new Set(tokens(card.statement));
     for (const name of card.names) {
       const dot = name.lastIndexOf(".");
       if (dot < 1 || raw.has(name) || !lexical(name)) continue;
       known.add(name);
       // A private abbreviation (e.g. a local x) cannot establish a global name.
-      if (card.home === "upstream-hidden" && "module" in card && name.slice(0, dot) === card.module) continue;
+      if (card.kind === "rattle-private" && "module" in card && name.slice(0, dot) === card.module) continue;
       known.add(shortName(name));
     }
   }
@@ -116,7 +116,7 @@ const criteria: Criterion[] = [
   {
     name: "usable proof",
     why: "Prefer a usable route when different proofs state the same fact.",
-    score: c => Number(!!c.entry.card.import || c.entry.card.home === "tactic"),
+    score: c => Number(!!c.entry.card.imports),
   },
   {
     name: "binder types",
@@ -143,27 +143,22 @@ function compare(a: number[], b: number[]): number {
   return 0;
 }
 
-export function withStatus(card: Lemma, application?: Application) {
-  const status = card.checked[card.upstream.slice(0, 7)] ?? (card.home === "upstream" ? "inferred" : "unchecked");
-  return { ...card, status, ...(application && { application }) };
-}
-
 type Match = "exact" | "shape" | "names";
-export type Hit = ReturnType<typeof withStatus> & { kind: Match };
+export type Hit = Lemma & { application?: Application; match: Match };
 
 export function createSubstituteLookup(cards: Lemma[]) {
   const registry = new Map<string, Registry>();
   const copies = new Map<string, Registry>();
   for (const card of cards) {
-    if (card.home !== "registry" || withStatus(card).status !== "accepted") continue;
+    if (card.kind !== "rattle-lemmas" || !card.checked) continue;
     registry.set(card.id, card);
     if (card.copiedFrom) copies.set(card.copiedFrom, card);
   }
   return (card: Lemma) => {
     // A reviewed family link can use different definitions from its witness.
-    if ("registry" in card && card.registry) return registry.get(card.registry);
-    if (card.home !== "upstream-hidden") return;
-    const copy = copies.get("match" in card ? card.match : card.id);
+    if ("library" in card && card.library) return registry.get(card.library);
+    if (card.kind !== "rattle-private") return;
+    const copy = copies.get("declaration" in card ? card.declaration : card.id);
     if (copy?.fingerprint === card.fingerprint) return copy;
   };
 }
@@ -210,7 +205,7 @@ type Sha256 = (input: string) => string;
 
 function ranker(cards: Lemma[], sha256: Sha256) {
   // A reviewed family is evidence for a declaration, never an answer key.
-  const declarations = cards.filter(card => !("match" in card || "registry" in card));
+  const declarations = cards.filter(card => !("declaration" in card || "library" in card));
   const goals = (card: Lemma) => "applications" in card ? card.applications ?? [] : [];
   const known = vocabulary(declarations.flatMap(card => [card, ...goals(card)]));
   const entries = declarations.flatMap(card =>
@@ -230,7 +225,7 @@ function ranker(cards: Lemma[], sha256: Sha256) {
     const term = input.name?.trim();
     // Evidence records can be addressed directly without entering goal rankings.
     const record = term && byId.get(term);
-    if (record) return { cards: [{ ...withStatus(record), kind: "exact" as const }] };
+    if (record) return { cards: [{ ...record, match: "exact" as const }] };
     const matches = term ? byName.get(term) : undefined;
     const name = term && (matches || lexical(term)) ? term : undefined;
     const statement = input.statement && normalizeQuery(input.statement);
@@ -260,7 +255,7 @@ function ranker(cards: Lemma[], sha256: Sha256) {
     const hits = new Map<string, Hit>();
     for (const { entry: { declaration, application }, kind } of ranked) {
       if (!hits.has(declaration.id)) hits.set(declaration.id, {
-        ...withStatus(declaration, application), kind,
+        ...declaration, ...(application && { application }), match: kind,
       });
       if (hits.size === 5) break;
     }

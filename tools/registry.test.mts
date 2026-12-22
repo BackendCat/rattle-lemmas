@@ -5,7 +5,7 @@ import test from "node:test";
 import { requireAccepted } from "./check.mts";
 import { harvest, stripComments } from "./harvest.mts";
 import { readJson, root, upstream } from "./paths.mts";
-import { createQuery, readAllCards, withStatus } from "./query.mts";
+import { createQuery, readAllCards } from "./query.mts";
 import { author, verifyCard } from "./registry.mts";
 
 const cards = readAllCards();
@@ -29,7 +29,7 @@ test("private Rattle helpers cite the pinned declaration and its exact signature
       assert.equal(source.repo, "anthropics/rattle");
       assert.equal(source.commit, upstream);
       assert.equal(source.licence, "Apache-2.0");
-      const original = cards.find(c => "path" in c && c.upstream === upstream &&
+      const original = cards.find(c => "path" in c && c.rattle === upstream &&
         c.path === source.path && c.line === source.line);
       assert.equal(original?.name, name);
       assert.equal(original.statement, local.statement, name);
@@ -43,13 +43,13 @@ test("each proof has one public card and copies preserve the upstream fingerprin
   assert.equal(registry.filter(c => c.copiedFrom).length, 29);
   const query = createQuery(cards);
   for (const card of registry) {
-    assert.equal(withStatus(card).status, "accepted");
+    assert.equal(card.checked, true);
     assert.equal(query({ name: card.module + "." + card.name })[0].id, card.id);
     const family = cards.find(c => c.id === card.family);
-    assert.ok(family && "registry" in family && family.registry === card.id);
+    assert.ok(family && "library" in family && family.library === card.id);
     if (!card.copiedFrom) continue;
     const target = cards.find(c => c.id === card.copiedFrom);
-    assert.equal(target?.home, "upstream-hidden");
+    assert.equal(target?.kind, "rattle-private");
     assert.equal(target.fingerprint, card.fingerprint);
     assert.equal(target.name, card.name);
   }
@@ -59,8 +59,8 @@ test("the index rejects stale, unchecked and refused cards", () => {
   const card = registry[0];
   verifyCard(card, card);
   assert.throws(() => verifyCard({ ...card, statement: "different" }, card), /Stale/);
-  assert.throws(() => verifyCard({ ...card, checked: {} }, card), /not accepted/);
-  const refused = { ...card, checked: { [upstream.slice(0, 7)]: "refused" as const } };
+  assert.throws(() => verifyCard({ ...card, checked: false }, card), /not accepted/);
+  const refused = { ...card, checked: false };
   assert.throws(() => verifyCard(refused, card), /not accepted/);
 });
 

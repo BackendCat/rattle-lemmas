@@ -1,0 +1,55 @@
+{
+  "id": "rattle_lemmas.Nat.of_big_endian-big_endian",
+  "name": "of_big_endian-big_endian",
+  "area": "Nat",
+  "module": "rattle_lemmas.Nat",
+  "line": 122,
+  "statement": "(count n : ℕ) → of_big_endian (big_endian count n) ≡ n % 256 ^ count",
+  "names": [
+    "Prim.Native.Nat.%",
+    "Prim.Native.Nat.^",
+    "Rattle.core.specs.Numbers.Bits.big_endian",
+    "Rattle.core.specs.Numbers.Bits.of_big_endian",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "f7da4a28dd3c956a756b26e6029e10088fc3e093017ba3fb690bb34a83f09a39",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "harvest.f7da4a28dd3c956a756b26e6029e10088fc3e093017ba3fb690bb34a83f09a39",
+  "publicRoute": {
+    "module": "rattle_lemmas.Nat",
+    "name": "of_big_endian-big_endian"
+  },
+  "imports": [
+    "from rattle_lemmas.Nat use of_big_endian-big_endian"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "bigthonk/exograph",
+      "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+      "path": "rattle/rt/crates/exo_bignum/proofs/Invariants/Bytes.antt",
+      "line": 51,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "bigthonk/exograph",
+      "path": "rattle/rt/crates/exo_ecdsa/proofs/Bytes.antt",
+      "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+      "licence": "Apache-2.0",
+      "line": 53
+    },
+    {
+      "repo": "joshuaTTL/evm-rattle",
+      "path": "precompiles/lemmas/ModularPowers.antt",
+      "commit": "1d129db617c9990e59bea24f4829e3adf5fc7452",
+      "licence": null,
+      "line": 153
+    }
+  ],
+  "also_proved_by": 2
+}

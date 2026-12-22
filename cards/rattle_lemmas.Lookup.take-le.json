@@ -1,0 +1,54 @@
+{
+  "id": "rattle_lemmas.Lookup.take-le",
+  "name": "take-le",
+  "area": "Lookup",
+  "module": "rattle_lemmas.Lookup",
+  "line": 14,
+  "statement": "{A : Type 0} (m : ℕ) (xs : List A) → length (take m xs) ≤ m",
+  "names": [
+    "std.List.List",
+    "native.List.length",
+    "native.List.take",
+    "Prim.Native.Nat.ℕ",
+    "Prim.Native.Nat.≤"
+  ],
+  "fingerprint": "f3d9e6fff4e428fe1370f6fae7b91f7d74bced879433b83d624fc8b67caa3854",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "family.85",
+  "publicRoute": {
+    "module": "rattle_lemmas.Lookup",
+    "name": "take-le"
+  },
+  "imports": [
+    "from rattle_lemmas.Lookup use take-le"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "hikashop-nicolas/rattle-web",
+      "commit": "c4e4c3abb37acf3ab1b73ce7d2327117f6eefcb3",
+      "path": "tlsweb/proofs/Files.antt",
+      "line": 89,
+      "licence": "MIT"
+    },
+    {
+      "repo": "Daiius/rattle-tests",
+      "path": "httpd/parts/connection/lemmas/Rounds.antt",
+      "line": 268,
+      "commit": "889f6a96ba898b80af985b3b426f68e7b31043bf",
+      "licence": null
+    },
+    {
+      "repo": "jiayaoqijia/unicode-bidi-rattle",
+      "path": "unicode_bidi/proofs/Line.antt",
+      "line": 254,
+      "commit": "e0d15a59821139ef4ce48a209f882e0bab4a9a1f",
+      "licence": "GPL-3.0-only"
+    }
+  ],
+  "also_proved_by": 3
+}

@@ -71,10 +71,10 @@ test("the stdio server finds, identifies and explains how to import a lemma", as
     assert.equal((await client.callTool({ name: "show_lemma", arguments: { id } })).isError, true);
   }
   for (const copy of readAllCards()) {
-    if (copy.home !== "registry" || !copy.copiedFrom) continue;
+    if (copy.kind !== "rattle-lemmas" || !copy.copiedFrom) continue;
     const shown = await call("show_lemma", { id: copy.copiedFrom });
     assert.equal(shown.id, copy.copiedFrom);
-    assert.deepEqual(shown.instead, { id: copy.id, imports: [copy.import] });
+    assert.deepEqual(shown.instead, { id: copy.id, imports: copy.imports });
   }
 });
 
@@ -82,16 +82,16 @@ test("promotion redirects the original unresolved id and retains its sources", a
   const cards = readAllCards();
   const original = cards.find(c => c.id === "family.14");
   assert.ok(original && "witness" in original);
-  delete original.registry;
+  delete original.library;
   const sources = structuredClone(original.sources);
-  const template = cards.find(c => c.id === "elem.is_found");
-  assert.ok(template && template.home === "registry");
+  const template = cards.find(c => c.id === "rattle_lemmas.Elem.is_found");
+  assert.ok(template && template.kind === "rattle-lemmas");
   const promoted = { ...template, id: "prelude.cond-false", name: "cond-false", module: "rattle_lemmas.Prelude",
     family: "harvest." + original.fingerprint, fingerprint: original.fingerprint, names: original.names,
-    statement: original.statement!, import: "from rattle_lemmas.Prelude use cond-false" };
+    statement: original.statement!, imports: ["from rattle_lemmas.Prelude use cond-false"] };
   assert.throws(() => linkPromotions([original], [{ ...promoted, names: ["different"] }]), /definitions/);
   linkPromotions([original], [template]);
-  assert.equal(original.registry, undefined);
+  assert.equal(original.library, undefined);
   linkPromotions([original], [promoted]);
   const cwd = fixture(t);
   mkdirSync(join(cwd, "index"));
@@ -106,7 +106,7 @@ test("promotion redirects the original unresolved id and retains its sources", a
     return CallToolResultSchema.parse(await client.callTool({ name, arguments: { ...args } })).structuredContent!;
   }
   const guide = await call("show_lemma", { id: original.id });
-  assert.deepEqual(guide.instead, { id: promoted.id, imports: [promoted.import] });
+  assert.deepEqual(guide.instead, { id: promoted.id, imports: promoted.imports });
   assert.equal(guide.id, original.id);
   assert.deepEqual(guide.sources, sources);
   const hits = await call("find_lemma", { query: original.statement, as: "goal" });

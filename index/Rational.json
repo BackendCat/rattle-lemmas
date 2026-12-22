@@ -18,16 +18,18 @@
       "reals.Rational.Rat.𝟘"
     ],
     "fingerprint": "7d24ccb134651eb2a78294262b8bf6d04107be3aa307f4728627decdc3acb78b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Rational.RatFacts",
       "name": "steps_pass"
     },
-    "import": "from reals.Rational.RatFacts use steps_pass",
+    "imports": [
+      "from reals.Rational.RatFacts use steps_pass"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -51,11 +53,11 @@
       "reals.Rational.Rat.𝟙"
     ],
     "fingerprint": "c83d1025c729619580c146e5a7fe7c7a0172e303d48df6bda225a08998f60634",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Rational.RatFacts.unit_fraction_small",
@@ -77,16 +79,18 @@
       "reals.Rational.Rat.𝟘"
     ],
     "fingerprint": "03b321ac47ae09266d56baea9c11eadc4559bec8987c2edc3cc32e742faf9929",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Rational.RatFacts",
       "name": "unit_fraction_small"
     },
-    "import": "from reals.Rational.RatFacts use unit_fraction_small",
+    "imports": [
+      "from reals.Rational.RatFacts use unit_fraction_small"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -110,11 +114,11 @@
       "reals.Rational.Rat.𝟙"
     ],
     "fingerprint": "fdf8ffe4250f8c1bc68607d69d5722f8614083f70cc3871dc75e685f46d1a9fd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Rational.RatFacts.small_step",
@@ -134,16 +138,18 @@
       "reals.Rational.Rat.𝟙"
     ],
     "fingerprint": "647f712b3b59971c98dffec750ff2b5ac0f79d61b8e9cad6918c00b72864fda9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Rational.RatFacts",
       "name": "small_step"
     },
-    "import": "from reals.Rational.RatFacts use small_step",
+    "imports": [
+      "from reals.Rational.RatFacts use small_step"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -164,11 +170,11 @@
       "reals.Rational.Rat.𝟘"
     ],
     "fingerprint": "df4807f6fbbf560d9e8e5527b5fa2cfe4f7cbd1b78b1fe5f78c93e22046e4eca",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Rational.RatFacts.go~d425d28b0c",
@@ -190,11 +196,11 @@
       "reals.Rational.Rat.𝟙"
     ],
     "fingerprint": "d425d28b0c94844bc2c178bf97900465446d823395a488d01f2a80da152d5db5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Rational.RatFacts.share",
@@ -215,16 +221,18 @@
       "reals.Rational.Rat.𝟘"
     ],
     "fingerprint": "72894adde2bd8e3cba2689ae50055191f2181681686bb7e573073bfe3ba7e2e0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Rational.RatFacts",
       "name": "share"
     },
-    "import": "from reals.Rational.RatFacts use share",
+    "imports": [
+      "from reals.Rational.RatFacts use share"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -244,16 +252,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "7b9f5f2aee0883947913427f77b633d8fc5b32c50ac8708d793124dd29a61f52",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Rational.RatLaws",
       "name": "same"
     },
-    "import": "from reals.Rational.RatLaws use same",
+    "imports": [
+      "from reals.Rational.RatLaws use same"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -274,16 +284,18 @@
       "reals.Rational.Rat.𝟘"
     ],
     "fingerprint": "f59c20e1cbe5cb136425567b3cd667ad59918951f9e527c94553f0b814eee760",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver_examples.Rational",
       "name": "ℚ_char_zero"
     },
-    "import": "from solver_examples.Rational use ℚ_char_zero",
+    "imports": [
+      "from solver_examples.Rational use ℚ_char_zero"
+    ],
     "mount": {
       "solver_examples": "antt/lib/solver/examples"
     }

@@ -16,11 +16,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "79b6c34c5afea769a438aca92182333c1d8581002775f4304063e2d1787716e3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.arena.crate.proofs.Bump.address_read",
@@ -45,11 +45,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "e45a57df8268d61eed77972098a8a6ba50cafc2c1617099d4211eb3515ccb20d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.arena.crate.proofs.Bump.by_number",
@@ -81,11 +81,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "e9d7395a19ea14114ac3bcc93705c04718f2ac902be513f61615b5c1cc3b77ad",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.arena.crate.proofs.Bump.address_written",
@@ -111,11 +111,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "1c99419cd3f9ff6da56a12db110937afe5f461d804c31b4306a97406217ffd8f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.arena.crate.proofs.Falling.address_is",
@@ -138,11 +138,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "5b656baf47adc61a210e17be41f3e08d6b942d5fb743d8e7bbd62658d1a2edc3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.arena.crate.proofs.Falling.no_higher",
@@ -169,11 +169,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "e60e57461adb1a3ef4f15138eeb944f12156fe03e24ef80c8f982934079469ad",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.arena.crate.proofs.Falling.new_bound",
@@ -200,11 +200,11 @@
       "RattleAssertions.Views.⊆"
     ],
     "fingerprint": "2743b68c754c4edbf1e6e3374de72c5706b3b1ffdec83e97d482cdf2d8c96388",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.arena.crate.proofs.Falling.was_claimed",
@@ -226,11 +226,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "7ec5b568f7ced663410bad10f48a584845147ed6ec3da723fd713619ca8c18b8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.arena.crate.proofs.Falling.under_ceiling",
@@ -261,11 +261,11 @@
       "RattleAssertions.Assertion.⊢"
     ],
     "fingerprint": "79f67b33386c4d62fdb21299950e420980241d04330ebb697c66eee5c428dc7e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.arena.crate.proofs.Laws.emptied",
@@ -296,11 +296,11 @@
       "𝓁"
     ],
     "fingerprint": "390df9a18e0733eec67bcb11765121534c00d4f3033681a202041464a434b179",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.arena.crate.proofs.Laws.empty",
@@ -336,11 +336,11 @@
       "𝓁"
     ],
     "fingerprint": "53ef6df18b6322b0554164072eb84971cb8e3d1e7a71ccc3ab8ad19259bfc01c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.arena.crate.proofs.Local.Laws.fill",
@@ -387,11 +387,11 @@
       "𝓁"
     ],
     "fingerprint": "9314f313388b8f94fa2db587628bc76896aac77b8a7d503e6588283aeb257062",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.arena.crate.proofs.Local.Laws.empty",
@@ -430,10 +430,10 @@
       "𝓁"
     ],
     "fingerprint": "cf2a365daf328a4f9406cff5b0954d28bb3b04ad0d06518ab6acffd6fc803da8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   }
 ]

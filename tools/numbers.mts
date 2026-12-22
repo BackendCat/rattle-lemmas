@@ -30,15 +30,15 @@ for (const { row, status, kind } of families) {
   if (status === "known") {
     const link = cards.find(c => "witness" in c && c.fingerprint === fingerprint);
     if ((!link && !reviewedBaseline.includes(fingerprint)) || family !== link?.id ||
-        target !== (link && "witness" in link ? link.registry ?? ("match" in link ? link.match : undefined) : undefined)) {
+        target !== (link && "witness" in link ? link.library?.replace(/^rattle_lemmas\.([A-Z])/, (_, c) => c.toLowerCase()) ?? ("declaration" in link ? link.declaration : undefined) : undefined)) {
       throw new Error("Unresolved prior evidence " + fingerprint);
     }
     continue;
   }
   const matches = cards.filter(c => c.fingerprint === fingerprint && !("witness" in c));
-  if (status === "upstream" && matches.some(c => c.home === "upstream")) upstream.public++;
-  else if (status === "upstream" && matches.some(c => c.home === "upstream-hidden")) upstream.hidden++;
-  else if (status === "registry" && matches.some(c => c.home === "registry")) {
+  if (status === "upstream" && matches.some(c => c.kind === "rattle")) upstream.public++;
+  else if (status === "upstream" && matches.some(c => c.kind === "rattle-private")) upstream.hidden++;
+  else if (status === "registry" && matches.some(c => c.kind === "rattle-lemmas")) {
     if (kind === "promotion") registry.promotions++;
     else registry.direct++;
   } else if (status !== "link-only" && status !== "new") throw new Error("Unresolved family " + fingerprint);

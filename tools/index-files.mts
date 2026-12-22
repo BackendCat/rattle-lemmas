@@ -39,22 +39,21 @@ function groupByArea(cards: Lemma[]) {
 
 function markdown(areas: [string, Lemma[]][]): string {
   const lines = [
-    "# Lemmas", "", "Pinned upstream " + code(upstream) + ".",
-    "", "Registry imports and proof lines are checked. Other upstream routes are inferred from exports.",
-    "Family rows link to ecosystem witnesses. Hidden rows have no public import.",
-    "Registry mounts use this repository. Upstream mounts use the Rattle checkout. Rattle specs",
-    "require the generated Rattle project. See docs/INDEX.md for setup.", "",
+    "# Lemmas", "", "Rattle revision " + code(upstream) + ".",
+    "", "AnTT checks library imports and examples. Rattle publishes other imports through its exports.",
+    "Private lemmas have no public import.",
+    "See [Using the library](../docs/USING.md) for setup.", "",
   ];
   for (const [area, cards] of areas) {
-    lines.push("## " + area, "", "| Name | Home | Import or proof | Statement | Owners |", "|---|---|---|---|---:|");
+    lines.push("## " + area, "", "| Name | Kind | Import or proof | Statement | Owners |", "|---|---|---|---|---:|");
     for (const card of cards) {
       const applications = "applications" in card ? card.applications ?? [] : [];
       for (const item of [card, ...applications]) {
         const steps = "proof" in item ? [...item.imports, ...(item.unfold ? ["unfolding " + item.unfold] : []), item.proof]
-          : item.import ? [item.import] : [];
+          : item.imports ?? [];
         const route = steps.map(code).join("<br>") || "-";
         const statement = item.statement ? code(item.statement) : "Link only";
-        lines.push("| " + [sourceLink(item), item.home, route, statement, item.also_proved_by].join(" | ") + " |");
+        lines.push("| " + [sourceLink(item), item.kind, route, statement, item.also_proved_by].join(" | ") + " |");
       }
     }
     lines.push("");
@@ -67,19 +66,18 @@ export function writeIndex(declarations: Upstream[], projects: ReturnType<typeof
   const targets = new Map([...declarations, ...registry].map(card => [card.id, card]));
   const cards: Lemma[] = [...declarations, ...families, ...registry];
   for (const answer of answers) {
-    if (answer.home === "tactic") {
+    if (answer.kind === "tactic") {
       cards.push(answer);
       continue;
     }
     const target = targets.get(answer.target);
-    if (!target?.import) throw new Error("Missing declaration " + answer.target);
+    if (!target?.imports) throw new Error("Missing declaration " + answer.target);
     (target.applications ??= []).push(answer);
   }
-  const revision = upstream.slice(0, 7);
   const exercised = new Set(answers.flatMap(answer =>
-    answer.checked[revision] === "accepted" ? answer.imports : []));
+    answer.checked ? answer.imports : []));
   for (const card of cards) {
-    if (card.home === "upstream" && exercised.has(card.import)) card.checked[revision] = "accepted";
+    if (card.kind === "rattle" && exercised.has(card.imports[0])) card.checked = true;
   }
   const areas = groupByArea(cards);
   const directory = join(root, "index");
@@ -92,7 +90,7 @@ export function writeIndex(declarations: Upstream[], projects: ReturnType<typeof
   writeFileSync(join(directory, "projects.json"), JSON.stringify(setup, null, 2) + "\n");
   writeFileSync(join(directory, "areas.json"), JSON.stringify(manifest, null, 2) + "\n");
   writeFileSync(join(directory, "LEMMAS.md"), markdown(areas));
-  const imports = declarations.filter(c => c.home === "upstream").length;
+  const imports = declarations.filter(c => c.kind === "rattle").length;
   console.log(declarations.length, "upstream lemmas,", imports, "importable,",
     declarations.length - imports, "hidden,", families.length, "ecosystem families,", registry.length, "checked registry lemmas,",
     answers.length, "checked proof lines");

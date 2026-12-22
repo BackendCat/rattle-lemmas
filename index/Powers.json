@@ -1,6 +1,6 @@
 [
   {
-    "id": "powers.pow256",
+    "id": "rattle_lemmas.Powers.pow256",
     "name": "pow256",
     "area": "Powers",
     "module": "rattle_lemmas.Powers",
@@ -13,20 +13,20 @@
       "std.Path.≡"
     ],
     "fingerprint": "5ffaff8b070db3d976f162eab9eb5a36b6c10544c3323c779751f1e37610b125",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "home": "registry",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "kind": "rattle-lemmas",
     "family": "family.149",
     "publicRoute": {
       "module": "rattle_lemmas.Powers",
       "name": "pow256"
     },
-    "import": "from rattle_lemmas.Powers use pow256",
+    "imports": [
+      "from rattle_lemmas.Powers use pow256"
+    ],
     "mount": {
       "rattle_lemmas": "."
     },
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "sources": [
       {
         "repo": "mikekelly/rattle-ed448",
@@ -57,7 +57,7 @@
           "std.Path.≡"
         ],
         "fingerprint": "969e8c4a6681298892d8c7feddb1affa9870fd804c05165f7794e4aaa4b1dadb",
-        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
         "sources": [
           {
             "repo": "bigthonk/exograph",
@@ -166,9 +166,7 @@
           }
         ],
         "also_proved_by": 3,
-        "checked": {
-          "3237c14": "accepted"
-        },
+        "checked": true,
         "imports": [
           "from Prim.Native.Nat use ◌*◌, ◌^◌, ℕ",
           "from std.Path use ◌≡◌",
@@ -178,13 +176,12 @@
           "c"
         ],
         "proof": "grind (pow256)",
-        "home": "registry",
-        "target": "powers.pow256",
+        "kind": "rattle-lemmas",
+        "target": "rattle_lemmas.Powers.pow256",
         "publicRoute": {
           "module": "rattle_lemmas.Powers",
           "name": "pow256"
         },
-        "import": "from rattle_lemmas.Powers use pow256",
         "mount": {
           "std": "antt/lib",
           "rattle_lemmas": "."

@@ -15,16 +15,18 @@
       "native.Bridge.ℕ≃"
     ],
     "fingerprint": "254eb06fcc15eb023c587e1a7fe022650141e7c3ab46277541e972eff507cfc8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "of_list_hom"
     },
-    "import": "from text.TextLemmas use of_list_hom",
+    "imports": [
+      "from text.TextLemmas use of_list_hom"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -43,16 +45,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "878301572f3c24f5fc6c5781f4a9d1feb4f67a03fb19b1ed92c77efc34e4ad39",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "MathlibText≡NativeText"
     },
-    "import": "from text.TextLemmas use MathlibText≡NativeText",
+    "imports": [
+      "from text.TextLemmas use MathlibText≡NativeText"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -71,16 +75,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "9f2c8ee75a0d1a04b1033547093551546d0806bf81167abde358696c38e79347",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "nil-append"
     },
-    "import": "from text.TextLemmas use nil-append",
+    "imports": [
+      "from text.TextLemmas use nil-append"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -101,16 +107,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "7e2d8df3888e7829188dd6b84b2d78fab5335d6c89f45c3abb898a4afa191a26",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "cons-append"
     },
-    "import": "from text.TextLemmas use cons-append",
+    "imports": [
+      "from text.TextLemmas use cons-append"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -129,16 +137,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "1260ee91c4daeecdb78a102712c262e7c8b95889c4ed5d38762e14bfd42603ae",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "length-nil"
     },
-    "import": "from text.TextLemmas use length-nil",
+    "imports": [
+      "from text.TextLemmas use length-nil"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -160,16 +170,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "cf06663016911d99d0623db09132e200b265b0e8e7a0d0d0df88e9ff5192905a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "length-cons"
     },
-    "import": "from text.TextLemmas use length-cons",
+    "imports": [
+      "from text.TextLemmas use length-cons"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -188,16 +200,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "0f9deaf45311f199c9bedb4c009be258cf591f3d94782c77f3dec190077e70ba",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "append-nil"
     },
-    "import": "from text.TextLemmas use append-nil",
+    "imports": [
+      "from text.TextLemmas use append-nil"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -216,16 +230,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "5b4f520874f5dae1c05d68b5d9a2ec6275d6cb213fcc453a1d3affd9c1b187f8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "append_assoc"
     },
-    "import": "from text.TextLemmas use append_assoc",
+    "imports": [
+      "from text.TextLemmas use append_assoc"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -246,16 +262,18 @@
       "⊥"
     ],
     "fingerprint": "58b72a043ab79d510990f7b977d89574422de5de81a4c154210c046546855a6e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "nil≢cons"
     },
-    "import": "from text.TextLemmas use nil≢cons",
+    "imports": [
+      "from text.TextLemmas use nil≢cons"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -276,16 +294,18 @@
       "⊥"
     ],
     "fingerprint": "095d218b955c370f8aba0ecee492707bc5692689613f17d5fb948ee2ade1ab60",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "cons≢nil"
     },
-    "import": "from text.TextLemmas use cons≢nil",
+    "imports": [
+      "from text.TextLemmas use cons≢nil"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -306,16 +326,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "21294cb03cc52a3b0b9832eae367b78358d238827d1dc0cceebbf63d914e2048",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "head-eq_of_cons-eq"
     },
-    "import": "from text.TextLemmas use head-eq_of_cons-eq",
+    "imports": [
+      "from text.TextLemmas use head-eq_of_cons-eq"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -336,16 +358,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "8c006f4bdbfee770bb7f400a186e814a7198b7d763c1ff57161e014627fe085b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "tail-eq_of_cons-eq"
     },
-    "import": "from text.TextLemmas use tail-eq_of_cons-eq",
+    "imports": [
+      "from text.TextLemmas use tail-eq_of_cons-eq"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -368,16 +392,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "1dec3e798e039c32b460f767a2c4acc8d3634da9cdf703400f52827bddbbf25a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "cons-eq-cons"
     },
-    "import": "from text.TextLemmas use cons-eq-cons",
+    "imports": [
+      "from text.TextLemmas use cons-eq-cons"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -398,16 +424,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "fd5f61e37eaef13281189cd20289f228299bcb02772c9c7be088b464980f48e6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "length-eq-zero_iff"
     },
-    "import": "from text.TextLemmas use length-eq-zero_iff",
+    "imports": [
+      "from text.TextLemmas use length-eq-zero_iff"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -429,16 +457,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "fd089cc154124d9e05cd3e50b0a6cff9c7fb106b3f9e63ab9e45e713d26aa388",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "length-pos_iff"
     },
-    "import": "from text.TextLemmas use length-pos_iff",
+    "imports": [
+      "from text.TextLemmas use length-pos_iff"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -462,16 +492,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "12c00f4e3e398681363e8ed473a1e61330f6e19674b118c24a050ff131906db4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "length-eq-one_iff"
     },
-    "import": "from text.TextLemmas use length-eq-one_iff",
+    "imports": [
+      "from text.TextLemmas use length-eq-one_iff"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -492,16 +524,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "a465afadc8f74ef7337faef2a2b109049a4336a6c403ac75a96f58f9c3a91db5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "length-append"
     },
-    "import": "from text.TextLemmas use length-append",
+    "imports": [
+      "from text.TextLemmas use length-append"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -520,16 +554,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "388cc5598fd7d9407254e9a70ca3f194e8cd8a532042e938178573bec824441a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "append_cancel_left"
     },
-    "import": "from text.TextLemmas use append_cancel_left",
+    "imports": [
+      "from text.TextLemmas use append_cancel_left"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -548,16 +584,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "ef44308935ba242ad5389baee5a5ab6c09e117f0dc3766b8b7dc54ed0a64d2cf",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "append_cancel_right"
     },
-    "import": "from text.TextLemmas use append_cancel_right",
+    "imports": [
+      "from text.TextLemmas use append_cancel_right"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -578,16 +616,18 @@
       "⊥"
     ],
     "fingerprint": "a476a961e27b8a3a0f05a81b92afb835ceec2f5ca1dafabe47e4fca635bb4ff5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "cons-ne-nil"
     },
-    "import": "from text.TextLemmas use cons-ne-nil",
+    "imports": [
+      "from text.TextLemmas use cons-ne-nil"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -606,16 +646,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "a9997fab0473e1a1fd1bd3bbdd531a0c18c2866e02649c150c8db5e43df8ab7f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "append-ne-nil_of_right_ne-nil"
     },
-    "import": "from text.TextLemmas use append-ne-nil_of_right_ne-nil",
+    "imports": [
+      "from text.TextLemmas use append-ne-nil_of_right_ne-nil"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -638,16 +680,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "0ccf0ea929e5efd8c8796b552cf3f23d54d85abb1d723204f04e195cda5279b5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "ne-nil_of_length-eq-add-one"
     },
-    "import": "from text.TextLemmas use ne-nil_of_length-eq-add-one",
+    "imports": [
+      "from text.TextLemmas use ne-nil_of_length-eq-add-one"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -667,16 +711,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "b3caf822d7a365aa8894462f72b9f16bcd41fe9837a76888c485e6fe6cc1c436",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "concat-ne-nil"
     },
-    "import": "from text.TextLemmas use concat-ne-nil",
+    "imports": [
+      "from text.TextLemmas use concat-ne-nil"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -695,16 +741,18 @@
       "Prim.Native.String.String"
     ],
     "fingerprint": "3854d969927d04f1753e123a0cef26a77afa0a9552a009181ddb35a04ff52175",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "prefix-append"
     },
-    "import": "from text.TextLemmas use prefix-append",
+    "imports": [
+      "from text.TextLemmas use prefix-append"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -723,16 +771,18 @@
       "Prim.Native.String.String"
     ],
     "fingerprint": "f1b813fa477afab7bf716b69ef2cf3db46f8a33869adc4020c241dbfa2664613",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "suffix-append"
     },
-    "import": "from text.TextLemmas use suffix-append",
+    "imports": [
+      "from text.TextLemmas use suffix-append"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -750,16 +800,18 @@
       "Prim.Native.String.String"
     ],
     "fingerprint": "d875467e43d22197a0d8cec850cbc9430d29a082d996ee9b5090763e26365b5c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "nil-suffix"
     },
-    "import": "from text.TextLemmas use nil-suffix",
+    "imports": [
+      "from text.TextLemmas use nil-suffix"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -777,16 +829,18 @@
       "Prim.Native.String.String"
     ],
     "fingerprint": "42485dea49204988b1bfcbfdedb5b4448d61e4e88b24cb0f75146b5728e8368d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "suffix_refl"
     },
-    "import": "from text.TextLemmas use suffix_refl",
+    "imports": [
+      "from text.TextLemmas use suffix_refl"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -806,16 +860,18 @@
       "Prim.Native.String.∷"
     ],
     "fingerprint": "38e630acb148ce56a33d5c446b257297f7bd86664c6d89d5d66b0973e2219da3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "suffix-cons"
     },
-    "import": "from text.TextLemmas use suffix-cons",
+    "imports": [
+      "from text.TextLemmas use suffix-cons"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -833,16 +889,18 @@
       "Prim.Native.String.String"
     ],
     "fingerprint": "17edcd473c5f8810c33313cc50fc0e5ceab79f0768628c662b894cd8d557005f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "IsSuffix-trans"
     },
-    "import": "from text.TextLemmas use IsSuffix-trans",
+    "imports": [
+      "from text.TextLemmas use IsSuffix-trans"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -862,16 +920,18 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "3d8f3d5d3f541e994da7eae3876a9f391ce3a7966578d3f41760b85532de0bdd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "IsSuffix-length-le"
     },
-    "import": "from text.TextLemmas use IsSuffix-length-le",
+    "imports": [
+      "from text.TextLemmas use IsSuffix-length-le"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -892,16 +952,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "3ee53dce4f524d602c671385f33c56f2e9703a59443e113187cecb89ad4e80d1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "append_inj"
     },
-    "import": "from text.TextLemmas use append_inj",
+    "imports": [
+      "from text.TextLemmas use append_inj"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -921,16 +983,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "5707423dc5951535fa236db63d428defb7ccf3fc0fd433a808d5d21603a278f8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "IsSuffix-eq_of_length"
     },
-    "import": "from text.TextLemmas use IsSuffix-eq_of_length",
+    "imports": [
+      "from text.TextLemmas use IsSuffix-eq_of_length"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -952,16 +1016,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "6ba9c6dfce32d1d79fb6c61788f16a964eddbdf3009c492a79594f58799a67f3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "length-sub-one-lt"
     },
-    "import": "from text.TextLemmas use length-sub-one-lt",
+    "imports": [
+      "from text.TextLemmas use length-sub-one-lt"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -982,16 +1048,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "455e9dadeb735369bf3754bedc12dc199f4e7c7328bf64022cafc0a84c6c5348",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextLemmas",
       "name": "append-eq-nil_iff"
     },
-    "import": "from text.TextLemmas use append-eq-nil_iff",
+    "imports": [
+      "from text.TextLemmas use append-eq-nil_iff"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }

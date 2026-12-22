@@ -1,7 +1,6 @@
 [
   {
     "id": "family.14",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "{A : Type 0} (b : Bool) (x y : A) → b ≡ false → cond b x y ≡ y",
     "witness": 0,
     "fingerprint": "18fd2d0f1328ab2f2d3d9edab6eb301b7be4f9fcdc114de5921085a6419d082c",
@@ -64,13 +63,13 @@
     ],
     "also_proved_by": 7,
     "name": "family.14",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.23",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "{A : Type 0} (b : Bool) (x y : A) → b ≡ true → cond b x y ≡ x",
     "witness": 0,
     "fingerprint": "39052a456b2fe175d9644826c99fa788d86ab6a675fc2f446cb351dba2ce1b3c",
@@ -126,13 +125,13 @@
     ],
     "also_proved_by": 6,
     "name": "family.23",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.44",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "{B : Type 0} (c : Bool) (x : Option B) (b : B) → cond c x None ≡ Some b → (c ≡ true) × (x ≡ Some b)",
     "witness": 1,
     "fingerprint": "bd76f3879cd509a8d75de043bd4154ff46e6dcdbb6d4bfca7babc89d9516dec8",
@@ -178,13 +177,13 @@
     ],
     "also_proved_by": 4,
     "name": "family.44",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.49",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(a b : Bool) → b ≡ true → (a || b) ≡ true",
     "witness": 1,
     "fingerprint": "339508218a9af5cfd1807240f1b0b6006ec7dc0ae4717cbfc486ddc5181f374d",
@@ -226,13 +225,13 @@
     ],
     "also_proved_by": 4,
     "name": "family.49",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.61",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(a b : Bool) → (a || b) ≡ true → (a ≡ true) ⊎ (b ≡ true)",
     "witness": 2,
     "fingerprint": "7b270b16e57417299f66abab2e41708519a6a33cc8e017a66cb7e224eeba4db3",
@@ -275,13 +274,13 @@
     ],
     "also_proved_by": 4,
     "name": "family.61",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.62",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(a b : Bool) → (a || b) ≡ false → (a ≡ false) × (b ≡ false)",
     "witness": 0,
     "fingerprint": "6738714cb18a98864617f8e826a17458d76c8f928424243b3f9b0b12a5158280",
@@ -324,13 +323,13 @@
     ],
     "also_proved_by": 4,
     "name": "family.62",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.72",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(a b : Bool) → a ≡ true → (a || b) ≡ true",
     "witness": 0,
     "fingerprint": "63cdb8f54add3fa9f83e6af858e72159f572a53b7afa9c33809546a5cc442c49",
@@ -365,13 +364,13 @@
     ],
     "also_proved_by": 3,
     "name": "family.72",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.83",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(front back : List ℕ) → length back ≤ length (front ++ back)",
     "witness": 0,
     "fingerprint": "5f8c27ae65aa410e818027f650778bcee53e72ffd83c27165f5f769e14a7651f",
@@ -407,13 +406,13 @@
     ],
     "also_proved_by": 3,
     "name": "family.83",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.95",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(front back : List ℕ) → length front ≤ length (front ++ back)",
     "witness": 0,
     "fingerprint": "065a64f3f67e7ed797f3c91ccdef942f139660118205b084d4f9a084790dc3b5",
@@ -449,13 +448,13 @@
     ],
     "also_proved_by": 3,
     "name": "family.95",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.96",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(c : Bool) (o : Option ℕ) (t : ℕ) → cond c o None ≡ Some t → o ≡ Some t",
     "witness": 1,
     "fingerprint": "558bcea92e7c7dd39d310fad68a478855ec6d7f5c297728a94525edd2e49d549",
@@ -493,13 +492,13 @@
     ],
     "also_proved_by": 3,
     "name": "family.96",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.97",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(n : ℕ) → n < 2 ^ 32 → of_big_endian (big_endian 4 n) ≡ n",
     "witness": 1,
     "fingerprint": "dbae754add2d839f930834f80167e3a8adb9f8bc0efa6b0e23bbeb69ea0be55b",
@@ -536,13 +535,13 @@
     ],
     "also_proved_by": 3,
     "name": "family.97",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.119",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(p x y v w : ℕ) → v < p → w < p → x * p + v ≡ y * p + w → (x ≡ y) × (v ≡ w)",
     "witness": 0,
     "fingerprint": "ea77b92be5f7c32e5491755fe011e7ddb21c90667440ac58d58a11dc0bb33f88",
@@ -572,13 +571,13 @@
     ],
     "also_proved_by": 2,
     "name": "family.119",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.121",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(a b c d : Bool) → (a && b && c && d) ≡ true → (a ≡ true) × (b ≡ true) × (c ≡ true) × (d ≡ true)",
     "witness": 0,
     "fingerprint": "b49984b3f3b3946320908399f936f79ce9a9ad77da42ced19535ce6f4cdcf329",
@@ -607,13 +606,13 @@
     ],
     "also_proved_by": 2,
     "name": "family.121",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.124",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(t : Bool) (x y k : ℕ) → x ≤ k → y ≤ k → cond t x y ≤ k",
     "witness": 0,
     "fingerprint": "18b8d0fd709da820166da4d378aead03f43ffed4d3712a77ef9339b541feee09",
@@ -641,13 +640,13 @@
     ],
     "also_proved_by": 2,
     "name": "family.124",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.133",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(bytes : List ℕ) → (IsUtf8 bytes → ⊥) → is_utf8 bytes ≡ false",
     "witness": 0,
     "fingerprint": "956bcaed9c69d942d1b8ecef22d57824f86643ed3c1d6f8f125a8b7be23130a9",
@@ -678,13 +677,13 @@
     ],
     "also_proved_by": 2,
     "name": "family.133",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.139",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(n : ℕ) (l : List ℕ) → take (length l - n) (drop n l) ≡ drop n l",
     "witness": 0,
     "fingerprint": "15f29857413bc51aee02224efdaaa00bc1a94ec245160686ea5c442d6e2391e4",
@@ -715,13 +714,13 @@
     ],
     "also_proved_by": 2,
     "name": "family.139",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.153",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(x r : ℕ) → 2 * (x / 2 ^ (r + 1)) + x / 2 ^ r % 2 ≡ x / 2 ^ r",
     "witness": 0,
     "fingerprint": "c662183a6d2461b015f264c897665b61b8be4232ac3932f56c037dd94a5c5dbe",
@@ -752,13 +751,13 @@
     ],
     "also_proved_by": 2,
     "name": "family.153",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.157",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(a n : ℕ) → n ≤ a → a < 2 * n → a % n ≡ a - n",
     "witness": 0,
     "fingerprint": "eee08f998c22393424d1e888d05870ed930b50159739c9406b1885c910cdfa4f",
@@ -789,13 +788,13 @@
     ],
     "also_proved_by": 2,
     "name": "family.157",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.158",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(x y : ℕ) → x < 2 ^ 52 → y < 2 ^ 52 → x * y < 2 ^ 104",
     "witness": 0,
     "fingerprint": "18dcea4f9b468cf57827b08ee92fdabe624a5289e97c393db7abde3cd2fbc003",
@@ -823,13 +822,13 @@
     ],
     "also_proved_by": 2,
     "name": "family.158",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.172",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "{A : Type 0} (a0 a1 a2 a3 b0 b1 b2 b3 : A) → a0 ≡ b0 → a1 ≡ b1 → a2 ≡ b2 → a3 ≡ b3 → a0 ∷ a1 ∷ a2 ∷ a3 ∷ [] ≡ b0 ∷ b1 ∷ b2 ∷ b3 ∷ []",
     "witness": 1,
     "fingerprint": "7d2d604540a9260712c07d7c6d567e40b6e92ca3ef45e1bc74624dd1c516b244",
@@ -855,13 +854,13 @@
     ],
     "also_proved_by": 2,
     "name": "family.172",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.174",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(P R : List ℕ) (idx m : ℕ) → idx ≤ length P → take (idx + m) (take idx P ++ R) ≡ take idx P ++ take m R",
     "witness": 1,
     "fingerprint": "5652e72530584a8463f625f8f56ce671f0523d7cfb60cbb8dbb9805650b613e8",
@@ -893,13 +892,13 @@
     ],
     "also_proved_by": 2,
     "name": "family.174",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.179",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "{A : Type 0} (b : Bool) (v w : A) → cond b (Some v) None ≡ Some w → v ≡ w",
     "witness": 0,
     "fingerprint": "aab0310708ce775f06f278e0647eb23a317decccd2af6c53aca81421266c9c17",
@@ -928,13 +927,13 @@
     ],
     "also_proved_by": 2,
     "name": "family.179",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.183",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(j : ℕ) → j < 64 → 1 * 2 ^ j % 2 ^ 64 ≡ 2 ^ j",
     "witness": 1,
     "fingerprint": "ecafe084ad9fb6623f825c3acf2a6bb9ac0af4dcce35dfa908484af7d117c43f",
@@ -964,13 +963,13 @@
     ],
     "also_proved_by": 2,
     "name": "family.183",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.188",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(pending rest : ℕ) → pending % 2 ^ rest < 2 ^ rest",
     "witness": 0,
     "fingerprint": "5383bdd9542ae29679a68bccdf1b65b978138cce1951c4183945dd14cb8d57f3",
@@ -998,13 +997,13 @@
     ],
     "also_proved_by": 2,
     "name": "family.188",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.191",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(b : Bool) → cond b 1 0 ≤ 1",
     "witness": 0,
     "fingerprint": "ca0d707afa520852d100d1e965cd6da1f2a1d8c5a9b71a432997077341ab9ae6",
@@ -1031,13 +1030,13 @@
     ],
     "also_proved_by": 2,
     "name": "family.191",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.192",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(a b : ℕ) → eqb a b ≡ eqb b a",
     "witness": 1,
     "fingerprint": "9db8cbeb22b9cc1dd2b7eae81becdd680963591da8ffc88dd0e4a888b0098795",
@@ -1064,13 +1063,13 @@
     ],
     "also_proved_by": 2,
     "name": "family.192",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.209",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "{ℓ} → {A : Type ℓ} {a b : A} (p : a ≡ b) → sym (sym p) ≡ p",
     "witness": 0,
     "fingerprint": "51bfdf3e8209be90d43e6c441a8e6272cf2a099fcf593f18c80a52aabb1703e0",
@@ -1096,13 +1095,13 @@
     ],
     "also_proved_by": 2,
     "name": "family.209",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.211",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(n : ℕ) → n < 2 ^ 16 → of_big_endian (big_endian 2 n) ≡ n",
     "witness": 1,
     "fingerprint": "38ba68b56e9e24890922299fcb8efe1911eda4b08934a13fb23e75005415f134",
@@ -1132,13 +1131,13 @@
     ],
     "also_proved_by": 2,
     "name": "family.211",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "harvest.166436a06cc7f7143f04270a7e3243edf35f99729b31a09790e07f954c5ff8c3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(n v : ℕ) → length (little_endian n v) ≡ n",
     "names": [
       "RattleGenerated.Prelude.length",
@@ -1180,14 +1179,14 @@
     "witness": 0,
     "also_proved_by": 4,
     "name": "harvest.166436a06cc7f7143f04270a7e3243edf35f99729b31a09790e07f954c5ff8c3",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only",
-    "registry": "prelude.little_endian-length"
+    "kind": "link-only",
+    "library": "rattle_lemmas.Prelude.little_endian-length"
   },
   {
     "id": "harvest.4fa27c26a79208fc1a3591e01f2d3f205ea5f11ba139219ac7535b2c05f0fff6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(xs ys : List ℕ) → encode_all (xs ++ ys) ≡ encode_all xs ++ encode_all ys",
     "names": [
       "RattleGenerated.Prelude.++",
@@ -1216,14 +1215,14 @@
     "witness": 0,
     "also_proved_by": 2,
     "name": "harvest.4fa27c26a79208fc1a3591e01f2d3f205ea5f11ba139219ac7535b2c05f0fff6",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only",
-    "registry": "prelude.encode_all_append"
+    "kind": "link-only",
+    "library": "rattle_lemmas.Prelude.encode_all_append"
   },
   {
     "id": "harvest.6c075c2482ee523eb4a243f2e6974160f26a210d9e683993ff5eaf7a357ec361",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(a b : List ℕ) (k : ℕ) → drop (length a + k) (a ++ b) ≡ drop k b",
     "names": [
       "RattleGenerated.Prelude.+",
@@ -1254,10 +1253,11 @@
     "witness": 0,
     "also_proved_by": 2,
     "name": "harvest.6c075c2482ee523eb4a243f2e6974160f26a210d9e683993ff5eaf7a357ec361",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Other",
-    "home": "link-only",
-    "registry": "prelude.drop-off"
+    "kind": "link-only",
+    "library": "rattle_lemmas.Prelude.drop-off"
   },
   {
     "id": "tactic.not-true",
@@ -1272,7 +1272,7 @@
       "⊥"
     ],
     "fingerprint": "8d55fdd9f4c1a95303957bf1ab887bcc1d18e3c5e49d1d0864f3e222fc6afa7b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "bigthonk/exograph",
@@ -1346,9 +1346,7 @@
       }
     ],
     "also_proved_by": 6,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from RattleGenerated.Prelude use Bool, false, true, ◌≡◌"
     ],
@@ -1357,7 +1355,7 @@
       "hyp1"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "RattleGenerated": "rattle/logic/generated"
     }
@@ -1373,7 +1371,7 @@
       "RattleGenerated.Prelude.≤"
     ],
     "fingerprint": "ca0d707afa520852d100d1e965cd6da1f2a1d8c5a9b71a432997077341ab9ae6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "mikekelly/rattle-mlkem",
@@ -1419,9 +1417,7 @@
       }
     ],
     "also_proved_by": 4,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from RattleGenerated.Prelude use Bool, cond, ◌≤◌"
     ],
@@ -1429,7 +1425,7 @@
       "x"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "RattleGenerated": "rattle/logic/generated"
     }
@@ -1447,7 +1443,7 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "08cb226af40acfc1324b55bf0cdf089fa0f40686c1863168a0ff683ce95041e5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "bigthonk/exograph",
@@ -1479,9 +1475,7 @@
       }
     ],
     "also_proved_by": 3,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from RattleGenerated.Prelude use Bool, false, true",
       "from std.Path use ◌≡◌",
@@ -1491,7 +1485,7 @@
       "t"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "RattleGenerated": "rattle/logic/generated",
       "std": "antt/lib"
@@ -1510,7 +1504,7 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "84ab53c66114daf7f0554b2b14da07ea7678195c51de7cd2b565837094bfed73",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "bigthonk/exograph",
@@ -1563,9 +1557,7 @@
       }
     ],
     "also_proved_by": 3,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from RattleGenerated.Prelude use Bool, false, true, ◌≡◌",
       "from std.Logic use ◌⊎◌"
@@ -1574,7 +1566,7 @@
       "b"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "RattleGenerated": "rattle/logic/generated",
       "std": "antt/lib"
@@ -1594,7 +1586,7 @@
       "RattleGenerated.Prelude.⊎"
     ],
     "fingerprint": "bce5c1bca93bf224520477471abe9d508cd1d2255c81a82a1d66566dabee4885",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "bigthonk/exograph",
@@ -1626,9 +1618,7 @@
       }
     ],
     "also_proved_by": 3,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Option use Option, none, some",
       "from std.Path use ◌≡◌",
@@ -1638,7 +1628,7 @@
       "o"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib",
       "RattleGenerated": "rattle/logic/generated"
@@ -1656,7 +1646,7 @@
       "RattleGenerated.Prelude.≡"
     ],
     "fingerprint": "cebb34fdf71a0b440afd65ae32bcea039aeca1c32b2ac869452f28ab9106a5dc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "jpg/roarproof",
@@ -1688,9 +1678,7 @@
       }
     ],
     "also_proved_by": 3,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from RattleGenerated.Prelude use ◌&&◌, Bool, true, ◌≡◌"
     ],
@@ -1698,7 +1686,7 @@
       "a"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "RattleGenerated": "rattle/logic/generated"
     }
@@ -1715,7 +1703,7 @@
       "RattleGenerated.Prelude.≡"
     ],
     "fingerprint": "feb8a4c11704bc7a9bfab9822349bc6aac165b4555e66b2df1d4960d6807346c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "jpg/roarproof",
@@ -1761,9 +1749,7 @@
       }
     ],
     "also_proved_by": 3,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from RattleGenerated.Prelude use eqb, true, ℕ, ◌≡◌"
     ],
@@ -1771,7 +1757,7 @@
       "x"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "RattleGenerated": "rattle/logic/generated"
     }
@@ -1791,7 +1777,7 @@
       "RattleGenerated.Prelude.≤"
     ],
     "fingerprint": "129b6696d42e4f42ad1fb7a62fa43cd1da76f6a54ff6051c07f19aa4aca63488",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "mikekelly/rattle-http1",
@@ -1809,9 +1795,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from RattleGenerated.Prelude use ◌-◌, List, drop, take, ℕ, ◌≡◌, ◌≤◌, []"
     ],
@@ -1822,7 +1806,7 @@
       "hyp3"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "RattleGenerated": "rattle/logic/generated"
     }
@@ -1840,7 +1824,7 @@
       "RattleGenerated.Prelude.≡"
     ],
     "fingerprint": "15144449d0cc68fa1abfb87038986cd1860b25990a3e9bc2f6d16ae3eb755885",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "bigthonk/exograph",
@@ -1872,9 +1856,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from RattleGenerated.Prelude use ◌<◌, false, leb, ℕ, ◌≡◌"
     ],
@@ -1884,7 +1866,7 @@
       "hyp2"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "RattleGenerated": "rattle/logic/generated"
     }
@@ -1902,7 +1884,7 @@
       "RattleGenerated.Prelude.≡"
     ],
     "fingerprint": "1e656387e001f2684d65c45256e5fc8e4b61df6209e0efdab89e69bbf41e990c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "jpg/roarproof",
@@ -1920,9 +1902,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from RattleGenerated.Prelude use Bool, false, not, true, ◌≡◌"
     ],
@@ -1931,7 +1911,7 @@
       "hyp1"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "RattleGenerated": "rattle/logic/generated"
     }
@@ -1948,7 +1928,7 @@
       "⊥"
     ],
     "fingerprint": "2fc3bcf402739d5bf1ceaf5b564b15c3f343878a371784be9b6105f27994791b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "jpg/roarproof",
@@ -1966,9 +1946,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from RattleGenerated.Prelude use None, Some, ◌≡◌"
     ],
@@ -1977,7 +1955,7 @@
       "hyp1"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "RattleGenerated": "rattle/logic/generated"
     }
@@ -1994,7 +1972,7 @@
       "RattleGenerated.Prelude.≤"
     ],
     "fingerprint": "38fff74ad94e4132d296688ba8f05981f019392f3667eabb441f06bd3c957d82",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "LJ-XRPL/challenger",
@@ -2012,9 +1990,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from RattleGenerated.Prelude use ◌/◌, ◌<◌, ℕ, ◌≤◌"
     ],
@@ -2026,7 +2002,7 @@
       "hyp4"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "RattleGenerated": "rattle/logic/generated"
     }
@@ -2045,7 +2021,7 @@
       "⊥"
     ],
     "fingerprint": "4441cd22c00a90c0eef165230eb529a3dbe89ddd094559e0d998aab67fb168f5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "bigthonk/exograph",
@@ -2063,9 +2039,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from RattleGenerated.Prelude use None, Option, Some, ℕ, ◌≡◌"
     ],
@@ -2074,7 +2048,7 @@
       "hyp1"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "RattleGenerated": "rattle/logic/generated"
     }
@@ -2092,7 +2066,7 @@
       "std.Path.≡"
     ],
     "fingerprint": "478cb0dd81c4818a8c5b710bb06435f33124cc5dd85ecf226b82101aacb7a823",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "bigthonk/exograph",
@@ -2110,9 +2084,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from Rattle.core.specs.Traits.Cmp use Equal, Ordering, and_then",
       "from std.Path use ◌≡◌"
@@ -2123,7 +2095,7 @@
       "hyp2"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "Rattle.core.specs": "rattle/library/core/specs",
       "std": "antt/lib"
@@ -2142,7 +2114,7 @@
       "RattleGenerated.Prelude.≤"
     ],
     "fingerprint": "5cb9263c7b1200e414c15bf9a4ab1e0760bfece240d21ef5a7bda02de9184bf7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "bigthonk/exograph",
@@ -2174,9 +2146,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from RattleGenerated.Prelude use false, ltb, ℕ, ◌≡◌, ◌≤◌"
     ],
@@ -2186,7 +2156,7 @@
       "hyp2"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "RattleGenerated": "rattle/logic/generated"
     }
@@ -2204,7 +2174,7 @@
       "RattleGenerated.Prelude.≡"
     ],
     "fingerprint": "64b2b31f43c902f4a59a968fd846d0bff04bf6fe8fee027b6eb2f090db19c331",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "lee-lou2/rattle-short",
@@ -2222,9 +2192,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from Rattle.core.specs.Numbers.Int use Fits, signed, unsigned",
       "from RattleGenerated.Prelude use ℤ, ◌≡◌"
@@ -2234,7 +2202,7 @@
       "hyp1"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "Rattle.core.specs": "rattle/library/core/specs",
       "RattleGenerated": "rattle/logic/generated"
@@ -2250,7 +2218,7 @@
       "std.Path.≡"
     ],
     "fingerprint": "7f5110095086b7084239c678e3ce4ffea6a5c094adbe19634bdb82fd2770fe00",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "ratelix/ratelix",
@@ -2268,9 +2236,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from RattleGenerated.Prelude use Some",
       "from std.Path use ◌≡◌"
@@ -2281,7 +2247,7 @@
       "hyp2"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "RattleGenerated": "rattle/logic/generated",
       "std": "antt/lib"
@@ -2299,7 +2265,7 @@
       "RattleGenerated.Prelude.≡"
     ],
     "fingerprint": "8375241e1009aae3dd2353608ed57254f25ec14f9f8b66ead012fc207b49eacf",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "ZW471/ml-with-rattle",
@@ -2317,9 +2283,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from native.Bool use eqb",
       "from RattleGenerated.Prelude use true, ℕ, ◌≡◌"
@@ -2328,7 +2292,7 @@
       "j"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "native": "antt/lib/native",
       "RattleGenerated": "rattle/logic/generated"
@@ -2347,7 +2311,7 @@
       "RattleGenerated.Prelude.≢"
     ],
     "fingerprint": "927dd9e80a40776ad39aad842d8374fdff3a2eca8e6cd8aaf6ec7913dcbc19bc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "bigthonk/exograph",
@@ -2365,9 +2329,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from RattleGenerated.Prelude use eqb, false, ℕ, ◌≡◌, ◌≢◌"
     ],
@@ -2377,7 +2339,7 @@
       "hyp2"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "RattleGenerated": "rattle/logic/generated"
     }
@@ -2393,7 +2355,7 @@
       "RattleGenerated.Prelude.≡"
     ],
     "fingerprint": "af8d894025e19434d94e4ecd360a39ca6c6ab9c0a0eb142fe6f062af995f9d89",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "mikekelly/rattle-http1",
@@ -2411,9 +2373,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from RattleGenerated.Prelude use Some, ℕ, ◌≡◌"
     ],
@@ -2421,7 +2381,7 @@
       "hyp0"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "RattleGenerated": "rattle/logic/generated"
     }
@@ -2438,7 +2398,7 @@
       "RattleGenerated.Prelude.≡"
     ],
     "fingerprint": "c231f2fba3485d2e55cb50684adef2d33c0c099604ffdc301179aa2c68246079",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "benelog/keratine",
@@ -2456,9 +2416,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from RattleGenerated.Prelude use eqb, true, ℕ, ◌≡◌"
     ],
@@ -2468,7 +2426,7 @@
       "hyp2"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "RattleGenerated": "rattle/logic/generated"
     }
@@ -2486,7 +2444,7 @@
       "RattleGenerated.Prelude.≡"
     ],
     "fingerprint": "d251e9d49894c90c0fd11962a656088df215141abf50cb92d3f6eb24eb2968e2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "ZW471/ml-with-rattle",
@@ -2504,9 +2462,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from RattleGenerated.Prelude use Bool, cond, not, ℕ, ◌≡◌"
     ],
@@ -2516,7 +2472,7 @@
       "v"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "RattleGenerated": "rattle/logic/generated"
     }
@@ -2534,7 +2490,7 @@
       "RattleGenerated.Prelude.≤"
     ],
     "fingerprint": "d74c71d376d28341a92c4d03fccf66c8317785b875cbdcee5a288bb4067eb8e9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "ZW471/ml-with-rattle",
@@ -2552,9 +2508,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from RattleGenerated.Prelude use ◌*◌, ◌+◌, ◌<◌, ℕ, ◌≤◌"
     ],
@@ -2565,7 +2519,7 @@
       "hyp3"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "RattleGenerated": "rattle/logic/generated"
     }
@@ -2581,7 +2535,7 @@
       "RattleGenerated.Prelude.≤"
     ],
     "fingerprint": "dbe77b05acc8f1390987bc79003ad940e817deff7ba3fcb1b5ab37835562704e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "adamm285-dev/rattle-scales",
@@ -2606,9 +2560,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from RattleGenerated.Prelude use ◌^◌, ℕ, ◌≤◌"
     ],
@@ -2616,7 +2568,7 @@
       "n"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "RattleGenerated": "rattle/logic/generated"
     }
@@ -2635,7 +2587,7 @@
       "⊥"
     ],
     "fingerprint": "edcf7cd215ef8d71b561c1c49e2c188ce19ed6dccb4e7d414622e6b68a0d6109",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "bigthonk/exograph",
@@ -2653,9 +2605,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from RattleGenerated.Prelude use ◌<◌, List, length, ℕ, ◌≡◌, []"
     ],
@@ -2664,7 +2614,7 @@
       "hyp1"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "RattleGenerated": "rattle/logic/generated"
     }
@@ -2681,7 +2631,7 @@
       "RattleGenerated.Prelude.≡"
     ],
     "fingerprint": "ee906b3f19759a256a2b400d761487cb3e2c52c4740ff7c78db3a848c5ca9934",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "bigthonk/exograph",
@@ -2699,9 +2649,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from Rattle.core.specs.Traits.Cmp use Equal, nat_cmp",
       "from RattleGenerated.Prelude use ℕ, ◌≡◌"
@@ -2712,7 +2660,7 @@
       "hyp2"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "Rattle.core.specs": "rattle/library/core/specs",
       "RattleGenerated": "rattle/logic/generated"

@@ -114,7 +114,7 @@ function publicImports(files: Module[]) {
           parameters: target.parameters,
           route: {
             publicRoute: { module: path, name: route.name },
-            import: "from " + path + moduleArgs(target.parameters) + " use " + route.name,
+            imports: ["from " + path + moduleArgs(target.parameters) + " use " + route.name],
             mount: target.mount,
           },
         };
@@ -143,9 +143,9 @@ export function indexUpstream(audit?: Set<Upstream>) {
       const type = params && route ? avoidLevelCapture(statement, params) : statement;
       const card = {
         id: file.name + "." + name, name, area: file.area, module: file.name,
-        path: file.path, line, ...signature(type, names), upstream, checked: {}, sources: [], also_proved_by: 0,
+        path: file.path, line, ...signature(type, names), rattle: upstream, checked: false, sources: [], also_proved_by: 0,
       };
-      const declaration: Upstream = route ? { ...card, home: "upstream", ...route } : { ...card, home: "upstream-hidden" };
+      const declaration: Upstream = route ? { ...card, kind: "rattle", ...route } : { ...card, kind: "rattle-private" };
       if (route && (params || context.some(c => /^mod(?:ule)? _ .+ where$/.test(c)))) {
         audit?.add(declaration);
         if (hidden.has(file.name + "." + name)) continue;

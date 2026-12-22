@@ -1,0 +1,75 @@
+{
+  "id": "rattle_lemmas.Nat.pow-rem",
+  "name": "pow-rem",
+  "area": "Nat",
+  "module": "rattle_lemmas.Nat",
+  "line": 166,
+  "statement": "(r x a b : ℕ) → 1 < r → x ^ a % r ≡ 1 → x ^ b % r ≡ 1 → x ^ (a % b) % r ≡ 1",
+  "names": [
+    "Prim.Native.Nat.%",
+    "Prim.Native.Nat.<",
+    "Prim.Native.Nat.^",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "4dbb3d8143df53d82f0296b028b355e938e3d1202675b5cf5ece720ebb29b052",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "harvest.4dbb3d8143df53d82f0296b028b355e938e3d1202675b5cf5ece720ebb29b052",
+  "publicRoute": {
+    "module": "rattle_lemmas.Nat",
+    "name": "pow-rem"
+  },
+  "imports": [
+    "from rattle_lemmas.Nat use pow-rem"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "mikekelly/rattle-ed448",
+      "commit": "b54961643988ccb9aed80e916afd2c6ebfd58cb1",
+      "path": "ed448spec/lemmas/Pocklington.antt",
+      "line": 78,
+      "licence": "MIT"
+    },
+    {
+      "repo": "mikekelly/rattle-p384",
+      "path": "p384spec/lemmas/Pocklington.antt",
+      "commit": "32cf15836bdecb335224cd28ae69063468d3188a",
+      "licence": "MIT",
+      "line": 80
+    },
+    {
+      "repo": "jiayaoqijia/evm-rattle",
+      "path": "field/specs/Lemmas/Pocklington.antt",
+      "commit": "745e131821ae58249bf32c09c76a6ba25eca1c29",
+      "licence": "GPL-3.0",
+      "line": 81
+    },
+    {
+      "repo": "jiayaoqijia/k256-rattle",
+      "path": "field/specs/Lemmas/Pocklington.antt",
+      "commit": "ee9b8ccbfd0856b18cc72f90080d3d16c2915864",
+      "licence": "GPL-3.0",
+      "line": 81
+    },
+    {
+      "repo": "jiayaoqijia/p256-rattle",
+      "path": "field/specs/Lemmas/Pocklington.antt",
+      "commit": "4e7228af839fcf79f6dfa78d1a72acbc0143d337",
+      "licence": "GPL-3.0",
+      "line": 81
+    },
+    {
+      "repo": "jiayaoqijia/substrate-bn-rattle",
+      "path": "field/specs/Lemmas/Pocklington.antt",
+      "commit": "e1d028a3b131c02b6b173a59bf74c3a61e1a3aa9",
+      "licence": "GPL-3.0",
+      "line": 81
+    }
+  ],
+  "also_proved_by": 2
+}

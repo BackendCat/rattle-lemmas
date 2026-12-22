@@ -1,0 +1,98 @@
+{
+  "id": "rattle_lemmas.Elem.at_dropped",
+  "name": "at_dropped",
+  "area": "Elem",
+  "module": "rattle_lemmas.Elem",
+  "line": 29,
+  "statement": "{A : Type 0} → (list : List A) (n i : ℕ) → get_elem? (drop n list) i ≡ get_elem? list (n + i)",
+  "names": [
+    "Prim.Native.Nat.+",
+    "std.List.List",
+    "native.List.drop",
+    "native.List.get_elem?",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "ad1166afcd67b3a08c4d530a248d0c66372925cecbe8a44b6891556b97d204e4",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "family.11",
+  "copiedFrom": "Rattle.std.crate.proofs.Collections.Deque.Lists.at_dropped",
+  "publicRoute": {
+    "module": "rattle_lemmas.Elem",
+    "name": "at_dropped"
+  },
+  "imports": [
+    "from rattle_lemmas.Elem use at_dropped"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "anthropics/rattle",
+      "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "path": "rattle/library/std/proofs/Collections/Deque/Lists.antt",
+      "line": 18,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "apenugon/rattle-seeds",
+      "path": "base64/proofs/Lib.antt",
+      "line": 234,
+      "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "Dicklesworthstone/beads_rattle",
+      "path": "beads_rattle/proofs/Laws.antt",
+      "line": 136,
+      "commit": "77f42f670f884931966de7f6cf0b6679d0ce909f",
+      "licence": "custom"
+    },
+    {
+      "repo": "jiayaoqijia/unicode-bidi-rattle",
+      "path": "unicode_bidi/proofs/Ordering.antt",
+      "line": 85,
+      "commit": "e0d15a59821139ef4ce48a209f882e0bab4a9a1f",
+      "licence": "GPL-3.0-only"
+    },
+    {
+      "repo": "jpg/roarproof",
+      "path": "specs/EncoderFacts.antt",
+      "line": 40,
+      "commit": "0ddd7414d003347061e0128bd0663d27fa19a198",
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "liubf21/rattle-bpe",
+      "path": "proofs/FastTheorems.antt",
+      "line": 61,
+      "commit": "8761961ec01643613521d0fca5c5af848131c9eb",
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "LJ-XRPL/challenger",
+      "path": "experimental/rattle/xrpl-base58-rattle/proofs/Digits.antt",
+      "line": 265,
+      "commit": "145923371e3ec2de58f3178f507870a60905c66c",
+      "licence": "MIT"
+    },
+    {
+      "repo": "mikekelly/rattle-mldsa",
+      "path": "mldsa/proofs/Lemmas.antt",
+      "line": 206,
+      "commit": "00ef5f7e98e15ee17a11b4ddd26b3917623e8495",
+      "licence": "MIT"
+    },
+    {
+      "repo": "quinneydavid/exunique",
+      "path": "core/proofs/Reject.antt",
+      "line": 158,
+      "commit": "cd78a0658e2b4b176ec3629171f141f2910ecf1d",
+      "licence": "Apache-2.0"
+    }
+  ],
+  "also_proved_by": 8
+}

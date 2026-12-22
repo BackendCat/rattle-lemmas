@@ -16,7 +16,6 @@ test("a tactic replays the goal with the recorded definitions and no library imp
   const card = answerCard(row, targets);
   const text = scratchModule(card);
   assert.ok(text.endsWith(" = " + card.proof + "\n"));
-  assert.equal(card.import, undefined);
   assert.equal(card.target, undefined);
   const recipe = row.answer!;
   for (const change of [
@@ -32,7 +31,7 @@ test("one-step applications require the exact public target, import and proof", 
     const card = answerCard(row, targets);
     assert.ok(card.target);
     const declaration = targets.get(card.target);
-    assert.ok(declaration?.import);
+    assert.ok(declaration?.imports);
     const saved = declaration.applications?.find(c => c.fingerprint === row.fingerprint);
     assert.deepEqual(card, saved);
     const recipe = row.answer!;

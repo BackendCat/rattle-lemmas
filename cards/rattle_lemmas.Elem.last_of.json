@@ -1,0 +1,58 @@
+{
+  "id": "rattle_lemmas.Elem.last_of",
+  "name": "last_of",
+  "area": "Elem",
+  "module": "rattle_lemmas.Elem",
+  "line": 58,
+  "statement": "(front : List ℕ) (x : ℕ) → get_elem? (front ++ [ x ]) (length (front ++ [ x ]) - 1) ≡ some x",
+  "names": [
+    "std.List.++",
+    "Prim.Native.Nat.-",
+    "std.List.List",
+    "native.List.get_elem?",
+    "native.List.length",
+    "std.Option.some",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "c5edcca5cc869acdf4897ee70dd85a4dce604f172168112da3a1a9995f0fcf66",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "family.162",
+  "copiedFrom": "Rattle.core.crate.proofs.Values.Text.Lines.last_of",
+  "publicRoute": {
+    "module": "rattle_lemmas.Elem",
+    "name": "last_of"
+  },
+  "imports": [
+    "from rattle_lemmas.Elem use last_of"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "anthropics/rattle",
+      "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "path": "rattle/library/core/proofs/Values/Text/Lines.antt",
+      "line": 59,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "jpg/roarproof",
+      "path": "proofs/Max.antt",
+      "line": 33,
+      "commit": "0ddd7414d003347061e0128bd0663d27fa19a198",
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "mikekelly/rattle-cat",
+      "path": "app/signer/proofs/Lib.antt",
+      "line": 25,
+      "commit": "3f9a28cef624e4b6f27d701adce809c989475a6c",
+      "licence": "MIT"
+    }
+  ],
+  "also_proved_by": 2
+}

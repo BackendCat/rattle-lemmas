@@ -37,18 +37,18 @@ export function promoted(): Snapshot[] {
 
 export function indexEcosystem(cards: Upstream[], additions = promoted()): Family[] {
   const byLocation = new Map(cards.map(card => [card.path + ":" + card.line, card]));
-  return [...readSnapshot(), ...additions].map(({ expected, ...row }): Family => {
-    if (row.upstream !== upstream || row.also_proved_by !== ownerCount(row.sources)) {
+  return [...readSnapshot(), ...additions].map(({ expected, upstream: rattle, ...row }): Family => {
+    if (rattle !== upstream || row.also_proved_by !== ownerCount(row.sources)) {
       throw new Error("Stale snapshot or owner count for " + row.id);
     }
-    const family = { ...row, name: row.id, checked: {}, area: areaOf(row.names) };
-    if (!expected) return { ...family, home: "link-only" };
+    const family = { ...row, name: row.id, rattle, checked: false, area: areaOf(row.names) };
+    if (!expected) return { ...family, kind: "link-only" };
     const target = byLocation.get(expected.path + ":" + expected.line);
     if (target?.name !== expected.name) throw new Error("Missing reviewed target for " + row.id);
     addEvidence(target, row.sources);
-    const matched = { ...family, area: target.area, match: target.id };
-    return target.home === "upstream"
-      ? { ...matched, home: "upstream", publicRoute: target.publicRoute, import: target.import, mount: target.mount }
-      : { ...matched, home: "upstream-hidden" };
+    const matched = { ...family, area: target.area, declaration: target.id };
+    return target.kind === "rattle"
+      ? { ...matched, kind: "rattle", publicRoute: target.publicRoute, imports: target.imports, mount: target.mount }
+      : { ...matched, kind: "rattle-private" };
   });
 }

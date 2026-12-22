@@ -14,16 +14,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "60aa7896d16600efd766c0d54c9d8ab9594cdaa3676247b9f9990dbb682a2c8d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextPositions",
       "name": "compare_self"
     },
-    "import": "from text.TextPositions use compare_self",
+    "imports": [
+      "from text.TextPositions use compare_self"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -45,11 +47,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "48ef9bbe7bc854b64988cfbd643494730f30d6bde6991d2894618d250378f7ef",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextPositions.len_utf8-pos",
@@ -68,16 +70,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "6e5340300d7fb576380d9c78d64291c05ee872f7f9fc9a68763fc31cdeef7788",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextPositions",
       "name": "len_utf8-pos"
     },
-    "import": "from text.TextPositions use len_utf8-pos",
+    "imports": [
+      "from text.TextPositions use len_utf8-pos"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -101,11 +105,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "eee757a365116ea3935906e36ac1ee3e6bcf522f693a966a91f30d5b98d85611",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextPositions.len-append",
@@ -123,16 +127,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "3d210652423998327f6546ff8c5447bd368fbb803d712f962baf25c1b1da2b3a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextPositions",
       "name": "len-append"
     },
-    "import": "from text.TextPositions use len-append",
+    "imports": [
+      "from text.TextPositions use len-append"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -155,11 +161,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "49d33a92573908c8ce705b3f0f60861d95e237b7c44d748959cebddc65f0f56e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextPositions.slice-zero-zero",
@@ -176,16 +182,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "fc42a13939c15ac63b8e7a5a89da90ddeae9083263cd3a289070688e8d2f6467",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextPositions",
       "name": "slice-zero-zero"
     },
-    "import": "from text.TextPositions use slice-zero-zero",
+    "imports": [
+      "from text.TextPositions use slice-zero-zero"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -210,11 +218,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "982f5e35fa4b00b64eb494b4fde03d18e99ca830ff5c80a1f305325dd399e577",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextPositions.slice-append_left",
@@ -233,16 +241,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "8a74f379fc5cca91272f97d1b974b54aa3555f66b0aa42ab2fff2b774e0a3a78",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextPositions",
       "name": "slice-append_left"
     },
-    "import": "from text.TextPositions use slice-append_left",
+    "imports": [
+      "from text.TextPositions use slice-append_left"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -263,16 +273,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "b641076b6f5b704a3c0a9f16615c4bd0f7332c6ae1d01f554baf11671be72ebd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextPositions",
       "name": "slice_all"
     },
-    "import": "from text.TextPositions use slice_all",
+    "imports": [
+      "from text.TextPositions use slice_all"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -296,11 +308,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "b5df6e868fc4d3fdbb7e2b7f6b681928ca00aceee7254de72e1a8fb8c3c102e8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextPositions.q~f33a6a430d",
@@ -321,11 +333,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "f33a6a430dedfad4d2edd10fe2f83f29c5e1f02f1db1d422d24e2ee6069d6cf8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextPositions.slice-append_middle",
@@ -344,16 +356,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "cdcc4ea547f96145c0e3f3322f08552e4099c12d0427762687a1159d30e28b42",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextPositions",
       "name": "slice-append_middle"
     },
-    "import": "from text.TextPositions use slice-append_middle",
+    "imports": [
+      "from text.TextPositions use slice-append_middle"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -375,16 +389,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "7d8f07dd01cf50c6d60aef20d1719c404bc8b017c0de869e96c0696be08c3626",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextPositions",
       "name": "slice-append_right"
     },
-    "import": "from text.TextPositions use slice-append_right",
+    "imports": [
+      "from text.TextPositions use slice-append_right"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -406,11 +422,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "0809a3bcf3a3c3c16da183c553d0089acd476104fb6ec8563d64ae2a028f7e88",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextPositions.past-add",
@@ -429,11 +445,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "480b95b2663d1c4192e577eaad2293291463922c84216aa2675ef01eb3cafb81",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextPositions.char_at_skip",
@@ -454,11 +470,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "44869485aa786be6167b419d2c9ab85b4a985bff834c287f924ae78176f45572",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextPositions.q~31ee5afb1b",
@@ -479,11 +495,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "31ee5afb1b6d72e4695e8f28c68cfc3374359178ef699304b185827440d99334",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextPositions.char_at_begin",
@@ -503,16 +519,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "068e2d8831c0ac28fd3405243f07ce63b64dd85510e59a4a8d893e026c91f031",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextPositions",
       "name": "char_at_begin"
     },
-    "import": "from text.TextPositions use char_at_begin",
+    "imports": [
+      "from text.TextPositions use char_at_begin"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -532,16 +550,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "62dd606af2203545e59ef88d22f5651a47fcebd9b6a546fafb88e02ed32553a3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextPositions",
       "name": "compare_refl"
     },
-    "import": "from text.TextPositions use compare_refl",
+    "imports": [
+      "from text.TextPositions use compare_refl"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -561,16 +581,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "677fd80dc7e05d343bb1a9473e50c6e8a9b819efe3433db0b65198d002baceeb",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextPositions",
       "name": "eq_refl"
     },
-    "import": "from text.TextPositions use eq_refl",
+    "imports": [
+      "from text.TextPositions use eq_refl"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -592,16 +614,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "15def79ac00aa06972bb18c81c3df505a3d1969a76920a6ad40218cb14b85a1c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextPositions",
       "name": "boundary-append"
     },
-    "import": "from text.TextPositions use boundary-append",
+    "imports": [
+      "from text.TextPositions use boundary-append"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -622,16 +646,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "37dc83ae9dd39afa18b60418edb17cc07e5b103b1b5dc5835f37b44d715d630b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextPositions",
       "name": "boundary-zero"
     },
-    "import": "from text.TextPositions use boundary-zero",
+    "imports": [
+      "from text.TextPositions use boundary-zero"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -652,16 +678,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "222cd628ddf7e86db79c9dfaed1a65a87558ba3ab52936591581601f523737f7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextPositions",
       "name": "boundary-len"
     },
-    "import": "from text.TextPositions use boundary-len",
+    "imports": [
+      "from text.TextPositions use boundary-len"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -682,16 +710,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "6808abb576d0a03812aafd3945f61f7b58089a62725eff0ed618eecc60420000",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextPositions",
       "name": "starts_with-append"
     },
-    "import": "from text.TextPositions use starts_with-append",
+    "imports": [
+      "from text.TextPositions use starts_with-append"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -712,16 +742,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "fe4ffbf8d8485af11f9bb57d0e3623233d5439b8f8e7eb809f99404af73e8ceb",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextPositions",
       "name": "starts_with_of_prefix"
     },
-    "import": "from text.TextPositions use starts_with_of_prefix",
+    "imports": [
+      "from text.TextPositions use starts_with_of_prefix"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -742,11 +774,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "472977c277e5f9ddc338ca5eb7c425751eab0611b5f8587a575c5e4026725052",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextPositions.boundary-append_middle",
@@ -766,11 +798,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "b67f38ae668a45d81e8f374bd2aa2a57ac6ad85781f48a6754b21659792a9e93",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextPositions.get?-append_middle",
@@ -790,16 +822,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "cb869e754ab2ebc3270a7752b6995fa129a07730de5c10739cf9e7211873686f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextPositions",
       "name": "get?-append_middle"
     },
-    "import": "from text.TextPositions use get?-append_middle",
+    "imports": [
+      "from text.TextPositions use get?-append_middle"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }

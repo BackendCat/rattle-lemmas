@@ -13,11 +13,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "4b5a5eb57a1dba2fe9769440607a869681d070a095ad8f3edb129045efd8a2aa",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.HubSpoke.loop_null",
@@ -33,11 +33,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "204aa4103833e4415cab7a9f24941b3b13b380844b5e3165d8aed75ca51f44a1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.HubSpoke.hub_spoke→set",
@@ -53,16 +53,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "f846d3b0bba85d0ff83de7d633e0550211b37aca220ab8222732fcadd46bfe44",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HubSpoke",
       "name": "hub_spoke→set"
     },
-    "import": "from std.HubSpoke use hub_spoke→set",
+    "imports": [
+      "from std.HubSpoke use hub_spoke→set"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -82,16 +84,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "7d377facec034edb054ecffa1dded817c4b310f3201e2a4b1cf71942e4262e97",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HubSpoke",
       "name": "rec_spoke"
     },
-    "import": "from std.HubSpoke use rec_spoke",
+    "imports": [
+      "from std.HubSpoke use rec_spoke"
+    ],
     "mount": {
       "std": "antt/lib"
     }

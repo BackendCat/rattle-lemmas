@@ -1,0 +1,46 @@
+{
+  "id": "rattle_lemmas.Prelude.le_replicate0",
+  "name": "le_replicate0",
+  "area": "Prelude",
+  "module": "rattle_lemmas.Prelude",
+  "line": 37,
+  "statement": "(n : ℕ) → of_little_endian (replicate n 0) ≡ 0",
+  "names": [
+    "Rattle.core.specs.Numbers.Bits.of_little_endian",
+    "native.List.replicate",
+    "RattleGenerated.Prelude.ℕ",
+    "RattleGenerated.Prelude.≡"
+  ],
+  "fingerprint": "a019d76dba1ea0f533de2f10f3efe88061f470e86c4685dd5798a8322a8deb74",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "harvest.a019d76dba1ea0f533de2f10f3efe88061f470e86c4685dd5798a8322a8deb74",
+  "publicRoute": {
+    "module": "rattle_lemmas.Prelude",
+    "name": "le_replicate0"
+  },
+  "imports": [
+    "from rattle_lemmas.Prelude use le_replicate0"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "bigthonk/exograph",
+      "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+      "path": "rattle/rt/crates/exo_chacha/proofs/Poly.antt",
+      "line": 525,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "greglum/kurokeep-rattle",
+      "path": "crates/chacha20poly1305/proofs/Bytes.antt",
+      "commit": "d0c0b38b31634c7415a20875220d88fc6dbc8d2f",
+      "licence": null,
+      "line": 54
+    }
+  ],
+  "also_proved_by": 2
+}

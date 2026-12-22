@@ -13,16 +13,18 @@
       "Prim.Native.Nat.∣"
     ],
     "fingerprint": "08bbcf905355be0f28b4618da3a50825aa60cf2287f3a49693020e6541e9fb81",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Gcd",
       "name": "gcd-dvd_left"
     },
-    "import": "from native.Gcd use gcd-dvd_left",
+    "imports": [
+      "from native.Gcd use gcd-dvd_left"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -41,16 +43,18 @@
       "Prim.Native.Nat.∣"
     ],
     "fingerprint": "693c9c95c976ccbbe187913e171ce1dac08c2f6cb5c7e971ec800eb2a67059ec",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Gcd",
       "name": "gcd-dvd_right"
     },
-    "import": "from native.Gcd use gcd-dvd_right",
+    "imports": [
+      "from native.Gcd use gcd-dvd_right"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -69,16 +73,18 @@
       "Prim.Native.Nat.∣"
     ],
     "fingerprint": "b9b6b01e8f16a26d1a698d4eb48793887df28860786d3cbd0ece254aa32a1935",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Gcd",
       "name": "dvd-gcd"
     },
-    "import": "from native.Gcd use dvd-gcd",
+    "imports": [
+      "from native.Gcd use dvd-gcd"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -97,16 +103,18 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "88654b2ad7fd522d00e9b200c25009d7497df64933331015853cb7950eb85f7a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Gcd",
       "name": "Coprime-prop"
     },
-    "import": "from native.Gcd use Coprime-prop",
+    "imports": [
+      "from native.Gcd use Coprime-prop"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -127,16 +135,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "27e65af4d32a26b707967309abdbca126822797a72f7c60b54b30d82355afede",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Gcd",
       "name": "Coprime-iff_gcd-eq-one"
     },
-    "import": "from native.Gcd use Coprime-iff_gcd-eq-one",
+    "imports": [
+      "from native.Gcd use Coprime-iff_gcd-eq-one"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -156,16 +166,18 @@
       "Prim.Native.Nat.∣"
     ],
     "fingerprint": "a376a2b18d2344d15f8e871773f18c15ac7b06a43fbb0dcc0b59b7535fa9bf59",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Gcd",
       "name": "dvd_of_Coprime"
     },
-    "import": "from native.Gcd use dvd_of_Coprime",
+    "imports": [
+      "from native.Gcd use dvd_of_Coprime"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -183,10 +195,10 @@
       "std.Path.≡"
     ],
     "fingerprint": "f1c5fdae10ae4e758e527aeaf7beb912fa4df9997ead7d87b20634bad56afcab",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   }
 ]

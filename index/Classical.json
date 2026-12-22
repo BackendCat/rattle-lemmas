@@ -13,11 +13,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "0e5f38e9f01dd93312ffa51a607d0731b063b92c5a2f82f7c45546b8db97b4fe",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Classical.<-or-≤",
@@ -34,16 +34,18 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "8d7adecc2275e7b6b640a6f8360df7e2cf40e379994e69eaabb28ab336bda2be",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals_classical.Classical",
       "name": "<-or-≤"
     },
-    "import": "from reals_classical.Classical use <-or-≤",
+    "imports": [
+      "from reals_classical.Classical use <-or-≤"
+    ],
     "mount": {
       "reals_classical": "antt/lib/reals-classical"
     }
@@ -63,16 +65,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "722c0d699324bad0dce1213a36947bf3be0dabfc99009291192257dc14e3b645",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals_classical.Classical",
       "name": "<_of_not-≤"
     },
-    "import": "from reals_classical.Classical use <_of_not-≤",
+    "imports": [
+      "from reals_classical.Classical use <_of_not-≤"
+    ],
     "mount": {
       "reals_classical": "antt/lib/reals-classical"
     }
@@ -91,16 +95,18 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "752b8b6bf4505ff107ebc1481de57922616a91d8f1b6d1139c1e8585f9eb3b45",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals_classical.Classical",
       "name": "≤_total"
     },
-    "import": "from reals_classical.Classical use ≤_total",
+    "imports": [
+      "from reals_classical.Classical use ≤_total"
+    ],
     "mount": {
       "reals_classical": "antt/lib/reals-classical"
     }
@@ -120,16 +126,18 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "c2318d83ed8a8714d933ba2a2c552bc7872eadfa6818c998e9f13e0a3139b792",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals_classical.Classical",
       "name": "trichotomy"
     },
-    "import": "from reals_classical.Classical use trichotomy",
+    "imports": [
+      "from reals_classical.Classical use trichotomy"
+    ],
     "mount": {
       "reals_classical": "antt/lib/reals-classical"
     }
@@ -152,16 +160,18 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "68772a816db4d50fdb00bbb9f0a313602a8e1dc18f4fe88a617c0d7ef0a6d876",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals_classical.Classical",
       "name": "mul-⁻¹"
     },
-    "import": "from reals_classical.Classical use mul-⁻¹",
+    "imports": [
+      "from reals_classical.Classical use mul-⁻¹"
+    ],
     "mount": {
       "reals_classical": "antt/lib/reals-classical"
     }
@@ -186,11 +196,11 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "1290312b30e54dbb1f4ac1e660715a43a621a71171ec7493f71894d54fe86de3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Classical.⁻¹-zero",
@@ -207,16 +217,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "fe9a00b22bcc10121aea7bae03f4379c1d8bb60978d8ef763c66b2d11bc0733f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals_classical.Classical",
       "name": "⁻¹-zero"
     },
-    "import": "from reals_classical.Classical use ⁻¹-zero",
+    "imports": [
+      "from reals_classical.Classical use ⁻¹-zero"
+    ],
     "mount": {
       "reals_classical": "antt/lib/reals-classical"
     }
@@ -238,11 +250,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "9a6c6dcc307f8606bc223079edbe76a59d830c7bf565869d4e08dbc30a79a016",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Classical.whole_part",
@@ -264,16 +276,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "1c47f21ac180521002d2e8e6cb1280193286bd4f02a24d52ddbe1f188bef097e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals_classical.Classical",
       "name": "whole_part"
     },
-    "import": "from reals_classical.Classical use whole_part",
+    "imports": [
+      "from reals_classical.Classical use whole_part"
+    ],
     "mount": {
       "reals_classical": "antt/lib/reals-classical"
     }
@@ -300,10 +314,10 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "5130b2d64711f3a51e2ae3599c715d649429ff93b33b5eac6a7ee0535defb3dd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   }
 ]

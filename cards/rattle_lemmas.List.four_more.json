@@ -1,0 +1,54 @@
+{
+  "id": "rattle_lemmas.List.four_more",
+  "name": "four_more",
+  "area": "List",
+  "module": "rattle_lemmas.List",
+  "line": 55,
+  "statement": "(old : List ℕ) (a b c d : ℕ) → (((old ++ [ a ]) ++ [ b ]) ++ [ c ]) ++ [ d ] ≡ old ++ [ a, b, c, d ]",
+  "names": [
+    "std.List.++",
+    "std.List.List",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "e7ff94a6ff2fcd43be60eeca209b199711aa34debca3ba11126fa8f4db0abc3a",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "family.207",
+  "copiedFrom": "Rattle.std.crate.proofs.Text.four_more",
+  "publicRoute": {
+    "module": "rattle_lemmas.List",
+    "name": "four_more"
+  },
+  "imports": [
+    "from rattle_lemmas.List use four_more"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "anthropics/rattle",
+      "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "path": "rattle/library/std/proofs/Text.antt",
+      "line": 180,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "apenugon/rattle-seeds",
+      "path": "url/proofs/Lib.antt",
+      "line": 192,
+      "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "lee-lou2/rattle-short",
+      "path": "crates/views/proofs/Html.antt",
+      "line": 43,
+      "commit": "67e2675bc36cffd191df59a61ff48e5678ab635a",
+      "licence": "MIT"
+    }
+  ],
+  "also_proved_by": 2
+}

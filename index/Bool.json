@@ -16,8 +16,8 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "4780f08f325e4479102edebf6ae57e392ce0aea5a5273cb1d91fbe20afca0d6c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [
       {
         "repo": "jiayaoqijia/qpack-rattle",
@@ -49,12 +49,14 @@
       }
     ],
     "also_proved_by": 2,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Bool",
       "name": "leb-eq-true_iff"
     },
-    "import": "from native.Bool use leb-eq-true_iff",
+    "imports": [
+      "from native.Bool use leb-eq-true_iff"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -76,16 +78,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "97b4837ab5d0d849345f068de200676d4438cf809bdb21cebdd0cc2abece5339",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Bool",
       "name": "leb-eq-false_iff"
     },
-    "import": "from native.Bool use leb-eq-false_iff",
+    "imports": [
+      "from native.Bool use leb-eq-false_iff"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -107,8 +111,8 @@
       "std.Path.≡"
     ],
     "fingerprint": "c03802ef627dc390a3101e77bf71eace71fe2f9e9acd2b264aa6d9a8e1628c88",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [
       {
         "repo": "jiayaoqijia/qpack-rattle",
@@ -147,12 +151,14 @@
       }
     ],
     "also_proved_by": 3,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Bool",
       "name": "ltb-eq-true_iff"
     },
-    "import": "from native.Bool use ltb-eq-true_iff",
+    "imports": [
+      "from native.Bool use ltb-eq-true_iff"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -174,8 +180,8 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "de3e49c4caee68cc60a1bf324a5efe8484dbca68d0ad15108560b01f45f6e9ff",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [
       {
         "repo": "mikekelly/rattle-ed448",
@@ -193,12 +199,14 @@
       }
     ],
     "also_proved_by": 2,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Bool",
       "name": "ltb-eq-false_iff"
     },
-    "import": "from native.Bool use ltb-eq-false_iff",
+    "imports": [
+      "from native.Bool use ltb-eq-false_iff"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -219,8 +227,8 @@
       "std.Path.≡"
     ],
     "fingerprint": "769a5107014c3354c3e8fa0f4012fa51bfa0d16a7250341e91b5882ef89011de",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [
       {
         "repo": "Daiius/rattle-tests",
@@ -280,12 +288,14 @@
       }
     ],
     "also_proved_by": 6,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Bool",
       "name": "eqb-eq-true_iff"
     },
-    "import": "from native.Bool use eqb-eq-true_iff",
+    "imports": [
+      "from native.Bool use eqb-eq-true_iff"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -307,8 +317,8 @@
       "std.Logic.≢"
     ],
     "fingerprint": "d20d2543c86a063b09c2216fd955e023a1f539df002bab4a0771d73615f8b670",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [
       {
         "repo": "benelog/keratine",
@@ -368,12 +378,14 @@
       }
     ],
     "also_proved_by": 7,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Bool",
       "name": "eqb-eq-false_iff"
     },
-    "import": "from native.Bool use eqb-eq-false_iff",
+    "imports": [
+      "from native.Bool use eqb-eq-false_iff"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -395,16 +407,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "aaad42f7af86571336844f9fa68c562fb0c688ff5410749fe04ba34b19ae9664",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Bool",
       "name": "of_all_below"
     },
-    "import": "from native.Bool use of_all_below",
+    "imports": [
+      "from native.Bool use of_all_below"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -426,16 +440,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "b06b5236d03421661bbca0bd883bda9a101e2fb3788054db64fa6e8851df04db",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Bool",
       "name": "all_below_of_forall"
     },
-    "import": "from native.Bool use all_below_of_forall",
+    "imports": [
+      "from native.Bool use all_below_of_forall"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -457,16 +473,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "c0e51a76df8d29a3191012af2e02cc9921d05f1d80c629c00470a8c3996bef51",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Bool",
       "name": "eq_of_all_below"
     },
-    "import": "from native.Bool use eq_of_all_below",
+    "imports": [
+      "from native.Bool use eq_of_all_below"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -486,11 +504,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "0858e905327102dfa86887f2be0a6d6a73bc300f32250af6724ce831cb89d917",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Bool.true≢false",
@@ -506,16 +524,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "87d779da2ab6508dedefcaedda81ee72476d3bf15ab1ec50b65b9de89fd7f55e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "true≢false"
     },
-    "import": "from std.Bool use true≢false",
+    "imports": [
+      "from std.Bool use true≢false"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -534,8 +554,8 @@
       "std.Logic.≢"
     ],
     "fingerprint": "17e32e28810f223b2a0b18aad9047b3530938228493af6b1099906ee758a3b09",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [
       {
         "repo": "jiayaoqijia/alloy-trie-rattle",
@@ -560,12 +580,14 @@
       }
     ],
     "also_proved_by": 3,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "false≢true"
     },
-    "import": "from std.Bool use false≢true",
+    "imports": [
+      "from std.Bool use false≢true"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -583,16 +605,18 @@
       "IsSet"
     ],
     "fingerprint": "6f38af352a99cef99758140b69297afd33152b165533235625ec175aa18ba2b9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "Bool-set"
     },
-    "import": "from std.Bool use Bool-set",
+    "imports": [
+      "from std.Bool use Bool-set"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -611,16 +635,18 @@
       "std.Bool.So"
     ],
     "fingerprint": "1ce62c2f53a414b1d7c87cbeb67de5897be3d36a8a20213957029cf3e27f234c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "So-prop"
     },
-    "import": "from std.Bool use So-prop",
+    "imports": [
+      "from std.Bool use So-prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -640,16 +666,18 @@
       "std.Logic.↔"
     ],
     "fingerprint": "3abe6f44b7671cf2d762cb09f3b89a5cf5e6e5f9c9c599a16d404d0be1184fd3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "decide_iff"
     },
-    "import": "from std.Bool use decide_iff",
+    "imports": [
+      "from std.Bool use decide_iff"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -670,16 +698,18 @@
       "⊥"
     ],
     "fingerprint": "2e4da84d61724620fd85cc3e965e2f4fc5745d72934b176af1b3f118b5b7f5e8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "not-eq-not"
     },
-    "import": "from std.Bool use not-eq-not",
+    "imports": [
+      "from std.Bool use not-eq-not"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -700,8 +730,8 @@
       "std.Logic.↔"
     ],
     "fingerprint": "3a9640370805964cbbdb4c812c90f924b344e47f40de1c562b4eae9b4bca4387",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [
       {
         "repo": "jpg/roarproof",
@@ -733,12 +763,14 @@
       }
     ],
     "also_proved_by": 4,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "and-eq-true_iff"
     },
-    "import": "from std.Bool use and-eq-true_iff",
+    "imports": [
+      "from std.Bool use and-eq-true_iff"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -759,16 +791,18 @@
       "std.Logic.∨₁"
     ],
     "fingerprint": "cddabcc4b311408d897fdd89b699e2d83c28e500d617bb123c824b29aac5d733",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "or-eq-true_iff"
     },
-    "import": "from std.Bool use or-eq-true_iff",
+    "imports": [
+      "from std.Bool use or-eq-true_iff"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -788,16 +822,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "c027537662a0e5b6fa90725f3e8185870588014932919abed3e57ab506586e10",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "true-and"
     },
-    "import": "from std.Bool use true-and",
+    "imports": [
+      "from std.Bool use true-and"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -817,8 +853,8 @@
       "std.Path.≡"
     ],
     "fingerprint": "24740634d1e58462150e9c5d21d842935bff138ef6d9108cf0da9ee81515d67f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [
       {
         "repo": "iluebbe/coildate",
@@ -857,12 +893,14 @@
       }
     ],
     "also_proved_by": 5,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "and-true"
     },
-    "import": "from std.Bool use and-true",
+    "imports": [
+      "from std.Bool use and-true"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -882,16 +920,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "9799a309955cf144fe78d0231734cd6f49cfd90aedae308fef38f35285329f00",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "false-and"
     },
-    "import": "from std.Bool use false-and",
+    "imports": [
+      "from std.Bool use false-and"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -911,8 +951,8 @@
       "std.Path.≡"
     ],
     "fingerprint": "51e988fe2215e22fc9484ef6a1469477fe13aebc042b013a07ec6900380fa97c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [
       {
         "repo": "0xHayd3n/threert",
@@ -944,12 +984,14 @@
       }
     ],
     "also_proved_by": 4,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "and-false"
     },
-    "import": "from std.Bool use and-false",
+    "imports": [
+      "from std.Bool use and-false"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -969,16 +1011,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "a9baad3ddb262d16702d7c8c20ea80b764d3c4f4353e9acc77517ca1567af923",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "true-or"
     },
-    "import": "from std.Bool use true-or",
+    "imports": [
+      "from std.Bool use true-or"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -998,8 +1042,8 @@
       "std.Path.≡"
     ],
     "fingerprint": "30e948d92e6d0d64f1336ade18fb3bb7606357e9a679a54083b2db5cc241510b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [
       {
         "repo": "0xHayd3n/threert",
@@ -1017,12 +1061,14 @@
       }
     ],
     "also_proved_by": 2,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "or-true"
     },
-    "import": "from std.Bool use or-true",
+    "imports": [
+      "from std.Bool use or-true"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1042,16 +1088,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "5e26949b090b59841aeb637060f1805874f6c08135c7a07c971abc4bd5766a2b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "false-or"
     },
-    "import": "from std.Bool use false-or",
+    "imports": [
+      "from std.Bool use false-or"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1071,8 +1119,8 @@
       "std.Path.≡"
     ],
     "fingerprint": "67ff25fe8d4c77febdb24c65195873a024b89f3a76e619a8a2a49fac195507ad",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [
       {
         "repo": "jiayaoqijia/unicode-segmentation-rattle",
@@ -1097,12 +1145,14 @@
       }
     ],
     "also_proved_by": 3,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "or-false"
     },
-    "import": "from std.Bool use or-false",
+    "imports": [
+      "from std.Bool use or-false"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1121,16 +1171,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "632094f2b899f3bd39d2b93e86851ca5fa87891d413fa0c845f70671e3571669",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "and_self"
     },
-    "import": "from std.Bool use and_self",
+    "imports": [
+      "from std.Bool use and_self"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1149,16 +1201,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "1ac2b60569b7eda77d0a11e3e212e4ab6d6ac3a561c5773d0fae571b8ac30c65",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "or_self"
     },
-    "import": "from std.Bool use or_self",
+    "imports": [
+      "from std.Bool use or_self"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1177,16 +1231,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "e968921d1d2bd5de652d85fd3f5677399554ce8385b5955956cb9ea0fee2f247",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "not-not"
     },
-    "import": "from std.Bool use not-not",
+    "imports": [
+      "from std.Bool use not-not"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1205,8 +1261,8 @@
       "std.Path.≡"
     ],
     "fingerprint": "21584cadaa77cdac61159fa15745305eab65bcbe214b90e0d886d08baa835113",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [
       {
         "repo": "lee-lou2/rattle-short",
@@ -1231,12 +1287,14 @@
       }
     ],
     "also_proved_by": 3,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "and_assoc"
     },
-    "import": "from std.Bool use and_assoc",
+    "imports": [
+      "from std.Bool use and_assoc"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1255,16 +1313,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "fe17484d5a14a68010d0af283f53d2618f43cfe1d1c67aa40dfe39721bca4c0c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "or_assoc"
     },
-    "import": "from std.Bool use or_assoc",
+    "imports": [
+      "from std.Bool use or_assoc"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1283,8 +1343,8 @@
       "std.Path.≡"
     ],
     "fingerprint": "a03c4ed9cb271d4c3540f18723901d5641a87118621a5795b14fc4e3229a19b3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [
       {
         "repo": "0xHayd3n/threert",
@@ -1309,12 +1369,14 @@
       }
     ],
     "also_proved_by": 3,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "and_comm"
     },
-    "import": "from std.Bool use and_comm",
+    "imports": [
+      "from std.Bool use and_comm"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1333,16 +1395,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "a34990e5c7cad5eff3bbc7f3829bdbfc6a471c4f7bc5725a105bedb8df98f608",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "or_comm"
     },
-    "import": "from std.Bool use or_comm",
+    "imports": [
+      "from std.Bool use or_comm"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1363,16 +1427,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "7b1c7220d748e2b6d9a060ff0df3f05955d117abb98a9351982c797ef11a2e63",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "and-not_self"
     },
-    "import": "from std.Bool use and-not_self",
+    "imports": [
+      "from std.Bool use and-not_self"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1393,16 +1459,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "e0da83327dd15a03ac0dbd27c82b603f1d3ec8168d74851d628a7671e7241310",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "not-and_self"
     },
-    "import": "from std.Bool use not-and_self",
+    "imports": [
+      "from std.Bool use not-and_self"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1423,16 +1491,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "43f96e565f5608abbe53710614aab84187d0bffa3a3252d0e8295ad2f1ddcc28",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "or-not_self"
     },
-    "import": "from std.Bool use or-not_self",
+    "imports": [
+      "from std.Bool use or-not_self"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1453,16 +1523,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "62ea56683a2bcb763b7458792f7d9c7a1074513235e99f699314e0210360802e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "not-or_self"
     },
-    "import": "from std.Bool use not-or_self",
+    "imports": [
+      "from std.Bool use not-or_self"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1482,16 +1554,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "19e80e9473dc067665b346845e5c55f1e5ec599d3363031efa8be43354c351d6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "and-or_distrib_left"
     },
-    "import": "from std.Bool use and-or_distrib_left",
+    "imports": [
+      "from std.Bool use and-or_distrib_left"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1511,16 +1585,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "dda5f646a467cdea3b9343e5e1ebbc2b18fc074bd3afbd2e9dc1ee13893db080",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "and-or_distrib_right"
     },
-    "import": "from std.Bool use and-or_distrib_right",
+    "imports": [
+      "from std.Bool use and-or_distrib_right"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1540,16 +1616,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "057b8239445629c250ca2511d6dbaf8bd493647966df3a6f8fe1df354bed8ab2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "or-and_distrib_left"
     },
-    "import": "from std.Bool use or-and_distrib_left",
+    "imports": [
+      "from std.Bool use or-and_distrib_left"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1569,16 +1647,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "21bd1b5e6164fc22a6c835cb0231eb483b4a48005998da21ce1239a40d9fe5ab",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "or-and_distrib_right"
     },
-    "import": "from std.Bool use or-and_distrib_right",
+    "imports": [
+      "from std.Bool use or-and_distrib_right"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1597,16 +1677,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "aee493fbae458b5d892daa964451f58cc67a4540b3af3715ce230d7a76304f30",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "and_self_left"
     },
-    "import": "from std.Bool use and_self_left",
+    "imports": [
+      "from std.Bool use and_self_left"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1625,16 +1707,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "52b6c4dd5b2c09a78a867dd9806325155f003bd1a5eaac6917f7ffa7f3a706ba",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "or_self_left"
     },
-    "import": "from std.Bool use or_self_left",
+    "imports": [
+      "from std.Bool use or_self_left"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1652,16 +1736,18 @@
       "std.Equiv.≃"
     ],
     "fingerprint": "fc0905b2d344d4738c3a62842b89f12a43e94ca05c6accb63cfe05bc2ce07b79",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool.Negation",
       "name": "not_equiv"
     },
-    "import": "from std.Bool.Negation use not_equiv",
+    "imports": [
+      "from std.Bool.Negation use not_equiv"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1683,16 +1769,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "61d795c8db8c37e8c728995d2a31091a5f6ed12b0203731f73fc4ad568a138b0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool.Negation",
       "name": "not_by_transport"
     },
-    "import": "from std.Bool.Negation use not_by_transport",
+    "imports": [
+      "from std.Bool.Negation use not_by_transport"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1715,16 +1803,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "d856877c1f9e3e10dbfa37b78a34f48388e5e06d5e16a96fe468b4eb988b183d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool.Negation",
       "name": "not_by_transport⁻¹"
     },
-    "import": "from std.Bool.Negation use not_by_transport⁻¹",
+    "imports": [
+      "from std.Bool.Negation use not_by_transport⁻¹"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1747,16 +1837,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "0b7d60be2fd984cc2bb39f7555971218171f9fcd443ef2ad5161d654ba0ef5a3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool.Negation",
       "name": "not_by_univalence"
     },
-    "import": "from std.Bool.Negation use not_by_univalence",
+    "imports": [
+      "from std.Bool.Negation use not_by_univalence"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1779,16 +1871,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "3e092eef01bf8f258464e2b721ce897792913ca2be3fba35cd149a0220a5ca4a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool.Negation",
       "name": "not_by_univalence⁻¹"
     },
-    "import": "from std.Bool.Negation use not_by_univalence⁻¹",
+    "imports": [
+      "from std.Bool.Negation use not_by_univalence⁻¹"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1812,16 +1906,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "32b13c96eef9dd155b5bde8fa75679b2e179c983858d975c8a64140f019d6763",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool.Negation",
       "name": "not_fiber_center"
     },
-    "import": "from std.Bool.Negation use not_fiber_center",
+    "imports": [
+      "from std.Bool.Negation use not_fiber_center"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1846,16 +1942,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "b38c3deaa3406558f05ce50cd7095c276dbf587c348fe0a2a282400fb5698d1e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool.Negation",
       "name": "not_roundtrip"
     },
-    "import": "from std.Bool.Negation use not_roundtrip",
+    "imports": [
+      "from std.Bool.Negation use not_roundtrip"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1879,23 +1977,24 @@
       "std.Path.≡"
     ],
     "fingerprint": "093644fc88595a130f0d0d58baf1e8ca72d01de13c8565d206736fc4b722e81d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool.Negation",
       "name": "not_line_roundtrip"
     },
-    "import": "from std.Bool.Negation use not_line_roundtrip",
+    "imports": [
+      "from std.Bool.Negation use not_line_roundtrip"
+    ],
     "mount": {
       "std": "antt/lib"
     }
   },
   {
     "id": "family.22",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(x c : ℕ) → (x ≡ c → ⊥) → eqb x c ≡ false",
     "witness": 0,
     "fingerprint": "fae3f802e7e91463180a4e51f9d06129c8a6fbf84ce5315f29d77aa9c7e6a876",
@@ -1952,22 +2051,24 @@
     ],
     "also_proved_by": 6,
     "name": "family.22",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Bool",
-    "match": "native.Bool.eqb-eq-false_iff",
-    "home": "upstream",
+    "declaration": "native.Bool.eqb-eq-false_iff",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Bool",
       "name": "eqb-eq-false_iff"
     },
-    "import": "from native.Bool use eqb-eq-false_iff",
+    "imports": [
+      "from native.Bool use eqb-eq-false_iff"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
   },
   {
     "id": "family.27",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(a b : ℕ) → eqb a b ≡ true → a ≡ b",
     "witness": 2,
     "fingerprint": "a510a338d3e95b41f88a9ad4569329f1a07f894f3f193b6e0454679c4a23660a",
@@ -2016,22 +2117,24 @@
     ],
     "also_proved_by": 5,
     "name": "family.27",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Bool",
-    "match": "native.Bool.eqb-eq-true_iff",
-    "home": "upstream",
+    "declaration": "native.Bool.eqb-eq-true_iff",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Bool",
       "name": "eqb-eq-true_iff"
     },
-    "import": "from native.Bool use eqb-eq-true_iff",
+    "imports": [
+      "from native.Bool use eqb-eq-true_iff"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
   },
   {
     "id": "family.30",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(it : Bool) → (it && true) ≡ it",
     "witness": 0,
     "fingerprint": "a67303278ed0e91f74592a459f278ced65c7edd276a276abfb71a526b5b0a6c0",
@@ -2080,22 +2183,24 @@
     ],
     "also_proved_by": 5,
     "name": "family.30",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Bool",
-    "match": "std.Bool.and-true",
-    "home": "upstream",
+    "declaration": "std.Bool.and-true",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "and-true"
     },
-    "import": "from std.Bool use and-true",
+    "imports": [
+      "from std.Bool use and-true"
+    ],
     "mount": {
       "std": "antt/lib"
     }
   },
   {
     "id": "family.41",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(b : Bool) → (b && false) ≡ false",
     "witness": 0,
     "fingerprint": "8669bd282a9127c8be96271d0e62966f4e80ba90d2452b3062cd488db68a8a1a",
@@ -2137,22 +2242,24 @@
     ],
     "also_proved_by": 4,
     "name": "family.41",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Bool",
-    "match": "std.Bool.and-false",
-    "home": "upstream",
+    "declaration": "std.Bool.and-false",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "and-false"
     },
-    "import": "from std.Bool use and-false",
+    "imports": [
+      "from std.Bool use and-false"
+    ],
     "mount": {
       "std": "antt/lib"
     }
   },
   {
     "id": "family.43",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(a b : Bool) → a ≡ true → b ≡ true → (a && b) ≡ true",
     "witness": 0,
     "fingerprint": "349791dbb1f2f134d736d5623b2a5b226bf4ade6f600b2bfcc7c9107880628d4",
@@ -2194,22 +2301,24 @@
     ],
     "also_proved_by": 4,
     "name": "family.43",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Bool",
-    "match": "std.Bool.and-eq-true_iff",
-    "home": "upstream",
+    "declaration": "std.Bool.and-eq-true_iff",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "and-eq-true_iff"
     },
-    "import": "from std.Bool use and-eq-true_iff",
+    "imports": [
+      "from std.Bool use and-eq-true_iff"
+    ],
     "mount": {
       "std": "antt/lib"
     }
   },
   {
     "id": "family.53",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(a b : Bool) → beq a b ≡ true → a ≡ b",
     "witness": 1,
     "fingerprint": "adbfd3b4fa4d805e6c6cde4e74629052cfa84070719a02f7209a25adec742977",
@@ -2251,13 +2360,13 @@
     ],
     "also_proved_by": 4,
     "name": "family.53",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Bool",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.66",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(b : Bool) → (b || false) ≡ b",
     "witness": 1,
     "fingerprint": "d0d5e413eee93bfd594ae610e70617a5798e12b0b9a456bda6eaa53b9d758de7",
@@ -2292,22 +2401,24 @@
     ],
     "also_proved_by": 3,
     "name": "family.66",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Bool",
-    "match": "std.Bool.or-false",
-    "home": "upstream",
+    "declaration": "std.Bool.or-false",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "or-false"
     },
-    "import": "from std.Bool use or-false",
+    "imports": [
+      "from std.Bool use or-false"
+    ],
     "mount": {
       "std": "antt/lib"
     }
   },
   {
     "id": "family.67",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(a b c : Bool) → ((a && b) && c) ≡ (a && (b && c))",
     "witness": 0,
     "fingerprint": "13943d7152712a44efe7a950e1833871724e4f3daee04f66c42b3fbb7b4be2c1",
@@ -2341,22 +2452,24 @@
     ],
     "also_proved_by": 3,
     "name": "family.67",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Bool",
-    "match": "std.Bool.and_assoc",
-    "home": "upstream",
+    "declaration": "std.Bool.and_assoc",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "and_assoc"
     },
-    "import": "from std.Bool use and_assoc",
+    "imports": [
+      "from std.Bool use and_assoc"
+    ],
     "mount": {
       "std": "antt/lib"
     }
   },
   {
     "id": "family.69",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "false ≡ true → ⊥",
     "witness": 1,
     "fingerprint": "33c6e3008615082d413d4c560810f9a98ffe12100e7822ca9c5c06bfccaf946d",
@@ -2391,22 +2504,24 @@
     ],
     "also_proved_by": 3,
     "name": "family.69",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Bool",
-    "match": "std.Bool.false≢true",
-    "home": "upstream",
+    "declaration": "std.Bool.false≢true",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "false≢true"
     },
-    "import": "from std.Bool use false≢true",
+    "imports": [
+      "from std.Bool use false≢true"
+    ],
     "mount": {
       "std": "antt/lib"
     }
   },
   {
     "id": "family.75",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "{a b : ℕ} → ltb a b ≡ true → a < b",
     "witness": 1,
     "fingerprint": "c06f32d136c901bfeb6d449798c76a3c32c93fb26ba356cfa64eacf0fa21572c",
@@ -2442,22 +2557,24 @@
     ],
     "also_proved_by": 3,
     "name": "family.75",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Bool",
-    "match": "native.Bool.ltb-eq-true_iff",
-    "home": "upstream",
+    "declaration": "native.Bool.ltb-eq-true_iff",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Bool",
       "name": "ltb-eq-true_iff"
     },
-    "import": "from native.Bool use ltb-eq-true_iff",
+    "imports": [
+      "from native.Bool use ltb-eq-true_iff"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
   },
   {
     "id": "family.92",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(x c : ℕ) → x ≡ c → eqb x c ≡ true",
     "witness": 0,
     "fingerprint": "c231f2fba3485d2e55cb50684adef2d33c0c099604ffdc301179aa2c68246079",
@@ -2492,22 +2609,24 @@
     ],
     "also_proved_by": 3,
     "name": "family.92",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Bool",
-    "match": "native.Bool.eqb-eq-true_iff",
-    "home": "upstream",
+    "declaration": "native.Bool.eqb-eq-true_iff",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Bool",
       "name": "eqb-eq-true_iff"
     },
-    "import": "from native.Bool use eqb-eq-true_iff",
+    "imports": [
+      "from native.Bool use eqb-eq-true_iff"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
   },
   {
     "id": "family.102",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(a b : Bool) → (a && b) ≡ (b && a)",
     "witness": 0,
     "fingerprint": "c4095e374f1b24bff3071bd0c74b5c5e8e40deb13728b33edb59300e8677b627",
@@ -2541,22 +2660,24 @@
     ],
     "also_proved_by": 3,
     "name": "family.102",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Bool",
-    "match": "std.Bool.and_comm",
-    "home": "upstream",
+    "declaration": "std.Bool.and_comm",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "and_comm"
     },
-    "import": "from std.Bool use and_comm",
+    "imports": [
+      "from std.Bool use and_comm"
+    ],
     "mount": {
       "std": "antt/lib"
     }
   },
   {
     "id": "family.113",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(b : Bool) → (b || true) ≡ true",
     "witness": 0,
     "fingerprint": "4c3ba060a056d10fa443f65c144bbdd593222a8a74d4ba1bd69e3492712a61d1",
@@ -2584,22 +2705,24 @@
     ],
     "also_proved_by": 2,
     "name": "family.113",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Bool",
-    "match": "std.Bool.or-true",
-    "home": "upstream",
+    "declaration": "std.Bool.or-true",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Bool",
       "name": "or-true"
     },
-    "import": "from std.Bool use or-true",
+    "imports": [
+      "from std.Bool use or-true"
+    ],
     "mount": {
       "std": "antt/lib"
     }
   },
   {
     "id": "family.120",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(a b : ℕ) → eqb a b ≡ false → a ≢ b",
     "witness": 0,
     "fingerprint": "8b942600ceb0c152f0009a6143b8b5328a0e69538503ef1e617f0cd8eeb9f0c7",
@@ -2628,22 +2751,24 @@
     ],
     "also_proved_by": 2,
     "name": "family.120",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Bool",
-    "match": "native.Bool.eqb-eq-false_iff",
-    "home": "upstream",
+    "declaration": "native.Bool.eqb-eq-false_iff",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Bool",
       "name": "eqb-eq-false_iff"
     },
-    "import": "from native.Bool use eqb-eq-false_iff",
+    "imports": [
+      "from native.Bool use eqb-eq-false_iff"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
   },
   {
     "id": "family.122",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(a b c d : Bool) → a ≡ true → b ≡ true → c ≡ true → d ≡ true → (a && b && c && d) ≡ true",
     "witness": 0,
     "fingerprint": "c4ef1548b80ab11edef3c7bbe71c4e2c3c713ee708250db7021d96ed26ba1d88",
@@ -2671,13 +2796,13 @@
     ],
     "also_proved_by": 2,
     "name": "family.122",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Bool",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.128",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": null,
     "witness": null,
     "fingerprint": "5dccfdb202b92a11b7a167de7016829a999c77037f3c3a9d1281752f2001e237",
@@ -2704,13 +2829,13 @@
     ],
     "also_proved_by": 2,
     "name": "family.128",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Bool",
-    "home": "link-only"
+    "kind": "link-only"
   },
   {
     "id": "family.137",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "{a b : ℕ} → a < b → ltb a b ≡ true",
     "witness": 0,
     "fingerprint": "55d2404a9cfeddfcb455463f707ed3c4f9e7980e4266a0eba1545ed886e61139",
@@ -2739,22 +2864,24 @@
     ],
     "also_proved_by": 2,
     "name": "family.137",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Bool",
-    "match": "native.Bool.ltb-eq-true_iff",
-    "home": "upstream",
+    "declaration": "native.Bool.ltb-eq-true_iff",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Bool",
       "name": "ltb-eq-true_iff"
     },
-    "import": "from native.Bool use ltb-eq-true_iff",
+    "imports": [
+      "from native.Bool use ltb-eq-true_iff"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
   },
   {
     "id": "family.138",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "{a b : ℕ} → b ≤ a → ltb a b ≡ false",
     "witness": 0,
     "fingerprint": "0e0966b995e78ffda2d416ff2b221cad1ccf291dc578fdb0813855ac2065a315",
@@ -2783,22 +2910,24 @@
     ],
     "also_proved_by": 2,
     "name": "family.138",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Bool",
-    "match": "native.Bool.ltb-eq-false_iff",
-    "home": "upstream",
+    "declaration": "native.Bool.ltb-eq-false_iff",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Bool",
       "name": "ltb-eq-false_iff"
     },
-    "import": "from native.Bool use ltb-eq-false_iff",
+    "imports": [
+      "from native.Bool use ltb-eq-false_iff"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
   },
   {
     "id": "family.147",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(x y : ℕ) → leb x y ≡ true → x ≤ y",
     "witness": 1,
     "fingerprint": "01675bc4411ea55c20f89507501ca913ca6135e5933c85cde6c5819236503b12",
@@ -2827,22 +2956,24 @@
     ],
     "also_proved_by": 2,
     "name": "family.147",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Bool",
-    "match": "native.Bool.leb-eq-true_iff",
-    "home": "upstream",
+    "declaration": "native.Bool.leb-eq-true_iff",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Bool",
       "name": "leb-eq-true_iff"
     },
-    "import": "from native.Bool use leb-eq-true_iff",
+    "imports": [
+      "from native.Bool use leb-eq-true_iff"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
   },
   {
     "id": "family.148",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(x y : ℕ) → x ≤ y → leb x y ≡ true",
     "witness": 1,
     "fingerprint": "9fe922ac6fb8001cd42817cabdb1565d168f47a73fd98e88a84bb6394d6ab559",
@@ -2871,21 +3002,24 @@
     ],
     "also_proved_by": 2,
     "name": "family.148",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Bool",
-    "match": "native.Bool.leb-eq-true_iff",
-    "home": "upstream",
+    "declaration": "native.Bool.leb-eq-true_iff",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Bool",
       "name": "leb-eq-true_iff"
     },
-    "import": "from native.Bool use leb-eq-true_iff",
+    "imports": [
+      "from native.Bool use leb-eq-true_iff"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
   },
   {
-    "id": "bool.never_true",
+    "id": "rattle_lemmas.Bool.never_true",
     "name": "never_true",
     "area": "Bool",
     "module": "rattle_lemmas.Bool",
@@ -2899,21 +3033,21 @@
       "⊥"
     ],
     "fingerprint": "c461767ba766d33a8d1b3f05f0671dc8f5ded04e2274589c740070ea551157e6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "home": "registry",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "kind": "rattle-lemmas",
     "family": "family.31",
     "copiedFrom": "Rattle.std.crate.proofs.Concurrency.Sync.Mutex.never_true",
     "publicRoute": {
       "module": "rattle_lemmas.Bool",
       "name": "never_true"
     },
-    "import": "from rattle_lemmas.Bool use never_true",
+    "imports": [
+      "from rattle_lemmas.Bool use never_true"
+    ],
     "mount": {
       "rattle_lemmas": "."
     },
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "sources": [
       {
         "repo": "anthropics/rattle",
@@ -2961,7 +3095,7 @@
     "also_proved_by": 5
   },
   {
-    "id": "bool.both_ways",
+    "id": "rattle_lemmas.Bool.both_ways",
     "name": "both_ways",
     "area": "Bool",
     "module": "rattle_lemmas.Bool",
@@ -2973,21 +3107,21 @@
       "std.Path.≡"
     ],
     "fingerprint": "b93e184a452b944269b89c10649ef431e70cda9844b86702182a3a0bab3ed2b6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "home": "registry",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "kind": "rattle-lemmas",
     "family": "family.104",
     "copiedFrom": "Rattle.core.specs.Lemmas.Objects.TypeIds.both_ways",
     "publicRoute": {
       "module": "rattle_lemmas.Bool",
       "name": "both_ways"
     },
-    "import": "from rattle_lemmas.Bool use both_ways",
+    "imports": [
+      "from rattle_lemmas.Bool use both_ways"
+    ],
     "mount": {
       "rattle_lemmas": "."
     },
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "sources": [
       {
         "repo": "anthropics/rattle",
@@ -3033,7 +3167,7 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "24348842fc57d6341d884b0fe610f95f684957a2bcba29020510a9c6533006b3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "Droptops/rattle-arm64",
@@ -3100,9 +3234,7 @@
       }
     ],
     "also_proved_by": 6,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use Bool, true, ◌||◌",
       "from std.Path use ◌≡◌",
@@ -3114,7 +3246,7 @@
       "hyp2"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }
@@ -3132,7 +3264,7 @@
       "std.Path.≡"
     ],
     "fingerprint": "0369bb63375a827e45b6b548dce88d0c5453f44e4638b9f7cd5d44366c07e3c9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "mengyun250-max/rattle-arm64",
@@ -3171,9 +3303,7 @@
       }
     ],
     "also_proved_by": 5,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use ◌&&◌, Bool, true",
       "from std.Path use ◌≡◌"
@@ -3182,7 +3312,7 @@
       "hyp0"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }
@@ -3199,7 +3329,7 @@
       "std.Path.≡"
     ],
     "fingerprint": "681e6c04b67c17da832e2d48e7d8884c8aa164ce03f0e2036ef1c31c018e1428",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "JackDanger/danger",
@@ -3245,9 +3375,7 @@
       }
     ],
     "also_proved_by": 5,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use ◌&&◌, Bool, true",
       "from std.Path use ◌≡◌"
@@ -3259,7 +3387,7 @@
       "hyp3"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }
@@ -3276,7 +3404,7 @@
       "std.Path.≡"
     ],
     "fingerprint": "9167a2b76343cad4606c25d448039fd6733762aaf957704e6542fa81b5f1978d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "crutcher/jattle",
@@ -3322,9 +3450,7 @@
       }
     ],
     "also_proved_by": 5,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use ◌&&◌, Bool, true",
       "from std.Path use ◌≡◌"
@@ -3335,7 +3461,7 @@
       "hyp2"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }
@@ -3352,7 +3478,7 @@
       "std.Path.≡"
     ],
     "fingerprint": "d27b5ed7b9287b551a97953f53dfebbdc2e209f6146dd4129c00a00fff1f151a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "crutcher/jattle",
@@ -3391,9 +3517,7 @@
       }
     ],
     "also_proved_by": 5,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use ◌&&◌, Bool, true",
       "from std.Path use ◌≡◌"
@@ -3404,7 +3528,7 @@
       "hyp2"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }
@@ -3422,7 +3546,7 @@
       "std.Path.≡"
     ],
     "fingerprint": "151e89fcf32395cf2f20cca3e5069def5a053c7fa087e7956b20883cf11cb6d1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "aeyakovenko/svm-antt",
@@ -3475,9 +3599,7 @@
       }
     ],
     "also_proved_by": 4,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use Bool, false, not, true",
       "from std.Path use ◌≡◌"
@@ -3487,7 +3609,7 @@
       "hyp1"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }
@@ -3503,7 +3625,7 @@
       "std.Path.≡"
     ],
     "fingerprint": "1b6d844f811088e098445849cb22f2962f0f4d4d6f6926884bd4ac206e08fff8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "Nuel-osas/rattle-bcs",
@@ -3542,9 +3664,7 @@
       }
     ],
     "also_proved_by": 4,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use Bool, cond",
       "from std.Path use ◌≡◌"
@@ -3554,7 +3674,7 @@
       "a"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }
@@ -3571,7 +3691,7 @@
       "std.Path.≡"
     ],
     "fingerprint": "220d78acd404e334d26bc1d24e13ecde6b11f66423045b0ee0da65350df48552",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "crutcher/jattle",
@@ -3617,9 +3737,7 @@
       }
     ],
     "also_proved_by": 4,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use ◌&&◌, Bool, true",
       "from std.Path use ◌≡◌"
@@ -3631,7 +3749,7 @@
       "hyp3"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }
@@ -3648,7 +3766,7 @@
       "std.Path.≡"
     ],
     "fingerprint": "ed76bd811eb8243d437561ec37c7f4c859707ce08f0724e84966f6bb43ab2a0a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "crutcher/jattle",
@@ -3701,9 +3819,7 @@
       }
     ],
     "also_proved_by": 4,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use ◌&&◌, Bool, false",
       "from std.Path use ◌≡◌"
@@ -3712,7 +3828,7 @@
       "a"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }
@@ -3730,7 +3846,7 @@
       "⊥"
     ],
     "fingerprint": "5da160bc8c0911c65557b7a7e3c4af02d5c65d44b9a67539a03aefc4e5e5aa3d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "bigthonk/exograph",
@@ -3755,9 +3871,7 @@
       }
     ],
     "also_proved_by": 3,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use Bool, false, true",
       "from std.Path use ◌≡◌"
@@ -3768,7 +3882,7 @@
       "hyp2"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }
@@ -3786,7 +3900,7 @@
       "RattleGenerated.Prelude.⊎"
     ],
     "fingerprint": "982ea9bc9221c8e2ea7730c38130b0107d92d7eba427e4388fe866e3d0c96d17",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "crutcher/jattle",
@@ -3839,9 +3953,7 @@
       }
     ],
     "also_proved_by": 3,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use Bool, false, true",
       "from std.Path use ◌≡◌",
@@ -3851,7 +3963,7 @@
       "b"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib",
       "RattleGenerated": "rattle/logic/generated"
@@ -3869,7 +3981,7 @@
       "std.Path.≡"
     ],
     "fingerprint": "c47eab54cd524b4a94f53058aa64916894d2e3a6154f6aea94160cb906dc25e8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "aeyakovenko/svm-antt",
@@ -3929,9 +4041,7 @@
       }
     ],
     "also_proved_by": 3,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use ◌&&◌, Bool, true",
       "from std.Path use ◌≡◌"
@@ -3940,7 +4050,7 @@
       "hyp0"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }
@@ -3957,7 +4067,7 @@
       "std.Path.≡"
     ],
     "fingerprint": "d23f8f2f2ebb312a40884c3a7648c4f8fa64ed879b554615230f1cb99aaceade",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "augustesirois/coldrattle",
@@ -3982,9 +4092,7 @@
       }
     ],
     "also_proved_by": 3,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use Bool, true, ◌||◌",
       "from std.Path use ◌≡◌"
@@ -3995,7 +4103,7 @@
       "hyp2"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }
@@ -4012,7 +4120,7 @@
       "std.Path.≡"
     ],
     "fingerprint": "d956d98993b10404f13381c7853f77480fc46f27aa767b43ec024e4e24031e03",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "aeyakovenko/svm-antt",
@@ -4072,9 +4180,7 @@
       }
     ],
     "also_proved_by": 3,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use ◌&&◌, Bool, true",
       "from std.Path use ◌≡◌"
@@ -4083,7 +4189,7 @@
       "hyp0"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }
@@ -4100,7 +4206,7 @@
       "⊥"
     ],
     "fingerprint": "08e5d04f76a3196ba83c6c9c021f47cce0859577402bf3c900d24e6d806309bd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "ZW471/ml-with-rattle",
@@ -4139,9 +4245,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use false, true",
       "from std.Path use ◌≡◌"
@@ -4150,7 +4254,7 @@
       "hyp0"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }
@@ -4170,7 +4274,7 @@
       "std.Path.≡"
     ],
     "fingerprint": "3e8a356eab1878956fd511f5d3949cf7d03e32111cb23c0e31f80a86be98c681",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "braininahat/vespr",
@@ -4188,9 +4292,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use Bool, cond, true",
       "from std.Option use none, some",
@@ -4203,7 +4305,7 @@
       "hyp3"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }
@@ -4221,7 +4323,7 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "72d3bae65dcceaf7b216e948caf7016a93a13dee495ee2f67c7eba8b2814327b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "aeyakovenko/svm-antt",
@@ -4246,9 +4348,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use Bool, true, ◌||◌",
       "from std.Path use ◌≡◌",
@@ -4260,7 +4360,7 @@
       "hyp2"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }
@@ -4281,7 +4381,7 @@
       "std.Path.≡"
     ],
     "fingerprint": "7a5fb9bd0b67c182236030d8796e8380694e211b5ec8bd9dd124c205427a9353",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "JackDanger/danger",
@@ -4299,9 +4399,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use Bool, cond, true",
       "from std.Option use Option, none, some",
@@ -4314,7 +4412,7 @@
       "hyp3"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }
@@ -4332,7 +4430,7 @@
       "std.Path.≡"
     ],
     "fingerprint": "7f7b746ca28628ca56daf21abb44dd2da0040f9d1a34cd758d7ac43362bead76",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "nazeeh111/WireWitness",
@@ -4357,9 +4455,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use Bool, beq, false, not",
       "from std.Path use ◌≡◌"
@@ -4370,7 +4466,7 @@
       "hyp2"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }
@@ -4388,7 +4484,7 @@
       "std.Path.≡"
     ],
     "fingerprint": "89831139f2346f8914a27540f7e0ffd322dee90d747550a09a46d2e092f89cdf",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "aeyakovenko/percolator-antt",
@@ -4406,9 +4502,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use Bool, false, not, true",
       "from std.Path use ◌≡◌"
@@ -4418,7 +4512,7 @@
       "hyp1"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }
@@ -4435,7 +4529,7 @@
       "std.Path.≡"
     ],
     "fingerprint": "9383ae6bec870dd292e36e7d927bebeb1327dc9b891ffde77b5f9ecfb4d1ddd7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "crutcher/jattle",
@@ -4453,9 +4547,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use Bool, false, ◌||◌",
       "from std.Path use ◌≡◌"
@@ -4464,7 +4556,7 @@
       "a"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }
@@ -4482,7 +4574,7 @@
       "std.Path.≡"
     ],
     "fingerprint": "bd10d386e3cb0a10fad059c9213409d748a4369942d40e631e7ba110726e3946",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "JackDanger/danger",
@@ -4500,9 +4592,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use ◌&&◌, Bool, not, ◌||◌",
       "from std.Path use ◌≡◌"
@@ -4512,7 +4602,7 @@
       "b"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }
@@ -4529,7 +4619,7 @@
       "std.Path.≡"
     ],
     "fingerprint": "efd14bec80c4d5d506488cbea932b715f96c5a56b8d0759eac3d132cf24a08c2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "sources": [
       {
         "repo": "rattlevote/rattlevote",
@@ -4547,9 +4637,7 @@
       }
     ],
     "also_proved_by": 2,
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "imports": [
       "from std.Bool use Bool, true, ◌||◌",
       "from std.Path use ◌≡◌"
@@ -4560,7 +4648,7 @@
       "hyp2"
     ],
     "proof": "grind",
-    "home": "tactic",
+    "kind": "tactic",
     "mount": {
       "std": "antt/lib"
     }

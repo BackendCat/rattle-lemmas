@@ -34,11 +34,11 @@
       "RattleAssertions.Assertion.⊢"
     ],
     "fingerprint": "20d696a9ba19d4cb89991a1cb8d043e5ae2526f1c1d14c2efb3dee8726180bde",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Alloc.Functions.sizes_checked",
@@ -74,11 +74,11 @@
       "RattleAssertions.Assertion.⊢"
     ],
     "fingerprint": "43a973e5a99ae74741ce0540777cb252ae1927846414105df3521de55acef51f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Alloc.Global.global_has_the_bound",
@@ -130,11 +130,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "5c44f80b27548337ef617ca08cd83723ee43168d7fa44518363d3852314c1977",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Alloc.Stated.bound_in_full",
@@ -163,11 +163,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "b5ee32f021ccae0d47c30b6491594a616ce07f2a6aed01be9f955950bbdfc1e2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Alloc.Stated.bound_of_new_in",
@@ -196,11 +196,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "ec22ee4528ebb1570044ffee04dd1789ef0c69154d11937c44750d2439e1d731",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Alloc.Stated.only_error",
@@ -223,11 +223,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "288cf71f029ddb7e0112584ae4e01984ffb69180208c8b3a2f60ed37d8730e25",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Alloc.Stated.is_size",
@@ -255,11 +255,11 @@
       "RattleAssertions.Assertion.⊢"
     ],
     "fingerprint": "ee3461746ff7de7c7af20972608ad1c8dc8effbf243517141c736b14674f7096",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Alloc.Stated.allocate_pre_out",
@@ -296,11 +296,11 @@
       "RattleAssertions.Assertion.⊢"
     ],
     "fingerprint": "2035351779396ecf6fd43764aff1b2e333cd8e46e2e66d6cd1134a984eb20faa",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Alloc.Stated.deallocate_pre_out",
@@ -337,11 +337,11 @@
       "RattleAssertions.Assertion.⊢"
     ],
     "fingerprint": "8724be1ee9216e2e3610b4c13fed48bd56c528a9abb975b1d65713183cad0afa",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Alloc.Stated.allocate_is_stated",
@@ -372,11 +372,11 @@
       "std.Logic.↔"
     ],
     "fingerprint": "96f0fd73c835cf76e4fae5bccba48f32ba2d2433b91aa0d12463eee66412bd61",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Alloc.Stated.deallocate_is_stated",
@@ -404,11 +404,11 @@
       "std.Logic.↔"
     ],
     "fingerprint": "8e104eb1907e8c4188259fdcd24f1f4a8f7281759e9bad620e34b00982cdbc9a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Alloc.Stated.allocate_is_plain",
@@ -439,11 +439,11 @@
       "std.Logic.↔"
     ],
     "fingerprint": "96119f2fc2144239aa52a136fb99a42ca85d06f8976ae25245f818b266a5dc78",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Alloc.Stated.deallocate_is_plain",
@@ -471,11 +471,11 @@
       "std.Logic.↔"
     ],
     "fingerprint": "1b80b3081c6dc38a8a4a08183fd4e413f0b0e9ffa729e0744b8dcb81e9576c94",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Alloc.Stated.allocate_zeroed_is_stated",
@@ -506,11 +506,11 @@
       "std.Logic.↔"
     ],
     "fingerprint": "136f04aa9ad912ccf41838ac6a6fb3328bba579d430a4cb30d4dca4be9b76859",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Alloc.Stated.grow_pre_out",
@@ -547,11 +547,11 @@
       "RattleAssertions.Assertion.⊢"
     ],
     "fingerprint": "9d67720b79e71d6b24674b09ce9869f0955c1f263d4abfc020799345aa8cf477",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Alloc.Stated.grow_is_stated",
@@ -582,11 +582,11 @@
       "std.Logic.↔"
     ],
     "fingerprint": "f198d140775250ae6eca12c8b10fd51b9b7feaeafb99b467e107960ef0987159",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Boxed.Functions.pointer_is_first",
@@ -611,11 +611,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "3b943e46aeaec73a39cee788ff5c5af6b368ccea0ca13a41a648af849d4b2b8e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Boxed.Global.global_out",
@@ -649,11 +649,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "4dab257bc6f21246414d6f6adee056cbbae0b16ec6933732162f81e00a676cf3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Boxed.Laws.deref_mut",
@@ -701,11 +701,11 @@
       "𝓁"
     ],
     "fingerprint": "d9e8cd348106aaf6d75487c21056e41edb9c0935be53e5fabb5bc542d9751a89",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Boxed.Slices.round_trip",
@@ -722,11 +722,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "82a9268a028026ef619961f0ef61e75a0b0631ee4c6ed47a140186dc63391515",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Boxed.Slices.contents_of",
@@ -744,11 +744,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "f59fef1010fcf4a30d1b15dc8114ddacc1d597b6312c8e683e3910f5b0a14181",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Boxed.Slices.no_spare",
@@ -769,11 +769,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "cb25073140b216d8eb9dccae6ac84ae67d99de675a6b87335110ff4d03b119ee",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Impls.Orders.text-matches_partial_cmp",
@@ -791,11 +791,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "955828ec817ea9ec2f0fe1dbfe9d855270b80cb6830d5db8f9f3d6e71cdbb12a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Impls.Orders.text-matches_eq",
@@ -814,11 +814,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "f15e552e78b051be49ff2df3e0c491b94624a5331732d79fd9333c48e04d26e7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Impls.Orders.slice-matches_partial_cmp",
@@ -840,11 +840,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "e500d0910b380c8c53972812279dffb924c2097662b3c1a3576d555227b5fcef",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Impls.Orders.slice-matches_eq",
@@ -866,11 +866,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "52659cdcb105bd4c8c9033e831d28185141ecfc27afa293b24a63b280db700b1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Impls.Owners.boxed-impl-Ord-for-Box-T-A-matches_partial_cmp",
@@ -892,11 +892,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "f3d7034b398d942d05f319a2ed3bf656c0acf9ca9eef6526005e9759b31fca5a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Impls.Owners.boxed-impl-Ord-for-Box-T-A-matches_eq",
@@ -918,11 +918,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "9372186374f0dcaceb3149958bdc56e8169131349abe878b0325720538df2b6a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Impls.Owners.vec-impl-Ord-for-Vec-T-A-matches_partial_cmp",
@@ -945,11 +945,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "b5eecd9e3388b0dacd03bc3137954c58a7a89aff8eef908486d4148d17da6815",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Impls.Owners.vec-impl-Ord-for-Vec-T-A-matches_eq",
@@ -972,11 +972,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "bc0e2a6a966f57f3f868ad771912e4f74b4cff50b39fb2d7c19fef126ddc329e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Invariants.Boxed.stays_empty",
@@ -1000,11 +1000,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "3d66811bc1bae738ea35fe45a5f670a77d311121662f5b1d6ffde5f17e0e3e0b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Invariants.Vec.count_fulls",
@@ -1026,11 +1026,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "0552829d559444352968ec45d75c80b51a03e52288eede58a24541c2520c7ff5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Invariants.Vec.run_count",
@@ -1055,11 +1055,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "594ae705fc88bc889c350c4ad42d9d1d02349b3ad89a38705b12c6964cda99ed",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Pin.Laws.pin_onto",
@@ -1099,11 +1099,11 @@
       "RattleAssertions.Assertion.⊢"
     ],
     "fingerprint": "e2eab6b18509f34dbd98770f90652637a16f8a448404ac07a544d0ba279664ba",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Slot.Converting.decoded_padded",
@@ -1129,11 +1129,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "0f13d619ceea58758f5b774fbba4fc57fdc7e587d00c869fdeeb45799b71e69d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Slot.Facts.all_decoded",
@@ -1157,11 +1157,11 @@
       "std.List.map"
     ],
     "fingerprint": "e384009d128c02386d5f81802e9f00ddd670578bb68617bcfb7fa6e9450c631b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Slot.Growing.spare_size",
@@ -1179,11 +1179,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "546a260b69cedfb7976b11d1be8a18e6cdb2046279be7260b6a191b9d68514a3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Slot.Growing.none_more",
@@ -1201,11 +1201,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "9bb1bdb6d24adba28b2ab74a591154e499b0548b2853c062eda6cd05c8f53dc3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Slot.Growing.decoded_padded",
@@ -1231,11 +1231,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "376c31e33f6c5bb3f70bdf50a6cf778a7fdeba4c01b560483e234a3cbf14f9e3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Slot.Growing.contents_of_slots",
@@ -1265,11 +1265,11 @@
       "RattleAssertions.Assertion.⊢"
     ],
     "fingerprint": "fe26527b5d8dc45fb8175c5d2bd9b65fbc4f3729481d2f95a3ba561dde657fa7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Slot.Growing.right_to_resize",
@@ -1300,11 +1300,11 @@
       "RattleAssertions.Assertion.⊢"
     ],
     "fingerprint": "538c624be0b5f9dd3ec3255726b85c07612df1f8a8ba2efaaff71d90c1fe5c82",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Slot.Laws.same_size",
@@ -1326,11 +1326,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "2c2e5747c5532448fe5667b24f752e02321e483b48df681ab3deb1704fb15de1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Slot.Laws.slot_aligned",
@@ -1352,11 +1352,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "f7af2235bcd811bac79b7e6593b3a1b0cecb51b726258d665e9a649c9c08cc07",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Slot.Laws.by_layout",
@@ -1381,11 +1381,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "8e9bd968ae26a6fd96f735437607be785a45b12b4ec1290697e73d3b25988893",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Slot.Laws.block_parts",
@@ -1415,11 +1415,11 @@
       "RattleAssertions.Assertion.⊢"
     ],
     "fingerprint": "baf8ea51cc86e77ebe79622786c9a4dbb1aca5804f5e036f62f1af41e05d0989",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Slot.Laws.padded_length",
@@ -1441,11 +1441,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "0d40792ec1f4ebe5ae406c8bb51e760b27f945c17e2f9baf60693965545575a9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Array.same_block",
@@ -1467,11 +1467,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "ab51192d614799e843783c72bd0a58e4093f89ed11c2d4350ba14fe75913e1bd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Asking.asking_within",
@@ -1498,11 +1498,11 @@
       "𝓁"
     ],
     "fingerprint": "04603da83017061cc85d01c02a72eda4da09a44ca2444956536a4cfdfa6348bd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Asking.pushing_is_listed",
@@ -1528,11 +1528,11 @@
       "𝓁"
     ],
     "fingerprint": "29ad542fe5c5422a1d49b2d0de388553f5a5656a42fde374d8798196247747d0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Calls.stated_size",
@@ -1563,11 +1563,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "f1b5d5b845b280baa1da3e40db283ac7e7357ea99a8f00697c471ad0c34c71e2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Calls.to_as_ptr",
@@ -1606,11 +1606,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "5843c7e3764151d51e2ee40e32e4fafb7292e53032949a6dd8ffa15624ed8afb",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Calls.to_slot",
@@ -1653,11 +1653,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "f0a7117b7d192eaf75e3ce7b9d0c0e4749376e1bd992eb198ddb2a5d901c5124",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Calls.to_allocate",
@@ -1711,11 +1711,11 @@
       "𝓁"
     ],
     "fingerprint": "802463319cc0bf1b301c934218b7e5f0372bb21c11d83c95a45b0ed2ae5371c5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Calls.to_max_count",
@@ -1755,11 +1755,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "2b5445fb1535bcabec7f3172f22661746f78e7771f995e87042c7656fa6b9b53",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Calls.to_dangling_address",
@@ -1798,11 +1798,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "2d5413fd3b4430e81ab01f9586773cab6fabb21c40a32f2cb24337129b49a709",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Calls.to_allocate_zeroed",
@@ -1857,11 +1857,11 @@
       "𝓁"
     ],
     "fingerprint": "6939171449212008b870392ce829e1209affaa46dcb412fc9e5694f2b5885a2a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Calls.answer_out",
@@ -1906,11 +1906,11 @@
       "RattleAssertions.Assertion.⊢"
     ],
     "fingerprint": "1bbacfe245cb6b1336d05a57f21dff976443d6f00e38bb259b41e511e028cf0f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Calls.to_reallocate",
@@ -1978,11 +1978,11 @@
       "𝓁"
     ],
     "fingerprint": "dfc3e68b428cc64f9550ce44cfe4beef86ba7b157d4773d29163ab6a364b4342",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Casting.resized_length",
@@ -2001,11 +2001,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "028d7ef8c3a136d438060eeb19471494a7d7a6ef3f9ce8c11782ac9bf8946155",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Casting.same_front",
@@ -2025,11 +2025,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "321156f4229a1627233c2141f263e74ab194bd5ef665bf138b42005d315d1f52",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Copying.takes_none",
@@ -2047,11 +2047,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "9cd8c6d1085add73ce568a9d4e8dfd9384e45b8a0f0de2eb593ca790303a2c06",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Copying.filled-append",
@@ -2068,11 +2068,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "6ac3e940e4beaa476f471fd57f41d3197bc4f6d4e7d9455eaf98516fb5c06098",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Copying.repeated-add",
@@ -2091,11 +2091,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "456e694349ce84b075b2dd8bdb7669c628ee69ae6059363360d98a09a16b2287",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Copying.length-repeated",
@@ -2114,11 +2114,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "ae5fc92f29ad623f39b80d5ca4a1c7f939fe991ed0e1eaa32e774e60fcb6cf25",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Copying.first_repeats",
@@ -2141,11 +2141,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "e75f40c17b65be8bf5960d9d6b9af87e1a6e3473df720ba653c02c6550bc2976",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Copying.one_less",
@@ -2165,11 +2165,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "77537b133fd8937e4cafd212d38de18af1fc5fb7f5e05bfd14a894b4e21ed060",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Copying.repeated_one",
@@ -2186,11 +2186,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "dbca0aaad4a88237862efdad69b6a07be0a2d95b01b6986a58ded07a4d1813ac",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Copying.same_values",
@@ -2206,11 +2206,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "d754c64c48d41576c44127f12851b43f44812c284777aa96bbbc153d51abfda4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Editing.set_last",
@@ -2228,11 +2228,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "a95672a0c2d24e2a61b38dc108450bfab85a420a7f8eba07e947f9d8144e90b0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Editing.swap_with_last",
@@ -2251,11 +2251,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "ab40af265d2f618d1bd4bf9663aba8d1ecc6aafaf7b871f43381ee28baf4de9b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Extending.one_more",
@@ -2272,11 +2272,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "d3d121a5663b4e1f4753511179a2322d2942b3ecc180e0535162a8ba2aeb2ff7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Extracting.none_left",
@@ -2292,11 +2292,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "7f207a384df2cf28a138533efc2412f82febfe9cb97577d17856fd6f4ca14abb",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Facts.all_decoded",
@@ -2317,11 +2317,11 @@
       "Rattle.alloc.crate.proofs.Vec.Facts.of_elements"
     ],
     "fingerprint": "62bd03e35e3f0998178167ab2f2762cdac24735110395679673b1b5fac6e4fa8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Fallible.same_values",
@@ -2337,11 +2337,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "d754c64c48d41576c44127f12851b43f44812c284777aa96bbbc153d51abfda4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Fallible.without_room",
@@ -2363,11 +2363,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "d4ce9590fefa5a908f4645a022a0e491baed4c96f03e154edc979f74f5433243",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Fallible.moved_in",
@@ -2393,11 +2393,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "cd6a12684f73d2a34d3facd5cc534320ccd3ec3ad968a8ed0f9a578e0a08198c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Gap.take_front",
@@ -2417,11 +2417,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "7ce67bd3a3cf34730bc13aa5a00a7a3526d9341f57b4519716066b5e8d89e7c5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Growing.no_models",
@@ -2439,11 +2439,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "080527cc0227d4a92adb2fa0864eeadf18548253632dffdd93c51476e6656878",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Growing.buffer_leaves",
@@ -2481,11 +2481,11 @@
       "𝓁"
     ],
     "fingerprint": "d79a8286f6d50cfb318857ce1432518df8ab75fe2c4878da6e35cb0c6d8ed19f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Growing.any_leaves",
@@ -2522,11 +2522,11 @@
       "𝓁"
     ],
     "fingerprint": "8daede47150345e93db8af330f64bb694567df66c2ab5bf048df8724a7a7a390",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Jumping.in_two",
@@ -2548,11 +2548,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "a3b6f55726a67c52db815e5004d55f7cec372d2e417d14e7e80a1c86c6110219",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Jumping.shortened",
@@ -2572,11 +2572,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "c5972940145f3d9e94d6a7cdcb8d11413e71f9fe6191f42b6b8925ed23468050",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Laws.nest_elements",
@@ -2624,11 +2624,11 @@
       "𝓁"
     ],
     "fingerprint": "b1e65d90b616ea2c6b87df3c1f5a555e567bfc14c19eefed6163f01a4b2be5cf",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Laws.lend_element",
@@ -2675,11 +2675,11 @@
       "𝓁"
     ],
     "fingerprint": "a14c650cf63375417098d6180506ccc17675d027db60ed76c090bd5e16b999ee",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Laws.lend_elements",
@@ -2722,11 +2722,11 @@
       "𝓁"
     ],
     "fingerprint": "a57697941d12be71c32e14195808c31f6d5b1d2011306d7e54e12010392f33d6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Lent.block_life",
@@ -2748,11 +2748,11 @@
       "𝓁"
     ],
     "fingerprint": "90dabfe302f5163980bb3ec586cf6aee4de34273ba668ef05c832cdd0c56a00f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Room.to_larger_capacity",
@@ -2793,11 +2793,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "d3f2c3ff1f2a694ebba53c13f4b8bc5aa6fdd4cf48267fc3a31c98d595104301",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Room.to_doubled",
@@ -2838,11 +2838,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "97ea0263d4883a8bd80689cb4882138bc64664d4e591c7f4d08a3e9388694b29",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Runs.element_plus",
@@ -2863,11 +2863,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "204fb994e528b5e23662f691582f870686847afe897fbf1691a46ff2916af9e9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Runs.among_is",
@@ -2897,11 +2897,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "37ec8928b1b67ddf442d06f5d436525f6fad07f9e584b6c5d9c6e00bde6f1939",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Shifting.decoded_around",
@@ -2922,11 +2922,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "19a743c8c7455a2b7d3a0f3bc9ba950515df00ba9e87eb563856d97c29695ecc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.held_short",
@@ -2943,11 +2943,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "81ad22201f321a025e7e22defb99c32c518f4b042871a59b2b52ee373f35eea7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.run_empty",
@@ -2966,11 +2966,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "bd4bb04121a05fda188f80987854814eaa734448d336c8866d594fbfe463f04a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.step",
@@ -2993,11 +2993,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "68d22b8b267b0c0da8e6c0ac115118d815ef59049dc0aaf023108f18cacd0a1f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.split",
@@ -3018,11 +3018,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "c6fd70f88c77a9988327aabbe01e04103c4070d8faf046760ace5a2cc5efe45a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.run_split",
@@ -3042,11 +3042,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "08e7f670606a4afd011da281dadae4dbd93fdf1aab6394127291bdf34f1c6206",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.short",
@@ -3067,11 +3067,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "692fe80e01ca3d968d3348e6a6b020ac488d6a5c6516fae8d48b86b8e6ee97b8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.run_moved",
@@ -3093,11 +3093,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "e9c0f99536ea064534e04ea383e3ec1304f1f661a705dfabd78802eec7b8754f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.run_same",
@@ -3118,11 +3118,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "872265d55c1c64ae2f7447dd91afcb0ee139c81fb0db8818cd31bb47e2b26b79",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.run_set",
@@ -3142,11 +3142,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "9d19f88132f9384786fc0edf675f22cc9e9d0f66fe49855b984824525cb2cca7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.run_around",
@@ -3167,11 +3167,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "c16607b8ab1b6c2ad7cf01fd8473976a83f5a1eed1ec5a3fc453259b21a3aae3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.run_append",
@@ -3192,11 +3192,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "82839675e9ce82ee9d4e194fbbf0881cbcb4b24ce9c4112d84efd1a55cb4d168",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.around",
@@ -3220,11 +3220,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "52e5633645ab7dd8a94c9a4710518496036d458a6404b53c90023cf9411affcf",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.run_first",
@@ -3247,11 +3247,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "878274cf3c2bfd39042efa4805a239ed21ca8566afe644d2602f670dc5dce254",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.run_last",
@@ -3274,11 +3274,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "1ce9a5ac040a006cdcb48ee7a7d8c0ecab1ca5a4737851cdee58a3e852e325ba",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.run_hole",
@@ -3303,11 +3303,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "ebc3b36c84eba66aeb28b1cffee81236706e92b26d013ca3b0e6bfec845ecc93",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.value_of",
@@ -3326,11 +3326,11 @@
       "⊥"
     ],
     "fingerprint": "4e4f7f32287fa8b5c1e3ebefda797956eb9c1a229f47f68285d771641d108fc4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.full_at",
@@ -3353,11 +3353,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "acd496434b7def52be73a128b1b95315380614214162ec134a03f17ecab16edc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.run_put",
@@ -3382,11 +3382,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "52c836dadc0769c6689fdc234a2251afb76da96f99322e4db7fe20bcad6e1ec1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.run_replace",
@@ -3410,11 +3410,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "b81a0cb4c3850f76d4fe107f64ea4d710e814b69cc886e7cfcc762c2d8baabc6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.contents_filled",
@@ -3431,11 +3431,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "82a9268a028026ef619961f0ef61e75a0b0631ee4c6ed47a140186dc63391515",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.run_is",
@@ -3456,11 +3456,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "c26e6d925b11566aa6d54d89de721ccadb88460dabfb3c09c38a6e92bd5ba307",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.run_filled",
@@ -3480,11 +3480,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "92052673cecacd92b44c929b683e8f1533d50ff624afb0609ff4c4ade387f5b0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.run_after",
@@ -3504,11 +3504,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "009035bd69bdf994df7d3075c448b61cf7b5a441faea724420853c09225b692c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.fewer",
@@ -3526,11 +3526,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "5d39ecc298e9f0ce03b207ac5ec4a40b6175495e3ca6593d304e9af253cd6d97",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.as_many",
@@ -3549,11 +3549,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "8cb4f0796dae54cf1b256ebc467c5178509517f1f5ba0a62b9ffc6cce8aa8512",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.is_filled",
@@ -3575,11 +3575,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "c7ab76dc1c177abeb58309c20839ec17db9d2099b2ef8241c42eb25841e38866",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.set_rest",
@@ -3599,11 +3599,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "e3e13b0200d9bd08a33706388152f0bf4c12c34d1be7a0ffaa02fe3a80a86fa9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.set_halves",
@@ -3625,11 +3625,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "8f5d3dee47a42d81b10980f35d7cce5511d9f9cad3cf745656b0537d6dd7cd28",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.replicate_none",
@@ -3645,11 +3645,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "43723d76880201291d35ccbc8cb3944506633540538dd50abc474cdfd144e9a4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Slots.at_last",
@@ -3669,11 +3669,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "cdf9e1702b998f1dfcfb1fa2ccd7d58754d46a492f77238e9274ce53ec11973a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Truncating.said_so",
@@ -3693,11 +3693,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "4e965278d4de288584b05dfa0843ec9848e5c898058634a03e702cbeca946e96",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Zeroed.decoded_copies",
@@ -3715,11 +3715,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "3df8a485a51656c143c4ab64d31e601054270cbbdd13f55f633841f57690c965",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.crate.proofs.Vec.Zeroed.are_copies",
@@ -3739,10 +3739,10 @@
       "std.Path.≡"
     ],
     "fingerprint": "fa02d418f2c9d0b515f7dc4823164bd56d44d9234bedc53e7d1bf4ec246a4122",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   }
 ]

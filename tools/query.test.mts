@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createQuery, createSearch, readAllCards, withStatus } from "./query.mts";
+import { createQuery, createSearch, readAllCards } from "./query.mts";
 import { describe } from "./shape.mts";
 import { disambiguate } from "./card.ts";
 
@@ -10,23 +10,23 @@ const query = createQuery(cards);
 test("an area can be searched alone in the same order as the full index", () => {
   const list = readAllCards("List");
   assert.deepEqual(list, cards.filter(c => c.area === "List"));
-  assert.equal(createQuery(list)({ name: "append_assoc" })[0].import, "from std.List use append_assoc");
+  assert.equal(createQuery(list)({ name: "append_assoc" })[0].imports?.[0], "from std.List use append_assoc");
   assert.throws(() => readAllCards("../package"), /Unknown lemma area/);
 });
 
 test("lookup by name follows re-exports and respects proof visibility", () => {
   const [found] = query({ name: "append_assoc" });
-  assert.equal(found.import, "from std.List use append_assoc");
-  assert.equal(found.status, "accepted");
+  assert.equal(found.imports?.[0], "from std.List use append_assoc");
+  assert.equal(found.checked, true);
   const [hidden] = query({ name: "Rattle.core.crate.proofs.Numbers.Elementary.Proofs.Lanes.Lists.is_found" });
-  assert.equal(hidden.home, "upstream-hidden");
-  assert.ok(!("import" in hidden));
+  assert.equal(hidden.kind, "rattle-private");
+  assert.ok(!("imports" in hidden));
 });
 
 test("different definitions stay distinct and an exact fingerprint wins", () => {
   const found = query({ name: "length-take" });
-  const native = found.find(c => c.import === "from native.List use length-take")!;
-  const std = found.find(c => c.import === "from std.List use length-take")!;
+  const native = found.find(c => c.imports?.[0] === "from native.List use length-take")!;
+  const std = found.find(c => c.imports?.[0] === "from std.List use length-take")!;
   assert.notEqual(native.fingerprint, std.fingerprint);
   assert.equal(query({ statement: std.statement!, names: std.names })[0].id, std.id);
   assert.equal(query({ fingerprint: native.fingerprint })[0].id, native.id);
@@ -42,7 +42,7 @@ test("parenthesized premises survive binder removal", () => {
 test("only real candidates are ranked and results are bounded", () => {
   const found = query({ names: ["take", "length"] });
   assert.equal(found.length, 5);
-  assert.ok(found.every(c => !("match" in c)));
+  assert.ok(found.every(c => !("declaration" in c)));
   assert.deepEqual(query({ names: ["unmentioned_name"] }), []);
   assert.deepEqual(query({}), []);
   assert.equal(query({ statement: "(bs : List A) \u2192 length (reverse bs) \u2261 length bs" })[0].name, "length-reverse");
@@ -64,10 +64,10 @@ test("public aliases resolve to one card and separate proofs prefer a public rou
   assert.equal(createQuery([alias])({ name: "refl" })[0].id, alias.id);
   assert.equal(query({ name: "std.List.append_assoc" })[0].id, "std.List.Basic.append_assoc");
   for (const name of ["add-zero", "lt_irrefl", "mod-le"]) {
-    const target = cards.find(c => c.import === "from native.Nat use " + name)!;
+    const target = cards.find(c => c.imports?.[0] === "from native.Nat use " + name)!;
     const answers = query({ fingerprint: target.fingerprint });
     assert.equal(answers[0].id, target.id);
-    assert.ok(answers.some(c => c.home === "upstream-hidden"));
+    assert.ok(answers.some(c => c.kind === "rattle-private"));
   }
 });
 
@@ -78,14 +78,14 @@ test("reordering independent premises preserves argument relations", () => {
 });
 
 test("a tactic has the same route rank as an import and wins on its own fingerprint", () => {
-  const tactic = cards.find(c => c.home === "tactic")!;
+  const tactic = cards.find(c => c.kind === "tactic")!;
   const imported = cards.find(c => "family" in c)!;
   const tied = { ...imported, names: tactic.names, statement: tactic.statement, fingerprint: tactic.fingerprint };
   const goal = { statement: tactic.statement, names: tactic.names };
   for (const pair of [[tactic, tied], [tied, tactic]]) {
     assert.equal(createQuery(pair)(goal)[0].id, pair[0].id);
   }
-  for (const card of cards.filter(c => c.home === "tactic")) {
+  for (const card of cards.filter(c => c.kind === "tactic")) {
     assert.equal(query({ fingerprint: card.fingerprint })[0].id, card.id);
   }
 });
@@ -93,7 +93,7 @@ test("a tactic has the same route rank as an import and wins on its own fingerpr
 test("ASCII statements retrieve the same proofs as AnTT", () => {
   const ascii = "(a b : Bool) -> a && b = true -> b = true";
   const unicode = "(a b : Bool) → a && b ≡ true → b ≡ true";
-  assert.equal(query({ statement: ascii })[0].home, "tactic");
+  assert.equal(query({ statement: ascii })[0].kind, "tactic");
   assert.deepEqual(query({ statement: ascii }), query({ statement: unicode }));
   assert.deepEqual(query({ statement: "(a b : Nat) -> a<=b -> b>=a" }),
     query({ statement: "(a b : ℕ) → a ≤ b → b ≥ a" }));
@@ -158,20 +158,20 @@ test("operator-only overlap is weak and separated from confident matches", () =>
 });
 
 test("upstream status follows exact imports exercised by accepted lines", () => {
-  const imports = new Set(cards.flatMap(card => card.home === "tactic" ? card.imports :
+  const imports = new Set(cards.flatMap(card => card.kind === "tactic" ? card.imports :
     "applications" in card ? card.applications?.flatMap(a => a.imports) ?? [] : []));
   assert.ok(imports.has("from native.List use drop-take"));
   for (const card of cards) {
-    if (card.home !== "upstream") continue;
-    assert.equal(withStatus(card).status, imports.has(card.import) ? "accepted" : "inferred", card.id);
+    if (card.kind !== "rattle") continue;
+    assert.equal(card.checked, imports.has(card.imports[0]), card.id);
   }
-  assert.equal(query({ name: "native.List.drop-take" })[0].status, "accepted");
-  assert.ok(cards.some(c => c.home === "link-only"));
+  assert.equal(query({ name: "native.List.drop-take" })[0].checked, true);
+  assert.ok(cards.some(c => c.kind === "link-only"));
 });
 
 test("upstream and tactic ids are unique across line changes and duplicate names", () => {
   assert.equal(new Set(cards.map(c => c.id)).size, cards.length);
-  const named = cards.filter(c => "path" in c || c.home === "tactic");
+  const named = cards.filter(c => "path" in c || c.kind === "tactic");
   const shifted = named.map(c => ({
     id: ("module" in c ? c.module : "tactic") + "." + c.name,
     fingerprint: c.fingerprint, line: "line" in c ? c.line + 100 : undefined,

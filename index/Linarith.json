@@ -11,16 +11,18 @@
       "Linear"
     ],
     "fingerprint": "7747fd1b5df0bc400e53c6d2ee2beabd9a70adfec0e32eb77b05065975aa8f09",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Linarith",
       "name": "square"
     },
-    "import": "from solver.Linarith use square",
+    "imports": [
+      "from solver.Linarith use square"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -40,11 +42,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "7ae9e0f2ab3e3698e8ea97b6f01275391931ed55a9b3b90b85567cfa51ef8df0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Linarith.nat_eq_of",
@@ -61,11 +63,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "d33a43c41eb163a8e51a8e05775a6c917bc1332461a8c33fbef97f593cf725cf",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Linarith.gap_le",
@@ -90,11 +92,11 @@
       "≤"
     ],
     "fingerprint": "d74321616ff997f3cf0a781ca3dd06f63636465ad2b262383a6dd0dbbe1b60b2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Linarith.gap_lt",
@@ -119,11 +121,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "8d3a42c52f75967a5237709b74383fb628614193c65f5c5a3032251465fb6975",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Linarith.gap_nat",
@@ -146,11 +148,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "540e96fab55e1306721569dda2089eac280a831207f9eac54022e3ac4ee256ce",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Linarith.True-fact",
@@ -172,10 +174,10 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "1fa3bc82ac86cf344d343078123ef9b3309c5958c5e1d4d9a6deb5cb64a52cca",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   }
 ]

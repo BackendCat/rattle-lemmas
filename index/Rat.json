@@ -13,16 +13,18 @@
       "native.Rat.Dec.T"
     ],
     "fingerprint": "196028ea96c58ff59edc0d671b9453463483b7646fb031c740210327aee499b5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Rat.Dec",
       "name": "T-prop"
     },
-    "import": "from native.Rat.Dec use T-prop",
+    "imports": [
+      "from native.Rat.Dec use T-prop"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -42,16 +44,18 @@
       "¬"
     ],
     "fingerprint": "5ce2ae8e856424b206407b39406368ff8571dc2de2f3dd726fd8fd18b387b1eb",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Rat.Dec",
       "name": "T-not"
     },
-    "import": "from native.Rat.Dec use T-not",
+    "imports": [
+      "from native.Rat.Dec use T-not"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -71,16 +75,18 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "99938d3ea0762f622eeb933be262d19c54ad8ee19452256090380db0ddb6dd58",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Rat.Dec",
       "name": "leb→le"
     },
-    "import": "from native.Rat.Dec use leb→le",
+    "imports": [
+      "from native.Rat.Dec use leb→le"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -100,16 +106,18 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "b20807b5b91026be42e07524931d7dd018d5a9d39257a5abb83693655523baaa",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Rat.Dec",
       "name": "ltb→lt"
     },
-    "import": "from native.Rat.Dec use ltb→lt",
+    "imports": [
+      "from native.Rat.Dec use ltb→lt"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -129,16 +137,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "99369717c8e4c6ced5c620ba5cd9b13ef3bb15715b1fa2b1a9de0e39d95c613f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Rat.Dec",
       "name": "eqb→eq"
     },
-    "import": "from native.Rat.Dec use eqb→eq",
+    "imports": [
+      "from native.Rat.Dec use eqb→eq"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -156,11 +166,11 @@
       "native.Rat.Defs.ℚ"
     ],
     "fingerprint": "29932129394d8ff77ce255cee50599197f66b8a6b6ca58f118281e8843c06271",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Defs.sound",
@@ -177,11 +187,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "6c1d94625ea76dc5c44fb2fa403ba471e44f530a9934ef218895f5bed0010126",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Defs.lift-mk",
@@ -200,11 +210,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "b9ef65253f9557e503fe395fa481d9b916cedf47f1c73fe58f2c6fa066a31a24",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Defs.lift₂-mk",
@@ -223,11 +233,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "8c7c6d6bf8ca2c29b09523c379a6dbe7f7a72441b78e49c406640fe497d0d325",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Defs.Cosingl-prop",
@@ -242,11 +252,11 @@
       "IsProp"
     ],
     "fingerprint": "407540b006d7a5c20215abdcb36afcd45334ad71fb9accadede8841c636b2fec",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Defs.reduced-mk",
@@ -264,11 +274,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "998ac4cc26da9cee929b73195e599c13b19c992b521e8fa112a62285f11e70c9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Examples.five",
@@ -286,11 +296,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "d35ea9031dd2c2cc4f73e04ee6985d207e097d5fda174cdffdd10022db729eca",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Examples.tests",
@@ -310,11 +320,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "b195057bd84bb52f232173daad9340b7cd29c007394fa6adad802c3e5e963e80",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Examples.sixths",
@@ -334,11 +344,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "ee82b47bc3cda6603e81e847b7c9448a6c155e72032a2e3ec09768d92dba47bc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Examples.big",
@@ -363,11 +373,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "087ec991471bc0d3ae1b430c4a7a4c2ca5b946a8a47ce9f443bf289bb307dd67",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Examples.rounded",
@@ -389,11 +399,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "66480695d697aff5d84fa3cfe935c4b3229c4a6ad378970ec9beac267d0e7c02",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Examples.two_thirds",
@@ -410,11 +420,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "d4a17b5a56f5877d34d4fb46817cf2b9cfb42a8cbcff921d5d0f81038590459e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Examples.clauses",
@@ -436,11 +446,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "019a9b87c30b794a0872b053d0b50606601612e9510a3feaa7e4b24696d4870f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.≤_prop",
@@ -456,11 +466,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "db0282563e3dfb7ebb0a90c4ab3a33350a11490856b36a01a441f75085955603",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.≤_of_Below",
@@ -477,11 +487,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "87f211d098ab307fae21c9492fa29cde1f74e3f2df89eb0a7829236132620882",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.Below-of_≤",
@@ -498,11 +508,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "77931c1ca5519ce1b80e988be4c54b50bb74c459a596f9e3eb5eaa16a2849455",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.leb→≤",
@@ -519,11 +529,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "18bc4a81039c37046391f1b25d76f15a1ee081dd79c22758f6783fceaa7b9ca5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.≤_dec",
@@ -540,11 +550,11 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "27e4c57986e1b1067093c22f64f92d17f698a5e6632f74500666509985d70801",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.go",
@@ -561,11 +571,11 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "e1932480a912992bc631b1e13e55ad6fd205e53d7feeb770b6d91f302b1a90ea",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.add_assoc",
@@ -581,11 +591,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "e294720615c7fe771fde8b963b94fea97e00eb5e403ab4386e2ad1180a562a80",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.add_comm",
@@ -601,11 +611,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "c84cfe2c83cd9e2f74d9b3f95b14699588dbe2fa9dccea9addf1ac7920ae03b5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.add-zero",
@@ -622,11 +632,11 @@
       "native.Rat.Defs.𝟘"
     ],
     "fingerprint": "c64542321de5a2c13088e356de2963951020fbae39432421374cfc71ebb434c3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.add-neg",
@@ -644,11 +654,11 @@
       "native.Rat.Defs.𝟘"
     ],
     "fingerprint": "f202b9be018fcdebefba3be397871b51519bad81281bf7937c12e9c1755d1232",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.mul_assoc",
@@ -664,11 +674,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "db32335a61f98a9e0c05a2be6136b0f6f6db9e1b5c2cec1c71a796d2cd9afd57",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.mul_comm",
@@ -684,11 +694,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "b32143c5103a238afed985747f5e23f4511718f04cda557306735754622db437",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.mul-one",
@@ -705,11 +715,11 @@
       "native.Rat.Defs.𝟙"
     ],
     "fingerprint": "2da7a412b3ee8bfbcefbee242f0a5e0d0c305f18187eba9d1273b7fa6191a6b2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.mul-zero",
@@ -726,11 +736,11 @@
       "native.Rat.Defs.𝟘"
     ],
     "fingerprint": "30e689841da3efcb7fbb34aa883e93d3de8678b1afa7d118695e4d7e92aba430",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.zero-mul",
@@ -747,11 +757,11 @@
       "native.Rat.Defs.𝟘"
     ],
     "fingerprint": "f5dc96684e467016ae66ce8d337d2e60e58859cf1e6da41aa84bd620b517b12f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.mul-add",
@@ -768,11 +778,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "16f940318ed25edab3fdbf7edb37593749593875a6d33fd281b1b42672062b72",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.≤_trans",
@@ -787,11 +797,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "bf6d8a2abfeaea46b2e4debb6589d1c579be8c8a419b13a0b5e1944a04969c7f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.≤_antisymm",
@@ -807,11 +817,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "43cc97360312b39f49c3b1585078611a132df7156f883ed7f346e4e5e457f9fd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.stable",
@@ -827,11 +837,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "03872a155903a496de42ce9c78014dbb206cc0a8e1b911a4f2de63d25ffda544",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.total",
@@ -847,11 +857,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "9046507dfa8d9f09ad99233a219968bd56e051e57fe047b7c5670dc80ad2a829",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.add_mono",
@@ -867,11 +877,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "0fa4ef301567bc138e45c0459ab6057085a73b5a62b0251b86f640c39bf34c92",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.nonneg",
@@ -888,11 +898,11 @@
       "native.Rat.Frac.frac"
     ],
     "fingerprint": "841295fa5d4d5b149eaa8cbc98dde144c8e6d2e41ae3c88b8ab9f28ce8187650",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.mul_nonneg",
@@ -909,11 +919,11 @@
       "native.Rat.Defs.𝟘"
     ],
     "fingerprint": "eaeb45fefaff96e8a3c071ebe2f646c245e3d05a812704130a2720a68b0ce647",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.positive",
@@ -931,11 +941,11 @@
       "¬"
     ],
     "fingerprint": "71adcab7d30c3be733aeb8ffad2c677c4b202667b2e241ec4cd85e8bff66914b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.mul-pos",
@@ -952,11 +962,11 @@
       "native.Rat.Defs.𝟘"
     ],
     "fingerprint": "243c6a92fbd092da93a8ea4470be90f65426fe600f9921c451aa74072c3f110d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.inverse",
@@ -978,11 +988,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "4e9d22b88e0a71fb3b9330062ec5406236c2fe183e9fb0b21356e81b4b182fd3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.mul-inv",
@@ -1002,11 +1012,11 @@
       "native.Rat.Defs.𝟙"
     ],
     "fingerprint": "0df484134241897b9fd9a390e51fd061b3a5f4ca1d8012dbe276df604f7bef16",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.inv-zero",
@@ -1022,11 +1032,11 @@
       "native.Rat.Defs.𝟘"
     ],
     "fingerprint": "8779648f2f974f433b878b56c020eeb614cd7b74019f155c507f928b9a678164",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.reduce_lem",
@@ -1042,11 +1052,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "af8963c0d29a59d74411086a780918d0db869d837f87b321b511a406bff9da3c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.nonpos-leb",
@@ -1064,11 +1074,11 @@
       "native.Rat.Defs.𝟘"
     ],
     "fingerprint": "c4de94f7a884d1e23377735c43668219a39be0d911cd1cdc7be8f40baf3243d0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.is_zero→≡",
@@ -1086,11 +1096,11 @@
       "native.Rat.Defs.𝟘"
     ],
     "fingerprint": "67ec0a22e6e10c54d1a86611496322822668e4f05ab437f2030d3723baf48a04",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.chosen",
@@ -1109,11 +1119,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "32b459a3f5fab292361173aa0aba42199ae1d36de0e3249837b456515dd2c1e4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.max-eq_right",
@@ -1130,11 +1140,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "508e2af66fbf8a8f7657310d4859c7d89421c4c9e1fc9b75a50a00b9867a46b5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.max-eq_left",
@@ -1151,11 +1161,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "ec2e67b9dbd8e7400ddc55c2b67c8c31635fa4367c9647ed9701d32a70773b5d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.min-eq_left",
@@ -1172,11 +1182,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "30220213162b4dc25ee89bb556e0664289fd175916602b62df8fe6cc677ac38a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.min-eq_right",
@@ -1193,11 +1203,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "2c0351d887ed510b688b43f7e4ec77afbdee94cc8a662087c1c2f20bb073098b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.nat-add",
@@ -1215,11 +1225,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "d54473ff9cadadd4bac1a4f1a2b35e44a7c73bd30ac60552649159d87a8cb14b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.nat-mul",
@@ -1237,11 +1247,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "b454cbca061a8867428911d8e3939c4a711f6d3785b33792c030f74e2ac624b5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.nat_mono",
@@ -1258,11 +1268,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "2728ac7a6301f6e8765154ca60a8dc75822b67bea95cce6b9aae51e360d0f06e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.nat_reflects",
@@ -1279,11 +1289,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "db3121057a006de94ebff15b847f8499c10a75e01098c499185c837c3d3756ec",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.//-mul",
@@ -1302,11 +1312,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "c4205ea41a6c19ab97de3e2cf096bf9769d3d419704e6963f5adf057beb459e1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.//_nonneg",
@@ -1323,11 +1333,11 @@
       "native.Rat.Defs.𝟘"
     ],
     "fingerprint": "6ba300ff06c57ba11d9f0b990a623bee0003fc95c106955e0099c0bf82ed1f7d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.whole_part-≤",
@@ -1345,11 +1355,11 @@
       "native.Rat.Defs.𝟘"
     ],
     "fingerprint": "071cee189f856b1b8ae7cb4e0c3587ffa9f8418c2724235d5774d6d7b08bc278",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.FieldLaws.<-whole_part",
@@ -1367,11 +1377,11 @@
       "native.Rat.Defs.ℚ"
     ],
     "fingerprint": "92637632202eb99c1a4a578d381c6e07810c229f19f886bc2e415dbcdd7e94d3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Floor.≤-fraction",
@@ -1394,11 +1404,11 @@
       "native.Int.≤"
     ],
     "fingerprint": "b92f380ed331e7ec6bdce57f0b8c631aea8ffb44323295de1fa3493cee03aee5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Floor.≤-quotient",
@@ -1419,11 +1429,11 @@
       "native.Int.≤"
     ],
     "fingerprint": "f8a00812c9a1336119494ba6ba7faa675ee522ad45ffd2d14d175180ce27d79b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Floor.quotient-Same",
@@ -1440,11 +1450,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "70d9e04ba90270adc5039debef019c9644308df27e78c43253cb50a123bb6e98",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Floor.go",
@@ -1464,11 +1474,11 @@
       "◌≡◌"
     ],
     "fingerprint": "643e68cbc3fe291b05ce9b06cf0bc630d444ded2d86ab48c0dab01cecf54b71a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Floor.≤-floor",
@@ -1488,11 +1498,11 @@
       "native.Int.≤"
     ],
     "fingerprint": "1de0c8ff09848675c7c89b0d706eb2c97f9c32f37e325ce3edee7d2503a5b261",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Floor.floor-<",
@@ -1512,11 +1522,11 @@
       "std.Logic.↔"
     ],
     "fingerprint": "05c9294bdb53274ff53c4d82136b61b9aebc284acab7d62eb0dac36303b28311",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Floor.floor-≤",
@@ -1533,11 +1543,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "aadadf329120b404e541def0ffb35bb8b6ce5b60821659cdb347e224dcf2a204",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Floor.<-floor-add-one",
@@ -1556,11 +1566,11 @@
       "native.Int.𝟙"
     ],
     "fingerprint": "eae8077412da78d3eab8c6094b99a425d023fe0c589d0457011bb943199e48e6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Floor.floor_unique",
@@ -1582,11 +1592,11 @@
       "native.Int.𝟙"
     ],
     "fingerprint": "c1d8359897baa93d23651fd827bb24c3d67be46dc25ba2b3bd6b0a3bb3e7dcc0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Floor.floor_mono",
@@ -1603,11 +1613,11 @@
       "native.Int.≤"
     ],
     "fingerprint": "318ba469509199c3f8808b437705f634fd0de9d3e3f867ccd0c18ae1817e0d45",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Floor.floor-fraction",
@@ -1627,11 +1637,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "8475c479ab21d1bcc35c1873882b13812a6ee55997db87dde48b81cc468f0c3e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Floor.floor-eq-num-div-den",
@@ -1651,11 +1661,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "5a9b99d1c6fd2752a3e246ea4bee3d2ca53bfd7246261e1419bf2917b97c0542",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Floor.floor-of_int",
@@ -1672,11 +1682,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "8e7e15b2a6582894c1c132a04b1984053588cff0b5a7accd9d13fcf19297e9af",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Floor.floor-add-of_int",
@@ -1696,11 +1706,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "f8deb26c79ac814843cbff48db0cb5d465d7e6c071ea2f3c4d62b84c46f9e94f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Floor.up-div",
@@ -1720,11 +1730,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "957352147b517e9debb8a3bc0fd21609902ed81bb6c374112a1dd00c68821772",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Floor.up-floor",
@@ -1742,11 +1752,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "a5ece49f6e3fc9c3356bbe93e95ce03dfdc18fabfd2f8dde23e6b647ff745041",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Floor.neg-≤",
@@ -1763,11 +1773,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "e399b21b5ed5a15f6fa537e5a640c5e39328a87033b92ed4bd4047ab9fdcec50",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Floor.ceil-≤",
@@ -1787,11 +1797,11 @@
       "native.Int.≤"
     ],
     "fingerprint": "bf53d0c8d62756d6cc857e2308a2a69e85c4c69bf22bb2089d36023a05e69168",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Floor.≤-ceil",
@@ -1808,11 +1818,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "66c513744a3c73f87a6531ad474a8b33a954b6bfd2420c2af761013b5a575c9f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Floor.ceil-of_int",
@@ -1829,11 +1839,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "8c4fba5f0329bde91dbedcaaf49788eb7484881ad17ad18aae8d75274c601e1d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Frac.Below-trans",
@@ -1848,16 +1858,18 @@
       "native.Rat.Frac.Frac"
     ],
     "fingerprint": "ed04ff601ccfdd4938d127674369ea009c0e1d860c60b734396098b1a017afee",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Rat.Frac",
       "name": "Below-trans"
     },
-    "import": "from native.Rat.Frac use Below-trans",
+    "imports": [
+      "from native.Rat.Frac use Below-trans"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -1875,11 +1887,11 @@
       "native.Rat.Frac.Same"
     ],
     "fingerprint": "7e2f9f61b7ddf53c423d2ff8d80b384965a52b9b184e13d4bd829744a357bbdb",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Frac.add-Same_left",
@@ -1895,16 +1907,18 @@
       "native.Rat.Frac.add"
     ],
     "fingerprint": "39d46ec660e06f85104e534189abe67866c5d1f50a16d0828549fecec631e5f3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Rat.Frac",
       "name": "add-Same_left"
     },
-    "import": "from native.Rat.Frac use add-Same_left",
+    "imports": [
+      "from native.Rat.Frac use add-Same_left"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -1923,16 +1937,18 @@
       "native.Rat.Frac.add"
     ],
     "fingerprint": "02ee5b298dfb4e15d0efc7042f725f6d62ae478dd3db1755cf7c53768f55d6d8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Rat.Frac",
       "name": "add-Same_right"
     },
-    "import": "from native.Rat.Frac use add-Same_right",
+    "imports": [
+      "from native.Rat.Frac use add-Same_right"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -1951,16 +1967,18 @@
       "native.Rat.Frac.mul"
     ],
     "fingerprint": "b432b652f898d4831997d9f09a7930e99045e9e94850dcdfc273dfc80c2c108c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Rat.Frac",
       "name": "mul-Same_left"
     },
-    "import": "from native.Rat.Frac use mul-Same_left",
+    "imports": [
+      "from native.Rat.Frac use mul-Same_left"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -1979,16 +1997,18 @@
       "native.Rat.Frac.mul"
     ],
     "fingerprint": "299e3452e36bc5d048bc3e3a54d1c38139d052bf196ad2dec4f4cde936742118",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Rat.Frac",
       "name": "mul-Same_right"
     },
-    "import": "from native.Rat.Frac use mul-Same_right",
+    "imports": [
+      "from native.Rat.Frac use mul-Same_right"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -2007,16 +2027,18 @@
       "native.Rat.Frac.neg"
     ],
     "fingerprint": "69417c0b9c9e2b60881816a1e307dc4bd4496cc9d7f25a842ebcff05f44889fe",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Rat.Frac",
       "name": "neg-Same"
     },
-    "import": "from native.Rat.Frac use neg-Same",
+    "imports": [
+      "from native.Rat.Frac use neg-Same"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -2037,11 +2059,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "bdfa1a96ed01a71c2920cc3d84588056fa00444b5c3b777c3f18c24b8d968b45",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Frac.apart",
@@ -2058,11 +2080,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "3afa06e3aa9013644f3c651647b03cf80e7e7f331346168e247f1d970841f585",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Frac.over-Same",
@@ -2081,11 +2103,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "e61c320fb5136c1e9c3bdc3bdd2da9dcd008d1207c730d0b42c7f104cfd77483",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Frac.inv-Same",
@@ -2101,16 +2123,18 @@
       "native.Rat.Frac.inv"
     ],
     "fingerprint": "0accfa7ae2cd1510e94a2d12f60a17c1bab542dd4684237981bd1912190e3d6f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Rat.Frac",
       "name": "inv-Same"
     },
-    "import": "from native.Rat.Frac use inv-Same",
+    "imports": [
+      "from native.Rat.Frac use inv-Same"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -2131,11 +2155,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "6652197399e6f4d21e223e23801c04250a4da3d4a37839b749eb950dd10e6685",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Frac.div-eq-div",
@@ -2153,11 +2177,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "eb022aac114db4c38b30351c47861431946005ff380fb7a8278ce6aa0a3c95fa",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Frac.whole_part-Same",
@@ -2174,16 +2198,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "fda0f2f52669f8687f9884b6d72fbb6849c916ef1f5c4bf9a54cfdb7b36f5194",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Rat.Frac",
       "name": "whole_part-Same"
     },
-    "import": "from native.Rat.Frac use whole_part-Same",
+    "imports": [
+      "from native.Rat.Frac use whole_part-Same"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -2202,11 +2228,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "480a942974ec09cbad82b6db4b672460194a58eb9eda9d0f167fcd899ea3e03c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Frac.below-Same_left",
@@ -2223,16 +2249,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "46f8226490a780ef86084e0c6f8597a8dbc9823379cb725e04c70b6997345372",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Rat.Frac",
       "name": "below-Same_left"
     },
-    "import": "from native.Rat.Frac use below-Same_left",
+    "imports": [
+      "from native.Rat.Frac use below-Same_left"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -2252,16 +2280,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "9bbd73d261d3385a548541b5eeb0fe1176f1151866abd1338c19bbf6d7e12dad",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Rat.Frac",
       "name": "below-Same_right"
     },
-    "import": "from native.Rat.Frac use below-Same_right",
+    "imports": [
+      "from native.Rat.Frac use below-Same_right"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -2282,16 +2312,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "a2725a05d17d01a863247035cdf06663dd405cd10b1db56eb026e2a12487c8fe",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Rat.Frac",
       "name": "nonpos-below"
     },
-    "import": "from native.Rat.Frac use nonpos-below",
+    "imports": [
+      "from native.Rat.Frac use nonpos-below"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -2311,16 +2343,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "d4cc45a23e46b26bd2f6e49f986ea7f0300410e8d690df99b06770857e1edba9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Rat.Frac",
       "name": "nonpos-Same"
     },
-    "import": "from native.Rat.Frac use nonpos-Same",
+    "imports": [
+      "from native.Rat.Frac use nonpos-Same"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -2340,16 +2374,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "a5802ce01c92c8d34e6b0d74ca6f2d6bf41b6ab50316b4666ce51557e251f65f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Rat.Frac",
       "name": "is_zero-Same"
     },
-    "import": "from native.Rat.Frac use is_zero-Same",
+    "imports": [
+      "from native.Rat.Frac use is_zero-Same"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -2368,16 +2404,18 @@
       "native.Rat.Frac.Lowest"
     ],
     "fingerprint": "d45fbb0d1b932448f5e5cd7081069ad7a0c7981d231af2cbcb3402ed7fb85b58",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Rat.Frac",
       "name": "Lowest-prop"
     },
-    "import": "from native.Rat.Frac use Lowest-prop",
+    "imports": [
+      "from native.Rat.Frac use Lowest-prop"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -2395,16 +2433,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "5ab451451b80d6ff6a6c74ea7ee16b11f7a22b2c5db42d18a32e1d2b8a870e30",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Rat.Frac",
       "name": "ext"
     },
-    "import": "from native.Rat.Frac use ext",
+    "imports": [
+      "from native.Rat.Frac use ext"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -2425,11 +2465,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "71f7113eb8f7b1db441bb341285779c6c8951dc1aa156bc129c9f9916ec59e79",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Frac.Lowest-unique",
@@ -2446,16 +2486,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "ccc04d0450681c3c095ba6734bfcf272a4dc4e3bd9e639c163a74ebceac05dac",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Rat.Frac",
       "name": "Lowest-unique"
     },
-    "import": "from native.Rat.Frac use Lowest-unique",
+    "imports": [
+      "from native.Rat.Frac use Lowest-unique"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -2478,11 +2520,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "316bb052059548be87dce9e78d9103c731583f28b3fa59a3269428e0cf699770",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Frac.go",
@@ -2503,11 +2545,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "0614f11c3e96ef1e2f6e31d43d6362a1419672ab94daf8eeafac16e64fc4c5de",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Frac.positive",
@@ -2525,11 +2567,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "40a684a8687f3aaf9dae1a1f3f9dfe950d76a69080f495c02b500a3f7ea6083c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.LowestTerms.Same-of_eq",
@@ -2548,11 +2590,11 @@
       "◌≡◌"
     ],
     "fingerprint": "b187cce2f834cc44141f951e74bb31a77270b3941dddde1c16518eade203b910",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.LowestTerms.LowestForm-prop",
@@ -2568,11 +2610,11 @@
       "native.Rat.Defs.ℚ"
     ],
     "fingerprint": "8c8c799791bd632e2ce2e9dc69e1a084da8953ea98f5587c89b551e39467e512",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.LowestTerms.reduced_form",
@@ -2593,11 +2635,11 @@
       "◌≡◌"
     ],
     "fingerprint": "2f3a352a3d7f07670d0f732cd4ca9055998c73393a8928896fe20f33929c4200",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.LowestTerms.mk-lowest",
@@ -2614,11 +2656,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "898407479a19f815bd46d3e8e7a9e24455bb2c55d38d0fb947d9472fb5c4f3f7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.LowestTerms.lowest-mk",
@@ -2636,11 +2678,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "5452fc826cbecece1eef91dd668f7ff73ead7dc46824a9ecbd1f98b2108ab994",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.LowestTerms.den-pos",
@@ -2656,11 +2698,11 @@
       "native.Rat.Defs.ℚ"
     ],
     "fingerprint": "63f4b78cf89138c81ab937dc3277dd670988c71244fedfeff548b1e67c5f9cb2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.LowestTerms.parts_ext",
@@ -2678,11 +2720,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "a0c670d856fc1b0f3331431b5e0668fc767e467bd6c23bde5b6d1437fc1498a7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.fraction-zero",
@@ -2699,11 +2741,11 @@
       "native.Rat.Defs.𝟘"
     ],
     "fingerprint": "5eed1612eb8c03afd93c672d401d5ec57445dfe6d4f386188fd416ab1b413a8b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.zero-fraction",
@@ -2721,11 +2763,11 @@
       "native.Rat.Defs.𝟘"
     ],
     "fingerprint": "92964d7e1c27d15572790357dce2566c89cc8b355022a29af7a886619927dbc8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.fraction-diff",
@@ -2743,11 +2785,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "a7c7878134dea992393fb27863c36e7cc650d27ffe9215526403a626b65f62b8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.go~362cdb39b5",
@@ -2769,11 +2811,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "362cdb39b5259239c36080e037386383f8be731bc42c8a7e2e6c888d21b66cab",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.fraction-of_nat",
@@ -2791,11 +2833,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "05d139da26c9bc68c8dc34591cea87d37f04643ef2875b26e83da853b7b5164c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.fraction-eq_iff",
@@ -2816,11 +2858,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "4bd215255ddfd2050ce1a9e07ff93ab6a6617ab605c81932b67ab5cb2be6451a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.fraction-≤_iff",
@@ -2842,11 +2884,11 @@
       "native.Int.≤"
     ],
     "fingerprint": "b6b0c3141fc88878fae57e6687b41fcacc6e09e59661dda986d7871a66c06651",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.fraction-<_iff",
@@ -2868,11 +2910,11 @@
       "std.Logic.↔"
     ],
     "fingerprint": "a7bb0ab993416635029d959fa7db67c90f4da4f21201fe50b4c3fd06aad1db93",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.add-fraction",
@@ -2895,11 +2937,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "fe4ec59184d12ee25e0b89c5adcb88dee73fa345618af79cf9ba6339d5257015",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.mul-fraction",
@@ -2919,11 +2961,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "9f7aee679063bcc14f2f047313f2a532ad7c36437acaa59903fc6c327f67177f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.neg-fraction",
@@ -2942,11 +2984,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "02a2bd7457f38d461845a25bff565936920f196e6dbb58ac7b3e34583c78c46c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.inv_at",
@@ -2967,11 +3009,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "c96d2ac4df74478a65480baa23999a1ba6e6855cf822a758731d45528875c0f1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.inv-fraction",
@@ -2993,11 +3035,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "45a17c47c7accf1dee7cfa6f874e0ffae4ec926a81dc6cb9e9e1ee05885a93bd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.fraction-pow",
@@ -3017,11 +3059,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "ddb406049f796fba2a1c99c60f0a3f15cddfa40b505c5242f817e782ea6ba2bd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.of_int-of_nat",
@@ -3039,11 +3081,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "8649136b0f66bf18fdfa38daa312948da03681dab32c1576aaa68d6b81ece68d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.of_int-add",
@@ -3061,11 +3103,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "fd2403da3fd77887288e79f78f5506efbb2dd6e3517e68cf64136cb8ad964cc0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.of_int-mul",
@@ -3083,11 +3125,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "433cf1c17b7e8593bb33fe5b25d058ab7398928e8b51810718850c1013625243",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.of_int-neg",
@@ -3105,11 +3147,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "a02376cd86d7df78201994518259a822fe577921630e482f2151a7fe9a1e40d4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.of_int-sub",
@@ -3127,11 +3169,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "581baff3d1dd0439749da1c854f3f43b15e2a21f2cc3a4dae6a0eb994a4a7f56",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.of_int-pow",
@@ -3150,11 +3192,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "d06d02b0abda1a7c7c042160608f22ea4eee906e91fe44edda1096a6117450e9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.of_int_inj",
@@ -3170,11 +3212,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "6d45536c9b869e2e4735081fecb919ce775c1dd5c9f5d379a2730c5eeddf671a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.of_int-≤",
@@ -3192,11 +3234,11 @@
       "native.Int.≤"
     ],
     "fingerprint": "8972e45772e7c49e6ee34720935491402e7ad66a0073fc1cb25f91e955dc77a8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.of_int-<",
@@ -3214,11 +3256,11 @@
       "std.Logic.↔"
     ],
     "fingerprint": "b92260ceba034e8f10973f48bca938146ab866a8195e902a30981468ce532e77",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.fraction-mul_cancel",
@@ -3239,11 +3281,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "4baa2fa4ae0b87b08a89c9453e0a1f153df3ffd0eb14ce2462ac0a897f76b947",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.fraction-eq-div",
@@ -3263,11 +3305,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "3dd45487333185a41f64445105cbd24bd438449c317420f191d7f3bc1f8126f7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.up-num",
@@ -3285,11 +3327,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "467ee21581ba5ecf2e114d919ccc11831693a8bcce361cb4b42e0188e0649525",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.go~14c8fc5213",
@@ -3306,11 +3348,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "14c8fc52139da46ad7a9aefc9671a908c7d2f31515ebc3e6e24b196ecd95c267",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.down-num",
@@ -3328,11 +3370,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "948bc87f4e60a9bcdf5de285b253274557f7c020b1682044049e09167867cfc3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.go~a1fca89b3c",
@@ -3349,11 +3391,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "a1fca89b3cf38b522789f390dac790e5c93819c3418acebad5df75a3d7aa7b0b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.fraction-num-den",
@@ -3371,11 +3413,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "744cbcb4ec6b180e5d8b950c3a9ba1f1107162f5d12a5b79cb4c74d2dc26f636",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.lowest-fraction",
@@ -3399,11 +3441,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "c8615795c3ab4fb9015109e7977bbcdabe547b3c74ab57e821925908c4f27539",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.num-fraction",
@@ -3424,11 +3466,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "64cbc9507b33a6833cdfd59790ece1caef1f91599efb8858e4daf29be7d2c2a6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.den-fraction",
@@ -3449,11 +3491,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "2f21432ad989bf2aff4dc012ca9c5747ed2832fa72efd35074995c7855a577b7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.ext",
@@ -3470,11 +3512,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "61b4c75a59323bd20bf1c881228b1c0be91e84c9988fd0ba39aa4e2edb853fe9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.mul-den-eq-num",
@@ -3494,11 +3536,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "01c71a37c0e276155c615f95fd6ef5f24b3054f44a68a024ed25d4bc5cc76a05",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.num-div-den",
@@ -3518,11 +3560,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "4ce2a6bc73f1c4089319fbf7efd0fa8fb2d35125a4833f259ef897f5b05c8eac",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.eq_iff_cross",
@@ -3542,11 +3584,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "8898bc8886da00977b70147cfc42cc48fca402939d7675dbb39dc426b15b2015",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.≤_iff_cross",
@@ -3567,11 +3609,11 @@
       "native.Int.≤"
     ],
     "fingerprint": "35303134fb818a6905f0edb7334a6f889d991d3aca59db935896c6a5eac36fa9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.<_iff_cross",
@@ -3592,11 +3634,11 @@
       "std.Logic.↔"
     ],
     "fingerprint": "c2c9fd17ab050c5b1c8f06bac78f772c6d5b552a786d897cc93b08f97b2512e9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.num-of_int",
@@ -3613,11 +3655,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "481ee4a9126a0256fb50c9be3cacaa3318ea9b37007cd69361baf6a53ad3e70a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.den-of_int",
@@ -3634,11 +3676,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "87ff39e70f6a0a866b5c3a8440df1b97b0f45659a7974f1d7cc55903ee29dae8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.of_int-num_of_den-eq-one",
@@ -3656,11 +3698,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "2da4cef70cafbe72eca774db35195d56c59d75945281e3e57040086e6b6d3473",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.neg_lowest",
@@ -3680,11 +3722,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "a2c5af6925c2aa30a8332027df4bc31045262fe7e359a0f81d3736a079610722",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.num-neg",
@@ -3702,11 +3744,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "931aa14b07fa1a13f03fd8560169805d13047bcfefd1b81c83f4a0c85cc586e4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.den-neg",
@@ -3723,11 +3765,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "2f69f79cc30593f6ecbb11d29060d3665d1fc49c430a3323fb1b66d27a61d8b2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.num_nonneg",
@@ -3747,11 +3789,11 @@
       "native.Rat.Defs.𝟘"
     ],
     "fingerprint": "cf85eec947359811e7dc4e88d856e2eae643d4288a44fdb3a70356335bb3f210",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.num-pos",
@@ -3771,11 +3813,11 @@
       "native.Rat.Defs.𝟘"
     ],
     "fingerprint": "46a3d10cc29c8d6a8f3dc1066dfc7d654b5c4f06ce6de474da278c964c1b0b70",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.num-eq-zero",
@@ -3794,11 +3836,11 @@
       "native.Rat.Defs.𝟘"
     ],
     "fingerprint": "cbad9135a0a92ae59dea4af57ed88ae3cbf4da76d96ad1d06305c614e59ec440",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.divides",
@@ -3817,11 +3859,11 @@
       "native.Int.ℤ"
     ],
     "fingerprint": "4bf341c246432b53d0392f68d3003a0e4f5b9297003f35c5afe4c9145b6174a9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.whole",
@@ -3841,11 +3883,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "036c842a838da7737ef6709e734970d82116cfe2881328f9f82c73f8ff3588a9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.positive",
@@ -3863,11 +3905,11 @@
       "native.Int.ℤ"
     ],
     "fingerprint": "68b30821ceb7be796dac170b2b188b0111fc1f2aa9b2f50006cc01a44c61d554",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.divided",
@@ -3889,11 +3931,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "a8b52802d797897379ae1dfb96d539b2f6783dbf29c3386cf4bf2dfab7e9ac90",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.go~6612d27109",
@@ -3911,11 +3953,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "6612d27109dd66ebdfc85a90fc612e8734d4bc20b2775fa7ae85f6cd6a2e9d9e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.num-fraction-eq-div",
@@ -3938,11 +3980,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "89f46baac4066f7fd0785c9ea8dbe971adc001940a3bd103d7ce092647b263e1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Num.den-fraction-eq-div",
@@ -3964,11 +4006,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "fa0af8580ecc0ea31a5f9fe95d94c81172b0b6a49b0ad5c7a1bf929b04eb5428",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Order.≤_refl",
@@ -3983,11 +4025,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "c58411118d12188494942602b491fceafd836d77507559f346388fd547556e7e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Order.≤_of_≡",
@@ -4003,11 +4045,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "1ec37f433e354fb0c4c5882f5c19e13a45efb723b30fa580058753ce320052dc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Order.<_prop",
@@ -4023,11 +4065,11 @@
       "native.Rat.Defs.ℚ"
     ],
     "fingerprint": "188bb7f465c9a3fccc85ef193b080de79f856168d5e9dd703a9bafcac3572c29",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Order.<_dec",
@@ -4044,11 +4086,11 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "f6cada45b17345654a29614c87c1e564997cda2f5d550695cecfee20592583c2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Order.<_irrefl",
@@ -4064,11 +4106,11 @@
       "native.Rat.Defs.ℚ"
     ],
     "fingerprint": "e97bef41c4f63f4c446407981892155d966ff270b74c3cb84aea465db1674cbf",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Order.<_of_≤_of_<",
@@ -4084,11 +4126,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "39621518083ede8f715a39718f2a480b9d824c1e5ef92c52232dda618258b908",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Order.<_of_<_of_≤",
@@ -4104,11 +4146,11 @@
       "native.Rat.Defs.≤"
     ],
     "fingerprint": "7b19b8cbd7d366b371cd56c88b0706f0d94de896d0ea39ac806c7b420ac2d088",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Order.<_trans",
@@ -4123,11 +4165,11 @@
       "native.Rat.Defs.ℚ"
     ],
     "fingerprint": "f11f6ce50da7c5d33d268f2677eeb01ee295c69031c640680e4a6f4186518fd0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Order.unit_fraction-pos",
@@ -4145,11 +4187,11 @@
       "native.Rat.Defs.𝟘"
     ],
     "fingerprint": "36d11eb94209816c6cb8b7776d624f6fa1ce466dcfdb0ad855b49f83d2a4e228",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Order.zero-lt-one",
@@ -4165,11 +4207,11 @@
       "native.Rat.Defs.𝟙"
     ],
     "fingerprint": "6302c43626d1926e561eb9b0483af605e3fff24e1b7b17b60b20f760e08221a4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Order.mul-inv_of_pos",
@@ -4189,11 +4231,11 @@
       "native.Rat.Defs.𝟙"
     ],
     "fingerprint": "18142e2ce62385feea5180529e14b2914c0e287b5f56bd06dc8864ab3a80bbda",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Order.inv-pos",
@@ -4210,11 +4252,11 @@
       "native.Rat.Defs.𝟘"
     ],
     "fingerprint": "50edde3f0195c83f7ccbbc45ae5397e0bc90a73a9b1e9e370ad0cba68656ede1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Order.go",
@@ -4233,11 +4275,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "b3d9082519e9fe01633f679cfc78e6fd45718094498ffe89383281423f5299d8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Order.<-middle",
@@ -4253,11 +4295,11 @@
       "native.Rat.Defs.ℚ"
     ],
     "fingerprint": "39477950660e5b20f43fd895aca4bf9dc7472e801edccf1d81de7b19f332d395",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Order.middle-<",
@@ -4273,11 +4315,11 @@
       "native.Rat.Defs.ℚ"
     ],
     "fingerprint": "506a904949b6b1f48c3c04d53d767e8b511e24c61e94453aa3a778b23aeb447e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Order.sub-one-<",
@@ -4294,11 +4336,11 @@
       "native.Rat.Defs.𝟙"
     ],
     "fingerprint": "1ffde382dbf942288e5b47aecde2d119091380748b05f91f7bb5f1dcf48fcdc1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Order.<-add-one",
@@ -4315,11 +4357,11 @@
       "native.Rat.Defs.𝟙"
     ],
     "fingerprint": "539bef310d9024fe34c11fb9f4c6374bab8a0f44e8820873f69847485d67aebe",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Order.nat-suc",
@@ -4338,11 +4380,11 @@
       "native.Rat.Defs.𝟙"
     ],
     "fingerprint": "92099e502bb224e0e39425636a296dddf8a73e5f64d25f0725b788dfd633fda7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Order.half-pos",
@@ -4360,11 +4402,11 @@
       "native.Rat.Defs.𝟘"
     ],
     "fingerprint": "c9379ed43e514172b9a1bfc8407cd7cb23335d2159a6de7addfcc153f550345d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Order.smaller",
@@ -4382,11 +4424,11 @@
       "native.Rat.Defs.𝟘"
     ],
     "fingerprint": "533a837227ed42d9379074454393697ce5d986b712f95a7edb1db803e14667e4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Universal.of_nat-den-ne-zero",
@@ -4403,11 +4445,11 @@
       "std.Logic.≢"
     ],
     "fingerprint": "ab5bedbab0c24b26884569729f0416dfb472107d2cbebcedcfa7cfaf253e4aee",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Universal.top-add",
@@ -4427,11 +4469,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "d2a81347ee115a9d30cffd705b7d0343db5a9b45aa07a343df08d30c58d55bdc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Universal.cross",
@@ -4450,11 +4492,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "69965357d40345c426640f97f303aed1683c59942a941a936c84dac2c0d7ecda",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Universal.mul_left_comm",
@@ -4476,11 +4518,11 @@
       "std.Logic.≢"
     ],
     "fingerprint": "eb6975053f537f0013b05ff5b2a99d93f2452c3309ca0a3af93fd558ec3b6879",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Universal.value_lem",
@@ -4506,11 +4548,11 @@
       "std.Logic.≢"
     ],
     "fingerprint": "5cc4fd2c3fab1a37711efb0153146dc5114b944ab520de1cf7035b019454bae9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Universal.value_unique",
@@ -4536,11 +4578,11 @@
       "std.Logic.≢"
     ],
     "fingerprint": "445d16e387a44baecf977c9f8f6cc06b8114f6bb70445121d007aee50d6fa4e8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Universal.extend_respects",
@@ -4564,11 +4606,11 @@
       "std.Logic.≢"
     ],
     "fingerprint": "dad436c43a322afd249e80a2b49b329cb9a89755155bed473a5a66158a2377b5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Universal.go~d72b524fb8",
@@ -4590,11 +4632,11 @@
       "std.Logic.≢"
     ],
     "fingerprint": "d72b524fb8ca9cb91943ad571941076820962dd7c26e02221ff476f71810d61f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Universal.extend-mk",
@@ -4621,11 +4663,11 @@
       "std.Logic.≢"
     ],
     "fingerprint": "98fe22ed47d3a2ff40dab879ba042a124f077629d170180137df451ec5cd1085",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Universal.extend-of_int",
@@ -4648,11 +4690,11 @@
       "std.Logic.≢"
     ],
     "fingerprint": "245b6ec1f24074263de5899c6d394b8217c0a3232ccb09e5c54d1f592427586d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Universal.extend-add",
@@ -4677,11 +4719,11 @@
       "std.Logic.≢"
     ],
     "fingerprint": "2c96ab60e2b9c020321565f4bec11ef4aa670a48df94689df0bf5fb4c2d52fdc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Universal.go~f39f3e3a7e",
@@ -4704,11 +4746,11 @@
       "std.Logic.≢"
     ],
     "fingerprint": "f39f3e3a7ef032083d3b4d169e47dbb8dac2c4eceae71c71d8f5135b38a0a901",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Universal.extend-mul",
@@ -4733,11 +4775,11 @@
       "std.Logic.≢"
     ],
     "fingerprint": "b9f9102b0a6f778305efe58fba536c70864b66860ecf286292bcb77d27a55f7c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Universal.go~26572a4f21",
@@ -4759,11 +4801,11 @@
       "std.Logic.≢"
     ],
     "fingerprint": "26572a4f214a10c239e31891bf119a6de56f09c2761bfd9cb335c034790c8e8e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Universal.extend_unique",
@@ -4788,11 +4830,11 @@
       "std.Logic.≢"
     ],
     "fingerprint": "45e75b292570e971657a74e2bb73225126355c8a9dbbf515c519ec1121abe266",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "native.Rat.Universal.field_of_fractions",
@@ -4817,10 +4859,10 @@
       "std.Logic.≢"
     ],
     "fingerprint": "ae7e655db86069e134647dc8b5789f65da049aaf1e4c0d8449aa83931990bd03",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   }
 ]

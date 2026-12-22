@@ -17,16 +17,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "181e88731582dd99150e3ae6d9f759c21b333f2e393437b5a723994be7c1f3ec",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Ring",
       "name": "exps-norm"
     },
-    "import": "from solver.Ring use exps-norm",
+    "imports": [
+      "from solver.Ring use exps-norm"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -48,11 +50,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "9bbb35c33483f4de6f40d91a3081e8030f403da1f115d2c8fe44153f82d83f4a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Ring.value-cast",
@@ -73,11 +75,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "de7ae23e791bb1eb8fc8ccb44f257314d63f7c30c7626f3e396ad91da64305e1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Ring.value-norm",
@@ -98,16 +100,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "dbe3eff44d5ec21dd166be5711ce0e73a3a5e8871a25ee5954abac5959f41ff8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Ring",
       "name": "value-norm"
     },
-    "import": "from solver.Ring use value-norm",
+    "imports": [
+      "from solver.Ring use value-norm"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -130,16 +134,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "7a694919cb83f73bf4d7d0ee31be345030b5db80753e3cab4ef0e60dcff4643f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Ring",
       "name": "of_alike"
     },
-    "import": "from solver.Ring use of_alike",
+    "imports": [
+      "from solver.Ring use of_alike"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -165,11 +171,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "fd91dcd49954be4f192cf63b627573ea454509bf11e3c9f36723a92354351b9f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Ring.ring",
@@ -187,16 +193,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "5e4a9a4bd709b5b7279eb0f65433780f22d066c908a978a6192772c1fb862b93",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Ring",
       "name": "ring"
     },
-    "import": "from solver.Ring use ring",
+    "imports": [
+      "from solver.Ring use ring"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }

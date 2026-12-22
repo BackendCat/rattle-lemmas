@@ -115,7 +115,7 @@ function compare(a: Candidate, b: Candidate) {
 export function group(candidates: Candidate[], cards: Lemma[], baseline = new Set<string>()): Queued[] {
   checkLocations(candidates);
   const links = new Map(cards.flatMap(c => "witness" in c ? [[c.fingerprint, c] as const] : []));
-  const registry = new Set(cards.filter(c => c.home === "registry" && !("proof" in c)).map(c => c.fingerprint));
+  const registry = new Set(cards.filter(c => c.kind === "rattle-lemmas" && !("proof" in c)).map(c => c.fingerprint));
   const upstream = new Set(cards.filter(c => "path" in c).map(c => c.fingerprint));
   const families = new Map<string, Candidate[]>();
   const locations = new Set<string>();
@@ -146,7 +146,7 @@ export function group(candidates: Candidate[], cards: Lemma[], baseline = new Se
     const row: Queued = { fingerprint, statement, owners, source, witnesses, proofs, status };
     if (link && status === "known") {
       row.family = link.id;
-      const target = link.registry ?? ("match" in link ? link.match : undefined);
+      const target = link.library ?? ("declaration" in link ? link.declaration : undefined);
       if (target) row.target = target;
     }
     queue.push(row);

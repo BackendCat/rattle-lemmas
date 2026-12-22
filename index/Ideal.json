@@ -16,16 +16,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "56dd65647a18aef6db98c11932abc2810e586ef4c9ed407c8da1b65d62acf9cc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Ideal",
       "name": "cancel_one"
     },
-    "import": "from solver.Ideal use cancel_one",
+    "imports": [
+      "from solver.Ideal use cancel_one"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -49,16 +51,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "181b7db1b47eb24ced4277f1a8d086b1ae1132217fba7937b159f84c708deb4f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Ideal",
       "name": "cancel_pos"
     },
-    "import": "from solver.Ideal use cancel_pos",
+    "imports": [
+      "from solver.Ideal use cancel_pos"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -84,16 +88,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "47ae4b6787c50fec606c35081b2363110b28f0c18b87e8a624d74aa16e5e19dc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Ideal",
       "name": "cancel_nonzero"
     },
-    "import": "from solver.Ideal use cancel_nonzero",
+    "imports": [
+      "from solver.Ideal use cancel_nonzero"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -117,11 +123,11 @@
       "std.Logic.≢"
     ],
     "fingerprint": "b37108c8e3212ce062e8865dec2083eafbfc8a38384a6fdaa1bf262c2a3cb191",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Ideal.value-total",
@@ -147,11 +153,11 @@
       "𝟘"
     ],
     "fingerprint": "9473579ede1ca1f6682345aa025c5ce9054981f960428feb1026d2cf754d95f2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Ideal.combination",
@@ -169,16 +175,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "2fb374c894c8bc97a0b5a8191cd468febbf95715e821fe8d776303935104b011",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Ideal",
       "name": "combination"
     },
-    "import": "from solver.Ideal use combination",
+    "imports": [
+      "from solver.Ideal use combination"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -205,16 +213,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "b70dee194f0a496e54764106010887ee2cd45a963e44c55e50aa7bbcf0c9781c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Ideal",
       "name": "ideal"
     },
-    "import": "from solver.Ideal use ideal",
+    "imports": [
+      "from solver.Ideal use ideal"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }

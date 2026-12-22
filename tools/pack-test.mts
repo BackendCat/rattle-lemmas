@@ -94,7 +94,7 @@ try {
   await client.connect(new StdioClientTransport({ command: bin, args: ["mcp"], cwd }));
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map(tool => tool.name).sort(), ["find_lemma", "show_lemma"]);
-  const guide = await show("slice.drop_take_swap");
+  const guide = await show("rattle_lemmas.Slice.drop_take_swap");
   assert.deepEqual(guide.imports, ["from rattle_lemmas.Slice use drop_take_swap"]);
   const steps = guide.steps as string[];
   assert.equal(steps[0], "npm install rattle-lemmas@" + readJson<{ version: string }>(join(installed, "package.json")).version);
@@ -108,7 +108,7 @@ try {
   mkdirSync(join(cwd, "src"));
   checkConsumer(guide, guide.imports.join("\n"));
 
-  for (const [id, example] of [["elem.at_dropped", "drop_get"], ["native.List.replicate-append-replicate", "replicate_snoc"],
+  for (const [id, example] of [["rattle_lemmas.Elem.at_dropped", "drop_get"], ["native.List.replicate-append-replicate", "replicate_snoc"],
     ["tactic.and-right", "and-right"], ["tactic.not_true", "not_true"], ["tactic.then_equal", "then_equal"]]) {
     const item = await show(id);
     assert.ok(Array.isArray(item.examples));
@@ -116,7 +116,7 @@ try {
     assert.ok(goal, example);
     checkConsumer(item, goal);
   }
-  const elem = await show("elem.is_found");
+  const elem = await show("rattle_lemmas.Elem.is_found");
   assert.deepEqual(elem.imports, ["from rattle_lemmas.Elem use is_found"]);
   const project = { name: "consumer", mounts, "native-extensions": ["nat"] };
   checkConsumer(elem, elem.imports.join("\n") + "\nfrom rattle_lemmas.Bits use bit-test");

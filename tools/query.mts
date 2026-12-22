@@ -5,7 +5,7 @@ import { retirementSnapshot } from "./evidence.mts";
 import { retirementsPath } from "./review.mts";
 import * as rank from "./rank.mts";
 
-export { withStatus, type Query } from "./rank.mts";
+export { type Query } from "./rank.mts";
 
 export function createQuery(cards: Lemma[]) {
   return rank.createQuery(cards, sha256);
@@ -26,7 +26,7 @@ function scanOrder(a: Lemma, b: Lemma): number {
   if ("path" in a) return -1;
   if ("path" in b) return 1;
   // Preserve the original tie order independently of display names.
-  const key = (c: Lemma) => c.home === "tactic" ? "answer." + c.fingerprint : c.id;
+  const key = (c: Lemma) => c.kind === "tactic" ? "answer." + c.fingerprint : c.id;
   return key(a).localeCompare(key(b), "en", { numeric: true });
 }
 
@@ -35,7 +35,7 @@ export function readIndex(area?: string): Lemma[] {
   const cards = readAllCards(area);
   if (!retired.size) return cards;
   // Keep independent declarations available when a harvested proof retires.
-  return cards.filter(c => !((c.home === "tactic" || ("witness" in c && !c.registry)) && retired.has(c.fingerprint)))
+  return cards.filter(c => !((c.kind === "tactic" || ("witness" in c && !c.library)) && retired.has(c.fingerprint)))
     .map(c => "applications" in c && c.applications
       ? { ...c, applications: c.applications.filter(a => !retired.has(a.fingerprint)) } : c);
 }

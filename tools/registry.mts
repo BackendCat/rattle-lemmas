@@ -39,20 +39,20 @@ export function linkPromotions(families: Family[], cards: Registry[]) {
   const promoted = new Map(cards.filter(c => c.family === "harvest." + c.fingerprint)
     .map(c => [c.fingerprint, c]));
   for (const family of families) {
-    if (family.home !== "link-only" || family.registry || !family.id.startsWith("family.")) continue;
+    if (family.kind !== "link-only" || family.library || !family.id.startsWith("family.")) continue;
     const card = promoted.get(family.fingerprint);
     if (!card) continue;
     if (!isDeepStrictEqual(new Set(family.names), new Set(card.names))) {
       throw new Error("Changed definitions for " + family.id);
     }
-    family.registry = card.id;
+    family.library = card.id;
   }
 }
 
 export function checkedCards(declarations: Upstream[], families: Family[], cwd = root): Registry[] {
   const checked = checkLibrary(cwd);
   const additions = families.filter(f => f.id.startsWith("harvest."));
-  const originals = declarations.filter(c => c.home === "upstream-hidden" && c.sources.length > 0);
+  const originals = declarations.filter(c => c.kind === "rattle-private" && c.sources.length > 0);
   const cards: Registry[] = [];
   const directory = join(cwd, "src");
   for (const file of readdirSync(directory).filter(f => f.endsWith(".antt")).sort()) {
@@ -64,7 +64,7 @@ export function checkedCards(declarations: Upstream[], families: Family[], cwd =
     const names = definitions(source, module);
     for (const { name, statement, line, exported } of harvest(source)) {
       if (!exported) continue;
-      const id = area.toLowerCase() + "." + name;
+      const id = module + "." + name;
       if (!checked[module]?.includes(name)) throw new Error("Missing declaration for " + id);
       const fact = signature(statement, names);
       const original = originals.find(c => c.name === name && c.fingerprint === fact.fingerprint);
@@ -74,28 +74,28 @@ export function checkedCards(declarations: Upstream[], families: Family[], cwd =
         throw new Error("Changed promotion for " + id);
       }
       const family = added ?? (original
-        ? families.find(f => "match" in f && f.match === original.id)
-        : families.find(f => f.id === "family." + recursive.get(name) && f.home === "link-only"));
-      if (!family || family.registry) throw new Error("Missing or duplicate family for " + id);
-      family.registry = id;
+        ? families.find(f => "declaration" in f && f.declaration === original.id)
+        : families.find(f => f.id === "family." + recursive.get(name) && f.kind === "link-only"));
+      if (!family || family.library) throw new Error("Missing or duplicate family for " + id);
+      family.library = id;
       cards.push({
-        id, name, area, module, line, ...fact, upstream, home: "registry",
+        id, name, area, module, line, ...fact, rattle: upstream, kind: "rattle-lemmas",
         family: family.id, ...(original && { copiedFrom: original.id }),
-        publicRoute: { module, name }, import: "from " + module + " use " + name,
-        mount: { rattle_lemmas: "." }, checked: { [upstream.slice(0, 7)]: "accepted" },
+        publicRoute: { module, name }, imports: ["from " + module + " use " + name],
+        mount: { rattle_lemmas: "." }, checked: true,
         sources: sourcesOf(family, original, lines[line - 2]?.trim()),
         also_proved_by: family.also_proved_by,
       });
     }
   }
   if (cards.length !== originals.length + recursive.size + additions.length) throw new Error("Incomplete registry");
-  checkImports(cards.map(card => card.import), cwd);
+  checkImports(cards.flatMap(card => card.imports), cwd);
   linkPromotions(families, cards);
   return cards;
 }
 
 export function verifyCard(stored: Registry, actual: Registry) {
-  if (stored.checked?.[upstream.slice(0, 7)] !== "accepted") {
+  if (stored.checked !== true) {
     throw new Error("Registry card not accepted: " + actual.id);
   }
   if (!isDeepStrictEqual(stored, actual)) throw new Error("Stale registry card: " + actual.id);

@@ -15,16 +15,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "a3433c9a895db6db2dd05f08ce2b58b61cd6467bf7856d2991cf07e978c17ff2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.NatOrder",
       "name": "lt_of_compare"
     },
-    "import": "from solver.NatOrder use lt_of_compare",
+    "imports": [
+      "from solver.NatOrder use lt_of_compare"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -43,16 +45,18 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "69334447cd5b6099518a92323e996feeb239b7e152281a3dddbddb845890bdd0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.NatOrder",
       "name": "add-pos_left"
     },
-    "import": "from solver.NatOrder use add-pos_left",
+    "imports": [
+      "from solver.NatOrder use add-pos_left"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -71,16 +75,18 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "696926f1a9ce95861f8ed0628500b885c32373ffbe5fa35745da8c4ccfe815bc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.NatOrder",
       "name": "add-pos_right"
     },
-    "import": "from solver.NatOrder use add-pos_right",
+    "imports": [
+      "from solver.NatOrder use add-pos_right"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -99,16 +105,18 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "ee4e416353f749a4903321810d5e1e99268aebaba2f51d59a9a208269b9c5792",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.NatOrder",
       "name": "pow-pos"
     },
-    "import": "from solver.NatOrder use pow-pos",
+    "imports": [
+      "from solver.NatOrder use pow-pos"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -127,16 +135,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "ef7a3a9a2c523ade71c2bf54c3e9957fbaf2fff099d83b1da6af8103e0fd1d67",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.NatOrder",
       "name": "pos_of_ne-zero"
     },
-    "import": "from solver.NatOrder use pos_of_ne-zero",
+    "imports": [
+      "from solver.NatOrder use pos_of_ne-zero"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -155,16 +165,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "568d7619422ba0acf44a82ced56b39977ac1a7eea0564c2679a36c0b98b9ef18",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.NatOrder",
       "name": "ne-zero_of_pos"
     },
-    "import": "from solver.NatOrder use ne-zero_of_pos",
+    "imports": [
+      "from solver.NatOrder use ne-zero_of_pos"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -184,16 +196,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "514a1d97c9a942e81ea0b03307a583e5ebc5777466793fcb5fbbfcf73ac862b7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.NatOrder",
       "name": "two-mul-mod"
     },
-    "import": "from solver.NatOrder use two-mul-mod",
+    "imports": [
+      "from solver.NatOrder use two-mul-mod"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -212,16 +226,18 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "455420df3972efb4c6cd81661e7993333af15b052b2b4be8913db5670b62d1bf",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.NatOrder",
       "name": "suc-le-suc"
     },
-    "import": "from solver.NatOrder use suc-le-suc",
+    "imports": [
+      "from solver.NatOrder use suc-le-suc"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -240,16 +256,18 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "d26e02d73efa44b90082115f1ea2a19a40c081b2e94ac6edadcee1be2760df03",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.NatOrder",
       "name": "sub-le-sub"
     },
-    "import": "from solver.NatOrder use sub-le-sub",
+    "imports": [
+      "from solver.NatOrder use sub-le-sub"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -268,8 +286,8 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "cfae9f656cb0b191cdffa0772f75156f3d6cecf1a359dc38622342b3dc8ada35",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [
       {
         "repo": "codejunkie99/rattledoc",
@@ -301,12 +319,14 @@
       }
     ],
     "also_proved_by": 4,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.NatOrder",
       "name": "div-le-div_right"
     },
-    "import": "from solver.NatOrder use div-le-div_right",
+    "imports": [
+      "from solver.NatOrder use div-le-div_right"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -330,15 +350,14 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "459ecbd6cf9ebd49bde2d8f04ac61a697163bbc768e62a5f5c039722af4e23f4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "family.46",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(a b d : ℕ) → 0 < d → a ≤ b → a / d ≤ b / d",
     "witness": 2,
     "fingerprint": "38fff74ad94e4132d296688ba8f05981f019392f3667eabb441f06bd3c957d82",
@@ -380,15 +399,18 @@
     ],
     "also_proved_by": 4,
     "name": "family.46",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "NatOrder",
-    "match": "solver.NatOrder.div-le-div_right",
-    "home": "upstream",
+    "declaration": "solver.NatOrder.div-le-div_right",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.NatOrder",
       "name": "div-le-div_right"
     },
-    "import": "from solver.NatOrder use div-le-div_right",
+    "imports": [
+      "from solver.NatOrder use div-le-div_right"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }

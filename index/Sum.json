@@ -13,16 +13,18 @@
       "std.Logic.⊎_swap"
     ],
     "fingerprint": "921f83ea041dba036b83ececabbc330441f5cf30668b01835cc80a55d3546e27",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sum",
       "name": "swap-swap"
     },
-    "import": "from std.Sum use swap-swap",
+    "imports": [
+      "from std.Sum use swap-swap"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -41,11 +43,11 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "3430bb714c861f67f4c9de49cd00a4501df5eab16b0b7eca7053e7e4db9d1394",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Sum.decode-encode",
@@ -62,11 +64,11 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "ea50949e7d9c3a01bdda99daf83aec1ab2f1e2b0bde8ed88580e6c515d4b5b77",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Sum.go",
@@ -84,11 +86,11 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "837837fe378227b8f1dbc387e0af5f40e13667da7712cf7fe90eece9493b5d46",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Sum.inl-injective",
@@ -105,16 +107,18 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "f6173f71ba899c8ea37ccce9c6c6d8680f76e0e87cd5a2d1c951de86d6f36dd2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sum",
       "name": "inl-injective"
     },
-    "import": "from std.Sum use inl-injective",
+    "imports": [
+      "from std.Sum use inl-injective"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -134,16 +138,18 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "a3f78b196aadb52faeb07d94ea39a139ab27694e826389d5f640fff328d32358",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sum",
       "name": "inr-injective"
     },
-    "import": "from std.Sum use inr-injective",
+    "imports": [
+      "from std.Sum use inr-injective"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -164,16 +170,18 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "0415bb74907ae13d1c7a3e353227292a5da9c77071326185ba7324199660d115",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sum",
       "name": "inl-ne-inr"
     },
-    "import": "from std.Sum use inl-ne-inr",
+    "imports": [
+      "from std.Sum use inl-ne-inr"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -194,16 +202,18 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "72007ec21cad542a55f319a3a6128ea00b5758ae4cbdac0bb6fbed1a9ea1af83",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sum",
       "name": "inr-ne-inl"
     },
-    "import": "from std.Sum use inr-ne-inl",
+    "imports": [
+      "from std.Sum use inr-ne-inl"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -223,11 +233,11 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "a47d52375fc744dc6d3f1aad10cc6ee9f736f5d70d8cda4742403b7b9435394a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Sum.⊎_set",
@@ -242,16 +252,18 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "6e71822f2ed90d5589c46f02ead6b45bee9da71014cd1262867de10f6ed3abf0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sum",
       "name": "⊎_set"
     },
-    "import": "from std.Sum use ⊎_set",
+    "imports": [
+      "from std.Sum use ⊎_set"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -274,11 +286,11 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "1151035d94c797b50677f8ae9c69bb808ff514f8603a75a0e9c3b3d366f33230",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Sum.go_r",
@@ -298,11 +310,11 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "4fdcaaa5d23fd05f2abc37b414444be088764a1001b7e66397775dc61a8fb054",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Sum.LiftRel-inl-inl",
@@ -318,16 +330,18 @@
       "std.Logic.↔"
     ],
     "fingerprint": "53007b8b456a63a49fd1dfa2056761abab601fe6c157172d606f1fbe48705f32",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sum",
       "name": "LiftRel-inl-inl"
     },
-    "import": "from std.Sum use LiftRel-inl-inl",
+    "imports": [
+      "from std.Sum use LiftRel-inl-inl"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -347,16 +361,18 @@
       "¬"
     ],
     "fingerprint": "c43a2675659413d9eb408034e60aab43d978ddf5bc066b25020f553800c3c967",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sum",
       "name": "not-LiftRel-inl-inr"
     },
-    "import": "from std.Sum use not-LiftRel-inl-inr",
+    "imports": [
+      "from std.Sum use not-LiftRel-inl-inr"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -376,16 +392,18 @@
       "¬"
     ],
     "fingerprint": "13aa38caf64f5e45c83d7efe67eb160e4ef516c0e3e7e3921afafe00894d47ce",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sum",
       "name": "not-LiftRel-inr-inl"
     },
-    "import": "from std.Sum use not-LiftRel-inr-inl",
+    "imports": [
+      "from std.Sum use not-LiftRel-inr-inl"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -404,16 +422,18 @@
       "std.Logic.↔"
     ],
     "fingerprint": "5519f9abde45cb68ef53676b37b7969eb05650901a411d8266a0389f099ce69a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Sum",
       "name": "LiftRel-inr-inr"
     },
-    "import": "from std.Sum use LiftRel-inr-inr",
+    "imports": [
+      "from std.Sum use LiftRel-inr-inr"
+    ],
     "mount": {
       "std": "antt/lib"
     }

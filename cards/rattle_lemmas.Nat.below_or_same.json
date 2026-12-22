@@ -1,0 +1,55 @@
+{
+  "id": "rattle_lemmas.Nat.below_or_same",
+  "name": "below_or_same",
+  "area": "Nat",
+  "module": "rattle_lemmas.Nat",
+  "line": 53,
+  "statement": "(j i : ℕ) → j < suc i → (j < i) ⊎ (j ≡ i)",
+  "names": [
+    "Prim.Native.Nat.<",
+    "Prim.Native.Nat.suc",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡",
+    "std.Logic.⊎"
+  ],
+  "fingerprint": "e921e3e97025bdb8142eca83ea10ad462691596142bb0d364e1c2a4500dfbc8a",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "family.159",
+  "copiedFrom": "Rattle.core.specs.Lemmas.Traits.Listing.Results.below_or_same",
+  "publicRoute": {
+    "module": "rattle_lemmas.Nat",
+    "name": "below_or_same"
+  },
+  "imports": [
+    "from rattle_lemmas.Nat use below_or_same"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "anthropics/rattle",
+      "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "path": "rattle/library/core/specs/Lemmas/Traits/Listing/Results.antt",
+      "line": 33,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "Daiius/rattle-tests",
+      "path": "httpd/servers/epoll/proofs/News.antt",
+      "line": 26,
+      "commit": "889f6a96ba898b80af985b3b426f68e7b31043bf",
+      "licence": null
+    },
+    {
+      "repo": "hikashop-nicolas/rattle-web",
+      "path": "tlsweb/proofs/Deadline.antt",
+      "line": 35,
+      "commit": "c4e4c3abb37acf3ab1b73ce7d2327117f6eefcb3",
+      "licence": "MIT"
+    }
+  ],
+  "also_proved_by": 2
+}

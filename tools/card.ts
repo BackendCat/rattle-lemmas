@@ -20,8 +20,8 @@ interface Card extends Signature {
   id: string;
   name: string;
   area: string;
-  upstream: string;
-  checked: Record<string, "accepted" | "refused">;
+  rattle: string;
+  checked: boolean;
   sources: Source[];
   also_proved_by: number;
 }
@@ -41,28 +41,28 @@ export interface Route {
 interface Importable {
   applications?: Application[];
   publicRoute: Route;
-  import: string;
+  imports: string[];
   mount: Record<string, string>;
 }
 
 interface Unavailable {
   publicRoute?: never;
-  import?: never;
+  imports?: never;
   mount?: never;
 }
 
 export type Upstream = Located & (
-  | ({ home: "upstream" } & Importable)
-  | ({ home: "upstream-hidden" } & Unavailable)
+  | ({ kind: "rattle" } & Importable)
+  | ({ kind: "rattle-private" } & Unavailable)
 );
 
-export type Family = Card & { witness: number | null; registry?: string } & (
-  | ({ home: "link-only" } & Unavailable)
-  | ({ home: "upstream"; match: string } & Importable)
-  | ({ home: "upstream-hidden"; match: string } & Unavailable)
+export type Family = Card & { witness: number | null; library?: string } & (
+  | ({ kind: "link-only" } & Unavailable)
+  | ({ kind: "rattle"; declaration: string } & Importable)
+  | ({ kind: "rattle-private"; declaration: string } & Unavailable)
 );
 export interface Registry extends Card, Importable {
-  home: "registry";
+  kind: "rattle-lemmas";
   statement: string;
   module: string;
   line: number;
@@ -85,16 +85,14 @@ interface CheckedGoal extends Card, Recipe {
 }
 
 export interface Tactic extends CheckedGoal {
-  home: "tactic";
+  kind: "tactic";
   target?: never;
-  import?: never;
   publicRoute?: never;
 }
 
 export interface Application extends CheckedGoal {
-  home: "upstream" | "registry";
+  kind: "rattle" | "rattle-lemmas";
   target: string;
-  import: string;
   publicRoute: Route;
 }
 

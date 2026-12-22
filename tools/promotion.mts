@@ -15,7 +15,7 @@ export function select(queue: Queued[], key: string, cards: Lemma[], retired: st
     throw new Error("Expected an unpromoted family with a permissive source");
   }
   if (row.target || cards.some(c =>
-    (c.fingerprint === row.fingerprint && (c.home !== "link-only" || c.registry)) ||
+    (c.fingerprint === row.fingerprint && (c.kind !== "link-only" || c.library)) ||
     ("applications" in c && c.applications?.some(a => a.fingerprint === row.fingerprint)))) {
     throw new Error("Family already has an indexed answer");
   }
@@ -156,5 +156,5 @@ export function prepare(row: Queued, input: Buffer, fallback: string | null, hel
     const header = existing.trimEnd() || ["-- SPDX-License-Identifier: " + licence, uses].filter(Boolean).join("\n");
     return [header, declaration].filter(Boolean).join("\n\n") + "\n";
   };
-  return { area, snapshot, append, id: area.toLowerCase() + "." + head.name };
+  return { area, snapshot, append, id: "rattle_lemmas." + area + "." + head.name };
 }

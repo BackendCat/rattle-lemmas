@@ -19,16 +19,18 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "a69fcfa9c5a70794eb6a145227becaaaa7b4fa37feeaa5cb9430a688d19f5e3b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Linear",
       "name": "True-times"
     },
-    "import": "from solver.Linear use True-times",
+    "imports": [
+      "from solver.Linear use True-times"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -53,11 +55,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "51f7a5c816970eec8e97c4a1cbdcd1e2e5e727e14d88a311f8469de90a7c7f0e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Linear.True-at",
@@ -82,11 +84,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "56608a62be04455784834dbdd524011c345f1be0743309a3608ef1e158cf43dc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Linear.True-fact",
@@ -110,11 +112,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "1325e68ed7fb4b8096f7b5ca3e381e5a183196c271def2272f02bc3e751b3460",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Linear.True-product",
@@ -138,11 +140,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "1da0bbfc951dac0448842a9e08cfd7cb5d82319aee3b26cbfb38e2d418bf0036",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Linear.True-total",
@@ -166,11 +168,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "5f067426cd5ae48d355365ae188285962538f94f227590dac0158ede132b42fd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Linear.not-True",
@@ -195,11 +197,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "662a2261d3e9839f430455680754f2ee80cb66b87a3a9ae3e656f780a612f821",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Linear.halves",
@@ -222,10 +224,10 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "4031e2483f8cc017f16a0860379b9737c851b5726b332a0fd70259fa29c99f05",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   }
 ]

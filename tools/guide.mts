@@ -17,11 +17,11 @@ function settings(card: Lemma): { project: Project; steps: string[] } {
   const keys = [card, ...applications].flatMap(c => Object.keys(c.mount ?? {}));
   const specs = keys.some(k => k.startsWith("Rattle."));
   const generated = specs || keys.includes("RattleGenerated");
-  const install = card.home === "registry" || specs;
-  if (card.home === "registry") mounts.rattle_lemmas = library;
+  const install = card.kind === "rattle-lemmas" || specs;
+  if (card.kind === "rattle-lemmas") mounts.rattle_lemmas = library;
   const base = projects[Object.keys(card.mount)[0]] ?? projects.native;
   for (const [key, path] of Object.entries(base.mounts)) mounts[key] = "rattle/" + path;
-  if (applications.length || generated || card.home === "tactic") {
+  if (applications.length || generated || card.kind === "tactic") {
     mounts.std = "rattle/antt/lib";
     mounts.native = "rattle/antt/lib/native";
   }

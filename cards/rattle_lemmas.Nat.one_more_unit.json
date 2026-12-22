@@ -1,0 +1,55 @@
+{
+  "id": "rattle_lemmas.Nat.one_more_unit",
+  "name": "one_more_unit",
+  "area": "Nat",
+  "module": "rattle_lemmas.Nat",
+  "line": 48,
+  "statement": "(unit i j : ℕ) → i < j → i * unit + unit ≤ j * unit",
+  "names": [
+    "Prim.Native.Nat.*",
+    "Prim.Native.Nat.+",
+    "Prim.Native.Nat.<",
+    "Prim.Native.Nat.ℕ",
+    "Prim.Native.Nat.≤"
+  ],
+  "fingerprint": "a31dd3bbfb0959116e7a6830f575b954d91824b44312f9d1de7f78561541284e",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "family.173",
+  "copiedFrom": "Rattle.std.crate.proofs.Collections.Ordered.Walks.Gaps.one_more_unit",
+  "publicRoute": {
+    "module": "rattle_lemmas.Nat",
+    "name": "one_more_unit"
+  },
+  "imports": [
+    "from rattle_lemmas.Nat use one_more_unit"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "anthropics/rattle",
+      "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "path": "rattle/library/std/proofs/Collections/Ordered/Walks/Gaps.antt",
+      "line": 26,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "0xHayd3n/threert",
+      "path": "verify-antt/src/DrawSort.antt",
+      "line": 110,
+      "commit": "cb87451aba61c2e3884c7caf07473875f49376ea",
+      "licence": "MIT"
+    },
+    {
+      "repo": "mikekelly/rattle-mlkem",
+      "path": "mlkem/proofs/Encoding.antt",
+      "line": 391,
+      "commit": "c07d341cbe9a042732c0facbbde678053daf823f",
+      "licence": "MIT"
+    }
+  ],
+  "also_proved_by": 2
+}

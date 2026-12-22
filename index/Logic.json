@@ -12,16 +12,18 @@
       "↔"
     ],
     "fingerprint": "7b7d2c57d45c5c54bff35f18e4fe23def5fb07bf71e99d797e2c8bd5cabd984d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "↔_prop"
     },
-    "import": "from std.Logic use ↔_prop",
+    "imports": [
+      "from std.Logic use ↔_prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -39,16 +41,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "58bda30d79d27a0f5cbb3158f33e7b728a89baaf246e8d267425a220e09a5e58",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "eq_comm"
     },
-    "import": "from std.Logic use eq_comm",
+    "imports": [
+      "from std.Logic use eq_comm"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -65,16 +69,18 @@
       "≢"
     ],
     "fingerprint": "7ec4990a39daa2654901830acd91ae89c5a4306770117ce89dab4d75260c1f4b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "Ne-symm"
     },
-    "import": "from std.Logic use Ne-symm",
+    "imports": [
+      "from std.Logic use Ne-symm"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -92,16 +98,18 @@
       "≢"
     ],
     "fingerprint": "2fb0f158ee53211af94aa04a7248e34cdbb12c9b52678e4b025826f8b84498cf",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "ne_comm"
     },
-    "import": "from std.Logic use ne_comm",
+    "imports": [
+      "from std.Logic use ne_comm"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -119,16 +127,18 @@
       "∨₁"
     ],
     "fingerprint": "666780ab69b9e961ac850ed569f72f901ff6ec46c11822c1f6ff20b7b050766e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "∨₁_prop"
     },
-    "import": "from std.Logic use ∨₁_prop",
+    "imports": [
+      "from std.Logic use ∨₁_prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -146,16 +156,18 @@
       "∨₁"
     ],
     "fingerprint": "6c7457d785927e82fe4cbb06b43dc432f7dae4f77788e8e78daa568c8d298c86",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "or_comm"
     },
-    "import": "from std.Logic use or_comm",
+    "imports": [
+      "from std.Logic use or_comm"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -175,16 +187,18 @@
       "∨₁"
     ],
     "fingerprint": "3cd8cd4d4c3027cb95fb47d02a2dbe5bb0d77e4741c7e53767b483deeb614c9c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "not-or"
     },
-    "import": "from std.Logic use not-or",
+    "imports": [
+      "from std.Logic use not-or"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -203,16 +217,18 @@
       "∨₁"
     ],
     "fingerprint": "1667358148d358ef87468c27375c98fc065256fd83dd960e7c832f4d7cd573bd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "or_iff_left_of_imp"
     },
-    "import": "from std.Logic use or_iff_left_of_imp",
+    "imports": [
+      "from std.Logic use or_iff_left_of_imp"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -231,16 +247,18 @@
       "∨₁"
     ],
     "fingerprint": "d4e99bafaa8ce284ff17bfb27eebbbc5347851f43e559cf37e78afe5fa3a3fa2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "or_iff_right_of_imp"
     },
-    "import": "from std.Logic use or_iff_right_of_imp",
+    "imports": [
+      "from std.Logic use or_iff_right_of_imp"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -259,16 +277,18 @@
       "↔"
     ],
     "fingerprint": "d3898b1289a4cd318c935fff3cf311a3315e118d17eb37f4e274916070a6c51e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "true-and"
     },
-    "import": "from std.Logic use true-and",
+    "imports": [
+      "from std.Logic use true-and"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -287,16 +307,18 @@
       "↔"
     ],
     "fingerprint": "715e5494455035aa5f8458cbe1c594140491db878bd4aa868cb7ce3920120fb7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "and-true"
     },
-    "import": "from std.Logic use and-true",
+    "imports": [
+      "from std.Logic use and-true"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -314,16 +336,18 @@
       "↔"
     ],
     "fingerprint": "1753a0f2181380c382f65894f8c1d3b47294989eb1cf8aa0487fd2005afcd9e6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "implies_true"
     },
-    "import": "from std.Logic use implies_true",
+    "imports": [
+      "from std.Logic use implies_true"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -341,16 +365,18 @@
       "↔"
     ],
     "fingerprint": "87abc989034caaa860f55577faed9eddebfbe50f93c1c7cd5cb103cfd90e2b8c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "true_implies"
     },
-    "import": "from std.Logic use true_implies",
+    "imports": [
+      "from std.Logic use true_implies"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -369,16 +395,18 @@
       "∥₁"
     ],
     "fingerprint": "edd33e510ced9f6fd7e20c89bc18fb951cccefa648f1ea60768403afeaa6c1f1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "∥∥₁_prop"
     },
-    "import": "from std.Logic use ∥∥₁_prop",
+    "imports": [
+      "from std.Logic use ∥∥₁_prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -398,16 +426,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "b2bf3f2f20e325949977517f0d571cad69358cdf1dded4302edbc0a902572571",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "apply_dite"
     },
-    "import": "from std.Logic use apply_dite",
+    "imports": [
+      "from std.Logic use apply_dite"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -426,16 +456,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "13877ceff96c58b9c0194ff2a2aa664975278482ccebc987476d239b4987c8ee",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "apply_ite"
     },
-    "import": "from std.Logic use apply_ite",
+    "imports": [
+      "from std.Logic use apply_ite"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -456,16 +488,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "be46c68a85abfaa865adde0f5fb00e588e594d0b08843b2790fd6bfad7c300ea",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "dif_pos"
     },
-    "import": "from std.Logic use dif_pos",
+    "imports": [
+      "from std.Logic use dif_pos"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -485,16 +519,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "b3a5b84883d857224fe99caaefa120304bf5aaa3f5ecadb00b7bcfdb7e8c3e1c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "dif_neg"
     },
-    "import": "from std.Logic use dif_neg",
+    "imports": [
+      "from std.Logic use dif_neg"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -513,16 +549,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "d97511456e6ffd6d0ce3884c58d59bad81f2d0326b29cf4babdde1c986a4f175",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "if_pos"
     },
-    "import": "from std.Logic use if_pos",
+    "imports": [
+      "from std.Logic use if_pos"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -542,16 +580,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "e18d1d4693a510d259137312454ca2a86e08abd9ec5836ba6f673cdd635e5006",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "if_neg"
     },
-    "import": "from std.Logic use if_neg",
+    "imports": [
+      "from std.Logic use if_neg"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -569,16 +609,18 @@
       "IsProp"
     ],
     "fingerprint": "603cee52208363868078027adeff1da38db4b171cbf127fe5cd27b0ef09eaa0b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "Dec-prop"
     },
-    "import": "from std.Logic use Dec-prop",
+    "imports": [
+      "from std.Logic use Dec-prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -596,16 +638,18 @@
       "Lift"
     ],
     "fingerprint": "c3e5adf2ac0b7f2a99735713bf1a91c917c3edd1d75ef21d89ac0ae18bf07cfa",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "Lift-prop"
     },
-    "import": "from std.Logic use Lift-prop",
+    "imports": [
+      "from std.Logic use Lift-prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -623,16 +667,18 @@
       "IsProp"
     ],
     "fingerprint": "aebb254f687cf33fee17461beb45520877d4ab4b45dcd2ca31c45df780e2684d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "Empty-prop"
     },
-    "import": "from std.Logic use Empty-prop",
+    "imports": [
+      "from std.Logic use Empty-prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -651,16 +697,18 @@
       "◌≡◌"
     ],
     "fingerprint": "bd04a34da79749508e8bfb0a83267f51f733d4101e7cd6da3ab26b40ac70e89d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic",
       "name": "eq-Equivalence"
     },
-    "import": "from std.Logic use eq-Equivalence",
+    "imports": [
+      "from std.Logic use eq-Equivalence"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -679,16 +727,18 @@
       "std.Logic.∨₁"
     ],
     "fingerprint": "6876756c0f0b141831884351ffe3a4fbbdbfe940cedb3000065aa7b24576ef83",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic.Dec",
       "name": "em"
     },
-    "import": "from std.Logic.Dec use em",
+    "imports": [
+      "from std.Logic.Dec use em"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -707,16 +757,18 @@
       "std.Logic.↔"
     ],
     "fingerprint": "13faf64759a9b6ab7e694b2c649ca7abefd473908e2a4809dbd3d9ca3c77ce67",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic.Dec",
       "name": "not-not"
     },
-    "import": "from std.Logic.Dec use not-not",
+    "imports": [
+      "from std.Logic.Dec use not-not"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -737,16 +789,18 @@
       "std.Logic.∨₁"
     ],
     "fingerprint": "130c4fd3d72791d5b7bdf4c77bda6abdf1ac1d89eb3bfd8d239c97ae5356f33e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic.Dec",
       "name": "or_iff_not_imp_left"
     },
-    "import": "from std.Logic.Dec use or_iff_not_imp_left",
+    "imports": [
+      "from std.Logic.Dec use or_iff_not_imp_left"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -767,16 +821,18 @@
       "std.Logic.∨₁"
     ],
     "fingerprint": "61967a3983303f5c9bd9a83b030551a678b4731d80b3fc08389ad190df23c5d0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic.Dec",
       "name": "or_iff_not_imp_right"
     },
-    "import": "from std.Logic.Dec use or_iff_not_imp_right",
+    "imports": [
+      "from std.Logic.Dec use or_iff_not_imp_right"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -794,16 +850,18 @@
       "std.Logic.∨₁"
     ],
     "fingerprint": "2549c58a0c9ead40f3a1f5ef8244918bcc14d659ce1935b75d2c05ad5db7bc90",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic.Dec",
       "name": "or"
     },
-    "import": "from std.Logic.Dec use or",
+    "imports": [
+      "from std.Logic.Dec use or"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -821,16 +879,18 @@
       "¬"
     ],
     "fingerprint": "a547202738c673c735ee5635d350cb2ca8c602107887045d9f7210fc4ae561ed",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic.Dec",
       "name": "not"
     },
-    "import": "from std.Logic.Dec use not",
+    "imports": [
+      "from std.Logic.Dec use not"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -847,16 +907,18 @@
       "std.Logic.↔"
     ],
     "fingerprint": "d0449a570892a519dc0559368237793e4c11e14391a3c9e211f2b78171f1bf8c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic.Iff",
       "name": "rfl"
     },
-    "import": "from std.Logic.Iff use rfl",
+    "imports": [
+      "from std.Logic.Iff use rfl"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -873,16 +935,18 @@
       "std.Logic.↔"
     ],
     "fingerprint": "6cf0053b41c4b030269c4f33b728704653e215b75e91a315e3a01a12e6c45f3e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic.Iff",
       "name": "symm"
     },
-    "import": "from std.Logic.Iff use symm",
+    "imports": [
+      "from std.Logic.Iff use symm"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -899,16 +963,18 @@
       "std.Logic.↔"
     ],
     "fingerprint": "c52b10526447622c51c9aab38c8d9333fb64d1cc6ea1597fb6909588b736cb6e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic.Iff",
       "name": "trans"
     },
-    "import": "from std.Logic.Iff use trans",
+    "imports": [
+      "from std.Logic.Iff use trans"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -926,16 +992,18 @@
       "std.Logic.↔"
     ],
     "fingerprint": "0bea9d20d1e1b34a4b2c90003c004668483e8c0cdb29c4173264f223b6f0e557",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic.Iff",
       "name": "not"
     },
-    "import": "from std.Logic.Iff use not",
+    "imports": [
+      "from std.Logic.Iff use not"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -953,16 +1021,18 @@
       "std.Logic.↔"
     ],
     "fingerprint": "2d46219b5cec2dca8710c88c87965a5cecb0dcfab5fc4f2e39ebbd1fe35260a3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic.Iff",
       "name": "and"
     },
-    "import": "from std.Logic.Iff use and",
+    "imports": [
+      "from std.Logic.Iff use and"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -980,16 +1050,18 @@
       "std.Logic.∨₁"
     ],
     "fingerprint": "f348424a11cdc70e2ec0ac0a3149f8d2461eb8d0454aee03ecfb6a2a9ab9adda",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic.Iff",
       "name": "or"
     },
-    "import": "from std.Logic.Iff use or",
+    "imports": [
+      "from std.Logic.Iff use or"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1008,16 +1080,18 @@
       "∥₁"
     ],
     "fingerprint": "c7a3d22b1c7d978a825a003db67dd34e97ceb5f319c707451327d791ba37b66d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic.Iff",
       "name": "trunc"
     },
-    "import": "from std.Logic.Iff use trunc",
+    "imports": [
+      "from std.Logic.Iff use trunc"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1035,16 +1109,18 @@
       "std.Logic.↔"
     ],
     "fingerprint": "edfad6fe96397fe02a26f8d6adfcc71767708e2af55ccf125cc26c80f4f972a8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic.Iff",
       "name": "dec"
     },
-    "import": "from std.Logic.Iff use dec",
+    "imports": [
+      "from std.Logic.Iff use dec"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1063,16 +1139,18 @@
       "std.Logic.∨₁"
     ],
     "fingerprint": "9941fb898ea65d37599a0ddf4708ba7dd40ce8feb5dad3ef85522fefe833d5ff",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic.Or",
       "name": "inl"
     },
-    "import": "from std.Logic.Or {ℓ, ℓ'} use inl",
+    "imports": [
+      "from std.Logic.Or {ℓ, ℓ'} use inl"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1091,16 +1169,18 @@
       "std.Logic.∨₁"
     ],
     "fingerprint": "5844efbf0c4aec470aa742e1b9e0391adba0fc6e32564c46a3a5fb86b5e0f003",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic.Or",
       "name": "inr"
     },
-    "import": "from std.Logic.Or {ℓ, ℓ'} use inr",
+    "imports": [
+      "from std.Logic.Or {ℓ, ℓ'} use inr"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1119,16 +1199,18 @@
       "std.Logic.∨₁"
     ],
     "fingerprint": "85a6362bfbc8a3336c2b81c377256d68e6f9ab6f19364c2e9c95d6e52a9fd38a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic.Or",
       "name": "imp"
     },
-    "import": "from std.Logic.Or {ℓ, ℓ'} use imp",
+    "imports": [
+      "from std.Logic.Or {ℓ, ℓ'} use imp"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1147,16 +1229,18 @@
       "std.Logic.∨₁"
     ],
     "fingerprint": "cf4037f182191629658970e8edb8f4abeb5842769b942c40d57c422c91b1dd7e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Logic.Or",
       "name": "symm"
     },
-    "import": "from std.Logic.Or {ℓ, ℓ'} use symm",
+    "imports": [
+      "from std.Logic.Or {ℓ, ℓ'} use symm"
+    ],
     "mount": {
       "std": "antt/lib"
     }

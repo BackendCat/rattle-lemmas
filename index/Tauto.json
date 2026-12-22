@@ -14,16 +14,18 @@
       "×"
     ],
     "fingerprint": "c4fa223ee08028d66e57f3d0930579d5436d5e21df12ae98e976a5c5855734cb",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Tauto",
       "name": "halves"
     },
-    "import": "from solver.Tauto use halves",
+    "imports": [
+      "from solver.Tauto use halves"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -43,16 +45,18 @@
       "¬"
     ],
     "fingerprint": "1551ae70c64c73584c42b4c0777d92bae5b9c79a696bd6ff05dd0e12d5562129",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Tauto",
       "name": "second"
     },
-    "import": "from solver.Tauto use second",
+    "imports": [
+      "from solver.Tauto use second"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -73,11 +77,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "e8bb31f66ee3846165bbcf7b7f40516851cf04fa54eddc2fda17e1aac94ff08b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Tauto.sound-equiv",
@@ -95,11 +99,11 @@
       "std.Logic.↔"
     ],
     "fingerprint": "3559b2c7f45bf81173c0a7bbd3d4de7621d59c870cf74f77c1c6f20ad05e1a19",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Tauto.of_IfStable",
@@ -116,16 +120,18 @@
       "×"
     ],
     "fingerprint": "68d9b38f8d015fbdf71ddff31e8219399abb58e020a923e93f1a37c42a2c5307",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Tauto",
       "name": "of_IfStable"
     },
-    "import": "from solver.Tauto use of_IfStable",
+    "imports": [
+      "from solver.Tauto use of_IfStable"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -148,11 +154,11 @@
       "¬"
     ],
     "fingerprint": "d3543834a6fa300f1104c45fca06323a18c0fda1e215c3d565f93005f77baefc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Tauto.not_not",
@@ -171,16 +177,18 @@
       "¬"
     ],
     "fingerprint": "206ec5fede92b144c875ca3635a5d3f3be4acca66af0163dec9e203b3a19d538",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Tauto",
       "name": "not_not"
     },
-    "import": "from solver.Tauto use not_not",
+    "imports": [
+      "from solver.Tauto use not_not"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -199,16 +207,18 @@
       "std.Logic.↔"
     ],
     "fingerprint": "8b3fe8c16af11580184f5eae068ebad1ce68ed9209313e51291529afbdc09b72",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Tauto",
       "name": "El-types"
     },
-    "import": "from solver.Tauto use El-types",
+    "imports": [
+      "from solver.Tauto use El-types"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }

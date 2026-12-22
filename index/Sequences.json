@@ -16,16 +16,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "d9e861e9ee19e05a7853dfdd44ef9b9297002bef230087d308f0727da31fd247",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals_classical.Sequences",
       "name": "Converges-of_mono"
     },
-    "import": "from reals_classical.Sequences use Converges-of_mono",
+    "imports": [
+      "from reals_classical.Sequences use Converges-of_mono"
+    ],
     "mount": {
       "reals_classical": "antt/lib/reals-classical"
     }
@@ -45,11 +47,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "f32a97ba28e727aeee40b7c65995a0b7ad5778d92d003084c4f9d6c85b360142",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Sequences.near~c64f7e50b9",
@@ -66,11 +68,11 @@
       "reals.Field.Size.≤±"
     ],
     "fingerprint": "c64f7e50b9885f90251a2e88d1344b63ad8ae86750e1d43003620ebd9d800a34",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Sequences.cluster_point",
@@ -96,11 +98,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "8457d8bf13234967904ecfe36de515d2f6c1ce0bf738f26b7ea17110edf9c826",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Sequences.near~79b66ac341",
@@ -117,11 +119,11 @@
       "reals.Field.Size.≤±"
     ],
     "fingerprint": "79b66ac341a54b556a61d42b7ea14fa3df521ff4dabb4940099368c06241f5b3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Sequences.bolzano_weierstrass",
@@ -141,16 +143,18 @@
       "reals.Dedekind.ℝ"
     ],
     "fingerprint": "38870e17a85da1f8c880de12eb9df49b1b6b51da3e69dbcbde29471cf4318b55",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals_classical.Sequences",
       "name": "bolzano_weierstrass"
     },
-    "import": "from reals_classical.Sequences use bolzano_weierstrass",
+    "imports": [
+      "from reals_classical.Sequences use bolzano_weierstrass"
+    ],
     "mount": {
       "reals_classical": "antt/lib/reals-classical"
     }
@@ -182,11 +186,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "640ffb57ebe44c0163db141711286c79b5d39b960b448ddba1f37355f7809b41",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Sequences.next",
@@ -209,11 +213,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "e7074ba6466eec54abf18f74fa134c5f4043c4d542b60c2bfeb02be473a56e1b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Sequences.near~6116efec32",
@@ -235,11 +239,11 @@
       "reals.Field.Size.≤±"
     ],
     "fingerprint": "6116efec3238064560e75ca152e5b919a089b7171dcd6f0b6162eab135e7444d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Sequences.more",
@@ -258,11 +262,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "28ab0762dedd8d1b1e2b5d144aed82f56e41757c68226b0e62a1cefa7479ce6f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Sequences.twice",
@@ -280,11 +284,11 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "2761d4d62bc53030ccf9ba99955e0a06625cea4fd16e31b79bb705816458ea1b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Sequences.third^-pos",
@@ -305,11 +309,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "052be2d871bb0e10ca26f39c4bcefa9d5db919400c679559f34347fa144b171e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Sequences.shrinks",
@@ -332,11 +336,11 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "88bfca1c58de2200a098c9328d58f90cf0056cd3415e670d35c328f67ba13797",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Sequences.nested",
@@ -360,11 +364,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "e5c0a227cb76726c0c3b3e9296bd955fa641b7df4035390db3a4a51a89ea3af0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Sequences.less",
@@ -383,11 +387,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "d59d6fd8adfed0b0912eeaaea04d1505f69e18d4ac86230671747f039cd88030",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Sequences.close",
@@ -408,10 +412,10 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "d35edd91bd3016c504bf00b60e534515ac6fa402d08f396d8d8711388e3f480c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   }
 ]

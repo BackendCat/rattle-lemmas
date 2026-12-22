@@ -16,11 +16,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "d94510e1352e75c38683859a26146ba6ab2bd7ff9c7a8c516129cc355a252bfe",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Compact.≤-add",
@@ -38,11 +38,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "7b56f319f25f22af4b3f31b77c7540873db33e99e238ff07066757f33551bbaf",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Compact.near_behind",
@@ -59,11 +59,11 @@
       "reals.Field.Size.≤±"
     ],
     "fingerprint": "30f976736c0f078bf9b1f5723d642cb401332f1ae50ba909dec4be069ba06133",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Compact.near_ahead",
@@ -81,11 +81,11 @@
       "reals.Field.Size.≤±"
     ],
     "fingerprint": "bac4348942905592ad1ae27062c1b6b975ce502a5e620b4f49f0fe32e8b1c274",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Compact.near_between",
@@ -102,11 +102,11 @@
       "reals.Field.Size.≤±"
     ],
     "fingerprint": "9d3c18eb905feec1d8060d2b37fcac643fe4f781fd0df1dc0cefcb9e3746932a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Compact.within_gap",
@@ -124,11 +124,11 @@
       "reals.Field.Size.≺"
     ],
     "fingerprint": "c84fcf4c4ce58ebfeb8fa35ad37eacfad48fb0f06cbc890abec7b17be90738d2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Compact.go",
@@ -146,11 +146,11 @@
       "reals.Field.Size.≺"
     ],
     "fingerprint": "b1025325643bd65df5ed911ee9d5ac6557403f9e982f8908eb4af84e2b7ed24f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Compact.both_near",
@@ -170,11 +170,11 @@
       "reals.Field.Size.≤±"
     ],
     "fingerprint": "95a341b7b95eb98b3f7b1bc6d6f68697c88efa8cb09eb70111d84f75662948af",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Compact.room",
@@ -198,16 +198,18 @@
       "reals.Field.Size.≤±"
     ],
     "fingerprint": "de4128df0bbcbd00782378da532394e74b2f85fd3dfbbff0b0048daf3ba3991c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals_classical.Compact",
       "name": "room"
     },
-    "import": "from reals_classical.Compact use room",
+    "imports": [
+      "from reals_classical.Compact use room"
+    ],
     "mount": {
       "reals_classical": "antt/lib/reals-classical"
     }
@@ -230,16 +232,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "6feec89afd1955fd9d1744a873dc06d4b0eca8e25e0364d23a3c56ce86b5a5a7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals_classical.Compact",
       "name": "ivt"
     },
-    "import": "from reals_classical.Compact use ivt",
+    "imports": [
+      "from reals_classical.Compact use ivt"
+    ],
     "mount": {
       "reals_classical": "antt/lib/reals-classical"
     }
@@ -260,16 +264,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "2fb659ab22a67298a6d1492329934d18a9ec77833084a4d0ab14e54e74487d0c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals_classical.Compact",
       "name": "evt"
     },
-    "import": "from reals_classical.Compact use evt",
+    "imports": [
+      "from reals_classical.Compact use evt"
+    ],
     "mount": {
       "reals_classical": "antt/lib/reals-classical"
     }

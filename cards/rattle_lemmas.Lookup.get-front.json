@@ -1,0 +1,48 @@
+{
+  "id": "rattle_lemmas.Lookup.get-front",
+  "name": "get-front",
+  "area": "Lookup",
+  "module": "rattle_lemmas.Lookup",
+  "line": 32,
+  "statement": "{A : Type 0} (xs : List A) (y z : A) (k : ℕ) → get_elem? xs k ≡ some z → get_elem? (xs ++ [ y ]) k ≡ some z",
+  "names": [
+    "std.List.++",
+    "std.List.List",
+    "native.List.get_elem?",
+    "std.Option.some",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "304b66d278046b22909c4506fbae91e2427723fd8fa111039981b85926200661",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "family.129",
+  "publicRoute": {
+    "module": "rattle_lemmas.Lookup",
+    "name": "get-front"
+  },
+  "imports": [
+    "from rattle_lemmas.Lookup use get-front"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "mikekelly/rattle-cat",
+      "commit": "3f9a28cef624e4b6f27d701adce809c989475a6c",
+      "path": "app/dispatch/specs/Lemmas.antt",
+      "line": 193,
+      "licence": "MIT"
+    },
+    {
+      "repo": "mikolalysenko/ratnes",
+      "path": "crates/exact/proofs/AuditFacts.antt",
+      "line": 15,
+      "commit": "eb2ca0edc18639bb5ba47a8aa2475708222f5a3b",
+      "licence": null
+    }
+  ],
+  "also_proved_by": 2
+}

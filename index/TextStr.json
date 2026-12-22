@@ -15,16 +15,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "e4dc2a1492ada6fc5dad6def288f123b1ba9cdebc776702d7a1f7fbce6c788d9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextStr",
       "name": "text_path"
     },
-    "import": "from text.TextStr use text_path",
+    "imports": [
+      "from text.TextStr use text_path"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }

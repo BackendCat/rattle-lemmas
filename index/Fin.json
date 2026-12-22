@@ -13,16 +13,18 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "4886ef0d2fe114f4e8970aea709ff1dff01c29dfaf20820b364b1420f19349dd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Fin",
       "name": "is_lt"
     },
-    "import": "from native.Fin use is_lt",
+    "imports": [
+      "from native.Fin use is_lt"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -41,16 +43,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "026cc699c0f2501c61cb01667bf384e489adbe2601f50b6a7799c7879c55c39d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Fin",
       "name": "val_path"
     },
-    "import": "from native.Fin use val_path",
+    "imports": [
+      "from native.Fin use val_path"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -71,16 +75,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "aa4f20b9423f6d297d2c3f3cfe3a0c67fe39be12cdb724061b9d434b3fd12a50",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Fin",
       "name": "succ-ne-zero"
     },
-    "import": "from native.Fin use succ-ne-zero",
+    "imports": [
+      "from native.Fin use succ-ne-zero"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -100,16 +106,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "484f327c363ca5ca99640cb32814b3992117b56c4714d66678ca3f689642e412",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "native.Fin",
       "name": "succ_inj"
     },
-    "import": "from native.Fin use succ_inj",
+    "imports": [
+      "from native.Fin use succ_inj"
+    ],
     "mount": {
       "native": "antt/lib/native"
     }
@@ -128,16 +136,18 @@
       "std.Nat.ℕ"
     ],
     "fingerprint": "5ab036864fd8662aa883466e6f0745086158a3b2173a0065aee84e31bbdd931f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "is_lt"
     },
-    "import": "from std.Fin use is_lt",
+    "imports": [
+      "from std.Fin use is_lt"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -156,16 +166,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "05e9b09391b93951dc60284aa90438a16369a86a2a95f20025367457abd5c397",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "ext"
     },
-    "import": "from std.Fin use ext",
+    "imports": [
+      "from std.Fin use ext"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -184,16 +196,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "05e9b09391b93951dc60284aa90438a16369a86a2a95f20025367457abd5c397",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "eq_of_val-eq"
     },
-    "import": "from std.Fin use eq_of_val-eq",
+    "imports": [
+      "from std.Fin use eq_of_val-eq"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -212,16 +226,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "d5b7ab6b170a7de76d67adb143a7331da41758416d0fbb9c5e691577d558cca1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "val-eq_of_eq"
     },
-    "import": "from std.Fin use val-eq_of_eq",
+    "imports": [
+      "from std.Fin use val-eq_of_eq"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -241,16 +257,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "c9bea0046a76c5f5018535df6b0cba98f4c5f11ce3e2df60604f03122315d670",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "ext_iff"
     },
-    "import": "from std.Fin use ext_iff",
+    "imports": [
+      "from std.Fin use ext_iff"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -270,16 +288,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "8ac1750f44470f1f5daef0a97f6170080a0884f269ba53a2915c519f78800dd3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "val_inj"
     },
-    "import": "from std.Fin use val_inj",
+    "imports": [
+      "from std.Fin use val_inj"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -298,16 +318,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "07a18344c9d1ba6a0eb96e164beee46bec72068f5d4974d3d6548b87e9ffed7c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "ne_of_val-ne"
     },
-    "import": "from std.Fin use ne_of_val-ne",
+    "imports": [
+      "from std.Fin use ne_of_val-ne"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -326,16 +348,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "814eb8a81a7b953a432dc69d1e81d0bccf0df5675b8ba6402592926a6169f1fa",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "val-ne_of_ne"
     },
-    "import": "from std.Fin use val-ne_of_ne",
+    "imports": [
+      "from std.Fin use val-ne_of_ne"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -355,16 +379,18 @@
       "std.Nat.ℕ"
     ],
     "fingerprint": "5792c0c19db2c0d7477e4b8ca9ac1590da969959196df6fdba0129934cb50184",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "pos"
     },
-    "import": "from std.Fin use pos",
+    "imports": [
+      "from std.Fin use pos"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -384,16 +410,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "d26a0639684a0fa0fd02fea336ca2125c86f22c9638bdfe8fe9f8376fec8a23a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "val-last"
     },
-    "import": "from std.Fin use val-last",
+    "imports": [
+      "from std.Fin use val-last"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -414,11 +442,11 @@
       "n"
     ],
     "fingerprint": "23330e666f1c1b20ada33846a1c3f173d08d78220a6a396e42d406bc27445104",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Fin.go~2d13faab9b",
@@ -436,11 +464,11 @@
       "std.Nat.ℕ"
     ],
     "fingerprint": "2d13faab9ba437f3d2b62b482c3f0afa052b0b1c935da834f59faaac330571ca",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Fin.mono",
@@ -457,11 +485,11 @@
       "std.Nat.≤"
     ],
     "fingerprint": "57dd13391c11fe8491bc8271722bb5f718365712f502c714e11ec66457687764",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Fin.val-cast_lt",
@@ -480,16 +508,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "c27d52ddf83857ab415a2d7dbfdbd3f8be1d0597877086f079db62ced56070cd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "val-cast_lt"
     },
-    "import": "from std.Fin use val-cast_lt",
+    "imports": [
+      "from std.Fin use val-cast_lt"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -511,16 +541,18 @@
       "std.Nat.≤"
     ],
     "fingerprint": "2aa69076ba6b662c59218a36b2ab18e489ba7366372265235d48c05a101af06d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "val-cast_le"
     },
-    "import": "from std.Fin use val-cast_le",
+    "imports": [
+      "from std.Fin use val-cast_le"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -541,16 +573,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "6d83063a00fd841f42304fd9974c6b94d70a24705b52c27da9231eba1b965a71",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "val-cast"
     },
-    "import": "from std.Fin use val-cast",
+    "imports": [
+      "from std.Fin use val-cast"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -571,16 +605,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "b60ceccedc31455d442e96b863c818f926399a01b84481265a1954528a9141b8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "val-cast_add"
     },
-    "import": "from std.Fin use val-cast_add",
+    "imports": [
+      "from std.Fin use val-cast_add"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -601,16 +637,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "f9f1324220c08705a9851f72eccf26dde48ec133935f309fd8da4a0f28d39ffc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "val-cast_succ"
     },
-    "import": "from std.Fin use val-cast_succ",
+    "imports": [
+      "from std.Fin use val-cast_succ"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -632,16 +670,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "13f0ac03af802e77d438e3f9013c5484c31c30dcffde794d782684b1b87886a3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "val-succ"
     },
-    "import": "from std.Fin use val-succ",
+    "imports": [
+      "from std.Fin use val-succ"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -662,16 +702,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "ca45cd5fa1a36b2757ce904739584d915409b8b3cc3f21fda06bdd6d9bc0a2da",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "val-zero"
     },
-    "import": "from std.Fin use val-zero",
+    "imports": [
+      "from std.Fin use val-zero"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -693,16 +735,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "fcb525712a6f9ed8c5c76e66e0e67226614304e10bc4f3d7111015ee896dd485",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "val-add_nat"
     },
-    "import": "from std.Fin use val-add_nat",
+    "imports": [
+      "from std.Fin use val-add_nat"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -724,16 +768,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "2f581cfa51c366be4897878ffe5913c47299ab9faec71bb887da7f2b418d7045",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "val-nat_add"
     },
-    "import": "from std.Fin use val-nat_add",
+    "imports": [
+      "from std.Fin use val-nat_add"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -755,16 +801,18 @@
       "std.Nat.ℕ"
     ],
     "fingerprint": "7c3149d8df9212cda936192c016d5ab715b810c59d3c05fee19f2e3974801deb",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "cast_succ-lt-last"
     },
-    "import": "from std.Fin use cast_succ-lt-last",
+    "imports": [
+      "from std.Fin use cast_succ-lt-last"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -785,16 +833,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "d02892ce89f42eeda9d06fbf2459e95d09cee94c314880b20ee4b24cfc312a2a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "succ-cast_succ"
     },
-    "import": "from std.Fin use succ-cast_succ",
+    "imports": [
+      "from std.Fin use succ-cast_succ"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -815,16 +865,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "1b8d7dcbc4010011e0a13e5ee9b5640813f8d917cb8442de957aa0f4f3fdbcaa",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "succ-last"
     },
-    "import": "from std.Fin use succ-last",
+    "imports": [
+      "from std.Fin use succ-last"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -845,16 +897,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "ea871a26851f96910767029729b7ade01d5bfa6b126e9586267c9d8334c1cd2f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "cast_succ-zero"
     },
-    "import": "from std.Fin use cast_succ-zero",
+    "imports": [
+      "from std.Fin use cast_succ-zero"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -874,16 +928,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "a9a91360bf304c237c55d62fbc60d6b614f3d8881c797d40d20a738135a23b49",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "cast_refl"
     },
-    "import": "from std.Fin use cast_refl",
+    "imports": [
+      "from std.Fin use cast_refl"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -904,11 +960,11 @@
       "n"
     ],
     "fingerprint": "f158dc471be3fec974b6ebfc78b6bc8959aa568c826e532c5c34c55eb6f95ee9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Fin.reflect",
@@ -928,11 +984,11 @@
       "std.Nat.ℕ"
     ],
     "fingerprint": "7183b8229377263039adf9588d77ee22caab4c1843313fb22747e4ff007cd31f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Fin.bound~d046e97981",
@@ -952,11 +1008,11 @@
       "std.Logic.≢"
     ],
     "fingerprint": "d046e97981eb1f68b6d7cdd3d81c3416a971194207ba17132dc4d0aec049c457",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Fin.val-sub_nat",
@@ -977,16 +1033,18 @@
       "std.Nat.≤"
     ],
     "fingerprint": "16568d723b234ad93e3acea41968a8ac0aca521f1705a2eed762b55a1ba830bd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "val-sub_nat"
     },
-    "import": "from std.Fin use val-sub_nat",
+    "imports": [
+      "from std.Fin use val-sub_nat"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1011,16 +1069,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "fc5991ab84bf762cc6699fbd5943138f709e47a071695c60686c56d2c673a58e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "val-pred"
     },
-    "import": "from std.Fin use val-pred",
+    "imports": [
+      "from std.Fin use val-pred"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1039,16 +1099,18 @@
       "std.Nat.ℕ"
     ],
     "fingerprint": "02fbb18173e9b8c0969c0ac11b0d576232a769357bc91eeace19a6d8b4abf7c9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "Fin-set"
     },
-    "import": "from std.Fin use Fin-set",
+    "imports": [
+      "from std.Fin use Fin-set"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1070,11 +1132,11 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "94ecfdd395b60b3e3fdf6853a48d42fd49782c177602c0c73ffc66414b782998",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Fin.split_lt",
@@ -1092,11 +1154,11 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "c5212d5afd9bee5afe443f5c09431cf38702c00b7bb5c21b446462a792f78827",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Fin.cases_zero",
@@ -1116,16 +1178,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "1fd7d583304b66d1bd23cbab96d4c481d5be5268a2f259669edfbec902925493",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "cases_zero"
     },
-    "import": "from std.Fin use cases_zero",
+    "imports": [
+      "from std.Fin use cases_zero"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1148,16 +1212,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "eab109c66b1be225b3ccf487092c0825adcc07d30950481bb603ec1643fadb79",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "cases_succ"
     },
-    "import": "from std.Fin use cases_succ",
+    "imports": [
+      "from std.Fin use cases_succ"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1181,16 +1247,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "0cae385a4693259d764f5d743ca2385933aabd874a9e29d5a8e929d17da23a2b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "induction-zero"
     },
-    "import": "from std.Fin use induction-zero",
+    "imports": [
+      "from std.Fin use induction-zero"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1214,16 +1282,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "cf8ccf1f6a700f6949287ae8c782fecc932db3f3894c07fd3145f98bfd4366ba",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "induction-succ"
     },
-    "import": "from std.Fin use induction-succ",
+    "imports": [
+      "from std.Fin use induction-succ"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1247,11 +1317,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "6f526f96446c0808a478771cfe8541f5f3aca53fdebda7cd3c382275b88a7204",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Fin.on_lt",
@@ -1272,11 +1342,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "a3b641ab2fd8b87029a43aa9a616d03c00dddea3578bffaddacc79399fa3a3be",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Fin.last_cases-last",
@@ -1296,16 +1366,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "632e013b9acee51ca05f41cd019699a720244fbac8d0d7849b40ed4510e753b7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "last_cases-last"
     },
-    "import": "from std.Fin use last_cases-last",
+    "imports": [
+      "from std.Fin use last_cases-last"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1328,16 +1400,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "c00b0f90b7d34bad5dbd36162b9dd22911e7bb099871c268ad1d97f428ea5204",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "last_cases-cast_succ"
     },
-    "import": "from std.Fin use last_cases-cast_succ",
+    "imports": [
+      "from std.Fin use last_cases-cast_succ"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1358,16 +1432,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "4adf172f50659f3242fc2474cc735fb5566a8e336a78320a9e78daf7c90d4b46",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "Fin-one-eq-zero"
     },
-    "import": "from std.Fin use Fin-one-eq-zero",
+    "imports": [
+      "from std.Fin use Fin-one-eq-zero"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1388,11 +1464,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "bf20cb3d86500aed5d9a9cb5cee86a3c0ee212efbd4201f0752c004ebff4903e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Fin.Fin-two-eq_of_eq-zero_iff",
@@ -1411,16 +1487,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "93a0a28028179cf0ac16034b4037007a6065c4ff237e8eafd3b4e51dcd6d0620",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "Fin-two-eq_of_eq-zero_iff"
     },
-    "import": "from std.Fin use Fin-two-eq_of_eq-zero_iff",
+    "imports": [
+      "from std.Fin use Fin-two-eq_of_eq-zero_iff"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1445,11 +1523,11 @@
       "◌≡◌"
     ],
     "fingerprint": "4888e58df15d01a815bf60231a0a24d4b70a183802fd65ecc2e24d00e49bf2a3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Fin.Fin-one_prop",
@@ -1465,16 +1543,18 @@
       "std.Nat.one"
     ],
     "fingerprint": "cb78f85711ed565ae8eb90566bb7f3442e196309b3a86f9b74676f2ca2c6f54a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "Fin-one_prop"
     },
-    "import": "from std.Fin use Fin-one_prop",
+    "imports": [
+      "from std.Fin use Fin-one_prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1493,16 +1573,18 @@
       "std.Nat.zero"
     ],
     "fingerprint": "fa4315c82f9376a9444d17c0378d23c3319625d4dc4e0bcb295af19dbd3f396a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "Fin-zero_prop"
     },
-    "import": "from std.Fin use Fin-zero_prop",
+    "imports": [
+      "from std.Fin use Fin-zero_prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1523,16 +1605,18 @@
       "std.Logic.↔"
     ],
     "fingerprint": "19d0175639abd20cda91a43e20d166a0e4f0d1d67a9286380dac60bde6028414",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "forall_Fin-one"
     },
-    "import": "from std.Fin use forall_Fin-one",
+    "imports": [
+      "from std.Fin use forall_Fin-one"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1556,16 +1640,18 @@
       "std.Logic.↔"
     ],
     "fingerprint": "53006d330b8ad8dde4cd4507c24c032add5de5b8d2198a7fa9e3355843ca38e9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "forall_Fin-two"
     },
-    "import": "from std.Fin use forall_Fin-two",
+    "imports": [
+      "from std.Fin use forall_Fin-two"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1587,16 +1673,18 @@
       "std.Logic.↔"
     ],
     "fingerprint": "4d00adc5ceee1ee59d684cfeff0a6a0d442c3586197e5ef427bcae8d8a01e157",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "exists_Fin-one"
     },
-    "import": "from std.Fin use exists_Fin-one",
+    "imports": [
+      "from std.Fin use exists_Fin-one"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1623,16 +1711,18 @@
       "std.Logic.∨₁"
     ],
     "fingerprint": "140a720e643f1ea7d2bcdb921e0a99054e161a2012c2216a379d4713b2461e9f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "exists_Fin-two"
     },
-    "import": "from std.Fin use exists_Fin-two",
+    "imports": [
+      "from std.Fin use exists_Fin-two"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1657,11 +1747,11 @@
       "std.Logic.∨₁"
     ],
     "fingerprint": "6ac59eb209cbdc574af23f73da2421705bf4abd444ec2c7feb0baf1ea07969a9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.Fin.val-of_nat",
@@ -1681,16 +1771,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "8cf7adc1985a04308cab5847b79645d68f72463af6a0f20b6ed6c05f640dce10",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "val-of_nat"
     },
-    "import": "from std.Fin use val-of_nat",
+    "imports": [
+      "from std.Fin use val-of_nat"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1713,16 +1805,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "6f88d29fe79f4fe632a6683fdabd08423ff7ccb4a5af0a193c798546efdd50ed",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "of_nat-zero"
     },
-    "import": "from std.Fin use of_nat-zero",
+    "imports": [
+      "from std.Fin use of_nat-zero"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1743,16 +1837,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "1526b04ef2e8b0d1b1b1ca371e6f3bb705926459e7f3ad24af98880b5806b0c6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "of_nat_self"
     },
-    "import": "from std.Fin use of_nat_self",
+    "imports": [
+      "from std.Fin use of_nat_self"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1774,16 +1870,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "512888baa9dd05613695931699e649bc95b72843cb4e5da5b787a8d3387f2a00",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "of_nat-val-eq_self"
     },
-    "import": "from std.Fin use of_nat-val-eq_self",
+    "imports": [
+      "from std.Fin use of_nat-val-eq_self"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1807,16 +1905,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "1bdc24e2077ed871478f271d8b868a08ff6e2d09349eead201320774977b2848",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "val-one"
     },
-    "import": "from std.Fin use val-one",
+    "imports": [
+      "from std.Fin use val-one"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -1840,16 +1940,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "26817b8159c26831e1546c0857342e33ed5cadad9b12467e947a90c3a789b245",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.Fin",
       "name": "val-two"
     },
-    "import": "from std.Fin use val-two",
+    "imports": [
+      "from std.Fin use val-two"
+    ],
     "mount": {
       "std": "antt/lib"
     }

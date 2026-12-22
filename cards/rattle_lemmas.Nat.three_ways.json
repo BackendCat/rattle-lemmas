@@ -1,0 +1,68 @@
+{
+  "id": "rattle_lemmas.Nat.three_ways",
+  "name": "three_ways",
+  "area": "Nat",
+  "module": "rattle_lemmas.Nat",
+  "line": 29,
+  "statement": "(m n : ℕ) → m < n ⊎ ((m ≡ n) ⊎ n < m)",
+  "names": [
+    "Prim.Native.Nat.<",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡",
+    "std.Logic.⊎"
+  ],
+  "fingerprint": "adb4973350403fffdd58a758a3c688893366396108d90dfc9dfaf25c6c1bb845",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "family.52",
+  "copiedFrom": "Rattle.std.crate.proofs.Collections.Ordered.Places.Naming.three_ways",
+  "publicRoute": {
+    "module": "rattle_lemmas.Nat",
+    "name": "three_ways"
+  },
+  "imports": [
+    "from rattle_lemmas.Nat use three_ways"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "anthropics/rattle",
+      "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "path": "rattle/library/std/proofs/Collections/Ordered/Places/Naming.antt",
+      "line": 211,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "Ephemeral6/OpenSciLang",
+      "path": "kernel/cooling/proofs/Lib.antt",
+      "line": 229,
+      "commit": "a6df137cc2fadd9067f62d00e89928d6a8ce501d",
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "iluebbe/coilregex",
+      "path": "coilregex/proofs/SearchLaws.antt",
+      "line": 18,
+      "commit": "5699f986b129d503f6bdb610dc2fe2850ac99053",
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "jpg/roarproof",
+      "path": "proofs/RunCount.antt",
+      "line": 35,
+      "commit": "0ddd7414d003347061e0128bd0663d27fa19a198",
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "mikolalysenko/ratnes",
+      "path": "crates/search/proofs/Invariants/Table.antt",
+      "line": 537,
+      "commit": "eb2ca0edc18639bb5ba47a8aa2475708222f5a3b",
+      "licence": null
+    }
+  ],
+  "also_proved_by": 4
+}

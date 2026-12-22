@@ -1,6 +1,6 @@
 [
   {
-    "id": "bytes.drop_none",
+    "id": "rattle_lemmas.Bytes.drop_none",
     "name": "drop_none",
     "area": "Bytes",
     "module": "rattle_lemmas.Bytes",
@@ -13,21 +13,21 @@
       "std.Path.≡"
     ],
     "fingerprint": "6f332702a7201709037c1c5c65a883e57a2b9b4c2cb0f032aea9e7b152b70fe4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "home": "registry",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "kind": "rattle-lemmas",
     "family": "family.189",
     "copiedFrom": "Rattle.std.crate.proofs.System.Net.Words.drop_none",
     "publicRoute": {
       "module": "rattle_lemmas.Bytes",
       "name": "drop_none"
     },
-    "import": "from rattle_lemmas.Bytes use drop_none",
+    "imports": [
+      "from rattle_lemmas.Bytes use drop_none"
+    ],
     "mount": {
       "rattle_lemmas": "."
     },
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "sources": [
       {
         "repo": "anthropics/rattle",
@@ -54,7 +54,7 @@
     "also_proved_by": 2
   },
   {
-    "id": "bytes.four",
+    "id": "rattle_lemmas.Bytes.four",
     "name": "four",
     "area": "Bytes",
     "module": "rattle_lemmas.Bytes",
@@ -69,21 +69,21 @@
       "std.Path.≡"
     ],
     "fingerprint": "88f41facf9bf3ed43c418930693846748a82a0246a97bacfb66802637e822a15",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "home": "registry",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "kind": "rattle-lemmas",
     "family": "family.34",
     "copiedFrom": "Rattle.std.crate.proofs.System.Net.Words.four",
     "publicRoute": {
       "module": "rattle_lemmas.Bytes",
       "name": "four"
     },
-    "import": "from rattle_lemmas.Bytes use four",
+    "imports": [
+      "from rattle_lemmas.Bytes use four"
+    ],
     "mount": {
       "rattle_lemmas": "."
     },
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "sources": [
       {
         "repo": "anthropics/rattle",
@@ -131,7 +131,7 @@
     "also_proved_by": 5
   },
   {
-    "id": "bytes.eight",
+    "id": "rattle_lemmas.Bytes.eight",
     "name": "eight",
     "area": "Bytes",
     "module": "rattle_lemmas.Bytes",
@@ -146,21 +146,21 @@
       "std.Path.≡"
     ],
     "fingerprint": "3513188e34d2877bc867f75841b56620b65f9faf53e60ce6c076c1b0a0e52966",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "home": "registry",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "kind": "rattle-lemmas",
     "family": "family.70",
     "copiedFrom": "Rattle.std.crate.proofs.System.Net.Words.eight",
     "publicRoute": {
       "module": "rattle_lemmas.Bytes",
       "name": "eight"
     },
-    "import": "from rattle_lemmas.Bytes use eight",
+    "imports": [
+      "from rattle_lemmas.Bytes use eight"
+    ],
     "mount": {
       "rattle_lemmas": "."
     },
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "sources": [
       {
         "repo": "anthropics/rattle",

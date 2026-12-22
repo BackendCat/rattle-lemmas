@@ -1,6 +1,6 @@
 [
   {
-    "id": "compare.was_equal",
+    "id": "rattle_lemmas.Compare.was_equal",
     "name": "was_equal",
     "area": "Compare",
     "module": "rattle_lemmas.Compare",
@@ -13,21 +13,21 @@
       "std.Path.≡"
     ],
     "fingerprint": "2da2b4983a2c7dd603592ab49f07df465a98f6730bd48d087f3785b884191e7a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "home": "registry",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "kind": "rattle-lemmas",
     "family": "family.146",
     "copiedFrom": "Rattle.core.crate.proofs.Numbers.Floats.Tie.was_equal",
     "publicRoute": {
       "module": "rattle_lemmas.Compare",
       "name": "was_equal"
     },
-    "import": "from rattle_lemmas.Compare use was_equal",
+    "imports": [
+      "from rattle_lemmas.Compare use was_equal"
+    ],
     "mount": {
       "rattle_lemmas": "."
     },
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "sources": [
       {
         "repo": "anthropics/rattle",

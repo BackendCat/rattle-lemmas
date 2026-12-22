@@ -17,11 +17,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "541a8067cb56b37f39323766d6ba6df240498b7bbcf1898badca314b14c6d7ab",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.specs.Lemmas.Allocators.resolved",
@@ -45,11 +45,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "a347a89e150363cb03c19b0ddc0e5621cf04ad9ab96676f5080e2ba0c9292cf0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.specs.Lemmas.Allocators.found",
@@ -82,11 +82,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "f4a8050a64dfe5c4589d23c7d45112c5a430eb9ec74597a17bbbc20e27f77abe",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.specs.Lemmas.Clearing.all_of_cons",
@@ -102,11 +102,11 @@
       "std.List.∷"
     ],
     "fingerprint": "9d95479d77effe321513c183835d494affc9508301a63f15235bdad9b687c5a1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.specs.Lemmas.Lists.no_models",
@@ -123,16 +123,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "081437b3548e0a149465e1ebffe5e7ded4eef87385d5a3575a7778ed3b803ea6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "Rattle.alloc.specs.Lemmas.Lists",
       "name": "no_models"
     },
-    "import": "from Rattle.alloc.specs.Lemmas.Lists {𝓁} use no_models",
+    "imports": [
+      "from Rattle.alloc.specs.Lemmas.Lists {𝓁} use no_models"
+    ],
     "mount": {
       "Rattle.alloc.specs": "rattle/library/alloc/specs"
     }
@@ -155,16 +157,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "248ff5a5048116282ace52477527663bc64dd22af5ad8c236f264127439e6f02",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "Rattle.alloc.specs.Lemmas.Lists",
       "name": "rest_and_last"
     },
-    "import": "from Rattle.alloc.specs.Lemmas.Lists {𝓁} use rest_and_last",
+    "imports": [
+      "from Rattle.alloc.specs.Lemmas.Lists {𝓁} use rest_and_last"
+    ],
     "mount": {
       "Rattle.alloc.specs": "rattle/library/alloc/specs"
     }
@@ -190,16 +194,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "7602d35c98a0d2b077fad72632fe4fab4143e66c3a7316915b4c2af6d1f807e6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "Rattle.alloc.specs.Lemmas.Lists",
       "name": "drop_next"
     },
-    "import": "from Rattle.alloc.specs.Lemmas.Lists {𝓁} use drop_next",
+    "imports": [
+      "from Rattle.alloc.specs.Lemmas.Lists {𝓁} use drop_next"
+    ],
     "mount": {
       "Rattle.alloc.specs": "rattle/library/alloc/specs"
     }
@@ -222,16 +228,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "d0d40b355f418c2e0066aa2e24d4ac96f3b8d1e6ac10ea5ec44d31e51026ce74",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "Rattle.alloc.specs.Lemmas.Lists",
       "name": "take_next"
     },
-    "import": "from Rattle.alloc.specs.Lemmas.Lists {𝓁} use take_next",
+    "imports": [
+      "from Rattle.alloc.specs.Lemmas.Lists {𝓁} use take_next"
+    ],
     "mount": {
       "Rattle.alloc.specs": "rattle/library/alloc/specs"
     }
@@ -257,16 +265,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "d573148a3761ab8c83555f2cf88d939714eed8d1383d49f13f9a8125288060cf",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "Rattle.alloc.specs.Lemmas.Lists",
       "name": "decoded_from"
     },
-    "import": "from Rattle.alloc.specs.Lemmas.Lists {𝓁} use decoded_from",
+    "imports": [
+      "from Rattle.alloc.specs.Lemmas.Lists {𝓁} use decoded_from"
+    ],
     "mount": {
       "Rattle.alloc.specs": "rattle/library/alloc/specs"
     }
@@ -288,16 +298,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "0d40ca8f3ce37cd0bd1b6f1fa00830cdf00550c47dfb4cf5a41a6357c99fdded",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "Rattle.alloc.specs.Lemmas.Lists",
       "name": "decoded_list"
     },
-    "import": "from Rattle.alloc.specs.Lemmas.Lists {𝓁} use decoded_list",
+    "imports": [
+      "from Rattle.alloc.specs.Lemmas.Lists {𝓁} use decoded_list"
+    ],
     "mount": {
       "Rattle.alloc.specs": "rattle/library/alloc/specs"
     }
@@ -318,16 +330,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "23afa49a60ac0b41c00a1d46ff4243911ce3e061c1d864316d9d8270ad5bdf01",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "Rattle.alloc.specs.Lemmas.Lists",
       "name": "decoded_last"
     },
-    "import": "from Rattle.alloc.specs.Lemmas.Lists {𝓁} use decoded_last",
+    "imports": [
+      "from Rattle.alloc.specs.Lemmas.Lists {𝓁} use decoded_last"
+    ],
     "mount": {
       "Rattle.alloc.specs": "rattle/library/alloc/specs"
     }
@@ -351,16 +365,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "77894d54738ea7a872c90ebf5225f299407d65e54b1cc8fe3fe7c3cf1b6ca0f7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "Rattle.alloc.specs.Lemmas.Rules",
       "name": "drop_one"
     },
-    "import": "from Rattle.alloc.specs.Lemmas.Rules use drop_one",
+    "imports": [
+      "from Rattle.alloc.specs.Lemmas.Rules use drop_one"
+    ],
     "mount": {
       "Rattle.alloc.specs": "rattle/library/alloc/specs"
     }
@@ -385,16 +401,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "85f87e3fb172722fb2616b566bde11e67e245b2bb207a3844ce9ddac2835c19a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "Rattle.alloc.specs.Lemmas.Rules",
       "name": "found_inserted"
     },
-    "import": "from Rattle.alloc.specs.Lemmas.Rules use found_inserted",
+    "imports": [
+      "from Rattle.alloc.specs.Lemmas.Rules use found_inserted"
+    ],
     "mount": {
       "Rattle.alloc.specs": "rattle/library/alloc/specs"
     }
@@ -420,16 +438,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "b5db3873c4956b3c8b93ac48da5dfaf860cba5cbf0645c9c06f28e999454377c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "Rattle.alloc.specs.Lemmas.Rules",
       "name": "set_inserted"
     },
-    "import": "from Rattle.alloc.specs.Lemmas.Rules use set_inserted",
+    "imports": [
+      "from Rattle.alloc.specs.Lemmas.Rules use set_inserted"
+    ],
     "mount": {
       "Rattle.alloc.specs": "rattle/library/alloc/specs"
     }
@@ -451,8 +471,8 @@
       "std.Path.≡"
     ],
     "fingerprint": "046dae5e43327f7445c853e0c5ce48c912dd465a35e495a30435661a1aebefa9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [
       {
         "repo": "jiayaoqijia/rbtree-rattle",
@@ -477,12 +497,14 @@
       }
     ],
     "also_proved_by": 3,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "Rattle.alloc.specs.Lemmas.Rules",
       "name": "set_again"
     },
-    "import": "from Rattle.alloc.specs.Lemmas.Rules use set_again",
+    "imports": [
+      "from Rattle.alloc.specs.Lemmas.Rules use set_again"
+    ],
     "mount": {
       "Rattle.alloc.specs": "rattle/library/alloc/specs"
     }
@@ -503,8 +525,8 @@
       "std.Path.≡"
     ],
     "fingerprint": "8f276a3927bbfddfd65fb989431f4055ddc2c339d7064f492b3e99e235656194",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [
       {
         "repo": "benelog/keratine",
@@ -529,12 +551,14 @@
       }
     ],
     "also_proved_by": 3,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "Rattle.alloc.specs.Lemmas.Rules",
       "name": "none_between"
     },
-    "import": "from Rattle.alloc.specs.Lemmas.Rules use none_between",
+    "imports": [
+      "from Rattle.alloc.specs.Lemmas.Rules use none_between"
+    ],
     "mount": {
       "Rattle.alloc.specs": "rattle/library/alloc/specs"
     }
@@ -560,11 +584,11 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "4f18661a3986d4362ac2555d07396a7712c97fd3b9d71c214a63f19e18968e38",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "Rattle.alloc.specs.Lemmas.Rules.one_more_between",
@@ -587,18 +611,18 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "40899c0d9d8dafbc6217cc008652a35f80cfcdebb70c66a2c83bfea73f995259",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": true,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "Rattle.alloc.specs.Lemmas.Rules",
       "name": "one_more_between"
     },
-    "import": "from Rattle.alloc.specs.Lemmas.Rules use one_more_between",
+    "imports": [
+      "from Rattle.alloc.specs.Lemmas.Rules use one_more_between"
+    ],
     "mount": {
       "Rattle.alloc.specs": "rattle/library/alloc/specs"
     },
@@ -621,7 +645,7 @@
           "RattleGenerated.Prelude.≤"
         ],
         "fingerprint": "3d71cdd2bacde911c3068fa8dad387b6790793963d7cec569617a5755a0f8b19",
-        "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
         "sources": [
           {
             "repo": "bigthonk/exograph",
@@ -639,9 +663,7 @@
           }
         ],
         "also_proved_by": 2,
-        "checked": {
-          "3237c14": "accepted"
-        },
+        "checked": true,
         "imports": [
           "from RattleGenerated.Prelude use ◌+◌, ◌++◌, List, Some, drop, take, ℕ, ◌≡◌, ◌≤◌, [], ◌∷◌",
           "from native.List use get_elem?",
@@ -656,13 +678,12 @@
           "hyp5"
         ],
         "proof": "grind (one_more_between)",
-        "home": "upstream",
+        "kind": "rattle",
         "target": "Rattle.alloc.specs.Lemmas.Rules.one_more_between",
         "publicRoute": {
           "module": "Rattle.alloc.specs.Lemmas.Rules",
           "name": "one_more_between"
         },
-        "import": "from Rattle.alloc.specs.Lemmas.Rules use one_more_between",
         "mount": {
           "RattleGenerated": "rattle/logic/generated",
           "native": "antt/lib/native",
@@ -689,16 +710,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "77537b133fd8937e4cafd212d38de18af1fc5fb7f5e05bfd14a894b4e21ed060",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "Rattle.alloc.specs.Lemmas.Rules",
       "name": "repeat_once"
     },
-    "import": "from Rattle.alloc.specs.Lemmas.Rules use repeat_once",
+    "imports": [
+      "from Rattle.alloc.specs.Lemmas.Rules use repeat_once"
+    ],
     "mount": {
       "Rattle.alloc.specs": "rattle/library/alloc/specs"
     }
@@ -719,23 +742,24 @@
       "std.Path.≡"
     ],
     "fingerprint": "b299bcceeff124443bfb2e564f58964bd2c6954f850abdd6eae7b4ad49561c16",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "Rattle.alloc.specs.Lemmas.Rules",
       "name": "repeat_none"
     },
-    "import": "from Rattle.alloc.specs.Lemmas.Rules use repeat_none",
+    "imports": [
+      "from Rattle.alloc.specs.Lemmas.Rules use repeat_none"
+    ],
     "mount": {
       "Rattle.alloc.specs": "rattle/library/alloc/specs"
     }
   },
   {
     "id": "family.81",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(bytes : List ℕ) (i : ℕ) → drop i (take i bytes) ≡ []",
     "witness": 0,
     "fingerprint": "2afea846480f890dbb8a5f5fbc106dc7778cec1dd0d3a49fbd445e7f88125ede",
@@ -771,22 +795,24 @@
     ],
     "also_proved_by": 3,
     "name": "family.81",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Rattle.alloc.specs",
-    "match": "Rattle.alloc.specs.Lemmas.Rules.none_between",
-    "home": "upstream",
+    "declaration": "Rattle.alloc.specs.Lemmas.Rules.none_between",
+    "kind": "rattle",
     "publicRoute": {
       "module": "Rattle.alloc.specs.Lemmas.Rules",
       "name": "none_between"
     },
-    "import": "from Rattle.alloc.specs.Lemmas.Rules use none_between",
+    "imports": [
+      "from Rattle.alloc.specs.Lemmas.Rules use none_between"
+    ],
     "mount": {
       "Rattle.alloc.specs": "rattle/library/alloc/specs"
     }
   },
   {
     "id": "family.88",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
     "statement": "(ws : List ℕ) (k w : ℕ) → get_elem? ws k ≡ Some w → set ws k w ≡ ws",
     "witness": 1,
     "fingerprint": "2a1bbc33be30d22b6a47dc923afbec49a4efdd2ac7b4a2002050f990e7799dda",
@@ -823,15 +849,18 @@
     ],
     "also_proved_by": 3,
     "name": "family.88",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "area": "Rattle.alloc.specs",
-    "match": "Rattle.alloc.specs.Lemmas.Rules.set_again",
-    "home": "upstream",
+    "declaration": "Rattle.alloc.specs.Lemmas.Rules.set_again",
+    "kind": "rattle",
     "publicRoute": {
       "module": "Rattle.alloc.specs.Lemmas.Rules",
       "name": "set_again"
     },
-    "import": "from Rattle.alloc.specs.Lemmas.Rules use set_again",
+    "imports": [
+      "from Rattle.alloc.specs.Lemmas.Rules use set_again"
+    ],
     "mount": {
       "Rattle.alloc.specs": "rattle/library/alloc/specs"
     }

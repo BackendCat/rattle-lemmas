@@ -14,11 +14,11 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "24f2424456b383964a640d42fbf93425dff444e13f9ad90c2c4157ac08ac3145",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Onto.e_reflects",
@@ -35,11 +35,11 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "94416700aae5411e12639cbde9357af32060d95b4271050ddec622d3dbe5bee7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Onto.solve",
@@ -59,11 +59,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "2736fb89d026f75c18dd793bfce0c5da709066ff81089e0bad469aeb21428664",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Onto.e-neg",
@@ -81,11 +81,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "42d79c7fa4d33ee8ccd35ecc401b3113bb2ba00e9e37ec8882c2002089d7417b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Onto.e-sub",
@@ -103,11 +103,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "42c69a3b73c34997743dd1ab88bcf5981b74a2a46f695999f2cb60674039178a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Onto.near_up",
@@ -127,11 +127,11 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "c937e311bf5df116452df26d9019181887a43f7c8f4f43a752bbadbd88bfbf1b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Onto.near_down",
@@ -151,11 +151,11 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "ae678f2220536aa236dabbe0611ab842700e336a0c061180d84169d0a88fab77",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals_classical.Onto.onto",
@@ -175,16 +175,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "389d62f69667d88cf7ddd68ef97dcdfaa08b4384bbbd084c8f7071fb07dfb6ff",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals_classical.Onto",
       "name": "onto"
     },
-    "import": "from reals_classical.Onto use onto",
+    "imports": [
+      "from reals_classical.Onto use onto"
+    ],
     "mount": {
       "reals_classical": "antt/lib/reals-classical"
     }

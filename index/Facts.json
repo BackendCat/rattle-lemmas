@@ -13,16 +13,18 @@
       "solver.Facts.Passes"
     ],
     "fingerprint": "d9ef258fe0974280ece7188b213386748b5eaad8af0d346461fac46c84c66d33",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Facts",
       "name": "of_Passes"
     },
-    "import": "from solver.Facts use of_Passes",
+    "imports": [
+      "from solver.Facts use of_Passes"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }

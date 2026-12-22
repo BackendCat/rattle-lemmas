@@ -51,7 +51,7 @@ test("nested sections apply only the parameters of the defining section", () => 
 test("the public index prints decision procedures and omits failed section types", async () => {
   const { readIndex } = await import("./query.mts");
   const cards = readIndex("List");
-  const card = cards.find(c => c.name === "idx_of-le-length" && c.home === "upstream");
+  const card = cards.find(c => c.name === "idx_of-le-length" && c.kind === "rattle");
   assert.match(card?.statement ?? "", /idx_of dec a l ≤ length l$/);
   assert.ok(!cards.some(c => "module" in c && c.module === "std.List" && c.name === "sum-append"));
 });
@@ -59,19 +59,19 @@ test("the public index prints decision procedures and omits failed section types
 test("public imports instantiate multiline and instance-parameterized modules", async () => {
   const { readIndex } = await import("./query.mts");
   const module = (area: string, name: string) => readIndex(area)
-    .filter(c => "module" in c && c.module === name && c.home === "upstream");
+    .filter(c => "module" in c && c.module === name && c.kind === "rattle");
   const cards = module("M", "std.M.Indexed");
   assert.equal(cards.length, 10);
   const indexed = cards.find(c => c.id === "std.M.Indexed.out-hold");
-  assert.equal(indexed?.import, "from std.M.Indexed S P next use out-hold");
+  assert.equal(indexed?.imports?.[0], "from std.M.Indexed S P next use out-hold");
   assert.equal(indexed.statement, "(i : I) (t : F M i) → out i (hold i t) ≡ t");
   const reexport = readIndex("List").find(c => c.id === "std.List.Basic.Sublist-refl");
-  assert.equal(reexport?.import, "from std.List.Sublist {ℓ} use refl");
+  assert.equal(reexport?.imports?.[0], "from std.List.Sublist {ℓ} use refl");
   assert.equal(reexport.statement, "{ℓ'} {A : Type ℓ'} → (l : List A) → Sublist l l");
   const casts = module("Casts", "solver_examples.Casts");
   assert.equal(casts.length, 19);
   for (const card of casts) {
-    assert.equal(card.import, "from solver_examples.Casts {ℓ} {R = R} ⦃F = F⦄ use " + card.name);
+    assert.equal(card.imports?.[0], "from solver_examples.Casts {ℓ} {R = R} ⦃F = F⦄ use " + card.name);
   }
 });
 

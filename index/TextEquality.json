@@ -13,11 +13,11 @@
       "Prim.Native.Nat.Ordering"
     ],
     "fingerprint": "43053b4f7a80fe6e97d6d0d080ce176406bf8abb0bfc2648e4c9ffece9d09495",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextEquality.both_prop",
@@ -33,11 +33,11 @@
       "text.TextEquality.both"
     ],
     "fingerprint": "6d03b28627df353af861130866d362174449e4c6cc0552fb55041b9eeb8a0a89",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextEquality.scalar_prop",
@@ -53,11 +53,11 @@
       "text.TextEquality.scalar"
     ],
     "fingerprint": "61e732fb31173b9925f6dea04f9c8cc370534d84076d793f5efbac08ebed70aa",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextEquality.IsScalar-prop",
@@ -73,16 +73,18 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "9eef07f47a9a08f9b8ebdced58a221c52993b5de91403a99bc1a3efe4fa16d20",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextEquality",
       "name": "IsScalar-prop"
     },
-    "import": "from text.TextEquality use IsScalar-prop",
+    "imports": [
+      "from text.TextEquality use IsScalar-prop"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -105,11 +107,11 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "e2dd25a98ac7d656dd573ae36b4046c623daa807c43fbe6bb7396771550243c6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextEquality.IsScalar-iff",
@@ -131,16 +133,18 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "0b3e3106c48c890ed5b42ef030810323f9665329fa565bfd8472ce96f6580e9b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextEquality",
       "name": "IsScalar-iff"
     },
-    "import": "from text.TextEquality use IsScalar-iff",
+    "imports": [
+      "from text.TextEquality use IsScalar-iff"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -159,16 +163,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "16e0169cde873ab950c35f39e4cef2d8e22713acb01cf71fdc87e4d886bee0ee",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextEquality",
       "name": "Char-path"
     },
-    "import": "from text.TextEquality use Char-path",
+    "imports": [
+      "from text.TextEquality use Char-path"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -188,11 +194,11 @@
       "⊥"
     ],
     "fingerprint": "0b603c922c1018a3423f674af741296de99d7bb125cba9d9f6d8ff8b795aa6e7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextEquality.gt_is_not-eq",
@@ -209,11 +215,11 @@
       "⊥"
     ],
     "fingerprint": "c6072b9386ba3ed779ae1316c7d5310faedc06b849c568687a37914d88760b7e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextEquality.then_eq",
@@ -231,11 +237,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "cbad7fdebc1a2840fead63c18102360c8ae1fe66fbcc01f8cf51dbd7c4cd2299",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextEquality.numbers_equal",
@@ -252,11 +258,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "043b7cf19ed6b41f426854e41eb19a457c254b3d3eaca501cf380f7cd4323890",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextEquality.codes_equal",
@@ -274,16 +280,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "10552603d06ea8b8900c39cb48e7f7cec4d1fe1f99f51d55395661d30fdfb30a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextEquality",
       "name": "codes_equal"
     },
-    "import": "from text.TextEquality use codes_equal",
+    "imports": [
+      "from text.TextEquality use codes_equal"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -303,16 +311,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "c2de6b98474df0464f656838de51ec0a523998e6b0d2546b36fe1f3d2cc6c8ba",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextEquality",
       "name": "path_by_compare"
     },
-    "import": "from text.TextEquality use path_by_compare",
+    "imports": [
+      "from text.TextEquality use path_by_compare"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -338,11 +348,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "9c1c2c4d8ad8ba94451455a4615e0771b97edc64bb954ee7efc3b17085e3645a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextEquality.is_eq-true",
@@ -360,11 +370,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "92726fa18ccc1979593c074f9ef9c093fe6562fd92ffda0130669c064936d170",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextEquality.eq_iff",
@@ -382,16 +392,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "432c64b1c57502a3ce5948d7d772bbdc93c938153f43c992e16cd625633f62f8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextEquality",
       "name": "eq_iff"
     },
-    "import": "from text.TextEquality use eq_iff",
+    "imports": [
+      "from text.TextEquality use eq_iff"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -413,11 +425,11 @@
       "Prim.Native.String.∷"
     ],
     "fingerprint": "ff215ade93fe10fd316ebb206aa0b3cc91a753f01fc07dc78b33f7891bf0e8f6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "text.TextEquality.slice-prefix",
@@ -435,16 +447,18 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "628c66f297f2236d3cb6845b5178bddd6a7540f097c3bc333f82f98978b6aedd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextEquality",
       "name": "slice-prefix"
     },
-    "import": "from text.TextEquality use slice-prefix",
+    "imports": [
+      "from text.TextEquality use slice-prefix"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }
@@ -466,16 +480,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "ef2c4bcc8f8c7a16c91ca2a59a77c30caedaddfca1dfa6939ac45664aec05d6e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "text.TextEquality",
       "name": "starts_with_iff"
     },
-    "import": "from text.TextEquality use starts_with_iff",
+    "imports": [
+      "from text.TextEquality use starts_with_iff"
+    ],
     "mount": {
       "text": "antt/lib/native-text"
     }

@@ -15,11 +15,11 @@
       "reals.Rational.Rat.≤"
     ],
     "fingerprint": "9af528abcafa8334b81cdacee711c339a4a1102e13962117e600238497cf6a90",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Approximation.more",
@@ -37,11 +37,11 @@
       "reals.Rational.Rat.≤"
     ],
     "fingerprint": "db0c1650fada457bba4bca0ed1bb3fdfacfefa227e7a9337411829175e9b831d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Approximation.glue",
@@ -59,11 +59,11 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "26fcaa288bed2da790505d523c0145f48e9c8134ec2f6ff305c9e28fd7458492",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.CompleteField.Archimedean_prop",
@@ -80,16 +80,18 @@
       "ℓ"
     ],
     "fingerprint": "d724089cddf7b328b623ab4dd5b78ac190b424e190f4b4317b154a3276f68bad",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.CompleteField",
       "name": "Archimedean_prop"
     },
-    "import": "from reals.Field.CompleteField {ℓ} use Archimedean_prop",
+    "imports": [
+      "from reals.Field.CompleteField {ℓ} use Archimedean_prop"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -108,16 +110,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "052f9720a8477c22fb6acecf994c8550b668c9ff6c226c3a55ea6fd6bd317a54",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "add_assoc"
     },
-    "import": "from reals.Field.FieldLaws use add_assoc",
+    "imports": [
+      "from reals.Field.FieldLaws use add_assoc"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -136,16 +140,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "c3efe60abfcb85c1b8cc2239823b5a303165556d69dfd89252ddedb2210b995e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "add_comm"
     },
-    "import": "from reals.Field.FieldLaws use add_comm",
+    "imports": [
+      "from reals.Field.FieldLaws use add_comm"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -165,16 +171,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "349367f532ab585ec2afa507fb6ced43225c1ecc475a68c681a3fdaec988d285",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "add-zero"
     },
-    "import": "from reals.Field.FieldLaws use add-zero",
+    "imports": [
+      "from reals.Field.FieldLaws use add-zero"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -195,16 +203,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "7359e9429c1876a020481e180fe649cb65267336c417146530d99bd293a6852a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "add-neg"
     },
-    "import": "from reals.Field.FieldLaws use add-neg",
+    "imports": [
+      "from reals.Field.FieldLaws use add-neg"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -223,16 +233,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "ce28c1f24d64160c152518c29bcab39087513c06fe836bde470fa51523cfbb7d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "mul_assoc"
     },
-    "import": "from reals.Field.FieldLaws use mul_assoc",
+    "imports": [
+      "from reals.Field.FieldLaws use mul_assoc"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -251,16 +263,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "a0e09ea7f2a2a811297d1bddb78d8ae376e14c33ed36e80b80f7b761c42e7bae",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "mul_comm"
     },
-    "import": "from reals.Field.FieldLaws use mul_comm",
+    "imports": [
+      "from reals.Field.FieldLaws use mul_comm"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -280,16 +294,18 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "8696a6b689f0d90c38364f3f09e98d47bab6bfd8bb046656debfec855df99172",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "mul-one"
     },
-    "import": "from reals.Field.FieldLaws use mul-one",
+    "imports": [
+      "from reals.Field.FieldLaws use mul-one"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -309,16 +325,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "6ef4cb10498a126cb0fb07cb0427fb3e55ac624106d4316b21131184d58bbe43",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "mul-add"
     },
-    "import": "from reals.Field.FieldLaws use mul-add",
+    "imports": [
+      "from reals.Field.FieldLaws use mul-add"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -341,16 +359,18 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "781e7f10d91d55d3e504f42bf1a79e66f66aea57c9b46425f90273df2b24c5a0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "mul-inv"
     },
-    "import": "from reals.Field.FieldLaws use mul-inv",
+    "imports": [
+      "from reals.Field.FieldLaws use mul-inv"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -372,16 +392,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "2990fdc809592ee644da6d6d0db1701f836a350af2162ea84c1f3cbf8400e301",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "rat-add"
     },
-    "import": "from reals.Field.FieldLaws use rat-add",
+    "imports": [
+      "from reals.Field.FieldLaws use rat-add"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -403,16 +425,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "793e24c9f272394358a4583b75d500a8a4cad05980c6f0c4ce480b197bccc657",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "rat-mul"
     },
-    "import": "from reals.Field.FieldLaws use rat-mul",
+    "imports": [
+      "from reals.Field.FieldLaws use rat-mul"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -431,16 +455,18 @@
       "reals.Field.CompleteField.OrderedField"
     ],
     "fingerprint": "0596f2ee05c80600b351d188fc2acbc9583314f27be8db26713ce36e3a78f33c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "<_prop"
     },
-    "import": "from reals.Field.FieldLaws use <_prop",
+    "imports": [
+      "from reals.Field.FieldLaws use <_prop"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -459,16 +485,18 @@
       "¬"
     ],
     "fingerprint": "90a63c8e0b20185f515676443922c417416bcf9be67e3c754075205f4f2a0068",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "<_irrefl"
     },
-    "import": "from reals.Field.FieldLaws use <_irrefl",
+    "imports": [
+      "from reals.Field.FieldLaws use <_irrefl"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -486,16 +514,18 @@
       "reals.Field.CompleteField.OrderedField"
     ],
     "fingerprint": "4748a58c2af96fb28868ee55dfb57c26d35d2ed33f5285f00176198001dc5b21",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "<_trans"
     },
-    "import": "from reals.Field.FieldLaws use <_trans",
+    "imports": [
+      "from reals.Field.FieldLaws use <_trans"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -516,16 +546,18 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "0970bbb6f9f188c799914ff6a12a41dde5d6aac7bc29ac8af1789b69e2a51567",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "<_cotrans"
     },
-    "import": "from reals.Field.FieldLaws use <_cotrans",
+    "imports": [
+      "from reals.Field.FieldLaws use <_cotrans"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -544,16 +576,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "bc1583f04c8e152610d82d1c4becc9cdd0d97a9377f3c3ebdbf3ac0262aebab7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "≤_prop"
     },
-    "import": "from reals.Field.FieldLaws use ≤_prop",
+    "imports": [
+      "from reals.Field.FieldLaws use ≤_prop"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -574,16 +608,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "63e4760eb19b8413b60bbcacd2f842458fb5b70bac7d03dc880e38faebabba49",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "≤_iff"
     },
-    "import": "from reals.Field.FieldLaws use ≤_iff",
+    "imports": [
+      "from reals.Field.FieldLaws use ≤_iff"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -602,16 +638,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "9bef434745c19f370d1d466d4bdf333383a95f1161605b04ffb02ac48b0452bb",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "≤_antisymm"
     },
-    "import": "from reals.Field.FieldLaws use ≤_antisymm",
+    "imports": [
+      "from reals.Field.FieldLaws use ≤_antisymm"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -631,16 +669,18 @@
       "std.Logic.↔"
     ],
     "fingerprint": "8f473890758dc68c3bc161e31ac2bd028471fe2fc76e5a22a2fb1818fef3af39",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "add-lt-add"
     },
-    "import": "from reals.Field.FieldLaws use add-lt-add",
+    "imports": [
+      "from reals.Field.FieldLaws use add-lt-add"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -660,16 +700,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "38bafb60c8bd1bda45e298311357cc3e0aaa62230b4796fa8886d306bde31e97",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "mul-lt-mul"
     },
-    "import": "from reals.Field.FieldLaws use mul-lt-mul",
+    "imports": [
+      "from reals.Field.FieldLaws use mul-lt-mul"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -690,16 +732,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "a3b8eeebf2475f245b2556d4961e75e912ffc1bef96b3b88ae6b3f88a934f719",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "max-le"
     },
-    "import": "from reals.Field.FieldLaws use max-le",
+    "imports": [
+      "from reals.Field.FieldLaws use max-le"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -720,16 +764,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "2e286044a47f5c82c22d7cdffd16609cc622cbe01e1a79ee1ee1b004fa1f921a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "le-min"
     },
-    "import": "from reals.Field.FieldLaws use le-min",
+    "imports": [
+      "from reals.Field.FieldLaws use le-min"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -752,16 +798,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "db14307308af039dac6ca52c9dcf71fc61243197a7eddb659d844143ba44809c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "lt_of_add"
     },
-    "import": "from reals.Field.FieldLaws use lt_of_add",
+    "imports": [
+      "from reals.Field.FieldLaws use lt_of_add"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -781,16 +829,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "6d127ca8ae7b49806903bf1a94aa311a5abf4533d95a2b9c9b59078db35dea9d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "≤_of_not-lt"
     },
-    "import": "from reals.Field.FieldLaws use ≤_of_not-lt",
+    "imports": [
+      "from reals.Field.FieldLaws use ≤_of_not-lt"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -810,16 +860,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "d256f805fa69195f3beb1e07ee09d2809987cbef4f5be6bd010b76347393f674",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "not-lt_of_≤"
     },
-    "import": "from reals.Field.FieldLaws use not-lt_of_≤",
+    "imports": [
+      "from reals.Field.FieldLaws use not-lt_of_≤"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -839,16 +891,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "a0ad8707dc76cf237aaa85bee75022e41d3ec10ece42d8395252eb1389a380ab",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "not-≤_of_<"
     },
-    "import": "from reals.Field.FieldLaws use not-≤_of_<",
+    "imports": [
+      "from reals.Field.FieldLaws use not-≤_of_<"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -866,16 +920,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "8bd6e06ae4299a63bc66a50b20924ddf5949a47ab2f30b9990407a76d3fbf3a6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "≤_refl"
     },
-    "import": "from reals.Field.FieldLaws use ≤_refl",
+    "imports": [
+      "from reals.Field.FieldLaws use ≤_refl"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -894,16 +950,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "07f6e90dd174c492b9e177853788f24ad9c1a76ec4bf77909a2a4f42e20321f4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "≤_of_<"
     },
-    "import": "from reals.Field.FieldLaws use ≤_of_<",
+    "imports": [
+      "from reals.Field.FieldLaws use ≤_of_<"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -922,16 +980,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "cc5766b38cbb0aa9dda7ef67130d429d7bcdde3ee86f6723f2a3f667668370b0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "<_of_<_of_≤"
     },
-    "import": "from reals.Field.FieldLaws use <_of_<_of_≤",
+    "imports": [
+      "from reals.Field.FieldLaws use <_of_<_of_≤"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -950,16 +1010,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "eed651a5823408e9d666e322f5eb75a7a8e9998c44f9f453cec02a74fe7f9868",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "<_of_≤_of_<"
     },
-    "import": "from reals.Field.FieldLaws use <_of_≤_of_<",
+    "imports": [
+      "from reals.Field.FieldLaws use <_of_≤_of_<"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -977,16 +1039,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "4689b62d4436886cfdf16376cf392e8a234eb6a04baf7779e4e5f602be8a3ae6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "≤_trans"
     },
-    "import": "from reals.Field.FieldLaws use ≤_trans",
+    "imports": [
+      "from reals.Field.FieldLaws use ≤_trans"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1005,16 +1069,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "d60b905faefdc2964c6cbea7a48d0a75b1f47407db52adcac047789f1dc7ccc7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "≤_stable"
     },
-    "import": "from reals.Field.FieldLaws use ≤_stable",
+    "imports": [
+      "from reals.Field.FieldLaws use ≤_stable"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1033,16 +1099,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "6a7500d76104f92b0377fa662651b5057d4c356814628ee12856ce5ae786acf5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "≤_of_not-≤"
     },
-    "import": "from reals.Field.FieldLaws use ≤_of_not-≤",
+    "imports": [
+      "from reals.Field.FieldLaws use ≤_of_not-≤"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1062,16 +1130,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "01b1787a8545ee3f1744a9cff19ca8f19531c12ef2ec9b5e0c0e274b45722348",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "mul-zero"
     },
-    "import": "from reals.Field.FieldLaws use mul-zero",
+    "imports": [
+      "from reals.Field.FieldLaws use mul-zero"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1091,16 +1161,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "447b4f34335b205c550e4e9cefb730082c761e473cf4051ca17fe2ec86fe1966",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "mul-pos"
     },
-    "import": "from reals.Field.FieldLaws use mul-pos",
+    "imports": [
+      "from reals.Field.FieldLaws use mul-pos"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1120,16 +1192,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "37e456f4e5ba13f00b9443d0daf006a1dc7a2fed50935217024785d85a41a2b1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "mul_nonneg"
     },
-    "import": "from reals.Field.FieldLaws use mul_nonneg",
+    "imports": [
+      "from reals.Field.FieldLaws use mul_nonneg"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1151,16 +1225,18 @@
       "std.Logic.↔"
     ],
     "fingerprint": "defccb56adfebe39b4fe5a1b0f1038aba9811ee5fc0b67ad5a1360b532c735a2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "rat-lt"
     },
-    "import": "from reals.Field.FieldLaws use rat-lt",
+    "imports": [
+      "from reals.Field.FieldLaws use rat-lt"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1181,16 +1257,18 @@
       "reals.Rational.Rat.≤"
     ],
     "fingerprint": "94c141e544fa20438d7e8a57fbf59a05a813d169024bb68e6a85818e6be58ab9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "rat_mono"
     },
-    "import": "from reals.Field.FieldLaws use rat_mono",
+    "imports": [
+      "from reals.Field.FieldLaws use rat_mono"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1213,16 +1291,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "d2ffef348751cc3725bc6e9929e69a69e89e6548ea266bf8e61077f5af4d09ca",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "rat-pos"
     },
-    "import": "from reals.Field.FieldLaws use rat-pos",
+    "imports": [
+      "from reals.Field.FieldLaws use rat-pos"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1243,16 +1323,18 @@
       "reals.Rational.Rat.≤"
     ],
     "fingerprint": "0435178f78f4acb5aa3d8ed0ded377c2bdc24c4b8e432d00f54fcf4f1ed5f609",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "rat_reflects"
     },
-    "import": "from reals.Field.FieldLaws use rat_reflects",
+    "imports": [
+      "from reals.Field.FieldLaws use rat_reflects"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1271,16 +1353,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "a58959fc64994f678bfa59f37a1374d03e4d33fd87aaccc1fe643129592ea925",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "add_mono"
     },
-    "import": "from reals.Field.FieldLaws use add_mono",
+    "imports": [
+      "from reals.Field.FieldLaws use add_mono"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1301,16 +1385,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "c35970a6cb0985656d0bba02a5411db16bd9b806b4c235ba2b20d6c59ef7f27b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "mul-not-≤"
     },
-    "import": "from reals.Field.FieldLaws use mul-not-≤",
+    "imports": [
+      "from reals.Field.FieldLaws use mul-not-≤"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1330,16 +1416,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "6f999fe00d000e0ec4598f0428a01b01e7d600f4135baeec19ce74f44750ad2f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "max-eq_right"
     },
-    "import": "from reals.Field.FieldLaws use max-eq_right",
+    "imports": [
+      "from reals.Field.FieldLaws use max-eq_right"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1359,16 +1447,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "143a732aa68ca4bc28594d6ad0d614dda37bd79d715fa3de2cd4ceff32bcede5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "max-eq_left"
     },
-    "import": "from reals.Field.FieldLaws use max-eq_left",
+    "imports": [
+      "from reals.Field.FieldLaws use max-eq_left"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1388,16 +1478,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "62bbbca14473f48293839a885824e50f734d50e65e9b2f7c3218b84fd5f28283",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "min-eq_left"
     },
-    "import": "from reals.Field.FieldLaws use min-eq_left",
+    "imports": [
+      "from reals.Field.FieldLaws use min-eq_left"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1417,16 +1509,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "49860f67fdf5a82b3f16537817c70d8af7b3a8bb1a929a1453df636a6c86b0eb",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "min-eq_right"
     },
-    "import": "from reals.Field.FieldLaws use min-eq_right",
+    "imports": [
+      "from reals.Field.FieldLaws use min-eq_right"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1445,16 +1539,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "21ab969db84b28cffa40767b8f7518de6a10923ed2b9ed3c2187a942959735d5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "add_left_comm"
     },
-    "import": "from reals.Field.FieldLaws use add_left_comm",
+    "imports": [
+      "from reals.Field.FieldLaws use add_left_comm"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1473,16 +1569,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "05039e0a29892e59f3539d1d9b8297ab29301d8a163ff337725306d67d01ce2f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "mul_left_comm"
     },
-    "import": "from reals.Field.FieldLaws use mul_left_comm",
+    "imports": [
+      "from reals.Field.FieldLaws use mul_left_comm"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1502,16 +1600,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "5e32ada310acc3be9242dc8fbbc7fee69f26916fd9c306aabd525f190ec67c8c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "zero-add"
     },
-    "import": "from reals.Field.FieldLaws use zero-add",
+    "imports": [
+      "from reals.Field.FieldLaws use zero-add"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1531,16 +1631,18 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "9d1e1b85977d6b82e71036285f46aa2ba4640eee38bc29e0c8a033039c416d76",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "one-mul"
     },
-    "import": "from reals.Field.FieldLaws use one-mul",
+    "imports": [
+      "from reals.Field.FieldLaws use one-mul"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1560,16 +1662,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "375247f8185e1b057e6890ecd62e9295ed2cdb561c98128a005696457f84e231",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "zero-mul"
     },
-    "import": "from reals.Field.FieldLaws use zero-mul",
+    "imports": [
+      "from reals.Field.FieldLaws use zero-mul"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1589,16 +1693,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "92909854f478ab1be19e1dceeff865e43c42629e15a9fdb050d615d068947db5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "add-mul"
     },
-    "import": "from reals.Field.FieldLaws use add-mul",
+    "imports": [
+      "from reals.Field.FieldLaws use add-mul"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1617,16 +1723,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "e5b5b5e37aaf06265f48677466eeb9b8cfec186b5db5ca255aee0b0c02d55788",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "add_right_cancel"
     },
-    "import": "from reals.Field.FieldLaws use add_right_cancel",
+    "imports": [
+      "from reals.Field.FieldLaws use add_right_cancel"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1650,16 +1758,18 @@
       "reals.Solver.Poly.⊕"
     ],
     "fingerprint": "995a430dfeed130abf400b9867781b410bd1b1a14d75c1fe24a64b7d4f9dc55b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "fold-add"
     },
-    "import": "from reals.Field.FieldLaws use fold-add",
+    "imports": [
+      "from reals.Field.FieldLaws use fold-add"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1683,16 +1793,18 @@
       "reals.Solver.Poly.⊗"
     ],
     "fingerprint": "8f61967d9d7257dc316b415bcf790687b465c1af0998cb4a5575f21776fffb4f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "fold-mul"
     },
-    "import": "from reals.Field.FieldLaws use fold-mul",
+    "imports": [
+      "from reals.Field.FieldLaws use fold-mul"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1716,16 +1828,18 @@
       "reals.Solver.Poly.⊖"
     ],
     "fingerprint": "f70ed1d962d36fe377e5150469e5109ba1140aef1c2210d099791f35ae2f33dd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "fold-neg"
     },
-    "import": "from reals.Field.FieldLaws use fold-neg",
+    "imports": [
+      "from reals.Field.FieldLaws use fold-neg"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1749,16 +1863,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "799581fa85d24121126baefabfc0a53a925e026fe06369df6780fc926a8c0f3d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "fold-rat"
     },
-    "import": "from reals.Field.FieldLaws use fold-rat",
+    "imports": [
+      "from reals.Field.FieldLaws use fold-rat"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1786,16 +1902,18 @@
       "reals.Solver.Poly.⊖"
     ],
     "fingerprint": "1ef3b2c0305203b194c7558a6b4b4240d33d82e5295f961a209edcabc520080c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "fold-≤"
     },
-    "import": "from reals.Field.FieldLaws use fold-≤",
+    "imports": [
+      "from reals.Field.FieldLaws use fold-≤"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1816,16 +1934,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "73185a7a5582b669f420aa0c471b75b04ba0eefcc127630a6fad902e8efb8637",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.FieldLaws",
       "name": "<_of_gap"
     },
-    "import": "from reals.Field.FieldLaws use <_of_gap",
+    "imports": [
+      "from reals.Field.FieldLaws use <_of_gap"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1848,16 +1968,18 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "8db099994f59d605626e3336f253bd8377f494bf88b904c88ea1f723bf370f43",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "apart_of_mul"
     },
-    "import": "from reals.Field.RatField use apart_of_mul",
+    "imports": [
+      "from reals.Field.RatField use apart_of_mul"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1879,11 +2001,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "a93d87986d83ddc0bea5a7e007ef5f3dc1eef8e03b5419ac233aa06f1311cef4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.RatField.<_cotrans",
@@ -1901,16 +2023,18 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "b08e92f4ccf4c97552226e2c0f34870c775a76e682253dddb489716b76a64dcb",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "<_cotrans"
     },
-    "import": "from reals.Field.RatField use <_cotrans",
+    "imports": [
+      "from reals.Field.RatField use <_cotrans"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1930,16 +2054,18 @@
       "std.Logic.↔"
     ],
     "fingerprint": "1a9974c0e7b70cbb1211ff538544abf08701817df3d609e10650cb920b787e16",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "add-lt-add"
     },
-    "import": "from reals.Field.RatField use add-lt-add",
+    "imports": [
+      "from reals.Field.RatField use add-lt-add"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -1958,11 +2084,11 @@
       "reals.Rational.Rat.ℚ"
     ],
     "fingerprint": "d1675d3cd9f4542c41117e8e09bb158f163768ae84d9b06ff2db7a42282fb2fd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.RatField.back",
@@ -1978,11 +2104,11 @@
       "reals.Rational.Rat.ℚ"
     ],
     "fingerprint": "7471caa4ee5b2486b4515acce637668b9dd93614066c7d7ca5b72ecac210cd6c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.RatField.mul-lt-mul",
@@ -1999,16 +2125,18 @@
       "reals.Rational.Rat.ℚ"
     ],
     "fingerprint": "1c7c844356cdea7bcdfacf33a7f4e376a22adfc60feed105b78f88562fe9ebfe",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "mul-lt-mul"
     },
-    "import": "from reals.Field.RatField use mul-lt-mul",
+    "imports": [
+      "from reals.Field.RatField use mul-lt-mul"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2028,16 +2156,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "adb111c018076003446ea614ae2604e67f80eabded6670555b2c816397ca464e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "rat_self"
     },
-    "import": "from reals.Field.RatField use rat_self",
+    "imports": [
+      "from reals.Field.RatField use rat_self"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2058,16 +2188,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "84779a943c789c1997d155ae1259a8eea886666453d5394ef4eeed03daf2a3bc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "rat-add"
     },
-    "import": "from reals.Field.RatField use rat-add",
+    "imports": [
+      "from reals.Field.RatField use rat-add"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2088,16 +2220,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "914250a978bd4a6f0c13badd4d217a6e489598aa94b5adcbff15944447ad7bb6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "rat-mul"
     },
-    "import": "from reals.Field.RatField use rat-mul",
+    "imports": [
+      "from reals.Field.RatField use rat-mul"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2118,16 +2252,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "d5b6d00f91a856899f0d62bb470cc26eddf954148d0060b590d36d1432e0e49f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "rat-neg"
     },
-    "import": "from reals.Field.RatField use rat-neg",
+    "imports": [
+      "from reals.Field.RatField use rat-neg"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2148,16 +2284,18 @@
       "std.Logic.↔"
     ],
     "fingerprint": "14cee765d9ff108bbf468d5e8bdfd4f03f251209bb30a10acaa08f30eeec3786",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "rat-lt"
     },
-    "import": "from reals.Field.RatField use rat-lt",
+    "imports": [
+      "from reals.Field.RatField use rat-lt"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2178,16 +2316,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "b6783dd5dc46bc09ff39ce9d4816b65c6ae1b5b5935f79afaa230003b4b4a90e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "rat-le"
     },
-    "import": "from reals.Field.RatField use rat-le",
+    "imports": [
+      "from reals.Field.RatField use rat-le"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2207,16 +2347,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "0b21f61795a161b92aa964e262419a77312e4be3894b71722462097218765c36",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "rat-rat"
     },
-    "import": "from reals.Field.RatField use rat-rat",
+    "imports": [
+      "from reals.Field.RatField use rat-rat"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2237,16 +2379,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "caca237b374d564e7bcbc42f4cd75127f30f774a30a6c29da9866cf0978cd419",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "rat-sub"
     },
-    "import": "from reals.Field.RatField use rat-sub",
+    "imports": [
+      "from reals.Field.RatField use rat-sub"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2268,16 +2412,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "4c4f192f2c847edc28690f1a72bf8820c1a83dd9e3eb3e399b429a14e6e4874e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "rat-^"
     },
-    "import": "from reals.Field.RatField use rat-^",
+    "imports": [
+      "from reals.Field.RatField use rat-^"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2298,16 +2444,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "6c55fc1121c261edcdb4f5f85a64017eefbdc055e396abbf81c57c23fb4c92b6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "rat-max"
     },
-    "import": "from reals.Field.RatField use rat-max",
+    "imports": [
+      "from reals.Field.RatField use rat-max"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2328,16 +2476,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "7bbc961dd0137ca38c72c996d64aa37637f8b43c40b178abe20915a90700aff4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "rat-min"
     },
-    "import": "from reals.Field.RatField use rat-min",
+    "imports": [
+      "from reals.Field.RatField use rat-min"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2358,16 +2508,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "c9a29d096e6936f6cc17baa49c22c32a45123cef12b737dfd32f11fbe16cbf99",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "rat-abs"
     },
-    "import": "from reals.Field.RatField use rat-abs",
+    "imports": [
+      "from reals.Field.RatField use rat-abs"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2388,16 +2540,18 @@
       "std.Logic.↔"
     ],
     "fingerprint": "accdffddca498b5b4bdb502efa0b1fe632d513096c3407f3a00d13b72d576e98",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "rat-#"
     },
-    "import": "from reals.Field.RatField use rat-#",
+    "imports": [
+      "from reals.Field.RatField use rat-#"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2420,16 +2574,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "75a4b0d1b11c431bb9163d31e8b90379a545eb93bf3e71838b6cd8defd853285",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "rat-inv"
     },
-    "import": "from reals.Field.RatField use rat-inv",
+    "imports": [
+      "from reals.Field.RatField use rat-inv"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2451,16 +2607,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "56e7fd3d2c562c33f7eb0a0509b2b5324bcba57ff784c33b7369b47eaae9378d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "rat-sum"
     },
-    "import": "from reals.Field.RatField use rat-sum",
+    "imports": [
+      "from reals.Field.RatField use rat-sum"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2481,16 +2639,18 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "53e896ffa79edcce0a3237d72d193d49b53289e4444ae8c5658af755cf03b98a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "rat-≤±"
     },
-    "import": "from reals.Field.RatField use rat-≤±",
+    "imports": [
+      "from reals.Field.RatField use rat-≤±"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2512,11 +2672,11 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "36a510714eabfbe3530f62aa59a850191827b0c82fdeff29fe57c10653129a43",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.RatField.Converges-rat",
@@ -2535,16 +2695,18 @@
       "std.Logic.↔"
     ],
     "fingerprint": "a439c62b89259460b071a35ae2082658926b79e5e93d94786bd491bb3cbff297",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "Converges-rat"
     },
-    "import": "from reals.Field.RatField use Converges-rat",
+    "imports": [
+      "from reals.Field.RatField use Converges-rat"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2566,16 +2728,18 @@
       "std.Logic.↔"
     ],
     "fingerprint": "974de3cc9cf4b4541152e35f8e3afe5260e0bc57a5e60a74cda62985d420c782",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.RatField",
       "name": "Cauchy-rat"
     },
-    "import": "from reals.Field.RatField use Cauchy-rat",
+    "imports": [
+      "from reals.Field.RatField use Cauchy-rat"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2594,16 +2758,18 @@
       "ℓ"
     ],
     "fingerprint": "42450ab63a9e8a75bb5bdaf540202a4f28fcf39414b08570219735b93f0afc83",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sequence",
       "name": "Converges-const"
     },
-    "import": "from reals.Field.Sequence {ℓ} use Converges-const",
+    "imports": [
+      "from reals.Field.Sequence {ℓ} use Converges-const"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2624,16 +2790,18 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "171d90fee37b0f169e32af4ea9b7d7c27e4457c9a8201b5fa3eeab3446a4141f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sequence",
       "name": "Converges-add"
     },
-    "import": "from reals.Field.Sequence {ℓ} use Converges-add",
+    "imports": [
+      "from reals.Field.Sequence {ℓ} use Converges-add"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2657,11 +2825,11 @@
       "reals.Field.Size.≤±"
     ],
     "fingerprint": "06de2f6701be826ae1b8e94851bb85e1195c4ff96ace42e5aa335115eb596907",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sequence.Converges-neg",
@@ -2679,16 +2847,18 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "e3a4b97f2d4d74981d2b5ac56dbcb05ee9ddd65e61f87e85033deb9d8b4903cf",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sequence",
       "name": "Converges-neg"
     },
-    "import": "from reals.Field.Sequence {ℓ} use Converges-neg",
+    "imports": [
+      "from reals.Field.Sequence {ℓ} use Converges-neg"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2709,11 +2879,11 @@
       "reals.Field.Size.≤±"
     ],
     "fingerprint": "d42434705d92594175d1cfddd2e5e07fb12b9caa0ca6df2ed3c67681dea3cdf3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sequence.Converges-sub",
@@ -2731,16 +2901,18 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "e62433fc44677ff0d6bb2120e87cbf5fcdb4e773a307d7fc2a280a388e1f5753",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sequence",
       "name": "Converges-sub"
     },
-    "import": "from reals.Field.Sequence {ℓ} use Converges-sub",
+    "imports": [
+      "from reals.Field.Sequence {ℓ} use Converges-sub"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2761,16 +2933,18 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "20d7e67cd45bc64c67c06506a71827f266220e0cda2c43e13e3fe91e180116c0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sequence",
       "name": "Converges-later"
     },
-    "import": "from reals.Field.Sequence {ℓ} use Converges-later",
+    "imports": [
+      "from reals.Field.Sequence {ℓ} use Converges-later"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2791,16 +2965,18 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "995ca147083361a4999397ec51869d99dbec2af9bf2368c4f52295c24919638a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sequence",
       "name": "Converges-shift"
     },
-    "import": "from reals.Field.Sequence {ℓ} use Converges-shift",
+    "imports": [
+      "from reals.Field.Sequence {ℓ} use Converges-shift"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2821,16 +2997,18 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "b6bb513c6d8fae062a79915307cfcf4ca4c62b48449771433fbc3d2ceee8e21a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sequence",
       "name": "Converges-of_tail"
     },
-    "import": "from reals.Field.Sequence {ℓ} use Converges-of_tail",
+    "imports": [
+      "from reals.Field.Sequence {ℓ} use Converges-of_tail"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2852,16 +3030,18 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "3061d4b0ddf01fbaafed31bcb2015501c7b524f86e08beadd2f026a67af5b63b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sequence",
       "name": "squeeze"
     },
-    "import": "from reals.Field.Sequence {ℓ} use squeeze",
+    "imports": [
+      "from reals.Field.Sequence {ℓ} use squeeze"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -2882,11 +3062,11 @@
       "reals.Field.Size.≤±"
     ],
     "fingerprint": "ea7d48d10488923b84526f2911ee162272120c7412e770910319f96339a6a826",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sequence.powers_fall",
@@ -2910,11 +3090,11 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "c188c081f519b6c5e40f05744486cb4f4d565f774a64ca81e1ef82f1e8a98f5d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sequence.base",
@@ -2935,11 +3115,11 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "3c1c22d2663c22616ed77ccf743220da5a6b02ac242db0660d19920d1d511cf1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sequence.step",
@@ -2960,11 +3140,11 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "2c6059451f528c75a4f53c3d53a9b7666d441c18791a4450fc504a54fdf6cd10",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sequence.Converges-unit_fraction",
@@ -2984,16 +3164,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "cc4da3694986f3a67fb4b829dc8c035b34460cb38a9ba9cbc86bcc1acd41b5e1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sequence",
       "name": "Converges-unit_fraction"
     },
-    "import": "from reals.Field.Sequence {ℓ} use Converges-unit_fraction",
+    "imports": [
+      "from reals.Field.Sequence {ℓ} use Converges-unit_fraction"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3015,11 +3197,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "ca1c77c8ba1d2f81fdf7fc0dfef0a069baad3b8fa756ebea2b7e40fdaf1840f5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sequence.Converges-within",
@@ -3045,16 +3227,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "a3ec5c20eb4f49690e36e3a5b8752cd09f2b51cf1d972b5a53cfe1c7fa7c8888",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sequence",
       "name": "Converges-within"
     },
-    "import": "from reals.Field.Sequence {ℓ} use Converges-within",
+    "imports": [
+      "from reals.Field.Sequence {ℓ} use Converges-within"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3078,11 +3262,11 @@
       "reals.Field.Size.≤±"
     ],
     "fingerprint": "1707a5d51e580395b901f263e711bb6c8a12fd100dde10346bce6f619bc53400",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sequence.late",
@@ -3108,11 +3292,11 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "ff1d316bcc8c8f3cf99527a7ece376a6bd59b04d2827e8e160ca24d16af9c4e8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sequence.Converges-unique",
@@ -3131,16 +3315,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "bbada4b00b4d89b43ab376d47de3053b5ee65fd690b46d5a4f627325e8b9d173",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sequence",
       "name": "Converges-unique"
     },
-    "import": "from reals.Field.Sequence {ℓ} use Converges-unique",
+    "imports": [
+      "from reals.Field.Sequence {ℓ} use Converges-unique"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3162,11 +3348,11 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "0b589d42f47ae8f8ba937cb576d9410ceb5302192a7ad742fb0833ee61433083",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sequence.below",
@@ -3185,11 +3371,11 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "8f2b2c6cee5ed126b771ca06d3be1b302a5510023b8f03fefcb4300c3acd97ee",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sequence.Converges-le",
@@ -3208,16 +3394,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "d73cb712f3bc7befa276db1ac8f4fcfc1aceea054c907034808abf8669c889be",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sequence",
       "name": "Converges-le"
     },
-    "import": "from reals.Field.Sequence {ℓ} use Converges-le",
+    "imports": [
+      "from reals.Field.Sequence {ℓ} use Converges-le"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3242,11 +3430,11 @@
       "reals.Field.Size.≤±"
     ],
     "fingerprint": "21524f2534cfc7cfc2a97809d3e0b03025cdf01ecd8ced129a3ee524508a0908",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sequence.Converges-mul",
@@ -3265,16 +3453,18 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "9e5d124af613484a4d3e41bbbe0cf43c798ba88f4404b632fbe002d8d6b3ec26",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sequence",
       "name": "Converges-mul"
     },
-    "import": "from reals.Field.Sequence {ℓ} use Converges-mul",
+    "imports": [
+      "from reals.Field.Sequence {ℓ} use Converges-mul"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3297,11 +3487,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "c73778ffbced4be98c980ae8d8a3e11c9d4567ac548eb747cc20611037df373a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sequence.gather",
@@ -3322,11 +3512,11 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "567fad5a97e889dfa79d8ecc4b1c3f8c7a6c7a401e9dd8e9335141d1e075c1f9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sequence.Converges-^",
@@ -3348,16 +3538,18 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "ce843de4395030b67c4900842420f6c73a65a41964899e74999fac965685a519",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sequence",
       "name": "Converges-^"
     },
-    "import": "from reals.Field.Sequence {ℓ} use Converges-^",
+    "imports": [
+      "from reals.Field.Sequence {ℓ} use Converges-^"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3379,11 +3571,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "4794b298b1376415db272b2118013b73fd2af3bfc0ad055c33355ea35604e437",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sequence.small",
@@ -3405,11 +3597,11 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "3951b6f91d7967508a57f2a284836a78915d0ae897f686d520aadf97770a2dc3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sequence.limit_prop",
@@ -3429,16 +3621,18 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "6a001d2401bbb999733c26d266db37cc0d53fbfca12252a3a276e117a8fe74cb",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sequence",
       "name": "limit_prop"
     },
-    "import": "from reals.Field.Sequence {ℓ} use limit_prop",
+    "imports": [
+      "from reals.Field.Sequence {ℓ} use limit_prop"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3459,16 +3653,18 @@
       "ℓ"
     ],
     "fingerprint": "8f5a324f55fb42dd11ed144fa3475b02bbbb317827a7a3d03f6b9a0e19828ac8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sequence",
       "name": "Complete_prop"
     },
-    "import": "from reals.Field.Sequence {ℓ} use Complete_prop",
+    "imports": [
+      "from reals.Field.Sequence {ℓ} use Complete_prop"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3491,16 +3687,18 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "6e277add2864a0cb0f0b68b0efd4a2f3b3cf0034e79b647d8e9892b3998e200c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sequence",
       "name": "Converges-lim"
     },
-    "import": "from reals.Field.Sequence {ℓ} use Converges-lim",
+    "imports": [
+      "from reals.Field.Sequence {ℓ} use Converges-lim"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3520,16 +3718,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "3cb539ebbc54f3fd6775088095cababa5126f158cd219060ad00f4567d429337",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≤_of_≡"
     },
-    "import": "from reals.Field.Size {ℓ} use ≤_of_≡",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≤_of_≡"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3549,16 +3749,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "715cc14a52fbedf43292f392edbdb98b4f327ed4eda4ac6ca5f199cec8b7f605",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≡_stable"
     },
-    "import": "from reals.Field.Size {ℓ} use ≡_stable",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≡_stable"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3578,16 +3780,18 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "5324d72ab32252e5c76b07a48afbefb39e79430950d3a30f788b103cc749c83e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≤±_stable"
     },
-    "import": "from reals.Field.Size {ℓ} use ≤±_stable",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≤±_stable"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3608,16 +3812,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "75b8746ee9b76a74c8497dfe9ac4638b266da23739d5fbfc35223e2702bb4035",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≤±_nonneg"
     },
-    "import": "from reals.Field.Size {ℓ} use ≤±_nonneg",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≤±_nonneg"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3638,16 +3844,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "9e33fdfeb4dafad2201c507b2c9bc36cffef5515934f62598e3f10aaf56f763a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≤±_self"
     },
-    "import": "from reals.Field.Size {ℓ} use ≤±_self",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≤±_self"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3667,16 +3875,18 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "6b8f309be072dce8fc58ee0a98780dc2b9cdfcbde1642c9eb9bf15c264a7de46",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≤±_more"
     },
-    "import": "from reals.Field.Size {ℓ} use ≤±_more",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≤±_more"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3696,16 +3906,18 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "7763130c9ec825df793f4a987396f0aa690c8fe6874f37657ecf3864d02cab9c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≤±-add"
     },
-    "import": "from reals.Field.Size {ℓ} use ≤±-add",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≤±-add"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3725,16 +3937,18 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "840adf467cf89d9f63b3ddc1d7f66f1bfebadade9da397575038d2f66275376d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≤±-neg"
     },
-    "import": "from reals.Field.Size {ℓ} use ≤±-neg",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≤±-neg"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3754,16 +3968,18 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "a391b976a68d5ee3fa0bcd8482003ade3d391f7abf14adf3dee5d519b09c1aa0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≤±-mul"
     },
-    "import": "from reals.Field.Size {ℓ} use ≤±-mul",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≤±-mul"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3783,16 +3999,18 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "a5123052f31460dbfee9b8cec0f7b42ae3b79978ac03c7e3169d50b87e538272",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≤±-abs"
     },
-    "import": "from reals.Field.Size {ℓ} use ≤±-abs",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≤±-abs"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3812,11 +4030,11 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "ed49ac5de6af9245673319aad2f4f180de3cd07680080708a41485e474fc6744",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Size.abs-≤",
@@ -3834,16 +4052,18 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "df18a3601bb2ed268633ea75d20e1430ea90fcc22770ff51549b0c554f08bac4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "abs-≤"
     },
-    "import": "from reals.Field.Size {ℓ} use abs-≤",
+    "imports": [
+      "from reals.Field.Size {ℓ} use abs-≤"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3863,11 +4083,11 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "51b63df21f771238824ac28c2e07364bfaa4d17fff1ce21f8efd1eba5f7db659",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Size.≤±_of_abs-≤",
@@ -3885,16 +4105,18 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "88722f98879319d89a451ead51a764d60e81b34aef2f255d7e71dcb6041fd801",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≤±_of_abs-≤"
     },
-    "import": "from reals.Field.Size {ℓ} use ≤±_of_abs-≤",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≤±_of_abs-≤"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3916,16 +4138,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "d021c081864ba048fc1df7dc078c2c70bd51584f4aef840a39e4cabbba48a3c1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≤±-sub_self"
     },
-    "import": "from reals.Field.Size {ℓ} use ≤±-sub_self",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≤±-sub_self"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3945,16 +4169,18 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "a49cf8c4b87b57284ad13d9cac46ed94e9a9f81b260cf33edbf720e07e87a0a3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≤±-sub_comm"
     },
-    "import": "from reals.Field.Size {ℓ} use ≤±-sub_comm",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≤±-sub_comm"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -3977,16 +4203,18 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "e8b36436781ec9c55bb6d7ef7702b1d922a2906e24940294c8d4acdea96029f0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≤±_of_halves"
     },
-    "import": "from reals.Field.Size {ℓ} use ≤±_of_halves",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≤±_of_halves"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4008,16 +4236,18 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "2e17ce161b369b0908c8644f328d9bea489cda2e6dc1ab50c32ff0b7380e5902",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≤±_of_≤-add"
     },
-    "import": "from reals.Field.Size {ℓ} use ≤±_of_≤-add",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≤±_of_≤-add"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4038,16 +4268,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "ef3a3e3be0ac4abf8a33705486d0d336b6170c2a720e5bd3eb759f2f1a0e6969",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≤_of_sub_nonpos"
     },
-    "import": "from reals.Field.Size {ℓ} use ≤_of_sub_nonpos",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≤_of_sub_nonpos"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4068,16 +4300,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "9d998b5b338e9b8f18efa9bbb3b824525b5840403516152a4c98f1cf6a6429b6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "sub-add-≤"
     },
-    "import": "from reals.Field.Size {ℓ} use sub-add-≤",
+    "imports": [
+      "from reals.Field.Size {ℓ} use sub-add-≤"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4099,16 +4333,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "e922a54a4f743e4b0d7d63f439f830504848a9950aa63d688590e7d26320be55",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "neg-add-≤"
     },
-    "import": "from reals.Field.Size {ℓ} use neg-add-≤",
+    "imports": [
+      "from reals.Field.Size {ℓ} use neg-add-≤"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4131,16 +4367,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "4d515e1b092d70200bd5b986a72c26fb1464d94f79e783cc02c81bd3fe024dea",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "not-≤-sub"
     },
-    "import": "from reals.Field.Size {ℓ} use not-≤-sub",
+    "imports": [
+      "from reals.Field.Size {ℓ} use not-≤-sub"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4161,16 +4399,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "1d8e0ac6fca0ce6be26c681539e0231abb3caad1addbc28d50918e798092fc66",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "eq-zero_of_neg"
     },
-    "import": "from reals.Field.Size {ℓ} use eq-zero_of_neg",
+    "imports": [
+      "from reals.Field.Size {ℓ} use eq-zero_of_neg"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4191,16 +4431,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "449439bec56413eb188624109616356e7b50ec4881e79f7afe1989e9a27d8b5f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "add_nonneg"
     },
-    "import": "from reals.Field.Size {ℓ} use add_nonneg",
+    "imports": [
+      "from reals.Field.Size {ℓ} use add_nonneg"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4220,16 +4462,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "a08e15b8aa2ec4178ef4c95b7af37325b50e6347155872cbf48a6b947bcc27e2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "add-le-add"
     },
-    "import": "from reals.Field.Size {ℓ} use add-le-add",
+    "imports": [
+      "from reals.Field.Size {ℓ} use add-le-add"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4250,16 +4494,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "6e52a7ec1c8e8034228244350bd851e1ed8425a585e3ae8bd5d098a87f2e9af9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "mul-neg"
     },
-    "import": "from reals.Field.Size {ℓ} use mul-neg",
+    "imports": [
+      "from reals.Field.Size {ℓ} use mul-neg"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4280,16 +4526,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "5ef9680b93fd52d28a4a4cb83ee6a051e0564839d8e9bb3bab6ecfa3c915302b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "neg-mul"
     },
-    "import": "from reals.Field.Size {ℓ} use neg-mul",
+    "imports": [
+      "from reals.Field.Size {ℓ} use neg-mul"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4310,16 +4558,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "b317e143b92269a362ff802e1573d339af592f9e422b44c33b4bf95250cbef22",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "mul-sub"
     },
-    "import": "from reals.Field.Size {ℓ} use mul-sub",
+    "imports": [
+      "from reals.Field.Size {ℓ} use mul-sub"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4340,16 +4590,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "71de4c453b7a7fb0580ff7b205d7c05372db778a97e903b584a6323ccf18f7f6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "square_nonneg"
     },
-    "import": "from reals.Field.Size {ℓ} use square_nonneg",
+    "imports": [
+      "from reals.Field.Size {ℓ} use square_nonneg"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4369,16 +4621,18 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "1ebd2c0e08dff47945e5f4a96f72b7fe9027ec7d1f96994db34d1592b0f69a60",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≤±-square"
     },
-    "import": "from reals.Field.Size {ℓ} use ≤±-square",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≤±-square"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4400,16 +4654,18 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "fea21e97a4044ab7e767ed9ce9f824e19267fcaf9ddcd5f473c0f9d654c5fe4b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≤±-one_plus_square"
     },
-    "import": "from reals.Field.Size {ℓ} use ≤±-one_plus_square",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≤±-one_plus_square"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4430,16 +4686,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "3f21196afcdb11b5076df11c4f09acd658a57fbe3239c26a2d098772e705e8b6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≤±-zero"
     },
-    "import": "from reals.Field.Size {ℓ} use ≤±-zero",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≤±-zero"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4460,16 +4718,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "b10f9e057d186bfb93750ab8e9fde369f95e38f248d84796fe299315b667d49e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "mul_mono"
     },
-    "import": "from reals.Field.Size {ℓ} use mul_mono",
+    "imports": [
+      "from reals.Field.Size {ℓ} use mul_mono"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4491,16 +4751,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "c6df0ab3dc12dea0ae0f59db1a95980d471b36b83262d90c38365b095543b86a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "mul_cancel"
     },
-    "import": "from reals.Field.Size {ℓ} use mul_cancel",
+    "imports": [
+      "from reals.Field.Size {ℓ} use mul_cancel"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4522,16 +4784,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "12e455472a8bfc5174ecbc7fea05127c77e64de64778975ca71815b64c7dfa84",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≤±_cancel"
     },
-    "import": "from reals.Field.Size {ℓ} use ≤±_cancel",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≤±_cancel"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4552,16 +4816,18 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "c8473d252cd7252eafff6a9f6ac699801b56e06c163062673aee8f026a4c446b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "zero-≤-one"
     },
-    "import": "from reals.Field.Size {ℓ} use zero-≤-one",
+    "imports": [
+      "from reals.Field.Size {ℓ} use zero-≤-one"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4583,16 +4849,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "2f7aeb6da1d6e35c7a3bcc60895a40cf293415f076c580fbf148a85062b6df9b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "^_nonneg"
     },
-    "import": "from reals.Field.Size {ℓ} use ^_nonneg",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ^_nonneg"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4613,16 +4881,18 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "64cac097ab042a3f86d65b0a3e85849bdf5dda33f0d25eda2b5b69049cac4880",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≤±-^"
     },
-    "import": "from reals.Field.Size {ℓ} use ≤±-^",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≤±-^"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4645,16 +4915,18 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "a12ea47d5497597c61715d67693bbb7676c2bcae803209056aedb17779759dd8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "^-le-one"
     },
-    "import": "from reals.Field.Size {ℓ} use ^-le-one",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ^-le-one"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4677,16 +4949,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "384cb79cd6a809caa8c84fd14d1b9e4dc516a528737663c62112c9d9d77190dd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "^-add"
     },
-    "import": "from reals.Field.Size {ℓ} use ^-add",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ^-add"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4709,16 +4983,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "f100a2c1b58eb2115632a8e3892cac1ef8a98aa0870e6453680de56655aba059",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "whole-add"
     },
-    "import": "from reals.Field.Size {ℓ} use whole-add",
+    "imports": [
+      "from reals.Field.Size {ℓ} use whole-add"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4741,16 +5017,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "88acd10ff4db6dc8c7854ba99634278acaa8df8076041f9a561be83b44937484",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "whole-mul"
     },
-    "import": "from reals.Field.Size {ℓ} use whole-mul",
+    "imports": [
+      "from reals.Field.Size {ℓ} use whole-mul"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4774,16 +5052,18 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "a7bea313cbfe17fd4a2e6f9d5c5199947d77112274de4000ff68fee365310ff9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "whole-suc"
     },
-    "import": "from reals.Field.Size {ℓ} use whole-suc",
+    "imports": [
+      "from reals.Field.Size {ℓ} use whole-suc"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4805,16 +5085,18 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "c62128dac4befaa910df5e95be649deab97d96d56538f8883422ccf0c19a0269",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "whole_mono"
     },
-    "import": "from reals.Field.Size {ℓ} use whole_mono",
+    "imports": [
+      "from reals.Field.Size {ℓ} use whole_mono"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4836,16 +5118,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "04a46bca322406eb90bb4859848b541a249888c327fa675984f0e215fcb167fd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "whole_nonneg"
     },
-    "import": "from reals.Field.Size {ℓ} use whole_nonneg",
+    "imports": [
+      "from reals.Field.Size {ℓ} use whole_nonneg"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4868,16 +5152,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "eb8e8f519ce2dd4712ff35ea1a90af96663f4781651f679d61f6b53db862e4fb",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "whole-pos"
     },
-    "import": "from reals.Field.Size {ℓ} use whole-pos",
+    "imports": [
+      "from reals.Field.Size {ℓ} use whole-pos"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4898,16 +5184,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "a5ab66071ded94bc00b04ba76231be2cfd5b193db78e5295407fb7196404b333",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "½-pos"
     },
-    "import": "from reals.Field.Size {ℓ} use ½-pos",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ½-pos"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4928,16 +5216,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "3162f64e6883f4d4a285a01f1b5b92959ef0d4320a99d0521f3bf9bac7fc58d6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "½_nonneg"
     },
-    "import": "from reals.Field.Size {ℓ} use ½_nonneg",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ½_nonneg"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -4962,11 +5252,11 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "144da8e0e14ed4af25f32935763bf35b0921cfcfd71dedaf669d3d8d7de9e415",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Size.halves_fall",
@@ -4989,16 +5279,18 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "7cbb67dc0c96e4a85594a806506eadf33ec539764f3e8f104fc4c7c4db6fbd63",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "halves_fall"
     },
-    "import": "from reals.Field.Size {ℓ} use halves_fall",
+    "imports": [
+      "from reals.Field.Size {ℓ} use halves_fall"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5020,16 +5312,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "d3b32313599316252b32b43b1a3ac18d4d5aeba5b61a72198abaf5f4cc368927",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "^_mono"
     },
-    "import": "from reals.Field.Size {ℓ} use ^_mono",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ^_mono"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5052,16 +5346,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "575dc1704c09e6806d04476a706f834ca03309d352dc2f93c312d439441e1cd0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "whole-^"
     },
-    "import": "from reals.Field.Size {ℓ} use whole-^",
+    "imports": [
+      "from reals.Field.Size {ℓ} use whole-^"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5087,16 +5383,18 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "9548fa1a75f76ea7b234c6a747799c5bee18dc875ffbe19817474a230a0f2e30",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "bernoulli"
     },
-    "import": "from reals.Field.Size {ℓ} use bernoulli",
+    "imports": [
+      "from reals.Field.Size {ℓ} use bernoulli"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5119,11 +5417,11 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "89f78960e51436797f85a3d1308154a8e829d3e158b6c31bcdd6147dd7b090f8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Size.step",
@@ -5144,11 +5442,11 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "3173aee4dc9cc68520c38beab382da414ec48345da8bf9bdabae9b52015f4228",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Size.≤_of_small",
@@ -5170,16 +5468,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "8c934bdfaeae60d7556c14162f2e0120bb299248dd65e0c9aaa8f1e4fce66c21",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "≤_of_small"
     },
-    "import": "from reals.Field.Size {ℓ} use ≤_of_small",
+    "imports": [
+      "from reals.Field.Size {ℓ} use ≤_of_small"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5204,16 +5504,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "339986bbc54b7d841a643e7101b75a22df2cefa0ae59ba71b314f08efeb67bed",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "below_whole"
     },
-    "import": "from reals.Field.Size {ℓ} use below_whole",
+    "imports": [
+      "from reals.Field.Size {ℓ} use below_whole"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5241,16 +5543,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "e19fa775622a3b6d856c987362727db45d2a0ce9ae9d8e41ab29fdc74b538a05",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "part"
     },
-    "import": "from reals.Field.Size {ℓ} use part",
+    "imports": [
+      "from reals.Field.Size {ℓ} use part"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5272,11 +5576,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "9742524af1cf81e7d884f484a819e85ccc38cdb894cd3054211e654382093bff",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Size.halves_pass",
@@ -5302,16 +5606,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "00752a1cbc5cb3800e34bee8c39315bb610a668e06299fc08e237d881e31c625",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "halves_pass"
     },
-    "import": "from reals.Field.Size {ℓ} use halves_pass",
+    "imports": [
+      "from reals.Field.Size {ℓ} use halves_pass"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5334,11 +5640,11 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "f489bff5b8bcbe4bab69b6ca0cf84ff5132a833268b0c859673737f4f557de3f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Size.below_halves",
@@ -5360,16 +5666,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "8791912185122a064604e66ece572a0a4618ca664103173d68600b78e72ca37a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Size",
       "name": "below_halves"
     },
-    "import": "from reals.Field.Size {ℓ} use below_halves",
+    "imports": [
+      "from reals.Field.Size {ℓ} use below_halves"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5391,11 +5699,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "9af72b5a382f900d94290ad92bed7fa89f0043cfd3dcae2312e4ae72d4586aca",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.product",
@@ -5412,11 +5720,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "b96bbc9934a8fe7cf7f5f316e181fffb3c1f399346e2c8da80f66faed79a38ee",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.products",
@@ -5434,11 +5742,11 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "9e9814350a5729aec8f5824e25721aa15684a68ab9910b186168656f8b9043ee",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.by_a_square",
@@ -5455,11 +5763,11 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "f97aa64109c0a4cf012fbc19b7d1197a018ccb630e35997efd9be0803376c5e0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.two_sided",
@@ -5476,11 +5784,11 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "a61b5c4435febb50054173cbc71d77d8119747795373a4e014aa547999d9da68",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.no_fact",
@@ -5497,11 +5805,11 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "bd4e7b43baf0c29c1228bdc7091641a2e10f76fa017831029fd4082cc8484496",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.cancel",
@@ -5518,11 +5826,11 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "e241c68253eec7c89ef410c523b75ebbe074fc4f9e48ee1282af6041836e505f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.cancel_inv",
@@ -5541,11 +5849,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "b30b3a5d69b206c8d01d814f965994270d7d7fa8d410802b21e5c53eb6139a7a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.atoms",
@@ -5563,11 +5871,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "e8e41e46bcf118e41f102513085e4b241b4c2e1ecbc6daed3ce4d559e08e5d35",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.power",
@@ -5587,11 +5895,11 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "655d6a4fdf3a452d15cc4f331ffeb56d4d6787c325e897614d09dd3895bf8496",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.weak",
@@ -5609,11 +5917,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "c36c6eb5f73405ca7955b0fbf2e36d979640a52193882bbc2690bb5dcab0fd11",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.from_<",
@@ -5632,11 +5940,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "d5579a209cb5ba39e70a6a97dc1f011317d41f7284cca49e1a85a2e4f79ab1f6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.middle",
@@ -5654,11 +5962,11 @@
       "reals.Field.CompleteField.½"
     ],
     "fingerprint": "d1c1479170f94348c395d045566526dc1739fd79c3bbd1d590e4acc418a9ad96",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.grows",
@@ -5676,11 +5984,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "d5f40519e83069698f5ceef973b665d7865ef37423a298e15559f1d0ad5da4fa",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.sorted",
@@ -5696,11 +6004,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "93a36008dacf4901c560c65d6d0b892ab9cc80ce63d4f6b17f5343d7d7410a24",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.closed",
@@ -5719,11 +6027,11 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "67ef053187fb3d429a8fec7faab6cf66e66d91cd452627744cc20da29595f4f2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.closed_≤",
@@ -5742,11 +6050,11 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "676645c06eb1e688d00efb8b43cac969cb76e7c8e271854e9a3527e3b250c3ed",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.closed_<",
@@ -5764,11 +6072,11 @@
       "reals.Field.CompleteField.½"
     ],
     "fingerprint": "24ab6d87b086bf174d160ba71348b72b72479bc9cf3383c947d4966a42e6f595",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.long_power",
@@ -5787,11 +6095,11 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "e07d7115be97d1de02d9caa064f146c8d44dffe76c8b5a96c516349b381d0a35",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.count",
@@ -5810,11 +6118,11 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "3506d30a94c2564a78e0f24faa02c3e7c2e327aac4508132e674c5cba2b8543a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.at_ℚ",
@@ -5831,11 +6139,11 @@
       "reals.Rational.Rat.ℚ"
     ],
     "fingerprint": "16b094450f9b54253595e867ddbe26c068e094351c7b509e117948324ff06769",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.step_up",
@@ -5853,11 +6161,11 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "b753d9553820ddf02f4f00f21d067779ec0cf7edf86a650d89523401500b149c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.go",
@@ -5874,11 +6182,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "5a15e418a64569d317f4ee3f2da1acc1a8fa5d77b481c9d3730578f2908259e2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Solve.sixths",
@@ -5894,11 +6202,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "d35d2fe56d6982c3e95249f8af598f35e44e576d71de86d23877eb58214c3c90",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Stable.¬_stable",
@@ -5913,16 +6221,18 @@
       "¬"
     ],
     "fingerprint": "89b6b886d5892a24ae63b434550b47c5bd84ec3d2d785ac9a05e9b3e4e932ac9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Stable",
       "name": "¬_stable"
     },
-    "import": "from reals.Field.Stable use ¬_stable",
+    "imports": [
+      "from reals.Field.Stable use ¬_stable"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5945,16 +6255,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "649741c2a9b168f100eb340d1e55f54afba56079a5ec17a41fe55fefc43d4c28",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "whole-suc-pos"
     },
-    "import": "from reals.Field.Strict {ℓ} use whole-suc-pos",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use whole-suc-pos"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -5975,16 +6287,18 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "28edbb07f042d1bda6ed3b16d9ced978dd0badcc7cc45b105859ee9494f95855",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "zero-lt-one"
     },
-    "import": "from reals.Field.Strict {ℓ} use zero-lt-one",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use zero-lt-one"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6004,16 +6318,18 @@
       "ℓ"
     ],
     "fingerprint": "4a6303ab8d341f81a4fca97b840ee9776dc19e074f8ce871da4e7f9d8a3dd26c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "#_prop"
     },
-    "import": "from reals.Field.Strict {ℓ} use #_prop",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use #_prop"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6035,16 +6351,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "f09b1fb08dd26a39b648846b71519f8375128220419f7c744be6ece7b3646a03",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "^-pos"
     },
-    "import": "from reals.Field.Strict {ℓ} use ^-pos",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use ^-pos"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6065,16 +6383,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "0c533f18a2013995156a773f18e91e0b0935d85befa30682f7db1b15529cda47",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "sub-pos"
     },
-    "import": "from reals.Field.Strict {ℓ} use sub-pos",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use sub-pos"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6096,16 +6416,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "d4b7abf319f55aa4a211062964ae172d146ec5ee70cab5e3488ab3808d49f3d4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "<_of_same_gap"
     },
-    "import": "from reals.Field.Strict {ℓ} use <_of_same_gap",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use <_of_same_gap"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6127,16 +6449,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "923d1e1d16a9ec074853c1bab4002e37a0c863e623f9176227b455947fa84a21",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "pos_of_apart"
     },
-    "import": "from reals.Field.Strict {ℓ} use pos_of_apart",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use pos_of_apart"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6158,16 +6482,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "6955ade587030165a60fe55123a28088513557fb0480353ad92a1e24ee0aabd2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "pos_of_mul-pos"
     },
-    "import": "from reals.Field.Strict {ℓ} use pos_of_mul-pos",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use pos_of_mul-pos"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6190,11 +6516,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "9e56709d21dd2907cd58be6f99a4671fbc5ac6a8d8628f5ca5e2da5191a17579",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Strict.<_of_part_of_gap",
@@ -6215,16 +6541,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "b0e7a67c26dc2075f43104c52f3ecbfa559572415584cf0cf2765440bfc44390",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "<_of_part_of_gap"
     },
-    "import": "from reals.Field.Strict {ℓ} use <_of_part_of_gap",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use <_of_part_of_gap"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6245,11 +6573,11 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "a621eb4f67313a7f37bac6737daf98bd36af54c59613241f699a9c6a2c09a069",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Strict.square-pos",
@@ -6268,16 +6596,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "2fffc7d9462324e1ab856cbdf652be1c4a48da7296c87762cff770b963fc5ba1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "square-pos"
     },
-    "import": "from reals.Field.Strict {ℓ} use square-pos",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use square-pos"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6299,11 +6629,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "e92810ce1c82b131b17eaf0f9b6deabc1d83ce6afc1caf76c9f2bfb5ca7bc2e9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Strict.go~3cfc9c5d44",
@@ -6321,11 +6651,11 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "3cfc9c5d44dc7befad502bea925c1f8d6360350fd7b89d97ec9ca63a2c28e51c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Strict.add-lt-add_of_<_of_≤",
@@ -6343,16 +6673,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "906f2531ccc43997fe14871e215c26694786b02014cce1a6e1a8b05890bf679f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "add-lt-add_of_<_of_≤"
     },
-    "import": "from reals.Field.Strict {ℓ} use add-lt-add_of_<_of_≤",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use add-lt-add_of_<_of_≤"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6374,16 +6706,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "4cac405c9d6a6e28c1ea32c0d6ddfd83c55c16075546b8af13e912116824afdd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "inv-pos"
     },
-    "import": "from reals.Field.Strict {ℓ} use inv-pos",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use inv-pos"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6407,11 +6741,11 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "db86a804bd9da34e2f694814e5b14b73d103774b5e59131322c457117d6e9f18",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Strict.inv_unique",
@@ -6432,16 +6766,18 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "f721b4b6122111779c91de940b049865c0f0ec5a95523592e92908ffd491ad02",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "inv_unique"
     },
-    "import": "from reals.Field.Strict {ℓ} use inv_unique",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use inv_unique"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6462,11 +6798,11 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "1bc7eefbfbc4d64ae8910368fe3ef151479a7ec4ab9a1b6a1ad1829babdb77a3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Strict.inv_irrelevant",
@@ -6485,16 +6821,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "b661aa943fbfe079dfc6226596dc4518a7441a767a721cb2de30f75c4128ea83",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "inv_irrelevant"
     },
-    "import": "from reals.Field.Strict {ℓ} use inv_irrelevant",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use inv_irrelevant"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6517,16 +6855,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "a6ce7aa0db9edc2b8b04b1420311a2a6b59516a7a5f85738806210a8da7d2cc1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "inv_anti"
     },
-    "import": "from reals.Field.Strict {ℓ} use inv_anti",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use inv_anti"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6549,11 +6889,11 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "0e669ca4b28fd13887941d0c13a07e4d2e6ded8a62152989192354fe8d9786b7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Strict.inv-lt-inv",
@@ -6572,16 +6912,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "53622ae7dfe031e95ee00e5c870f74583736b0ff9d569985852b3f5081c429ca",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "inv-lt-inv"
     },
-    "import": "from reals.Field.Strict {ℓ} use inv-lt-inv",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use inv-lt-inv"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6605,11 +6947,11 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "199de012e629fa309633d64429b905477baaaf13e065df7cbde24ba0c3426952",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Strict.lt_of_mul-lt-mul",
@@ -6627,16 +6969,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "84466bdd7c33e4f75ef7f52566452552f8bfee466e04374b8f1e401e4755a0cb",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "lt_of_mul-lt-mul"
     },
-    "import": "from reals.Field.Strict {ℓ} use lt_of_mul-lt-mul",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use lt_of_mul-lt-mul"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6660,11 +7004,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "17561812259714e9326dd62dd4a77d36ee5b196af4e7b1014e9c1ce286427972",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Strict.not-<-max",
@@ -6682,11 +7026,11 @@
       "ℓ"
     ],
     "fingerprint": "5df26b384d9d23c258e67470eda17cecb912fb54f8ded7aa2253ce86df324e63",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Strict.not-min-<",
@@ -6704,11 +7048,11 @@
       "ℓ"
     ],
     "fingerprint": "06ce8d00d0e23797e6cb69e863cb9cde92229b8497414240b0e19da56517ddd4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Strict.max-<",
@@ -6725,16 +7069,18 @@
       "ℓ"
     ],
     "fingerprint": "1aef08e239f9aee0a80b43bdce75e5d06394fe9d83bc8143d6d861c683678bdd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "max-<"
     },
-    "import": "from reals.Field.Strict {ℓ} use max-<",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use max-<"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6754,16 +7100,18 @@
       "ℓ"
     ],
     "fingerprint": "7550a8c4b5099f50a6c25a8ee739b0679ce3d72e51d8a3ad93e15e78e5e24c80",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "<-min"
     },
-    "import": "from reals.Field.Strict {ℓ} use <-min",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use <-min"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6786,16 +7134,18 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "c958f38c04e15a5e98f7d4ee63d59611a82cd77631e63ba3512f2403dd458640",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "<-max"
     },
-    "import": "from reals.Field.Strict {ℓ} use <-max",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use <-max"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6818,16 +7168,18 @@
       "std.Logic.⊎"
     ],
     "fingerprint": "056c182efe813d3029e711087daa3ef5a5c810489d5daade24a1f8f379e65976",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "min-<"
     },
-    "import": "from reals.Field.Strict {ℓ} use min-<",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use min-<"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6847,16 +7199,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "2e6eff962e624145320cea4895bbf35f63719c54f803fdbf839e2b9db3b2a2f3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "clamp-≤"
     },
-    "import": "from reals.Field.Strict {ℓ} use clamp-≤",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use clamp-≤"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6876,16 +7230,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "785cb23a88f69ef3bdd5cb7284cecc7cd4f5e0a981f047abf95fa3f57825d11b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "≤-clamp"
     },
-    "import": "from reals.Field.Strict {ℓ} use ≤-clamp",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use ≤-clamp"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6906,16 +7262,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "9380b08695ea75671ca6f36cba467ddd00c1507f51077f3c57e89ecc80e9eaf5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "clamp_inside"
     },
-    "import": "from reals.Field.Strict {ℓ} use clamp_inside",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use clamp_inside"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6937,16 +7295,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "84f01041533e4c0b9dd5d9633f6129f97aae1d6b51669bd3473c5811f2dcea6b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "extend_inside"
     },
-    "import": "from reals.Field.Strict {ℓ} use extend_inside",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use extend_inside"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -6968,11 +7328,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "2173338f188419f97187b1a055dc5a26977cfb36cdf222ea3ddb194978e48c28",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Strict.more",
@@ -6990,11 +7350,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "bffaee246a98b4f066078473c2f2a96ad909739bfff34084fee3d04dc982deed",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Strict.less",
@@ -7012,11 +7372,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "d1c52cbdb5abcfb28df2e2cb136bc8a7d7416c8b2de4ac34078d5f1125026ebb",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Strict.over'",
@@ -7034,11 +7394,11 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "aac5b0b8cb472e423ecf6f4eed85e53c2e0bf392d1f59cc41eb29a9a5aca94db",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Strict.back",
@@ -7056,11 +7416,11 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "65ae2f099c49f1896ba7489c29e8011f91ee3abcb5b144099ae02ba3e5ea8065",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Strict.clamp_mono",
@@ -7077,16 +7437,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "7300e42dd2a94e9a718339da814550be7c8a000993211c6f604ad457dd526fd3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "clamp_mono"
     },
-    "import": "from reals.Field.Strict {ℓ} use clamp_mono",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use clamp_mono"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7107,11 +7469,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "cd71052ada0ccbcf9468d739fa819767e1c64054a3c6700a47f4ca9b51197895",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Strict.drop",
@@ -7129,11 +7491,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "841a565cff72730824bb6869e15722e355182ab7285f04d3b6f0bc79e4955d79",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Strict.clamp_lipschitz",
@@ -7151,16 +7513,18 @@
       "reals.Field.Size.≤±"
     ],
     "fingerprint": "979d33c49eed20871de41b50600729f6a455fc24ebc2a1f827e118d69976486a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "clamp_lipschitz"
     },
-    "import": "from reals.Field.Strict {ℓ} use clamp_lipschitz",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use clamp_lipschitz"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7183,11 +7547,11 @@
       "reals.Field.Size.≤±"
     ],
     "fingerprint": "523d0e872e44a9c63e2e450625318702dc8f9635ed76d3c22ac5f3878d400c32",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Strict.positive_below",
@@ -7212,16 +7576,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "dde4e958782961eb87a3d12a4e8fe4e0ae48698708ec579369c5666bbafba102",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "positive_below"
     },
-    "import": "from reals.Field.Strict {ℓ} use positive_below",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use positive_below"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7250,16 +7616,18 @@
       "reals.Field.Size.≤±"
     ],
     "fingerprint": "1cc6304d4ff09fd830859ec1a8a859c09c48225e1be85a783e64ba2a40f53b3a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "just_above"
     },
-    "import": "from reals.Field.Strict {ℓ} use just_above",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use just_above"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7282,11 +7650,11 @@
       "reals.Field.Size.≤±"
     ],
     "fingerprint": "ac6fa6d375a6b51345f265ff5637e2db8f7eba249b5f981b0c4f5695db87ada9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Strict.just_below",
@@ -7312,16 +7680,18 @@
       "reals.Field.Size.≤±"
     ],
     "fingerprint": "20fc56696627bff9146e3429b363d36afa711172b03906d3cd52c581b61a13b3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Strict",
       "name": "just_below"
     },
-    "import": "from reals.Field.Strict {ℓ} use just_below",
+    "imports": [
+      "from reals.Field.Strict {ℓ} use just_below"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7343,11 +7713,11 @@
       "reals.Field.Size.≤±"
     ],
     "fingerprint": "c670f5e57e49f46e46082a6e559eb1a5f4ccf5b8a0bce21a6b9d0ce5e88de9df",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sum.sum_mono",
@@ -7365,16 +7735,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "0df4783fe0270d84fe89f77657416689cb4395f014195817a092e15b6d0374ea",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sum",
       "name": "sum_mono"
     },
-    "import": "from reals.Field.Sum use sum_mono",
+    "imports": [
+      "from reals.Field.Sum use sum_mono"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7396,16 +7768,18 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "4b50710dc02ec2d1b8a2b1a766612db78e385160e065f057541ed6590bd1899e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sum",
       "name": "sum_nonneg"
     },
-    "import": "from reals.Field.Sum use sum_nonneg",
+    "imports": [
+      "from reals.Field.Sum use sum_nonneg"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7426,16 +7800,18 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "7b14d1f6f6107a37d519c47c35971b809959e7c5dde01f67828d4f4b2c7e6d74",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sum",
       "name": "≤±-sum"
     },
-    "import": "from reals.Field.Sum use ≤±-sum",
+    "imports": [
+      "from reals.Field.Sum use ≤±-sum"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7456,16 +7832,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "93ccdd1a9cc8ad35e3eb15c579b6627d20dc2aebc023fe0097c655573a8249f1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sum",
       "name": "abs-sum"
     },
-    "import": "from reals.Field.Sum use abs-sum",
+    "imports": [
+      "from reals.Field.Sum use abs-sum"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7486,16 +7864,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "4e3a4e3824be4c45f156d3da42f98a05bf674fa94192b1e59e592d5613d62811",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sum",
       "name": "sum-add"
     },
-    "import": "from reals.Field.Sum use sum-add",
+    "imports": [
+      "from reals.Field.Sum use sum-add"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7514,11 +7894,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "21cb0609f44d4ba8b964e442aeeb06623c9c30d2ace45c0571505c62cb9ba077",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sum.sum-scale",
@@ -7536,16 +7916,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "ac812b992a0a1146dabf445f026a2f449a938e1d628b50ac529ec44026f19d2a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sum",
       "name": "sum-scale"
     },
-    "import": "from reals.Field.Sum use sum-scale",
+    "imports": [
+      "from reals.Field.Sum use sum-scale"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7567,16 +7949,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "349f54c7fa6e6d8382379cfc4b68de233cc2d44b67b646a2cb9cc223a70e3530",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sum",
       "name": "sum-const"
     },
-    "import": "from reals.Field.Sum use sum-const",
+    "imports": [
+      "from reals.Field.Sum use sum-const"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7598,16 +7982,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "743b3c7084d6927620f217bfb5ca80e88a0c9ff466c2f8336e8390a907584175",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sum",
       "name": "sum-split"
     },
-    "import": "from reals.Field.Sum use sum-split",
+    "imports": [
+      "from reals.Field.Sum use sum-split"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7629,16 +8015,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "cde4eb2681a2587143c28fc473848f0055ccc5445405e52b6f66570e3f05e762",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sum",
       "name": "sum_telescopes"
     },
-    "import": "from reals.Field.Sum use sum_telescopes",
+    "imports": [
+      "from reals.Field.Sum use sum_telescopes"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7658,11 +8046,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "b536976b4a6877e104f7a941ca5469edc7ad7865af7ba08f1c592acf0bffed0a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sum.sum-^",
@@ -7683,16 +8071,18 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "404bec38b680e35a0bffc1cef9a5972d54d9e44370cf6c119228d5fcdce9b3d7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sum",
       "name": "sum-^"
     },
-    "import": "from reals.Field.Sum use sum-^",
+    "imports": [
+      "from reals.Field.Sum use sum-^"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7714,11 +8104,11 @@
       "reals.Field.CompleteField.𝟙"
     ],
     "fingerprint": "d771a51eb3efa21e8530f40657d03a17a1aff2f304540693159b5d696cbca30c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sum.≤±-sum-sub",
@@ -7737,16 +8127,18 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "37823435d26d89b170e616d00ae59826db6e1ac52d13cf0fa6704cc33e989ff6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sum",
       "name": "≤±-sum-sub"
     },
-    "import": "from reals.Field.Sum use ≤±-sum-sub",
+    "imports": [
+      "from reals.Field.Sum use ≤±-sum-sub"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7766,11 +8158,11 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "814d6582f4320aeea124eead5706508febab989956c440eb319136c5a34cb15c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sum.go",
@@ -7792,11 +8184,11 @@
       "reals.Field.CompleteField.≤±"
     ],
     "fingerprint": "371288bed3b60ee7de190aabf2d0795064df709e901b9d7c614528f28db4657f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sum.cross_term",
@@ -7816,11 +8208,11 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "91449748899b4999ee53d424e9e25b760a822f34d6385696126be69d1255c2b8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sum.base",
@@ -7839,11 +8231,11 @@
       "reals.Field.CompleteField.𝟘"
     ],
     "fingerprint": "1c5f8e3ab4e01c2429f8f143f15396ab452fddc2214394b5d22e30b13f889843",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sum.step~0cdbe87e66",
@@ -7861,11 +8253,11 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "0cdbe87e661b918cf47f229f22c688716a6e7ddcae51d5d7dff6a349b923a7d7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "reals.Field.Sum.cauchy_schwarz",
@@ -7883,16 +8275,18 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "e391cfabbbf6e891f0ac2e0d81852199ab31275b9e185036195309c75d4dd82e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "reals.Field.Sum",
       "name": "cauchy_schwarz"
     },
-    "import": "from reals.Field.Sum use cauchy_schwarz",
+    "imports": [
+      "from reals.Field.Sum use cauchy_schwarz"
+    ],
     "mount": {
       "reals": "antt/lib/reals"
     }
@@ -7913,11 +8307,11 @@
       "reals.Field.CompleteField.≤"
     ],
     "fingerprint": "f28f24bc6bb087c29eb59cc46d3561b760f2d4fde3a8e6d906de15eb7ddf9859",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Field.denied",
@@ -7936,16 +8330,18 @@
       "¬"
     ],
     "fingerprint": "9bc0dc2cb5bab7adb052c044da2d5ff03f0b60b1f156a615cadcd9ea817fbd80",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Field",
       "name": "denied"
     },
-    "import": "from solver.Field use denied",
+    "imports": [
+      "from solver.Field use denied"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -7967,11 +8363,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "211d07ff332ec79899d02219887478fbe91ef29a5bc23c8a2fc0e3e79005a2ef",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Field.side-recip",
@@ -7991,11 +8387,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "7da71e766420194384362a54a8aadb776b9e782e78462868ea8f64beb4f383f2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Field.side-neg",
@@ -8014,11 +8410,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "42f28ecfc08c2ad15537ede6065db71ece15a1eba73f3fc93ec10d422702103d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Field.side-pow",
@@ -8040,11 +8436,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "d6d815ddef0b9adb686d9e4dd6bc53ba6421fa07d633d0a8449350bc08c28e46",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Field.of_norm",
@@ -8069,11 +8465,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "9a55583d529dc7ea81f4f6c7e687d35ea223b18067db050a6ef200010f4eb286",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Field.of_insert",
@@ -8099,11 +8495,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "a770fc93adacc037c6f0a63b6b47bf58c26b3e56f2ec03ce98f82b8e342c8d67",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Field.go",
@@ -8131,11 +8527,11 @@
       "std.List.∷"
     ],
     "fingerprint": "321a668dcc72bd406ba33a914e2d5079bb12f11e148e7a1ae43ef418d35e617b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Field.value-one",
@@ -8158,11 +8554,11 @@
       "𝟙"
     ],
     "fingerprint": "a766ed8c9230fe7c7b109ffdb73e43ae0e4cc53f00fd320760748d5ecde5b690",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Field.value-as_poly",
@@ -8186,11 +8582,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "5f1f8639526d30a4883096140ced72f51a9dc3fb1dea316c944342fed6fe7c2e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Field.value-expand",
@@ -8213,11 +8609,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "f702c1fc016c4ea07811c7b6a157544c1d651b0c0fe73dfc1a2eb202b66d4bfa",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Field.mono-pow",
@@ -8242,11 +8638,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "dc93c3d3926b8edfc7b7c68e863c08124944c69e94dd16ebad2a43f10accd664",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Field.is-common",
@@ -8275,11 +8671,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "56e5da04b83701abec938c55d06e6da511748f444739705db96959119ec0609b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Field.is-at_side",
@@ -8308,11 +8704,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "11c6e4a56a2442771180bceab227a70762b0e9db58095dce3a4f24dfacbe4ba5",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Field.is-fraction",
@@ -8339,11 +8735,11 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "8aa5c02fa2aeea4cb4ee7cbdfbdca627c0d6ad1602cebf95f388e963eeb00e64",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.Field.field",
@@ -8367,16 +8763,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "439b72c61960aa04d8095f21be49489d8dd57a91ce75b5e3ccdb46ea896053bc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Field",
       "name": "field"
     },
-    "import": "from solver.Field use field",
+    "imports": [
+      "from solver.Field use field"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -8403,16 +8801,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "f8112dca17ec7935d957eb5d0b611261cad1ba749b4a109899684fc9d8b980bf",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.Field",
       "name": "any_field"
     },
-    "import": "from solver.Field use any_field",
+    "imports": [
+      "from solver.Field use any_field"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }

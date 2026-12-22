@@ -12,16 +12,18 @@
       "⊥"
     ],
     "fingerprint": "7e04c192a15017815a3294b739c72eebb20a0ded993ead3d0ddaa01e56c43670",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HLevel",
       "name": "⊥_prop"
     },
-    "import": "from std.HLevel use ⊥_prop",
+    "imports": [
+      "from std.HLevel use ⊥_prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -39,16 +41,18 @@
       "Unit"
     ],
     "fingerprint": "f8ad0d9a14d54cdb495e68941a12322c2161299ea11616d18c8d4933b2b03ad3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HLevel",
       "name": "Unit-prop"
     },
-    "import": "from std.HLevel use Unit-prop",
+    "imports": [
+      "from std.HLevel use Unit-prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -66,16 +70,18 @@
       "¬"
     ],
     "fingerprint": "940690c1c92b9c9c64171495abe96c2724e85a1b0513074803201efc299321b4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HLevel",
       "name": "¬_prop"
     },
-    "import": "from std.HLevel use ¬_prop",
+    "imports": [
+      "from std.HLevel use ¬_prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -92,16 +98,18 @@
       "IsProp"
     ],
     "fingerprint": "7386bd49571ec2f1ecdaf67eb6a4a663178c48e5ac1dec3b82ccb1ab0d6da488",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HLevel",
       "name": "Π_prop"
     },
-    "import": "from std.HLevel use Π_prop",
+    "imports": [
+      "from std.HLevel use Π_prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -118,16 +126,18 @@
       "IsSet"
     ],
     "fingerprint": "1c6a6faeceb2124ab92dda0edfd1e2c5d094f42ee0da6a00ea1a82bc116bb6b0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HLevel",
       "name": "Π_set"
     },
-    "import": "from std.HLevel use Π_set",
+    "imports": [
+      "from std.HLevel use Π_set"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -144,16 +154,18 @@
       "IsSet"
     ],
     "fingerprint": "24a40d98f76e1d67f38590f666aba54315b875fe9658a97bfc079ebf0b4412c4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HLevel",
       "name": "→_set"
     },
-    "import": "from std.HLevel use →_set",
+    "imports": [
+      "from std.HLevel use →_set"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -170,16 +182,18 @@
       "IsProp"
     ],
     "fingerprint": "4cf810f0aa06d57b4995a6f481ac8e8f1c57e26841259a41bfaad6d5f719ea4f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HLevel",
       "name": "→_prop"
     },
-    "import": "from std.HLevel use →_prop",
+    "imports": [
+      "from std.HLevel use →_prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -197,16 +211,18 @@
       "×"
     ],
     "fingerprint": "af0b34d52b87343f032fa83923172c6638234de1b51308447e8c0f35b2db64c4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HLevel",
       "name": "×_prop"
     },
-    "import": "from std.HLevel use ×_prop",
+    "imports": [
+      "from std.HLevel use ×_prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -224,16 +240,18 @@
       "×"
     ],
     "fingerprint": "01ebfd09c41db4117c736b5e630e4df36a8ea8e41bb1733b6a452f0a01e0c65e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HLevel",
       "name": "×₃_prop"
     },
-    "import": "from std.HLevel use ×₃_prop",
+    "imports": [
+      "from std.HLevel use ×₃_prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -251,16 +269,18 @@
       "IsSet"
     ],
     "fingerprint": "9f3de49504887047c307489aa7626eb6be60652d694f1f7d5ba6cbf3182d1802",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HLevel",
       "name": "prop→set"
     },
-    "import": "from std.HLevel use prop→set",
+    "imports": [
+      "from std.HLevel use prop→set"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -278,11 +298,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "e3dd2235b1d67b4e31e9c8884c22143b220927c3b1dcaeb80123f1f14e9c8883",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.HLevel.const_on-const",
@@ -298,11 +318,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "63fc15511e82048009b90b8c1a63469cd9b10601b6c4f818c031515b635cd840",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.HLevel.straighten",
@@ -318,11 +338,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "8ccdd242c50101d0d34f52339e9caa73007d848cd05b3f83d2f027de823d73eb",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.HLevel.collapsible→set",
@@ -337,16 +357,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "88f0f0fc1f9562bc018c120bfca42c1b77c04aa89f1b155ec9e738bb1ed414a9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HLevel",
       "name": "collapsible→set"
     },
-    "import": "from std.HLevel use collapsible→set",
+    "imports": [
+      "from std.HLevel use collapsible→set"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -365,16 +387,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "6012addb801f7489bdb509a027d1ba2a74c5f04d456f3ff93c790b95bb796108",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HLevel",
       "name": "Stable-paths→set"
     },
-    "import": "from std.HLevel use Stable-paths→set",
+    "imports": [
+      "from std.HLevel use Stable-paths→set"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -392,16 +416,18 @@
       "IsSet"
     ],
     "fingerprint": "db45c9afe8aef39a5160bdcd16dbfaa196923928bfdcb470bcea56d714f26c28",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HLevel",
       "name": "hedberg"
     },
-    "import": "from std.HLevel use hedberg",
+    "imports": [
+      "from std.HLevel use hedberg"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -425,11 +451,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "c4e0ee52e3a624f1c8fb34870a89fc153d68d6f7ae8fe81cdc902895e3bc8ff6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.HLevel.Σ_prop_path",
@@ -445,16 +471,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "2a13e2864f4172fd1d3e02173d15668f92a3eb9e5fbb21f886158fb31b25192e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HLevel",
       "name": "Σ_prop_path"
     },
-    "import": "from std.HLevel use Σ_prop_path",
+    "imports": [
+      "from std.HLevel use Σ_prop_path"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -476,11 +504,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "f97a856398f7834c5c9fbe44c245b20d93dac25f600f1e51d4d8c7718ec1846a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.HLevel.Σ_prop",
@@ -495,16 +523,18 @@
       "×"
     ],
     "fingerprint": "fc6d708751a6d8efb8deaae7575e9c9398d1faee0c286fcc66c2b08027dd085a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HLevel",
       "name": "Σ_prop"
     },
-    "import": "from std.HLevel use Σ_prop",
+    "imports": [
+      "from std.HLevel use Σ_prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -524,16 +554,18 @@
       "𝕀"
     ],
     "fingerprint": "75a4c9449677c0ea33fb1b7cdb6bfb25d7c7a2c2bd30c9ae83341a5c60422c53",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HLevel",
       "name": "set→path_p_prop"
     },
-    "import": "from std.HLevel use set→path_p_prop",
+    "imports": [
+      "from std.HLevel use set→path_p_prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -551,16 +583,18 @@
       "×"
     ],
     "fingerprint": "694fb492d4d0c520c98222b68e32ac24356845f2325d718fd16a252d9f1bcdcf",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HLevel",
       "name": "Σ_set"
     },
-    "import": "from std.HLevel use Σ_set",
+    "imports": [
+      "from std.HLevel use Σ_set"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -580,16 +614,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "e86d8c1e579da0318673978ad7c7da3c0edf3434fab7985669bccc7652181605",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HLevel.Hierarchy",
       "name": "path_hlevel'"
     },
-    "import": "from std.HLevel.Hierarchy use path_hlevel'",
+    "imports": [
+      "from std.HLevel.Hierarchy use path_hlevel'"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -608,16 +644,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "2de8116e9fc5d64f2d478bb7494d618cdf7752e9ad118c3fa5f534186be3a825",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HLevel.Hierarchy",
       "name": "path_hlevel"
     },
-    "import": "from std.HLevel.Hierarchy use path_hlevel",
+    "imports": [
+      "from std.HLevel.Hierarchy use path_hlevel"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -636,16 +674,18 @@
       "std.Nat.ℕ"
     ],
     "fingerprint": "8515b053199c5fc7bcf1fccbc5d127ef0fdda251d65a3787bee8d20ad48afa8b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HLevel.Hierarchy",
       "name": "IsOfHLevel-prop"
     },
-    "import": "from std.HLevel.Hierarchy use IsOfHLevel-prop",
+    "imports": [
+      "from std.HLevel.Hierarchy use IsOfHLevel-prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }
@@ -662,11 +702,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "1494b811b63ed025bd6ee519b28c7411ecdcb71b6f26d5cb351146cede863760",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.HLevel.Hierarchy.conj-ap",
@@ -682,11 +722,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "4789e5c3c02e9ae3277aeaadfcf66c9f1acba6cb816c644a418de393fdc00482",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "std.HLevel.Hierarchy.path_to_prop_prop",
@@ -701,16 +741,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "c9bb515422b862be962901ac38deafac08d074c5c660b26a62c99655b852d227",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "std.HLevel.Hierarchy",
       "name": "path_to_prop_prop"
     },
-    "import": "from std.HLevel.Hierarchy use path_to_prop_prop",
+    "imports": [
+      "from std.HLevel.Hierarchy use path_to_prop_prop"
+    ],
     "mount": {
       "std": "antt/lib"
     }

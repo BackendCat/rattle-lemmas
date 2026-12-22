@@ -27,7 +27,7 @@ function upstreamMounts(imports: string[]) {
 }
 
 function application(recipe: Recipe, target: Registry | Upstream) {
-  if (!target.import || recipe.imports.at(-1) !== target.import) return false;
+  if (!target.imports || recipe.imports.at(-1) !== target.imports[0]) return false;
   const prefix = "grind (" + target.publicRoute.name;
   if (recipe.proof === prefix + ")") return true;
   if (!recipe.proof.startsWith(prefix + " ") || !recipe.proof.endsWith(")")) return false;
@@ -48,17 +48,19 @@ export function answerCard(row: Queued, targets: Map<string, Registry | Upstream
   const fact = signature(statement, definitions(goal.join("\n")));
   if (fingerprint !== fact.fingerprint) throw new Error("Changed goal or definitions for " + name);
   const card = {
-    id: status === "tactic" ? "tactic." + name : "answer." + fingerprint, name, area: areaOf(fact.names), ...fact, upstream,
-    sources, also_proved_by: owners, checked: { [upstream.slice(0, 7)]: "accepted" as const },
+    id: status === "tactic" ? "tactic." + name : "answer." + fingerprint, name, area: areaOf(fact.names), ...fact, rattle: upstream,
+    sources, also_proved_by: owners, checked: true,
     imports, parameters, proof,
   };
-  if (status === "tactic" && !target && !unfold && tactics.has(proof)) return { ...card, home: status, mount };
-  const lemma = target && targets.get(target);
-  if (!lemma || !lemma.import || lemma.home !== status || !application(answer, lemma)) {
+  if (status === "tactic" && !target && !unfold && tactics.has(proof)) return { ...card, kind: status, mount };
+  const kind = status === "registry" ? "rattle-lemmas" : "rattle";
+  const id = target && status === "registry" ? "rattle_lemmas." + target[0].toUpperCase() + target.slice(1) : target;
+  const lemma = id && targets.get(id);
+  if (!lemma || !lemma.imports || lemma.kind !== kind || !application(answer, lemma)) {
     throw new Error("Invalid tactic or public application for " + name);
   }
   return {
-    ...card, home: lemma.home, target: lemma.id, publicRoute: lemma.publicRoute, import: lemma.import,
+    ...card, kind: lemma.kind, target: lemma.id, publicRoute: lemma.publicRoute,
     mount: { ...mount, ...lemma.mount }, ...(unfold && { unfold }),
   };
 }
@@ -83,7 +85,7 @@ export function checkedAnswers(declarations: Upstream[], registry: Registry[], l
     const card = answerCard(row, targets);
     const name = "Q" + card.fingerprint;
     if (standalone.has(name) || local.has(name)) throw new Error("Duplicate answer " + card.name);
-    (card.home === "registry" ? local : standalone).set(name, scratchModule(card));
+    (card.kind === "rattle-lemmas" ? local : standalone).set(name, scratchModule(card));
     cards.push(card);
   }
   disambiguate(cards);

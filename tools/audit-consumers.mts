@@ -22,10 +22,10 @@ export function alias(statement: string, name: string, rhs: string) {
 }
 
 function consumer(card: Upstream, parameters: string, name: string) {
-  if (!card.import) throw new Error("Missing import for " + card.id);
+  if (!card.imports) throw new Error("Missing import for " + card.id);
   const source = stripComments(readFileSync(join(checkout, card.path), "utf8"));
   const before: string[] = [];
-  const after = [card.import];
+  const after = [card.imports[0]];
   // Restore public notation (including projections opened on a module
   // argument such as F.field) and only the support names we need.
   const opened = source.match(/^open .*(?:\n[ \t]+.+)*/gm) ?? [];
@@ -33,7 +33,7 @@ function consumer(card: Upstream, parameters: string, name: string) {
   // Include notation and instances that are used without their own name.
   const needed = (name: string) => words.has(name) || words.has(name.replaceAll("◌", "")) ||
     (["[]", "◌∷◌"].includes(name) && words.has("[")) || name === "ℝ_field" || name.startsWith("the_");
-  const local = card.import.split(" use ")[0];
+  const local = card.imports[0].split(" use ")[0];
   // Use the public re-exports of private List, Quot and Indexed helpers.
   for (const [, from, list] of source.matchAll(/^(?:(?:unfoldable|abbrev|pub) )*from (.+?) use[ \t]*(.*(?:\n[ \t]+.+)*)/gm)) {
     const items = list.split(",").map(s => s.trim()).filter(item => needed(item.split(/\s+as\s+/).at(-1)!));
@@ -100,12 +100,12 @@ export function auditConsumers({ named, projects }: Inventory, families: Family[
   const probes = new Map(named);
   const targets = new Map([...named].map(([card, params]) => [card.id, { card, params }]));
   for (const family of families) {
-    if (family.home !== "upstream") continue;
-    const target = targets.get(family.match);
+    if (family.kind !== "rattle") continue;
+    const target = targets.get(family.declaration);
     if (!target) continue;
-    const { id, statement, publicRoute, import: line, mount } = family;
+    const { id, statement, publicRoute, imports, mount } = family;
     if (!statement) throw new Error("Missing family signature for " + id);
-    probes.set({ ...target.card, home: "upstream", id, statement, publicRoute, import: line, mount }, target.params);
+    probes.set({ ...target.card, kind: "rattle", id, statement, publicRoute, imports, mount }, target.params);
   }
   if (!probes.size) throw new Error("No parameterized imports found");
   const dir = mkdtempSync(join(tmpdir(), "lemma-consumers-"));

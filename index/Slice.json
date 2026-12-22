@@ -1,6 +1,6 @@
 [
   {
-    "id": "slice.drop_take_swap",
+    "id": "rattle_lemmas.Slice.drop_take_swap",
     "name": "drop_take_swap",
     "area": "Slice",
     "module": "rattle_lemmas.Slice",
@@ -15,20 +15,20 @@
       "std.Path.≡"
     ],
     "fingerprint": "7373872241d25bbc7889265707769b644d0ac3b1b2f16841944310f5b369b55c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "home": "registry",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "kind": "rattle-lemmas",
     "family": "family.51",
     "publicRoute": {
       "module": "rattle_lemmas.Slice",
       "name": "drop_take_swap"
     },
-    "import": "from rattle_lemmas.Slice use drop_take_swap",
+    "imports": [
+      "from rattle_lemmas.Slice use drop_take_swap"
+    ],
     "mount": {
       "rattle_lemmas": "."
     },
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "sources": [
       {
         "repo": "apenugon/rattle-seeds",
@@ -62,7 +62,7 @@
     "also_proved_by": 4
   },
   {
-    "id": "slice.take-append-add",
+    "id": "rattle_lemmas.Slice.take-append-add",
     "name": "take-append-add",
     "area": "Slice",
     "module": "rattle_lemmas.Slice",
@@ -78,20 +78,20 @@
       "std.Path.≡"
     ],
     "fingerprint": "3aa508f48a326d1b7881f2e8aed8515204cc7789090b4c052cb85e20dae55029",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "home": "registry",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "kind": "rattle-lemmas",
     "family": "family.78",
     "publicRoute": {
       "module": "rattle_lemmas.Slice",
       "name": "take-append-add"
     },
-    "import": "from rattle_lemmas.Slice use take-append-add",
+    "imports": [
+      "from rattle_lemmas.Slice use take-append-add"
+    ],
     "mount": {
       "rattle_lemmas": "."
     },
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "sources": [
       {
         "repo": "glebvmx/rattle-rnd",
@@ -118,7 +118,7 @@
     "also_proved_by": 3
   },
   {
-    "id": "slice.take_add",
+    "id": "rattle_lemmas.Slice.take_add",
     "name": "take_add",
     "area": "Slice",
     "module": "rattle_lemmas.Slice",
@@ -135,20 +135,20 @@
       "Prim.Native.Nat.≤"
     ],
     "fingerprint": "88f3db429c09eff3ccd6c025547b79c65635d20f2b8a51879c7bbe5c289d1d24",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "home": "registry",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "kind": "rattle-lemmas",
     "family": "family.82",
     "publicRoute": {
       "module": "rattle_lemmas.Slice",
       "name": "take_add"
     },
-    "import": "from rattle_lemmas.Slice use take_add",
+    "imports": [
+      "from rattle_lemmas.Slice use take_add"
+    ],
     "mount": {
       "rattle_lemmas": "."
     },
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "sources": [
       {
         "repo": "liubf21/rattle-lz4",
@@ -182,7 +182,7 @@
     "also_proved_by": 3
   },
   {
-    "id": "slice.drop-split",
+    "id": "rattle_lemmas.Slice.drop-split",
     "name": "drop-split",
     "area": "Slice",
     "module": "rattle_lemmas.Slice",
@@ -200,20 +200,20 @@
       "std.Path.≡"
     ],
     "fingerprint": "d97326a6187cccf2413b1eab99c32a40953ce932605dd889b1281ac298b89fa8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "home": "registry",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "kind": "rattle-lemmas",
     "family": "family.144",
     "publicRoute": {
       "module": "rattle_lemmas.Slice",
       "name": "drop-split"
     },
-    "import": "from rattle_lemmas.Slice use drop-split",
+    "imports": [
+      "from rattle_lemmas.Slice use drop-split"
+    ],
     "mount": {
       "rattle_lemmas": "."
     },
-    "checked": {
-      "3237c14": "accepted"
-    },
+    "checked": true,
     "sources": [
       {
         "repo": "iluebbe/coilmend",

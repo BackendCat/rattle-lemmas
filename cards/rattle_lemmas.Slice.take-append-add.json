@@ -1,0 +1,56 @@
+{
+  "id": "rattle_lemmas.Slice.take-append-add",
+  "name": "take-append-add",
+  "area": "Slice",
+  "module": "rattle_lemmas.Slice",
+  "line": 21,
+  "statement": "{A : Type 0} (xs ys : List A) (n : ℕ) → take (length xs + n) (xs ++ ys) ≡ xs ++ take n ys",
+  "names": [
+    "Prim.Native.Nat.+",
+    "std.List.++",
+    "std.List.List",
+    "native.List.length",
+    "native.List.take",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "3aa508f48a326d1b7881f2e8aed8515204cc7789090b4c052cb85e20dae55029",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "family.78",
+  "publicRoute": {
+    "module": "rattle_lemmas.Slice",
+    "name": "take-append-add"
+  },
+  "imports": [
+    "from rattle_lemmas.Slice use take-append-add"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "glebvmx/rattle-rnd",
+      "commit": "48b6026e3ab4edff0a3c3dacf2e4c04607b3ecfa",
+      "path": "specs/Window.antt",
+      "line": 44,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "jiayaoqijia/tiny-keccak-rattle",
+      "path": "tiny_keccak/proofs/Giving.antt",
+      "line": 47,
+      "commit": "bfb519718dae3649ae2c16e3d5e1bc7d95560377",
+      "licence": "GPL-3.0-only"
+    },
+    {
+      "repo": "rattlevote/rattlevote",
+      "path": "core/keeper/proofs/Bytes.antt",
+      "line": 267,
+      "commit": "aefea8b89072e72d6f0f2de545147c4faf52b530",
+      "licence": "Apache-2.0"
+    }
+  ],
+  "also_proved_by": 3
+}

@@ -15,16 +15,18 @@
       "𝟘"
     ],
     "fingerprint": "b5793184acbdebd1136cb1eadc0fe8d0c588750461d249f2f4826c68bb6e120e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "neg-add_cancel"
     },
-    "import": "from solver.RingLaws A use neg-add_cancel",
+    "imports": [
+      "from solver.RingLaws A use neg-add_cancel"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -44,16 +46,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "924cb1acde00d4869e527d82f8012bfae0a27c4f8a6a48bdce43b8f43e4d9d71",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "add-neg_cancel_right"
     },
-    "import": "from solver.RingLaws A use add-neg_cancel_right",
+    "imports": [
+      "from solver.RingLaws A use add-neg_cancel_right"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -73,16 +77,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "d5e11434bc5b36756311ef0cc00a215e84404a47406a4c2ee4ec9096a4c6593d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "neg-add_cancel_right"
     },
-    "import": "from solver.RingLaws A use neg-add_cancel_right",
+    "imports": [
+      "from solver.RingLaws A use neg-add_cancel_right"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -101,16 +107,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "5dca1138cb1733abf41471f2733f0420266f45d9d9947c3cea621d4d1f13aec1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "add_right_cancel"
     },
-    "import": "from solver.RingLaws A use add_right_cancel",
+    "imports": [
+      "from solver.RingLaws A use add_right_cancel"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -129,16 +137,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "3b8abaea41e784d5adf83f6e84f1882151854d068e8701af8ba7833e478eae81",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "add_left_cancel"
     },
-    "import": "from solver.RingLaws A use add_left_cancel",
+    "imports": [
+      "from solver.RingLaws A use add_left_cancel"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -159,16 +169,18 @@
       "𝟘"
     ],
     "fingerprint": "49521829760447821b3e08afc7f2d741b8076729528e9840a832c88094930c33",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "neg-eq_of_add-eq-zero"
     },
-    "import": "from solver.RingLaws A use neg-eq_of_add-eq-zero",
+    "imports": [
+      "from solver.RingLaws A use neg-eq_of_add-eq-zero"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -187,16 +199,18 @@
       "𝟘"
     ],
     "fingerprint": "d137efb8745bf13c0f594cab2800711f80de1b6a1def3a137f4003aedb8e952d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "neg-zero"
     },
-    "import": "from solver.RingLaws A use neg-zero",
+    "imports": [
+      "from solver.RingLaws A use neg-zero"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -215,16 +229,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "444b8c946e745813aacc42b96b9757018c13fd6dccc6946c0741a969b689d2c2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "neg-neg"
     },
-    "import": "from solver.RingLaws A use neg-neg",
+    "imports": [
+      "from solver.RingLaws A use neg-neg"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -244,16 +260,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "4a8b7daf99513da463a3871040388e0536b9e664338810b7951b6ecf5f17fcf3",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "neg-add"
     },
-    "import": "from solver.RingLaws A use neg-add",
+    "imports": [
+      "from solver.RingLaws A use neg-add"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -273,16 +291,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "19983671024764b76593042188b59afd07b58019c37a0d02a6a50a2f6f5d9174",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "mul-neg"
     },
-    "import": "from solver.RingLaws A use mul-neg",
+    "imports": [
+      "from solver.RingLaws A use mul-neg"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -302,16 +322,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "37be4ba049bebc09e6b9089fae6f2269217fe83a0bced3aee3c043ffeb00cc5b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "neg-mul"
     },
-    "import": "from solver.RingLaws A use neg-mul",
+    "imports": [
+      "from solver.RingLaws A use neg-mul"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -331,16 +353,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "6288381a3e6d5a7c5de4731bc1331945ce5a50cc6ba154f665b8855f9930fe95",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "neg-mul-neg"
     },
-    "import": "from solver.RingLaws A use neg-mul-neg",
+    "imports": [
+      "from solver.RingLaws A use neg-mul-neg"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -361,16 +385,18 @@
       "𝟙"
     ],
     "fingerprint": "7d525067453354d20dfbea19582289cedf4187bc9de0fc493cc5dd9a133d7a0e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "neg-one-mul"
     },
-    "import": "from solver.RingLaws A use neg-one-mul",
+    "imports": [
+      "from solver.RingLaws A use neg-one-mul"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -390,16 +416,18 @@
       "𝟘"
     ],
     "fingerprint": "2439047956dd1f384906ee3d9333b18fb22023b4ad6f39a9a5c3b9052ed028a4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "neg-ne-zero"
     },
-    "import": "from solver.RingLaws A use neg-ne-zero",
+    "imports": [
+      "from solver.RingLaws A use neg-ne-zero"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -419,16 +447,18 @@
       "𝟘"
     ],
     "fingerprint": "6dcda1ff68cd5bc9e2826b55c858c6becd4797484fe4ccca74a2f060ece2071d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "sub_self"
     },
-    "import": "from solver.RingLaws A use sub_self",
+    "imports": [
+      "from solver.RingLaws A use sub_self"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -448,16 +478,18 @@
       "𝟘"
     ],
     "fingerprint": "8795cec1395b1c5eb43275684f333efeab1988361b41ddd1b1969cfddb754d53",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "sub-zero"
     },
-    "import": "from solver.RingLaws A use sub-zero",
+    "imports": [
+      "from solver.RingLaws A use sub-zero"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -478,16 +510,18 @@
       "𝟘"
     ],
     "fingerprint": "0917bb53634b93a727311895a4c057a6de6d458ea6f50252c2776f02a7d04cf8",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "zero-sub"
     },
-    "import": "from solver.RingLaws A use zero-sub",
+    "imports": [
+      "from solver.RingLaws A use zero-sub"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -507,16 +541,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "3dabeb58a20e00a18d7c7c419ea14bc259f59ac42c433b3464eb2ef30fe4571e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "sub-add_cancel"
     },
-    "import": "from solver.RingLaws A use sub-add_cancel",
+    "imports": [
+      "from solver.RingLaws A use sub-add_cancel"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -536,16 +572,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "e2455740946540621f4eee4d02d4b7ac1199c476d29949f35af1e353aa0c8e1b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "add-sub_cancel"
     },
-    "import": "from solver.RingLaws A use add-sub_cancel",
+    "imports": [
+      "from solver.RingLaws A use add-sub_cancel"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -566,16 +604,18 @@
       "𝟘"
     ],
     "fingerprint": "5192a782fd2443112326e1669b9163287342229aee544063406baca0d05a6229",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "eq_of_add-neg-eq-zero"
     },
-    "import": "from solver.RingLaws A use eq_of_add-neg-eq-zero",
+    "imports": [
+      "from solver.RingLaws A use eq_of_add-neg-eq-zero"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -595,16 +635,18 @@
       "𝟘"
     ],
     "fingerprint": "822245bed7a5781493690183fb3092989338dca40f9d4d259eb79abea2b59d92",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "eq_of_sub-eq-zero"
     },
-    "import": "from solver.RingLaws A use eq_of_sub-eq-zero",
+    "imports": [
+      "from solver.RingLaws A use eq_of_sub-eq-zero"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -626,16 +668,18 @@
       "std.Path.≡"
     ],
     "fingerprint": "e5243fee53afd5bb981b2514dd4213b65813fec336c273ef467b522660a3ba49",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "nat-add-neg"
     },
-    "import": "from solver.RingLaws A use nat-add-neg",
+    "imports": [
+      "from solver.RingLaws A use nat-add-neg"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -657,16 +701,18 @@
       "𝟘"
     ],
     "fingerprint": "78152ee765021c20b6387661c6cf83ff6bfd8a241ca99c1a82f1045353d1f133",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.RingLaws",
       "name": "nat_injective"
     },
-    "import": "from solver.RingLaws A use nat_injective",
+    "imports": [
+      "from solver.RingLaws A use nat_injective"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -687,10 +733,10 @@
       "std.Path.≡"
     ],
     "fingerprint": "dfcc2f45de58af52707da69948b68880303a5360c067020a66e0c9483c6d9e80",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   }
 ]

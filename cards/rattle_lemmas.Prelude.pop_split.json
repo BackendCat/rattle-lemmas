@@ -1,0 +1,64 @@
+{
+  "id": "rattle_lemmas.Prelude.pop_split",
+  "name": "pop_split",
+  "area": "Prelude",
+  "module": "rattle_lemmas.Prelude",
+  "line": 81,
+  "statement": "{R : Type 0} (S : List R) (q : R) → get_elem? S (length S - 1) ≡ Some q → S ≡ take (length S - 1) S ++ [ q ]",
+  "names": [
+    "RattleGenerated.Prelude.++",
+    "RattleGenerated.Prelude.-",
+    "RattleGenerated.Prelude.List",
+    "RattleGenerated.Prelude.Some",
+    "native.List.get_elem?",
+    "RattleGenerated.Prelude.length",
+    "RattleGenerated.Prelude.take",
+    "RattleGenerated.Prelude.≡"
+  ],
+  "fingerprint": "b2376d14a883cdd90051405c3d19ca612d18f9a00fb54d92efecbdeb9d33dbd8",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "harvest.b2376d14a883cdd90051405c3d19ca612d18f9a00fb54d92efecbdeb9d33dbd8",
+  "publicRoute": {
+    "module": "rattle_lemmas.Prelude",
+    "name": "pop_split"
+  },
+  "imports": [
+    "from rattle_lemmas.Prelude use pop_split"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "bigthonk/exograph",
+      "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+      "path": "rattle/rt/crates/exo_diff/proofs/Histogram.antt",
+      "line": 142,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "ryogrid/JomoDB_rattle",
+      "path": "crates/jomodb/proofs/Algebra.antt",
+      "commit": "9f34d27f776001da025286c76758296ea12fdecb",
+      "licence": "MIT",
+      "line": 13704
+    },
+    {
+      "repo": "jsl/cascabel",
+      "path": "json/proofs/Sizes.antt",
+      "commit": "c98f0d210e99fdefc5e9ce252f82a96ff72ec60b",
+      "licence": null,
+      "line": 31
+    },
+    {
+      "repo": "doflip/rattleboard",
+      "path": "journal/proofs/Changes.antt",
+      "commit": "941da1197025d12fa87247c17ed1c17dec5b82c1",
+      "licence": null,
+      "line": 36
+    }
+  ],
+  "also_proved_by": 4
+}

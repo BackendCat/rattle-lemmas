@@ -12,16 +12,18 @@
       "≤"
     ],
     "fingerprint": "deb11f4e8c4aff2c8c0b4916247cea1e5b05a1a70d4fa6eb88cc17ce6386903c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "le_refl"
     },
-    "import": "from solver.OrderLaws O use le_refl",
+    "imports": [
+      "from solver.OrderLaws O use le_refl"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -39,16 +41,18 @@
       "≤"
     ],
     "fingerprint": "6b59d8409dae13c072499641283c155e7a5f2438a14f49bac6bb592592db693e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "le_trans"
     },
-    "import": "from solver.OrderLaws O use le_trans",
+    "imports": [
+      "from solver.OrderLaws O use le_trans"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -67,16 +71,18 @@
       "≤"
     ],
     "fingerprint": "7e9bad096dc3042979cb55ac510042c367a3e5e551746e057572a6186b7904ee",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "le_of_lt"
     },
-    "import": "from solver.OrderLaws O use le_of_lt",
+    "imports": [
+      "from solver.OrderLaws O use le_of_lt"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -95,16 +101,18 @@
       "≤"
     ],
     "fingerprint": "10a74b712182de963867277ade9b96cd9fc32abcbbb6fc822ff931e89bc185f6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "lt_of_lt_of_le"
     },
-    "import": "from solver.OrderLaws O use lt_of_lt_of_le",
+    "imports": [
+      "from solver.OrderLaws O use lt_of_lt_of_le"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -123,16 +131,18 @@
       "≤"
     ],
     "fingerprint": "7bc792a8150aee89005db222ad019049a7dcd5a617746a81af3ce9df0af04975",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "lt_of_le_of_lt"
     },
-    "import": "from solver.OrderLaws O use lt_of_le_of_lt",
+    "imports": [
+      "from solver.OrderLaws O use lt_of_le_of_lt"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -150,16 +160,18 @@
       "R"
     ],
     "fingerprint": "5cdfd8a006a1570a743e981cc804a9130dfa6b9022b10299a769f7ef958b38f1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "lt_trans"
     },
-    "import": "from solver.OrderLaws O use lt_trans",
+    "imports": [
+      "from solver.OrderLaws O use lt_trans"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -179,16 +191,18 @@
       "≤"
     ],
     "fingerprint": "45326530435ba776cafe9cdc4b32d61e557c52b2b5de3857402d92449d19c114",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "lt_of_le_of_ne"
     },
-    "import": "from solver.OrderLaws O use lt_of_le_of_ne",
+    "imports": [
+      "from solver.OrderLaws O use lt_of_le_of_ne"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -207,16 +221,18 @@
       "std.Logic.≢"
     ],
     "fingerprint": "2341da216ca69513c1f359e1146943c661ca4b341c4d7bc8932dc6f7864326b1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "ne_of_gt"
     },
-    "import": "from solver.OrderLaws O use ne_of_gt",
+    "imports": [
+      "from solver.OrderLaws O use ne_of_gt"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -236,16 +252,18 @@
       "𝟘"
     ],
     "fingerprint": "d4a4e68e03061b08aabceb0bed6f673f80ed900eabbcce452839ecd8b00d2788",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "le_of_sub_nonneg"
     },
-    "import": "from solver.OrderLaws O use le_of_sub_nonneg",
+    "imports": [
+      "from solver.OrderLaws O use le_of_sub_nonneg"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -265,16 +283,18 @@
       "𝟘"
     ],
     "fingerprint": "385c8d1f2c2fa18c201b561505ed8d8bf2523350b85e3544b29de63bd5d0cf18",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "lt_of_sub_pos"
     },
-    "import": "from solver.OrderLaws O use lt_of_sub_pos",
+    "imports": [
+      "from solver.OrderLaws O use lt_of_sub_pos"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -293,16 +313,18 @@
       "𝟙"
     ],
     "fingerprint": "3f7bb46a1019d68debae001922277e52a3d5b91dcf7150acba13b809f6d6e46d",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "zero_lt_one"
     },
-    "import": "from solver.OrderLaws O use zero_lt_one",
+    "imports": [
+      "from solver.OrderLaws O use zero_lt_one"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -322,16 +344,18 @@
       "𝟘"
     ],
     "fingerprint": "2dd4f6d5ca8d0c59af4fefc41a7b93b2bfa7e7d6ea97d8e3b19f380c5d87769f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "nat_nonneg"
     },
-    "import": "from solver.OrderLaws O use nat_nonneg",
+    "imports": [
+      "from solver.OrderLaws O use nat_nonneg"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -352,16 +376,18 @@
       "𝟘"
     ],
     "fingerprint": "143d116aed963125b49a179e1c1b7ad175bbc488b666b218fafbf6a45897a31f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "nat_pos"
     },
-    "import": "from solver.OrderLaws O use nat_pos",
+    "imports": [
+      "from solver.OrderLaws O use nat_pos"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -381,16 +407,18 @@
       "𝟘"
     ],
     "fingerprint": "38a887c7a05b4dc5d71ea3f40bf83ec28dbb1d66d566095ecb0137568c4344f9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "add_nonneg"
     },
-    "import": "from solver.OrderLaws O use add_nonneg",
+    "imports": [
+      "from solver.OrderLaws O use add_nonneg"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -411,16 +439,18 @@
       "𝟘"
     ],
     "fingerprint": "06944d7e44143ac8217d854547225a7d22fefec84e4b8698dc2f2cba43217926",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "add_pos_of_pos_of_nonneg"
     },
-    "import": "from solver.OrderLaws O use add_pos_of_pos_of_nonneg",
+    "imports": [
+      "from solver.OrderLaws O use add_pos_of_pos_of_nonneg"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -441,16 +471,18 @@
       "𝟘"
     ],
     "fingerprint": "eea05d8dc85a13492aa216b1c5150d0216b8999974274558eb2b02fa2b4c930e",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "add_pos_of_nonneg_of_pos"
     },
-    "import": "from solver.OrderLaws O use add_pos_of_nonneg_of_pos",
+    "imports": [
+      "from solver.OrderLaws O use add_pos_of_nonneg_of_pos"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -470,16 +502,18 @@
       "𝟘"
     ],
     "fingerprint": "866bbd04df71c761f4c6f838467fb4094ad83cd6d8dcee612d4be3783307fae2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "mul_nonneg"
     },
-    "import": "from solver.OrderLaws O use mul_nonneg",
+    "imports": [
+      "from solver.OrderLaws O use mul_nonneg"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -499,16 +533,18 @@
       "𝟘"
     ],
     "fingerprint": "431bee1370103397cc733d5e4a69f6504d3cd73b71f844bff8bf3cc25d9bf2ae",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "mul_pos"
     },
-    "import": "from solver.OrderLaws O use mul_pos",
+    "imports": [
+      "from solver.OrderLaws O use mul_pos"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -529,16 +565,18 @@
       "𝟘"
     ],
     "fingerprint": "ad0f6ef57fa3dcae3b761963b31886bc3eb9865ecaa3b3ce8d31a69a641dfcdf",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "pow_nonneg"
     },
-    "import": "from solver.OrderLaws O use pow_nonneg",
+    "imports": [
+      "from solver.OrderLaws O use pow_nonneg"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -559,16 +597,18 @@
       "𝟘"
     ],
     "fingerprint": "30972dc73029c50d6f8ab06fff821eabc9b6dd9f56f66d157869436163c68df2",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "pow_pos"
     },
-    "import": "from solver.OrderLaws O use pow_pos",
+    "imports": [
+      "from solver.OrderLaws O use pow_pos"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -588,16 +628,18 @@
       "𝟘"
     ],
     "fingerprint": "c716393947e9f34dc659f7050770200d1ce3048787eab30f7e018b42867ae00c",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "mul_self_nonneg"
     },
-    "import": "from solver.OrderLaws O use mul_self_nonneg",
+    "imports": [
+      "from solver.OrderLaws O use mul_self_nonneg"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -617,16 +659,18 @@
       "𝟘"
     ],
     "fingerprint": "bf321489edfc539731ed616899e253d60a3c979e6f5e30ceb083a284b9ee043a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "neg_pos"
     },
-    "import": "from solver.OrderLaws O use neg_pos",
+    "imports": [
+      "from solver.OrderLaws O use neg_pos"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -646,16 +690,18 @@
       "𝟘"
     ],
     "fingerprint": "39f416569abcb51e0787d2e4ddb79662a75b334bf72a37b774f72e303676f937",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "neg_nonneg"
     },
-    "import": "from solver.OrderLaws O use neg_nonneg",
+    "imports": [
+      "from solver.OrderLaws O use neg_nonneg"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -676,16 +722,18 @@
       "𝟘"
     ],
     "fingerprint": "3c53d8136172722b21f1f7e0791bdd934212c45a99a3b9a46b68140017ef8473",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "mul_self_pos"
     },
-    "import": "from solver.OrderLaws O use mul_self_pos",
+    "imports": [
+      "from solver.OrderLaws O use mul_self_pos"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -705,16 +753,18 @@
       "𝟘"
     ],
     "fingerprint": "2593d4dfefd749c1744fc4a45a5ea72322bd21ea0656ab26d3a6b7c1db894937",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "mul_ne_zero"
     },
-    "import": "from solver.OrderLaws O use mul_ne_zero",
+    "imports": [
+      "from solver.OrderLaws O use mul_ne_zero"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -735,16 +785,18 @@
       "𝟘"
     ],
     "fingerprint": "c485d82d5b516809d974dc13fa53b1963faae4cec377011ad35fd1e9c67030fd",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "pow_ne_zero"
     },
-    "import": "from solver.OrderLaws O use pow_ne_zero",
+    "imports": [
+      "from solver.OrderLaws O use pow_ne_zero"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -764,16 +816,18 @@
       "𝟘"
     ],
     "fingerprint": "2439047956dd1f384906ee3d9333b18fb22023b4ad6f39a9a5c3b9052ed028a4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "neg_ne_zero"
     },
-    "import": "from solver.OrderLaws O use neg_ne_zero",
+    "imports": [
+      "from solver.OrderLaws O use neg_ne_zero"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -796,11 +850,11 @@
       "std.Path.≡"
     ],
     "fingerprint": "05117ecb785c51f31e224c3e607954478a387c03b20ed9e81f37bdd06503cdaf",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream-hidden"
+    "kind": "rattle-private"
   },
   {
     "id": "solver.OrderLaws.even_pow_nonneg",
@@ -820,16 +874,18 @@
       "𝟘"
     ],
     "fingerprint": "7d2576d3dd8ecd1c95b428cf31e8235ac3254b3d9f5da71c081f5ca08fa0df75",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "even_pow_nonneg"
     },
-    "import": "from solver.OrderLaws O use even_pow_nonneg",
+    "imports": [
+      "from solver.OrderLaws O use even_pow_nonneg"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -853,16 +909,18 @@
       "𝟘"
     ],
     "fingerprint": "4aa52bf8cdb939e48d93604a1273f5231fac51439bf7899176abd170c2ae3cfe",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "even_pow_pos"
     },
-    "import": "from solver.OrderLaws O use even_pow_pos",
+    "imports": [
+      "from solver.OrderLaws O use even_pow_pos"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -881,16 +939,18 @@
       "≤"
     ],
     "fingerprint": "b0e514c5398dc3524d9e51ad51bdebbad6a22d2aad8e022895f2947420b58d09",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "add_le_add"
     },
-    "import": "from solver.OrderLaws O use add_le_add",
+    "imports": [
+      "from solver.OrderLaws O use add_le_add"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -910,16 +970,18 @@
       "≤"
     ],
     "fingerprint": "48f96f41359c5f7ac860da906b65ae294f46231bab51b737b319f387ddca5dde",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "add_lt_add_of_lt_of_le"
     },
-    "import": "from solver.OrderLaws O use add_lt_add_of_lt_of_le",
+    "imports": [
+      "from solver.OrderLaws O use add_lt_add_of_lt_of_le"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -939,16 +1001,18 @@
       "≤"
     ],
     "fingerprint": "78d22e92c190c6c43785e00b71c542b025042c224410b11978dd6ca24335fd93",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "add_lt_add_of_le_of_lt"
     },
-    "import": "from solver.OrderLaws O use add_lt_add_of_le_of_lt",
+    "imports": [
+      "from solver.OrderLaws O use add_lt_add_of_le_of_lt"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -967,16 +1031,18 @@
       "≤"
     ],
     "fingerprint": "9a2606860693f188ea235c6bbce9a5bc29e4dc5584e0576ffaa022e490b51eab",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "neg_le_neg"
     },
-    "import": "from solver.OrderLaws O use neg_le_neg",
+    "imports": [
+      "from solver.OrderLaws O use neg_le_neg"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -995,16 +1061,18 @@
       "neg"
     ],
     "fingerprint": "5456bd33c9d00308c1321bdf049645270cce0ed2f7960f6dd4cc98bc26c3ef67",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "neg_lt_neg"
     },
-    "import": "from solver.OrderLaws O use neg_lt_neg",
+    "imports": [
+      "from solver.OrderLaws O use neg_lt_neg"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -1023,16 +1091,18 @@
       "≤"
     ],
     "fingerprint": "84dbf26e50360ab31888cc846b71ba2bf878700aef86508693a6b9c369330b6f",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "sub_le_sub"
     },
-    "import": "from solver.OrderLaws O use sub_le_sub",
+    "imports": [
+      "from solver.OrderLaws O use sub_le_sub"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -1052,16 +1122,18 @@
       "≤"
     ],
     "fingerprint": "fffa3d5463fffdfff1ae3e914a5a3885ef1fe6500ed21b68112cb6f82a4ce375",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "sub_lt_sub_of_lt_of_le"
     },
-    "import": "from solver.OrderLaws O use sub_lt_sub_of_lt_of_le",
+    "imports": [
+      "from solver.OrderLaws O use sub_lt_sub_of_lt_of_le"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -1081,16 +1153,18 @@
       "≤"
     ],
     "fingerprint": "dbfc484eb79597b372c2792e42c1d42d1540b19992306de22d9be4e9e1449a2b",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "sub_lt_sub_of_le_of_lt"
     },
-    "import": "from solver.OrderLaws O use sub_lt_sub_of_le_of_lt",
+    "imports": [
+      "from solver.OrderLaws O use sub_lt_sub_of_le_of_lt"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -1110,16 +1184,18 @@
       "𝟘"
     ],
     "fingerprint": "6fd6a7bfcfe74a301af74005970e3dfeb168784e2a4dd2f9956dcb42750b3cdc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "mul_le_mul_left"
     },
-    "import": "from solver.OrderLaws O use mul_le_mul_left",
+    "imports": [
+      "from solver.OrderLaws O use mul_le_mul_left"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -1139,16 +1215,18 @@
       "𝟘"
     ],
     "fingerprint": "cfa1df576833683e67162d181ab49250383a6bd08dac8bd30a31f20a68e1c7f1",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "mul_le_mul_right"
     },
-    "import": "from solver.OrderLaws O use mul_le_mul_right",
+    "imports": [
+      "from solver.OrderLaws O use mul_le_mul_right"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -1168,16 +1246,18 @@
       "𝟘"
     ],
     "fingerprint": "6886d764b5eb6f385c2b16de643e297ea0bb4006025bc1f208efbde1ca969322",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "mul_lt_mul_left"
     },
-    "import": "from solver.OrderLaws O use mul_lt_mul_left",
+    "imports": [
+      "from solver.OrderLaws O use mul_lt_mul_left"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -1197,16 +1277,18 @@
       "𝟘"
     ],
     "fingerprint": "8743ca6b292c27d7c55e86e4e95a578bf316bed970b2432c9177a1b98fe4efb0",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "mul_lt_mul_right"
     },
-    "import": "from solver.OrderLaws O use mul_lt_mul_right",
+    "imports": [
+      "from solver.OrderLaws O use mul_lt_mul_right"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -1226,16 +1308,18 @@
       "𝟘"
     ],
     "fingerprint": "1b764ed72d87d764629a7b2e700ca34f79ab4948b40330e72aa169187bae51ea",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "mul_le_mul"
     },
-    "import": "from solver.OrderLaws O use mul_le_mul",
+    "imports": [
+      "from solver.OrderLaws O use mul_le_mul"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -1255,16 +1339,18 @@
       "𝟘"
     ],
     "fingerprint": "160e9ff16f7387a1fabb253a4d620ee9c6beab60009b6786c2641d6975466026",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "mul_le_mul'"
     },
-    "import": "from solver.OrderLaws O use mul_le_mul'",
+    "imports": [
+      "from solver.OrderLaws O use mul_le_mul'"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -1285,16 +1371,18 @@
       "𝟘"
     ],
     "fingerprint": "239a2aeaee30df58405acd3ca50050eafc8ea7dceb155be10d6e378c5291fadc",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "mul_lt_mul_of_lt_of_le"
     },
-    "import": "from solver.OrderLaws O use mul_lt_mul_of_lt_of_le",
+    "imports": [
+      "from solver.OrderLaws O use mul_lt_mul_of_lt_of_le"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -1315,16 +1403,18 @@
       "𝟘"
     ],
     "fingerprint": "0e5911e3a8cac900825e71f28a5aa9574fc3c42314115308ccf1e137367cb646",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "mul_lt_mul_of_le_of_lt"
     },
-    "import": "from solver.OrderLaws O use mul_lt_mul_of_le_of_lt",
+    "imports": [
+      "from solver.OrderLaws O use mul_lt_mul_of_le_of_lt"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -1345,16 +1435,18 @@
       "𝟘"
     ],
     "fingerprint": "372f993eef72576942e48d4e5e4b40b21ec003936f0cd7b9a064843c2b763f50",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "mul_lt_mul"
     },
-    "import": "from solver.OrderLaws O use mul_lt_mul",
+    "imports": [
+      "from solver.OrderLaws O use mul_lt_mul"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -1375,16 +1467,18 @@
       "𝟘"
     ],
     "fingerprint": "6f9dbfa4bfb1f1a840a8a3332bf3d87a65be5569f9123e4b239dc5a76a737874",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "pow_le_pow_left"
     },
-    "import": "from solver.OrderLaws O use pow_le_pow_left",
+    "imports": [
+      "from solver.OrderLaws O use pow_le_pow_left"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -1407,16 +1501,18 @@
       "𝟘"
     ],
     "fingerprint": "fcd6da4e2baa4e5987a2e5ec875b71f2921b70d26ecb9e8121f9b9f2b5292d4a",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "pow_lt_pow_left"
     },
-    "import": "from solver.OrderLaws O use pow_lt_pow_left",
+    "imports": [
+      "from solver.OrderLaws O use pow_lt_pow_left"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -1437,16 +1533,18 @@
       "𝟙"
     ],
     "fingerprint": "a6b73777c72f6fbe9a4bb457956896c6589a48a04012fac805b5be15eca6ccd7",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "one_le_pow"
     },
-    "import": "from solver.OrderLaws O use one_le_pow",
+    "imports": [
+      "from solver.OrderLaws O use one_le_pow"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -1468,16 +1566,18 @@
       "𝟙"
     ],
     "fingerprint": "8d552f5c3c1076e416fa86ad112e1ac1b19e0a3f8ae9eabbc215a058677340f4",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "pow_le_pow_right"
     },
-    "import": "from solver.OrderLaws O use pow_le_pow_right",
+    "imports": [
+      "from solver.OrderLaws O use pow_le_pow_right"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -1497,16 +1597,18 @@
       "≤"
     ],
     "fingerprint": "ef03708c93dad2e31ec476340cd6ed33f7a2aa704cb2362ef6dd2414a54744d6",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "nat_le_nat"
     },
-    "import": "from solver.OrderLaws O use nat_le_nat",
+    "imports": [
+      "from solver.OrderLaws O use nat_le_nat"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }
@@ -1526,16 +1628,18 @@
       "Prim.Native.Nat.ℕ"
     ],
     "fingerprint": "18b06f3caa1ea99a4a8611a631b542c95850c81243d9c607456705d7864c54b9",
-    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": {},
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": false,
     "sources": [],
     "also_proved_by": 0,
-    "home": "upstream",
+    "kind": "rattle",
     "publicRoute": {
       "module": "solver.OrderLaws",
       "name": "nat_lt_nat"
     },
-    "import": "from solver.OrderLaws O use nat_lt_nat",
+    "imports": [
+      "from solver.OrderLaws O use nat_lt_nat"
+    ],
     "mount": {
       "solver": "antt/lib/solver"
     }

@@ -74,7 +74,7 @@ try {
   for (const name of [file, "src/Lib.antt"]) copyFileSync(join(stage, name), join(root, name));
   writeFileSync(join(root, "data/promoted.json"), json(additions));
   writeIndex(declarations, projects, families, registry, answers);
-  console.log(card.import);
+  console.log(card.imports.join("\n"));
 } finally {
   rmSync(stage, { recursive: true, force: true });
 }
