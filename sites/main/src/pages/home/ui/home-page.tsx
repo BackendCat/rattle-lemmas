@@ -1,6 +1,6 @@
 import { USING_URL } from "@site/shared/config"
 import { LemmaKind, Topic } from "@site/shared/lemma"
-import type { Manifest } from "@site/shared/lemma"
+import type { Manifest, TopLemma } from "@site/shared/lemma"
 import { CatalogSort, QueryMode, useCatalog } from "@site/shared/search"
 import type { CatalogFilter } from "@site/shared/search"
 import { Link } from "@tanstack/react-router"
@@ -19,17 +19,23 @@ import type { LemmaPicture } from "../config/pictures"
 
 const EXAMPLES = ["a && b = true -> b = true", "length take", "drop_take_swap"]
 const USABLE_KINDS = [LemmaKind.TACTIC, LemmaKind.RATTLE, LemmaKind.LIBRARY]
-const MOST_AUTHORS: CatalogFilter = { sort: CatalogSort.AUTHORS, page: 1 }
-const TOP_ROWS = 6
+const WHOLE_CATALOG: CatalogFilter = { sort: CatalogSort.AUTHORS, page: 1 }
 
 type HomePageProps = {
   manifest: Manifest
+  top: TopLemma[]
   text: string
   mode: QueryMode
   onSearch: (text: string, mode: QueryMode) => void
 }
 
-export function HomePage({ manifest, text, mode, onSearch }: HomePageProps) {
+export function HomePage({
+  manifest,
+  top,
+  text,
+  mode,
+  onSearch,
+}: HomePageProps) {
   function handleExample(
     event: MouseEvent<HTMLAnchorElement>,
     example: string
@@ -53,7 +59,7 @@ export function HomePage({ manifest, text, mode, onSearch }: HomePageProps) {
           onExample={handleExample}
         />
       )}
-      emptyState={<About manifest={manifest} />}
+      emptyState={<About manifest={manifest} top={top} />}
     />
   )
 }
@@ -158,9 +164,11 @@ function Figures({ manifest }: { manifest: Manifest }) {
   )
 }
 
-function About({ manifest }: { manifest: Manifest }) {
+type AboutProps = Pick<HomePageProps, "manifest" | "top">
+
+function About({ manifest, top }: AboutProps) {
   const { scan, families } = manifest
-  const { page } = useCatalog(MOST_AUTHORS)
+  const { page } = useCatalog(WHOLE_CATALOG)
   return (
     <div className="flex flex-col gap-14 pt-14">
       <section aria-labelledby="pictures">
@@ -208,23 +216,16 @@ function About({ manifest }: { manifest: Manifest }) {
       >
         <div className="min-w-0">
           <SectionHead id="most-authors" title="Proved again and again">
-            <Link to="/browse/" className="prose-link">
-              Whole catalog
+            <Link to="/top/" className="prose-link">
+              All top lemmas
             </Link>
           </SectionHead>
           <ul className="flex flex-col gap-2.5">
-            {page
-              ? page.items
-                  .filter(({ kind }) => kind !== LemmaKind.PRIVATE)
-                  .slice(0, TOP_ROWS)
-                  .map((item) => (
-                    <li key={item.id}>
-                      <LemmaRow lemma={item} />
-                    </li>
-                  ))
-              : Array.from({ length: TOP_ROWS }, (_, index) => (
-                  <li key={index} aria-hidden className="h-41 surface" />
-                ))}
+            {top.map((lemma) => (
+              <li key={lemma.id}>
+                <LemmaRow lemma={lemma} />
+              </li>
+            ))}
           </ul>
         </div>
         <aside className="flex flex-col gap-4 lg:pt-12.5">
@@ -233,9 +234,12 @@ function About({ manifest }: { manifest: Manifest }) {
           </Panel>
           <Panel title="Where the lemmas come from">
             <p className="text-[14.5px] text-soft-foreground">
-              From Rattle itself, from this library, and from public projects.
-              We found {families} facts that people had proved by hand at least
-              twice. Last scan: {scan.through.slice(0, 10)}.
+              From Rattle itself, from this library, and from{" "}
+              <Link to="/projects/" className="prose-link">
+                public projects
+              </Link>
+              . We found {families} facts that people had proved by hand at
+              least twice. Last scan: {scan.through.slice(0, 10)}.
             </p>
             <a href={USING_URL} className={`${LINK_BUTTON} mt-4`}>
               Set up your project

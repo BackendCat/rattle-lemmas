@@ -4,7 +4,7 @@ import type { KindModules, LemmaKind, LemmaSummary } from "@site/shared/lemma"
 import { CatalogSort, IndexState, useCatalog } from "@site/shared/search"
 import type { CatalogPage } from "@site/shared/search"
 import { Link } from "@tanstack/react-router"
-import { ChevronDownIcon, LayoutGridIcon, SearchIcon } from "lucide-react"
+import { ChevronDownIcon, LayoutGridIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import type { ReactNode } from "react"
 
@@ -17,10 +17,13 @@ import {
   TopicTile,
 } from "@/entities/lemma"
 import { IndexFailure, IndexLoading } from "@/features/search"
+import { SECTIONS } from "@/shared/config/sections"
 import { cn } from "@/shared/lib/utils"
 import { CopyButton } from "@/shared/ui/copy-field"
+import { FilterField } from "@/shared/ui/filter-field"
 import { PageHeading } from "@/shared/ui/page-heading"
 import { LINK_BUTTON } from "@/shared/ui/pill"
+import { SectionTile } from "@/shared/ui/section-tile"
 
 export type CatalogSearch = {
   kind?: LemmaKind | undefined
@@ -68,7 +71,10 @@ export function BrowsePage({
 
   return (
     <>
-      <PageHeading title="Catalog">
+      <PageHeading
+        title="Catalog"
+        tile={<SectionTile icon={SECTIONS.CATALOG.icon} />}
+      >
         Every lemma we know of, whoever proved it.
       </PageHeading>
       <div className="grid items-start gap-x-6 gap-y-3 lg:grid-cols-[17rem_minmax(0,1fr)]">
@@ -279,19 +285,11 @@ function FindField({ value, onChange }: FindFieldProps) {
   }, [text, value, onChange])
 
   return (
-    <label className="flex h-11.5 min-w-60 flex-1 items-center gap-2.5 rounded-full bg-card px-4.5 focus-within:outline-2 focus-within:outline-ring">
-      <SearchIcon aria-hidden className="size-4.5 text-muted-foreground" />
-      <span className="sr-only">Filter by name, module or text</span>
-      <input
-        id="catalog-find"
-        value={text}
-        onChange={(event) => setText(event.target.value)}
-        placeholder="Filter by name, module or text"
-        spellCheck={false}
-        autoComplete="off"
-        className="h-full min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted-foreground focus-visible:outline-none sm:text-[15px]"
-      />
-    </label>
+    <FilterField
+      label="Filter by name, module or text"
+      value={text}
+      onChange={setText}
+    />
   )
 }
 

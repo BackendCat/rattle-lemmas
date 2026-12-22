@@ -7,6 +7,7 @@ import {
   sourceUrl,
 } from "@site/shared/lemma"
 import type { Lemma, LemmaSource } from "@site/shared/lemma"
+import { Link } from "@tanstack/react-router"
 
 type ProvenanceProps = {
   lemma: Lemma
@@ -99,9 +100,7 @@ function Projects({ sources }: { sources: LemmaSource[] }) {
             key={sourceUrl(source)}
             className="grid gap-x-6 gap-y-0.5 py-3 first:pt-0 sm:grid-cols-[minmax(0,1fr)_auto]"
           >
-            <span className="font-semibold [overflow-wrap:anywhere] text-foreground">
-              {source.repo}
-            </span>
+            <ProjectLink repo={source.repo} />
             <span className="text-[14px] text-muted-foreground sm:text-right">
               {source.licence ?? "no licence found"}
             </span>
@@ -115,5 +114,18 @@ function Projects({ sources }: { sources: LemmaSource[] }) {
         ))}
       </ul>
     </>
+  )
+}
+
+function ProjectLink({ repo }: Pick<LemmaSource, "repo">) {
+  const [owner, name] = repo.split("/")
+  return (
+    <Link
+      to="/projects/$owner/$name/"
+      params={{ owner, name }}
+      className="font-semibold text-foreground hover:text-brand-text"
+    >
+      {repo}
+    </Link>
   )
 }

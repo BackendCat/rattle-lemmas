@@ -1,3 +1,4 @@
+import { LemmaKind, readTop } from "@site/shared/lemma"
 import { useHydrated } from "@site/shared/react"
 import { QueryMode } from "@site/shared/search"
 import { createFileRoute, getRouteApi } from "@tanstack/react-router"
@@ -8,6 +9,7 @@ import { pageHead } from "@/shared/lib/page-head"
 type HomeSearch = { q?: string; as?: QueryMode }
 
 const MODES = new Set<string>(Object.values(QueryMode))
+const TOP_ROWS = 6
 const rootRoute = getRouteApi("__root__")
 
 export const Route = createFileRoute("/")({
@@ -16,6 +18,12 @@ export const Route = createFileRoute("/")({
     ...(typeof search.as === "string" &&
       MODES.has(search.as) && { as: search.as as QueryMode }),
   }),
+  loader: async () => {
+    const top = await readTop()
+    return top
+      .filter(({ kind }) => kind !== LemmaKind.PRIVATE)
+      .slice(0, TOP_ROWS)
+  },
   head: () =>
     pageHead({
       title: "rattle-lemmas: has someone proved this already?",
@@ -45,6 +53,12 @@ function HomeRoute() {
   }
 
   return (
-    <HomePage manifest={manifest} text={q} mode={as} onSearch={handleSearch} />
+    <HomePage
+      top={Route.useLoaderData()}
+      manifest={manifest}
+      text={q}
+      mode={as}
+      onSearch={handleSearch}
+    />
   )
 }

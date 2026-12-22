@@ -1,7 +1,9 @@
 import { useHydrated } from "@site/shared/react"
 import { Link } from "@tanstack/react-router"
 
+import { NOT_FOUND_ICON } from "@/shared/config/sections"
 import { Snake } from "@/shared/ui/brand/snake"
+import { SectionTile } from "@/shared/ui/section-tile"
 
 type NotFoundPageProps = {
   requested?: string | undefined
@@ -15,6 +17,7 @@ export function NotFoundPage({ requested }: NotFoundPageProps) {
   return (
     <div className="relative min-h-110 overflow-hidden rounded-[1.75rem] bg-field text-on-field lg:rounded-[2rem]">
       <div className="relative z-1 max-w-[34rem] px-6 py-12 max-sm:pb-60 lg:px-14 lg:py-20">
+        <SectionTile icon={NOT_FOUND_ICON} className="mb-6 bg-on-field/12" />
         <h1 className="text-[38px] leading-[1.05] font-title lg:text-[52px]">
           No page here
         </h1>

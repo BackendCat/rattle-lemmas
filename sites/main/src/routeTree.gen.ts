@@ -13,10 +13,13 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AgentsRouteImport } from './routes/agents'
 import { Route as DesignsRouteImport } from './routes/designs'
 import { Route as NotFoundRouteImport } from './routes/not-found'
+import { Route as TopRouteImport } from './routes/top'
 import { Route as BrowseIndexRouteImport } from './routes/browse.index'
 import { Route as LemmaSlugRouteImport } from './routes/lemma.$slug'
+import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as BrowseKindIndexRouteImport } from './routes/browse.$kind.index'
 import { Route as BrowseKindModuleRouteImport } from './routes/browse.$kind.$module'
+import { Route as ProjectsOwnerNameRouteImport } from './routes/projects.$owner.$name'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -38,6 +41,11 @@ const NotFoundRoute = NotFoundRouteImport.update({
   path: '/not-found',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TopRoute = TopRouteImport.update({
+  id: '/top',
+  path: '/top',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BrowseIndexRoute = BrowseIndexRouteImport.update({
   id: '/browse/',
   path: '/browse/',
@@ -46,6 +54,11 @@ const BrowseIndexRoute = BrowseIndexRouteImport.update({
 const LemmaSlugRoute = LemmaSlugRouteImport.update({
   id: '/lemma/$slug',
   path: '/lemma/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
+  id: '/projects/',
+  path: '/projects/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BrowseKindIndexRoute = BrowseKindIndexRouteImport.update({
@@ -58,15 +71,23 @@ const BrowseKindModuleRoute = BrowseKindModuleRouteImport.update({
   path: '/browse/$kind/$module',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsOwnerNameRoute = ProjectsOwnerNameRouteImport.update({
+  id: '/projects/$owner/$name',
+  path: '/projects/$owner/$name',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/agents': typeof AgentsRoute
   '/designs': typeof DesignsRoute
   '/not-found': typeof NotFoundRoute
+  '/top': typeof TopRoute
   '/lemma/$slug': typeof LemmaSlugRoute
   '/browse/': typeof BrowseIndexRoute
+  '/projects/': typeof ProjectsIndexRoute
   '/browse/$kind/$module': typeof BrowseKindModuleRoute
+  '/projects/$owner/$name': typeof ProjectsOwnerNameRoute
   '/browse/$kind/': typeof BrowseKindIndexRoute
 }
 export interface FileRoutesByTo {
@@ -74,9 +95,12 @@ export interface FileRoutesByTo {
   '/agents': typeof AgentsRoute
   '/designs': typeof DesignsRoute
   '/not-found': typeof NotFoundRoute
+  '/top': typeof TopRoute
   '/lemma/$slug': typeof LemmaSlugRoute
   '/browse': typeof BrowseIndexRoute
+  '/projects': typeof ProjectsIndexRoute
   '/browse/$kind/$module': typeof BrowseKindModuleRoute
+  '/projects/$owner/$name': typeof ProjectsOwnerNameRoute
   '/browse/$kind': typeof BrowseKindIndexRoute
 }
 export interface FileRoutesById {
@@ -85,9 +109,12 @@ export interface FileRoutesById {
   '/agents': typeof AgentsRoute
   '/designs': typeof DesignsRoute
   '/not-found': typeof NotFoundRoute
+  '/top': typeof TopRoute
   '/lemma/$slug': typeof LemmaSlugRoute
   '/browse/': typeof BrowseIndexRoute
+  '/projects/': typeof ProjectsIndexRoute
   '/browse/$kind/$module': typeof BrowseKindModuleRoute
+  '/projects/$owner/$name': typeof ProjectsOwnerNameRoute
   '/browse/$kind/': typeof BrowseKindIndexRoute
 }
 export interface FileRouteTypes {
@@ -97,9 +124,12 @@ export interface FileRouteTypes {
     | '/agents'
     | '/designs'
     | '/not-found'
+    | '/top'
     | '/lemma/$slug'
     | '/browse/'
+    | '/projects/'
     | '/browse/$kind/$module'
+    | '/projects/$owner/$name'
     | '/browse/$kind/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -107,9 +137,12 @@ export interface FileRouteTypes {
     | '/agents'
     | '/designs'
     | '/not-found'
+    | '/top'
     | '/lemma/$slug'
     | '/browse'
+    | '/projects'
     | '/browse/$kind/$module'
+    | '/projects/$owner/$name'
     | '/browse/$kind'
   id:
     | '__root__'
@@ -117,9 +150,12 @@ export interface FileRouteTypes {
     | '/agents'
     | '/designs'
     | '/not-found'
+    | '/top'
     | '/lemma/$slug'
     | '/browse/'
+    | '/projects/'
     | '/browse/$kind/$module'
+    | '/projects/$owner/$name'
     | '/browse/$kind/'
   fileRoutesById: FileRoutesById
 }
@@ -128,9 +164,12 @@ export interface RootRouteChildren {
   AgentsRoute: typeof AgentsRoute
   DesignsRoute: typeof DesignsRoute
   NotFoundRoute: typeof NotFoundRoute
+  TopRoute: typeof TopRoute
   LemmaSlugRoute: typeof LemmaSlugRoute
   BrowseIndexRoute: typeof BrowseIndexRoute
+  ProjectsIndexRoute: typeof ProjectsIndexRoute
   BrowseKindModuleRoute: typeof BrowseKindModuleRoute
+  ProjectsOwnerNameRoute: typeof ProjectsOwnerNameRoute
   BrowseKindIndexRoute: typeof BrowseKindIndexRoute
 }
 
@@ -164,6 +203,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NotFoundRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/top': {
+      id: '/top'
+      path: '/top'
+      fullPath: '/top'
+      preLoaderRoute: typeof TopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/browse/': {
       id: '/browse/'
       path: '/browse'
@@ -176,6 +222,13 @@ declare module '@tanstack/react-router' {
       path: '/lemma/$slug'
       fullPath: '/lemma/$slug'
       preLoaderRoute: typeof LemmaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/': {
+      id: '/projects/'
+      path: '/projects'
+      fullPath: '/projects/'
+      preLoaderRoute: typeof ProjectsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/browse/$kind/': {
@@ -192,6 +245,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BrowseKindModuleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/$owner/$name': {
+      id: '/projects/$owner/$name'
+      path: '/projects/$owner/$name'
+      fullPath: '/projects/$owner/$name'
+      preLoaderRoute: typeof ProjectsOwnerNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -200,9 +260,12 @@ const rootRouteChildren: RootRouteChildren = {
   AgentsRoute: AgentsRoute,
   DesignsRoute: DesignsRoute,
   NotFoundRoute: NotFoundRoute,
+  TopRoute: TopRoute,
   LemmaSlugRoute: LemmaSlugRoute,
   BrowseIndexRoute: BrowseIndexRoute,
+  ProjectsIndexRoute: ProjectsIndexRoute,
   BrowseKindModuleRoute: BrowseKindModuleRoute,
+  ProjectsOwnerNameRoute: ProjectsOwnerNameRoute,
   BrowseKindIndexRoute: BrowseKindIndexRoute,
 }
 export const routeTree = rootRouteImport

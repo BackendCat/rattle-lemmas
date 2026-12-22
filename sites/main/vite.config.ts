@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from "node:fs"
 import { basename, resolve } from "node:path"
 import { defineConfig } from "vite"
 import { DATA_DIRECTORY, MAIN_BASE } from "@site/shared/config"
-import type { KindModules } from "@site/shared/lemma"
+import type { KindModules, ProjectSummary } from "@site/shared/lemma"
 import { siteConfig } from "@site/shared/vite"
 
 const DATA = resolve(import.meta.dirname, DATA_DIRECTORY)
@@ -12,9 +12,10 @@ export default defineConfig(siteConfig({ base: MAIN_BASE, pages: pages() }))
 
 // Lemma and catalog pages have path parameters, so Start cannot discover them.
 function pages() {
-  const browse = JSON.parse(
-    readFileSync(`${DATA}/data/browse.json`, "utf8")
-  ) as KindModules[]
+  const browse = readData<KindModules[]>("browse.json")
+  const projects = readData<ProjectSummary[]>("projects.json").map(
+    ({ repo }) => `/projects/${repo}/`
+  )
   const lists = browse.flatMap(({ kind, modules }) => [
     `/browse/${kind}/`,
     ...modules.map(({ slug }) => `/browse/${kind}/${slug}/`),
@@ -23,11 +24,15 @@ function pages() {
     .slice(0, LIMIT)
     .map((name) => `/lemma/${basename(name, ".json")}/`)
   return [
-    ...[...lists, ...lemmas].map((path) => ({ path })),
+    ...[...lists, ...projects, ...lemmas].map((path) => ({ path })),
     // GitHub Pages serves 404.html for any miss on the whole site.
     {
       path: "/not-found/",
       prerender: { enabled: true, outputPath: "/404.html" },
     },
   ]
+}
+
+function readData<TData>(path: string) {
+  return JSON.parse(readFileSync(`${DATA}/data/${path}`, "utf8")) as TData
 }

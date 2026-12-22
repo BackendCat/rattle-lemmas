@@ -6,6 +6,8 @@ import type { ReactNode } from "react"
 import { KIND_COPY } from "@/entities/lemma"
 import { CopyField } from "@/shared/ui/copy-field"
 import { PageHeading } from "@/shared/ui/page-heading"
+import { SECTIONS } from "@/shared/config/sections"
+import { SectionTile } from "@/shared/ui/section-tile"
 import { Panel } from "@/shared/ui/panel"
 
 const LIST_FIELDS = "id, kind, name, checked, statement, imports, examples"
@@ -43,7 +45,10 @@ export function AgentsPage({ manifest }: AgentsPageProps) {
   const { kinds, kindBytes } = manifest
   return (
     <>
-      <PageHeading title="For agents">
+      <PageHeading
+        title="For agents"
+        tile={<SectionTile icon={SECTIONS.AGENTS.icon} />}
+      >
         Ranked search runs in the command line tool and the MCP server. If your
         agent can only fetch URLs, the whole index is here as JSON.
       </PageHeading>

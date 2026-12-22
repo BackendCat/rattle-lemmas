@@ -1,4 +1,6 @@
 import { PageHeading } from "@/shared/ui/page-heading"
+import { SECTIONS } from "@/shared/config/sections"
+import { SectionTile } from "@/shared/ui/section-tile"
 import { LINK_BUTTON } from "@/shared/ui/pill"
 
 import { DESIGNS } from "../config/designs"
@@ -11,7 +13,10 @@ const SCREENS = [
 export function DesignsPage() {
   return (
     <>
-      <PageHeading title="How the design changed">
+      <PageHeading
+        title="How the design changed"
+        tile={<SectionTile icon={SECTIONS.DESIGNS.icon} />}
+      >
         Five versions in order, each with its home page and the page of the same
         lemma. The last two are live.
       </PageHeading>

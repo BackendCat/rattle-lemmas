@@ -16,6 +16,8 @@ type LemmaRowProps = {
   // Where the row leads, when not to the page of its id.
   slug?: string
   highlighted?: boolean
+  // Stands in the place of the topic and the number of authors.
+  lead?: ReactNode
   action?: ReactNode
   children?: ReactNode
 }
@@ -25,6 +27,7 @@ export function LemmaRow({
   lemma,
   slug = lemmaSlug(lemma.id),
   highlighted = false,
+  lead,
   action,
   children,
 }: LemmaRowProps) {
@@ -32,11 +35,11 @@ export function LemmaRow({
   return (
     <article
       className={cn(
-        "grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-3.5 gap-y-2 surface p-4 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-x-4.5 sm:p-5",
+        "grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-3.5 gap-y-2 surface p-4 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-4.5 sm:p-5",
         highlighted && "bg-active [--raised:var(--raised-2)]"
       )}
     >
-      <TopicTile topic={topic} />
+      {lead ?? <TopicTile topic={topic} />}
       <div className="flex min-w-0 flex-col gap-2">
         <h3 className="flex flex-wrap items-baseline gap-x-2.5 text-[17.5px] leading-snug font-semibold tracking-[-0.012em]">
           <Link
@@ -58,7 +61,7 @@ export function LemmaRow({
         {children}
       </div>
       <div className="flex items-center gap-4 max-sm:col-start-2 sm:min-w-22 sm:flex-col sm:items-end sm:justify-between">
-        {authors ? <Authors count={authors} /> : <span />}
+        {authors && !lead ? <Authors count={authors} /> : <span />}
         {action}
       </div>
     </article>

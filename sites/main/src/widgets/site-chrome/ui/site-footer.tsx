@@ -7,7 +7,7 @@ import { shortCommit } from "@site/shared/lemma"
 import type { Manifest } from "@site/shared/lemma"
 import { Link } from "@tanstack/react-router"
 
-import { LogoMark } from "@/shared/ui/logo-mark"
+import { Logo } from "@/shared/ui/logo-mark"
 
 const FOOTER_LINK = "text-soft-foreground hover:text-foreground hover:underline"
 
@@ -33,8 +33,8 @@ export function SiteFooter({ manifest }: SiteFooterProps) {
   return (
     <footer className="mx-auto mt-20 w-full max-w-[80rem] px-4 pb-8 text-[14px] text-muted-foreground lg:px-6">
       <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t pt-6">
-        <p className="flex items-center gap-3">
-          <LogoMark className="h-6 w-auto" />
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Logo />
           Not an official Rattle or Anthropic site.
         </p>
         <ul className="flex flex-wrap gap-x-6 gap-y-2">

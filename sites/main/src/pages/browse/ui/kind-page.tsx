@@ -3,8 +3,10 @@ import type { KindModules } from "@site/shared/lemma"
 import { Link } from "@tanstack/react-router"
 
 import { KIND_COPY, KindTag } from "@/entities/lemma"
+import { SECTIONS } from "@/shared/config/sections"
 import { PageHeading } from "@/shared/ui/page-heading"
 import { Panel } from "@/shared/ui/panel"
+import { SectionTile } from "@/shared/ui/section-tile"
 
 type KindPageProps = {
   list: KindModules
@@ -17,6 +19,7 @@ export function KindPage({ list }: KindPageProps) {
     <>
       <PageHeading
         title={KIND_COPY[kind].meaning}
+        tile={<SectionTile icon={SECTIONS.CATALOG.icon} />}
         crumbs={<Link to="/browse/">Catalog</Link>}
       >
         {KIND_COPY[kind].next}
