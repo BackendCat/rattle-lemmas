@@ -22,7 +22,9 @@ override that choice. On a miss, a suggested command searches only your terms an
 For a goal with no result, try the definitions it
 uses. A partial match can mention only one of them. A qualified term
 such as `std.Option.get` means that definition, including known re-exports.
-Use `get` to search across modules.
+Use `get` to search across modules. Definition search checks the statement
+shown by `show`, including names like `std.Nat.zero`. Use goal search for
+specialized examples or for operators with their operands.
 
 Use `--json` with `find` or `show` in scripts. Output is the same in a pipe
 and a terminal. Exit 0 means success, 1 means nothing found, 2 means

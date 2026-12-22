@@ -17,7 +17,7 @@ export interface Query {
 // Operators participate in structural comparison and fingerprints only.
 // Do not count e.g. std.Path.◌≡◌ as a shared definition in lexical search.
 function lexical(name: string) {
-  const short = shortName(name);
+  const short = name.split(".").at(-1)!;
   return short !== "Type" && !short.startsWith("$") && /\p{L}/u.test(short);
 }
 
@@ -40,12 +40,13 @@ function vocabulary(cards: (Lemma | Application)[]) {
   return known;
 }
 
-function prepare(known: ReadonlySet<string>, declaration: Lemma, application?: Application) {
+function prepare(known: ReadonlySet<string>, origin: (name: string) => string, declaration: Lemma, application?: Application) {
   const card = application ?? declaration;
   const shape = card.statement ? describe(card.statement, known) : undefined;
   const names = new Set(usesOf(card).filter(lexical).map(shortName));
   const qualified = "module" in card ? card.module + "." + card.name : card.name;
-  return { card, declaration, application, shape, names, qualified };
+  const definitions = new Set(usesOf(card).map(origin));
+  return { card, declaration, application, shape, names, qualified, definitions };
 }
 
 function overlap(wanted: Set<string>, found: Set<string>): number {
@@ -103,7 +104,7 @@ const criteria: Criterion[] = [
     name: "qualified names",
     why: "Explicit modules distinguish definitions with the same short name.",
     score: ({ qualifiedNames, entry }) =>
-      qualifiedNames.size ? overlap(qualifiedNames, new Set(usesOf(entry.card))) : 0,
+      qualifiedNames.size ? overlap(qualifiedNames, entry.definitions) : 0,
   },
   {
     name: "short names",
@@ -209,7 +210,7 @@ function near(a: string, b: string) {
 function noMatch(input: Query, byName: ReadonlyMap<string, unknown>, byId: ReadonlyMap<string, Lemma>) {
   const term = input.name ?? (input.names?.length === 1 ? input.names[0] : undefined);
   const text = input.statement ?? term;
-  if (text && !/[\p{L}\p{N}]/u.test(text)) {
+  if ((term && input.names && !lexical(term)) || (text && !/[\p{L}\p{N}]/u.test(text))) {
     return "Include the operands of the operator in a goal or search for a definition.";
   }
   if (input.statement) {
@@ -236,6 +237,34 @@ function noMatch(input: Query, byName: ReadonlyMap<string, unknown>, byId: Reado
   return `No lemma is called "${term}". ${hint}`;
 }
 
+// Definition queries refer to the statement returned by show. A checked
+// example can specialize it with further names, which belong to goal search.
+type Entry = ReturnType<typeof prepare>;
+
+function definitionLookup(entries: Entry[], aliases: Record<string, string>) {
+  const byUse = new Map<string, Set<Entry>>();
+  function add(name: string, entry: Entry) {
+    if (!lexical(name)) return;
+    for (const key of [name, name.split(".").at(-1)!]) {
+      if (!byUse.has(key)) byUse.set(key, new Set());
+      byUse.get(key)!.add(entry);
+    }
+  }
+  const spellings = new Map<string, string[]>();
+  for (const [alias, name] of Object.entries(aliases)) {
+    if (!spellings.has(name)) spellings.set(name, []);
+    spellings.get(name)!.push(alias);
+  }
+  for (const entry of entries) {
+    if (entry.application) continue;
+    for (const name of entry.definitions) {
+      add(name, entry);
+      for (const alias of spellings.get(name) ?? []) add(alias, entry);
+    }
+  }
+  return (name: string) => byUse.get(name) ?? byUse.get(spelling(name));
+}
+
 type Sha256 = (input: string) => string;
 
 function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>) {
@@ -246,10 +275,11 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
   const known = vocabulary(declarations.flatMap(card => [card, ...goals(card)]));
   for (const alias of Object.keys(aliases)) if (known.has(origin(alias))) known.add(alias);
   const entries = declarations.flatMap(card =>
-    [prepare(known, card), ...goals(card).map(goal => prepare(known, card, goal))]);
+    [prepare(known, origin, card), ...goals(card).map(goal => prepare(known, origin, card, goal))]);
 
   const byId = new Map(cards.map(card => [card.id, card]));
   const byName = new Map<string, typeof entries>();
+  const lookup = definitionLookup(entries, aliases);
   for (const entry of entries) {
     for (const key of lookupKeys(entry.card)) {
       const matches = byName.get(key);
@@ -269,24 +299,31 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
     const shape = statement ? describe(statement, known) : undefined;
     const hash = input.fingerprint ?? (statement && sha256(fingerprintInput(statement, input.names?.map(spelling))));
     const names = input.names ? new Set(input.names.map(spelling).filter(lexical).map(shortName)) : shape?.names;
-    const qualifiedNames = new Set(input.names?.filter(n => n.includes(".") && lexical(n)));
+    const qualifiedNames = new Set(input.names?.filter(n => n.includes(".") && lexical(n)).map(origin));
     const terms = input.names ?? shape?.references;
     const definitions = new Set(terms?.filter(n => n.includes(".") && lexical(n)).map(origin));
     const unqualified = new Set(terms?.filter(n => !n.includes(".")).map(spelling).map(shortName));
+    const requested = input.names && !statement && !input.fingerprint && !term
+      ? new Map(input.names.map(n => [n, lookup(n)])) : undefined;
+    const candidates = requested && new Set([...requested.values()].flatMap(set => set ? [...set] : []));
     const ranked = [];
-    for (const entry of matches ?? entries) {
+    for (const entry of candidates ?? matches ?? entries) {
       const { card, qualified, shape: candidate } = entry;
       const exactName = !!matches;
       if (name && !exactName && !qualified.toLowerCase().includes(name.toLowerCase())) continue;
       const exact = hash === card.fingerprint;
       const found = shape && !input.names && candidate ? candidate.names : entry.names;
       let similarity = names ? overlap(names, found) : 0;
-      if (definitions.size && !exact) {
+      if (requested) {
+        let shared = 0;
+        for (const uses of requested.values()) if (uses?.has(entry)) shared++;
+        similarity = shared / (requested.size + Math.max(0, found.size - shared));
+      } else if (definitions.size && !exact) {
         // Keep the partial-match ranking, but a shared short name alone
         // cannot satisfy a qualified term. Re-exports can also rename it.
-        const shared = usesOf(card).some(n => definitions.has(origin(n)));
+        const shared = overlap(definitions, entry.definitions);
         if (!shared && !overlap(unqualified, found)) continue;
-        if (!similarity) similarity = overlap(definitions, new Set(usesOf(card).map(origin)));
+        if (!similarity) similarity = shared;
       }
       const match = shape && candidate ? shapeRank(shape, candidate) : 0;
       if (!name && !exact && !similarity && !match) {

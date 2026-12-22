@@ -221,3 +221,18 @@ test("show and find resolve module imports in the declaring file", () => {
     assert.equal(createQuery([card])({ names: [definition] })[0]?.id, id);
   }
 });
+
+test("definition searches recognize zero before normalization", () => {
+  for (const [definition, id] of [
+    ["std.Nat.zero", "std.List.take_d-zero"],
+    ["Prim.Native.Nat.zero", "native.Bridge.no_suc-le-zero"],
+  ]) {
+    const card = cards.find(c => c.id === id);
+    assert.ok(card, id);
+    const lookup = createSearch([card]);
+    for (const name of [definition, definition.split(".").at(-1)!]) {
+      assert.equal(lookup({ names: [name] }).results[0]?.id, id, name);
+    }
+  }
+  assert.match(createSearch(cards)({ names: ["std.Path.\u2261"] }).message!, /operator/);
+});
