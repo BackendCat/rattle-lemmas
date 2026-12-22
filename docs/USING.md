@@ -41,9 +41,9 @@ has an empty array and a `message`. Each result gives its `id`, `name`,
 | `rattle-private` | There is no public import. If present, `instead` gives the replacement id and imports. Run `show` on that id for examples. |
 | `link-only` | Consult the sources. If the licence restricts reproduction, the statement is `null`. |
 
-`checked` means AnTT ran this import or proof here at the stated Rattle
-revision. Rattle proves its own public lemmas. An import marked
-"import not tried here" has no local example exercising it.
+Release checks exercise every import in a separate consumer. `checked`
+records additional evidence from a library proof or an example at this
+revision. Rattle proves its own public lemmas.
 
 A `match` of `same` means the goal text matches after normalization,
 `similar` indicates a related structure, `name` is a name search and
@@ -58,6 +58,11 @@ Pass the exact id to `show`. It returns the lemma, all examples,
 containing that file. Paths are relative to it. Skip the clone if you
 already have that revision at `rattle/`. For another location, change
 the paths and the argument to `setup`. Review any project axioms.
+
+For file and stream lemmas, `requires` explains the dependency on
+`Rattle.std.types`. A Rattle crate with std supplies that module. For
+standalone AnTT, setup extracts the needed SeekFrom type from the pinned
+std crate. Use the project from `show` for these imports.
 
 ## MCP
 

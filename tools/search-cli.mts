@@ -37,7 +37,7 @@ Exit codes: ${exits.map((text, code) => code + " " + text).join(", ")}`;
 
 function format(item: ReturnType<typeof fields> & { examples: string[]; renamedFrom?: string }) {
   const { id, kind, checked, statement, imports, examples, instead } = item;
-  const note = checked ? ", checked" : kind === "rattle" ? ", import not tried here" : ", no public import";
+  const note = checked ? ", checked" : kind === "rattle" ? ", import" : ", no public import";
   return [...(item.renamedFrom ? [item.renamedFrom + " was renamed to " + id + "."] : []),
     id + "   " + kind + note, "  " + (statement ?? "See the source for the statement."),
     ...(!examples.length ? imports.map(line => "  " + line) : examples.map(text => "\n" + text)),
@@ -89,6 +89,7 @@ export async function main([command, ...args]: string[]) {
     if (!item) return invalid(unknownId(query));
     if (json) return console.log(JSON.stringify(item));
     console.log(format(item));
+    if (item.requires) console.log(item.requires);
     if (item.steps.length) console.log("\n" + item.steps.join("\n") + "\nMerge into antt-project.json\n" + JSON.stringify(item.project, null, 2));
     for (const s of item.sources) console.log(`https://github.com/${s.repo}/blob/${s.commit}/${s.path}#L${s.line}`);
     return;

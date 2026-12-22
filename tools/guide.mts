@@ -12,7 +12,7 @@ const projects = readJson<Record<string, Project>>(join(root, "index/projects.js
 const clone = shell("git", "clone", "--depth", "1", "--revision", release.rattle, "--no-tags", "https://github.com/anthropics/rattle.git", "rattle");
 const library = "node_modules/rattle-lemmas";
 
-function settings(card: Lemma): { project: Project; steps: string[] } {
+function settings(card: Lemma): { project: Project; steps: string[]; requires?: string } {
   if (!card.mount) return { project: { mounts: {} }, steps: [] };
   const mounts: Record<string, string> = {};
   const applications = "applications" in card ? card.applications ?? [] : [];
@@ -32,7 +32,10 @@ function settings(card: Lemma): { project: Project; steps: string[] } {
   const project = { mounts, "native-extensions": generated ? ["nat", "char", "string"] : base["native-extensions"] ?? ["nat"],
     ...(base.axioms && { axioms: base.axioms }) };
   const steps = install ? [shell("npm", "install", "rattle-lemmas@" + release.version), clone, shell("npx", "rattle-lemmas", "setup", "rattle")] : [clone];
-  return { project, steps };
+  const needsTypes = card.imports?.some(line => /^from Rattle\.std\.specs\.Lemmas\.(Fs|InMemory|StreamsKnown) /.test(line));
+  return { project, steps, ...(needsTypes && {
+    requires: "Needs Rattle.std.types from a Rattle crate. Standalone setup extracts SeekFrom from std.",
+  }) };
 }
 
 export function createShow(cards: Lemma[]) {

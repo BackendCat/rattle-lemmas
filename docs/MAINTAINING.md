@@ -96,7 +96,10 @@ library.
 4. Regenerate and check as [above](#keeping-the-library-current). CI
    checks the retained aliases together without a cache. This separate
    audit permits `Prim.Axiom.lem` for the classical reals. It leaves the
-   proof-line status unchanged.
+   proof-line status unchanged. The installed package test also checks
+   every printed import and example in its own module with the project
+   from `show`. Review the std crate's SeekFrom extraction in setup
+   against `rattle/reference/mounts/generate.sh` on a pin change.
 
 ### Family data
 

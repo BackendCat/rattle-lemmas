@@ -1,3 +1,4 @@
+import { auditInstalled } from "./audit-consumers.mts";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -102,6 +103,7 @@ try {
   symlinkSync(checkout, join(cwd, "rattle"), "dir");
   assert.equal(steps[2], 'npx rattle-lemmas setup rattle');
   execFileSync("sh", ["-c", steps[2]], { cwd });
+  await auditInstalled(cwd);
   const { mounts } = guide.project as { mounts: Record<string, string> };
   assert.equal(mounts.rattle_lemmas, "node_modules/rattle-lemmas");
   for (const mount of Object.values(mounts)) assert.ok(existsSync(join(cwd, mount)), mount);

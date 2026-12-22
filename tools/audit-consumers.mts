@@ -1,11 +1,11 @@
 // One file per card, in a different project. The only proof term is the
 // public name in the card's import. Never copy a definition or proof body.
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { prepareSpecs } from "./setup.mts";
-import type { indexUpstream } from "./index-upstream.mts";
+import { indexUpstream } from "./index-upstream.mts";
 import { tokens, type Family, type Upstream } from "./card.ts";
 import { levelBinder, stripComments } from "./harvest.mts";
 import { checkout } from "./paths.mts";
@@ -21,18 +21,18 @@ export function alias(statement: string, name: string, rhs: string) {
   return name + params + " : " + type + "\n" + name + " = " + rhs + "\n";
 }
 
-function consumer(card: Upstream, parameters: string, name: string) {
+function consumer(card: Upstream, parameters: string, name: string, imports?: string[]) {
   if (!card.imports) throw new Error("Missing import for " + card.id);
   const source = stripComments(readFileSync(join(checkout, card.path), "utf8"));
   const before: string[] = [];
-  const after = [card.imports[0]];
+  const after = imports ? [...imports] : [card.imports[0]];
   // Restore public notation (including projections opened on a module
   // argument such as F.field) and only the support names we need.
   const opened = source.match(/^open .*(?:\n[ \t]+.+)*/gm) ?? [];
-  const words = new Set(tokens([parameters, card.statement, ...opened].join(" ")).flatMap(w => [w, w.split(".")[0]]));
+  const words = new Set(tokens(imports ? parameters : [parameters, card.statement, ...opened].join(" ")).flatMap(w => [w, w.split(".")[0]]));
   // Include notation and instances that are used without their own name.
   const needed = (name: string) => words.has(name) || words.has(name.replaceAll("◌", "")) ||
-    (["[]", "◌∷◌"].includes(name) && words.has("[")) || name === "ℝ_field" || name.startsWith("the_");
+    (["[]", "◌∷◌"].includes(name) && words.has("[")) || (!imports && (name === "ℝ_field" || name.startsWith("the_")));
   const local = card.imports[0].split(" use ")[0];
   // Use the public re-exports of private List, Quot and Indexed helpers.
   for (const [, from, list] of source.matchAll(/^(?:(?:unfoldable|abbrev|pub) )*from (.+?) use[ \t]*(.*(?:\n[ \t]+.+)*)/gm)) {
@@ -49,6 +49,8 @@ function consumer(card: Upstream, parameters: string, name: string) {
     if (![...words].some(w => w.startsWith(prefix))) continue;
     (args ? after : before).push("use " + from.replace(/^std\.List\.Defs\b/, "std.List") + (args ?? "") + (as ? " as " + as : ""));
   }
+  const header = "mod " + name + " " + parameters + " where";
+  if (imports) return [...before, header, ...after].join("\n");
   const locals = new Set<string>();
   if (card.module === "std.Quot.Defs" && needed("mk")) locals.add("mk");
   // Fields belong to their record and are not standalone imports.
@@ -61,7 +63,7 @@ function consumer(card: Upstream, parameters: string, name: string) {
     .map(([kind, n, ...ops]) => [kind, n, ...ops.filter(op => opened.some(o => o.includes(op)))])
     .filter(f => f.length > 2).map(f => f.join(" "));
   return [
-    ...before, "mod " + name + " " + parameters + " where", ...after, ...fixity, ...opened,
+    ...before, header, ...after, ...fixity, ...opened,
     alias(card.statement, "probe", card.publicRoute.name),
   ].join("\n");
 }
@@ -156,4 +158,70 @@ export function auditConsumers({ named, projects }: Inventory, families: Family[
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+}
+
+// Exercise the installed serializer and the actual projects it suggests.
+// A module per pasted snippet prevents accidental imports from a neighbour.
+export async function auditInstalled(directory: string) {
+  const dist = join(directory, "node_modules/rattle-lemmas/dist/tools");
+  const { readIndex }: typeof import("./query.mts") = await import(join(dist, "query.mjs"));
+  const { createShow }: typeof import("./guide.mts") = await import(join(dist, "guide.mjs"));
+  const cards = readIndex();
+  const show = createShow(cards);
+  const params = new Map([...indexUpstream().named].map(([card, args]) => [card.id, { card, args }]));
+  const groups = new Map<string, { id: string; text: string }[]>();
+  let imports = 0, examples = 0, parameterized = 0;
+  for (const card of cards) {
+    const item = show(card.id)!;
+    const key = JSON.stringify({ ...item.project, name: "Audit" });
+    if (!groups.has(key)) groups.set(key, []);
+    const rows = groups.get(key)!;
+    const id = card.id;
+    const target = "declaration" in card ? card.declaration : item.id;
+    const module = params.get(target);
+    if (item.imports.length) {
+      // Check just the import in its module context. The separate alias
+      // audit also brings the definitions in the theorem type into scope.
+      const text = module ? consumer(module.card, module.args, "C" + rows.length, item.imports) : item.imports.join("\n");
+      rows.push({ id, text });
+      imports++;
+      if (module) parameterized++;
+    }
+    if (item.instead?.imports.length) {
+      rows.push({ id, text: item.instead.imports.join("\n") });
+      imports++;
+    }
+    for (const text of item.examples) {
+      rows.push({ id, text });
+      examples++;
+    }
+  }
+  for (const [project, rows] of groups) {
+    if (!rows.length) continue;
+    const cwd = mkdtempSync(join(directory, "audit-"));
+    for (const path of ["node_modules", "rattle"]) symlinkSync(join(directory, path), join(cwd, path), "dir");
+    writeFileSync(join(cwd, "antt-project.json"), project);
+    mkdirSync(join(cwd, "src"));
+    const modules = rows.map(({ text }, i) => {
+      writeFileSync(join(cwd, "src/C" + i + ".antt"), text + "\n");
+      return "pub mod C" + i + "\n";
+    });
+    writeFileSync(join(cwd, "src/Lib.antt"), modules.join(""));
+    const run = spawnSync(join(checkout, "antt/target/release/antt"), ["report", "--no-cache", "src"],
+      { cwd, encoding: "utf8", maxBuffer: 128 << 20 });
+    if (run.error || !run.stdout) throw run.error ?? new Error(run.stderr);
+    const report: Report = JSON.parse(run.stdout);
+    const bad = report.modules.filter(m => !accepted(m.verdict) || !m.kernel_checked ||
+      m.counts.with_holes || m.counts.admitted_by_signature);
+    if (run.status || bad.length || !accepted(report.verdict) || report.trust.on_trust_by_module.length ||
+        report.trust.assumed.some(a => a !== "Prim.Axiom.lem")) {
+      const names = bad.map(m => rows[Number(m.name.split(".C")[1])]?.id ?? m.name);
+      throw new Error("Failed installed project " + project + ": " + names.join(", ") + run.stderr);
+    }
+    const checked = new Set(report.modules.map(m => m.name));
+    rows.forEach(({ id }, i) => {
+      if (!checked.has("Audit.C" + i)) throw new Error("Unchecked import or example " + id);
+    });
+  }
+  console.log("Installed consumers:", imports, "imports including", parameterized, "parameterized,", examples, "examples");
 }
