@@ -1,0 +1,61 @@
+name: Pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pages.yml'
+      - 'sites/**'
+      - 'data/**'
+      - 'index/**'
+      - 'tools/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'UPSTREAM'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: pages
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: sites/package.json
+      - name: Install the package, whose code writes the data
+        run: npm ci
+      - name: Install the sites
+        working-directory: sites
+        run: pnpm install --frozen-lockfile
+      - name: Check the sources
+        working-directory: sites
+        run: pnpm lint && pnpm typecheck && pnpm test
+      - name: Build both sites into one folder
+        working-directory: sites
+        run: pnpm build
+        env:
+          # Prerendering asks a local server thousands of times.
+          NODE_OPTIONS: --network-family-autoselection-attempt-timeout=10000
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: sites/dist
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.repository == 'BackendCat/rattle-lemmas'
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
