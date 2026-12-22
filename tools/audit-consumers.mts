@@ -237,7 +237,8 @@ export async function auditInstalled(directory: string) {
   const { createShow }: typeof import("./guide.mts") = await import(join(dist, "guide.mjs"));
   const cards = readIndex();
   const show = createShow(cards);
-  const groups = new Map<string, { id: string; text: string }[]>();
+  const passed = { imports: 0, examples: 0, applications: 0 };
+  const groups = new Map<string, { id: string; text: string; kind: keyof typeof passed }[]>();
   let imports = 0, examples = 0, parameterized = 0, applications = 0;
   for (const card of cards) {
     const item = show(card.id)!;
@@ -248,20 +249,20 @@ export async function auditInstalled(directory: string) {
     if (item.imports.length) {
       // Use the delivered file. Only rename the module for this batch.
       const text = item.importFile?.replace(/^mod Consumer /m, "mod C" + rows.length + " ") ?? item.imports.join("\n");
-      rows.push({ id, text });
+      rows.push({ id, text, kind: "imports" });
       imports++;
       if (item.importFile) parameterized++;
     }
     if (item.instead?.imports.length) {
-      rows.push({ id, text: item.instead.imports.join("\n") });
+      rows.push({ id, kind: "imports", text: item.instead.imports.join("\n") });
       imports++;
     }
     if (item.evidence?.application) {
-      rows.push({ id, text: item.evidence.application });
+      rows.push({ id, kind: "applications", text: item.evidence.application });
       applications++;
     }
     for (const text of item.examples) {
-      rows.push({ id, text });
+      rows.push({ id, text, kind: "examples" });
       examples++;
     }
   }
@@ -288,9 +289,13 @@ export async function auditInstalled(directory: string) {
       throw new Error("Failed installed project " + project + ": " + names.join(", ") + run.stderr);
     }
     const checked = new Set(report.modules.map(m => m.name));
-    rows.forEach(({ id }, i) => {
+    rows.forEach(({ id, kind }, i) => {
       if (!checked.has("Audit.C" + i)) throw new Error("Unchecked import or example " + id);
+      passed[kind]++;
     });
   }
+  record("imports", { total: imports, passed: passed.imports });
+  record("examples", { total: examples, passed: passed.examples });
+  record("applications", { total: applications, passed: passed.applications });
   console.log("Installed consumers:", imports, "imports including", parameterized, "parameterized,", examples, "examples,", applications, "family applications");
 }
