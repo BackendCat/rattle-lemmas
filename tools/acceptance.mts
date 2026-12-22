@@ -22,6 +22,7 @@ const criteria = [
   ["planner", "Visible ids and names rank first", tests],
   ["sources", "Pinned source lines declare the name with a reviewed licence", build],
   ["helpers", "Private statements match the types extracted from pinned sources", build],
+  ["setup", "Vendored files and SeekFrom constructors match pinned extractions", build],
   ["parity", "CLI text, JSON and MCP agree for find and show by id", pack],
   ["directions", "Printed directions work for every answer kind", pack],
   ["docs", "Commands from README, USING and the skill", pack],

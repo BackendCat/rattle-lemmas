@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import test from "node:test";
 import { createShow } from "./guide.mts";
-import { checkout } from "./paths.mts";
+import { extractCore, vendor, verifyVendor } from "./core.mts";
+import { record } from "./results.mts";
+import { checkout, upstream } from "./paths.mts";
 import { readIndex } from "./query.mts";
 import { prepareSpecs } from "./setup.mts";
 
@@ -17,7 +19,25 @@ test("the printed std project supports file and stream imports", t => {
   const items = ["Fs.did_open", "InMemory.slice_copied", "StreamsKnown.sent_keeps"]
     .map(id => show("Rattle.std.specs.Lemmas." + id)!);
   const { project } = items[0];
-  prepareSpecs(join(cwd, project.mounts.Rattle), checkout);
+  const specs = join(cwd, project.mounts.Rattle);
+  prepareSpecs(specs, checkout);
+
+  const files = extractCore(checkout);
+  verifyVendor(vendor, files);
+  const path = relative(realpathSync(checkout), realpathSync(join(checkout, "rattle/library/std/src/io/seek.rt")));
+  const source = execFileSync("git", ["show", upstream + ":" + path],
+    { cwd: checkout, encoding: "utf8" });
+  const body = source.split("pub enum SeekFrom {")[1]?.split("}")[0];
+  assert.ok(body, path);
+  const expected = [...body.matchAll(/(\w+)\(([ui]64)\)/g)].map(([, name, type]) =>
+    [name, type === "i64" ? "\u2124" : "\u2115"]);
+  assert.ok(expected.length);
+  const generated = readFileSync(join(specs, "src/std/types.antt"), "utf8");
+  const variants = [...generated.matchAll(/^  (\w+) : (\S+) \u2192 io-seek-SeekFrom$/gm)]
+    .map(([, name, type]) => [name, type]);
+  assert.deepEqual(variants, expected);
+  record("setup", { total: files.size + expected.length, passed: files.size + variants.length });
+
   writeFileSync(join(cwd, "antt-project.json"), JSON.stringify({ name: "Consumer", ...project }));
   mkdirSync(join(cwd, "src"));
   writeFileSync(join(cwd, "src/Lib.antt"), items.flatMap(item => item.imports).join("\n") + "\n");
