@@ -60,10 +60,6 @@ export function listing(resolved: Resolution, use?: Answer) {
     ...(card.statement === null && { sources: sources(card) }) };
 }
 
-export function envelope({ version, rattle }: Release, results: ReturnType<typeof fields>[]) {
-  return { version, rattle, results };
-}
-
 export function detail({ version, rattle }: Release, resolved: Resolution) {
   const { card } = resolved;
   const proofs = resolved.evidence ? [] : card.kind === "tactic" ? [card] : "applications" in card ? card.applications ?? [] : [];

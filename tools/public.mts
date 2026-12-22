@@ -1,13 +1,16 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tools } from "../mcp/server.mts";
 import { checkImports } from "./check.mts";
 import { stripComments } from "./harvest.mts";
 import type { Lemma } from "./card.ts";
 import { createShow } from "./guide.mts";
-import { envelope, listing, result } from "./output.mts";
+import { tmpdir } from "node:os";
+import { writeSite } from "./site.mts";
+import { readRecords } from "./jsonl.mts";
+import { result } from "./output.mts";
 import { readJson, root } from "./paths.mts";
 import { readIndex, release } from "./query.mts";
 import { createResolver, searchOutput } from "./rank.mts";
@@ -53,7 +56,7 @@ function outputs() {
     if (Array.isArray(value)) for (const item of value) observe(key + "[]", item);
     else if (value && typeof value === "object") {
       for (const [name, item] of Object.entries(value)) {
-        observe(key + "." + (key.endsWith(".mounts") ? "*" : name), item);
+        observe(key + "." + (key.endsWith(".mounts") || key === "kinds.counts" ? "*" : name), item);
       }
     }
   }
@@ -85,13 +88,26 @@ function outputs() {
     const resolved = resolve(card);
     const alias = notice(card.id === "library" ? { old: "old", new: card.id, version: "0.1.1" } : undefined);
     observe("show", { ...show(card.id), ...alias });
-    if (!resolved.evidence) observe("kind", envelope(release, [listing(resolved)]));
     for (const input of [{ name: "a" }, { statement: "Bool" }, { names: ["a"] }, { statement: "Nat" }]) {
       const hit = result({ ...card, match: input.names ? "names" : "exact" }, input, resolved);
       observe("find", searchOutput(release, input, [{ ...hit, ...alias }]));
     }
   }
+  // Read the files that ship, including any transformations at write time.
+  const directory = mkdtempSync(join(tmpdir(), "site-contract-"));
+  try {
+    writeSite(directory, cards);
+    const api = join(directory, "api/v1");
+    const manifest = readJson<{ counts: Record<string, number> }>(join(api, "kinds.json"));
+    observe("kinds", manifest);
+    for (const [kind, count] of Object.entries(manifest.counts)) {
+      for (const { value } of readRecords(join(api, "kind", kind + ".jsonl"), { count })) observe("kind", value);
+    }
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
   for (const [key, count] of counts) {
+    if (!key.includes(".")) continue;
     const parent = key.slice(0, key.lastIndexOf("."));
     if (!key.endsWith("[]") && count < (counts.get(parent) ?? 0)) fields[key] += "?";
   }

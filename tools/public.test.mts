@@ -71,3 +71,18 @@ test("flags can gain contexts and optional output can become guaranteed", () => 
   assert.throws(() => compare(requires("string"), api, "0.1.2"));
   assert.throws(() => compare(api, requires("number"), "0.1.2"));
 });
+
+test("the site contract covers manifest counts and bare listing records", () => {
+  const api = surface(readIndex());
+  assert.equal(api.json["kinds"], "object");
+  assert.equal(api.json["kinds.counts.*"], "number");
+  assert.equal(api.json["kinds.version"], "string");
+  assert.equal(api.json["kinds.rattle"], "string");
+  assert.equal(api.json["kind.imports[]"], "string");
+  assert.equal(api.json["kind.results"], undefined);
+  for (const key of ["kind.imports", "kinds.counts.*"]) {
+    const json = { ...api.json };
+    delete json[key];
+    assert.throws(() => compare(api, { ...api, json }, "0.1.2"), /Removed/);
+  }
+});
