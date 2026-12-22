@@ -92,6 +92,9 @@ export function surface(cards: Lemma[], directory = root): Surface {
 
 export function compare(before: Surface, after: Surface, version: string) {
   const minor = (v: string) => Number(v.split(".")[1]);
+  for (const [id, since] of Object.entries(after.aliases)) {
+    if (!before.aliases[id]) assert.equal(since, version, id + " must be introduced in " + version);
+  }
   for (const section of Object.keys(before) as (keyof Surface)[]) {
     for (const [key, value] of Object.entries(before[section])) {
       const since = before.aliases[key];
