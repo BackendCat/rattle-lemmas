@@ -16,6 +16,7 @@ function mockGitHub(t: TestContext, responses: Response[]) {
       process.env.GITHUB_TOKEN = previous;
     }
   });
+
   const delays: number[] = [];
   t.mock.method(Date, 'now', () => now);
   t.mock.method(timers, 'setTimeout', async (ms: number) => {
@@ -37,8 +38,10 @@ test('a permission denial fails once without exposing credentials or blocking qu
   );
   const ok = new Response('next');
   const { fetch, delays } = mockGitHub(t, [denial, ok]);
+
   const denied = github('repos/private/path?token=secret-token');
   const next = github('repos/public/other');
+
   await assert.rejects(denied, {
     message: 'GitHub HTTP 403. Check token permissions and repository access.',
   });
@@ -69,6 +72,7 @@ test('GitHub throttling respects primary resets, Retry-After and secondary backo
     new Response(null, { status: 429 }),
     ok,
   ]);
+
   const start = Date.now();
   assert.equal(await github('search/repositories'), ok);
   assert.equal(fetch.mock.callCount(), 5);
@@ -80,6 +84,7 @@ test('message-only throttling stops after five attempts with a sanitized error',
     Response.json({ message: 'API rate limit exceeded for secret-token' }, { status: 403 }),
   );
   const { fetch, delays } = mockGitHub(t, responses);
+
   await assert.rejects(github('repos/private/path'), {
     message: 'GitHub rate limit retries exhausted',
   });
