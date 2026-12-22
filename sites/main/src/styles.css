@@ -57,6 +57,7 @@
   --color-snake: var(--snake);
   --color-snake-belly: var(--snake-belly);
   --color-snake-ink: var(--snake-ink);
+  --color-rattle: var(--rattle);
   --color-checked: var(--checked);
   --color-warn: var(--warn);
   --color-topic-lists: var(--topic-lists);
@@ -80,30 +81,31 @@
 :root {
   color-scheme: dark;
   --radius: 14px;
-  --background: #171b1b;
-  --card: #202626;
-  --active: #283030;
-  --raised: #2a3131;
-  --raised-2: #374040;
-  --popover: #2a3131;
+  --background: #121615;
+  --card: #1c2221;
+  --active: #252e2c;
+  --raised: #272f2d;
+  --raised-2: #353f3d;
+  --popover: #272f2d;
   --foreground: #f1f0e9;
   --card-foreground: #f1f0e9;
   --popover-foreground: #f1f0e9;
   --soft-foreground: #c1c8c5;
-  --muted: #2a3131;
-  --muted-foreground: #98a19e;
-  --secondary: #2a3131;
+  --muted: #272f2d;
+  --muted-foreground: #a1aaa7;
+  --secondary: #272f2d;
   --secondary-foreground: #f1f0e9;
-  --accent: #2a3131;
+  --accent: #272f2d;
   --accent-foreground: #f1f0e9;
-  --border: #2e3636;
-  --input: #56615f;
+  --border: #2a3331;
+  --input: #545f5d;
   --ring: #f2b441;
   --primary: #f2b441;
   --primary-foreground: #1d1605;
   --brand-text: #f6c667;
   --destructive: #f28b7d;
   --warn: #f2b441;
+  --rattle: #fbefd5;
   --checked: #74d39a;
 
   /* The snake and the field it lives on look the same in both themes. */
@@ -154,6 +156,7 @@
     --brand-text: #0f5d54;
     --destructive: #a8261c;
     --warn: #855400;
+    --rattle: #1a2422;
     --checked: #1a6b3c;
     --topic-lists: #8a5700;
     --topic-numbers: #17619a;
@@ -214,4 +217,35 @@
 @utility surface {
   border-radius: 1.25rem;
   background-color: var(--card);
+}
+
+/* The sections of the site. Its links are styled here because they are in the
+   HTML of every page. */
+@utility navigation {
+  @apply fixed inset-auto top-17 right-4 m-0 w-60 rounded-[1.25rem] bg-raised p-2 text-foreground shadow-xl;
+  & a {
+    @apply flex h-12 items-center gap-3 rounded-xl px-3.5 text-[16px] font-medium whitespace-nowrap;
+    &:hover,
+    &[data-status="active"] {
+      @apply bg-raised-2;
+    }
+  }
+  & svg {
+    @apply size-5 text-brand-text;
+  }
+  @media (width >= 80rem) {
+    @apply static flex w-auto bg-transparent p-0 shadow-none;
+    & a {
+      @apply h-10 gap-2 rounded-full px-3 text-[14.5px] text-soft-foreground;
+      &:hover {
+        @apply bg-card text-foreground;
+      }
+      &[data-status="active"] {
+        @apply bg-raised text-foreground;
+      }
+    }
+    & svg {
+      @apply size-4 text-current;
+    }
+  }
 }

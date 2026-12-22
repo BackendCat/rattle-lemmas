@@ -20,3 +20,31 @@ export function LogoMark({ className }: LogoMarkProps) {
     </svg>
   )
 }
+
+// The end of the body and the rattle. The name between the two marks is the
+// rest of the snake.
+function LogoTail({ className }: LogoMarkProps) {
+  return (
+    <svg viewBox="0 0 31 32" aria-hidden className={className}>
+      <path d="M0 4h9v24H0z" className="fill-snake" />
+      <path d="M3 4h3.600v24H3z" className="fill-snake-ink" />
+      <g className="fill-rattle">
+        <rect x="11" y="6" width="5" height="20" rx="2.300" />
+        <rect x="17.700" y="8.250" width="5" height="15.500" rx="2.300" />
+        <rect x="24.400" y="10.500" width="5" height="11" rx="2.300" />
+      </g>
+    </svg>
+  )
+}
+
+export function Logo() {
+  return (
+    <span className="flex items-center gap-2">
+      <LogoMark className="h-7 w-auto" />
+      <span className="flex items-center gap-2 max-[430px]:sr-only">
+        <span className="text-[18px] font-title">rattle-lemmas</span>
+        <LogoTail className="h-7 w-auto" />
+      </span>
+    </span>
+  )
+}
