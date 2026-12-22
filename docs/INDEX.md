@@ -149,7 +149,9 @@ Run `npm ci` once, then `npm run ci`. This runs TypeScript and tests,
 checks the pin and the registry, rebuilds the index and compares it with
 HEAD. Run `npx tsx tools/build-index.mts` to regenerate before committing
 changes. CI also rejects obsolete and untracked files under `index/`.
-The queue is append-only. CI checks its byte prefix against HEAD and
+The queue and its reviewed proof digests (`data/queue.json` and
+`data/queue-proofs.json`) are append-only. CI protects both byte prefixes
+and rejects overrides of existing digests. It compares against HEAD and
 the merge base with `origin/main` (or local `main`). When HEAD is that
 merge base, CI uses its first parent. Actions supplies the PR base or
 the previous tip for a push to main. A root commit or an all-zero
@@ -280,7 +282,9 @@ scan. The shortest permitted copy in that scan wins, then repository, path
 and line. A null statement stays withheld. New rows store normalized proof
 SHA-256 digests in `proofs`, starting with the selected source and then in
 witness order. [data/queue-proofs.json](../data/queue-proofs.json) supplies
-the same lists by fingerprint for the original immutable rows.
+the same lists by fingerprint for the original immutable rows. Review new
+digests against the pinned sources. CI checks consistency and preserves
+committed entries without fetching those sources.
 
 Within a family, a witness is identified by repository (case insensitive),
 file path and proof digest. A later commit or line shift alone adds nothing.
@@ -293,10 +297,10 @@ length. Observations leave the queue's witnesses, licence, text and owner
 count unchanged.
 
 Additions and revivals trigger a count refresh and `npm run ci`. Before the
-writer receives the four JSON files and PR body, the renderer checks both
-append-only files against the original main revision. It allows retirement
-records to disappear only with a returning witness and lists each
-revival for review. Each returning proof in the artifact must match a
+writer receives the four JSON files and PR body, the renderer checks
+the queue and extra witnesses against the original main revision.
+It allows retirement records to disappear only with a returning witness
+and lists each revival for review. Each returning proof in the artifact must match a
 witness of the revived family in the proposed queue or additional witnesses.
 The same revision must also match the recorded line. The renderer checks the
 digest format and requires a positive normalized length.

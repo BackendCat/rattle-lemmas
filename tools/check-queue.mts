@@ -1,4 +1,4 @@
-import { additions, git } from "./append-only.mts";
+import { additions, checkEntries, git } from "./append-only.mts";
 
 // Actions supplies the PR base or the tip before a push to main (possibly several commits).
 function base() {
@@ -17,8 +17,10 @@ function base() {
 
 function check(revision: string) {
   // ls-tree returns no entry for an absent file, but fails for an unavailable commit.
-  const file = "data/queue.json";
-  if (git("ls-tree", "--name-only", revision + "^{commit}", "--", file).trim()) additions(file, revision);
+  const queue = "data/queue.json", proofs = "data/queue-proofs.json";
+  const files = git("ls-tree", "--name-only", revision + "^{commit}", "--", queue, proofs).split("\n");
+  if (files.includes(queue)) additions(queue, revision);
+  if (files.includes(proofs)) checkEntries(proofs, revision);
 }
 
 if (git("rev-parse", "--is-shallow-repository").trim() === "true") {

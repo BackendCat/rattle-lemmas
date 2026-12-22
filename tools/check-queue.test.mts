@@ -97,3 +97,33 @@ test("CI protects the committed queue prefix against HEAD, the first parent and 
   commit(queue);
   for (const revision of [base, undefined]) assert.match(check(revision).stderr, /Changed committed rows/);
 });
+
+test("the proof digest prefix is protected in the working copy and across commits", t => {
+  const { commit, check, read, write } = repository(t);
+  const base = commit(queue, proofs);
+  const original = read(proofs);
+  const [first] = Object.values<string[]>(JSON.parse(original));
+  write(proofs, original.replace(first[0], "0".repeat(64)));
+  assert.match(check(base).stderr, /Changed committed rows in data\/queue-proofs.json relative to HEAD/);
+  commit(proofs);
+  for (const revision of [base, undefined]) {
+    assert.match(check(revision).stderr, new RegExp("Changed committed rows in data/queue-proofs.json relative to " + base));
+  }
+});
+
+test("the proof file can be introduced and extended without rewriting or shadowing earlier entries", t => {
+  const { commit, check, read, write } = repository(t);
+  const base = commit(queue);
+  const original = read(proofs);
+  commit(proofs);
+  const introduced = check(base);
+  assert.equal(introduced.status, 0, introduced.stderr);
+  const append = (key: string) => original.trimEnd().slice(0, -1) + ',\n  "' + key + '": ["' + "0".repeat(64) + '"]\n}\n';
+  write(proofs, append("0".repeat(64)));
+  const extended = check();
+  assert.equal(extended.status, 0, extended.stderr);
+  for (const invalid of [append(Object.keys(JSON.parse(original))[0]), original.replace("{", "{ "), "{}"]) {
+    write(proofs, invalid);
+    assert.match(check().stderr, /Changed committed rows in data\/queue-proofs.json/);
+  }
+});
