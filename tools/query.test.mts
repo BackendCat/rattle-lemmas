@@ -136,7 +136,7 @@ test("statement overlap needs a free, known definition", () => {
   assert.equal(known[0].match, "uses");
   assert.equal(search({ statement: "frobnicate π ≡ quux" }).results[0].match, "uses");
   for (const statement of [
-    "frobnicate f xs length ≡ quux", "frobnicate native.List.length ≡ quux",
+    "frobnicate f xs length \u2261 quux",
     "frobnicate (λ length. length) length ≡ quux",
     "let length = length in frobnicate length ≡ quux",
   ]) assert.deepEqual(search({ statement }).results, known);
@@ -193,4 +193,15 @@ test("a qualified use requires the actual definition or its re-export", () => {
   assert.deepEqual(alias({ names: ["native.List.length", "unrelated"] }), []);
   const renamed = createQuery([{ ...sample, names: ["RattleOwnership.Formula.Binders.ftruth"] }]);
   assert.equal(renamed({ names: ["Rattle.core.specs.fact"] })[0].id, sample.id);
+});
+
+test("a goal cannot claim a shared qualified definition by short name alone", () => {
+  const hits = query({ statement: "frobnicate std.Option.get = quux" });
+  assert.deepEqual(hits.map(c => c.id), ["std.Option.some-get"]);
+  assert.equal(hits[0].match, "names");
+  const native = query({ statement: "frobnicate native.List.length = quux" });
+  assert.ok(native.length);
+  for (const hit of native) {
+    assert.ok((hit.application ?? hit).names.includes("native.List.length"), hit.id);
+  }
 });

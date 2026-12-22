@@ -120,9 +120,11 @@ export function describe(statement: string, known?: ReadonlySet<string>) {
   const words = normalize(statement, "search");
   // Check qualification before shortening. A projection or an unknown
   // module can have the same last component as an indexed definition.
-  const types = new Set(mentioned(words).filter(w =>
-    !known || known.has(w.includes(".") ? w : shortName(w))).map(shortName));
+  const references = mentioned(words).filter(w =>
+    !known || known.has(w.includes(".") ? w : shortName(w)));
+  const types = new Set(references.map(shortName));
   const parts = propositions(words);
+  const names = new Set(mentioned(parts.flat()).filter(w => types.has(w)));
   const conclusion = parts.at(-1) ?? [];
   // An equivalence proves both directions, with any existing premises.
   const directions = splitAt(conclusion, iff).map(canonical);
@@ -139,7 +141,7 @@ export function describe(statement: string, known?: ReadonlySet<string>) {
     types,
     symmetric: symmetric(parts),
     equivalent,
-    names: new Set(mentioned(parts.flat()).filter(w => types.has(w))),
+    names, references: references.filter(w => names.has(shortName(w))),
     conclusion: pattern([conclusion]),
   };
 }

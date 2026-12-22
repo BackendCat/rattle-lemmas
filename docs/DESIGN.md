@@ -34,7 +34,10 @@ A successful check covers the recorded goal, definitions and pin. A public
 route inferred from source can still require a generated project, extensions
 or module arguments. Mount and assumption metadata travel with the index.
 
-Area files and the project catalogue under `index/` are committed together.
+Area files, the project catalogue and `reexports.json` under `index/` are
+committed together. The builder follows named and module re-exports to
+their original definitions. A qualified search term can match another
+spelling only through that mapping.
 The CLI and MCP server read those files offline. They share normalization,
 ranking and summaries. Exact fingerprints precede structural matches and
 lexical overlap. Operators contribute to structure. Only identifiers

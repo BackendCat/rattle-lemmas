@@ -244,6 +244,7 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
   const declarations = cards.filter(card => !("declaration" in card || "library" in card));
   const goals = (card: Lemma) => "applications" in card ? card.applications ?? [] : [];
   const known = vocabulary(declarations.flatMap(card => [card, ...goals(card)]));
+  for (const alias of Object.keys(aliases)) if (known.has(origin(alias))) known.add(alias);
   const entries = declarations.flatMap(card =>
     [prepare(known, card), ...goals(card).map(goal => prepare(known, card, goal))]);
 
@@ -269,8 +270,9 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
     const hash = input.fingerprint ?? (statement && sha256(fingerprintInput(statement, input.names?.map(spelling))));
     const names = input.names ? new Set(input.names.map(spelling).filter(lexical).map(shortName)) : shape?.names;
     const qualifiedNames = new Set(input.names?.filter(n => n.includes(".") && lexical(n)));
-    const definitions = new Set([...qualifiedNames].map(origin));
-    const unqualified = new Set(input.names?.filter(n => !n.includes(".")).map(spelling).map(shortName));
+    const terms = input.names ?? shape?.references;
+    const definitions = new Set(terms?.filter(n => n.includes(".") && lexical(n)).map(origin));
+    const unqualified = new Set(terms?.filter(n => !n.includes(".")).map(spelling).map(shortName));
     const ranked = [];
     for (const entry of matches ?? entries) {
       const { card, qualified, shape: candidate } = entry;
@@ -279,7 +281,7 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
       const exact = hash === card.fingerprint;
       const found = shape && !input.names && candidate ? candidate.names : entry.names;
       let similarity = names ? overlap(names, found) : 0;
-      if (definitions.size && !statement && !exact) {
+      if (definitions.size && !exact) {
         // Keep the partial-match ranking, but a shared short name alone
         // cannot satisfy a qualified term. Re-exports can also rename it.
         const shared = card.names.some(n => definitions.has(origin(n)));
