@@ -32,7 +32,7 @@ function consumer(card: Upstream, parameters: string, name: string, imports?: st
   const words = new Set(tokens(imports ? parameters : [parameters, card.statement, ...opened].join(" ")).flatMap(w => [w, w.split(".")[0]]));
   // Include notation and instances that are used without their own name.
   const needed = (name: string) => words.has(name) || words.has(name.replaceAll("◌", "")) ||
-    (["[]", "◌∷◌"].includes(name) && words.has("[")) || (!imports && (name === "ℝ_field" || name.startsWith("the_")));
+    (["[]", "\u25cc\u2237\u25cc"].includes(name) && words.has("[")) || (!imports && (name === "\u211d_field" || name.startsWith("the_")));
   const local = card.imports[0].split(" use ")[0];
   // Use the public re-exports of private List, Quot and Indexed helpers.
   for (const [, from, list] of source.matchAll(/^(?:(?:unfoldable|abbrev|pub) )*from (.+?) use[ \t]*(.*(?:\n[ \t]+.+)*)/gm)) {
