@@ -209,8 +209,11 @@ Commit [the retirements](../data/review-retirements.json) with the date,
 reason, scan cursor and witness heads. The queue, reviewed answers and
 extra locations stay intact. CLI and MCP hide retired proof lines and
 unresolved family cards. Independent declarations remain available.
-A later local or weekly scan lifts retirement on even one witness,
-including one at a previously recorded location.
+One witness can lift retirement after a successful read in a later local
+or weekly run. The collector schedules cached matches for confirmation
+even without a new push. A current HEAD matching the cached commit
+suffices. An offline seed, a failed read or a skipped retry cannot revive
+a family.
 
 Run `npx tsx tools/numbers.mts --refresh`, rebuild and review the diff.
 The summary lists retired fingerprints separately. Totals still count

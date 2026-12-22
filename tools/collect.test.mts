@@ -173,12 +173,33 @@ test("retirement keeps evidence, rejects promoted or live families without write
     candidates: [{ fingerprint: key, source, statement, proof: "a".repeat(64), length: 1 }] });
   writeFileSync(cache, JSON.stringify(state));
   writeFileSync(join(cwd, "mock.mjs"), `
-    globalThis.fetch = async url => url.includes("search/") ?
-      Response.json({ items: [], total_count: 0, incomplete_results: false }) : new Response(null, { status: 404 });
+    globalThis.fetch = async url => {
+      if (url.includes("search/")) return Response.json({ items: [], total_count: 0, incomplete_results: false });
+      if (url.endsWith("commits/HEAD")) {
+        console.log("read HEAD");
+        if (process.env.CONFIRM) return new Response("${source.commit}");
+      }
+      return new Response(null, { status: 404 });
+    };
   `);
-  const scan = spawnSync(process.execPath, ["--import", "tsx", "--import", "./mock.mjs", "tools/collect.mts"],
-    { cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM: root, GITHUB_TOKEN: "fixture" } });
-  assert.equal(scan.status, 0, scan.stderr);
+  const scan = (confirm: boolean, ...args: string[]) => {
+    const result = spawnSync(process.execPath, ["--import", "tsx", "--import", "./mock.mjs", "tools/collect.mts", ...args],
+      { cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM: root, GITHUB_TOKEN: "fixture",
+        CONFIRM: confirm ? "yes" : "" } });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout;
+  };
+  const retry = ["--retry", source.repo];
+  for (const args of [[], retry, retry]) {
+    const output = scan(false, ...args);
+    assert.match(output, /read HEAD/);
+    assert.match(output, /Harvest partial/);
+    assert.deepEqual(readJson(retired), [entry]);
+    assert.deepEqual(readJson(join(cwd, ".cache/harvest-review.json")), []);
+  }
+  assert.doesNotMatch(scan(true), /read HEAD/);
+  assert.deepEqual(readJson(retired), [entry]);
+  assert.match(scan(true, ...retry), /unchanged: 1/);
   assert.deepEqual(readJson(retired), []);
   assert.deepEqual(snapshot(), before);
   assert.match(search(), /tactic.either/);
@@ -190,7 +211,7 @@ test("retirement keeps evidence, rejects promoted or live families without write
   assert.deepEqual(allFiles(), live);
 });
 
-test("weekly discovery revives a single returning proof without a local checkpoint", t => {
+test("an offline seed cannot revive a proof but fresh weekly discovery can", t => {
   const cwd = fixture(t);
   const row = tactic;
   const before = readFileSync(join(cwd, "data/queue.json"));
@@ -213,10 +234,19 @@ case "$1 $2" in
   *) exit 1 ;;
 esac
 `, { mode: 0o755 });
-  const run = spawnSync(process.execPath,
-    ["--import", "tsx", "--import", "./mock.mjs", "tools/collect.mts", "--weekly"], {
+  const collect = (...args: string[]) => spawnSync(process.execPath,
+    ["--import", "tsx", "--import", "./mock.mjs", "tools/collect.mts", ...args], {
       cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM: cwd, GITHUB_TOKEN: "fixture", PATH: cwd + ":/usr/bin" },
     });
+  mkdirSync(join(cwd, "clones/returning__proof"), { recursive: true });
+  writeFileSync(join(cwd, "sample.json"), JSON.stringify([
+    { repo: "returning/proof", pushed: initial().since, rev: row.source.commit },
+  ]));
+  const seed = collect("--seed", cwd);
+  assert.equal(seed.status, 0, seed.stderr);
+  assert.equal(readJson<ReturnType<typeof initial>>(join(cwd, ".cache/harvest.json")).seen["returning/proof"].candidates.length, 1);
+  assert.equal(readJson<Witness[]>(retired).length, 1);
+  const run = collect("--weekly");
   assert.equal(run.status, 0, run.stderr);
   assert.deepEqual(readJson(retired), []);
   const evidence = readJson<Witness[]>(join(cwd, ".cache/harvest-review.json"));

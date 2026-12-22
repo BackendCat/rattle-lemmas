@@ -27,6 +27,8 @@ const cards = readAllCards();
 const prior = readJson<Queued[]>(queue);
 const saved = readJson<Witness[]>(witnessesPath);
 const retirements = readRetirements();
+const retired = new Set(retirements.map(r => r.fingerprint));
+const matchesRetirement = (scan: Scan) => scan.candidates.some(c => retired.has(c.fingerprint));
 
 function write(path: string, data: unknown, indent?: number) {
   const temporary = path + "." + process.pid;
@@ -69,12 +71,6 @@ if (key !== undefined) {
 
 mkdirSync(join(root, ".cache"), { recursive: true });
 
-function applyRevivals(proposal: ReturnType<typeof propose>) {
-  if (!proposal.revived.length) return;
-  write(retirementsPath, proposal.retirements, 2);
-  console.log("Revived families for review:", proposal.revived.join(", "));
-}
-
 // Import the previous sample from its local Git objects, without a GitHub request.
 if (values.seed) {
   if (existsSync(cache)) throw new Error("Cannot seed an existing harvest");
@@ -84,7 +80,6 @@ if (values.seed) {
     record(state, row, scanTree(directory, row.repo, row.rev, pinned));
   }
   saveState();
-  applyRevivals(propose(prior, saved, [], candidates(), retirements));
   console.log("Seeded", sample.length, "heads and", families().length, "repeated fingerprints");
   process.exit(0);
 }
@@ -115,6 +110,12 @@ async function nextBatch() {
   for (const { source } of saved) known.add(source.repo.toLowerCase());
   const found = await discover(state.since, until, known, state.lookups);
   state.lookups = found.missed;
+  // A checkout can acquire a retirement while retaining a pre-retirement scan.
+  // Request confirmation even without a new push. Keep existing retry state.
+  for (const scan of Object.values(state.seen)) {
+    const match = scan.candidates.find(c => retired.has(c.fingerprint));
+    if (match) state.pending.push({ repo: match.source.repo, pushed: scan.pushed });
+  }
   const batch = schedule(state, found.pushes, until, weekly);
   if (state.lookups.length) state.discovered = false;
   saveState();
@@ -124,14 +125,16 @@ async function nextBatch() {
 
 const batch = await nextBatch();
 const updated: Scan[] = [];
+const confirmed = new Set<string>();
 let reused = 0, cloned = 0, unchanged = 0;
 async function scan(push: Push) {
   const { repo, pushed } = push;
-  const previous = state.seen[repo.toLowerCase()];
+  let previous: Scan | undefined = state.seen[repo.toLowerCase()];
   const cached = local.get(repo);
   if (cached?.pushed === pushed && values.landscape) {
     reused++;
-    return scanTree(join(values.landscape, "clones", repo.replace("/", "__")), repo, cached.commit, pinned);
+    previous = scanTree(join(values.landscape, "clones", repo.replace("/", "__")), repo, cached.commit, pinned);
+    if (!matchesRetirement(previous)) return previous;
   }
   if (previous?.commit) {
     const response = await github("repos/" + validateRepo(repo) + "/commits/HEAD", "application/vnd.github.sha");
@@ -152,6 +155,7 @@ for (let i = 0; i < batch.length; i += 2) {
       failures.push(push.repo);
       console.error("Skipped repository read:", push.repo);
     } else {
+      if (matchesRetirement(result.value)) confirmed.add(push.repo.toLowerCase());
       if (!record(state, push, result.value)) {
         unchanged++;
         continue;
@@ -170,9 +174,12 @@ if (!weekly) {
   write(join(root, ".cache/missing-answers.json"), reviewed.filter(r => !current.has(r.fingerprint))
     .map(r => r.fingerprint), 2);
 }
-const proposal = propose(prior, saved, found, candidates(), retirements);
+const proposal = propose(prior, saved, found, candidates(), retirements, confirmed);
 const { rows, witnesses, evidence } = proposal;
-applyRevivals(proposal);
+if (proposal.revived.length) {
+  write(retirementsPath, proposal.retirements, 2);
+  console.log("Revived families for review:", proposal.revived.join(", "));
+}
 if (rows.length > prior.length) write(queue, rows, 2);
 if (witnesses.length > saved.length) write(witnessesPath, witnesses, 2);
 write(join(root, ".cache/harvest-review.json"), evidence, 2);

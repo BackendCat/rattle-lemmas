@@ -31,7 +31,7 @@ export function sourceLocation(source: Source) {
 // Queue rows are immutable snapshots. Additional locations never carry text
 // or change the owner count used to check a snapshot or reviewed answer.
 export function propose(prior: Queued[], saved: Witness[], found: Queued[], candidates: Candidate[],
-  retirements: Retirement[] = []) {
+  retirements: Retirement[] = [], confirmed = new Set<string>()) {
   const retired = new Set(retirements.map(r => r.fingerprint));
   const revived = new Set<string>();
   const committed = new Set(prior.map(row => row.fingerprint));
@@ -49,8 +49,10 @@ export function propose(prior: Queued[], saved: Witness[], found: Queued[], cand
     if (observed.has(key) || !(committed.has(fingerprint) || admitted.has(fingerprint))) continue;
     observed.add(key);
     // A single witness, even at the original location, lifts retirement.
-    if (retired.has(fingerprint)) revived.add(fingerprint);
-    else if (seen.has(key)) continue;
+    if (retired.has(fingerprint)) {
+      if (!confirmed.has(source.repo.toLowerCase())) continue;
+      revived.add(fingerprint);
+    } else if (seen.has(key)) continue;
     if (!/^[0-9a-f]{64}$/.test(proof)) throw new Error("Invalid proof digest");
     if (committed.has(fingerprint) && !seen.has(key)) witnesses.push({ fingerprint, source });
     evidence.push({ fingerprint, source, proofSha256: proof, normalizedLength: length });

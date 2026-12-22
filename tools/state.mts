@@ -29,9 +29,11 @@ export function initial(): State {
 export function schedule(state: State, pushes: Push[], until: string, weekly = false) {
   const backlog = new Set(state.pending.map(row => row.repo.toLowerCase()));
   const pending = new Map<string, Pending>();
-  for (const row of [...state.pending, ...pushes]) {
+  // Pending confirmations may have the same timestamp as the cached scan.
+  const newer = pushes.filter(p => p.pushed > (state.seen[p.repo.toLowerCase()]?.pushed ?? ""));
+  for (const row of [...state.pending, ...newer]) {
     const key = row.repo.toLowerCase();
-    if (row.pushed > (state.seen[key]?.pushed ?? "") && row.pushed > (pending.get(key)?.pushed ?? "")) {
+    if (row.pushed > (pending.get(key)?.pushed ?? "")) {
       pending.set(key, { ...pending.get(key), ...row });
     }
   }
