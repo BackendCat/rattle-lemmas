@@ -481,6 +481,15 @@ queries](../data/holdout.json) also run in ASCII. These are measurements.
 Both CI and the refresh command reject a lower first or top-five rate
 on any set of queries.
 
+Acceptance also searches for each importable lemma and tactic by its
+conclusion, with fresh parameter names, with the supported ASCII spellings,
+as a context and goal, and as a declaration with a hole. A hit must return
+the target id. The run groups misses by input handling, lack of a match,
+five answers with the same conclusion, and other ranking losses.
+The checker sample in tools/planner.test.mts uses four excerpts from the
+pinned checker (type mismatch, two unsolved terms and a displayed meta)
+and three arithmetic goals with _, ? and ?0.
+
 | Queries | First | Top five |
 | --- | ---: | ---: |
 | Original statements, separate targets | 87/122 | 117/122 |

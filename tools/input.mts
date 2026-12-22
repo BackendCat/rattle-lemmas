@@ -1,3 +1,4 @@
+import { pastedGoal } from "./paste.mts";
 import { renamed } from "./renames.mts";
 import type { Application, Lemma } from "./card.ts";
 import { depthChange } from "./syntax.mts";
@@ -22,7 +23,8 @@ export function searchError(query: string) {
 // A comparison can be part of a declaration (e.g. a<b). Test exact
 // names before syntax, and require spaces around ambiguous operators.
 function looksLikeGoal(text: string) {
-  return /\([^)]*\)/.test(text) || /[\u2192\u2194\u2261\u2243:=]|->/.test(text) ||
+  return /^[A-Z][\p{L}\p{N}_]*\s/u.test(text) || /[\u2264\u2265<>][\p{L}\p{N}]/u.test(text) ||
+    /\([^)]*\)/.test(text) || /[\u2192\u2194\u2261\u2243:=]|->/.test(text) ||
     /(?:^|\s)(?:[\p{Sm}&|!*+-]+|\u2237|\u00ac|\/\\|\\\/)(?:\s|$)/u.test(text);
 }
 
@@ -48,7 +50,14 @@ export function createPlanner(cards: Lemma[]) {
   return function plan(query: string, as?: typeof modes[number]): Query {
     const text = query.trim();
     if (as === "name" || (!as && (exact.has(text) || renamed(text)))) return { name: text };
-    if (as === "goal" || (!as && looksLikeGoal(text))) return { statement: text };
+    if (!as && /^--?\w+$/.test(text)) return { name: text };
+    if (as !== "uses") {
+      const goal = pastedGoal(text);
+      if (!goal) return { invalid: true };
+      if (as === "goal" || goal.statement !== text || looksLikeGoal(text) || /(?:^|\s)(?:_|\?\d*)(?:$|\s)/.test(text)) {
+        return goal;
+      }
+    }
     if (!as && /^[\p{L}\p{N}_.?-]+$/u.test(text) && /[_.-]/.test(text)) return { name: text };
     return { names: text.split(/[,\s]+/).filter(Boolean) };
   };

@@ -14,8 +14,10 @@ export function spelling(name: string) {
 
 export function normalizeQuery(input: string) {
   // Leave hyphenated names, qualified names and other AnTT operators intact.
-  const split = input.replace(/<->|->|=>|==|!=|\/=|<=|>=|::|&&|\|\||\+\+|\\\/|\/\\|\\|λ|∀|=/g,
-    operator => " " + operator + " ")
+  const split = input.replace(/_Nat\b/g, "_\u2115")
+    .replace(/(<=|>=|::|\+\+)([\u2090-\u209c\u1d2c-\u1d6a])/g, (_, op, suffix) => spelling(op) + suffix)
+    .replace(/<->|->|=>|==|!=|\/=|<=|>=|::|&&|\|\||\+\+(?![\u1d2c-\u1d6a])|\\\/|\/\\|\\|\u03bb|\u2200|=/g,
+      operator => " " + operator + " ")
     // Separate a compact lambda body without splitting module paths.
     .replace(/([λ∀][^.(){}⦃⦄,:→λ∀]*\.)(?=\S)/gu, "$1 ");
   return split.replace(/[^\s(){}⦃⦄,:\[\]]+|::/gu, (word, offset) => {

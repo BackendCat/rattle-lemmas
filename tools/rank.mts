@@ -1,3 +1,4 @@
+import { matcher } from "./match.mts";
 import { followUp } from "./shell.mts";
 import { renamed } from "./renames.mts";
 import type { Application, Family, Lemma, Registry } from "./card.ts";
@@ -8,6 +9,8 @@ import { normalizeQuery, spelling } from "./spelling.mts";
 import { describe, shortName } from "./shape.mts";
 
 export interface Query {
+  invalid?: boolean;
+  parameters?: string;
   statement?: string | undefined;
   names?: string[] | undefined;
   name?: string | undefined;
@@ -267,6 +270,34 @@ function definitionLookup(entries: Entry[], aliases: Record<string, string>) {
   };
 }
 
+// A structural match preserves the number of non-parenthesis tokens,
+// except for holes and the two directions of an equivalence. Include all
+// lexical matches too, keeping scan order as the final tie breaker.
+function goalLookup(entries: Entry[]) {
+  const buckets = new Map<string | number, number[]>();
+  function add(key: string | number, index: number) {
+    const list = buckets.get(key);
+    if (list) list.push(index);
+    else buckets.set(key, [index]);
+  }
+  const size = (words: string[]) => words.reduce((n, w) => n + Number(w !== "(" && w !== ")"), 0);
+  entries.forEach(({ shape, names }, i) => {
+    for (const name of shape?.names ?? names) add(name, i);
+    if (!shape) return;
+    add(size(shape.body), i);
+    if (shape.premises) add(size(shape.terms), i);
+    for (const direction of shape.equivalent) add(direction, i);
+  });
+  return (shape: Shape) => {
+    if (shape.body.some(word => /^(?:_|\?\d*)$/.test(word))) return entries;
+    const indices = new Set<number>();
+    for (const key of [size(shape.body), shape.symmetric, ...shape.names]) {
+      for (const i of buckets.get(key) ?? []) indices.add(i);
+    }
+    return [...indices].sort((a, b) => a - b).map(i => entries[i]);
+  };
+}
+
 type Sha256 = (input: string) => string;
 
 function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>) {
@@ -281,6 +312,7 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
 
   const byId = new Map(cards.map(card => [card.id, card]));
   const byName = new Map<string, typeof entries>();
+  const candidates = goalLookup(entries);
   const lookup = definitionLookup(entries, aliases);
   for (const entry of entries) {
     for (const key of lookupKeys(entry.card)) {
@@ -290,7 +322,8 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
     }
   }
 
-  return function query(input: Query) {
+  return function query(input: Query): { cards: Hit[]; message?: string } {
+    if (input.invalid) return { cards: [], message: "Paste only the AnTT goal." };
     const term = input.name?.trim();
     // Evidence records can be addressed directly without entering goal rankings.
     const record = term && byId.get(renamed(term)?.new ?? term);
@@ -298,7 +331,8 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
     const matches = term ? byName.get(term) : undefined;
     const name = term && (matches || lexical(term)) ? term : undefined;
     const statement = input.statement && normalizeQuery(input.statement);
-    const shape = statement ? describe(statement, known) : undefined;
+    const shape = statement ? describe(statement, known, true) : undefined;
+    const fits = shape && matcher(shape.body);
     const hash = input.fingerprint ?? (statement && sha256(fingerprintInput(statement, input.names?.map(spelling))));
     const names = input.names ? new Set(input.names.map(spelling).filter(lexical).map(shortName)) : shape?.names;
     const qualifiedNames = new Set(input.names?.filter(n => n.includes(".") && lexical(n)).map(origin));
@@ -315,7 +349,8 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
       for (const entry of uses) shared.set(entry, (shared.get(entry) ?? 0) + 1);
     }
     const ranked = [];
-    for (const entry of requested ? shared.keys() : matches ?? entries) {
+    const pool = shape && !input.names && !input.fingerprint && !definitions.size ? candidates(shape) : entries;
+    for (const entry of requested ? shared.keys() : matches ?? pool) {
       const { card, qualified, shape: candidate } = entry;
       const exactName = !!matches;
       if (name && !exactName && !qualified.toLowerCase().includes(name.toLowerCase())) continue;
@@ -332,7 +367,13 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
         if (!shared && !overlap(unqualified, found)) continue;
         if (!similarity) similarity = shared;
       }
-      const match = shape && candidate ? shapeRank(shape, candidate) : 0;
+      let match = shape && candidate ? shapeRank(shape, candidate) : 0;
+      if (!match && fits && shape && candidate) {
+        const partial = !shape.premises && candidate.premises;
+        if (fits(partial ? candidate.terms : candidate.body, partial)) {
+          match = partial ? 0.5 : entry.application ? 4.5 : 5;
+        }
+      }
       if (!name && !exact && !similarity && !match) {
         continue;
       }
@@ -353,6 +394,12 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
         ...declaration, ...(application && { application }), match: kind,
       });
       if (hits.size === 5) break;
+    }
+    // An unused hypothesis can also be an implicit parameter (e.g. a
+    // field structure). Prefer a match that accounts for the premises.
+    if (input.parameters && shown.every(entry => hits.get(entry.declaration.id)?.match === "names")) {
+      const alternative = query({ statement: input.parameters });
+      if (alternative.cards[0] && alternative.cards[0].match !== "names") return alternative;
     }
     if (!hits.size) return { cards: [], message: noMatch(input, byName, byId) };
     const cards = [...hits.values()];
@@ -382,6 +429,6 @@ export function createSearch(cards: Lemma[], sha256: Sha256, release: Release, a
 }
 
 export function searchOutput(release: Release, input: Query, results: ReturnType<typeof result>[], message?: string) {
-  const readAs = input.name ? "name" : input.statement ? "goal" : "uses";
+  const readAs = input.name ? "name" : input.statement || input.invalid ? "goal" : "uses";
   return { version: release.version, rattle: release.rattle, readAs, results, ...(message && { message }) };
 }

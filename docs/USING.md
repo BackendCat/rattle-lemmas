@@ -15,6 +15,7 @@ npx rattle-lemmas find length take
 npx rattle-lemmas show native.List.length-reverse
 ```
 
+Paste a goal as the AnTT checker prints it.
 Include the types and premises when you know them. Quote shell operators.
 ASCII arrows and equality work. The first line of output tells you how
 `find` read the query. Use `--as goal`, `--as name` or `--as uses` to

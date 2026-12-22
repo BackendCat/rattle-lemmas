@@ -9,7 +9,7 @@ export const tools: Tool[] = [
   {
     name: "find_lemma",
     description: "Search for an existing proof before you state or prove a helper lemma in Rattle or AnTT. " +
-      "Pass a goal, lemma name or definitions. Compare premises before using one of the five results.",
+      "Paste a goal as the AnTT checker prints it, or pass a lemma name or definitions. Compare premises before using one of the five results.",
     annotations: { readOnlyHint: true },
     inputSchema: { type: "object", additionalProperties: false, required: ["query"], properties: {
       query: { type: "string", maxLength: limit,

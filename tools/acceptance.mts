@@ -20,6 +20,7 @@ const criteria = [
   ["lookups", "Qualified and short definition queries return genuine matches", tests],
   ["absence", "Absence advice agrees with the definitions in shown hits", tests],
   ["planner", "Visible ids and names rank first", tests],
+  ["diagnostics", "Checker excerpts and holes return the intended id in five (sample)", tests],
   ["sources", "Pinned source lines declare the name with a reviewed licence", build],
   ["helpers", "Private statements match the types extracted from pinned sources", build],
   ["setup", "Vendored files and SeekFrom constructors match pinned extractions", build],
@@ -48,6 +49,10 @@ try {
     execFileSync(command, args, { cwd: root, env, stdio: "inherit" });
   }
   const { measurements } = await import("./eval.mts");
+  const { pastedGoals } = await import("./goals.mts");
+  for (const { label, ranks } of pastedGoals()) {
+    measurements.push({ label, first: ranks.filter(r => r === 1).length, five: ranks.filter(Boolean).length, total: ranks.length });
+  }
   const quality = ["| Queries | First | Top five |", "| --- | ---: | ---: |",
     ...measurements.map(({ label, first, five, total }) =>
       "| " + label + " | " + first + "/" + total + " | " + five + "/" + total + " |")].join("\n");

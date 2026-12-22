@@ -116,7 +116,7 @@ function symmetric(parts: string[][]): string {
   return choices.map(pattern).sort()[0];
 }
 
-export function describe(statement: string, known?: ReadonlySet<string>) {
+export function describe(statement: string, known?: ReadonlySet<string>, query = false) {
   const words = normalize(statement, "search");
   // Check qualification before shortening. A projection or an unknown
   // module can have the same last component as an indexed definition.
@@ -132,6 +132,12 @@ export function describe(statement: string, known?: ReadonlySet<string>) {
     ? [directions, directions.toReversed()].map(pair => symmetric([...parts.slice(0, -1), ...pair])) : [];
   // Preserve the conclusion when comparing differently ordered hypotheses.
   const ordered = parts.slice(0, -1).sort((a, b) => pattern([a]).localeCompare(pattern([b])));
+  // Keep the base of a free projection for variable matching. A known
+  // qualified definition still uses the ordinary short-name comparison.
+  const projection = (word: string) => word.includes(".") && !word.startsWith("$") && !known?.has(word);
+  const terms = query && words.some(projection)
+    ? propositions(words.map(w => projection(w) ? "$" + w : w)) : parts;
+  const body = terms.length > 1 ? terms.flatMap((part, i) => i ? [arrow, ...part] : part) : terms[0] ?? [];
   return {
     exact: words.join(" "),
     pattern: pattern(parts),
@@ -143,5 +149,8 @@ export function describe(statement: string, known?: ReadonlySet<string>) {
     equivalent,
     names, references: references.filter(w => names.has(shortName(w))),
     conclusion: pattern([conclusion]),
+    terms: conclusion,
+    body,
+    premises: parts.length > 1,
   };
 }

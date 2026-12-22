@@ -66,3 +66,42 @@ test("hidden and family hits point to their checked registry import", () => {
     assert.equal(lookup({ name: hidden.id }).results[0].instead, undefined);
   }
 });
+
+test("bare goals, hypotheses, declarations and comments", () => {
+  for (const [goal, expected] of [
+    ["xs ++ [] == xs", "std.List.Basic.append-nil"],
+    ["x + 0 = x", "native.Nat.add-zero"],
+    ["0 + n \u2261 n", "native.Nat.zero-add"],
+    ["probe : (x : Nat) -> x + 0 = x\nprobe x = ?", "native.Nat.add-zero"],
+    ["(x : Nat) -> x + 0 = x\nprobe = ?", "native.Nat.add-zero"],
+    ["x + {- note {- nested -} -} 0 = x -- stuck", "native.Nat.add-zero"],
+    ["drop a (take (a + b) xs) = take b (drop a xs)", "rattle_lemmas.Slice.drop_take_swap"],
+    ["a b : Bool\nhb : b = true\nha : a = true\n--------\na && b = true", "tactic.and-both"],
+  ]) {
+    assert.ok(search(plan(goal)).results.some(hit => hit.id === expected), goal);
+  }
+  for (const text of ["This is not a goal", "src/Lib.antt:4:11: `_` was not determined", "I cannot prove this"]) {
+    const reply = search(plan(text));
+    assert.deepEqual(reply.results, []);
+    assert.equal(reply.message, "Paste only the AnTT goal.");
+  }
+});
+
+// Excerpts from antt check --goals on unsolved and ill-typed proofs.
+test("checker messages, holes and metas", () => {
+  const cases = [
+    ["src/Lib.antt:6:11: TypeMismatch: expected type `x + 0 \u2261 x`, but this has type `x + 0 \u2261 x + 0`", "native.Nat.add-zero"],
+    ["src/Lib.antt:8:12: unsolved ?0 in `empty`: `_` was not determined\n" +
+      "  to decide it, write: a term of type `xs ++ [] \u2261 xs` in place of `_`", "std.List.Basic.append-nil"],
+    ["src/Lib.antt:10:14: unsolved ?0 in `split`: `_` was not determined\n" +
+      "  to decide it, write: a term of type `take n xs ++ drop n xs \u2261 xs` in place of `_`", "native.List.take-append-drop"],
+    ["src/Lib.antt:8:11: goal ? in `again`\n    x : \u2115\n" +
+      "  \u22a2 ?0 x + 0 \u2261 x  (normal form not shown: the type mentions another hole)\n" +
+      "  here ?0 is the hole at src/Lib.antt:7:19", "native.Nat.add-zero"],
+  ];
+  for (const hole of ["_", "?", "?0"]) cases.push([hole + " + 0 = " + hole, "native.Nat.add-zero"]);
+  for (const [text, expected] of cases) {
+    assert.ok(search(plan(text)).results.some(hit => hit.id === expected), text);
+  }
+  record("diagnostics", { total: cases.length, passed: cases.length });
+});
