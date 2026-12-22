@@ -1,5 +1,10 @@
 # rattle-lemmas
 
+[![CI](https://github.com/BackendCat/rattle-lemmas/actions/workflows/ci.yml/badge.svg)](https://github.com/BackendCat/rattle-lemmas/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Node >= 22](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](package.json)
+[![MCP server](https://img.shields.io/badge/MCP-server-8A2BE2.svg)](#for-agents)
+
 Before you prove a helper lemma for a [Rattle](https://github.com/anthropics/rattle)
 contract, ask whether someone already did.
 
