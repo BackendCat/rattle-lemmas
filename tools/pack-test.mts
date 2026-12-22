@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -19,12 +19,15 @@ function find(...args: string[]) {
 
 try {
   console.log("Testing tarball in", cwd);
+  mkdirSync(join(root, "dist"), { recursive: true });
+  writeFileSync(join(root, "dist/stale.mjs"), "");
   execFileSync("npm", ["pack", "--pack-destination", cwd, "--loglevel=error"], { cwd: root, stdio: "inherit" });
   const [tarball] = readdirSync(cwd);
   writeFileSync(join(cwd, "package.json"), "{}\n");
   execFileSync("npm", ["install", "--omit=dev", "--no-audit", "--no-fund", "--prefer-offline", join(cwd, tarball)],
     { cwd, stdio: "inherit" });
 
+  assert.ok(!existsSync(join(installed, "dist/stale.mjs")), "stale build output in package");
   for (const path of ["src", "skill", "docs/Apache-2.0.txt", "docs/MIT-notices.txt", "LICENSE", "NOTICE", "README.md"]) {
     const files = path === "src" || path === "skill" ? readdirSync(join(root, path)).map(f => join(path, f)) : [path];
     for (const file of files) assert.deepEqual(readFileSync(join(installed, file)), readFileSync(join(root, file)));
@@ -42,6 +45,7 @@ try {
   await client.connect(new StdioClientTransport({ command: bin, args: ["mcp"], cwd }));
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map(tool => tool.name).sort(), ["find_lemma", "how_to_import", "lemma"]);
+  if (process.env.PACK_TEST_OUTPUT) copyFileSync(join(cwd, tarball), process.env.PACK_TEST_OUTPUT);
   console.log("Installed CLI and MCP tools passed");
 } finally {
   await client.close();
