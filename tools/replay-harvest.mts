@@ -21,6 +21,11 @@ const candidates = historical.flatMap(row => [row.source, ...row.witnesses].map(
 })));
 const found = group(candidates, readIndex(), new Set(reviewedBaseline));
 assert.equal(found.length, 588);
+const restricted = found.find(row => row.fingerprint.startsWith("90eb194a2086"))!;
+assert.equal(restricted.statement, null);
+const singleton = candidates.filter(c => c.fingerprint === restricted.fingerprint && c.source.commit.startsWith("f7288f8"));
+assert.equal(singleton.length, 1);
+assert.equal(propose([restricted], [], group(singleton, []), singleton, []).rows[0].statement, null);
 for (const prefix of ["1a56661ee500", "b65e98a0f7ee"]) assert.equal(select(found, prefix).status, "known");
 assert.throws(() => select(found, "0aa002e9e668"));
 const prior = readJson<Queued[]>(join(root, "data/queue.json"));

@@ -87,6 +87,8 @@ test("review requires real additions and refuses a changed committed field", t =
   assert.match(result.stdout, /Net families added relative to main \| 0/);
   assert.match(result.stdout, /Additional locations for existing families \| 1/);
   assert.match(result.stdout, /normalized lengths\]\(https:\/\/example.org\/evidence\)/);
+  writeFileSync(queue, readFileSync(queue, "utf8").replace("[\n", "[ \n"));
+  assert.match(body().stderr, /Changed committed rows/);
   rows[0].owners++;
   writeFileSync(queue, JSON.stringify(rows, null, 2) + "\n");
   assert.match(body().stderr, /Changed committed rows/);

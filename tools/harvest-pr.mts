@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { readJson, root } from "./paths.mts";
 
@@ -14,11 +15,11 @@ const previous = JSON.parse(committed(path));
 function additions(file: string) {
   const before = committed(file);
   const length = JSON.parse(before).length;
-  const after = readJson<unknown[]>(join(root, file));
-  if (JSON.stringify(after.slice(0, length), null, 2) + "\n" !== before) {
+  const after = readFileSync(join(root, file), "utf8");
+  if (!after.startsWith(before.slice(0, before.lastIndexOf("]")).trimEnd())) {
     throw new Error("Changed committed rows in " + file);
   }
-  return after.length - length;
+  return JSON.parse(after).length - length;
 }
 const added = additions("data/queue.json");
 const extra = additions("data/harvest-witnesses.json");
@@ -29,7 +30,7 @@ if (!review) throw new Error("Missing review artifact URL");
 const repo = GITHUB_SERVER_URL + "/" + GITHUB_REPOSITORY;
 const run = repo + "/actions/runs/" + GITHUB_RUN_ID + "/attempts/" + GITHUB_RUN_ATTEMPT;
 
-if (scan.pending || scan.missed) console.log(`**Partial scan.** ${scan.pending} unread repositories and ${scan.missed} missed lookups.\n`);
+if (scan.pending || scan.missed) console.log(`**Partial scan.** Unread repositories ${scan.pending}, missed lookups ${scan.missed}.\n`);
 console.log(`| Harvest | Count |
 | --- | ---: |
 | Repositories seen | ${scan.repositoriesSeen} |
