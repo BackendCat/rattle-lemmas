@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import { setTimeout as sleep } from "node:timers/promises";
 import { extract, parseFile, type Candidate, type Skip } from "./candidates.mts";
-import { github, validateRepo } from "./github.mts";
+import { github, ReadFailure, validateRepo } from "./github.mts";
 import { directoryLicences } from "./licence.mts";
 
 const env = { PATH: process.env.PATH, GIT_TERMINAL_PROMPT: "0", GIT_CONFIG_NOSYSTEM: "1",
@@ -22,7 +22,7 @@ export async function cloneAndScan(repo: string, pinned: Set<string>): Promise<S
           "--no-tags", "--no-checkout", url, directory], { env, timeout: 300000 });
         break;
       } catch {
-        if (attempt === 2) throw new Error("Shallow clone failed for " + repo);
+        if (attempt === 2) throw new ReadFailure("Shallow clone failed for " + repo);
         await sleep(60000 * (attempt + 1));
       }
     }
@@ -31,7 +31,7 @@ export async function cloneAndScan(repo: string, pinned: Set<string>): Promise<S
     if (commit) return scanTree(directory, repo, commit, pinned);
     const response = await github("repos/" + repo + "/branches?per_page=1");
     const branches: unknown[] = await response.json();
-    if (branches.length) throw new Error("Missing default branch");
+    if (branches.length) throw new ReadFailure("Missing default branch");
     return { commit: null, candidates: [], files: 0, skipped: [] };
   } finally {
     rmSync(directory, { recursive: true, force: true });

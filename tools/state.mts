@@ -1,11 +1,16 @@
 import type { Scan } from "./corpus.mts";
-import type { Push } from "./github.mts";
+import { stamp, type Push } from "./github.mts";
+
+interface Pending extends Push {
+  failures?: number;
+  retryAfter?: string;
+}
 
 export interface State {
   licenceVersion?: number;
   since: string;
   discovered?: boolean;
-  pending: Push[];
+  pending: Pending[];
   seen: Record<string, Scan & { pushed: string }>;
   baseline: string[];
 }
@@ -15,18 +20,31 @@ export function initial(): State {
 }
 
 export function schedule(state: State, pushes: Push[], until: string) {
-  const pending = new Map<string, Push>();
+  const pending = new Map<string, Pending>();
   for (const row of [...state.pending, ...pushes]) {
     const key = row.repo.toLowerCase();
     if (row.pushed > (state.seen[key]?.pushed ?? "") && row.pushed > (pending.get(key)?.pushed ?? "")) {
-      pending.set(key, row);
+      pending.set(key, { ...pending.get(key), ...row });
     }
   }
   state.pending = [...pending.values()].sort((a, b) =>
     a.pushed === b.pushed ? (a.repo < b.repo ? -1 : 1) : a.pushed > b.pushed ? -1 : 1);
   state.since = until;
   state.discovered = true;
-  return state.pending.slice(0, 300);
+  return state.pending.filter(row => !row.retryAfter || row.retryAfter <= until).slice(0, 300);
+}
+
+export function failedRead(state: State, push: Push) {
+  const row = state.pending.find(item => item.repo.toLowerCase() === push.repo.toLowerCase());
+  if (!row) throw new Error("Failed read outside pending batch");
+  row.failures = (row.failures ?? 0) + 1;
+  if (row.failures >= 3) row.retryAfter = stamp(Date.parse(state.since) + 28 * 86400000);
+}
+
+export function scanResult(state: State) {
+  const pending = state.pending.length;
+  return { outcome: pending ? "partial" : "complete", pending,
+    quarantined: state.pending.filter(row => row.retryAfter && row.retryAfter > state.since).length };
 }
 
 export function record(state: State, push: Push, scan: Scan) {

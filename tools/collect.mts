@@ -4,11 +4,11 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { group, type Queued } from "./candidates.mts";
 import { cloneAndScan, scanTree, type Scan } from "./corpus.mts";
-import { discover, github, stamp, validateRepo, type Push } from "./github.mts";
+import { discover, github, ReadFailure, stamp, validateRepo, type Push } from "./github.mts";
 import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts";
 import { readIndex } from "./query.mts";
 import { answersPath, mergeHarvest, removalsPath, removeReviewed, reviewedAnswers } from "./review.mts";
-import { initial, record, schedule, upgradeState, type State } from "./state.mts";
+import { failedRead, initial, record, scanResult, schedule, upgradeState, type State } from "./state.mts";
 
 const { values } = parseArgs({ options: {
   "review-remove": { type: "string" }, seed: { type: "string" }, landscape: { type: "string" }, retry: { type: "string", multiple: true },
@@ -112,6 +112,8 @@ for (let i = 0; i < batch.length; i += 2) {
   for (const [j, result] of scans.entries()) {
     const push = pair[j];
     if (result.status === "rejected") {
+      if (!(result.reason instanceof ReadFailure)) throw result.reason;
+      failedRead(state, push);
       failures.push(push.repo);
       console.error("Pending retry:", push.repo, result.reason.message.split("\n")[0]);
     } else {
@@ -146,4 +148,6 @@ for (const status of ["new", "upstream", "registry", "tactic", "link-only"]) {
 for (const reason of new Set(updated.flatMap(row => row.skipped.map(file => file.reason)))) {
   console.log(reason, updated.flatMap(row => row.skipped).filter(file => file.reason === reason).length);
 }
-if (failures.length) process.exitCode = 1;
+const result = scanResult(state);
+write(join(root, ".cache/harvest-result.json"), result);
+console.log("Harvest", result.outcome, "quarantined", result.quarantined);

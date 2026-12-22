@@ -1,5 +1,7 @@
 import timers from "node:timers/promises";
 
+export class ReadFailure extends Error {}
+
 export interface Push {
   repo: string;
   pushed: string;
@@ -55,12 +57,12 @@ async function request(path: string, accept: string) {
       if (!response.bodyUsed) await response.body?.cancel();
       if (!throttled && response.status < 500) {
         if (response.status === 403) {
-          throw new Error("GitHub HTTP 403. Check token permissions and repository access.");
+          throw new ReadFailure("GitHub HTTP 403. Check token permissions and repository access.");
         }
-        throw new Error("GitHub HTTP " + response.status);
+        throw new ReadFailure("GitHub HTTP " + response.status);
       }
     }
-    if (attempt >= 4) throw new Error(throttled ? "GitHub rate limit retries exhausted" : "GitHub retries exhausted");
+    if (attempt >= 4) throw new ReadFailure(throttled ? "GitHub rate limit retries exhausted" : "GitHub retries exhausted");
     resume = Math.max(resume, Date.now() + (throttled ? 60000 : 2000) * 2 ** attempt);
   }
 }

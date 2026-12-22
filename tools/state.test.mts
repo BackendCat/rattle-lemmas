@@ -6,7 +6,7 @@ import { scanTree } from "./corpus.mts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { retryTime, stamp } from "./github.mts";
-import { initial, record, schedule, upgradeState } from "./state.mts";
+import { failedRead, initial, record, scanResult, schedule, upgradeState } from "./state.mts";
 
 test("a capped run keeps the backlog, ignores repeats and replaces moved heads", () => {
   const state = initial();
@@ -63,4 +63,25 @@ test("old licence labels cannot survive a cache hit", () => {
   assert.equal(fresh.pending[0].repo, "a/r");
   assert.equal(fresh.discovered, false);
   assert.equal(upgradeState(fresh), fresh);
+});
+
+test("three consecutive failures quarantine a repo for four weeks and success clears retries", () => {
+  const state = initial();
+  const day = 86400000;
+  const push = { repo: "a/b", pushed: stamp(0) };
+  for (let i = 0; i < 3; i++) {
+    const [next] = schedule(state, [push], stamp(i * day));
+    assert.equal(next.repo, push.repo);
+    failedRead(state, next);
+  }
+  assert.deepEqual(scanResult(state), { outcome: "partial", pending: 1, quarantined: 1 });
+  assert.deepEqual(schedule(state, [{ ...push, pushed: stamp(3 * day) }], stamp(29 * day)), []);
+  const [retry] = schedule(state, [], stamp(30 * day));
+  assert.equal(retry.repo, push.repo);
+  assert.equal(retry.pushed, stamp(3 * day));
+  record(state, retry, { commit: null, candidates: [], files: 0, skipped: [] });
+  assert.deepEqual(scanResult(state), { outcome: "complete", pending: 0, quarantined: 0 });
+  const [fresh] = schedule(state, [{ ...push, pushed: stamp(31 * day) }], stamp(32 * day));
+  failedRead(state, fresh);
+  assert.equal(scanResult(state).quarantined, 0);
 });

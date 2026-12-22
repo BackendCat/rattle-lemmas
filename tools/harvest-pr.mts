@@ -4,7 +4,7 @@ import { readJson, root } from "./paths.mts";
 
 const path = "data/harvest-summary.json";
 const { scan, families, outcomes } = readJson<{
-  scan: { repositoriesSeen: number; pending: number };
+  scan: { repositoriesSeen: number; pending: number; quarantined?: number };
   families: number;
   outcomes: { new: number };
 }>(join(root, path));
@@ -13,6 +13,7 @@ const { GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID, GITHUB_RUN_ATTEMPT 
 const repo = GITHUB_SERVER_URL + "/" + GITHUB_REPOSITORY;
 const run = repo + "/actions/runs/" + GITHUB_RUN_ID + "/attempts/" + GITHUB_RUN_ATTEMPT;
 
+if (scan.pending) console.log(`**Partial scan.** ${scan.pending} reads pending, ${scan.quarantined ?? 0} quarantined. Evidence may be incomplete.\n`);
 console.log(`| Harvest | Count |
 | --- | ---: |
 | Repositories seen | ${scan.repositoriesSeen} |

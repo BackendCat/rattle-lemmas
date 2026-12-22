@@ -5,14 +5,14 @@ import { promoted, readSnapshot } from "./index-ecosystem.mts";
 import { readJson, root } from "./paths.mts";
 import { readIndex } from "./query.mts";
 import { reviewedAnswers } from "./review.mts";
-import type { State } from "./state.mts";
+import { scanResult, type State } from "./state.mts";
 
 const path = join(root, "data/harvest-summary.json");
 const refresh = process.argv.includes("--refresh");
 function scanCounts() {
   const state = readJson<State>(join(root, ".cache/harvest.json"));
   return { through: state.since, repositoriesSeen: Object.keys(state.seen).length,
-    pending: state.pending.length, baselineFingerprints: state.baseline.length };
+    ...scanResult(state), baselineFingerprints: state.baseline.length };
 }
 
 const rows = readJson<Queued[]>(join(root, "data/queue.json"));

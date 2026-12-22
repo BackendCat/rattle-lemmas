@@ -46,11 +46,15 @@ jobs:
         id: scan
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Refresh counts when the queue changes
+      - name: Refresh counts for queue and backlog changes
         id: queue
         run: |
           changed=$(git diff --name-only HEAD -- data/queue.json)
-          if [[ -n "$changed" ]]; then
+          outcome=$(jq -er .outcome .cache/harvest-result.json)
+          if [[ "$outcome" == partial ]]; then
+            echo "::warning::Partial harvest. See pending and quarantined counts in the proposal."
+          fi
+          if [[ -n "$changed" || "$outcome" == partial || $(jq .scan.pending data/harvest-summary.json) != 0 ]]; then
             npx tsx tools/numbers.mts --refresh
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
