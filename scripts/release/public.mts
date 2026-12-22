@@ -7,7 +7,7 @@ import { Kind, type Lemma } from '../../cli/catalog/card.mts';
 import { readRecords } from '../../cli/catalog/jsonl.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { notice, renames } from '../../cli/catalog/renames.mts';
-import { cli, exits } from '../../cli/commands/main.mts';
+import { commands, exits, flags } from '../../cli/commands/options.mts';
 import { tools } from '../../cli/mcp/server.mts';
 import { readJson, release, root } from '../../cli/paths.mts';
 import { limit, maxDepth, maxIdentifier, modes } from '../../cli/query/plan.mts';
@@ -255,13 +255,8 @@ export function surface(cards: Lemma[], directory = root): Surface {
     limits: { query: String(limit), id: String(maxIdentifier), depth: String(maxDepth) },
   };
   exportsOf(api, join(directory, 'src'));
-  for (const [name, action, scope] of cli) {
-    if (scope === 'command') {
-      api.commands[name] = action;
-    } else {
-      api.flags[name] = `${action} ${scope}`;
-    }
-  }
+  for (const { name } of commands) api.commands[name] = name;
+  for (const { name, flag, scopes } of flags) api.flags[name] = [flag, ...scopes].join(' ');
   for (const { name, inputSchema } of tools) {
     api.mcp[name] = inputSchema.type;
     for (const [field, schema] of Object.entries(inputSchema.properties!)) {
