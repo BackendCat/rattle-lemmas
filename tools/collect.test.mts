@@ -36,6 +36,8 @@ test("failed HEAD bodies and fixed-list lookups are isolated, search errors are 
       if (url.includes("ari92p/")) return new Response(null, { status: 403 });
       if (url.includes("/commits/HEAD") || url.includes("bruce3401/"))
         return new Response(new ReadableStream({start(c) { c.error(new TypeError("terminated")); }}));
+      if (url.includes("repos/")) return Response.json({
+        full_name: url.split("repos/")[1], private: false, pushed_at: "2026-12-16T00:00:00Z" });
       return new Response(null, { status: 404 });
     };
   `);
@@ -142,4 +144,73 @@ test("only an explicit complete local review can replace a withheld queue row", 
   const result = run();
   assert.equal(result.status, 0, result.stderr);
   assert.equal(readJson<Queued[]>(queue)[0].statement, "permitted");
+});
+
+test("fixed-list recovery reads a push before the new cursor and retains unresolved witnesses", t => {
+  const cwd = fixture(t);
+  const repo = "ari92p/rattle-arm64";
+  const row = { ...reviewedAnswers()[0], witnesses: [], source: { ...reviewedAnswers()[0].source, repo } };
+  writeFileSync(join(cwd, "data/queue.json"), JSON.stringify([row]));
+  const cache = join(cwd, ".cache/harvest.json");
+  const state = initial();
+  state.since = "2026-12-19T00:00:00Z";
+  record(state, { repo, pushed: "2026-12-18T00:00:00Z" },
+    { commit: "a".repeat(40), files: 0, skipped: [], candidates: [] });
+  writeFileSync(cache, JSON.stringify(state));
+  writeFileSync(join(cwd, "mock.mjs"), `
+    globalThis.fetch = async url => {
+      if (url.includes("search/")) return Response.json({ items: [], total_count: 0, incomplete_results: false });
+      if (url.endsWith("commits/HEAD")) {
+        console.log("read HEAD");
+        return new Response("a".repeat(40));
+      }
+      if (url.endsWith("${repo}")) {
+        if (process.env.FAIL) return new Response(null, { status: Number(process.env.FAIL) });
+        return Response.json({ full_name: "${repo}", pushed_at: "2026-12-20T00:00:00Z", private: false });
+      }
+      return new Response(null, { status: 404 });
+    };
+  `);
+  const run = (fail?: string, ...args: string[]) => spawnSync(process.execPath,
+    ["--import", "tsx", "--import", "./mock.mjs", "tools/collect.mts", ...args], { cwd, encoding: "utf8",
+      env: { ...process.env, RATTLE_UPSTREAM: root, GITHUB_TOKEN: "fixture", FAIL: fail } });
+  for (const status of ["403", "404"]) {
+    const result = run(status);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /Harvest partial/);
+    assert.match(run(undefined, "--review-remove", row.fingerprint).stderr, /complete scan/);
+  }
+  const result = run();
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /read HEAD/);
+  assert.match(result.stdout, /Harvest complete/);
+  assert.equal(readJson<typeof state>(cache).seen[repo].pushed, "2026-12-20T00:00:00Z");
+});
+
+test("invalid timestamps never replace a valid checkpoint or seed an unreadable one", t => {
+  const cwd = fixture(t);
+  const cache = join(cwd, ".cache/harvest.json");
+  const pushed = "2026-12-18T00:00:00.000Z";
+  const repo = "a/test";
+  const rev = readFileSync(join(cwd, "UPSTREAM"), "utf8").trim();
+  mkdirSync(join(cwd, "clones"));
+  symlinkSync(root, join(cwd, "clones/a__test"));
+  writeFileSync(join(cwd, "sample.json"), JSON.stringify([{ repo, pushed, rev }]));
+  writeFileSync(join(cwd, "mock.mjs"), `
+    globalThis.fetch = async url => url.includes("search/") ? Response.json({
+      items: [{ full_name: "${repo}", private: false, pushed_at: "${pushed}" }],
+      total_count: 1, incomplete_results: false
+    }) : new Response(null, { status: 404 });
+  `);
+  const run = (...args: string[]) => spawnSync(process.execPath,
+    ["--import", "tsx", "--import", "./mock.mjs", "tools/collect.mts", ...args], { cwd, encoding: "utf8",
+      env: { ...process.env, RATTLE_UPSTREAM: root, GITHUB_TOKEN: "fixture" } });
+  assert.notEqual(run("--seed", cwd).status, 0);
+  assert.throws(() => readFileSync(cache), /ENOENT/);
+  const state = initial();
+  record(state, { repo, pushed: state.since }, { commit: rev, files: 0, skipped: [], candidates: [] });
+  const before = JSON.stringify(state);
+  writeFileSync(cache, before);
+  assert.notEqual(run().status, 0);
+  assert.equal(readFileSync(cache, "utf8"), before);
 });

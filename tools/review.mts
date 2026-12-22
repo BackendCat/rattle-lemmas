@@ -43,7 +43,7 @@ export function propose(prior: Queued[], saved: Witness[], found: Queued[], cand
 
 export function requireComplete(state: State, row: Queued, saved: Witness[]) {
   const extra = saved.filter(w => w.fingerprint === row.fingerprint).map(w => w.source);
-  if (!state.discovered || state.pending.length || [row.source, ...row.witnesses, ...extra].some(s => {
+  if (!state.discovered || state.lookups.length || state.pending.length || [row.source, ...row.witnesses, ...extra].some(s => {
     const scan = state.seen[s.repo.toLowerCase()];
     return !scan || scan.skipped.some(file => file.path === s.path);
   })) throw new Error("A complete scan including all witnesses is required");

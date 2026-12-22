@@ -27,7 +27,7 @@ const scan = z.strictObject({
 });
 const schema = z.strictObject({
   licenceVersion: z.literal(1), since: date, discovered: z.boolean().optional(),
-  baseline: z.array(hash), pending: z.array(pending), seen: z.record(repo, scan),
+  lookups: z.array(repo).default([]), baseline: z.array(hash), pending: z.array(pending), seen: z.record(repo, scan),
 });
 
 export function validateState(input: unknown): State {
@@ -47,6 +47,8 @@ export function validateState(input: unknown): State {
     return validateState(upgradeState(state));
   }
   const state = schema.parse(input);
+  // Older checkpoints cannot establish that fixed-list discovery finished.
+  if (!Object.hasOwn(input as object, "lookups")) state.discovered = false;
   if (Date.parse(state.since) > Date.now()) throw new Error("Future harvest cursor");
   const keys = new Set<string>();
   for (const row of state.pending) {

@@ -33,6 +33,10 @@ function write(path: string, data: unknown, indent?: number) {
   renameSync(temporary, path);
 }
 
+function saveState() {
+  if (!weekly) write(cache, validateState(state));
+}
+
 verifyCheckout();
 const tree = execFileSync("git", ["ls-tree", "-rz", upstream], { cwd: checkout, encoding: "utf8", maxBuffer: 64 << 20 });
 const pinned = new Set(tree.split("\0").filter(line => line.endsWith(".antt")).map(line => line.slice(12, line.indexOf("\t"))));
@@ -67,7 +71,7 @@ if (values.seed) {
     const directory = join(values.seed, "clones", validateRepo(row.repo).replace("/", "__"));
     record(state, row, scanTree(directory, row.repo, row.rev, pinned));
   }
-  write(cache, state);
+  saveState();
   console.log("Seeded", sample.length, "heads and", families().length, "repeated fingerprints");
   process.exit(0);
 }
@@ -84,7 +88,6 @@ if (values.landscape) {
   }
 }
 
-let missed = 0;
 async function nextBatch() {
   if (values.retry) {
     const pending = state.pending.filter(row => values.retry!.includes(row.repo));
@@ -92,12 +95,17 @@ async function nextBatch() {
     return pending;
   }
   const until = stamp(Date.now());
-  const found = await discover(state.since, until);
-  missed = found.missed;
+  const known = new Set([...Object.keys(state.seen), ...state.lookups]);
+  for (const row of prior) {
+    for (const source of [row.source, ...row.witnesses]) known.add(source.repo.toLowerCase());
+  }
+  for (const { source } of saved) known.add(source.repo.toLowerCase());
+  const found = await discover(state.since, until, known, state.lookups);
+  state.lookups = found.missed;
   const batch = schedule(state, found.pushes, until, weekly);
-  if (missed) state.discovered = false;
-  if (!weekly) write(cache, state);
-  console.log("Discovered", found.pushes.length, "repos through", until, "missed lookups", missed);
+  if (state.lookups.length) state.discovered = false;
+  saveState();
+  console.log("Discovered", found.pushes.length, "repos through", until, "missed lookups", state.lookups.length);
   return batch;
 }
 
@@ -139,12 +147,12 @@ for (let i = 0; i < batch.length; i += 2) {
       updated.push(result.value);
     }
   }
-  if (!weekly) write(cache, state);
+  saveState();
   if ((i + pair.length) % 20 === 0) console.log(i + pair.length, "of", batch.length);
 }
 const found = families();
 if (!weekly) {
-  write(cache, validateState(state));
+  saveState();
   const current = new Set(found.map(row => row.fingerprint));
   write(join(root, ".cache/missing-answers.json"), reviewed.filter(r => !current.has(r.fingerprint))
     .map(r => r.fingerprint), 2);
@@ -163,7 +171,6 @@ for (const reason of new Set(updated.flatMap(row => row.skipped.map(file => file
   console.log(reason, updated.flatMap(row => row.skipped).filter(file => file.reason === reason).length);
 }
 const result = scanResult(state);
-if (missed) result.outcome = "partial";
 write(join(root, ".cache/harvest-result.json"), { through: state.since, repositoriesSeen: Object.keys(state.seen).length,
-  ...result, missed, baselineFingerprints: reviewedBaseline.length });
+  ...result, missed: state.lookups.length, baselineFingerprints: reviewedBaseline.length });
 console.log("Harvest", result.outcome, "additional locations", evidence.length);

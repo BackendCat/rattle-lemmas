@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { readJson, root } from "./paths.mts";
 import type { Scan } from "./corpus.mts";
-import { stamp, type Push } from "./github.mts";
+import { firstPush, stamp, type Push } from "./github.mts";
 
 interface Pending extends Push {
   failures?: number;
@@ -13,6 +13,7 @@ export interface State {
   licenceVersion?: number;
   since: string;
   discovered?: boolean;
+  lookups: string[];
   pending: Pending[];
   seen: Record<string, Scan & { pushed: string }>;
   baseline: string[];
@@ -21,7 +22,7 @@ export interface State {
 export const reviewedBaseline = readJson<string[]>(join(root, "data/harvest-baseline.json"));
 
 export function initial(): State {
-  return { licenceVersion: 1, since: "2026-12-17T00:00:00Z", pending: [], seen: {}, baseline: [...reviewedBaseline] };
+  return { licenceVersion: 1, since: firstPush, lookups: [], pending: [], seen: {}, baseline: [...reviewedBaseline] };
 }
 
 export function schedule(state: State, pushes: Push[], until: string, weekly = false) {
@@ -60,7 +61,7 @@ export function failedRead(state: State, push: Push) {
 
 export function scanResult(state: State) {
   const pending = state.pending.length;
-  return { outcome: pending ? "partial" : "complete", pending,
+  return { outcome: pending || state.lookups.length || !state.discovered ? "partial" : "complete", pending,
     quarantined: state.pending.filter(row => row.retryAfter && row.retryAfter > state.since).length };
 }
 

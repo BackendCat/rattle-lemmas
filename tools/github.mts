@@ -87,11 +87,20 @@ export function stamp(ms: number) {
   return new Date(ms).toISOString().slice(0, 19) + "Z";
 }
 
-export async function discover(since: string, until: string) {
-  let missed = 0;
+export const firstPush = "2026-12-17T00:00:00Z";
+
+export async function discover(since: string, until: string, known: Set<string>, outstanding: string[]) {
+  const missed: string[] = [];
   const found = new Map<string, Push>();
-  function remember({ full_name, pushed_at, private: restricted }: Repository) {
-    if (restricted !== false || !pushed_at || pushed_at < since || pushed_at > until) return;
+  function remember({ full_name, pushed_at, private: restricted }: Repository, lookup?: string) {
+    if (restricted !== false || !pushed_at) {
+      if (lookup) throw new Error("Unavailable repository");
+      return;
+    }
+    if (stamp(Date.parse(pushed_at)) !== pushed_at) throw new Error("Invalid push timestamp");
+    // A lookup can succeed after search has advanced past its push.
+    if (lookup && (full_name.toLowerCase() !== lookup || pushed_at > until)) throw new Error("Unresolved lookup");
+    if (pushed_at < (lookup ? firstPush : since) || pushed_at > until) return;
     const key = validateRepo(full_name).toLowerCase();
     if (key !== "anthropics/rattle") found.set(key, { repo: full_name, pushed: pushed_at });
   }
@@ -108,19 +117,21 @@ export async function discover(since: string, until: string) {
         await search(query, mid + 1000, last);
         return;
       }
-      result.items.forEach(remember);
+      result.items.forEach(item => remember(item));
       if (page * 100 >= result.total_count) return;
     }
   }
   for (const query of queries) await search(query, Date.parse(since), Date.parse(until));
-  for (const repo of extra) {
-    if (found.has(repo.toLowerCase())) continue;
+  const lookups = new Map([...outstanding, ...extra].map(repo => [repo.toLowerCase(), repo]));
+  for (const repo of lookups.values()) {
+    const key = repo.toLowerCase();
+    if (found.has(key)) continue;
     try {
-      remember(await (await github("repos/" + repo)).json());
+      remember(await (await github("repos/" + repo)).json(), key);
     } catch (error) {
-      if (error instanceof ReadFailure && error.message === "GitHub HTTP 404") continue;
+      if (!known.has(key) && error instanceof ReadFailure && error.message === "GitHub HTTP 404") continue;
       console.warn("Skipped repository lookup:", repo);
-      missed++;
+      missed.push(key);
     }
   }
   return { pushes: [...found.values()], missed };
