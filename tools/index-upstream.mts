@@ -161,6 +161,22 @@ function publicImports(files: Module[]) {
   return { resolve, reexports };
 }
 
+// Private source links include crate proofs without generated projects.
+// Expand file imports here as well, without changing reviewed identities.
+function moduleImports(source: string) {
+  const modules = new Map<string, string>();
+  const pattern = /^(?:pub[ \t]+)?use[ \t]+(\S+)(.*)$/gm;
+  for (const [, path, rest] of source.matchAll(pattern)) {
+    const alias = /\bas\s+(\S+)\s*$/.exec(rest)?.[1] ?? path.split(".").at(-1)!;
+    modules.set(alias, path);
+  }
+  return (name: string) => {
+    const dot = name.indexOf(".");
+    const path = dot > 0 && modules.get(name.slice(0, dot));
+    return path ? path + name.slice(dot) : name;
+  };
+}
+
 export function indexUpstream(audit?: Set<Upstream>) {
   const { files, projects } = modules();
   const checked = audit ? undefined :
@@ -173,6 +189,7 @@ export function indexUpstream(audit?: Set<Upstream>) {
 
   for (const file of files) {
     const names = definitions(file.source, file.name);
+    const expand = moduleImports(file.source);
     for (const { name, statement, line, exported, context } of harvest(file.source)) {
       const resolved = exported ? resolve(file, name) : undefined;
       const route = resolved?.route;
@@ -184,6 +201,10 @@ export function indexUpstream(audit?: Set<Upstream>) {
         line, licence: file.licence, ...signature(type, names), rattle: upstream, checked: false, sources: [], also_proved_by: 0,
       };
       const declaration: Upstream = route ? { ...card, kind: "rattle", ...route } : { ...card, kind: "rattle-private" };
+      if (!route) {
+        const uses = card.names.map(expand);
+        if (uses.some((name, i) => name !== card.names[i])) declaration.uses = [...new Set(uses)].sort();
+      }
       if (route && (params || context.some(c => /^mod(?:ule)? _ .+ where$/.test(c)))) {
         audit?.add(declaration);
         if (hidden.has(file.name + "." + name)) continue;

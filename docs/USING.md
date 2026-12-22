@@ -64,13 +64,17 @@ use different natural numbers. The selected example may specialize a
 more general statement.
 
 Pass the exact id to `show`. It returns the lemma, all examples,
-`uses` (qualified definitions), `sources`, a `project` block to merge into
+`uses` (definitions in the statement), `sources`, a `project` block to merge into
 `antt-project.json` and ordered `steps`. Run the steps from the directory
 containing that file. Paths are relative to it. For a fresh project, use
 the printed name and save one of the files shown. Merge the settings
 from `show` and run `antt check src`. Skip the clone if you
 already have that revision at `rattle/`. For another location, change
 the paths and the argument to `setup`. Review any project axioms.
+
+For public declarations, `uses` gives AnTT's resolved names for explicit
+references, including names written through module aliases. Private helpers
+and link-only evidence can include local spellings from the source.
 
 Text shows the primary source. For a family, the selected witness comes
 first when available. JSON includes all sources and an

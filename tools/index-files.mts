@@ -1,3 +1,4 @@
+import { withCompiler } from "./compiler.mts";
 import { importContext } from "./audit-consumers.mts";
 import { writeRecords } from "./jsonl.mts";
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
@@ -88,7 +89,7 @@ export function writeIndex(inventory: ReturnType<typeof indexUpstream>, families
   }
   const areas = groupByArea(cards);
   const directory = join(root, "index");
-  writeAreas(directory, areas);
+  withCompiler(inventory, registry, () => writeAreas(directory, areas));
   const setup = Object.fromEntries(projects.map(({ name, ...config }) => [name, config]));
   // Follow chains once at build time. Keep only aliases of definitions
   // that occur in an indexed statement, including checked applications.
@@ -100,7 +101,7 @@ export function writeIndex(inventory: ReturnType<typeof indexUpstream>, families
     }
     return name;
   };
-  const used = new Set([...cards, ...answers].flatMap(c => c.names.map(origin)));
+  const used = new Set([...cards, ...answers].flatMap(c => (c.uses ?? c.names).map(origin)));
   const aliases = Object.fromEntries(Object.keys(reexports).map(key => [key, origin(key)])
     .filter(([key, value]) => key !== value && used.has(value)));
   writeFileSync(join(directory, "reexports.json"), JSON.stringify(aliases, null, 2) + "\n");

@@ -52,7 +52,7 @@ function strings(value: unknown) {
 function validCard(card: Lemma | Application): boolean {
   if (!["rattle", "rattle-private", "link-only", "rattle-lemmas", "tactic"].includes(card.kind) ||
       typeof card.name !== "string" || typeof card.fingerprint !== "string" || typeof card.checked !== "boolean" ||
-      !strings(card.names) || !Array.isArray(card.sources) || !card.sources.every(s => s && typeof s.repo === "string")) return false;
+      !strings(card.names) || (card.uses !== undefined && !strings(card.uses)) || !Array.isArray(card.sources) || !card.sources.every(s => s && typeof s.repo === "string")) return false;
   if ("witness" in card) return (card.statement === null || typeof card.statement === "string") &&
     (card.witness === null || !!card.sources[card.witness]);
   if (typeof card.statement !== "string") return false;

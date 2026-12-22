@@ -14,10 +14,15 @@ See [usage](USING.md) and [maintenance](MAINTAINING.md).
   parameterized modules it uses a separate consumer for each public import
   and statement. It records failures in `data/unprintable.json` for exclusion.
   Visibility follows public exports. Private helpers remain source references.
-* A fingerprint combines a normalized statement with resolved definition
-  names. Syntactic detection can miss unfamiliar propositions or include
-  a data definition. Re-exports and local aliases can change fingerprints.
-  Always compare the actual definitions and hypotheses.
+* Discovery fingerprints preserve the normalized statement and the definition
+  spellings recorded at review. The syntactic scan can miss unfamiliar
+  propositions or include a data definition. Compare the hypotheses too.
+* For each public statement the builder reads AnTT tokens in the defining
+  project, including the binders of enclosing anonymous sections. It checks
+  the reported names against their definition sites and stores the distinct
+  references in `uses`. Module imports and renames are local to the file.
+  Private helpers can lack a generated project, so their names come from
+  the source scan. Neither path rewrites the reviewed fingerprints.
 * `data/families.jsonl` records observations, sources and expected upstream
   targets. The queue records subsequent discovery. Owner handles and proof
   hashes help identify repeated work, but cannot establish independence.

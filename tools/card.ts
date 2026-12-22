@@ -14,6 +14,9 @@ export interface Signature {
   statement: string | null;
   fingerprint: string;
   names: string[];
+  // Keep the historical vocabulary and fingerprint for reviewed identity.
+  // Search and show can additionally use the compiler's resolved names.
+  uses?: string[];
 }
 
 interface Card extends Signature {

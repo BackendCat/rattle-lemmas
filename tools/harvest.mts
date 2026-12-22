@@ -12,6 +12,7 @@ export interface Head {
   line: number;
   exported: boolean;
   context: string[];
+  ranges: { line: number; end: number }[];
 }
 
 export function clean(text: string): string {
@@ -122,6 +123,7 @@ export function avoidLevelCapture(statement: string, parameters: string): string
 }
 
 interface Scope extends Line {
+  end: number;
   args: string[];
   locals: Set<string>;
 }
@@ -161,7 +163,7 @@ export function harvest(source: string): Head[] {
       const args = /^mod(?:ule)? _ /.test(header)
         ? [...(contexts.at(-1)?.args ?? []), ...explicitParameters(header)]
         : contexts.at(-1)?.args ?? [];
-      contexts.push({ indent, line, text: qualify(header, contexts), args, locals: new Set() });
+      contexts.push({ indent, line, end: lines[i].line, text: qualify(header, contexts), args, locals: new Set() });
       continue;
     }
     if (!text.includes(":") && !lines[i + 1]?.text.startsWith(":")) continue;
@@ -192,7 +194,10 @@ export function harvest(source: string): Head[] {
     const context = contexts.map(c => c.text);
     const exported = mods.includes("pub") && !context.some(c => c === "where" || c === "let");
     const statement = statementOf(context, qualify(clean(start.slice(0, colon)), contexts), qualify(type, contexts));
-    heads.push({ name, statement, line, exported, context });
+    const ranges = contexts.filter(c => /^mod(?:ule)? _ .+ where$/.test(c.text))
+      .map(({ line, end }) => ({ line, end }));
+    ranges.push({ line, end: lines[j - 1].line });
+    heads.push({ name, statement, line, exported, context, ranges });
   }
   return heads;
 }

@@ -16,7 +16,7 @@ const baseline = cards.flatMap((card): typeof cards => {
   const use = card.applications?.find(a => a.copiedFrom);
   if (!use) return [card];
   const { name, statement, names, fingerprint, copiedFrom } = use;
-  return [{ ...card, applications: [] }, { ...card, id: use.id, name, statement, names, fingerprint,
+  return [{ ...card, applications: [] }, { ...card, id: use.id, name, statement, names, uses: use.uses, fingerprint,
     copiedFrom: copiedFrom!, applications: card.applications!.filter(a => a !== use) }];
 });
 const goals = createQuery(baseline);

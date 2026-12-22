@@ -29,8 +29,6 @@ run(process.execPath, ["--import", "tsx", "--test", "tools/public.check.mts", "t
 const { summary } = await import("./numbers.mts");
 assert.deepEqual(summary, readJson(join(root, "data/harvest-summary.json")));
 
-const { checkCompiler } = await import("./compiler.mts");
-checkCompiler(inventory);
 const failed = auditConsumers(inventory, families);
 if (failed.length) throw new Error("Unusable public imports: " + failed.map(c => c.id).join(", "));
 const areas = Object.keys(readJson<object>(join(root, "index/areas.json")));

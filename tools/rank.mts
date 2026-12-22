@@ -2,7 +2,7 @@ import { followUp } from "./shell.mts";
 import { renamed } from "./renames.mts";
 import type { Application, Family, Lemma, Registry } from "./card.ts";
 import { fingerprintInput, tokens } from "./syntax.mts";
-import { result, type Release } from "./output.mts";
+import { result, usesOf, type Release } from "./output.mts";
 import { lookupKeys } from "./input.mts";
 import { normalizeQuery, spelling } from "./spelling.mts";
 import { describe, shortName } from "./shape.mts";
@@ -28,9 +28,9 @@ function vocabulary(cards: (Lemma | Application)[]) {
   for (const card of cards) {
     if (!card.statement || card.kind === "link-only") continue;
     const raw = new Set(tokens(card.statement));
-    for (const name of card.names) {
+    for (const name of usesOf(card)) {
       const dot = name.lastIndexOf(".");
-      if (dot < 1 || raw.has(name) || !lexical(name)) continue;
+      if (dot < 1 || (!card.uses && raw.has(name)) || !lexical(name)) continue;
       known.add(name);
       // A private abbreviation (e.g. a local x) cannot establish a global name.
       if (card.kind === "rattle-private" && "module" in card && name.slice(0, dot) === card.module) continue;
@@ -43,7 +43,7 @@ function vocabulary(cards: (Lemma | Application)[]) {
 function prepare(known: ReadonlySet<string>, declaration: Lemma, application?: Application) {
   const card = application ?? declaration;
   const shape = card.statement ? describe(card.statement, known) : undefined;
-  const names = new Set(card.names.filter(lexical).map(shortName));
+  const names = new Set(usesOf(card).filter(lexical).map(shortName));
   const qualified = "module" in card ? card.module + "." + card.name : card.name;
   return { card, declaration, application, shape, names, qualified };
 }
@@ -103,7 +103,7 @@ const criteria: Criterion[] = [
     name: "qualified names",
     why: "Explicit modules distinguish definitions with the same short name.",
     score: ({ qualifiedNames, entry }) =>
-      qualifiedNames.size ? overlap(qualifiedNames, new Set(entry.card.names)) : 0,
+      qualifiedNames.size ? overlap(qualifiedNames, new Set(usesOf(entry.card))) : 0,
   },
   {
     name: "short names",
@@ -284,9 +284,9 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
       if (definitions.size && !exact) {
         // Keep the partial-match ranking, but a shared short name alone
         // cannot satisfy a qualified term. Re-exports can also rename it.
-        const shared = card.names.some(n => definitions.has(origin(n)));
+        const shared = usesOf(card).some(n => definitions.has(origin(n)));
         if (!shared && !overlap(unqualified, found)) continue;
-        if (!similarity) similarity = overlap(definitions, new Set(card.names.map(origin)));
+        if (!similarity) similarity = overlap(definitions, new Set(usesOf(card).map(origin)));
       }
       const match = shape && candidate ? shapeRank(shape, candidate) : 0;
       if (!name && !exact && !similarity && !match) {

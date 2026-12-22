@@ -1,5 +1,5 @@
 import { notice, renamed } from "./renames.mts";
-import type { Answer, Lemma, Recipe, Source, Upstream } from "./card.ts";
+import type { Answer, Lemma, Recipe, Signature, Source, Upstream } from "./card.ts";
 import { normalizeQuery } from "./spelling.mts";
 import type { Hit, Query, Resolution } from "./rank.mts";
 
@@ -63,6 +63,10 @@ export function listing(resolved: Resolution, use?: Answer) {
     ...(card.statement === null && { sources: sources(card) }) };
 }
 
+export function usesOf(card: Signature) {
+  return card.uses ?? card.names;
+}
+
 export function detail({ version, rattle }: Release, resolved: Resolution) {
   const { card } = resolved;
   const { importFile }: WithContext = card;
@@ -71,5 +75,5 @@ export function detail({ version, rattle }: Release, resolved: Resolution) {
     ...(proof.copiedFrom && { copiedFrom: proof.copiedFrom }), sources: sources(proof),
   }));
   return { version, rattle, ...fields(resolved), ...(importFile && { importFile }), examples: proofs.map(example), exampleSources,
-    uses: card.names, sources: sources(card) };
+    uses: usesOf(card), sources: sources(card) };
 }

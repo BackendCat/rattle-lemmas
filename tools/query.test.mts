@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createQuery, createSearch, readAllCards } from "./query.mts";
+import { usesOf } from "./output.mts";
+import { createShow } from "./guide.mts";
 import { describe } from "./shape.mts";
 import { disambiguate } from "./card.ts";
 
@@ -80,7 +82,7 @@ test("reordering independent premises preserves argument relations", () => {
 test("a tactic has the same route rank as an import and wins on its own fingerprint", () => {
   const tactic = cards.find(c => c.kind === "tactic")!;
   const imported = cards.find(c => "family" in c)!;
-  const tied = { ...imported, names: tactic.names, statement: tactic.statement, fingerprint: tactic.fingerprint };
+  const tied = { ...imported, uses: usesOf(tactic), names: tactic.names, statement: tactic.statement, fingerprint: tactic.fingerprint };
   const goal = { statement: tactic.statement, names: tactic.names };
   for (const pair of [[tactic, tied], [tied, tactic]]) {
     assert.equal(createQuery(pair)(goal)[0].id, pair[0].id);
@@ -183,25 +185,39 @@ test("upstream ids are unique across line changes and duplicate names", () => {
 
 test("a qualified use requires the actual definition or its re-export", () => {
   const get = "std.Option.get";
-  assert.deepEqual(query({ names: [get] }).map(c => c.id), ["std.Option.some-get"]);
+  assert.deepEqual(query({ names: [get] }).map(c => c.id), ["std.Option.some-get", "std.List.get_elem-eq-get_elem?-get"]);
   assert.deepEqual(query({ names: ["unknown.Option.get"] }), []);
   assert.ok(query({ names: ["get"] }).length > 1);
-  const sample = cards.find(c => c.names.includes("std.List.Defs.length"))!;
+  const sample = cards.find(c => usesOf(c).includes("std.List.Defs.length"))!;
   const alias = createQuery([sample]);
   assert.equal(alias({ names: ["std.List.length"] })[0].id, sample.id);
   assert.deepEqual(alias({ names: ["native.List.length"] }), []);
   assert.deepEqual(alias({ names: ["native.List.length", "unrelated"] }), []);
-  const renamed = createQuery([{ ...sample, names: ["RattleOwnership.Formula.Binders.ftruth"] }]);
+  const renamed = createQuery([{ ...sample, uses: ["RattleOwnership.Formula.Binders.ftruth"] }]);
   assert.equal(renamed({ names: ["Rattle.core.specs.fact"] })[0].id, sample.id);
 });
 
 test("a goal cannot claim a shared qualified definition by short name alone", () => {
   const hits = query({ statement: "frobnicate std.Option.get = quux" });
-  assert.deepEqual(hits.map(c => c.id), ["std.Option.some-get"]);
+  assert.deepEqual(hits.map(c => c.id), ["std.Option.some-get", "std.List.get_elem-eq-get_elem?-get"]);
   assert.equal(hits[0].match, "names");
   const native = query({ statement: "frobnicate native.List.length = quux" });
   assert.ok(native.length);
   for (const hit of native) {
-    assert.ok((hit.application ?? hit).names.includes("native.List.length"), hit.id);
+    assert.ok(usesOf(hit.application ?? hit).includes("native.List.length"), hit.id);
+  }
+});
+
+test("show and find resolve module imports in the declaring file", () => {
+  const show = createShow(cards);
+  for (const [id, written, definition] of [
+    ["std.List.get_or-eq-get_elem?-get_or", "Option.get_or", "std.Option.get_or"],
+    ["std.Sorted.row_get-put", "One.Row", "std.Former.Row"],
+  ]) {
+    const card = cards.find(c => c.id === id)!;
+    assert.ok(card.names.includes(written));
+    assert.ok(show(id)!.uses.includes(definition));
+    assert.ok(!show(id)!.uses.includes(written));
+    assert.equal(createQuery([card])({ names: [definition] })[0]?.id, id);
   }
 });

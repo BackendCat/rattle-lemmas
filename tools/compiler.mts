@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { mkdtempSync, readdirSync, realpathSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import type { Registry, Upstream } from "./card.ts";
+import { statementReferences, type Token } from "./references.mts";
 import type { indexUpstream } from "./index-upstream.mts";
 import { checkout, root } from "./paths.mts";
 import { prepareSpecs } from "./setup.mts";
@@ -25,12 +27,6 @@ interface Binding {
   module: boolean;
 }
 
-interface Token {
-  line: number;
-  column: number;
-  token: { kind: string; text: string };
-}
-
 function inspect(directory: string, projects: Inventory["projects"]) {
   const specs = join(directory, "Rattle");
   prepareSpecs(specs, checkout);
@@ -41,6 +37,7 @@ function inspect(directory: string, projects: Inventory["projects"]) {
   const bin = join(checkout, "antt/target/release/antt");
   const options = { encoding: "utf8" as const, maxBuffer: 256 << 20,
     env: { ...process.env, ANTT_CACHE_DIR: cache } };
+  const owners = new Map<string, string>();
   const modules = new Map<string, Module>();
   for (const [name, cwd] of roots) {
     const run = spawnSync(bin, ["report", "src"], { ...options, cwd });
@@ -52,6 +49,7 @@ function inspect(directory: string, projects: Inventory["projects"]) {
     const report: { modules: Module[]; cache_write_failure: unknown } = JSON.parse(run.stdout);
     assert.ok(!report.cache_write_failure, "Incomplete compiler cache for " + name);
     for (const mod of report.modules) {
+      if (mod.file) owners.set(realpathSync(mod.file), mod.name);
       if (mod.name === name || mod.name.startsWith(name + ".")) modules.set(mod.name, mod);
     }
     assert.ok(modules.has(name), name);
@@ -81,7 +79,7 @@ function inspect(directory: string, projects: Inventory["projects"]) {
       { ...options, stdio: ["ignore", "pipe", "pipe"] });
     return JSON.parse(output).tokens.filter((t: Token) => t.token.kind !== "comment");
   }
-  return { roots, modules, bindings, tokens };
+  return { roots, modules, bindings, tokens, owners };
 }
 
 type Inspection = ReturnType<typeof inspect>;
@@ -114,12 +112,12 @@ function publicNames({ roots, modules, bindings, tokens }: Inspection) {
   return names;
 }
 
-function visibility(compiler: Inspection, exports: Map<string, string>) {
+function checkIndex(compiler: Inspection, exports: Map<string, string>, references: Map<string, string[]>) {
   const origins = new Set(exports.values());
   const cards = readIndex();
   const show = createShow(cards);
   const declarations = cards.filter(c => "path" in c || c.kind === "rattle-lemmas");
-  let passed = 0;
+  let passed = 0, resolved = 0;
   for (const card of declarations) {
     const item = show(card.id)!;
     const origin = card.module + "." + card.name;
@@ -136,6 +134,10 @@ function visibility(compiler: Inspection, exports: Map<string, string>) {
     const kind = card.kind === "rattle-lemmas" ? card.kind : "rattle";
     assert.equal(item.kind, visible ? kind : "rattle-private", card.id);
     assert.equal(!!item.imports.length, visible, card.id);
+    if (visible) {
+      assert.deepEqual(item.uses, references.get(card.id), card.id);
+      resolved++;
+    }
     if (card.publicRoute) {
       const { module, name } = card.publicRoute;
       assert.equal(exports.get(module + "." + name), origin, card.id);
@@ -146,13 +148,37 @@ function visibility(compiler: Inspection, exports: Map<string, string>) {
     passed++;
   }
   record("visibility", { total: declarations.length, passed });
+  record("references", { total: references.size, passed: resolved });
 }
 
-export function checkCompiler({ projects }: Inventory) {
+// Compiler references are generated only for the search index. The reviewed
+// cards and discovery ledger retain their original signatures.
+export function withCompiler(inventory: Inventory, registry: Registry[], write: () => void) {
   const directory = mkdtempSync(join(tmpdir(), "lemma-compiler-"));
   try {
-    const compiler = inspect(directory, projects);
-    visibility(compiler, publicNames(compiler));
+    const compiler = inspect(directory, inventory.projects);
+    const exports = publicNames(compiler);
+    const references = statementReferences(compiler.owners);
+    const groups = new Map<string, (Registry | Upstream)[]>();
+    for (const card of [...inventory.cards, ...registry]) {
+      if (!card.imports) continue;
+      if (!groups.has(card.module)) groups.set(card.module, []);
+      groups.get(card.module)!.push(card);
+    }
+    const expected = new Map<string, string[]>();
+    for (const [module, cards] of groups) {
+      const names = references(compiler.modules.get(module)!.file, cards, compiler.tokens(module));
+      for (const card of cards) {
+        const uses = names.get(card.id)!;
+        expected.set(card.id, uses);
+        card.uses = [...uses];
+      }
+    }
+    for (const [path, origin] of exports) {
+      if (path !== origin) inventory.reexports[path.replaceAll("\u25cc", "")] = origin.replaceAll("\u25cc", "");
+    }
+    write();
+    checkIndex(compiler, exports, expected);
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
