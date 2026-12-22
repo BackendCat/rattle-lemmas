@@ -1,3 +1,5 @@
+![rattle-lemmas: has someone proved this already?](https://raw.githubusercontent.com/BackendCat/rattle-lemmas/main/docs/banner.png)
+
 # rattle-lemmas
 
 [![CI](https://github.com/BackendCat/rattle-lemmas/actions/workflows/ci.yml/badge.svg)](https://github.com/BackendCat/rattle-lemmas/actions/workflows/ci.yml)
