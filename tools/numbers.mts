@@ -1,4 +1,4 @@
-import { writeFileSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Queued } from "./candidates.mts";
 import { promoted, readSnapshot } from "./index-ecosystem.mts";
@@ -46,7 +46,8 @@ for (const { fingerprint, status, family, target } of rows) {
 if (reviewed.size !== outcomes.tactic + upstream.applications + registry.applications ||
     registry.promotions !== promotions.size) throw new Error("Missing reviewed rows");
 
-const scan = refresh ? readJson(join(root, ".cache/harvest-result.json")) : readJson<{ scan: unknown }>(path).scan;
+const result = join(root, ".cache/harvest-result.json");
+const scan = refresh && existsSync(result) ? readJson(result) : readJson<{ scan: unknown }>(path).scan;
 const summary = { scan, originalFamilies: readSnapshot().length, families: rows.length, outcomes, upstream, registry };
 const json = JSON.stringify(summary, null, 2);
 if (refresh) writeFileSync(path, json + "\n");

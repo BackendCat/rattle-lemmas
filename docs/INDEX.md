@@ -261,8 +261,9 @@ GITHUB_TOKEN="$(gh auth token)" npm run promote -- "$fingerprint"
 The command verifies the GitHub tree and licence at the recorded revision,
 stages the declaration and imports, and checks the complete project.
 A refusal leaves the original project intact. A success updates the source,
-card, queue, frozen evidence in `data/promoted.json` and index. Review the
-diff and applicable licence notices before committing. Append helper names
+card, queue, frozen evidence in `data/promoted.json` and index. Run
+`npx tsx tools/numbers.mts --refresh` and review the diff and applicable
+licence notices before committing. Append helper names
 after the fingerprint to copy earlier proofs from the same licensed file as
 private declarations. Promotion requires the source MIT licence text or
 Apache NOTICE. For Apache sources it records the full notices at each
@@ -358,8 +359,9 @@ Run `npx tsx tools/numbers.mts` to recompute the outcome counts from the
 queue, accepted recipes, promotions and index. The [harvest summary](../data/harvest-summary.json)
 records the scan time, repositories seen, unread repositories and baseline
 size from the last run in `.cache/harvest-result.json`. After a harvest,
-review the queue and rebuild the
-`npx tsx tools/numbers.mts --refresh` to update that snapshot.
+review the queue and rebuild the index before running
+`npx tsx tools/numbers.mts --refresh` to update that snapshot. If there
+is no local scan, refreshing counts preserves the recorded scan details.
 
 The original family snapshot and the subsequent harvest queue cover
 different samples. Queue outcomes describe discovery. Some upstream
