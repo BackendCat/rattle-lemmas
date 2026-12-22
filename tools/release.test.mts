@@ -47,6 +47,23 @@ test("both release commands check the file digest before passing the same archiv
   }
 });
 
+test("manual bootstrap rejects an archive replaced during login", t => {
+  const cwd = mkdtempSync(join(tmpdir(), "release-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  writeFileSync(join(cwd, "release.tgz"), "tested");
+  const script = guide.split("```bash\n")[1].split("```")[0];
+  const result = spawnSync("bash", ["-ec", `
+    npm() {
+      echo "npm $1"
+      if [[ "$1" == login ]]; then echo replaced > release.tgz; fi
+    }
+    ${script}
+  `], { cwd, encoding: "utf8", input: createHash("sha256").update("tested").digest("hex") + "\n" });
+  assert.match(result.stdout, /npm login/);
+  assert.notEqual(result.status, 0);
+  assert.doesNotMatch(result.stdout, /npm publish/);
+});
+
 test("release examples and links follow the manifest without changing historical snapshots", t => {
   checkReleasePins(root);
   const cwd = mkdtempSync(join(tmpdir(), "release-docs-"));

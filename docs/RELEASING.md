@@ -20,7 +20,8 @@ records its file SHA-256 and uploads it as `release-<attempt>`.
 
 Leave publish unapproved and cancel the pending deployment after the check.
 Download the successful tag check's artifact for that attempt. Unpack the
-artifact in an empty directory and leave `release.tgz` intact. Get the
+artifact in a private, empty directory. Keep the directory unchanged
+through publication and leave `release.tgz` intact. Get the
 64-character `sha256` value from the same check's digest step. If the file
 or digest is unavailable, repeat the check and use the new pair together.
 
@@ -32,8 +33,8 @@ Paste only the file digest at the prompt. A mismatch stops the release.
   set -e
   read -rp 'File SHA-256 from the tag check> ' EXPECTED
   [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
-  printf '%s  release.tgz\n' "$EXPECTED" | sha256sum --check
   npm login --registry=https://registry.npmjs.org
+  printf '%s  release.tgz\n' "$EXPECTED" | sha256sum --check
   npm publish ./release.tgz --access public --ignore-scripts --registry=https://registry.npmjs.org
 )
 ```
