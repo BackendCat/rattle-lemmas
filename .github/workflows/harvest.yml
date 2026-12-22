@@ -4,16 +4,18 @@ on:
     - cron: '23 3 * * 3'
   workflow_dispatch:
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 concurrency: harvest
 jobs:
-  harvest:
+  scan:
+    if: github.ref == 'refs/heads/main' && github.repository == 'BackendCat/rattle-lemmas'
+    outputs:
+      proposal: ${{ steps.proposal.outputs.artifact-id }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.repository.default_branch }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: ./.github/actions/setup
       - uses: actions/cache/restore@v6
@@ -43,18 +45,49 @@ jobs:
           key: ${{ steps.backlog.outputs.cache-primary-key }}
       - name: Check discovery only changed the queue and counts
         run: git diff --exit-code --stat HEAD -- . ':!data/queue.json' ':!data/harvest-summary.json'
-      - name: Write the pull request body
+      - name: Stage the checked proposal
         if: steps.queue.outputs.changed == 'true'
-        run: npx tsx tools/harvest-pr.mts > "$RUNNER_TEMP/harvest.md"
+        run: |
+          mkdir -p "$RUNNER_TEMP/proposal/data"
+          cp data/queue.json data/harvest-summary.json "$RUNNER_TEMP/proposal/data/"
+          npx tsx tools/harvest-pr.mts > "$RUNNER_TEMP/proposal/harvest.md"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: proposal
+        if: steps.queue.outputs.changed == 'true'
+        with:
+          name: proposal-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/proposal/data/queue.json
+            ${{ runner.temp }}/proposal/data/harvest-summary.json
+            ${{ runner.temp }}/proposal/harvest.md
+          if-no-files-found: error
+  write:
+    needs: scan
+    if: needs.scan.outputs.proposal != ''
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.scan.outputs.proposal }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/proposal
+      - name: Apply the two checked files
+        run: cp "$RUNNER_TEMP/proposal/data/"{queue,harvest-summary}.json data/
       - name: Open or update the harvest pull request
-        if: steps.queue.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v8
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           branch: harvest/queue
-          base: ${{ github.event.repository.default_branch }}
+          base: main
           add-paths: |
             data/queue.json
             data/harvest-summary.json
           commit-message: Update the harvest queue
           title: Update the harvest queue
-          body-path: ${{ runner.temp }}/harvest.md
+          body-path: ${{ runner.temp }}/proposal/harvest.md
