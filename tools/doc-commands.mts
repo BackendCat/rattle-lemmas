@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { copyFileSync, cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
@@ -26,7 +26,8 @@ export function commands(markdown: string) {
 export async function checkDocs(cwd: string, env: Record<string, string>, run: (command: string) => Promise<string>) {
   const library = join(cwd, "node_modules/rattle-lemmas");
   const read = (file: string) => readFileSync(join(library, file), "utf8");
-  const using = read("docs/USING.md");
+  const guides = [read("README.md"), read("docs/USING.md"), read("skill/SKILL.md")];
+  const using = guides[1];
   const snippets = [...using.matchAll(/^```antt\n([\s\S]*?)^```$/gm)].map(match => match[1]);
   const src = join(cwd, "src");
   mkdirSync(src);
@@ -42,7 +43,9 @@ export async function checkDocs(cwd: string, env: Record<string, string>, run: (
   cpSync(join(library, "src/Vendor/Rattle/core/specs"), join(core, "src"), { recursive: true });
   writeFileSync(join(core, "antt-project.json"), JSON.stringify({ name: "Core", mounts }));
 
-  const examples = [read("README.md"), using, read("skill/SKILL.md")].flatMap(commands);
+  const examples = guides.flatMap(commands);
+  const requests = guides.flatMap(guide => [...guide.matchAll(/`(find_lemma|show_lemma)`(?: with | \| )`(\{[^\n`]+\})`/g)]);
+  let calls = 0;
   let id = "", passed = 0;
   for (const example of examples) {
     assert.ok(!example.includes("<id>") || id, example);
@@ -53,6 +56,15 @@ export async function checkDocs(cwd: string, env: Record<string, string>, run: (
       try {
         await client.connect(new StdioClientTransport({ command: "sh", args: ["-c", "exec " + command], cwd, env }));
         assert.ok((await client.listTools()).tools.some(tool => tool.name === "show_lemma"));
+        assert.ok(requests.length);
+        for (const [, name, args] of requests) {
+          const response = await client.callTool({ name, arguments: JSON.parse(args) });
+          assert.ok(!response.isError && response.structuredContent, args);
+          const data = response.structuredContent as { results?: unknown[]; id?: string };
+          if (name === "find_lemma") assert.ok(data.results?.length, args);
+          else assert.equal(data.id, JSON.parse(args).id);
+          calls++;
+        }
       } finally {
         await client.close();
       }
@@ -72,6 +84,15 @@ export async function checkDocs(cwd: string, env: Record<string, string>, run: (
     passed++;
   }
   assert.ok(examples.length && passed === examples.length);
-  console.log("Documented commands:", passed, "passed");
+  assert.equal(calls, requests.length);
+  // The parameterized file has its own project name and header.
+  renameSync(join(src, "Slice.antt"), join(cwd, "Slice.antt"));
+  for (const snippet of snippets.slice(2)) {
+    const name = snippet.match(/^mod (\S+) /m)?.[1];
+    assert.ok(name, snippet);
+    project({ mounts, name }, snippet);
+    await run("antt check src");
+  }
+  console.log("Documented commands:", passed, "passed,", calls, "MCP requests,", snippets.length, "AnTT files");
   return { total: examples.length, passed };
 }
