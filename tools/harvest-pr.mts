@@ -1,9 +1,8 @@
 import { additions, committed, recordAdditions } from "./append-only.mts";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import type { Queued } from "./candidates.mts";
 import { retirements, reviewEvidence } from "./evidence.mts";
-import { queueWitnesses, readRetirements, sourceLocation, witnessKey, type Witness } from "./review.mts";
+import { queueWitnesses, readQueue, readRetirements, sourceLocation, witnessKey, type Witness } from "./review.mts";
 import { readJson, root } from "./paths.mts";
 
 const path = "data/harvest-summary.json";
@@ -13,7 +12,7 @@ const { scan, families, outcomes } = readJson<{
   outcomes: { new: number; known: number };
 }>(join(root, path));
 const previous = JSON.parse(committed(path));
-const { rows: queue, added } = recordAdditions<Queued>("data/queue.jsonl");
+const added = recordAdditions("data/queue.jsonl");
 const { rows: witnesses, added: extra } = additions<Witness>("data/harvest-witnesses.json");
 const before = retirements.parse(JSON.parse(committed("data/review-retirements.json")));
 const after = readRetirements();
@@ -23,6 +22,7 @@ if (JSON.stringify(before.filter(r => active.has(r.fingerprint))) !== JSON.strin
 }
 const revived = before.filter(r => !active.has(r.fingerprint));
 if (revived.length) {
+  const queue = readQueue();
   const file = join(root, ".cache/harvest-review.json");
   const evidence = existsSync(file) ? reviewEvidence.parse(readJson(file)) : [];
   for (const { fingerprint } of revived) {

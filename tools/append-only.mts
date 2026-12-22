@@ -35,23 +35,23 @@ function snapshot(path: string, file: string, revision: string) {
   }
 }
 
-export function recordAdditions<T>(file: string, revision = "HEAD", baseline = file) {
+export function recordAdditions(file: string, revision = "HEAD", baseline = file) {
   const dir = mkdtempSync(join(tmpdir(), "queue-base-"));
   const path = join(dir, "base.jsonl");
-  const current = readRecords<T>(join(root, file), { unique: "fingerprint" });
+  const current = readRecords(join(root, file), { unique: "fingerprint" });
   try {
     snapshot(path, baseline, revision);
-    const rows: T[] = [];
+    let line = 0;
     for (const { text } of readRecords(path)) {
+      line++;
       const next = current.next();
       if (next.done || next.value.text !== text) {
-        throw new Error("Changed committed rows in " + file + " relative to " + revision + " at line " + (rows.length + 1));
+        throw new Error("Changed committed rows in " + file + " relative to " + revision + " at line " + line);
       }
-      rows.push(next.value.value);
     }
-    const count = rows.length;
-    for (const { value } of current) rows.push(value);
-    return { rows, added: rows.length - count };
+    let added = 0;
+    while (!current.next().done) added++;
+    return added;
   } finally {
     current.return();
     rmSync(dir, { recursive: true, force: true });

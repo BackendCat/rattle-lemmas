@@ -14,6 +14,11 @@ export function readRetirements(): Retirement[] {
 export const witnessesPath = join(root, "data/harvest-witnesses.json");
 export type Witness = Pick<Candidate, "fingerprint" | "source" | "proof">;
 
+export const queuePath = join(root, "data/queue.jsonl");
+export function readQueue(): Queued[] {
+  return records(queuePath, { unique: "fingerprint" });
+}
+
 export function reviewedAnswers(): Queued[] {
   return records(join(root, "data/answers.jsonl"), { unique: "fingerprint" });
 }
@@ -35,7 +40,9 @@ export function queueWitnesses({ fingerprint, source, witnesses, proofs }: Queue
     if (!originalProofs) {
       const path = join(root, "data/queue-proofs.jsonl");
       const entries = readRecords<{ fingerprint: string; proofs: string[] }>(path, { unique: "fingerprint" });
-      originalProofs = new Map(Array.from(entries, ({ value }) => [value.fingerprint, value.proofs]));
+      const map = new Map<string, string[]>();
+      for (const { value } of entries) map.set(value.fingerprint, value.proofs);
+      originalProofs = map;
     }
     proofs = originalProofs.get(fingerprint);
   }

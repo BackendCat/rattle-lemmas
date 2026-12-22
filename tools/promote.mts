@@ -5,21 +5,18 @@ import { tmpdir } from "node:os";
 import { parseArgs } from "node:util";
 import { join } from "node:path";
 import type { Registry } from "./card.ts";
-import type { Queued } from "./candidates.mts";
-import { records } from "./jsonl.mts";
 import { indexEcosystem, promoted } from "./index-ecosystem.mts";
 import { writeIndex } from "./index-files.mts";
 import { indexUpstream } from "./index-upstream.mts";
 import { readJson, root } from "./paths.mts";
 import { prepare, readWitness, select } from "./promotion.mts";
 import { readAllCards } from "./query.mts";
-import { readRetirements } from "./review.mts";
+import { readQueue, readRetirements } from "./review.mts";
 import { checkedCards, verifyCard } from "./registry.mts";
 
 setupLibrary();
 
-const path = join(root, "data/queue.jsonl");
-const queue = records<Queued>(path, { unique: "fingerprint" });
+const queue = readQueue();
 const row = select(queue, process.argv[2], readAllCards(), readRetirements().map(r => r.fingerprint));
 const { values, positionals } = parseArgs({ args: process.argv.slice(3), allowPositionals: true,
   options: { module: { type: "string" } } });

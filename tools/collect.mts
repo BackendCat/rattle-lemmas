@@ -3,8 +3,8 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "
 import { join } from "node:path";
 import { isDeepStrictEqual, parseArgs } from "node:util";
 import { additions, recordAdditions } from "./append-only.mts";
-import { records, writeRecords } from "./jsonl.mts";
-import { group, type Queued } from "./candidates.mts";
+import { writeRecords } from "./jsonl.mts";
+import { group } from "./candidates.mts";
 import { validateState } from "./checkpoint.mts";
 import { cloneAndScan, scanTree, type Scan } from "./corpus.mts";
 import { retirement } from "./evidence.mts";
@@ -13,8 +13,8 @@ import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts"
 import { promoted } from "./index-ecosystem.mts";
 import { countOutcomes } from "./outcomes.mts";
 import { readAllCards } from "./query.mts";
-import { checkLocations, checkRetirementHeads, propose, queueWitnesses, readRetirements, retirementsPath, requireComplete,
-  reviewedAnswers, witnessesPath, witnessKey, type Witness } from "./review.mts";
+import { checkLocations, checkRetirementHeads, propose, queuePath, queueWitnesses, readQueue, readRetirements, retirementsPath,
+  requireComplete, reviewedAnswers, witnessesPath, witnessKey, type Witness } from "./review.mts";
 import { failedRead, initial, record, reviewedBaseline, scanResult, schedule } from "./state.mts";
 
 const { values: { "extraction-change": extractionChange, ...values } } = parseArgs({ options: {
@@ -24,14 +24,13 @@ const { values: { "extraction-change": extractionChange, ...values } } = parseAr
   seed: { type: "string" }, landscape: { type: "string" }, retry: { type: "string", multiple: true },
 } });
 const cache = join(root, ".cache/harvest.json");
-const queue = join(root, "data/queue.jsonl");
 const weekly = values.weekly ?? false;
 const retire = values["review-retire"];
 if (extractionChange !== undefined && !retire) throw new Error("--extraction-change requires retirement");
 if (weekly && Object.keys(values).length !== 1) throw new Error("Weekly discovery takes no local inputs");
 const state = !weekly && existsSync(cache) ? validateState(readJson(cache)) : initial();
 const cards = readAllCards();
-const prior = records<Queued>(queue, { unique: "fingerprint" });
+const prior = readQueue();
 const saved = readJson<Witness[]>(witnessesPath);
 const retirements = readRetirements();
 const retired = new Set(retirements.map(r => r.fingerprint));
@@ -73,7 +72,7 @@ if (key !== undefined) {
     write(retirementsPath, [...retirements, entry], 2);
   } else {
     requireComplete(state, row, saved);
-    const { added } = recordAdditions("data/queue.jsonl");
+    const added = recordAdditions("data/queue.jsonl");
     const keep = prior.indexOf(row);
     if (keep < prior.length - added) throw new Error("Cannot replace a committed queue row");
     const current = families().find(r => r.fingerprint === key);
@@ -101,7 +100,7 @@ if (key !== undefined) {
     const witnesses = retained.concat(displaced);
     checkLocations([], rows, witnesses);
     if (retained.length !== saved.length || displaced.length) write(witnessesPath, witnesses, 2);
-    writeRecords(queue, rows.slice(keep), { keep });
+    writeRecords(queuePath, rows.slice(keep), { keep });
   }
   process.exit(0);
 }
@@ -217,7 +216,7 @@ if (proposal.revived.length) {
   write(retirementsPath, proposal.retirements, 2);
   console.log("Revived families for review:", proposal.revived.join(", "));
 }
-if (rows.length > prior.length) writeRecords(queue, rows.slice(prior.length), { keep: prior.length });
+if (rows.length > prior.length) writeRecords(queuePath, rows.slice(prior.length), { keep: prior.length });
 if (witnesses.length > saved.length) write(witnessesPath, witnesses, 2);
 write(join(root, ".cache/harvest-review.json"), evidence, 2);
 console.log({ seen: batch.length, changed: updated.length, unchanged, reused, cloned, failures: failures.length,

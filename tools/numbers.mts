@@ -1,29 +1,24 @@
 import { reviewedId } from "./answers.mts";
 import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Queued } from "./candidates.mts";
-import { records } from "./jsonl.mts";
 import { promoted, readSnapshot } from "./index-ecosystem.mts";
 import { countOutcomes } from "./outcomes.mts";
 import { readJson, root } from "./paths.mts";
 import { readAllCards } from "./query.mts";
-import { checkLocations, checkRetirementHeads, readRetirements, reviewedAnswers, witnessesPath, type Witness } from "./review.mts";
+import { checkLocations, checkRetirementHeads, readQueue, readRetirements, reviewedAnswers, witnessesPath, type Witness } from "./review.mts";
 import { reviewedBaseline } from "./state.mts";
 
 const path = join(root, "data/harvest-summary.json");
 const refresh = process.argv.includes("--refresh");
-const rows = records<Queued>(join(root, "data/queue.jsonl"), { unique: "fingerprint" });
+const rows = readQueue();
 const cards = readAllCards();
 const answers = reviewedAnswers();
 const promotions = promoted();
 const { outcomes, families } = countOutcomes(rows, answers, promotions);
 const upstream = { applications: 0, public: 0, hidden: 0 };
 const registry = { applications: 0, promotions: 0, direct: 0 };
-const seen = new Set<string>();
 for (const { row, status, kind } of families) {
   const { fingerprint, family, target } = row;
-  if (seen.has(fingerprint)) throw new Error("Duplicate queue fingerprint");
-  seen.add(fingerprint);
   if (kind === "answer") {
     if (status === "upstream") upstream.applications++;
     if (status === "registry") registry.applications++;
