@@ -1,4 +1,4 @@
-![rattle-lemmas: has someone proved this already?](https://raw.githubusercontent.com/BackendCat/rattle-lemmas/main/docs/banner.png)
+![rattle-lemmas: find lemmas that are already proved](https://raw.githubusercontent.com/BackendCat/rattle-lemmas/main/docs/banner.png)
 
 # rattle-lemmas
 
@@ -7,7 +7,7 @@
 [![Node >= 22](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](package.json)
 [![MCP server](https://img.shields.io/badge/MCP-server-8A2BE2.svg)](#for-agents)
 
-Has this Rattle lemma already been proved? Search by goal or name and get
+Find Rattle lemmas that are already proved. Search by goal or name and get
 the import or proof to paste. The CLI and MCP server search the same local index.
 
 4,002 lemmas to import from Rattle, 54 in this library and 216 checked example proofs.

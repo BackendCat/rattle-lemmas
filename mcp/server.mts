@@ -19,7 +19,8 @@ export const tools: Tool[] = [
   },
   {
     name: "show_lemma",
-    description: "Get imports, antt-project.json settings, setup commands, checked examples and sources before editing the proof.",
+    description: "Get imports, antt-project.json settings, setup commands, checked examples and sources before editing the proof. " +
+      "Set the library name in antt-project.json to the module prefix of the printed file.",
     annotations: { readOnlyHint: true },
     inputSchema: { type: "object", additionalProperties: false, required: ["id"], properties: {
       id: { type: "string", maxLength: maxIdentifier, description: "An id returned by find_lemma." },

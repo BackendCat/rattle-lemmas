@@ -26,7 +26,7 @@ function action(token: string, command?: string) {
 export const exits = ["found", "nothing found", "wrong input", "cannot run"];
 const title = "rattle-lemmas " + release.version + " (Rattle " + release.rattle.slice(0, 7) + ")";
 const help = title + `
-Find out whether a Rattle or AnTT lemma is already proved, and how to use it.
+Find Rattle lemmas that are already proved and get the import or proof to paste.
 
 ${cli.filter(([, , scope]) => scope === "command").map(([name, , , text]) => "  " + followUp(name) + " " + text).join("\n")}
 
