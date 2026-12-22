@@ -30,7 +30,7 @@ function sources(card: Lemma | Answer) {
 type WithContext = Lemma & { moduleParameters?: string; importFile?: string };
 
 export function fields({ card, evidence, copy, related }: Resolution) {
-  const { id, name, kind, statement } = card;
+  const { id, name, kind, statement, moduleParameters }: WithContext = card;
   const imports = card.imports ?? [];
   const uses = "applications" in card ? card.applications : undefined;
   const checked = evidence?.statement && uses?.find(a => a.statement === evidence.statement);
@@ -39,6 +39,7 @@ export function fields({ card, evidence, copy, related }: Resolution) {
     evidence.statement !== statement;
   return {
     id, kind, name, checked: card.checked, statement, imports,
+    ...(moduleParameters && { moduleParameters }),
     ...(copy && { instead: { id: copy.id, imports: copy.imports ?? [],
       ...(statement !== copy.statement && { statement: copy.statement }) } }),
     ...(related && { related }),
@@ -64,11 +65,11 @@ export function listing(resolved: Resolution, use?: Answer) {
 
 export function detail({ version, rattle }: Release, resolved: Resolution) {
   const { card } = resolved;
-  const { moduleParameters, importFile }: WithContext = card;
+  const { importFile }: WithContext = card;
   const proofs = resolved.evidence ? [] : card.kind === "tactic" ? [card] : "applications" in card ? card.applications ?? [] : [];
   const exampleSources = proofs.map(proof => ({
     ...(proof.copiedFrom && { copiedFrom: proof.copiedFrom }), sources: sources(proof),
   }));
-  return { version, rattle, ...fields(resolved), ...(importFile && { moduleParameters, importFile }), examples: proofs.map(example), exampleSources,
+  return { version, rattle, ...fields(resolved), ...(importFile && { importFile }), examples: proofs.map(example), exampleSources,
     uses: card.names, sources: sources(card) };
 }

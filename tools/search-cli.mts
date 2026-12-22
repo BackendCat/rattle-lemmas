@@ -44,7 +44,6 @@ type Printable = ReturnType<typeof fields> & {
   examples: string[];
   renamedFrom?: string;
   importFile?: string;
-  moduleParameters?: string;
 };
 
 function format(item: Printable) {
@@ -154,8 +153,7 @@ export async function main([token, ...args]: string[]) {
     const absent = input.names.filter(word => !results.some(r => r.statement?.includes(word)));
     if (absent.length) console.log("None of these statements contains " + absent.map(word => JSON.stringify(word)).join(" or ") + ".\n");
   }
-  const show = createShow(cards);
-  console.log(results.map(hit => format({ ...hit, moduleParameters: show(hit.id)?.moduleParameters })).join("\n\n"));
+  console.log(results.map(format).join("\n\n"));
   const first = results[0];
   const labelForShow = first.related ? "Related proof" : first.imports.length || first.instead ? "Project settings" : "Sources";
   const id = first.related ?? first.instead?.id ?? first.evidence?.id ?? first.id;

@@ -175,9 +175,9 @@ directory containing the core specs project file. Use the printed
 ## Parameterized imports
 
 If an import needs a module header, `find` lists its parameters.
-In that case `show --json` includes `moduleParameters` and
-`importFile`, a complete `src/Lib.antt` for a project named
-`Consumer`. Keep the supporting imports above the header and replace
+In that case both JSON commands and MCP tools include `moduleParameters`.
+Only `show` and `show_lemma` supply `importFile`, a complete `src/Lib.antt`
+for a project named `Consumer`. Keep the supporting imports above the header and replace
 `Consumer` with your project name.
 
 Use the same module arguments for the lemma and the definitions in its

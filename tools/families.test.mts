@@ -99,6 +99,8 @@ test("parameterized imports include their module context through every lookup", 
     const item = show(id)!;
     const hit = search({ name: id }).results[0];
     assert.ok(item.moduleParameters, id);
+    assert.equal(hit.moduleParameters, item.moduleParameters);
+    assert.ok(!("importFile" in hit));
     assert.deepEqual(hit.imports, item.imports);
     assert.ok(item.importFile!.includes("mod Consumer " + item.moduleParameters + " where"));
     assert.ok(item.importFile!.includes(item.imports[0]));
@@ -106,4 +108,5 @@ test("parameterized imports include their module context through every lookup", 
   assert.match(show("solver_examples.Casts.nat-sub")!.importFile!, /^from .* use .+\n/);
   assert.equal(show("native.List.drop-drop")!.importFile, undefined);
   assert.equal(show("native.List.drop-drop")!.moduleParameters, undefined);
+  assert.ok(!("moduleParameters" in search({ name: "native.List.drop-drop" }).results[0]));
 });
