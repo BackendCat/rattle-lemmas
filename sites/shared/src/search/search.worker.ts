@@ -1,0 +1,139 @@
+/// <reference lib="webworker" />
+import { authorsOf, moduleOf } from "../lemma/identity.ts"
+import { isListed, summarize } from "../lemma/summary.ts"
+import { topicOf } from "../lemma/topic.ts"
+import type { LemmaSummary, SearchResult } from "../lemma/types.ts"
+import {
+  createPlanner,
+  createSearch,
+  normalizeQuery,
+  searchError,
+} from "../package.ts"
+import type { IndexCard } from "../package.ts"
+import { sha256Hex } from "../sha256.ts"
+import { listCatalog } from "./catalog.ts"
+import { readIndexFile } from "./index-file.ts"
+import type { LemmaIndex } from "./index-file.ts"
+import { QueryMode, WorkerMessage } from "./protocol.ts"
+import type {
+  QueryAnswer,
+  ResultNote,
+  WorkerRequest,
+  WorkerResponse,
+} from "./protocol.ts"
+
+// The package's own ranking runs here unchanged. Preparing it describes every
+// statement once, which takes seconds, so it stays off the main thread.
+// Queries that arrive earlier wait for the prepared search.
+type Prepared = {
+  plan: ReturnType<typeof createPlanner>
+  search: ReturnType<typeof createSearch>
+  byId: Map<string, IndexCard>
+}
+let listed: Promise<LemmaSummary[]> | undefined
+let prepared: Promise<Prepared> | undefined
+
+self.onmessage = (event: MessageEvent<WorkerRequest>) => {
+  const request = event.data
+  switch (request.type) {
+    case WorkerMessage.INIT: {
+      const loaded = load(request.url)
+      listed = loaded.then(({ cards }) => cards.filter(isListed).map(summarize))
+      prepared = loaded.then(prepare)
+      listed.catch(ignoreFailure)
+      prepared.catch((error: unknown) => {
+        post({ type: WorkerMessage.FAILED, message: String(error) })
+      })
+      return
+    }
+    // The catalog needs only the cards, so it does not wait for the ranking.
+    case WorkerMessage.LIST: {
+      const { seq, filter } = request
+      listed?.then((lemmas) => {
+        const page = listCatalog(lemmas, filter)
+        post({ type: WorkerMessage.LISTED, seq, page })
+      }, ignoreFailure)
+      return
+    }
+    case WorkerMessage.QUERY: {
+      const { seq, text, mode } = request
+      // Invalid input is answered at once, without waiting for the index.
+      const error = searchError(text)
+      if (error) {
+        post({ type: WorkerMessage.REJECTED, seq, error })
+        return
+      }
+      prepared?.then((index) => {
+        const found = answerQuery(index, text, mode)
+        post({ type: WorkerMessage.RESULT, seq, found })
+      }, ignoreFailure)
+    }
+  }
+}
+
+// The failed load is reported once, where it started.
+function ignoreFailure() {}
+
+async function load(url: string) {
+  const response = await fetch(url)
+  if (!response.ok || !response.body)
+    throw new Error(`Index request failed: ${response.status}`)
+  return readIndexFile(response.body)
+}
+
+async function prepare({ header, cards }: LemmaIndex): Promise<Prepared> {
+  // Lists that are already waiting go first: preparing blocks for seconds.
+  await new Promise((resolve) => setTimeout(resolve))
+  const started = performance.now()
+  const { version, rattle, reexports } = header
+  const index = {
+    plan: createPlanner(cards),
+    search: createSearch(cards, sha256Hex, { version, rattle }, reexports),
+    byId: new Map(cards.map((card) => [card.id, card])),
+  }
+  post({
+    type: WorkerMessage.READY,
+    prepareMs: performance.now() - started,
+  })
+  return index
+}
+
+function answerQuery(
+  { plan, search, byId }: Prepared,
+  text: string,
+  mode: QueryMode
+): QueryAnswer {
+  const query = plan(text, mode === QueryMode.AUTO ? undefined : mode)
+  const answer = search(query) as QueryAnswer["answer"]
+  const wanted = new Set(
+    query.names ?? normalizeQuery(query.statement ?? "").split(/[\s()]+/)
+  )
+  return {
+    answer,
+    notes: Object.fromEntries(
+      answer.results.map((result) => [result.id, note(result, byId, wanted)])
+    ),
+  }
+}
+
+function note(
+  result: SearchResult,
+  byId: Map<string, IndexCard>,
+  wanted: Set<string>
+): ResultNote {
+  const { names = [], sources = [] } = byId.get(result.id) ?? {}
+  const module = moduleOf(result)
+  const shortNames = names.map((name) => name.split(".").at(-1) ?? name)
+  return {
+    module,
+    topic: topicOf({ module, uses: names }),
+    authors: authorsOf(sources),
+    shared: [...new Set([...names, ...shortNames])].filter((name) =>
+      wanted.has(name)
+    ),
+  }
+}
+
+function post(message: WorkerResponse) {
+  self.postMessage(message)
+}

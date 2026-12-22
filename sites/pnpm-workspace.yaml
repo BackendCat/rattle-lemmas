@@ -1,0 +1,35 @@
+packages:
+  - main
+  - classic
+  - shared
+
+catalog:
+  "@noble/hashes": 2.5.1
+  "@tailwindcss/vite": ^4
+  "@tanstack/react-router": 1.171.0
+  "@tanstack/react-start": 1.170.1
+  "@tanstack/router-cli": ^1.167.45
+  "@types/node": ^22
+  "@types/react": ^19
+  "@types/react-dom": ^19
+  "@vitejs/plugin-react": ^6
+  class-variance-authority: ^0.7.1
+  cn: ^0.5.2
+  lucide-react: ^1.95.0
+  playwright: 1.65.2
+  radix-ui: ^1.9.1
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  shadcn: ^4.24.1
+  tailwindcss: ^4
+  tsx: 4.23.16
+  tw-animate-css: ^1.5.0
+  typescript: ^6.0.2
+  vite: ^8
+
+minimumReleaseAgeExclude:
+  - lucide-react@1.95.0
+
+# esbuild finds its binary without the install script.
+allowBuilds:
+  esbuild: false

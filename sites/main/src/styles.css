@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/onest";
+
+/* The preview build has another root, so the sources are named here. */
+@source "./";
+
+/* JuliaMono cut to the symbols the index uses; built by shared/scripts/subset-symbol-fonts.py. */
+@font-face {
+  font-family: "AnTT Mono";
+  src: url("../../shared/src/fonts/antt-mono-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "AnTT Mono";
+  src: url("../../shared/src/fonts/antt-mono-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* Dark is the default; the light palette follows the system setting. */
+@custom-variant dark (@media not (prefers-color-scheme: light));
+
+@theme inline {
+  --font-sans: "Onest Variable", system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono: "AnTT Mono", monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-active: var(--active);
+  --color-brand-text: var(--brand-text);
+  --color-raised: var(--raised);
+  --color-raised-2: var(--raised-2);
+  --color-soft-foreground: var(--soft-foreground);
+  --color-field: var(--field);
+  --color-on-field: var(--on-field);
+  --color-paper: var(--paper);
+  --color-on-paper: var(--on-paper);
+  --color-snake: var(--snake);
+  --color-snake-belly: var(--snake-belly);
+  --color-snake-ink: var(--snake-ink);
+  --color-checked: var(--checked);
+  --color-warn: var(--warn);
+  --color-topic-lists: var(--topic-lists);
+  --color-topic-numbers: var(--topic-numbers);
+  --color-topic-logic: var(--topic-logic);
+  --color-topic-bits: var(--topic-bits);
+  --color-topic-algebra: var(--topic-algebra);
+  --color-topic-reals: var(--topic-reals);
+  --color-topic-text: var(--topic-text);
+  --color-topic-types: var(--topic-types);
+  --color-topic-rattle: var(--topic-rattle);
+  --color-topic-other: var(--topic-other);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 14px;
+  --background: #171b1b;
+  --card: #202626;
+  --active: #283030;
+  --raised: #2a3131;
+  --raised-2: #374040;
+  --popover: #2a3131;
+  --foreground: #f1f0e9;
+  --card-foreground: #f1f0e9;
+  --popover-foreground: #f1f0e9;
+  --soft-foreground: #c1c8c5;
+  --muted: #2a3131;
+  --muted-foreground: #98a19e;
+  --secondary: #2a3131;
+  --secondary-foreground: #f1f0e9;
+  --accent: #2a3131;
+  --accent-foreground: #f1f0e9;
+  --border: #2e3636;
+  --input: #56615f;
+  --ring: #f2b441;
+  --primary: #f2b441;
+  --primary-foreground: #1d1605;
+  --brand-text: #f6c667;
+  --destructive: #f28b7d;
+  --warn: #f2b441;
+  --checked: #74d39a;
+
+  /* The snake and the field it lives on look the same in both themes. */
+  --field: #12574f;
+  --on-field: #f7f3e6;
+  --paper: #fdf8ec;
+  --on-paper: #1a2422;
+  --snake: #f2b441;
+  --snake-belly: #fbefd5;
+  --snake-ink: #152220;
+
+  --topic-lists: #f3bd62;
+  --topic-numbers: #86c3ee;
+  --topic-logic: #f39c94;
+  --topic-bits: #7ed6b4;
+  --topic-algebra: #d3cf72;
+  --topic-reals: #bfabf5;
+  --topic-text: #f0a779;
+  --topic-types: #ec9fcb;
+  --topic-rattle: #d9cfb6;
+  --topic-other: #a9b3b0;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --background: #f1f2ec;
+    --card: #fffffb;
+    --active: #fdf4dc;
+    --raised: #e9ebe3;
+    --raised-2: #dbdfd5;
+    --popover: #fffffb;
+    --foreground: #1a2422;
+    --card-foreground: #1a2422;
+    --popover-foreground: #1a2422;
+    --soft-foreground: #3f4b48;
+    --muted: #e9ebe3;
+    --muted-foreground: #5a6663;
+    --secondary: #e9ebe3;
+    --secondary-foreground: #1a2422;
+    --accent: #e9ebe3;
+    --accent-foreground: #1a2422;
+    --border: #dfe2d9;
+    --input: #98a39f;
+    --ring: #12574f;
+    --primary: #12574f;
+    --primary-foreground: #f7f3e6;
+    --brand-text: #0f5d54;
+    --destructive: #a8261c;
+    --warn: #855400;
+    --checked: #1a6b3c;
+    --topic-lists: #8a5700;
+    --topic-numbers: #17619a;
+    --topic-logic: #ab362c;
+    --topic-bits: #0b6a4c;
+    --topic-algebra: #666100;
+    --topic-reals: #6242b3;
+    --topic-text: #994613;
+    --topic-types: #a12a70;
+    --topic-rattle: #655a3c;
+    --topic-other: #53605c;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  html {
+    @apply font-sans antialiased;
+  }
+  body {
+    @apply bg-background text-[15.5px] leading-normal text-foreground;
+    font-variant-numeric: tabular-nums;
+  }
+  code,
+  kbd,
+  pre,
+  .font-mono {
+    @apply font-mono;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  /* Ids, paths and statements have no spaces; on a phone they must break
+     anywhere rather than widen the page. */
+  .font-mono,
+  code,
+  a {
+    overflow-wrap: anywhere;
+  }
+}
+
+@utility font-title {
+  font-weight: 700;
+  letter-spacing: -0.028em;
+}
+
+@utility prose-link {
+  color: var(--brand-text);
+  text-underline-offset: 3px;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* A surface is told from the ground by tone alone. */
+@utility surface {
+  border-radius: 1.25rem;
+  background-color: var(--card);
+}

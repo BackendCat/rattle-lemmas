@@ -1,0 +1,32 @@
+import { SITE_ORIGIN } from "@site/shared/config"
+import { followUp, lemmaJsonPath } from "@site/shared/lemma"
+import type { Lemma } from "@site/shared/lemma"
+
+import { CopyLine } from "@/shared/ui/copy-field"
+
+type LookUpProps = {
+  lemma: Lemma
+  slug: string
+}
+
+export function LookUp({ lemma, slug }: LookUpProps) {
+  const { statement, evidence } = lemma
+  const id = evidence?.id ?? lemma.id
+  return (
+    <div className="flex flex-col gap-4">
+      <CopyLine
+        title="Link to this page"
+        text={`${SITE_ORIGIN}/lemma/${slug}/`}
+      />
+      {statement ? <CopyLine title="Whole statement" text={statement} /> : null}
+      <CopyLine title="Terminal command" text={followUp("show", "--", id)} />
+      <CopyLine
+        title="Arguments for show_lemma"
+        text={JSON.stringify({ id })}
+      />
+      <a className="self-start prose-link" href={lemmaJsonPath(slug)}>
+        This lemma as JSON
+      </a>
+    </div>
+  )
+}

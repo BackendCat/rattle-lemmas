@@ -1,0 +1,62 @@
+import type { createShow, createSearch } from "../package.ts"
+import type { Topic } from "./topic.ts"
+
+// Wire values of the package; they flow through unchanged.
+export const LemmaKind = {
+  TACTIC: "tactic",
+  RATTLE: "rattle",
+  LIBRARY: "rattle-lemmas",
+  PRIVATE: "rattle-private",
+  LINK_ONLY: "link-only",
+} as const
+export type LemmaKind = (typeof LemmaKind)[keyof typeof LemmaKind]
+
+// The order a reader should try them in.
+export const KIND_ORDER: LemmaKind[] = Object.values(LemmaKind)
+
+// What `show --json` and `find --json` print.
+export type Lemma = NonNullable<ReturnType<ReturnType<typeof createShow>>>
+export type SearchAnswer = ReturnType<ReturnType<typeof createSearch>>
+export type SearchResult = SearchAnswer["results"][number]
+export type LemmaSource = Lemma["sources"][number]
+
+// One lemma in a list.
+export type LemmaSummary = {
+  id: string
+  name: string
+  module: string | null
+  topic: Topic
+  kind: LemmaKind
+  checked: boolean
+  statement: string | null
+  authors: number
+  // An import line or a complete example.
+  paste: string | null
+}
+
+export type KindModules = {
+  kind: LemmaKind
+  count: number
+  modules: { module: string; slug: string; count: number }[]
+}
+
+export type ModuleList = {
+  kind: LemmaKind
+  module: string
+  items: LemmaSummary[]
+}
+
+export type Manifest = {
+  version: string
+  rattle: string
+  commit: string
+  kinds: Record<LemmaKind, number>
+  // Lemmas and the evidence records that point at them.
+  records: number
+  checked: number
+  families: number
+  scan: { through: string; repositoriesSeen: number; pending: number }
+  // Bytes as downloaded: the search index is compressed, the listings are not.
+  indexBytes: number
+  kindBytes: Record<LemmaKind, number>
+}
