@@ -49,14 +49,35 @@ files together, then run `npm run ci`. It checks the queue, TypeScript,
 tests, proofs, imports, counts and installed package. It compares the
 rebuilt index to HEAD and rejects stale or untracked index files.
 
-The [area list](../index/areas.json) names each JSON file, such as
-[index/List.json](../index/List.json). Browse [index/LEMMAS.md](../index/LEMMAS.md)
+The [area manifest](../index/areas.json) maps each area to the number of
+records in its file, including linked evidence. For example, `List` gives
+the count for [index/List.jsonl](../index/List.jsonl). Browse [index/LEMMAS.md](../index/LEMMAS.md)
 to see all areas together. In TypeScript, import `readIndex` and
 `createQuery` from [tools/query.mts](../tools/query.mts). Use
 `readIndex("List")` for one area or `createQuery(readIndex())` for
 repeated searches across the index. See [DESIGN.md](DESIGN.md) for how the index
 resolves names and ranks results, and [the release guide](#releasing-rattle-lemmas) for
 release checks.
+
+### Record files
+
+Use [tools/jsonl.mts](../tools/jsonl.mts) for the area files, queue, proof
+digests, family snapshot, reviewed answers and site listings. Store one
+compact JSON object per line in UTF-8. Preserve field and record order.
+End every line with LF, including the last. Remove obsolete JSON copies.
+Cards, configuration, summaries, `public.json` and CLI and MCP responses
+keep their JSON format.
+
+`readRecords(path, { count })` yields each parsed value and its original
+line text. Read to the end to verify the count. Use `records` when the
+caller needs an array. `writeRecords(path, rows)` takes an iterable and
+renames a temporary file into place after the last write.
+
+The reader reports the file and line for malformed data or a missing
+final LF. A cut exactly between records can leave valid JSONL. Search
+checks each area's count before filtering retirements. CI compares the
+queue and digests with Git, rebuilds the index from families and answers
+and checks the harvest summary against the reviewed counts.
 
 ### Library checks
 
@@ -66,7 +87,7 @@ checks, declaration names and absence of holes and axioms. It tests each
 library import from another project and compares the generated cards
 against `cards/*.json`. The native `nat` extension is trusted.
 
-Each reviewed proof line in [data/answers.json](../data/answers.json)
+Each reviewed proof line in [data/answers.jsonl](../data/answers.jsonl)
 gets its own module with the recorded imports and parameters. The builder
 checks the statement and resolved definitions before running AnTT. These
 projects use the pinned specs and generated logic with `nat`, `char` and
@@ -84,7 +105,7 @@ library.
    aliases outside anonymous sections and imports named parameterized
    modules from separate consumers. A failure in a dependency also
    excludes the alias.
-3. Review [data/families.json](../data/families.json) and
+3. Review [data/families.jsonl](../data/families.jsonl) and
    [data/promoted.json](../data/promoted.json). Verify each non-null
    `expected` target by path, line and name. Check private helpers'
    upstream citations and signatures in `src/`. Update each snapshot's
@@ -109,8 +130,8 @@ Aliases and re-exports can give the same definition different names.
 Compare the actual premises, conclusion and imports before deciding a
 proof is new.
 
-The original [family snapshot](../data/families.json) and the subsequent
-[harvest queue](../data/queue.json) cover different samples. In the
+The original [family snapshot](../data/families.jsonl) and the subsequent
+[harvest queue](../data/queue.jsonl) cover different samples. In the
 snapshot, `witness` is a zero-based index into `sources`. A null value
 means only a link is available. The snapshot stores no proof bodies.
 A `library` link points to a separate checked declaration. On a library
@@ -132,8 +153,9 @@ Observations at the same commit, path and line must agree on family,
 digest and normalized length.
 
 New rows list SHA-256 digests in `proofs`, selected source first, then
-the other witnesses in order. [data/queue-proofs.json](../data/queue-proofs.json)
-supplies these lists for the original rows. Even a single new witness
+the other witnesses in order. [data/queue-proofs.jsonl](../data/queue-proofs.jsonl)
+supplies these lists for the original rows. Each line has the former map
+key in `fingerprint` and its ordered digest array in `proofs`. Even a single new witness
 for an existing family goes to [data/harvest-witnesses.json](../data/harvest-witnesses.json).
 The queue's text, licence, owner count and sources stay unchanged.
 
@@ -299,10 +321,13 @@ the primary source on each library card offline.
 
 ### Queue checks
 
-Committed discoveries and proof digests are append-only. CI protects
-the existing bytes of `data/queue.json` and `data/queue-proofs.json` and
-rejects overrides of existing digests. It checks HEAD and, when available,
-an earlier revision.
+Committed discoveries and proof digests are append-only. Each committed
+line of `data/queue.jsonl` and `data/queue-proofs.jsonl` must remain in
+place byte for byte. CI rejects duplicate fingerprints, including those
+in the appended lines. For a baseline from before the conversion, CI
+converts the queue array and proof map from Git to temporary JSONL and
+checks the same prefix. It checks HEAD and, when available, an earlier
+revision.
 
 - Locally the earlier revision is the merge base with `origin/main`
   (or local `main`). If the merge base is HEAD, CI uses its first parent.
@@ -322,7 +347,7 @@ keeps the recorded scan. Retired fingerprints appear separately and
 remain in the totals.
 
 A committed queue row describes discovery. To answer a `new` family, add
-a checked proof line with its fingerprint to [data/answers.json](../data/answers.json)
+a checked proof line with its fingerprint to [data/answers.jsonl](../data/answers.jsonl)
 or promote the proof. Leave the queue unchanged. The log and summary count
 the reviewed outcome in place of the original status. A promotion counts
 as `registry`. Each family can have only one review. Search uses the
@@ -341,8 +366,11 @@ the ledger and translate them when building the examples.
 
 Generate the site data in an empty staging directory with
 `npx tsx tools/site.mts .cache/site`. Under `api/v1/`, `lemma/{slug}.json`
-is the output of `show --json`. The `kind/{kind}.json` lists use the
-`find --json` format without `readAs` or `match`. The site builder can read
+is the output of `show --json`. Each line of `kind/{kind}.jsonl` is one
+listing in the same order as the former `results` array. The manifest
+`kinds.json` holds `version`, `rattle` and a `counts` map. Pass
+`{ count: counts[kind] }` to the reader for each listing file.
+The site builder can read
 `redirects.json` beside `api/` for old and new slugs. Keep search and
 browse assets outside `api/`.
 

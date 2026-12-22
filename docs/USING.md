@@ -348,7 +348,7 @@ its statement. A different statement gets a new name.
 Fields may be added. Ignore the ones you do not know. The order of
 results may improve. Rattle's own lemma ids are Rattle names and may
 change with the Rattle revision. If an id disappears, `show` suggests a
-new search. The files under `index/*.json` are internal.
+new search. The JSON metadata and JSONL records under `index/` are internal.
 
 A module you copied stays unchanged. npm installs the version you choose.
 Use an exact version and keep your lockfile to reproduce that choice.

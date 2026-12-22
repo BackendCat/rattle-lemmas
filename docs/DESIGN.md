@@ -18,11 +18,11 @@ See [usage](USING.md) and [maintenance](MAINTAINING.md).
   names. Syntactic detection can miss unfamiliar propositions or include
   a data definition. Re-exports and local aliases can change fingerprints.
   Always compare the actual definitions and hypotheses.
-* `data/families.json` records observations, sources and expected upstream
+* `data/families.jsonl` records observations, sources and expected upstream
   targets. The queue records subsequent discovery. Owner handles and proof
   hashes help identify repeated work, but cannot establish independence.
   The licence gate retains links for unrecognized or conflicting terms.
-* Reviewed proofs live in `data/answers.json` with their own witnesses.
+* Reviewed proofs live in `data/answers.jsonl` with their own witnesses.
   Changes in discovery order, coverage or preferred witness leave those
   recipes intact. Promoted declarations keep evidence in `data/promoted.json`.
 
