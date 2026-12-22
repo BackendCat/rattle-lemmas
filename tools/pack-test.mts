@@ -1,3 +1,4 @@
+import { reviewedId } from "./answers.mts";
 import { auditInstalled } from "./audit-consumers.mts";
 import type { Source } from "./card.ts";
 import assert from "node:assert/strict";
@@ -80,8 +81,11 @@ try {
   assert.match(internal.stderr, /ERR_PACKAGE_PATH_NOT_EXPORTED/);
   const empty = join(cwd, "empty");
   mkdirSync(empty);
-  const bare = execFileSync(bin, ["find", "drop_take_swap"], { cwd: empty, encoding: "utf8" });
-  assert.match(bare, /from rattle_lemmas.Slice use drop_take_swap/);
+  const swap = reviewedId("slice.drop_take_swap");
+  const drop = reviewedId("elem.at_dropped");
+  const route = (id: string) => "from " + id.slice(0, id.lastIndexOf(".")) + " use " + id.split(".").at(-1);
+  const bare = execFileSync(bin, ["find", swap], { cwd: empty, encoding: "utf8" });
+  assert.ok(bare.includes(route(swap)));
   assert.equal(find("length", "take"), "native.List.take-length");
   assert.equal(find("--as", "uses", "length,take"), "native.List.take-length");
   const tactic = readAllCards().find(c => c.id === "tactic.and-right")!;
@@ -102,8 +106,8 @@ try {
   assert.equal(fin.licence, "MIT");
   const [list] = (await show("std.List.append_inj")).sources as Source[];
   assert.equal(list.path, "antt/third_party/lean4/lib/src/List.antt");
-  const guide = await show("rattle_lemmas.Slice.drop_take_swap");
-  assert.deepEqual(guide.imports, ["from rattle_lemmas.Slice use drop_take_swap"]);
+  const guide = await show(swap);
+  assert.deepEqual(guide.imports, [route(swap)]);
   const steps = guide.steps as string[];
   assert.equal(steps[0], "npm install rattle-lemmas@" + readJson<{ version: string }>(join(installed, "package.json")).version);
   assert.ok(steps[1].includes(upstream));
@@ -117,7 +121,7 @@ try {
   mkdirSync(join(cwd, "src"));
   checkConsumer(guide, guide.imports.join("\n"));
 
-  for (const [id, example] of [["rattle_lemmas.Elem.get_elem?-drop", "drop_get"], ["native.List.replicate-append-replicate", "replicate_snoc"],
+  for (const [id, example] of [[drop, "drop_get"], ["native.List.replicate-append-replicate", "replicate_snoc"],
     ["tactic.and-right", "and-right"], ["tactic.not_true", "not_true"], ["tactic.then_equal", "then_equal"]]) {
     const item = await show(id);
     assert.ok(Array.isArray(item.examples));
@@ -125,10 +129,10 @@ try {
     assert.ok(goal, example);
     checkConsumer(item, goal);
   }
-  const elem = await show("rattle_lemmas.Elem.get_elem?-drop");
-  assert.deepEqual(elem.imports, ["from rattle_lemmas.Elem use get_elem?-drop"]);
+  const elem = await show(drop);
+  assert.deepEqual(elem.imports, [route(drop)]);
   const project = { name: "consumer", mounts, "native-extensions": ["nat"] };
-  checkConsumer(elem, elem.imports.join("\n") + "\nfrom rattle_lemmas.Bits use bit-test");
+  checkConsumer(elem, elem.imports.join("\n") + "\n" + route(reviewedId("bits.bit-test")));
 
   const core = join(cwd, "core");
   cpSync(join(installed, "src/Vendor/Rattle/core/specs"), join(core, "src"), { recursive: true });

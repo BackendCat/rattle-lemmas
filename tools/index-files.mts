@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Answer, Family, Lemma, Recipe, Registry, Upstream } from "./card.ts";
 import type { indexUpstream } from "./index-upstream.mts";
@@ -85,17 +85,30 @@ export function writeIndex(declarations: Upstream[], projects: ReturnType<typeof
   }
   const areas = groupByArea(cards);
   const directory = join(root, "index");
-  mkdirSync(directory, { recursive: true });
-  for (const [area, cards] of areas) {
-    writeFileSync(join(directory, area + ".json"), JSON.stringify(cards, null, 2) + "\n");
-  }
-  const manifest = areas.map(([area]) => area);
+  writeAreas(directory, areas);
   const setup = Object.fromEntries(projects.map(({ name, ...config }) => [name, config]));
   writeFileSync(join(directory, "projects.json"), JSON.stringify(setup, null, 2) + "\n");
-  writeFileSync(join(directory, "areas.json"), JSON.stringify(manifest, null, 2) + "\n");
   writeFileSync(join(directory, "LEMMAS.md"), markdown(areas));
   const imports = declarations.filter(c => c.kind === "rattle").length;
   console.log(declarations.length, "upstream lemmas,", imports, "importable,",
     declarations.length - imports, "hidden,", families.length, "ecosystem families,", registry.length, "checked registry lemmas,",
     answers.length, "checked proof lines");
+}
+
+export function writeAreas(directory: string, areas: [string, Lemma[]][]) {
+  const path = join(directory, "areas.json");
+  const previous = existsSync(path) ? readJson<string[]>(path) : [];
+  mkdirSync(directory, { recursive: true });
+  for (const [area, cards] of areas) {
+    writeFileSync(join(directory, area + ".json"), JSON.stringify(cards, null, 2) + "\n");
+  }
+  const manifest = areas.map(([area]) => area);
+  for (const old of previous) {
+    if (manifest.includes(old)) continue;
+    if (!/^[A-Za-z][\w.-]*$/.test(old) || ["areas", "counts", "projects"].includes(old)) {
+      throw new Error("Invalid old area " + old);
+    }
+    rmSync(join(directory, old + ".json"), { force: true });
+  }
+  writeFileSync(path, JSON.stringify(manifest, null, 2) + "\n");
 }
