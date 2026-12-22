@@ -2,7 +2,8 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { isDeepStrictEqual, parseArgs } from "node:util";
-import { additions } from "./append-only.mts";
+import { additions, recordAdditions } from "./append-only.mts";
+import { records, writeRecords } from "./jsonl.mts";
 import { group, type Queued } from "./candidates.mts";
 import { validateState } from "./checkpoint.mts";
 import { cloneAndScan, scanTree, type Scan } from "./corpus.mts";
@@ -23,14 +24,14 @@ const { values: { "extraction-change": extractionChange, ...values } } = parseAr
   seed: { type: "string" }, landscape: { type: "string" }, retry: { type: "string", multiple: true },
 } });
 const cache = join(root, ".cache/harvest.json");
-const queue = join(root, "data/queue.json");
+const queue = join(root, "data/queue.jsonl");
 const weekly = values.weekly ?? false;
 const retire = values["review-retire"];
 if (extractionChange !== undefined && !retire) throw new Error("--extraction-change requires retirement");
 if (weekly && Object.keys(values).length !== 1) throw new Error("Weekly discovery takes no local inputs");
 const state = !weekly && existsSync(cache) ? validateState(readJson(cache)) : initial();
 const cards = readAllCards();
-const prior = readJson<Queued[]>(queue);
+const prior = records<Queued>(queue, { unique: "fingerprint" });
 const saved = readJson<Witness[]>(witnessesPath);
 const retirements = readRetirements();
 const retired = new Set(retirements.map(r => r.fingerprint));
@@ -72,7 +73,7 @@ if (key !== undefined) {
     write(retirementsPath, [...retirements, entry], 2);
   } else {
     requireComplete(state, row, saved);
-    const { added } = additions("data/queue.json");
+    const { added } = recordAdditions("data/queue.jsonl");
     if (prior.indexOf(row) < prior.length - added) throw new Error("Cannot replace a committed queue row");
     const current = families().find(r => r.fingerprint === key);
     if (!current || reviewed.some(r => r.fingerprint === key) || promotions.some(r => r.fingerprint === key)) {
@@ -99,7 +100,7 @@ if (key !== undefined) {
     const witnesses = retained.concat(displaced);
     checkLocations([], rows, witnesses);
     if (retained.length !== saved.length || displaced.length) write(witnessesPath, witnesses, 2);
-    write(queue, rows, 2);
+    writeRecords(queue, rows);
   }
   process.exit(0);
 }
@@ -215,7 +216,7 @@ if (proposal.revived.length) {
   write(retirementsPath, proposal.retirements, 2);
   console.log("Revived families for review:", proposal.revived.join(", "));
 }
-if (rows.length > prior.length) write(queue, rows, 2);
+if (rows.length > prior.length) writeRecords(queue, rows);
 if (witnesses.length > saved.length) write(witnessesPath, witnesses, 2);
 write(join(root, ".cache/harvest-review.json"), evidence, 2);
 console.log({ seen: batch.length, changed: updated.length, unchanged, reused, cloned, failures: failures.length,

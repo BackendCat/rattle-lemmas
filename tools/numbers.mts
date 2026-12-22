@@ -2,6 +2,7 @@ import { reviewedId } from "./answers.mts";
 import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Queued } from "./candidates.mts";
+import { records } from "./jsonl.mts";
 import { promoted, readSnapshot } from "./index-ecosystem.mts";
 import { countOutcomes } from "./outcomes.mts";
 import { readJson, root } from "./paths.mts";
@@ -11,7 +12,7 @@ import { reviewedBaseline } from "./state.mts";
 
 const path = join(root, "data/harvest-summary.json");
 const refresh = process.argv.includes("--refresh");
-const rows = readJson<Queued[]>(join(root, "data/queue.json"));
+const rows = records<Queued>(join(root, "data/queue.jsonl"), { unique: "fingerprint" });
 const cards = readAllCards();
 const answers = reviewedAnswers();
 const promotions = promoted();

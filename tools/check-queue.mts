@@ -1,4 +1,7 @@
-import { additions, checkEntries, git } from "./append-only.mts";
+import { existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { git, recordAdditions } from "./append-only.mts";
+import { root } from "./paths.mts";
 
 // Actions supplies the PR base or the tip before a push to main (possibly several commits).
 function base() {
@@ -16,11 +19,21 @@ function base() {
 }
 
 function check(revision: string) {
-  // ls-tree returns no entry for an absent file, but fails for an unavailable commit.
-  const queue = "data/queue.json", proofs = "data/queue-proofs.json";
-  const files = git("ls-tree", "--name-only", revision + "^{commit}", "--", queue, proofs).split("\n");
-  if (files.includes(queue)) additions(queue, revision);
-  if (files.includes(proofs)) checkEntries(proofs, revision);
+  // An absent file has no prefix. An unavailable revision must still fail.
+  const files = git("ls-tree", "--name-only", revision + "^{commit}", "--", "data/").split("\n");
+  for (const old of ["data/queue.json", "data/queue-proofs.json"]) {
+    const file = old + "l";
+    if (files.includes(file)) recordAdditions(file, revision);
+    else if (files.includes(old)) recordAdditions(file, revision, old);
+  }
+}
+
+const index = join(root, "index");
+const metadata = ["areas.json", "counts.json", "projects.json"];
+const oldAreas = existsSync(index) ? readdirSync(index).filter(f => f.endsWith(".json") && !metadata.includes(f)) : [];
+for (const file of ["data/queue.json", "data/queue-proofs.json", "data/answers.json", "data/families.json",
+  ...oldAreas.map(name => "index/" + name)]) {
+  if (existsSync(join(root, file))) throw new Error("Remove obsolete " + file + ". Use " + file + "l instead.");
 }
 
 if (git("rev-parse", "--is-shallow-repository").trim() === "true") {

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, readdirSync, rmSync, symlinkSync, writeFileSync, mkdirSync, readFileSync } from "node:fs";
+import { cpSync, mkdtempSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test, { type TestContext } from "node:test";
@@ -11,7 +11,7 @@ import { answerCard, reviewedId, scratchModule } from "./answers.mts";
 import { promoted } from "./index-ecosystem.mts";
 import { readAllCards } from "./query.mts";
 import { group, type Queued } from "./candidates.mts";
-import { writeRecords } from "./jsonl.mts";
+import { records, writeRecords } from "./jsonl.mts";
 import { readJson, root } from "./paths.mts";
 import { propose, queueWitnesses, reviewedAnswers, witnessKey, type Witness } from "./review.mts";
 import { initial, record, reviewedBaseline } from "./state.mts";
@@ -38,11 +38,12 @@ function fixture(t: TestContext, answer = tactic) {
   for (const path of ["index", "node_modules"]) symlinkSync(join(root, path), join(cwd, path), "dir");
   mkdirSync(join(cwd, ".cache"));
   mkdirSync(join(cwd, "data"));
-  for (const file of ["families.jsonl", "harvest-baseline.json", "queue-proofs.json"]) {
+  for (const file of ["families.jsonl", "harvest-baseline.json", "queue-proofs.jsonl"]) {
     cpSync(join(root, "data", file), join(cwd, "data", file));
   }
   writeRecords(join(cwd, "data/answers.jsonl"), [answer]);
-  const data = { queue: [answer, declaration], promoted: [promotion],
+  writeRecords(join(cwd, "data/queue.jsonl"), [answer, declaration]);
+  const data = { promoted: [promotion],
     "harvest-witnesses": [], "review-retirements": [],
     "harvest-summary": { scan: { repositoriesSeen: 0, pending: 0, missed: 0 }, families: 2, outcomes: {} } };
   for (const [file, value] of Object.entries(data)) {
@@ -62,11 +63,11 @@ for (const name of ["either", "at_shift", "get-or-of"]) {
   test("a frozen new family can receive a checked answer for " + name, t => {
     const answer = reviewedAnswers().find(row => row.answer?.name === name)!;
     const cwd = fixture(t, answer);
-    const queue = join(cwd, "data/queue.json");
-    const discovery = readJson<Queued[]>(join(root, "data/queue.json"))
+    const queue = join(cwd, "data/queue.jsonl");
+    const discovery = records<Queued>(join(root, "data/queue.jsonl"))
       .find(row => row.fingerprint === answer.fingerprint)!;
-    const frozen = JSON.stringify([{ ...discovery, status: "new" }, declaration], null, 2) + "\n";
-    writeFileSync(queue, frozen);
+    writeRecords(queue, [{ ...discovery, status: "new" }, declaration]);
+    const frozen = readFileSync(queue, "utf8");
     const result = runTool(cwd, "tools/numbers.mts", "--refresh");
     assert.equal(result.status, 0, result.stderr);
     const { outcomes, upstream, registry } = JSON.parse(result.stdout);
@@ -88,11 +89,11 @@ for (const name of ["either", "at_shift", "get-or-of"]) {
 test("weekly harvest logs the summary outcomes for a promotion of a frozen new family", t => {
   const cwd = fixture(t);
   cpSync(join(root, "data"), join(cwd, "data"), { recursive: true });
-  const queue = join(cwd, "data/queue.json");
-  const rows = readJson<Queued[]>(queue);
+  const queue = join(cwd, "data/queue.jsonl");
+  const rows = records<Queued>(queue);
   const [first] = promoted();
   rows.find(row => row.fingerprint === first.fingerprint)!.status = "new";
-  writeFileSync(queue, JSON.stringify(rows));
+  writeRecords(queue, rows);
   writeFileSync(join(cwd, "mock.mjs"), `
     globalThis.fetch = async url => url.includes("search/") ?
       Response.json({ items: [], total_count: 0, incomplete_results: false }) :
@@ -152,8 +153,8 @@ test("failed HEAD bodies and fixed-list lookups are isolated, search errors are 
   const run = (deny?: string, ...args: string[]) => spawnSync(process.execPath,
     ["--import", "tsx", "--import", "./mock.mjs", "tools/collect.mts", ...args], { cwd, encoding: "utf8",
       env: { ...process.env, RATTLE_UPSTREAM: root, GITHUB_TOKEN: "fixture", DENY: deny } });
-  const files = ["queue", "harvest-witnesses", "harvest-summary"];
-  const snapshot = () => files.map(file => readFileSync(join(cwd, "data", file + ".json")));
+  const files = ["queue.jsonl", "harvest-witnesses.json", "harvest-summary.json"];
+  const snapshot = () => files.map(file => readFileSync(join(cwd, "data", file)));
   const before = snapshot();
   const result = run();
   assert.equal(result.status, 0, result.stderr);
@@ -195,7 +196,7 @@ test("revival requires every returning location to belong to the proposed family
     source: { repo: "punnerud/rattle-macos", path: "rattle/tools/arm64-port/M7-symbols/Symbols.antt",
       commit: "bbf5471177013b4b6d11187172279194828a420e", line: 112, licence: "Apache-2.0" },
     witnesses: [], owners: 1, statement: null, status: "link-only" };
-  writeFileSync(join(cwd, "data/queue.json"), JSON.stringify([letters, other]));
+  writeRecords(join(cwd, "data/queue.jsonl"), [letters, other]);
   const body = renderer(cwd);
   writeFileSync(join(cwd, "base/data/review-retirements.json"), JSON.stringify([retirement(letters)]));
   const { fingerprint, source } = letters;
@@ -222,8 +223,8 @@ test("review requires real additions and refuses a changed committed field", t =
   const cwd = fixture(t);
   const body = renderer(cwd);
   assert.match(body().stderr, /Expected only additions/);
-  const queue = join(cwd, "data/queue.json");
-  const rows = readJson<Queued[]>(queue);
+  const queue = join(cwd, "data/queue.jsonl");
+  const rows = records<Queued>(queue);
   const previous = join(cwd, "base/data/review-retirements.json");
   const key = rows[0].fingerprint;
   writeFileSync(previous, JSON.stringify([retirement(rows[0])]));
@@ -254,10 +255,10 @@ test("review requires real additions and refuses a changed committed field", t =
   assert.match(result.stdout, /Net families added relative to main \| 0/);
   assert.match(result.stdout, /Additional locations for existing families \| 1/);
   assert.match(result.stdout, /normalized lengths\]\(https:\/\/example.org\/evidence\)/);
-  writeFileSync(queue, readFileSync(queue, "utf8").replace("[\n", "[ \n"));
+  writeFileSync(queue, readFileSync(queue, "utf8").replace("{", "{ "));
   assert.match(body().stderr, /Changed committed rows/);
   rows[0].owners++;
-  writeFileSync(queue, JSON.stringify(rows, null, 2) + "\n");
+  writeRecords(queue, rows);
   assert.match(body().stderr, /Changed committed rows/);
 });
 
@@ -272,7 +273,7 @@ test("retirement keeps evidence, rejects promoted or live families without write
   }
   const cache = join(cwd, ".cache/harvest.json");
   const retired = join(cwd, "data/review-retirements.json");
-  const snapshot = () => ["queue.json", "answers.jsonl", "harvest-witnesses.json", "harvest-summary.json", "promoted.json"]
+  const snapshot = () => ["queue.jsonl", "answers.jsonl", "harvest-witnesses.json", "harvest-summary.json", "promoted.json"]
     .map(file => readFileSync(join(cwd, "data", file), "utf8"));
   writeFileSync(cache, JSON.stringify(state));
   const before = snapshot();
@@ -347,7 +348,7 @@ test("retirement keeps evidence, rejects promoted or live families without write
 test("weekly discovery revives an offline proof once and ignores a later push with the same proof", t => {
   const cwd = fixture(t);
   const row = tactic;
-  const before = readFileSync(join(cwd, "data/queue.json"));
+  const before = readFileSync(join(cwd, "data/queue.jsonl"));
   const retired = join(cwd, "data/review-retirements.json");
   writeFileSync(retired, JSON.stringify([retirement(row)]));
   writeFileSync(join(cwd, "proof.antt"), scratchModule(answerCard(row, new Map())));
@@ -401,16 +402,16 @@ esac
   assert.match(again.stdout, /cloned: 1/);
   assert.deepEqual(readJson(path), saved);
   assert.deepEqual(readJson(join(cwd, ".cache/harvest-review.json")), []);
-  assert.deepEqual(readFileSync(join(cwd, "data/queue.json")), before);
+  assert.deepEqual(readFileSync(join(cwd, "data/queue.jsonl")), before);
 });
 
 test("a multi-batch review keeps each witness once when the third owner becomes the selected source", t => {
   const cwd = fixture(t);
   cpSync(join(root, "data"), join(cwd, "data"), { recursive: true });
-  const queue = join(cwd, "data/queue.json");
+  const queue = join(cwd, "data/queue.jsonl");
   const extras = join(cwd, "data/harvest-witnesses.json");
   const write = (path: string, rows: unknown) => writeFileSync(path, JSON.stringify(rows, null, 2) + "\n");
-  const committed = readJson<Queued[]>(queue);
+  const committed = records<Queued>(queue);
   const unrelated = { ...queueWitnesses(tactic)[0], source: { ...tactic.source, repo: "extra/repo" } };
   write(extras, [unrelated]);
   const render = renderer(cwd);
@@ -418,7 +419,7 @@ test("a multi-batch review keeps each witness once when the third owner becomes 
   const state = initial();
   state.discovered = true;
   const owners = ["a", "b", "c"].map((owner, i) => ({
-    fingerprint, proof: owner.repeat(64), length: 3 - i, statement: "permitted",
+    fingerprint, proof: owner.repeat(64), length: 3 - i, statement: "permitted".repeat(128),
     source: { repo: owner + "/repo", commit: owner.repeat(40), path: "Test.antt", line: 1, licence: "MIT" },
   }));
   function batch(scan: typeof owners) {
@@ -426,8 +427,8 @@ test("a multi-batch review keeps each witness once when the third owner becomes 
       const { repo, commit } = candidate.source;
       record(state, { repo, pushed: state.since }, { commit, files: 1, skipped: [], candidates: [candidate] });
     }
-    const proposal = propose(readJson(queue), readJson(extras), group(scan, []), scan);
-    write(queue, proposal.rows);
+    const proposal = propose(records<Queued>(queue), readJson(extras), group(scan, []), scan);
+    writeRecords(queue, proposal.rows);
     write(extras, proposal.witnesses);
     write(join(cwd, ".cache/harvest.json"), state);
     return proposal;
@@ -442,7 +443,7 @@ test("a multi-batch review keeps each witness once when the third owner becomes 
     const result = runTool(cwd, "tools/collect.mts", "--review-update", fingerprint);
     assert.equal(result.status, 0, result.stderr);
     refresh();
-    const rows = readJson<Queued[]>(queue);
+    const rows = records<Queued>(queue);
     assert.deepEqual(rows.slice(0, -1), committed);
     assert.equal(rows.at(-1)!.source.repo, "c/repo");
     return queueWitnesses(rows.at(-1)!);
@@ -470,7 +471,9 @@ test("a multi-batch review keeps each witness once when the third owner becomes 
   latest[1].source = { ...latest[1].source, commit: "3".repeat(40) };
   batch(latest);
   const before = readFileSync(queue);
-  const interrupted = spawnSync("bash", ["-ec", 'trap "" XFSZ; ulimit -f 128; exec "$@"', "bash",
+  // Allow the Git snapshot to fit. The appended row spans more than one extra KiB.
+  const limit = Math.ceil(statSync(join(cwd, "base/data/queue.jsonl")).size / 1024);
+  const interrupted = spawnSync("bash", ["-ec", `trap "" XFSZ; ulimit -f ${limit}; exec "$@"`, "bash",
     process.execPath, "--import", "tsx", "tools/collect.mts", "--review-update", fingerprint], {
     cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM: root, PATH: cwd + ":/usr/bin" },
   });
@@ -491,11 +494,15 @@ test("a multi-batch review keeps each witness once when the third owner becomes 
 
 test("a complete local review can update a withheld row only before its first commit", t => {
   const cwd = fixture(t);
-  const queue = join(cwd, "data/queue.json");
+  const queue = join(cwd, "data/queue.jsonl");
   writeFileSync(join(cwd, "git"), `#!/bin/sh
-if [ "$1" = show ]; then cat original; else exec /usr/bin/git "$@"; fi
+case "$1 $2" in
+  "show HEAD:data/queue.jsonl") cat original ;;
+  "show HEAD:data/harvest-witnesses.json") echo "[]" ;;
+  *) exec /usr/bin/git "$@" ;;
+esac
 `, { mode: 0o755 });
-  writeFileSync(join(cwd, "original"), "[]");
+  writeRecords(join(cwd, "original"), []);
   const state = initial();
   const fingerprint = "f".repeat(64);
   const sources = ["a", "b"].map(owner => ({
@@ -503,7 +510,7 @@ if [ "$1" = show ]; then cat original; else exec /usr/bin/git "$@"; fi
   }));
   const row = { fingerprint, source: { ...sources[0], licence: null }, status: "link-only",
     statement: null, owners: 2, witnesses: sources.slice(1), proofs: ["0".repeat(64), "1".repeat(64)] };
-  writeFileSync(queue, JSON.stringify([row]));
+  writeRecords(queue, [row]);
   for (const [i, source] of sources.entries()) {
     record(state, { repo: source.repo, pushed: state.since }, { commit: source.commit, files: 1, skipped: [],
       candidates: [{ source, fingerprint, length: i + 1, proof: String(i).repeat(64), statement: "permitted" }] });
@@ -516,10 +523,10 @@ if [ "$1" = show ]; then cat original; else exec /usr/bin/git "$@"; fi
   assert.match(run().stderr, /complete scan/);
   state.discovered = true;
   assert.notEqual(run("--weekly").status, 0);
-  assert.deepEqual(readJson(queue), [row]);
+  assert.deepEqual(records<Queued>(queue), [row]);
   const result = run();
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(readJson<Queued[]>(queue)[0].statement, "permitted");
+  assert.equal(records<Queued>(queue)[0].statement, "permitted");
   cpSync(queue, join(cwd, "original"));
   assert.match(run().stderr, /committed queue row/);
 });
@@ -528,7 +535,7 @@ test("fixed-list recovery reads a push before the new cursor and retains unresol
   const cwd = fixture(t);
   const repo = "ari92p/rattle-arm64";
   const row = { ...tactic, witnesses: [], proofs: ["a".repeat(64)], source: { ...tactic.source, repo } };
-  writeFileSync(join(cwd, "data/queue.json"), JSON.stringify([row]));
+  writeRecords(join(cwd, "data/queue.jsonl"), [row]);
   const cache = join(cwd, ".cache/harvest.json");
   const state = initial();
   state.since = "2026-12-19T00:00:00Z";
@@ -646,7 +653,7 @@ test("overlapping searches retain the latest push and cannot clear a failed look
   const repo = "wcygan/rattle";
   const old = "2026-12-19T00:00:00Z", recent = "2026-12-20T00:00:00Z";
   const row = { ...tactic, witnesses: [], proofs: ["a".repeat(64)], source: { ...tactic.source, repo } };
-  writeFileSync(join(cwd, "data/queue.json"), JSON.stringify([row]));
+  writeRecords(join(cwd, "data/queue.jsonl"), [row]);
   const cache = join(cwd, ".cache/harvest.json");
   const state = initial();
   state.since = old;
@@ -779,4 +786,51 @@ test("count refresh rejects incomplete retirements and checks every recorded wit
   scan.heads["extra/r"] = null;
   scan.repositoriesSeen++;
   assert.equal(refresh(entry).status, 0);
+});
+
+test("two weekly scans append new lines once and preserve all earlier queue and proof bytes", t => {
+  const cwd = fixture(t);
+  cpSync(join(root, "data"), join(cwd, "data"), { recursive: true });
+  const queue = join(cwd, "data/queue.jsonl");
+  const digests = join(cwd, "data/queue-proofs.jsonl");
+  const prefix = readFileSync(queue);
+  const proofs = readFileSync(digests);
+  const count = records(queue).length;
+  writeFileSync(join(cwd, "mock.mjs"), `
+    const items = ["a/proof", "b/proof"].map(full_name =>
+      ({ full_name, private: false, pushed_at: "2026-12-20T00:00:00Z" }));
+    globalThis.fetch = async url => url.includes("search/") ?
+      Response.json({ items, total_count: 2, incomplete_results: false }) :
+      Response.json({ full_name: url.split("repos/")[1], private: false, pushed_at: "2026-12-16T00:00:00Z" });
+  `);
+  for (const [owner, proof] of [["a", "refl"], ["b", "grind"]]) {
+    writeFileSync(join(cwd, owner + ".antt"), [
+      "-- SPDX-License-Identifier: MIT",
+      "from RattleGenerated.Prelude use \u2115, \u25cc+\u25cc, \u25cc\u2261\u25cc, refl",
+      ...[731, 732].flatMap(n => [
+        `pub offset${n} : (n : \u2115) \u2192 n + ${n} \u2261 n + ${n}`, `offset${n} n = ${proof}`,
+      ]), "",
+    ].join("\n"));
+  }
+  writeFileSync(join(cwd, "git"), `#!/bin/sh
+case "$1 $2" in
+  "-c core.hooksPath=/dev/null")
+    case "$8" in */a/proof.git) echo a ;; */b/proof.git) echo b ;; *) exit 1 ;; esac > "$9/owner" ;;
+  "for-each-ref "*|"rev-parse --verify") printf '%040d\\n' 0 | tr 0 "$(cat owner)" ;;
+  "ls-tree -rlz") printf '100644 blob ${"b".repeat(40)} 500\\tproof.antt\\0' ;;
+  "cat-file blob") cat "$(dirname "$0")/$(cat owner).antt" ;;
+  *) exec /usr/bin/git "$@" ;;
+esac
+`, { mode: 0o755 });
+  function scan(locations: number) {
+    const result = runTool(cwd, "--import", "./mock.mjs", "tools/collect.mts", "--weekly");
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, new RegExp("Harvest complete additional locations " + locations));
+    assert.equal(records(queue).length, count + 2);
+    assert.deepEqual(readFileSync(digests), proofs);
+    return readFileSync(queue);
+  }
+  const first = scan(4);
+  assert.deepEqual(first.subarray(0, prefix.length), prefix);
+  assert.deepEqual(scan(0), first);
 });

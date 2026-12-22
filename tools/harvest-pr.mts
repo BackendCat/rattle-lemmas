@@ -1,4 +1,4 @@
-import { additions, committed } from "./append-only.mts";
+import { additions, committed, recordAdditions } from "./append-only.mts";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { Queued } from "./candidates.mts";
@@ -13,7 +13,7 @@ const { scan, families, outcomes } = readJson<{
   outcomes: { new: number; known: number };
 }>(join(root, path));
 const previous = JSON.parse(committed(path));
-const { rows: queue, added } = additions<Queued>("data/queue.json");
+const { rows: queue, added } = recordAdditions<Queued>("data/queue.jsonl");
 const { rows: witnesses, added: extra } = additions<Witness>("data/harvest-witnesses.json");
 const before = retirements.parse(JSON.parse(committed("data/review-retirements.json")));
 const after = readRetirements();

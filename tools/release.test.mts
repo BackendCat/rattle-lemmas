@@ -74,7 +74,7 @@ test("release examples and links follow the manifest without changing historical
   mkdirSync(join(cwd, "docs"));
   const install = join(cwd, "docs/USING.md");
   writeFileSync(install, "npm install rattle-lemmas@0.1.1");
-  const text = "npx -y rattle-lemmas find length take\n" + link + "a".repeat(40) + "/data/queue.json";
+  const text = "npx -y rattle-lemmas find length take\n" + link + "a".repeat(40) + "/data/queue.jsonl";
   for (const file of ["README.md", "skill/SKILL.md"]) writeFileSync(join(cwd, file), text);
   checkReleasePins(cwd);
   for (const file of ["README.md", "skill/SKILL.md"]) {

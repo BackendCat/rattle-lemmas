@@ -4,10 +4,11 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writ
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test, { type TestContext } from "node:test";
+import { records, writeRecords } from "./jsonl.mts";
 import { root } from "./paths.mts";
 
-const queue = "data/queue.json";
-const proofs = "data/queue-proofs.json";
+const queue = "data/queue.jsonl";
+const proofs = "data/queue-proofs.jsonl";
 
 function repository(t: TestContext) {
   const directory = mkdtempSync(join(tmpdir(), "queue-"));
@@ -19,7 +20,7 @@ function repository(t: TestContext) {
   // Model a checkout at the tip of the remote default branch.
   git("symbolic-ref", "refs/remotes/origin/main", "HEAD");
   for (const file of ["package.json", "UPSTREAM", "tools/check-queue.mts", "tools/append-only.mts", "tools/paths.mts",
-    queue, proofs]) cpSync(join(root, file), join(cwd, file));
+    "tools/jsonl.mts", queue, proofs]) cpSync(join(root, file), join(cwd, file));
   symlinkSync(join(root, "node_modules"), join(cwd, "node_modules"), "dir");
   function commit(...files: string[]) {
     git("add", "tools", "package.json", "UPSTREAM", ...files);
@@ -42,7 +43,7 @@ test("a root commit has no parent baseline but still protects the working queue"
   commit(queue, proofs);
   const result = check();
   assert.equal(result.status, 0, result.stderr);
-  write(queue, "[]");
+  write(queue, "");
   assert.match(check().stderr, /Changed committed rows.*HEAD/);
 });
 
@@ -53,7 +54,7 @@ test("an all-zero push base means branch creation, an unavailable nonzero commit
   assert.equal(creation.status, 0, creation.stderr);
   assert.notEqual(check("b".repeat(40)).status, 0);
   assert.notEqual(check("HEAD").status, 0);
-  write(queue, "[]");
+  write(queue, "");
   assert.match(check("0".repeat(40)).stderr, /Changed committed rows.*HEAD/);
 });
 
@@ -81,11 +82,10 @@ test("a depth-one checkout explains that the guard needs full history", t => {
 });
 
 test("CI protects the committed queue prefix against HEAD, the first parent and the push base", t => {
-  const { commit, check, read, write } = repository(t);
+  const { cwd, commit, check, read, write } = repository(t);
   const base = commit(queue, proofs);
   const original = read(queue);
-  const appended = original.trimEnd().slice(0, -1) + ',{"fingerprint":"extra"}]';
-  write(queue, appended);
+  writeRecords(join(cwd, queue), [...records<object>(join(cwd, queue)), { fingerprint: "extra" }]);
   commit(queue);
   const result = check(base);
   assert.equal(result.status, 0, result.stderr);
@@ -93,37 +93,76 @@ test("CI protects the committed queue prefix against HEAD, the first parent and 
   assert.match(check(base).stderr, /Changed committed rows.*HEAD/);
   commit(queue);
   assert.match(check().stderr, /Changed committed rows/);
-  write(queue, original.replace(/"owners": [0-9]+/, '"owners": 1'));
+  write(queue, original.replace(/"owners":[0-9]+/, '"owners":0'));
   commit(queue);
   for (const revision of [base, undefined]) assert.match(check(revision).stderr, /Changed committed rows/);
 });
 
 test("the proof digest prefix is protected in the working copy and across commits", t => {
-  const { commit, check, read, write } = repository(t);
+  const { cwd, commit, check, read, write } = repository(t);
   const base = commit(queue, proofs);
   const original = read(proofs);
-  const [first] = Object.values<string[]>(JSON.parse(original));
-  write(proofs, original.replace(first[0], "0".repeat(64)));
-  assert.match(check(base).stderr, /Changed committed rows in data\/queue-proofs.json relative to HEAD/);
+  const [first] = records<{ proofs: string[] }>(join(cwd, proofs));
+  write(proofs, original.replace(first.proofs[0], "0".repeat(64)));
+  assert.match(check(base).stderr, /Changed committed rows in data\/queue-proofs.jsonl relative to HEAD/);
   commit(proofs);
   for (const revision of [base, undefined]) {
-    assert.match(check(revision).stderr, new RegExp("Changed committed rows in data/queue-proofs.json relative to " + base));
+    assert.match(check(revision).stderr, new RegExp("Changed committed rows in data/queue-proofs.jsonl relative to " + base));
   }
 });
 
 test("the proof file can be introduced and extended without rewriting or shadowing earlier entries", t => {
-  const { commit, check, read, write } = repository(t);
+  const { cwd, commit, check, read, write } = repository(t);
   const base = commit(queue);
   const original = read(proofs);
   commit(proofs);
   const introduced = check(base);
   assert.equal(introduced.status, 0, introduced.stderr);
-  const append = (key: string) => original.trimEnd().slice(0, -1) + ',\n  "' + key + '": ["' + "0".repeat(64) + '"]\n}\n';
-  write(proofs, append("0".repeat(64)));
+  const rows = records<{ fingerprint: string; proofs: string[] }>(join(cwd, proofs));
+  const extra = { fingerprint: "0".repeat(64), proofs: ["0".repeat(64)] };
+  writeRecords(join(cwd, proofs), [...rows, extra]);
   const extended = check();
   assert.equal(extended.status, 0, extended.stderr);
-  for (const invalid of [append(Object.keys(JSON.parse(original))[0]), original.replace("{", "{ "), "{}"]) {
+  for (const fingerprint of [rows[0].fingerprint, extra.fingerprint]) {
+    writeRecords(join(cwd, proofs), [...rows, extra, { ...extra, fingerprint }]);
+    assert.match(check().stderr, /queue-proofs.jsonl line \d+: Duplicate fingerprint/);
+  }
+  for (const invalid of [original.replace("{", "{ "), ""]) {
     write(proofs, invalid);
-    assert.match(check().stderr, /Changed committed rows in data\/queue-proofs.json/);
+    assert.match(check().stderr, /Changed committed rows in data\/queue-proofs.jsonl/);
+  }
+});
+
+test("the first conversion compares both the old queue array and the old proof map", t => {
+  const { cwd, commit, check, write, git } = repository(t);
+  const old = ["data/queue.json", "data/queue-proofs.json"];
+  const row = { fingerprint: "first", owners: 2 };
+  const proof = { fingerprint: "first", proofs: ["one", "two"] };
+  write(old[0], JSON.stringify([row], null, 2));
+  write(old[1], JSON.stringify({ first: proof.proofs }, null, 2));
+  const base = commit(...old);
+  git("rm", ...old);
+  writeRecords(join(cwd, queue), [row, { fingerprint: "new" }]);
+  writeRecords(join(cwd, proofs), [proof]);
+  commit(queue, proofs);
+  const result = check(base);
+  assert.equal(result.status, 0, result.stderr);
+  writeRecords(join(cwd, queue), [{ ...row, owners: 1 }]);
+  commit(queue);
+  assert.match(check(base).stderr, new RegExp(queue + " relative to " + base));
+  writeRecords(join(cwd, queue), [row]);
+  writeRecords(join(cwd, proofs), [{ ...proof, proofs: ["two", "one"] }]);
+  commit(queue, proofs);
+  assert.match(check(base).stderr, new RegExp(proofs + " relative to " + base));
+});
+
+test("CI reports leftover JSON files even when untracked", t => {
+  const { cwd, commit, check, write } = repository(t);
+  commit(queue, proofs);
+  mkdirSync(join(cwd, "index"));
+  for (const file of ["data/queue.json", "data/queue-proofs.json", "data/families.json", "data/answers.json", "index/List.json"]) {
+    write(file, "[]");
+    assert.ok(check().stderr.includes("Remove obsolete " + file));
+    rmSync(join(cwd, file));
   }
 });

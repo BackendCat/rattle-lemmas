@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { retirements, type Retirement } from "./evidence.mts";
 import type { Candidate, Queued } from "./candidates.mts";
-import { records } from "./jsonl.mts";
+import { readRecords, records } from "./jsonl.mts";
 import { readJson, root } from "./paths.mts";
 import type { Source } from "./card.ts";
 import type { State } from "./state.mts";
@@ -29,11 +29,15 @@ export function witnessKey({ fingerprint, source, proof }: Witness) {
 }
 
 // Original queue rows are immutable and predate stored proof digests.
-let originalProofs: Record<string, string[]>;
+let originalProofs: Map<string, string[]>;
 export function queueWitnesses({ fingerprint, source, witnesses, proofs }: Queued): Witness[] {
   if (proofs === undefined) {
-    originalProofs ??= readJson(join(root, "data/queue-proofs.json"));
-    proofs = originalProofs[fingerprint];
+    if (!originalProofs) {
+      const path = join(root, "data/queue-proofs.jsonl");
+      const entries = readRecords<{ fingerprint: string; proofs: string[] }>(path, { unique: "fingerprint" });
+      originalProofs = new Map(Array.from(entries, ({ value }) => [value.fingerprint, value.proofs]));
+    }
+    proofs = originalProofs.get(fingerprint);
   }
   if (!Array.isArray(proofs) || proofs.length !== witnesses.length + 1) {
     throw new Error("Missing queue proof digests for " + fingerprint);
