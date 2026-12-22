@@ -64,9 +64,9 @@ test("the stdio server finds, identifies and explains how to import a lemma", as
   assert.equal(exact.cards[0].id, first.id);
   const guide = await call("how_to_import", { id: first.id });
   assert.equal(guide.import, first.import);
-  assert.deepEqual(guide.mount, { native: "antt/lib/native" });
+  assert.deepEqual(guide.mount, { native: "rattle/antt/lib/native" });
   assert.deepEqual(guide.project, {
-    mounts: { native: "antt/lib/native", std: "antt/lib" },
+    mounts: { native: "rattle/antt/lib/native", std: "rattle/antt/lib" },
     "native-extensions": ["nat"],
   });
 
@@ -121,7 +121,7 @@ test("the stdio server finds, identifies and explains how to import a lemma", as
   const registry = await call("how_to_import", { id: "elem.is_found" });
   assert.equal(registry.import, "from rattle_lemmas.Elem use is_found");
   assert.equal(registry.status, "accepted");
-  assert.deepEqual(registry.mount, { rattle_lemmas: "." });
+  assert.deepEqual(registry.mount, { rattle_lemmas: "../rattle-lemmas" });
   assert.match(String(registry.setup), /RATTLE_UPSTREAM/);
   assert.deepEqual(await call("how_to_import", { id: "family.1" }), registry);
 
@@ -134,7 +134,11 @@ test("the stdio server finds, identifies and explains how to import a lemma", as
     assert.equal(viaOriginal.status, "accepted");
   }
   assert.deepEqual(registry.project, {
-    mounts: { rattle_lemmas: ".", std: ".cache/upstream/antt/lib", native: ".cache/upstream/antt/lib/native" },
+    mounts: {
+      rattle_lemmas: "../rattle-lemmas",
+      std: "../rattle-lemmas/.cache/upstream/antt/lib",
+      native: "../rattle-lemmas/.cache/upstream/antt/lib/native",
+    },
     "native-extensions": ["nat"],
   });
 
