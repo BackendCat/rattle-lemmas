@@ -4,8 +4,10 @@ import { cpSync, mkdtempSync, rmSync, symlinkSync, writeFileSync, mkdirSync } fr
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test, { type TestContext } from "node:test";
+import type { Queued } from "./candidates.mts";
 import { readJson, root } from "./paths.mts";
-import { initial } from "./state.mts";
+import { reviewedAnswers } from "./review.mts";
+import { initial, record } from "./state.mts";
 
 function fixture(t: TestContext) {
   const cwd = mkdtempSync(join(tmpdir(), "harvest-"));
@@ -14,13 +16,13 @@ function fixture(t: TestContext) {
     cpSync(join(root, path), join(cwd, path), { recursive: true });
   }
   for (const path of ["index", "node_modules"]) symlinkSync(join(root, path), join(cwd, path), "dir");
+  mkdirSync(join(cwd, ".cache"));
+  writeFileSync(join(cwd, "UPSTREAM"), execFileSync("git", ["rev-parse", "HEAD"], { cwd: root }));
   return cwd;
 }
 
 test("a missing HEAD completes with pending reads while discovery errors stop the harvest", t => {
   const cwd = fixture(t);
-  mkdirSync(join(cwd, ".cache"));
-  writeFileSync(join(cwd, "UPSTREAM"), execFileSync("git", ["rev-parse", "HEAD"], { cwd: root }));
   const state = initial();
   state.pending = [{ repo: "a/gone", pushed: "2026-12-19T00:00:00Z" }];
   state.seen["a/gone"] = { commit: "a".repeat(40), pushed: "2026-12-18T00:00:00Z",
@@ -86,4 +88,30 @@ test("cache eviction and a corrupt latest run both recover the preceding main wo
     assert.match(result.stderr, /harvest-v2-6-1.*\n.*harvest-v2-5-1/);
     assert.deepEqual(readJson(cache), state);
   }
+});
+
+test("explicit review records the exact removal needed to reconcile an open proposal", t => {
+  const cwd = fixture(t);
+  const answers = reviewedAnswers();
+  const row = answers[0];
+  const state = initial();
+  state.discovered = true;
+  for (const { repo } of [row.source, ...row.witnesses]) {
+    record(state, { repo, pushed: state.since }, { commit: null, files: 0, skipped: [], candidates: [] });
+  }
+  writeFileSync(join(cwd, ".cache/harvest.json"), JSON.stringify(state));
+  cpSync(join(cwd, "data"), join(cwd, ".cache/previous"), { recursive: true });
+  const run = (...args: string[]) => spawnSync(process.execPath, ["--import", "tsx", ...args], {
+    cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM: root },
+  });
+  const result = run("tools/collect.mts", "--review-remove", row.fingerprint);
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(readJson(join(cwd, "data/answers.json")), answers.slice(1));
+  assert.ok(!readJson<Queued[]>(join(cwd, "data/queue.json")).some(r => r.fingerprint === row.fingerprint));
+  const checked = run("tools/check-proposal.mts");
+  assert.equal(checked.status, 0, checked.stderr);
+  writeFileSync(join(cwd, "data/review-removals.json"), "[]");
+  const unrecorded = run("tools/check-proposal.mts");
+  assert.notEqual(unrecorded.status, 0);
+  assert.match(unrecorded.stderr, new RegExp("Unexplained removals.*" + row.fingerprint));
 });

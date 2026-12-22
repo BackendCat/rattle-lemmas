@@ -12,7 +12,8 @@ const scan = { commit: "a", files: 1, candidates: [], skipped: [] };
 
 test("cold, failed and successive capped harvests retain all reviewed answers", () => {
   const state = initial();
-  assert.equal(reviewed.length, 200);
+  const keys = new Set(reviewed.map(row => row.fingerprint));
+  assert.equal(keys.size, reviewed.length);
   let rows = mergeHarvest([], [], reviewed);
   assert.equal(rows.length, reviewed.length);
   assert.ok(!rows.some(r => r.answer));
@@ -24,7 +25,7 @@ test("cold, failed and successive capped harvests retain all reviewed answers", 
   assert.throws(() => removeReviewed(state, [], reviewed, key), /complete/);
   for (const push of [...state.pending]) {
     rows = mergeHarvest(rows, prior.slice(0, 10), reviewed);
-    assert.equal(rows.filter(r => reviewed.some(a => a.fingerprint === r.fingerprint)).length, 200);
+    assert.deepEqual(new Set(rows.map(row => row.fingerprint).filter(key => keys.has(key))), keys);
     record(state, push, scan);
   }
   assert.throws(() => removeReviewed(state, [], reviewed, key), /complete/);
