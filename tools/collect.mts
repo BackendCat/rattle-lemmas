@@ -3,12 +3,13 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { group, type Queued } from "./candidates.mts";
+import { validateState } from "./checkpoint.mts";
 import { cloneAndScan, scanTree, type Scan } from "./corpus.mts";
 import { discover, github, ReadFailure, stamp, validateRepo, type Push } from "./github.mts";
 import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts";
 import { readIndex } from "./query.mts";
 import { answersPath, mergeHarvest, removalsPath, removeReviewed, reviewedAnswers } from "./review.mts";
-import { failedRead, initial, record, scanResult, schedule, upgradeState, type State } from "./state.mts";
+import { failedRead, initial, record, scanResult, schedule } from "./state.mts";
 
 const { values } = parseArgs({ options: {
   "review-remove": { type: "string" }, seed: { type: "string" }, landscape: { type: "string" }, retry: { type: "string", multiple: true },
@@ -16,7 +17,7 @@ const { values } = parseArgs({ options: {
 const cache = join(root, ".cache/harvest.json");
 const queue = join(root, "data/queue.json");
 mkdirSync(join(root, ".cache"), { recursive: true });
-const state = existsSync(cache) ? upgradeState(readJson<State>(cache)) : initial();
+const state = existsSync(cache) ? validateState(readJson(cache)) : initial();
 const cards = readIndex();
 const prior = existsSync(queue) ? readJson<Queued[]>(queue) : [];
 
@@ -148,6 +149,7 @@ for (const status of ["new", "upstream", "registry", "tactic", "link-only"]) {
 for (const reason of new Set(updated.flatMap(row => row.skipped.map(file => file.reason)))) {
   console.log(reason, updated.flatMap(row => row.skipped).filter(file => file.reason === reason).length);
 }
+write(cache, validateState(state));
 const result = scanResult(state);
 write(join(root, ".cache/harvest-result.json"), result);
 console.log("Harvest", result.outcome, "quarantined", result.quarantined);

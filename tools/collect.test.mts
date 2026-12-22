@@ -36,4 +36,8 @@ test("a missing HEAD completes with pending reads while discovery errors stop th
   const fatal = run("yes");
   assert.notEqual(fatal.status, 0);
   assert.match(fatal.stderr, /GitHub HTTP 404/);
+  writeFileSync(join(cwd, ".cache/harvest.json"), '{"licenceVersion":1}');
+  const invalid = run();
+  assert.notEqual(invalid.status, 0);
+  assert.match(invalid.stderr, /ZodError/);
 });
