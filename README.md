@@ -83,11 +83,14 @@ Claude is in [skill/SKILL.md](skill/SKILL.md).
 
 ## Using a registry lemma in a Rattle crate
 
-See [Registry imports](docs/INDEX.md#registry-imports): which mount a module
-needs, and how a crate's `proofs/Lib.antt` imports a lemma, either into
-`default_tactic` for every goal or as a hint for one goal. Modules that build
-on Rattle's core specs (`Bits`, `Compare`, `Decimal`, `Endian`, `List`, `Nat`,
-`Prelude`) need the generated project's mounts.
+[docs/USING.md](docs/USING.md) walks through it with a real crate: copy the
+module into a small `antt_library`, pass it to `rattle_logic`, and import the
+lemma in `proofs/Lib.antt`, either into `default_tactic` for every goal or as
+a hint for one goal. The recipe was built with the Rattle compiler at the
+pinned revision. It works for the modules that build only on the standard
+library (`Bool`, `Bytes`, `Elem`, `Lookup`, `Powers`, `Slice`). The others build
+on Rattle's core specs and do not load in a crate yet. They work from a
+standalone AnTT project ([Registry imports](docs/INDEX.md#registry-imports)).
 
 ## How the answers are checked
 
@@ -123,6 +126,8 @@ GitHub; it never opens issues, pull requests or comments.
 
 - Pinned to one upstream revision. A new Rattle release means a re-check.
 - AnTT runs on x86-64 Linux only, like Rattle itself.
+- In a Rattle crate, only the standard-library modules load today
+  ([docs/USING.md](docs/USING.md#which-modules-can-be-copied)).
 - The index answers "has this been proved, and how do I use it". It does not
   search Mathlib or prove new goals.
 

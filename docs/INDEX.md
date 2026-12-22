@@ -122,6 +122,8 @@ set `RATTLE_CORE` to its core specs AnTT project directory during setup
 so both projects share definitions, particularly the Ordering datatype.
 Keep the generated project's own mounts. Check your project after importing.
 
+For a Rattle crate built with Bazel, see [USING.md](USING.md).
+
 ## Registry checks
 
 `antt check --no-cache src` must exit zero. The builder also runs

@@ -17,7 +17,8 @@ Compare the premises, conclusion and definitions with your goal. In MCP,
 
 Skip refused cards. An `inferred` route comes from exports. An `accepted`
 upstream route was imported by a checked proof line.
-Run the checker in your project. See [index notes](docs/INDEX.md) for setup.
+Run the checker in your project. See [index notes](docs/INDEX.md) for setup,
+and [docs/USING.md](docs/USING.md) for a Rattle crate built with Bazel.
 
 ## Working on this repo
 
