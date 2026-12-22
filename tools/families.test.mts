@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { writeSite } from "./site.mts";
 import { join } from "node:path";
 import test from "node:test";
 import { createShow } from "./guide.mts";
@@ -50,4 +53,17 @@ test("families retain reviewed links to replacements with different premises", (
     assert.equal(answer.related ?? answer.instead?.id, replacement.id);
   }
   assert.equal(links, 12);
+});
+
+test("family URLs resolve without duplicating the declaration in site listings", t => {
+  const dir = mkdtempSync(join(tmpdir(), "site-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const family = "family.51";
+  const target = show(family)!.id;
+  writeSite(dir, [family, target].map(id => cards.find(c => c.id === id)!));
+  const api = join(dir, "api/v1");
+  assert.deepEqual(readJson(join(api, "lemma", family + ".json")), show(family));
+  const { results } = readJson<{ results: { id: string; evidence?: unknown }[] }>(join(api, "kind/rattle-lemmas.json"));
+  assert.deepEqual(results.map(row => row.id), [target]);
+  assert.equal(results[0].evidence, undefined);
 });

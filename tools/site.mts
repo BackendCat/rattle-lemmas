@@ -24,11 +24,13 @@ export function writeSite(directory: string, cards: Lemma[]) {
     writeFileSync(join(directory, path), JSON.stringify(value) + "\n");
   }
   for (const card of cards) {
-    const row = listing(resolve(card));
+    const resolved = resolve(card);
+    write("api/v1/lemma/" + slug(card.id) + ".json", show(card.id));
+    if (resolved.evidence) continue;
+    const row = listing(resolved);
     const rows = kinds.get(row.kind) ?? [];
     rows.push(row);
     kinds.set(row.kind, rows);
-    write("api/v1/lemma/" + slug(card.id) + ".json", show(card.id));
   }
   for (const [kind, results] of kinds) write("api/v1/kind/" + kind + ".json", envelope(release, results));
   write("redirects.json", Object.fromEntries(renames.map(r => [slug(r.old), slug(r.new)])));

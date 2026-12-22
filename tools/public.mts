@@ -85,7 +85,7 @@ function outputs() {
     const resolved = resolve(card);
     const alias = notice(card.id === "library" ? { old: "old", new: card.id, version: "0.1.1" } : undefined);
     observe("show", { ...show(card.id), ...alias });
-    observe("kind", envelope(release, [listing(resolved)]));
+    if (!resolved.evidence) observe("kind", envelope(release, [listing(resolved)]));
     for (const input of [{ name: "a" }, { statement: "Bool" }, { names: ["a"] }, { statement: "Nat" }]) {
       const hit = result({ ...card, match: input.names ? "names" : "exact" }, input, resolved);
       observe("find", searchOutput(release, input, [{ ...hit, ...alias }]));
