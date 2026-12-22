@@ -36,6 +36,7 @@ test("errors identify the damaged line and iteration can stop before it", t => {
 test("a failed write leaves the previous file intact and no temporary file", t => {
   const file = fixture(t);
   writeRecords(file, [{ id: 1 }]);
+  assert.throws(() => writeRecords(file, [], { keep: 2 }), /Short record prefix/);
   assert.throws(() => writeRecords(file, [{ id: 2 }, { id: 3n }]), /BigInt/);
   assert.deepEqual(records(file), [{ id: 1 }]);
   assert.deepEqual(readdirSync(join(file, "..")), ["rows.jsonl"]);

@@ -74,7 +74,8 @@ if (key !== undefined) {
   } else {
     requireComplete(state, row, saved);
     const { added } = recordAdditions("data/queue.jsonl");
-    if (prior.indexOf(row) < prior.length - added) throw new Error("Cannot replace a committed queue row");
+    const keep = prior.indexOf(row);
+    if (keep < prior.length - added) throw new Error("Cannot replace a committed queue row");
     const current = families().find(r => r.fingerprint === key);
     if (!current || reviewed.some(r => r.fingerprint === key) || promotions.some(r => r.fingerprint === key)) {
       throw new Error("Expected an unreviewed live family");
@@ -100,7 +101,7 @@ if (key !== undefined) {
     const witnesses = retained.concat(displaced);
     checkLocations([], rows, witnesses);
     if (retained.length !== saved.length || displaced.length) write(witnessesPath, witnesses, 2);
-    writeRecords(queue, rows);
+    writeRecords(queue, rows.slice(keep), { keep });
   }
   process.exit(0);
 }
@@ -216,7 +217,7 @@ if (proposal.revived.length) {
   write(retirementsPath, proposal.retirements, 2);
   console.log("Revived families for review:", proposal.revived.join(", "));
 }
-if (rows.length > prior.length) writeRecords(queue, rows);
+if (rows.length > prior.length) writeRecords(queue, rows.slice(prior.length), { keep: prior.length });
 if (witnesses.length > saved.length) write(witnessesPath, witnesses, 2);
 write(join(root, ".cache/harvest-review.json"), evidence, 2);
 console.log({ seen: batch.length, changed: updated.length, unchanged, reused, cloned, failures: failures.length,

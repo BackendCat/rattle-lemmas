@@ -64,11 +64,19 @@ export function records<T>(path: string, options?: Options): T[] {
   return Array.from(readRecords<T>(path, options), row => row.value);
 }
 
-export function writeRecords(path: string, rows: Iterable<object>) {
+export function writeRecords(path: string, rows: Iterable<object>, { keep = 0 } = {}) {
   const temporary = path + "." + randomUUID();
   const fd = openSync(temporary, "wx");
   try {
     try {
+      // Preserve the original spelling of committed lines, including escapes.
+      if (keep) {
+        for (const { text } of readRecords(path)) {
+          writeFileSync(fd, text + "\n");
+          if (--keep === 0) break;
+        }
+        if (keep) throw new Error("Short record prefix in " + path);
+      }
       for (const row of rows) writeFileSync(fd, JSON.stringify(row) + "\n");
     } finally {
       closeSync(fd);

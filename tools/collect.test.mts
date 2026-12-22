@@ -793,6 +793,8 @@ test("two weekly scans append new lines once and preserve all earlier queue and 
   cpSync(join(root, "data"), join(cwd, "data"), { recursive: true });
   const queue = join(cwd, "data/queue.jsonl");
   const digests = join(cwd, "data/queue-proofs.jsonl");
+  // Valid existing JSONL may have whitespace that reserialization would discard.
+  writeFileSync(queue, readFileSync(queue, "utf8").replace("{", "{ "));
   const prefix = readFileSync(queue);
   const proofs = readFileSync(digests);
   const count = records(queue).length;

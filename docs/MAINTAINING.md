@@ -71,7 +71,9 @@ keep their JSON format.
 `readRecords(path, { count })` yields each parsed value and its original
 line text. Read to the end to verify the count. Use `records` when the
 caller needs an array. `writeRecords(path, rows)` takes an iterable and
-renames a temporary file into place after the last write.
+renames a temporary file into place after the last write. To preserve
+the first n lines byte for byte, use `writeRecords(path, suffix, { keep: n })`
+with just the rows that follow them.
 
 The reader reports the file and line for malformed data or a missing
 final LF. A cut exactly between records can leave valid JSONL. Search
