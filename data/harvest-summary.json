@@ -1,27 +1,27 @@
 {
   "scan": {
-    "through": "2026-12-21T20:00:44Z",
-    "repositoriesSeen": 1373,
-    "pending": 16,
-    "baselineFingerprints": 180
+    "through": "2026-12-22T04:47:27Z",
+    "repositoriesSeen": 1401,
+    "pending": 99,
+    "baselineFingerprints": 0
   },
   "originalFamilies": 212,
-  "families": 292,
+  "families": 588,
   "outcomes": {
     "tactic": 99,
-    "upstream": 109,
-    "registry": 47,
-    "link-only": 37,
-    "new": 0
+    "upstream": 143,
+    "registry": 66,
+    "link-only": 75,
+    "new": 205
   },
   "upstream": {
     "applications": 86,
-    "public": 8,
-    "hidden": 15
+    "public": 29,
+    "hidden": 28
   },
   "registry": {
     "applications": 15,
     "promotions": 29,
-    "direct": 3
+    "direct": 22
   }
 }
