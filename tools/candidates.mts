@@ -17,7 +17,9 @@ export interface Queued {
   owners: number;
   witnesses: Source[];
   source: Source;
-  status: "new" | "registry" | "upstream" | "link-only" | "tactic";
+  family?: string;
+  target?: string;
+  status: "new" | "known" | "registry" | "upstream" | "link-only" | "tactic";
   answer?: Recipe;
 }
 
@@ -108,7 +110,8 @@ function compare(a: Candidate, b: Candidate) {
     (left < right ? -1 : left > right ? 1 : x.line - y.line);
 }
 
-export function group(candidates: Candidate[], cards: Lemma[]): Queued[] {
+export function group(candidates: Candidate[], cards: Lemma[], baseline = new Set<string>()): Queued[] {
+  const links = new Map(cards.flatMap(c => "witness" in c ? [[c.fingerprint, c] as const] : []));
   const registry = new Set(cards.filter(c => c.home === "registry" && !("proof" in c)).map(c => c.fingerprint));
   const upstream = new Set(cards.filter(c => "path" in c).map(c => c.fingerprint));
   const families = new Map<string, Candidate[]>();
@@ -122,10 +125,15 @@ export function group(candidates: Candidate[], cards: Lemma[]): Queued[] {
     const owners = new Set(rows.map(c => c.source.repo.split("/")[0].toLowerCase())).size;
     if (owners < 2 || new Set(rows.map(c => c.proof)).size < 2) continue;
     const { source, statement } = rows.sort(compare)[0];
+    const link = links.get(fingerprint);
     const status = registry.has(fingerprint) ? "registry" : upstream.has(fingerprint) ? "upstream" :
-      statement ? "new" : "link-only";
+      link || baseline.has(fingerprint) ? "known" : statement ? "new" : "link-only";
     const witnesses = rows.slice(1).map(row => row.source);
     const row: Queued = { fingerprint, statement, owners, source, witnesses, status };
+    if (link && status === "known") {
+      row.family = link.id;
+      row.target = link.registry ?? ("match" in link ? link.match : undefined);
+    }
     queue.push(row);
   }
   return queue.sort((a, b) => b.owners - a.owners || (a.fingerprint < b.fingerprint ? -1 : 1));

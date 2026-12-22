@@ -6,7 +6,7 @@ const path = "data/harvest-summary.json";
 const { scan, families, outcomes } = readJson<{
   scan: { repositoriesSeen: number; pending: number; quarantined?: number };
   families: number;
-  outcomes: { new: number };
+  outcomes: { new: number; known: number };
 }>(join(root, path));
 const previous = JSON.parse(execFileSync("git", ["show", "HEAD:" + path], { cwd: root, encoding: "utf8" }));
 const { GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID, GITHUB_RUN_ATTEMPT } = process.env;
@@ -19,6 +19,7 @@ console.log(`| Harvest | Count |
 | Repositories seen | ${scan.repositoriesSeen} |
 | Pending reads | ${scan.pending} |
 | Families added this run | ${families - previous.families} |
+| Baseline or family matches | ${outcomes.known} |
 | Families with status \`new\` | ${outcomes.new} |
 
 [The harvest run](${run}) passed \`npm run ci\` on these changes, including the installed package test.

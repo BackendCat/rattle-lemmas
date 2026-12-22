@@ -9,7 +9,7 @@ import { discover, github, ReadFailure, stamp, validateRepo, type Push } from ".
 import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts";
 import { readIndex } from "./query.mts";
 import { answersPath, mergeHarvest, removalsPath, removeReviewed, reviewedAnswers } from "./review.mts";
-import { failedRead, initial, record, scanResult, schedule } from "./state.mts";
+import { failedRead, initial, record, reviewedBaseline, scanResult, schedule } from "./state.mts";
 
 const { values } = parseArgs({ options: {
   "review-remove": { type: "string" }, seed: { type: "string" }, landscape: { type: "string" }, retry: { type: "string", multiple: true },
@@ -18,6 +18,7 @@ const cache = join(root, ".cache/harvest.json");
 const queue = join(root, "data/queue.json");
 mkdirSync(join(root, ".cache"), { recursive: true });
 const state = existsSync(cache) ? validateState(readJson(cache)) : initial();
+state.baseline = [...new Set([...reviewedBaseline, ...state.baseline])];
 const cards = readIndex();
 const prior = existsSync(queue) ? readJson<Queued[]>(queue) : [];
 
@@ -31,7 +32,7 @@ verifyCheckout();
 const tree = execFileSync("git", ["ls-tree", "-rz", upstream], { cwd: checkout, encoding: "utf8", maxBuffer: 64 << 20 });
 const pinned = new Set(tree.split("\0").filter(line => line.endsWith(".antt")).map(line => line.slice(12, line.indexOf("\t"))));
 function families() {
-  return group(Object.values(state.seen).flatMap(row => row.candidates), cards);
+  return group(Object.values(state.seen).flatMap(row => row.candidates), cards, new Set(state.baseline));
 }
 
 const reviewed = reviewedAnswers();
@@ -130,10 +131,9 @@ for (let i = 0; i < batch.length; i += 2) {
   write(cache, state);
   if ((i + pair.length) % 20 === 0) console.log(i + pair.length, "of", batch.length);
 }
-const baseline = new Set(state.baseline);
 const found = families();
 const previous = process.env.HARVEST_PREVIOUS ? readJson<Queued[]>(process.env.HARVEST_PREVIOUS) : [];
-const proposed = mergeHarvest(prior, found.filter(row => !baseline.has(row.fingerprint)), reviewed, reads);
+const proposed = mergeHarvest(prior, found, reviewed, reads);
 const included = new Set(proposed.map(row => row.fingerprint));
 const rows = mergeHarvest(previous.filter(row => included.has(row.fingerprint)), proposed, reviewed, reads);
 const current = new Set(found.map(row => row.fingerprint));
@@ -143,7 +143,7 @@ write(queue, rows, 2);
 console.log({ seen: batch.length, changed: updated.length, unchanged, reused, cloned, failures: failures.length,
   pending: state.pending.length, files: updated.reduce((n, r) => n + r.files, 0),
   candidates: updated.reduce((n, r) => n + r.candidates.length, 0), families: rows.length });
-for (const status of ["new", "upstream", "registry", "tactic", "link-only"]) {
+for (const status of ["new", "known", "upstream", "registry", "tactic", "link-only"]) {
   console.log(status, rows.filter(row => row.status === status).length);
 }
 for (const reason of new Set(updated.flatMap(row => row.skipped.map(file => file.reason)))) {

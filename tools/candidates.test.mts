@@ -6,6 +6,7 @@ import { signature } from "./card.ts";
 import { extract, group, parseFile } from "./candidates.mts";
 import { classify, directoryLicences, fileLicence } from "./licence.mts";
 import { readIndex } from "./query.mts";
+import { initial } from "./state.mts";
 
 function example(owner: string, licence: string | null, proof: string, variable = "n") {
   const parsed = parseFile(Buffer.from([
@@ -168,4 +169,20 @@ test("the nearest directory wins and SPDX cannot override ambiguous or conflicti
   for (const fallback of [null, "custom", "Apache-2.0"]) assert.equal(fileLicence(tag, fallback), "custom");
   assert.equal(fileLicence(tag + tag, "MIT"), "custom");
   assert.equal(fileLicence(tag, "MIT"), "MIT");
+});
+
+test("cold harvests recognize baseline fingerprints and the registry link for family.78", () => {
+  const cards = readIndex();
+  const fingerprint = cards.find(c => c.id === "family.78")!.fingerprint;
+  assert.match(fingerprint, /^0aa002e9e668/);
+  const baseline = initial().baseline;
+  assert.equal(baseline.length, 180);
+  assert.ok(baseline.includes(fingerprint));
+  const copies = [example("a", "MIT", "refl"), example("b", "MIT", "grind")].map(c => ({ ...c, fingerprint }));
+  const [row] = group(copies, cards);
+  assert.equal(row.status, "known");
+  assert.equal(row.family, "family.78");
+  assert.equal(row.target, "slice.take-append-add");
+  assert.throws(() => select([row], fingerprint));
+  assert.equal(group(copies, [], new Set(baseline))[0].status, "known");
 });

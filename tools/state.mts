@@ -1,3 +1,5 @@
+import { join } from "node:path";
+import { readJson, root } from "./paths.mts";
 import type { Scan } from "./corpus.mts";
 import { stamp, type Push } from "./github.mts";
 
@@ -15,8 +17,10 @@ export interface State {
   baseline: string[];
 }
 
+export const reviewedBaseline = readJson<string[]>(join(root, "data/harvest-baseline.json"));
+
 export function initial(): State {
-  return { licenceVersion: 1, since: "2026-12-17T00:00:00Z", pending: [], seen: {}, baseline: [] };
+  return { licenceVersion: 1, since: "2026-12-17T00:00:00Z", pending: [], seen: {}, baseline: [...reviewedBaseline] };
 }
 
 export function schedule(state: State, pushes: Push[], until: string) {
