@@ -3,11 +3,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 import { answerCard, scratchModule, reviewedId } from "./answers.mts";
-import type { Queued } from "./candidates.mts";
+import { reviewedAnswers } from "./review.mts";
 import { readJson, root } from "./paths.mts";
 import { createQuery, createSearch, readAllCards } from "./query.mts";
 
-const queue = readJson<Queued[]>(join(root, "data/answers.json"));
+const queue = reviewedAnswers();
 const index = readAllCards();
 const targets = new Map(index.filter(c => "path" in c || "family" in c).map(c => [c.id, c]));
 

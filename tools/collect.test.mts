@@ -11,6 +11,7 @@ import { answerCard, reviewedId, scratchModule } from "./answers.mts";
 import { promoted } from "./index-ecosystem.mts";
 import { readAllCards } from "./query.mts";
 import { group, type Queued } from "./candidates.mts";
+import { writeRecords } from "./jsonl.mts";
 import { readJson, root } from "./paths.mts";
 import { propose, queueWitnesses, reviewedAnswers, witnessKey, type Witness } from "./review.mts";
 import { initial, record, reviewedBaseline } from "./state.mts";
@@ -37,10 +38,11 @@ function fixture(t: TestContext, answer = tactic) {
   for (const path of ["index", "node_modules"]) symlinkSync(join(root, path), join(cwd, path), "dir");
   mkdirSync(join(cwd, ".cache"));
   mkdirSync(join(cwd, "data"));
-  for (const file of ["families", "harvest-baseline", "queue-proofs"]) {
-    cpSync(join(root, "data", file + ".json"), join(cwd, "data", file + ".json"));
+  for (const file of ["families.jsonl", "harvest-baseline.json", "queue-proofs.json"]) {
+    cpSync(join(root, "data", file), join(cwd, "data", file));
   }
-  const data = { answers: [answer], queue: [answer, declaration], promoted: [promotion],
+  writeRecords(join(cwd, "data/answers.jsonl"), [answer]);
+  const data = { queue: [answer, declaration], promoted: [promotion],
     "harvest-witnesses": [], "review-retirements": [],
     "harvest-summary": { scan: { repositoriesSeen: 0, pending: 0, missed: 0 }, families: 2, outcomes: {} } };
   for (const [file, value] of Object.entries(data)) {
@@ -270,8 +272,8 @@ test("retirement keeps evidence, rejects promoted or live families without write
   }
   const cache = join(cwd, ".cache/harvest.json");
   const retired = join(cwd, "data/review-retirements.json");
-  const snapshot = () => ["queue", "answers", "harvest-witnesses", "harvest-summary", "promoted"]
-    .map(file => readFileSync(join(cwd, "data", file + ".json"), "utf8"));
+  const snapshot = () => ["queue.json", "answers.jsonl", "harvest-witnesses.json", "harvest-summary.json", "promoted.json"]
+    .map(file => readFileSync(join(cwd, "data", file), "utf8"));
   writeFileSync(cache, JSON.stringify(state));
   const before = snapshot();
   const run = (...args: string[]) => spawnSync(process.execPath, ["--import", "tsx", ...args], {

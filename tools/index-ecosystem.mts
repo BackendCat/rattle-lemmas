@@ -1,5 +1,6 @@
 import { join } from "node:path";
 import { ownerCount, type Family, type Signature, type Source, type Upstream } from "./card.ts";
+import { records } from "./jsonl.mts";
 import { readJson, root, upstream } from "./paths.mts";
 
 export interface Snapshot extends Signature {
@@ -12,7 +13,7 @@ export interface Snapshot extends Signature {
 }
 
 export function readSnapshot(): Snapshot[] {
-  return readJson(join(root, "data/families.json"));
+  return records(join(root, "data/families.jsonl"), { unique: "id" });
 }
 
 export function areaOf(names: string[]): string {

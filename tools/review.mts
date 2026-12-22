@@ -1,11 +1,11 @@
 import { join } from "node:path";
 import { retirements, type Retirement } from "./evidence.mts";
 import type { Candidate, Queued } from "./candidates.mts";
+import { records } from "./jsonl.mts";
 import { readJson, root } from "./paths.mts";
 import type { Source } from "./card.ts";
 import type { State } from "./state.mts";
 
-export const answersPath = join(root, "data/answers.json");
 export const retirementsPath = join(root, "data/review-retirements.json");
 export function readRetirements(): Retirement[] {
   return retirements.parse(readJson(retirementsPath));
@@ -15,7 +15,7 @@ export const witnessesPath = join(root, "data/harvest-witnesses.json");
 export type Witness = Pick<Candidate, "fingerprint" | "source" | "proof">;
 
 export function reviewedAnswers(): Queued[] {
-  return readJson(answersPath);
+  return records(join(root, "data/answers.jsonl"), { unique: "fingerprint" });
 }
 
 export function sourceLocation(source: Source) {
