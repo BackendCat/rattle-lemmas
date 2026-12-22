@@ -40,13 +40,17 @@ ${cli.filter(([, , scope]) => scope !== "command").map(([name, , , text]) => "  
 
 Exit codes: ${exits.map((text, code) => code + " " + text).join(", ")}`;
 
-function format(item: ReturnType<typeof fields> & { examples: string[]; renamedFrom?: string }) {
+function format(item: ReturnType<typeof fields> & { examples: string[]; renamedFrom?: string; importFile?: string; moduleParameters?: string }) {
   const { id, kind, checked, statement, imports, examples, instead, evidence, related } = item;
+  const file = item.importFile;
   const note = checked ? ", checked" : kind === "rattle" ? ", import" : ", no public import";
   return [...(item.renamedFrom ? [item.renamedFrom + " was renamed to " + id + "."] : []),
     id + "   " + kind + note,
     ...(kind === "tactic" && examples.length ? [] : ["  " + (statement ?? "See the source for the statement.")]),
-    ...(evidence?.application ? [] : examples.length ? examples.map(text => "\n" + text) : imports.map(line => "  " + line)),
+    ...(file ? ["\nSave as src/Lib.antt in project Consumer\n" + file] : []),
+    ...(evidence?.application ? [] : examples.length ? examples.map(text => "\n" + text) :
+      file ? [] : imports.map(line => "  " + line)),
+    ...(item.moduleParameters && !file ? ["  Needs module parameters " + item.moduleParameters] : []),
     ...(instead ? ["  Use " + instead.id + " instead.", ...(instead.statement ? ["  " + instead.statement] : []),
       ...(instead.id.startsWith("tactic.") ? [] : instead.imports.map(line => "  " + line))] : []),
     ...(related && "steps" in item ? ["  Related proof: " + related] : []),
@@ -129,7 +133,8 @@ export async function main([token, ...args]: string[]) {
     const absent = input.names.filter(word => !results.some(r => r.statement?.includes(word)));
     if (absent.length) console.log("None of these statements contains " + absent.map(word => JSON.stringify(word)).join(" or ") + ".\n");
   }
-  console.log(results.map(format).join("\n\n"));
+  const show = createShow(cards);
+  console.log(results.map(hit => format({ ...hit, moduleParameters: show(hit.id)?.moduleParameters })).join("\n\n"));
   const first = results[0];
   const labelForShow = first.related ? "Related proof" : first.imports.length || first.instead ? "Project settings" : "Sources";
   const id = first.related ?? first.evidence?.id ?? first.id;

@@ -66,7 +66,9 @@ function outputs() {
   const location = { module: "A", path: source.path, line: 1 };
   const route = { publicRoute: { module: "A", name: "a" }, imports: ["from Rattle.std.specs.Lemmas.Fs use a"],
     mount: { "Rattle.std": "std" } };
+  const context = { moduleParameters: "{l}", importFile: "mod Consumer {l} where\nfrom A {l} use a" };
   const cards: Lemma[] = [
+    { ...common, ...location, ...route, ...context, id: "parameterized", kind: "rattle" },
     { ...common, ...location, ...route, id: "public", kind: "rattle" },
     { ...common, ...location, id: "hidden", kind: "rattle-private" },
     { ...common, ...location, ...route, id: "library", kind: "rattle-lemmas", family: "family" },

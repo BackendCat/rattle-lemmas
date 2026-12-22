@@ -92,3 +92,18 @@ test("resolved and link-only families put the selected witness first", () => {
   }
   assert.equal(kinds.size, 2);
 });
+
+test("parameterized imports include their module context through every lookup", () => {
+  const declaration = show("family.17")!.id;
+  for (const id of ["family.17", declaration, "solver_examples.Casts.nat-sub"]) {
+    const item = show(id)!;
+    const hit = search({ name: id }).results[0];
+    assert.ok(item.moduleParameters, id);
+    assert.deepEqual(hit.imports, item.imports);
+    assert.ok(item.importFile!.includes("mod Consumer " + item.moduleParameters + " where"));
+    assert.ok(item.importFile!.includes(item.imports[0]));
+  }
+  assert.match(show("solver_examples.Casts.nat-sub")!.importFile!, /^from .* use .+\n/);
+  assert.equal(show("native.List.drop-drop")!.importFile, undefined);
+  assert.equal(show("native.List.drop-drop")!.moduleParameters, undefined);
+});

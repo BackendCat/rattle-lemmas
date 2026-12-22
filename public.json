@@ -527,6 +527,8 @@
     "show.statement": "null|string",
     "show.imports": "array",
     "show.imports[]": "string",
+    "show.moduleParameters": "string?",
+    "show.importFile": "string?",
     "show.examples": "array",
     "show.exampleSources": "array",
     "show.uses": "array",

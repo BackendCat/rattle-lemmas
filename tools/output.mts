@@ -27,6 +27,8 @@ function sources(card: Lemma | Answer) {
   return list;
 }
 
+type WithContext = Lemma & { moduleParameters?: string; importFile?: string };
+
 export function fields({ card, evidence, copy, related }: Resolution) {
   const { id, name, kind, statement } = card;
   const imports = card.imports ?? [];
@@ -62,10 +64,11 @@ export function listing(resolved: Resolution, use?: Answer) {
 
 export function detail({ version, rattle }: Release, resolved: Resolution) {
   const { card } = resolved;
+  const { moduleParameters, importFile }: WithContext = card;
   const proofs = resolved.evidence ? [] : card.kind === "tactic" ? [card] : "applications" in card ? card.applications ?? [] : [];
   const exampleSources = proofs.map(proof => ({
     ...(proof.copiedFrom && { copiedFrom: proof.copiedFrom }), sources: sources(proof),
   }));
-  return { version, rattle, ...fields(resolved), examples: proofs.map(example), exampleSources,
+  return { version, rattle, ...fields(resolved), ...(importFile && { moduleParameters, importFile }), examples: proofs.map(example), exampleSources,
     uses: card.names, sources: sources(card) };
 }

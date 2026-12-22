@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSyn
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { prepareSpecs } from "./setup.mts";
-import { indexUpstream } from "./index-upstream.mts";
+import type { indexUpstream } from "./index-upstream.mts";
 import { tokens, type Family, type Upstream } from "./card.ts";
 import { levelBinder, stripComments } from "./harvest.mts";
 import { checkout } from "./paths.mts";
@@ -66,6 +66,10 @@ function consumer(card: Upstream, parameters: string, name: string, imports?: st
     ...before, header, ...after, ...fixity, ...opened,
     alias(card.statement, "probe", card.publicRoute.name),
   ].join("\n");
+}
+
+export function importContext(card: Upstream, moduleParameters: string) {
+  return { moduleParameters, importFile: consumer(card, moduleParameters, "Consumer", card.imports) };
 }
 
 type Inventory = ReturnType<typeof indexUpstream>;
@@ -166,7 +170,6 @@ export async function auditInstalled(directory: string) {
   const { createShow }: typeof import("./guide.mts") = await import(join(dist, "guide.mjs"));
   const cards = readIndex();
   const show = createShow(cards);
-  const params = new Map([...indexUpstream().named].map(([card, args]) => [card.id, { card, args }]));
   const groups = new Map<string, { id: string; text: string }[]>();
   let imports = 0, examples = 0, parameterized = 0, applications = 0;
   for (const card of cards) {
@@ -175,14 +178,12 @@ export async function auditInstalled(directory: string) {
     if (!groups.has(key)) groups.set(key, []);
     const rows = groups.get(key)!;
     const id = card.id;
-    const module = params.get(item.id);
     if (item.imports.length) {
-      // Check just the import in its module context. The separate alias
-      // audit also brings the definitions in the theorem type into scope.
-      const text = module ? consumer(module.card, module.args, "C" + rows.length, item.imports) : item.imports.join("\n");
+      // Use the delivered file. Only rename the module for this batch.
+      const text = item.importFile?.replace(/^mod Consumer /m, "mod C" + rows.length + " ") ?? item.imports.join("\n");
       rows.push({ id, text });
       imports++;
-      if (module) parameterized++;
+      if (item.importFile) parameterized++;
     }
     if (item.instead?.imports.length) {
       rows.push({ id, text: item.instead.imports.join("\n") });

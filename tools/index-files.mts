@@ -1,7 +1,8 @@
+import { importContext } from "./audit-consumers.mts";
 import { writeRecords } from "./jsonl.mts";
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Answer, Family, Lemma, Recipe, Registry, Upstream } from "./card.ts";
+import type { Answer, Family, Lemma, Recipe, Registry } from "./card.ts";
 import type { indexUpstream } from "./index-upstream.mts";
 import { example } from "./output.mts";
 import { readJson, root, upstream } from "./paths.mts";
@@ -56,8 +57,9 @@ function markdown(areas: [string, Lemma[]][]): string {
   return lines.join("\n");
 }
 
-export function writeIndex(declarations: Upstream[], projects: ReturnType<typeof indexUpstream>["projects"],
-    reexports: Record<string, string>, families: Family[], registry: Registry[], answers: Answer[]) {
+export function writeIndex(inventory: ReturnType<typeof indexUpstream>, families: Family[], registry: Registry[], answers: Answer[]) {
+  const { cards: declarations, projects, named, reexports } = inventory;
+  for (const [card, params] of named) Object.assign(card, importContext(card, params));
   const targets = new Map([...declarations, ...registry].map(card => [card.id, card]));
   const cards: Lemma[] = [...declarations, ...families, ...registry];
   for (const answer of answers) {
