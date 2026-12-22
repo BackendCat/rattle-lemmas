@@ -219,8 +219,10 @@ of these commands with the full fingerprint.
 
 - `npm run harvest -- --review-update "$fingerprint"` replaces a newly
   appended row with the full scan's current choice before its first commit.
-  Committed rows and rows with reviewed recipes in
-  `data/answers.json` stay pinned.
+  Witnesses from earlier batches that now appear in the row leave
+  `data/harvest-witnesses.json`. Distinct proofs displaced by the update
+  stay there as additional evidence. Committed rows, committed witnesses
+  and families with a reviewed answer or promotion stay pinned.
 - `npm run harvest -- --review-retire "$fingerprint"` retires a family
   only after complete discovery, no outstanding lookups or reads, and no
   surviving witness, even a singleton. The command refuses to retire a

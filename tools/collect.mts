@@ -12,8 +12,8 @@ import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts"
 import { promoted } from "./index-ecosystem.mts";
 import { countOutcomes } from "./outcomes.mts";
 import { readAllCards } from "./query.mts";
-import { checkLocations, checkRetirementHeads, propose, readRetirements, retirementsPath, requireComplete,
-  reviewedAnswers, witnessesPath, type Witness } from "./review.mts";
+import { checkLocations, checkRetirementHeads, propose, queueWitnesses, readRetirements, retirementsPath, requireComplete,
+  reviewedAnswers, witnessesPath, witnessKey, type Witness } from "./review.mts";
 import { failedRead, initial, record, reviewedBaseline, scanResult, schedule } from "./state.mts";
 
 const { values: { "extraction-change": extractionChange, ...values } } = parseArgs({ options: {
@@ -74,8 +74,24 @@ if (key !== undefined) {
     const { added } = additions("data/queue.json");
     if (prior.indexOf(row) < prior.length - added) throw new Error("Cannot replace a committed queue row");
     const current = families().find(r => r.fingerprint === key);
-    if (!current || reviewed.some(r => r.fingerprint === key)) throw new Error("Expected an unreviewed live family");
-    write(queue, prior.map(r => r === row ? current : r), 2);
+    if (!current || reviewed.some(r => r.fingerprint === key) || promotions.some(r => r.fingerprint === key)) {
+      throw new Error("Expected an unreviewed live family");
+    }
+
+    // Earlier batches may already have saved some of the full scan's witnesses.
+    const included = new Set(queueWitnesses(current).map(witnessKey));
+    const { added: extra } = additions("data/harvest-witnesses.json");
+    const retained = saved.filter((witness, i) => {
+      if (!included.has(witnessKey(witness))) return true;
+      if (i < saved.length - extra) throw new Error("Cannot replace a committed harvest witness");
+      return false;
+    });
+    const displaced = queueWitnesses(row).filter(witness => !included.has(witnessKey(witness)));
+    const rows = prior.map(r => r === row ? current : r);
+    const witnesses = retained.concat(displaced);
+    checkLocations([], rows, witnesses);
+    if (retained.length !== saved.length || displaced.length) write(witnessesPath, witnesses, 2);
+    write(queue, rows, 2);
   }
   process.exit(0);
 }

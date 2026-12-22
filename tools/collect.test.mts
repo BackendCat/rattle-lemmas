@@ -10,9 +10,9 @@ import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
 import { answerCard, scratchModule } from "./answers.mts";
 import { promoted } from "./index-ecosystem.mts";
 import { readAllCards } from "./query.mts";
-import type { Queued } from "./candidates.mts";
+import { group, type Queued } from "./candidates.mts";
 import { readJson, root } from "./paths.mts";
-import { queueWitnesses, reviewedAnswers, type Witness } from "./review.mts";
+import { propose, queueWitnesses, reviewedAnswers, witnessKey, type Witness } from "./review.mts";
 import { initial, record, reviewedBaseline } from "./state.mts";
 
 const tactic = reviewedAnswers().find(row => row.answer?.name === "either")!;
@@ -51,7 +51,7 @@ function fixture(t: TestContext, answer = tactic) {
 
 function runTool(cwd: string, ...args: string[]) {
   return spawnSync(process.execPath, ["--import", "tsx", ...args], {
-    cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM: root, GITHUB_TOKEN: "fixture" },
+    cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM: root, GITHUB_TOKEN: "fixture", PATH: cwd + ":/usr/bin" },
   });
 }
 
@@ -207,7 +207,8 @@ function renderer(cwd: string) {
   const git = join(cwd, "git");
   mkdirSync(join(cwd, "base"));
   cpSync(join(cwd, "data"), join(cwd, "base/data"), { recursive: true });
-  writeFileSync(git, '#!/bin/sh\ncat "base/${2#HEAD:}"\n', { mode: 0o755 });
+  writeFileSync(git, '#!/bin/sh\nif [ "$1" = show ]; then cat "base/${2#HEAD:}"; else exec /usr/bin/git "$@"; fi\n',
+    { mode: 0o755 });
   return () => spawnSync(process.execPath, ["--import", "tsx", "tools/harvest-pr.mts"], {
     cwd, encoding: "utf8", env: { ...process.env, PATH: cwd + ":/usr/bin", REVIEW_URL: "https://example.org/evidence" },
   });
@@ -425,6 +426,67 @@ esac
   assert.deepEqual(readJson(path), saved);
   assert.deepEqual(readJson(join(cwd, ".cache/harvest-review.json")), []);
   assert.deepEqual(readFileSync(join(cwd, "data/queue.json")), before);
+});
+
+test("a multi-batch review keeps each witness once when the third owner becomes the selected source", t => {
+  const cwd = fixture(t);
+  cpSync(join(root, "data"), join(cwd, "data"), { recursive: true });
+  const queue = join(cwd, "data/queue.json");
+  const extras = join(cwd, "data/harvest-witnesses.json");
+  const write = (path: string, rows: unknown) => writeFileSync(path, JSON.stringify(rows, null, 2) + "\n");
+  const committed = readJson<Queued[]>(queue);
+  const unrelated = { ...queueWitnesses(tactic)[0], source: { ...tactic.source, repo: "extra/repo" } };
+  write(extras, [unrelated]);
+  const render = renderer(cwd);
+  const fingerprint = "f".repeat(64);
+  const state = initial();
+  state.discovered = true;
+  const owners = ["a", "b", "c"].map((owner, i) => ({
+    fingerprint, proof: owner.repeat(64), length: 3 - i, statement: "permitted",
+    source: { repo: owner + "/repo", commit: owner.repeat(40), path: "Test.antt", line: 1, licence: "MIT" },
+  }));
+  function batch(scan: typeof owners) {
+    for (const candidate of scan) {
+      const { repo, commit } = candidate.source;
+      record(state, { repo, pushed: state.since }, { commit, files: 1, skipped: [], candidates: [candidate] });
+    }
+    const proposal = propose(readJson(queue), readJson(extras), group(scan, []), scan);
+    write(queue, proposal.rows);
+    write(extras, proposal.witnesses);
+    write(join(cwd, ".cache/harvest.json"), state);
+    return proposal;
+  }
+  function refresh() {
+    const result = runTool(cwd, "tools/numbers.mts", "--refresh");
+    assert.equal(result.status, 0, result.stderr);
+    const body = render();
+    assert.equal(body.status, 0, body.stderr);
+  }
+  function update() {
+    const result = runTool(cwd, "tools/collect.mts", "--review-update", fingerprint);
+    assert.equal(result.status, 0, result.stderr);
+    refresh();
+    const rows = readJson<Queued[]>(queue);
+    assert.deepEqual(rows.slice(0, -1), committed);
+    assert.equal(rows.at(-1)!.source.repo, "c/repo");
+    return queueWitnesses(rows.at(-1)!);
+  }
+  batch(owners.slice(0, 2));
+  assert.equal(batch(owners).witnesses.length, 2);
+  refresh();
+  assert.deepEqual(update().map(witnessKey).sort(), owners.map(witnessKey).sort());
+  assert.deepEqual(readJson(extras), [unrelated]);
+  assert.deepEqual(batch(owners).evidence, []);
+
+  const latest = owners.map(row => ({ ...row, source: { ...row.source, commit: "1" + row.source.commit.slice(1), line: 5 } }));
+  latest[2].proof = "d".repeat(64);
+  batch(latest);
+  latest[2].source = { ...latest[2].source, commit: "2".repeat(40), line: 8 };
+  assert.deepEqual(batch(latest).evidence, []);
+  assert.deepEqual(update().map(witnessKey).sort(), latest.map(witnessKey).sort());
+  const saved = readJson<Witness[]>(extras);
+  assert.deepEqual(saved.map(witnessKey), [unrelated, owners[2]].map(witnessKey));
+  assert.deepEqual(batch(latest).evidence, []);
 });
 
 test("a complete local review can update a withheld row only before its first commit", t => {
