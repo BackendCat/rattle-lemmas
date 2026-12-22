@@ -99,7 +99,8 @@ function error(text: string): CallToolResult {
   return { content: [{ type: "text", text }], isError: true };
 }
 
-const server = new McpServer({ name: "rattle-lemmas", version: "0.1.0-dev" });
+const { name, version } = readJson<{ name: string; version: string }>(join(root, "package.json"));
+const server = new McpServer({ name, version });
 const text = z.string();
 const byCard = { id: text.describe("Exact id returned by find_lemma") };
 

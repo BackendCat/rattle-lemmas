@@ -1,9 +1,38 @@
 {
   "name": "rattle-lemmas",
-  "private": true,
+  "version": "0.1.0",
+  "description": "Search Rattle and AnTT lemmas, checked proofs and import guides from the CLI or MCP.",
+  "keywords": ["rattle", "antt", "lemmas", "formal-verification", "mcp"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BackendCat/rattle-lemmas.git"
+  },
+  "homepage": "https://github.com/BackendCat/rattle-lemmas#readme",
+  "bugs": "https://github.com/BackendCat/rattle-lemmas/issues",
   "license": "MIT",
   "type": "module",
+  "bin": {
+    "rattle-lemmas": "dist/tools/cli.mjs"
+  },
+  "imports": {
+    "#manifest": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "index/*.json",
+    "src/",
+    "antt-project.json",
+    "skill/",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "docs/Apache-2.0.txt",
+    "docs/MIT-notices.txt",
+    "UPSTREAM"
+  ],
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
     "test": "tsx --test tools/*.test.mts mcp/*.test.mts",
     "harvest": "tsx tools/collect.mts",
     "promote": "tsx tools/promote.mts",
