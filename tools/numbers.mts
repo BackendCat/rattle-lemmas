@@ -5,16 +5,10 @@ import { promoted, readSnapshot } from "./index-ecosystem.mts";
 import { readJson, root } from "./paths.mts";
 import { readIndex } from "./query.mts";
 import { reviewedAnswers } from "./review.mts";
-import { reviewedBaseline, scanResult, type State } from "./state.mts";
+import { reviewedBaseline } from "./state.mts";
 
 const path = join(root, "data/harvest-summary.json");
 const refresh = process.argv.includes("--refresh");
-function scanCounts() {
-  const state = readJson<State>(join(root, ".cache/harvest.json"));
-  return { through: state.since, repositoriesSeen: Object.keys(state.seen).length,
-    ...scanResult(state), baselineFingerprints: state.baseline.length };
-}
-
 const rows = readJson<Queued[]>(join(root, "data/queue.json"));
 const cards = readIndex();
 const reviewed = new Map(reviewedAnswers().map(row => [row.fingerprint, row.status]));
@@ -52,7 +46,7 @@ for (const { fingerprint, status, family, target } of rows) {
 if (reviewed.size !== outcomes.tactic + upstream.applications + registry.applications ||
     registry.promotions !== promotions.size) throw new Error("Missing reviewed rows");
 
-const scan = refresh ? scanCounts() : readJson<{ scan: ReturnType<typeof scanCounts> }>(path).scan;
+const scan = refresh ? readJson(join(root, ".cache/harvest-result.json")) : readJson<{ scan: unknown }>(path).scan;
 const summary = { scan, originalFamilies: readSnapshot().length, families: rows.length, outcomes, upstream, registry };
 const json = JSON.stringify(summary, null, 2);
 if (refresh) writeFileSync(path, json + "\n");

@@ -1,25 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { restoreCheckpoint, validateState } from "./checkpoint.mts";
+import { validateState } from "./checkpoint.mts";
 import { initial } from "./state.mts";
 
 const pushed = "2026-12-18T00:00:00Z";
 const valid = { ...initial(), since: pushed, pending: [{ repo: "a/b", pushed }] };
-
-test("a corrupt cache and invalid artifact fall through to the last good checkpoint", () => {
-  const warnings: string[] = [];
-  const restored = restoreCheckpoint([
-    { name: "cache", load: () => "{" },
-    { name: "latest", load: () => '{"licenceVersion":1}' },
-    { name: "older", load: () => JSON.stringify(valid) },
-  ], m => warnings.push(m));
-  assert.deepEqual(restored, valid);
-  assert.equal(warnings.length, 2);
-  assert.match(warnings[0], /cache/);
-  assert.match(warnings[1], /latest/);
-  assert.deepEqual(restoreCheckpoint([], m => warnings.push(m)), initial());
-  assert.match(warnings[2], /Cold/);
-});
 
 test("checkpoints reject unsafe names, duplicate retries, broken evidence and restricted text", () => {
   const commit = "a".repeat(40);
@@ -29,6 +14,8 @@ test("checkpoints reject unsafe names, duplicate retries, broken evidence and re
   const state = { ...valid, seen: { "c/d": scan } };
   assert.deepEqual(validateState(state), state);
   for (const changes of [
+    { seen: { "c/d": { ...scan, files: 0 } } }, { seen: { "c/d": { ...scan, pushed: "2099-01-01T00:00:00Z" } } },
+    { pending: [{ ...valid.pending[0], failures: 3, retryAfter: "2099-01-01T00:00:00Z" }] },
     { licenceVersion: 2 }, { since: "bad" }, { baseline: ["bad"] }, { pending: [{ repo: "../x", pushed }] },
     { pending: [...valid.pending, ...valid.pending] }, { seen: { "e/f": scan } },
     { seen: { "c/d": { ...scan, commit: "b".repeat(40) } } },

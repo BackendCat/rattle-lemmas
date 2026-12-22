@@ -51,31 +51,16 @@ export function validateState(input: unknown): State {
   const keys = new Set<string>();
   for (const row of state.pending) {
     const key = row.repo.toLowerCase();
-    if (keys.has(key) || row.pushed <= (state.seen[key]?.pushed ?? "")) throw new Error("Invalid pending read");
+    if (Date.parse(row.pushed) > Date.now() || (row.retryAfter && Date.parse(row.retryAfter) > Date.now() + 28 * 86400000) ||
+        keys.has(key) || row.pushed <= (state.seen[key]?.pushed ?? "")) throw new Error("Invalid pending read");
     keys.add(key);
   }
   for (const [key, row] of Object.entries(state.seen)) {
-    if (key !== key.toLowerCase() || (!row.commit && row.files) || row.skipped.length > row.files ||
+    if (Date.parse(row.pushed) > Date.now() || (!row.files && row.candidates.length) ||
+        key !== key.toLowerCase() || (!row.commit && row.files) || row.skipped.length > row.files ||
         row.candidates.some(c => c.source.repo.toLowerCase() !== key || c.source.commit !== row.commit)) {
       throw new Error("Invalid harvest evidence");
     }
   }
   return state;
-}
-
-export interface Checkpoint {
-  name: string;
-  load: () => string;
-}
-
-export function restoreCheckpoint(sources: Checkpoint[], warn: (message: string) => void): State {
-  for (const source of sources) {
-    try {
-      return validateState(JSON.parse(source.load()));
-    } catch {
-      warn("Cannot read or validate " + source.name + ". Trying an older checkpoint.");
-    }
-  }
-  warn("Cold harvest. No valid checkpoint found. Earlier pending reads may be missing.");
-  return initial();
 }

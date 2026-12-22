@@ -5,90 +5,34 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pull-requests: read
-  actions: read
 concurrency: harvest
 jobs:
   scan:
     if: github.ref == 'refs/heads/main' && github.repository == 'BackendCat/rattle-lemmas'
-    env:
-      CHECKPOINT: harvest-v2-${{ github.run_id }}-${{ github.run_attempt }}
     outputs:
-      head: ${{ steps.previous.outputs.head }}
       proposal: ${{ steps.proposal.outputs.artifact-id }}
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - uses: actions/cache/restore@v6
-        id: backlog
-        continue-on-error: true
-        with:
-          path: .cache/harvest.json
-          key: ${{ env.CHECKPOINT }}
-          restore-keys: |
-            harvest-v2-
-            harvest-v1-
-      - name: Recover the latest valid checkpoint
-        run: npx tsx tools/restore.mts
+      - run: npm run harvest -- --weekly
         env:
-          GH_TOKEN: ${{ github.token }}
-          CACHE_KEY: ${{ steps.backlog.outputs.cache-matched-key }}
-      - name: Read the open proposal at a fixed revision
-        shell: bash
-        id: previous
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          head=$(git ls-remote origin refs/heads/harvest/queue | cut -f1)
-          echo "head=$head" >> "$GITHUB_OUTPUT"
-          open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=BackendCat:harvest/queue" --jq '.[0].head.sha // empty')
-          if [[ -n "$open" ]]; then
-            test "$open" = "$head"
-            git fetch --depth=1 --no-tags origin "$head"
-            mkdir -p .cache/previous
-            git show "$head:data/queue.json" > .cache/previous/queue.json
-            git show "$head:data/answers.json" > .cache/previous/answers.json
-            echo "HARVEST_PREVIOUS=.cache/previous/queue.json" >> "$GITHUB_ENV"
-          fi
-      - run: npm run harvest
-        id: scan
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Retain the validated checkpoint
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ${{ env.CHECKPOINT }}
-          path: .cache/harvest.json
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 90
-      - uses: actions/cache/save@v6
-        continue-on-error: true
-        with:
-          path: .cache/harvest.json
-          key: ${{ env.CHECKPOINT }}
-      - name: Refresh counts for queue and backlog changes
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Propose only additions
         id: queue
+        shell: bash
         run: |
-          changed=$(git diff --name-only HEAD -- data/queue.json)
-          outcome=$(jq -er .outcome .cache/harvest-result.json)
-          if [[ "$outcome" == partial ]]; then
-            echo "::warning::Partial harvest. See pending and quarantined counts in the proposal."
-          fi
-          if [[ -n "$changed" || "$outcome" == partial || $(jq .scan.pending data/harvest-summary.json) != 0 ]]; then
+          changed=$(git diff --name-only HEAD -- data/queue.json data/harvest-witnesses.json)
+          if [[ -n "$changed" ]]; then
             npx tsx tools/numbers.mts --refresh
+            npm run ci
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-      - run: npm run ci
-      - name: Reject unexplained removals from the open proposal
-        if: env.HARVEST_PREVIOUS != ''
-        run: npx tsx tools/check-proposal.mts
-      - name: Check discovery only changed the queue and counts
-        run: git diff --exit-code --stat HEAD -- . ':!data/queue.json' ':!data/harvest-summary.json'
+      - name: Check the changed paths
+        run: git diff --exit-code --stat HEAD -- . ':!data/queue.json' ':!data/harvest-witnesses.json' ':!data/harvest-summary.json'
       - name: Attach witness locations, proof digests and lengths
         id: evidence
         if: steps.queue.outputs.changed == 'true'
@@ -105,7 +49,7 @@ jobs:
         if: steps.queue.outputs.changed == 'true'
         run: |
           mkdir -p "$RUNNER_TEMP/proposal/data"
-          cp data/queue.json data/harvest-summary.json "$RUNNER_TEMP/proposal/data/"
+          cp data/{queue,harvest-witnesses,harvest-summary}.json "$RUNNER_TEMP/proposal/data/"
           npx tsx tools/harvest-pr.mts > "$RUNNER_TEMP/proposal/harvest.md"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         id: proposal
@@ -114,6 +58,7 @@ jobs:
           name: proposal-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/proposal/data/queue.json
+            ${{ runner.temp }}/proposal/data/harvest-witnesses.json
             ${{ runner.temp }}/proposal/data/harvest-summary.json
             ${{ runner.temp }}/proposal/harvest.md
           if-no-files-found: error
@@ -134,24 +79,28 @@ jobs:
           artifact-ids: ${{ needs.scan.outputs.proposal }}
           merge-multiple: true
           path: ${{ runner.temp }}/proposal
-      - name: Apply the two checked files
-        run: cp "$RUNNER_TEMP/proposal/data/"{queue,harvest-summary}.json data/
-      - name: Open or update only the compared branch revision
+      - name: Open one proposal without replacing an existing branch
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          EXPECTED: ${{ needs.scan.outputs.head }}
         run: |
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
-          branch=harvest/queue
+          check_base() {
+            test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+            open=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '
+              .[] | select(.head.repo.full_name == "BackendCat/rattle-lemmas" and
+              (.head.ref | test("^harvest/queue(-[0-9]+-[0-9]+)?$"))) | .number')
+            if [[ -n "$open" ]]; then
+              echo "Leaving open harvest PR $open untouched."
+              exit 0
+            fi
+          }
+          check_base
+          branch=harvest/queue-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT
           title="Update the harvest queue"
-          body="$RUNNER_TEMP/proposal/harvest.md"
-          git add -- data/queue.json data/harvest-summary.json
+          cp "$RUNNER_TEMP/proposal/data/"{queue,harvest-witnesses,harvest-summary}.json data/
+          git add -- data/{queue,harvest-witnesses,harvest-summary}.json
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "$title"
-          git -c credential.helper='!gh auth git-credential' push --force-with-lease="refs/heads/$branch:$EXPECTED" origin "HEAD:refs/heads/$branch"
-          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=BackendCat:$branch" --jq '.[0].number // empty')
-          if [[ -n "$pr" ]]; then
-            gh api --method PATCH "repos/$GITHUB_REPOSITORY/pulls/$pr" -f title="$title" -F body="@$body" --silent
-          else
-            gh pr create --base main --head "$branch" --title "$title" --body-file "$body"
-          fi
+          git -c credential.helper='!gh auth git-credential' push --force-with-lease="refs/heads/$branch:" origin "HEAD:refs/heads/$branch"
+          check_base
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$(git rev-parse HEAD)"
+          gh pr create --base main --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/proposal/harvest.md"
