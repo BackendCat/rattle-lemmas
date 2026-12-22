@@ -4,14 +4,20 @@ import { github, validateRepo } from "./github.mts";
 import { definitions, harvest } from "./harvest.mts";
 import { areaOf, type Snapshot } from "./index-ecosystem.mts";
 import { classify, fileLicence, licenceFile, permissive } from "./licence.mts";
+import { readIndex } from "./query.mts";
 import { upstream } from "./paths.mts";
 
 export function select(queue: Queued[], key: string) {
   const rows = queue.filter(row => key && row.fingerprint.startsWith(key));
   if (rows.length !== 1) throw new Error("Expected one family fingerprint or unique prefix");
   const row = rows[0];
-  if (row.status !== "new" || !row.statement || !permissive.has(row.source.licence ?? "")) {
-    throw new Error("Expected a new family with a permissive source");
+  if ((row.status !== "new" && row.status !== "known") || !row.statement || !permissive.has(row.source.licence ?? "")) {
+    throw new Error("Expected an unpromoted family with a permissive source");
+  }
+  if (row.target || readIndex().some(c =>
+    (c.fingerprint === row.fingerprint && (c.home !== "link-only" || c.registry)) ||
+    ("applications" in c && c.applications?.some(a => a.fingerprint === row.fingerprint)))) {
+    throw new Error("Family already has an indexed answer");
   }
   return row;
 }

@@ -186,3 +186,23 @@ test("cold harvests recognize baseline fingerprints and the registry link for fa
   assert.throws(() => select([row], fingerprint));
   assert.equal(group(copies, [], new Set(baseline))[0].status, "known");
 });
+
+test("known evidence needs a permissive source and no current answer to enter promotion", () => {
+  const cards = readIndex();
+  const baseline = new Set(initial().baseline);
+  const pair = [example("a", "MIT", "refl"), example("b", "MIT", "grind")];
+  for (const prefix of ["b65e98a0f7ee", "1a56661ee500"]) {
+    const fingerprint = [...baseline, ...cards.map(c => c.fingerprint)].find(f => f.startsWith(prefix))!;
+    const [row] = group(pair.map(c => ({ ...c, fingerprint })), cards, baseline);
+    assert.equal(row.status, "known");
+    assert.equal(select([row], prefix), row);
+    assert.throws(() => select([{ ...row, statement: null }], prefix));
+    assert.throws(() => select([{ ...row, target: "answer" }], prefix));
+    assert.throws(() => select([{ ...row, source: { ...row.source, licence: "custom" } }], prefix));
+  }
+  const [base] = group(pair, []);
+  for (const id of ["family.78", "slice.take-append-add", "native.List.take-length", "tactic.and-right"]) {
+    const { fingerprint } = cards.find(c => c.id === id)!;
+    assert.throws(() => select([{ ...base, fingerprint, status: "known" }], fingerprint), /answer/);
+  }
+});
