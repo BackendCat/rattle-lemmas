@@ -150,9 +150,13 @@ checks the pin and the registry, rebuilds the index and compares it with
 HEAD. Run `npx tsx tools/build-index.mts` to regenerate before committing
 changes. CI also rejects obsolete and untracked files under `index/`.
 The queue is append-only. CI checks its byte prefix against HEAD and
-the merge base with `origin/main` (or local `main`). Use a full clone.
-On main itself the previous commit is the baseline. Actions supplies
-the PR base or the previous tip for a push to main.
+the merge base with `origin/main` (or local `main`). When HEAD is that
+merge base, CI uses its first parent. Actions supplies the PR base or
+the previous tip for a push to main. A root commit or an all-zero
+previous tip has no earlier baseline. The HEAD check still applies.
+A file absent at a baseline has no prefix to protect. An unavailable
+nonzero commit fails the check. Use full history (`git fetch --unshallow`
+for a shallow clone or `fetch-depth: 0` in Actions).
 
 Keep the release binaries with the checkout that built them. On a pin
 change, update `UPSTREAM` and the checkout, then regenerate the vendored

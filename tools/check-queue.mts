@@ -5,13 +5,25 @@ function base() {
   const revision = process.env.QUEUE_BASE;
   if (revision) {
     if (!/^[0-9a-f]{40}$/.test(revision)) throw new Error("Invalid queue base revision");
-    return revision;
+    return revision === "0".repeat(40) ? undefined : revision;
   }
+  const [head, parent] = git("rev-list", "--parents", "-1", "HEAD").trim().split(" ");
+  if (!parent) return;
   const refs = git("for-each-ref", "--format=%(refname)", "refs/remotes/origin/main", "refs/heads/main").trim().split("\n");
   const main = refs.includes("refs/remotes/origin/main") ? "refs/remotes/origin/main" : "refs/heads/main";
   const ancestor = git("merge-base", "HEAD", main).trim();
-  return ancestor === git("rev-parse", "HEAD").trim() ? "HEAD^1" : ancestor;
+  return ancestor === head ? parent : ancestor;
 }
 
-additions("data/queue.json");
-additions("data/queue.json", base());
+function check(revision: string) {
+  // ls-tree returns no entry for an absent file, but fails for an unavailable commit.
+  const file = "data/queue.json";
+  if (git("ls-tree", "--name-only", revision + "^{commit}", "--", file).trim()) additions(file, revision);
+}
+
+if (git("rev-parse", "--is-shallow-repository").trim() === "true") {
+  throw new Error("Queue checks require full history. Run git fetch --unshallow or use fetch-depth: 0 in Actions.");
+}
+check("HEAD");
+const baseline = base();
+if (baseline) check(baseline);

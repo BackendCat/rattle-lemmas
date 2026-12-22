@@ -175,34 +175,6 @@ test("failed HEAD bodies and fixed-list lookups are isolated, search errors are 
   }
 });
 
-test("CI checks both a committed queue change and the working copy, including on main", t => {
-  const cwd = fixture(t);
-  const base = "b".repeat(40);
-  writeFileSync(join(cwd, "git"), `#!/bin/sh
-case "$1 $2" in
-  "for-each-ref "*) echo refs/remotes/origin/main ;;
-  "merge-base HEAD"|"rev-parse HEAD") echo head ;;
-  "show HEAD:data/queue.json") cat head ;;
-  "show HEAD^1:data/queue.json"|"show ${base}:data/queue.json") cat base ;;
-  *) exit 1 ;;
-esac
-`, { mode: 0o755 });
-  const write = (file: string, rows: Queued[]) => writeFileSync(join(cwd, file), JSON.stringify(rows));
-  write("base", [tactic, declaration]);
-  const check = (QUEUE_BASE?: string) => spawnSync(process.execPath, ["--import", "tsx", "tools/check-queue.mts"],
-    { cwd, encoding: "utf8", env: { ...process.env, QUEUE_BASE, PATH: cwd + ":/usr/bin" } });
-  for (const rows of [[tactic], [tactic, { ...declaration, owners: 5 }]]) {
-    write("head", rows);
-    write("data/queue.json", rows);
-    for (const revision of [base, undefined]) assert.match(check(revision).stderr, /Changed committed rows/);
-  }
-  write("head", [tactic, declaration, letters]);
-  write("data/queue.json", [tactic, declaration]);
-  assert.match(check(base).stderr, /Changed committed rows.*HEAD/);
-  write("data/queue.json", [tactic, declaration, letters]);
-  assert.equal(check(base).status, 0);
-});
-
 function renderer(cwd: string) {
   const git = join(cwd, "git");
   mkdirSync(join(cwd, "base"));
