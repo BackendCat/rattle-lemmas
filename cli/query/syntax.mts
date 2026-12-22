@@ -10,17 +10,8 @@ export function tokens(text: string): string[] {
 }
 
 export function depthChange(word: string): number {
-  return open.includes(word) ? 1 : close.includes(word) ? -1 : 0;
-}
-
-function binderEnd(words: string[], start: number, implicit: boolean): number {
-  const bracket = words[start];
-  let i = start + 1;
-  while (i < words.length && !depthChange(words[i]) && words[i] !== ':') i++;
-  if (words[i] === ':') return i;
-  // Untyped universe parameters and implicit lambda parameters.
-  if (bracket === '{' && words[i] === '}' && implicit) return i;
-  return start;
+  if (open.includes(word)) return 1;
+  return close.includes(word) ? -1 : 0;
 }
 
 export const NormalForm = { FINGERPRINT: 'fingerprint', SEARCH: 'search' } as const;
@@ -35,9 +26,31 @@ export function normalize(statement: string, form: NormalForm = NormalForm.FINGE
   const implicitBinders = new Set<number>();
   const pendingLets: [string, string][] = [];
   let next = 0;
+
   function bind(names: string[]) {
     for (const name of names) {
       if (name !== '_') scopes.at(-1)!.set(name, `$${++next}`);
+    }
+  }
+
+  // Bind the bare parameters after a lambda or quantifier, up to its body.
+  // Grouped ones are handled by binderEnd when the main loop reaches them.
+  function bindParameters(start: number) {
+    const parameters = [];
+    let depth = 0;
+    for (let i = start + 1; i < words.length; i++) {
+      const word = words[i];
+      if (search && (depth > 0 || depthChange(word) === 1)) {
+        if (!depth && word === '{') implicitBinders.add(i);
+        depth += depthChange(word);
+        continue;
+      }
+      if (depthChange(word) || word === lambda) return;
+
+      const endsQuantifier = words[start] === '∀' && word === ',';
+      if (search && (['.', ':', arrow].includes(word) || endsQuantifier)) return bind(parameters);
+      if (word.endsWith('.')) return bind([...parameters, word.slice(0, -1)]);
+      parameters.push(word);
     }
   }
 
@@ -57,51 +70,34 @@ export function normalize(statement: string, form: NormalForm = NormalForm.FINGE
     } else if (search && word === 'in' && pendingLets.length > 0) {
       scopes.at(-1)!.set(...pendingLets.pop()!);
     } else if (word === lambda || (search && word === '∀')) {
-      const params = [];
-      let depth = 0;
-      for (let j = i + 1; j < words.length; j++) {
-        const param = words[j];
-        // Grouped parameters are handled by binderEnd when we reach them.
-        // Keep scanning for bare parameters on either side of a group.
-        if (search && (depth > 0 || depthChange(param) === 1)) {
-          if (!depth && param === '{') implicitBinders.add(j);
-          depth += depthChange(param);
-          continue;
-        }
-        if (depthChange(param) || param === lambda) break;
-        if (
-          search &&
-          (param === '.' || param === arrow || param === ':' || (word === '∀' && param === ','))
-        ) {
-          bind(params);
-          break;
-        }
-        if (param.endsWith('.')) {
-          bind([...params, param.slice(0, -1)]);
-          break;
-        }
-        params.push(param);
-      }
+      bindParameters(i);
     }
+
     const [base, ...suffix] = word.split('.');
     const variable = scopes.at(-1)!.get(base);
     return variable ? [variable, ...suffix].join('.') : word;
   });
 }
 
+// The index of the colon or brace that ends the names of a binder group,
+// or the start when the group does not bind anything.
+function binderEnd(words: string[], start: number, implicit: boolean): number {
+  const bracket = words[start];
+  let i = start + 1;
+  while (i < words.length && !depthChange(words[i]) && words[i] !== ':') i++;
+  if (words[i] === ':') return i;
+  // Untyped universe parameters and implicit lambda parameters.
+  if (bracket === '{' && words[i] === '}' && implicit) return i;
+  return start;
+}
+
+// The names a normalized statement mentions, without its variables.
 export function mentioned(words: string[]): string[] {
-  return [
-    ...new Set(
-      words.filter(
-        (w) =>
-          !punctuation.includes(w) &&
-          w !== arrow &&
-          w !== lambda &&
-          w !== 'Type' &&
-          !/^(?:\$\d+|\d+$)/.test(w),
-      ),
-    ),
-  ].sort();
+  const isName = (word: string) =>
+    !punctuation.includes(word) &&
+    ![arrow, lambda, 'Type'].includes(word) &&
+    !/^(?:\$\d+|\d+$)/.test(word);
+  return [...new Set(words.filter(isName))].sort();
 }
 
 export function fingerprintInput(
