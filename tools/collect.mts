@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
+import { additions } from "./append-only.mts";
 import { group, type Queued } from "./candidates.mts";
 import { validateState } from "./checkpoint.mts";
 import { cloneAndScan, scanTree, type Scan } from "./corpus.mts";
@@ -68,6 +69,8 @@ if (key !== undefined) {
     checkRetirementHeads(entry, prior, saved);
     write(retirementsPath, [...retirements, entry], 2);
   } else {
+    const { added } = additions("data/queue.json");
+    if (prior.indexOf(row) < prior.length - added) throw new Error("Cannot replace a committed queue row");
     const current = families().find(r => r.fingerprint === key);
     if (!current || reviewed.some(r => r.fingerprint === key)) throw new Error("Expected an unreviewed live family");
     write(queue, prior.map(r => r === row ? current : r), 2);

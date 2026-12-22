@@ -17,7 +17,8 @@ const outcomes = { tactic: 0, upstream: 0, registry: 0, "link-only": 0, new: 0, 
 const upstream = { applications: 0, public: 0, hidden: 0 };
 const registry = { applications: 0, promotions: 0, direct: 0 };
 const seen = new Set<string>();
-for (const { fingerprint, status, family, target } of rows) {
+for (const { fingerprint, status: original, family, target } of rows) {
+  const status = promotions.has(fingerprint) ? "registry" : original;
   if (seen.has(fingerprint)) throw new Error("Duplicate queue fingerprint");
   seen.add(fingerprint);
   outcomes[status]++;

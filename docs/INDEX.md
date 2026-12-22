@@ -149,6 +149,10 @@ Run `npm ci` once, then `npm run ci`. This runs TypeScript and tests,
 checks the pin and the registry, rebuilds the index and compares it with
 HEAD. Run `npx tsx tools/build-index.mts` to regenerate before committing
 changes. CI also rejects obsolete and untracked files under `index/`.
+The queue is append-only. CI checks its byte prefix against HEAD and
+the merge base with `origin/main` (or local `main`). Use a full clone.
+On main itself the previous commit is the baseline. Actions supplies
+the PR base or the previous tip for a push to main.
 
 Keep the release binaries with the checkout that built them. On a pin
 change, update `UPSTREAM` and the checkout, then regenerate the vendored
@@ -208,13 +212,14 @@ ALL and NO proxy environment variables in upper or lower case. They do
 not inherit the GitHub token or global Git configuration.
 
 Discovery adds families and witness locations and revives retired
-families. To change a row, repeat the local harvest until all reads
+families. For a local review, repeat the harvest until all reads
 finish, including all known witness paths.
 Check `.cache/missing-answers.json` and review the pinned sources. Run one
 of these commands with the full fingerprint.
 
-- `npm run harvest -- --review-update "$fingerprint"` replaces a live row
-  with the full scan's current choice. Rows with reviewed recipes in
+- `npm run harvest -- --review-update "$fingerprint"` replaces a newly
+  appended row with the full scan's current choice before its first commit.
+  Committed rows and rows with reviewed recipes in
   `data/answers.json` stay pinned.
 - `npm run harvest -- --review-retire "$fingerprint"` retires a family
   only after complete discovery, no outstanding lookups or reads, and no
@@ -326,7 +331,9 @@ GITHUB_TOKEN="$(gh auth token)" npm run promote -- "$fingerprint"
 The command verifies the GitHub tree and licence at the recorded revision,
 stages the declaration and imports, and checks the complete project.
 A refusal leaves the original project intact. A success updates the source,
-card, queue, frozen evidence in `data/promoted.json` and index. Run
+card, frozen evidence in `data/promoted.json` and index. Counts use the
+promotion record to classify the family as `registry` while the original
+queue row stays unchanged. Run
 `npx tsx tools/numbers.mts --refresh` and review the diff and applicable
 licence notices before committing. Append helper names
 after the fingerprint to copy earlier proofs from the same licensed file as

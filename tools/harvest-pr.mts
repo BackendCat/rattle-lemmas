@@ -1,5 +1,5 @@
-import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { additions, committed } from "./append-only.mts";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { Queued } from "./candidates.mts";
 import { retirements, reviewEvidence } from "./evidence.mts";
@@ -12,19 +12,7 @@ const { scan, families, outcomes } = readJson<{
   families: number;
   outcomes: { new: number; known: number };
 }>(join(root, path));
-const committed = (file: string) => execFileSync("git", ["show", "HEAD:" + file],
-  { cwd: root, encoding: "utf8", maxBuffer: 64 << 20 });
 const previous = JSON.parse(committed(path));
-function additions<T>(file: string) {
-  const before = committed(file);
-  const length = JSON.parse(before).length;
-  const after = readFileSync(join(root, file), "utf8");
-  if (!after.startsWith(before.slice(0, before.lastIndexOf("]")).trimEnd())) {
-    throw new Error("Changed committed rows in " + file);
-  }
-  const rows: T[] = JSON.parse(after);
-  return { rows, added: rows.length - length };
-}
 const { rows: queue, added } = additions<Queued>("data/queue.json");
 const { rows: witnesses, added: extra } = additions<Witness>("data/harvest-witnesses.json");
 const before = retirements.parse(JSON.parse(committed("data/review-retirements.json")));

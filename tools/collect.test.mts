@@ -18,7 +18,7 @@ const tactic = reviewedAnswers().find(row => row.answer?.name === "either")!;
 const letters = reviewedAnswers().find(row => row.answer?.name === "some-letters")!;
 const promotion = readAllCards("Elem").find(card => card.id === "elem.is_found")!;
 const declaration: Queued = { fingerprint: promotion.fingerprint, statement: promotion.statement,
-  source: promotion.sources[0], witnesses: [], owners: 1, status: "registry" };
+  source: promotion.sources[0], witnesses: [], owners: 1, status: "new" };
 
 function retirement(row: Queued) {
   const heads = Object.fromEntries([row.source, ...row.witnesses].map(s => [s.repo.toLowerCase(), null]));
@@ -117,6 +117,34 @@ test("failed HEAD bodies and fixed-list lookups are isolated, search errors are 
     assert.deepEqual(readJson(join(cwd, ".cache/harvest-review.json")), []);
     assert.deepEqual(snapshot(), before);
   }
+});
+
+test("CI checks both a committed queue change and the working copy, including on main", t => {
+  const cwd = fixture(t);
+  const base = "b".repeat(40);
+  writeFileSync(join(cwd, "git"), `#!/bin/sh
+case "$1 $2" in
+  "for-each-ref "*) echo refs/remotes/origin/main ;;
+  "merge-base HEAD"|"rev-parse HEAD") echo head ;;
+  "show HEAD:data/queue.json") cat head ;;
+  "show HEAD^1:data/queue.json"|"show ${base}:data/queue.json") cat base ;;
+  *) exit 1 ;;
+esac
+`, { mode: 0o755 });
+  const write = (file: string, rows: Queued[]) => writeFileSync(join(cwd, file), JSON.stringify(rows));
+  write("base", [tactic, declaration]);
+  const check = (QUEUE_BASE?: string) => spawnSync(process.execPath, ["--import", "tsx", "tools/check-queue.mts"],
+    { cwd, encoding: "utf8", env: { ...process.env, QUEUE_BASE, PATH: cwd + ":/usr/bin" } });
+  for (const rows of [[tactic], [tactic, { ...declaration, owners: 5 }]]) {
+    write("head", rows);
+    write("data/queue.json", rows);
+    for (const revision of [base, undefined]) assert.match(check(revision).stderr, /Changed committed rows/);
+  }
+  write("head", [tactic, declaration, letters]);
+  write("data/queue.json", [tactic, declaration]);
+  assert.match(check(base).stderr, /Changed committed rows.*HEAD/);
+  write("data/queue.json", [tactic, declaration, letters]);
+  assert.equal(check(base).status, 0);
 });
 
 function renderer(cwd: string) {
@@ -329,9 +357,13 @@ esac
   assert.deepEqual(readFileSync(join(cwd, "data/queue.json")), before);
 });
 
-test("only an explicit complete local review can replace a withheld queue row", t => {
+test("a complete local review can update a withheld row only before its first commit", t => {
   const cwd = fixture(t);
   const queue = join(cwd, "data/queue.json");
+  writeFileSync(join(cwd, "git"), `#!/bin/sh
+if [ "$1" = show ]; then cat original; else exec /usr/bin/git "$@"; fi
+`, { mode: 0o755 });
+  writeFileSync(join(cwd, "original"), "[]");
   const state = initial();
   const fingerprint = "f".repeat(64);
   const sources = ["a", "b"].map(owner => ({
@@ -347,7 +379,7 @@ test("only an explicit complete local review can replace a withheld queue row", 
   const run = (...args: string[]) => {
     writeFileSync(join(cwd, ".cache/harvest.json"), JSON.stringify(state));
     return spawnSync(process.execPath, ["--import", "tsx", "tools/collect.mts", ...args, "--review-update", fingerprint],
-      { cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM: root } });
+      { cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM: root, PATH: cwd + ":/usr/bin" } });
   };
   assert.match(run().stderr, /complete scan/);
   state.discovered = true;
@@ -356,6 +388,8 @@ test("only an explicit complete local review can replace a withheld queue row", 
   const result = run();
   assert.equal(result.status, 0, result.stderr);
   assert.equal(readJson<Queued[]>(queue)[0].statement, "permitted");
+  cpSync(queue, join(cwd, "original"));
+  assert.match(run().stderr, /committed queue row/);
 });
 
 test("fixed-list recovery reads a push before the new cursor and retains unresolved witnesses", t => {

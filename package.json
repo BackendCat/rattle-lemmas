@@ -38,7 +38,7 @@
     "test": "tsx --test tools/*.test.mts mcp/*.test.mts",
     "harvest": "tsx tools/collect.mts",
     "promote": "tsx tools/promote.mts",
-    "ci": "tsc --noEmit && npm test && tsx tools/ci.mts && npm run pack-test",
+    "ci": "tsx tools/check-queue.mts && tsc --noEmit && npm test && tsx tools/ci.mts && npm run pack-test",
     "pack-test": "tsx tools/pack-test.mts"
   },
   "devDependencies": {
