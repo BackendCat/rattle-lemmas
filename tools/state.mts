@@ -20,6 +20,7 @@ export function initial(): State {
 }
 
 export function schedule(state: State, pushes: Push[], until: string) {
+  const backlog = new Set(state.pending.map(row => row.repo.toLowerCase()));
   const pending = new Map<string, Pending>();
   for (const row of [...state.pending, ...pushes]) {
     const key = row.repo.toLowerCase();
@@ -31,7 +32,10 @@ export function schedule(state: State, pushes: Push[], until: string) {
     a.pushed === b.pushed ? (a.repo < b.repo ? -1 : 1) : a.pushed > b.pushed ? -1 : 1);
   state.since = until;
   state.discovered = true;
-  return state.pending.filter(row => !row.retryAfter || row.retryAfter <= until).slice(0, 300);
+  const ready = state.pending.filter(row => !row.retryAfter || row.retryAfter <= until);
+  if (ready.length <= 300) return ready;
+  const oldest = ready.filter(row => backlog.has(row.repo.toLowerCase())).slice(-30);
+  return [...ready.filter(row => !oldest.includes(row)).slice(0, 300 - oldest.length), ...oldest];
 }
 
 export function failedRead(state: State, push: Push) {

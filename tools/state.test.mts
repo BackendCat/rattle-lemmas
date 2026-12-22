@@ -85,3 +85,19 @@ test("three consecutive failures quarantine a repo for four weeks and success cl
   failedRead(state, fresh);
   assert.equal(scanResult(state).quarantined, 0);
 });
+
+test("old pending reads get capacity even when each window fills a new batch", () => {
+  const state = initial();
+  const old = Array.from({ length: 60 }, (_, i) => ({ repo: "old/" + i, pushed: stamp(i * 1000) }));
+  state.pending = [...old];
+  for (let round = 1; round <= 2; round++) {
+    const arrivals = Array.from({ length: 300 }, (_, i) => ({
+      repo: "fresh/" + round + "-" + i, pushed: stamp((round * 300 + i) * 1000),
+    }));
+    const batch = schedule(state, arrivals, stamp((round + 1) * 300000));
+    assert.equal(batch.length, 300);
+    assert.equal(batch.filter(row => row.repo.startsWith("old/")).length, 30);
+    for (const row of batch) record(state, row, { commit: null, files: 0, skipped: [], candidates: [] });
+  }
+  assert.ok(!state.pending.some(row => row.repo.startsWith("old/")));
+});
