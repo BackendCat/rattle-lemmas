@@ -1,5 +1,5 @@
 import { readIndex } from '../catalog/read-index.mts';
-import { createPlanner, missing, QueryMode, searchError } from '../query/plan.mts';
+import { createPlanner, missingQuery, QueryMode, searchError } from '../query/plan.mts';
 import { createSearch } from '../search/search.mts';
 import { followUp } from '../show/shell.mts';
 import { ExitCode, type Options, UsageError } from './options.mts';
@@ -8,7 +8,7 @@ import { lemmaText } from './text.mts';
 export function find({ words, json, mode }: Options) {
   const query = words.join(' ');
   const problem = searchError(query);
-  if (problem) throw new UsageError(problem, { printHelp: problem === missing });
+  if (problem) throw new UsageError(problem, { printHelp: problem === missingQuery });
 
   const cards = readIndex();
   const reply = createSearch(cards)(createPlanner(cards)(query, mode));

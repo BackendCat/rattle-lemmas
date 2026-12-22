@@ -1,6 +1,6 @@
 import { Kind, type Source } from '../catalog/card.mts';
 import { readIndex } from '../catalog/read-index.mts';
-import { maxIdentifier } from '../query/plan.mts';
+import { invalidId, isId } from '../query/plan.mts';
 import { createSearch } from '../search/search.mts';
 import { installedShow, unknownId } from '../show/show.mts';
 import { type Options, UsageError } from './options.mts';
@@ -8,8 +8,8 @@ import { lemmaText } from './text.mts';
 
 export function show({ words, json }: Options) {
   const [id] = words;
-  if (words.length !== 1 || !id.trim() || id.length > maxIdentifier) {
-    throw new UsageError('Give an id returned by find.');
+  if (words.length !== 1 || !isId(id)) {
+    throw new UsageError(invalidId);
   }
 
   const cards = readIndex();

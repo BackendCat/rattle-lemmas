@@ -1,5 +1,5 @@
 import { release } from '../paths.mts';
-import { modes, type QueryMode } from '../query/plan.mts';
+import { modes, type QueryMode, unknownMode } from '../query/plan.mts';
 import { followUp } from '../show/shell.mts';
 
 export const Command = {
@@ -167,7 +167,7 @@ export function findFlag(token: string, command?: Command) {
 
 function readMode(value: string | undefined): QueryMode {
   const mode = modes.find((known) => known === value);
-  if (!mode) throw new UsageError('Choose goal, name or uses for --as.');
+  if (!mode) throw new UsageError(unknownMode);
   return mode;
 }
 

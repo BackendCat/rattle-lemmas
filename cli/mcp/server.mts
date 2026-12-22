@@ -6,15 +6,19 @@ import {
   ListToolsRequestSchema,
   type Tool,
 } from '@modelcontextprotocol/sdk/types.js';
+import type { Lemma } from '../catalog/card.mts';
 import { readIndex } from '../catalog/read-index.mts';
 import { release } from '../paths.mts';
 import {
   createPlanner,
-  limit,
+  invalidId,
+  isId,
   maxIdentifier,
-  missing,
+  maxQuery,
+  missingQuery,
   modes,
   searchError,
+  unknownMode,
 } from '../query/plan.mts';
 import { createSearch } from '../search/search.mts';
 import { installedShow, unknownId } from '../show/show.mts';
@@ -35,7 +39,7 @@ export const tools: Tool[] = [
       properties: {
         query: {
           type: 'string',
-          maxLength: limit,
+          maxLength: maxQuery,
           description:
             "A goal like '(xs : List A) -> length (reverse xs) = length xs', a lemma name like 'drop_take_swap', or definitions like 'length take'. ASCII operators work.",
         },
@@ -68,48 +72,56 @@ export const tools: Tool[] = [
   },
 ];
 
-function answer(value: Record<string, unknown>): CallToolResult {
-  return { content: [{ type: 'text', text: JSON.stringify(value) }], structuredContent: value };
-}
-
-function error(text: string): CallToolResult {
-  return { content: [{ type: 'text', text }], isError: true };
-}
-
 export async function serve() {
   const cards = readIndex();
-  const plan = createPlanner(cards);
-  const search = createSearch(cards);
-  const show = installedShow(cards);
+  const callTool = createToolCalls(cards);
   const server = new Server(
     { name: 'rattle-lemmas', version: release.version },
     { capabilities: { tools: {} } },
   );
   server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools }));
-  server.setRequestHandler(
-    CallToolRequestSchema,
-    async ({ params: { name, arguments: args = {} } }) => {
-      const tool = tools.find((t) => t.name === name);
-      if (!tool) return error(`Unknown tool ${name}.`);
-      const extra = Object.keys(args).find(
-        (key) => !Object.hasOwn(tool.inputSchema.properties!, key),
-      );
-      if (extra) return error(`Unknown option --${extra}.`);
-      const { id, query, as } = args;
-      if (name === ToolName.SHOW) {
-        if (typeof id !== 'string' || !id.trim() || id.length > maxIdentifier) {
-          return error('Give an id returned by find.');
-        }
-        const found = show(id);
-        return found ? answer(found) : error(unknownId(id, search));
-      }
-      if (typeof query !== 'string') return error(missing);
-      const reason = searchError(query);
-      if (reason) return error(reason);
-      const mode = modes.find((m) => m === as);
-      if (as !== undefined && !mode) return error('Choose goal, name or uses for --as.');
-      return answer(search(plan(query, mode)));
-    },
+  server.setRequestHandler(CallToolRequestSchema, async ({ params }) =>
+    callTool(params.name, params.arguments ?? {}),
   );
   await server.connect(new StdioServerTransport());
+}
+
+type Arguments = Record<string, unknown>;
+
+function createToolCalls(cards: Lemma[]) {
+  const plan = createPlanner(cards);
+  const search = createSearch(cards);
+  const show = installedShow(cards);
+
+  function findLemma({ query, as }: Arguments) {
+    if (typeof query !== 'string') return failure(missingQuery);
+    const problem = searchError(query);
+    if (problem) return failure(problem);
+    const mode = modes.find((known) => known === as);
+    if (as !== undefined && !mode) return failure(unknownMode);
+    return answer(search(plan(query, mode)));
+  }
+
+  function showLemma({ id }: Arguments) {
+    if (typeof id !== 'string' || !isId(id)) return failure(invalidId);
+    const guide = show(id);
+    return guide ? answer(guide) : failure(unknownId(id, search));
+  }
+
+  return (name: string, args: Arguments): CallToolResult => {
+    const tool = tools.find((known) => known.name === name);
+    if (!tool) return failure(`Unknown tool ${name}.`);
+    const accepted = tool.inputSchema.properties ?? {};
+    const extra = Object.keys(args).find((key) => !Object.hasOwn(accepted, key));
+    if (extra) return failure(`Unknown option --${extra}.`);
+    return name === ToolName.SHOW ? showLemma(args) : findLemma(args);
+  };
+}
+
+function answer(value: Record<string, unknown>): CallToolResult {
+  return { content: [{ type: 'text', text: JSON.stringify(value) }], structuredContent: value };
+}
+
+function failure(text: string): CallToolResult {
+  return { content: [{ type: 'text', text }], isError: true };
 }

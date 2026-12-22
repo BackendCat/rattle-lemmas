@@ -10,7 +10,7 @@ import { notice, renames } from '../../cli/catalog/renames.mts';
 import { commands, exits, flags } from '../../cli/commands/options.mts';
 import { tools } from '../../cli/mcp/server.mts';
 import { readJson, release, root } from '../../cli/paths.mts';
-import { limit, maxDepth, maxIdentifier, modes } from '../../cli/query/plan.mts';
+import { maxDepth, maxIdentifier, maxQuery, modes } from '../../cli/query/plan.mts';
 import { searchOutput } from '../../cli/search/reply.mts';
 import { createResolver } from '../../cli/search/resolve.mts';
 import { result } from '../../cli/show/output.mts';
@@ -253,7 +253,7 @@ export function surface(cards: Lemma[], directory = root): Surface {
     mcp: {},
     json: outputs(),
     choices: { '--as': modes.join('|') },
-    limits: { query: String(limit), id: String(maxIdentifier), depth: String(maxDepth) },
+    limits: { query: String(maxQuery), id: String(maxIdentifier), depth: String(maxDepth) },
   };
   exportsOf(api, join(directory, 'src'));
   for (const { name } of commands) api.commands[name] = name;
