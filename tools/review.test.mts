@@ -40,3 +40,29 @@ test("removal needs a complete scan, exact fingerprint and missing family", () =
   assert.throws(() => removeReviewed(state, [row], [row], row.fingerprint), /present/);
   assert.deepEqual(removeReviewed(state, [], [row], row.fingerprint), []);
 });
+
+test("partial rediscovery keeps unread and skipped evidence without duplicating witnesses", () => {
+  const row = prior.find(r => r.statement && r.owners >= 4)!;
+  const witness = row.witnesses[0];
+  const other = row.witnesses[1];
+  const partial: Queued = { ...row, statement: null, source: witness, witnesses: [other], status: "link-only" };
+  const reads = new Map([[row.source.repo.toLowerCase(), { ...scan,
+    skipped: [{ path: row.source.path, reason: "too-large" as const }] }]]);
+  const [merged] = mergeHarvest([row], [partial], [], reads);
+  assert.equal(merged.statement, row.statement);
+  assert.deepEqual(merged.source, row.source);
+  assert.equal(merged.owners, row.owners);
+  assert.deepEqual(new Set(merged.witnesses), new Set(row.witnesses));
+  assert.equal(merged.witnesses.length, row.witnesses.length);
+});
+
+test("a successful read can withdraw text when the selected source loses its licence", () => {
+  const row = prior.find(r => r.statement)!;
+  const source = { ...row.source, licence: null, commit: "b".repeat(40) };
+  const changed: Queued = { ...row, statement: null, source, status: "link-only" };
+  const reads = new Map([[row.source.repo.toLowerCase(), scan]]);
+  const [merged] = mergeHarvest([row], [changed], [], reads);
+  assert.equal(merged.statement, null);
+  assert.deepEqual(merged.source, source);
+  assert.ok(!merged.witnesses.includes(row.source));
+});

@@ -103,6 +103,7 @@ async function scan(push: Push) {
   return cloneAndScan(repo, pinned);
 }
 
+const reads = new Map<string, Scan>();
 const failures: string[] = [];
 for (let i = 0; i < batch.length; i += 2) {
   const pair = batch.slice(i, i + 2);
@@ -112,17 +113,22 @@ for (let i = 0; i < batch.length; i += 2) {
     if (result.status === "rejected") {
       failures.push(push.repo);
       console.error("Pending retry:", push.repo, result.reason.message.split("\n")[0]);
-    } else if (record(state, push, result.value)) {
+    } else {
+      reads.set(push.repo.toLowerCase(), result.value);
+      if (!record(state, push, result.value)) {
+        unchanged++;
+        continue;
+      }
       if (!result.value.commit) console.log("Empty repository:", push.repo);
       updated.push(result.value);
-    } else unchanged++;
+    }
   }
   write(cache, state);
   if ((i + pair.length) % 20 === 0) console.log(i + pair.length, "of", batch.length);
 }
 const baseline = new Set(state.baseline);
 const found = families();
-const rows = mergeHarvest(prior, found.filter(row => !baseline.has(row.fingerprint)), reviewed);
+const rows = mergeHarvest(prior, found.filter(row => !baseline.has(row.fingerprint)), reviewed, reads);
 const current = new Set(found.map(row => row.fingerprint));
 write(join(root, ".cache/missing-answers.json"), reviewed.filter(r => !current.has(r.fingerprint))
   .map(r => r.fingerprint), 2);
