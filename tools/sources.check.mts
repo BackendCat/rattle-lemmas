@@ -1,3 +1,4 @@
+import { record } from "./results.mts";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { realpathSync } from "node:fs";
@@ -54,5 +55,6 @@ test("source lines point into pinned blobs including third-party ports", () => {
     assert.equal(names.get(source.line), card.name, card.id);
     passed++;
   }
+  record("sources", { total: declarations.length, passed });
   console.log(passed, "pinned declaration links checked");
 });
