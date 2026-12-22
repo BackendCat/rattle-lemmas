@@ -1,3 +1,4 @@
+import { record } from "./results.mts";
 // One file per card. Each alias uses just the public name as its proof.
 // A few private type dependencies require the original lexical scope.
 import { spawnSync } from "node:child_process";
@@ -206,13 +207,20 @@ export function auditConsumers({ cards, named, projects }: Inventory, families?:
       }
     } while (bad.size !== previous);
     const failed: Upstream[] = [];
+    const verified = new Set<Upstream>();
     for (const [name, card] of files) {
       const key = "Audit." + name;
       if (!modules.has(key)) throw new Error("Missing consumer module for " + card.id);
       if (bad.has(key) || !report.declared[key]?.includes("probe")) failed.push(card);
+      else verified.add(card);
     }
     if (!failed.length && (result.status !== 0 || !accepted(report.verdict) || bad.size)) {
       throw new Error("Consumer project failed: " + report.verdict + " " + result.stderr);
+    }
+    if (families && !failed.length) {
+      const declarations = cards.filter(card => card.kind === "rattle");
+      record("statements", { total: declarations.length, passed: declarations.filter(c => verified.has(c)).length,
+        note: local.size + " checked in defining scope" });
     }
     console.log(files.size, "consumer aliases,", failed.length, "unavailable, assumptions:", report.trust.assumed);
     return failed;

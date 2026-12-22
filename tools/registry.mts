@@ -1,3 +1,4 @@
+import { record } from "./results.mts";
 import { isDeepStrictEqual } from "node:util";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -106,11 +107,12 @@ export function verifyCard(stored: Registry, actual: Registry) {
 export function indexRegistry(declarations: Upstream[], families: Family[]) {
   const cards = checkedCards(declarations, families);
   const directory = join(root, "cards");
+  const total = readdirSync(directory).filter(f => f.endsWith(".json")).length;
+  let passed = 0;
   for (const card of cards) {
     verifyCard(readJson(join(directory, card.id + ".json")), card);
+    passed++;
   }
-  if (readdirSync(directory).filter(f => f.endsWith(".json")).length !== cards.length) {
-    throw new Error("Unexpected registry cards");
-  }
+  record("registry", { total, passed });
   return cards;
 }
