@@ -1,3 +1,9 @@
+/**
+ * Follows the directions that the installed command prints, word for word, in an empty project:
+ * searches, runs the printed steps, saves the printed files and checks them with AnTT.
+ * @module
+ */
+
 import assert from 'node:assert/strict';
 import { exec } from 'node:child_process';
 import { once } from 'node:events';
@@ -10,96 +16,20 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs';
-import { createServer } from 'node:http';
+import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { ExitCode } from '../../cli/commands/options.mts';
 import { CHECKOUT, readJson } from '../../cli/paths.mts';
 import { shell } from '../../cli/show/shell.mts';
-import type { createShow } from '../../cli/show/show.mts';
-import { checkDocs } from './doc-commands.mts';
+import type { Guide } from '../../cli/show/show.mts';
+import { checkDocs, type Run } from './doc-commands.mts';
 
-type Run = (command: string, status?: number) => Promise<string>;
+const UPSTREAM_URL = 'https://github.com/anthropics/rattle.git';
 
-// Only the two plain-text replies supply directions. No JSON CLI, index,
-// setup defaults, or additional AnTT input is available to this reader.
-async function follow(
-  cwd: string,
-  run: Run,
-  query: string,
-  expect: RegExp,
-  status: number | 'miss' = 0,
-) {
-  const reply = await run(`npx -y rattle-lemmas ${query}`, status === 'miss' ? 1 : status);
-  if (status === 'miss') {
-    assert.match(reply, expect);
-    assert.doesNotMatch(reply, /rattle-lemmas find|npx |antt check/);
-    return;
-  }
-  const find = status ? await run(capture(reply, /npx -y rattle-lemmas find .*$/m)) : reply;
-  const first = find.split('\n\n')[1];
-  const id = first.match(/^ {2}Evidence from (\S+?)(?:\. |$)/m)?.[1] ?? first.split(' ')[0];
-  const show = await run(capture(find, /^(?:Project settings|Related proof|Sources): (.+)$/m, 1));
-  if (/^Sources:/m.test(find)) {
-    assert.match(show, /^https:\/\/github\.com\/.+#L\d+$/m);
-    assert.doesNotMatch(find + show, /antt check|^Save as /m);
-    assert.match(reply + find + show, expect);
-    return id;
-  }
-  assert.match(reply + find + show, expect);
-  if (find.includes('Needs module parameters')) assert.doesNotMatch(find, /^mod /m);
-  const check = capture(find, /antt check.*$/m);
-  assert.equal(check, 'antt check src');
-  const steps = capture(
-    show,
-    /\n\n((?:npm install .*?\n)?git clone .+?(?:\nnpx .+)?)\nMerge into /,
-    1,
-  );
-  for (const command of steps.split('\n')) await run(command);
-  const merge = show.match(/^Merge into (\S+)\n(\{[\s\S]*?^\})/m);
-  assert.ok(merge, show);
-  const files = [
-    ...show.matchAll(
-      /^(?:Save|Or save) as (\S+) in project (\S+)\n([\s\S]*?)\n\n(?=Needs |Or save |npm |git )/gm,
-    ),
-  ];
-  assert.ok(files.length, show);
-  for (const [, path, name, text] of files) {
-    const file = join(cwd, path);
-    mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, `${text}\n`);
-    writeFileSync(join(cwd, merge[1]), JSON.stringify({ name, ...JSON.parse(merge[2]) }));
-    await run(check);
-  }
-  return id;
-}
-
-function capture(text: string, pattern: RegExp, group = 0) {
-  const match = text.match(pattern);
-  assert.ok(match, text);
-  return match[group];
-}
-
-// Group by the decisions a reader must make. Keep the printed reader
-// independent of this inventory: it gets a query, never a guide or id map.
-export function directionKind(item: NonNullable<ReturnType<ReturnType<typeof createShow>>>) {
-  const { kind, instead, related, evidence, examples, importFile, requires, steps } = item;
-  return [
-    kind,
-    item.statement === null && 'withheld',
-    instead && (instead.id.startsWith('tactic.') ? 'tactic replacement' : 'import replacement'),
-    related && 'related',
-    importFile && 'module',
-    requires && 'prerequisite',
-    evidence && (evidence.application ? 'application' : evidence.warning ? 'warning' : 'witness'),
-    examples.length > 0 && (examples.length > 1 ? 'alternatives' : 'example'),
-    ...steps.map((step) => step.split(' ')[0]),
-  ]
-    .filter(Boolean)
-    .join(' ');
-}
-
-const cases = [
+// A status marks a reply that is not an answer but a hint, which leads to one.
+const CASES = [
   ['find family.17', /Needs module parameters .*[\s\S]*Witness .*apenugon\/rattle-seeds.*#L326/],
   ['find solver_examples.Casts.nat-sub', /from solver.Field use CharZero/],
   ['find tactic.order', /tactic\.order +tactic/],
@@ -108,14 +38,30 @@ const cases = [
   ['find pow-rem', /from rattle_lemmas.Nat use pow-rem/],
   ['find family.167', /Checked application[\s\S]*bit_and-two-pow-sub-one 4 x/],
   ['find family.70', /Premises or types differ[\s\S]*tactic\.eight +tactic/],
-  ['show rattle_lemmas.Bits.fewer_zeros', /mod-two-pow_of_le/, 2],
+  ['show rattle_lemmas.Bits.fewer_zeros', /mod-two-pow_of_le/, ExitCode.WRONG_INPUT],
   [
     'find --as uses native.List.drop-drop',
     /npx -y rattle-lemmas find --as name -- native.List.drop-drop/,
-    1,
+    ExitCode.NOTHING_FOUND,
   ],
-  ["find '(a b : Nat) -> b < a -> a < b'", /Nothing in the index/, 'miss'],
 ] as const;
+
+const MISS = "find '(a b : Nat) -> b < a -> a < b'";
+
+const WORKSPACE_IDS = [
+  'rattle_lemmas.Slice.drop_take_swap',
+  'Rattle.core.specs.Lemmas.Traits.Skipping.no_items',
+];
+
+/** What every project of this check starts from. */
+interface Consumer {
+  /** A project with the package installed from the archive. */
+  installed: string;
+
+  version: string;
+  home: string;
+  env: Record<string, string>;
+}
 
 // Provide only the prerequisites and local mirrors of the two transports.
 // npm can install the unpublished version, and git clones the actual pin.
@@ -124,119 +70,235 @@ export async function literalConsumers(
   archive: string,
   kinds: Map<string, string>,
 ) {
-  const bytes = readFileSync(join(installed, archive));
-  const pkg = readJson<{ name: string; version: string }>(
-    join(installed, 'node_modules/rattle-lemmas/package.json'),
-  );
+  const manifest = readJson<Manifest>(join(installed, 'node_modules/rattle-lemmas/package.json'));
   const home = mkdtempSync(join(tmpdir(), 'literal-'));
-  const server = createServer((req, res) => {
-    if (req.url === `/${archive}`) return res.end(bytes);
-    if (req.url !== `/${pkg.name}`) return res.writeHead(404).end();
-    const dist = { tarball: `http://${req.headers.host}/${archive}` };
-    res.setHeader('Content-Type', 'application/json');
-    res.end(
-      JSON.stringify({
-        name: pkg.name,
-        versions: { [pkg.version]: { ...pkg, dist } },
-        'dist-tags': { latest: pkg.version },
-      }),
-    );
-  });
+  const server = createRegistry(manifest, archive, readFileSync(join(installed, archive)));
   try {
     server.listen(0, '127.0.0.1');
     await once(server, 'listening');
     const address = server.address();
     assert.ok(address && typeof address !== 'string');
-    writeFileSync(
-      join(home, '.npmrc'),
-      `registry=http://127.0.0.1:${address.port}/\naudit=false\nfund=false\n`,
-    );
-    writeFileSync(
-      join(home, '.gitconfig'),
-      '[url "' +
-        pathToFileURL(realpathSync(CHECKOUT)).href +
-        '"]\n  insteadOf = https://github.com/anthropics/rattle.git\n',
-    );
-    const ordinary = process.env
-      .PATH!.split(delimiter)
-      .filter((path) => !path.endsWith('node_modules/.bin'));
-    const env = {
-      HOME: home,
-      TMPDIR: tmpdir(),
-      PATH: [join(CHECKOUT, 'antt/target/release'), ...ordinary].join(delimiter),
-    };
-    async function project<T>(check: (cwd: string, run: Run) => Promise<T>, workspace = false) {
-      const root = mkdtempSync(join(home, 'project-'));
-      const cwd = workspace ? join(root, 'app') : root;
-      try {
-        cpSync(installed, root, { recursive: true, verbatimSymlinks: true });
-        if (workspace) {
-          mkdirSync(cwd);
-          writeFileSync(
-            join(root, 'package.json'),
-            JSON.stringify({
-              ...readJson<object>(join(installed, 'package.json')),
-              private: true,
-              workspaces: ['app'],
-            }),
-          );
-          writeFileSync(join(cwd, 'package.json'), JSON.stringify({ name: 'app', private: true }));
-        }
-        const run: Run = (command, status = 0) =>
-          new Promise((resolve, reject) => {
-            exec(command, { cwd, env }, (error, stdout, stderr) => {
-              if ((error ? error.code : 0) !== status) {
-                reject(new Error(`${command}\n${stdout}${stderr}`));
-              } else {
-                resolve(status === 2 ? stderr : stdout);
-              }
-            });
-          });
-        await run('! command -v rattle-lemmas');
-        if (workspace) await run(`npm install rattle-lemmas@${pkg.version}`);
-        return await check(cwd, run);
-      } finally {
-        rmSync(root, { recursive: true, force: true });
-      }
-    }
-    const docs = await project((cwd, run) => checkDocs(cwd, env, run));
-    const pending = new Map([...kinds].map(([id, kind]) => [kind, id]));
-    const workspaces = [
-      'rattle_lemmas.Slice.drop_take_swap',
-      'Rattle.core.specs.Lemmas.Traits.Skipping.no_items',
-    ];
-    const total = workspaces.length + pending.size + cases.filter(([, , status]) => status).length;
-    let passed = 0;
-    for (const [query, expect, status] of cases) {
-      const id = await project((cwd, run) => follow(cwd, run, query, expect, status));
-      if (status || pending.delete(kinds.get(id!)!)) passed++;
-      console.log('Followed printed directions:', query);
-    }
-    for (const [kind, id] of pending) {
-      const query = shell('find', '--', id);
-      const result = await project((cwd, run) => follow(cwd, run, query, /./));
-      assert.equal(result, id, kind);
-      console.log('Followed printed directions:', query, `(${kind})`);
-      passed++;
-    }
-    for (const id of workspaces) {
-      await project(async (cwd, run) => {
-        const hoisted = /"\.\.\/node_modules\/rattle-lemmas[/"]/;
-        const checked: Run = async (command, status) => {
-          const output = await run(command, status);
-          if (command.endsWith(' setup rattle')) assert.match(output, hoisted);
-          return output;
-        };
-        assert.equal(await follow(cwd, checked, shell('find', '--', id), hoisted), id);
-      }, true);
-      console.log('Followed workspace directions:', id);
-      passed++;
-    }
-    assert.equal(passed, total);
-    console.log(passed, 'direction kinds including miss and recovery paths');
-    return { docs, directions: { total, passed } };
+    writeMirrors(home, address.port);
+
+    const consumer = { installed, version: manifest.version, home, env: consumerEnv(home) };
+    const docs = await inProject(consumer, (cwd, run) => checkDocs(cwd, consumer.env, run));
+    const directions = await followAll(consumer, kinds);
+    return { docs, directions };
   } finally {
     server.close();
     rmSync(home, { recursive: true, force: true });
   }
+}
+
+interface Manifest {
+  name: string;
+  version: string;
+}
+
+function createRegistry(manifest: Manifest, archive: string, bytes: Buffer): Server {
+  const { name, version } = manifest;
+  return createServer((request, response) => {
+    if (request.url === `/${archive}`) return response.end(bytes);
+    if (request.url !== `/${name}`) return response.writeHead(404).end();
+
+    const dist = { tarball: `http://${request.headers.host}/${archive}` };
+    const versions = { [version]: { ...manifest, dist } };
+    response.setHeader('Content-Type', 'application/json');
+    response.end(JSON.stringify({ name, versions, 'dist-tags': { latest: version } }));
+  });
+}
+
+function writeMirrors(home: string, port: number) {
+  const registry = `http://127.0.0.1:${port}/`;
+  const checkout = pathToFileURL(realpathSync(CHECKOUT)).href;
+  writeFileSync(join(home, '.npmrc'), `registry=${registry}\naudit=false\nfund=false\n`);
+  writeFileSync(join(home, '.gitconfig'), `[url "${checkout}"]\n  insteadOf = ${UPSTREAM_URL}\n`);
+}
+
+function consumerEnv(home: string): Record<string, string> {
+  const paths = (process.env.PATH ?? '').split(delimiter);
+  const ownPaths = paths.filter((path) => !path.endsWith('node_modules/.bin'));
+  const antt = join(CHECKOUT, 'antt/target/release');
+  return { HOME: home, TMPDIR: tmpdir(), PATH: [antt, ...ownPaths].join(delimiter) };
+}
+
+type ProjectCheck<T> = (cwd: string, run: Run) => Promise<T>;
+
+async function inProject<T>(consumer: Consumer, check: ProjectCheck<T>): Promise<T> {
+  const cwd = mkdtempSync(join(consumer.home, 'project-'));
+  try {
+    cpSync(consumer.installed, cwd, { recursive: true, verbatimSymlinks: true });
+    const run = createRun(cwd, consumer.env);
+    await run('! command -v rattle-lemmas');
+    return await check(cwd, run);
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+}
+
+/** Runs the check in a package of an npm workspace, where npm installs above the package. */
+async function inWorkspace<T>(consumer: Consumer, check: ProjectCheck<T>): Promise<T> {
+  const manifest = readJson<object>(join(consumer.installed, 'package.json'));
+  const workspace = { ...manifest, private: true, workspaces: ['app'] };
+  return inProject(consumer, async (root) => {
+    const app = join(root, 'app');
+    mkdirSync(app);
+    writeFileSync(join(root, 'package.json'), JSON.stringify(workspace));
+    writeFileSync(join(app, 'package.json'), JSON.stringify({ name: 'app', private: true }));
+
+    const run = createRun(app, consumer.env);
+    await run(`npm install rattle-lemmas@${consumer.version}`);
+    return check(app, run);
+  });
+}
+
+function createRun(cwd: string, env: Record<string, string>): Run {
+  return (command, status = ExitCode.FOUND) =>
+    new Promise((resolve, reject) => {
+      exec(command, { cwd, env }, (error, stdout, stderr) => {
+        if ((error ? error.code : 0) !== status) {
+          reject(new Error(`${command}\n${stdout}${stderr}`));
+        } else {
+          resolve(status === ExitCode.WRONG_INPUT ? stderr : stdout);
+        }
+      });
+    });
+}
+
+/** Follows the cases, then one lemma of each kind that the cases did not reach. */
+async function followAll(consumer: Consumer, kinds: Map<string, string>) {
+  const pending = new Map([...kinds].map(([id, kind]) => [kind, id]));
+  const recoveries = CASES.filter(([, , status]) => status);
+  const misses = 1;
+  const total = pending.size + recoveries.length + misses + WORKSPACE_IDS.length;
+  let passed = 0;
+
+  for (const [query, expected, status] of CASES) {
+    const id = await inProject(consumer, (cwd, run) => follow(cwd, run, query, expected, status));
+    // A recovery counts for itself, so the kind that it leads to stays pending.
+    if (status || pending.delete(kinds.get(id) ?? '')) passed++;
+    console.log('Followed printed directions:', query);
+  }
+  await inProject(consumer, (_, run) => followMiss(run));
+  console.log('Followed printed directions:', MISS);
+  passed++;
+
+  for (const [kind, id] of pending) {
+    const query = shell('find', '--', id);
+    const shown = await inProject(consumer, (cwd, run) => follow(cwd, run, query, /./));
+    assert.equal(shown, id, kind);
+    console.log('Followed printed directions:', query, `(${kind})`);
+    passed++;
+  }
+  for (const id of WORKSPACE_IDS) {
+    await inWorkspace(consumer, (cwd, run) => followHoisted(cwd, run, id));
+    console.log('Followed workspace directions:', id);
+    passed++;
+  }
+
+  assert.equal(passed, total);
+  console.log(passed, 'direction kinds including miss and recovery paths');
+  return { total, passed };
+}
+
+async function followMiss(run: Run) {
+  const reply = await run(`npx -y rattle-lemmas ${MISS}`, ExitCode.NOTHING_FOUND);
+  assert.match(reply, /Nothing in the index/);
+  assert.doesNotMatch(reply, /rattle-lemmas find|npx |antt check/);
+}
+
+/** The printed mounts have to point to the package above the workspace package. */
+async function followHoisted(cwd: string, run: Run, id: string) {
+  const hoisted = /"\.\.\/node_modules\/rattle-lemmas[/"]/;
+  const checkedRun: Run = async (command, status) => {
+    const output = await run(command, status);
+    if (command.endsWith(' setup rattle')) assert.match(output, hoisted);
+    return output;
+  };
+  assert.equal(await follow(cwd, checkedRun, shell('find', '--', id), hoisted), id);
+}
+
+// Only the two plain-text replies supply directions. No JSON CLI, index,
+// setup defaults, or additional AnTT input is available to this reader.
+async function follow(
+  cwd: string,
+  run: Run,
+  query: string,
+  expected: RegExp,
+  status: ExitCode = ExitCode.FOUND,
+): Promise<string> {
+  const reply = await run(`npx -y rattle-lemmas ${query}`, status);
+  const isHint = status !== ExitCode.FOUND;
+  const found = isHint ? await run(capture(reply, /npx -y rattle-lemmas find .*$/m)) : reply;
+  const [, firstAnswer] = found.split('\n\n');
+  const evidence = firstAnswer.match(/^ {2}Evidence from (\S+?)(?:\. |$)/m)?.[1];
+  const id = evidence ?? firstAnswer.split(' ')[0];
+
+  const shown = await run(capture(found, /^(?:Project settings|Related proof|Sources): (.+)$/m, 1));
+  assert.match(reply + found + shown, expected);
+  if (/^Sources:/m.test(found)) {
+    assert.match(shown, /^https:\/\/github\.com\/.+#L\d+$/m);
+    assert.doesNotMatch(found + shown, /antt check|^Save as /m);
+    return id;
+  }
+
+  if (found.includes('Needs module parameters')) assert.doesNotMatch(found, /^mod /m);
+  assert.equal(capture(found, /antt check.*$/m), 'antt check src');
+  await followGuide(cwd, run, shown);
+  return id;
+}
+
+/** Runs the printed steps, then saves and checks each printed file with the printed settings. */
+async function followGuide(cwd: string, run: Run, shown: string) {
+  const steps = capture(
+    shown,
+    /\n\n((?:npm install .*?\n)?git clone .+?(?:\nnpx .+)?)\nMerge into /,
+    1,
+  );
+  for (const command of steps.split('\n')) await run(command);
+
+  const merge = shown.match(/^Merge into (\S+)\n(\{[\s\S]*?^\})/m);
+  assert.ok(merge, shown);
+  const [, settingsPath, settings] = merge;
+  const files = [
+    ...shown.matchAll(
+      /^(?:Save|Or save) as (\S+) in project (\S+)\n([\s\S]*?)\n\n(?=Needs |Or save |npm |git )/gm,
+    ),
+  ];
+  assert.ok(files.length, shown);
+
+  for (const [, path, name, text] of files) {
+    const file = join(cwd, path);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, `${text}\n`);
+    writeFileSync(join(cwd, settingsPath), JSON.stringify({ name, ...JSON.parse(settings) }));
+    await run('antt check src');
+  }
+}
+
+function capture(text: string, pattern: RegExp, group = 0): string {
+  const match = text.match(pattern);
+  assert.ok(match, text);
+  return match[group];
+}
+
+// Group by the decisions a reader must make. Keep the printed reader
+// independent of this inventory: it gets a query, never a guide or id map.
+export function directionKind(guide: Guide): string {
+  const { kind, statement, instead, related, evidence, examples, importFile, requires } = guide;
+  return [
+    kind,
+    statement === null && 'withheld',
+    instead && (instead.id.startsWith('tactic.') ? 'tactic replacement' : 'import replacement'),
+    related && 'related',
+    importFile && 'module',
+    requires && 'prerequisite',
+    evidence?.application && 'application',
+    evidence && !evidence.application && (evidence.warning ? 'warning' : 'witness'),
+    examples.length === 1 && 'example',
+    examples.length > 1 && 'alternatives',
+    ...guide.steps.map((step) => step.split(' ')[0]),
+  ]
+    .filter(Boolean)
+    .join(' ');
 }

@@ -1,11 +1,93 @@
+/**
+ * Runs the commands, MCP requests and AnTT files that the installed README, USING and skill
+ * show to users.
+ * @module
+ */
+
 import assert from 'node:assert/strict';
 import { copyFileSync, cpSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import type { ExitCode } from '../../cli/commands/options.mts';
 import { ToolName } from '../../cli/mcp/server.mts';
-import { CHECKOUT } from '../../cli/paths.mts';
 import { shell } from '../../cli/show/shell.mts';
+import { STANDARD_MOUNTS } from './antt.mts';
+
+/** Runs a shell command, requires its exit code and returns what it printed for the user. */
+export type Run = (command: string, status?: ExitCode) => Promise<string>;
+
+interface McpRequest {
+  tool: string;
+  input: { id?: string };
+}
+
+export async function checkDocs(cwd: string, env: Record<string, string>, run: Run) {
+  const library = join(cwd, 'node_modules/rattle-lemmas');
+  const read = (file: string) => readFileSync(join(library, file), 'utf8');
+  const using = read('docs/USING.md');
+  const guides = [read('README.md'), using, read('skill/SKILL.md')];
+  const files = [...using.matchAll(/^```antt\n([\s\S]*?)^```$/gm)].map(([, text]) => text);
+  const [copied, packaged, ...parameterized] = files;
+  prepareProject(cwd, library, copied);
+
+  const examples = guides.flatMap(commands);
+  const requests = guides.flatMap(mcpRequests);
+  let requested = 0;
+  let passed = 0;
+  let id = '';
+  for (const example of examples) {
+    assert.ok(!example.includes('<id>') || id, example);
+    const command = example.replace('<id>', shell(id));
+    console.log('Documentation:', command);
+
+    if (command.endsWith(' rattle-lemmas mcp')) {
+      requested += await checkRequests(command, requests, cwd, env);
+    } else {
+      const output = await run(command);
+      if (command.includes(' rattle-lemmas find ')) id = firstId(output);
+      if (command.endsWith(' setup rattle')) {
+        const settings = JSON.parse(output.slice(output.indexOf('{')));
+        // Keep the copied module declared alongside the package example.
+        writeProject(cwd, settings, `pub mod Slice\n${packaged}`);
+      }
+    }
+    passed++;
+  }
+  assert.ok(examples.length > 0 && passed === examples.length);
+  assert.equal(requested, requests.length);
+
+  // The parameterized file has its own project name and header.
+  renameSync(join(cwd, 'src/Slice.antt'), join(cwd, 'Slice.antt'));
+  for (const text of parameterized) {
+    const name = text.match(/^mod (\S+) /m)?.[1];
+    assert.ok(name, text);
+    writeProject(cwd, { mounts: STANDARD_MOUNTS, name }, text);
+    await run('antt check src');
+  }
+
+  console.log(
+    `Documented commands: ${passed} passed, ${requested} MCP requests, ${files.length} AnTT files`,
+  );
+  return { total: examples.length, passed };
+}
+
+/** The state that the guides start from: a copied module and a generated core project. */
+function prepareProject(cwd: string, library: string, text: string) {
+  mkdirSync(join(cwd, 'src'));
+  copyFileSync(join(library, 'src/Slice.antt'), join(cwd, 'src/Slice.antt'));
+  writeProject(cwd, { mounts: STANDARD_MOUNTS, 'native-extensions': ['nat'] }, text);
+
+  const core = join(cwd, 'path/to/core/specs');
+  const settings = { name: 'Core', mounts: STANDARD_MOUNTS };
+  cpSync(join(library, 'src/Vendor/Rattle/core/specs'), join(core, 'src'), { recursive: true });
+  writeFileSync(join(core, 'antt-project.json'), JSON.stringify(settings));
+}
+
+function writeProject(cwd: string, settings: object, text: string) {
+  writeFileSync(join(cwd, 'antt-project.json'), JSON.stringify({ name: 'app', ...settings }));
+  writeFileSync(join(cwd, 'src/Lib.antt'), text);
+}
 
 // Shell examples and inline invocations, in reading order. Bazel's bash
 // walkthrough needs a separate compiler. Never modify a client registration.
@@ -26,96 +108,48 @@ export function commands(markdown: string) {
   return lines;
 }
 
-export async function checkDocs(
+function mcpRequests(markdown: string): McpRequest[] {
+  const requests = markdown.matchAll(/`(find_lemma|show_lemma)`(?: with | \| )`(\{[^\n`]+\})`/g);
+  return [...requests].map(([, tool, input]) => ({ tool, input: JSON.parse(input) }));
+}
+
+function firstId(output: string): string {
+  const id = output.match(/^([^\s]+) {3}[^,]+,/m)?.[1];
+  assert.ok(id, output);
+  return id;
+}
+
+/** Sends the requests to the documented server and returns how many it answered. */
+async function checkRequests(
+  command: string,
+  requests: McpRequest[],
   cwd: string,
   env: Record<string, string>,
-  run: (command: string) => Promise<string>,
-) {
-  const library = join(cwd, 'node_modules/rattle-lemmas');
-  const read = (file: string) => readFileSync(join(library, file), 'utf8');
-  const guides = [read('README.md'), read('docs/USING.md'), read('skill/SKILL.md')];
-  const using = guides[1];
-  const snippets = [...using.matchAll(/^```antt\n([\s\S]*?)^```$/gm)].map((match) => match[1]);
-  const src = join(cwd, 'src');
-  mkdirSync(src);
-  const std = join(CHECKOUT, 'antt/lib');
-  const mounts = { std, native: join(std, 'native') };
-  function project(settings: object, text: string) {
-    writeFileSync(join(cwd, 'antt-project.json'), JSON.stringify({ name: 'app', ...settings }));
-    writeFileSync(join(src, 'Lib.antt'), text);
-  }
-  copyFileSync(join(library, 'src/Slice.antt'), join(src, 'Slice.antt'));
-  project({ mounts, 'native-extensions': ['nat'] }, snippets[0]);
-  const core = join(cwd, 'path/to/core/specs');
-  cpSync(join(library, 'src/Vendor/Rattle/core/specs'), join(core, 'src'), { recursive: true });
-  writeFileSync(join(core, 'antt-project.json'), JSON.stringify({ name: 'Core', mounts }));
+): Promise<number> {
+  const client = new Client({ name: 'docs', version: '1' });
+  let answered = 0;
+  try {
+    await client.connect(
+      new StdioClientTransport({ command: 'sh', args: ['-c', `exec ${command}`], cwd, env }),
+    );
+    const { tools } = await client.listTools();
+    assert.ok(tools.some((tool) => tool.name === ToolName.SHOW));
+    assert.ok(requests.length);
 
-  const examples = guides.flatMap(commands);
-  const requests = guides.flatMap((guide) => [
-    ...guide.matchAll(/`(find_lemma|show_lemma)`(?: with | \| )`(\{[^\n`]+\})`/g),
-  ]);
-  let calls = 0;
-  let id = '';
-  let passed = 0;
-  for (const example of examples) {
-    assert.ok(!example.includes('<id>') || id, example);
-    const command = example.replace('<id>', shell(id));
-    console.log('Documentation:', command);
-    if (command.endsWith(' rattle-lemmas mcp')) {
-      const client = new Client({ name: 'docs', version: '1' });
-      try {
-        await client.connect(
-          new StdioClientTransport({ command: 'sh', args: ['-c', `exec ${command}`], cwd, env }),
-        );
-        assert.ok((await client.listTools()).tools.some((tool) => tool.name === ToolName.SHOW));
-        assert.ok(requests.length);
-        for (const [, name, args] of requests) {
-          const response = await client.callTool({ name, arguments: JSON.parse(args) });
-          assert.ok(!response.isError && response.structuredContent, args);
-          const data = response.structuredContent as { results?: unknown[]; id?: string };
-          if (name === ToolName.FIND) {
-            assert.ok(data.results?.length, args);
-          } else {
-            assert.equal(data.id, JSON.parse(args).id);
-          }
-          calls++;
-        }
-      } finally {
-        await client.close();
+    for (const { tool, input } of requests) {
+      const label = JSON.stringify(input);
+      const response = await client.callTool({ name: tool, arguments: input });
+      assert.ok(!response.isError && response.structuredContent, label);
+      const reply = response.structuredContent as { results?: unknown[]; id?: string };
+      if (tool === ToolName.FIND) {
+        assert.ok(reply.results?.length, label);
+      } else {
+        assert.equal(reply.id, input.id);
       }
-    } else {
-      const output = await run(command);
-      if (command.includes(' rattle-lemmas find ')) {
-        const first = output.match(/^([^\s]+) {3}[^,]+,/m);
-        assert.ok(first, output);
-        id = first[1];
-      }
-      if (command.endsWith(' setup rattle')) {
-        const settings = JSON.parse(output.slice(output.indexOf('{')));
-        // Keep the copied module declared alongside the package example.
-        project(settings, `pub mod Slice\n${snippets[1]}`);
-      }
+      answered++;
     }
-    passed++;
+  } finally {
+    await client.close();
   }
-  assert.ok(examples.length > 0 && passed === examples.length);
-  assert.equal(calls, requests.length);
-  // The parameterized file has its own project name and header.
-  renameSync(join(src, 'Slice.antt'), join(cwd, 'Slice.antt'));
-  for (const snippet of snippets.slice(2)) {
-    const name = snippet.match(/^mod (\S+) /m)?.[1];
-    assert.ok(name, snippet);
-    project({ mounts, name }, snippet);
-    await run('antt check src');
-  }
-  console.log(
-    'Documented commands:',
-    passed,
-    'passed,',
-    calls,
-    'MCP requests,',
-    snippets.length,
-    'AnTT files',
-  );
-  return { total: examples.length, passed };
+  return answered;
 }
