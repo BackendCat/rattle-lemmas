@@ -28,3 +28,14 @@ test("a definition miss can still be a lemma name", () => {
     assert.doesNotMatch(miss.stdout, /No lemma/);
   }
 });
+
+test("Bash passes suggested ids as one literal argument after --", () => {
+  for (const id of ["native.Examples.a<b", "doesn't", "two words", "-unknown", "$(exit 4)"]) {
+    const found = id.startsWith("native");
+    const { stdout, stderr } = found ? cli("find", "a<b") : cli("show", "--", id);
+    const line = (stdout + stderr).split(found ? "Project settings: " : "Search for it: ")[1].split("\n")[0];
+    const run = spawnSync("bash", ["-c", 'function rattle-lemmas { printf "%s\\n" "$@"; }\n' + line], { encoding: "utf8" });
+    assert.equal(run.status, 0, run.stderr);
+    assert.equal(run.stdout, (found ? "show" : "find") + "\n--\n" + id + "\n");
+  }
+});

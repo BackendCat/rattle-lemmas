@@ -1,3 +1,4 @@
+import { shell } from "./shell.mts";
 import { renamed } from "./renames.mts";
 import type { Application, Lemma, Registry } from "./card.ts";
 import { fingerprintInput, tokens } from "./syntax.mts";
@@ -187,13 +188,13 @@ function noMatch(input: Query, byName: ReadonlyMap<string, unknown>, byId: Reado
     return "Include the operands of the operator in a goal or search for a definition.";
   }
   if (input.statement) {
-    return "Nothing in the index matches this goal. Try the definitions it mentions: rattle-lemmas find length reverse\n" +
+    return "Nothing in the index matches this goal. Try the definitions it mentions: " + shell("rattle-lemmas", "find", "length", "reverse") + "\n" +
       "If that fails, try grind as the proof, then prove it by induction. Report a missing lemma: " +
       "https://github.com/BackendCat/rattle-lemmas/issues/new/choose";
   }
   if (!term) return "Try fewer definition names or paste the AnTT goal.";
   if (input.names && (byName.has(term) || byId.has(term) || renamed(term))) {
-    return "No match as a definition. Try find --as name with this lemma name.";
+    return "No match as a definition. Try " + shell("rattle-lemmas", "find", "--as", "name", "--", term);
   }
   const fold = (value: string) => value.toLowerCase().replaceAll("-", "_");
   const wanted = fold(term);

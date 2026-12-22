@@ -1,3 +1,4 @@
+import { shell } from "./shell.mts";
 import { notice, renamed } from "./renames.mts";
 import { join } from "node:path";
 import type { Lemma } from "./card.ts";
@@ -8,7 +9,7 @@ import { detail } from "./output.mts";
 
 type Project = { mounts: Record<string, string>; "native-extensions"?: string[]; axioms?: string[] };
 const projects = readJson<Record<string, Project>>(join(root, "index/projects.json"));
-const clone = `git clone --depth 1 --revision ${release.rattle} --no-tags https://github.com/anthropics/rattle.git rattle`;
+const clone = shell("git", "clone", "--depth", "1", "--revision", release.rattle, "--no-tags", "https://github.com/anthropics/rattle.git", "rattle");
 const library = "node_modules/rattle-lemmas";
 
 function settings(card: Lemma): { project: Project; steps: string[] } {
@@ -30,7 +31,7 @@ function settings(card: Lemma): { project: Project; steps: string[] } {
   if (specs) mounts.Rattle = library + "/.cache/specs";
   const project = { mounts, "native-extensions": generated ? ["nat", "char", "string"] : base["native-extensions"] ?? ["nat"],
     ...(base.axioms && { axioms: base.axioms }) };
-  const steps = install ? [`npm install rattle-lemmas@${release.version}`, clone, "npx rattle-lemmas setup rattle"] : [clone];
+  const steps = install ? [shell("npm", "install", "rattle-lemmas@" + release.version), clone, shell("npx", "rattle-lemmas", "setup", "rattle")] : [clone];
   return { project, steps };
 }
 
@@ -49,5 +50,5 @@ export function createShow(cards: Lemma[]) {
 
 export function unknownId(id: string) {
   const revision = id.includes(".") ? " Rattle ids can change with the Rattle revision." : "";
-  return `No lemma has the id "${id}".${revision} Search for it: rattle-lemmas find ${id}`;
+  return `No lemma has the id "${id}".${revision} Search for it: ${shell("rattle-lemmas", "find", "--", id)}`;
 }

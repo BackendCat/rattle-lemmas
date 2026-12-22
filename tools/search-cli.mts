@@ -1,3 +1,4 @@
+import { shell } from "./shell.mts";
 import { createPlanner, modes, searchError, missing, maxIdentifier } from "./input.mts";
 import { createSearch, readIndex, release } from "./query.mts";
 import { createShow, unknownId } from "./guide.mts";
@@ -25,9 +26,9 @@ Find out whether a Rattle or AnTT lemma is already proved, and how to use it.
 ${Object.entries(commands).map(([name, text]) => "  rattle-lemmas " + name + " " + text).join("\n")}
 
 Examples
-  rattle-lemmas find '(xs : List A) -> length (reverse xs) = length xs'
-  rattle-lemmas find drop_take_swap
-  rattle-lemmas find length take
+  ${shell("rattle-lemmas", "find", "(xs : List A) -> length (reverse xs) = length xs")}
+  ${shell("rattle-lemmas", "find", "drop_take_swap")}
+  ${shell("rattle-lemmas", "find", "length", "take")}
 
 Options
 ${Object.entries(flags).map(([name, text]) => "  " + name + " " + text).join("\n")}
@@ -108,6 +109,6 @@ export async function main([command, ...args]: string[]) {
     if (absent.length) console.log("None of these statements contains " + absent.map(word => JSON.stringify(word)).join(" or ") + ".\n");
   }
   console.log(results.map(format).join("\n\n"));
-  console.log("\nProject settings: rattle-lemmas show " + results[0].id);
+  console.log("\nProject settings: " + shell("rattle-lemmas", "show", "--", results[0].id));
   console.log("Compare the premises with your goal, then run antt check.");
 }
