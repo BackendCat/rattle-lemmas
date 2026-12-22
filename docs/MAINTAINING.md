@@ -36,15 +36,11 @@ and build missing checkers with the tools listed there. If you set
 - [Promote a proof](#promotion) or [retire a family](#retirement-and-revival)
 - [Verify the queue](#queue-checks) and [refresh counts](#harvest-counts)
 
-Edit the sources and reviewed data. After a library change, regenerate
-the cards before the index. After a change only to checked proof lines,
-start with the index.
+Edit the sources and reviewed data. Regenerate cards, the index, README
+counts, the public surface and harvest summary together.
 
 ```sh
-npx tsx tools/write-cards.mts
-npx tsx tools/build-index.mts
-npx tsx tools/public.mts
-npx tsx tools/numbers.mts --refresh
+npm run regenerate
 git diff --stat
 ```
 
@@ -92,7 +88,11 @@ library.
    [data/promoted.json](../data/promoted.json). Verify each non-null
    `expected` target by path, line and name. Check private helpers'
    upstream citations and signatures in `src/`. Update each snapshot's
-   `upstream` field after verifying the evidence.
+   `upstream` field after verifying the evidence. Check real symlink targets
+   and [licences](../data/upstream-licences.json) against headers and notices.
+   Review [family applications](../data/family-applications.json) as well.
+   The index substitutes the public name for `@`. The installed test checks
+   these proofs against the witnessed statements.
 4. Regenerate and check as [above](#keeping-the-library-current). CI
    checks the retained aliases together without a cache. This separate
    audit permits `Prim.Axiom.lem` for the classical reals. It leaves the
@@ -273,17 +273,22 @@ Choose an active `new` or `known` row with a permissively licensed
 selected source, no target and no indexed answer. Set `fingerprint` to
 its full fingerprint or a unique prefix. Append any helper names after
 the fingerprint to include earlier proofs from the same file as private
-declarations.
+declarations. For a source importing RattleGenerated.Prelude, supply
+`--module Area` after the fingerprint. Review the subject and choose a
+module that preserves the resolved definitions. Use a new module if an
+existing import would change them. Prelude, Vendor and Lib are reserved.
+For example, for a proof about offsets, run
 
 ```sh
-GITHUB_TOKEN="$(gh auth token)" npm run promote -- "$fingerprint"
+GITHUB_TOKEN="$(gh auth token)" npm run promote -- "$fingerprint" --module Offsets
+npm run regenerate
 ```
 
 The command verifies the source and licence at the recorded revision,
 then stages and checks the project. If AnTT refuses the proof, the
 original project stays intact. On success review the source, cards,
-[data/promoted.json](../data/promoted.json), index and notices. Refresh
-the [counts](#harvest-counts) before committing.
+[data/promoted.json](../data/promoted.json), index, notices, README,
+public surface and [counts](#harvest-counts) before committing.
 
 Keep the source MIT licence text and applicable Apache notices. For
 Apache sources review [data/apache-notices.json](../data/apache-notices.json)
@@ -310,8 +315,7 @@ an earlier revision.
 ## Harvest counts
 
 Run `npx tsx tools/numbers.mts` to recompute the counts. After a harvest
-or review, rebuild the index as needed and run
-`npx tsx tools/numbers.mts --refresh` to update
+or review, run `npm run regenerate` to update
 [data/harvest-summary.json](../data/harvest-summary.json). It takes the
 scan details from `.cache/harvest-result.json` when present and otherwise
 keeps the recorded scan. Retired fingerprints appear separately and

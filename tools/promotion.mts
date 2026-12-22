@@ -101,7 +101,7 @@ function imports(source: string, block: string, existing: string) {
   return lines.join("\n");
 }
 
-export function prepare(row: Queued, input: Buffer, fallback: string | null, helpers: string[] = []) {
+export function prepare(row: Queued, input: Buffer, fallback: string | null, helpers: string[] = [], destination?: string) {
   const parsed = parseFile(input);
   const { repo, commit, path, line, licence } = row.source;
   if (typeof parsed === "string" || fallback !== licence || !permissive.has(licence ?? "") || fileLicence(parsed.body, fallback) !== licence) {
@@ -121,7 +121,12 @@ export function prepare(row: Queued, input: Buffer, fallback: string | null, hel
     id: "harvest." + row.fingerprint, upstream, ...fact, sources, witness: 0,
     also_proved_by: row.owners, expected: null,
   };
-  const area = fact.names.some(n => n.startsWith("RattleGenerated.Prelude.")) ? "Prelude" : areaOf(fact.names);
+  const prelude = fact.names.some(n => n.startsWith("RattleGenerated.Prelude.")) ||
+    /^(?:pub )?from RattleGenerated\.Prelude use\s/m.test(parsed.source);
+  const area = destination ?? (prelude ? "" : areaOf(fact.names));
+  if (!/^[A-Z][A-Za-z0-9_]*$/.test(area) || ["Prelude", "Lib", "Vendor"].includes(area)) {
+    throw new Error("Choose a reviewed destination with --module Area, e.g. --module Nat");
+  }
   const lines = parsed.source.split("\n");
   const dependencies = helpers.map(name => {
     const matches = heads.filter(h => h.name === name && h.line < line && !h.context.length);

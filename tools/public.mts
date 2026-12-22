@@ -112,7 +112,7 @@ export function compare(before: Surface, after: Surface, version: string) {
 
 export function checkPublic() {
   const api = surface(readIndex());
-  assert.deepEqual(api, readJson(join(root, "public.json")), "Regenerate public.json with npx tsx tools/public.mts");
+  assert.deepEqual(api, readJson(join(root, "public.json")), "Stale public.json. Run npm run regenerate");
   const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8" });
   const last = git("tag", "--merged", "HEAD", "--sort=-version:refname").split("\n")
     .find(tag => /^v\d+\.\d+\.\d+$/.test(tag) && tag !== "v0.1.0" && "refs/tags/" + tag !== process.env.GITHUB_REF);

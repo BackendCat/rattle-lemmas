@@ -40,7 +40,8 @@
     "test": "tsx --test tools/*.test.mts mcp/*.test.mts",
     "harvest": "tsx tools/collect.mts",
     "promote": "tsx tools/promote.mts",
-    "ci": "tsx tools/check-queue.mts && tsc --noEmit && npm test && tsx tools/ci.mts && npm run pack-test",
+    "regenerate": "tsx tools/write-cards.mts && tsx tools/build-index.mts && tsx tools/public.mts && tsx tools/numbers.mts --refresh",
+    "ci": "tsx tools/check-queue.mts && tsc --noEmit && npm test && tsx tools/ci.mts && npm run pack-test || (echo 'For stale generated files, run npm run regenerate' && exit 1)",
     "pack-test": "tsx tools/pack-test.mts"
   },
   "devDependencies": {

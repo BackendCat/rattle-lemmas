@@ -269,3 +269,23 @@ test("identical forks preserve attribution but supply just one proof body", () =
   assert.equal(row.witnesses.length, 2);
   assert.equal(row.owners, 3);
 });
+
+test("a Prelude witness requires a reviewed destination module", () => {
+  const body = (proof: string) => Buffer.from([
+    "from RattleGenerated.Prelude use \u2115, \u25cc+\u25cc, \u25cc\u2261\u25cc, refl",
+    "pub offset_test : (n : \u2115) \u2192 n + 731 \u2261 n + 731",
+    "offset_test n = " + proof, "",
+  ].join("\n"));
+  const [row] = group(["refl", "grind"].map((proof, i) => {
+    const parsed = parseFile(body(proof));
+    assert.ok(typeof parsed !== "string");
+    return extract(parsed, { repo: "user" + i + "/r", commit: String(i + 1).repeat(40), path: "Test.antt", licence: "MIT" })[0];
+  }), []);
+  assert.equal(row.fingerprint.slice(0, 12), "b82a8a6163a7");
+  for (const name of [undefined, "Prelude", "Lib", "Vendor", "../Other"]) {
+    assert.throws(() => prepare(row, body("refl"), "MIT", [], name), /--module/);
+  }
+  const result = prepare(row, body("refl"), "MIT", [], "Offsets");
+  assert.equal(result.id, "rattle_lemmas.Offsets.offset_test");
+  assert.match(result.append(""), /use rattle_lemmas.Vendor.RattleGenerated/);
+});

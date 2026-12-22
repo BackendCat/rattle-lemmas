@@ -1,6 +1,8 @@
 import { setupLibrary } from "./setup.mts";
 import { checkedAnswers } from "./answers.mts";
 import { copyFileSync, cpSync, existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { parseArgs } from "node:util";
 import { join } from "node:path";
 import type { Registry } from "./card.ts";
 import type { Queued } from "./candidates.mts";
@@ -18,14 +20,16 @@ setupLibrary();
 const path = join(root, "data/queue.json");
 const queue = readJson<Queued[]>(path);
 const row = select(queue, process.argv[2], readAllCards(), readRetirements().map(r => r.fingerprint));
+const { values, positionals } = parseArgs({ args: process.argv.slice(3), allowPositionals: true,
+  options: { module: { type: "string" } } });
 const { input, fallback, attribution } = await readWitness(row);
-const { area, id, snapshot, append } = prepare(row, input, fallback, process.argv.slice(3));
+const { area, id, snapshot, append } = prepare(row, input, fallback, positionals, values.module);
 const { cards: declarations, projects } = indexUpstream();
 const additions = [...promoted(), snapshot];
 const families = indexEcosystem(declarations, additions);
 if (declarations.some(card => card.fingerprint === row.fingerprint)) throw new Error("Already upstream");
 
-const stage = mkdtempSync(join(root, ".cache/promotion-"));
+const stage = mkdtempSync(join(tmpdir(), "promotion-"));
 const json = (value: unknown) => JSON.stringify(value, null, 2) + "\n";
 try {
   cpSync(join(root, "src"), join(stage, "src"), { recursive: true });
@@ -75,6 +79,7 @@ try {
   writeFileSync(join(root, "data/promoted.json"), json(additions));
   writeIndex(declarations, projects, families, registry, answers);
   console.log(card.imports.join("\n"));
+  console.log("Run npm run regenerate before reviewing and committing the promotion.");
 } finally {
   rmSync(stage, { recursive: true, force: true });
 }
