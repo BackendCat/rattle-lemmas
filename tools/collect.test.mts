@@ -39,6 +39,7 @@ test("a missing HEAD completes with pending reads while discovery errors stop th
       GIT_DIR: execFileSync("git", ["rev-parse", "--absolute-git-dir"], { cwd: root, encoding: "utf8" }).trim() },
   });
   assert.match(body, /Partial scan.*1 pending/);
+  assert.match(body, /Net families added relative to main/);
   assert.match(body, /normalized lengths\]\(https:\/\/example.org\/evidence\)/);
   const fatal = run("yes");
   assert.notEqual(fatal.status, 0);

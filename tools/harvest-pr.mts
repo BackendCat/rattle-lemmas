@@ -23,7 +23,7 @@ console.log(`| Harvest | Count |
 | --- | ---: |
 | Repositories seen | ${scan.repositoriesSeen} |
 | Pending reads | ${scan.pending} |
-| Families added this run | ${families - previous.families} |
+| Net families added relative to main | ${families - previous.families} |
 | Baseline or family matches | ${outcomes.known} |
 | Families with status \`new\` | ${outcomes.new} |
 
