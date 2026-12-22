@@ -1,3 +1,4 @@
+import { record } from "./results.mts";
 import { checkParity } from "./parity.mts";
 import { literalConsumers } from "./literal.mts";
 import { reviewedId } from "./answers.mts";
@@ -108,7 +109,8 @@ try {
   assert.equal(find("--as", "name", "length-take"), "native.List.length-take");
 
   await client.connect(new StdioClientTransport({ command: bin, args: ["mcp"], cwd }));
-  const { kinds } = await checkParity(installed, client);
+  const { kinds, total, passed } = await checkParity(installed, client);
+  record("parity", { total, passed });
   await literalConsumers(cwd, tarball, kinds);
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map(tool => tool.name).sort(), ["find_lemma", "show_lemma"]);
