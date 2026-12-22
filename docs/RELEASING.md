@@ -5,6 +5,12 @@ environment before releasing. Use a stable package version and the matching
 `v<version>` tag on reviewed main history. Verify the commit, workflow and
 successful Release check before approving any deployment.
 
+Before each release, update the version in `package.json` and
+`package-lock.json`. Update the exact `rattle-lemmas@` examples and
+matching `blob/v<version>` links in `README.md` and `skill/SKILL.md`.
+Keep dated snapshot links at their original commits. Run `npm run ci`
+to verify the pins in the installed archive.
+
 ## First version
 
 The check builds both AnTT binaries from the pinned checkout with a fresh

@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { root } from "./paths.mts";
+import { checkReleasePins } from "./release-pins.mts";
 
 const workflow = readFileSync(join(root, ".github/workflows/release.yml"), "utf8");
 const guide = readFileSync(join(root, "docs/RELEASING.md"), "utf8");
@@ -42,6 +43,26 @@ test("both release commands check the file digest before passing the same archiv
         assert.notEqual(result.status, 0);
         assert.doesNotMatch(result.stdout, /npm publish/);
       }
+    }
+  }
+});
+
+test("release examples and links follow the manifest without changing historical snapshots", t => {
+  checkReleasePins(root);
+  const cwd = mkdtempSync(join(tmpdir(), "release-docs-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  mkdirSync(join(cwd, "skill"));
+  writeFileSync(join(cwd, "package.json"), JSON.stringify({ version: "0.1.1" }));
+  const link = "https://github.com/BackendCat/rattle-lemmas/blob/";
+  const example = "npx -y rattle-lemmas@0.1.1 find length take";
+  const text = [example, link + "v0.1.1/docs/INDEX.md", link + "a".repeat(40) + "/data/queue.json"].join("\n");
+  for (const file of ["README.md", "skill/SKILL.md"]) writeFileSync(join(cwd, file), text);
+  checkReleasePins(cwd);
+  for (const file of ["README.md", "skill/SKILL.md"]) {
+    for (const stale of [example.replace("0.1.1", "0.1.0"), link + "v0.1.0/docs/INDEX.md"]) {
+      writeFileSync(join(cwd, file), text + "\n" + stale);
+      assert.throws(() => checkReleasePins(cwd), /must use/);
+      writeFileSync(join(cwd, file), text);
     }
   }
 });

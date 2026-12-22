@@ -8,6 +8,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { readIndex } from "./query.mts";
+import { checkReleasePins } from "./release-pins.mts";
 import { checkout, root } from "./paths.mts";
 
 const cwd = mkdtempSync(join(tmpdir(), "rattle-lemmas-pack-"));
@@ -30,6 +31,7 @@ try {
   execFileSync("npm", ["install", "--package-lock=true", "--omit=dev", "--no-audit", "--no-fund", "--prefer-offline", join(cwd, tarball)],
     { cwd, stdio: "inherit" });
 
+  checkReleasePins(installed);
   assert.ok(!existsSync(join(installed, "dist/stale.mjs")), "stale build output in package");
   for (const path of ["src", "skill", "docs/Apache-2.0.txt", "docs/MIT-notices.txt", "LICENSE", "NOTICE", "README.md"]) {
     const files = path === "src" || path === "skill" ? readdirSync(join(root, path)).map(f => join(path, f)) : [path];
