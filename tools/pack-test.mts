@@ -150,6 +150,23 @@ try {
   project["native-extensions"].push("char", "string");
   writeFileSync(join(cwd, "antt-project.json"), JSON.stringify(project));
   execFileSync(antt, ["check", "--no-cache", "src"], { cwd, stdio: "inherit" });
+  const adapter = join(installed, "index/Adapter.jsonl");
+  const lines = readFileSync(adapter, "utf8").split("\n");
+  const original = JSON.parse(lines[0]);
+  const other = JSON.parse(readFileSync(join(installed, "index/Analysis.jsonl"), "utf8").split("\n")[0]);
+  for (const [replacement, area, problem] of [
+    [{ ...original, id: other.id }, "Analysis", "Duplicate id " + other.id],
+    [other, "Adapter", "Wrong area for " + other.id],
+    [{ id: original.id }, "Adapter", "Invalid card " + original.id],
+  ] as const) {
+    writeFileSync(adapter, [JSON.stringify(replacement), ...lines.slice(1)].join("\n"));
+    for (const args of [["show", replacement.id], ["find", original.name]]) {
+      const result = spawnSync(bin, args, { cwd, encoding: "utf8" });
+      assert.equal(result.status, 3);
+      assert.equal(result.stderr.trim(), "Cannot read index/" + area + ".jsonl line 1: " + problem + ". Reinstall rattle-lemmas.");
+    }
+  }
+  writeFileSync(adapter, lines.join("\n"));
   const listFile = join(installed, "index/List.jsonl");
   const bytes = readFileSync(listFile);
   const first = bytes.subarray(0, bytes.indexOf(10) + 1);

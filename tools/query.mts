@@ -1,6 +1,6 @@
-import { records, RecordError } from "./jsonl.mts";
+import { readRecords, RecordError } from "./jsonl.mts";
 import { join } from "node:path";
-import { sha256, type Lemma } from "./card.ts";
+import { sha256, type Application, type Lemma } from "./card.ts";
 import { readJson, root, upstream } from "./paths.mts";
 import { retirementSnapshot } from "./evidence.mts";
 import { retirementsPath } from "./review.mts";
@@ -41,14 +41,41 @@ export function readIndex(area?: string): Lemma[] {
       ? { ...c, applications: c.applications.filter(a => !retired.has(a.fingerprint)) } : c);
 }
 
+function strings(value: unknown) {
+  return Array.isArray(value) && value.every(s => typeof s === "string");
+}
+
+function validCard(card: Lemma | Application): boolean {
+  if (!["rattle", "rattle-private", "link-only", "rattle-lemmas", "tactic"].includes(card.kind) ||
+      typeof card.name !== "string" || typeof card.fingerprint !== "string" || typeof card.checked !== "boolean" ||
+      !strings(card.names) || !Array.isArray(card.sources) || !card.sources.every(s => s && typeof s.repo === "string")) return false;
+  if ("witness" in card) return (card.statement === null || typeof card.statement === "string") &&
+    (card.witness === null || !!card.sources[card.witness]);
+  if (typeof card.statement !== "string") return false;
+  if (card.kind === "rattle-private") return true;
+  if (!strings(card.imports) || !card.mount || typeof card.mount !== "object") return false;
+  if ("proof" in card) return typeof card.proof === "string" && strings(card.parameters);
+  return !!card.publicRoute &&
+    (!card.applications || (Array.isArray(card.applications) && card.applications.every(a => a && typeof a === "object" && "proof" in a && validCard(a))));
+}
+
 // Audits and discovery still need the complete checked evidence.
 export function readAllCards(area?: string): Lemma[] {
   const directory = join(root, "index");
   const areas = readJson<Record<string, number>>(join(directory, "areas.json"));
+  const seen = new Set<string>();
   function readArea(name: string) {
     const path = join(directory, name + ".jsonl");
     try {
-      return records<Lemma>(path, { count: areas[name], unique: "id" });
+      return Array.from(readRecords<Lemma>(path, { count: areas[name] }), ({ value: card }, i) => {
+        const fail = (message: string) => { throw new RecordError(path, " line " + (i + 1) + ": " + message); };
+        if (typeof card.id !== "string" || !card.id) fail("Missing id");
+        if (seen.has(card.id)) fail("Duplicate id " + card.id);
+        if (!validCard(card)) fail("Invalid card " + card.id);
+        if (card.area !== name) fail("Wrong area for " + card.id);
+        seen.add(card.id);
+        return card;
+      });
     } catch (error) {
       const detail = error instanceof RecordError ? error.detail : "";
       throw new Error("Cannot read index/" + name + ".jsonl" + detail + ". Reinstall rattle-lemmas.");
