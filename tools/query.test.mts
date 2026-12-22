@@ -180,3 +180,17 @@ test("upstream ids are unique across line changes and duplicate names", () => {
   assert.deepEqual(shifted.map(c => c.id), named.map(c => c.id));
   assert.ok(named.some(c => c.id === "native.List.drop-take"));
 });
+
+test("a qualified use requires the actual definition or its re-export", () => {
+  const get = "std.Option.get";
+  assert.deepEqual(query({ names: [get] }).map(c => c.id), ["std.Option.some-get"]);
+  assert.deepEqual(query({ names: ["unknown.Option.get"] }), []);
+  assert.ok(query({ names: ["get"] }).length > 1);
+  const sample = cards.find(c => c.names.includes("std.List.Defs.length"))!;
+  const alias = createQuery([sample]);
+  assert.equal(alias({ names: ["std.List.length"] })[0].id, sample.id);
+  assert.deepEqual(alias({ names: ["native.List.length"] }), []);
+  assert.deepEqual(alias({ names: ["native.List.length", "unrelated"] }), []);
+  const renamed = createQuery([{ ...sample, names: ["RattleOwnership.Formula.Binders.ftruth"] }]);
+  assert.equal(renamed({ names: ["Rattle.core.specs.fact"] })[0].id, sample.id);
+});

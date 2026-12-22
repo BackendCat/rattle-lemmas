@@ -111,7 +111,23 @@ function publicImports(files: Module[]) {
       if (!paths.has(child)) paths.set(child, path + "." + (alias ?? target.split(".").at(-1)));
     }
   }
-  return (file: Module, name: string) => {
+  const reexports: Record<string, string> = {};
+  for (const [key, routes] of exports) {
+    for (const { module, name } of routes) {
+      if (!name || /\s/.test(name)) continue;
+      reexports[module + "." + name] = key;
+      const path = paths.get(module);
+      if (path) reexports[path + "." + name] = key;
+    }
+  }
+  for (const [module, path] of paths) {
+    const file = byName.get(module);
+    if (!file || module === path) continue;
+    for (const name of definitions(file.source, module).values()) {
+      if (name.startsWith(module + ".")) reexports[path + name.slice(module.length)] = name;
+    }
+  }
+  function resolve(file: Module, name: string) {
     const routes: Route[] = [{ module: file.name, name }];
     const seen = new Set<string>();
     for (const route of routes) {
@@ -132,7 +148,8 @@ function publicImports(files: Module[]) {
       }
       routes.push(...exports.get(key) ?? []);
     }
-  };
+  }
+  return { resolve, reexports };
 }
 
 export function indexUpstream(audit?: Set<Upstream>) {
@@ -141,7 +158,7 @@ export function indexUpstream(audit?: Set<Upstream>) {
     readJson<{ upstream: string; hidden: string[] }>(join(root, "data/unprintable.json"));
   if (checked && checked.upstream !== upstream) throw new Error("Run tools/audit-sections.mts for the current pin");
   const hidden = new Set(checked?.hidden);
-  const resolve = publicImports(files);
+  const { resolve, reexports } = publicImports(files);
   const cards: Upstream[] = [];
   const named = new Map<Upstream, string>();
 
@@ -167,5 +184,5 @@ export function indexUpstream(audit?: Set<Upstream>) {
     }
   }
   disambiguate(cards);
-  return { cards, projects, named };
+  return { cards, projects, named, reexports };
 }

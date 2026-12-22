@@ -239,7 +239,8 @@ function noMatch(input: Query, byName: ReadonlyMap<string, unknown>, byId: Reado
 
 type Sha256 = (input: string) => string;
 
-function ranker(cards: Lemma[], sha256: Sha256) {
+function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>) {
+  const origin = (name: string) => Object.hasOwn(aliases, name) ? aliases[name] : name;
   // A reviewed family is evidence for a declaration, never an answer key.
   const declarations = cards.filter(card => !("declaration" in card || "library" in card));
   const goals = (card: Lemma) => "applications" in card ? card.applications ?? [] : [];
@@ -269,6 +270,8 @@ function ranker(cards: Lemma[], sha256: Sha256) {
     const hash = input.fingerprint ?? (statement && sha256(fingerprintInput(statement, input.names?.map(spelling))));
     const names = input.names ? new Set(input.names.map(spelling).filter(lexical).map(shortName)) : shape?.names;
     const qualifiedNames = new Set(input.names?.filter(n => n.includes(".") && lexical(n)));
+    const definitions = new Set([...qualifiedNames].map(origin));
+    const unqualified = new Set(input.names?.filter(n => !n.includes(".")).map(spelling).map(shortName));
     const ranked = [];
     for (const entry of matches ?? entries) {
       const { card, qualified, shape: candidate } = entry;
@@ -276,7 +279,14 @@ function ranker(cards: Lemma[], sha256: Sha256) {
       if (name && !exactName && !qualified.toLowerCase().includes(name.toLowerCase())) continue;
       const exact = hash === card.fingerprint;
       const found = shape && !input.names && candidate ? candidate.names : entry.names;
-      const similarity = names ? overlap(names, found) : 0;
+      let similarity = names ? overlap(names, found) : 0;
+      if (definitions.size && !statement && !exact) {
+        // Keep the partial-match ranking, but a shared short name alone
+        // cannot satisfy a qualified term. Re-exports can also rename it.
+        const shared = card.names.some(n => definitions.has(origin(n)));
+        if (!shared && !overlap(unqualified, found)) continue;
+        if (!similarity) similarity = overlap(definitions, new Set(card.names.map(origin)));
+      }
       const match = shape && candidate ? shapeRank(shape, candidate) : 0;
       if (!name && !exact && !similarity && !match) {
         continue;
@@ -301,13 +311,13 @@ function ranker(cards: Lemma[], sha256: Sha256) {
   };
 }
 
-export function createQuery(cards: Lemma[], sha256: Sha256) {
-  const search = ranker(cards, sha256);
+export function createQuery(cards: Lemma[], sha256: Sha256, aliases: Record<string, string> = {}) {
+  const search = ranker(cards, sha256, aliases);
   return (input: Query) => search(input).cards;
 }
 
-export function createSearch(cards: Lemma[], sha256: Sha256, release: Release) {
-  const search = ranker(cards, sha256);
+export function createSearch(cards: Lemma[], sha256: Sha256, release: Release, aliases: Record<string, string> = {}) {
+  const search = ranker(cards, sha256, aliases);
   const resolve = createResolver(cards);
   return (input: Query) => {
     const { cards, message } = search(input);

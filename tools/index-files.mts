@@ -57,7 +57,7 @@ function markdown(areas: [string, Lemma[]][]): string {
 }
 
 export function writeIndex(declarations: Upstream[], projects: ReturnType<typeof indexUpstream>["projects"],
-    families: Family[], registry: Registry[], answers: Answer[]) {
+    reexports: Record<string, string>, families: Family[], registry: Registry[], answers: Answer[]) {
   const targets = new Map([...declarations, ...registry].map(card => [card.id, card]));
   const cards: Lemma[] = [...declarations, ...families, ...registry];
   for (const answer of answers) {
@@ -88,6 +88,20 @@ export function writeIndex(declarations: Upstream[], projects: ReturnType<typeof
   const directory = join(root, "index");
   writeAreas(directory, areas);
   const setup = Object.fromEntries(projects.map(({ name, ...config }) => [name, config]));
+  // Follow chains once at build time. Keep only aliases of definitions
+  // that occur in an indexed statement, including checked applications.
+  const origin = (name: string) => {
+    const seen = new Set<string>();
+    while (Object.hasOwn(reexports, name) && !seen.has(name)) {
+      seen.add(name);
+      name = reexports[name];
+    }
+    return name;
+  };
+  const used = new Set([...cards, ...answers].flatMap(c => c.names.map(origin)));
+  const aliases = Object.fromEntries(Object.keys(reexports).map(key => [key, origin(key)])
+    .filter(([key, value]) => key !== value && used.has(value)));
+  writeFileSync(join(directory, "reexports.json"), JSON.stringify(aliases, null, 2) + "\n");
   writeFileSync(join(directory, "projects.json"), JSON.stringify(setup, null, 2) + "\n");
   writeFileSync(join(directory, "LEMMAS.md"), markdown(areas));
   const imports = declarations.filter(c => c.kind === "rattle").length;

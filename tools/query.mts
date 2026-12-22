@@ -8,14 +8,18 @@ import * as rank from "./rank.mts";
 
 export { type Query } from "./rank.mts";
 
+function reexports() {
+  return readJson<Record<string, string>>(join(root, "index/reexports.json"));
+}
+
 export function createQuery(cards: Lemma[]) {
-  return rank.createQuery(cards, sha256);
+  return rank.createQuery(cards, sha256, reexports());
 }
 
 export const release = { version: readJson<{ version: string }>(join(root, "package.json")).version, rattle: upstream };
 
 export function createSearch(cards: Lemma[]) {
-  return rank.createSearch(cards, sha256, release);
+  return rank.createSearch(cards, sha256, release, reexports());
 }
 
 // Stable ranking breaks ties in the original scan order, even across areas.

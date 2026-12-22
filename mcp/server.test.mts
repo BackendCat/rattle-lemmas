@@ -97,7 +97,8 @@ test("promotion redirects the original unresolved id and retains its sources", a
   const cwd = fixture(t);
   mkdirSync(join(cwd, "index"));
   cpSync(join(root, "index/projects.json"), join(cwd, "index/projects.json"));
-  writeAreas(join(cwd, "index"), [["Prelude", [original, promoted]]]);
+  cpSync(join(root, "index/reexports.json"), join(cwd, "index/reexports.json"));
+  writeAreas(join(cwd, "index"), [["Prelude", [original, promoted].map(c => ({ ...c, area: "Prelude" }))]]);
   const client = new Client({ name: "promotion-test", version: "1" });
   t.after(() => client.close());
   await client.connect(new StdioClientTransport({ command: process.execPath,

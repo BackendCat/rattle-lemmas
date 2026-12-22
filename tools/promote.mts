@@ -22,7 +22,7 @@ const { values, positionals } = parseArgs({ args: process.argv.slice(3), allowPo
   options: { module: { type: "string" } } });
 const { input, fallback, attribution } = await readWitness(row);
 const { area, id, snapshot, append } = prepare(row, input, fallback, positionals, values.module);
-const { cards: declarations, projects } = indexUpstream();
+const { cards: declarations, projects, reexports } = indexUpstream();
 const additions = [...promoted(), snapshot];
 const families = indexEcosystem(declarations, additions);
 if (declarations.some(card => card.fingerprint === row.fingerprint)) throw new Error("Already upstream");
@@ -75,7 +75,7 @@ try {
   }
   for (const name of [file, "src/Lib.antt"]) copyFileSync(join(stage, name), join(root, name));
   writeFileSync(join(root, "data/promoted.json"), json(additions));
-  writeIndex(declarations, projects, families, registry, answers);
+  writeIndex(declarations, projects, reexports, families, registry, answers);
   console.log(card.imports.join("\n"));
   console.log("Run npm run regenerate before reviewing and committing the promotion.");
 } finally {

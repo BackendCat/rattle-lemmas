@@ -19,7 +19,9 @@ Include the types and premises when you know them. Quote shell operators.
 ASCII arrows and equality work. The first line of output tells you how
 `find` read the query. Use `--as goal`, `--as name` or `--as uses` to
 override that choice. For a goal with no result, try the definitions it
-uses. A partial match can mention only one of them.
+uses. A partial match can mention only one of them. A qualified term
+such as `std.Option.get` means that definition, including known re-exports.
+Use `get` to search across modules.
 
 Use `--json` with `find` or `show` in scripts. Output is the same in a pipe
 and a terminal. Exit 0 means success, 1 means nothing found, 2 means

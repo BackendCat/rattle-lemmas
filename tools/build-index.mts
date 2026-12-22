@@ -9,9 +9,9 @@ import { indexUpstream } from "./index-upstream.mts";
 setupLibrary();
 
 export const inventory = indexUpstream();
-const { cards: declarations, projects } = inventory;
+const { cards: declarations, projects, reexports } = inventory;
 export const families = indexEcosystem(declarations);
 const registry = indexRegistry(declarations, families);
 const answers = checkedAnswers(declarations, registry);
-writeIndex(declarations, projects, families, registry, answers);
+writeIndex(declarations, projects, reexports, families, registry, answers);
 writeCounts();

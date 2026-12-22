@@ -30,7 +30,7 @@ function check(revision: string) {
 }
 
 const index = join(root, "index");
-const metadata = ["areas.json", "counts.json", "projects.json"];
+const metadata = ["areas.json", "counts.json", "projects.json", "reexports.json"];
 const oldAreas = existsSync(index) ? readdirSync(index).filter(f => f.endsWith(".json") && !metadata.includes(f)) : [];
 for (const file of ["data/queue.json", "data/queue-proofs.json", "data/answers.json", "data/families.json",
   ...oldAreas.map(name => "index/" + name)]) {
