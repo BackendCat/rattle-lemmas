@@ -15,7 +15,7 @@ async function batchCli(dist: string) {
   const cli = pathToFileURL(join(dist, "search-cli.mjs")).href;
   const factories = new Map([
     ["./query.mjs", ["readIndex", "createSearch"]],
-    ["./guide.mjs", ["createShow"]],
+    ["./guide.mjs", ["installedShow"]],
     ["./input.mjs", ["createPlanner"]],
   ]);
   const hooks = registerHooks({
@@ -51,7 +51,7 @@ async function batchCli(dist: string) {
   }
 }
 
-type Guide = NonNullable<ReturnType<ReturnType<typeof createShow>>>;
+export type Guide = NonNullable<ReturnType<ReturnType<typeof createShow>>>;
 type Search = ReturnType<ReturnType<typeof createSearch>>;
 
 function link(s: Source) {
@@ -118,6 +118,7 @@ export async function checkParity(installed: string, client: Client) {
     assert.equal(text.split("\n").find(line => line.startsWith("None of these")), payload.message, query);
     for (const item of payload.results) checkText(text, item);
   }
+  const guides = new Map<string, Guide>();
   const kinds = new Map<string, string>();
   let passed = 0;
   for (const { id } of cards) {
@@ -131,6 +132,8 @@ export async function checkParity(installed: string, client: Client) {
       if (command === "show") {
         assert.equal(payload.evidence?.id ?? payload.id, id);
         guide = payload;
+        guides.set(id, payload);
+        if (payload.kind === "rattle") assert.ok(text.split("\n").includes("  " + payload.statement), id);
         checkText(text, payload);
       } else {
         const result: Search = payload;
@@ -150,5 +153,5 @@ export async function checkParity(installed: string, client: Client) {
     passed++;
   }
   console.log(passed, "ids agree across CLI text, JSON and MCP");
-  return { total: cards.length, passed, kinds };
+  return { total: cards.length, passed, kinds, guides };
 }

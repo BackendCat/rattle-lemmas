@@ -10,11 +10,11 @@ const pack = "npm run pack-test";
 const build = "npx tsx tools/ci.mts";
 const tests = "npm test";
 const criteria = [
-  ["imports", "Printed imports accepted by AnTT", pack],
-  ["examples", "Examples accepted by AnTT", pack],
-  ["applications", "Family applications accepted by AnTT", pack],
+  ["imports", "Named imports present and accepted by AnTT", pack],
+  ["examples", "Named examples declared and accepted by AnTT", pack],
+  ["applications", "Named family applications declared and accepted by AnTT", pack],
   ["visibility", "Public and private declarations agree with AnTT exports", build],
-  ["statements", "Public upstream statements match declarations", build],
+  ["statements", "Installed show statements and imports match public declarations", pack],
   ["registry", "Library statements match checked declarations", build],
   ["references", "Public statements list exactly the definitions resolved by AnTT", build],
   ["aliases", "Indexed public aliases agree with AnTT exports, including the generated Prelude", build],

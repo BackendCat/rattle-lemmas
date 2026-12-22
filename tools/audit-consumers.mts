@@ -6,7 +6,11 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symli
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { prepareSpecs } from "./setup.mts";
-import type { indexUpstream } from "./index-upstream.mts";
+import { checkDeclaration, snippets, statementProbe, type Snippet } from "./installed.mts";
+import type { Guide } from "./parity.mts";
+import { createResolver } from "./rank.mts";
+import { readIndex } from "./query.mts";
+import { indexUpstream } from "./index-upstream.mts";
 import { tokens, type Family, type Upstream } from "./card.ts";
 import { levelBinder, moduleArgs, stripComments } from "./harvest.mts";
 import { checkout } from "./paths.mts";
@@ -292,39 +296,31 @@ export function auditConsumers({ cards, named, projects }: Inventory, families?:
 
 // Exercise the installed serializer and the actual projects it suggests.
 // A module per pasted snippet prevents accidental imports from a neighbour.
-export async function auditInstalled(directory: string) {
-  const dist = join(directory, "node_modules/rattle-lemmas/dist/tools");
-  const { readIndex }: typeof import("./query.mts") = await import(join(dist, "query.mjs"));
-  const { createShow }: typeof import("./guide.mts") = await import(join(dist, "guide.mjs"));
+export function auditInstalled(directory: string, guides: Map<string, Guide>) {
   const cards = readIndex();
-  const show = createShow(cards);
+  const resolve = createResolver(cards);
+  const inventory = indexUpstream();
+  for (const card of inventory.cards) {
+    if (card.kind !== "rattle") continue;
+    Object.assign(card, statementProbe(card, guides.get(card.id)!));
+  }
+  const families = cards.filter((card): card is Family => "witness" in card);
+  const failed = auditConsumers(inventory, families);
+  if (failed.length) throw new Error("Unusable public imports: " + failed.map(c => c.id).join(", "));
+
   const passed = { imports: 0, examples: 0, applications: 0 };
-  const groups = new Map<string, { id: string; text: string; kind: keyof typeof passed }[]>();
-  let imports = 0, examples = 0, parameterized = 0, applications = 0;
+  const totals = { ...passed };
+  const groups = new Map<string, Snippet[]>();
+  let parameterized = 0;
   for (const card of cards) {
-    const item = show(card.id)!;
+    const item = guides.get(card.id)!;
     const key = JSON.stringify({ ...item.project, name: "Audit" });
     if (!groups.has(key)) groups.set(key, []);
     const rows = groups.get(key)!;
-    const id = card.id;
-    if (item.imports.length) {
-      // Use the delivered file. Only rename the module for this batch.
-      const text = item.importFile?.replace(/^mod Consumer /m, "mod C" + rows.length + " ") ?? item.imports.join("\n");
-      rows.push({ id, text, kind: "imports" });
-      imports++;
-      if (item.importFile) parameterized++;
-    }
-    if (item.instead?.imports.length) {
-      rows.push({ id, kind: "imports", text: item.instead.imports.join("\n") });
-      imports++;
-    }
-    if (item.evidence?.application) {
-      rows.push({ id, kind: "applications", text: item.evidence.application });
-      applications++;
-    }
-    for (const text of item.examples) {
-      rows.push({ id, text, kind: "examples" });
-      examples++;
+    if (item.importFile) parameterized++;
+    for (const row of snippets(resolve(card), item)) {
+      totals[row.kind]++;
+      rows.push(row);
     }
   }
   for (const [project, rows] of groups) {
@@ -334,11 +330,13 @@ export async function auditInstalled(directory: string) {
     writeFileSync(join(cwd, "antt-project.json"), project);
     mkdirSync(join(cwd, "src"));
     const modules = rows.map(({ text }, i) => {
-      writeFileSync(join(cwd, "src/C" + i + ".antt"), text + "\n");
+      // Only rename the module to keep files separate in this batch.
+      const file = text.replace(/^mod Consumer /m, "mod C" + i + " ");
+      writeFileSync(join(cwd, "src/C" + i + ".antt"), file + "\n");
       return "pub mod C" + i + "\n";
     });
     writeFileSync(join(cwd, "src/Lib.antt"), modules.join(""));
-    const run = spawnSync(join(checkout, "antt/target/release/antt"), ["report", "--no-cache", "src"],
+    const run = spawnSync(join(checkout, "antt/target/release/antt"), ["report", "--declared", "--no-cache", "src"],
       { cwd, encoding: "utf8", maxBuffer: 128 << 20 });
     if (run.error || !run.stdout) throw run.error ?? new Error(run.stderr);
     const report: Report = JSON.parse(run.stdout);
@@ -350,11 +348,14 @@ export async function auditInstalled(directory: string) {
       throw new Error("Failed installed project " + project + ": " + names.join(", ") + run.stderr);
     }
     const checked = new Set(report.modules.map(m => m.name));
-    rows.forEach(({ id, kind }, i) => {
+    rows.forEach((row, i) => {
+      const { id, kind } = row;
       if (!checked.has("Audit.C" + i)) throw new Error("Unchecked import or example " + id);
+      checkDeclaration(row, report.declared["Audit.C" + i]);
       passed[kind]++;
     });
   }
+  const { imports, examples, applications } = totals;
   record("imports", { total: imports, passed: passed.imports });
   record("examples", { total: examples, passed: passed.examples });
   record("applications", { total: applications, passed: passed.applications });

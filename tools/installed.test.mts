@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { createShow } from "./guide.mts";
+import { checkDeclaration, snippets, statementProbe } from "./installed.mts";
+import { readIndex } from "./query.mts";
+import { createResolver } from "./rank.mts";
+
+const cards = readIndex();
+const resolve = createResolver(cards);
+const show = createShow(cards);
+const reverse = cards.find(c => c.id === "std.List.reverse-reverse")!;
+
+test("a printed type must preserve universe polymorphism and conclusion", () => {
+  assert.ok("path" in reverse);
+  const item = show(reverse.id)!;
+  statementProbe(reverse, item);
+  const narrow = item.statement!.replace(/^\{\u2113\} /, "").replace("Type \u2113", "Type 0");
+  for (const statement of [narrow, "False"]) {
+    assert.throws(() => statementProbe(reverse, { ...item, statement }), /reverse-reverse/);
+  }
+});
+
+test("a comment cannot supply an import or a proof", () => {
+  const item = show(reverse.id)!;
+  const comment = "-- " + item.imports[0];
+  assert.throws(() => snippets(resolve(reverse), { ...item, imports: [comment] }), /reverse-reverse/);
+  assert.throws(() => snippets(resolve(reverse), { ...item, importFile: comment }), /reverse-reverse/);
+
+  for (const id of ["tactic.and-both", "family.167"]) {
+    const target = resolve(cards.find(c => c.id === id)!);
+    const guide = show(id)!;
+    if (guide.evidence) guide.evidence.application = "-- no proof";
+    else guide.examples = ["-- no proof"];
+    const row = snippets(target, guide).find(row => row.kind !== "imports")!;
+    assert.throws(() => checkDeclaration(row, []), /missing declaration/);
+    assert.throws(() => checkDeclaration(row, ["unrelated"]), /missing declaration/);
+    if (guide.evidence) delete guide.evidence.application;
+    else guide.examples = [];
+    assert.throws(() => snippets(target, guide));
+  }
+});

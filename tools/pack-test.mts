@@ -110,7 +110,7 @@ try {
   assert.equal(find("--as", "name", "length-take"), "native.List.length-take");
 
   await client.connect(new StdioClientTransport({ command: bin, args: ["mcp"], cwd }));
-  const { kinds, total, passed } = await checkParity(installed, client);
+  const { kinds, total, passed, guides } = await checkParity(installed, client);
   record("parity", { total, passed });
   const { directions, docs } = await literalConsumers(cwd, tarball, kinds);
   record("directions", directions);
@@ -132,7 +132,7 @@ try {
   symlinkSync(checkout, join(cwd, "rattle"), "dir");
   assert.equal(steps[2], 'npx -y rattle-lemmas setup rattle');
   execFileSync("sh", ["-c", steps[2]], { cwd });
-  await auditInstalled(cwd);
+  auditInstalled(cwd, guides);
   const { mounts } = guide.project as { mounts: Record<string, string> };
   assert.equal(mounts.rattle_lemmas, "node_modules/rattle-lemmas");
   for (const mount of Object.values(mounts)) assert.ok(existsSync(join(cwd, mount)), mount);

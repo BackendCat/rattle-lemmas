@@ -417,8 +417,13 @@ both tables. Review and commit the changes before running CI again.
 | Release commands pass only the tested archive to npm | 2 | 2 | `npm test` |
 
 Each printed import, example and application gets its own consumer.
-For upstream types, AnTT checks a definition with the displayed type
-and the public name as its body. Some types mention private abbreviations
+The installed CLI supplies the statements and imports through `show`.
+Import lines must be present outside comments. The AnTT declaration
+report must include the expected name for every example and application.
+For upstream types, the printed signature and imports must match the
+pinned declaration and route exactly, including universe parameters.
+AnTT then checks a definition with that displayed type and the public
+name as its body. Some types mention private abbreviations
 that AnTT reports as out of scope. [The audit](../tools/audit-consumers.mts)
 lists each id and missing name in `privateSupport`. It checks those aliases
 in copies of the defining modules and tests their public imports separately.
