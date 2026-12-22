@@ -72,12 +72,12 @@ for (const name of ["either", "at_shift", "get-or-of"]) {
     assert.equal(upstream.applications, Number(answer.status === "upstream"));
     assert.equal(registry.applications, Number(answer.status === "registry"));
     assert.equal(registry.promotions, 1);
-    const search = runTool(cwd, "tools/find.mts", "--name", name);
+    const search = runTool(cwd, "tools/find.mts", "--json", name);
     assert.equal(search.status, 0, search.stderr);
-    const [hit] = JSON.parse(search.stdout);
+    const [hit] = JSON.parse(search.stdout).results;
     assert.equal(hit.home, answer.status);
-    assert.equal((hit.application ?? hit).status, "accepted");
-    assert.equal((hit.application ?? hit).proof, answer.answer!.proof);
+    assert.equal(hit.checked, true);
+    assert.ok(hit.examples[0].endsWith(answer.answer!.proof));
     assert.equal(readFileSync(queue, "utf8"), frozen);
   });
 }
@@ -294,7 +294,7 @@ test("retirement keeps evidence, rejects promoted or live families without write
   assert.match(entry.date, /^\d{4}-\d{2}-\d{2}/);
   assert.equal(entry.scan.through, state.since);
   assert.deepEqual(JSON.parse(run("tools/numbers.mts").stdout).retired, [key]);
-  const search = () => run("tools/find.mts", "--name", "tactic.either").stdout;
+  const search = () => JSON.stringify(JSON.parse(run("tools/find.mts", "--json", "tactic.either").stdout).results);
   assert.doesNotMatch(search(), /tactic.either/);
   const { source, statement } = row;
   record(state, { repo: source.repo, pushed: state.since }, { commit: source.commit, files: 1, skipped: [],
@@ -600,20 +600,20 @@ test("a slow clock blocks future retirement reviews but still loads the snapshot
   const args = ["--import", "tsx", "--import", "./clock.mjs"];
   const run = (...command: string[]) => spawnSync(process.execPath, [...args, ...command], { cwd, encoding: "utf8" });
   assert.notEqual(run("tools/numbers.mts", "--refresh").status, 0);
-  const find = () => run("tools/cli.mts", "find", "--names", "length,take");
+  const find = () => run("tools/cli.mts", "find", "--json", "length,take");
   const hits = find();
   assert.equal(hits.status, 0, hits.stderr);
-  assert.equal(JSON.parse(hits.stdout)[0].id, "native.List.take-length");
+  assert.equal(JSON.parse(hits.stdout).results[0].id, "native.List.take-length");
   const id = "tactic.some-letters";
-  const hidden = run("tools/find.mts", "--name", id);
-  assert.equal(hidden.status, 0, hidden.stderr);
-  assert.deepEqual(JSON.parse(hidden.stdout).cards, []);
+  const hidden = run("tools/find.mts", "--json", id);
+  assert.equal(hidden.status, 1, hidden.stderr);
+  assert.deepEqual(JSON.parse(hidden.stdout).results, []);
 
   const client = new Client({ name: "snapshot-test", version: "1" });
   t.after(() => client.close());
   await client.connect(new StdioClientTransport({ command: process.execPath, args: [...args, "tools/cli.mts", "mcp"], cwd }));
-  assert.equal((await client.callTool({ name: "lemma", arguments: { id } })).isError, true);
-  assert.ok(!(await client.callTool({ name: "lemma", arguments: { id: "native.List.take-length" } })).isError);
+  assert.equal((await client.callTool({ name: "show_lemma", arguments: { id } })).isError, true);
+  assert.ok(!(await client.callTool({ name: "show_lemma", arguments: { id: "native.List.take-length" } })).isError);
 
   writeFileSync(path, JSON.stringify([{ ...entry, date: "2026-12-20T00:00:00Z" }]));
   assert.notEqual(find().status, 0, "consumers still reject a cursor later than retirement");
@@ -626,15 +626,15 @@ test("MCP hides retired ids and nested applications while keeping their declarat
   const client = new Client({ name: "retirement-test", version: "1" });
   t.after(() => client.close());
   await client.connect(new StdioClientTransport({ command: process.execPath,
-    args: ["--import", "tsx", "mcp/server.mts"], cwd }));
-  for (const name of ["lemma", "how_to_import"]) {
+    args: ["--import", "tsx", "tools/cli.mts", "mcp"], cwd }));
+  for (const name of ["show_lemma"]) {
     assert.equal((await client.callTool({ name, arguments: { id: "tactic.either" } })).isError, true);
     const target = await client.callTool({ name, arguments: { id: application.answer!.target } });
     assert.ok(!target.isError);
     assert.ok(!JSON.stringify(target.structuredContent).includes(application.fingerprint));
   }
-  const result = await client.callTool({ name: "find_lemma", arguments: { name: "tactic.either" } });
-  assert.deepEqual(CallToolResultSchema.parse(result).structuredContent?.cards, []);
+  const result = await client.callTool({ name: "find_lemma", arguments: { query: "tactic.either" } });
+  assert.deepEqual(CallToolResultSchema.parse(result).structuredContent?.results, []);
 });
 
 test("overlapping searches retain the latest push and cannot clear a failed lookup", t => {

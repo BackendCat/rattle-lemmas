@@ -21,12 +21,12 @@ const toolchain = { std, native: join(std, "native") };
 const client = new Client({ name: "pack-test", version: "1" });
 
 function find(...args: string[]) {
-  const output = execFileSync(bin, ["find", ...args], { cwd, encoding: "utf8" });
-  return JSON.parse(output)[0].id;
+  const output = execFileSync(bin, ["find", "--json", ...args], { cwd, encoding: "utf8" });
+  return JSON.parse(output).results[0].id;
 }
 
-async function howToImport(id: string) {
-  const response = await client.callTool({ name: "how_to_import", arguments: { id } });
+async function show(id: string) {
+  const response = await client.callTool({ name: "show_lemma", arguments: { id } });
   const guide = CallToolResultSchema.parse(response).structuredContent;
   assert.ok(guide);
   return guide;
@@ -34,7 +34,7 @@ async function howToImport(id: string) {
 
 function checkConsumer(guide: Record<string, unknown>, source: string) {
   assert.ok(guide.project && typeof guide.project === "object");
-  assert.equal((guide.steps as { check: string }).check, "antt check src");
+  assert.ok(Array.isArray(guide.steps));
   const project = { name: "consumer", ...guide.project };
   writeFileSync(join(cwd, "antt-project.json"), JSON.stringify(project));
   writeFileSync(join(cwd, "src/Lib.antt"), source + "\n");
@@ -68,72 +68,73 @@ try {
   execFileSync(antt, ["check", "src"], { cwd: standalone, stdio: "inherit",
     env: { ...process.env, ANTT_CACHE_DIR: join(cwd, "antt-cache") } });
 
-  assert.match(execFileSync(bin, ["--help"], { cwd, encoding: "utf8" }), /^Usage:/);
-  const unknown = spawnSync(bin, ["unknown"], { cwd, encoding: "utf8" });
-  assert.equal(unknown.status, 1);
-  assert.match(unknown.stderr, /^Usage:/);
-  assert.doesNotMatch(unknown.stderr, /\bat |ERR_|node:|file:\/\//);
-  for (const RATTLE_UPSTREAM of [undefined, join(cwd, "missing"), cwd]) {
-    const setup = spawnSync(bin, ["setup"], { cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM } });
-    assert.equal(setup.status, 1);
-    assert.equal(setup.stderr, `Set RATTLE_UPSTREAM to a checkout of anthropics/rattle at ${upstream}\n`);
+  assert.match(execFileSync(bin, ["--help"], { cwd, encoding: "utf8" }), /^rattle-lemmas /);
+  for (const args of [["unknown"], ["setup"], ["setup", "missing"], ["find", "--limit"], ["show", "drop_take_swap"]]) {
+    const run = spawnSync(bin, args, { cwd, encoding: "utf8" });
+    assert.equal(run.status, 2, run.stderr);
+    assert.doesNotMatch(run.stderr, /\bat |ERR_|node:|file:\/\//);
   }
+  const internal = spawnSync(process.execPath, ["--input-type=module", "-e", 'import "rattle-lemmas/dist/tools/query.mjs"'], { cwd, encoding: "utf8" });
+  assert.match(internal.stderr, /ERR_PACKAGE_PATH_NOT_EXPORTED/);
   const empty = join(cwd, "empty");
   mkdirSync(empty);
   const bare = execFileSync(bin, ["find", "drop_take_swap"], { cwd: empty, encoding: "utf8" });
-  assert.equal(JSON.parse(bare)[0].id, "slice.drop_take_swap");
+  assert.match(bare, /from rattle_lemmas.Slice use drop_take_swap/);
   assert.equal(find("length", "take"), "native.List.take-length");
-  assert.equal(find("--names", "length,take"), "native.List.take-length");
+  assert.equal(find("--as", "uses", "length,take"), "native.List.take-length");
   const tactic = readAllCards().find(c => c.id === "tactic.and-right")!;
   if (readRetirements().some(row => row.fingerprint === tactic.fingerprint)) {
-    const hits = execFileSync(bin, ["find", "--name", tactic.id], { cwd, encoding: "utf8" });
-    assert.ok(!hits.includes(tactic.id));
+    const hits = spawnSync(bin, ["find", "--json", tactic.id], { cwd, encoding: "utf8" });
+    assert.deepEqual(JSON.parse(hits.stdout).results, []);
   } else {
-    assert.equal(find("--statement", "(a b : Bool) -> a && b = true -> b = true"), tactic.id);
+    assert.equal(find("--as", "goal", "(a b : Bool) -> a && b = true -> b = true"), tactic.id);
   }
-  assert.equal(find("--name", "length-take"), "native.List.length-take");
+  assert.equal(find("--as", "name", "length-take"), "native.List.length-take");
 
   await client.connect(new StdioClientTransport({ command: bin, args: ["mcp"], cwd }));
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map(tool => tool.name).sort(), ["find_lemma", "how_to_import", "lemma"]);
-  const guide = await howToImport("slice.drop_take_swap");
-  assert.equal(guide.import, "from rattle_lemmas.Slice use drop_take_swap");
-  const steps = guide.steps as Record<string, string>;
-  assert.equal(steps.install, "npm install rattle-lemmas@" + readJson<{ version: string }>(join(installed, "package.json")).version);
-  assert.ok(steps.locate.includes(upstream));
+  assert.deepEqual(tools.map(tool => tool.name).sort(), ["find_lemma", "show_lemma"]);
+  const guide = await show("slice.drop_take_swap");
+  assert.deepEqual(guide.imports, ["from rattle_lemmas.Slice use drop_take_swap"]);
+  const steps = guide.steps as string[];
+  assert.equal(steps[0], "npm install rattle-lemmas@" + readJson<{ version: string }>(join(installed, "package.json")).version);
+  assert.ok(steps[1].includes(upstream));
   symlinkSync(checkout, join(cwd, "rattle"), "dir");
-  assert.equal(steps.setup, 'RATTLE_UPSTREAM="$PWD/rattle" node_modules/.bin/rattle-lemmas setup');
-  execFileSync("sh", ["-c", steps.setup], { cwd, env: { ...process.env, RATTLE_CORE: undefined } });
+  assert.equal(steps[2], 'npx rattle-lemmas setup rattle');
+  execFileSync("sh", ["-c", steps[2]], { cwd, env: { ...process.env, RATTLE_CORE: undefined } });
   const { mounts } = guide.project as { mounts: Record<string, string> };
   assert.equal(mounts.rattle_lemmas, "node_modules/rattle-lemmas");
   for (const mount of Object.values(mounts)) assert.ok(existsSync(join(cwd, mount)), mount);
   mkdirSync(join(cwd, "src"));
-  checkConsumer(guide, guide.import);
+  checkConsumer(guide, guide.imports.join("\n"));
 
-  // Assemble a registry example and one upstream use with an unfolding directive.
-  for (const [id, example] of [["elem.at_dropped", "drop_get"], ["native.List.replicate-append-replicate", "replicate_snoc"]]) {
-    const { applications } = await howToImport(id);
-    assert.ok(Array.isArray(applications));
-    const goal = applications.find(a => a.name === example);
+  for (const [id, example] of [["elem.at_dropped", "drop_get"], ["native.List.replicate-append-replicate", "replicate_snoc"],
+    ["tactic.and-right", "and-right"], ["tactic.not_true", "not_true"], ["tactic.then_equal", "then_equal"]]) {
+    const item = await show(id);
+    assert.ok(Array.isArray(item.examples));
+    const goal = item.examples.find(text => text.includes("\n" + example + " "));
     assert.ok(goal, example);
-    const { name, statement, parameters, imports, unfold, proof } = goal;
-    checkConsumer(goal, [...imports, "", name + " : " + statement,
-      ...(unfold ? ["unfolding " + unfold] : []), [name, ...parameters, "=", proof].join(" ")].join("\n"));
+    checkConsumer(item, goal);
   }
-
-  const elem = await howToImport("elem.is_found");
-  assert.equal(elem.import, "from rattle_lemmas.Elem use is_found");
+  const elem = await show("elem.is_found");
+  assert.deepEqual(elem.imports, ["from rattle_lemmas.Elem use is_found"]);
   const project = { name: "consumer", mounts, "native-extensions": ["nat"] };
-  checkConsumer(elem, elem.import + "\nfrom rattle_lemmas.Bits use bit-test");
+  checkConsumer(elem, elem.imports.join("\n") + "\nfrom rattle_lemmas.Bits use bit-test");
 
   const core = join(cwd, "core");
   cpSync(join(installed, "src/Vendor/Rattle/core/specs"), join(core, "src"), { recursive: true });
   writeFileSync(join(core, "antt-project.json"), JSON.stringify({ name: "Core", mounts: toolchain }));
-  execFileSync(bin, ["setup"], { cwd, env: { ...process.env, RATTLE_UPSTREAM: checkout, RATTLE_CORE: core } });
+  execFileSync(bin, ["setup", "rattle", "--generated", core], { cwd });
   project.mounts.rattle_lemmas += "/.cache/generated";
   project["native-extensions"].push("char", "string");
   writeFileSync(join(cwd, "antt-project.json"), JSON.stringify(project));
   execFileSync(antt, ["check", "--no-cache", "src"], { cwd, stdio: "inherit" });
+  writeFileSync(join(installed, "index/List.json"), "{");
+  for (const args of [["find", "length"], ["mcp"]]) {
+    const run = spawnSync(bin, args, { cwd, encoding: "utf8" });
+    assert.equal(run.status, 3);
+    assert.equal(run.stderr.trim(), "Cannot read index/List.json. Reinstall rattle-lemmas.");
+  }
   const archive = readFileSync(join(cwd, tarball));
   const lock = JSON.parse(readFileSync(join(cwd, "package-lock.json"), "utf8"));
   assert.equal(lock.packages["node_modules/rattle-lemmas"].integrity,
