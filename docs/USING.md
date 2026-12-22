@@ -1,23 +1,42 @@
 # Using a registry lemma in a Rattle crate
 
-A crate takes registry lemmas the same way it takes any AnTT library: copy the
-modules it needs into a small `antt_library` and pass that library to
-`rattle_logic`. The proof then imports a lemma either into `default_tactic`,
-for every goal, or as a hint for one goal.
-
-The steps below were built end to end with the Rattle compiler at the
-revision in [UPSTREAM](../UPSTREAM) (see [Verified](#verified)).
+This example proves a slice contract using `drop_take_swap` from
+[Slice.antt](../src/Slice.antt). You'll copy the module into a Bazel
+`antt_library`, pass that library to `rattle_logic` and use the lemma
+in `proofs/Lib.antt`. Choose either a rule for every goal or a hint for
+one goal.
 
 ## Setup
 
-Use Bash with a UTF-8 locale and Bazelisk installed as `bazel`. Set `UPSTREAM`
-to a checkout of anthropics/rattle at the pinned revision with a built
-compiler (`rattle/build/rattle`). Set `LEMMAS` to the absolute path of this
-repository or the installed `node_modules/rattle-lemmas` directory. For an npm
-install, read the pin from `$LEMMAS/UPSTREAM`. Skip `rattle-lemmas setup`.
-Bazel supplies its own mounts here. In a standalone project that uses
-`setup`, your own `std` and `native` mounts must point into the same
-checkout you passed as `RATTLE_UPSTREAM`. Start in an empty directory.
+Use x86-64 Linux, Bash with a UTF-8 locale and Bazelisk installed as
+`bazel`. You need a Rattle checkout at the revision in [UPSTREAM](../UPSTREAM)
+with the compiler already built. Follow Rattle's
+[build instructions](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md#building-from-source)
+if you don't have `rattle/build/rattle` yet. Building the AnTT checker
+alone doesn't produce the compiler.
+
+Start in the rattle-lemmas checkout after `npm ci`. Set `UPSTREAM` to
+the absolute path of the Rattle checkout, one level above its `rattle/`
+directory. These commands assume the [default location](INDEX.md#pinned-checkout).
+
+```bash
+LEMMAS="$PWD"
+UPSTREAM="$LEMMAS/.cache/rattle"
+git -C "$UPSTREAM" rev-parse HEAD
+cat "$LEMMAS/UPSTREAM"
+test -x "$UPSTREAM/rattle/build/rattle"
+```
+
+Check that the two revisions match and the executable test succeeds. For
+an installed package, set `LEMMAS` to the absolute path of
+`node_modules/rattle-lemmas` and `UPSTREAM` to your built checkout.
+Bazel supplies the mounts, so skip `rattle-lemmas setup`.
+
+## Create the crate
+
+In the same shell, change to an empty directory. The following files
+define the local Rattle dependency, the proof library and the `windows`
+target.
 
 ```bash
 cp "$UPSTREAM/rattle/.bazelversion" .
@@ -28,7 +47,7 @@ END
 
 mkdir -p registry/src src proofs
 cp "$LEMMAS/src/Slice.antt" registry/src/
-cp "$LEMMAS/docs/Apache-2.0.txt" registry/
+cp "$LEMMAS/docs/Apache-2.0.txt" "$LEMMAS/NOTICE" registry/
 echo 'pub mod Slice' > registry/src/Lib.antt
 cat > registry/antt-project.json <<'END'
 {
@@ -49,31 +68,14 @@ rattle_library(name = "windows", logic = ":logic")
 END
 ```
 
-Bazel supplies the AnTT paths, so the mounts above need no editing. The
-library name `rattle_lemmas` is the prefix of every import.
+The name `rattle_lemmas` in the project file and the `libraries` mapping
+becomes the prefix of the AnTT import. Leave the two relative mounts as
+shown. Bazel creates those paths during the build.
 
-Copy each module you need and add a `pub mod` line for it to
-`registry/src/Lib.antt`. Keep the copyright lines at the top of each copied
-file. Their licence notices are in [NOTICE](../NOTICE) and
-[MIT-notices.txt](MIT-notices.txt).
+## The slice contract
 
-## Which modules can be copied
-
-Modules that build only on the standard library load in a crate:
-`Bool`, `Bytes`, `Elem`, `Lookup`, `Powers` and `Slice`. They do not import
-each other, so any subset works.
-
-The other modules (`Bits`, `Compare`, `Decimal`, `Endian`, `List`, `Nat`
-and `Prelude`) also need `src/Vendor`. If you copy one of those modules,
-copy that whole directory into `registry/src/`, add `pub mod Vendor` to
-`registry/src/Lib.antt` and keep the Rattle notice. The vendored
-`Ordering` is distinct from a generated crate's own type. The crate
-builds below verified the six standard-only modules. For standalone
-use or shared core types see [Registry imports](INDEX.md#registry-imports).
-
-## The crate
-
-A function whose `ensures` the default tactic cannot close on its own:
+The function returns a window of `count` elements starting at `start`.
+Its postcondition describes the window by dropping the prefix first.
 
 ```bash
 cat > src/lib.rt <<'END'
@@ -87,18 +89,30 @@ pub fn window(xs: &[u8], start: usize, count: usize) -> &[u8]
 END
 ```
 
-With the stock `proofs/Lib.antt` the build fails on that goal:
+The slice specification takes the first `start + count` elements, then
+drops `start`. The return goal needs an equality between those two ways
+of slicing the list. With only the stock `auto` tactic, the build stops at
+that goal.
 
 ```text
 goal returns, line 6 : ⟦result.now ≡ take count (drop start xs.now)⟧ ...
 ```
 
-Asked with
-`find.mts --statement '(a b : Nat) (xs : List A) -> drop a (take (a + b) xs) = take b (drop a xs)'`,
-the registry returns upstream `native.List.drop-take` and its own
-`drop_take_swap` from `Slice`. The example uses `drop_take_swap`.
+If you have a source checkout, run this search in a subshell so you
+stay in the crate directory. For the installed CLI, use the same
+`--statement` argument with `rattle-lemmas find`.
 
-## Option 1: a rule for every goal
+```bash
+(cd "$LEMMAS" && npx tsx tools/find.mts --statement '(a b : Nat) (xs : List A) -> drop a (take (a + b) xs) = take b (drop a xs)')
+```
+
+The results include `native.List.drop-take` from Rattle and
+`slice.drop_take_swap` from the registry. The two options below use
+the registry import. Each replaces the entire `proofs/Lib.antt` file.
+
+## Option 1 — a rule for every goal
+
+Add `drop_take_swap` to the rules available to `default_tactic`.
 
 ```bash
 cat > proofs/Lib.antt <<'END'
@@ -110,10 +124,11 @@ END
 bazel build //:windows
 ```
 
-## Option 2: a hint for one goal
+## Option 2 — a hint for one goal
 
-The goal's name comes from the crate's generated `needs` module:
-`window-returns-goal` is the return goal of `window`.
+Keep `auto` as the default. The generated `Rattle.windows.crate.needs`
+module names the return goal of `window` as `window-returns-goal`.
+Only its proof uses `drop_take_swap`.
 
 ```bash
 cat > proofs/Lib.antt <<'END'
@@ -130,16 +145,28 @@ END
 bazel build //:windows
 ```
 
-A rule that does not fit the goal changes nothing. With `take_add` in place of
-`drop_take_swap` the build fails with the same goal as before.
+## Which modules can be copied
+
+The six modules checked in a crate use only the standard library.
+You can copy any subset of `Bool`, `Bytes`, `Elem`, `Lookup`, `Powers` and
+`Slice` into `registry/src/`. Add one `pub mod` line per module to
+`registry/src/Lib.antt`. Keep the source credits and the applicable
+[notices](../NOTICE) and [MIT notices](MIT-notices.txt).
+
+`Bits`, `Compare`, `Decimal`, `Endian`, `List`, `Nat` and `Prelude` also need
+the core definitions in [src/Vendor](../src/Vendor). If you try one of
+these in a crate, copy that directory into `registry/src/`, add
+`pub mod Vendor` and keep the Rattle notice. The bundled `Ordering`
+is a distinct type from the one in a generated crate. See
+[registry imports](INDEX.md#registry-imports) for standalone use and
+for projects that need to share core types.
 
 ## Verified
 
-Built with Bazel 9.3.1 and a compiler bootstrapped from the pinned revision,
-using the plain `bazel build //:windows` shown above. Without flags the rules
-take the compiler at `rattle/build/rattle` in the checkout. The same crate was
-built six ways before the core definitions were bundled. The last row
-records the missing dependency in that earlier layout.
+The table records builds on 2026-12-21 with Bazel 9.3.1, the compiler
+bootstrapped at `3237c14` and `bazel build //:windows` without extra flags.
+The last row used a copy of `List` without the core definitions now in
+`src/Vendor`. It shows the missing dependency in that layout.
 
 | `proofs/Lib.antt`                       | Registry library        | Result |
 |-----------------------------------------|-------------------------|--------|
