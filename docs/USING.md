@@ -15,8 +15,9 @@ to a checkout of anthropics/rattle at the pinned revision with a built
 compiler (`rattle/build/rattle`). Set `LEMMAS` to the absolute path of this
 repository or the installed `node_modules/rattle-lemmas` directory. For an npm
 install, read the pin from `$LEMMAS/UPSTREAM`. Skip `rattle-lemmas setup`.
-Bazel supplies its own mounts here. Start in
-an empty directory.
+Bazel supplies its own mounts here. In a standalone project that uses
+`setup`, your own `std` and `native` mounts must point into the same
+checkout you passed as `RATTLE_UPSTREAM`. Start in an empty directory.
 
 ```bash
 cp "$UPSTREAM/rattle/.bazelversion" .

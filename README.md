@@ -52,6 +52,8 @@ RATTLE_UPSTREAM="$PWD/rattle" node_modules/.bin/rattle-lemmas setup
 ```
 
 Mount `rattle_lemmas` at `node_modules/rattle-lemmas` and enable `nat`.
+Your project's own `std` and `native` mounts must point into the same checkout
+you passed to `setup` as `RATTLE_UPSTREAM`.
 Repeat setup after reinstalling. The core and Prelude extracts ship with
 the library. To check a clone directly, point `std` and `native` in
 `antt-project.json` at your pinned toolchain and run `antt check src`.

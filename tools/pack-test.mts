@@ -10,7 +10,7 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { readAllCards } from "./query.mts";
 import { readRetirements } from "./review.mts";
 import { checkReleasePins } from "./release-pins.mts";
-import { checkout, readJson, root } from "./paths.mts";
+import { checkout, readJson, root, upstream } from "./paths.mts";
 
 const cwd = mkdtempSync(join(tmpdir(), "rattle-lemmas-pack-"));
 const bin = join(cwd, "node_modules/.bin/rattle-lemmas");
@@ -56,6 +56,11 @@ try {
   assert.equal(unknown.status, 1);
   assert.match(unknown.stderr, /^Usage:/);
   assert.doesNotMatch(unknown.stderr, /\bat |ERR_|node:|file:\/\//);
+  for (const RATTLE_UPSTREAM of [undefined, join(cwd, "missing")]) {
+    const setup = spawnSync(bin, ["setup"], { cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM } });
+    assert.equal(setup.status, 1);
+    assert.equal(setup.stderr, `Set RATTLE_UPSTREAM to a checkout of anthropics/rattle at ${upstream}\n`);
+  }
   assert.equal(find("length", "take"), "native.List.take-length");
   assert.equal(find("--names", "length,take"), "native.List.take-length");
   const tactic = readAllCards().find(c => c.id === "tactic.and-right")!;
@@ -77,7 +82,7 @@ try {
   execFileSync(bin, ["setup"], { cwd, env: { ...process.env, RATTLE_UPSTREAM: checkout, RATTLE_CORE: undefined } });
   const { mounts } = guide.project as { mounts: Record<string, string> };
   for (const mount of Object.values(mounts)) assert.ok(existsSync(join(installed, mount)), mount);
-  const project = { name: "consumer", mounts: { rattle_lemmas: "node_modules/rattle-lemmas" }, "native-extensions": ["nat"] };
+  const project = { name: "consumer", mounts: { ...toolchain, rattle_lemmas: "node_modules/rattle-lemmas" }, "native-extensions": ["nat"] };
   writeFileSync(join(cwd, "antt-project.json"), JSON.stringify(project));
   mkdirSync(join(cwd, "src"));
   writeFileSync(join(cwd, "src/Lib.antt"), guide.import + "\nfrom rattle_lemmas.Bits use bit-test\n");

@@ -118,8 +118,8 @@ project can use `from rattle_lemmas.Elem use is_found` with just
 }
 ```
 
-Keep your own `std` and `native` mounts for direct imports from those
-libraries. To use the standalone core definitions, write
+For direct imports, mount `std` and `native` from the same checkout you
+passed to setup as `RATTLE_UPSTREAM`. To use the standalone core definitions, write
 `use rattle_lemmas.Vendor.Rattle` before `from Rattle.core.specs...`.
 Likewise, `use rattle_lemmas.Vendor.RattleGenerated` brings the extracted
 Prelude into scope.
