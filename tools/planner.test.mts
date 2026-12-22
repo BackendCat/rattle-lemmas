@@ -1,3 +1,4 @@
+import { record } from "./results.mts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createPlanner, searchError } from "./input.mts";
@@ -8,13 +9,16 @@ const plan = createPlanner(cards);
 const search = createSearch(cards);
 
 test("every visible id and lemma name is a first result", () => {
+  let passed = 0;
   for (const { id, name } of cards) {
     for (const text of [id, name]) assert.equal(searchError(text), undefined, text);
     const first = search(plan(id)).results[0];
     assert.equal(first?.evidence?.id ?? first?.id, id, id);
-    if (first.evidence) continue;
-    assert.equal(search(plan(name)).results[0]?.name, name, name);
+    const hit = name === id ? first : search(plan(name)).results[0];
+    assert.equal(hit?.evidence?.id ?? hit?.name, name, name);
+    passed++;
   }
+  record("planner", { total: cards.length, passed });
 });
 
 test("recognize pasted goals, overrides and definitions", () => {
