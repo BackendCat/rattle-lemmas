@@ -408,7 +408,7 @@ test("overlapping searches retain the latest push and cannot clear a failed look
     };
   `);
   for (const pushes of [[recent, old], [old, recent], [old]]) {
-    state.lookups = pushes.length === 1 ? [repo] : [];
+    state.lookups = pushes.length === 1 ? [repo.toUpperCase()] : [];
     writeFileSync(cache, JSON.stringify(state));
     const run = (...args: string[]) => spawnSync(process.execPath,
       ["--import", "tsx", "--import", "./mock.mjs", "tools/collect.mts", ...args], { cwd, encoding: "utf8",

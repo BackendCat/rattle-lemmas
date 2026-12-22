@@ -19,7 +19,8 @@ const scan = z.strictObject({
 });
 const schema = z.strictObject({
   licenceVersion: z.literal(1), since: date, discovered: z.boolean().optional(),
-  lookups: z.array(repo).default([]), baseline: z.array(hash).optional(), pending: z.array(pending), seen: z.record(repo, scan),
+  lookups: z.array(repo.transform(name => name.toLowerCase())).default([]),
+  baseline: z.array(hash).optional(), pending: z.array(pending), seen: z.record(repo, scan),
 });
 
 export function validateState(input: unknown): State {
