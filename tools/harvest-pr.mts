@@ -1,8 +1,9 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import type { Queued } from "./candidates.mts";
 import { retirements, reviewEvidence } from "./evidence.mts";
-import { readRetirements } from "./review.mts";
+import { readRetirements, sourceLocation, witnessSources, type Witness } from "./review.mts";
 import { readJson, root } from "./paths.mts";
 
 const path = "data/harvest-summary.json";
@@ -14,17 +15,18 @@ const { scan, families, outcomes } = readJson<{
 const committed = (file: string) => execFileSync("git", ["show", "HEAD:" + file],
   { cwd: root, encoding: "utf8", maxBuffer: 64 << 20 });
 const previous = JSON.parse(committed(path));
-function additions(file: string) {
+function additions<T>(file: string) {
   const before = committed(file);
   const length = JSON.parse(before).length;
   const after = readFileSync(join(root, file), "utf8");
   if (!after.startsWith(before.slice(0, before.lastIndexOf("]")).trimEnd())) {
     throw new Error("Changed committed rows in " + file);
   }
-  return JSON.parse(after).length - length;
+  const rows: T[] = JSON.parse(after);
+  return { rows, added: rows.length - length };
 }
-const added = additions("data/queue.json");
-const extra = additions("data/harvest-witnesses.json");
+const { rows: queue, added } = additions<Queued>("data/queue.json");
+const { rows: witnesses, added: extra } = additions<Witness>("data/harvest-witnesses.json");
 const before = retirements.parse(JSON.parse(committed("data/review-retirements.json")));
 const after = readRetirements();
 const active = new Set(after.map(row => row.fingerprint));
@@ -36,8 +38,14 @@ if (revived.length) {
   const file = join(root, ".cache/harvest-review.json");
   const evidence = existsSync(file) ? reviewEvidence.parse(readJson(file)) : [];
   for (const { fingerprint } of revived) {
-    if (!evidence.some(e => e.fingerprint === fingerprint)) {
-      throw new Error("Missing revival evidence");
+    const row = queue.find(r => r.fingerprint === fingerprint);
+    const returning = evidence.filter(e => e.fingerprint === fingerprint);
+    if (!row || !returning.length) throw new Error("Missing revival evidence for " + fingerprint);
+    const locations = new Set(witnessSources(row, witnesses).map(sourceLocation));
+    for (const { source } of returning) {
+      if (!locations.has(sourceLocation(source))) {
+        throw new Error("Unrecorded revival source for " + fingerprint + " at " + sourceLocation(source));
+      }
     }
   }
 }

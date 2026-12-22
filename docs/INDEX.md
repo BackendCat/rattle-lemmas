@@ -264,8 +264,10 @@ Additions and revivals trigger a count refresh and `npm run ci`. Before the
 writer receives the four JSON files and PR body, the renderer checks both
 append-only files against the original main revision. It allows retirement
 records to disappear only with a returning witness and lists each
-revival for review. It checks the source location, proof digest and
-positive normalized length in the artifact.
+revival for review. Every returning location in the artifact must match
+the revived fingerprint in the proposed queue or additional witnesses,
+including locations appended in this run. The renderer also checks the
+digest format and requires a positive normalized length.
 The checklist links a 90-day artifact with locations, SHA-256 proof digests and normalized block lengths
 for additions and returning witnesses. No backlog-only PR is created.
 

@@ -15,6 +15,7 @@ import { reviewedAnswers, type Witness } from "./review.mts";
 import { initial, record, reviewedBaseline } from "./state.mts";
 
 const tactic = reviewedAnswers().find(row => row.answer?.name === "either")!;
+const letters = reviewedAnswers().find(row => row.answer?.name === "some-letters")!;
 const promotion = readAllCards("Elem").find(card => card.id === "elem.is_found")!;
 const declaration: Queued = { fingerprint: promotion.fingerprint, statement: promotion.statement,
   source: promotion.sources[0], witnesses: [], owners: 1, status: "registry" };
@@ -25,7 +26,7 @@ function retirement(row: Queued) {
     scan: { through: initial().since, repositoriesSeen: Object.keys(heads).length, heads } };
 }
 
-function fixture(t: TestContext) {
+function fixture(t: TestContext, answer = tactic) {
   const cwd = mkdtempSync(join(tmpdir(), "harvest-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   for (const path of ["package.json", "antt-project.json", "mcp", "tools", "docs", "LICENSE", "UPSTREAM"]) {
@@ -37,7 +38,7 @@ function fixture(t: TestContext) {
   for (const file of ["families", "harvest-baseline"]) {
     cpSync(join(root, "data", file + ".json"), join(cwd, "data", file + ".json"));
   }
-  const data = { answers: [tactic], queue: [tactic, declaration], promoted: [promotion],
+  const data = { answers: [answer], queue: [answer, declaration], promoted: [promotion],
     "harvest-witnesses": [], "review-retirements": [],
     "harvest-summary": { scan: { repositoriesSeen: 0, pending: 0, missed: 0 }, families: 2, outcomes: {} } };
   for (const [file, value] of Object.entries(data)) {
@@ -118,15 +119,46 @@ test("failed HEAD bodies and fixed-list lookups are isolated, search errors are 
   }
 });
 
-test("review requires real additions and refuses a changed committed field", t => {
-  const cwd = fixture(t);
+function renderer(cwd: string) {
   const git = join(cwd, "git");
   mkdirSync(join(cwd, "base"));
   cpSync(join(cwd, "data"), join(cwd, "base/data"), { recursive: true });
   writeFileSync(git, '#!/bin/sh\ncat "base/${2#HEAD:}"\n', { mode: 0o755 });
-  const body = () => spawnSync(process.execPath, ["--import", "tsx", "tools/harvest-pr.mts"], {
+  return () => spawnSync(process.execPath, ["--import", "tsx", "tools/harvest-pr.mts"], {
     cwd, encoding: "utf8", env: { ...process.env, PATH: cwd + ":/usr/bin", REVIEW_URL: "https://example.org/evidence" },
   });
+}
+
+test("revival requires every returning location to belong to the proposed family", t => {
+  const cwd = fixture(t, letters);
+  const other = { fingerprint: "b65e98a0f7eebcba59be1b6ae18b6037850061a12376987c15cac781d98a1498",
+    source: { repo: "punnerud/rattle-macos", path: "rattle/tools/arm64-port/M7-symbols/Symbols.antt",
+      commit: "bbf5471177013b4b6d11187172279194828a420e", line: 112, licence: "Apache-2.0" },
+    witnesses: [], owners: 1, statement: null, status: "link-only" };
+  writeFileSync(join(cwd, "data/queue.json"), JSON.stringify([letters, other]));
+  const body = renderer(cwd);
+  writeFileSync(join(cwd, "base/data/review-retirements.json"), JSON.stringify([retirement(letters)]));
+  const { fingerprint, source } = letters;
+  const render = (...sources: Witness["source"][]) => {
+    writeFileSync(join(cwd, ".cache/harvest-review.json"), JSON.stringify(sources.map(source => ({
+      fingerprint, source, proofSha256: "d8e7426c931bce3dfde8f464180603232f844c53abcd49045ed8f89e828de0d3", normalizedLength: 69,
+    }))));
+    return body();
+  };
+  const extra = { ...source, repo: "new/repo" };
+  assert.equal(render(source).status, 0);
+  assert.equal(render(letters.witnesses[0]).status, 0);
+  for (const invalid of [other.source, extra, { ...source, line: source.line + 1 }]) {
+    assert.notEqual(render(invalid).status, 0);
+    assert.notEqual(render(source, invalid).status, 0);
+  }
+  writeFileSync(join(cwd, "data/harvest-witnesses.json"), JSON.stringify([{ fingerprint, source: extra }]));
+  assert.equal(render(extra).status, 0);
+});
+
+test("review requires real additions and refuses a changed committed field", t => {
+  const cwd = fixture(t);
+  const body = renderer(cwd);
   assert.match(body().stderr, /Expected only additions/);
   const queue = join(cwd, "data/queue.json");
   const rows = readJson<Queued[]>(queue);
