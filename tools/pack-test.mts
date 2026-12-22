@@ -111,7 +111,9 @@ try {
   await client.connect(new StdioClientTransport({ command: bin, args: ["mcp"], cwd }));
   const { kinds, total, passed } = await checkParity(installed, client);
   record("parity", { total, passed });
-  await literalConsumers(cwd, tarball, kinds);
+  const { directions, docs } = await literalConsumers(cwd, tarball, kinds);
+  record("directions", directions);
+  record("docs", { ...docs, note: "sample of " + docs.total });
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map(tool => tool.name).sort(), ["find_lemma", "show_lemma"]);
   const [fin] = (await show("std.Quot.FinMap.update_same")).sources as Source[];
