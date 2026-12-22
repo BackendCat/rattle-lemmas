@@ -1,3 +1,4 @@
+import { records, RecordError } from "./jsonl.mts";
 import { join } from "node:path";
 import { sha256, type Lemma } from "./card.ts";
 import { readJson, root, upstream } from "./paths.mts";
@@ -43,9 +44,17 @@ export function readIndex(area?: string): Lemma[] {
 // Audits and discovery still need the complete checked evidence.
 export function readAllCards(area?: string): Lemma[] {
   const directory = join(root, "index");
-  const areas = readJson<string[]>(join(directory, "areas.json"));
-  const readArea = (name: string) => readJson<Lemma[]>(join(directory, name + ".json"));
-  if (area === undefined) return areas.flatMap(readArea).sort(scanOrder);
-  if (!areas.includes(area)) throw new Error("Unknown lemma area: " + area);
+  const areas = readJson<Record<string, number>>(join(directory, "areas.json"));
+  function readArea(name: string) {
+    const path = join(directory, name + ".jsonl");
+    try {
+      return records<Lemma>(path, { count: areas[name] });
+    } catch (error) {
+      const detail = error instanceof RecordError ? error.message.slice(path.length) : "";
+      throw new Error("Cannot read index/" + name + ".jsonl" + detail + ". Reinstall rattle-lemmas.");
+    }
+  }
+  if (area === undefined) return Object.keys(areas).flatMap(readArea).sort(scanOrder);
+  if (!Object.hasOwn(areas, area)) throw new Error("Unknown lemma area: " + area);
   return readArea(area).sort(scanOrder);
 }

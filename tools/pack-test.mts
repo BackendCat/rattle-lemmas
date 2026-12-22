@@ -150,11 +150,19 @@ try {
   project["native-extensions"].push("char", "string");
   writeFileSync(join(cwd, "antt-project.json"), JSON.stringify(project));
   execFileSync(antt, ["check", "--no-cache", "src"], { cwd, stdio: "inherit" });
-  writeFileSync(join(installed, "index/List.json"), "{");
-  for (const args of [["find", "length"], ["mcp"]]) {
-    const run = spawnSync(bin, args, { cwd, encoding: "utf8" });
-    assert.equal(run.status, 3);
-    assert.equal(run.stderr.trim(), "Cannot read index/List.json. Reinstall rattle-lemmas.");
+  const listFile = join(installed, "index/List.jsonl");
+  const bytes = readFileSync(listFile);
+  const first = bytes.subarray(0, bytes.indexOf(10) + 1);
+  for (const [contents, problem] of [
+    [first, "Expected .* records, found 1"],
+    [Buffer.concat([first, Buffer.from("{\n")]), "Invalid JSON"],
+  ] as const) {
+    writeFileSync(listFile, contents);
+    for (const args of [["find", "length"], ["mcp"]]) {
+      const run = spawnSync(bin, args, { cwd, encoding: "utf8" });
+      assert.equal(run.status, 3);
+      assert.match(run.stderr.trim(), new RegExp("^Cannot read index/List.jsonl line 2: " + problem + ". Reinstall rattle-lemmas.$"));
+    }
   }
   const archive = readFileSync(join(cwd, tarball));
   const lock = JSON.parse(readFileSync(join(cwd, "package-lock.json"), "utf8"));

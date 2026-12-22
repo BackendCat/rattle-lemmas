@@ -1,3 +1,4 @@
+import { writeAreas } from "../tools/index-files.mts";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
@@ -95,9 +96,8 @@ test("promotion redirects the original unresolved id and retains its sources", a
   linkPromotions([original], [promoted]);
   const cwd = fixture(t);
   mkdirSync(join(cwd, "index"));
-  writeFileSync(join(cwd, "index/areas.json"), '["Prelude"]');
   cpSync(join(root, "index/projects.json"), join(cwd, "index/projects.json"));
-  writeFileSync(join(cwd, "index/Prelude.json"), JSON.stringify([original, promoted]));
+  writeAreas(join(cwd, "index"), [["Prelude", [original, promoted]]]);
   const client = new Client({ name: "promotion-test", version: "1" });
   t.after(() => client.close());
   await client.connect(new StdioClientTransport({ command: process.execPath,

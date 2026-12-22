@@ -1,3 +1,4 @@
+import { writeRecords } from "./jsonl.mts";
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Answer, Family, Lemma, Recipe, Registry, Upstream } from "./card.ts";
@@ -97,18 +98,18 @@ export function writeIndex(declarations: Upstream[], projects: ReturnType<typeof
 
 export function writeAreas(directory: string, areas: [string, Lemma[]][]) {
   const path = join(directory, "areas.json");
-  const previous = existsSync(path) ? readJson<string[]>(path) : [];
+  const previous = existsSync(path) ? Object.keys(readJson<object>(path)) : [];
   mkdirSync(directory, { recursive: true });
   for (const [area, cards] of areas) {
-    writeFileSync(join(directory, area + ".json"), JSON.stringify(cards, null, 2) + "\n");
+    writeRecords(join(directory, area + ".jsonl"), cards);
   }
-  const manifest = areas.map(([area]) => area);
+  const manifest = Object.fromEntries(areas.map(([area, cards]) => [area, cards.length]));
   for (const old of previous) {
-    if (manifest.includes(old)) continue;
+    if (Object.hasOwn(manifest, old)) continue;
     if (!/^[A-Za-z][\w.-]*$/.test(old) || ["areas", "counts", "projects"].includes(old)) {
       throw new Error("Invalid old area " + old);
     }
-    rmSync(join(directory, old + ".json"), { force: true });
+    rmSync(join(directory, old + ".jsonl"), { force: true });
   }
   writeFileSync(path, JSON.stringify(manifest, null, 2) + "\n");
 }

@@ -30,7 +30,7 @@ test("moving the last Powers lemma removes just the obsolete area", t => {
   writeFileSync(join(dir, "other.json"), "[]");
   writeAreas(dir, [["Powers", []]]);
   writeAreas(dir, [["Exponent", []]]);
-  assert.deepEqual(readdirSync(dir).sort(), ["Exponent.json", "areas.json", "other.json"]);
+  assert.deepEqual(readdirSync(dir).sort(), ["Exponent.jsonl", "areas.json", "other.json"]);
 });
 
 test("the contract includes CLI dispatch, closed results, limits and exported names", () => {
