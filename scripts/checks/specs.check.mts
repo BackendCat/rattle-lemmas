@@ -13,8 +13,8 @@ import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import test from 'node:test';
 import { readIndex } from '../../cli/catalog/read-index.mts';
-import { checkout, upstream } from '../../cli/paths.mts';
-import { extractCore, vendor, verifyVendor } from '../../cli/setup/core.mts';
+import { CHECKOUT, UPSTREAM } from '../../cli/paths.mts';
+import { extractCore, VENDOR_DIRECTORY, verifyVendor } from '../../cli/setup/core.mts';
 import { prepareSpecs } from '../../cli/setup/specs.mts';
 import { createShow } from '../../cli/show/show.mts';
 import { record } from './results.mts';
@@ -22,23 +22,23 @@ import { record } from './results.mts';
 test('the printed std project supports file and stream imports', (t) => {
   const cwd = mkdtempSync(join(tmpdir(), 'std-consumer-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
-  symlinkSync(checkout, join(cwd, 'rattle'));
+  symlinkSync(CHECKOUT, join(cwd, 'rattle'));
   const show = createShow(readIndex());
   const items = ['Fs.did_open', 'InMemory.slice_copied', 'StreamsKnown.sent_keeps'].map(
     (id) => show(`Rattle.std.specs.Lemmas.${id}`)!,
   );
   const { project } = items[0];
   const specs = join(cwd, project.mounts.Rattle);
-  prepareSpecs(specs, checkout);
+  prepareSpecs(specs, CHECKOUT);
 
-  const files = extractCore(checkout);
-  verifyVendor(vendor, files);
+  const files = extractCore(CHECKOUT);
+  verifyVendor(VENDOR_DIRECTORY, files);
   const path = relative(
-    realpathSync(checkout),
-    realpathSync(join(checkout, 'rattle/library/std/src/io/seek.rt')),
+    realpathSync(CHECKOUT),
+    realpathSync(join(CHECKOUT, 'rattle/library/std/src/io/seek.rt')),
   );
-  const source = execFileSync('git', ['show', `${upstream}:${path}`], {
-    cwd: checkout,
+  const source = execFileSync('git', ['show', `${UPSTREAM}:${path}`], {
+    cwd: CHECKOUT,
     encoding: 'utf8',
   });
   const body = source.split('pub enum SeekFrom {')[1]?.split('}')[0];
@@ -59,7 +59,7 @@ test('the printed std project supports file and stream imports', (t) => {
   mkdirSync(join(cwd, 'src'));
   writeFileSync(join(cwd, 'src/Lib.antt'), `${items.flatMap((item) => item.imports).join('\n')}\n`);
   const run = spawnSync(
-    join(checkout, 'antt/target/release/antt'),
+    join(CHECKOUT, 'antt/target/release/antt'),
     ['check', '--no-cache', 'src'],
     { cwd, encoding: 'utf8' },
   );

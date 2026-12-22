@@ -1,89 +1,102 @@
-import type { Lemma } from '../catalog/card.mts';
+/**
+ * What to tell users whose query found nothing, or only a part of what they asked for.
+ * @module
+ */
+
 import { renamed } from '../catalog/renames.mts';
 import { QueryMode } from '../query/plan.mts';
 import { tokens } from '../query/syntax.mts';
-import type { result } from '../show/output.mts';
+import type { SearchResult } from '../show/output.mts';
 import { followUp } from '../show/shell.mts';
-import { lexical } from './entries.mts';
-import type { Query } from './rank.mts';
+import { isDefinitionName } from './entries.mts';
+import type { Query, SearchIndex } from './rank.mts';
 
-// What to try after a search without results.
-export function adviceForMiss(
-  input: Query,
-  byName: ReadonlyMap<string, unknown>,
-  byId: ReadonlyMap<string, Lemma>,
-) {
-  const term = input.name ?? (input.names?.length === 1 ? input.names[0] : undefined);
-  const text = input.statement ?? term;
-  if ((term && input.names && !lexical(term)) || (text && !/[\p{L}\p{N}]/u.test(text))) {
-    return 'Include the operands of the operator in a goal or search for a definition.';
-  }
-  if (input.statement) {
-    return (
-      'Nothing in the index matches this goal. Try fewer premises or search by definition. ' +
-      'Report a missing lemma: https://github.com/BackendCat/rattle-lemmas/issues/new/choose'
-    );
-  }
-  if (!term) return 'Try fewer definition names or paste the AnTT goal.';
-  if (input.names && (byName.has(term) || byId.has(renamed(term)?.new ?? term))) {
-    return `No match as a definition. Try ${followUp('find', '--as', QueryMode.NAME, '--', term)}`;
+const MAX_SUGGESTIONS = 3;
+
+/** Almost any short name is one edit away from another. */
+const MIN_SUGGESTION_LENGTH = 4;
+
+const OPERATOR_ADVICE =
+  'Include the operands of the operator in a goal or search for a definition.';
+const GOAL_ADVICE =
+  'Nothing in the index matches this goal. Try fewer premises or search by definition. ' +
+  'Report a missing lemma: https://github.com/BackendCat/rattle-lemmas/issues/new/choose';
+
+export function adviceForMiss(index: SearchIndex, query: Query): string {
+  const { names, statement } = query;
+  const onlyName = names?.length === 1 ? names[0] : undefined;
+  const word = query.name ?? onlyName;
+  const text = statement ?? word;
+  if (word && names && !isDefinitionName(word)) return OPERATOR_ADVICE;
+  if (text && !/[\p{L}\p{N}]/u.test(text)) return OPERATOR_ADVICE;
+
+  if (statement) return GOAL_ADVICE;
+  if (!word) return 'Try fewer definition names or paste the AnTT goal.';
+  if (names && isLemmaName(index, word)) {
+    return `No match as a definition. Try ${followUp('find', '--as', QueryMode.NAME, '--', word)}`;
   }
 
-  const suggestions = closestNames(term, byName, byId);
-  const hint =
-    suggestions.length > 0
-      ? `Closest names: ${suggestions.join(', ')}.`
-      : 'Check the spelling or paste the AnTT goal.';
-  if (input.names) return `No statement uses "${term}". ${hint}`;
-  return `No lemma is called "${term}". ${hint}`;
+  const problem = names ? `No statement uses "${word}".` : `No lemma is called "${word}".`;
+  return `${problem} ${spellingAdvice(index, word)}`;
 }
 
-function closestNames(
-  term: string,
-  byName: ReadonlyMap<string, unknown>,
-  byId: ReadonlyMap<string, Lemma>,
-) {
-  const fold = (value: string) => value.toLowerCase().replaceAll('-', '_');
-  const wanted = fold(term);
-  if (wanted.length < 4) return [];
-
-  const suggestions = new Set<string>();
-  for (const key of [...byName.keys(), ...byId.keys()]) {
-    if (isOneEditAway(wanted, fold(key))) suggestions.add(key);
-    if (suggestions.size === 3) break;
-  }
-  for (const key of [...suggestions]) {
-    const reversed = key.split('-').reverse().join('-');
-    if (byName.has(reversed)) suggestions.add(reversed);
-  }
-  return [...suggestions];
+function isLemmaName({ byName, byId }: SearchIndex, word: string): boolean {
+  return byName.has(word) || byId.has(renamed(word)?.new ?? word);
 }
 
-// One insertion, deletion, replacement or adjacent transposition.
-function isOneEditAway(a: string, b: string) {
-  if (Math.abs(a.length - b.length) > 1) return false;
-  let i = 0;
-  while (i < a.length && a[i] === b[i]) i++;
-  if (a.length > b.length) return a.slice(i + 1) === b.slice(i);
-  if (b.length > a.length) return b.slice(i + 1) === a.slice(i);
-  return (
-    a.slice(i + 1) === b.slice(i + 1) ||
-    (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2))
-  );
+function spellingAdvice(index: SearchIndex, word: string): string {
+  const names = closestNames(index, word);
+  if (names.length === 0) return 'Check the spelling or paste the AnTT goal.';
+  return `Closest names: ${names.join(', ')}.`;
 }
 
-// Names the requested words that occur nowhere in the shown results.
-export function absenceMessage(absent: string[], results: ReturnType<typeof result>[]) {
-  const shown = new Set<string>();
-  for (const { statement, instead, evidence, examples } of results) {
-    const text = [statement, instead?.statement, evidence?.statement, ...examples].join('\n');
-    for (const word of tokens(text)) {
-      shown.add(word);
-      for (const part of word.split('.')) shown.add(part);
-    }
+function closestNames({ byName, byId }: SearchIndex, word: string): string[] {
+  if (word.length < MIN_SUGGESTION_LENGTH) return [];
+
+  const wanted = foldCase(word);
+  const closest = new Set<string>();
+  for (const name of [...byName.keys(), ...byId.keys()]) {
+    if (isOneEditAway(wanted, foldCase(name))) closest.add(name);
+    if (closest.size === MAX_SUGGESTIONS) break;
   }
 
-  const missing = absent.filter((word) => !shown.has(word)).map((word) => JSON.stringify(word));
-  if (missing.length === 0) return;
-  return `None of these statements contains ${missing.join(' or ')}.`;
+  // People also confuse `take-length` with `length-take`.
+  const swapped = [...closest].map((name) => name.split('-').reverse().join('-'));
+  return [...new Set([...closest, ...swapped.filter((name) => byName.has(name))])];
+}
+
+function foldCase(name: string): string {
+  return name.toLowerCase().replaceAll('-', '_');
+}
+
+/** One letter added, missing or wrong, or two neighbours swapped. */
+function isOneEditAway(left: string, right: string): boolean {
+  if (Math.abs(left.length - right.length) > 1) return false;
+
+  let start = 0;
+  while (start < left.length && left[start] === right[start]) start++;
+  const [a, b] = [left.slice(start), right.slice(start)];
+
+  const isAdded = a === b.slice(1);
+  const isMissing = a.slice(1) === b;
+  const isWrong = a.slice(1) === b.slice(1);
+  const isSwapped = a[0] === b[1] && a[1] === b[0] && a.slice(2) === b.slice(2);
+  return isAdded || isMissing || isWrong || isSwapped;
+}
+
+/** Names the requested words that occur nowhere in the shown results. */
+export function absenceAdvice(
+  absent: readonly string[],
+  results: readonly SearchResult[],
+): string | undefined {
+  const shownWords = new Set(results.flatMap(wordsOf));
+  const missing = absent.filter((word) => !shownWords.has(word));
+  if (missing.length === 0) return undefined;
+  const quoted = missing.map((word) => JSON.stringify(word));
+  return `None of these statements contains ${quoted.join(' or ')}.`;
+}
+
+function wordsOf({ statement, instead, evidence, examples }: SearchResult): string[] {
+  const text = [statement, instead?.statement, evidence?.statement, ...examples].join('\n');
+  return tokens(text).flatMap((word) => [word, ...word.split('.')]);
 }

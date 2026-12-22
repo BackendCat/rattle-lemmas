@@ -1,23 +1,47 @@
-import { arrow } from './syntax.mts';
+/**
+ * Finds the goal in whatever the user pasted: a message of the checker, a goal display, a
+ * declaration with its proof, or just the statement.
+ * @module
+ */
 
-const rule = '[\\u2500\\u2501-]{3,}';
-const turnstile = '\\u22a2';
-const unfinishedNote = '(normal form not shown:';
+import type { Query } from '../search/rank.mts';
+import { ARROW } from './syntax.mts';
 
-// The goal inside whatever was pasted: a checker message, a goal display,
-// a declaration or just the statement. Null means that it reads as prose.
-export function pastedGoal(raw: string) {
-  const quoted = /(?:a term of type|expected type|(?:the )?goal(?: is)?):?\s+`([^`]+)`/i.exec(raw);
+/** The checker appends this note, and an explanation, to a goal with other holes. */
+const UNFINISHED = '(normal form not shown:';
+
+/** The line drawn above the conclusion, the turnstile in front of it, or both. */
+const CONCLUSION_START = /^(?:[\u2500\u2501-]{3,}\s*)?(?:\u22a2|$)/;
+const RULE_AND_TURNSTILE = /^(?:[\u2500\u2501-]{3,}\s*)?\u22a2?/;
+
+const PROSE_SIGNS = [
+  /^\s*(?:error|warning|TypeMismatch):|\.antt:\d+|`/i,
+  /\b(?:was not|could not|cannot|does not|do not|did not|is not)\b/i,
+  /\b(?:not found|failed to|unable to)\b/i,
+  /^(?:how|why|please|can you|could you|does|not an?|there is) /i,
+  /^(?:I (?:need|want|have|am)|this (?:is|does)|the (?:goal|type)) /i,
+];
+
+export function readGoal(pasted: string): Query {
+  const quoted = /(?:a term of type|expected type|(?:the )?goal(?: is)?):?\s+`([^`]+)`/i.exec(
+    pasted,
+  );
   if (quoted) return { statement: quoted[1] };
 
-  const text = uncomment(raw);
-  const shown = goalDisplay(text);
-  if (shown) return shown;
-  if (!text || isProse(text)) return null;
-  return { statement: withoutBody(text) };
+  const text = withoutComments(pasted);
+  const lines = text
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const start = lines.findIndex((line) => CONCLUSION_START.test(line));
+  if (start >= 0) return readDisplay(lines, start);
+
+  if (!text || isProse(text)) return { invalid: true };
+  return { statement: readDeclaration(text) };
 }
 
-function uncomment(text: string) {
+/** AnTT comments run to the end of the line or nest between braces. */
+function withoutComments(text: string) {
   let depth = 0;
   let result = '';
   for (let i = 0; i < text.length; i++) {
@@ -40,90 +64,78 @@ function uncomment(text: string) {
   return result.trim();
 }
 
-// Hypotheses line by line, a rule or turnstile, then the conclusion.
-function goalDisplay(text: string) {
-  const lines = text
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean);
-  const start = lines.findIndex((line) =>
-    new RegExp(`^(?:${rule}\\s*)?(?:${turnstile}|$)`).test(line),
-  );
-  if (start < 0) return;
-
-  const { premises, binders, lastBinder } = readContext(lines.slice(0, start), lines);
+/** Reads one hypothesis from each line before `start` and the conclusion from the rest. */
+function readDisplay(lines: readonly string[], start: number): Query {
   const goal = readConclusion(lines.slice(start).join(' '));
-  const signature = (context: string[]) => [...context, goal].join(` ${arrow} `);
+  const hypotheses = lines.slice(0, start).flatMap((line, i) => {
+    const isTitle = /^(?:.*:\d+:\d+: )?goal \?\d* in `/.test(line);
+    return isTitle ? [] : [readHypothesis(line, lines.slice(i + 1).join(' '))];
+  });
+
+  const premises = hypotheses.map(({ premise }) => premise);
+  const binders = hypotheses.map(({ binder }) => binder);
+  const signature = (parts: readonly string[]) => [...parts, goal].join(` ${ARROW} `);
   const statement = signature(premises);
 
-  // An unnamed instance often precedes the variables it constrains.
-  // Leave the trailing premises intact when trying that interpretation.
-  const mixed = signature([...binders.slice(0, lastBinder), ...premises.slice(lastBinder)]);
-  const parameters = [...new Set([mixed, signature(binders)])].filter((s) => s !== statement);
-  return parameters.length > 0 ? { statement, parameters } : { statement };
+  // An unnamed instance often precedes the variables it constrains, so everything up to the
+  // last variable can be a parameter. The premises after it stay as they are.
+  const variables = hypotheses.findLastIndex(({ isVariable }) => isVariable) + 1;
+  const mixed = signature([...binders.slice(0, variables), ...premises.slice(variables)]);
+  const readings = new Set([mixed, signature(binders)]);
+  readings.delete(statement);
+  return readings.size > 0 ? { statement, parameters: [...readings] } : { statement };
 }
 
-// A named hypothesis binds a variable when a later line mentions it.
-// Otherwise it is a premise and only its type matters.
-function readContext(context: string[], lines: string[]) {
-  const premises: string[] = [];
-  const binders: string[] = [];
-  let lastBinder = 0;
+interface Hypothesis {
+  /** The line as a premise, without its name. */
+  readonly premise: string;
 
-  for (const [i, line] of context.entries()) {
-    if (/^(?:.*:\d+:\d+: )?goal \?\d* in `/.test(line)) continue;
-    const hypothesis = /^([^:]+?)\s*:\s*(.+)$/.exec(line);
-    if (!hypothesis) {
-      premises.push(line);
-      binders.push(line);
-      continue;
-    }
+  /** The line as a parameter of the lemma. */
+  readonly binder: string;
 
-    const [, names, type] = hypothesis;
-    const later = lines
-      .slice(i + 1)
-      .join(' ')
-      .split(/[\s(){}[\],:.]+/);
-    const isBinder =
-      names.split(/\s+/).some((name) => later.includes(name)) ||
-      /^(?:Type|Level|Bool|Nat|List|\u2115)(?:\s|$)/.test(type);
-    premises.push(isBinder ? `(${line})` : type);
-    binders.push(`(${line})`);
-    if (isBinder) lastBinder = premises.length;
-  }
-
-  return { premises, binders, lastBinder };
+  readonly isVariable: boolean;
 }
 
-function readConclusion(text: string) {
-  const conclusion = text.replace(new RegExp(`^(?:${rule}\\s*)?${turnstile}?`), '');
-  if (!conclusion.includes(unfinishedNote)) return conclusion.trim();
-  // The checker applies a meta to its local context, then explains the hole.
-  const [goal] = conclusion.split(unfinishedNote);
+/** A name that occurs again later is a variable. Otherwise only the type matters. */
+function readHypothesis(line: string, later: string): Hypothesis {
+  const named = /^([^:]+?)\s*:\s*(.+)$/.exec(line);
+  if (!named) return { premise: line, binder: line, isVariable: false };
+
+  const [, names, type] = named;
+  const laterWords = new Set(later.split(/[\s(){}[\],:.]+/));
+  const isVariable =
+    names.split(/\s+/).some((name) => laterWords.has(name)) ||
+    /^(?:Type|Level|Bool|Nat|List|\u2115)(?:\s|$)/.test(type);
+  const binder = `(${line})`;
+  return { premise: isVariable ? binder : type, binder, isVariable };
+}
+
+function readConclusion(text: string): string {
+  const conclusion = text.replace(RULE_AND_TURNSTILE, '');
+  if (!conclusion.includes(UNFINISHED)) return conclusion.trim();
+
+  // Such a goal shows a hole applied to its whole context, as in `?0 x y`.
+  const [goal] = conclusion.split(UNFINISHED);
   return goal.trim().replace(/\?\d+(?: +[\p{L}_][\p{L}\p{N}_']*)*/gu, '?');
 }
 
-const proseSigns = [
-  /^\s*(error|warning|TypeMismatch):|\.antt:\d+|`/i,
-  /\b(?:was not|could not|cannot|does not|do not|did not|is not|not found|failed to|unable to)\b/i,
-  /^(?:how|why|please|can you|could you|does|there is|not an?|this (?:is|does)|the (?:goal|type)) /i,
-  /^I (?:need|want|have|am) /i,
-];
-
-function isProse(text: string) {
-  if (proseSigns.some((sign) => sign.test(text))) return true;
-  return /[.!?]$/.test(text) && /\s/.test(text) && !text.endsWith(' ?');
+function isProse(text: string): boolean {
+  const isSentence = /\s/.test(text) && /[.!?]$/.test(text) && !text.endsWith(' ?');
+  return isSentence || PROSE_SIGNS.some((sign) => sign.test(text));
 }
 
-// The type of a pasted declaration, or the bare statement, up to the proof.
-function withoutBody(text: string) {
+/** The type of a declaration, or the statement itself, without the proof below it. */
+function readDeclaration(text: string): string {
   const declaration = /^([\p{L}_][\p{L}\p{N}_?.'-]*)\s*:(?!:)\s*([\s\S]+)/u.exec(text);
-  const statement = declaration?.[2] ?? text;
-  const lines = statement.split('\n');
-  const body = lines.findIndex((line, i) => {
-    if (i === 0 || !/^\s*\S+.*?\s+=\s+/.test(line)) return false;
-    if (declaration) return line.trim().split(/\s/)[0] === declaration[1];
-    return /(?:\u2192|->)/.test(lines[i - 1]) && /=\s*[_?]/.test(line);
-  });
-  return body > 0 ? lines.slice(0, body).join('\n').trim() : statement;
+  const [, name, type] = declaration ?? [undefined, undefined, text];
+  const lines = type.split('\n');
+  const proof = lines.findIndex((line, i) => i > 0 && startsProof(line, lines[i - 1], name));
+  return proof < 0 ? type : lines.slice(0, proof).join('\n').trim();
+}
+
+/** Without the name of a declaration, only a hole after a complete type is a sure sign. */
+function startsProof(line: string, previous: string, name: string | undefined): boolean {
+  const isEquation = /^\s*\S+.*?\s+=\s+/.test(line);
+  if (name) return isEquation && line.trim().split(/\s/)[0] === name;
+  return isEquation && /=\s*[_?]/.test(line) && /\u2192|->/.test(previous);
 }

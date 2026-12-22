@@ -8,7 +8,7 @@ import {
   signature,
   type Upstream,
 } from '../../cli/catalog/card.mts';
-import { checkout, readJson, root, upstream, verifyCheckout } from '../../cli/paths.mts';
+import { CHECKOUT, ROOT, readJson, UPSTREAM, verifyCheckout } from '../../cli/paths.mts';
 import {
   avoidLevelCapture,
   definitions,
@@ -38,7 +38,7 @@ interface Project {
 }
 
 function readProject(directory: string) {
-  const project = readJson<Project>(join(checkout, directory, 'antt-project.json'));
+  const project = readJson<Project>(join(CHECKOUT, directory, 'antt-project.json'));
   // All paths in the index share the checkout root, even for nested projects.
   const mounts = { [project.name]: directory };
   for (const [name, path] of Object.entries(project.mounts ?? {})) {
@@ -49,16 +49,16 @@ function readProject(directory: string) {
 
 function modules() {
   const git = (...args: string[]) =>
-    execFileSync('git', ['-C', checkout, ...args], {
+    execFileSync('git', ['-C', CHECKOUT, ...args], {
       encoding: 'utf8',
       maxBuffer: 8 * 1024 * 1024,
     }).trim();
   verifyCheckout();
   // Third-party files follow antt/NOTICE.md and rattle/NOTICE at the reviewed pin.
   const reviewed = readJson<{ upstream: string; files: Record<string, string> }>(
-    join(root, 'data/upstream-licences.json'),
+    join(ROOT, 'data/upstream-licences.json'),
   );
-  const directory = realpathSync(checkout);
+  const directory = realpathSync(CHECKOUT);
   const projects = new Map<string, Project>();
   const result: Module[] = [];
   for (const path of git('ls-files', 'antt/lib', 'rattle/library').split('\n')) {
@@ -79,10 +79,10 @@ function modules() {
     const relative = lib ? lib[2] : crate![3];
     const root = relative === 'Lib';
     const name = root ? prefix : `${prefix}.${relative.replaceAll('/', '.')}`;
-    const sourcePath = relativePath(directory, realpathSync(join(checkout, path)));
-    const raw = readFileSync(join(checkout, sourcePath), 'utf8');
+    const sourcePath = relativePath(directory, realpathSync(join(CHECKOUT, path)));
+    const raw = readFileSync(join(CHECKOUT, sourcePath), 'utf8');
     const licence = sourcePath.includes('/third_party/')
-      ? reviewed.upstream === upstream
+      ? reviewed.upstream === UPSTREAM
         ? (reviewed.files[sourcePath] ?? null)
         : null
       : (/^-- SPDX-License-Identifier: (.+)$/m.exec(raw)?.[1] ?? null);
@@ -202,8 +202,8 @@ export function indexUpstream(audit?: Set<Upstream>) {
   const { files, projects } = modules();
   const checked = audit
     ? undefined
-    : readJson<{ upstream: string; hidden: string[] }>(join(root, 'data/unprintable.json'));
-  if (checked && checked.upstream !== upstream) {
+    : readJson<{ upstream: string; hidden: string[] }>(join(ROOT, 'data/unprintable.json'));
+  if (checked && checked.upstream !== UPSTREAM) {
     throw new Error('Run scripts/checks/audit-sections.mts for the current pin');
   }
   const hidden = new Set(checked?.hidden);
@@ -229,7 +229,7 @@ export function indexUpstream(audit?: Set<Upstream>) {
         line,
         licence: file.licence,
         ...signature(type, names),
-        rattle: upstream,
+        rattle: UPSTREAM,
         checked: false,
         sources: [],
         also_proved_by: 0,

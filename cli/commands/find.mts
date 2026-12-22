@@ -1,46 +1,55 @@
+/**
+ * `find`: search the index and print up to five results with the command to run next.
+ * @module
+ */
+
 import { readIndex } from '../catalog/read-index.mts';
-import { createPlanner, missingQuery, QueryMode, searchError } from '../query/plan.mts';
+import { createPlanner, MISSING_QUERY, QueryMode, searchError } from '../query/plan.mts';
+import type { SearchReply } from '../search/reply.mts';
 import { createSearch } from '../search/search.mts';
+import type { SearchResult } from '../show/output.mts';
 import { followUp } from '../show/shell.mts';
 import { ExitCode, type Options, UsageError } from './options.mts';
-import { lemmaText } from './text.mts';
+import { resultText } from './text.mts';
 
-export function find({ words, json, mode }: Options) {
-  const query = words.join(' ');
-  const problem = searchError(query);
-  if (problem) throw new UsageError(problem, { printHelp: problem === missingQuery });
-
-  const cards = readIndex();
-  const reply = createSearch(cards)(createPlanner(cards)(query, mode));
-  if (reply.results.length === 0) process.exitCode = ExitCode.NOTHING_FOUND;
-  console.log(json ? JSON.stringify(reply) : replyText(reply));
-}
-
-type Reply = ReturnType<ReturnType<typeof createSearch>>;
-
-const readings: Record<QueryMode, string> = {
+const READINGS: Record<QueryMode, string> = {
   [QueryMode.GOAL]: 'a goal',
   [QueryMode.NAME]: 'a lemma name',
   [QueryMode.USES]: 'definitions',
 };
 
-function replyText({ results, readAs, message }: Reply) {
-  const reading = `Read as ${readings[readAs]}.`;
-  if (results.length === 0) return `${reading} ${message}`;
+export function find({ words, json, mode }: Options) {
+  const text = words.join(' ');
+  const problem = searchError(text);
+  if (problem) throw new UsageError(problem, problem === MISSING_QUERY);
 
-  const count = `${results.length} result${results.length === 1 ? '' : 's'}`;
-  return [
-    `${reading} ${count}.`,
-    ...(message ? [message] : []),
-    ...results.map(lemmaText),
-    nextStep(results[0]),
-  ].join('\n\n');
+  const cards = readIndex();
+  const plan = createPlanner(cards);
+  const search = createSearch(cards);
+
+  const reply = search(plan(text, mode));
+  if (reply.results.length === 0) {
+    process.exitCode = ExitCode.NOTHING_FOUND;
+  }
+  console.log(json ? JSON.stringify(reply) : replyText(reply));
 }
 
-function nextStep({ id, related, instead, evidence, imports }: Reply['results'][number]) {
-  const target = related ?? instead?.id ?? evidence?.id ?? id;
-  const command = followUp('show', '--', target);
-  if (!related && !instead && imports.length === 0) return `Sources: ${command}`;
+function replyText({ results, readAs, message }: SearchReply): string {
+  const reading = `Read as ${READINGS[readAs]}.`;
+  if (results.length === 0) return `${reading} ${message}`;
+
+  const count = results.length === 1 ? '1 result' : `${results.length} results`;
+  const paragraphs = [`${reading} ${count}.`, ...results.map(resultText), nextStep(results[0])];
+  if (message) {
+    paragraphs.splice(1, 0, message);
+  }
+  return paragraphs.join('\n\n');
+}
+
+function nextStep({ id, related, instead, evidence, imports }: SearchResult): string {
+  const command = followUp('show', '--', related ?? instead?.id ?? evidence?.id ?? id);
+  const isUsable = related || instead || imports.length > 0;
+  if (!isUsable) return `Sources: ${command}`;
 
   const label = related ? 'Related proof' : 'Project settings';
   return `${label}: ${command}\nCompare the premises with your goal, then run antt check src`;

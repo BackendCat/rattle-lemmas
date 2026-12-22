@@ -1,13 +1,13 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { root } from '../../cli/paths.mts';
+import { ROOT } from '../../cli/paths.mts';
 import { mountSpecs } from '../../cli/setup/specs.mts';
 import { checkLibrary } from '../checks/antt.mts';
 import { harvest } from '../index/declarations.mts';
 
 // One file per goal. No other answer is in scope, even in a batch.
-export function checkAnswers(modules: Map<string, string>, registry: boolean, library = root) {
+export function checkAnswers(modules: Map<string, string>, registry: boolean, library = ROOT) {
   if (modules.size === 0) return;
   const directory = mkdtempSync(join(tmpdir(), 'lemma-answers-'));
   try {

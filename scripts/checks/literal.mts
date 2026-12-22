@@ -14,7 +14,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { checkout, readJson } from '../../cli/paths.mts';
+import { CHECKOUT, readJson } from '../../cli/paths.mts';
 import { shell } from '../../cli/show/shell.mts';
 import type { createShow } from '../../cli/show/show.mts';
 import { checkDocs } from './doc-commands.mts';
@@ -154,7 +154,7 @@ export async function literalConsumers(
     writeFileSync(
       join(home, '.gitconfig'),
       '[url "' +
-        pathToFileURL(realpathSync(checkout)).href +
+        pathToFileURL(realpathSync(CHECKOUT)).href +
         '"]\n  insteadOf = https://github.com/anthropics/rattle.git\n',
     );
     const ordinary = process.env
@@ -163,7 +163,7 @@ export async function literalConsumers(
     const env = {
       HOME: home,
       TMPDIR: tmpdir(),
-      PATH: [join(checkout, 'antt/target/release'), ...ordinary].join(delimiter),
+      PATH: [join(CHECKOUT, 'antt/target/release'), ...ordinary].join(delimiter),
     };
     async function project<T>(check: (cwd: string, run: Run) => Promise<T>, workspace = false) {
       const root = mkdtempSync(join(home, 'project-'));

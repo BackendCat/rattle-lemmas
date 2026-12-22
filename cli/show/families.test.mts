@@ -7,7 +7,7 @@ import { writeSite } from '../../scripts/index/site.mts';
 import { declarationOf, isFamily } from '../catalog/card.mts';
 import { records } from '../catalog/jsonl.mts';
 import { readIndex } from '../catalog/read-index.mts';
-import { readJson, release, root } from '../paths.mts';
+import { RELEASE, ROOT, readJson } from '../paths.mts';
 import { createSearch } from '../search/search.mts';
 import { createShow } from './show.mts';
 
@@ -48,7 +48,7 @@ test('family lookups distinguish the declaration from the hand-proved statement'
 test('families retain reviewed links to replacements with different premises', () => {
   assert.equal(show('family.70')!.related, 'tactic.eight');
   let links = 0;
-  for (const id of Object.keys(readJson<object>(join(root, 'data/replacements.json')))) {
+  for (const id of Object.keys(readJson<object>(join(ROOT, 'data/replacements.json')))) {
     const replacement = show(id)!.instead!;
     const family = cards.find((c) => 'declaration' in c && c.declaration === id)!;
     const answer = show(family.id)!;
@@ -73,7 +73,7 @@ test('family URLs resolve without duplicating the declaration in site listings',
   const api = join(dir, 'api/v1');
   assert.deepEqual(readJson(join(api, 'lemma', `${family}.json`)), show(family));
   assert.deepEqual(readJson(join(api, 'kinds.json')), {
-    ...release,
+    ...RELEASE,
     counts: { 'rattle-lemmas': 1 },
   });
   const results = records<{ id: string; evidence?: unknown }>(

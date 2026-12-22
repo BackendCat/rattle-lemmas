@@ -3,10 +3,10 @@ import { closeSync, mkdtempSync, openSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { readRecords, writeRecords } from '../../cli/catalog/jsonl.mts';
-import { root } from '../../cli/paths.mts';
+import { ROOT } from '../../cli/paths.mts';
 
 export const git = (...args: string[]) =>
-  execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 << 20 });
+  execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20 });
 
 export function committed(file: string, revision = 'HEAD') {
   return git('show', `${revision}:${file}`);
@@ -35,7 +35,7 @@ function snapshot(path: string, file: string, revision: string) {
   const fd = openSync(path, 'wx');
   try {
     execFileSync('git', ['show', `${revision}:${file}`], {
-      cwd: root,
+      cwd: ROOT,
       stdio: ['ignore', fd, 'inherit'],
     });
   } finally {
@@ -46,7 +46,7 @@ function snapshot(path: string, file: string, revision: string) {
 export function recordAdditions(file: string, revision = 'HEAD', baseline = file) {
   const dir = mkdtempSync(join(tmpdir(), 'queue-base-'));
   const path = join(dir, 'base.jsonl');
-  const current = readRecords(join(root, file), { unique: 'fingerprint' });
+  const current = readRecords(join(ROOT, file), { unique: 'fingerprint' });
   try {
     snapshot(path, baseline, revision);
     let line = 0;
@@ -71,7 +71,7 @@ export function recordAdditions(file: string, revision = 'HEAD', baseline = file
 // Additional harvest witnesses remain a JSON array.
 export function additions<T>(file: string, revision = 'HEAD') {
   const before = committed(file, revision).trimEnd();
-  const after = readFileSync(join(root, file), 'utf8');
+  const after = readFileSync(join(ROOT, file), 'utf8');
   const error = `Changed committed rows in ${file} relative to ${revision}`;
   if (!before.endsWith(']') || !after.startsWith(before.slice(0, -1).trimEnd())) {
     throw new Error(error);

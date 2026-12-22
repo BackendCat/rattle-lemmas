@@ -9,19 +9,19 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
-import { checkout, checkoutError, installedLibrary, root, upstream } from '../paths.mts';
-import { extractCore, vendor, verifyVendor } from './core.mts';
+import { CHECKOUT, checkoutError, installedLibrary, ROOT, UPSTREAM } from '../paths.mts';
+import { extractCore, VENDOR_DIRECTORY, verifyVendor } from './core.mts';
 import { prepareSpecs } from './specs.mts';
 
-export function setup(path = checkout, generated?: string, consumer = true) {
+export function setup(path = CHECKOUT, generated?: string, consumer = true) {
   const error = checkoutError(path);
   if (error) return error;
   if (generated && !existsSync(join(generated, 'antt-project.json'))) {
     return `${generated} is not a core specs project.`;
   }
   const directory = realpathSync(path);
-  verifyVendor(vendor, extractCore(directory));
-  const cache = join(root, '.cache');
+  verifyVendor(VENDOR_DIRECTORY, extractCore(directory));
+  const cache = join(ROOT, '.cache');
   mkdirSync(cache, { recursive: true });
   const link = join(cache, 'upstream');
   const temporary = `${link}.${process.pid}`;
@@ -41,7 +41,7 @@ export function setup(path = checkout, generated?: string, consumer = true) {
       RattleGenerated: fromHere(resolve(path, 'rattle/logic/generated')),
     }),
   };
-  console.log(`Rattle ${upstream}. Merge into antt-project.json`);
+  console.log(`Rattle ${UPSTREAM}. Merge into antt-project.json`);
   console.log(
     JSON.stringify(
       { mounts, 'native-extensions': generated ? ['nat', 'char', 'string'] : ['nat'] },
@@ -52,7 +52,7 @@ export function setup(path = checkout, generated?: string, consumer = true) {
 }
 
 export function setupLibrary() {
-  const error = setup(checkout, undefined, false);
+  const error = setup(CHECKOUT, undefined, false);
   if (error) throw new Error(error);
 }
 
@@ -62,8 +62,8 @@ function prepareGenerated(cache: string, core: string) {
   const directory = join(cache, 'generated');
   const src = join(directory, 'src');
   mkdirSync(src, { recursive: true });
-  for (const file of readdirSync(join(root, 'src')).filter((f) => f.endsWith('.antt'))) {
-    const text = readFileSync(join(root, 'src', file), 'utf8');
+  for (const file of readdirSync(join(ROOT, 'src')).filter((f) => f.endsWith('.antt'))) {
+    const text = readFileSync(join(ROOT, 'src', file), 'utf8');
     writeFileSync(
       join(src, file),
       text.replace(/^(?:pub mod Vendor|use rattle_lemmas\.Vendor\.Rattle(?:Generated)?)\n/gm, ''),

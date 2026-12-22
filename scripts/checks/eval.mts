@@ -7,11 +7,11 @@ import {
   type Registry,
 } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
-import { readJson, root } from '../../cli/paths.mts';
+import { ROOT, readJson } from '../../cli/paths.mts';
 import { transliterate } from '../../cli/query/spelling.mts';
 import { createSubstituteLookup } from '../../cli/search/resolve.mts';
 import { createQuery } from '../../cli/search/search.mts';
-import { permissive } from '../harvest/licence.mts';
+import { PERMISSIVE } from '../harvest/licence.mts';
 import { reviewedAnswers } from '../harvest/review.mts';
 import { promoted, readSnapshot, type Snapshot } from '../index/index-ecosystem.mts';
 
@@ -52,7 +52,7 @@ interface Witness {
 }
 
 function secondOwners(): Snapshot[] {
-  const extra = readJson<Witness[]>(join(root, 'data/holdout.json'));
+  const extra = readJson<Witness[]>(join(ROOT, 'data/holdout.json'));
   if (new Set(extra.map((w) => w.id)).size !== 89 || extra.length !== 89) {
     throw new Error('Expected 89 independent second-owner queries');
   }
@@ -63,7 +63,7 @@ function secondOwners(): Snapshot[] {
       !row ||
       row.witness === null ||
       !source ||
-      !permissive.has(source.licence ?? '') ||
+      !PERMISSIVE.has(source.licence ?? '') ||
       source.repo.split('/')[0] === row.sources[row.witness].repo.split('/')[0]
     ) {
       throw new Error(`Invalid second witness for ${id}`);

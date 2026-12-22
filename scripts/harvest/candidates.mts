@@ -10,7 +10,7 @@ import {
   signature,
 } from '../../cli/catalog/card.mts';
 import { clean, definitions, type Head, harvest } from '../index/declarations.mts';
-import { fileLicence, permissive } from './licence.mts';
+import { fileLicence, PERMISSIVE } from './licence.mts';
 import { checkLocations, sourceLocation, witnessKey } from './review.mts';
 
 export interface Candidate {
@@ -152,7 +152,7 @@ export function extract(file: { body: string; source: string }, location: Omit<S
     const proof = block.slice(block.indexOf(' =') + 1);
     candidates.push({
       fingerprint: fact.fingerprint,
-      statement: permissive.has(licence ?? '') ? fact.statement : null,
+      statement: PERMISSIVE.has(licence ?? '') ? fact.statement : null,
       source: { ...location, line: head.line, licence },
       length: block.length,
       proof: createHash('sha256').update(proof).digest('hex'),

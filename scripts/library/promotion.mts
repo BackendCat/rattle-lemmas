@@ -7,11 +7,11 @@ import {
   signature,
 } from '../../cli/catalog/card.mts';
 import { validateRepo } from '../../cli/catalog/retirements.mts';
-import { upstream } from '../../cli/paths.mts';
+import { UPSTREAM } from '../../cli/paths.mts';
 import { tokens } from '../../cli/query/syntax.mts';
 import { FamilyStatus, parseFile, proofBlock, type Queued } from '../harvest/candidates.mts';
 import { github } from '../harvest/github.mts';
-import { classify, fileLicence, licenceFile, permissive } from '../harvest/licence.mts';
+import { classify, fileLicence, licenceFile, PERMISSIVE } from '../harvest/licence.mts';
 import { definitions, harvest } from '../index/declarations.mts';
 import { areaOf, type Snapshot } from '../index/index-ecosystem.mts';
 
@@ -23,7 +23,7 @@ export function select(queue: Queued[], key: string, cards: Lemma[], retired: st
   if (
     (row.status !== FamilyStatus.NEW && row.status !== FamilyStatus.KNOWN) ||
     !row.statement ||
-    !permissive.has(row.source.licence ?? '')
+    !PERMISSIVE.has(row.source.licence ?? '')
   ) {
     throw new Error('Expected an unpromoted family with a permissive source');
   }
@@ -146,7 +146,7 @@ export function prepare(
   if (
     typeof parsed === 'string' ||
     fallback !== licence ||
-    !permissive.has(licence ?? '') ||
+    !PERMISSIVE.has(licence ?? '') ||
     fileLicence(parsed.body, fallback) !== licence
   ) {
     throw new Error('Cannot verify source or licence');
@@ -167,7 +167,7 @@ export function prepare(
   }
   const snapshot: Snapshot = {
     id: `harvest.${row.fingerprint}`,
-    upstream,
+    upstream: UPSTREAM,
     ...fact,
     sources,
     witness: 0,

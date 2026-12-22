@@ -1,91 +1,94 @@
+/**
+ * Lemmas as plain text. `find` keeps its results short enough to compare, and `show` prints
+ * complete files to save.
+ * @module
+ */
+
 import { Kind } from '../catalog/card.mts';
-import type { fields } from '../show/output.mts';
+import type { Evidence, LemmaSummary, Listing, SearchResult } from '../show/output.mts';
 import { followUp } from '../show/shell.mts';
+import type { Guide } from '../show/show.mts';
 
-type Lemma = ReturnType<typeof fields> & {
-  examples: string[];
-  renamedFrom?: string;
-  importFile?: string;
-};
+export function resultText(result: SearchResult): string {
+  const { evidence, instead, moduleParameters } = result;
+  const lines = [...headline(result), ...replacement(result), ...evidenceLines(evidence)];
 
-// Search results stay short. A guide from show has setup steps, so it
-// prints whole files to save.
-export function lemmaText(lemma: Lemma) {
-  const isGuide = 'steps' in lemma;
-  return [
-    ...summary(lemma),
-    ...replacement(lemma),
-    ...(isGuide && lemma.related
-      ? [`  Related proof: ${followUp('show', '--', lemma.related)}`]
-      : []),
-    ...evidence(lemma, isGuide),
-    ...(isGuide ? filesToSave(lemma) : importsToPaste(lemma)),
-  ].join('\n');
+  const proofs = proofsOf(result);
+  // `show` prints the example of a tactic, which has no import to paste.
+  const isTacticElsewhere = instead?.id.startsWith('tactic.');
+  if (proofs.length > 0) {
+    lines.push(...proofs.map((proof) => `\n${proof}`));
+  } else if (!isTacticElsewhere) {
+    lines.push(...importsOf(result).map((line) => `  ${line}`));
+  }
+
+  if (moduleParameters) {
+    lines.push(`  Needs module parameters ${moduleParameters}`);
+  }
+  return lines.join('\n');
 }
 
-function summary({ id, kind, checked, statement, examples, renamedFrom }: Lemma) {
-  const lines = renamedFrom ? [`${renamedFrom} was renamed to ${id}.`] : [];
-  lines.push(`${id}   ${kind}, ${availability(kind, checked)}`);
-  // The example of a tactic already opens with its statement.
+export function guideText(guide: Guide): string {
+  const { related, evidence, statement } = guide;
+  const lines = [...headline(guide), ...replacement(guide)];
+  if (related) {
+    lines.push(`  Related proof: ${followUp('show', '--', related)}`);
+  }
+
+  lines.push(...evidenceLines(evidence));
+  if (evidence && !evidence.application && evidence.statement !== statement) {
+    lines.push(`  ${evidence.statement ?? 'See the witness source.'}`);
+  }
+
+  for (const [i, file] of filesOf(guide).entries()) {
+    lines.push(`\n${i === 0 ? 'Save' : 'Or save'} as src/Lib.antt in project Consumer`, file);
+  }
+  return lines.join('\n');
+}
+
+function headline(lemma: SearchResult | Guide): string[] {
+  const { id, kind, statement, examples, renamedFrom } = lemma;
+  const lines = [`${id}   ${kind}, ${availability(lemma)}`];
+  if (renamedFrom) {
+    lines.unshift(`${renamedFrom} was renamed to ${id}.`);
+  }
+  // The example of a tactic already contains the statement.
   if (kind !== Kind.TACTIC || examples.length === 0) {
     lines.push(`  ${statement ?? 'See the source for the statement.'}`);
   }
   return lines;
 }
 
-function availability(kind: Kind, checked: boolean) {
+function availability({ checked, kind }: LemmaSummary): string {
   if (checked) return 'checked';
   return kind === Kind.RATTLE ? 'import' : 'no public import';
 }
 
-function replacement({ instead }: Lemma) {
+function replacement({ instead }: LemmaSummary): string[] {
   if (!instead) return [];
-  const lines = [`  Use ${instead.id} instead.`];
-  if (instead.statement) lines.push(`  ${instead.statement}`);
-  return lines;
+  const line = `  Use ${instead.id} instead.`;
+  return instead.statement ? [line, `  ${instead.statement}`] : [line];
 }
 
-function evidence({ evidence, statement }: Lemma, isGuide: boolean) {
+function evidenceLines(evidence: Evidence | undefined): string[] {
   if (!evidence) return [];
-  const warning = evidence.warning ? `. ${evidence.warning}` : '';
-  const lines = [`  Evidence from ${evidence.id}${warning}`];
-  if (evidence.application) {
-    lines.push('  Checked application');
-  } else if (isGuide && evidence.statement !== statement) {
-    lines.push(`  ${evidence.statement ?? 'See the witness source.'}`);
-  }
-  return lines;
+  const { id, warning, application } = evidence;
+  const line = `  Evidence from ${id}${warning ? `. ${warning}` : ''}`;
+  return application ? [line, '  Checked application'] : [line];
 }
 
-function filesToSave(lemma: Lemma) {
-  const files = proofs(lemma);
-  const imports = importLines(lemma);
-  if (lemma.importFile) {
-    files.unshift(lemma.importFile);
-  } else if (files.length === 0 && imports.length > 0) {
-    files.push(imports.join('\n'));
-  }
-
-  return files.flatMap((file, i) => [
-    `\n${i === 0 ? 'Save' : 'Or save'} as src/Lib.antt in project Consumer`,
-    file,
-  ]);
+/** An import with nothing around it is a complete file too. */
+function filesOf(guide: Guide): string[] {
+  const proofs = proofsOf(guide);
+  const imports = importsOf(guide);
+  if (guide.importFile) return [guide.importFile, ...proofs];
+  return proofs.length > 0 || imports.length === 0 ? proofs : [imports.join('\n')];
 }
 
-function importsToPaste(lemma: Lemma) {
-  const lines = proofs(lemma).map((proof) => `\n${proof}`);
-  // A replacement tactic has its own example, printed by show.
-  if (lines.length === 0 && !lemma.instead?.id.startsWith('tactic.')) {
-    lines.push(...importLines(lemma).map((line) => `  ${line}`));
-  }
-  if (lemma.moduleParameters) lines.push(`  Needs module parameters ${lemma.moduleParameters}`);
-  return lines;
+function proofsOf({ evidence, examples }: Listing | Guide): string[] {
+  return evidence?.application ? [evidence.application] : examples;
 }
 
-function proofs({ evidence, examples }: Lemma) {
-  return evidence?.application ? [evidence.application] : [...examples];
-}
-
-function importLines({ instead, imports }: Lemma) {
+function importsOf({ instead, imports }: LemmaSummary): string[] {
   return instead?.imports ?? imports;
 }

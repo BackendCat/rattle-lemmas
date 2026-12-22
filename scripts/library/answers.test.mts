@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { applicationsOf, isUpstream, Kind } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
-import { readJson, root } from '../../cli/paths.mts';
+import { ROOT, readJson } from '../../cli/paths.mts';
 import { createQuery, createSearch } from '../../cli/search/search.mts';
 import { FamilyStatus } from '../harvest/candidates.mts';
 import { reviewedAnswers } from '../harvest/review.mts';
@@ -54,7 +54,7 @@ test('one-step applications require the exact public target, import and proof', 
 });
 
 test('Markdown lists declarations and every checked statement', () => {
-  const markdown = readFileSync(join(root, 'data/index/LEMMAS.md'), 'utf8');
+  const markdown = readFileSync(join(ROOT, 'data/index/LEMMAS.md'), 'utf8');
   const rows = markdown.split('\n').filter((line) => line.startsWith('| ['));
   const goals = index.flatMap((c) => applicationsOf(c));
   assert.equal(rows.length, index.length + goals.length);
@@ -75,7 +75,7 @@ test('lookup by statement and definitions returns one hit per declaration and th
 
 test('each replaced private statement finds its checked proof and names its substitute', () => {
   const search = createSearch(index);
-  for (const id of Object.keys(readJson<object>(join(root, 'data/replacements.json')))) {
+  for (const id of Object.keys(readJson<object>(join(ROOT, 'data/replacements.json')))) {
     const original = index.find((c) => c.id === id)!;
     const target = search({ name: id }).results[0].instead;
     assert.ok(target, id);
@@ -105,7 +105,7 @@ test('new review targets use the qualified id while historical rows keep their o
 });
 
 test('a new tactic cannot take an issued name, even earlier in review order', () => {
-  const issued = readJson<Parameters<typeof assignTacticIds>[1]>(join(root, 'public.json'));
+  const issued = readJson<Parameters<typeof assignTacticIds>[1]>(join(ROOT, 'public.json'));
   const tactics = index.filter((c) => c.kind === Kind.TACTIC);
   const original = tactics.find((c) => c.id === 'tactic.counted')!;
   const newcomer = { ...tactics.find((c) => c.id === 'tactic.is_same')!, name: original.name };

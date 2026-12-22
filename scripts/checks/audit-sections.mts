@@ -15,7 +15,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Upstream } from '../../cli/catalog/card.mts';
-import { checkout, root, upstream } from '../../cli/paths.mts';
+import { CHECKOUT, ROOT, UPSTREAM } from '../../cli/paths.mts';
 import { mountSpecs } from '../../cli/setup/specs.mts';
 import { indexUpstream } from '../index/index-upstream.mts';
 import { alias, auditConsumers } from './audit-consumers.mts';
@@ -48,12 +48,12 @@ try {
   const specs = join(dir, 'Rattle');
   mountSpecs(
     specs,
-    readdirSync(join(checkout, 'rattle/library')).filter((c) => c !== 'third_party'),
+    readdirSync(join(CHECKOUT, 'rattle/library')).filter((c) => c !== 'third_party'),
   );
   const directories = projects.map((p) => p.mounts![p.name]);
   for (const path of directories) {
-    copyTree(join(checkout, path, 'src'), join(dir, path, 'src'));
-    copyFileSync(join(checkout, path, 'antt-project.json'), join(dir, path, 'antt-project.json'));
+    copyTree(join(CHECKOUT, path, 'src'), join(dir, path, 'src'));
+    copyFileSync(join(CHECKOUT, path, 'antt-project.json'), join(dir, path, 'antt-project.json'));
   }
   const probes = cards.filter((c) => audit.has(c) && !named.has(c));
   for (const card of probes) {
@@ -66,7 +66,7 @@ try {
   const passed = new Set<string>();
   for (const path of [...directories, 'Rattle']) {
     const result = spawnSync(
-      join(checkout, 'antt/target/release/antt'),
+      join(CHECKOUT, 'antt/target/release/antt'),
       ['report', '--declared', 'src'],
       {
         cwd: join(dir, path),
@@ -94,8 +94,8 @@ try {
   const hidden = [...missing, ...unavailable].map((c) => `${c.module}.${c.name}`).sort();
   console.log(audit.size, 'parameterized signatures,', hidden.length, 'unavailable');
   writeFileSync(
-    join(root, 'data/unprintable.json'),
-    `${JSON.stringify({ upstream, hidden }, null, 2)}\n`,
+    join(ROOT, 'data/unprintable.json'),
+    `${JSON.stringify({ upstream: UPSTREAM, hidden }, null, 2)}\n`,
   );
 } finally {
   rmSync(dir, { recursive: true, force: true });

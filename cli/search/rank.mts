@@ -1,214 +1,220 @@
+/**
+ * Ranks the lemmas of the index for one query: find what is worth comparing, compare it, and
+ * keep the best statement of each declaration. The query comes from `query/plan.mts`, and
+ * `reply.mts` turns the ranking into what users see.
+ * @module
+ */
+
 import type { Application, Lemma } from '../catalog/card.mts';
 import { renamed } from '../catalog/renames.mts';
-import { normalizeQuery, spelling } from '../query/spelling.mts';
-import { fingerprintInput } from '../query/syntax.mts';
 import { adviceForMiss } from './advice.mts';
-import { compareScores, createClosenessTo, overlap, scores } from './criteria.mts';
-import { createEntries, type Entry, lexical, type Origin } from './entries.mts';
-import { definitionLookup, goalLookup, nameLookup } from './lookup.mts';
+import { Closeness, closenessTo } from './closeness.mts';
+import { type Comparison, compareScores, overlap, scoresOf } from './criteria.mts';
+import {
+  createEntries,
+  createVocabulary,
+  declarationsOf,
+  type Entry,
+  type Origin,
+} from './entries.mts';
+import {
+  createDefinitionLookup,
+  createGoalLookup,
+  createNameLookup,
+  type DefinitionLookup,
+  type GoalLookup,
+} from './lookups.mts';
 import { Match } from './match.mts';
-import { describe, shortName } from './shape.mts';
+import { createTarget, type SearchTarget } from './target.mts';
+import { compareUses, unusedWords } from './uses.mts';
 
+const MAX_HITS = 5;
+
+/** One reading of the user's text. Usually a single field is set. */
 export interface Query {
-  invalid?: boolean;
-  parameters?: string[];
-  statement?: string | undefined;
-  names?: string[] | undefined;
-  name?: string | undefined;
-  fingerprint?: string;
+  /** The text reads as prose, not as a goal. */
+  readonly invalid?: boolean;
+
+  /** A goal in AnTT or ASCII spelling. */
+  readonly statement?: string | undefined;
+
+  /** Other readings of the same goal, where an unused hypothesis is an implicit parameter. */
+  readonly parameters?: readonly string[] | undefined;
+
+  /** Definitions that the lemma has to mention. */
+  readonly names?: readonly string[] | undefined;
+
+  /** The name or id of a lemma. */
+  readonly name?: string | undefined;
+
+  /** The normalized statement with its definitions, for callers that have only the hash. */
+  readonly fingerprint?: string;
 }
 
+/** A declaration that answers the query, with the example that matched best. */
 export type Hit = Lemma & { application?: Application; match: Match };
 
-interface Ranking {
-  cards: Hit[];
-  message?: string;
-  // Requested definitions that none of the hits uses.
-  absent?: string[];
+export interface Ranking {
+  readonly cards: Hit[];
+
+  /** Advice for a query without hits. */
+  readonly message?: string;
+
+  /** Requested definitions that none of the hits uses. */
+  readonly absent?: readonly string[];
 }
 
+/** Supplied by the caller, because a browser has no `node:crypto`. */
 export type Sha256 = (input: string) => string;
 
-const maxHits = 5;
-
-export function createQuery(cards: Lemma[], sha256: Sha256, aliases: Record<string, string> = {}) {
-  const rank = createRanking(cards, sha256, aliases);
-  return (input: Query) => rank(input).cards;
+/** Everything about the index that does not depend on the query. */
+export interface SearchIndex {
+  readonly entries: readonly Entry[];
+  readonly byId: ReadonlyMap<string, Lemma>;
+  readonly byName: ReadonlyMap<string, readonly Entry[]>;
+  readonly usersOf: DefinitionLookup;
+  readonly candidatesFor: GoalLookup;
+  readonly vocabulary: ReadonlySet<string>;
+  readonly origin: Origin;
+  readonly sha256: Sha256;
 }
 
-export function createRanking(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>) {
-  const origin = (name: string) => (Object.hasOwn(aliases, name) ? aliases[name] : name);
-  const { entries, known } = createEntries(cards, origin, Object.keys(aliases));
-  const byId = new Map(cards.map((card) => [card.id, card]));
-  const byName = nameLookup(entries);
-  const entriesForGoal = goalLookup(entries);
-  const entriesUsing = definitionLookup(entries, aliases);
+export function createQuery(cards: Lemma[], sha256: Sha256, aliases?: Record<string, string>) {
+  const rankCards = createRanking(cards, sha256, aliases);
+  return (query: Query) => rankCards(query).cards;
+}
 
-  return function rank(input: Query): Ranking {
-    if (input.invalid) return { cards: [], message: 'Paste only the AnTT goal.' };
-    const term = input.name?.trim();
-    // Evidence records can be addressed directly without entering goal rankings.
-    const record = term && byId.get(renamed(term)?.new ?? term);
-    if (record) return { cards: [{ ...record, match: Match.EXACT }] };
+export function createRanking(
+  cards: Lemma[],
+  sha256: Sha256,
+  aliases: Readonly<Record<string, string>> = {},
+): (query: Query) => Ranking {
+  const origin: Origin = (name) => (Object.hasOwn(aliases, name) ? aliases[name] : name);
+  const declarations = declarationsOf(cards);
+  const vocabulary = createVocabulary(declarations, Object.keys(aliases), origin);
+  const entries = createEntries(declarations, vocabulary, origin);
 
-    const wanted = describeQuery(input, known, origin, sha256);
-    const named = term ? byName.get(term) : undefined;
-    const name = term && (named || lexical(term)) ? term : undefined;
-    const usesOnly = input.names && !wanted.shape && !input.fingerprint && !term;
-    const request = usesOnly ? requestDefinitions(input.names ?? [], entriesUsing) : undefined;
-
-    function pool() {
-      if (request) return request.shared.keys();
-      if (named) return named;
-      const goalOnly = !input.names && !input.fingerprint && wanted.definitions.size === 0;
-      return wanted.shape && goalOnly ? entriesForGoal(wanted.shape) : entries;
-    }
-
-    const ranked: Ranked[] = [];
-    for (const entry of pool()) {
-      if (name && !named && !entry.qualified.toLowerCase().includes(name.toLowerCase())) continue;
-      const exact = wanted.fingerprint === entry.card.fingerprint;
-      const similarity = request
-        ? requestSimilarity(request, entry)
-        : vocabularySimilarity(wanted, entry, exact);
-      if (similarity === undefined) continue;
-      const closeness = wanted.closenessTo?.(entry) ?? 0;
-      if (!name && !exact && !similarity && !closeness) continue;
-
-      const comparison = {
-        entry,
-        shape: wanted.shape,
-        qualifiedNames: wanted.qualifiedNames,
-        name,
-        exact,
-        byName: Boolean(named),
-        closeness,
-        complete: request !== undefined && request.shared.get(entry) === request.uses.size,
-        similarity,
-      };
-      ranked.push({ entry, scores: scores(comparison), match: matchKind(comparison) });
-    }
-
-    const best = bestPerDeclaration(ranked);
-    // An unused hypothesis can also be an implicit parameter (e.g. a
-    // field structure). Prefer a match that accounts for the premises.
-    if (input.parameters && best.every(({ match }) => match === Match.NAMES)) {
-      for (const statement of input.parameters) {
-        const alternative = rank({ statement });
-        if (alternative.cards[0] && alternative.cards[0].match !== Match.NAMES) return alternative;
-      }
-    }
-    if (best.length === 0) return { cards: [], message: adviceForMiss(input, byName, byId) };
-
-    const hits = best.map(toHit);
-    const absent = request && request.uses.size > 1 ? unusedWords(request, best) : [];
-    return absent.length > 0 ? { cards: hits, absent } : { cards: hits };
+  const index: SearchIndex = {
+    entries,
+    byId: new Map(cards.map((card) => [card.id, card])),
+    byName: createNameLookup(entries),
+    usersOf: createDefinitionLookup(entries, aliases),
+    candidatesFor: createGoalLookup(entries),
+    vocabulary,
+    origin,
+    sha256,
   };
+  return (query) => rank(index, query);
 }
 
-type WantedQuery = ReturnType<typeof describeQuery>;
+function rank(index: SearchIndex, query: Query): Ranking {
+  if (query.invalid) return { cards: [], message: 'Paste only the AnTT goal.' };
 
-function describeQuery(input: Query, known: ReadonlySet<string>, origin: Origin, sha256: Sha256) {
-  const statement = input.statement && normalizeQuery(input.statement);
-  const shape = statement ? describe(statement, known, true) : undefined;
-  const isQualified = (name: string) => name.includes('.') && lexical(name);
-  const terms = input.names ?? shape?.references ?? [];
+  // Evidence has ids too, although it never takes part in the ranking.
+  const id = query.name?.trim() ?? '';
+  const card = index.byId.get(renamed(id)?.new ?? id);
+  if (card) return { cards: [{ ...card, match: Match.EXACT }] };
 
-  return {
-    shape,
-    closenessTo: shape && createClosenessTo(shape),
-    fingerprint:
-      input.fingerprint ??
-      (statement && sha256(fingerprintInput(statement, input.names?.map(spelling)))),
-    // Without explicit names, compare the words of the statements themselves.
-    fromStatement: shape !== undefined && !input.names,
-    names: input.names
-      ? new Set(input.names.map(spelling).filter(lexical).map(shortName))
-      : shape?.names,
-    qualifiedNames: new Set(input.names?.filter(isQualified).map(origin)),
-    definitions: new Set(terms.filter(isQualified).map(origin)),
-    unqualified: new Set(
-      terms
-        .filter((name) => !name.includes('.'))
-        .map(spelling)
-        .map(shortName),
-    ),
-  };
+  const target = createTarget(index, query);
+  const words = listedDefinitions(query);
+  const comparisons = words ? compareUses(words, index.usersOf) : compareAll(index, target);
+  const best = keepBest(comparisons, target);
+
+  if (best.every(({ match }) => match === Match.NAMES)) {
+    const alternative = rankAlternatives(index, query);
+    if (alternative) return alternative;
+  }
+  if (best.length === 0) return { cards: [], message: adviceForMiss(index, query) };
+
+  const shown = best.map(({ entry }) => entry);
+  return { cards: best.map(toHit), absent: unusedWords(words ?? [], shown, index.usersOf) };
 }
 
-// Undefined rules the entry out.
-function vocabularySimilarity(
-  wanted: WantedQuery,
-  entry: Entry,
-  exact: boolean,
-): number | undefined {
-  const found = wanted.fromStatement && entry.shape ? entry.shape.names : entry.names;
-  const similarity = wanted.names ? overlap(wanted.names, found) : 0;
-  if (wanted.definitions.size === 0 || exact) return similarity;
+/** The words of a query that lists definitions and nothing else. */
+function listedDefinitions({ names, statement, name, fingerprint }: Query) {
+  const isOnlyList = !statement?.trim() && !name?.trim() && !fingerprint;
+  return names && isOnlyList ? [...new Set(names)] : undefined;
+}
 
-  // Keep the partial-match ranking, but a shared short name alone
-  // cannot satisfy a qualified term. Re-exports can also rename it.
-  const shared = overlap(wanted.definitions, entry.definitions);
-  if (!shared && !overlap(wanted.unqualified, found)) return;
+function compareAll(index: SearchIndex, target: SearchTarget): Comparison[] {
+  return poolFor(index, target)
+    .map((entry) => compareEntry(target, entry))
+    .filter((comparison) => comparison !== undefined);
+}
+
+/** A bare goal can skip the entries that share neither words nor length with it. */
+function poolFor(index: SearchIndex, target: SearchTarget): readonly Entry[] {
+  const { shape, named, name } = target;
+  if (named) return named;
+  if (name) return index.entries.filter((entry) => includesName(entry, name));
+
+  const isBareGoal = !target.hasNames && target.definitions.size === 0;
+  return shape && isBareGoal ? index.candidatesFor(shape) : index.entries;
+}
+
+function includesName({ qualifiedName }: Entry, part: string): boolean {
+  return qualifiedName.toLowerCase().includes(part.toLowerCase());
+}
+
+/** Returns `undefined` for an entry that has nothing to do with the query. */
+function compareEntry(target: SearchTarget, entry: Entry): Comparison | undefined {
+  const isExact = target.fingerprint === entry.card.fingerprint;
+  const similarity = isExact ? sharedNames(target, entry) : similarityTo(target, entry);
+  if (similarity === undefined) return undefined;
+
+  const closeness = target.shape ? closenessTo(target.shape, entry) : Closeness.NONE;
+  const isRelated = isExact || similarity > 0 || closeness > 0;
+  if (!isRelated && !target.name) return undefined;
+
+  const looseMatch = closeness > 0 ? Match.SHAPE : Match.NAMES;
+  const match = isExact || target.named ? Match.EXACT : looseMatch;
+  return { entry, match, closeness, similarity, usesAll: false };
+}
+
+/** Returns `undefined` when the entry uses none of the definitions named with their module. */
+function similarityTo(target: SearchTarget, entry: Entry): number | undefined {
+  const similarity = sharedNames(target, entry);
+  if (target.definitions.size === 0) return similarity;
+
+  // A re-export can rename a definition, so the short names need not overlap.
+  const shared = overlap(target.definitions, entry.definitions);
+  const sharesUnqualified = overlap(target.unqualified, comparedNames(target, entry)) > 0;
+  if (shared === 0 && !sharesUnqualified) return undefined;
   return similarity || shared;
 }
 
-type DefinitionRequest = ReturnType<typeof requestDefinitions>;
-
-function requestDefinitions(words: string[], entriesUsing: ReturnType<typeof definitionLookup>) {
-  const uses = new Map(words.map((word) => [word, entriesUsing(word)]));
-  // Operators can occur in the shown hits even though they cannot
-  // select candidates on their own.
-  const shared = new Map<Entry, number>();
-  for (const [word, users] of uses) {
-    if (!users || !lexical(word)) continue;
-    for (const entry of users) shared.set(entry, (shared.get(entry) ?? 0) + 1);
-  }
-  return { uses, shared };
+function sharedNames(target: SearchTarget, entry: Entry): number {
+  return overlap(target.names, comparedNames(target, entry));
 }
 
-function requestSimilarity({ uses, shared }: DefinitionRequest, entry: Entry): number {
-  const count = shared.get(entry) ?? 0;
-  return count / (uses.size + Math.max(0, entry.names.size - count));
+/** A goal is compared with the words of the statement, a list with everything it uses. */
+function comparedNames({ shape, hasNames }: SearchTarget, entry: Entry): ReadonlySet<string> {
+  return shape && !hasNames ? (entry.shape?.names ?? entry.names) : entry.names;
 }
 
-function unusedWords({ uses }: DefinitionRequest, shown: Ranked[]) {
-  return [...uses.keys()].filter(
-    (word) => lexical(word) && !shown.some(({ entry }) => uses.get(word)?.has(entry)),
-  );
-}
+function keepBest(comparisons: readonly Comparison[], target: SearchTarget): Comparison[] {
+  const ranked = comparisons
+    .map((comparison) => ({ comparison, scores: scoresOf(comparison, target) }))
+    .sort((left, right) => compareScores(left.scores, right.scores));
 
-interface Ranked {
-  entry: Entry;
-  scores: number[];
-  match: Match;
-}
-
-function matchKind({
-  exact,
-  byName,
-  closeness,
-}: {
-  exact: boolean;
-  byName: boolean;
-  closeness: number;
-}): Match {
-  if (exact || byName) return Match.EXACT;
-  return closeness > 0 ? Match.SHAPE : Match.NAMES;
-}
-
-// Every checked statement is scored. Keep the best one of each declaration.
-function bestPerDeclaration(ranked: Ranked[]): Ranked[] {
-  ranked.sort((a, b) => compareScores(a.scores, b.scores));
-  const best = new Map<string, Ranked>();
-  for (const candidate of ranked) {
-    const { id } = candidate.entry.declaration;
-    if (!best.has(id)) best.set(id, candidate);
-    if (best.size === maxHits) break;
+  const best = new Map<string, Comparison>();
+  for (const { comparison } of ranked) {
+    const { id } = comparison.entry.declaration;
+    if (!best.has(id)) best.set(id, comparison);
+    if (best.size === MAX_HITS) break;
   }
   return [...best.values()];
 }
 
-function toHit({ entry: { declaration, application }, match }: Ranked): Hit {
+function rankAlternatives(index: SearchIndex, { parameters = [] }: Query): Ranking | undefined {
+  for (const statement of parameters) {
+    const ranking = rank(index, { statement });
+    const [first] = ranking.cards;
+    if (first && first.match !== Match.NAMES) return ranking;
+  }
+  return undefined;
+}
+
+function toHit({ entry: { declaration, application }, match }: Comparison): Hit {
   return { ...declaration, ...(application && { application }), match };
 }

@@ -1,43 +1,54 @@
+/**
+ * The search as the command line, the MCP server and the site use it: rank the lemmas, then
+ * write the reply that `find --json` prints. Nothing here needs Node.
+ * @module
+ */
+
 import type { Lemma } from '../catalog/card.mts';
+import type { Release } from '../paths.mts';
 import { QueryMode } from '../query/plan.mts';
-import { type Release, result } from '../show/output.mts';
-import { absenceMessage } from './advice.mts';
+import { type SearchResult, searchResult } from '../show/output.mts';
+import { absenceAdvice } from './advice.mts';
 import { createRanking, type Query, type Sha256 } from './rank.mts';
 import { createResolver } from './resolve.mts';
 
-// Rank, resolve and word the reply. Nothing here needs Node, so a browser
-// can supply its own hash and aliases.
+/** The JSON of `find` and `find_lemma`. */
+export interface SearchReply extends Release {
+  /** How the query was read, so that callers can choose another mode. */
+  readonly readAs: QueryMode;
+
+  readonly results: SearchResult[];
+  readonly message?: string;
+}
+
+export type Search = (query: Query) => SearchReply;
+
 export function createSearch(
   cards: Lemma[],
   sha256: Sha256,
   release: Release,
-  aliases: Record<string, string> = {},
-) {
+  aliases?: Record<string, string>,
+): Search {
   const rank = createRanking(cards, sha256, aliases);
   const resolve = createResolver(cards);
 
-  return (input: Query) => {
-    const { cards, message, absent } = rank(input);
-    const results = cards.map((hit) => result(hit, input, resolve(hit)));
-    return searchOutput(
-      release,
-      input,
-      results,
-      absent ? absenceMessage(absent, results) : message,
-    );
+  return (query) => {
+    const { cards, message, absent = [] } = rank(query);
+    const results = cards.map((hit) => searchResult(hit, query, resolve(hit)));
+    return searchReply(release, query, results, message ?? absenceAdvice(absent, results));
   };
 }
 
-export function searchOutput(
+export function searchReply(
   { version, rattle }: Release,
-  input: Query,
-  results: ReturnType<typeof result>[],
+  query: Query,
+  results: SearchResult[],
   message?: string,
-) {
-  return { version, rattle, readAs: modeOf(input), results, ...(message && { message }) };
+): SearchReply {
+  return { version, rattle, readAs: modeOf(query), results, ...(message && { message }) };
 }
 
-function modeOf(input: Query): QueryMode {
-  if (input.name) return QueryMode.NAME;
-  return input.statement || input.invalid ? QueryMode.GOAL : QueryMode.USES;
+function modeOf({ name, statement, invalid }: Query): QueryMode {
+  if (name) return QueryMode.NAME;
+  return statement || invalid ? QueryMode.GOAL : QueryMode.USES;
 }

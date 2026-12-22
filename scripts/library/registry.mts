@@ -9,11 +9,11 @@ import {
   signature,
   type Upstream,
 } from '../../cli/catalog/card.mts';
-import { readJson, root, upstream } from '../../cli/paths.mts';
+import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { upstreamSource } from '../../cli/show/output.mts';
 import { checkImports, checkLibrary } from '../checks/antt.mts';
 import { record } from '../checks/results.mts';
-import { permissive } from '../harvest/licence.mts';
+import { PERMISSIVE } from '../harvest/licence.mts';
 import { definitions, harvest, stripComments } from '../index/declarations.mts';
 
 // Reviewed family numbers for proofs with no upstream declaration.
@@ -37,7 +37,7 @@ export function author(comment: string): Source | undefined {
     /^-- Author: (\S+) ([a-f0-9]{40}(?:[a-f0-9]{24})?) (.+) \(line (\d+), ([\w.+-]+)\)$/.exec(
       comment,
     );
-  if (!match || !permissive.has(match[5])) return;
+  if (!match || !PERMISSIVE.has(match[5])) return;
   const [, repo, commit, path, line, licence] = match;
   return { repo, commit, path, line: Number(line), licence };
 }
@@ -70,13 +70,13 @@ export function linkPromotions(families: Family[], cards: Registry[]) {
   }
 }
 
-export function checkedCards(declarations: Upstream[], families: Family[], cwd = root): Registry[] {
+export function checkedCards(declarations: Upstream[], families: Family[], cwd = ROOT): Registry[] {
   const checked = checkLibrary(cwd);
   const additions = families.filter((f) => f.id.startsWith('harvest.'));
   const originals = declarations.filter(
     (c) => c.kind === Kind.RATTLE_PRIVATE && c.sources.length > 0,
   );
-  const replacements = readJson<object>(join(root, 'data/replacements.json'));
+  const replacements = readJson<object>(join(ROOT, 'data/replacements.json'));
   const cards: Registry[] = [];
   const directory = join(cwd, 'src');
   for (const file of readdirSync(directory)
@@ -129,7 +129,7 @@ export function checkedCards(declarations: Upstream[], families: Family[], cwd =
         module,
         line,
         ...fact,
-        rattle: upstream,
+        rattle: UPSTREAM,
         kind: Kind.RATTLE_LEMMAS,
         family: family.id,
         ...(original && { copiedFrom: original.id }),
@@ -165,7 +165,7 @@ export function verifyCard(stored: Registry, actual: Registry) {
 
 export function indexRegistry(declarations: Upstream[], families: Family[]) {
   const cards = checkedCards(declarations, families);
-  const directory = join(root, 'data/cards');
+  const directory = join(ROOT, 'data/cards');
   const total = readdirSync(directory).filter((f) => f.endsWith('.json')).length;
   let passed = 0;
   for (const card of cards) {

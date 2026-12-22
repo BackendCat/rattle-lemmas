@@ -5,15 +5,15 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
-import { root } from '../../cli/paths.mts';
+import { ROOT } from '../../cli/paths.mts';
 import { record } from '../checks/results.mts';
 import { checkReleasePins } from './release-pins.mts';
 
-const workflow = readFileSync(join(root, '.github/workflows/release.yml'), 'utf8');
-const guide = readFileSync(join(root, 'docs/MAINTAINING.md'), 'utf8');
+const workflow = readFileSync(join(ROOT, '.github/workflows/release.yml'), 'utf8');
+const guide = readFileSync(join(ROOT, 'docs/MAINTAINING.md'), 'utf8');
 
 test('release pins external actions and builds checkers in a fresh target', () => {
-  const setup = readFileSync(join(root, '.github/actions/setup/action.yml'), 'utf8');
+  const setup = readFileSync(join(ROOT, '.github/actions/setup/action.yml'), 'utf8');
   for (const [, action] of (workflow + setup).matchAll(/uses: (\S+)/g)) {
     if (action !== './.github/actions/setup') assert.match(action, /@[0-9a-f]{40}$/);
   }
@@ -99,7 +99,7 @@ test('manual bootstrap rejects an archive replaced during login', (t) => {
 });
 
 test('release examples and links follow the manifest without changing historical snapshots', (t) => {
-  checkReleasePins(root);
+  checkReleasePins(ROOT);
   const cwd = mkdtempSync(join(tmpdir(), 'release-docs-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   mkdirSync(join(cwd, 'skill'));

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { posix } from 'node:path';
 import { Licence } from '../../cli/catalog/card.mts';
 
-export const permissive = new Set<string>([Licence.MIT, Licence.APACHE]);
+export const PERMISSIVE = new Set<string>([Licence.MIT, Licence.APACHE]);
 
 const normalize = (text: string) => text.trim().replace(/\s+/gu, ' ');
 const apache = normalize(

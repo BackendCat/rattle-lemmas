@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { Registry } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
-import { readJson, root } from '../../cli/paths.mts';
+import { ROOT, readJson } from '../../cli/paths.mts';
 import { setupLibrary } from '../../cli/setup/setup.mts';
 import { readQueue, readRetirements } from '../harvest/review.mts';
 import { indexEcosystem, promoted } from '../index/index-ecosystem.mts';
@@ -50,9 +50,9 @@ if (declarations.some((card) => card.fingerprint === row.fingerprint)) {
 const stage = mkdtempSync(join(tmpdir(), 'promotion-'));
 const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
 try {
-  cpSync(join(root, 'src'), join(stage, 'src'), { recursive: true });
-  copyFileSync(join(root, 'antt-project.json'), join(stage, 'antt-project.json'));
-  symlinkSync(join(root, '.cache'), join(stage, '.cache'), 'dir');
+  cpSync(join(ROOT, 'src'), join(stage, 'src'), { recursive: true });
+  copyFileSync(join(ROOT, 'antt-project.json'), join(stage, 'antt-project.json'));
+  symlinkSync(join(ROOT, '.cache'), join(stage, '.cache'), 'dir');
   const file = `src/${area}.antt`;
   const target = join(stage, file);
   if (!existsSync(target)) {
@@ -71,16 +71,16 @@ try {
   if (!card || card.fingerprint !== row.fingerprint) throw new Error(`No accepted card for ${id}`);
   for (const existing of registry) {
     if (existing === card) continue;
-    const stored = readJson<Registry>(join(root, 'data/cards', `${existing.id}.json`));
+    const stored = readJson<Registry>(join(ROOT, 'data/cards', `${existing.id}.json`));
     if (existing.area === area) stored.line += offset;
     verifyCard(stored, existing);
   }
-  const notice = join(root, attribution.file);
+  const notice = join(ROOT, attribution.file);
   const credits = readFileSync(notice, 'utf8');
   if (attribution.notices.length > 0) {
     // A fork can add to a shared notice. Keep its full text at its own pin,
     // including any additional notices on paths promoted from this revision.
-    const manifest = join(root, 'data/apache-notices.json');
+    const manifest = join(ROOT, 'data/apache-notices.json');
     const reviewed = readJson<Record<string, string[] | null>>(manifest);
     const key = `${row.source.repo}@${row.source.commit}`;
     reviewed[key] = [...new Set([...(reviewed[key] ?? []), ...attribution.notices])];
@@ -89,14 +89,14 @@ try {
   if (!credits.includes(attribution.text)) {
     writeFileSync(notice, `${credits.trimEnd()}\n\n${attribution.text}\n`);
   }
-  writeFileSync(join(root, 'data/cards', `${id}.json`), json(card), { flag: 'wx' });
+  writeFileSync(join(ROOT, 'data/cards', `${id}.json`), json(card), { flag: 'wx' });
   for (const existing of registry) {
     if (offset && existing.area === area && existing !== card) {
-      writeFileSync(join(root, 'data/cards', `${existing.id}.json`), json(existing));
+      writeFileSync(join(ROOT, 'data/cards', `${existing.id}.json`), json(existing));
     }
   }
-  for (const name of [file, 'src/Lib.antt']) copyFileSync(join(stage, name), join(root, name));
-  writeFileSync(join(root, 'data/promoted.json'), json(additions));
+  for (const name of [file, 'src/Lib.antt']) copyFileSync(join(stage, name), join(ROOT, name));
+  writeFileSync(join(ROOT, 'data/promoted.json'), json(additions));
   writeIndex(inventory, families, registry, answers);
   console.log(card.imports.join('\n'));
   console.log('Run npm run regenerate before reviewing and committing the promotion.');

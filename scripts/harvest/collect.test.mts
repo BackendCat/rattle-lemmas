@@ -19,12 +19,12 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js';
 import { records, writeRecords } from '../../cli/catalog/jsonl.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
-import { readJson, root } from '../../cli/paths.mts';
+import { ROOT, readJson } from '../../cli/paths.mts';
 import { promoted } from '../index/index-ecosystem.mts';
 import { answerCard, reviewedId, scratchModule } from '../library/answers.mts';
 import { FamilyStatus, group, type Queued } from './candidates.mts';
 import { propose, queueWitnesses, reviewedAnswers, type Witness, witnessKey } from './review.mts';
-import { initial, record, reviewedBaseline } from './state.mts';
+import { initial, REVIEWED_BASELINE, record } from './state.mts';
 
 const tactic = reviewedAnswers().find((row) => row.answer?.name === 'either')!;
 const letters = reviewedAnswers().find((row) => row.answer?.name === 'some-letters')!;
@@ -64,15 +64,15 @@ function fixture(t: TestContext, answer = tactic) {
     'LICENSE',
     'UPSTREAM',
   ]) {
-    cpSync(join(root, path), join(cwd, path), { recursive: true });
+    cpSync(join(ROOT, path), join(cwd, path), { recursive: true });
   }
   mkdirSync(join(cwd, '.cache'));
   mkdirSync(join(cwd, 'data'));
   for (const path of ['data/index', 'node_modules']) {
-    symlinkSync(join(root, path), join(cwd, path), 'dir');
+    symlinkSync(join(ROOT, path), join(cwd, path), 'dir');
   }
   for (const file of ['families.jsonl', 'harvest-baseline.json']) {
-    cpSync(join(root, 'data', file), join(cwd, 'data', file));
+    cpSync(join(ROOT, 'data', file), join(cwd, 'data', file));
   }
   writeRecords(join(cwd, 'data/queue-proofs.jsonl'), [
     { fingerprint: answer.fingerprint, proofs: queueWitnesses(answer).map((w) => w.proof) },
@@ -92,7 +92,7 @@ function fixture(t: TestContext, answer = tactic) {
   for (const [file, value] of Object.entries(data)) {
     writeFileSync(join(cwd, 'data', `${file}.json`), `${JSON.stringify(value, null, 2)}\n`);
   }
-  writeFileSync(join(cwd, 'UPSTREAM'), execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root }));
+  writeFileSync(join(cwd, 'UPSTREAM'), execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT }));
   return cwd;
 }
 
@@ -110,7 +110,7 @@ function runTool(cwd: string, ...args: string[]) {
     encoding: 'utf8',
     env: {
       ...process.env,
-      RATTLE_UPSTREAM: root,
+      RATTLE_UPSTREAM: ROOT,
       GITHUB_TOKEN: 'fixture',
       PATH: `${cwd}:/usr/bin`,
     },
@@ -122,7 +122,7 @@ for (const name of ['either', 'at_shift', 'get-or-of']) {
     const answer = reviewedAnswers().find((row) => row.answer?.name === name)!;
     const cwd = fixture(t, answer);
     const queue = join(cwd, 'data/queue.jsonl');
-    const discovery = records<Queued>(join(root, 'data/queue.jsonl')).find(
+    const discovery = records<Queued>(join(ROOT, 'data/queue.jsonl')).find(
       (row) => row.fingerprint === answer.fingerprint,
     )!;
     writeRecords(queue, [{ ...discovery, status: 'new' }, declaration]);
@@ -158,7 +158,7 @@ for (const name of ['either', 'at_shift', 'get-or-of']) {
 
 test('weekly harvest logs the summary outcomes for a promotion of a frozen new family', (t) => {
   const cwd = fixture(t);
-  copyRecords(root, cwd);
+  copyRecords(ROOT, cwd);
   const queue = join(cwd, 'data/queue.jsonl');
   const rows = records<Queued>(queue);
   const [first] = promoted();
@@ -203,7 +203,7 @@ test('a truncated reviewed baseline key stops local and weekly harvest before di
       {
         cwd,
         encoding: 'utf8',
-        env: { ...process.env, RATTLE_UPSTREAM: root, GITHUB_TOKEN: 'fixture' },
+        env: { ...process.env, RATTLE_UPSTREAM: ROOT, GITHUB_TOKEN: 'fixture' },
       },
     );
     assert.notEqual(result.status, 0);
@@ -248,7 +248,7 @@ test('failed HEAD bodies and fixed-list lookups are isolated, search errors are 
       {
         cwd,
         encoding: 'utf8',
-        env: { ...process.env, RATTLE_UPSTREAM: root, GITHUB_TOKEN: 'fixture', DENY: deny },
+        env: { ...process.env, RATTLE_UPSTREAM: ROOT, GITHUB_TOKEN: 'fixture', DENY: deny },
       },
     );
   const files = ['queue.jsonl', 'harvest-witnesses.json', 'harvest-summary.json'];
@@ -273,7 +273,7 @@ test('failed HEAD bodies and fixed-list lookups are isolated, search errors are 
     assert.equal(readFileSync(cache, 'utf8'), stale);
     assert.equal(counts().pending, 0);
     assert.equal(counts().missed, 2);
-    assert.equal(counts().baselineFingerprints, reviewedBaseline.length);
+    assert.equal(counts().baselineFingerprints, REVIEWED_BASELINE.length);
     assert.deepEqual(readJson(join(cwd, '.cache/harvest-review.json')), []);
     assert.deepEqual(snapshot(), before);
   }
@@ -444,7 +444,7 @@ test('retirement keeps evidence, rejects promoted or live families without write
     spawnSync(process.execPath, ['--import', 'tsx', ...args], {
       cwd,
       encoding: 'utf8',
-      env: { ...process.env, RATTLE_UPSTREAM: root },
+      env: { ...process.env, RATTLE_UPSTREAM: ROOT },
     });
   const allFiles = () =>
     readdirSync(cwd, { recursive: true, withFileTypes: true })
@@ -507,7 +507,7 @@ test('retirement keeps evidence, rejects promoted or live families without write
         encoding: 'utf8',
         env: {
           ...process.env,
-          RATTLE_UPSTREAM: root,
+          RATTLE_UPSTREAM: ROOT,
           GITHUB_TOKEN: 'fixture',
           CONFIRM: confirm ? 'yes' : '',
         },
@@ -639,7 +639,7 @@ esac
 
 test('a multi-batch review keeps each witness once when the third owner becomes the selected source', (t) => {
   const cwd = fixture(t);
-  copyRecords(root, cwd);
+  copyRecords(ROOT, cwd);
   const queue = join(cwd, 'data/queue.jsonl');
   const extras = join(cwd, 'data/harvest-witnesses.json');
   const write = (path: string, rows: unknown) =>
@@ -741,7 +741,7 @@ test('a multi-batch review keeps each witness once when the third owner becomes 
     {
       cwd,
       encoding: 'utf8',
-      env: { ...process.env, RATTLE_UPSTREAM: root, PATH: `${cwd}:/usr/bin` },
+      env: { ...process.env, RATTLE_UPSTREAM: ROOT, PATH: `${cwd}:/usr/bin` },
     },
   );
   assert.equal(interrupted.status, 1, interrupted.stderr);
@@ -825,7 +825,7 @@ esac
       {
         cwd,
         encoding: 'utf8',
-        env: { ...process.env, RATTLE_UPSTREAM: root, PATH: `${cwd}:/usr/bin` },
+        env: { ...process.env, RATTLE_UPSTREAM: ROOT, PATH: `${cwd}:/usr/bin` },
       },
     );
   };
@@ -884,7 +884,7 @@ test('fixed-list recovery reads a push before the new cursor and retains unresol
       {
         cwd,
         encoding: 'utf8',
-        env: { ...process.env, RATTLE_UPSTREAM: root, GITHUB_TOKEN: 'fixture', FAIL: fail },
+        env: { ...process.env, RATTLE_UPSTREAM: ROOT, GITHUB_TOKEN: 'fixture', FAIL: fail },
       },
     );
   for (const status of ['403', '404']) {
@@ -907,7 +907,7 @@ test('invalid timestamps never replace a valid checkpoint or seed an unreadable 
   const repo = 'a/test';
   const rev = readFileSync(join(cwd, 'UPSTREAM'), 'utf8').trim();
   mkdirSync(join(cwd, 'clones'));
-  symlinkSync(root, join(cwd, 'clones/a__test'));
+  symlinkSync(ROOT, join(cwd, 'clones/a__test'));
   writeFileSync(join(cwd, 'sample.json'), JSON.stringify([{ repo, pushed, rev }]));
   writeFileSync(
     join(cwd, 'mock.mjs'),
@@ -925,7 +925,7 @@ test('invalid timestamps never replace a valid checkpoint or seed an unreadable 
       {
         cwd,
         encoding: 'utf8',
-        env: { ...process.env, RATTLE_UPSTREAM: root, GITHUB_TOKEN: 'fixture' },
+        env: { ...process.env, RATTLE_UPSTREAM: ROOT, GITHUB_TOKEN: 'fixture' },
       },
     );
   assert.notEqual(run('--seed', cwd).status, 0);
@@ -1062,7 +1062,7 @@ test('overlapping searches retain the latest push and cannot clear a failed look
           encoding: 'utf8',
           env: {
             ...process.env,
-            RATTLE_UPSTREAM: root,
+            RATTLE_UPSTREAM: ROOT,
             GITHUB_TOKEN: 'fixture',
             PUSHES: JSON.stringify(pushes),
           },
@@ -1122,7 +1122,7 @@ test('a failed manual retry starts quarantine at the attempt time without advanc
       {
         cwd,
         encoding: 'utf8',
-        env: { ...process.env, RATTLE_UPSTREAM: root, GITHUB_TOKEN: 'fixture' },
+        env: { ...process.env, RATTLE_UPSTREAM: ROOT, GITHUB_TOKEN: 'fixture' },
       },
     );
     assert.equal(result.status, 0, result.stderr);
@@ -1147,7 +1147,7 @@ test('retirement at a witness revision requires a recorded extraction change', (
     spawnSync(process.execPath, ['--import', 'tsx', ...args], {
       cwd,
       encoding: 'utf8',
-      env: { ...process.env, RATTLE_UPSTREAM: root },
+      env: { ...process.env, RATTLE_UPSTREAM: ROOT },
     });
   const refresh = () => run('scripts/harvest/numbers.mts', '--refresh');
   const extra = { ...source, repo: 'extra/r', commit: 'e'.repeat(40) };
@@ -1236,7 +1236,7 @@ test('count refresh rejects incomplete retirements and checks every recorded wit
 
 test('two weekly scans append new lines once and preserve all earlier queue and proof bytes', (t) => {
   const cwd = fixture(t);
-  copyRecords(root, cwd);
+  copyRecords(ROOT, cwd);
   const queue = join(cwd, 'data/queue.jsonl');
   const digests = join(cwd, 'data/queue-proofs.jsonl');
   // Valid existing JSONL may have whitespace that reserialization would discard.

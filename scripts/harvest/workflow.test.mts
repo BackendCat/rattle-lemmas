@@ -5,9 +5,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { writeRecords } from '../../cli/catalog/jsonl.mts';
-import { root } from '../../cli/paths.mts';
+import { ROOT } from '../../cli/paths.mts';
 
-const harvest = readFileSync(join(root, '.github/workflows/harvest.yml'), 'utf8');
+const harvest = readFileSync(join(ROOT, '.github/workflows/harvest.yml'), 'utf8');
 const writer = harvest.split('\n  write:\n')[1].split('run: |\n').at(-1)!;
 
 function write(env: Record<string, string | undefined>) {

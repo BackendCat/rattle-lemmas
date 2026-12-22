@@ -1,4 +1,4 @@
-import { arrow, depthChange, tokens } from '../../cli/query/syntax.mts';
+import { ARROW, depthChange, tokens } from '../../cli/query/syntax.mts';
 
 interface Line {
   line: number;
@@ -27,7 +27,7 @@ export function stripComments(body: string): string {
 
 export function statementOf(context: string[], pre: string, type: string): string {
   const binders = context.map((mod) => mod.match(/^mod(?:ule)? _ (.*) where$/)?.[1]);
-  return [...binders, pre, type].filter(Boolean).join(` ${arrow} `);
+  return [...binders, pre, type].filter(Boolean).join(` ${ARROW} `);
 }
 
 // AnTT uses the same syntax for definitions and proofs. Use the scan's

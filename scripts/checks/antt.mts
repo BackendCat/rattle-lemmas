@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { checkout, root } from '../../cli/paths.mts';
+import { CHECKOUT, ROOT } from '../../cli/paths.mts';
 
 interface Report {
   verdict: string;
@@ -44,7 +44,7 @@ export function requireAccepted(report: Report) {
   return report.declared;
 }
 
-const antt = join(checkout, 'antt/target/release/antt');
+const antt = join(CHECKOUT, 'antt/target/release/antt');
 
 function check(cwd: string) {
   execFileSync(antt, ['check', '--no-cache', 'src'], {
@@ -53,7 +53,7 @@ function check(cwd: string) {
   });
 }
 
-export function checkLibrary(cwd = root) {
+export function checkLibrary(cwd = ROOT) {
   check(cwd);
   const json = execFileSync(antt, ['report', '--declared', '--no-cache', 'src'], {
     cwd,
@@ -67,7 +67,7 @@ export function checkLibrary(cwd = root) {
 }
 
 // A successful project check alone does not establish public visibility.
-export function checkImports(imports: string[], library = root) {
+export function checkImports(imports: string[], library = ROOT) {
   const directory = mkdtempSync(join(tmpdir(), 'rattle-lemmas-'));
   try {
     const project = {

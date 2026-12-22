@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { readJson, root } from '../../cli/paths.mts';
+import { ROOT, readJson } from '../../cli/paths.mts';
 import type { Result } from './results.mts';
 
 const pack = 'npm run pack-test';
@@ -67,7 +67,7 @@ try {
     [process.execPath, '--import', 'tsx', 'scripts/checks/ci.mts'],
     ['npm', 'run', 'pack-test'],
   ]) {
-    execFileSync(command, args, { cwd: root, env, stdio: 'inherit' });
+    execFileSync(command, args, { cwd: ROOT, env, stdio: 'inherit' });
   }
   const { measurements } = await import('./eval.mts');
   const { pastedGoals } = await import('./goals.mts');
@@ -88,7 +88,7 @@ try {
   ].join('\n');
   const output = table(directory);
   console.log(`\n${output}\n\nSearch quality\n\n${quality}`);
-  const file = join(root, 'docs/MAINTAINING.md');
+  const file = join(ROOT, 'docs/MAINTAINING.md');
   const guide = readFileSync(file, 'utf8');
   const update = guide
     .replace(/^\| Promise \|[^\n]*(?:\n\|.*)*/m, output)

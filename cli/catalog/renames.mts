@@ -1,15 +1,25 @@
+/**
+ * Lemmas of this library that have a new name. The old import, id and short name keep working.
+ * `docs/MAINTAINING.md` describes the procedure.
+ * @module
+ */
+
 export interface Rename {
   old: string;
   new: string;
+
+  /** The version that introduced the new name. */
   version: string;
 }
 
-export const renames: Rename[] = [];
+export const RENAMES: Rename[] = [];
 
-export function renamed(name: string) {
-  return renames.find((r) => r.old === name || r.old.split('.').at(-1) === name);
+/** Finds a rename by the old id or by its last component. */
+export function renamed(name: string): Rename | undefined {
+  return RENAMES.find((rename) => rename.old === name || rename.old.split('.').at(-1) === name);
 }
 
-export function notice(rename?: Rename) {
+/** The public field that tells users about a rename. */
+export function renameNotice(rename: Rename | undefined) {
   return rename ? { renamedFrom: rename.old } : {};
 }

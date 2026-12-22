@@ -1,8 +1,8 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { readJson, root } from '../../cli/paths.mts';
+import { ROOT, readJson } from '../../cli/paths.mts';
 import { additions, committed, recordAdditions } from './append-only.mts';
-import { retirements, reviewEvidence } from './evidence.mts';
+import { pastRetirementsSchema, reviewEvidenceSchema } from './evidence.mts';
 import {
   queueWitnesses,
   readQueue,
@@ -17,11 +17,11 @@ const { scan, families, outcomes } = readJson<{
   scan: { repositoriesSeen: number; pending: number; missed: number };
   families: number;
   outcomes: { new: number; known: number };
-}>(join(root, path));
+}>(join(ROOT, path));
 const previous = JSON.parse(committed(path));
 const added = recordAdditions('data/queue.jsonl');
 const { rows: witnesses, added: extra } = additions<Witness>('data/harvest-witnesses.json');
-const before = retirements.parse(JSON.parse(committed('data/review-retirements.json')));
+const before = pastRetirementsSchema.parse(JSON.parse(committed('data/review-retirements.json')));
 const after = readRetirements();
 const active = new Set(after.map((row) => row.fingerprint));
 if (JSON.stringify(before.filter((r) => active.has(r.fingerprint))) !== JSON.stringify(after)) {
@@ -30,8 +30,8 @@ if (JSON.stringify(before.filter((r) => active.has(r.fingerprint))) !== JSON.str
 const revived = before.filter((r) => !active.has(r.fingerprint));
 if (revived.length > 0) {
   const queue = readQueue();
-  const file = join(root, '.cache/harvest-review.json');
-  const evidence = existsSync(file) ? reviewEvidence.parse(readJson(file)) : [];
+  const file = join(ROOT, '.cache/harvest-review.json');
+  const evidence = existsSync(file) ? reviewEvidenceSchema.parse(readJson(file)) : [];
   for (const { fingerprint } of revived) {
     const row = queue.find((r) => r.fingerprint === fingerprint);
     const returning = evidence.filter((e) => e.fingerprint === fingerprint);

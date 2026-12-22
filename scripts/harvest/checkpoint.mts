@@ -1,50 +1,55 @@
 import { z } from 'zod/v4';
-import { commit, date, hash, repo } from '../../cli/catalog/retirements.mts';
+import {
+  commitSchema,
+  dateSchema,
+  hashSchema,
+  repoSchema,
+} from '../../cli/catalog/retirements.mts';
 import { SkipReason } from './candidates.mts';
-import { path, source } from './evidence.mts';
-import { permissive } from './licence.mts';
+import { pathSchema, sourceSchema } from './evidence.mts';
+import { PERMISSIVE } from './licence.mts';
 import { checkLocations, sourceLocation } from './review.mts';
 import { initial, type State, schedule } from './state.mts';
 
 const count = z.int().nonnegative();
 const pending = z
   .strictObject({
-    repo,
-    pushed: date,
+    repo: repoSchema,
+    pushed: dateSchema,
     failures: count.optional(),
-    lastAttempt: date.optional(),
-    retryAfter: date.optional(),
+    lastAttempt: dateSchema.optional(),
+    retryAfter: dateSchema.optional(),
   })
   .refine((row) => Boolean(row.retryAfter) === (row.failures ?? 0) >= 3);
 const candidate = z
   .strictObject({
-    fingerprint: hash,
+    fingerprint: hashSchema,
     statement: z.string().min(1).nullable(),
     length: z.int().positive(),
-    proof: hash,
-    source,
+    proof: hashSchema,
+    source: sourceSchema,
   })
-  .refine((row) => (row.statement !== null) === permissive.has(row.source.licence ?? ''));
+  .refine((row) => (row.statement !== null) === PERMISSIVE.has(row.source.licence ?? ''));
 const scan = z.strictObject({
-  pushed: date,
-  commit: commit.nullable(),
+  pushed: dateSchema,
+  commit: commitSchema.nullable(),
   files: count,
   candidates: z.array(candidate),
   skipped: z.array(
     z.strictObject({
-      path,
+      path: pathSchema,
       reason: z.enum(SkipReason),
     }),
   ),
 });
 const schema = z.strictObject({
   licenceVersion: z.literal(1),
-  since: date,
+  since: dateSchema,
   discovered: z.boolean().optional(),
-  lookups: z.array(repo.transform((name) => name.toLowerCase())).default([]),
-  baseline: z.array(hash).optional(),
+  lookups: z.array(repoSchema.transform((name) => name.toLowerCase())).default([]),
+  baseline: z.array(hashSchema).optional(),
   pending: z.array(pending),
-  seen: z.record(repo, scan),
+  seen: z.record(repoSchema, scan),
 });
 
 export function validateState(saved: unknown): State {
@@ -54,7 +59,7 @@ export function validateState(saved: unknown): State {
     const old = schema
       .omit({ licenceVersion: true })
       .extend({
-        seen: z.record(repo, z.object({ pushed: date })),
+        seen: z.record(repoSchema, z.object({ pushed: dateSchema })),
       })
       .parse(input);
     const fresh = initial();

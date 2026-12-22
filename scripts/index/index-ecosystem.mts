@@ -8,7 +8,7 @@ import {
   type Upstream,
 } from '../../cli/catalog/card.mts';
 import { records } from '../../cli/catalog/jsonl.mts';
-import { readJson, root, upstream } from '../../cli/paths.mts';
+import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 
 export interface Snapshot extends Signature {
   id: string;
@@ -20,7 +20,7 @@ export interface Snapshot extends Signature {
 }
 
 export function readSnapshot(): Snapshot[] {
-  return records(join(root, 'data/families.jsonl'), { unique: 'id' });
+  return records(join(ROOT, 'data/families.jsonl'), { unique: 'id' });
 }
 
 export function areaOf(names: string[]): string {
@@ -49,13 +49,13 @@ function addEvidence(target: Upstream, sources: Source[]) {
 }
 
 export function promoted(): Snapshot[] {
-  return readJson(join(root, 'data/promoted.json'));
+  return readJson(join(ROOT, 'data/promoted.json'));
 }
 
 export function indexEcosystem(cards: Upstream[], additions = promoted()): Family[] {
   const byLocation = new Map(cards.map((card) => [`${card.path}:${card.line}`, card]));
   return [...readSnapshot(), ...additions].map(({ expected, upstream: rattle, ...row }): Family => {
-    if (rattle !== upstream || row.also_proved_by !== ownerCount(row.sources)) {
+    if (rattle !== UPSTREAM || row.also_proved_by !== ownerCount(row.sources)) {
       throw new Error(`Stale snapshot or owner count for ${row.id}`);
     }
     const family = { ...row, name: row.id, rattle, checked: false, area: areaOf(row.names) };

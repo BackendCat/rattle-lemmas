@@ -3,7 +3,7 @@ import test from 'node:test';
 import { isUpstream } from '../../cli/catalog/card.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { createResolver } from '../../cli/search/resolve.mts';
-import { createShow } from '../../cli/show/show.mts';
+import { createShow, type Guide } from '../../cli/show/show.mts';
 import { checkDeclaration, SnippetKind, snippets, statementProbe } from './installed.mts';
 
 const cards = readIndex();
@@ -36,19 +36,16 @@ test('a comment cannot supply an import or a proof', () => {
   for (const id of ['tactic.and-both', 'family.167']) {
     const target = resolve(cards.find((c) => c.id === id)!);
     const guide = show(id)!;
-    if (guide.evidence) {
-      guide.evidence.application = '-- no proof';
-    } else {
-      guide.examples = ['-- no proof'];
-    }
-    const row = snippets(target, guide).find((row) => row.kind !== SnippetKind.IMPORTS)!;
+    const withProof = (proof?: string): Guide =>
+      guide.evidence
+        ? { ...guide, evidence: { ...guide.evidence, application: proof } }
+        : { ...guide, examples: proof ? [proof] : [] };
+
+    const row = snippets(target, withProof('-- no proof')).find(
+      ({ kind }) => kind !== SnippetKind.IMPORTS,
+    )!;
     assert.throws(() => checkDeclaration(row, []), /missing declaration/);
     assert.throws(() => checkDeclaration(row, ['unrelated']), /missing declaration/);
-    if (guide.evidence) {
-      delete guide.evidence.application;
-    } else {
-      guide.examples = [];
-    }
-    assert.throws(() => snippets(target, guide));
+    assert.throws(() => snippets(target, withProof()));
   }
 });

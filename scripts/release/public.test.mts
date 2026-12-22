@@ -5,13 +5,13 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { isFamily, Kind } from '../../cli/catalog/card.mts';
 import { readAllCards, readIndex } from '../../cli/catalog/read-index.mts';
-import { renames } from '../../cli/catalog/renames.mts';
+import { RENAMES } from '../../cli/catalog/renames.mts';
 import { writeAreas } from '../index/index-files.mts';
 import { compare, surface } from './public.mts';
 
 test('an alias starts at the candidate version and spans a full minor series', (t) => {
-  const saved = renames.splice(0);
-  t.after(() => renames.push(...saved));
+  const saved = RENAMES.splice(0);
+  t.after(() => RENAMES.push(...saved));
   const old = 'rattle_lemmas.Powers.pow256';
   const next = 'rattle_lemmas.Exponent.exp256';
   const before = surface([]);

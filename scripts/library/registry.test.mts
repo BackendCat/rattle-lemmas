@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { isUpstream } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
-import { readJson, root, upstream } from '../../cli/paths.mts';
+import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { createQuery } from '../../cli/search/search.mts';
 import { requireAccepted } from '../checks/antt.mts';
 import { harvest, stripComments } from '../index/declarations.mts';
@@ -19,7 +19,7 @@ test('private Rattle helpers cite the pinned declaration and its exact signature
     List: ['two_more', 'three_more'],
   };
   for (const [area, names] of Object.entries(helpers)) {
-    const text = readFileSync(join(root, 'src', `${area}.antt`), 'utf8');
+    const text = readFileSync(join(ROOT, 'src', `${area}.antt`), 'utf8');
     const lines = text.split('\n');
     const heads = harvest(stripComments(text));
     for (const name of names) {
@@ -28,12 +28,12 @@ test('private Rattle helpers cite the pinned declaration and its exact signature
       const source = author(lines[local.line - 2]?.trim());
       assert.ok(source, `Missing attribution for ${name}`);
       assert.equal(source.repo, 'anthropics/rattle');
-      assert.equal(source.commit, upstream);
+      assert.equal(source.commit, UPSTREAM);
       assert.equal(source.licence, 'Apache-2.0');
       const original = cards.find(
         (c) =>
           isUpstream(c) &&
-          c.rattle === upstream &&
+          c.rattle === UPSTREAM &&
           c.path === source.path &&
           c.line === source.line,
       );
@@ -97,11 +97,11 @@ test('the report gate checks assumptions, holes and kernel checks in dependencie
 
 test('every Apache author and copied upstream proof has its pinned repository NOTICE', () => {
   const reviewed = readJson<Record<string, string[] | null>>(
-    join(root, 'data/apache-notices.json'),
+    join(ROOT, 'data/apache-notices.json'),
   );
-  const notice = readFileSync(join(root, 'NOTICE'), 'utf8');
+  const notice = readFileSync(join(ROOT, 'NOTICE'), 'utf8');
   const pins = new Set<string>();
-  const directory = join(root, 'src');
+  const directory = join(ROOT, 'src');
   for (const file of readdirSync(directory, { recursive: true, encoding: 'utf8' })) {
     if (!file.endsWith('.antt')) continue;
     for (const line of readFileSync(join(directory, file), 'utf8').split('\n')) {

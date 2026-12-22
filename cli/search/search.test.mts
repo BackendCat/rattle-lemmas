@@ -66,7 +66,7 @@ test('Path and implications of equivalences share the corresponding shape', () =
   assert.equal(describe('(x y : A) \u2192 Path A x y').pattern, eq.pattern);
   const iff = describe('(p q : Bool) \u2192 (p \u2261 true) \u2194 (q \u2261 false)');
   const reverse = describe('(a b : Bool) \u2192 b \u2261 false \u2192 a \u2261 true');
-  assert.ok(iff.equivalent.includes(reverse.symmetric));
+  assert.ok(iff.directions.includes(reverse.mirrored));
 });
 
 test('public aliases resolve to one card and separate proofs prefer a public route', () => {

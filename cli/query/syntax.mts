@@ -1,8 +1,8 @@
-export const arrow = '\u2192';
-const lambda = '\u03bb';
-const open = '({[\u2983';
-const close = ')}]\u2984';
-const punctuation = `${open + close},:._=`;
+export const ARROW = '\u2192';
+const LAMBDA = '\u03bb';
+const OPENING = '({[\u2983';
+const CLOSING = ')}]\u2984';
+const PUNCTUATION = `${OPENING + CLOSING},:._=`;
 
 // Preserve operators in definition fingerprints. Search filters them from name overlap.
 export function tokens(text: string): string[] {
@@ -10,8 +10,8 @@ export function tokens(text: string): string[] {
 }
 
 export function depthChange(word: string): number {
-  if (open.includes(word)) return 1;
-  return close.includes(word) ? -1 : 0;
+  if (OPENING.includes(word)) return 1;
+  return CLOSING.includes(word) ? -1 : 0;
 }
 
 export const NormalForm = { FINGERPRINT: 'fingerprint', SEARCH: 'search' } as const;
@@ -45,10 +45,10 @@ export function normalize(statement: string, form: NormalForm = NormalForm.FINGE
         depth += depthChange(word);
         continue;
       }
-      if (depthChange(word) || word === lambda) return;
+      if (depthChange(word) || word === LAMBDA) return;
 
       const endsQuantifier = words[start] === '∀' && word === ',';
-      if (search && (['.', ':', arrow].includes(word) || endsQuantifier)) return bind(parameters);
+      if (search && (['.', ':', ARROW].includes(word) || endsQuantifier)) return bind(parameters);
       if (word.endsWith('.')) return bind([...parameters, word.slice(0, -1)]);
       parameters.push(word);
     }
@@ -56,7 +56,7 @@ export function normalize(statement: string, form: NormalForm = NormalForm.FINGE
 
   return words.map((word, i) => {
     if (depthChange(word) === 1) {
-      const end = binderEnd(words, i, i === 0 || words[i - 1] === arrow || implicitBinders.has(i));
+      const end = binderEnd(words, i, i === 0 || words[i - 1] === ARROW || implicitBinders.has(i));
       if (search && end > i && words[end] === '}') implicitBinders.add(end + 1);
       bind(words.slice(i + 1, end));
       scopes.push(new Map(scopes.at(-1)));
@@ -69,7 +69,7 @@ export function normalize(statement: string, form: NormalForm = NormalForm.FINGE
       return variable;
     } else if (search && word === 'in' && pendingLets.length > 0) {
       scopes.at(-1)!.set(...pendingLets.pop()!);
-    } else if (word === lambda || (search && word === '∀')) {
+    } else if (word === LAMBDA || (search && word === '∀')) {
       bindParameters(i);
     }
 
@@ -94,8 +94,8 @@ function binderEnd(words: string[], start: number, implicit: boolean): number {
 // The names a normalized statement mentions, without its variables.
 export function mentioned(words: string[]): string[] {
   const isName = (word: string) =>
-    !punctuation.includes(word) &&
-    ![arrow, lambda, 'Type'].includes(word) &&
+    !PUNCTUATION.includes(word) &&
+    ![ARROW, LAMBDA, 'Type'].includes(word) &&
     !/^(?:\$\d+|\d+$)/.test(word);
   return [...new Set(words.filter(isName))].sort();
 }

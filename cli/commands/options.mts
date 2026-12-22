@@ -1,5 +1,11 @@
-import { release } from '../paths.mts';
-import { modes, type QueryMode, unknownMode } from '../query/plan.mts';
+/**
+ * The words that the command line accepts, the help that lists them, and the reader that
+ * turns arguments into options.
+ * @module
+ */
+
+import { RELEASE } from '../paths.mts';
+import { MODES, type QueryMode, UNKNOWN_MODE } from '../query/plan.mts';
 import { followUp } from '../show/shell.mts';
 
 export const Command = {
@@ -21,17 +27,18 @@ export const Flag = {
 } as const;
 export type Flag = (typeof Flag)[keyof typeof Flag];
 
-// Where a flag is accepted besides the commands it names.
+/** Where a flag is accepted, besides the commands that list it. */
 export const Scope = { ANYWHERE: '*', ROOT: 'root' } as const;
 export type Scope = (typeof Scope)[keyof typeof Scope];
 
+/** A line of the help. */
 interface CommandEntry {
-  name: Command;
-  argument?: string;
-  about: string;
+  readonly name: Command;
+  readonly argument?: string;
+  readonly about: string;
 }
 
-export const commands: CommandEntry[] = [
+export const COMMANDS: readonly CommandEntry[] = [
   {
     name: Command.FIND,
     argument: '<query>',
@@ -52,19 +59,21 @@ export const commands: CommandEntry[] = [
 ];
 
 interface FlagEntry {
-  name: string;
-  flag: Flag;
-  scopes: (Command | Scope)[];
-  argument?: string;
-  about: string;
+  /** The spelling, because `-h` and `--help` are one flag. */
+  readonly name: string;
+
+  readonly flag: Flag;
+  readonly scopes: readonly (Command | Scope)[];
+  readonly argument?: string;
+  readonly about: string;
 }
 
-export const flags: FlagEntry[] = [
+export const FLAGS: readonly FlagEntry[] = [
   {
     name: '--as',
     flag: Flag.MODE,
     scopes: [Command.FIND],
-    argument: modes.join('|'),
+    argument: MODES.join('|'),
     about: 'how to read the query, if the guess is wrong (find)',
   },
   {
@@ -97,13 +106,16 @@ export const flags: FlagEntry[] = [
 ];
 
 export const ExitCode = { FOUND: 0, NOTHING_FOUND: 1, WRONG_INPUT: 2, CANNOT_RUN: 3 } as const;
-export const exits = ['found', 'nothing found', 'wrong input', 'cannot run'];
+export type ExitCode = (typeof ExitCode)[keyof typeof ExitCode];
 
-export const title = `rattle-lemmas ${release.version} (Rattle ${release.rattle.slice(0, 7)})`;
-export const help = `${title}
+/** The meanings by exit code, as the help prints them. */
+export const EXIT_MEANINGS = ['found', 'nothing found', 'wrong input', 'cannot run'];
+
+export const TITLE = `rattle-lemmas ${RELEASE.version} (Rattle ${RELEASE.rattle.slice(0, 7)})`;
+export const HELP = `${TITLE}
 Find Rattle lemmas that are already proved and get the import or proof to paste.
 
-${commands.map((entry) => `  ${followUp()} ${helpLine(entry, 16)}`).join('\n')}
+${COMMANDS.map((entry) => `  ${followUp()} ${helpLine(entry, 16)}`).join('\n')}
 
 Examples
   ${followUp('find', '(xs : List A) -> length (reverse xs) = length xs')}
@@ -111,25 +123,28 @@ Examples
   ${followUp('find', 'length', 'take')}
 
 Options
-${flags.map((entry) => `  ${helpLine(entry, 22)}`).join('\n')}
+${FLAGS.map((entry) => `  ${helpLine(entry, 22)}`).join('\n')}
 
-Exit codes: ${exits.map((text, code) => `${code} ${text}`).join(', ')}`;
+Exit codes: ${EXIT_MEANINGS.map((text, code) => `${code} ${text}`).join(', ')}`;
 
 function helpLine({ name, argument = '', about }: CommandEntry | FlagEntry, width: number) {
   return `${name} ${argument}`.padEnd(width) + about;
 }
 
 export interface Options {
-  words: string[];
+  /** Everything that is not a flag: the query, the id or the path. */
+  readonly words: string[];
+
   json: boolean;
   help: boolean;
   mode?: QueryMode;
+
+  /** The core specs of a generated project, for `setup`. */
   generated?: string;
 }
 
 export function readOptions(command: Command, args: string[]): Options {
   const options: Options = { words: [], json: false, help: false };
-
   for (let i = 0; i < args.length; i++) {
     const argument = args[i];
     switch (findFlag(argument, command)) {
@@ -150,36 +165,41 @@ export function readOptions(command: Command, args: string[]): Options {
         options.generated = args[++i];
         if (!options.generated) throw new UsageError('Give the generated core specs path.');
         break;
-      default:
+      case Flag.VERSION: // Accepted only without a command.
+      case undefined:
         if (/^--|^-[a-z]/i.test(argument)) throw unknownOption(argument);
         options.words.push(argument);
     }
   }
-
   return options;
 }
 
-export function findFlag(token: string, command?: Command) {
-  const scopes = [Scope.ANYWHERE, command ?? Scope.ROOT];
-  return flags.find((entry) => entry.name === token && scopes.some((s) => entry.scopes.includes(s)))
-    ?.flag;
+/** Before a command only the flags for any place and for the root count. */
+export function findFlag(word: string, command?: Command): Flag | undefined {
+  const scope = command ?? Scope.ROOT;
+  const entry = FLAGS.find(
+    ({ name, scopes }) =>
+      name === word && (scopes.includes(Scope.ANYWHERE) || scopes.includes(scope)),
+  );
+  return entry?.flag;
 }
 
-function readMode(value: string | undefined): QueryMode {
-  const mode = modes.find((known) => known === value);
-  if (!mode) throw new UsageError(unknownMode);
+function readMode(word: string | undefined): QueryMode {
+  const mode = MODES.find((known) => known === word);
+  if (!mode) throw new UsageError(UNKNOWN_MODE);
   return mode;
 }
 
-function unknownOption(option: string) {
-  return new UsageError(`Unknown option ${option}.`, { printHelp: true });
+function unknownOption(word: string): UsageError {
+  return new UsageError(`Unknown option ${word}.`, true);
 }
 
+/** Wrong input. The message goes to stderr, without a stack. */
 export class UsageError extends Error {
-  readonly printHelp: boolean;
+  readonly printsHelp: boolean;
 
-  constructor(message: string, { printHelp = false } = {}) {
+  constructor(message: string, printsHelp = false) {
     super(message);
-    this.printHelp = printHelp;
+    this.printsHelp = printsHelp;
   }
 }

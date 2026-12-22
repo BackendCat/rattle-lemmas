@@ -1,12 +1,19 @@
-// Keep simple words readable. End options before user-supplied operands.
-export function shell(...words: string[]) {
-  return words
-    .map((word) =>
-      /^[a-zA-Z0-9_@./:+-]+$/.test(word) ? word : `'${word.replaceAll("'", "'\\''")}'`,
-    )
-    .join(' ');
+/**
+ * Commands that users can copy from the output into a shell.
+ * @module
+ */
+
+/** Quotes only what needs it, so that the usual commands stay readable. */
+export function shell(...words: string[]): string {
+  return words.map(quote).join(' ');
 }
 
-export function followUp(...args: string[]) {
+/** A command of this package. Put `--` before an id or a query, which can start with a dash. */
+export function followUp(...args: string[]): string {
   return shell('npx', '-y', 'rattle-lemmas', ...args);
+}
+
+function quote(word: string): string {
+  if (/^[a-zA-Z0-9_@./:+-]+$/.test(word)) return word;
+  return `'${word.replaceAll("'", "'\\''")}'`;
 }

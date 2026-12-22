@@ -1,67 +1,97 @@
+/**
+ * Word by word matching of a pasted goal against a lemma. Holes and free variables of the goal
+ * can stand for the parameters of the lemma, which an exact comparison of shapes would miss.
+ * @module
+ */
+
 import { depthChange } from '../query/syntax.mts';
 
-// How a lemma matched the query, from the strongest evidence to the weakest.
+const EQUALS = '\u2261';
+const HOLE = /^(?:_|\?\d*)$/;
+const VARIABLE = /^(?:\$\d+|[\p{L}_][\p{L}\p{N}_'?-]*)$/u;
+
+/** How a lemma matched the query, from the strongest evidence to the weakest. */
 export const Match = { EXACT: 'exact', SHAPE: 'shape', NAMES: 'names' } as const;
 export type Match = (typeof Match)[keyof typeof Match];
 
-const hole = /^(?:_|\?\d*)$/;
-const variable = /^(?:\$\d+|[\p{L}_][\p{L}\p{N}_'?-]*)$/u;
+/**
+ * Whether the words of a goal fit those of a lemma, whose parameters are written `$1`.
+ *
+ * @param isPartial - The lemma has premises that the goal does not mention, so a goal that
+ *   would fit almost anything, such as `a = b`, is not enough.
+ */
+export function fits(goal: readonly string[], lemma: readonly string[], isPartial: boolean) {
+  const hasHoles = goal.some(isHole);
+  if (!hasHoles && goal.length !== lemma.length) return false;
 
-// A hole can stand for a grouped term or several tokens up to the next
-// delimiter. Keep the scan linear even for a long string of metas.
-function skipTerm(words: string[], start: number, delimiter?: string) {
+  const parameters = new Map<string, string>();
+  let isSpecific = hasHoles || new Set(goal).size < goal.length;
+  let position = 0;
+
+  for (const [i, word] of goal.entries()) {
+    const target = lemma[position];
+    if (!target) return false;
+
+    if (isHole(word)) {
+      const next = goal[i + 1];
+      if (!next) return true;
+      position = skipTerm(lemma, position, isFlexible(next) ? undefined : next);
+      continue;
+    }
+
+    if (target.startsWith('$')) {
+      if (!isFlexible(word) && !word.startsWith('$')) return false;
+      if (projection(word) !== projection(target)) return false;
+      if (!bind(parameters, word, target)) return false;
+      if (projection(word)) isSpecific = true;
+    } else {
+      if (word !== target || parameters.has(word)) return false;
+      if (word !== EQUALS) isSpecific = true;
+    }
+    position++;
+  }
+
+  return position === lemma.length && (isSpecific || !isPartial);
+}
+
+export function isHole(word: string): boolean {
+  return HOLE.test(word);
+}
+
+/** Only the lemma tells which names are parameters. A free `f` can also be a literal `f`. */
+function isFlexible(word: string): boolean {
+  return isHole(word) || (VARIABLE.test(word) && word !== 'Type');
+}
+
+/** The fields read from a variable, as `.length` in `$1.length`. */
+function projection(word: string): string {
+  const dot = word.indexOf('.');
+  return dot < 0 ? '' : word.slice(dot);
+}
+
+/** Each variable stands for one parameter, and no two variables share a parameter. */
+function bind(parameters: Map<string, string>, variable: string, parameter: string): boolean {
+  const bound = parameters.get(variable);
+  if (bound) return bound === parameter;
+  if ([...parameters.values()].includes(parameter)) return false;
+
+  parameters.set(variable, parameter);
+  return true;
+}
+
+/**
+ * The position after the term that a hole stands for: one word or group, or everything
+ * up to the delimiter. The scan stays linear even for a long string of holes.
+ */
+function skipTerm(words: readonly string[], start: number, delimiter?: string): number {
   let depth = 0;
   for (let i = start; i < words.length; i++) {
-    if (i > start && !depth && (!delimiter || words[i] === delimiter)) return i;
+    const isBoundary = i > start && depth === 0;
+    if (isBoundary && (!delimiter || words[i] === delimiter)) return i;
+
     depth += depthChange(words[i]);
     if (depth < 0) break;
   }
-  return words.length;
-}
 
-// The candidate determines which occurrences are parameters. A free f can
-// match a literal f in one statement and a bound function in another.
-export function matcher(words: string[]) {
-  const holes = words.some((word) => hole.test(word));
-  const flexible = words.map((word) => variable.test(word) && word !== 'Type');
-  const repeated = new Set(words).size < words.length;
-  return (candidate: string[], partial: boolean) => {
-    if (!holes && words.length !== candidate.length) return false;
-    const bindings = new Map<string, string>();
-    const used = new Set<string>();
-    let j = 0;
-    let specific = holes || repeated;
-    for (let i = 0; i < words.length; i++) {
-      const word = words[i];
-      const target = candidate[j];
-      if (!target) return false;
-      if (holes && hole.test(word)) {
-        const next = words[i + 1];
-        if (!next) return true;
-        const delimiter = flexible[i + 1] || hole.test(next) ? undefined : next;
-        j = skipTerm(candidate, j, delimiter);
-        continue;
-      }
-      if (target.startsWith('$')) {
-        if (!flexible[i] && !word.startsWith('$')) return false;
-        if (target.includes('.') || word.includes('.')) {
-          if (word.slice(word.indexOf('.')) !== target.slice(target.indexOf('.'))) return false;
-          specific = true;
-        }
-        if (!bindings.has(word)) {
-          if (used.has(target)) return false;
-          bindings.set(word, target);
-          used.add(target);
-        }
-        if (bindings.get(word) !== target) return false;
-      } else {
-        if (word !== target || bindings.has(word)) return false;
-        if (word !== '\u2261') specific = true;
-      }
-      j++;
-    }
-    // A string of distinct variables separated only by equality gives
-    // no evidence for adding extra hypotheses.
-    return j === candidate.length && (!partial || specific);
-  };
+  return words.length;
 }

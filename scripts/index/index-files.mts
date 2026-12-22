@@ -13,8 +13,8 @@ import {
   type Registry,
 } from '../../cli/catalog/card.mts';
 import { writeRecords } from '../../cli/catalog/jsonl.mts';
-import { readJson, root, upstream } from '../../cli/paths.mts';
-import { example } from '../../cli/show/output.mts';
+import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
+import { exampleFile } from '../../cli/show/output.mts';
 import { importContext } from '../checks/audit-consumers.mts';
 import { withCompiler } from './compiler.mts';
 import type { indexUpstream } from './index-upstream.mts';
@@ -30,7 +30,7 @@ function sourceLink(card: Lemma | Answer): string {
   const source = isUpstream(card)
     ? {
         repo: 'anthropics/rattle',
-        commit: upstream,
+        commit: UPSTREAM,
         path: card.sourcePath ?? card.path,
         line: card.line,
       }
@@ -53,7 +53,7 @@ function markdown(areas: [string, Lemma[]][]): string {
   const lines = [
     '# Lemmas',
     '',
-    `Rattle revision ${code(upstream)}.`,
+    `Rattle revision ${code(UPSTREAM)}.`,
     '',
     'AnTT checks library imports and examples. Rattle publishes other imports through its exports.',
     'Private lemmas have no public import.',
@@ -110,14 +110,14 @@ export function writeIndex(
   }
   // These specializations accompany evidence only. They are checked in the
   // installed consumer project and do not enter the ranked goal corpus.
-  const recipes = readJson<Record<string, Recipe>>(join(root, 'data/family-applications.json'));
+  const recipes = readJson<Record<string, Recipe>>(join(ROOT, 'data/family-applications.json'));
   for (const [id, recipe] of Object.entries(recipes)) {
     const family = families.find((f) => f.id === id);
     const target = family && targets.get(declarationOf(family) ?? '');
     if (!target?.imports || !family?.statement) {
       throw new Error(`Missing family application target ${id}`);
     }
-    family.demonstration = example({
+    family.demonstration = exampleFile({
       ...recipe,
       imports: [...recipe.imports, ...target.imports],
       statement: family.statement,
@@ -129,7 +129,7 @@ export function writeIndex(
     if (card.kind === Kind.RATTLE && exercised.has(card.imports[0])) card.checked = true;
   }
   const areas = groupByArea(cards);
-  const directory = join(root, 'data/index');
+  const directory = join(ROOT, 'data/index');
   const bindings = withCompiler(inventory, registry, () => writeAreas(directory, areas));
   const setup = Object.fromEntries(projects.map(({ name, ...config }) => [name, config]));
   // Follow chains once at build time. Keep only aliases of definitions

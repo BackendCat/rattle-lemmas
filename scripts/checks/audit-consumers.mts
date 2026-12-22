@@ -15,7 +15,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { type Family, isFamily, Kind, type Upstream } from '../../cli/catalog/card.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
-import { checkout } from '../../cli/paths.mts';
+import { CHECKOUT } from '../../cli/paths.mts';
 import { tokens } from '../../cli/query/syntax.mts';
 import { createResolver } from '../../cli/search/resolve.mts';
 import { prepareSpecs } from '../../cli/setup/specs.mts';
@@ -38,7 +38,7 @@ export function alias(statement: string, name: string, rhs: string) {
 
 function consumer(card: Upstream, parameters: string, name: string, imports?: string[]) {
   if (!card.imports) throw new Error(`Missing import for ${card.id}`);
-  const raw = readFileSync(join(checkout, card.path), 'utf8');
+  const raw = readFileSync(join(CHECKOUT, card.path), 'utf8');
   // In native.Nat a comma follows the subtraction name ending in "--".
   const source = imports
     ? stripComments(raw)
@@ -199,14 +199,14 @@ function localAliases(dir: string, projects: Inventory['projects'], local: Set<U
       const base = project.mounts![project.name];
       const directory = join(dir, project.name);
       if (!copied.has(base)) {
-        cpSync(join(checkout, base, 'src'), join(directory, 'src'), {
+        cpSync(join(CHECKOUT, base, 'src'), join(directory, 'src'), {
           recursive: true,
           dereference: true,
         });
         const mounts = Object.fromEntries(
           Object.entries(project.mounts!)
             .filter(([name]) => name !== project.name)
-            .map(([name, path]) => [name, join(checkout, path)]),
+            .map(([name, path]) => [name, join(CHECKOUT, path)]),
         );
         writeFileSync(join(directory, 'antt-project.json'), JSON.stringify({ ...project, mounts }));
         copied.add(base);
@@ -233,7 +233,7 @@ function localAliases(dir: string, projects: Inventory['projects'], local: Set<U
     writeFileSync(`${file}.probe`, `${source}\n${probes.join('\n')}`, { flag: 'wx' });
     renameSync(`${file}.probe`, file);
     const output = execFileSync(
-      join(checkout, 'antt/target/release/antt'),
+      join(CHECKOUT, 'antt/target/release/antt'),
       ['report', '--no-cache', file],
       { encoding: 'utf8', maxBuffer: 128 << 20 },
     );
@@ -266,9 +266,9 @@ function localAliases(dir: string, projects: Inventory['projects'], local: Set<U
 
 function mountConsumers(dir: string, projects: Inventory['projects']) {
   const specs = join(dir, 'Rattle');
-  const project = prepareSpecs(specs, checkout);
+  const project = prepareSpecs(specs, CHECKOUT);
   const mounts: Record<string, string> = { ...project.mounts, Rattle: specs };
-  for (const p of projects) mounts[p.name] = join(checkout, p.mounts![p.name]);
+  for (const p of projects) mounts[p.name] = join(CHECKOUT, p.mounts![p.name]);
   // Classical reals use excluded middle and choice. This allowance is confined
   // to the import audit and never applies to registry proofs or answers.
   const config = { ...project, name: 'Audit', mounts, axioms: ['Prim.Axiom.lem', 'Prim.Axiom.ac'] };
@@ -328,7 +328,7 @@ export function auditConsumers({ cards, named, projects }: Inventory, families?:
     const root = [...files.keys()].map((name) => `pub mod ${name}\n`).join('');
     writeFileSync(join(dir, 'src/Lib.antt'), root);
     const result = spawnSync(
-      join(checkout, 'antt/target/release/antt'),
+      join(CHECKOUT, 'antt/target/release/antt'),
       ['report', '--declared', '--no-cache', 'src'],
       {
         cwd: dir,
@@ -455,7 +455,7 @@ export function auditInstalled(directory: string, guides: Map<string, Guide>) {
     });
     writeFileSync(join(cwd, 'src/Lib.antt'), modules.join(''));
     const run = spawnSync(
-      join(checkout, 'antt/target/release/antt'),
+      join(CHECKOUT, 'antt/target/release/antt'),
       ['report', '--declared', '--no-cache', 'src'],
       { cwd, encoding: 'utf8', maxBuffer: 128 << 20 },
     );

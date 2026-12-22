@@ -4,8 +4,12 @@ import { join } from 'node:path';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { writeRecords } from '../../cli/catalog/jsonl.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
-import { retirement, retirementsPath, validateRepo } from '../../cli/catalog/retirements.mts';
-import { checkout, readJson, root, upstream, verifyCheckout } from '../../cli/paths.mts';
+import {
+  RETIREMENTS_PATH,
+  retirementSchema,
+  validateRepo,
+} from '../../cli/catalog/retirements.mts';
+import { CHECKOUT, ROOT, readJson, UPSTREAM, verifyCheckout } from '../../cli/paths.mts';
 import { promoted } from '../index/index-ecosystem.mts';
 import { additions, recordAdditions } from './append-only.mts';
 import { group } from './candidates.mts';
@@ -27,7 +31,7 @@ import {
   witnessesPath,
   witnessKey,
 } from './review.mts';
-import { failedRead, initial, record, reviewedBaseline, scanResult, schedule } from './state.mts';
+import { failedRead, initial, REVIEWED_BASELINE, record, scanResult, schedule } from './state.mts';
 
 const {
   values: { 'extraction-change': extractionChange, ...values },
@@ -42,7 +46,7 @@ const {
     retry: { type: 'string', multiple: true },
   },
 });
-const cache = join(root, '.cache/harvest.json');
+const cache = join(ROOT, '.cache/harvest.json');
 const weekly = values.weekly ?? false;
 const retire = values['review-retire'];
 if (extractionChange !== undefined && !retire) {
@@ -70,8 +74,8 @@ function saveState() {
 }
 
 verifyCheckout();
-const tree = execFileSync('git', ['ls-tree', '-rz', upstream], {
-  cwd: checkout,
+const tree = execFileSync('git', ['ls-tree', '-rz', UPSTREAM], {
+  cwd: CHECKOUT,
   encoding: 'utf8',
   maxBuffer: 64 << 20,
 });
@@ -82,7 +86,7 @@ const pinned = new Set(
     .map((line) => line.slice(12, line.indexOf('\t'))),
 );
 const candidates = () => Object.values(state.seen).flatMap((row) => row.candidates);
-const families = () => group(candidates(), cards, new Set(reviewedBaseline));
+const families = () => group(candidates(), cards, new Set(REVIEWED_BASELINE));
 
 const reviewed = reviewedAnswers();
 const promotions = promoted();
@@ -100,7 +104,7 @@ if (key !== undefined) {
     checkLocations(candidates(), prior, saved);
     const scan = requireComplete(state, row, saved);
     if (candidates().some((c) => c.fingerprint === key)) throw new Error('Family still present');
-    const entry = retirement.parse({
+    const entry = retirementSchema.parse({
       fingerprint: key,
       date: stamp(Date.now()),
       reason: 'no witnesses found in a complete scan',
@@ -108,7 +112,7 @@ if (key !== undefined) {
       extractionChange,
     });
     checkRetirementHeads(entry, prior, saved);
-    write(retirementsPath, [...retirements, entry], 2);
+    write(RETIREMENTS_PATH, [...retirements, entry], 2);
   } else {
     requireComplete(state, row, saved);
     const added = recordAdditions('data/queue.jsonl');
@@ -152,7 +156,7 @@ if (key !== undefined) {
   process.exit(0);
 }
 
-mkdirSync(join(root, '.cache'), { recursive: true });
+mkdirSync(join(ROOT, '.cache'), { recursive: true });
 
 // Import the previous sample from its local Git objects, without a GitHub request.
 if (values.seed) {
@@ -276,7 +280,7 @@ const found = families();
 if (!weekly) {
   const current = new Set(candidates().map((row) => row.fingerprint));
   write(
-    join(root, '.cache/missing-answers.json'),
+    join(ROOT, '.cache/missing-answers.json'),
     reviewed.filter((r) => !current.has(r.fingerprint)).map((r) => r.fingerprint),
     2,
   );
@@ -285,14 +289,14 @@ const proposal = propose(prior, saved, found, candidates(), retirements, confirm
 const { rows, witnesses, evidence } = proposal;
 const { outcomes } = countOutcomes(rows, reviewed, promotions);
 if (proposal.revived.length > 0) {
-  write(retirementsPath, proposal.retirements, 2);
+  write(RETIREMENTS_PATH, proposal.retirements, 2);
   console.log('Revived families for review:', proposal.revived.join(', '));
 }
 if (rows.length > prior.length) {
   writeRecords(queuePath, rows.slice(prior.length), { keep: prior.length });
 }
 if (witnesses.length > saved.length) write(witnessesPath, witnesses, 2);
-write(join(root, '.cache/harvest-review.json'), evidence, 2);
+write(join(ROOT, '.cache/harvest-review.json'), evidence, 2);
 console.log({
   seen: batch.length,
   changed: updated.length,
@@ -313,11 +317,11 @@ for (const reason of new Set(updated.flatMap((row) => row.skipped.map((file) => 
   );
 }
 const result = scanResult(state);
-write(join(root, '.cache/harvest-result.json'), {
+write(join(ROOT, '.cache/harvest-result.json'), {
   through: state.since,
   repositoriesSeen: Object.keys(state.seen).length,
   ...result,
   missed: state.lookups.length,
-  baselineFingerprints: reviewedBaseline.length,
+  baselineFingerprints: REVIEWED_BASELINE.length,
 });
 console.log('Harvest', result.outcome, 'additional locations', evidence.length);

@@ -11,7 +11,7 @@ import {
   type Upstream,
 } from '../../cli/catalog/card.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
-import { checkout, root } from '../../cli/paths.mts';
+import { CHECKOUT, ROOT } from '../../cli/paths.mts';
 import { prepareSpecs } from '../../cli/setup/specs.mts';
 import { createShow } from '../../cli/show/show.mts';
 import { record } from '../checks/results.mts';
@@ -35,13 +35,13 @@ interface Binding {
 
 function inspect(directory: string, projects: Inventory['projects']) {
   const specs = join(directory, 'Rattle');
-  prepareSpecs(specs, checkout);
-  const roots = new Map(projects.map((p) => [p.name, join(checkout, p.mounts![p.name])]));
+  prepareSpecs(specs, CHECKOUT);
+  const roots = new Map(projects.map((p) => [p.name, join(CHECKOUT, p.mounts![p.name])]));
   roots.set('Rattle', specs);
-  roots.set('RattleGenerated', join(checkout, 'rattle/logic/generated'));
-  roots.set('rattle_lemmas', root);
+  roots.set('RattleGenerated', join(CHECKOUT, 'rattle/logic/generated'));
+  roots.set('rattle_lemmas', ROOT);
   const cache = join(directory, 'cache');
-  const bin = join(checkout, 'antt/target/release/antt');
+  const bin = join(CHECKOUT, 'antt/target/release/antt');
   const options = {
     encoding: 'utf8' as const,
     maxBuffer: 256 << 20,

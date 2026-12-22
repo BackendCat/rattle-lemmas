@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { hash } from '../../cli/catalog/retirements.mts';
-import { readJson, root } from '../../cli/paths.mts';
+import { hashSchema } from '../../cli/catalog/retirements.mts';
+import { ROOT, readJson } from '../../cli/paths.mts';
 import type { Scan } from './corpus.mts';
 import { firstPush, type Push, stamp } from './github.mts';
 
@@ -20,9 +20,9 @@ export interface State {
   seen: Record<string, Scan & { pushed: string }>;
 }
 
-export const reviewedBaseline = hash
+export const REVIEWED_BASELINE = hashSchema
   .array()
-  .parse(readJson(join(root, 'data/harvest-baseline.json')));
+  .parse(readJson(join(ROOT, 'data/harvest-baseline.json')));
 
 export function initial(): State {
   return { licenceVersion: 1, since: firstPush, lookups: [], pending: [], seen: {} };

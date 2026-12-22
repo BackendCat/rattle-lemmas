@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
-import { root } from '../paths.mts';
+import { ROOT } from '../paths.mts';
 
 function find(...args: string[]) {
   return spawnSync(process.execPath, ['--import', 'tsx', 'cli/cli.mts', 'find', ...args], {
-    cwd: root,
+    cwd: ROOT,
     encoding: 'utf8',
   });
 }

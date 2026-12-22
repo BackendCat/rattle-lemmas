@@ -3,13 +3,13 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { Kind } from '../catalog/card.mts';
 import { readIndex } from '../catalog/read-index.mts';
-import { readJson, root } from '../paths.mts';
+import { ROOT, readJson } from '../paths.mts';
 import { createShow } from './show.mts';
 
 test('replacement examples credit the private declaration and its witnesses', () => {
   const show = createShow(readIndex());
   assert.equal(show('tactic.eight')!.sources[0].repo, 'anthropics/rattle');
-  for (const id of Object.keys(readJson<object>(join(root, 'data/replacements.json')))) {
+  for (const id of Object.keys(readJson<object>(join(ROOT, 'data/replacements.json')))) {
     const original = show(id)!;
     const proof = show(original.instead!.id)!;
     const credit = proof.exampleSources.find((s) => s.copiedFrom === id);

@@ -1,6 +1,6 @@
 import { cpSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { checkout, readJson } from '../paths.mts';
+import { CHECKOUT, readJson } from '../paths.mts';
 
 export function prepareSpecs(specs: string, directory: string) {
   const crates = readdirSync(join(directory, 'rattle/library')).filter((c) => c !== 'third_party');
@@ -55,7 +55,7 @@ export function prepareSpecs(specs: string, directory: string) {
 export function mountSpecs(
   directory: string,
   crates = ['core', 'alloc', 'std'],
-  directoryRoot = checkout,
+  directoryRoot = CHECKOUT,
 ) {
   const logic = join(directoryRoot, 'rattle/logic');
   const generated = join(logic, 'generated');

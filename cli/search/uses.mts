@@ -1,0 +1,41 @@
+/**
+ * Search by definitions: which statements use the words of the query, and which words none
+ * of the shown results uses.
+ * @module
+ */
+
+import type { Comparison } from './criteria.mts';
+import { type Entry, isDefinitionName } from './entries.mts';
+import type { DefinitionLookup } from './lookups.mts';
+import { Match } from './match.mts';
+
+export function compareUses(words: readonly string[], usersOf: DefinitionLookup): Comparison[] {
+  // Operators cannot select an entry on their own.
+  const usersByWord = words
+    .filter(isDefinitionName)
+    .map((word) => usersOf(word) ?? new Set<Entry>());
+  const users = new Set(usersByWord.flatMap((entries) => [...entries]));
+
+  return [...users].map((entry) => {
+    const usedWords = usersByWord.filter((entries) => entries.has(entry)).length;
+    const otherNames = Math.max(0, entry.names.size - usedWords);
+    return {
+      entry,
+      match: Match.NAMES,
+      closeness: 0,
+      similarity: usedWords / (words.length + otherNames),
+      usesAll: usedWords === words.length,
+    };
+  });
+}
+
+export function unusedWords(
+  words: readonly string[],
+  shown: readonly Entry[],
+  usersOf: DefinitionLookup,
+): string[] {
+  if (words.length < 2) return [];
+  return words.filter(
+    (word) => isDefinitionName(word) && !shown.some((entry) => usersOf(word)?.has(entry)),
+  );
+}

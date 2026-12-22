@@ -1,23 +1,23 @@
 import { join } from 'node:path';
 import type { Source } from '../../cli/catalog/card.mts';
 import { readRecords, records } from '../../cli/catalog/jsonl.mts';
-import { hash, type Retirement, retirementsPath } from '../../cli/catalog/retirements.mts';
-import { readJson, root } from '../../cli/paths.mts';
+import { hashSchema, RETIREMENTS_PATH, type Retirement } from '../../cli/catalog/retirements.mts';
+import { ROOT, readJson } from '../../cli/paths.mts';
 import type { Candidate, Queued } from './candidates.mts';
-import { retirements } from './evidence.mts';
+import { pastRetirementsSchema } from './evidence.mts';
 import type { State } from './state.mts';
 
 export function readRetirements(): Retirement[] {
-  return retirements.parse(readJson(retirementsPath));
+  return pastRetirementsSchema.parse(readJson(RETIREMENTS_PATH));
 }
 
-export const witnessesPath = join(root, 'data/harvest-witnesses.json');
+export const witnessesPath = join(ROOT, 'data/harvest-witnesses.json');
 export type Witness = Pick<Candidate, 'fingerprint' | 'source' | 'proof'>;
 
-export const queuePath = join(root, 'data/queue.jsonl');
+export const queuePath = join(ROOT, 'data/queue.jsonl');
 export function readQueue(): Queued[] {
   const rows = records<Queued>(queuePath, { unique: 'fingerprint' });
-  const path = join(root, 'data/queue-proofs.jsonl');
+  const path = join(ROOT, 'data/queue-proofs.jsonl');
   const entries = readRecords<{ fingerprint: string; proofs: string[] }>(path, {
     unique: 'fingerprint',
   });
@@ -32,11 +32,11 @@ export function readQueue(): Queued[] {
   for (const { fingerprint, proofs, witnesses } of rows) {
     const digests = proofs === undefined ? external.get(fingerprint) : proofs;
     if (
-      !hash.safeParse(fingerprint).success ||
+      !hashSchema.safeParse(fingerprint).success ||
       !Array.isArray(witnesses) ||
       !Array.isArray(digests) ||
       digests.length !== witnesses.length + 1 ||
-      digests.some((p) => !hash.safeParse(p).success)
+      digests.some((p) => !hashSchema.safeParse(p).success)
     ) {
       throw new Error(`Invalid queue proof digests for ${fingerprint}`);
     }
@@ -46,7 +46,7 @@ export function readQueue(): Queued[] {
 }
 
 export function reviewedAnswers(): Queued[] {
-  return records(join(root, 'data/answers.jsonl'), { unique: 'fingerprint' });
+  return records(join(ROOT, 'data/answers.jsonl'), { unique: 'fingerprint' });
 }
 
 export function sourceLocation(source: Source) {

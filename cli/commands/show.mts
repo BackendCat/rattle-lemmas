@@ -1,45 +1,52 @@
+/**
+ * `show`: print everything about one lemma that it takes to use it in a project.
+ * @module
+ */
+
 import { Kind, type Source } from '../catalog/card.mts';
 import { readIndex } from '../catalog/read-index.mts';
-import { invalidId, isId } from '../query/plan.mts';
+import { INVALID_ID, isId } from '../query/plan.mts';
 import { createSearch } from '../search/search.mts';
-import { installedShow, unknownId } from '../show/show.mts';
+import { type Guide, installedShow, unknownId } from '../show/show.mts';
 import { type Options, UsageError } from './options.mts';
-import { lemmaText } from './text.mts';
+import { guideText } from './text.mts';
 
 export function show({ words, json }: Options) {
   const [id] = words;
-  if (words.length !== 1 || !isId(id)) {
-    throw new UsageError(invalidId);
-  }
+  if (words.length !== 1 || !isId(id)) throw new UsageError(INVALID_ID);
 
   const cards = readIndex();
   const guide = installedShow(cards)(id);
   if (!guide) throw new UsageError(unknownId(id, createSearch(cards)));
-  console.log(json ? JSON.stringify(guide) : guideText(guide));
+  console.log(json ? JSON.stringify(guide) : [guideText(guide), ...directions(guide)].join('\n'));
 }
 
-type Guide = NonNullable<ReturnType<ReturnType<typeof installedShow>>>;
-
-function guideText(guide: Guide) {
-  const { requires, steps, project, sources, evidence } = guide;
-  const lines = [lemmaText(guide)];
-  if (requires) lines.push(`\n${requires}`);
+function directions({ kind, requires, steps, project, sources, evidence, exampleSources }: Guide) {
+  const lines: string[] = [];
+  if (requires) {
+    lines.push('', requires);
+  }
   if (steps.length > 0) {
     lines.push('', ...steps, 'Merge into antt-project.json', JSON.stringify(project, null, 2));
   }
 
-  if (sources.length > 0) lines.push(sourceLink(sources[0]));
-  if (evidence?.sources.length) lines.push(`Witness ${sourceLink(evidence.sources[0])}`);
-  if (guide.kind !== Kind.TACTIC) lines.push(...exampleCredits(guide));
-  return lines.join('\n');
+  const [source] = sources;
+  const [witness] = evidence?.sources ?? [];
+  if (source) {
+    lines.push(sourceLink(source));
+  }
+  if (witness) {
+    lines.push(`Witness ${sourceLink(witness)}`);
+  }
+  for (const [i, { copiedFrom, sources }] of exampleSources.entries()) {
+    // A tactic has a single example, and its source is the link above.
+    if (copiedFrom && kind !== Kind.TACTIC) {
+      lines.push(`Example ${i + 1} from ${copiedFrom} ${sourceLink(sources[0])}`);
+    }
+  }
+  return lines;
 }
 
-function exampleCredits({ exampleSources }: Guide) {
-  return exampleSources.flatMap(({ copiedFrom, sources }, i) =>
-    copiedFrom ? [`Example ${i + 1} from ${copiedFrom} ${sourceLink(sources[0])}`] : [],
-  );
-}
-
-function sourceLink({ repo, commit, path, line }: Source) {
+function sourceLink({ repo, commit, path, line }: Source): string {
   return `https://github.com/${repo}/blob/${commit}/${path}#L${line}`;
 }

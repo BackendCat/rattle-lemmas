@@ -1,3 +1,9 @@
+/**
+ * The MCP server behind `rattle-lemmas mcp`. It answers with the same JSON as the command
+ * line, and reads the index once per session.
+ * @module
+ */
+
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import {
@@ -8,24 +14,25 @@ import {
 } from '@modelcontextprotocol/sdk/types.js';
 import type { Lemma } from '../catalog/card.mts';
 import { readIndex } from '../catalog/read-index.mts';
-import { release } from '../paths.mts';
+import { RELEASE } from '../paths.mts';
 import {
   createPlanner,
-  invalidId,
+  INVALID_ID,
   isId,
-  maxIdentifier,
-  maxQuery,
-  missingQuery,
-  modes,
+  MAX_ID_LENGTH,
+  MAX_QUERY_LENGTH,
+  MISSING_QUERY,
+  MODES,
   searchError,
-  unknownMode,
+  UNKNOWN_MODE,
 } from '../query/plan.mts';
+import type { SearchReply } from '../search/reply.mts';
 import { createSearch } from '../search/search.mts';
-import { installedShow, unknownId } from '../show/show.mts';
+import { type Guide, installedShow, unknownId } from '../show/show.mts';
 
 export const ToolName = { FIND: 'find_lemma', SHOW: 'show_lemma' } as const;
 
-export const tools: Tool[] = [
+export const TOOLS: Tool[] = [
   {
     name: ToolName.FIND,
     description:
@@ -39,13 +46,13 @@ export const tools: Tool[] = [
       properties: {
         query: {
           type: 'string',
-          maxLength: maxQuery,
+          maxLength: MAX_QUERY_LENGTH,
           description:
             "A goal like '(xs : List A) -> length (reverse xs) = length xs', a lemma name like 'drop_take_swap', or definitions like 'length take'. ASCII operators work.",
         },
         as: {
           type: 'string',
-          enum: modes,
+          enum: MODES,
           description: 'Set only if readAs shows the query was misread.',
         },
       },
@@ -64,7 +71,7 @@ export const tools: Tool[] = [
       properties: {
         id: {
           type: 'string',
-          maxLength: maxIdentifier,
+          maxLength: MAX_ID_LENGTH,
           description: 'An id returned by find_lemma.',
         },
       },
@@ -76,16 +83,17 @@ export async function serve() {
   const cards = readIndex();
   const callTool = createToolCalls(cards);
   const server = new Server(
-    { name: 'rattle-lemmas', version: release.version },
+    { name: 'rattle-lemmas', version: RELEASE.version },
     { capabilities: { tools: {} } },
   );
-  server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools }));
+  server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: TOOLS }));
   server.setRequestHandler(CallToolRequestSchema, async ({ params }) =>
     callTool(params.name, params.arguments ?? {}),
   );
   await server.connect(new StdioServerTransport());
 }
 
+/** Clients can send anything, whatever the schema says. */
 type Arguments = Record<string, unknown>;
 
 function createToolCalls(cards: Lemma[]) {
@@ -94,22 +102,22 @@ function createToolCalls(cards: Lemma[]) {
   const show = installedShow(cards);
 
   function findLemma({ query, as }: Arguments) {
-    if (typeof query !== 'string') return failure(missingQuery);
+    if (typeof query !== 'string') return failure(MISSING_QUERY);
     const problem = searchError(query);
     if (problem) return failure(problem);
-    const mode = modes.find((known) => known === as);
-    if (as !== undefined && !mode) return failure(unknownMode);
+    const mode = MODES.find((known) => known === as);
+    if (as !== undefined && !mode) return failure(UNKNOWN_MODE);
     return answer(search(plan(query, mode)));
   }
 
   function showLemma({ id }: Arguments) {
-    if (typeof id !== 'string' || !isId(id)) return failure(invalidId);
+    if (typeof id !== 'string' || !isId(id)) return failure(INVALID_ID);
     const guide = show(id);
     return guide ? answer(guide) : failure(unknownId(id, search));
   }
 
   return (name: string, args: Arguments): CallToolResult => {
-    const tool = tools.find((known) => known.name === name);
+    const tool = TOOLS.find((known) => known.name === name);
     if (!tool) return failure(`Unknown tool ${name}.`);
     const accepted = tool.inputSchema.properties ?? {};
     const extra = Object.keys(args).find((key) => !Object.hasOwn(accepted, key));
@@ -118,8 +126,11 @@ function createToolCalls(cards: Lemma[]) {
   };
 }
 
-function answer(value: Record<string, unknown>): CallToolResult {
-  return { content: [{ type: 'text', text: JSON.stringify(value) }], structuredContent: value };
+function answer(reply: SearchReply | Guide): CallToolResult {
+  return {
+    content: [{ type: 'text', text: JSON.stringify(reply) }],
+    structuredContent: { ...reply },
+  };
 }
 
 function failure(text: string): CallToolResult {

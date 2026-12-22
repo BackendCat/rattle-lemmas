@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { applicationsOf, Kind, type Recipe, type Upstream } from '../../cli/catalog/card.mts';
-import { readJson, root } from '../../cli/paths.mts';
+import { ROOT, readJson } from '../../cli/paths.mts';
 import type { Resolution } from '../../cli/search/resolve.mts';
 import { stripComments } from '../index/declarations.mts';
 import type { Guide } from './parity.mts';
@@ -28,7 +28,7 @@ export interface Snippet {
   declaration?: string;
 }
 
-const recipes = readJson<Record<string, Recipe>>(join(root, 'data/family-applications.json'));
+const recipes = readJson<Record<string, Recipe>>(join(ROOT, 'data/family-applications.json'));
 
 function exampleName(recipe: Recipe) {
   const imports = recipe.imports.join(' ').split(/[,\s]+/);

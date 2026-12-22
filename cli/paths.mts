@@ -1,73 +1,93 @@
+/**
+ * Where things are: this package, the Rattle checkout it was made for, and the project
+ * that uses it.
+ * @module
+ */
+
 import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync, realpathSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const root = fileURLToPath(new URL('.', import.meta.resolve('#manifest')));
-export const upstream = readFileSync(join(root, 'UPSTREAM'), 'utf8').trim();
-export const checkout = resolve(process.env.RATTLE_UPSTREAM ?? join(root, '.cache/rattle'));
+/** The package root, both in a checkout and in an installed package. */
+export const ROOT = fileURLToPath(new URL('.', import.meta.resolve('#manifest')));
 
-export const defaultLibrary = 'node_modules/rattle-lemmas';
+/** The commit of Rattle that the index and all proofs were checked with. */
+export const UPSTREAM = readFileSync(join(ROOT, 'UPSTREAM'), 'utf8').trim();
 
-// npm can hoist the package above a workspace. A temporary npx install
-// has no project mount, so show the path after a local installation.
-export function installedLibrary() {
-  const cwd = process.cwd();
-  for (let dir = cwd; ; dir = dirname(dir)) {
-    const library = join(dir, defaultLibrary);
-    if (statSync(join(library, 'package.json'), { throwIfNoEntry: false })?.isFile()) {
-      return relative(cwd, library).replaceAll('\\', '/');
-    }
-    if (dirname(dir) === dir) return defaultLibrary;
-  }
+/** The Rattle checkout that maintenance uses. */
+export const CHECKOUT = resolve(process.env.RATTLE_UPSTREAM ?? join(ROOT, '.cache/rattle'));
+
+/** The path of this package in a project that installed it. */
+export const DEFAULT_LIBRARY = 'node_modules/rattle-lemmas';
+
+export interface Release {
+  readonly version: string;
+
+  /** The commit in `UPSTREAM`. */
+  readonly rattle: string;
 }
+
+export const RELEASE: Release = {
+  version: readJson<Release>(join(ROOT, 'package.json')).version,
+  rattle: UPSTREAM,
+};
 
 export function readJson<T>(path: string): T {
   try {
     return JSON.parse(readFileSync(path, 'utf8'));
   } catch {
-    throw new Error(`Cannot read ${relative(root, path)}. Reinstall rattle-lemmas.`);
+    throw new Error(`Cannot read ${relative(ROOT, path)}. Reinstall rattle-lemmas.`);
   }
 }
 
-export const release = {
-  version: readJson<{ version: string }>(join(root, 'package.json')).version,
-  rattle: upstream,
-};
-
-export function checkoutError(checkout: string) {
-  const head = statSync(checkout, { throwIfNoEntry: false })?.isDirectory()
-    ? spawnSync('git', ['rev-parse', '--show-toplevel', 'HEAD'], {
-        cwd: checkout,
-        encoding: 'utf8',
-      })
-    : undefined;
-  if (head?.error) throw head.error;
-  const [directory, revision] = head?.stdout.trim().split('\n') ?? [];
-  if (head?.status !== 0 || directory !== realpathSync(checkout)) {
-    return `${checkout} is not a Rattle checkout.`;
+/**
+ * The path from the current directory to the installed package. In a workspace npm can place
+ * it above the project, and a temporary npx installation is not in any project.
+ */
+export function installedLibrary(): string {
+  const start = process.cwd();
+  for (let directory = start; ; directory = dirname(directory)) {
+    const library = join(directory, DEFAULT_LIBRARY);
+    const manifest = statSync(join(library, 'package.json'), { throwIfNoEntry: false });
+    if (manifest?.isFile()) return relative(start, library).replaceAll('\\', '/');
+    if (dirname(directory) === directory) return DEFAULT_LIBRARY;
   }
-  if (revision !== upstream) {
+}
+
+/** Says why a directory is not the clean checkout that this version was made for. */
+export function checkoutError(directory: string): string | undefined {
+  const [top, revision] = readHead(directory);
+  if (!top || top !== realpathSync(directory)) return `${directory} is not a Rattle checkout.`;
+  if (revision !== UPSTREAM) {
     return (
-      checkout +
-      ' is at ' +
-      revision.slice(0, 7) +
-      '. This version was checked with Rattle ' +
-      upstream.slice(0, 7) +
-      '. Check out that commit, or copy the module you need (docs/USING.md).'
+      `${directory} is at ${revision.slice(0, 7)}. ` +
+      `This version was checked with Rattle ${UPSTREAM.slice(0, 7)}. ` +
+      'Check out that commit, or copy the module you need (docs/USING.md).'
     );
   }
+
   const changes = execFileSync(
     'git',
     ['diff', '--name-only', 'HEAD', '--', 'antt', 'rattle/library', 'rattle/logic'],
-    { cwd: checkout, encoding: 'utf8' },
+    { cwd: directory, encoding: 'utf8' },
   );
-  if (changes.trim()) {
-    return `Expected a clean Rattle checkout at ${upstream}`;
-  }
+  return changes.trim() ? `Expected a clean Rattle checkout at ${UPSTREAM}` : undefined;
+}
+
+/** The top directory and the commit of a Git checkout, or nothing. */
+function readHead(directory: string): string[] {
+  if (!statSync(directory, { throwIfNoEntry: false })?.isDirectory()) return [];
+
+  const head = spawnSync('git', ['rev-parse', '--show-toplevel', 'HEAD'], {
+    cwd: directory,
+    encoding: 'utf8',
+  });
+  if (head.error) throw head.error;
+  return head.status === 0 ? head.stdout.trim().split('\n') : [];
 }
 
 export function verifyCheckout() {
-  const error = checkoutError(checkout);
+  const error = checkoutError(CHECKOUT);
   if (error) throw new Error(error);
 }

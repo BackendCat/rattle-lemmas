@@ -2,7 +2,7 @@ import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { declarationOf, isFamily, Kind } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
-import { readJson, root } from '../../cli/paths.mts';
+import { ROOT, readJson } from '../../cli/paths.mts';
 import { promoted, readSnapshot } from '../index/index-ecosystem.mts';
 import { reviewedId } from '../library/answers.mts';
 import { FamilyStatus } from './candidates.mts';
@@ -16,9 +16,9 @@ import {
   type Witness,
   witnessesPath,
 } from './review.mts';
-import { reviewedBaseline } from './state.mts';
+import { REVIEWED_BASELINE } from './state.mts';
 
-const path = join(root, 'data/harvest-summary.json');
+const path = join(ROOT, 'data/harvest-summary.json');
 const refresh = process.argv.includes('--refresh');
 const rows = readQueue();
 const cards = readAllCards();
@@ -39,7 +39,7 @@ for (const { row, status, kind } of families) {
     const expected = link && declarationOf(link);
     const actual = target && link?.library ? reviewedId(target) : target;
     if (
-      (!link && !reviewedBaseline.includes(fingerprint)) ||
+      (!link && !REVIEWED_BASELINE.includes(fingerprint)) ||
       family !== link?.id ||
       actual !== expected
     ) {
@@ -75,7 +75,7 @@ if (
   throw new Error('Missing reviewed rows');
 }
 
-const result = join(root, '.cache/harvest-result.json');
+const result = join(ROOT, '.cache/harvest-result.json');
 const scan =
   refresh && existsSync(result) ? readJson(result) : readJson<{ scan: unknown }>(path).scan;
 const saved = readJson<Witness[]>(witnessesPath);

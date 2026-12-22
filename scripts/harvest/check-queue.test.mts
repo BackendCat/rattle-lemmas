@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test, { type TestContext } from 'node:test';
 import { records, writeRecords } from '../../cli/catalog/jsonl.mts';
-import { root } from '../../cli/paths.mts';
+import { ROOT } from '../../cli/paths.mts';
 
 const queue = 'data/queue.jsonl';
 const proofs = 'data/queue-proofs.jsonl';
@@ -28,9 +28,9 @@ function repository(t: TestContext) {
   // Model a checkout at the tip of the remote default branch.
   git('symbolic-ref', 'refs/remotes/origin/main', 'HEAD');
   for (const path of ['package.json', 'UPSTREAM', 'cli', 'scripts', queue, proofs]) {
-    cpSync(join(root, path), join(cwd, path), { recursive: true });
+    cpSync(join(ROOT, path), join(cwd, path), { recursive: true });
   }
-  symlinkSync(join(root, 'node_modules'), join(cwd, 'node_modules'), 'dir');
+  symlinkSync(join(ROOT, 'node_modules'), join(cwd, 'node_modules'), 'dir');
   function commit(...files: string[]) {
     git('add', 'cli', 'scripts', 'package.json', 'UPSTREAM', ...files);
     git(
@@ -98,7 +98,7 @@ test('a depth-one checkout explains that the guard needs full history', (t) => {
   const shallow = join(directory, 'shallow');
   git('clone', '--quiet', '--depth=1', '--no-local', '--no-tags', cwd, shallow);
   git('-C', shallow, 'symbolic-ref', 'refs/remotes/origin/main', 'HEAD');
-  symlinkSync(join(root, 'node_modules'), join(shallow, 'node_modules'), 'dir');
+  symlinkSync(join(ROOT, 'node_modules'), join(shallow, 'node_modules'), 'dir');
   const result = check(undefined, shallow);
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /full history/i);

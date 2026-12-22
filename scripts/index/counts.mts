@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { applicationsOf, Kind } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
-import { root } from '../../cli/paths.mts';
+import { ROOT } from '../../cli/paths.mts';
 
 export function writeCounts() {
   const cards = readAllCards().filter((c) => !('declaration' in c || 'library' in c));
@@ -18,7 +18,7 @@ export function writeCounts() {
     importExamples: applications,
     checkedExamples: tactics + applications,
   };
-  writeFileSync(join(root, 'data/index/counts.json'), `${JSON.stringify(data, null, 2)}\n`);
+  writeFileSync(join(ROOT, 'data/index/counts.json'), `${JSON.stringify(data, null, 2)}\n`);
   const summary =
     data.rattleImports.toLocaleString('en') +
     ' lemmas to import from Rattle, ' +
@@ -26,7 +26,7 @@ export function writeCounts() {
     ' in this library and ' +
     data.checkedExamples +
     ' checked example proofs.';
-  const path = join(root, 'README.md');
+  const path = join(ROOT, 'README.md');
   const text = readFileSync(path, 'utf8');
   const updated = text.replace(/^.* lemmas to import from Rattle, .*$/m, summary);
   if (!updated.includes(summary)) throw new Error('Missing README counts');

@@ -3,8 +3,8 @@ import { dirname, join } from 'node:path';
 import { type Lemma, sha256 } from '../../cli/catalog/card.mts';
 import { writeRecords } from '../../cli/catalog/jsonl.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
-import { renames } from '../../cli/catalog/renames.mts';
-import { release } from '../../cli/paths.mts';
+import { RENAMES } from '../../cli/catalog/renames.mts';
+import { RELEASE } from '../../cli/paths.mts';
 import { createResolver } from '../../cli/search/resolve.mts';
 import { listing } from '../../cli/show/output.mts';
 import { createShow } from '../../cli/show/show.mts';
@@ -43,8 +43,8 @@ export function writeSite(directory: string, cards: Lemma[]) {
     writeRecords(join(listings, `${kind}.jsonl`), results);
     counts[kind] = results.length;
   }
-  write('api/v1/kinds.json', { ...release, counts });
-  write('redirects.json', Object.fromEntries(renames.map((r) => [slug(r.old), slug(r.new)])));
+  write('api/v1/kinds.json', { ...RELEASE, counts });
+  write('redirects.json', Object.fromEntries(RENAMES.map((r) => [slug(r.old), slug(r.new)])));
 }
 
 if (import.meta.main) writeSite(process.argv[2] ?? '.cache/site', readIndex());

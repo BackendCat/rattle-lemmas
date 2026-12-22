@@ -5,8 +5,8 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { Kind } from '../../cli/catalog/card.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
-import { renames } from '../../cli/catalog/renames.mts';
-import { checkout, readJson, root } from '../../cli/paths.mts';
+import { RENAMES } from '../../cli/catalog/renames.mts';
+import { CHECKOUT, ROOT, readJson } from '../../cli/paths.mts';
 import { createPlanner } from '../../cli/query/plan.mts';
 import { createSearch } from '../../cli/search/search.mts';
 import { createShow } from '../../cli/show/show.mts';
@@ -15,8 +15,8 @@ import { slug, writeSite } from '../index/site.mts';
 import { aliases, compare, surface } from './public.mts';
 
 test('an old import, implicit argument, hint, ruleset, search and address survive a rename', (t) => {
-  const saved = renames.splice(0);
-  t.after(() => renames.splice(0, renames.length, ...saved));
+  const saved = RENAMES.splice(0);
+  t.after(() => RENAMES.splice(0, RENAMES.length, ...saved));
   const dir = mkdtempSync(join(tmpdir(), 'rename-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const write = (file: string, text: string) => writeFileSync(join(dir, file), text);
@@ -25,8 +25,8 @@ test('an old import, implicit argument, hint, ruleset, search and address surviv
   const old = 'rattle_lemmas.Former.earlier';
   mkdirSync(join(dir, 'src'));
   const file = `src/${card.area}.antt`;
-  copyFileSync(join(root, file), join(dir, file));
-  const std = join(checkout, 'antt/lib');
+  copyFileSync(join(ROOT, file), join(dir, file));
+  const std = join(CHECKOUT, 'antt/lib');
   const project = {
     name: 'rattle_lemmas',
     mounts: { std, native: join(std, 'native') },
@@ -36,7 +36,7 @@ test('an old import, implicit argument, hint, ruleset, search and address surviv
   write('src/Lib.antt', `pub mod Former\npub mod ${card.area}\n`);
   write('src/Former.antt', '');
   const before = surface([{ ...card, id: old, name: 'earlier' }], dir);
-  renames.push({ old, new: card.id, version: '0.2.0' });
+  RENAMES.push({ old, new: card.id, version: '0.2.0' });
   aliases(dir, true);
   const after = surface([card], dir);
   compare(before, after, '0.2.0');
@@ -84,7 +84,7 @@ test('an old import, implicit argument, hint, ruleset, search and address surviv
   assert.deepEqual(readJson(join(dir, `api/v1/lemma/${slug(card.id)}.json`)), show(card.id));
   write('src/Former.antt', '');
   assert.throws(() => surface([card], dir), /antt check/);
-  renames.pop();
+  RENAMES.pop();
   assert.throws(() => compare(before, surface([card], dir), '0.2.0'), /Removed/);
   const retired = surface([card], dir);
   assert.throws(() => compare(after, retired, '0.2.1'), /Removed/);
@@ -92,12 +92,12 @@ test('an old import, implicit argument, hint, ruleset, search and address surviv
 });
 
 test('only a usable Powers re-export preserves the external import', (t) => {
-  const saved = renames.splice(0);
-  t.after(() => renames.splice(0, renames.length, ...saved));
+  const saved = RENAMES.splice(0);
+  t.after(() => RENAMES.splice(0, RENAMES.length, ...saved));
   const dir = mkdtempSync(join(tmpdir(), 'powers-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   mkdirSync(join(dir, 'src'));
-  const std = join(checkout, 'antt/lib');
+  const std = join(CHECKOUT, 'antt/lib');
   writeFileSync(
     join(dir, 'antt-project.json'),
     JSON.stringify({
@@ -119,7 +119,7 @@ test('only a usable Powers re-export preserves the external import', (t) => {
   );
   const path = join(dir, 'src/Powers.antt');
   const line = 'pub from rattle_lemmas.Exponent use exp256 as pow256';
-  renames.push({
+  RENAMES.push({
     old: 'rattle_lemmas.Powers.pow256',
     new: 'rattle_lemmas.Exponent.exp256',
     version: '0.1.2',

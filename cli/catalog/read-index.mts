@@ -1,8 +1,8 @@
 import { join } from 'node:path';
-import { readJson, root } from '../paths.mts';
+import { ROOT, readJson } from '../paths.mts';
 import { type Application, isFamily, isUpstream, Kind, type Lemma } from './card.mts';
 import { RecordError, readRecords } from './jsonl.mts';
-import { retirementSnapshot, retirementsPath } from './retirements.mts';
+import { RETIREMENTS_PATH, retirementsSchema } from './retirements.mts';
 
 // Stable ranking breaks ties in the original scan order, even across areas.
 function scanOrder(a: Lemma, b: Lemma): number {
@@ -20,7 +20,7 @@ function scanOrder(a: Lemma, b: Lemma): number {
 
 export function readIndex(area?: string): Lemma[] {
   const retired = new Set(
-    retirementSnapshot.parse(readJson(retirementsPath)).map((r) => r.fingerprint),
+    retirementsSchema.parse(readJson(RETIREMENTS_PATH)).map((r) => r.fingerprint),
   );
   const cards = readAllCards(area);
   if (retired.size === 0) return cards;
@@ -74,7 +74,7 @@ function validCard(card: Lemma | Application): boolean {
 
 // Audits and discovery still need the complete checked evidence.
 export function readAllCards(area?: string): Lemma[] {
-  const directory = join(root, 'data/index');
+  const directory = join(ROOT, 'data/index');
   const areas = readJson<Record<string, number>>(join(directory, 'areas.json'));
   const seen = new Set<string>();
   function readArea(name: string) {

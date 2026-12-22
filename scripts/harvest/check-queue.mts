@@ -1,6 +1,6 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { root } from '../../cli/paths.mts';
+import { ROOT } from '../../cli/paths.mts';
 import { git, recordAdditions } from './append-only.mts';
 import { readQueue } from './review.mts';
 
@@ -41,7 +41,7 @@ function check(revision: string) {
   }
 }
 
-const index = join(root, 'data/index');
+const index = join(ROOT, 'data/index');
 const metadata = ['areas.json', 'counts.json', 'projects.json', 'reexports.json'];
 const oldAreas = existsSync(index)
   ? readdirSync(index).filter((f) => f.endsWith('.json') && !metadata.includes(f))
@@ -53,7 +53,7 @@ for (const file of [
   'data/families.json',
   ...oldAreas.map((name) => `data/index/${name}`),
 ]) {
-  if (existsSync(join(root, file))) {
+  if (existsSync(join(ROOT, file))) {
     throw new Error(`Remove obsolete ${file}. Use ${file}l instead.`);
   }
 }

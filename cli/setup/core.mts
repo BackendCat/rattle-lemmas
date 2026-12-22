@@ -1,8 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { checkout, root } from '../paths.mts';
+import { CHECKOUT, ROOT } from '../paths.mts';
 
-export const vendor = join(root, 'src/Vendor');
+export const VENDOR_DIRECTORY = join(ROOT, 'src/Vendor');
 
 export function verifyVendor(directory: string, expected: Map<string, string>) {
   const missing = new Set(expected.keys());
@@ -36,7 +36,7 @@ function header(source: string, path: string) {
 
 // Like rattle/reference/mounts, expose only the closure of the definitions
 // standalone AnTT needs. Copy the actual declarations, including equations.
-export function extractCore(directory = checkout) {
+export function extractCore(directory = CHECKOUT) {
   const files = new Map<string, string>();
   const core = 'Rattle/core/specs/';
   files.set('Lib.antt', 'pub mod Rattle\npub mod RattleGenerated\n');

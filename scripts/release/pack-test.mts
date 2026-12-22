@@ -19,7 +19,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js';
 import type { Source } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
-import { checkout, readJson, root, upstream } from '../../cli/paths.mts';
+import { CHECKOUT, ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { auditInstalled } from '../checks/audit-consumers.mts';
 import { literalConsumers } from '../checks/literal.mts';
 import { checkParity } from '../checks/parity.mts';
@@ -31,8 +31,8 @@ import { checkReleasePins } from './release-pins.mts';
 const cwd = mkdtempSync(join(tmpdir(), 'rattle-lemmas-pack-'));
 const bin = join(cwd, 'node_modules/.bin/rattle-lemmas');
 const installed = join(cwd, 'node_modules/rattle-lemmas');
-const antt = join(checkout, 'antt/target/release/antt');
-const std = join(checkout, 'antt/lib');
+const antt = join(CHECKOUT, 'antt/target/release/antt');
+const std = join(CHECKOUT, 'antt/lib');
 const toolchain = { std, native: join(std, 'native') };
 const client = new Client({ name: 'pack-test', version: '1' });
 
@@ -63,10 +63,10 @@ function checkConsumer(guide: Record<string, unknown>, source: string) {
 
 try {
   console.log('Testing tarball in', cwd);
-  mkdirSync(join(root, 'dist'), { recursive: true });
-  writeFileSync(join(root, 'dist/stale.mjs'), '');
+  mkdirSync(join(ROOT, 'dist'), { recursive: true });
+  writeFileSync(join(ROOT, 'dist/stale.mjs'), '');
   execFileSync('npm', ['pack', '--pack-destination', cwd, '--loglevel=error'], {
-    cwd: root,
+    cwd: ROOT,
     stdio: 'inherit',
   });
   const archives = readdirSync(cwd).filter((name) => name.endsWith('.tgz'));
@@ -101,12 +101,12 @@ try {
   ]) {
     const files =
       path === 'src' || path === 'skill'
-        ? readdirSync(join(root, path), { recursive: true, withFileTypes: true })
+        ? readdirSync(join(ROOT, path), { recursive: true, withFileTypes: true })
             .filter((entry) => entry.isFile())
-            .map((entry) => relative(root, join(entry.parentPath, entry.name)))
+            .map((entry) => relative(ROOT, join(entry.parentPath, entry.name)))
         : [path];
     for (const file of files) {
-      assert.deepEqual(readFileSync(join(installed, file)), readFileSync(join(root, file)));
+      assert.deepEqual(readFileSync(join(installed, file)), readFileSync(join(ROOT, file)));
     }
   }
   // Mirror the public index. Only the root std and native mounts are rewritten.
@@ -188,8 +188,8 @@ try {
     'npm install rattle-lemmas@' +
       readJson<{ version: string }>(join(installed, 'package.json')).version,
   );
-  assert.ok(steps[1].includes(upstream));
-  symlinkSync(checkout, join(cwd, 'rattle'), 'dir');
+  assert.ok(steps[1].includes(UPSTREAM));
+  symlinkSync(CHECKOUT, join(cwd, 'rattle'), 'dir');
   assert.equal(steps[2], 'npx -y rattle-lemmas setup rattle');
   execFileSync('sh', ['-c', steps[2]], { cwd });
   auditInstalled(cwd, guides);

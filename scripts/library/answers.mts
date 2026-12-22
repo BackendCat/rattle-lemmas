@@ -10,10 +10,10 @@ import {
   type Upstream,
 } from '../../cli/catalog/card.mts';
 import { renamed } from '../../cli/catalog/renames.mts';
-import { readJson, root, upstream } from '../../cli/paths.mts';
-import { example, upstreamSource } from '../../cli/show/output.mts';
+import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
+import { exampleFile, upstreamSource } from '../../cli/show/output.mts';
 import { FamilyStatus, type Queued } from '../harvest/candidates.mts';
-import { permissive } from '../harvest/licence.mts';
+import { PERMISSIVE } from '../harvest/licence.mts';
 import { reviewedAnswers } from '../harvest/review.mts';
 import { definitions, harvest } from '../index/declarations.mts';
 import { areaOf } from '../index/index-ecosystem.mts';
@@ -111,7 +111,7 @@ export function answerCard(row: Queued, targets: Map<string, Registry | Upstream
     !answer ||
     !statement ||
     /[\r\n]/.test(statement) ||
-    !permissive.has(source.licence ?? '') ||
+    !PERMISSIVE.has(source.licence ?? '') ||
     owners < 2 ||
     owners !== ownerCount(sources)
   ) {
@@ -134,7 +134,7 @@ export function answerCard(row: Queued, targets: Map<string, Registry | Upstream
     name,
     area: areaOf(fact.names),
     ...fact,
-    rattle: upstream,
+    rattle: UPSTREAM,
     sources,
     also_proved_by: owners,
     checked: true,
@@ -169,7 +169,7 @@ export function answerCard(row: Queued, targets: Map<string, Registry | Upstream
 }
 
 export function scratchModule(card: Answer) {
-  const text = `${example(card)}\n`;
+  const text = `${exampleFile(card)}\n`;
   const heads = harvest(text);
   if (heads.length !== 1 || heads[0].statement !== card.statement) {
     throw new Error(`Changed probe for ${card.name}`);
@@ -211,12 +211,12 @@ export function assignTacticIds(
   }
 }
 
-export function checkedAnswers(declarations: Upstream[], registry: Registry[], library = root) {
+export function checkedAnswers(declarations: Upstream[], registry: Registry[], library = ROOT) {
   const targets = new Map([...declarations, ...registry].map((card) => [card.id, card]));
   const standalone = new Map<string, string>();
   const local = new Map<string, string>();
   const cards = reviewedAnswers().map((row) => answerCard(row, targets));
-  const replacements = readJson<Record<string, Recipe>>(join(root, 'data/replacements.json'));
+  const replacements = readJson<Record<string, Recipe>>(join(ROOT, 'data/replacements.json'));
   for (const [id, recipe] of Object.entries(replacements)) {
     const original = targets.get(id);
     if (original?.kind !== Kind.RATTLE_PRIVATE) {
@@ -271,7 +271,7 @@ export function checkedAnswers(declarations: Upstream[], registry: Registry[], l
     if (standalone.has(name) || local.has(name)) throw new Error(`Duplicate answer ${card.name}`);
     (card.kind === Kind.RATTLE_LEMMAS ? local : standalone).set(name, scratchModule(card));
   }
-  assignTacticIds(cards, readJson(join(root, 'public.json')));
+  assignTacticIds(cards, readJson(join(ROOT, 'public.json')));
   checkAnswers(standalone, false);
   checkAnswers(local, true, library);
   return cards;

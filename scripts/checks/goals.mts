@@ -1,7 +1,7 @@
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { createPlanner, searchError } from '../../cli/query/plan.mts';
 import { transliterate } from '../../cli/query/spelling.mts';
-import { arrow, depthChange, NormalForm, normalize, tokens } from '../../cli/query/syntax.mts';
+import { ARROW, depthChange, NormalForm, normalize, tokens } from '../../cli/query/syntax.mts';
 import { createSearch } from '../../cli/search/search.mts';
 
 // Split only top-level arrows. Preserve each goal's original notation.
@@ -11,7 +11,7 @@ function parts(statement: string) {
   const parts: string[] = [];
   for (let i = 0; i < statement.length; i++) {
     depth += depthChange(statement[i]);
-    if (!depth && statement[i] === arrow) {
+    if (!depth && statement[i] === ARROW) {
       parts.push(statement.slice(start, i).trim());
       start = i + 1;
     }

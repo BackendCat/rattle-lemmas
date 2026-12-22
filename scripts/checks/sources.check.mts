@@ -5,7 +5,7 @@ import { join, relative } from 'node:path';
 import test from 'node:test';
 import { isUpstream, Kind } from '../../cli/catalog/card.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
-import { checkout, readJson, root, upstream } from '../../cli/paths.mts';
+import { CHECKOUT, ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { createShow } from '../../cli/show/show.mts';
 import { type Head, harvest, stripComments } from '../index/declarations.mts';
 import { record } from './results.mts';
@@ -14,12 +14,12 @@ import { record } from './results.mts';
 // necessarily what GitHub will show at the printed link.
 function pinnedFiles(paths: Set<string>) {
   const review = readJson<{ upstream: string; files: Record<string, string> }>(
-    join(root, 'data/upstream-licences.json'),
+    join(ROOT, 'data/upstream-licences.json'),
   );
-  assert.equal(review.upstream, upstream);
-  const input = [...paths].map((path) => `${upstream}:${path}\n`).join('');
+  assert.equal(review.upstream, UPSTREAM);
+  const input = [...paths].map((path) => `${UPSTREAM}:${path}\n`).join('');
   const bytes = execFileSync('git', ['cat-file', '--batch'], {
-    cwd: checkout,
+    cwd: CHECKOUT,
     input,
     maxBuffer: 64 << 20,
   });
@@ -53,7 +53,7 @@ test('source lines point into pinned blobs including third-party ports', () => {
     show('std.List.append_inj')!.sources[0].path,
     'antt/third_party/lean4/lib/src/List.antt',
   );
-  const directory = realpathSync(checkout);
+  const directory = realpathSync(CHECKOUT);
   const declarations = cards.filter((card) => isUpstream(card));
   const paths = new Map(
     declarations.map((card) => [
@@ -71,7 +71,7 @@ test('source lines point into pinned blobs including third-party ports', () => {
     const source = item.sources[0];
     assert.deepEqual(
       source,
-      { repo: 'anthropics/rattle', commit: upstream, path, line: card.line, licence },
+      { repo: 'anthropics/rattle', commit: UPSTREAM, path, line: card.line, licence },
       card.id,
     );
     const head = heads.get(source.line);

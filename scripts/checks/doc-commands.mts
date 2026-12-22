@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { ToolName } from '../../cli/mcp/server.mts';
-import { checkout } from '../../cli/paths.mts';
+import { CHECKOUT } from '../../cli/paths.mts';
 import { shell } from '../../cli/show/shell.mts';
 
 // Shell examples and inline invocations, in reading order. Bazel's bash
@@ -38,7 +38,7 @@ export async function checkDocs(
   const snippets = [...using.matchAll(/^```antt\n([\s\S]*?)^```$/gm)].map((match) => match[1]);
   const src = join(cwd, 'src');
   mkdirSync(src);
-  const std = join(checkout, 'antt/lib');
+  const std = join(CHECKOUT, 'antt/lib');
   const mounts = { std, native: join(std, 'native') };
   function project(settings: object, text: string) {
     writeFileSync(join(cwd, 'antt-project.json'), JSON.stringify({ name: 'app', ...settings }));

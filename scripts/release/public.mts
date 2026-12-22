@@ -6,14 +6,14 @@ import { join } from 'node:path';
 import { isFamily, isUpstream, Kind, type Lemma } from '../../cli/catalog/card.mts';
 import { readRecords } from '../../cli/catalog/jsonl.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
-import { notice, renames } from '../../cli/catalog/renames.mts';
-import { commands, exits, flags } from '../../cli/commands/options.mts';
-import { tools } from '../../cli/mcp/server.mts';
-import { readJson, release, root } from '../../cli/paths.mts';
-import { maxDepth, maxIdentifier, maxQuery, modes } from '../../cli/query/plan.mts';
-import { searchOutput } from '../../cli/search/reply.mts';
+import { RENAMES, renameNotice } from '../../cli/catalog/renames.mts';
+import { COMMANDS, EXIT_MEANINGS, FLAGS } from '../../cli/commands/options.mts';
+import { TOOLS } from '../../cli/mcp/server.mts';
+import { RELEASE, ROOT, readJson } from '../../cli/paths.mts';
+import { MAX_ID_LENGTH, MAX_NESTING, MAX_QUERY_LENGTH, MODES } from '../../cli/query/plan.mts';
+import { searchReply } from '../../cli/search/reply.mts';
 import { createResolver } from '../../cli/search/resolve.mts';
-import { result } from '../../cli/show/output.mts';
+import { searchResult } from '../../cli/show/output.mts';
 import { createShow } from '../../cli/show/show.mts';
 import { checkImports } from '../checks/antt.mts';
 import { record } from '../checks/results.mts';
@@ -40,7 +40,7 @@ type Surface = Record<
 >;
 
 export function aliases(directory: string, write = false) {
-  for (const r of renames) {
+  for (const r of RENAMES) {
     const [, area, old] = r.old.split('.');
     const [, target, name] = r.new.split('.');
     assert.match(r.old, /^rattle_lemmas\.\w+\.[^.\s]+$/);
@@ -166,10 +166,10 @@ function outputs() {
   ];
   const show = createShow(cards, { native: { mounts: { std: 'std' }, axioms: ['choice'] } });
   const resolve = createResolver(cards);
-  observe('find', searchOutput(release, {}, [], 'No results'));
+  observe('find', searchReply(RELEASE, {}, [], 'No results'));
   for (const card of cards) {
     const resolved = resolve(card);
-    const alias = notice(
+    const alias = renameNotice(
       card.id === 'library' ? { old: 'old', new: card.id, version: '0.1.1' } : undefined,
     );
     observe('show', { ...show(card.id), ...alias });
@@ -179,8 +179,12 @@ function outputs() {
       { names: ['a'] },
       { statement: 'Nat' },
     ]) {
-      const hit = result({ ...card, match: input.names ? 'names' : 'exact' }, input, resolved);
-      observe('find', searchOutput(release, input, [{ ...hit, ...alias }]));
+      const hit = searchResult(
+        { ...card, match: input.names ? 'names' : 'exact' },
+        input,
+        resolved,
+      );
+      observe('find', searchReply(RELEASE, input, [{ ...hit, ...alias }]));
     }
   }
   // Read the files that ship, including any transformations at write time.
@@ -233,7 +237,7 @@ function exportsOf(api: Surface, path: string, prefix = 'rattle_lemmas') {
   }
 }
 
-export function surface(cards: Lemma[], directory = root): Surface {
+export function surface(cards: Lemma[], directory = ROOT): Surface {
   aliases(directory);
   const api: Surface = {
     modules: {},
@@ -249,16 +253,20 @@ export function surface(cards: Lemma[], directory = root): Surface {
     },
     commands: {},
     flags: {},
-    exits: Object.fromEntries(exits.entries()),
+    exits: Object.fromEntries(EXIT_MEANINGS.entries()),
     mcp: {},
     json: outputs(),
-    choices: { '--as': modes.join('|') },
-    limits: { query: String(maxQuery), id: String(maxIdentifier), depth: String(maxDepth) },
+    choices: { '--as': MODES.join('|') },
+    limits: {
+      query: String(MAX_QUERY_LENGTH),
+      id: String(MAX_ID_LENGTH),
+      depth: String(MAX_NESTING),
+    },
   };
   exportsOf(api, join(directory, 'src'));
-  for (const { name } of commands) api.commands[name] = name;
-  for (const { name, flag, scopes } of flags) api.flags[name] = [flag, ...scopes].join(' ');
-  for (const { name, inputSchema } of tools) {
+  for (const { name } of COMMANDS) api.commands[name] = name;
+  for (const { name, flag, scopes } of FLAGS) api.flags[name] = [flag, ...scopes].join(' ');
+  for (const { name, inputSchema } of TOOLS) {
     api.mcp[name] = inputSchema.type;
     for (const [field, schema] of Object.entries(inputSchema.properties!)) {
       const {
@@ -285,7 +293,7 @@ export function surface(cards: Lemma[], directory = root): Surface {
     statements[card.id] = card.statement;
     api.definitions[card.id] = JSON.stringify(card.names);
   }
-  for (const r of renames) {
+  for (const r of RENAMES) {
     assert.ok(api.modules[r.old.slice(0, r.old.lastIndexOf('.'))], `Unexported alias ${r.old}`);
     assert.ok(api.lemmas[r.new] && !api.lemmas[r.old], `Invalid rename ${r.old}`);
     api.lemmas[r.old] = api.lemmas[r.new];
@@ -352,9 +360,9 @@ export function compare(before: Surface, after: Surface, version: string) {
 
 export function checkPublic() {
   const api = surface(readAllCards());
-  const snapshot = readJson<Surface>(join(root, 'public.json'));
+  const snapshot = readJson<Surface>(join(ROOT, 'public.json'));
   assert.deepEqual(api, snapshot, 'Stale public.json. Run npm run regenerate');
-  const git = (...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8' });
+  const git = (...args: string[]) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' });
   const last = git('tag', '--merged', 'HEAD', '--sort=-version:refname')
     .split('\n')
     .find(
@@ -364,7 +372,7 @@ export function checkPublic() {
         `refs/tags/${tag}` !== process.env.GITHUB_REF,
     );
   if (last) {
-    compare(JSON.parse(git('show', `${last}:public.json`)), api, release.version);
+    compare(JSON.parse(git('show', `${last}:public.json`)), api, RELEASE.version);
     console.log('Compatible with', last);
   } else {
     console.log('No published baseline yet. Compatibility checks start with 0.1.1.');
@@ -379,5 +387,5 @@ export function checkPublic() {
 }
 
 if (import.meta.main) {
-  writeFileSync(join(root, 'public.json'), `${JSON.stringify(surface(readAllCards()), null, 2)}\n`);
+  writeFileSync(join(ROOT, 'public.json'), `${JSON.stringify(surface(readAllCards()), null, 2)}\n`);
 }

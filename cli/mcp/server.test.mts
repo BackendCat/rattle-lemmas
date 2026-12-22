@@ -11,15 +11,15 @@ import { writeAreas } from '../../scripts/index/index-files.mts';
 import { linkPromotions } from '../../scripts/library/registry.mts';
 import { isFamily, Kind } from '../catalog/card.mts';
 import { readAllCards } from '../catalog/read-index.mts';
-import { root } from '../paths.mts';
+import { ROOT } from '../paths.mts';
 
 function fixture(t: TestContext) {
   const cwd = mkdtempSync(join(tmpdir(), 'registry-guide-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   for (const path of ['cli', 'package.json', 'UPSTREAM', 'antt-project.json']) {
-    cpSync(join(root, path), join(cwd, path), { recursive: true });
+    cpSync(join(ROOT, path), join(cwd, path), { recursive: true });
   }
-  symlinkSync(join(root, 'node_modules'), join(cwd, 'node_modules'), 'dir');
+  symlinkSync(join(ROOT, 'node_modules'), join(cwd, 'node_modules'), 'dir');
   mkdirSync(join(cwd, 'data'));
   writeFileSync(join(cwd, 'data/review-retirements.json'), '[]');
   return cwd;
@@ -27,12 +27,12 @@ function fixture(t: TestContext) {
 
 test('the stdio server finds, identifies and explains how to import a lemma', async (t) => {
   const cwd = fixture(t);
-  symlinkSync(join(root, 'data/index'), join(cwd, 'data/index'), 'dir');
+  symlinkSync(join(ROOT, 'data/index'), join(cwd, 'data/index'), 'dir');
   const client = new Client({ name: 'rattle-lemmas-test', version: '1.0.0' });
   t.after(() => client.close());
   await client.connect(
     new StdioClientTransport({
-      command: join(root, 'node_modules/.bin/tsx'),
+      command: join(ROOT, 'node_modules/.bin/tsx'),
       args: [join(cwd, 'cli/cli.mts'), 'mcp'],
       cwd: tmpdir(),
     }),
@@ -124,8 +124,8 @@ test('promotion redirects the original unresolved id and retains its sources', a
   linkPromotions([original], [promoted]);
   const cwd = fixture(t);
   mkdirSync(join(cwd, 'data/index'));
-  cpSync(join(root, 'data/index/projects.json'), join(cwd, 'data/index/projects.json'));
-  cpSync(join(root, 'data/index/reexports.json'), join(cwd, 'data/index/reexports.json'));
+  cpSync(join(ROOT, 'data/index/projects.json'), join(cwd, 'data/index/projects.json'));
+  cpSync(join(ROOT, 'data/index/reexports.json'), join(cwd, 'data/index/reexports.json'));
   writeAreas(join(cwd, 'data/index'), [
     ['Prelude', [original, promoted].map((c) => ({ ...c, area: 'Prelude' }))],
   ]);

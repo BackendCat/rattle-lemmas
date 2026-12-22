@@ -1,89 +1,184 @@
-import { arrow, depthChange, mentioned, NormalForm, normalize } from '../query/syntax.mts';
+/**
+ * The shape of a statement: what is left when variable names, binder grouping and notation
+ * no longer matter. Two statements are compared by their shapes in `closeness.mts`.
+ * @module
+ */
 
-const equality = '\u2261';
-const iff = '\u2194';
-const aliases = new Map([
+import { ARROW, depthChange, mentioned, NormalForm, normalize } from '../query/syntax.mts';
+
+const EQUALS = '\u2261';
+const DIFFERS = '\u2262';
+const NOT = '\u00ac';
+const EMPTY_TYPE = '\u22a5';
+const EQUIVALENT = '\u2194';
+
+/** Reorienting equations doubles the variants of a statement, so long chains stop here. */
+const MAX_ORIENTATIONS = 16;
+
+/** Constructors that people write in two ways, by the spelling used for comparison. */
+const CONSTRUCTOR_NAMES: ReadonlyMap<string, string> = new Map([
   ['Some', 'some'],
   ['None', 'none'],
   ['zero', '0'],
 ]);
 
-export type Shape = ReturnType<typeof describe>;
+/** A proposition as words. Variables are written `$1`, `$2` and so on. */
+type Words = readonly string[];
 
-export function shortName(name: string): string {
-  if (name.startsWith('$')) return name;
-  const last = name.split('.').at(-1) || name;
-  return aliases.get(last) ?? last;
+/** A statement in several readings, each more tolerant than the one before. */
+export interface Shape {
+  /** The whole statement with numbered variables, binders included. */
+  readonly text: string;
+
+  /** Premises and conclusion, however their binders are grouped. */
+  readonly pattern: string;
+
+  /** The same for either orientation of every equation. */
+  readonly mirrored: string;
+
+  /** The same for any order of the premises. */
+  readonly reordered: string;
+
+  /** The same without parentheses. */
+  readonly flat: string;
+
+  /** For an equivalence, `mirrored` of each implication it proves. */
+  readonly directions: readonly string[];
+
+  /** The conclusion alone, for lemmas that prove the same fact from other premises. */
+  readonly conclusion: string;
+
+  /** Short names of the definitions in premises and conclusion. */
+  readonly names: ReadonlySet<string>;
+
+  /** Short names of all definitions, including those in the types of binders. */
+  readonly types: ReadonlySet<string>;
+
+  /** The names as written, where the module can still tell two definitions apart. */
+  readonly references: readonly string[];
+
+  /** Premises and conclusion word by word, for matching holes and free variables. */
+  readonly words: Words;
+
+  /** The conclusion word by word. */
+  readonly conclusionWords: Words;
+
+  readonly hasPremises: boolean;
 }
 
-function splitAt(words: string[], token: string): string[][] {
+/**
+ * Reads the shape of a statement in AnTT spelling.
+ *
+ * @param vocabulary - Definitions of the index. Other names never count as shared vocabulary.
+ * @param isQuery - A pasted goal can project a field from a free variable, as in `item.length`.
+ */
+export function describe(
+  statement: string,
+  vocabulary?: ReadonlySet<string>,
+  isQuery = false,
+): Shape {
+  const words = normalize(statement, NormalForm.SEARCH);
+  const parts = propositions(words);
+  const premises = parts.slice(0, -1);
+  const conclusion = parts.at(-1) ?? [];
+
+  const references = mentioned(words).filter((name) => isKnown(name, vocabulary));
+  const types = new Set(references.map(shortName));
+  const names = new Set(mentioned(parts.flat()).filter((name) => types.has(name)));
+  const terms = isQuery ? withFreeProjections(words, vocabulary) : parts;
+
+  return {
+    text: words.join(' '),
+    pattern: pattern(parts),
+    mirrored: mirrored(parts),
+    reordered: pattern([conclusion, ...inFixedOrder(premises)]),
+    flat: pattern(parts.map(withoutParentheses)),
+    directions: directions(premises, conclusion),
+    conclusion: pattern([conclusion]),
+    names,
+    types,
+    references: references.filter((name) => names.has(shortName(name))),
+    words: terms.flatMap((part, i) => (i === 0 ? part : [ARROW, ...part])),
+    conclusionWords: conclusion,
+    hasPremises: premises.length > 0,
+  };
+}
+
+/** The last component of a name, with one spelling for each constructor. */
+export function shortName(name: string): string {
+  if (name.startsWith('$')) return name;
+
+  const last = name.split('.').at(-1) || name;
+  return CONSTRUCTOR_NAMES.get(last) ?? last;
+}
+
+/**
+ * Checks qualification before shortening. A projection or an unknown module can have
+ * the same last component as an indexed definition.
+ */
+function isKnown(name: string, vocabulary?: ReadonlySet<string>): boolean {
+  if (!vocabulary) return true;
+  return vocabulary.has(name.includes('.') ? name : shortName(name));
+}
+
+/** Splits a statement into premises and a conclusion, leaving out what only binds names. */
+function propositions(words: Words): Words[] {
+  const parts = splitAt(words, ARROW)
+    .filter((part) => !isBinder(part))
+    .map(canonical);
+  const premise = parts.at(-2);
+  const conclusion = parts.at(-1);
+  if (!premise || conclusion?.join(' ') !== EMPTY_TYPE || !isEquation(premise)) return parts;
+
+  // An equation that implies the empty type is an inequality.
+  const inequality = premise.map((word) => (word === EQUALS ? DIFFERS : word));
+  return [...parts.slice(0, -2), inequality];
+}
+
+/** Splits at a word outside all brackets. */
+function splitAt(words: Words, separator: string): Words[] {
+  const parts: Words[] = [];
   let depth = 0;
   let start = 0;
-  const parts: string[][] = [];
+
   for (const [i, word] of words.entries()) {
     depth += depthChange(word);
-    if (depth === 0 && word === token) {
+    if (depth === 0 && word === separator) {
       parts.push(words.slice(start, i));
       start = i + 1;
     }
   }
+
   parts.push(words.slice(start));
   return parts;
 }
 
-// Only strip parentheses enclosing the entire term.
-function strip(words: string[]): string[] {
-  let term = words;
-  while (term[0] === '(' && term.at(-1) === ')' && closesLast(term)) term = term.slice(1, -1);
-  return term;
-}
-
-function closesLast(words: string[]): boolean {
+/** Whether a part consists of binder groups such as `(x y : A)` or `{l}`. */
+function isBinder(words: Words): boolean {
   let depth = 0;
-  for (const word of words.slice(0, -1)) {
-    depth += depthChange(word);
-    if (depth === 0) return false;
-  }
-  return true;
-}
-
-// Parameter lists constrain the types but are not separate hypotheses.
-function parameter(words: string[]): boolean {
   let start = 0;
-  let depth = 0;
+
   for (const [i, word] of words.entries()) {
     if (depth === 0 && depthChange(word) !== 1) return false;
     depth += depthChange(word);
-    if (depth === 0) {
-      const group = words.slice(start + 1, i);
-      if (!group[0]?.startsWith('$')) return false;
-      if (!group.includes(':') && words[start] !== '{') return false;
-      start = i + 1;
-    }
+    if (depth > 0) continue;
+
+    if (!bindsNames(words.slice(start, i))) return false;
+    start = i + 1;
   }
+
   return depth === 0;
 }
 
-// Path T a b spells out the type that infix equality leaves implicit.
-function expandPath(words: string[]): string[] {
-  const negated = words[0] === '\u00ac';
-  const start = negated ? 1 : 0;
-  if (words[start] !== 'Path') return words;
-  const args: string[][] = [];
-  let depth = 0;
-  for (const word of words.slice(start + 1)) {
-    if (!depth) args.push([]);
-    args.at(-1)!.push(word);
-    depth += depthChange(word);
-  }
-  if (args.length !== 3) return words;
-  return [...strip(args[1]), negated ? '\u2262' : equality, ...strip(args[2])];
+/** A group binds variables, and only braces may leave out their type. */
+function bindsNames([bracket, ...group]: Words): boolean {
+  const hasType = group.includes(':');
+  return Boolean(group[0]?.startsWith('$')) && (hasType || bracket === '{');
 }
 
-// The scan treats constructor notation and simple successor forms alike.
-function canonical(words: string[]): string[] {
-  // Negation can also be written as an implication to the empty type.
-  const text = strip(words)
+/** Rewrites notation that has a longer or shorter form with the same meaning. */
+function canonical(words: Words): Words {
+  const text = withoutOuterParentheses(words)
     .map(shortName)
     .join(' ')
     .replace(/\( suc (\S+) \)/g, '( $1 + 1 )')
@@ -93,104 +188,108 @@ function canonical(words: string[]): string[] {
   return expandPath(text.split(' '));
 }
 
-function propositions(words: string[]): string[][] {
-  const parts = splitAt(words, arrow)
-    .filter((part) => !parameter(part))
-    .map(canonical);
-  const premise = parts.at(-2);
-  if (premise && parts.at(-1)?.join(' ') === '\u22a5' && splitAt(premise, equality).length === 2) {
-    parts.splice(
-      -2,
-      2,
-      premise.map((w) => (w === equality ? '\u2262' : w)),
-    );
-  }
-  return parts;
+/** Writes `Path T a b` as the infix equation, which leaves the type implicit. */
+function expandPath(words: Words): Words {
+  const isNegated = words[0] === NOT;
+  const [head, ...rest] = isNegated ? words.slice(1) : words;
+  const operands = head === 'Path' ? splitOperands(rest) : [];
+  if (operands.length !== 3) return words;
+
+  const [, left, right] = operands.map(withoutOuterParentheses);
+  return [...left, isNegated ? DIFFERS : EQUALS, ...right];
 }
 
-// Either orientation of an equality can be used with symmetry.
-function orientations(part: string[]): string[][] {
-  const sides = splitAt(part, equality);
-  if (sides.length !== 2) return [part];
-  const [a, b] = sides.map(strip);
+/** Splits an application into operands, each a word or a bracketed group. */
+function splitOperands(words: Words): Words[] {
+  const operands: string[][] = [];
+  let depth = 0;
+
+  for (const word of words) {
+    if (depth === 0) operands.push([]);
+    operands.at(-1)?.push(word);
+    depth += depthChange(word);
+  }
+
+  return operands;
+}
+
+function withoutOuterParentheses(words: Words): Words {
+  let term = words;
+  while (isParenthesized(term)) term = term.slice(1, -1);
+  return term;
+}
+
+/** Whether the first parenthesis closes at the very end, unlike in `(a) + (b)`. */
+function isParenthesized(words: Words): boolean {
+  if (words[0] !== '(' || words.at(-1) !== ')') return false;
+
+  let depth = 0;
+  return words.slice(0, -1).every((word) => {
+    depth += depthChange(word);
+    return depth > 0;
+  });
+}
+
+function withoutParentheses(words: Words): Words {
+  return words.filter((word) => word !== '(' && word !== ')');
+}
+
+/** Numbers variables by first use, independently of how the statement binds them. */
+function pattern(parts: readonly Words[]): string {
+  const numbers = new Map<string, number>();
+
+  function numbered(word: string): string {
+    if (!word.startsWith('$')) return word;
+    if (!numbers.has(word)) numbers.set(word, numbers.size);
+    return `$${numbers.get(word)}`;
+  }
+
+  return parts.map((part) => part.map(numbered).join(' ')).join(` ${ARROW} `);
+}
+
+/** One representative for all orientations of the equations. */
+function mirrored(parts: readonly Words[]): string {
+  let variants: Words[][] = [[]];
+  for (const part of parts) {
+    const options = variants.length < MAX_ORIENTATIONS ? orientations(part) : [part];
+    variants = variants.flatMap((variant) => options.map((option) => [...variant, option]));
+  }
+
+  return variants.map(pattern).sort()[0];
+}
+
+function orientations(part: Words): Words[] {
+  if (!isEquation(part)) return [part];
+
+  const [left, right] = splitAt(part, EQUALS).map(withoutOuterParentheses);
   return [
-    [...a, equality, ...b],
-    [...b, equality, ...a],
+    [...left, EQUALS, ...right],
+    [...right, EQUALS, ...left],
   ];
 }
 
-// Number variables by first use, independently of binder grouping and order.
-function pattern(parts: string[][]): string {
-  const variables = new Map<string, number>();
-  return parts
-    .map((part) =>
-      part
-        .map((word) => {
-          if (!word.startsWith('$')) return word;
-          if (!variables.has(word)) variables.set(word, variables.size);
-          return `$${variables.get(word)}`;
-        })
-        .join(' '),
-    )
-    .join(` ${arrow} `);
+function isEquation(part: Words): boolean {
+  return splitAt(part, EQUALS).length === 2;
 }
 
-function symmetric(parts: string[][]): string {
-  let choices: string[][][] = [[]];
-  for (const part of parts) {
-    // Bound the expansion for long chains of equality premises.
-    const options = choices.length < 16 ? orientations(part) : [part];
-    choices = choices.flatMap((prefix) => options.map((option) => [...prefix, option]));
-  }
-  return choices.map(pattern).sort()[0];
+/** An equivalence proves both directions, with any premises it already has. */
+function directions(premises: readonly Words[], conclusion: Words): string[] {
+  const sides = splitAt(conclusion, EQUIVALENT).map(canonical);
+  if (sides.length !== 2) return [];
+  return [sides, sides.toReversed()].map((pair) => mirrored([...premises, ...pair]));
 }
 
-export function describe(statement: string, known?: ReadonlySet<string>, query = false) {
-  const words = normalize(statement, NormalForm.SEARCH);
-  // Check qualification before shortening. A projection or an unknown
-  // module can have the same last component as an indexed definition.
-  const references = mentioned(words).filter(
-    (w) => !known || known.has(w.includes('.') ? w : shortName(w)),
-  );
-  const types = new Set(references.map(shortName));
-  const parts = propositions(words);
-  const names = new Set(mentioned(parts.flat()).filter((w) => types.has(w)));
-  const conclusion = parts.at(-1) ?? [];
-  // An equivalence proves both directions, with any existing premises.
-  const directions = splitAt(conclusion, iff).map(canonical);
-  const equivalent =
-    directions.length === 2
-      ? [directions, directions.toReversed()].map((pair) =>
-          symmetric([...parts.slice(0, -1), ...pair]),
-        )
-      : [];
-  // Preserve the conclusion when comparing differently ordered hypotheses.
-  const ordered = parts.slice(0, -1).sort((a, b) => pattern([a]).localeCompare(pattern([b])));
-  // Keep the base of a free projection for variable matching. A known
-  // qualified definition or a local module alias (List, N, Q, etc.)
-  // still uses the ordinary short-name comparison.
-  const projection = (word: string) =>
-    word.includes('.') && !/^[$\p{Lu}]/u.test(word) && !known?.has(word);
-  const terms =
-    query && words.some(projection)
-      ? propositions(words.map((w) => (projection(w) ? `$${w}` : w)))
-      : parts;
-  const body =
-    terms.length > 1 ? terms.flatMap((part, i) => (i ? [arrow, ...part] : part)) : (terms[0] ?? []);
-  return {
-    exact: words.join(' '),
-    pattern: pattern(parts),
-    reordered: pattern([conclusion, ...ordered]),
-    // A weaker match tolerates extra grouping around infix expressions.
-    flat: pattern(parts.map((part) => part.filter((w) => w !== '(' && w !== ')'))),
-    types,
-    symmetric: symmetric(parts),
-    equivalent,
-    names,
-    references: references.filter((w) => names.has(shortName(w))),
-    conclusion: pattern([conclusion]),
-    terms: conclusion,
-    body,
-    premises: parts.length > 1,
-  };
+/** Any fixed order will do, as long as it does not depend on how the premises were written. */
+function inFixedOrder(premises: readonly Words[]): Words[] {
+  return premises.toSorted((left, right) => pattern([left]).localeCompare(pattern([right])));
+}
+
+/**
+ * Marks the base of a free projection as a variable. A known definition and a module alias
+ * such as `List` or `N` keep the ordinary comparison by short name.
+ */
+function withFreeProjections(words: Words, vocabulary?: ReadonlySet<string>): Words[] {
+  const isFreeProjection = (word: string) =>
+    word.includes('.') && !/^[$\p{Lu}]/u.test(word) && !vocabulary?.has(word);
+  return propositions(words.map((word) => (isFreeProjection(word) ? `$${word}` : word)));
 }
