@@ -1,0 +1,22 @@
+-- Copyright 2026 Anthropic PBC
+-- SPDX-License-Identifier: Apache-2.0
+-- Extracted from rattle/library/core/specs/Text/Utf8.antt
+
+from Prim.Native.Nat use ℕ, ◌%◌, ◌+◌, ◌/◌, ◌<◌, ◌≤◌
+from native.Bool use ltb
+from std.Bool use cond
+from std.List use List, [], ◌++◌, ◌∷◌
+
+abbrev pub last_bits : ℕ → ℕ
+last_bits n = 0x80 + n % 0x40
+
+-- This means something only at a scalar value.
+abbrev pub encode : ℕ → List ℕ
+encode c = cond (ltb c 0x80) [ c ] (
+    cond (ltb c 0x800) [ 0xc0 + c / 0x40, last_bits c ] (
+      cond (ltb c 0x1_0000) [ 0xe0 + c / 0x1000, last_bits (c / 0x40), last_bits c ]
+        [ 0xf0 + c / 0x4_0000, last_bits (c / 0x1000), last_bits (c / 0x40), last_bits c ]))
+
+abbrev pub encode_all : List ℕ → List ℕ
+encode_all [] = []
+encode_all (c ∷ rest) = encode c ++ encode_all rest

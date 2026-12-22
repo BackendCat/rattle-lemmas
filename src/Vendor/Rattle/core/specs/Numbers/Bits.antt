@@ -1,0 +1,28 @@
+-- Copyright 2026 Anthropic PBC
+-- SPDX-License-Identifier: Apache-2.0
+-- Extracted from rattle/library/core/specs/Numbers/Bits.antt
+
+from Prim.Native.Nat use log2, suc, zero, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌^◌
+from native.List use length
+from std.List use List, [], ◌∷◌
+
+-- The low `count` bytes, the lowest first.
+abbrev pub little_endian : (count n : ℕ) → List ℕ
+little_endian zero _ = []
+little_endian (suc count) n = n % 256 ∷ little_endian count (n / 256)
+
+abbrev pub big_endian : (count n : ℕ) → List ℕ
+big_endian zero _ = []
+big_endian (suc count) n = n / 2 ^ (8 * count) % 256 ∷ big_endian count n
+
+abbrev pub of_little_endian : List ℕ → ℕ
+of_little_endian [] = 0
+of_little_endian (byte ∷ rest) = byte + 256 * of_little_endian rest
+
+abbrev pub of_big_endian : List ℕ → ℕ
+of_big_endian [] = 0
+of_big_endian (byte ∷ rest) = byte * 256 ^ length rest + of_big_endian rest
+
+abbrev pub count_ones : (width n : ℕ) → ℕ
+count_ones zero _ = 0
+count_ones (suc width) n = n / 2 ^ width % 2 + count_ones width n

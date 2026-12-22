@@ -4,6 +4,10 @@ Copyright 2026 BackendCat
 Parts of src/ adapt proofs and definitions from Rattle (https://github.com/anthropics/rattle),
 Copyright 2026 Anthropic PBC, licensed under Apache-2.0 (docs/Apache-2.0.txt).
 
+src/Vendor contains extracted core specs and generated Prelude re-exports
+from the Rattle revision below. Each extract names its upstream source.
+The module layout and imports are adapted for standalone AnTT.
+
 Proofs copied from community repositories keep an author line naming the repository,
 revision and path. Notices for MIT-licensed copies are in docs/MIT-notices.txt.
 

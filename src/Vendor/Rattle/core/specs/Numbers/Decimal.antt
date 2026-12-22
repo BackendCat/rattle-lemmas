@@ -1,0 +1,15 @@
+-- Copyright 2026 Anthropic PBC
+-- SPDX-License-Identifier: Apache-2.0
+-- Extracted from rattle/library/core/specs/Numbers/Decimal.antt
+
+from Prim.Native.Nat use suc, zero, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌≤◌
+from native.Bool use ltb
+from std.Bool use cond
+from std.List use List, [], ◌++◌, ◌∷◌
+
+abbrev pub digit : ℕ → ℕ
+digit n = 48 + n
+
+abbrev pub digits_within : (fuel n : ℕ) → List ℕ
+digits_within zero n = [ digit n ]
+digits_within (suc fuel) n = cond (ltb n 10) [] (digits_within fuel (n / 10)) ++ [ digit (n % 10) ]

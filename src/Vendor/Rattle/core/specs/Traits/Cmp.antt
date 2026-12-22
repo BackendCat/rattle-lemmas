@@ -1,0 +1,18 @@
+-- Copyright 2026 Anthropic PBC
+-- SPDX-License-Identifier: Apache-2.0
+-- Extracted from rattle/library/core/specs/Traits/Cmp.antt
+
+from Prim.Native.Nat use ℕ, ◌<◌
+from native.Bool use ltb
+from std.Bool use Bool, cond, false, not, true, ◌&&◌
+
+pub data Ordering : Type 0 where
+  Less : Ordering
+  Equal : Ordering
+  Greater : Ordering
+
+abbrev pub by_tests : (is_less is_greater : Bool) → Ordering
+by_tests is_less is_greater = cond is_less Less (cond is_greater Greater Equal)
+
+abbrev pub nat_cmp : ℕ → ℕ → Ordering
+nat_cmp x y = by_tests (ltb x y) (ltb y x)

@@ -1,0 +1,12 @@
+-- Copyright 2026 Anthropic PBC
+-- SPDX-License-Identifier: Apache-2.0
+-- Extracted from rattle/logic/generated/src/Prelude.antt
+pub from Prim.Native.Nat use
+    bit_and, bit_or, bit_xor, max, min, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌^◌, ◌≤◌
+pub from native.Bool use eqb, leb, ltb
+pub from native.List use drop, length, take
+pub from std.Bool use Bool, cond, false, not, true, ◌&&◌, ◌||◌
+pub from std.List use List, [], ◌++◌, ◌∷◌
+pub from std.Logic use Lift, inl, inr, ◌↔◌, ◌≢◌, ◌⊎◌
+pub from std.Option use Option, none as None, some as Some
+pub from std.Path use refl, ◌≡◌
