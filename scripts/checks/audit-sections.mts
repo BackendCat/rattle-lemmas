@@ -1,10 +1,21 @@
-// Check named modules through public imports, and anonymous sections in
-// other files by appending aliases outside the section in a disposable copy.
+/**
+ * Finds the public lemmas with section or module parameters whose printed statement AnTT does
+ * not accept, and writes them to `data/unprintable.json`. Run it after a change of `UPSTREAM`,
+ * before the index is rebuilt.
+ *
+ * Named modules are checked through public imports. Anonymous sections are checked by aliases
+ * appended outside the section in a disposable copy.
+ *
+ * @example
+ * ```sh
+ * npx tsx scripts/checks/audit-sections.mts
+ * ```
+ * @module
+ */
 
-import { spawnSync } from 'node:child_process';
 import {
   copyFileSync,
-  mkdirSync,
+  cpSync,
   mkdtempSync,
   readdirSync,
   readFileSync,
@@ -18,85 +29,71 @@ import type { Upstream } from '../../cli/catalog/card.mts';
 import { CHECKOUT, ROOT, UPSTREAM } from '../../cli/paths.mts';
 import { mountSpecs } from '../../cli/setup/specs.mts';
 import { indexUpstream } from '../index/index-upstream.mts';
-import { alias, auditConsumers } from './audit-consumers.mts';
+import { type Report, runReport } from './antt.mts';
+import { auditConsumers, sourceRoot } from './audit-consumers.mts';
+import { alias } from './consumer-files.mts';
 
-const audit = new Set<Upstream>();
-const inventory = indexUpstream(audit);
+const SPECS = 'Rattle';
+const PROBE = 'signatureProbe';
+
+const parameterized = new Set<Upstream>();
+const inventory = indexUpstream(parameterized);
 const { cards, named, projects } = inventory;
 const unavailable = auditConsumers(inventory);
-const dir = mkdtempSync(join(tmpdir(), 'lemma-sections-'));
 
-function copyTree(from: string, to: string) {
-  mkdirSync(to, { recursive: true });
-  for (const file of readdirSync(from, { withFileTypes: true })) {
-    const target = join(to, file.name);
-    const source = join(from, file.name);
-    if (file.isDirectory()) {
-      copyTree(source, target);
-    } else {
-      copyFileSync(source, target);
-    }
-  }
-}
-
-interface Report {
-  declared: Record<string, string[]>;
-  modules: { name: string; declaration_reports: { name: string; status: string }[] }[];
-}
-
+const scratch = mkdtempSync(join(tmpdir(), 'lemma-sections-'));
 try {
-  const specs = join(dir, 'Rattle');
-  mountSpecs(
-    specs,
-    readdirSync(join(CHECKOUT, 'rattle/library')).filter((c) => c !== 'third_party'),
-  );
-  const directories = projects.map((p) => p.mounts![p.name]);
-  for (const path of directories) {
-    copyTree(join(CHECKOUT, path, 'src'), join(dir, path, 'src'));
-    copyFileSync(join(CHECKOUT, path, 'antt-project.json'), join(dir, path, 'antt-project.json'));
+  const directories = projects.map(sourceRoot);
+  copySources(directories);
+
+  const probes = cards.filter((card) => parameterized.has(card) && !named.has(card));
+  for (const card of probes) appendProbe(card);
+
+  const admitted = new Set<string>();
+  for (const directory of [...directories, SPECS]) {
+    const { report } = runReport(join(scratch, directory), '--declared');
+    for (const name of admittedProbes(report)) admitted.add(name);
   }
-  const probes = cards.filter((c) => audit.has(c) && !named.has(c));
-  for (const card of probes) {
-    const target = join(dir, card.path.replace(/^rattle\/library\//, 'Rattle/src/'));
-    const text = `\n${alias(card.statement, `signatureProbe${card.line}`, card.name)}`;
-    // Some pinned sources are symlinks. Replace the scratch entry itself.
-    writeFileSync(`${target}.probe`, readFileSync(target, 'utf8') + text);
-    renameSync(`${target}.probe`, target);
-  }
-  const passed = new Set<string>();
-  for (const path of [...directories, 'Rattle']) {
-    const result = spawnSync(
-      join(CHECKOUT, 'antt/target/release/antt'),
-      ['report', '--declared', 'src'],
-      {
-        cwd: join(dir, path),
-        encoding: 'utf8',
-        maxBuffer: 128 << 20,
-      },
-    );
-    if (result.error || !result.stdout) throw result.error ?? new Error(result.stderr);
-    if (result.status !== 0 && result.status !== 1 && result.status !== 2) {
-      throw new Error(`Audit failed for ${path}`);
-    }
-    const report: Report = JSON.parse(result.stdout);
-    for (const mod of report.modules) {
-      const rejected = new Set(
-        mod.declaration_reports.filter((d) => d.status !== 'admitted').map((d) => d.name),
-      );
-      for (const name of report.declared[mod.name] ?? []) {
-        if (name.startsWith('signatureProbe') && !rejected.has(name)) {
-          passed.add(`${mod.name}.${name}`);
-        }
-      }
-    }
-  }
-  const missing = probes.filter((c) => !passed.has(`${c.module}.signatureProbe${c.line}`));
-  const hidden = [...missing, ...unavailable].map((c) => `${c.module}.${c.name}`).sort();
-  console.log(audit.size, 'parameterized signatures,', hidden.length, 'unavailable');
+
+  const missing = probes.filter((card) => !admitted.has(`${card.module}.${PROBE}${card.line}`));
+  const hidden = [...missing, ...unavailable].map((card) => `${card.module}.${card.name}`).sort();
+  console.log(`${parameterized.size} parameterized signatures, ${hidden.length} unavailable`);
   writeFileSync(
     join(ROOT, 'data/unprintable.json'),
     `${JSON.stringify({ upstream: UPSTREAM, hidden }, null, 2)}\n`,
   );
 } finally {
-  rmSync(dir, { recursive: true, force: true });
+  rmSync(scratch, { recursive: true, force: true });
+}
+
+function copySources(directories: string[]) {
+  const crates = readdirSync(join(CHECKOUT, 'rattle/library'));
+  mountSpecs(
+    join(scratch, SPECS),
+    crates.filter((crate) => crate !== 'third_party'),
+  );
+  for (const directory of directories) {
+    const source = join(CHECKOUT, directory);
+    const target = join(scratch, directory);
+    cpSync(join(source, 'src'), join(target, 'src'), { recursive: true, dereference: true });
+    copyFileSync(join(source, 'antt-project.json'), join(target, 'antt-project.json'));
+  }
+}
+
+function appendProbe(card: Upstream) {
+  const file = join(scratch, card.path.replace(/^rattle\/library\//, `${SPECS}/src/`));
+  const text = `\n${alias(card.statement, `${PROBE}${card.line}`, card.name)}`;
+  // Some pinned sources are symlinks. Replace the scratch entry itself.
+  writeFileSync(`${file}.probe`, readFileSync(file, 'utf8') + text);
+  renameSync(`${file}.probe`, file);
+}
+
+function admittedProbes({ modules, declared }: Report): string[] {
+  return modules.flatMap(({ name: module, declaration_reports }) => {
+    const refused = new Set(
+      declaration_reports.filter(({ status }) => status !== 'admitted').map(({ name }) => name),
+    );
+    const probes = (declared[module] ?? []).filter((name) => name.startsWith(PROBE));
+    return probes.filter((name) => !refused.has(name)).map((name) => `${module}.${name}`);
+  });
 }

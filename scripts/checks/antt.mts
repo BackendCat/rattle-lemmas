@@ -1,26 +1,54 @@
-import { execFileSync } from 'node:child_process';
+/**
+ * Runs the pinned AnTT checker and decides what its reports establish.
+ * @module
+ */
+
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { CHECKOUT, ROOT } from '../../cli/paths.mts';
 
-interface Report {
+/** The checker built in the pinned checkout. */
+export const ANTT = join(CHECKOUT, 'antt/target/release/antt');
+
+const STD = join(CHECKOUT, 'antt/lib');
+
+/** The mounts of a project outside the checkout that uses the standard library. */
+export const STANDARD_MOUNTS = { std: STD, native: join(STD, 'native') };
+
+export const REPORT_BUFFER = 128 << 20;
+
+export const Verdict = { ACCEPTED: 'accepted', WITH_AXIOMS: 'accepted:with-axioms' } as const;
+
+export interface Report {
   verdict: string;
   exit_status: number;
-  trust: { assumed: unknown[]; on_trust_by_module: unknown[] };
+  trust: { assumed: string[]; on_trust_by_module: unknown[] };
   sums: { not_admitted: number; files_that_are_no_modules: number; libraries_unchecked: number };
-  modules: {
-    name: string;
-    kernel_checked: boolean;
-    counts: { axioms: number; with_holes: number; admitted_by_signature: number };
-  }[];
+  modules: ReportModule[];
   declared: Record<string, string[]>;
+}
+
+export interface ReportModule {
+  name: string;
+  verdict: string;
+  kernel_checked: boolean;
+  counts: { axioms: number; with_holes: number; admitted_by_signature: number };
+  leads_to: string[];
+  rests_on?: string[];
+  declaration_reports: ReportDeclaration[];
+}
+
+interface ReportDeclaration {
+  name: string;
+  status: string;
 }
 
 export function requireAccepted(report: Report) {
   const { sums, trust } = report;
   if (
-    report.verdict !== 'accepted' ||
+    report.verdict !== Verdict.ACCEPTED ||
     report.exit_status !== 0 ||
     sums.not_admitted !== 0 ||
     sums.files_that_are_no_modules !== 0 ||
@@ -31,6 +59,7 @@ export function requireAccepted(report: Report) {
   ) {
     throw new Error('AnTT report did not establish acceptance');
   }
+
   for (const { name, kernel_checked, counts } of report.modules) {
     if (
       !kernel_checked ||
@@ -44,21 +73,41 @@ export function requireAccepted(report: Report) {
   return report.declared;
 }
 
-const antt = join(CHECKOUT, 'antt/target/release/antt');
+/** Whether a module is proved, possibly from axioms, which the caller has to judge. */
+export function isSound({ verdict, kernel_checked, counts }: ReportModule): boolean {
+  return (
+    isAccepted(verdict) &&
+    kernel_checked &&
+    counts.with_holes === 0 &&
+    counts.admitted_by_signature === 0
+  );
+}
 
-function check(cwd: string) {
-  execFileSync(antt, ['check', '--no-cache', 'src'], {
+export function isAccepted(verdict: string): boolean {
+  return verdict === Verdict.ACCEPTED || verdict === Verdict.WITH_AXIOMS;
+}
+
+/** Reports on a project. Exit codes 1 and 2 mean refused modules, which the report lists. */
+export function runReport(cwd: string, ...options: string[]) {
+  const { error, status, stdout, stderr } = spawnSync(ANTT, ['report', ...options, 'src'], {
     cwd,
-    stdio: ['ignore', 'inherit', 'inherit'],
+    encoding: 'utf8',
+    maxBuffer: REPORT_BUFFER,
   });
+  if (error || !stdout || ![0, 1, 2].includes(status ?? -1)) {
+    throw error ?? new Error(`AnTT report failed in ${cwd}: ${stderr}`);
+  }
+
+  const report: Report = JSON.parse(stdout);
+  return { report, status, stderr };
 }
 
 export function checkLibrary(cwd = ROOT) {
   check(cwd);
-  const json = execFileSync(antt, ['report', '--declared', '--no-cache', 'src'], {
+  const json = execFileSync(ANTT, ['report', '--declared', '--no-cache', 'src'], {
     cwd,
     encoding: 'utf8',
-    maxBuffer: 16 * 1024 * 1024,
+    maxBuffer: REPORT_BUFFER,
   });
   const report: Report = JSON.parse(json);
   const declarations = requireAccepted(report);
@@ -82,4 +131,11 @@ export function checkImports(imports: string[], library = ROOT) {
   } finally {
     rmSync(directory, { recursive: true });
   }
+}
+
+function check(cwd: string) {
+  execFileSync(ANTT, ['check', '--no-cache', 'src'], {
+    cwd,
+    stdio: ['ignore', 'inherit', 'inherit'],
+  });
 }

@@ -72,7 +72,14 @@ test('the index rejects stale, unchecked and refused cards', () => {
 
 test('the report gate checks assumptions, holes and kernel checks in dependencies too', () => {
   const counts = { axioms: 0, with_holes: 0, admitted_by_signature: 0 };
-  const module = { name: 'dependency', kernel_checked: true, counts };
+  const module = {
+    name: 'dependency',
+    verdict: 'accepted',
+    kernel_checked: true,
+    counts,
+    leads_to: [],
+    declaration_reports: [],
+  };
   const report = {
     verdict: 'accepted',
     exit_status: 0,
