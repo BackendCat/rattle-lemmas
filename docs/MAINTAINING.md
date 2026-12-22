@@ -49,6 +49,12 @@ files together, then run `npm run ci`. It checks the queue, TypeScript,
 tests, proofs, imports, counts and installed package. It compares the
 rebuilt index to HEAD and rejects stale or untracked index files.
 
+The pack test runs the printed directions in fresh projects with the
+pinned checker on PATH. It mirrors the unpublished tarball and the pinned
+Git checkout locally. The text reader has no access to the index. It
+uses the printed file and project names, settings and commands. The
+separate batch audit checks every import, example and application.
+
 The [area manifest](../index/areas.json) maps each area to the number of
 records in its file, including linked evidence. For example, `List` gives
 the count for [index/List.jsonl](../index/List.jsonl). Browse [index/LEMMAS.md](../index/LEMMAS.md)

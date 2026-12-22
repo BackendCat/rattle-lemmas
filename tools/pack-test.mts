@@ -1,3 +1,4 @@
+import { literalConsumers } from "./literal.mts";
 import { reviewedId } from "./answers.mts";
 import { auditInstalled } from "./audit-consumers.mts";
 import type { Source } from "./card.ts";
@@ -56,6 +57,7 @@ try {
     { cwd, stdio: "inherit" });
 
   checkReleasePins(installed);
+  await literalConsumers(cwd, tarball);
   assert.ok(!existsSync(join(installed, "docs/banner.png")));
   assert.ok(!existsSync(join(installed, "dist/stale.mjs")), "stale build output in package");
   for (const path of ["src", "skill", "docs/Apache-2.0.txt", "docs/USING.md", "docs/MIT-notices.txt", "LICENSE", "NOTICE", "README.md"]) {
