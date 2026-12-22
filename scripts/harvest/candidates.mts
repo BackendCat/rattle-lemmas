@@ -1,5 +1,14 @@
 import { createHash } from 'node:crypto';
-import { Kind, type Lemma, type Recipe, type Source, signature } from '../../cli/catalog/card.mts';
+import {
+  declarationOf,
+  isFamily,
+  isUpstream,
+  Kind,
+  type Lemma,
+  type Recipe,
+  type Source,
+  signature,
+} from '../../cli/catalog/card.mts';
 import { clean, definitions, type Head, harvest } from '../index/declarations.mts';
 import { fileLicence, permissive } from './licence.mts';
 import { checkLocations, sourceLocation, witnessKey } from './review.mts';
@@ -170,13 +179,11 @@ export function group(
   baseline = new Set<string>(),
 ): Queued[] {
   checkLocations(candidates);
-  const links = new Map(
-    cards.flatMap((c) => ('witness' in c ? [[c.fingerprint, c] as const] : [])),
-  );
+  const links = new Map(cards.flatMap((c) => (isFamily(c) ? [[c.fingerprint, c] as const] : [])));
   const registry = new Set(
     cards.filter((c) => c.kind === Kind.RATTLE_LEMMAS && !('proof' in c)).map((c) => c.fingerprint),
   );
-  const upstream = new Set(cards.filter((c) => 'path' in c).map((c) => c.fingerprint));
+  const upstream = new Set(cards.filter((c) => isUpstream(c)).map((c) => c.fingerprint));
   const families = new Map<string, Candidate[]>();
   const locations = new Set<string>();
   for (const candidate of candidates) {
@@ -213,7 +220,7 @@ export function group(
     const row: Queued = { fingerprint, statement, owners, source, witnesses, proofs, status };
     if (link && status === FamilyStatus.KNOWN) {
       row.family = link.id;
-      const target = link.library ?? ('declaration' in link ? link.declaration : undefined);
+      const target = declarationOf(link);
       if (target) row.target = target;
     }
     queue.push(row);

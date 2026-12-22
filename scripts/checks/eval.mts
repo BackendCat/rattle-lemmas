@@ -1,9 +1,15 @@
 import { join } from 'node:path';
-import { type Answer, Kind, type Registry } from '../../cli/catalog/card.mts';
+import {
+  type Answer,
+  applicationsOf,
+  isUpstream,
+  Kind,
+  type Registry,
+} from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { readJson, root } from '../../cli/paths.mts';
 import { transliterate } from '../../cli/query/spelling.mts';
-import { createSubstituteLookup } from '../../cli/search/rank.mts';
+import { createSubstituteLookup } from '../../cli/search/resolve.mts';
 import { createQuery } from '../../cli/search/search.mts';
 import { permissive } from '../harvest/licence.mts';
 import { reviewedAnswers } from '../harvest/review.mts';
@@ -74,7 +80,7 @@ function score(row: Snapshot) {
   const expected = row.expected!;
   const declaration = cards.find(
     (c) =>
-      'path' in c &&
+      isUpstream(c) &&
       c.path === expected.path &&
       c.line === expected.line &&
       c.name === expected.name,
@@ -195,9 +201,7 @@ function replay() {
     if (card.kind === Kind.RATTLE_LEMMAS || card.kind === Kind.TACTIC) {
       indexed.push({ goal: card, id: card.id });
     }
-    if ('applications' in card) {
-      for (const goal of card.applications ?? []) indexed.push({ goal, id: card.id });
-    }
+    for (const goal of applicationsOf(card)) indexed.push({ goal, id: card.id });
   }
   const ranks = targets.map(({ statement, fingerprint }) => {
     const answers = indexed.filter(({ goal }) => goal.fingerprint === fingerprint);

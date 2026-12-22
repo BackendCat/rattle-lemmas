@@ -3,7 +3,13 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, realpathSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Kind, type Registry, type Upstream } from '../../cli/catalog/card.mts';
+import {
+  applicationsOf,
+  isUpstream,
+  Kind,
+  type Registry,
+  type Upstream,
+} from '../../cli/catalog/card.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { checkout, root } from '../../cli/paths.mts';
 import { prepareSpecs } from '../../cli/setup/specs.mts';
@@ -144,7 +150,7 @@ function checkIndex(
   const origins = new Set(exports.values());
   const cards = readIndex();
   const show = createShow(cards);
-  const declarations = cards.filter((c) => 'path' in c || c.kind === Kind.RATTLE_LEMMAS);
+  const declarations = cards.filter((c) => isUpstream(c) || c.kind === Kind.RATTLE_LEMMAS);
   let passed = 0;
   let resolved = 0;
   for (const card of declarations) {
@@ -235,7 +241,7 @@ export function checkAliases(bindings: Map<string, string>, aliases: Record<stri
   assert.equal(origins.get('RattleGenerated.Prelude.length'), 'native.List.length');
   const cards = readIndex();
   const uses = cards
-    .flatMap((card) => [card, ...('applications' in card ? (card.applications ?? []) : [])])
+    .flatMap((card) => [card, ...applicationsOf(card)])
     .flatMap((card) => card.uses ?? card.names);
   const used = new Set(uses.map((name) => origins.get(name) ?? name));
   let total = 0;

@@ -1,14 +1,15 @@
 import { join } from 'node:path';
 import { type Lemma, sha256 } from '../catalog/card.mts';
 import { readJson, release, root } from '../paths.mts';
-import * as rank from './rank.mts';
+import { createQuery as createRanked } from './rank.mts';
+import { createSearch as createReplies } from './reply.mts';
 
 export function createQuery(cards: Lemma[]) {
-  return rank.createQuery(cards, sha256, reexports());
+  return createRanked(cards, sha256, reexports());
 }
 
 export function createSearch(cards: Lemma[]) {
-  return rank.createSearch(cards, sha256, release, reexports());
+  return createReplies(cards, sha256, release, reexports());
 }
 
 function reexports() {

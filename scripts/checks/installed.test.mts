@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { isUpstream } from '../../cli/catalog/card.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
-import { createResolver } from '../../cli/search/rank.mts';
+import { createResolver } from '../../cli/search/resolve.mts';
 import { createShow } from '../../cli/show/show.mts';
 import { checkDeclaration, SnippetKind, snippets, statementProbe } from './installed.mts';
 
@@ -11,7 +12,7 @@ const show = createShow(cards);
 const reverse = cards.find((c) => c.id === 'std.List.reverse-reverse')!;
 
 test('a printed type must preserve universe polymorphism and conclusion', () => {
-  assert.ok('path' in reverse);
+  assert.ok(isUpstream(reverse));
   const item = show(reverse.id)!;
   statementProbe(reverse, item);
   const narrow = item.statement!.replace(/^\{\u2113\} /, '').replace('Type \u2113', 'Type 0');

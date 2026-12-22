@@ -1,9 +1,9 @@
 import { join } from 'node:path';
-import { Kind, type Lemma } from '../catalog/card.mts';
+import { applicationsOf, Kind, type Lemma } from '../catalog/card.mts';
 import { notice, renamed } from '../catalog/renames.mts';
 import { defaultLibrary, installedLibrary, readJson, release, root } from '../paths.mts';
 import { QueryMode, searchError } from '../query/plan.mts';
-import { createResolver } from '../search/rank.mts';
+import { createResolver } from '../search/resolve.mts';
 import type { createSearch } from '../search/search.mts';
 import { detail } from './output.mts';
 import { followUp, shell } from './shell.mts';
@@ -35,7 +35,7 @@ function settings(
   if (!card.mount) return { project: { mounts: {} }, steps: [] };
   const mounts: Record<string, string> = {};
   const application = evidence?.application;
-  const applications = !evidence && 'applications' in card ? (card.applications ?? []) : [];
+  const applications = evidence ? [] : applicationsOf(card);
   const keys = [card, ...applications].flatMap((c) => Object.keys(c.mount ?? {}));
   const specs = keys.some((k) => k.startsWith('Rattle.')) || application?.includes('from Rattle.');
   const generated =

@@ -1,16 +1,20 @@
 import {
   type Answer,
+  applicationsOf,
+  isFamily,
+  isUpstream,
   Kind,
   type Lemma,
   type Recipe,
-  type Signature,
   type Source,
   type Upstream,
+  usesOf,
 } from '../catalog/card.mts';
 import { notice, renamed } from '../catalog/renames.mts';
 import { normalizeQuery } from '../query/spelling.mts';
 import { Match } from '../search/match.mts';
-import type { Hit, Query, Resolution } from '../search/rank.mts';
+import type { Hit, Query } from '../search/rank.mts';
+import type { Resolution } from '../search/resolve.mts';
 
 export interface Release {
   version: string;
@@ -50,8 +54,8 @@ function sources(card: Lemma | Answer) {
     line,
     licence,
   }));
-  if ('witness' in card && card.witness) list.unshift(...list.splice(card.witness, 1));
-  if ('path' in card) list.unshift(upstreamSource(card));
+  if (isFamily(card) && card.witness) list.unshift(...list.splice(card.witness, 1));
+  if (isUpstream(card)) list.unshift(upstreamSource(card));
   return list;
 }
 
@@ -60,8 +64,8 @@ type WithContext = Lemma & { moduleParameters?: string; importFile?: string };
 export function fields({ card, evidence, copy, related }: Resolution) {
   const { id, name, kind, statement, moduleParameters }: WithContext = card;
   const imports = card.imports ?? [];
-  const uses = 'applications' in card ? card.applications : undefined;
-  const checked = evidence?.statement && uses?.find((a) => a.statement === evidence.statement);
+  const checked =
+    evidence?.statement && applicationsOf(card).find((a) => a.statement === evidence.statement);
   const application = evidence?.demonstration ?? (checked ? example(checked) : undefined);
   const differs =
     evidence?.statement &&
@@ -127,20 +131,10 @@ export function listing(resolved: Resolution, use?: Answer) {
   };
 }
 
-export function usesOf(card: Signature) {
-  return card.uses ?? card.names;
-}
-
 export function detail({ version, rattle }: Release, resolved: Resolution) {
   const { card } = resolved;
   const { importFile }: WithContext = card;
-  const proofs = resolved.evidence
-    ? []
-    : card.kind === Kind.TACTIC
-      ? [card]
-      : 'applications' in card
-        ? (card.applications ?? [])
-        : [];
+  const proofs = resolved.evidence ? [] : card.kind === Kind.TACTIC ? [card] : applicationsOf(card);
   const exampleSources = proofs.map((proof) => ({
     ...(proof.copiedFrom && { copiedFrom: proof.copiedFrom }),
     sources: sources(proof),

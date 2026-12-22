@@ -1,4 +1,11 @@
-import { Kind, type Lemma, Licence, ownerCount, signature } from '../../cli/catalog/card.mts';
+import {
+  applicationsOf,
+  Kind,
+  type Lemma,
+  Licence,
+  ownerCount,
+  signature,
+} from '../../cli/catalog/card.mts';
 import { validateRepo } from '../../cli/catalog/retirements.mts';
 import { upstream } from '../../cli/paths.mts';
 import { tokens } from '../../cli/query/syntax.mts';
@@ -25,7 +32,7 @@ export function select(queue: Queued[], key: string, cards: Lemma[], retired: st
     cards.some(
       (c) =>
         (c.fingerprint === row.fingerprint && (c.kind !== Kind.LINK_ONLY || c.library)) ||
-        ('applications' in c && c.applications?.some((a) => a.fingerprint === row.fingerprint)),
+        applicationsOf(c).some((a) => a.fingerprint === row.fingerprint),
     )
   ) {
     throw new Error('Family already has an indexed answer');

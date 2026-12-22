@@ -8,6 +8,8 @@ const aliases = new Map([
   ['zero', '0'],
 ]);
 
+export type Shape = ReturnType<typeof describe>;
+
 export function shortName(name: string): string {
   if (name.startsWith('$')) return name;
   const last = name.split('.').at(-1) || name;

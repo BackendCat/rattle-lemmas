@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { Kind, type Recipe, type Upstream } from '../../cli/catalog/card.mts';
+import { applicationsOf, Kind, type Recipe, type Upstream } from '../../cli/catalog/card.mts';
 import { readJson, root } from '../../cli/paths.mts';
-import type { Resolution } from '../../cli/search/rank.mts';
+import type { Resolution } from '../../cli/search/resolve.mts';
 import { stripComments } from '../index/declarations.mts';
 import type { Guide } from './parity.mts';
 
@@ -55,7 +55,7 @@ export function snippets({ card, evidence, copy }: Resolution, shown: Guide) {
   checkImports(card.imports ?? [], shown.imports, shown.importFile);
   checkImports(copy?.imports ?? [], shown.instead?.imports ?? []);
 
-  const uses = 'applications' in card ? (card.applications ?? []) : [];
+  const uses = applicationsOf(card);
   const examples = evidence ? [] : card.kind === Kind.TACTIC ? [card] : uses;
   assert.equal(shown.examples.length, examples.length, id);
   examples.forEach((recipe, i) => {

@@ -1,4 +1,4 @@
-import type { Application, Lemma } from '../catalog/card.mts';
+import { type Application, applicationsOf, type Lemma } from '../catalog/card.mts';
 import { renamed } from '../catalog/renames.mts';
 import type { Query } from '../search/rank.mts';
 import { pastedGoal } from './paste.mts';
@@ -54,7 +54,7 @@ export function createPlanner(cards: Lemma[]) {
   for (const card of cards) {
     exact.add(card.id);
     for (const key of lookupKeys(card)) exact.add(key);
-    if ('applications' in card) for (const goal of card.applications ?? []) exact.add(goal.name);
+    for (const goal of applicationsOf(card)) exact.add(goal.name);
   }
 
   return function plan(query: string, as?: QueryMode): Query {

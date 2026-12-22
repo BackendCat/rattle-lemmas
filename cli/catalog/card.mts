@@ -124,6 +124,30 @@ export interface Application extends CheckedGoal {
 export type Answer = Tactic | Application;
 export type Lemma = Upstream | Family | Registry | Tactic;
 
+// A declaration in a Rattle source file.
+export function isUpstream(card: Lemma | Application): card is Upstream {
+  return 'path' in card;
+}
+
+// Evidence that several people proved the same statement.
+export function isFamily(card: Lemma | Application): card is Family {
+  return 'witness' in card;
+}
+
+export function applicationsOf(card: Lemma): Application[] {
+  return 'applications' in card ? (card.applications ?? []) : [];
+}
+
+// The compiler's names when they are recorded, else the names as written.
+export function usesOf(card: Signature): string[] {
+  return card.uses ?? card.names;
+}
+
+// The declaration that a reviewed family is evidence for, if there is one.
+export function declarationOf(family: Family): string | undefined {
+  return family.library ?? ('declaration' in family ? family.declaration : undefined);
+}
+
 export function sha256(input: string): string {
   return createHash('sha256').update(input).digest('hex');
 }

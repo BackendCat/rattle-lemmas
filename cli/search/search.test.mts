@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { disambiguate, Kind } from '../catalog/card.mts';
+import { disambiguate, isFamily, isUpstream, Kind, usesOf } from '../catalog/card.mts';
 import { readAllCards } from '../catalog/read-index.mts';
-import { usesOf } from '../show/output.mts';
 import { createShow } from '../show/show.mts';
 import { createQuery, createSearch } from './search.mts';
 import { describe } from './shape.mts';
@@ -205,7 +204,7 @@ test('upstream status follows exact imports exercised by accepted lines', () => 
   );
   assert.ok(imports.has('from native.List use drop-take'));
   for (const card of cards) {
-    if (card.kind !== Kind.RATTLE || 'witness' in card) continue;
+    if (card.kind !== Kind.RATTLE || isFamily(card)) continue;
     assert.equal(card.checked, imports.has(card.imports[0]), card.id);
   }
   assert.equal(query({ name: 'native.List.drop-take' })[0].checked, true);
@@ -214,7 +213,7 @@ test('upstream status follows exact imports exercised by accepted lines', () => 
 
 test('upstream ids are unique across line changes and duplicate names', () => {
   assert.equal(new Set(cards.map((c) => c.id)).size, cards.length);
-  const named = cards.filter((c) => 'path' in c);
+  const named = cards.filter((c) => isUpstream(c));
   const shifted = named.map((c) => ({
     id: `${c.module}.${c.name}`,
     fingerprint: c.fingerprint,

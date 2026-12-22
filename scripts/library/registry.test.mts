@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
+import { isUpstream } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { readJson, root, upstream } from '../../cli/paths.mts';
 import { createQuery } from '../../cli/search/search.mts';
@@ -31,7 +32,10 @@ test('private Rattle helpers cite the pinned declaration and its exact signature
       assert.equal(source.licence, 'Apache-2.0');
       const original = cards.find(
         (c) =>
-          'path' in c && c.rattle === upstream && c.path === source.path && c.line === source.line,
+          isUpstream(c) &&
+          c.rattle === upstream &&
+          c.path === source.path &&
+          c.line === source.line,
       );
       assert.equal(original?.name, name);
       assert.equal(original.statement, local.statement, name);

@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { writeSite } from '../../scripts/index/site.mts';
+import { declarationOf, isFamily } from '../catalog/card.mts';
 import { records } from '../catalog/jsonl.mts';
 import { readIndex } from '../catalog/read-index.mts';
 import { readJson, release, root } from '../paths.mts';
@@ -23,8 +24,8 @@ test('family lookups distinguish the declaration from the hand-proved statement'
     assert.match(item.evidence!.application!, /bit_and-two-pow-sub-one 4 x/);
   }
   for (const card of cards) {
-    if (!('witness' in card)) continue;
-    const target = card.library ?? ('declaration' in card && card.declaration);
+    if (!isFamily(card)) continue;
+    const target = declarationOf(card);
     if (!target) continue;
     const actual = show(target)!;
     for (const row of [show(card.id)!, search({ name: card.id }).results[0]]) {
@@ -97,7 +98,7 @@ test('old JSON site listings require a clean output directory', (t) => {
 test('resolved and link-only families put the selected witness first', () => {
   const kinds = new Set<string>();
   for (const card of cards) {
-    if (!('witness' in card) || !card.witness) continue;
+    if (!isFamily(card) || !card.witness) continue;
     const ordered = [...card.sources];
     ordered.unshift(...ordered.splice(card.witness, 1));
     const item = show(card.id)!;

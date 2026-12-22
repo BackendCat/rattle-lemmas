@@ -9,7 +9,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js';
 import { writeAreas } from '../../scripts/index/index-files.mts';
 import { linkPromotions } from '../../scripts/library/registry.mts';
-import { Kind } from '../catalog/card.mts';
+import { isFamily, Kind } from '../catalog/card.mts';
 import { readAllCards } from '../catalog/read-index.mts';
 import { root } from '../paths.mts';
 
@@ -97,7 +97,7 @@ test('the stdio server finds, identifies and explains how to import a lemma', as
 test('promotion redirects the original unresolved id and retains its sources', async (t) => {
   const cards = readAllCards();
   const original = cards.find((c) => c.id === 'family.14');
-  assert.ok(original && 'witness' in original);
+  assert.ok(original && isFamily(original));
   delete original.library;
   const sources = structuredClone(original.sources);
   const template = cards.find(

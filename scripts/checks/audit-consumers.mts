@@ -13,11 +13,11 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { type Family, Kind, type Upstream } from '../../cli/catalog/card.mts';
+import { type Family, isFamily, Kind, type Upstream } from '../../cli/catalog/card.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { checkout } from '../../cli/paths.mts';
 import { tokens } from '../../cli/query/syntax.mts';
-import { createResolver } from '../../cli/search/rank.mts';
+import { createResolver } from '../../cli/search/resolve.mts';
 import { prepareSpecs } from '../../cli/setup/specs.mts';
 import { levelBinder, moduleArgs, stripComments } from '../index/declarations.mts';
 import { indexUpstream } from '../index/index-upstream.mts';
@@ -418,7 +418,7 @@ export function auditInstalled(directory: string, guides: Map<string, Guide>) {
     if (card.kind !== Kind.RATTLE) continue;
     Object.assign(card, statementProbe(card, guides.get(card.id)!));
   }
-  const families = cards.filter((card): card is Family => 'witness' in card);
+  const families = cards.filter(isFamily);
   const failed = auditConsumers(inventory, families);
   if (failed.length > 0) {
     throw new Error(`Unusable public imports: ${failed.map((c) => c.id).join(', ')}`);

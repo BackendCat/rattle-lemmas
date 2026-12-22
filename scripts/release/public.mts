@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Kind, type Lemma } from '../../cli/catalog/card.mts';
+import { isFamily, isUpstream, Kind, type Lemma } from '../../cli/catalog/card.mts';
 import { readRecords } from '../../cli/catalog/jsonl.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { notice, renames } from '../../cli/catalog/renames.mts';
@@ -11,7 +11,8 @@ import { commands, exits, flags } from '../../cli/commands/options.mts';
 import { tools } from '../../cli/mcp/server.mts';
 import { readJson, release, root } from '../../cli/paths.mts';
 import { limit, maxDepth, maxIdentifier, modes } from '../../cli/query/plan.mts';
-import { createResolver, searchOutput } from '../../cli/search/rank.mts';
+import { searchOutput } from '../../cli/search/reply.mts';
+import { createResolver } from '../../cli/search/resolve.mts';
 import { result } from '../../cli/show/output.mts';
 import { createShow } from '../../cli/show/show.mts';
 import { checkImports } from '../checks/antt.mts';
@@ -272,8 +273,8 @@ export function surface(cards: Lemma[], directory = root): Surface {
     }
   }
   for (const card of cards) {
-    if ('path' in card) continue; // Rattle owns these declaration ids.
-    if ('witness' in card) {
+    if (isUpstream(card)) continue; // Rattle owns these declaration ids.
+    if (isFamily(card)) {
       assert.ok(
         api.unversioned[`${card.id.split('.')[0]}.*`],
         `Unclassified evidence id ${card.id}`,

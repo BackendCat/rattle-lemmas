@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { realpathSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import test from 'node:test';
-import { Kind } from '../../cli/catalog/card.mts';
+import { isUpstream, Kind } from '../../cli/catalog/card.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { checkout, readJson, root, upstream } from '../../cli/paths.mts';
 import { createShow } from '../../cli/show/show.mts';
@@ -54,7 +54,7 @@ test('source lines point into pinned blobs including third-party ports', () => {
     'antt/third_party/lean4/lib/src/List.antt',
   );
   const directory = realpathSync(checkout);
-  const declarations = cards.filter((card) => 'path' in card);
+  const declarations = cards.filter((card) => isUpstream(card));
   const paths = new Map(
     declarations.map((card) => [
       card.path,

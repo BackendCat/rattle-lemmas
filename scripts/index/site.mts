@@ -5,7 +5,7 @@ import { writeRecords } from '../../cli/catalog/jsonl.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { renames } from '../../cli/catalog/renames.mts';
 import { release } from '../../cli/paths.mts';
-import { createResolver } from '../../cli/search/rank.mts';
+import { createResolver } from '../../cli/search/resolve.mts';
 import { listing } from '../../cli/show/output.mts';
 import { createShow } from '../../cli/show/show.mts';
 

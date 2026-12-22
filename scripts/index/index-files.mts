@@ -2,7 +2,11 @@ import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   type Answer,
+  applicationsOf,
+  declarationOf,
   type Family,
+  isFamily,
+  isUpstream,
   Kind,
   type Lemma,
   type Recipe,
@@ -23,15 +27,14 @@ function sourceLink(card: Lemma | Answer): string {
   if ('family' in card) {
     return `[${code(card.name)}](../../src/${card.area}.antt#L${card.line})`;
   }
-  const source =
-    'path' in card
-      ? {
-          repo: 'anthropics/rattle',
-          commit: upstream,
-          path: card.sourcePath ?? card.path,
-          line: card.line,
-        }
-      : card.sources['witness' in card ? (card.witness ?? 0) : 0];
+  const source = isUpstream(card)
+    ? {
+        repo: 'anthropics/rattle',
+        commit: upstream,
+        path: card.sourcePath ?? card.path,
+        line: card.line,
+      }
+    : card.sources[isFamily(card) ? (card.witness ?? 0) : 0];
   const path = source.path.split('/').map(encodeURIComponent).join('/');
   const url = `https://github.com/${source.repo}/blob/${source.commit}/${path}`;
   return `[${code(card.name)}](${url}#L${source.line})`;
@@ -65,14 +68,12 @@ function markdown(areas: [string, Lemma[]][]): string {
       '|---|---|---|---|---:|',
     );
     for (const card of cards) {
-      const applications = 'applications' in card ? (card.applications ?? []) : [];
-      for (const item of [card, ...applications]) {
+      for (const item of [card, ...applicationsOf(card)]) {
         const steps =
           'proof' in item
             ? [...item.imports, ...(item.unfold ? [`unfolding ${item.unfold}`] : []), item.proof]
             : (item.imports ?? []);
-        const target =
-          'witness' in item && (item.library ?? ('declaration' in item && item.declaration));
+        const target = isFamily(item) ? declarationOf(item) : undefined;
         const route = target ? `Evidence for ${code(target)}` : steps.map(code).join('<br>') || '-';
         const statement = item.statement ? code(item.statement) : 'Link only';
         lines.push(
@@ -112,8 +113,7 @@ export function writeIndex(
   const recipes = readJson<Record<string, Recipe>>(join(root, 'data/family-applications.json'));
   for (const [id, recipe] of Object.entries(recipes)) {
     const family = families.find((f) => f.id === id);
-    const target =
-      family && targets.get(family.library ?? ('declaration' in family ? family.declaration : ''));
+    const target = family && targets.get(declarationOf(family) ?? '');
     if (!target?.imports || !family?.statement) {
       throw new Error(`Missing family application target ${id}`);
     }

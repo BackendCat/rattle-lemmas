@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
-import { Kind } from '../../cli/catalog/card.mts';
+import { applicationsOf, isUpstream, Kind } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { readJson, root } from '../../cli/paths.mts';
 import { createQuery, createSearch } from '../../cli/search/search.mts';
@@ -12,7 +12,7 @@ import { answerCard, assignTacticIds, reviewedId, scratchModule } from './answer
 
 const queue = reviewedAnswers();
 const index = readAllCards();
-const targets = new Map(index.filter((c) => 'path' in c || 'family' in c).map((c) => [c.id, c]));
+const targets = new Map(index.filter((c) => isUpstream(c) || 'family' in c).map((c) => [c.id, c]));
 
 test('a tactic replays the goal with the recorded definitions and no library imports', () => {
   const row = queue.find((r) => r.status === FamilyStatus.TACTIC)!;
@@ -56,7 +56,7 @@ test('one-step applications require the exact public target, import and proof', 
 test('Markdown lists declarations and every checked statement', () => {
   const markdown = readFileSync(join(root, 'data/index/LEMMAS.md'), 'utf8');
   const rows = markdown.split('\n').filter((line) => line.startsWith('| ['));
-  const goals = index.flatMap((c) => ('applications' in c ? (c.applications ?? []) : []));
+  const goals = index.flatMap((c) => applicationsOf(c));
   assert.equal(rows.length, index.length + goals.length);
   assert.ok(rows.some((line) => line.includes('| tactic |') && line.includes('`grind`')));
 });
@@ -64,8 +64,7 @@ test('Markdown lists declarations and every checked statement', () => {
 test('lookup by statement and definitions returns one hit per declaration and the right application', () => {
   const query = createQuery(index);
   for (const c of index) {
-    if (!('applications' in c)) continue;
-    for (const goal of c.applications ?? []) {
+    for (const goal of applicationsOf(c)) {
       const hits = query({ statement: goal.statement, names: goal.names });
       assert.equal(new Set(hits.map((h) => h.id)).size, hits.length);
       assert.equal(hits[0].id, c.id);

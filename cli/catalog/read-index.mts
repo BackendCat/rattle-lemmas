@@ -1,17 +1,17 @@
 import { join } from 'node:path';
 import { readJson, root } from '../paths.mts';
-import { type Application, Kind, type Lemma } from './card.mts';
+import { type Application, isFamily, isUpstream, Kind, type Lemma } from './card.mts';
 import { RecordError, readRecords } from './jsonl.mts';
 import { retirementSnapshot, retirementsPath } from './retirements.mts';
 
 // Stable ranking breaks ties in the original scan order, even across areas.
 function scanOrder(a: Lemma, b: Lemma): number {
-  if ('path' in a && 'path' in b) {
+  if (isUpstream(a) && isUpstream(b)) {
     if (a.path === b.path) return a.line - b.line;
     return a.path < b.path ? -1 : 1;
   }
-  if ('path' in a) return -1;
-  if ('path' in b) return 1;
+  if (isUpstream(a)) return -1;
+  if (isUpstream(b)) return 1;
   // Preserve the original tie order independently of display names.
   const key = (c: Lemma) =>
     c.kind === Kind.TACTIC && !c.copiedFrom ? `answer.${c.fingerprint}` : c.id;
@@ -28,7 +28,7 @@ export function readIndex(area?: string): Lemma[] {
   return cards
     .filter(
       (c) =>
-        !((c.kind === Kind.TACTIC || ('witness' in c && !c.library)) && retired.has(c.fingerprint)),
+        !((c.kind === Kind.TACTIC || (isFamily(c) && !c.library)) && retired.has(c.fingerprint)),
     )
     .map((c) =>
       'applications' in c && c.applications
@@ -54,7 +54,7 @@ function validCard(card: Lemma | Application): boolean {
   ) {
     return false;
   }
-  if ('witness' in card) {
+  if (isFamily(card)) {
     return (
       (card.statement === null || typeof card.statement === 'string') &&
       (card.witness === null || Boolean(card.sources[card.witness]))

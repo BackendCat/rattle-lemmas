@@ -3,7 +3,7 @@ import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { Kind } from '../../cli/catalog/card.mts';
+import { isFamily, Kind } from '../../cli/catalog/card.mts';
 import { readAllCards, readIndex } from '../../cli/catalog/read-index.mts';
 import { renames } from '../../cli/catalog/renames.mts';
 import { writeAreas } from '../index/index-files.mts';
@@ -119,7 +119,7 @@ test('every issued tactic id and statement is protected, including suffixed ids'
       assert.equal(api.tactics[card.id], card.statement);
     } else if (card.kind === Kind.RATTLE_LEMMAS) {
       assert.equal(api.lemmas[card.id], card.statement);
-    } else if ('witness' in card) {
+    } else if (isFamily(card)) {
       assert.ok(api.unversioned[`${card.id.split('.')[0]}.*`]);
     } else {
       assert.ok(api.unversioned['Rattle declarations']);

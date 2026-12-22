@@ -1,6 +1,6 @@
 import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { Kind } from '../../cli/catalog/card.mts';
+import { declarationOf, isFamily, Kind } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { readJson, root } from '../../cli/paths.mts';
 import { promoted, readSnapshot } from '../index/index-ecosystem.mts';
@@ -35,13 +35,9 @@ for (const { row, status, kind } of families) {
     continue;
   }
   if (status === FamilyStatus.KNOWN) {
-    const link = cards.find((c) => 'witness' in c && c.fingerprint === fingerprint);
-    const expected =
-      link && 'witness' in link
-        ? (link.library ?? ('declaration' in link ? link.declaration : undefined))
-        : undefined;
-    const actual =
-      target && link && 'witness' in link && link.library ? reviewedId(target) : target;
+    const link = cards.filter(isFamily).find((c) => c.fingerprint === fingerprint);
+    const expected = link && declarationOf(link);
+    const actual = target && link?.library ? reviewedId(target) : target;
     if (
       (!link && !reviewedBaseline.includes(fingerprint)) ||
       family !== link?.id ||
@@ -51,7 +47,7 @@ for (const { row, status, kind } of families) {
     }
     continue;
   }
-  const matches = cards.filter((c) => c.fingerprint === fingerprint && !('witness' in c));
+  const matches = cards.filter((c) => c.fingerprint === fingerprint && !isFamily(c));
   if (status === FamilyStatus.UPSTREAM && matches.some((c) => c.kind === Kind.RATTLE)) {
     upstream.public++;
   } else if (
