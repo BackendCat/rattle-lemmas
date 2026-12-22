@@ -171,7 +171,8 @@ Fixed-list lookups always start at the original date. Missed lookups stay
 outstanding until read, including a 404 for a known witness. Run discovery
 again to retry them. A targeted read alone cannot clear a missed lookup.
 Each reads up to 300 repositories. Up to 30 places go to older pending
-reads, prioritizing fewer failures. After three failures a repository
+reads. The least recently attempted eligible retry gets one place.
+Untried reads have priority for the rest. After three failures a repository
 waits four weeks before automatic retry. Use
 `npm run harvest -- --retry owner/repo` to retry a pending read immediately.
 The ignored `.cache/harvest.json` stores push times, skipped paths and

@@ -6,6 +6,7 @@ import { firstPush, stamp, type Push } from "./github.mts";
 
 interface Pending extends Push {
   failures?: number;
+  lastAttempt?: string;
   retryAfter?: string;
 }
 
@@ -47,14 +48,19 @@ export function schedule(state: State, pushes: Push[], until: string, weekly = f
       rank: createHash("sha256").update(week + row.repo.toLowerCase()).digest("hex") }));
     return ready.slice(0, 240).concat(sample.sort((a, b) => a.rank.localeCompare(b.rank)).slice(0, 60).map(s => s.row));
   }
-  const oldest = ready.filter(row => backlog.has(row.repo.toLowerCase()))
-    .sort((a, b) => (b.failures ?? 0) - (a.failures ?? 0)).slice(-30);
-  return [...ready.filter(row => !oldest.includes(row)).slice(0, 300 - oldest.length), ...oldest];
+  const waiting = ready.filter(row => backlog.has(row.repo.toLowerCase())).reverse();
+  const retries = waiting.filter(row => row.failures)
+    .sort((a, b) => (a.lastAttempt ?? "").localeCompare(b.lastAttempt ?? ""));
+  // Give the least recently attempted retry a turn even at steady capacity.
+  // Untried reads retain priority for the other reserved places.
+  const reserved = [...retries.slice(0, 1), ...waiting.filter(row => !row.failures), ...retries.slice(1)].slice(0, 30);
+  return [...ready.filter(row => !reserved.includes(row)).slice(0, 300 - reserved.length), ...reserved];
 }
 
 export function failedRead(state: State, push: Push) {
   const row = state.pending.find(item => item.repo.toLowerCase() === push.repo.toLowerCase());
   if (!row) throw new Error("Failed read outside pending batch");
+  row.lastAttempt = state.since;
   row.failures = (row.failures ?? 0) + 1;
   if (row.failures >= 3) row.retryAfter = stamp(Date.parse(state.since) + 28 * 86400000);
 }

@@ -12,7 +12,7 @@ const repo = z.string().transform(validateRepo);
 const path = z.string().endsWith(".antt").refine(s => !s.includes("\0") &&
   !s.split("/").some(part => !part || part === "." || part === ".."));
 const pending = z.strictObject({
-  repo, pushed: date, failures: count.optional(), retryAfter: date.optional(),
+  repo, pushed: date, failures: count.optional(), lastAttempt: date.optional(), retryAfter: date.optional(),
 }).refine(row => Boolean(row.retryAfter) === ((row.failures ?? 0) >= 3));
 const candidate = z.strictObject({
   fingerprint: hash, statement: z.string().min(1).nullable(), length: count, proof: hash,
@@ -54,7 +54,8 @@ export function validateState(input: unknown): State {
   const keys = new Set<string>();
   for (const row of state.pending) {
     const key = row.repo.toLowerCase();
-    if (Date.parse(row.pushed) > Date.now() || (row.retryAfter && Date.parse(row.retryAfter) > Date.now() + 28 * 86400000) ||
+    if ((row.lastAttempt && (!row.failures || row.lastAttempt > state.since)) ||
+        Date.parse(row.pushed) > Date.now() || (row.retryAfter && Date.parse(row.retryAfter) > Date.now() + 28 * 86400000) ||
         keys.has(key) || row.pushed <= (state.seen[key]?.pushed ?? "")) throw new Error("Invalid pending read");
     keys.add(key);
   }

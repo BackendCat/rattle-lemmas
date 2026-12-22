@@ -117,3 +117,28 @@ test("four cohorts of old failures cannot occupy the local reserve or persist ac
   }
   assert.ok(selected > 0 && selected < 52);
 });
+
+test("steady arrivals leave room for untried reads and rotate eligible retries", () => {
+  for (const arrivals of [300, 320]) {
+    const state = initial();
+    state.pending = [
+      ...Array.from({ length: 4 }, (_, i) => ({ repo: "retry/" + i, failures: 1, pushed: stamp(i * 1000) })),
+      ...Array.from({ length: 30 }, (_, i) => ({ repo: "old/" + i, pushed: stamp(10000 + i * 1000) })),
+    ];
+    const tried = new Set<string>();
+    for (let week = 1; week <= 4; week++) {
+      const fresh = Array.from({ length: arrivals }, (_, i) =>
+        ({ repo: "new/" + week + "-" + i, pushed: stamp((week * 400 + i) * 1000) }));
+      const batch = schedule(state, fresh, stamp((week + 1) * 400000));
+      assert.equal(batch.length, 300);
+      if (week === 1) assert.ok(batch.some(row => row.repo.startsWith("old/")));
+      for (const row of batch) {
+        if (row.failures) {
+          tried.add(row.repo);
+          failedRead(state, row);
+        } else record(state, row, { commit: null, files: 0, skipped: [], candidates: [] });
+      }
+    }
+    assert.equal(tried.size, 4);
+  }
+});
