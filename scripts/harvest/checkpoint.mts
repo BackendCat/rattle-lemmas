@@ -46,7 +46,8 @@ const schema = z.strictObject({
   seen: z.record(repo, scan),
 });
 
-export function validateState(input: unknown): State {
+export function validateState(saved: unknown): State {
+  let input = saved;
   // Legacy scans contribute push times only. Never reuse their licence decisions.
   if (input && typeof input === 'object' && !('licenceVersion' in input)) {
     const old = schema

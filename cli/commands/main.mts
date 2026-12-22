@@ -101,9 +101,9 @@ function format(item: Printable) {
     } else if (files.length === 0 && ready.length > 0) {
       files.push(ready.join('\n'));
     }
-    files.forEach((file, i) =>
-      lines.push(`\n${i ? 'Or save' : 'Save'} as src/Lib.antt in project Consumer`, file),
-    );
+    for (const [i, file] of files.entries()) {
+      lines.push(`\n${i ? 'Or save' : 'Save'} as src/Lib.antt in project Consumer`, file);
+    }
   } else {
     if (files.length > 0) {
       lines.push(...files.map((text) => `\n${text}`));
@@ -128,8 +128,8 @@ export async function main([token, ...args]: string[]) {
   if (!command) return invalid(`Unknown command ${token}.`, true);
   const words: string[] = [];
   let json = false;
-  let generated;
-  let as;
+  let generated: string | undefined;
+  let as: (typeof modes)[number] | undefined;
   for (let i = 0; i < args.length; i++) {
     const option = args[i];
     const flag = action(option, command);

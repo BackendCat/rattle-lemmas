@@ -1,8 +1,6 @@
 import { createHash } from 'node:crypto';
 import { fingerprintInput, mentioned, normalize } from '../query/syntax.mts';
 
-export * from '../query/syntax.mts';
-
 export interface Source {
   repo: string;
   commit: string;

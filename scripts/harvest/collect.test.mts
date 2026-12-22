@@ -285,6 +285,7 @@ function renderer(cwd: string) {
   copyRecords(cwd, join(cwd, 'base'));
   writeFileSync(
     git,
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: this is a shell expansion.
     '#!/bin/sh\nif [ "$1" = show ]; then cat "base/${2#HEAD:}"; else exec /usr/bin/git "$@"; fi\n',
     { mode: 0o755 },
   );

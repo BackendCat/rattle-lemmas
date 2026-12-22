@@ -206,28 +206,26 @@ export function prepare(
     })
     .join('\n\n');
   const append = (existing: string) => {
+    let text = existing;
     const uses = imports(parsed.source, declaration, existing);
     const spdx = /^-- SPDX-License-Identifier: (MIT|Apache-2.0)$/m;
     const original = existing.match(spdx)?.[1];
     if (original && licence !== original) {
-      existing = existing.replace(
+      text = text.replace(
         spdx,
         '-- Each Author line identifies the licence of the following declaration ' +
-          '(MIT or Apache-2.0). Other code is ' +
-          original +
-          '.',
+          `(MIT or Apache-2.0). Other code is ${original}.`,
       );
     }
-    if (uses && existing) {
+    if (uses && text) {
       // A new import may rely on an alias already in the file.
-      const lastAlias = [...existing.matchAll(/^use rattle_lemmas\.Vendor\.\w+\n/gm)].at(-1);
-      const at = lastAlias ? lastAlias.index + lastAlias[0].length : existing.search(/^[^-\s]/m);
+      const lastAlias = [...text.matchAll(/^use rattle_lemmas\.Vendor\.\w+\n/gm)].at(-1);
+      const at = lastAlias ? lastAlias.index + lastAlias[0].length : text.search(/^[^-\s]/m);
       if (at < 0) throw new Error(`No module header in ${area}`);
-      existing = `${existing.slice(0, at) + uses}\n${existing.slice(at)}`;
+      text = `${text.slice(0, at)}${uses}\n${text.slice(at)}`;
     }
     const header =
-      existing.trimEnd() ||
-      [`-- SPDX-License-Identifier: ${licence}`, uses].filter(Boolean).join('\n');
+      text.trimEnd() || [`-- SPDX-License-Identifier: ${licence}`, uses].filter(Boolean).join('\n');
     return `${[header, declaration].filter(Boolean).join('\n\n')}\n`;
   };
   return { area, snapshot, append, id: `rattle_lemmas.${area}.${head.name}` };

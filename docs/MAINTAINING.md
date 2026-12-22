@@ -45,7 +45,7 @@ git diff --stat
 ```
 
 Review the diff and any new files. Commit the sources and regenerated
-files together, then run `npm run ci`. It checks the queue, TypeScript,
+files together, then run `npm run ci`. It checks the queue, lint, TypeScript,
 tests, proofs, imports, counts and installed package. It compares the
 rebuilt index to HEAD and rejects stale or untracked index files.
 

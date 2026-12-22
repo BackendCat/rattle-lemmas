@@ -117,7 +117,7 @@ test('every Apache author and copied upstream proof has its pinned repository NO
     assert.ok(Object.hasOwn(reviewed, pin), `Unreviewed Apache source ${pin}`);
     const texts = reviewed[pin];
     if (texts === null) continue; // Reviewed repository with no root NOTICE.
-    assert.ok(texts.length && texts.every((t) => t.trim()), `Empty notice for ${pin}`);
+    assert.ok(texts.length > 0 && texts.every((t) => t.trim()), `Empty notice for ${pin}`);
     if (!texts.every((t) => notice.includes(t))) missing.push(pin);
   }
   assert.deepEqual(missing, [], `Missing source NOTICE for ${missing.join(', ')}`);

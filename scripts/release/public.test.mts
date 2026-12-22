@@ -97,7 +97,7 @@ test('flags can gain contexts and optional output can become guaranteed', () => 
 
 test('the site contract covers manifest counts and bare listing records', () => {
   const api = surface(readIndex());
-  assert.equal(api.json['kinds'], 'object');
+  assert.equal(api.json.kinds, 'object');
   assert.equal(api.json['kinds.counts.*'], 'number');
   assert.equal(api.json['kinds.version'], 'string');
   assert.equal(api.json['kinds.rattle'], 'string');

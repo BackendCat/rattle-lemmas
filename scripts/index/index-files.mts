@@ -97,7 +97,8 @@ export function writeIndex(
     }
     const target = targets.get(answer.target);
     if (!target?.imports) throw new Error(`Missing declaration ${answer.target}`);
-    (target.applications ??= []).push(answer);
+    target.applications ??= [];
+    target.applications.push(answer);
   }
   // These specializations accompany evidence only. They are checked in the
   // installed consumer project and do not enter the ranked goal corpus.
@@ -126,8 +127,9 @@ export function writeIndex(
   const setup = Object.fromEntries(projects.map(({ name, ...config }) => [name, config]));
   // Follow chains once at build time. Keep only aliases of definitions
   // that occur in an indexed statement, including checked applications.
-  const origin = (name: string) => {
+  const origin = (alias: string) => {
     const seen = new Set<string>();
+    let name = alias;
     while (Object.hasOwn(reexports, name) && !seen.has(name)) {
       seen.add(name);
       name = reexports[name];

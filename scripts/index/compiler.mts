@@ -162,7 +162,7 @@ function checkIndex(
           source[i - 1]?.token.text === 'pub',
       );
       assert.ok(
-        sites.length && sites.every((t) => t.line !== card.line),
+        sites.length > 0 && sites.every((t) => t.line !== card.line),
         `Missing public route for ${card.id}`,
       );
       visible = false;

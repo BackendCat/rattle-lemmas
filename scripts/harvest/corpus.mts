@@ -74,14 +74,14 @@ export interface Scan {
 export function scanTree(
   directory: string,
   repo: string,
-  commit: string,
+  revision: string,
   upstream: Set<string>,
 ): Scan {
-  if (!/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(commit)) throw new Error('Invalid commit');
+  if (!/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(revision)) throw new Error('Invalid commit');
   const git = (...args: string[]) =>
     execFileSync('git', args, { cwd: directory, env, maxBuffer: 64 << 20 });
   // Older landscape samples may contain an abbreviated object name.
-  commit = git('rev-parse', '--verify', `${commit}^{commit}`).toString().trim();
+  const commit = git('rev-parse', '--verify', `${revision}^{commit}`).toString().trim();
   const entries = git('ls-tree', '-rlz', commit)
     .toString()
     .split('\0')

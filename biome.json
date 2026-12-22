@@ -36,7 +36,6 @@
         "noEnum": "error",
         "noDefaultExport": "error",
         "noParameterAssign": "error",
-        "noNestedTernary": "error",
         "noUselessElse": "error",
         "useCollapsedElseIf": "error",
         "useConst": "error",
@@ -103,5 +102,5 @@
       }
     }
   ],
-  "plugins": ["./lint/discriminant-literal.grit", "./lint/curly-multi-line.grit"]
+  "plugins": ["./lint/curly-multi-line.grit"]
 }

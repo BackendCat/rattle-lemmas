@@ -80,7 +80,7 @@ test('each replaced private statement finds its checked proof and names its subs
     assert.ok(target, id);
     const results = search({ statement: original.statement! }).results;
     const replacement = results.find((r) => r.id === target.id);
-    assert.ok(replacement?.checked && replacement.examples.length, id);
+    assert.ok(replacement?.checked && replacement.examples.length > 0, id);
     assert.ok(
       results[0].id === target.id ||
         (results[0].kind === 'tactic' &&

@@ -128,7 +128,7 @@ test('a statement using all requested definitions precedes every partial match',
     const terms = query.split(' ');
     const complete = (id: string) => terms.every((term) => expected.get(term)?.has(id));
     const { results } = find(query);
-    assert.ok(results.length && complete(results[0].id), query);
+    assert.ok(results.length > 0 && complete(results[0].id), query);
     const partial = results.findIndex((hit) => !complete(hit.id));
     if (partial >= 0) {
       assert.ok(

@@ -103,7 +103,7 @@ function consumer(card: Upstream, parameters: string, name: string, imports?: st
     !imports &&
     /^native\.(Int|Rat)\.Universal$/.test(card.module) &&
     /^mod _ (.+(?:\n +.+)*) where\n {2}(open \S+ use .+)$/m.exec(source);
-  const binder = section && section[1].replace(/\s+/g, ' ');
+  const binder = section ? section[1].replace(/\s+/g, ' ') : undefined;
   const scoped = section && binder && card.statement.startsWith(`${binder} \u2192 `);
   const header = `mod ${name} ${scoped ? binder : parameters} where`;
   if (imports) return [...before, header, ...after].join('\n');
@@ -360,7 +360,7 @@ export function auditConsumers({ cards, named, projects }: Inventory, families?:
         .map((m) => m.name),
     );
     const modules = new Map(report.modules.map((m) => [m.name, m]));
-    let previous;
+    let previous: number;
     do {
       previous = bad.size;
       for (const m of report.modules) {

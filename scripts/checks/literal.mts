@@ -92,7 +92,7 @@ export function directionKind(item: NonNullable<ReturnType<ReturnType<typeof cre
     importFile && 'module',
     requires && 'prerequisite',
     evidence && (evidence.application ? 'application' : evidence.warning ? 'warning' : 'witness'),
-    examples.length && (examples.length > 1 ? 'alternatives' : 'example'),
+    examples.length > 0 && (examples.length > 1 ? 'alternatives' : 'example'),
     ...steps.map((step) => step.split(' ')[0]),
   ]
     .filter(Boolean)

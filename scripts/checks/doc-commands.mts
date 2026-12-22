@@ -97,7 +97,7 @@ export async function checkDocs(
     }
     passed++;
   }
-  assert.ok(examples.length && passed === examples.length);
+  assert.ok(examples.length > 0 && passed === examples.length);
   assert.equal(calls, requests.length);
   // The parameterized file has its own project name and header.
   renameSync(join(src, 'Slice.antt'), join(cwd, 'Slice.antt'));

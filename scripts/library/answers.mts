@@ -146,11 +146,10 @@ export function answerCard(row: Queued, targets: Map<string, Registry | Upstream
   }
   const kind = status === 'registry' ? 'rattle-lemmas' : 'rattle';
   const id = target && status === 'registry' ? reviewedId(target) : target;
-  const lemma = id && targets.get(id);
+  const lemma = id ? targets.get(id) : undefined;
   const current = lemma && currentRecipe(answer, lemma);
   if (
-    !lemma ||
-    !lemma.imports ||
+    !lemma?.imports ||
     !current ||
     (target !== 'list.same_parts' && (lemma.kind !== kind || !application(current, lemma)))
   ) {

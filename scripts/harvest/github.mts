@@ -157,7 +157,7 @@ export async function discover(
         await search(query, mid + 1000, last);
         return;
       }
-      result.items.forEach((item) => remember(item));
+      for (const item of result.items) remember(item);
       if (page * 100 >= result.total_count) return;
     }
   }

@@ -69,9 +69,8 @@ function separator(start: string): number {
 const declaration =
   /^((?:(?:opaque|private|abbrev|unfoldable|instance|pub|partial|irreducible)\s+)*)([^\s():{}\u2983\u2984=,;]+)\s*(.*)$/u;
 
-function hasEquation(lines: Line[], i: number, indent: number, name: string): boolean {
-  for (; i < lines.length; i++) {
-    const row = lines[i];
+function hasEquation(lines: Line[], start: number, indent: number, name: string): boolean {
+  for (const row of lines.slice(start)) {
     if (row.indent < indent) return false;
     if (
       row.indent === indent &&

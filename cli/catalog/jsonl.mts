@@ -43,7 +43,7 @@ export function* readRecords<T>(path: string, { count, unique }: Options = {}) {
         start = end + 1;
         if (!isUtf8(bytes) || bytes.includes(13)) throw error('Expected UTF-8 with LF endings');
         const text = bytes.toString();
-        let value;
+        let value: Record<string, unknown>;
         try {
           value = JSON.parse(text);
         } catch {

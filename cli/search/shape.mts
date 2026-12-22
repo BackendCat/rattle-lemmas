@@ -31,12 +31,18 @@ function splitAt(words: string[], token: string): string[][] {
 
 // Only strip parentheses enclosing the entire term.
 function strip(words: string[]): string[] {
-  while (words[0] === '(' && words.at(-1) === ')') {
-    let depth = 0;
-    if (words.slice(0, -1).some((w) => !(depth += depthChange(w)))) break;
-    words = words.slice(1, -1);
+  let term = words;
+  while (term[0] === '(' && term.at(-1) === ')' && closesLast(term)) term = term.slice(1, -1);
+  return term;
+}
+
+function closesLast(words: string[]): boolean {
+  let depth = 0;
+  for (const word of words.slice(0, -1)) {
+    depth += depthChange(word);
+    if (depth === 0) return false;
   }
-  return words;
+  return true;
 }
 
 // Parameter lists constrain the types but are not separate hypotheses.
