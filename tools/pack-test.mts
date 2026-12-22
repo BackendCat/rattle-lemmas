@@ -56,7 +56,7 @@ try {
   assert.equal(unknown.status, 1);
   assert.match(unknown.stderr, /^Usage:/);
   assert.doesNotMatch(unknown.stderr, /\bat |ERR_|node:|file:\/\//);
-  for (const RATTLE_UPSTREAM of [undefined, join(cwd, "missing")]) {
+  for (const RATTLE_UPSTREAM of [undefined, join(cwd, "missing"), cwd]) {
     const setup = spawnSync(bin, ["setup"], { cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM } });
     assert.equal(setup.status, 1);
     assert.equal(setup.stderr, `Set RATTLE_UPSTREAM to a checkout of anthropics/rattle at ${upstream}\n`);

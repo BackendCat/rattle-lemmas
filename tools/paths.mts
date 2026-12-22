@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,11 +12,15 @@ export function readJson<T>(path: string): T {
 }
 
 export function verifyCheckout() {
-  if (!statSync(checkout, { throwIfNoEntry: false })?.isDirectory()) {
+  const head = statSync(checkout, { throwIfNoEntry: false })?.isDirectory()
+    ? spawnSync("git", ["rev-parse", "HEAD"], { cwd: checkout, encoding: "utf8" }) : undefined;
+  if (head?.error) throw head.error;
+  if (head?.status !== 0 || head.stdout.trim() !== upstream) {
     throw new Error("Set RATTLE_UPSTREAM to a checkout of anthropics/rattle at " + upstream);
   }
-  const git = (...args: string[]) => execFileSync("git", args, { cwd: checkout, encoding: "utf8" }).trim();
-  if (git("rev-parse", "HEAD") !== upstream || git("diff", "--name-only", "HEAD", "--", "antt", "rattle/library", "rattle/logic")) {
+  const changes = execFileSync("git", ["diff", "--name-only", "HEAD", "--", "antt", "rattle/library", "rattle/logic"],
+    { cwd: checkout, encoding: "utf8" });
+  if (changes.trim()) {
     throw new Error("Expected a clean upstream checkout at " + upstream);
   }
 }
