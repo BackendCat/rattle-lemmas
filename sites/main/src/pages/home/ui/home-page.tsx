@@ -143,10 +143,12 @@ function Figures({ manifest }: { manifest: Manifest }) {
     { value: scan.repositoriesSeen, label: "projects scanned" },
   ]
   return (
-    <dl className="flex flex-wrap gap-x-9 gap-y-3 pt-8">
+    <dl className="grid grid-cols-3 gap-x-4 pt-8 sm:flex sm:gap-x-9">
       {figures.map(({ value, label }) => (
-        <div key={label} className="flex flex-col-reverse">
-          <dt className="text-[14px] text-on-field/90">{label}</dt>
+        <div key={label} className="flex flex-col-reverse justify-end">
+          <dt className="text-[13px] leading-snug text-on-field/90 sm:text-[14px]">
+            {label}
+          </dt>
           <dd className="text-[26px] leading-tight font-title">
             {value.toLocaleString("en")}
           </dd>

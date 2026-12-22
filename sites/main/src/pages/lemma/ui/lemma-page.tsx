@@ -79,7 +79,7 @@ export function LemmaPage({ lemma }: LemmaPageProps) {
 
       <div className="grid items-start gap-4 pt-4 lg:grid-cols-[minmax(0,1fr)_21rem]">
         <div className="flex min-w-0 flex-col gap-4">
-          <Panel>
+          <Panel title="Use it">
             <Answer lemma={lemma} />
           </Panel>
           {evidence ? <Evidence evidence={evidence} /> : null}

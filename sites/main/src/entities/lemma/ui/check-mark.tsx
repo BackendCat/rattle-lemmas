@@ -1,4 +1,4 @@
-import { BadgeCheckIcon, CircleDashedIcon } from "lucide-react"
+import { BadgeCheckIcon, CircleCheckIcon } from "lucide-react"
 import type { LemmaKind } from "@site/shared/lemma"
 
 import { cn } from "@/shared/lib/utils"
@@ -14,7 +14,7 @@ type CheckMarkProps = {
 export function CheckMark({ kind, checked }: CheckMarkProps) {
   const copy = checkCopy(kind, checked)
   if (!copy) return null
-  const Icon = checked ? BadgeCheckIcon : CircleDashedIcon
+  const Icon = checked ? BadgeCheckIcon : CircleCheckIcon
   return (
     <span
       title={copy.meaning}
