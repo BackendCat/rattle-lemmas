@@ -9,11 +9,13 @@ import { writeIndex } from "./index-files.mts";
 import { indexUpstream } from "./index-upstream.mts";
 import { readJson, root } from "./paths.mts";
 import { prepare, readWitness, select } from "./promotion.mts";
+import { readAllCards } from "./query.mts";
+import { readRetirements } from "./review.mts";
 import { checkedCards, verifyCard } from "./registry.mts";
 
 const path = join(root, "data/queue.json");
 const queue = readJson<Queued[]>(path);
-const row = select(queue, process.argv[2]);
+const row = select(queue, process.argv[2], readAllCards(), readRetirements().map(r => r.fingerprint));
 const { input, fallback, attribution } = await readWitness(row);
 const { area, id, snapshot, append } = prepare(row, input, fallback, process.argv.slice(3));
 const { cards: declarations, projects } = indexUpstream();

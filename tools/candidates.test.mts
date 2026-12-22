@@ -6,7 +6,6 @@ import { signature } from "./card.ts";
 import { extract, group, parseFile } from "./candidates.mts";
 import { classify, directoryLicences, fileLicence } from "./licence.mts";
 import { readAllCards } from "./query.mts";
-import { readRetirements } from "./review.mts";
 import { initial } from "./state.mts";
 
 function example(owner: string, licence: string | null, proof: string, variable = "n") {
@@ -59,9 +58,9 @@ test("skip malformed input and balance delimiters outside comments and byte lite
 test("promotion rechecks provenance, statement and definitions before copying", () => {
   const a = example("a", "MIT", "refl"), b = example("b", "MIT", "grind only", "x");
   const row = group([a, b], [])[0];
-  assert.equal(select([row], row.fingerprint.slice(0, 8)), row);
-  assert.throws(() => select([row, row], row.fingerprint), /one family/);
-  assert.throws(() => select([{ ...row, status: "link-only" }], row.fingerprint), /permissive/);
+  assert.equal(select([row], row.fingerprint.slice(0, 8), [], []), row);
+  assert.throws(() => select([row, row], row.fingerprint, [], []), /one family/);
+  assert.throws(() => select([{ ...row, status: "link-only" }], row.fingerprint, [], []), /permissive/);
   const body = Buffer.from([
     "from Prim.Native.Nat use \u2115",
     "from std.Path use \u25cc\u2261\u25cc, refl",
@@ -193,7 +192,7 @@ test("cold harvests recognize baseline fingerprints and the registry link for fa
   assert.equal(row.status, "known");
   assert.equal(row.family, "family.78");
   assert.equal(row.target, "slice.take-append-add");
-  assert.throws(() => select([row], fingerprint));
+  assert.throws(() => select([row], fingerprint, cards, []));
   assert.equal(group(copies, [], new Set(baseline))[0].status, "known");
 });
 
@@ -201,22 +200,24 @@ test("known evidence needs a permissive source and no current answer to enter pr
   const cards = readAllCards();
   const baseline = new Set(initial().baseline);
   const pair = [example("a", "MIT", "refl"), example("b", "MIT", "grind")];
-  const retired = new Set(readRetirements().map(r => r.fingerprint));
-  for (const prefix of ["b65e98a0f7ee", "1a56661ee500"]) {
-    const fingerprint = [...baseline, ...cards.map(c => c.fingerprint)].find(f => f.startsWith(prefix))!;
-    const [row] = group(pair.map(c => ({ ...c, fingerprint })), cards, baseline);
+  const link = cards.find(c => c.id === "family.36");
+  assert.ok(link && link.home === "link-only");
+  const catalog = [{ ...link, registry: undefined }];
+  const known = [...baseline].find(key => key.startsWith("b65e98a0f7ee"))!;
+  for (const fingerprint of [known, link.fingerprint]) {
+    const prefix = fingerprint.slice(0, 12);
+    const [row] = group(pair.map(c => ({ ...c, fingerprint })), catalog, baseline);
     assert.equal(row.status, "known");
-    if (retired.has(fingerprint)) assert.throws(() => select([row], prefix), /retired/);
-    else assert.equal(select([row], prefix), row);
-    assert.throws(() => select([{ ...row, statement: null }], prefix));
-    assert.throws(() => select([{ ...row, target: "answer" }], prefix));
-    assert.throws(() => select([{ ...row, source: { ...row.source, licence: "custom" } }], prefix));
+    assert.equal(select([row], prefix, catalog, []), row);
+    assert.throws(() => select([row], prefix, catalog, [fingerprint]), /retired/);
+    assert.throws(() => select([{ ...row, statement: null }], prefix, catalog, []), /permissive/);
+    assert.throws(() => select([{ ...row, target: "answer" }], prefix, catalog, []), /answer/);
+    assert.throws(() => select([{ ...row, source: { ...row.source, licence: "custom" } }], prefix, catalog, []));
   }
   const [base] = group(pair, []);
   for (const id of ["family.78", "slice.take-append-add", "native.List.take-length", "tactic.and-right"]) {
     const { fingerprint } = cards.find(c => c.id === id)!;
-    assert.throws(() => select([{ ...base, fingerprint, status: "known" }], fingerprint),
-      retired.has(fingerprint) ? /retired/ : /answer/);
+    assert.throws(() => select([{ ...base, fingerprint, status: "known" }], fingerprint, cards, []), /answer/);
   }
 });
 
