@@ -40,7 +40,7 @@ export function CheckMark({ kind, checked, tabular = false }: CheckMarkProps) {
     >
       <CheckPill
         state={state}
-        className={tabular ? "lg:order-3 lg:min-w-27" : undefined}
+        className={tabular ? "lg:order-3 lg:min-w-38" : undefined}
       />
       {short ? (
         <span className={cn("text-muted-foreground", tabular && "lg:order-1")}>

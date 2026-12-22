@@ -14,7 +14,7 @@
     "build": "pnpm data && pnpm build:main && pnpm build:classic && pnpm join",
     "serve": "tsx shared/scripts/serve.mts",
     "check": "tsx shared/scripts/check.mts",
-    "test": "tsx --test shared/src/**/*.test.ts",
+    "test": "tsx --test \"shared/{src,scripts}/**/*.test.ts\"",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint .",
     "format": "prettier --write ."

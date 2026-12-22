@@ -22,6 +22,7 @@ export default [
       "**/src/shared/ui/shadcn/**",
       "**/src/routeTree.gen.ts",
       "shared/data/**",
+      "shared/shots/**",
     ],
   },
 ]

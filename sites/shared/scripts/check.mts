@@ -1,0 +1,361 @@
+// Opens the served site in a real browser: every main screen of both designs
+// at two widths and in both themes, then the behaviour a reader relies on.
+// Needs `pnpm serve` running. Exits non-zero when a check fails.
+import { execFileSync } from "node:child_process"
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { join, resolve } from "node:path"
+import { chromium } from "playwright"
+import type { BrowserContextOptions, Page } from "playwright"
+
+import { createPlanner } from "../../../tools/input.mts"
+import { createSearch, readIndex } from "../../../tools/query.mts"
+import { TEST_ID } from "../src/config/test-id.ts"
+import { lemmaSlug } from "../src/lemma/slug.ts"
+import { isListed } from "../src/lemma/summary.ts"
+import { DATA, REPOSITORY } from "./paths.mts"
+
+const SITE = process.env.SITE ?? "http://localhost:4793"
+const SHOTS = resolve(import.meta.dirname, "../shots")
+const TIMEOUT = { timeout: 60_000 }
+const WIDTHS = [1440, 390]
+const THEMES = ["dark", "light"] as const
+
+const byTestId = (id: string) => `[data-testid="${id}"]`
+const SETTLED = `${byTestId(TEST_ID.RESULT_ROW)}, ${byTestId(TEST_ID.NO_RESULT)}`
+const TITLE = byTestId(TEST_ID.LEMMA_TITLE)
+
+const query = (text: string, as?: string) =>
+  `?q=${encodeURIComponent(text)}${as ? `&as=${as}` : ""}`
+
+// One lemma of every kind, and the shapes that strain the page.
+const LEMMAS = {
+  tactic: "tactic.and-right",
+  rattle: "native.List.length-reverse",
+  "rattle-uses": "native.List.take_of_length-le",
+  library: "rattle_lemmas.Slice.drop_take_swap",
+  private: "Rattle.alloc.crate.proofs.Impls.Orders.text-matches_eq",
+  "private-instead": "Rattle.core.crate.proofs.Values.Bits.fewer_zeros",
+  "link-only": "family.14",
+  evidence: "family.167",
+  warning: "family.70",
+  parameters: "Rattle.core.specs.Derive.Drops.earlier",
+  axioms: "",
+  withheld: "",
+  longest: "",
+}
+
+type Screen = { name: string; path: string; wait?: string }
+
+const cards = readIndex()
+fillLemmas()
+const slugs = lemmaSlugs()
+
+const DESIGNS = [
+  {
+    name: "main",
+    base: "/",
+    lemma: (slug: string) => `/lemma/${slug}/`,
+    failure: "The lemma index did not load.",
+    screens: [
+      {
+        name: "browse-filtered",
+        path: "/browse/?topic=bits&checked=1",
+        wait: byTestId(TEST_ID.CATALOG_ROW),
+      },
+      { name: "browse-kind", path: "/browse/rattle/" },
+      {
+        name: "browse-module",
+        path: "/browse/rattle-lemmas/rattle_lemmas.Slice/",
+      },
+      { name: "designs", path: "/designs/" },
+      { name: "not-found", path: "/lemma/not.a.lemma/" },
+    ] satisfies Screen[],
+  },
+  {
+    name: "classic",
+    base: "/classic/",
+    lemma: (slug: string) => `/classic/lemma/?id=${slug}`,
+    failure: "The search index could not be loaded.",
+    screens: [
+      {
+        name: "browse-kind",
+        path: "/classic/browse/?kind=rattle",
+        wait: byTestId(TEST_ID.BROWSE_MODULE),
+      },
+      {
+        name: "browse-module",
+        path: "/classic/browse/?kind=rattle-lemmas&module=rattle_lemmas.Slice",
+        wait: "text=drop_take_swap",
+      },
+      {
+        name: "not-found",
+        path: "/classic/nothing/here/",
+        wait: "text=Page not found",
+      },
+      {
+        name: "lemma-not-found",
+        path: "/classic/lemma/?id=not.a.lemma",
+        wait: "text=Page not found",
+      },
+    ] satisfies Screen[],
+  },
+]
+type Design = (typeof DESIGNS)[number]
+
+const PARITY: [text: string, as?: "goal" | "name" | "uses"][] = [
+  ["(a b : Bool) -> a && b = true -> b = true"],
+  ["(xs : List A) -> length (reverse xs) = length xs"],
+  [
+    "(a b : Nat) (xs : List A) -> drop a (take (a + b) xs) = take b (drop a xs)",
+  ],
+  [
+    "(p q : Bool) \u2192 p || q \u2261 true \u2192 (p \u2261 true) \u228e (q \u2261 true)",
+    "goal",
+  ],
+  ["length take"],
+  ["append length", "uses"],
+  ["std.Option.get", "uses"],
+  ["drop_take_swap"],
+  ["take", "name"],
+  ["family.14"],
+  ["family.167"],
+  ["std.Path.\u2219-\u2219\u207B\u00B9"],
+  ["fewer_zeros", "name"],
+  ["did_open"],
+  ["zzz_nothing"],
+]
+
+rmSync(SHOTS, { recursive: true, force: true })
+mkdirSync(SHOTS, { recursive: true })
+const browser = await chromium.launch()
+const checks: Record<string, boolean | string> = {}
+const problems: string[] = []
+
+for (const design of DESIGNS) {
+  await screens(design)
+  await parity(design)
+  await copies(design)
+  await behaviour(design)
+  await indexFailure(design)
+}
+await mainOnly()
+checks["no page errors, no requests to other hosts"] =
+  problems.length === 0 || problems.join("; ")
+await browser.close()
+
+writeFileSync(join(SHOTS, "checks.json"), JSON.stringify(checks, null, 2))
+const failed = Object.entries(checks).filter(([, passed]) => passed !== true)
+console.log(`${Object.keys(checks).length - failed.length} checks passed`)
+for (const [name, reason] of failed) console.log(`FAILED ${name}: ${reason}`)
+if (failed.length) process.exitCode = 1
+
+function fillLemmas() {
+  const listed = cards.filter(isListed)
+  const byLength = listed.toSorted(
+    (one, other) =>
+      (other.statement?.length ?? 0) - (one.statement?.length ?? 0)
+  )
+  LEMMAS.longest = byLength[0].id
+  LEMMAS.withheld = listed.find(({ statement }) => statement === null)?.id ?? ""
+  LEMMAS.axioms =
+    listed.find(({ id }) => id.startsWith("reals_classical."))?.id ?? ""
+}
+
+function lemmaSlugs() {
+  return Object.entries(LEMMAS).map(
+    ([name, id]) => [name, lemmaSlug(id), id] as const
+  )
+}
+
+async function open(options: BrowserContextOptions = {}) {
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    colorScheme: "dark",
+    ...options,
+  })
+  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  const page = await context.newPage()
+  page.on("pageerror", (error) =>
+    problems.push(`${page.url()}: ${error.message}`)
+  )
+  page.on("console", (message) => {
+    // The browser itself reports the misses these checks ask for.
+    if (message.type() === "error" && !message.text().includes("404"))
+      problems.push(`${page.url()}: ${message.text()}`)
+  })
+  page.on("request", (request) => {
+    if (!/^(data|blob):/.test(request.url()) && !request.url().startsWith(SITE))
+      problems.push(`${page.url()} asked ${request.url()}`)
+  })
+  return page
+}
+
+async function visit(page: Page, path: string, wait?: string) {
+  await page.goto(SITE + path, { waitUntil: "networkidle" })
+  if (wait) await page.waitForSelector(wait, TIMEOUT)
+}
+
+async function screens({ name: design, base, lemma, screens: own }: Design) {
+  const list: Screen[] = [
+    { name: "home", path: base },
+    { name: "results-goal", path: base + query(PARITY[0][0]), wait: SETTLED },
+    { name: "results-uses", path: base + query("length take"), wait: SETTLED },
+    {
+      name: "results-private",
+      path: base + query("fewer_zeros", "name"),
+      wait: SETTLED,
+    },
+    {
+      name: "no-result",
+      path: base + query("(xs : List A) -> foo (bar xs) = baz"),
+      wait: SETTLED,
+    },
+    {
+      name: "invalid",
+      path: base + query("(".repeat(70), "goal"),
+      wait: '[role="alert"]',
+    },
+    { name: "browse", path: `${base}browse/` },
+    { name: "agents", path: `${base}agents/` },
+    ...slugs.map(([name, slug]) => ({
+      name: `lemma-${name}`,
+      path: lemma(slug),
+      wait: TITLE,
+    })),
+    ...own,
+  ]
+  for (const width of WIDTHS)
+    for (const colorScheme of THEMES) {
+      const page = await open({
+        viewport: { width, height: width === 390 ? 844 : 900 },
+        colorScheme,
+      })
+      const wide: string[] = []
+      for (const { name, path, wait } of list) {
+        await visit(page, path, wait)
+        if (
+          await page.evaluate(
+            () => document.documentElement.scrollWidth > window.innerWidth
+          )
+        )
+          wide.push(name)
+        await page.screenshot({
+          path: join(SHOTS, `${design}-${name}-${width}-${colorScheme}.png`),
+          fullPage: true,
+        })
+      }
+      checks[`${design}: no horizontal overflow at ${width}, ${colorScheme}`] =
+        wide.length === 0 || wide.join(", ")
+      await page.context().close()
+    }
+}
+
+async function parity({ name, base }: Design) {
+  const search = createSearch(cards)
+  const plan = createPlanner(cards)
+  const page = await open()
+  for (const [text, as] of PARITY) {
+    const { results, readAs } = search(plan(text, as))
+    const wanted = results.map(({ id }) => id).join(" ")
+    await visit(page, base + query(text, as), SETTLED)
+    const found = await page.$$eval(byTestId(TEST_ID.RESULT_ROW), (rows) =>
+      rows.map((row) => row.getAttribute("data-lemma-id")).join(" ")
+    )
+    checks[`${name}: ranks as the package: ${text} (${readAs})`] =
+      found === wanted || `${found} instead of ${wanted}`
+  }
+  await page.context().close()
+}
+
+// Everything the page offers for a project is something `show` prints.
+async function copies({ name: design, lemma }: Design) {
+  const page = await open()
+  const offered =
+    /^Copy: (import line|complete example|setup commands|project settings|complete file)/
+  for (const [name, slug, id] of slugs) {
+    const printed = execFileSync(
+      join(REPOSITORY, "node_modules/.bin/tsx"),
+      ["tools/cli.mts", "show", "--", id],
+      { cwd: REPOSITORY, encoding: "utf8" }
+    )
+    await visit(page, lemma(slug), TITLE)
+    const buttons = await page.getByRole("button", { name: offered }).all()
+    const wrong: string[] = []
+    for (const button of buttons) {
+      const label = await button.getAttribute("aria-label")
+      await button.click()
+      const text = await page.evaluate(() => navigator.clipboard.readText())
+      if (!text || !printed.includes(text)) wrong.push(label ?? "")
+    }
+    const missing = !buttons.length && printed.includes("Merge into")
+    checks[
+      `${design}: copies what show prints, ${name}, ${buttons.length} buttons`
+    ] = (!wrong.length && !missing) || wrong.join(", ") || "no buttons"
+  }
+  await page.context().close()
+}
+
+async function behaviour({ name, base, lemma }: Design) {
+  const page = await open()
+  const input = byTestId(TEST_ID.SEARCH_INPUT)
+  for (const text of ["true", "123", "null"]) {
+    await visit(page, base + query(text), SETTLED)
+    checks[`${name}: ?q=${text} stays text`] =
+      (await page.inputValue(input)) === text
+  }
+
+  await visit(page, base + query("length take"), SETTLED)
+  await page.fill(input, "drop_take_swap")
+  await page.press(input, "Enter")
+  await page.waitForSelector(TITLE, TIMEOUT)
+  checks[`${name}: Enter opens the answer for the new text`] =
+    page.url() === SITE + lemma(LEMMAS.library)
+
+  await page.goBack()
+  await page.waitForSelector(SETTLED, TIMEOUT)
+  checks[`${name}: Back returns to the results`] =
+    (await page.inputValue(input)) === "drop_take_swap"
+  await page.context().close()
+}
+
+async function indexFailure({ name, base, failure }: Design) {
+  const context = await browser.newContext()
+  const page = await context.newPage()
+  await page.route("**/data/index.jsonl.gz", (route) => route.abort())
+  await page.goto(SITE + base + query("length take"))
+  await page.waitForSelector(`text=${failure}`, TIMEOUT)
+  await page.screenshot({
+    path: join(SHOTS, `${name}-index-failure-1440-light.png`),
+    fullPage: true,
+  })
+  await page.unroute("**/data/index.jsonl.gz")
+  await page.getByRole("button", { name: /again|Retry/ }).click()
+  await page.waitForSelector(SETTLED, TIMEOUT)
+  checks[`${name}: a retry after a failed load searches again`] = true
+  await context.close()
+}
+
+async function mainOnly() {
+  const context = await browser.newContext({ javaScriptEnabled: false })
+  const page = await context.newPage()
+  await page.goto(`${SITE}/lemma/${LEMMAS.library}/`)
+  const text = (await page.textContent("main")) ?? ""
+  checks["main: a lemma page is complete without JavaScript"] =
+    text.includes("from rattle_lemmas.Slice use drop_take_swap") &&
+    text.includes("take b (drop a xs)")
+  await context.close()
+
+  const redirects = JSON.parse(
+    readFileSync(join(DATA, "redirects.json"), "utf8")
+  ) as Record<string, string>
+  const visitor = await open()
+  for (const [old, current] of Object.entries(redirects)) {
+    await visitor.goto(`${SITE}/lemma/${old}/`)
+    await visitor.waitForURL(`${SITE}/lemma/${current}/`, TIMEOUT)
+    checks[`main: ${old} leads to ${current}`] = true
+  }
+  await visit(visitor, `/classic/lemma/${LEMMAS.library}/`, TITLE)
+  checks["classic: a lemma address of the main form opens"] =
+    visitor.url() === `${SITE}/classic/lemma/?id=${LEMMAS.library}`
+  await visitor.context().close()
+}

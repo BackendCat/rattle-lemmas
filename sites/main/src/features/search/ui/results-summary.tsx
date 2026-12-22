@@ -32,7 +32,7 @@ export function ResultsSummary({ answer, stale }: ResultsSummaryProps) {
         className="text-[14.5px] text-muted-foreground"
       >
         Read as {READ_AS[readAs]}.{" "}
-        {count
+        {count && readAs !== QueryMode.NAME
           ? "These are the closest, so check that the premises fit your goal."
           : null}
         {/* The advice for a goal is on the page already, with its actions. */}

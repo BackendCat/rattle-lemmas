@@ -41,7 +41,7 @@ export function KindPage({ list }: KindPageProps) {
                 className="flex items-baseline justify-between gap-4 rounded-lg px-2.5 py-1.5 hover:bg-raised"
               >
                 <code className="min-w-0 text-[13.5px]">{module}</code>
-                <span className="text-[14px] text-muted-foreground">
+                <span className="shrink-0 text-[14px] text-muted-foreground">
                   {members}
                 </span>
               </Link>

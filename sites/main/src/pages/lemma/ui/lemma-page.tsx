@@ -70,7 +70,9 @@ export function LemmaPage({ lemma, slug }: LemmaPageProps) {
         <div className="flex flex-wrap items-center gap-2">
           <KindTag kind={kind} />
           <CheckMark checked={checked} kind={kind} />
-          <code className="pl-1 text-[14px] text-muted-foreground">{id}</code>
+          <code className="text-[14px] text-muted-foreground sm:pl-1">
+            {id}
+          </code>
         </div>
       </PageHeading>
 

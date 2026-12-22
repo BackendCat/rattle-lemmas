@@ -31,7 +31,7 @@ const COMMANDS = [
 
 const FETCH_SEQUENCE = [
   `base=${SITE_ORIGIN}/api/v1`,
-  `curl -fsS "$base/kind/tactic.jsonl" | grep length | head -1 | jq '{id, statement}'`,
+  `curl -fsS "$base/kind/tactic.jsonl" | grep -m1 length | jq '{id, statement}'`,
   `curl -fsS "$base/lemma/tactic.and-right.json" | jq '{id, examples, project, steps}'`,
 ].join("\n")
 

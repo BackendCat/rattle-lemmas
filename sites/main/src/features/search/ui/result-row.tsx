@@ -13,6 +13,7 @@ type ResultRowProps = {
   result: SearchResult
   note: ResultNote
   selected: boolean
+  explainParameters: boolean
   onSelect: () => void
 }
 
@@ -21,6 +22,7 @@ export function ResultRow({
   result,
   note,
   selected,
+  explainParameters,
   onSelect,
 }: ResultRowProps) {
   return (
@@ -37,15 +39,17 @@ export function ResultRow({
         lemma={{ ...result, ...note }}
       >
         <div className="flex flex-col gap-2 pt-2">
-          <Paste result={result} />
+          <Paste result={result} explainParameters={explainParameters} />
         </div>
       </LemmaRow>
     </li>
   )
 }
 
+type PasteProps = Pick<ResultRowProps, "result" | "explainParameters">
+
 // The one thing to take away.
-function Paste({ result }: { result: SearchResult }) {
+function Paste({ result, explainParameters }: PasteProps) {
   const { kind, instead, moduleParameters, evidence } = result
   const paste = pasteOf(result)
   if (!paste)
@@ -72,7 +76,10 @@ function Paste({ result }: { result: SearchResult }) {
         text={paste.text}
       />
       {moduleParameters ? (
-        <ModuleParametersNote parameters={moduleParameters} />
+        <ModuleParametersNote
+          parameters={moduleParameters}
+          brief={!explainParameters}
+        />
       ) : null}
     </>
   )

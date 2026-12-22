@@ -15,7 +15,8 @@ export function Evidence({ evidence }: EvidenceProps) {
       title="What people proved by hand"
       note={
         <>
-          This lemma answers it. The record is <code>{id}</code>.
+          {warning ? null : "This lemma answers it. "}
+          The record is <code>{id}</code>.
         </>
       }
     >

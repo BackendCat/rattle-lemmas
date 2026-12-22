@@ -11,6 +11,7 @@ type SequentProps = {
 
 // A lemma drawn as a sequent on the snake's field: what it asks for, the
 // turnstile, what it gives. On a phone the premises stand over the conclusion.
+// A statement that cannot be split safely is shown whole.
 export function Sequent({ statement, source }: SequentProps) {
   const sequent = statement === null ? undefined : splitStatement(statement)
   const premises = sequent?.context ?? []
@@ -35,14 +36,25 @@ export function Sequent({ statement, source }: SequentProps) {
           ))}
         </ul>
       ) : null}
-      <div className="relative flex min-w-0 items-center py-4 pl-11 sm:pl-16 lg:min-h-26 lg:py-5 lg:pl-24">
-        <Turnstile />
-        <Conclusion
-          statement={statement}
-          conclusion={sequent?.conclusion}
-          source={source}
-        />
-      </div>
+      {statement !== null && !sequent ? (
+        <div className="min-w-0">
+          <p className="pb-3 text-[14.5px] text-on-field/85">
+            Premises and conclusion together
+          </p>
+          <code className="block text-[14.5px] leading-relaxed lg:text-[17px]">
+            {statement}
+          </code>
+        </div>
+      ) : (
+        <div className="relative flex min-w-0 items-center py-4 pl-11 sm:pl-16 lg:min-h-26 lg:py-5 lg:pl-24">
+          <Turnstile />
+          {sequent ? (
+            <Conclusion text={sequent.conclusion} />
+          ) : (
+            <Withheld source={source} />
+          )}
+        </div>
+      )}
     </div>
   )
 }
@@ -56,35 +68,26 @@ function Turnstile() {
   )
 }
 
-type ConclusionProps = {
-  statement: string | null
-  conclusion: string | undefined
-  source: LemmaSource | undefined
+function Withheld({ source }: Pick<SequentProps, "source">) {
+  return (
+    <p className="text-[17px]">
+      Statement withheld: its source licence does not allow copying.{" "}
+      {source ? (
+        <a className="underline underline-offset-4" href={sourceUrl(source)}>
+          Read it at the source
+        </a>
+      ) : null}
+    </p>
+  )
 }
 
-function Conclusion({ statement, conclusion, source }: ConclusionProps) {
-  if (statement === null)
-    return (
-      <p className="text-[17px]">
-        Statement withheld: its source licence does not allow copying.{" "}
-        {source ? (
-          <a className="underline underline-offset-4" href={sourceUrl(source)}>
-            Read it at the source
-          </a>
-        ) : null}
-      </p>
-    )
-
-  const sides = conclusion ? breakAtRelation(conclusion) : [statement]
+function Conclusion({ text }: { text: string }) {
   return (
     <code
-      className={cn(
-        "block min-w-0 font-semibold",
-        conclusionSize(sides.join(" ").length)
-      )}
+      className={cn("block min-w-0 font-semibold", conclusionSize(text.length))}
     >
       <span className="sr-only select-none">Concludes </span>
-      {sides.map((side, index) => (
+      {breakAtRelation(text).map((side, index) => (
         <span key={index}>
           {index ? " " : null}
           <span className="inline-block">{side}</span>

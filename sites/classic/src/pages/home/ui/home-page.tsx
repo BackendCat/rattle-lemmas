@@ -207,7 +207,7 @@ function About({ manifest, onExample }: AboutProps) {
                       <code className="text-[15px] text-muted-foreground">
                         {answer}
                       </code>
-                      <KindTag kind={kind} className="lg:min-w-27" />
+                      <KindTag kind={kind} className="lg:min-w-38" />
                     </span>
                   </span>
                 </span>

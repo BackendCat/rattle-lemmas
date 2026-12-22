@@ -17,10 +17,17 @@ type ResultRowProps = {
   id: string
   result: SearchResult
   selected: boolean
+  explainParameters: boolean
   onSelect: () => void
 }
 
-export function ResultRow({ id, result, selected, onSelect }: ResultRowProps) {
+export function ResultRow({
+  id,
+  result,
+  selected,
+  explainParameters,
+  onSelect,
+}: ResultRowProps) {
   const { kind, checked, statement, evidence } = result
 
   return (
@@ -46,19 +53,21 @@ export function ResultRow({ id, result, selected, onSelect }: ResultRowProps) {
               </span>
             ) : null}
             <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 lg:ml-auto">
-              <KindTag kind={kind} className="lg:order-2 lg:min-w-27" />
+              <KindTag kind={kind} className="lg:order-2 lg:min-w-38" />
               <CheckMark checked={checked} kind={kind} tabular />
             </span>
           </div>
-          <Action result={result} />
+          <Action result={result} explainParameters={explainParameters} />
         </div>
       </Sequent>
     </li>
   )
 }
 
+type ActionProps = Pick<ResultRowProps, "result" | "explainParameters">
+
 // The one thing to paste.
-function Action({ result }: { result: SearchResult }) {
+function Action({ result, explainParameters }: ActionProps) {
   const { kind, instead, moduleParameters, evidence } = result
   const paste = pasteOf(result)
   if (!paste)
@@ -85,7 +94,10 @@ function Action({ result }: { result: SearchResult }) {
         text={paste.text}
       />
       {moduleParameters ? (
-        <ModuleParametersNote parameters={moduleParameters} />
+        <ModuleParametersNote
+          parameters={moduleParameters}
+          brief={!explainParameters}
+        />
       ) : null}
     </div>
   )

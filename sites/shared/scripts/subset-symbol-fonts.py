@@ -1,9 +1,8 @@
 # Builds the two woff2 files the site sets AnTT in: JuliaMono (OFL) cut down to
 # ASCII and the symbols the index uses. The full files are 1 MB per weight.
-# Run after `npm run data`, with the JuliaMono webfonts in a folder:
-#   JULIAMONO_DIR=... uv run --no-project --with fonttools --with brotli python scripts/subset-symbol-fonts.py
+# Run in sites/ after `pnpm data`, with the JuliaMono webfonts in a folder:
+#   JULIAMONO_DIR=... uv run --no-project --with fonttools --with brotli python shared/scripts/subset-symbol-fonts.py
 import glob
-import json
 import os
 from pathlib import Path
 
@@ -18,10 +17,7 @@ TYPED = {ord(symbol) for symbol in "→↔≡≢≤≥∷∧∨¬×⊎⊥⊤⊢�
 
 
 def used_characters():
-    texts = []
-    for path in glob.glob(str(ROOT / "public/api/v1/lemma/*.json")):
-        lemma = json.load(open(path))
-        texts.append(json.dumps([lemma["card"], lemma["howToImport"]], ensure_ascii=False))
+    texts = (Path(path).read_text() for path in glob.glob(str(ROOT / "data/api/v1/lemma/*.json")))
     return {ord(symbol) for text in texts for symbol in set(text)}
 
 

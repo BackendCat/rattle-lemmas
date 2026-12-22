@@ -75,6 +75,9 @@ export function Results({
   const { results, readAs } = answer
   const count = results.length
   const selectedResult = results.at(selected)
+  const firstWithParameters = results.findIndex(
+    ({ moduleParameters }) => moduleParameters
+  )
   const reasons = results.map((result) => matchReason(result, notes[result.id]))
 
   return (
@@ -101,6 +104,7 @@ export function Results({
                   result={result}
                   note={notes[result.id]}
                   selected={index === selected}
+                  explainParameters={index === firstWithParameters}
                   onSelect={() => onSelect(index)}
                 />
               </Fragment>

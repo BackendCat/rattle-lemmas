@@ -122,11 +122,12 @@ function LemmaArticle({ lemma, slug }: LemmaArticleProps) {
 
       {evidence ? (
         <Section title="What people proved by hand">
-          <Sequent statement={evidence.statement}>
-            <p className="pt-2 text-muted-foreground">
-              {evidence.warning} Record <code>{evidence.id}</code>.
-            </p>
-          </Sequent>
+          <code className="block text-[16px] font-semibold">
+            {evidence.statement ?? "Statement withheld by its licence."}
+          </code>
+          <p className="pt-2 text-muted-foreground">
+            {evidence.warning} Record <code>{evidence.id}</code>.
+          </p>
         </Section>
       ) : null}
 
