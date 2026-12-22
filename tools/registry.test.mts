@@ -6,10 +6,10 @@ import { requireAccepted } from "./check.mts";
 import { harvest, stripComments } from "./harvest.mts";
 import { promoted } from "./index-ecosystem.mts";
 import { readJson, root, upstream } from "./paths.mts";
-import { createQuery, readIndex, withStatus } from "./query.mts";
+import { createQuery, readAllCards, withStatus } from "./query.mts";
 import { author, verifyCard } from "./registry.mts";
 
-const cards = readIndex();
+const cards = readAllCards();
 const registry = cards.filter(c => "family" in c);
 
 test("private Rattle helpers cite the pinned declaration and its exact signature", () => {

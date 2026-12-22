@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { fingerprint, tokens, type Application, type Lemma } from "./card.ts";
 import { readJson, root } from "./paths.mts";
+import { readRetirements } from "./review.mts";
 import { normalizeQuery, spelling } from "./spelling.mts";
 import { describe, shortName } from "./shape.mts";
 
@@ -25,6 +26,17 @@ function scanOrder(a: Lemma, b: Lemma): number {
 }
 
 export function readIndex(area?: string): Lemma[] {
+  const retired = new Set(readRetirements().map(r => r.fingerprint));
+  const cards = readAllCards(area);
+  if (!retired.size) return cards;
+  // Keep independent declarations available when a harvested proof retires.
+  return cards.filter(c => !((c.home === "tactic" || ("witness" in c && !c.registry)) && retired.has(c.fingerprint)))
+    .map(c => "applications" in c && c.applications
+      ? { ...c, applications: c.applications.filter(a => !retired.has(a.fingerprint)) } : c);
+}
+
+// Audits and discovery still need the complete checked evidence.
+export function readAllCards(area?: string): Lemma[] {
   const directory = join(root, "index");
   const areas = readJson<string[]>(join(directory, "areas.json"));
   const readArea = (name: string) => readJson<Lemma[]>(join(directory, name + ".json"));

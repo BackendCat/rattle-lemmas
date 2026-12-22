@@ -5,7 +5,7 @@ import test from "node:test";
 import { signature } from "./card.ts";
 import { extract, group, parseFile } from "./candidates.mts";
 import { classify, directoryLicences, fileLicence } from "./licence.mts";
-import { readIndex } from "./query.mts";
+import { readAllCards } from "./query.mts";
 import { initial } from "./state.mts";
 
 function example(owner: string, licence: string | null, proof: string, variable = "n") {
@@ -27,7 +27,7 @@ test("distinct owners, definitions and proof texts matter, binder spelling does 
   assert.deepEqual(group([a, example("b", "MIT", "refl")], []), []);
   assert.deepEqual(group([a, b], []), group([b, a], []));
   assert.equal(group([a, b], [])[0].source.repo, "a/r");
-  const cards = readIndex();
+  const cards = readAllCards();
   for (const home of ["registry", "upstream", "upstream-hidden"]) {
     const card = cards.find(c => c.home === home && !("proof" in c))!;
     const rows = [a, b].map(c => ({ ...c, fingerprint: card.fingerprint }));
@@ -172,7 +172,7 @@ test("the nearest directory wins and SPDX cannot override ambiguous or conflicti
 });
 
 test("cold harvests recognize baseline fingerprints and the registry link for family.78", () => {
-  const cards = readIndex();
+  const cards = readAllCards();
   const fingerprint = cards.find(c => c.id === "family.78")!.fingerprint;
   assert.match(fingerprint, /^0aa002e9e668/);
   const baseline = initial().baseline;
@@ -188,7 +188,7 @@ test("cold harvests recognize baseline fingerprints and the registry link for fa
 });
 
 test("known evidence needs a permissive source and no current answer to enter promotion", () => {
-  const cards = readIndex();
+  const cards = readAllCards();
   const baseline = new Set(initial().baseline);
   const pair = [example("a", "MIT", "refl"), example("b", "MIT", "grind")];
   for (const prefix of ["b65e98a0f7ee", "1a56661ee500"]) {

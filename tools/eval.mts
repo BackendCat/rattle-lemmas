@@ -4,9 +4,9 @@ import { promoted, readSnapshot, type Snapshot } from "./index-ecosystem.mts";
 import { readJson, root } from "./paths.mts";
 import { transliterate } from "./spelling.mts";
 import { reviewedAnswers } from "./review.mts";
-import { createQuery, readIndex } from "./query.mts";
+import { createQuery, readAllCards } from "./query.mts";
 
-const cards = readIndex();
+const cards = readAllCards();
 const query = createQuery(cards);
 const rows = readSnapshot().filter(row => row.expected);
 if (rows.length !== 123) throw new Error("Expected all 123 covered families");

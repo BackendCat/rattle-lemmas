@@ -35,7 +35,7 @@ test("singletons add locations only, even after a restricted family drops below 
   assert.deepEqual(next.rows, [row]);
   assert.deepEqual(next.witnesses, [{ fingerprint, source: extra }]);
   assert.deepEqual(next.evidence, [{ fingerprint, source: extra, proofSha256: single.proof, normalizedLength: 3 }]);
-  assert.deepEqual(propose([], [], [row], [single], [fingerprint]).rows, []);
+  assert.deepEqual(propose([], [], [row], [single]).rows, [row]);
   assert.throws(() => propose([row], [], [], [{ ...single, proof: "body" }], []), /digest/);
 });
 

@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { readIndex } from "./query.mts";
 import { checkout, root } from "./paths.mts";
 
 const cwd = mkdtempSync(join(tmpdir(), "rattle-lemmas-pack-"));
@@ -41,7 +42,8 @@ try {
   assert.doesNotMatch(unknown.stderr, /\bat |ERR_|node:|file:\/\//);
   assert.equal(find("length", "take"), "native.List.take-length");
   assert.equal(find("--names", "length,take"), "native.List.take-length");
-  assert.equal(find("--statement", "(a b : Bool) -> a && b = true -> b = true"), "tactic.and-right");
+  const tactic = readIndex().find(c => c.id === "tactic.and-right");
+  if (tactic) assert.equal(find("--statement", "(a b : Bool) -> a && b = true -> b = true"), tactic.id);
   assert.equal(find("--name", "length-take"), "native.List.length-take");
 
   await client.connect(new StdioClientTransport({ command: bin, args: ["mcp"], cwd }));

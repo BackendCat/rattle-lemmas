@@ -4,6 +4,10 @@ import { cpSync, mkdtempSync, rmSync, symlinkSync, writeFileSync, mkdirSync, rea
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test, { type TestContext } from "node:test";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
+import { promoted } from "./index-ecosystem.mts";
 import type { Queued } from "./candidates.mts";
 import { readJson, root } from "./paths.mts";
 import { reviewedAnswers, type Witness } from "./review.mts";
@@ -12,11 +16,12 @@ import { initial, record } from "./state.mts";
 function fixture(t: TestContext) {
   const cwd = mkdtempSync(join(tmpdir(), "harvest-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
-  for (const path of ["package.json", "tools", "data", "docs", "LICENSE", "UPSTREAM"]) {
+  for (const path of ["package.json", "antt-project.json", "mcp", "tools", "data", "docs", "LICENSE", "UPSTREAM"]) {
     cpSync(join(root, path), join(cwd, path), { recursive: true });
   }
   for (const path of ["index", "node_modules"]) symlinkSync(join(root, path), join(cwd, path), "dir");
   mkdirSync(join(cwd, ".cache"));
+  writeFileSync(join(cwd, "data/review-retirements.json"), "[]\n");
   writeFileSync(join(cwd, "UPSTREAM"), execFileSync("git", ["rev-parse", "HEAD"], { cwd: root }));
   return cwd;
 }
@@ -96,25 +101,63 @@ test("review requires real additions and refuses a changed committed field", t =
   assert.match(body().stderr, /Changed committed rows/);
 });
 
-test("explicit review records an exact removal after a complete local scan", t => {
+test("retirement keeps evidence, rejects promoted or live families without writes and revives on one witness", t => {
   const cwd = fixture(t);
-  const answers = reviewedAnswers();
-  const row = answers[0];
+  const row = reviewedAnswers()[0];
+  const key = row.fingerprint;
+  const promotion = promoted()[0];
   const state = initial();
   state.discovered = true;
-  const extra = readJson<Witness[]>(join(cwd, "data/harvest-witnesses.json")).filter(w => w.fingerprint === row.fingerprint);
-  for (const { repo } of [row.source, ...row.witnesses, ...extra.map(w => w.source)]) {
+  const saved = readJson<Witness[]>(join(cwd, "data/harvest-witnesses.json"));
+  for (const { repo } of [row.source, ...row.witnesses, ...promotion.sources, ...saved.map(w => w.source)]) {
     record(state, { repo, pushed: state.since }, { commit: null, files: 0, skipped: [], candidates: [] });
   }
-  writeFileSync(join(cwd, ".cache/harvest.json"), JSON.stringify(state));
+  const cache = join(cwd, ".cache/harvest.json");
+  const retired = join(cwd, "data/review-retirements.json");
+  const snapshot = () => ["queue", "answers", "harvest-witnesses", "harvest-summary", "promoted"]
+    .map(file => readFileSync(join(cwd, "data", file + ".json"), "utf8"));
+  writeFileSync(cache, JSON.stringify(state));
+  const before = snapshot();
   const run = (...args: string[]) => spawnSync(process.execPath, ["--import", "tsx", ...args], {
     cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM: root },
   });
-  const result = run("tools/collect.mts", "--review-remove", row.fingerprint);
+  const refused = run("tools/collect.mts", "--review-remove", promotion.fingerprint);
+  assert.notEqual(refused.status, 0);
+  assert.match(refused.stderr, /checked declaration.*separate review/i);
+  assert.deepEqual(snapshot(), before);
+  assert.equal(readFileSync(cache, "utf8"), JSON.stringify(state));
+  assert.deepEqual(readJson(retired), []);
+  const result = run("tools/collect.mts", "--review-remove", key);
   assert.equal(result.status, 0, result.stderr);
-  assert.deepEqual(readJson(join(cwd, "data/answers.json")), answers.slice(1));
-  assert.ok(!readJson<Queued[]>(join(cwd, "data/queue.json")).some(r => r.fingerprint === row.fingerprint));
-  assert.ok(readJson<string[]>(join(cwd, "data/review-removals.json")).includes(row.fingerprint));
+  assert.deepEqual(snapshot(), before);
+  const [entry] = JSON.parse(readFileSync(retired, "utf8"));
+  assert.equal(entry.fingerprint, key);
+  assert.equal(entry.reason, "no witnesses found in a complete scan");
+  assert.match(entry.date, /^\d{4}-\d{2}-\d{2}/);
+  assert.equal(entry.scan.through, state.since);
+  assert.deepEqual(JSON.parse(run("tools/numbers.mts").stdout).retired, [key]);
+  const search = () => run("tools/find.mts", "--name", "tactic.either").stdout;
+  assert.doesNotMatch(search(), /tactic.either/);
+  const { source, statement } = row;
+  record(state, { repo: source.repo, pushed: state.since }, { commit: source.commit, files: 1, skipped: [],
+    candidates: [{ fingerprint: key, source, statement, proof: "a".repeat(64), length: 1 }] });
+  writeFileSync(cache, JSON.stringify(state));
+  writeFileSync(join(cwd, "mock.mjs"), `
+    globalThis.fetch = async url => url.includes("search/") ?
+      Response.json({ items: [], total_count: 0, incomplete_results: false }) : new Response(null, { status: 404 });
+  `);
+  const scan = spawnSync(process.execPath, ["--import", "tsx", "--import", "./mock.mjs", "tools/collect.mts"],
+    { cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM: root, GITHUB_TOKEN: "fixture" } });
+  assert.equal(scan.status, 0, scan.stderr);
+  assert.deepEqual(readJson(retired), []);
+  assert.deepEqual(snapshot(), before);
+  assert.match(search(), /tactic.either/);
+  assert.equal(JSON.parse(readFileSync(join(cwd, ".cache/harvest-review.json"), "utf8"))[0].fingerprint, key);
+  state.discovered = true;
+  writeFileSync(cache, JSON.stringify(state));
+  assert.match(run("tools/collect.mts", "--review-retire", key).stderr, /still present/);
+  assert.deepEqual(snapshot(), before);
+  assert.deepEqual(readJson(retired), []);
 });
 
 test("only an explicit complete local review can replace a withheld queue row", t => {
@@ -213,4 +256,22 @@ test("invalid timestamps never replace a valid checkpoint or seed an unreadable 
   writeFileSync(cache, before);
   assert.notEqual(run().status, 0);
   assert.equal(readFileSync(cache, "utf8"), before);
+});
+
+test("MCP hides retired ids and nested applications while keeping their declarations", async t => {
+  const cwd = fixture(t);
+  const application = reviewedAnswers().find(row => row.answer?.target)!;
+  writeFileSync(join(cwd, "data/review-retirements.json"), JSON.stringify([reviewedAnswers()[0], application]));
+  const client = new Client({ name: "retirement-test", version: "1" });
+  t.after(() => client.close());
+  await client.connect(new StdioClientTransport({ command: process.execPath,
+    args: ["--import", "tsx", "mcp/server.mts"], cwd }));
+  for (const name of ["lemma", "how_to_import"]) {
+    assert.equal((await client.callTool({ name, arguments: { id: "tactic.either" } })).isError, true);
+    const target = await client.callTool({ name, arguments: { id: application.answer!.target } });
+    assert.ok(!target.isError);
+    assert.ok(!JSON.stringify(target.structuredContent).includes(application.fingerprint));
+  }
+  const result = await client.callTool({ name: "find_lemma", arguments: { name: "tactic.either" } });
+  assert.deepEqual(CallToolResultSchema.parse(result).structuredContent?.cards, []);
 });

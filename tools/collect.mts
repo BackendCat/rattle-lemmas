@@ -7,25 +7,26 @@ import { validateState } from "./checkpoint.mts";
 import { cloneAndScan, scanTree, type Scan } from "./corpus.mts";
 import { discover, github, stamp, validateRepo, type Push } from "./github.mts";
 import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts";
-import { readIndex } from "./query.mts";
-import { answersPath, propose, removalsPath, requireComplete, reviewedAnswers, witnessesPath, type Witness } from "./review.mts";
+import { promoted } from "./index-ecosystem.mts";
+import { readAllCards } from "./query.mts";
+import { propose, readRetirements, retirementsPath, requireComplete, reviewedAnswers, witnessesPath, type Witness } from "./review.mts";
 import { failedRead, initial, record, reviewedBaseline, scanResult, schedule } from "./state.mts";
 
 const { values } = parseArgs({ options: {
   weekly: { type: "boolean" }, "review-update": { type: "string" },
-  "review-remove": { type: "string" }, seed: { type: "string" }, landscape: { type: "string" }, retry: { type: "string", multiple: true },
+  "review-retire": { type: "string" }, "review-remove": { type: "string" },
+  seed: { type: "string" }, landscape: { type: "string" }, retry: { type: "string", multiple: true },
 } });
 const cache = join(root, ".cache/harvest.json");
 const queue = join(root, "data/queue.json");
-mkdirSync(join(root, ".cache"), { recursive: true });
 const weekly = values.weekly ?? false;
 if (weekly && Object.keys(values).length !== 1) throw new Error("Weekly discovery takes no local inputs");
 const state = !weekly && existsSync(cache) ? validateState(readJson(cache)) : initial();
 state.baseline = reviewedBaseline;
-const cards = readIndex();
+const cards = readAllCards();
 const prior = readJson<Queued[]>(queue);
 const saved = readJson<Witness[]>(witnessesPath);
-const removals = readJson<string[]>(removalsPath);
+const retirements = readRetirements();
 
 function write(path: string, data: unknown, indent?: number) {
   const temporary = path + "." + process.pid;
@@ -44,23 +45,34 @@ const candidates = () => Object.values(state.seen).flatMap(row => row.candidates
 const families = () => group(candidates(), cards, new Set(reviewedBaseline));
 
 const reviewed = reviewedAnswers();
-const key = values["review-remove"] ?? values["review-update"];
+const retire = values["review-retire"] ?? values["review-remove"];
+const key = retire ?? values["review-update"];
 if (key !== undefined) {
   const row = prior.find(r => r.fingerprint === key);
   if (Object.keys(values).length !== 1 || !row) throw new Error("Review one exact queue fingerprint");
-  requireComplete(state, row, saved);
-  const current = families().find(r => r.fingerprint === key);
-  if (values["review-remove"]) {
-    if (current) throw new Error("Family still present");
-    write(queue, prior.filter(r => r !== row), 2);
-    write(answersPath, reviewed.filter(r => r.fingerprint !== key), 2);
-    write(removalsPath, [...new Set([...removals, key])].sort(), 2);
-    write(witnessesPath, saved.filter(w => w.fingerprint !== key), 2);
+  if (retire && promoted().some(r => r.fingerprint === key)) {
+    throw new Error("Retiring a checked declaration needs a separate review");
+  }
+  if (retirements.some(r => r.fingerprint === key)) throw new Error("Family already retired");
+  const scan = requireComplete(state, row, saved);
+  if (retire) {
+    if (candidates().some(c => c.fingerprint === key)) throw new Error("Family still present");
+    write(retirementsPath, [...retirements, { fingerprint: key, date: stamp(Date.now()),
+      reason: "no witnesses found in a complete scan", scan }], 2);
   } else {
+    const current = families().find(r => r.fingerprint === key);
     if (!current || reviewed.some(r => r.fingerprint === key)) throw new Error("Expected an unreviewed live family");
     write(queue, prior.map(r => r === row ? current : r), 2);
   }
   process.exit(0);
+}
+
+mkdirSync(join(root, ".cache"), { recursive: true });
+
+function applyRevivals(proposal: ReturnType<typeof propose>) {
+  if (!proposal.revived.length) return;
+  write(retirementsPath, proposal.retirements, 2);
+  console.log("Revived families for review:", proposal.revived.join(", "));
 }
 
 // Import the previous sample from its local Git objects, without a GitHub request.
@@ -72,6 +84,7 @@ if (values.seed) {
     record(state, row, scanTree(directory, row.repo, row.rev, pinned));
   }
   saveState();
+  applyRevivals(propose(prior, saved, [], candidates(), retirements));
   console.log("Seeded", sample.length, "heads and", families().length, "repeated fingerprints");
   process.exit(0);
 }
@@ -153,11 +166,13 @@ for (let i = 0; i < batch.length; i += 2) {
 const found = families();
 if (!weekly) {
   saveState();
-  const current = new Set(found.map(row => row.fingerprint));
+  const current = new Set(candidates().map(row => row.fingerprint));
   write(join(root, ".cache/missing-answers.json"), reviewed.filter(r => !current.has(r.fingerprint))
     .map(r => r.fingerprint), 2);
 }
-const { rows, witnesses, evidence } = propose(prior, saved, found, candidates(), removals);
+const proposal = propose(prior, saved, found, candidates(), retirements);
+const { rows, witnesses, evidence } = proposal;
+applyRevivals(proposal);
 if (rows.length > prior.length) write(queue, rows, 2);
 if (witnesses.length > saved.length) write(witnessesPath, witnesses, 2);
 write(join(root, ".cache/harvest-review.json"), evidence, 2);

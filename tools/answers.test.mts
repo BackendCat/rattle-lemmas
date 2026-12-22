@@ -5,10 +5,10 @@ import test from "node:test";
 import { answerCard, scratchModule } from "./answers.mts";
 import type { Queued } from "./candidates.mts";
 import { readJson, root } from "./paths.mts";
-import { createQuery, readIndex } from "./query.mts";
+import { createQuery, readAllCards } from "./query.mts";
 
 const queue = readJson<Queued[]>(join(root, "data/answers.json"));
-const index = readIndex();
+const index = readAllCards();
 const targets = new Map(index.filter(c => "path" in c || "family" in c).map(c => [c.id, c]));
 
 test("a tactic replays the goal with the recorded definitions and no library imports", () => {

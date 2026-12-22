@@ -3,14 +3,14 @@ import { join } from "node:path";
 import type { Queued } from "./candidates.mts";
 import { promoted, readSnapshot } from "./index-ecosystem.mts";
 import { readJson, root } from "./paths.mts";
-import { readIndex } from "./query.mts";
-import { reviewedAnswers } from "./review.mts";
+import { readAllCards } from "./query.mts";
+import { readRetirements, reviewedAnswers } from "./review.mts";
 import { reviewedBaseline } from "./state.mts";
 
 const path = join(root, "data/harvest-summary.json");
 const refresh = process.argv.includes("--refresh");
 const rows = readJson<Queued[]>(join(root, "data/queue.json"));
-const cards = readIndex();
+const cards = readAllCards();
 const reviewed = new Map(reviewedAnswers().map(row => [row.fingerprint, row.status]));
 const promotions = new Set(promoted().map(row => row.fingerprint));
 const outcomes = { tactic: 0, upstream: 0, registry: 0, "link-only": 0, new: 0, known: 0 };
@@ -48,7 +48,11 @@ if (reviewed.size !== outcomes.tactic + upstream.applications + registry.applica
 
 const result = join(root, ".cache/harvest-result.json");
 const scan = refresh && existsSync(result) ? readJson(result) : readJson<{ scan: unknown }>(path).scan;
-const summary = { scan, originalFamilies: readSnapshot().length, families: rows.length, outcomes, upstream, registry };
+const retired = readRetirements().map(r => r.fingerprint);
+if (new Set(retired).size !== retired.length || retired.some(key => !seen.has(key) || promotions.has(key))) {
+  throw new Error("Invalid retired family");
+}
+const summary = { scan, retired, originalFamilies: readSnapshot().length, families: rows.length, outcomes, upstream, registry };
 const json = JSON.stringify(summary, null, 2);
 if (refresh) writeFileSync(path, json + "\n");
 console.log(json);
