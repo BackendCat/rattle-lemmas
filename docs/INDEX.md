@@ -52,7 +52,9 @@ Hidden and link-only evidence is `unchecked`. Skip refused cards.
 
 Use the module arguments in the import and the same arguments for the
 definitions in the statement. For example, in a consumer with the indexed
-container parameters in scope the following alias checks.
+container parameters in scope the following alias checks. Match the
+`mod Example` header to the consuming module. For this block in
+`src/Lib.antt`, use a project named `Example`.
 
 ```antt
 from std.Path use ◌≡◌
@@ -110,6 +112,7 @@ project can use `from rattle_lemmas.Elem use is_found` with just
 
 ```json
 {
+  "name": "app",
   "mounts": { "rattle_lemmas": "../rattle-lemmas" },
   "native-extensions": ["nat"]
 }
@@ -153,7 +156,14 @@ files with `npx tsx tools/vendor.mts`. Review the licence headers, source
 paths, equations and NOTICE. Setup and CI compare the full tree with
 extraction from the pin and fail on changed, missing or extra files.
 Run `npx tsx tools/audit-sections.mts` and review the exclusions
-in `data/unprintable.json` before refreshing the cards and index.
+in `data/unprintable.json`. Review both `data/families.json` and
+`data/promoted.json` against the new pin. Recheck every non-null
+`expected` target by path, line and name (123 at the current pin).
+Verify the private helpers' upstream citations and exact signatures
+in `src/` and review any moves or signature changes. Update each
+snapshot's `upstream` field after verifying its evidence. Regenerate
+with `npx tsx tools/write-cards.mts` then `npx tsx tools/build-index.mts`.
+Review the diff, commit the updated files and run `npm run ci`.
 For named parameterized modules the audit checks one external consumer
 per public declaration, including re-exports. It excludes failures in
 the aliases or their dependencies. CI checks every retained import and
@@ -210,6 +220,7 @@ Commit [the retirements](../data/review-retirements.json) with the date,
 reason, scan cursor and witness heads. The queue, reviewed answers and
 extra locations stay intact. CLI and MCP hide retired proof lines and
 unresolved family cards. Independent declarations remain available.
+Restart a running MCP server after a retirement or revival.
 One witness can lift retirement after a successful read in a later local
 or weekly run. The collector schedules cached matches for confirmation
 even without a new push. A current HEAD matching the cached commit
@@ -240,8 +251,8 @@ to [data/harvest-witnesses.json](../data/harvest-witnesses.json). Identity
 uses repository, revision, path and line. Forks keep separate source
 records. Copies at the same commit, path and line must agree on family,
 proof hash and normalized length and contribute only one proof body.
-These observations never change
-the queue snapshot, including its witnesses, licence, text or owner count.
+These observations never change the queue snapshot, including its
+witnesses, licence, text or owner count.
 
 Additions and revivals trigger a count refresh and `npm run ci`. Before the
 writer receives the four JSON files and PR body, the renderer checks both
@@ -382,7 +393,9 @@ claude mcp add rattle-lemmas -- "$PWD/node_modules/.bin/tsx" "$PWD/mcp/server.mt
 ```
 
 For other clients use the first absolute path as the executable and
-the second as its sole argument. Search uses the committed index and needs no
+the second as its sole argument. The server loads the index and
+`data/review-retirements.json` at startup. Restart it after changing
+either in a checkout. An installed package uses its bundled snapshot. Search uses the committed index and needs no
 upstream checkout. `find_lemma` takes a statement, an array of names or a
 lemma name and returns the same summaries as the CLI under `cards`.
 Pass a result's exact id to `lemma` for the full card or `how_to_import`
