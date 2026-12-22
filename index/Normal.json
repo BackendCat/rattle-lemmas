@@ -6,6 +6,7 @@
     "module": "solver.Normal",
     "path": "antt/lib/solver/src/Normal.antt",
     "line": 85,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (T : Setting R) → (ρ : List R) (σ : List ℕ) (a : Expr) (p : Poly T.C) → Writes T a p → value T.φ ρ σ p ≡ run T ρ σ a",
     "names": [
       "solver.Ring.Expr",
@@ -42,6 +43,7 @@
     "module": "solver.Normal",
     "path": "antt/lib/solver/src/Normal.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃T : Setting R⦄ → (t : R) (q : ReadOne T t) (c : Found (back T.ratio (norm T q.2))) ⦃h : Writes T c.value (norm T q.2)⦄ → t ≡ run T q.0 q.1 c.value",
     "names": [
       "solver.Facts.Found",

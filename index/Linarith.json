@@ -6,6 +6,7 @@
     "module": "solver.Linarith",
     "path": "antt/lib/solver/src/Linarith.antt",
     "line": 90,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} → {R : Type ℓ} (L : Linear {ℓ, κ} R) (x : R) → L.O.◌≤◌ L.T.S.𝟘 (L.T.S.◌*◌ x x)",
     "names": [
       "Linear"
@@ -34,6 +35,7 @@
     "module": "solver.Linarith",
     "path": "antt/lib/solver/src/Linarith.antt",
     "line": 93,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → ¬ (n N.< m) → m N.≤ n",
     "names": [
       "N.<",
@@ -55,6 +57,7 @@
     "module": "solver.Linarith",
     "path": "antt/lib/solver/src/Linarith.antt",
     "line": 96,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → ¬ (n N.< m) → ¬ (m N.< n) → m ≡ n",
     "names": [
       "N.<",
@@ -76,6 +79,7 @@
     "module": "solver.Linarith",
     "path": "antt/lib/solver/src/Linarith.antt",
     "line": 200,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (L : Linear {ℓ, κ} R) → (ρ : List R) (σ : List ℕ) → (a b : Expr) → run T ρ σ a ≤ run T ρ σ b → True O T.φ ρ σ (gap L false a b)",
     "names": [
       "solver.Ring.Expr",
@@ -105,6 +109,7 @@
     "module": "solver.Linarith",
     "path": "antt/lib/solver/src/Linarith.antt",
     "line": 203,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (L : Linear {ℓ, κ} R) → (ρ : List R) (σ : List ℕ) → (a b : Expr) → run T ρ σ a < run T ρ σ b → True O T.φ ρ σ (gap L true a b)",
     "names": [
       "<",
@@ -134,6 +139,7 @@
     "module": "solver.Linarith",
     "path": "antt/lib/solver/src/Linarith.antt",
     "line": 208,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (L : Linear {ℓ, κ} R) → (ρ : List R) (σ : List ℕ) → (a b : CastExpr) → run_cast σ a N.≤ run_cast σ b → True O T.φ ρ σ (nat_gap L a b)",
     "names": [
       "solver.Ring.CastExpr",
@@ -161,6 +167,7 @@
     "module": "solver.Linarith",
     "path": "antt/lib/solver/src/Linarith.antt",
     "line": 211,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (L : Linear {ℓ, κ} R) → (ρ : List R) (σ : List ℕ) → (p : Order) → says L ρ σ p → True O T.φ ρ σ (fact L p)",
     "names": [
       "Linear",

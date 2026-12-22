@@ -1,19 +1,11 @@
-import { mkdirSync, realpathSync, writeFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Answer, Family, Lemma, Registry, Upstream } from "./card.ts";
 import type { indexUpstream } from "./index-upstream.mts";
-import { checkout, root, upstream } from "./paths.mts";
+import { root, upstream } from "./paths.mts";
 
 function code(value: string): string {
   return "\x60" + value.replaceAll("|", "\\|") + "\x60";
-}
-
-const originalPaths = new Map<string, string>();
-function originalPath(path: string): string {
-  if (!originalPaths.has(path)) {
-    originalPaths.set(path, relative(realpathSync(checkout), realpathSync(join(checkout, path))));
-  }
-  return originalPaths.get(path)!;
 }
 
 function sourceLink(card: Lemma | Answer): string {
@@ -21,7 +13,7 @@ function sourceLink(card: Lemma | Answer): string {
     return "[" + code(card.name) + "](../src/" + card.area + ".antt#L" + card.line + ")";
   }
   const source = "path" in card
-    ? { repo: "anthropics/rattle", commit: upstream, path: originalPath(card.path), line: card.line }
+    ? { repo: "anthropics/rattle", commit: upstream, path: card.sourcePath ?? card.path, line: card.line }
     : card.sources["witness" in card ? card.witness ?? 0 : 0];
   const path = source.path.split("/").map(encodeURIComponent).join("/");
   const url = "https://github.com/" + source.repo + "/blob/" + source.commit + "/" + path;

@@ -6,6 +6,7 @@
     "module": "reals.Field.Approximation",
     "path": "antt/lib/reals/src/Field/Approximation.antt",
     "line": 23,
+    "licence": "Apache-2.0",
     "statement": "(a b ε : ℚ) → a ≤ℚ 1 // 2 *ℚ ε → b ≤ℚ 1 // 2 *ℚ ε → a +ℚ b ≤ℚ ε",
     "names": [
       "reals.Rational.Rat.*",
@@ -28,6 +29,7 @@
     "module": "reals.Field.Approximation",
     "path": "antt/lib/reals/src/Field/Approximation.antt",
     "line": 28,
+    "licence": "Apache-2.0",
     "statement": "(ε θ u : ℚ) → u ≤ℚ 1 // 2 *ℚ θ → ε +ℚ u +ℚ 1 // 2 *ℚ θ ≤ℚ ε +ℚ θ",
     "names": [
       "reals.Rational.Rat.*",
@@ -50,6 +52,7 @@
     "module": "reals.Field.Approximation",
     "path": "antt/lib/reals/src/Field/Approximation.antt",
     "line": 42,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓒 : Complete R⦄ → (u v w c d : R) → u - v ≤± c → v - w ≤± d → u - w ≤± c + d",
     "names": [
       "reals.Field.CompleteField.+",
@@ -72,6 +75,7 @@
     "module": "reals.Field.CompleteField",
     "path": "antt/lib/reals/src/Field/CompleteField.antt",
     "line": 145,
+    "licence": "Apache-2.0",
     "statement": "(R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → IsProp (Archimedean R)",
     "names": [
       "Archimedean",
@@ -103,6 +107,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 21,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → x + y + z ≡ x + (y + z)",
     "names": [
       "reals.Field.CompleteField.+",
@@ -133,6 +138,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 25,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → x + y ≡ y + x",
     "names": [
       "reals.Field.CompleteField.+",
@@ -163,6 +169,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 29,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → x + 𝟘 ≡ x",
     "names": [
       "reals.Field.CompleteField.+",
@@ -194,6 +201,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 33,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → x + neg x ≡ 𝟘",
     "names": [
       "reals.Field.CompleteField.+",
@@ -226,6 +234,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 37,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → x * y * z ≡ x * (y * z)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -256,6 +265,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → x * y ≡ y * x",
     "names": [
       "reals.Field.CompleteField.*",
@@ -286,6 +296,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → x * 𝟙 ≡ x",
     "names": [
       "reals.Field.CompleteField.*",
@@ -317,6 +328,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → x * (y + z) ≡ x * y + x * z",
     "names": [
       "reals.Field.CompleteField.*",
@@ -348,6 +360,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 53,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) (h : x # 𝟘) → x * inv x h ≡ 𝟙",
     "names": [
       "reals.Field.CompleteField.#",
@@ -382,6 +395,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (p q : ℚ) → rat {R = R} (Q.◌+◌ p q) ≡ rat p + rat q",
     "names": [
       "reals.Field.CompleteField.+",
@@ -415,6 +429,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 65,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (p q : ℚ) → rat {R = R} (Q.◌*◌ p q) ≡ rat p * rat q",
     "names": [
       "reals.Field.CompleteField.*",
@@ -448,6 +463,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 69,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → IsProp (x < y)",
     "names": [
       "reals.Field.CompleteField.<",
@@ -478,6 +494,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 73,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → ¬ (x < x)",
     "names": [
       "reals.Field.CompleteField.<",
@@ -508,6 +525,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 77,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → x < y → y < z → x < z",
     "names": [
       "reals.Field.CompleteField.<",
@@ -537,6 +555,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 81,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → x < y → ∥ ((x < z) ⊎ (z < y)) ∥₁",
     "names": [
       "reals.Field.CompleteField.<",
@@ -569,6 +588,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 85,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → IsProp (x ≤ y)",
     "names": [
       "IsProp",
@@ -599,6 +619,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 89,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → (x ≤ y) ↔ (¬ (y < x))",
     "names": [
       "reals.Field.CompleteField.<",
@@ -631,6 +652,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 93,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → x ≤ y → y ≤ x → x ≡ y",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -661,6 +683,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 97,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → (x < y) ↔ (x + z < y + z)",
     "names": [
       "reals.Field.CompleteField.+",
@@ -692,6 +715,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 101,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → 𝟘 < z → x < y → x * z < y * z",
     "names": [
       "reals.Field.CompleteField.*",
@@ -723,6 +747,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 105,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → (max x y ≤ z) ↔ ((x ≤ z) × (y ≤ z))",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -755,6 +780,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 109,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → (z ≤ min x y) ↔ ((z ≤ x) × (z ≤ y))",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -787,6 +813,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 113,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → 𝟘 < x + y → ∥ ((𝟘 < x) ⊎ (𝟘 < y)) ∥₁",
     "names": [
       "reals.Field.CompleteField.+",
@@ -821,6 +848,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 120,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → ¬ (y < x) → x ≤ y",
     "names": [
       "reals.Field.CompleteField.<",
@@ -852,6 +880,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 123,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → x ≤ y → ¬ (y < x)",
     "names": [
       "reals.Field.CompleteField.<",
@@ -883,6 +912,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 126,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → x < y → ¬ (y ≤ x)",
     "names": [
       "reals.Field.CompleteField.<",
@@ -914,6 +944,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 129,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → x ≤ x",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -943,6 +974,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 132,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → x < y → x ≤ y",
     "names": [
       "reals.Field.CompleteField.<",
@@ -973,6 +1005,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 135,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → x < y → y ≤ z → x < z",
     "names": [
       "reals.Field.CompleteField.<",
@@ -1003,6 +1036,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 140,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → x ≤ y → y < z → x < z",
     "names": [
       "reals.Field.CompleteField.<",
@@ -1033,6 +1067,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 145,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → x ≤ y → y ≤ z → x ≤ z",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -1062,6 +1097,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 148,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → ¬ ¬ (x ≤ y) → x ≤ y",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -1092,6 +1128,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 151,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → ¬ (x ≤ y) → y ≤ x",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -1122,6 +1159,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 154,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → x * 𝟘 ≡ 𝟘",
     "names": [
       "reals.Field.CompleteField.*",
@@ -1153,6 +1191,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 163,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → 𝟘 < x → 𝟘 < y → 𝟘 < x * y",
     "names": [
       "reals.Field.CompleteField.*",
@@ -1184,6 +1223,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 166,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → 𝟘 ≤ x → 𝟘 ≤ y → 𝟘 ≤ x * y",
     "names": [
       "reals.Field.CompleteField.*",
@@ -1215,6 +1255,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 180,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (p q : ℚ) → Q.◌<◌ p q ↔ (rat {R = R} p < rat q)",
     "names": [
       "reals.Field.CompleteField.<",
@@ -1248,6 +1289,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 184,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (p q : ℚ) → p ≤ℚ q → rat {R = R} p ≤ rat q",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -1280,6 +1322,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 187,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (q : ℚ) → Q.𝟘 <ℚ q → 𝟘 {R = R} < rat q",
     "names": [
       "reals.Field.CompleteField.<",
@@ -1314,6 +1357,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 190,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (p q : ℚ) → rat {R = R} p ≤ rat q → p ≤ℚ q",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -1346,6 +1390,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 193,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (x y z : R) → x ≤ y → x + z ≤ y + z",
     "names": [
       "reals.Field.CompleteField.+",
@@ -1376,6 +1421,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 196,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (x y : R) → ¬ (x ≤ 𝟘) → ¬ (y ≤ 𝟘) → ¬ (x * y ≤ 𝟘)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -1408,6 +1454,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 200,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (x y : R) → x ≤ y → max x y ≡ y",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -1439,6 +1486,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 204,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (x y : R) → y ≤ x → max x y ≡ x",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -1470,6 +1518,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 208,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (x y : R) → x ≤ y → min x y ≡ x",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -1501,6 +1550,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 212,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (x y : R) → y ≤ x → min x y ≡ y",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -1532,6 +1582,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 255,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → x + (y + z) ≡ y + (x + z)",
     "names": [
       "reals.Field.CompleteField.+",
@@ -1562,6 +1613,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 258,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → x * (y * z) ≡ y * (x * z)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -1592,6 +1644,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 261,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → 𝟘 + x ≡ x",
     "names": [
       "reals.Field.CompleteField.+",
@@ -1623,6 +1676,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 264,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → 𝟙 * x ≡ x",
     "names": [
       "reals.Field.CompleteField.*",
@@ -1654,6 +1708,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 267,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → 𝟘 * x ≡ 𝟘",
     "names": [
       "reals.Field.CompleteField.*",
@@ -1685,6 +1740,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 270,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → (x + y) * z ≡ x * z + y * z",
     "names": [
       "reals.Field.CompleteField.*",
@@ -1716,6 +1772,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 273,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → x + z ≡ y + z → x ≡ y",
     "names": [
       "reals.Field.CompleteField.+",
@@ -1746,6 +1803,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 276,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (ρ : List R) (a b : Expr) → eval (algebra R) ρ a + eval (algebra R) ρ b ≡ eval (algebra R) ρ (a ⊕ b)",
     "names": [
       "reals.Field.CompleteField.+",
@@ -1781,6 +1839,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 280,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (ρ : List R) (a b : Expr) → eval (algebra R) ρ a * eval (algebra R) ρ b ≡ eval (algebra R) ρ (a ⊗ b)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -1816,6 +1875,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 284,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (ρ : List R) (a : Expr) → neg (eval (algebra R) ρ a) ≡ eval (algebra R) ρ (⊖ a)",
     "names": [
       "reals.Solver.Poly.Expr",
@@ -1851,6 +1911,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 287,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (ρ : List R) (q : ℚ) → rat q ≡ eval (algebra R) ρ (con q)",
     "names": [
       "std.List.List",
@@ -1886,6 +1947,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 290,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (ρ : List R) (a b : Expr) → (eval (algebra R) ρ a ≤ eval (algebra R) ρ b) ↔ Holds (algebra R) ρ (claim nonneg (b ⊕ ⊖ a))",
     "names": [
       "reals.Solver.Poly.Expr",
@@ -1925,6 +1987,7 @@
     "module": "reals.Field.FieldLaws",
     "path": "antt/lib/reals/src/Field/FieldLaws.antt",
     "line": 298,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y d : R) → 𝟘 < d → x + d ≤ y → x < y",
     "names": [
       "reals.Field.CompleteField.+",
@@ -1957,6 +2020,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 25,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → x *ℚ y ≡ Q.𝟙 → (x <ℚ Q.𝟘) ⊎ (Q.𝟘 <ℚ x)",
     "names": [
       "reals.Rational.Rat.*",
@@ -1991,6 +2055,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → x *ℚ y ≡ Q.𝟙 → ¬ (x ≡ Q.𝟘)",
     "names": [
       "reals.Rational.Rat.*",
@@ -2014,6 +2079,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "(x y z : ℚ) → x <ℚ y → ∥ ((x <ℚ z) ⊎ (z <ℚ y)) ∥₁",
     "names": [
       "reals.Rational.Rat.<",
@@ -2046,6 +2112,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 42,
+    "licence": "Apache-2.0",
     "statement": "(x y z : ℚ) → (x <ℚ y) ↔ (x +ℚ z <ℚ y +ℚ z)",
     "names": [
       "reals.Rational.Rat.+",
@@ -2077,6 +2144,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "(x y z : ℚ) → x <ℚ y → x +ℚ z <ℚ y +ℚ z",
     "names": [
       "reals.Rational.Rat.+",
@@ -2097,6 +2165,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 48,
+    "licence": "Apache-2.0",
     "statement": "(x y z : ℚ) → x +ℚ z <ℚ y +ℚ z → x <ℚ y",
     "names": [
       "reals.Rational.Rat.+",
@@ -2117,6 +2186,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 51,
+    "licence": "Apache-2.0",
     "statement": "(x y z : ℚ) → Q.𝟘 <ℚ z → x <ℚ y → x *ℚ z <ℚ y *ℚ z",
     "names": [
       "reals.Rational.Rat.*",
@@ -2148,6 +2218,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 102,
+    "licence": "Apache-2.0",
     "statement": "(q : ℚ) → rat {R = ℚ} q ≡ q",
     "names": [
       "R",
@@ -2179,6 +2250,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 115,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (p q : ℚ) → rat {R = R} (p + q) ≡ rat p + rat q",
     "names": [
       "reals.Field.CompleteField.+",
@@ -2211,6 +2283,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 119,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (p q : ℚ) → rat {R = R} (p * q) ≡ rat p * rat q",
     "names": [
       "reals.Field.CompleteField.*",
@@ -2243,6 +2316,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 123,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (q : ℚ) → rat {R = R} (neg q) ≡ neg (rat q)",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -2275,6 +2349,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 127,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (p q : ℚ) → (p < q) ↔ (rat {R = R} p < rat q)",
     "names": [
       "reals.Field.CompleteField.<",
@@ -2307,6 +2382,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 131,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (p q : ℚ) → (p ≤ q) ↔ (rat {R = R} p ≤ rat q)",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -2339,6 +2415,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 136,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (q : ℚ) → rat {R = R} (rat q) ≡ rat q",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -2370,6 +2447,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 139,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (p q : ℚ) → rat {R = R} (p - q) ≡ rat p - rat q",
     "names": [
       "reals.Field.CompleteField.-",
@@ -2402,6 +2480,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 142,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (q : ℚ) (n : ℕ) → rat {R = R} (q ^ n) ≡ rat q ^ n",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -2435,6 +2514,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 146,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (p q : ℚ) → rat {R = R} (max p q) ≡ max (rat p) (rat q)",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -2467,6 +2547,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 156,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (p q : ℚ) → rat {R = R} (min p q) ≡ min (rat p) (rat q)",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -2499,6 +2580,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 166,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (q : ℚ) → rat {R = R} (abs q) ≡ abs (rat q)",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -2531,6 +2613,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 169,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (p q : ℚ) → (p # q) ↔ (rat {R = R} p # rat q)",
     "names": [
       "reals.Field.CompleteField.#",
@@ -2563,6 +2646,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 173,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (q : ℚ) (h : q # 𝟘) (k : rat {R = R} q # 𝟘) → rat (inv q h) ≡ inv (rat q) k",
     "names": [
       "reals.Field.CompleteField.#",
@@ -2597,6 +2681,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 178,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (f : ℕ → ℚ) (n : ℕ) → rat {R = R} (sum f n) ≡ sum (λ k. rat (f k)) n",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -2630,6 +2715,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 183,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (p q : ℚ) → (p ≤± q) ↔ (rat {R = R} p ≤± rat q)",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -2662,6 +2748,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 187,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (p q ε : ℚ) → (p - q ≤± rat ε) ↔ (rat {R = R} p - rat q ≤± rat ε)",
     "names": [
       "reals.Field.CompleteField.-",
@@ -2685,6 +2772,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 191,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (s : ℕ → ℚ) (q : ℚ) → Converges s q ↔ Converges (λ n. rat {R = R} (s n)) (rat q)",
     "names": [
       "reals.Field.CompleteField.Converges",
@@ -2718,6 +2806,7 @@
     "module": "reals.Field.RatField",
     "path": "antt/lib/reals/src/Field/RatField.antt",
     "line": 196,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (s : ℕ → ℚ) → Cauchy s ↔ Cauchy λ n. rat {R = R} (s n)",
     "names": [
       "reals.Field.CompleteField.Cauchy",
@@ -2751,6 +2840,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (c : R) → Converges (λ n. c) c",
     "names": [
       "reals.Field.CompleteField.Converges",
@@ -2781,6 +2871,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (s t : ℕ → R) (y z : R) → Converges s y → Converges t z → Converges (λ n. s n + t n) (y + z)",
     "names": [
       "reals.Field.CompleteField.+",
@@ -2813,6 +2904,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 43,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v y z e ε : R) → u - y ≤± e → v - z ≤± e → e ≡ ½ * ε → u + v - (y + z) ≤± ε",
     "names": [
       "reals.Field.CompleteField.*",
@@ -2838,6 +2930,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (s : ℕ → R) (y : R) → Converges s y → Converges (λ n. neg (s n)) (neg y)",
     "names": [
       "reals.Field.CompleteField.Converges",
@@ -2870,6 +2963,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 53,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (a b e : R) → a - b ≤± e → neg a - neg b ≤± e",
     "names": [
       "reals.Field.CompleteField.-",
@@ -2892,6 +2986,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (s t : ℕ → R) (y z : R) → Converges s y → Converges t z → Converges (λ n. s n - t n) (y - z)",
     "names": [
       "reals.Field.CompleteField.-",
@@ -2924,6 +3019,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 63,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (s : ℕ → R) (y : R) (φ : ℕ → ℕ) → ((n : ℕ) → n ≤ℕ φ n) → Converges s y → Converges (λ n. s (φ n)) y",
     "names": [
       "reals.Field.CompleteField.Converges",
@@ -2956,6 +3052,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 69,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (s : ℕ → R) (y : R) → Converges s y → Converges (λ n. s (suc n)) y",
     "names": [
       "reals.Field.CompleteField.Converges",
@@ -2988,6 +3085,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 72,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (s : ℕ → R) (y : R) (N : ℕ) → Converges (λ n. s (Nat.◌+◌ N n)) y → Converges s y",
     "names": [
       "reals.Field.CompleteField.Converges",
@@ -3020,6 +3118,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 79,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (s t u : ℕ → R) (y : R) (K : ℕ) → ((n : ℕ) → K ≤ℕ n → In (s n) (u n) (t n)) → Converges s y → Converges u y → Converges t y",
     "names": [
       "reals.Field.CompleteField.Converges",
@@ -3053,6 +3152,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 87,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (a b c y e : R) → In a c b → a - y ≤± e → c - y ≤± e → b - y ≤± e",
     "names": [
       "reals.Field.CompleteField.-",
@@ -3075,6 +3175,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 97,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) (n : ℕ) → 𝟘 ≤ x → x ^ n * (𝟙 + whole n * (𝟙 - x)) ≤ 𝟙",
     "names": [
       "reals.Field.CompleteField.*",
@@ -3103,6 +3204,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 100,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → 𝟙 * (𝟙 + 𝟘 * (𝟙 - x)) ≤ 𝟙",
     "names": [
       "reals.Field.CompleteField.*",
@@ -3128,6 +3230,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 105,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x w p : R) → 𝟘 ≤ w → 𝟘 ≤ p → p * (𝟙 + w * (𝟙 - x)) ≤ 𝟙 → x * p * (𝟙 + (w + 𝟙) * (𝟙 - x)) ≤ 𝟙",
     "names": [
       "reals.Field.CompleteField.*",
@@ -3153,6 +3256,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 117,
+    "licence": "Apache-2.0",
     "statement": "(R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → Converges (λ n. rat {R = R} (1 // suc n)) 𝟘",
     "names": [
       "reals.Rational.Rat.//",
@@ -3187,6 +3291,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 123,
+    "licence": "Apache-2.0",
     "statement": "(R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (u e : R) → u ≤ e → 𝟘 ≤ u → u - 𝟘 ≤± e",
     "names": [
       "reals.Field.CompleteField.-",
@@ -3210,6 +3315,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 130,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (s : ℕ → R) (y : R) → Converges s y → (ε : R) → 𝟘 < ε → ∥ ((N : ℕ) × ((n : ℕ) → N ≤ℕ n → s n - y ≤± ε)) ∥₁",
     "names": [
       "reals.Field.CompleteField.-",
@@ -3250,6 +3356,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 150,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (a b y t e : R) → In a b t → t - y ≤± e → (a - y ≤ e) × (y - b ≤ e)",
     "names": [
       "reals.Field.CompleteField.-",
@@ -3275,6 +3382,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 155,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (ε : ℚ) → Rat.𝟘 <ℚ ε → (a - y ≤ rat ε) × (y - b ≤ rat ε)",
     "names": [
       "reals.Field.CompleteField.-",
@@ -3305,6 +3413,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 160,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (s : ℕ → R) (y y' : R) → Converges s y → Converges s y' → y ≡ y'",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -3338,6 +3447,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 163,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (u v e : R) → u ≤ v + e → u - v ≤ e",
     "names": [
       "reals.Field.CompleteField.+",
@@ -3361,6 +3471,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 166,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (u v : R) → Converges s u → Converges s v → u ≤ v",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -3384,6 +3495,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 172,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (s t : ℕ → R) (y z : R) → Converges s y → Converges t z → ((n : ℕ) → s n ≤ t n) → y ≤ z",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -3417,6 +3529,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 180,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (u v y z e ε : R) → u ≤ v → u - y ≤± e → v - z ≤± e → e ≡ ½ * ε → y - z ≤ ε",
     "names": [
       "reals.Field.CompleteField.*",
@@ -3443,6 +3556,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 185,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (s t : ℕ → R) (y z : R) → Converges s y → Converges t z → Converges (λ n. s n * t n) (y * z)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -3476,6 +3590,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 201,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (a b y z : R) → a * b - y * z ≡ (a - y) * (b - z) + (a - y) * z + y * (b - z)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -3500,6 +3615,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 204,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (t e ε u v : R) → 𝟘 ≤ t → t ≤ e → t ≤ 𝟙 → 𝟘 ≤ u → 𝟘 ≤ v → (u + v + 𝟙) * e ≤ ε → t * t + t * v + u * t ≤ ε",
     "names": [
       "reals.Field.CompleteField.*",
@@ -3525,6 +3641,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 217,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (x : R) → abs x < 𝟙 → Converges (λ n. x ^ n) 𝟘",
     "names": [
       "reals.Field.CompleteField.<",
@@ -3561,6 +3678,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 230,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (p : R) → p - 𝟘 ≡ p",
     "names": [
       "reals.Field.CompleteField.-",
@@ -3584,6 +3702,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 234,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (p w v d δ e : R) → 𝟘 ≤ w → 𝟘 ≤ v → v ≤ w → 𝟘 ≤ d → δ ≤ d → 𝟘 ≤ e → p * (𝟙 + w * d) ≤ 𝟙 → 𝟙 ≤ 𝟘 + v * (δ * e) → ¬ ¬ (p ≤ e)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -3610,6 +3729,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 251,
+    "licence": "Apache-2.0",
     "statement": "(R : Type ℓ) ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (s : ℕ → R) → IsProp ((y : R) × Converges s y)",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -3644,6 +3764,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 254,
+    "licence": "Apache-2.0",
     "statement": "(R : Type ℓ) ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → IsProp (Complete R)",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -3676,6 +3797,7 @@
     "module": "reals.Field.Sequence",
     "path": "antt/lib/reals/src/Field/Sequence.antt",
     "line": 262,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓒 : Complete R⦄ → (s : ℕ → R) (c : Cauchy s) → Converges s (lim s c)",
     "names": [
       "reals.Field.CompleteField.Cauchy",
@@ -3710,6 +3832,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 37,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → x ≡ y → x ≤ y",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -3741,6 +3864,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 40,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → Stable (x ≡ y)",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -3772,6 +3896,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v : R) → Stable (u ≤± v)",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -3803,6 +3928,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 51,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v : R) → u ≤± v → 𝟘 ≤ v",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -3835,6 +3961,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 55,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (v : R) → 𝟘 ≤ v → v ≤± v",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -3867,6 +3994,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v w : R) → u ≤± v → v ≤ w → u ≤± w",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -3898,6 +4026,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 70,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (a x b y : R) → a ≤± x → b ≤± y → a + b ≤± x + y",
     "names": [
       "reals.Field.CompleteField.+",
@@ -3929,6 +4058,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 79,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (a x : R) → a ≤± x → neg a ≤± x",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -3960,6 +4090,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 86,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (a x b y : R) → a ≤± x → b ≤± y → a * b ≤± x * y",
     "names": [
       "reals.Field.CompleteField.*",
@@ -3991,6 +4122,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 99,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u : R) → u ≤± abs u",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -4022,6 +4154,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 102,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u a : R) → neg u ≤ a → neg a ≤ u",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -4043,6 +4176,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 105,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u a : R) → u ≤± a → abs u ≤ a",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -4075,6 +4209,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 108,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u a : R) → neg a ≤ u → neg u ≤ a",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -4096,6 +4231,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 111,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u a : R) → abs u ≤ a → u ≤± a",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -4128,6 +4264,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 114,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x e : R) → 𝟘 ≤ e → x - x ≤± e",
     "names": [
       "reals.Field.CompleteField.-",
@@ -4161,6 +4298,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 119,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v e : R) → u - v ≤± e → v - u ≤± e",
     "names": [
       "reals.Field.CompleteField.-",
@@ -4192,6 +4330,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 125,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v c g e : R) → g ≡ ½ * e → u - c ≤± g → v - c ≤± g → u - v ≤± e",
     "names": [
       "reals.Field.CompleteField.*",
@@ -4226,6 +4365,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 132,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v e : R) → u ≤ v + e → v ≤ u + e → u - v ≤± e",
     "names": [
       "reals.Field.CompleteField.+",
@@ -4259,6 +4399,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 142,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v : R) → u - v ≤ 𝟘 → u ≤ v",
     "names": [
       "reals.Field.CompleteField.-",
@@ -4291,6 +4432,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 146,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x d : R) → x - d + d ≤ x",
     "names": [
       "reals.Field.CompleteField.+",
@@ -4323,6 +4465,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 149,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → neg x + x ≤ 𝟘",
     "names": [
       "reals.Field.CompleteField.+",
@@ -4356,6 +4499,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 152,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (c d : R) → 𝟘 ≺ d → ¬ (c ≤ c - d)",
     "names": [
       "reals.Field.CompleteField.-",
@@ -4390,6 +4534,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 157,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → neg x ≡ 𝟘 → x ≡ 𝟘",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -4422,6 +4567,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 162,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → 𝟘 ≤ x → 𝟘 ≤ y → 𝟘 ≤ x + y",
     "names": [
       "reals.Field.CompleteField.+",
@@ -4454,6 +4600,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 166,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (a b c d : R) → a ≤ b → c ≤ d → a + c ≤ b + d",
     "names": [
       "reals.Field.CompleteField.+",
@@ -4485,6 +4632,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 169,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → x * neg y ≡ neg (x * y)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -4517,6 +4665,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 172,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → neg x * y ≡ neg (x * y)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -4549,6 +4698,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 175,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (c x y : R) → c * (x - y) ≡ c * x - c * y",
     "names": [
       "reals.Field.CompleteField.*",
@@ -4581,6 +4731,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 178,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → 𝟘 ≤ x * x",
     "names": [
       "reals.Field.CompleteField.*",
@@ -4613,6 +4764,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 183,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → x * x ≤± x * x",
     "names": [
       "reals.Field.CompleteField.*",
@@ -4644,6 +4796,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 186,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → x ≤± 𝟙 + x * x",
     "names": [
       "reals.Field.CompleteField.*",
@@ -4677,6 +4830,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 192,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u : R) → u ≤± 𝟘 → u ≡ 𝟘",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -4709,6 +4863,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 196,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (c a b : R) → 𝟘 ≤ c → a ≤ b → c * a ≤ c * b",
     "names": [
       "reals.Field.CompleteField.*",
@@ -4741,6 +4896,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 200,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (c a b : R) → 𝟘 ≺ c → c * a ≤ c * b → a ≤ b",
     "names": [
       "reals.Field.CompleteField.*",
@@ -4774,6 +4930,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 209,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (c u v : R) → 𝟘 ≺ c → u * c ≤± v * c → u ≤± v",
     "names": [
       "reals.Field.CompleteField.*",
@@ -4807,6 +4964,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 219,
+    "licence": "Apache-2.0",
     "statement": "(R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → 𝟘 {R = R} ≤ 𝟙",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -4839,6 +4997,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 223,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) (n : ℕ) → 𝟘 ≤ x → 𝟘 ≤ x ^ n",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -4872,6 +5031,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 227,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x m : R) (n : ℕ) → x ≤± m → x ^ n ≤± m ^ n",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -4904,6 +5064,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 231,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) (n : ℕ) → 𝟘 ≤ x → x ≤ 𝟙 → x ^ n ≤ 𝟙",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -4938,6 +5099,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 240,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) (m n : ℕ) → x ^ Nat.◌+◌ m n ≡ x ^ m * x ^ n",
     "names": [
       "reals.Field.CompleteField.*",
@@ -4972,6 +5134,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 250,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (m n : ℕ) → whole {R = R} (Nat.◌+◌ m n) ≡ whole m + whole n",
     "names": [
       "reals.Field.CompleteField.+",
@@ -5006,6 +5169,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 253,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (m n : ℕ) → whole {R = R} (Nat.◌*◌ m n) ≡ whole m * whole n",
     "names": [
       "reals.Field.CompleteField.*",
@@ -5040,6 +5204,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 256,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (n : ℕ) → whole {R = R} (suc n) ≡ whole n + 𝟙",
     "names": [
       "reals.Field.CompleteField.+",
@@ -5075,6 +5240,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 260,
+    "licence": "Apache-2.0",
     "statement": "(R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (m n : ℕ) → m ≤ℕ n → whole {R = R} m ≤ whole n",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -5108,6 +5274,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 263,
+    "licence": "Apache-2.0",
     "statement": "(R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (n : ℕ) → 𝟘 {R = R} ≤ whole n",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -5141,6 +5308,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 266,
+    "licence": "Apache-2.0",
     "statement": "(R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (n : ℕ) → 0 <ℕ n → 𝟘 {R = R} ≺ whole n",
     "names": [
       "Prim.Native.Nat.<",
@@ -5175,6 +5343,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 269,
+    "licence": "Apache-2.0",
     "statement": "(R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → 𝟘 {R = R} < ½",
     "names": [
       "reals.Field.CompleteField.<",
@@ -5207,6 +5376,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 272,
+    "licence": "Apache-2.0",
     "statement": "(R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → 𝟘 {R = R} ≤ ½",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -5239,6 +5409,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 276,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (p m n : R) → p * (n + 𝟙) ≤ 𝟙 → m ≡ n + 𝟙 → 𝟘 ≤ p → 𝟘 ≤ n → ½ * p * (m + 𝟙) ≤ 𝟙",
     "names": [
       "reals.Field.CompleteField.*",
@@ -5265,6 +5436,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 289,
+    "licence": "Apache-2.0",
     "statement": "(R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (n : ℕ) → ½ {R = R} ^ n * (whole n + 𝟙) ≤ 𝟙",
     "names": [
       "reals.Field.CompleteField.*",
@@ -5302,6 +5474,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 296,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) (n : ℕ) → 𝟘 ≤ x → x ≤ y → x ^ n ≤ y ^ n",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -5335,6 +5508,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 308,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (m k : ℕ) → whole {R = R} (Nat.◌^◌ m k) ≡ whole m ^ k",
     "names": [
       "Nat.◌^◌",
@@ -5369,6 +5543,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 315,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) (n : ℕ) → neg 𝟙 ≤ x → 𝟙 + whole n * x ≤ (𝟙 + x) ^ n",
     "names": [
       "reals.Field.CompleteField.*",
@@ -5406,6 +5581,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 318,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → 𝟙 + 𝟘 * x ≤ 𝟙",
     "names": [
       "reals.Field.CompleteField.*",
@@ -5430,6 +5606,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 322,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x w p : R) → neg 𝟙 ≤ x → 𝟘 ≤ w → 𝟙 + w * x ≤ p → 𝟙 + (w + 𝟙) * x ≤ (𝟙 + x) * p",
     "names": [
       "reals.Field.CompleteField.*",
@@ -5455,6 +5632,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 328,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (u : R) → ((ε : ℚ) → Rat.𝟘 <ℚ ε → u ≤ rat ε) → u ≤ 𝟘",
     "names": [
       "reals.Rational.Rat.<",
@@ -5491,6 +5669,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 332,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (x : R) → ∥ ((n : ℕ) × (x ≤ whole n)) ∥₁",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -5527,6 +5706,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 342,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (c : R) (ε : ℚ) → Rat.𝟘 <ℚ ε → ∥ ((e : ℚ) × (Rat.𝟘 <ℚ e) × (c * rat e ≤ rat ε)) ∥₁",
     "names": [
       "reals.Field.CompleteField.*",
@@ -5566,6 +5746,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 349,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (c n e ε : R) → c ≤ n → 𝟘 ≤ e → n * e ≤ ε → c * e ≤ ε",
     "names": [
       "reals.Field.CompleteField.*",
@@ -5589,6 +5770,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 356,
+    "licence": "Apache-2.0",
     "statement": "(R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (c : ℕ) (ε : ℚ) → Rat.𝟘 <ℚ ε → (n : ℕ) × (whole {R = R} c * ½ ^ n ≤ rat ε)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -5629,6 +5811,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 366,
+    "licence": "Apache-2.0",
     "statement": "(R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (c n e p : R) → c ≤ 𝟘 + n * e → p * (n + 𝟙) ≤ 𝟙 → 𝟘 ≤ p → 𝟘 ≤ e → c * p ≤ e",
     "names": [
       "reals.Field.CompleteField.*",
@@ -5653,6 +5836,7 @@
     "module": "reals.Field.Size",
     "path": "antt/lib/reals/src/Field/Size.antt",
     "line": 376,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (u c : R) → ((n : ℕ) → u ≤ c * ½ ^ n) → u ≤ 𝟘",
     "names": [
       "reals.Field.CompleteField.*",
@@ -5689,6 +5873,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 60,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → (x + y) ^ 2 ≡ x ^ 2 + whole 2 * x * y + y ^ 2",
     "names": [
       "reals.Field.CompleteField.*",
@@ -5712,6 +5897,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 63,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → 𝟘 ≤ z → x ≤ y → x * z ≤ y * z",
     "names": [
       "reals.Field.CompleteField.*",
@@ -5733,6 +5919,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 67,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → x ≤± 𝟙 → x * x ≤ 𝟙",
     "names": [
       "reals.Field.CompleteField.*",
@@ -5755,6 +5942,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 72,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → x * y + x * y ≤ x * x + y * y",
     "names": [
       "reals.Field.CompleteField.*",
@@ -5776,6 +5964,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 77,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (a b x : R) → In a b x → x - a ≤± b - a",
     "names": [
       "reals.Field.CompleteField.-",
@@ -5797,6 +5986,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 82,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → x ≤ x + ½",
     "names": [
       "reals.Field.CompleteField.+",
@@ -5818,6 +6008,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 86,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x i y : R) → x * i ≡ 𝟙 → x * (i * y) ≡ y",
     "names": [
       "reals.Field.CompleteField.*",
@@ -5839,6 +6030,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 92,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) (h : x # 𝟘) → x * (inv x h * y) ≡ y",
     "names": [
       "reals.Field.CompleteField.#",
@@ -5862,6 +6054,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 98,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → abs x ≤ y → 𝟘 ≤ z → x * z ≤ y * z",
     "names": [
       "reals.Field.CompleteField.*",
@@ -5884,6 +6077,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 105,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) (n : ℕ) → 𝟘 ≤ x → x ≤ 𝟙 → x ^ suc n ≤ x ^ n",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -5908,6 +6102,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 112,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → 𝟘 ≤ x → x ≺ y → 𝟘 ≺ x + y",
     "names": [
       "reals.Field.CompleteField.+",
@@ -5930,6 +6125,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 118,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → 𝟘 ≤ x → x < y → 𝟘 ≺ x + y",
     "names": [
       "reals.Field.CompleteField.+",
@@ -5953,6 +6149,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 124,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → x < y → x < ½ * (x + y)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -5975,6 +6172,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 129,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → 𝟘 < x → 𝟘 < y → x < x + y + x * y",
     "names": [
       "reals.Field.CompleteField.*",
@@ -5997,6 +6195,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 135,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → x + (y + z) ≡ z + y + x",
     "names": [
       "reals.Field.CompleteField.+",
@@ -6017,6 +6216,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 140,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → whole {R = R} 2 * ½ ≡ 𝟙",
     "names": [
       "reals.Field.CompleteField.*",
@@ -6040,6 +6240,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 143,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → rat {R = R} (1 // 3) + rat (1 // 6) ≤ ½",
     "names": [
       "reals.Field.CompleteField.+",
@@ -6063,6 +6264,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 147,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → rat {R = R} (1 // 3) < ½",
     "names": [
       "reals.Rational.Rat.//",
@@ -6085,6 +6287,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 154,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → ½ {R = R} ^ 10 ≤ rat (1 // 1000)",
     "names": [
       "reals.Rational.Rat.//",
@@ -6108,6 +6311,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 159,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (n : ℕ) → whole {R = R} n ≤ whole n + ½",
     "names": [
       "reals.Field.CompleteField.+",
@@ -6131,6 +6335,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 165,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → Q.◌≤◌ (Q.◌+◌ (Q.◌*◌ x y) (Q.◌*◌ x y)) (Q.◌+◌ (Q.◌*◌ x x) (Q.◌*◌ y y))",
     "names": [
       "Q.◌*◌",
@@ -6152,6 +6357,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 170,
+    "licence": "Apache-2.0",
     "statement": "(x ε : ℚ) → Q.◌<◌ Q.𝟘 ε → x ≤ x + ε",
     "names": [
       "reals.Field.CompleteField.+",
@@ -6174,6 +6380,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 173,
+    "licence": "Apache-2.0",
     "statement": "(x e : ℚ) → 𝟘 ≤ e → x ≤ x + e",
     "names": [
       "reals.Field.CompleteField.+",
@@ -6195,6 +6402,7 @@
     "module": "reals.Field.Solve",
     "path": "antt/lib/reals/src/Field/Solve.antt",
     "line": 178,
+    "licence": "Apache-2.0",
     "statement": "Q.◌+◌ (1 // 2) (1 // 3) ≡ 5 // 6",
     "names": [
       "reals.Rational.Rat.//",
@@ -6215,6 +6423,7 @@
     "module": "reals.Field.Stable",
     "path": "antt/lib/reals/src/Field/Stable.antt",
     "line": 13,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} → Stable (¬ A)",
     "names": [
       "std.HLevel.Stable",
@@ -6244,6 +6453,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 33,
+    "licence": "Apache-2.0",
     "statement": "(R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (n : ℕ) → 𝟘 {R = R} < whole (suc n)",
     "names": [
       "reals.Field.CompleteField.<",
@@ -6278,6 +6488,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "(R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → 𝟘 {R = R} < 𝟙",
     "names": [
       "reals.Field.CompleteField.<",
@@ -6310,6 +6521,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 40,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → IsProp (x # y)",
     "names": [
       "reals.Field.CompleteField.#",
@@ -6341,6 +6553,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) (n : ℕ) → 𝟘 < x → 𝟘 < x ^ n",
     "names": [
       "reals.Field.CompleteField.<",
@@ -6374,6 +6587,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 56,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → x < y → 𝟘 < y - x",
     "names": [
       "reals.Field.CompleteField.-",
@@ -6406,6 +6620,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 60,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y u v : R) → x < y → u + (y - x) ≤ v → u < v",
     "names": [
       "reals.Field.CompleteField.+",
@@ -6439,6 +6654,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 67,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → 𝟘 ≤ x → x # 𝟘 → 𝟘 < x",
     "names": [
       "reals.Field.CompleteField.#",
@@ -6472,6 +6688,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 71,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (c x : R) → 𝟘 ≤ c → 𝟘 < c * x → 𝟘 < x",
     "names": [
       "reals.Field.CompleteField.*",
@@ -6505,6 +6722,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 76,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (c x : R) → 𝟘 ≤ c → 𝟘 ≺ c * x → ¬ (x ≺ 𝟘)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -6529,6 +6747,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 82,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (n : ℕ) (x y u v : R) → x < y → y - x ≤ whole n * (v - u) → u < v",
     "names": [
       "reals.Field.CompleteField.*",
@@ -6564,6 +6783,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 88,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v : R) → u + (v - u) ≤ v",
     "names": [
       "reals.Field.CompleteField.+",
@@ -6586,6 +6806,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → x # 𝟘 → 𝟘 < x * x",
     "names": [
       "reals.Field.CompleteField.#",
@@ -6619,6 +6840,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 94,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → (𝟘 - x) * (𝟘 - x) ≤ x * x",
     "names": [
       "reals.Field.CompleteField.*",
@@ -6642,6 +6864,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 101,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y i j : R) → x * i ≡ 𝟙 → y * j ≡ 𝟙 → x * y * (i * j) ≡ 𝟙",
     "names": [
       "reals.Field.CompleteField.*",
@@ -6664,6 +6887,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 106,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z w : R) → x < y → z ≤ w → x + z < y + w",
     "names": [
       "reals.Field.CompleteField.+",
@@ -6696,6 +6920,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 111,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) (h : x # 𝟘) → 𝟘 < x → 𝟘 < inv x h",
     "names": [
       "reals.Field.CompleteField.#",
@@ -6729,6 +6954,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 116,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x i : R) → 𝟘 ≺ x → x * i ≡ 𝟙 → ¬ (i ≺ 𝟘)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -6754,6 +6980,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 120,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x i : R) (h : x # 𝟘) → x * i ≡ 𝟙 → inv x h ≡ i",
     "names": [
       "reals.Field.CompleteField.#",
@@ -6789,6 +7016,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 123,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x j i : R) → x * j ≡ 𝟙 → x * i ≡ 𝟙 → j ≡ i",
     "names": [
       "reals.Field.CompleteField.*",
@@ -6811,6 +7039,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 130,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) (h k : x # 𝟘) → inv x h ≡ inv x k",
     "names": [
       "reals.Field.CompleteField.#",
@@ -6844,6 +7073,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 133,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) (h : x # 𝟘) (k : y # 𝟘) → 𝟘 < x → x ≤ y → inv y k ≤ inv x h",
     "names": [
       "reals.Field.CompleteField.#",
@@ -6878,6 +7108,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 138,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y i j : R) → x ≤ y → x * i ≡ 𝟙 → y * j ≡ 𝟙 → 𝟘 ≤ i → 𝟘 ≤ j → j ≤ i",
     "names": [
       "reals.Field.CompleteField.*",
@@ -6902,6 +7133,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 145,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) (h : x # 𝟘) (k : y # 𝟘) → 𝟘 < x → x < y → inv y k < inv x h",
     "names": [
       "reals.Field.CompleteField.#",
@@ -6935,6 +7167,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 152,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y i j : R) → x * i ≡ 𝟙 → y * j ≡ 𝟙 → j + (y - x) * (i * j) ≤ i",
     "names": [
       "reals.Field.CompleteField.*",
@@ -6960,6 +7193,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 157,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → 𝟘 < z → x * z < y * z → x < y",
     "names": [
       "reals.Field.CompleteField.*",
@@ -6992,6 +7226,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 162,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u : R) → u * z * inv z (inr h) ≡ u",
     "names": [
       "reals.Field.CompleteField.*",
@@ -7017,6 +7252,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 166,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → x < max x y → ¬ (y < max x y)",
     "names": [
       "reals.Field.CompleteField.<",
@@ -7039,6 +7275,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 171,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → min x y < x → ¬ (min x y < y)",
     "names": [
       "reals.Field.CompleteField.<",
@@ -7061,6 +7298,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 176,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → x < z → y < z → max x y < z",
     "names": [
       "reals.Field.CompleteField.<",
@@ -7092,6 +7330,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 184,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → z < x → z < y → z < min x y",
     "names": [
       "reals.Field.CompleteField.<",
@@ -7123,6 +7362,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 192,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → z < max x y → ∥ ((z < x) ⊎ (z < y)) ∥₁",
     "names": [
       "reals.Field.CompleteField.<",
@@ -7157,6 +7397,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 200,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y z : R) → min x y < z → ∥ ((x < z) ⊎ (y < z)) ∥₁",
     "names": [
       "reals.Field.CompleteField.<",
@@ -7191,6 +7432,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 212,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (a b x s : R) → a ≤ s → x ≤ s → clamp a b x ≤ s",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -7222,6 +7464,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 217,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (a b x t : R) → t ≤ b → t ≤ x → t ≤ clamp a b x",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -7253,6 +7496,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 227,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (a b x : R) → In a b x → clamp a b x ≡ x",
     "names": [
       "reals.Field.Size.In",
@@ -7285,6 +7529,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 235,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (a b : R) (h : a ≤ b) (F : (x : R) → In a b x → R) (x : R) (k : In a b x) → extend a b h F x ≡ F x k",
     "names": [
       "reals.Field.Size.In",
@@ -7318,6 +7563,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 244,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (a b x y d : R) → 𝟘 ≤ d → x ≤ y + d → clamp a b x ≤ clamp a b y + d",
     "names": [
       "reals.Field.CompleteField.+",
@@ -7341,6 +7587,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 254,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v d : R) → 𝟘 ≤ d → u ≤ v → u ≤ v + d",
     "names": [
       "reals.Field.CompleteField.+",
@@ -7363,6 +7610,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 258,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v d : R) → 𝟘 ≤ d → u ≤ v → u - d ≤ v",
     "names": [
       "reals.Field.CompleteField.-",
@@ -7385,6 +7633,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 262,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v d : R) → u ≤ v + d → u - d ≤ v",
     "names": [
       "reals.Field.CompleteField.+",
@@ -7407,6 +7656,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 265,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v d : R) → u - d ≤ v → u ≤ v + d",
     "names": [
       "reals.Field.CompleteField.+",
@@ -7429,6 +7679,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 268,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (a b x y : R) → x ≤ y → clamp a b x ≤ clamp a b y",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -7460,6 +7711,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 271,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v : R) → u ≤ v → u ≤ v + 𝟘",
     "names": [
       "reals.Field.CompleteField.+",
@@ -7482,6 +7734,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 274,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v : R) → u ≤ v + 𝟘 → u ≤ v",
     "names": [
       "reals.Field.CompleteField.+",
@@ -7504,6 +7757,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 277,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (a b x y d : R) → x - y ≤± d → clamp a b x - clamp a b y ≤± d",
     "names": [
       "reals.Field.CompleteField.-",
@@ -7536,6 +7790,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 283,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v d : R) → u - v ≤± d → (u ≤ v + d) × (v ≤ u + d)",
     "names": [
       "reals.Field.CompleteField.+",
@@ -7560,6 +7815,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 289,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (x : R) → 𝟘 < x → ∥ ((ε : ℚ) × (Q.𝟘 <ℚ ε) × (rat ε < x)) ∥₁",
     "names": [
       "reals.Field.CompleteField.<",
@@ -7599,6 +7855,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 292,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (x : R) (δ : ℚ) → Q.𝟘 <ℚ δ → ∥ ((q : ℚ) × (x < rat q) × (x - rat q ≤± rat δ)) ∥₁",
     "names": [
       "reals.Field.CompleteField.-",
@@ -7639,6 +7896,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 297,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (x q d : R) → x ≤ q → q ≤ x + d → x - q ≤± d",
     "names": [
       "reals.Field.CompleteField.+",
@@ -7663,6 +7921,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 302,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (x : R) (δ : ℚ) → Q.𝟘 <ℚ δ → ∥ ((q : ℚ) × (rat q < x) × (x - rat q ≤± rat δ)) ∥₁",
     "names": [
       "reals.Field.CompleteField.-",
@@ -7703,6 +7962,7 @@
     "module": "reals.Field.Strict",
     "path": "antt/lib/reals/src/Field/Strict.antt",
     "line": 307,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (x q d : R) → x - d ≤ q → q ≤ x → x - q ≤± d",
     "names": [
       "reals.Field.CompleteField.-",
@@ -7726,6 +7986,7 @@
     "module": "reals.Field.Sum",
     "path": "antt/lib/reals/src/Field/Sum.antt",
     "line": 26,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (f g : ℕ → R) (n : ℕ) → ((k : ℕ) → k <ℕ n → f k ≤ g k) → sum f n ≤ sum g n",
     "names": [
       "Prim.Native.Nat.<",
@@ -7758,6 +8019,7 @@
     "module": "reals.Field.Sum",
     "path": "antt/lib/reals/src/Field/Sum.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (f : ℕ → R) (n : ℕ) → ((k : ℕ) → k <ℕ n → 𝟘 ≤ f k) → 𝟘 ≤ sum f n",
     "names": [
       "Prim.Native.Nat.<",
@@ -7791,6 +8053,7 @@
     "module": "reals.Field.Sum",
     "path": "antt/lib/reals/src/Field/Sum.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (f g : ℕ → R) (n : ℕ) → ((k : ℕ) → k <ℕ n → f k ≤± g k) → sum f n ≤± sum g n",
     "names": [
       "Prim.Native.Nat.<",
@@ -7823,6 +8086,7 @@
     "module": "reals.Field.Sum",
     "path": "antt/lib/reals/src/Field/Sum.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (f : ℕ → R) (n : ℕ) → abs (sum f n) ≤ sum (λ k. abs (f k)) n",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -7855,6 +8119,7 @@
     "module": "reals.Field.Sum",
     "path": "antt/lib/reals/src/Field/Sum.antt",
     "line": 44,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (f g : ℕ → R) (n : ℕ) → sum (λ k. f k + g k) n ≡ sum f n + sum g n",
     "names": [
       "reals.Field.CompleteField.+",
@@ -7887,6 +8152,7 @@
     "module": "reals.Field.Sum",
     "path": "antt/lib/reals/src/Field/Sum.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (a b c d : R) → a + b + (c + d) ≡ a + c + (b + d)",
     "names": [
       "reals.Field.CompleteField.+",
@@ -7907,6 +8173,7 @@
     "module": "reals.Field.Sum",
     "path": "antt/lib/reals/src/Field/Sum.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (c : R) (f : ℕ → R) (n : ℕ) → sum (λ k. c * f k) n ≡ c * sum f n",
     "names": [
       "reals.Field.CompleteField.*",
@@ -7939,6 +8206,7 @@
     "module": "reals.Field.Sum",
     "path": "antt/lib/reals/src/Field/Sum.antt",
     "line": 57,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (c : R) (n : ℕ) → sum (λ k. c) n ≡ whole n * c",
     "names": [
       "reals.Field.CompleteField.*",
@@ -7972,6 +8240,7 @@
     "module": "reals.Field.Sum",
     "path": "antt/lib/reals/src/Field/Sum.antt",
     "line": 62,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (f : ℕ → R) (n m : ℕ) → sum f (Nat.◌+◌ n m) ≡ sum f n + sum (λ k. f (Nat.◌+◌ n k)) m",
     "names": [
       "reals.Field.CompleteField.+",
@@ -8005,6 +8274,7 @@
     "module": "reals.Field.Sum",
     "path": "antt/lib/reals/src/Field/Sum.antt",
     "line": 69,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (f : ℕ → R) (n : ℕ) → sum (λ k. f (suc k) - f k) n ≡ f n - f 0",
     "names": [
       "reals.Field.CompleteField.-",
@@ -8038,6 +8308,7 @@
     "module": "reals.Field.Sum",
     "path": "antt/lib/reals/src/Field/Sum.antt",
     "line": 74,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (a b c : R) → b - a + (c - b) ≡ c - a",
     "names": [
       "reals.Field.CompleteField.+",
@@ -8059,6 +8330,7 @@
     "module": "reals.Field.Sum",
     "path": "antt/lib/reals/src/Field/Sum.antt",
     "line": 77,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) (n : ℕ) → (𝟙 - x) * sum (λ k. x ^ k) n ≡ 𝟙 - x ^ n",
     "names": [
       "reals.Field.CompleteField.*",
@@ -8094,6 +8366,7 @@
     "module": "reals.Field.Sum",
     "path": "antt/lib/reals/src/Field/Sum.antt",
     "line": 82,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x s p : R) → (𝟙 - x) * s ≡ 𝟙 - p → (𝟙 - x) * (s + p) ≡ 𝟙 - x * p",
     "names": [
       "reals.Field.CompleteField.*",
@@ -8117,6 +8390,7 @@
     "module": "reals.Field.Sum",
     "path": "antt/lib/reals/src/Field/Sum.antt",
     "line": 88,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (f g : ℕ → R) (m n : ℕ) → ((k : ℕ) → n ≤ℕ k → f k ≤± g k) → n ≤ℕ m → sum f m - sum f n ≤± sum g m - sum g n",
     "names": [
       "reals.Field.CompleteField.-",
@@ -8150,6 +8424,7 @@
     "module": "reals.Field.Sum",
     "path": "antt/lib/reals/src/Field/Sum.antt",
     "line": 95,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (s t u v x y : R) → s - t ≤± u - v → x ≤± y → s + x - t ≤± u + y - v",
     "names": [
       "reals.Field.CompleteField.+",
@@ -8171,6 +8446,7 @@
     "module": "reals.Field.Sum",
     "path": "antt/lib/reals/src/Field/Sum.antt",
     "line": 100,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (d : ℕ) → sum f (Nat.◌+◌ n d) - sum f n ≤± sum g (Nat.◌+◌ n d) - sum g n",
     "names": [
       "reals.Field.CompleteField.-",
@@ -8197,6 +8473,7 @@
     "module": "reals.Field.Sum",
     "path": "antt/lib/reals/src/Field/Sum.antt",
     "line": 104,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (f g : ℕ → R) (s t : R) (n : ℕ) → whole 2 * (s * t) * sum (λ k. f k * g k) n ≤ s * s * sum (λ k. f k * f k) n + t * t * sum (λ k. g k * g k) n",
     "names": [
       "reals.Field.CompleteField.*",
@@ -8221,6 +8498,7 @@
     "module": "reals.Field.Sum",
     "path": "antt/lib/reals/src/Field/Sum.antt",
     "line": 110,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (s t : R) → whole 2 * (s * t) * 𝟘 ≤ s * s * 𝟘 + t * t * 𝟘",
     "names": [
       "reals.Field.CompleteField.*",
@@ -8244,6 +8522,7 @@
     "module": "reals.Field.Sum",
     "path": "antt/lib/reals/src/Field/Sum.antt",
     "line": 114,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (s t c p q x y : R) → whole 2 * (s * t) * c ≤ s * s * p + t * t * q → whole 2 * (s * t) * (c + x * y) ≤ s * s * (p + x * x) + t * t * (q + y * y)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -8266,6 +8545,7 @@
     "module": "reals.Field.Sum",
     "path": "antt/lib/reals/src/Field/Sum.antt",
     "line": 121,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (f g : ℕ → R) (n : ℕ) → sum (λ k. f k * g k) n * sum (λ k. f k * g k) n ≤ sum (λ k. f k * f k) n * sum (λ k. g k * g k) n",
     "names": [
       "reals.Field.CompleteField.*",
@@ -8298,6 +8578,7 @@
     "module": "reals.Field.Sum",
     "path": "antt/lib/reals/src/Field/Sum.antt",
     "line": 129,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (c p q x y : R) → c * c ≤ p * q → whole 2 * (y * x) * c ≤ y * y * p + x * x * q → (c + x * y) * (c + x * y) ≤ (p + x * x) * (q + y * y)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -8320,6 +8601,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 124,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → Holds (cond b false true) → ¬ Holds b",
     "names": [
       "std.Bool.Bool",
@@ -8353,6 +8635,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 325,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (s : Side) (x y : R) → side D K s x * (side D K) s y ≡ side D K s (x * y)",
     "names": [
       "*",
@@ -8376,6 +8659,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 329,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (s : Side) (x : R) → side D K (other s) x ≡ side D K s (inv x)",
     "names": [
       "Fractions",
@@ -8400,6 +8684,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 333,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (s : Side) (x : R) → T.neg (side D K s x) ≡ side D K s (T.neg x)",
     "names": [
       "Fractions",
@@ -8423,6 +8708,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 337,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (s : Side) (n : NatExpr) (x : R) (k : ℕ) → side D K (under_power s n) x ^ k ≡ side D K s (x ^ k)",
     "names": [
       "Fractions",
@@ -8449,6 +8735,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 354,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (a b : Expr) → IsEq (Poly.order_poly T.K (norm T a) (norm T b)) → run T ρ σ b ≡ run T ρ σ a",
     "names": [
       "solver.Ring.Expr",
@@ -8478,6 +8765,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 371,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (k : Bool) (a : Expr) (l : List Expr) → All D K ρ σ (insert D K (below k) a l) → Good (run T ρ σ a) × (All D K ρ σ) l",
     "names": [
       "solver.Field.All",
@@ -8508,6 +8796,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 378,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (x y : Bool) → (Holds x → Good (run T ρ σ a)) → (All D K ρ σ l → Holds y → Good (run T ρ σ a)) → All D K ρ σ (cond x l (cond y l (a ∷ l))) → Good (run T ρ σ a) × (All D K ρ σ) l",
     "names": [
       "solver.Field.All",
@@ -8540,6 +8829,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 435,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → v D K ρ σ (Poly.constant T.K T.K.one) ≡ 𝟙",
     "names": [
       "Fractions",
@@ -8567,6 +8857,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 438,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (b : Base T.C) → v D K ρ σ (as_poly D K b) ≡ base T.φ ρ σ b",
     "names": [
       "solver.Poly.Base",
@@ -8595,6 +8886,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 442,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (m : Mono T.C) → v D K ρ σ (expand D K m) ≡ w D K ρ σ m",
     "names": [
       "Fractions",
@@ -8622,6 +8914,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 451,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (m : Mono T.C) (s : Exps) → w D K ρ σ (mono_pow D K m s) ≡ w D K ρ σ m ^ exps σ s",
     "names": [
       "solver.Poly.Exps",
@@ -8651,6 +8944,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 476,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → {x y : R} (a b : Fraction T.C) → Is D K ρ σ x a → Is D K ρ σ y b → Is D K ρ σ x (common D K a b).0 × (y * (w D K ρ σ) (common D K a b).0.den ≡ v D K ρ σ (common D K a b).1)",
     "names": [
       "*",
@@ -8684,6 +8978,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 582,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (s : Side) (a : Expr) (f : Fraction T.C) (l : List Expr) → Is D K ρ σ (run T ρ σ a) f → All D K ρ σ (insert D K s a l) → Is D K ρ σ (side D K s (run T ρ σ a)) (at_side D K s f) × (All D K ρ σ) l",
     "names": [
       "solver.Field.All",
@@ -8717,6 +9012,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 589,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (D : Fractions R) (K : Kind {ℓ, κ} D.T.φ) → (ρ : List R) (σ : List ℕ) → (s : Side) (a : Expr) (l : List Expr) → All D K ρ σ (factors D K s a l) → Is D K ρ σ (side D K s (run T ρ σ a)) (fraction D K s a) × (All D K ρ σ) l",
     "names": [
       "solver.Field.All",
@@ -8748,6 +9044,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 681,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {R : Type ℓ} ⦃F : CharZero R⦄ {s t : R} (q : Read (setting F) s t) → Alike (setting F) (cleared (rational F) (nonzero F) q.2 q.3).0 (cleared (rational F) (nonzero F) q.2 q.3).1 → Defined (rational F) (nonzero F) q → s ≡ t",
     "names": [
       ".0",
@@ -8786,6 +9083,7 @@
     "module": "solver.Field",
     "path": "antt/lib/solver/src/Field.antt",
     "line": 690,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {R : Type ℓ} ⦃F : Nontrivial R⦄ {s t : R} (q : Read (integral F).T s t) → Alike (integral F).T (cleared (integral F) (any_nonzero F) q.2 q.3).0 (cleared (integral F) (any_nonzero F) q.2 q.3).1 → Defined (integral F) (any_nonzero F) q → s ≡ t",
     "names": [
       ".0",

@@ -6,6 +6,7 @@
     "module": "solver_examples.NativeExamples",
     "path": "antt/lib/solver/examples/src/NativeExamples.antt",
     "line": 21,
+    "licence": "Apache-2.0",
     "statement": "¬ Prime 1",
     "names": [
       "solver.NormNum.Prime.Prime",
@@ -25,6 +26,7 @@
     "module": "solver_examples.NativeExamples",
     "path": "antt/lib/solver/examples/src/NativeExamples.antt",
     "line": 24,
+    "licence": "Apache-2.0",
     "statement": "¬ Prime (2 ^ 32 + 1)",
     "names": [
       "Prim.Native.Nat.+",
@@ -46,6 +48,7 @@
     "module": "solver_examples.NativeExamples",
     "path": "antt/lib/solver/examples/src/NativeExamples.antt",
     "line": 27,
+    "licence": "Apache-2.0",
     "statement": "¬ Prime (2 ^ 67 - 1)",
     "names": [
       "Prim.Native.Nat.-",
@@ -67,6 +70,7 @@
     "module": "solver_examples.NativeExamples",
     "path": "antt/lib/solver/examples/src/NativeExamples.antt",
     "line": 30,
+    "licence": "Apache-2.0",
     "statement": "least_factor (2 ^ 32 + 1) ≡ 641",
     "names": [
       "Prim.Native.Nat.+",
@@ -88,6 +92,7 @@
     "module": "solver_examples.NativeExamples",
     "path": "antt/lib/solver/examples/src/NativeExamples.antt",
     "line": 33,
+    "licence": "Apache-2.0",
     "statement": "641 ∣ 2 ^ 32 + 1",
     "names": [
       "Prim.Native.Nat.+",
@@ -108,6 +113,7 @@
     "module": "solver_examples.NativeExamples",
     "path": "antt/lib/solver/examples/src/NativeExamples.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "¬ (7 ∣ 10 ^ 100)",
     "names": [
       "Prim.Native.Nat.^",
@@ -128,6 +134,7 @@
     "module": "solver_examples.NativeExamples",
     "path": "antt/lib/solver/examples/src/NativeExamples.antt",
     "line": 39,
+    "licence": "Apache-2.0",
     "statement": "gcd (2 ^ 600 - 1) (2 ^ 450 - 1) ≡ 2 ^ 150 - 1",
     "names": [
       "Prim.Native.Nat.-",
@@ -149,6 +156,7 @@
     "module": "solver_examples.NativeExamples",
     "path": "antt/lib/solver/examples/src/NativeExamples.antt",
     "line": 42,
+    "licence": "Apache-2.0",
     "statement": "gcd (3 ^ 300) (2 ^ 500) ≡ 1",
     "names": [
       "Prim.Native.Nat.^",
@@ -169,6 +177,7 @@
     "module": "solver_examples.NativeExamples",
     "path": "antt/lib/solver/examples/src/NativeExamples.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "choose 1000 500 * factorial 500 * factorial 500 ≡ factorial 1000",
     "names": [
       "Prim.Native.Nat.*",
@@ -190,6 +199,7 @@
     "module": "solver_examples.NativeExamples",
     "path": "antt/lib/solver/examples/src/NativeExamples.antt",
     "line": 48,
+    "licence": "Apache-2.0",
     "statement": "log 10 (2 ^ 1000) ≡ 301",
     "names": [
       "Prim.Native.Nat.^",
@@ -210,6 +220,7 @@
     "module": "solver_examples.NativeExamples",
     "path": "antt/lib/solver/examples/src/NativeExamples.antt",
     "line": 51,
+    "licence": "Apache-2.0",
     "statement": "is_log 10 (2 ^ 1000) (log 10 (2 ^ 1000)) ≡ true",
     "names": [
       "Prim.Native.Nat.^",
@@ -232,6 +243,7 @@
     "module": "solver_examples.NativeExamples",
     "path": "antt/lib/solver/examples/src/NativeExamples.antt",
     "line": 54,
+    "licence": "Apache-2.0",
     "statement": "(9 * 9 ≤ 99) × (99 < suc 9 * suc 9)",
     "names": [
       "Prim.Native.Nat.*",
@@ -254,6 +266,7 @@
     "module": "solver_examples.NativeExamples",
     "path": "antt/lib/solver/examples/src/NativeExamples.antt",
     "line": 57,
+    "licence": "Apache-2.0",
     "statement": "all_below 300 (λ n. is_sqrt n (sqrt n)) ≡ true",
     "names": [
       "native.Bool.all_below",
@@ -276,6 +289,7 @@
     "module": "solver_examples.NativeExamples",
     "path": "antt/lib/solver/examples/src/NativeExamples.antt",
     "line": 60,
+    "licence": "Apache-2.0",
     "statement": "is_sqrt (10 ^ 301) (sqrt (10 ^ 301)) ≡ true",
     "names": [
       "Prim.Native.Nat.^",

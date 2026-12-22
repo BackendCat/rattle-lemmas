@@ -6,6 +6,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 23,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (S : Semiring R) → (x y : R) → (x + y) ^ 2 ≡ x * x + nat 2 * x * y + y ^ 2",
     "names": [
       "*",
@@ -29,6 +30,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 26,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (S : Semiring R) → (x : R) → (x + 𝟘) * 𝟙 + x * 𝟘 ≡ x",
     "names": [
       "*",
@@ -52,6 +54,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 29,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (S : Semiring R) → (x y : R) (n m : ℕ) → (x * y) ^ N.◌+◌ n 1 * x ^ N.◌*◌ 2 m ≡ x * (x ^ m * y ^ suc n) * x ^ N.◌+◌ m n",
     "names": [
       "*",
@@ -77,6 +80,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 33,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (S : Semiring R) → (x : R) (n m : ℕ) → nat (N.◌*◌ (N.◌+◌ n 1) m) * x ≡ x * nat m + nat m * nat n * x",
     "names": [
       "*",
@@ -102,6 +106,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (S : Semiring R) → (x : R) (n m : ℕ) → nat (N.◌^◌ m (suc n)) * x ^ n ≡ (nat m * x) ^ n * nat m",
     "names": [
       "*",
@@ -127,6 +132,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 39,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (S : Semiring R) → (x y : R) (n : ℕ) → (x + y) ^ suc n * nat 2 ^ n ≡ nat 2 ^ n * (y + x) ^ n * (x + y)",
     "names": [
       "*",
@@ -152,6 +158,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 42,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (S : Semiring R) → (n : ℕ) → nat 4 ^ n * nat 6 ^ n ≡ nat 2 ^ N.◌*◌ 3 n * nat 3 ^ n",
     "names": [
       "*",
@@ -176,6 +183,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (S : Semiring R) → (x y z : R) → (x + y + z) ^ 12 ≡ (x + y + z) ^ 5 * (z + y + x) ^ 7",
     "names": [
       "*",
@@ -198,6 +206,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (A : Ring R) → (x y : R) → (x + y) * (x - y) ≡ x ^ 2 - y ^ 2",
     "names": [
       "*",
@@ -221,6 +230,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (A : Ring R) → (x : R) (n : ℕ) → neg x ^ N.◌+◌ (N.◌*◌ 2 n) 1 ≡ neg (x ^ N.◌+◌ (N.◌*◌ 2 n) 1)",
     "names": [
       "N.◌*◌",
@@ -245,6 +255,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (A : Ring R) → (x : R) (n : ℕ) → neg 𝟙 ^ n * (neg 𝟙 ^ n * x + x) ≡ x * (neg 𝟙 ^ N.◌*◌ 3 n + 𝟙)",
     "names": [
       "*",
@@ -271,6 +282,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 67,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (A : Ring R) → (f : R → R) (x : R) → f x - f x + neg (neg x) ≡ x",
     "names": [
       "+",
@@ -293,6 +305,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 82,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (char_zero : (n : ℕ) → F.ring.semiring.nat (suc n) ≢ F.ring.semiring.𝟘) → (x : R) → x / nat 2 + x / nat 2 ≡ x",
     "names": [
       "+",
@@ -318,6 +331,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 85,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (char_zero : (n : ℕ) → F.ring.semiring.nat (suc n) ≢ F.ring.semiring.𝟘) → (x y : R) (n : ℕ) → recip (x * y ^ n) * nat 3 ≡ nat 6 / x / (nat 2 * y ^ n)",
     "names": [
       "*",
@@ -345,6 +359,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 88,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (char_zero : (n : ℕ) → F.ring.semiring.nat (suc n) ≢ F.ring.semiring.𝟘) → (x : R) → 𝟙 / (nat 2 * x + nat 2) ≡ recip (x + 𝟙) / nat 2",
     "names": [
       "*",
@@ -373,6 +388,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (char_zero : (n : ℕ) → F.ring.semiring.nat (suc n) ≢ F.ring.semiring.𝟘) → (x y z : R) → x / (y / (z + 𝟙)) ≡ (x * z + x) / y",
     "names": [
       "*",
@@ -399,6 +415,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 105,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (A : Ring R) (◌•◌ : ℕ → R → R) (smul-eq : (n : ℕ) (x : R) → ◌•◌ n x ≡ A.semiring.◌*◌ (A.semiring.nat n) x) → (x y : R) (n : ℕ) → N.◌+◌ n 2 • (x - y) + 3 • y ≡ nat n * (x - y) + 2 • x + y",
     "names": [
       "*",
@@ -425,6 +442,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 119,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (D : Semifield R) (char_zero : (n : ℕ) → D.semiring.nat (suc n) ≢ D.semiring.𝟘) → (x : R) → x / nat 3 + x / nat 6 ≡ x / nat 2",
     "names": [
       "+",
@@ -450,6 +468,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 122,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (D : Semifield R) (char_zero : (n : ℕ) → D.semiring.nat (suc n) ≢ D.semiring.𝟘) → (x y : R) (n : ℕ) → recip (x * y ^ n) / (nat 2 * x + nat 2) ≡ 𝟙 / nat 2 / x / (x + 𝟙) / y ^ n",
     "names": [
       "*",
@@ -479,6 +498,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 137,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (one-ne-zero : F.ring.semiring.𝟙 ≢ F.ring.semiring.𝟘) → (x y : R) (n : ℕ) → recip (neg x * y ^ n) ≡ neg (recip x * recip y ^ n)",
     "names": [
       "*",
@@ -504,6 +524,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 140,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (one-ne-zero : F.ring.semiring.𝟙 ≢ F.ring.semiring.𝟘) → (x : R) → x / nat 12 + x / (𝟙 / nat 2) ≡ x / nat 2 / nat 6 + nat 2 * x",
     "names": [
       "*",
@@ -529,6 +550,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 143,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (one-ne-zero : F.ring.semiring.𝟙 ≢ F.ring.semiring.𝟘) → (x y : R) → 𝟙 / (nat 4 * x - nat 6 * y) ≡ neg (recip (nat 3 * y - nat 2 * x) / nat 2)",
     "names": [
       "*",
@@ -556,6 +578,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 156,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (D : Semifield R) → (x y : R) → recip 𝟘 + recip (recip x) + recip x * recip y ≡ x + recip (x * y)",
     "names": [
       "*",
@@ -579,6 +602,7 @@
     "module": "solver_examples.RingExamples",
     "path": "antt/lib/solver/examples/src/RingExamples.antt",
     "line": 159,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (D : Semifield R) → (x y : R) → recip (nat 2 * x + nat 4 * y) ≡ recip (nat 2 * y + x) / nat 2",
     "names": [
       "*",

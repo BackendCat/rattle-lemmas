@@ -6,6 +6,7 @@
     "module": "solver_examples.Bench",
     "path": "antt/lib/solver/examples/src/Bench.antt",
     "line": 30,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, κ} F.ring) → (x y : R) → 𝟘 ≤ x → 𝟘 ≤ y → x * y ≤ (x ^ 2 + y ^ 2) / nat 2",
     "names": [
       "*",
@@ -32,6 +33,7 @@
     "module": "solver_examples.Bench",
     "path": "antt/lib/solver/examples/src/Bench.antt",
     "line": 33,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, κ} F.ring) → (a b c : R) → a * b + b * c + c * a ≤ a ^ 2 + b ^ 2 + c ^ 2",
     "names": [
       "*",
@@ -55,6 +57,7 @@
     "module": "solver_examples.Bench",
     "path": "antt/lib/solver/examples/src/Bench.antt",
     "line": 38,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, κ} F.ring) → (x l : R) → 𝟙 ≤ x → 𝟘 ≤ l → (f : R) → x - f ≤ 𝟙 → x * l - x + 𝟙 - l ≤ x * l - x + 𝟙 - (x - f) * l",
     "names": [
       "*",
@@ -80,6 +83,7 @@
     "module": "solver_examples.Bench",
     "path": "antt/lib/solver/examples/src/Bench.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, κ} F.ring) → (x y : R) → 𝟘 < x → x < y → x ^ 2 < y ^ 2",
     "names": [
       "<",
@@ -102,6 +106,7 @@
     "module": "solver_examples.Bench",
     "path": "antt/lib/solver/examples/src/Bench.antt",
     "line": 48,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, κ} F.ring) → (x : R) → 𝟘 ≤ x → x ≤ 𝟙 → x ^ 3 ≤ x",
     "names": [
       "solver.Algebra.Field",
@@ -125,6 +130,7 @@
     "module": "solver_examples.Bench",
     "path": "antt/lib/solver/examples/src/Bench.antt",
     "line": 51,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, κ} F.ring) → (e d : R) → 𝟘 < e → d < e / nat 3 → nat 2 * d + e / nat 4 < e",
     "names": [
       "*",
@@ -150,6 +156,7 @@
     "module": "solver_examples.Bench",
     "path": "antt/lib/solver/examples/src/Bench.antt",
     "line": 54,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, κ} F.ring) → (x y : R) (n : ℕ) → 𝟘 ≤ y → x ^ n ≤ y → x ^ N.◌+◌ n 1 ≤ x * y → 𝟙 ≤ x → x * x ^ n - y ≤ x * y",
     "names": [
       "*",
@@ -177,6 +184,7 @@
     "module": "solver_examples.Bench",
     "path": "antt/lib/solver/examples/src/Bench.antt",
     "line": 57,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, κ} F.ring) → (a b c d : R) → (a * c + b * d) ^ 2 ≤ (a ^ 2 + b ^ 2) * (c ^ 2 + d ^ 2)",
     "names": [
       "*",
@@ -200,6 +208,7 @@
     "module": "solver_examples.Bench",
     "path": "antt/lib/solver/examples/src/Bench.antt",
     "line": 60,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, κ} F.ring) → (x : R) → 𝟘 < x ^ 2 - x + 𝟙",
     "names": [
       "+",
@@ -225,6 +234,7 @@
     "module": "solver_examples.Bench",
     "path": "antt/lib/solver/examples/src/Bench.antt",
     "line": 63,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, κ} F.ring) → (x y z : R) → 𝟘 < x → 𝟘 < y → 𝟘 < z → x * y * z ≡ 𝟙 → 𝟘 < x * y + z",
     "names": [
       "*",
@@ -250,6 +260,7 @@
     "module": "solver_examples.Bench",
     "path": "antt/lib/solver/examples/src/Bench.antt",
     "line": 66,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, κ} F.ring) → nat 2 ^ 200 + nat 10 ^ 30 / nat 5 ^ 30 ≡ nat 2 ^ 30 * (nat 2 ^ 170 + 𝟙)",
     "names": [
       "*",
@@ -276,6 +287,7 @@
     "module": "solver_examples.Bench",
     "path": "antt/lib/solver/examples/src/Bench.antt",
     "line": 69,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, κ} F.ring) → (a b c d e f : R) → (a + b + c + d + e + f) ^ 6 ≡ (a + b + c + d + e + f) ^ 2 * (f + e + d + c + b + a) ^ 4",
     "names": [
       "*",

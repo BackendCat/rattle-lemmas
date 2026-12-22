@@ -6,6 +6,7 @@
     "module": "solver_examples.Real",
     "path": "antt/lib/solver/examples/src/Real.antt",
     "line": 21,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (n : ℕ) → whole {R = R} (suc n) ≡ whole n + 𝟙",
     "names": [
       "reals.Field.CompleteField.+",
@@ -40,6 +41,7 @@
     "module": "solver_examples.Real",
     "path": "antt/lib/solver/examples/src/Real.antt",
     "line": 62,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (n : ℕ) → whole {R = R} (suc n) ≢ 𝟘",
     "names": [
       "reals.Field.CompleteField.OrderedField",

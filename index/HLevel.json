@@ -5,7 +5,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 12,
+    "licence": "MIT AND Apache-2.0",
     "statement": "IsProp ⊥",
     "names": [
       "IsProp",
@@ -34,7 +36,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 17,
+    "licence": "MIT AND Apache-2.0",
     "statement": "{ℓ} → IsProp (Unit {ℓ})",
     "names": [
       "IsProp",
@@ -63,7 +67,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 20,
+    "licence": "MIT AND Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} → IsProp (¬ A)",
     "names": [
       "IsProp",
@@ -92,7 +98,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 24,
+    "licence": "MIT AND Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : A → Type ℓ'} → ((x : A) → IsProp (B x)) → IsProp ((x : A) → B x)",
     "names": [
       "IsProp"
@@ -120,7 +128,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 29,
+    "licence": "MIT AND Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : A → Type ℓ'} → ((x : A) → IsSet (B x)) → IsSet ((x : A) → B x)",
     "names": [
       "IsSet"
@@ -148,7 +158,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 33,
+    "licence": "MIT AND Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} → IsSet B → IsSet (A → B)",
     "names": [
       "IsSet"
@@ -176,7 +188,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 36,
+    "licence": "MIT AND Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} → IsProp B → IsProp (A → B)",
     "names": [
       "IsProp"
@@ -204,7 +218,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 40,
+    "licence": "MIT AND Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} → IsProp A → IsProp B → IsProp (A × B)",
     "names": [
       "IsProp",
@@ -233,7 +249,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 44,
+    "licence": "MIT AND Apache-2.0",
     "statement": "{ℓ ℓ' ℓ''} → {A : Type ℓ} {B : Type ℓ'} {C : Type ℓ''} → IsProp A → IsProp B → IsProp C → IsProp (A × B × C)",
     "names": [
       "IsProp",
@@ -262,7 +280,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 50,
+    "licence": "MIT AND Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} → IsProp A → IsSet A",
     "names": [
       "IsProp",
@@ -291,7 +311,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 99,
+    "licence": "MIT AND Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a : A} (st : (x : A) → Stable (a ≡ x)) (x : A) → a ≡ x → a ≡ x",
     "names": [
       "Stable",
@@ -310,7 +332,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 102,
+    "licence": "MIT AND Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a : A} (st : (x : A) → Stable (a ≡ x)) (x : A) (p q : a ≡ x) → const_on st x p ≡ const_on st x q",
     "names": [
       "Stable",
@@ -330,7 +354,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 107,
+    "licence": "MIT AND Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a : A} (f : (x : A) → a ≡ x → a ≡ x) {b : A} (p : a ≡ b) → PathP (λ i. a ≡ p i) (f a refl) (f b p)",
     "names": [
       "std.Path.PathP",
@@ -350,7 +376,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 116,
+    "licence": "MIT AND Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} (f : (x y : A) → x ≡ y → x ≡ y) → ((x y : A) (p q : x ≡ y) → f x y p ≡ f x y q) → IsSet A",
     "names": [
       "IsSet",
@@ -379,7 +407,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 126,
+    "licence": "MIT AND Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} → ((x y : A) → Stable (x ≡ y)) → IsSet A",
     "names": [
       "IsSet",
@@ -409,7 +439,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 129,
+    "licence": "MIT AND Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} → Discrete A → IsSet A",
     "names": [
       "Discrete",
@@ -438,7 +470,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 137,
+    "licence": "MIT AND Apache-2.0",
     "statement": "Dec (p.0 ≡ q.0) → Dec (p.1 ≡ q.1) → Dec (p ≡ q)",
     "names": [
       "Dec",
@@ -463,7 +497,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 144,
+    "licence": "MIT AND Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : A → Type ℓ'} → ((x : A) → IsProp (B x)) → {u v : (x : A) × B x} → u.0 ≡ v.0 → u ≡ v",
     "names": [
       "IsProp",
@@ -493,7 +529,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 159,
+    "licence": "MIT AND Apache-2.0",
     "statement": "Dec (u.0 ≡ v.0) → Dec (u ≡ v)",
     "names": [
       "Dec",
@@ -516,7 +554,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 163,
+    "licence": "MIT AND Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : A → Type ℓ'} → IsProp A → ((x : A) → IsProp (B x)) → IsProp ((x : A) × B x)",
     "names": [
       "IsProp",
@@ -545,7 +585,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 171,
+    "licence": "MIT AND Apache-2.0",
     "statement": "{ℓ} → (C : 𝕀 → Type ℓ) → IsSet (C 1) → (b₀ : C 0) (b₁ : C 1) → IsProp (PathP C b₀ b₁)",
     "names": [
       "IsProp",
@@ -576,7 +618,9 @@
     "area": "HLevel",
     "module": "std.HLevel",
     "path": "antt/lib/src/HLevel.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel.antt",
     "line": 177,
+    "licence": "MIT AND Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : A → Type ℓ'} → IsSet A → ((x : A) → IsSet (B x)) → IsSet ((x : A) × B x)",
     "names": [
       "IsSet",
@@ -605,7 +649,9 @@
     "area": "HLevel",
     "module": "std.HLevel.Hierarchy",
     "path": "antt/lib/src/HLevel/Hierarchy.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel/Hierarchy.antt",
     "line": 30,
+    "licence": "MIT",
     "statement": "{ℓ} → (n : ℕ) (A : Type ℓ) → IsOfHLevel (suc n) A → (x y : A) → IsOfHLevel n (x ≡ y)",
     "names": [
       "IsOfHLevel",
@@ -636,7 +682,9 @@
     "area": "HLevel",
     "module": "std.HLevel.Hierarchy",
     "path": "antt/lib/src/HLevel/Hierarchy.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel/Hierarchy.antt",
     "line": 55,
+    "licence": "MIT",
     "statement": "{ℓ} → (n : ℕ) (A : Type ℓ) → IsOfHLevel n A → (x y : A) → IsOfHLevel n (x ≡ y)",
     "names": [
       "IsOfHLevel",
@@ -666,7 +714,9 @@
     "area": "HLevel",
     "module": "std.HLevel.Hierarchy",
     "path": "antt/lib/src/HLevel/Hierarchy.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel/Hierarchy.antt",
     "line": 61,
+    "licence": "MIT",
     "statement": "{ℓ} → (n : ℕ) (A : Type ℓ) → IsProp (IsOfHLevel n A)",
     "names": [
       "IsOfHLevel",
@@ -696,7 +746,9 @@
     "area": "HLevel",
     "module": "std.HLevel.Hierarchy",
     "path": "antt/lib/src/HLevel/Hierarchy.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel/Hierarchy.antt",
     "line": 74,
+    "licence": "MIT",
     "statement": "{ℓ} → {A : Type ℓ} {f : A → A} (h : (x : A) → f x ≡ x) {x y : A} → f x ≡ f y → x ≡ y",
     "names": [
       "std.Path.≡"
@@ -714,7 +766,9 @@
     "area": "HLevel",
     "module": "std.HLevel.Hierarchy",
     "path": "antt/lib/src/HLevel/Hierarchy.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel/Hierarchy.antt",
     "line": 77,
+    "licence": "MIT",
     "statement": "{ℓ} → {A : Type ℓ} {f : A → A} (h : (x : A) → f x ≡ x) {x y : A} (p : x ≡ y) → conj h (ap f p) ≡ p",
     "names": [
       "std.Path.ap",
@@ -734,7 +788,9 @@
     "area": "HLevel",
     "module": "std.HLevel.Hierarchy",
     "path": "antt/lib/src/HLevel/Hierarchy.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HLevel/Hierarchy.antt",
     "line": 159,
+    "licence": "MIT",
     "statement": "{ℓ} → {A B : Type ℓ} → IsProp B → IsProp (A ≡ B)",
     "names": [
       "IsProp",

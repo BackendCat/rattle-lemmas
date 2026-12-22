@@ -5,7 +5,9 @@
     "area": "NatOrder",
     "module": "solver.NatOrder",
     "path": "antt/lib/solver/src/NatOrder.antt",
+    "sourcePath": "antt/third_party/lean4/lib/solver/src/NatOrder.antt",
     "line": 17,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → compare m n ≡ Ordering.lt → m < n",
     "names": [
       "Prim.Native.Nat.<",
@@ -37,7 +39,9 @@
     "area": "NatOrder",
     "module": "solver.NatOrder",
     "path": "antt/lib/solver/src/NatOrder.antt",
+    "sourcePath": "antt/third_party/lean4/lib/solver/src/NatOrder.antt",
     "line": 20,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → 0 < m → 0 < m + n",
     "names": [
       "Prim.Native.Nat.+",
@@ -67,7 +71,9 @@
     "area": "NatOrder",
     "module": "solver.NatOrder",
     "path": "antt/lib/solver/src/NatOrder.antt",
+    "sourcePath": "antt/third_party/lean4/lib/solver/src/NatOrder.antt",
     "line": 23,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → 0 < n → 0 < m + n",
     "names": [
       "Prim.Native.Nat.+",
@@ -97,7 +103,9 @@
     "area": "NatOrder",
     "module": "solver.NatOrder",
     "path": "antt/lib/solver/src/NatOrder.antt",
+    "sourcePath": "antt/third_party/lean4/lib/solver/src/NatOrder.antt",
     "line": 26,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → 0 < m → 0 < m ^ n",
     "names": [
       "Prim.Native.Nat.<",
@@ -127,7 +135,9 @@
     "area": "NatOrder",
     "module": "solver.NatOrder",
     "path": "antt/lib/solver/src/NatOrder.antt",
+    "sourcePath": "antt/third_party/lean4/lib/solver/src/NatOrder.antt",
     "line": 29,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n ≢ 0 → 0 < n",
     "names": [
       "Prim.Native.Nat.<",
@@ -157,7 +167,9 @@
     "area": "NatOrder",
     "module": "solver.NatOrder",
     "path": "antt/lib/solver/src/NatOrder.antt",
+    "sourcePath": "antt/third_party/lean4/lib/solver/src/NatOrder.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → 0 < n → n ≢ 0",
     "names": [
       "Prim.Native.Nat.<",
@@ -187,7 +199,9 @@
     "area": "NatOrder",
     "module": "solver.NatOrder",
     "path": "antt/lib/solver/src/NatOrder.antt",
+    "sourcePath": "antt/third_party/lean4/lib/solver/src/NatOrder.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → 2 * n % 2 ≡ 0",
     "names": [
       "Prim.Native.Nat.%",
@@ -218,7 +232,9 @@
     "area": "NatOrder",
     "module": "solver.NatOrder",
     "path": "antt/lib/solver/src/NatOrder.antt",
+    "sourcePath": "antt/third_party/lean4/lib/solver/src/NatOrder.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → m ≤ n → suc m ≤ suc n",
     "names": [
       "Prim.Native.Nat.suc",
@@ -248,7 +264,9 @@
     "area": "NatOrder",
     "module": "solver.NatOrder",
     "path": "antt/lib/solver/src/NatOrder.antt",
+    "sourcePath": "antt/third_party/lean4/lib/solver/src/NatOrder.antt",
     "line": 44,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : ℕ) → a ≤ b → d ≤ c → a - c ≤ b - d",
     "names": [
       "Prim.Native.Nat.-",
@@ -278,7 +296,9 @@
     "area": "NatOrder",
     "module": "solver.NatOrder",
     "path": "antt/lib/solver/src/NatOrder.antt",
+    "sourcePath": "antt/third_party/lean4/lib/solver/src/NatOrder.antt",
     "line": 47,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → a ≤ b → a / c ≤ b / c",
     "names": [
       "Prim.Native.Nat./",
@@ -337,7 +357,9 @@
     "area": "NatOrder",
     "module": "solver.NatOrder",
     "path": "antt/lib/solver/src/NatOrder.antt",
+    "sourcePath": "antt/third_party/lean4/lib/solver/src/NatOrder.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "(c ≡ 0) ⊎ (0 < c) → a / c ≤ b / c",
     "names": [
       "Prim.Native.Nat./",

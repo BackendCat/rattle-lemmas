@@ -6,6 +6,7 @@
     "module": "native.DivMod",
     "path": "antt/lib/native/src/DivMod.antt",
     "line": 19,
+    "licence": "Apache-2.0",
     "statement": "(k m n j : ℕ) → n ≤ j → div_helper k m n j ≡ k",
     "names": [
       "Prim.Native.Nat.div_helper",
@@ -27,6 +28,7 @@
     "module": "native.DivMod",
     "path": "antt/lib/native/src/DivMod.antt",
     "line": 25,
+    "licence": "Apache-2.0",
     "statement": "(k m n j : ℕ) → j < n → div_helper k m n j ≡ div_helper (suc k) m (n - suc j) m",
     "names": [
       "Prim.Native.Nat.-",
@@ -50,6 +52,7 @@
     "module": "native.DivMod",
     "path": "antt/lib/native/src/DivMod.antt",
     "line": 34,
+    "licence": "Apache-2.0",
     "statement": "(k m n j : ℕ) → div_helper (suc k) m n j ≡ suc (div_helper k m n j)",
     "names": [
       "Prim.Native.Nat.div_helper",
@@ -71,6 +74,7 @@
     "module": "native.DivMod",
     "path": "antt/lib/native/src/DivMod.antt",
     "line": 39,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n + zero ≡ n",
     "names": [
       "Prim.Native.Nat.+",
@@ -92,6 +96,7 @@
     "module": "native.DivMod",
     "path": "antt/lib/native/src/DivMod.antt",
     "line": 43,
+    "licence": "Apache-2.0",
     "statement": "(n k : ℕ) → n + suc k ≡ suc (n + k)",
     "names": [
       "Prim.Native.Nat.+",
@@ -113,6 +118,7 @@
     "module": "native.DivMod",
     "path": "antt/lib/native/src/DivMod.antt",
     "line": 47,
+    "licence": "Apache-2.0",
     "statement": "(k m n j : ℕ) → n ≤ j → mod_helper k m n j ≡ n + k",
     "names": [
       "Prim.Native.Nat.+",
@@ -135,6 +141,7 @@
     "module": "native.DivMod",
     "path": "antt/lib/native/src/DivMod.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "(k m n j : ℕ) → j < n → mod_helper k m n j ≡ mod_helper zero m (n - suc j) m",
     "names": [
       "Prim.Native.Nat.-",
@@ -159,6 +166,7 @@
     "module": "native.DivMod",
     "path": "antt/lib/native/src/DivMod.antt",
     "line": 70,
+    "licence": "Apache-2.0",
     "statement": "(F : M.ℕ → M.ℕ → M.ℕ) (G : ℕ → ℕ → ℕ) (bᴹ sᴹ : M.ℕ → M.ℕ) (b s : ℕ → ℕ) (hom_b : (x : M.ℕ) → from_ℕ (bᴹ x) ≡ b (from_ℕ x)) (hom_s : (x : M.ℕ) → from_ℕ (sᴹ x) ≡ s (from_ℕ x)) (at_zero : (x : M.ℕ) → from_ℕ (F x M.zero) ≡ G (from_ℕ x) zero) (F_small : (x m : M.ℕ) → M.◌≤◌ x m → F x (M.suc m) ≡ bᴹ x) (F_big : (x m : M.ℕ) → M.◌≤◌ (M.suc m) x → F x (M.suc m) ≡ sᴹ (F (M.◌-◌ x (M.suc m)) (M.suc m))) (G_small : (a m : ℕ) → a ≤ m → G a (suc m) ≡ b a) (G_big : (a m : ℕ) → m < a → G a (suc m) ≡ s (G (a - suc m) (suc m))) → (x m : M.ℕ) → M.◌≤◌ x m → from_ℕ (F x (M.suc m)) ≡ G (from_ℕ x) (suc (from_ℕ m))",
     "names": [
       "Prim.Native.Nat.-",
@@ -199,6 +207,7 @@
     "module": "native.DivMod",
     "path": "antt/lib/native/src/DivMod.antt",
     "line": 74,
+    "licence": "Apache-2.0",
     "statement": "(F : M.ℕ → M.ℕ → M.ℕ) (G : ℕ → ℕ → ℕ) (bᴹ sᴹ : M.ℕ → M.ℕ) (b s : ℕ → ℕ) (hom_b : (x : M.ℕ) → from_ℕ (bᴹ x) ≡ b (from_ℕ x)) (hom_s : (x : M.ℕ) → from_ℕ (sᴹ x) ≡ s (from_ℕ x)) (at_zero : (x : M.ℕ) → from_ℕ (F x M.zero) ≡ G (from_ℕ x) zero) (F_small : (x m : M.ℕ) → M.◌≤◌ x m → F x (M.suc m) ≡ bᴹ x) (F_big : (x m : M.ℕ) → M.◌≤◌ (M.suc m) x → F x (M.suc m) ≡ sᴹ (F (M.◌-◌ x (M.suc m)) (M.suc m))) (G_small : (a m : ℕ) → a ≤ m → G a (suc m) ≡ b a) (G_big : (a m : ℕ) → m < a → G a (suc m) ≡ s (G (a - suc m) (suc m))) → (x m : M.ℕ) → M.◌≤◌ (M.suc m) x → from_ℕ (F (M.◌-◌ x (M.suc m)) (M.suc m)) ≡ G (from_ℕ (M.◌-◌ x (M.suc m))) (suc (from_ℕ m)) → from_ℕ (F x (M.suc m)) ≡ G (from_ℕ x) (suc (from_ℕ m))",
     "names": [
       "Prim.Native.Nat.-",
@@ -239,6 +248,7 @@
     "module": "native.DivMod",
     "path": "antt/lib/native/src/DivMod.antt",
     "line": 85,
+    "licence": "Apache-2.0",
     "statement": "(F : M.ℕ → M.ℕ → M.ℕ) (G : ℕ → ℕ → ℕ) (bᴹ sᴹ : M.ℕ → M.ℕ) (b s : ℕ → ℕ) (hom_b : (x : M.ℕ) → from_ℕ (bᴹ x) ≡ b (from_ℕ x)) (hom_s : (x : M.ℕ) → from_ℕ (sᴹ x) ≡ s (from_ℕ x)) (at_zero : (x : M.ℕ) → from_ℕ (F x M.zero) ≡ G (from_ℕ x) zero) (F_small : (x m : M.ℕ) → M.◌≤◌ x m → F x (M.suc m) ≡ bᴹ x) (F_big : (x m : M.ℕ) → M.◌≤◌ (M.suc m) x → F x (M.suc m) ≡ sᴹ (F (M.◌-◌ x (M.suc m)) (M.suc m))) (G_small : (a m : ℕ) → a ≤ m → G a (suc m) ≡ b a) (G_big : (a m : ℕ) → m < a → G a (suc m) ≡ s (G (a - suc m) (suc m))) → (x m : M.ℕ) → Dec (M.◌≤◌ (M.suc m) x) → from_ℕ (F (M.◌-◌ x (M.suc m)) (M.suc m)) ≡ G (from_ℕ (M.◌-◌ x (M.suc m))) (suc (from_ℕ m)) → from_ℕ (F x (M.suc m)) ≡ G (from_ℕ x) (suc (from_ℕ m))",
     "names": [
       "Prim.Native.Nat.-",
@@ -280,6 +290,7 @@
     "module": "native.DivMod",
     "path": "antt/lib/native/src/DivMod.antt",
     "line": 93,
+    "licence": "Apache-2.0",
     "statement": "(F : M.ℕ → M.ℕ → M.ℕ) (G : ℕ → ℕ → ℕ) (bᴹ sᴹ : M.ℕ → M.ℕ) (b s : ℕ → ℕ) (hom_b : (x : M.ℕ) → from_ℕ (bᴹ x) ≡ b (from_ℕ x)) (hom_s : (x : M.ℕ) → from_ℕ (sᴹ x) ≡ s (from_ℕ x)) (at_zero : (x : M.ℕ) → from_ℕ (F x M.zero) ≡ G (from_ℕ x) zero) (F_small : (x m : M.ℕ) → M.◌≤◌ x m → F x (M.suc m) ≡ bᴹ x) (F_big : (x m : M.ℕ) → M.◌≤◌ (M.suc m) x → F x (M.suc m) ≡ sᴹ (F (M.◌-◌ x (M.suc m)) (M.suc m))) (G_small : (a m : ℕ) → a ≤ m → G a (suc m) ≡ b a) (G_big : (a m : ℕ) → m < a → G a (suc m) ≡ s (G (a - suc m) (suc m))) → (f x y : M.ℕ) → M.◌≤◌ x f → from_ℕ (F x y) ≡ G (from_ℕ x) (from_ℕ y)",
     "names": [
       "Prim.Native.Nat.-",
@@ -320,6 +331,7 @@
     "module": "native.DivMod",
     "path": "antt/lib/native/src/DivMod.antt",
     "line": 101,
+    "licence": "Apache-2.0",
     "statement": "(F : M.ℕ → M.ℕ → M.ℕ) (G : ℕ → ℕ → ℕ) (bᴹ sᴹ : M.ℕ → M.ℕ) (b s : ℕ → ℕ) (hom_b : (x : M.ℕ) → from_ℕ (bᴹ x) ≡ b (from_ℕ x)) (hom_s : (x : M.ℕ) → from_ℕ (sᴹ x) ≡ s (from_ℕ x)) (at_zero : (x : M.ℕ) → from_ℕ (F x M.zero) ≡ G (from_ℕ x) zero) (F_small : (x m : M.ℕ) → M.◌≤◌ x m → F x (M.suc m) ≡ bᴹ x) (F_big : (x m : M.ℕ) → M.◌≤◌ (M.suc m) x → F x (M.suc m) ≡ sᴹ (F (M.◌-◌ x (M.suc m)) (M.suc m))) (G_small : (a m : ℕ) → a ≤ m → G a (suc m) ≡ b a) (G_big : (a m : ℕ) → m < a → G a (suc m) ≡ s (G (a - suc m) (suc m))) → (x y : M.ℕ) → from_ℕ (F x y) ≡ G (from_ℕ x) (from_ℕ y)",
     "names": [
       "Prim.Native.Nat.-",
@@ -360,6 +372,7 @@
     "module": "native.DivMod",
     "path": "antt/lib/native/src/DivMod.antt",
     "line": 104,
+    "licence": "Apache-2.0",
     "statement": "(x y : M.ℕ) → from_ℕ (M.◌/◌ x y) ≡ from_ℕ x / from_ℕ y",
     "names": [
       "Prim.Native.Nat./",
@@ -392,6 +405,7 @@
     "module": "native.DivMod",
     "path": "antt/lib/native/src/DivMod.antt",
     "line": 116,
+    "licence": "Apache-2.0",
     "statement": "(x y : M.ℕ) → from_ℕ (M.◌%◌ x y) ≡ from_ℕ x % from_ℕ y",
     "names": [
       "Prim.Native.Nat.%",

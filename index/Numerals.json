@@ -6,6 +6,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 26,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n + 1 ≡ suc n",
     "names": [
       "Prim.Native.Nat.+",
@@ -37,6 +38,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 30,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n + 2 ≡ suc (suc n)",
     "names": [
       "Prim.Native.Nat.+",
@@ -68,6 +70,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 33,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n + 3 ≡ suc (suc (suc n))",
     "names": [
       "Prim.Native.Nat.+",
@@ -99,6 +102,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n + 4 ≡ suc (suc (suc (suc n)))",
     "names": [
       "Prim.Native.Nat.+",
@@ -130,6 +134,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 39,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n + 5 ≡ suc (suc (suc (suc (suc n))))",
     "names": [
       "Prim.Native.Nat.+",
@@ -161,6 +166,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 42,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n + 6 ≡ suc (suc (suc (suc (suc (suc n)))))",
     "names": [
       "Prim.Native.Nat.+",
@@ -192,6 +198,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n + 7 ≡ suc (suc (suc (suc (suc (suc (suc n))))))",
     "names": [
       "Prim.Native.Nat.+",
@@ -223,6 +230,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 48,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n + 8 ≡ suc (suc (suc (suc (suc (suc (suc (suc n)))))))",
     "names": [
       "Prim.Native.Nat.+",
@@ -254,6 +262,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 51,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → 1 + n ≡ suc n",
     "names": [
       "Prim.Native.Nat.+",
@@ -285,6 +294,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 54,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → suc n ≡ n + 1",
     "names": [
       "Prim.Native.Nat.+",
@@ -316,6 +326,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 57,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n - 1 ≡ pred n",
     "names": [
       "Prim.Native.Nat.-",
@@ -347,6 +358,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 60,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n < n + 1",
     "names": [
       "Prim.Native.Nat.+",
@@ -377,6 +389,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 63,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n < m → n + 1 ≤ m",
     "names": [
       "Prim.Native.Nat.+",
@@ -430,6 +443,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 68,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → n < m → m - suc n < m - n",
     "names": [
       "Prim.Native.Nat.-",
@@ -461,6 +475,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 76,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → n < m → m - (n + 1) < m - n",
     "names": [
       "Prim.Native.Nat.+",
@@ -492,6 +507,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 107,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → suc (suc (n + 3)) ≡ n + 5",
     "names": [
       "Prim.Native.Nat.+",
@@ -513,6 +529,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 115,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → suc (n + 4096) ≡ n + 4097",
     "names": [
       "Prim.Native.Nat.+",
@@ -534,6 +551,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 137,
+    "licence": "Apache-2.0",
     "statement": "(a n p : ℕ) → a + suc n ≤ p → suc (a + n) ≤ p",
     "names": [
       "Prim.Native.Nat.+",
@@ -555,6 +573,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 140,
+    "licence": "Apache-2.0",
     "statement": "(k l : ℕ) → k ≤ l → k ≤ l - 0",
     "names": [
       "Prim.Native.Nat.-",
@@ -575,6 +594,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 143,
+    "licence": "Apache-2.0",
     "statement": "(p b l : ℕ) → p * 2 + b < 2 ^ l * 2 → p * 2 + b < 2 ^ suc l",
     "names": [
       "Prim.Native.Nat.*",
@@ -598,6 +618,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 146,
+    "licence": "Apache-2.0",
     "statement": "(base w k j : ℕ) → base + w * suc k ≤ base + w * j → base + (w * k + w) ≤ base + w * j",
     "names": [
       "Prim.Native.Nat.*",
@@ -620,6 +641,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 150,
+    "licence": "Apache-2.0",
     "statement": "(i m : ℕ) → (i + m) % 4 + 1 ≡ suc m → suc ((i + m) % 4) ≡ suc m",
     "names": [
       "Prim.Native.Nat.%",
@@ -642,6 +664,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 157,
+    "licence": "Apache-2.0",
     "statement": "(i : ℕ) → pred (i + 8) ≡ i + 7",
     "names": [
       "Prim.Native.Nat.+",
@@ -663,6 +686,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 161,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → n - m ≤ k → suc n - suc m ≤ k",
     "names": [
       "Prim.Native.Nat.-",
@@ -684,6 +708,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 176,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) → a < 100 → a + 1 < 256",
     "names": [
       "Prim.Native.Nat.+",
@@ -704,6 +729,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 180,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n < 16 → n + n < 256",
     "names": [
       "Prim.Native.Nat.+",
@@ -724,6 +750,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 184,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℕ) → x < 10 → y < 10 → x + y < 19",
     "names": [
       "Prim.Native.Nat.+",
@@ -744,6 +771,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 189,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℕ) → x ≤ 100 → y ≤ 9 → 3 * x + x * y ≤ 1200",
     "names": [
       "Prim.Native.Nat.*",
@@ -765,6 +793,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 193,
+    "licence": "Apache-2.0",
     "statement": "(i n : ℕ) → i < n → n ≤ 100 → i * 4 + 4 ≤ 400",
     "names": [
       "Prim.Native.Nat.*",
@@ -787,6 +816,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 197,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → 60 ≤ n → 100 < n + 50",
     "names": [
       "Prim.Native.Nat.+",
@@ -808,6 +838,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 201,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → n ≢ m → n < m",
     "names": [
       "Prim.Native.Nat.<",
@@ -839,6 +870,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 204,
+    "licence": "Apache-2.0",
     "statement": "(n ≡ m) ⊎ (n < m) → n < m",
     "names": [
       "Prim.Native.Nat.<",
@@ -861,6 +893,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 215,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : ℕ) → a ≤ b → b < c → c ≤ d → a < d",
     "names": [
       "Prim.Native.Nat.<",
@@ -881,6 +914,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 218,
+    "licence": "Apache-2.0",
     "statement": "(i n : ℕ) → i < n → i + 1 ≤ n",
     "names": [
       "Prim.Native.Nat.+",
@@ -902,6 +936,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 221,
+    "licence": "Apache-2.0",
     "statement": "(i n : ℕ) → i < n → n - (i + 1) < n - i",
     "names": [
       "Prim.Native.Nat.+",
@@ -923,6 +958,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 224,
+    "licence": "Apache-2.0",
     "statement": "(i : ℕ) → i ≤ 3 → i ≢ 3 → i + 1 ≤ 3",
     "names": [
       "Prim.Native.Nat.+",
@@ -944,6 +980,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 227,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → a ≤ b → b ≤ a → a ≡ b",
     "names": [
       "Prim.Native.Nat.ℕ",
@@ -964,6 +1001,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 230,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → 0 ≤ n + n",
     "names": [
       "Prim.Native.Nat.+",
@@ -984,6 +1022,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 235,
+    "licence": "Apache-2.0",
     "statement": "(i n : ℕ) → i < n → 0 < n - i",
     "names": [
       "Prim.Native.Nat.-",
@@ -1004,6 +1043,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 238,
+    "licence": "Apache-2.0",
     "statement": "(i n : ℕ) → i < n → i ≤ n - 1",
     "names": [
       "Prim.Native.Nat.-",
@@ -1025,6 +1065,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 241,
+    "licence": "Apache-2.0",
     "statement": "(i : ℕ) → 0 < i → i - 1 < i",
     "names": [
       "Prim.Native.Nat.-",
@@ -1045,6 +1086,7 @@
     "module": "native.Numerals",
     "path": "antt/lib/native/src/Numerals.antt",
     "line": 245,
+    "licence": "Apache-2.0",
     "statement": "(i n : ℕ) → i < n → i + i + 2 ≤ n + n",
     "names": [
       "Prim.Native.Nat.+",

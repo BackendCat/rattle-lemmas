@@ -6,6 +6,7 @@
     "module": "reals_classical.Onto",
     "path": "antt/lib/reals-classical/src/Onto.antt",
     "line": 28,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (x y : R) → x ≤ y → e R x ≤ e R y",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -27,6 +28,7 @@
     "module": "reals_classical.Onto",
     "path": "antt/lib/reals-classical/src/Onto.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (x y : R) → e R x ≤ e R y → x ≤ y",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -48,6 +50,7 @@
     "module": "reals_classical.Onto",
     "path": "antt/lib/reals-classical/src/Onto.antt",
     "line": 34,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (u v : ℝ) → u + v ≡ 𝟘 → v ≡ neg u",
     "names": [
       "reals.Field.CompleteField.+",
@@ -72,6 +75,7 @@
     "module": "reals_classical.Onto",
     "path": "antt/lib/reals-classical/src/Onto.antt",
     "line": 39,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (x : R) → e R (neg x) ≡ neg (e R x)",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -94,6 +98,7 @@
     "module": "reals_classical.Onto",
     "path": "antt/lib/reals-classical/src/Onto.antt",
     "line": 42,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (x y : R) → e R (x - y) ≡ e R x - (e R) y",
     "names": [
       "reals.Field.CompleteField.-",
@@ -116,6 +121,7 @@
     "module": "reals_classical.Onto",
     "path": "antt/lib/reals-classical/src/Onto.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (x y : R) (ε : ℚ) → x - y ≤± rat ε → e R x - (e R) y ≤± rat ε",
     "names": [
       "reals.Field.CompleteField.-",
@@ -140,6 +146,7 @@
     "module": "reals_classical.Onto",
     "path": "antt/lib/reals-classical/src/Onto.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (x y : R) (ε : ℚ) → e R x - (e R) y ≤± rat ε → x - y ≤± rat ε",
     "names": [
       "reals.Field.CompleteField.-",
@@ -164,6 +171,7 @@
     "module": "reals_classical.Onto",
     "path": "antt/lib/reals-classical/src/Onto.antt",
     "line": 60,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (x : ℝ) → (r : R) × (to_cut r ≡ x)",
     "names": [
       "reals.Field.CompleteField.Archimedean",

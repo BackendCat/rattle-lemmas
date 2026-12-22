@@ -6,6 +6,7 @@
     "module": "std.M",
     "path": "antt/lib/src/M.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → (t : F S P (M S P)) → out S P (hold S P t) ≡ t",
     "names": [
       "F",
@@ -38,6 +39,7 @@
     "module": "std.M",
     "path": "antt/lib/src/M.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → (m : M S P) → hold S P (out S P m) ≡ m",
     "names": [
       "std.M.M",
@@ -69,6 +71,7 @@
     "module": "std.M",
     "path": "antt/lib/src/M.antt",
     "line": 54,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → {κ} {C : Type κ} (c : C → F S P C) → (x : C) → out S P (corec S P c x) ≡ fmap S P (corec S P c) (c x)",
     "names": [
       "F",
@@ -101,6 +104,7 @@
     "module": "std.M",
     "path": "antt/lib/src/M.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → {κ} {C : Type κ} (c : C → F S P C) → (x : C) → corec S P c x ≡ hold S P (fmap S P (corec S P c) (c x))",
     "names": [
       "F",
@@ -133,6 +137,7 @@
     "module": "std.M",
     "path": "antt/lib/src/M.antt",
     "line": 62,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → {κ} {C : Type κ} (c : C → F S P C) → (f : C → M S P) → ((x : C) → out S P (f x) ≡ fmap S P f (c x)) → (x : C) → f x ≡ corec S P c x",
     "names": [
       "F",
@@ -166,6 +171,7 @@
     "module": "std.M",
     "path": "antt/lib/src/M.antt",
     "line": 74,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → {κ} {X : Type κ} (c : X → F S P (X ⊎ (M S P))) → (x : X) → out S P (apo S P c x) ≡ fmap S P (apo_k S P c) (c x)",
     "names": [
       "F",
@@ -201,6 +207,7 @@
     "module": "std.M",
     "path": "antt/lib/src/M.antt",
     "line": 78,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → {κ} {X : Type κ} (c : X → F S P (X ⊎ (M S P))) → (x : X) → apo S P c x ≡ hold S P (fmap S P (apo_k S P c) (c x))",
     "names": [
       "F",
@@ -236,6 +243,7 @@
     "module": "std.M",
     "path": "antt/lib/src/M.antt",
     "line": 82,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → {κ} {X : Type κ} (c : X → F S P (X ⊎ (M S P))) → (f : X → M S P) → ((x : X) → out S P (f x) ≡ fmap S P (⊎_elim f λ m. m) (c x)) → (x : X) → f x ≡ apo S P c x",
     "names": [
       "F",
@@ -271,6 +279,7 @@
     "module": "std.M",
     "path": "antt/lib/src/M.antt",
     "line": 93,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → {κ} (R : M S P → M S P → Type κ) → (α : Rb S P R → F S P (Rb S P R)) → ((t : Rb S P R) → out S P t.0 ≡ fmap S P (λ (u : Rb S P R). u.0) (α t)) → ((t : Rb S P R) → out S P t.1 ≡ fmap S P (λ (u : Rb S P R). u.1) (α t)) → (a b : M S P) → R a b → a ≡ b",
     "names": [
       "F",
@@ -304,6 +313,7 @@
     "module": "std.M",
     "path": "antt/lib/src/M.antt",
     "line": 101,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} (S : Type ℓ) (P : S → Type ℓ') → IsProp S → IsProp (M S P)",
     "names": [
       "IsProp",
@@ -333,6 +343,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 28,
+    "licence": "Apache-2.0",
     "statement": "(i : I) (m : M i) → seal (unseal i m) ≡ m",
     "names": [
       "I",
@@ -355,6 +366,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "(i : I) (t : F M i) → out i (hold i t) ≡ t",
     "names": [
       "std.M.Indexed.Chain.F",
@@ -388,6 +400,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "(i : I) (m : M i) → hold i (out i m) ≡ m",
     "names": [
       "I",
@@ -420,6 +433,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 56,
+    "licence": "Apache-2.0",
     "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) → (i : I) (x : C i) → corec c i x ≡ hold i (fmap (corec c) i (c i x))",
     "names": [
       "std.M.Indexed.Chain.F",
@@ -453,6 +467,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 60,
+    "licence": "Apache-2.0",
     "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) → (i : I) (x : C i) → out i (corec c i x) ≡ fmap (corec c) i (c i x)",
     "names": [
       "std.M.Indexed.Chain.F",
@@ -486,6 +501,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 63,
+    "licence": "Apache-2.0",
     "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) → (f : (i : I) → C i → M i) → ((i : I) (x : C i) → out i (f i x) ≡ fmap f i (c i x)) → (i : I) (x : C i) → f i x ≡ corec c i x",
     "names": [
       "std.M.Indexed.Chain.F",
@@ -520,6 +536,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 85,
+    "licence": "Apache-2.0",
     "statement": "{κ} {X : I → Type κ} (c : (i : I) → X i → F (λ j. X j ⊎ M j) i) → (i : I) (m : M i) → corec (step c) i (inr m) ≡ m",
     "names": [
       "std.M.Indexed.Chain.F",
@@ -545,6 +562,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 90,
+    "licence": "Apache-2.0",
     "statement": "{κ} {X : I → Type κ} (c : (i : I) → X i → F (λ j. X j ⊎ M j) i) → (i : I) (z : X i ⊎ M i) → corec (step c) i z ≡ apo_k c i z",
     "names": [
       "std.M.Indexed.Chain.F",
@@ -570,6 +588,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 95,
+    "licence": "Apache-2.0",
     "statement": "{κ} {X : I → Type κ} (c : (i : I) → X i → F (λ j. X j ⊎ M j) i) → (i : I) (x : X i) → out i (apo c i x) ≡ fmap (apo_k c) i (c i x)",
     "names": [
       "std.M.Indexed.Chain.F",
@@ -606,6 +625,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 99,
+    "licence": "Apache-2.0",
     "statement": "{κ} {X : I → Type κ} (c : (i : I) → X i → F (λ j. X j ⊎ M j) i) → (i : I) (x : X i) → apo c i x ≡ hold i (fmap (apo_k c) i (c i x))",
     "names": [
       "std.M.Indexed.Chain.F",
@@ -642,6 +662,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 102,
+    "licence": "Apache-2.0",
     "statement": "{κ} {X : I → Type κ} (c : (i : I) → X i → F (λ j. X j ⊎ M j) i) → (f : (i : I) → X i → M i) → ((i : I) (x : X i) → out i (f i x) ≡ fmap (λ j. ⊎_elim (f j) λ m. m) i (c i x)) → (i : I) (x : X i) → f i x ≡ apo c i x",
     "names": [
       "std.M.Indexed.Chain.F",
@@ -678,6 +699,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 111,
+    "licence": "Apache-2.0",
     "statement": "{κ} {X : I → Type κ} (c : (i : I) → X i → F (λ j. X j ⊎ M j) i) → (j : I) (z : X j ⊎ M j) → out j (g j z) ≡ fmap g j (step c j z)",
     "names": [
       "std.M.Indexed.Chain.F",
@@ -704,6 +726,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 121,
+    "licence": "Apache-2.0",
     "statement": "{κ} (R : (i : I) → M i → M i → Type κ) → (α : (i : I) → Rb R i → F (Rb R) i) → ((i : I) (t : Rb R i) → out i t.0 ≡ fmap (λ j (u : Rb R j). u.0) i (α i t)) → ((i : I) (t : Rb R i) → out i t.1 ≡ fmap (λ j (u : Rb R j). u.1) i (α i t)) → (i : I) (a b : M i) → R i a b → a ≡ b",
     "names": [
       "std.M.Indexed.Chain.F",
@@ -739,6 +762,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 131,
+    "licence": "Apache-2.0",
     "statement": "((i : I) → IsProp (S i)) → (i : I) → IsProp (M i)",
     "names": [
       "I",
@@ -770,6 +794,7 @@
     "module": "std.M.Indexed",
     "path": "antt/lib/src/M/Indexed.antt",
     "line": 143,
+    "licence": "Apache-2.0",
     "statement": "(j : I) (t : Pair j) → out j t.1 ≡ fmap (λ j' (u : Pair j'). u.1) j (α j t)",
     "names": [
       "I",
@@ -794,6 +819,7 @@
     "module": "std.M.Indexed.Chain",
     "path": "antt/lib/src/M/Indexed/Chain.antt",
     "line": 33,
+    "licence": "Apache-2.0",
     "statement": "(i : I) (t : F M i) (n : ℕ) → cut n i (hold_at i t (suc n)) ≡ hold_at i t n",
     "names": [
       "F",
@@ -819,6 +845,7 @@
     "module": "std.M.Indexed.Chain",
     "path": "antt/lib/src/M/Indexed/Chain.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) → (n : ℕ) (i : I) (x : C i) → cut n i (co_at c (suc n) i x) ≡ co_at c n i x",
     "names": [
       "F",
@@ -843,6 +870,7 @@
     "module": "std.M.Indexed.Chain",
     "path": "antt/lib/src/M/Indexed/Chain.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) → (i : I) (x : C i) (n : ℕ) → co_at c n i x ≡ hold_at i (fmap (corec c) i (c i x)) n",
     "names": [
       "F",
@@ -868,6 +896,7 @@
     "module": "std.M.Indexed.Chain",
     "path": "antt/lib/src/M/Indexed/Chain.antt",
     "line": 56,
+    "licence": "Apache-2.0",
     "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) → (i : I) (x : C i) (n : ℕ) → PathP (λ j. cut n i (cu_at c i x (suc n) j) ≡ cu_at c i x n j) (co_coh c n i x) (hold_coh i (fmap (corec c) i (c i x)) n)",
     "names": [
       "F",
@@ -897,6 +926,7 @@
     "module": "std.M.Indexed.Chain",
     "path": "antt/lib/src/M/Indexed/Chain.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) → (i : I) (x : C i) → corec c i x ≡ hold i (fmap (corec c) i (c i x))",
     "names": [
       "F",
@@ -920,6 +950,7 @@
     "module": "std.M.Indexed.Final",
     "path": "antt/lib/src/M/Indexed/Final.antt",
     "line": 14,
+    "licence": "Apache-2.0",
     "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) (f : (i : I) → C i → M i) (e : (i : I) (x : C i) → f i x ≡ hold i (fmap f i (c i x))) → (n : ℕ) (i : I) (x : C i) → (f i x).0 n ≡ co_at c n i x",
     "names": [
       ".0",
@@ -946,6 +977,7 @@
     "module": "std.M.Indexed.Final",
     "path": "antt/lib/src/M/Indexed/Final.antt",
     "line": 21,
+    "licence": "Apache-2.0",
     "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) (f : (i : I) → C i → M i) (e : (i : I) (x : C i) → f i x ≡ hold i (fmap f i (c i x))) → (n : ℕ) (i : I) (x : C i) → PathP (λ k. cut n i (al c f e (suc n) i x k) ≡ al c f e n i x k) ((f i x).1 n) (co_coh c n i x)",
     "names": [
       ".1",
@@ -976,6 +1008,7 @@
     "module": "std.M.Indexed.Final",
     "path": "antt/lib/src/M/Indexed/Final.antt",
     "line": 38,
+    "licence": "Apache-2.0",
     "statement": "{κ} {C : I → Type κ} (c : (i : I) → C i → F C i) (f : (i : I) → C i → M i) (e : (i : I) (x : C i) → f i x ≡ hold i (fmap f i (c i x))) → (i : I) (x : C i) → f i x ≡ corec c i x",
     "names": [
       "std.M.Indexed.Chain.F",
@@ -999,7 +1032,9 @@
     "area": "M",
     "module": "std.M.Indexed.Lambek",
     "path": "antt/lib/src/M/Indexed/Lambek.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/M/Indexed/Lambek.antt",
     "line": 24,
+    "licence": "MIT",
     "statement": "(z : Z) (w : Rest z) (n : ℕ) → cut n i (glue_at z w (suc n)) ≡ glue_at z w n",
     "names": [
       "std.M.Indexed.Lambek.Rest",
@@ -1024,7 +1059,9 @@
     "area": "M",
     "module": "std.M.Indexed.Lambek",
     "path": "antt/lib/src/M/Indexed/Lambek.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/M/Indexed/Lambek.antt",
     "line": 37,
+    "licence": "MIT",
     "statement": "(m : M i) (n : ℕ) → glue_at (z_of m) (rest_of m) n ≡ m.0 n",
     "names": [
       "std.M.Indexed.Chain.M",
@@ -1048,7 +1085,9 @@
     "area": "M",
     "module": "std.M.Indexed.Lambek",
     "path": "antt/lib/src/M/Indexed/Lambek.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/M/Indexed/Lambek.antt",
     "line": 41,
+    "licence": "MIT",
     "statement": "(m : M i) (n : ℕ) → PathP (λ j. cut n i (go_at m (suc n) j) ≡ go_at m n j) (glue_coh (z_of m) (rest_of m) n) (m.1 n)",
     "names": [
       "std.M.Indexed.Chain.M",
@@ -1076,7 +1115,9 @@
     "area": "M",
     "module": "std.M.Indexed.Lambek",
     "path": "antt/lib/src/M/Indexed/Lambek.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/M/Indexed/Lambek.antt",
     "line": 49,
+    "licence": "MIT",
     "statement": "(m : M i) → glue (z_of m) (rest_of m) ≡ m",
     "names": [
       "std.M.Indexed.Chain.M",
@@ -1099,7 +1140,9 @@
     "area": "M",
     "module": "std.M.Indexed.Lambek",
     "path": "antt/lib/src/M/Indexed/Lambek.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/M/Indexed/Lambek.antt",
     "line": 53,
+    "licence": "MIT",
     "statement": "(z : Z) (n : ℕ) → z.0 zero ≡ z.0 n",
     "names": [
       "std.M.Indexed.Lambek.Z",
@@ -1120,7 +1163,9 @@
     "area": "M",
     "module": "std.M.Indexed.Lambek",
     "path": "antt/lib/src/M/Indexed/Lambek.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/M/Indexed/Lambek.antt",
     "line": 57,
+    "licence": "MIT",
     "statement": "(z : Z) (n : ℕ) → PathP (λ k. rr z (suc n) k ≡ rr z n k) refl (z.1 n)",
     "names": [
       "std.Path.PathP",
@@ -1144,7 +1189,9 @@
     "area": "M",
     "module": "std.M.Indexed.Lambek",
     "path": "antt/lib/src/M/Indexed/Lambek.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/M/Indexed/Lambek.antt",
     "line": 63,
+    "licence": "MIT",
     "statement": "(z : Z) → zc (z.0 zero) ≡ z",
     "names": [
       "std.M.Indexed.Lambek.Z",
@@ -1165,7 +1212,9 @@
     "area": "M",
     "module": "std.M.Indexed.Lambek",
     "path": "antt/lib/src/M/Indexed/Lambek.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/M/Indexed/Lambek.antt",
     "line": 67,
+    "licence": "MIT",
     "statement": "(s : S i) → zp (zc s) ≡ refl",
     "names": [
       "S",
@@ -1188,7 +1237,9 @@
     "area": "M",
     "module": "std.M.Indexed.Lambek",
     "path": "antt/lib/src/M/Indexed/Lambek.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/M/Indexed/Lambek.antt",
     "line": 82,
+    "licence": "MIT",
     "statement": "(t : F M i) → out (hold i t) ≡ t",
     "names": [
       "std.M.Indexed.Chain.F",
@@ -1211,7 +1262,9 @@
     "area": "M",
     "module": "std.M.Indexed.Lambek",
     "path": "antt/lib/src/M/Indexed/Lambek.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/M/Indexed/Lambek.antt",
     "line": 87,
+    "licence": "MIT",
     "statement": "(m : M i) (n : ℕ) → (hold i (out m)).0 n ≡ glue_at (zc (m.0 1).0) (back m) n",
     "names": [
       ".0",
@@ -1238,7 +1291,9 @@
     "area": "M",
     "module": "std.M.Indexed.Lambek",
     "path": "antt/lib/src/M/Indexed/Lambek.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/M/Indexed/Lambek.antt",
     "line": 91,
+    "licence": "MIT",
     "statement": "(m : M i) (n : ℕ) → PathP (λ j. cut n i (hg_at m (suc n) j) ≡ hg_at m n j) ((hold i (out m)).1 n) (glue_coh (zc (m.0 1).0) (back m) n)",
     "names": [
       ".0",
@@ -1270,7 +1325,9 @@
     "area": "M",
     "module": "std.M.Indexed.Lambek",
     "path": "antt/lib/src/M/Indexed/Lambek.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/M/Indexed/Lambek.antt",
     "line": 99,
+    "licence": "MIT",
     "statement": "(m : M i) → hold i (out m) ≡ m",
     "names": [
       "std.M.Indexed.Chain.M",

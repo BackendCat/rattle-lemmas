@@ -1,4 +1,5 @@
 import { auditInstalled } from "./audit-consumers.mts";
+import type { Source } from "./card.ts";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -95,6 +96,12 @@ try {
   await client.connect(new StdioClientTransport({ command: bin, args: ["mcp"], cwd }));
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map(tool => tool.name).sort(), ["find_lemma", "show_lemma"]);
+  const [fin] = (await show("std.Quot.FinMap.update_same")).sources as Source[];
+  assert.equal(fin.path, "antt/third_party/cubical/lib/src/Quot/FinMap.antt");
+  assert.equal(fin.line, 54);
+  assert.equal(fin.licence, "MIT");
+  const [list] = (await show("std.List.append_inj")).sources as Source[];
+  assert.equal(list.path, "antt/third_party/lean4/lib/src/List.antt");
   const guide = await show("rattle_lemmas.Slice.drop_take_swap");
   assert.deepEqual(guide.imports, ["from rattle_lemmas.Slice use drop_take_swap"]);
   const steps = guide.steps as string[];

@@ -6,6 +6,7 @@
     "module": "solver.Linear",
     "path": "antt/lib/solver/src/Linear.antt",
     "line": 79,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (f g : Fact C) → True O φ ρ σ f → True O φ ρ σ g → True O φ ρ σ (times K f g)",
     "names": [
       "solver.Algebra.Cast",
@@ -42,6 +43,7 @@
     "module": "solver.Linear",
     "path": "antt/lib/solver/src/Linear.antt",
     "line": 83,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (f g : Fact C) → True O φ ρ σ f → True O φ ρ σ g → True O φ ρ σ (plus K f g)",
     "names": [
       "solver.Algebra.Cast",
@@ -68,6 +70,7 @@
     "module": "solver.Linear",
     "path": "antt/lib/solver/src/Linear.antt",
     "line": 87,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (fs : List (Fact C)) (i : ℕ) → AllTrue O φ ρ σ fs → True O φ ρ σ (at (false, nil) fs i)",
     "names": [
       "solver.Linear.AllTrue",
@@ -97,6 +100,7 @@
     "module": "solver.Linear",
     "path": "antt/lib/solver/src/Linear.antt",
     "line": 92,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (fs : List (Fact C)) (x : Factor C) → AllTrue O φ ρ σ fs → True O φ ρ σ (fact K fs x)",
     "names": [
       "solver.Linear.AllTrue",
@@ -125,6 +129,7 @@
     "module": "solver.Linear",
     "path": "antt/lib/solver/src/Linear.antt",
     "line": 100,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (fs : List (Fact C)) (k : ℕ) (xs : List (Factor C)) → AllTrue O φ ρ σ fs → True O φ ρ σ (product K fs k xs)",
     "names": [
       "solver.Linear.AllTrue",
@@ -153,6 +158,7 @@
     "module": "solver.Linear",
     "path": "antt/lib/solver/src/Linear.antt",
     "line": 107,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (fs : List (Fact C)) (c : Certificate C) → AllTrue O φ ρ σ fs → True O φ ρ σ (total K fs c)",
     "names": [
       "solver.Linear.AllTrue",
@@ -181,6 +187,7 @@
     "module": "solver.Linear",
     "path": "antt/lib/solver/src/Linear.antt",
     "line": 113,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (k : Bool) (p : Poly C) → Holds (is_false K k p) → ¬ (True O φ ρ σ) (k, p)",
     "names": [
       "std.Bool.Bool",
@@ -210,6 +217,7 @@
     "module": "solver.Linear",
     "path": "antt/lib/solver/src/Linear.antt",
     "line": 118,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {C : Type 0} {A : Ring R} {K : Numbers C} (O : Ordered {ℓ, κ} A) (φ : Cast A.semiring K) (ρ : List R) (σ : List ℕ) → (a b : Bool) → Holds (a && b) → Holds a × Holds b",
     "names": [
       "std.Bool.&&",

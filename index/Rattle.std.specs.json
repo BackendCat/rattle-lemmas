@@ -6,6 +6,7 @@
     "module": "Rattle.std.specs.Collections.Walking",
     "path": "rattle/library/std/specs/Collections/Walking.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {A B : Type 0} → (view : B → A) (before : Counted A) (items : List B) → IsExact before → Drains {ℓ} (Lifted (Reads (YieldsFirstBy view))) before items → map view items ≡ before.left",
     "names": [
       "Rattle.core.specs.Traits.Iterator.Counted.Counted",
@@ -42,6 +43,7 @@
     "module": "Rattle.std.specs.Lemmas.BTree",
     "path": "rattle/library/std/specs/Lemmas/BTree.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} → {key : K → K → Option Ordering} {value : V → V → Option Ordering} {key_cmp : K → K → Ordering} {value_cmp : V → V → Ordering} → ((x y : K) → key x y ≡ some (key_cmp x y)) → ((x y : V) → value x y ≡ some (value_cmp x y)) → (x y : BTreeMap K V) → map_partial_cmp key value x y ≡ some (map_cmp key_cmp value_cmp x y)",
     "names": [
       "Rattle.std.specs.Collections.BTree.BTreeMap",
@@ -76,6 +78,7 @@
     "module": "Rattle.std.specs.Lemmas.BTree",
     "path": "rattle/library/std/specs/Lemmas/BTree.antt",
     "line": 66,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} → {key : K → K → Bool} {value : V → V → Bool} → (key_cmp : K → K → Ordering) (value_cmp : V → V → Ordering) → ((x y : K) → key x y ≡ is_eq (key_cmp x y)) → ((x y : V) → value x y ≡ is_eq (value_cmp x y)) → (x y : BTreeMap K V) → map_eq key value x y ≡ is_eq (map_cmp key_cmp value_cmp x y)",
     "names": [
       "Rattle.std.specs.Collections.BTree.BTreeMap",
@@ -110,6 +113,7 @@
     "module": "Rattle.std.specs.Lemmas.Debug",
     "path": "rattle/library/std/specs/Lemmas/Debug.antt",
     "line": 102,
+    "licence": "Apache-2.0",
     "statement": "(first second : Option Text) → is_stated first ≡ true → is_stated second ≡ true → is_stated (join first second) ≡ true",
     "names": [
       "std.Option.Option",
@@ -133,6 +137,7 @@
     "module": "Rattle.std.specs.Lemmas.Debug",
     "path": "rattle/library/std/specs/Lemmas/Debug.antt",
     "line": 111,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} (shows : A → Option Text) (each : (it : A) → is_stated (shows it) ≡ true) → (found : Option A) → is_stated (item shows found) ≡ true",
     "names": [
       "std.Option.Option",
@@ -156,6 +161,7 @@
     "module": "Rattle.std.specs.Lemmas.Debug",
     "path": "rattle/library/std/specs/Lemmas/Debug.antt",
     "line": 115,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} (shows : A → Option Text) (each : (it : A) → is_stated (shows it) ≡ true) → (items : List A) (count : ℕ) → is_stated (first_items shows items count) ≡ true",
     "names": [
       "std.List.List",
@@ -181,6 +187,7 @@
     "module": "Rattle.std.specs.Lemmas.Debug",
     "path": "rattle/library/std/specs/Lemmas/Debug.antt",
     "line": 121,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} (shows : A → Option Text) (each : (it : A) → is_stated (shows it) ≡ true) → (items : List A) → is_stated (list shows items) ≡ true",
     "names": [
       "std.List.List",
@@ -215,6 +222,7 @@
     "module": "Rattle.std.specs.Lemmas.Descriptors",
     "path": "rattle/library/std/specs/Lemmas/Descriptors.antt",
     "line": 107,
+    "licence": "Apache-2.0",
     "statement": "(descriptor : ℕ) (calls : List Exchange) → is_unique_in_turn descriptor false (streams descriptor) (in_turn 0 calls) ≡ false → ¬ (RunInTurn calls)",
     "names": [
       "RattleDenotation.Platform.Exchange",
@@ -242,6 +250,7 @@
     "module": "Rattle.std.specs.Lemmas.Descriptors",
     "path": "rattle/library/std/specs/Lemmas/Descriptors.antt",
     "line": 112,
+    "licence": "Apache-2.0",
     "statement": "¬ (RunInTurn [ opened 3, opened 3 ])",
     "names": [
       "Rattle.std.specs.Lemmas.Descriptors.RunInTurn",
@@ -262,6 +271,7 @@
     "module": "Rattle.std.specs.Lemmas.Descriptors",
     "path": "rattle/library/std/specs/Lemmas/Descriptors.antt",
     "line": 115,
+    "licence": "Apache-2.0",
     "statement": "¬ (RunInTurn [ closed 3, opened 3, opened 3 ])",
     "names": [
       "Rattle.std.specs.Lemmas.Descriptors.RunInTurn",
@@ -283,6 +293,7 @@
     "module": "Rattle.std.specs.Lemmas.Descriptors",
     "path": "rattle/library/std/specs/Lemmas/Descriptors.antt",
     "line": 118,
+    "licence": "Apache-2.0",
     "statement": "¬ (IsRunFrom streams (raced ++ in_turn 1 [ opened 3 ]))",
     "names": [
       "std.List.++",
@@ -307,6 +318,7 @@
     "module": "Rattle.std.specs.Lemmas.Descriptors",
     "path": "rattle/library/std/specs/Lemmas/Descriptors.antt",
     "line": 122,
+    "licence": "Apache-2.0",
     "statement": "¬ (RunInTurn [ opened 1 ])",
     "names": [
       "Rattle.std.specs.Lemmas.Descriptors.RunInTurn",
@@ -327,6 +339,7 @@
     "module": "Rattle.std.specs.Lemmas.Descriptors",
     "path": "rattle/library/std/specs/Lemmas/Descriptors.antt",
     "line": 125,
+    "licence": "Apache-2.0",
     "statement": "¬ (RunInTurn [ made \"dup2\" [ 4, 1 ] 1, opened 1 ])",
     "names": [
       "\"dup2\"",
@@ -349,6 +362,7 @@
     "module": "Rattle.std.specs.Lemmas.Descriptors",
     "path": "rattle/library/std/specs/Lemmas/Descriptors.antt",
     "line": 128,
+    "licence": "Apache-2.0",
     "statement": "¬ (RunInTurn [ made \"dup2\" [ 1, 1 ] 1, opened 1 ])",
     "names": [
       "\"dup2\"",
@@ -371,6 +385,7 @@
     "module": "Rattle.std.specs.Lemmas.Descriptors",
     "path": "rattle/library/std/specs/Lemmas/Descriptors.antt",
     "line": 131,
+    "licence": "Apache-2.0",
     "statement": "¬ (RunInTurn [ made \"open\" [ 0, 0 ] 3, made \"socket\" [ 2, 1, 0 ] 3 ])",
     "names": [
       "\"open\"",
@@ -393,6 +408,7 @@
     "module": "Rattle.std.specs.Lemmas.Descriptors",
     "path": "rattle/library/std/specs/Lemmas/Descriptors.antt",
     "line": 134,
+    "licence": "Apache-2.0",
     "statement": "¬ (RunInTurn [ closed 4, opened 4, piped 3 4 ])",
     "names": [
       "Rattle.std.specs.Lemmas.Descriptors.RunInTurn",
@@ -415,6 +431,7 @@
     "module": "Rattle.std.specs.Lemmas.Descriptors",
     "path": "rattle/library/std/specs/Lemmas/Descriptors.antt",
     "line": 137,
+    "licence": "Apache-2.0",
     "statement": "¬ (RunInTurn [ closed 3, piped 3 3 ])",
     "names": [
       "Rattle.std.specs.Lemmas.Descriptors.RunInTurn",
@@ -436,6 +453,7 @@
     "module": "Rattle.std.specs.Lemmas.Descriptors",
     "path": "rattle/library/std/specs/Lemmas/Descriptors.antt",
     "line": 145,
+    "licence": "Apache-2.0",
     "statement": "last_file 1 (opening_and_printing 3) ≡ standard_output",
     "names": [
       "RattleLinuxDescriptors.Streams.last_file",
@@ -457,6 +475,7 @@
     "module": "Rattle.std.specs.Lemmas.Descriptors",
     "path": "rattle/library/std/specs/Lemmas/Descriptors.antt",
     "line": 151,
+    "licence": "Apache-2.0",
     "statement": "let trace = opening_and_printing 1 in IsRunFrom (λ n. eqb n 0 || eqb n 2) trace × (last_file 1 trace ≡ given_at 1 1) × ¬ (IsRun trace)",
     "names": [
       "RattleLinuxDescriptors.Streams.IsRun",
@@ -487,6 +506,7 @@
     "module": "Rattle.std.specs.Lemmas.Descriptors",
     "path": "rattle/library/std/specs/Lemmas/Descriptors.antt",
     "line": 175,
+    "licence": "Apache-2.0",
     "statement": "(file : ℕ) (log : Log) → 3 ≤ file → HasTwoFiles log → history file log ≡ []",
     "names": [
       "Rattle.std.specs.Lemmas.Descriptors.HasTwoFiles",
@@ -510,6 +530,7 @@
     "module": "Rattle.std.specs.Lemmas.Descriptors",
     "path": "rattle/library/std/specs/Lemmas/Descriptors.antt",
     "line": 180,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → ltb own 3 ≡ b → cond b (HasTwoFiles earlier) ⊥ → (HasTwoFiles earlier → history file earlier ≡ []) → history file (then_call earlier own call) ≡ []",
     "names": [
       "std.Bool.Bool",
@@ -539,6 +560,7 @@
     "module": "Rattle.std.specs.Lemmas.Descriptors",
     "path": "rattle/library/std/specs/Lemmas/Descriptors.antt",
     "line": 212,
+    "licence": "Apache-2.0",
     "statement": "AreFiles misplaced × ¬ (GoesByNumber 3 misplaced)",
     "names": [
       "Rattle.std.specs.System.Files.AreFiles",
@@ -561,6 +583,7 @@
     "module": "Rattle.std.specs.Lemmas.Descriptors",
     "path": "rattle/library/std/specs/Lemmas/Descriptors.antt",
     "line": 220,
+    "licence": "Apache-2.0",
     "statement": "let trace = in_turn 0 (all_calls unclosed) in AreFiles unclosed × IsUnraced 3 trace × ¬ (GoesByNumber 3 unclosed) × ¬ (IsRunFrom streams trace)",
     "names": [
       "Rattle.std.specs.System.Files.AreFiles",
@@ -591,6 +614,7 @@
     "module": "Rattle.std.specs.Lemmas.Descriptors",
     "path": "rattle/library/std/specs/Lemmas/Descriptors.antt",
     "line": 230,
+    "licence": "Apache-2.0",
     "statement": "(all_calls misplaced ≡ calls_of raced) × ¬ (IsUnraced 3 raced)",
     "names": [
       "Rattle.std.specs.Lemmas.Numbers.IsUnraced",
@@ -616,6 +640,7 @@
     "module": "Rattle.std.specs.Lemmas.Distinct",
     "path": "rattle/library/std/specs/Lemmas/Distinct.antt",
     "line": 40,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} → (test : K → Bool) (list : List (K × V)) → value_of test list ≡ none → count test list ≡ 0",
     "names": [
       "std.Bool.Bool",
@@ -640,6 +665,7 @@
     "module": "Rattle.std.specs.Lemmas.Distinct",
     "path": "rattle/library/std/specs/Lemmas/Distinct.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} → (test : K → Bool) (list : List (K × V)) → count test list ≡ 0 → value_of test list ≡ none",
     "names": [
       "std.Bool.Bool",
@@ -664,6 +690,7 @@
     "module": "Rattle.std.specs.Lemmas.Distinct",
     "path": "rattle/library/std/specs/Lemmas/Distinct.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} → {old new : List (K × V)} → Permᴰ old new → length new ≡ length old",
     "names": [
       "std.List.List",
@@ -696,6 +723,7 @@
     "module": "Rattle.std.specs.Lemmas.Distinct",
     "path": "rattle/library/std/specs/Lemmas/Distinct.antt",
     "line": 56,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} → (test : K → Bool) {old new : List (K × V)} → Permᴰ old new → count test new ≡ count test old",
     "names": [
       "std.Bool.Bool",
@@ -719,6 +747,7 @@
     "module": "Rattle.std.specs.Lemmas.Distinct",
     "path": "rattle/library/std/specs/Lemmas/Distinct.antt",
     "line": 63,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} → (test : K → Bool) {old new : List (K × V)} → Permᴰ old new → count test old ≤ 1 → (value_of test new ≡ value_of test old) × (key_of test new ≡ key_of test old)",
     "names": [
       "std.Bool.Bool",
@@ -745,6 +774,7 @@
     "module": "Rattle.std.specs.Lemmas.Distinct",
     "path": "rattle/library/std/specs/Lemmas/Distinct.antt",
     "line": 84,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} → (list : List (K × V)) (index : ℕ) {entry : K × V} → HasAt list index entry → (others : List (K × V)) × Permᴰ list (entry ∷ others) × ((new : K × V) → Permᴰ (new ∷ others) (set list index new))",
     "names": [
       "Rattle.core.specs.Sequences.Slice.HasAt",
@@ -769,6 +799,7 @@
     "module": "Rattle.std.specs.Lemmas.Distinct",
     "path": "rattle/library/std/specs/Lemmas/Distinct.antt",
     "line": 126,
+    "licence": "Apache-2.0",
     "statement": "{𝓁} {State K V : Type 0} (gives : Keeper {𝓁} State K V) → {before after : Progress K V State} {item : Option (K × V)} → Seeks gives before item after → item ≢ none → length after.rest < length before.rest",
     "names": [
       "Prim.Native.Nat.<",
@@ -805,6 +836,7 @@
     "module": "Rattle.std.specs.Lemmas.Distinct",
     "path": "rattle/library/std/specs/Lemmas/Distinct.antt",
     "line": 193,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} {eq : K → K → Bool} (laws : IsEquivalence eq) → {test : K → Bool} → IsClass eq test → (list : List (K × V)) → AreDistinct eq list → count test list ≤ 1",
     "names": [
       "Rattle.std.specs.Collections.Hashed.AreDistinct",
@@ -830,6 +862,7 @@
     "module": "Rattle.std.specs.Lemmas.Distinct",
     "path": "rattle/library/std/specs/Lemmas/Distinct.antt",
     "line": 211,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} {eq : K → K → Bool} (laws : IsEquivalence eq) → (list : List (K × V)) (key other : K) → eq key other ≡ true → value_of (eq key) list ≡ value_of (eq other) list",
     "names": [
       "std.Bool.Bool",
@@ -864,6 +897,7 @@
     "module": "Rattle.std.specs.Lemmas.Distinct",
     "path": "rattle/library/std/specs/Lemmas/Distinct.antt",
     "line": 238,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} {eq : K → K → Bool} (laws : IsEquivalence eq) → {hash : K → ℕ → Type 0} → {map : Map K V} {test : K → Bool} (index : ℕ) (entry : K × V) → IsMap eq hash map → IsClass eq test → HasAt map index entry → test entry.0 ≡ true → (lookup map test ≡ some entry.1) × (lookup_key map test ≡ some entry.0)",
     "names": [
       "std.Bool.Bool",
@@ -904,6 +938,7 @@
     "module": "Rattle.std.specs.Lemmas.Distinct",
     "path": "rattle/library/std/specs/Lemmas/Distinct.antt",
     "line": 269,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} {eq : K → K → Bool} (laws : IsEquivalence eq) → {hash : K → ℕ → Type 0} → {old new : Map K V} {test : K → Bool} (entry : K × V) → IsMap eq hash old → IsClass eq test → test entry.0 ≡ true → Permᴰ old (entry ∷ new) → (lookup_key old test ≡ some entry.0) × (lookup old test ≡ some entry.1) × Assigns eq hash test none old new",
     "names": [
       "Rattle.std.specs.Collections.Hashed.Assigns",
@@ -947,6 +982,7 @@
     "module": "Rattle.std.specs.Lemmas.Distinct",
     "path": "rattle/library/std/specs/Lemmas/Distinct.antt",
     "line": 294,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} {eq : K → K → Bool} (laws : IsEquivalence eq) → {hash : K → ℕ → Type 0} → {old new : Map K V} (index : ℕ) (before after : K × V) → IsMap eq hash old → HasAt old index before → new ≡ set old index after → eq after.0 before.0 ≡ true → IsMap eq hash new × (length new ≡ length old) × ((key : K) → (lookup new (eq key) ≡ cond (eq key after.0) (some after.1) (lookup old (eq key))) × (lookup_key new (eq key) ≡ cond (eq key after.0) (some after.0) (lookup_key old (eq key))))",
     "names": [
       "std.Bool.Bool",
@@ -989,6 +1025,7 @@
     "module": "Rattle.std.specs.Lemmas.Distinct",
     "path": "rattle/library/std/specs/Lemmas/Distinct.antt",
     "line": 323,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} {eq : K → K → Bool} (laws : IsEquivalence eq) → {hash : K → ℕ → Type 0} → {old new : Map K V} {test : K → Bool} (index : ℕ) (key : K) (before after : V) → IsMap eq hash old → IsClass eq test → test key ≡ true → HasAt old index (key, before) → new ≡ set old index (key, after) → (some before ≡ lookup old test) × Assigns eq hash test (some after) old new",
     "names": [
       "Rattle.std.specs.Collections.Hashed.Assigns",
@@ -1030,6 +1067,7 @@
     "module": "Rattle.std.specs.Lemmas.Files",
     "path": "rattle/library/std/specs/Lemmas/Files.antt",
     "line": 25,
+    "licence": "Apache-2.0",
     "statement": "(stage : Stage) (calls more : List Exchange) → stage_from stage (calls ++ more) ≡ stage_from (stage_from stage calls) more",
     "names": [
       "std.List.++",
@@ -1063,6 +1101,7 @@
     "module": "Rattle.std.specs.Lemmas.Files",
     "path": "rattle/library/std/specs/Lemmas/Files.antt",
     "line": 30,
+    "licence": "Apache-2.0",
     "statement": "(calls : List Exchange) → stage_from misused calls ≡ misused",
     "names": [
       "RattleDenotation.Platform.Exchange",
@@ -1085,6 +1124,7 @@
     "module": "Rattle.std.specs.Lemmas.Files",
     "path": "rattle/library/std/specs/Lemmas/Files.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "(file : Session) (now : Log) → HasMade file → stage_in file.id file.calls ≡ over → MayBe file.run now → AreFiles now → history file.id now ≡ file.calls",
     "names": [
       "Rattle.std.specs.System.Files.AreFiles",
@@ -1121,6 +1161,7 @@
     "module": "Rattle.std.specs.Lemmas.Files",
     "path": "rattle/library/std/specs/Lemmas/Files.antt",
     "line": 69,
+    "licence": "Apache-2.0",
     "statement": "(later : List Exchange) → file.calls ++ later ≡ history file.id now → history file.id now ≡ file.calls",
     "names": [
       "std.List.++",
@@ -1146,6 +1187,7 @@
     "module": "Rattle.std.specs.Lemmas.Files",
     "path": "rattle/library/std/specs/Lemmas/Files.antt",
     "line": 84,
+    "licence": "Apache-2.0",
     "statement": "(calls : List Exchange) (so_far : Bool) → let stage = stage_from (cond so_far standard misused) calls in ¬ (stage ≡ misused) → stage ≡ standard",
     "names": [
       "std.Bool.Bool",
@@ -1175,6 +1217,7 @@
     "module": "Rattle.std.specs.Lemmas.Files",
     "path": "rattle/library/std/specs/Lemmas/Files.antt",
     "line": 134,
+    "licence": "Apache-2.0",
     "statement": "(other call : Exchange) (calls : List Exchange) → last_or other (calls ++ [ call ]) ≡ call",
     "names": [
       "std.List.++",
@@ -1197,6 +1240,7 @@
     "module": "Rattle.std.specs.Lemmas.Files",
     "path": "rattle/library/std/specs/Lemmas/Files.antt",
     "line": 139,
+    "licence": "Apache-2.0",
     "statement": "(a b : Exchange) (one other : List Exchange) → one ++ [ a ] ≡ other ++ [ b ] → a ≡ b",
     "names": [
       "std.List.++",
@@ -1218,6 +1262,7 @@
     "module": "Rattle.std.specs.Lemmas.Fs",
     "path": "rattle/library/std/specs/Lemmas/Fs.antt",
     "line": 87,
+    "licence": "Apache-2.0",
     "statement": "(out : Session) (given : List ℕ) (call : Exchange) → IsWrite 1 given call → 0 < length given → bytes_out 1 (out.calls ++ [ call ]) ≡ bytes_out 1 out.calls ++ take (count_of call) given",
     "names": [
       "std.List.++",
@@ -1257,6 +1302,7 @@
     "module": "Rattle.std.specs.Lemmas.Fs",
     "path": "rattle/library/std/specs/Lemmas/Fs.antt",
     "line": 101,
+    "licence": "Apache-2.0",
     "statement": "(answer : ℤ) (call : Exchange) → count_in (decode {A = Result ℕ ℕ} Ok Err answer) ≡ count_of (record call { result = answer })",
     "names": [
       "A",
@@ -1287,6 +1333,7 @@
     "module": "Rattle.std.specs.Lemmas.Fs",
     "path": "rattle/library/std/specs/Lemmas/Fs.antt",
     "line": 106,
+    "licence": "Apache-2.0",
     "statement": "(before : Option Session) (taken : List ℕ) (after : Option Session) → Accepts (WritesHeld PrintsOnce) before taken after → printed after ≡ printed before ++ taken",
     "names": [
       "std.List.++",
@@ -1324,6 +1371,7 @@
     "module": "Rattle.std.specs.Lemmas.Fs",
     "path": "rattle/library/std/specs/Lemmas/Fs.antt",
     "line": 115,
+    "licence": "Apache-2.0",
     "statement": "(count : ℕ) (now : Log) → ¬ (GoesOn no_run count 0 at_first now)",
     "names": [
       "RattleDescriptions.Io.Known.GoesOn",
@@ -1347,6 +1395,7 @@
     "module": "Rattle.std.specs.Lemmas.Fs",
     "path": "rattle/library/std/specs/Lemmas/Fs.antt",
     "line": 119,
+    "licence": "Apache-2.0",
     "statement": "(now : Log) → ¬ (MayBe no_run now)",
     "names": [
       "RattleDescriptions.Io.Sessions.Log",
@@ -1378,6 +1427,7 @@
     "module": "Rattle.std.specs.Lemmas.Fs",
     "path": "rattle/library/std/specs/Lemmas/Fs.antt",
     "line": 129,
+    "licence": "Apache-2.0",
     "statement": "{E : Type 0} {result : Result ℕ E} (error : ℕ → E) → {count : ℕ} (answer : ℤ) → result ≡ decode Ok (λ n. Err (error n)) answer → result ≡ Ok count → answer ≡ pos count",
     "names": [
       "RattleGenerated.Prelude.Err",
@@ -1413,6 +1463,7 @@
     "module": "Rattle.std.specs.Lemmas.Fs",
     "path": "rattle/library/std/specs/Lemmas/Fs.antt",
     "line": 136,
+    "licence": "Apache-2.0",
     "statement": "{E : Type 0} {result : Result ℕ E} (error : ℕ → E) → {e : E} (answer : ℤ) → result ≡ decode Ok (λ n. Err (error n)) answer → result ≡ Err e → (n : ℕ) × (answer ≡ negsuc n)",
     "names": [
       "RattleGenerated.Prelude.Err",
@@ -1449,6 +1500,7 @@
     "module": "Rattle.std.specs.Lemmas.Fs",
     "path": "rattle/library/std/specs/Lemmas/Fs.antt",
     "line": 147,
+    "licence": "Apache-2.0",
     "statement": "(session : Session) (file : OpenFile) (answer : ℤ) → file_for session answer ≡ some file → session ≡ file.session",
     "names": [
       "Rattle.std.specs.System.Fs.Clauses.OpenFile",
@@ -1472,6 +1524,7 @@
     "module": "Rattle.std.specs.Lemmas.Fs",
     "path": "rattle/library/std/specs/Lemmas/Fs.antt",
     "line": 153,
+    "licence": "Apache-2.0",
     "statement": "(session : Session) (answer : ℤ) → file_for session answer ≡ none → (n : ℕ) × (answer ≡ negsuc n)",
     "names": [
       "RattleDescriptions.Io.Known.Session",
@@ -1497,6 +1550,7 @@
     "module": "Rattle.std.specs.Lemmas.Fs",
     "path": "rattle/library/std/specs/Lemmas/Fs.antt",
     "line": 159,
+    "licence": "Apache-2.0",
     "statement": "(session : Session) (file : OpenFile) (answer : ℤ) → file_for session answer ≡ some file → (n : ℕ) × (answer ≡ pos n)",
     "names": [
       "Rattle.std.specs.System.Fs.Clauses.OpenFile",
@@ -1523,6 +1577,7 @@
     "module": "Rattle.std.specs.Lemmas.Fs",
     "path": "rattle/library/std/specs/Lemmas/Fs.antt",
     "line": 167,
+    "licence": "Apache-2.0",
     "statement": "{E : Type 0} {result : Result OpenFile E} (error : ℕ → E) (dir : Progress) (Is : Exchange → Type 0) (it : Opened error (next dir) Is result) → {file : OpenFile} → result ≡ Ok file → after (next dir) it.0 ≡ file.session",
     "names": [
       "RattleDenotation.Platform.Exchange",
@@ -1560,6 +1615,7 @@
     "module": "Rattle.std.specs.Lemmas.Fs",
     "path": "rattle/library/std/specs/Lemmas/Fs.antt",
     "line": 170,
+    "licence": "Apache-2.0",
     "statement": "{E : Type 0} {result : Result OpenFile E} (error : ℕ → E) (dir : Progress) (Is : Exchange → Type 0) (it : Opened error (next dir) Is result) → {file : OpenFile} → result ≡ Ok file → (n : ℕ) × ((it.0).result ≡ pos n)",
     "names": [
       ".result",
@@ -1599,6 +1655,7 @@
     "module": "Rattle.std.specs.Lemmas.Fs",
     "path": "rattle/library/std/specs/Lemmas/Fs.antt",
     "line": 178,
+    "licence": "Apache-2.0",
     "statement": "{κ} → Lift {0, κ} ⊥ ⊎ Lift {0, κ} ⊥ → Lift {0, κ} ⊥",
     "names": [
       "std.Logic.Lift",
@@ -1629,6 +1686,7 @@
     "module": "Rattle.std.specs.Lemmas.Fs",
     "path": "rattle/library/std/specs/Lemmas/Fs.antt",
     "line": 187,
+    "licence": "Apache-2.0",
     "statement": "(run : Run) (old new : List Exchange) (call : Exchange) → old ++ [ call ] ≡ new → progress run new ≡ one_more (progress run old)",
     "names": [
       "std.List.++",
@@ -1663,6 +1721,7 @@
     "module": "Rattle.std.specs.Lemmas.Fs",
     "path": "rattle/library/std/specs/Lemmas/Fs.antt",
     "line": 212,
+    "licence": "Apache-2.0",
     "statement": "{flags mode : ℕ} {path : List ℕ} (call : Exchange) → IsOpenWith flags mode path call → Fails call → stage_of [ call ] ≡ over",
     "names": [
       "RattleDenotation.Platform.Exchange",
@@ -1698,6 +1757,7 @@
     "module": "Rattle.std.specs.Lemmas.Fs",
     "path": "rattle/library/std/specs/Lemmas/Fs.antt",
     "line": 252,
+    "licence": "Apache-2.0",
     "statement": "(input : Session) (size : ℕ) (call : Exchange) → IsRead 0 size call → 0 < size → bytes_in 0 (input.calls ++ [ call ]) ≡ bytes_in 0 input.calls ++ bytes_read call",
     "names": [
       "std.List.++",
@@ -1724,6 +1784,7 @@
     "module": "Rattle.std.specs.Lemmas.Hashed",
     "path": "rattle/library/std/specs/Lemmas/Hashed.antt",
     "line": 23,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} (it : Option A) → (it ≡ none) ⊎ ((x : A) × (it ≡ some x))",
     "names": [
       "std.Option.Option",
@@ -1793,6 +1854,7 @@
     "module": "Rattle.std.specs.Lemmas.Hashed",
     "path": "rattle/library/std/specs/Lemmas/Hashed.antt",
     "line": 39,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} → (test : K → Bool) (list : List (K × V)) → Finds test list ⊎ ((value_of test list ≡ none) × Lacks test list)",
     "names": [
       "std.Bool.Bool",
@@ -1829,6 +1891,7 @@
     "module": "Rattle.std.specs.Lemmas.Hashed",
     "path": "rattle/library/std/specs/Lemmas/Hashed.antt",
     "line": 68,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} → (test : K → Bool) (list : List (K × V)) → Lacks test list → value_of test list ≡ none",
     "names": [
       "std.Bool.Bool",
@@ -1863,6 +1926,7 @@
     "module": "Rattle.std.specs.Lemmas.Hashed",
     "path": "rattle/library/std/specs/Lemmas/Hashed.antt",
     "line": 74,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} → (one other : K → Bool) → ((key : K) → one key ≡ other key) → (entries : List (K × V)) → value_of one entries ≡ value_of other entries",
     "names": [
       "std.Bool.Bool",
@@ -1895,6 +1959,7 @@
     "module": "Rattle.std.specs.Lemmas.Hashed",
     "path": "rattle/library/std/specs/Lemmas/Hashed.antt",
     "line": 81,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} → (test : K → Bool) (entries : List (K × V)) → value_of test entries ≡ none → key_of test entries ≡ none",
     "names": [
       "std.Bool.Bool",
@@ -1929,6 +1994,7 @@
     "module": "Rattle.std.specs.Lemmas.Hashed",
     "path": "rattle/library/std/specs/Lemmas/Hashed.antt",
     "line": 89,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} → (test : K → Bool) (entries : List (K × V)) → key_of test entries ≡ none → value_of test entries ≡ none",
     "names": [
       "std.Bool.Bool",
@@ -1953,6 +2019,7 @@
     "module": "Rattle.std.specs.Lemmas.Hashed",
     "path": "rattle/library/std/specs/Lemmas/Hashed.antt",
     "line": 97,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} → (test : K → Bool) (entries : List (K × V)) (stored : K) → key_of test entries ≡ some stored → is_some (value_of test entries) ≡ true",
     "names": [
       "std.Bool.Bool",
@@ -1979,6 +2046,7 @@
     "module": "Rattle.std.specs.Lemmas.Hashed",
     "path": "rattle/library/std/specs/Lemmas/Hashed.antt",
     "line": 107,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} {eq : K → K → Bool} (keys : IsEquivalence eq) (same : V → V → Bool) → (values : IsPartialEquivalence same) → (x y : K × V) (list : List (K × V)) → eq x.0 y.0 ≡ true → same x.1 y.1 ≡ true → is_entry eq same y list ≡ true → is_entry eq same x list ≡ true",
     "names": [
       "std.Bool.Bool",
@@ -2004,6 +2072,7 @@
     "module": "Rattle.std.specs.Lemmas.Hashed",
     "path": "rattle/library/std/specs/Lemmas/Hashed.antt",
     "line": 117,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} {eq : K → K → Bool} (keys : IsEquivalence eq) (same : V → V → Bool) → (values : IsPartialEquivalence same) → (whole : List (K × V)) (x : K × V) (part : List (K × V)) → is_entry eq same x part ≡ true → includes eq same whole part ≡ true → is_entry eq same x whole ≡ true",
     "names": [
       "std.Bool.Bool",
@@ -2030,6 +2099,7 @@
     "module": "Rattle.std.specs.Lemmas.Hashed",
     "path": "rattle/library/std/specs/Lemmas/Hashed.antt",
     "line": 125,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} {eq : K → K → Bool} (keys : IsEquivalence eq) (same : V → V → Bool) → (values : IsPartialEquivalence same) → (whole part list : List (K × V)) → includes eq same whole part ≡ true → includes eq same part list ≡ true → includes eq same whole list ≡ true",
     "names": [
       "std.Bool.Bool",
@@ -2055,6 +2125,7 @@
     "module": "Rattle.std.specs.Lemmas.Hashed",
     "path": "rattle/library/std/specs/Lemmas/Hashed.antt",
     "line": 133,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} {eq : K → K → Bool} (keys : IsEquivalence eq) (same : V → V → Bool) → ((v : V) → same v v ≡ true) → (whole part : List (K × V)) → ((x : K × V) → is_entry eq same x part ≡ true → is_entry eq same x whole ≡ true) → includes eq same whole part ≡ true",
     "names": [
       "std.Bool.Bool",
@@ -2080,6 +2151,7 @@
     "module": "Rattle.std.specs.Lemmas.Hashed",
     "path": "rattle/library/std/specs/Lemmas/Hashed.antt",
     "line": 214,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} (eq : K → K → Bool) → {A : Type 0} (key : A → K) (adds eq : Map K V → A → Map K V → Type 0) (each : (old : Map K V) (x : A) (new : Map K V) → adds eq old x new → Admits eq (key x) old new) → (old : Map K V) (xs : List A) (new : Map K V) → Takes (AlwaysTakes (adds eq)) old xs new → (other : K) → lookup_key old (eq other) ≡ none → lookup_key new (eq other) ≡ first_key key (eq other) xs",
     "names": [
       "Admits",
@@ -2107,6 +2179,7 @@
     "module": "Rattle.std.specs.Lemmas.Hashed",
     "path": "rattle/library/std/specs/Lemmas/Hashed.antt",
     "line": 226,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} (eq : K → K → Bool) → {A : Type 0} (key : A → K) (adds eq : Map K V → A → Map K V → Type 0) (each : (old : Map K V) (x : A) (new : Map K V) → adds eq old x new → Admits eq (key x) old new) → {ℓ} → {S : Type 0} (steps : Steps {ℓ} S A) (source : S) (result : Map K V) → Collects (AlwaysTakes (adds eq)) steps StartsEmpty source result → (xs : List A) × Drains steps source xs × ((other : K) → lookup_key result (eq other) ≡ first_key key (eq other) xs)",
     "names": [
       "Admits",
@@ -2137,6 +2210,7 @@
     "module": "Rattle.std.specs.Lemmas.Hashed",
     "path": "rattle/library/std/specs/Lemmas/Hashed.antt",
     "line": 255,
+    "licence": "Apache-2.0",
     "statement": "{K : Type 0} {eq : K → K → Bool} {hash : K → ℕ → Type 0} (laws : IsEquivalence eq) → {ℓ} → {S V : Type 0} (steps : Steps {ℓ} S (K × V)) (source : S) (result : Map K V) → IsFunction hash → Collects (AlwaysTakes λ old entry new. IsFunction hash → Inserts eq hash entry old new) steps StartsEmpty source result → (xs : List (K × V)) × Drains steps source xs × ((key : K) → lookup_key result (eq key) ≡ first_key (λ it. it.0) (eq key) xs)",
     "names": [
       "Rattle.core.specs.Traits.Iterator.Accumulate.AlwaysTakes",
@@ -2180,6 +2254,7 @@
     "module": "Rattle.std.specs.Lemmas.Hashed",
     "path": "rattle/library/std/specs/Lemmas/Hashed.antt",
     "line": 265,
+    "licence": "Apache-2.0",
     "statement": "{K : Type 0} {eq : K → K → Bool} {hash : K → ℕ → Type 0} (laws : IsEquivalence eq) → {ℓ} → {S : Type 0} (steps : Steps {ℓ} S K) (source : S) (result : Set K) → IsFunction hash → Collects (AlwaysTakes λ old key new. IsFunction hash → Adds eq hash key old new) steps StartsEmpty source result → (xs : List K) × Drains steps source xs × ((key : K) → lookup_key result (eq key) ≡ first_key (λ it. it) (eq key) xs)",
     "names": [
       "Rattle.std.specs.Collections.Hashed.Adds",
@@ -2223,6 +2298,7 @@
     "module": "Rattle.std.specs.Lemmas.InMemory",
     "path": "rattle/library/std/specs/Lemmas/InMemory.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "{R W : Type 0} (reads : Reading R ℕ) (left : R → List ℕ) (known : IsSource reads left) (writes_all : Writing W (Unit {0})) (held : W → List ℕ) (all : (before : W) (given : List ℕ) (result : Done) (after : W) → writes_all before given result after → AppendsAll (held before) given result (held after)) → {before after : R × W} {got : List ℕ} → Steps (Relays reads writes_all) before got after → (left before.0 ≡ got ++ left after.0) × (held after.1 ≡ held before.1 ++ got)",
     "names": [
       "std.List.++",
@@ -2253,6 +2329,7 @@
     "module": "Rattle.std.specs.Lemmas.InMemory",
     "path": "rattle/library/std/specs/Lemmas/InMemory.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "{R W : Type 0} (reads : Reading R ℕ) (left : R → List ℕ) (known : IsSource reads left) (writes_all : Writing W (Unit {0})) (held : W → List ℕ) (all : (before : W) (given : List ℕ) (result : Done) (after : W) → writes_all before given result after → AppendsAll (held before) given result (held after)) → (before : R × W) (result : Answer ℕ) (after : R × W) → CopiesAll reads writes_all before result after → (result ≡ Ok (min (length (left before.0)) (2 ^ 64 - 1))) × (left after.0 ≡ []) × (held after.1 ≡ held before.1 ++ left before.0)",
     "names": [
       "std.List.++",
@@ -2298,6 +2375,7 @@
     "module": "Rattle.std.specs.Lemmas.InMemory",
     "path": "rattle/library/std/specs/Lemmas/InMemory.antt",
     "line": 63,
+    "licence": "Apache-2.0",
     "statement": "(delimiter : ℕ) (source : List ℕ) → length (through delimiter source) ≤ length source",
     "names": [
       "std.List.List",
@@ -2330,6 +2408,7 @@
     "module": "Rattle.std.specs.Lemmas.InMemory",
     "path": "rattle/library/std/specs/Lemmas/InMemory.antt",
     "line": 68,
+    "licence": "Apache-2.0",
     "statement": "(source old new : List ℕ) (result : Answer ℕ) (rest : List ℕ) → AsText (TakesThrough 10) source old new result rest → (new ≡ old ++ through 10 source) ⊎ (new ≡ old)",
     "names": [
       "std.List.++",
@@ -2366,6 +2445,7 @@
     "module": "Rattle.std.specs.Lemmas.InMemory",
     "path": "rattle/library/std/specs/Lemmas/InMemory.antt",
     "line": 88,
+    "licence": "Apache-2.0",
     "statement": "(before : Slice × List ℕ) (result : Answer ℕ) (after : Slice × List ℕ) → CopiesAll slice_reads AppendsAll before result after → (result ≡ Ok (min (length before.0.now) (2 ^ 64 - 1))) × (after.0.now ≡ []) × (after.1 ≡ before.1 ++ before.0.now)",
     "names": [
       "std.List.++",
@@ -2408,6 +2488,7 @@
     "module": "Rattle.std.specs.Lemmas.InMemory",
     "path": "rattle/library/std/specs/Lemmas/InMemory.antt",
     "line": 119,
+    "licence": "Apache-2.0",
     "statement": "(before : Writer (List ℕ)) (inner : List ℕ) → Unwraps Appends before (Ok inner) → inner ≡ before.inner ++ before.pending",
     "names": [
       "std.List.++",
@@ -2443,6 +2524,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 22,
+    "licence": "Apache-2.0",
     "statement": "(a b c : List ℕ) → (a ++ b) ++ c ≡ a ++ (b ++ c)",
     "names": [
       "std.List.++",
@@ -2474,6 +2556,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 26,
+    "licence": "Apache-2.0",
     "statement": "(a : List ℕ) → a ++ [] ≡ a",
     "names": [
       "std.List.++",
@@ -2505,6 +2588,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 30,
+    "licence": "Apache-2.0",
     "statement": "(count : ℕ) (a : List ℕ) → take count a ++ drop count a ≡ a",
     "names": [
       "std.List.++",
@@ -2538,6 +2622,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "(a b : List ℕ) → length (a ++ b) ≡ length a + length b",
     "names": [
       "Prim.Native.Nat.+",
@@ -2571,6 +2656,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 39,
+    "licence": "Apache-2.0",
     "statement": "(buffers : List (List ℕ)) → length (joined buffers) ≡ foldr ◌+◌ 0 (map length buffers)",
     "names": [
       "std.List.List",
@@ -2606,6 +2692,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 44,
+    "licence": "Apache-2.0",
     "statement": "(a b : List (List ℕ)) → joined (a ++ b) ≡ joined a ++ joined b",
     "names": [
       "std.List.++",
@@ -2638,6 +2725,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "(count : ℕ) (buffers : List (List ℕ)) → joined (take count buffers) ++ joined (drop count buffers) ≡ joined buffers",
     "names": [
       "std.List.++",
@@ -2672,6 +2760,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 55,
+    "licence": "Apache-2.0",
     "statement": "{front : List (List ℕ)} (count : ℕ) (buffers : List (List ℕ)) → front ≡ take count buffers → length (joined front) ≤ length (joined buffers)",
     "names": [
       "std.List.List",
@@ -2706,6 +2795,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 62,
+    "licence": "Apache-2.0",
     "statement": "(count : ℕ) (a b : List ℕ) → count ≤ length a → take count (a ++ b) ≡ take count a",
     "names": [
       "std.List.++",
@@ -2740,6 +2830,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 67,
+    "licence": "Apache-2.0",
     "statement": "(a : Bool) → a || true ≡ true",
     "names": [
       "std.Bool.Bool",
@@ -2771,6 +2862,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 71,
+    "licence": "Apache-2.0",
     "statement": "(test : Exchange → Bool) (calls : List Exchange) (call : Exchange) → test call ≡ true → all test (calls ++ [ call ]) ≡ all test calls",
     "names": [
       "std.List.++",
@@ -2805,6 +2897,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 78,
+    "licence": "Apache-2.0",
     "statement": "(call : Exchange) (count : ℕ) → call.result ≡ pos count → count_of call ≡ count",
     "names": [
       "RattleDenotation.Platform.Exchange",
@@ -2837,6 +2930,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 84,
+    "licence": "Apache-2.0",
     "statement": "(part : Exchange → List ℕ) (calls : List Exchange) (call : Exchange) → gather part (calls ++ [ call ]) ≡ gather part calls ++ part call",
     "names": [
       "std.List.++",
@@ -2860,6 +2954,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 90,
+    "licence": "Apache-2.0",
     "statement": "{after : List Exchange} {name : String} {moved : List ℕ} (part : Exchange → List ℕ) (before : List Exchange) (call : Exchange) → before ++ [ call ] ≡ after → call.request.name ≡ name → part (record call { request = record call.request { name = name } }) ≡ moved → gather part after ≡ gather part before ++ moved",
     "names": [
       "std.List.++",
@@ -2886,6 +2981,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 104,
+    "licence": "Apache-2.0",
     "statement": "{name : String} (test : Exchange → Bool) (call : Exchange) (moved : List ℕ) → call.request.name ≡ name → test call ≡ true → cond (test (record call { request = record call.request { name = name } })) moved [] ≡ moved",
     "names": [
       "std.Bool.Bool",
@@ -2913,6 +3009,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 113,
+    "licence": "Apache-2.0",
     "statement": "(name : String) (file size : ℕ) (call : Exchange) → is_named name name ≡ true → call.request.name ≡ name → call.request.arguments ≡ [ file, size ] → 0 < size → is_transfer name file call ≡ true",
     "names": [
       "Prim.Native.Nat.<",
@@ -2938,6 +3035,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 128,
+    "licence": "Apache-2.0",
     "statement": "{rest : List ℕ} (name : String) (file : ℕ) (call : Exchange) → is_named name name ≡ true → call.request.name ≡ name → call.request.arguments ≡ file ∷ rest → is_vectored name file call ≡ true",
     "names": [
       "RattleDenotation.Platform.Exchange",
@@ -2964,6 +3062,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 142,
+    "licence": "Apache-2.0",
     "statement": "{file size : ℕ} {before after : List Exchange} (it : Reads file size before after) → is_transfer \"read\" file it.call ≡ true",
     "names": [
       "\"read\"",
@@ -2999,6 +3098,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 145,
+    "licence": "Apache-2.0",
     "statement": "{file size : ℕ} {before after : List Exchange} (it : Reads file size before after) → bytes_in file after ≡ bytes_in file before ++ bytes_read it.call",
     "names": [
       "std.List.++",
@@ -3034,6 +3134,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 150,
+    "licence": "Apache-2.0",
     "statement": "{file size : ℕ} {before after : List Exchange} (it : Reads file size before after) → (other : ℕ) → bytes_out other after ≡ bytes_out other before ++ []",
     "names": [
       "std.List.++",
@@ -3068,6 +3169,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 155,
+    "licence": "Apache-2.0",
     "statement": "{file : ℕ} {bytes : List ℕ} {before after : List Exchange} (it : Writes file bytes before after) → is_transfer \"write\" file it.call ≡ true",
     "names": [
       "\"write\"",
@@ -3103,6 +3205,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 159,
+    "licence": "Apache-2.0",
     "statement": "{file : ℕ} {bytes : List ℕ} {before after : List Exchange} (it : Writes file bytes before after) → bytes_out file after ≡ bytes_out file before ++ take (count_of it.call) bytes",
     "names": [
       "std.List.++",
@@ -3139,6 +3242,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 169,
+    "licence": "Apache-2.0",
     "statement": "{file : ℕ} {bytes : List ℕ} {before after : List Exchange} (it : Writes file bytes before after) → (other : ℕ) → bytes_in other after ≡ bytes_in other before ++ []",
     "names": [
       "std.List.++",
@@ -3173,6 +3277,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 174,
+    "licence": "Apache-2.0",
     "statement": "{file : ℕ} {sizes : List ℕ} {before after : List Exchange} (it : ReadsList file sizes before after) → is_vectored \"readv\" file it.call ≡ true",
     "names": [
       "\"readv\"",
@@ -3208,6 +3313,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 177,
+    "licence": "Apache-2.0",
     "statement": "{file : ℕ} {sizes : List ℕ} {before after : List Exchange} (it : ReadsList file sizes before after) → bytes_in file after ≡ bytes_in file before ++ bytes_scattered it.call",
     "names": [
       "std.List.++",
@@ -3243,6 +3349,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 183,
+    "licence": "Apache-2.0",
     "statement": "{file : ℕ} {sizes : List ℕ} {before after : List Exchange} (it : ReadsList file sizes before after) → (other : ℕ) → bytes_out other after ≡ bytes_out other before ++ []",
     "names": [
       "std.List.++",
@@ -3277,6 +3384,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 188,
+    "licence": "Apache-2.0",
     "statement": "{file : ℕ} {buffers : List (List ℕ)} {before after : List Exchange} (it : WritesList file buffers before after) → is_vectored \"writev\" file it.call ≡ true",
     "names": [
       "\"writev\"",
@@ -3312,6 +3420,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 191,
+    "licence": "Apache-2.0",
     "statement": "{file : ℕ} {buffers : List (List ℕ)} {before after : List Exchange} (it : WritesList file buffers before after) → bytes_out file after ≡ bytes_out file before ++ take (count_of it.call) (joined buffers)",
     "names": [
       "std.List.++",
@@ -3349,6 +3458,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 197,
+    "licence": "Apache-2.0",
     "statement": "{file : ℕ} {buffers : List (List ℕ)} {before after : List Exchange} (it : WritesList file buffers before after) → (other : ℕ) → bytes_in other after ≡ bytes_in other before ++ []",
     "names": [
       "std.List.++",
@@ -3383,6 +3493,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 202,
+    "licence": "Apache-2.0",
     "statement": "{input output : ℕ} {before after : List Exchange} {read written : List ℕ} (so_far : Transfers input output before read written) → (call : Exchange) → before ++ [ call ] ≡ after → is_counted input output call ≡ true → all (is_counted input output) after ≡ true",
     "names": [
       "std.List.++",
@@ -3409,6 +3520,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 234,
+    "licence": "Apache-2.0",
     "statement": "{input output : ℕ} {read written bytes : List ℕ} {before after : List Exchange} {left : List ℕ} → Transfers input output before read written → WritesOn output bytes before after left → (sent : List ℕ) × (sent ++ left ≡ bytes) × Transfers input output after read (written ++ sent)",
     "names": [
       "std.List.++",
@@ -3444,6 +3556,7 @@
     "module": "Rattle.std.specs.Lemmas.Io",
     "path": "rattle/library/std/specs/Lemmas/Io.antt",
     "line": 250,
+    "licence": "Apache-2.0",
     "statement": "{old new got : List ℕ} → take (length got) new ≡ got → drop (length got) new ≡ drop (length got) old → new ≡ got ++ drop (length got) old",
     "names": [
       "std.List.++",
@@ -3478,6 +3591,7 @@
     "module": "Rattle.std.specs.Lemmas.Lookups",
     "path": "rattle/library/std/specs/Lemmas/Lookups.antt",
     "line": 15,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} (eq : K → K → Bool) (hash : K → ℕ → Type 0) (key : K) (is_start : V → Type 0) (seen new : Map K V) (value : MutValue V) → Gives eq hash key is_start seen new value → (old : Map K V) → IsSameMap eq hash old seen → lookup seen (eq key) ≡ lookup old (eq key)",
     "names": [
       "std.Bool.Bool",
@@ -3513,6 +3627,7 @@
     "module": "Rattle.std.specs.Lemmas.Numbers",
     "path": "rattle/library/std/specs/Lemmas/Numbers.antt",
     "line": 183,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → (high : 3 ≤ n) → (how : Naming) (arguments : List ℕ) → (starts_with n (λ own. ltb own 3) (if_by_descriptor how arguments) || is_no_file how) ≡ true → starts_with n (λ own. eqb own n) (if_by_descriptor how arguments) ≡ false",
     "names": [
       "std.List.List",
@@ -3543,6 +3658,7 @@
     "module": "Rattle.std.specs.Lemmas.Numbers",
     "path": "rattle/library/std/specs/Lemmas/Numbers.antt",
     "line": 231,
+    "licence": "Apache-2.0",
     "statement": "(first : Stage) (calls : List Exchange) (call : Exchange) → stage_from first (calls ++ [ call ]) ≡ next_stage (stage_from first calls) call",
     "names": [
       "std.List.++",
@@ -3567,6 +3683,7 @@
     "module": "Rattle.std.specs.Lemmas.Numbers",
     "path": "rattle/library/std/specs/Lemmas/Numbers.antt",
     "line": 240,
+    "licence": "Apache-2.0",
     "statement": "(earlier : Log) (own : ℕ) (call : Exchange) → (file : ℕ) → eqb file own ≡ true → stage file (then_call earlier own call) ≡ next_stage (stage file earlier) call",
     "names": [
       "RattleDenotation.Platform.Exchange",
@@ -3593,6 +3710,7 @@
     "module": "Rattle.std.specs.Lemmas.Numbers",
     "path": "rattle/library/std/specs/Lemmas/Numbers.antt",
     "line": 246,
+    "licence": "Apache-2.0",
     "statement": "(earlier : Log) (own : ℕ) (call : Exchange) → (tidy : AreFiles (then_call earlier own call)) → (file : ℕ) → eqb file own ≡ true → ¬ (next_stage (stage file earlier) call ≡ misused)",
     "names": [
       "Rattle.std.specs.System.Files.AreFiles",
@@ -3622,6 +3740,7 @@
     "module": "Rattle.std.specs.Lemmas.Numbers",
     "path": "rattle/library/std/specs/Lemmas/Numbers.antt",
     "line": 312,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → {before after closed opened its_owner : ℕ} (own : ℕ) → (o u c : Bool) → u ≡ true → Change before after o u c → Has n before closed opened its_owner own → (its_owner ≡ own) × closed < opened",
     "names": [
       "Prim.Native.Nat.<",
@@ -3647,6 +3766,7 @@
     "module": "Rattle.std.specs.Lemmas.Numbers",
     "path": "rattle/library/std/specs/Lemmas/Numbers.antt",
     "line": 359,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → (call : Exchange) → opens n call ≡ true → given call ≡ [ n ]",
     "names": [
       "RattleDenotation.Platform.Exchange",
@@ -3670,6 +3790,7 @@
     "module": "Rattle.std.specs.Lemmas.Numbers",
     "path": "rattle/library/std/specs/Lemmas/Numbers.antt",
     "line": 362,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → (result : ℤ) → is_named \"openat\" call.request.name ≡ true → is_the_answer n result ≡ true → given_if call result ≡ [ n ]",
     "names": [
       "\"openat\"",
@@ -3697,6 +3818,7 @@
     "module": "Rattle.std.specs.Lemmas.Numbers",
     "path": "rattle/library/std/specs/Lemmas/Numbers.antt",
     "line": 371,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → (call : Exchange) → opens n call ≡ true → returning n (replied 0 call) ≡ 1",
     "names": [
       "RattleDenotation.Platform.Exchange",
@@ -3721,6 +3843,7 @@
     "module": "Rattle.std.specs.Lemmas.Numbers",
     "path": "rattle/library/std/specs/Lemmas/Numbers.antt",
     "line": 377,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → (events : List Event) → count (opens n) (calls_of events) ≤ times_returned n events",
     "names": [
       "RattleDenotation.Platform.Event",
@@ -3746,6 +3869,7 @@
     "module": "Rattle.std.specs.Lemmas.Numbers",
     "path": "rattle/library/std/specs/Lemmas/Numbers.antt",
     "line": 411,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → (test : Exchange → Bool) (calls : List Exchange) (call : Exchange) → count test (calls ++ [ call ]) ≡ bit (test call) + count test calls",
     "names": [
       "Prim.Native.Nat.+",
@@ -3772,6 +3896,7 @@
     "module": "Rattle.std.specs.Lemmas.Numbers",
     "path": "rattle/library/std/specs/Lemmas/Numbers.antt",
     "line": 416,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → (calls : List Exchange) (opened closed : ℕ) (call : Exchange) → AreOpenedFree n opened closed (calls ++ [ call ]) → AreOpenedFree n opened closed calls × (opens n call ≡ true → opened + count (opens n) calls ≤ closed + count (closes n) calls)",
     "names": [
       "Prim.Native.Nat.+",
@@ -3802,6 +3927,7 @@
     "module": "Rattle.std.specs.Lemmas.Numbers",
     "path": "rattle/library/std/specs/Lemmas/Numbers.antt",
     "line": 431,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → (high : 3 ≤ n) → (call : Exchange) → is_start call ≡ true → (opens n call ≡ false) × (closes n call ≡ false)",
     "names": [
       "RattleDenotation.Platform.Exchange",
@@ -3829,6 +3955,7 @@
     "module": "Rattle.std.specs.Lemmas.Numbers",
     "path": "rattle/library/std/specs/Lemmas/Numbers.antt",
     "line": 438,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → (high : 3 ≤ n) → (how : Naming) (arguments : List ℕ) (result : ℤ) → elim result as (λ _. Bool) [ | pos m ↦ eqb (length arguments + length call.request.sent + length call.received + m) 0 | _ ↦ false ] ≡ true → (is_the_answer n result ≡ false) × (starts_with n (λ own. eqb own n) (if_by_descriptor how arguments) ≡ false)",
     "names": [
       "Prim.Native.Nat.+",
@@ -3871,6 +3998,7 @@
     "module": "Rattle.std.specs.Lemmas.Numbers",
     "path": "rattle/library/std/specs/Lemmas/Numbers.antt",
     "line": 521,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → {later : List Event} → OneAtATime n later → (earlier : List Event) → times_removed n earlier ≤ count (closes n) (calls_of earlier) → is_unraced_after n earlier later ≡ true",
     "names": [
       "RattleDenotation.Platform.Event",
@@ -3900,6 +4028,7 @@
     "module": "Rattle.std.specs.Lemmas.Numbers",
     "path": "rattle/library/std/specs/Lemmas/Numbers.antt",
     "line": 541,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → (is_open answers is_close uses frees : Bool) (freed closed : ℕ) → let closing = is_close && (not is_open && uses) in (not frees || closing) ≡ true → freed ≤ closed → ((not (is_open && answers) || leb (bit frees + freed) closed) ≡ true) × 0 + (bit frees + freed) ≤ bit closing + closed",
     "names": [
       "std.Bool.&&",
@@ -3932,6 +4061,7 @@
     "module": "Rattle.std.specs.Lemmas.Ordered",
     "path": "rattle/library/std/specs/Lemmas/Ordered.antt",
     "line": 15,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} {cmp : K → K → Ordering} (order : IsTotalOrder cmp) → (sought key : K) (list : List (K × V)) → cmp sought key ≢ Greater → Each (λ (it : K × V). cmp key it.0 ≡ Less) list → lookup (cmp sought) list ≡ none",
     "names": [
       "Rattle.std.specs.Collections.BTree.Each",
@@ -3960,6 +4090,7 @@
     "module": "Rattle.std.specs.Lemmas.Ordered",
     "path": "rattle/library/std/specs/Lemmas/Ordered.antt",
     "line": 57,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} {cmp : K → K → Ordering} (order : IsTotalOrder cmp) → (key : K) (value : V) (sought : K) (list : List (K × V)) → Ascends cmp list → lookup (cmp sought) (altered (cmp key) (some (key, value)) (some value) list) ≡ cond (is_eq (cmp sought key)) (some value) (lookup (cmp sought) list)",
     "names": [
       "Rattle.std.specs.Collections.BTree.Ascends",
@@ -3998,6 +4129,7 @@
     "module": "Rattle.std.specs.Lemmas.Ordered",
     "path": "rattle/library/std/specs/Lemmas/Ordered.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} {cmp : K → K → Ordering} (order : IsTotalOrder cmp) → (key sought : K) (list : List (K × V)) → Ascends cmp list → lookup (cmp sought) (altered (cmp key) none none list) ≡ cond (is_eq (cmp sought key)) none (lookup (cmp sought) list)",
     "names": [
       "Rattle.std.specs.Collections.BTree.Ascends",
@@ -4036,6 +4168,7 @@
     "module": "Rattle.std.specs.Lemmas.Ordered",
     "path": "rattle/library/std/specs/Lemmas/Ordered.antt",
     "line": 72,
+    "licence": "Apache-2.0",
     "statement": "{K V : Type 0} {cmp : K → K → Ordering} (order : IsTotalOrder cmp) → (key : K) (old new : V) (sought : K) (list : List (K × V)) → Ascends cmp list → lookup (cmp key) list ≡ some old → lookup (cmp sought) (altered (cmp key) none (some new) list) ≡ cond (is_eq (cmp sought key)) (some new) (lookup (cmp sought) list)",
     "names": [
       "Rattle.std.specs.Collections.BTree.Ascends",
@@ -4075,6 +4208,7 @@
     "module": "Rattle.std.specs.Lemmas.Query",
     "path": "rattle/library/std/specs/Lemmas/Query.antt",
     "line": 14,
+    "licence": "Apache-2.0",
     "statement": "{R K : Type 0} (borrowed : K → R) → {A : Type 0} (compare : R → R → A) (own : K → K → A) → ((x y : K) → compare (borrowed x) (borrowed y) ≡ own x y) → (owned : K) (query : R) → borrowed owned ≡ query → against compare borrowed query ≡ own owned",
     "names": [
       "Rattle.std.specs.Collections.Query.against",
@@ -4104,6 +4238,7 @@
     "module": "Rattle.std.specs.Lemmas.Query",
     "path": "rattle/library/std/specs/Lemmas/Query.antt",
     "line": 21,
+    "licence": "Apache-2.0",
     "statement": "{R K : Type 0} (borrowed : K → R) → {eq : R → R → Bool} (laws : IsEquivalence eq) (own : K → K → Bool) → ((x y : K) → eq (borrowed x) (borrowed y) ≡ own x y) → (query : R) (x y : K) → against eq borrowed query x ≡ true → against eq borrowed query y ≡ own x y",
     "names": [
       "std.Bool.Bool",
@@ -4136,6 +4271,7 @@
     "module": "Rattle.std.specs.Lemmas.Query",
     "path": "rattle/library/std/specs/Lemmas/Query.antt",
     "line": 30,
+    "licence": "Apache-2.0",
     "statement": "{R K : Type 0} (borrowed : K → R) → {cmp : R → R → Ordering} (total : IsTotalOrder cmp) (own : K → K → Ordering) (keeps : (x y : K) → cmp (borrowed x) (borrowed y) ≡ own x y) (query : R) (x y : K) → against cmp borrowed query x ≡ Equal → against cmp borrowed query y ≡ own x y",
     "names": [
       "Rattle.core.specs.Traits.Cmp.Equal",
@@ -4168,6 +4304,7 @@
     "module": "Rattle.std.specs.Lemmas.Query",
     "path": "rattle/library/std/specs/Lemmas/Query.antt",
     "line": 33,
+    "licence": "Apache-2.0",
     "statement": "{R K : Type 0} (borrowed : K → R) → {cmp : R → R → Ordering} (total : IsTotalOrder cmp) (own : K → K → Ordering) (keeps : (x y : K) → cmp (borrowed x) (borrowed y) ≡ own x y) (query : R) (x y : K) → against cmp borrowed query x ≢ Greater → own x y ≡ Less → against cmp borrowed query y ≡ Less",
     "names": [
       "Rattle.core.specs.Traits.Cmp.Greater",
@@ -4202,6 +4339,7 @@
     "module": "Rattle.std.specs.Lemmas.Streams",
     "path": "rattle/library/std/specs/Lemmas/Streams.antt",
     "line": 23,
+    "licence": "Apache-2.0",
     "statement": "(count : ℕ) (bytes : List ℕ) → take (min (length bytes) count) bytes ≡ take count bytes",
     "names": [
       "std.List.List",
@@ -4235,6 +4373,7 @@
     "module": "Rattle.std.specs.Lemmas.Streams",
     "path": "rattle/library/std/specs/Lemmas/Streams.antt",
     "line": 29,
+    "licence": "Apache-2.0",
     "statement": "(count : ℕ) (bytes : List ℕ) → drop (min (length bytes) count) bytes ≡ drop count bytes",
     "names": [
       "std.List.List",
@@ -4268,6 +4407,7 @@
     "module": "Rattle.std.specs.Lemmas.Streams",
     "path": "rattle/library/std/specs/Lemmas/Streams.antt",
     "line": 37,
+    "licence": "Apache-2.0",
     "statement": "(bytes : List ℕ) (byte : ℕ) → get_elem? bytes 0 ≡ some byte → bytes ≡ byte ∷ drop 1 bytes",
     "names": [
       "std.List.List",
@@ -4331,6 +4471,7 @@
     "module": "Rattle.std.specs.Lemmas.Streams",
     "path": "rattle/library/std/specs/Lemmas/Streams.antt",
     "line": 42,
+    "licence": "Apache-2.0",
     "statement": "(bytes : List ℕ) → get_elem? bytes 0 ≡ none → bytes ≡ []",
     "names": [
       "std.List.List",
@@ -4363,6 +4504,7 @@
     "module": "Rattle.std.specs.Lemmas.Streams",
     "path": "rattle/library/std/specs/Lemmas/Streams.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "(bytes : List ℕ) → length bytes ≤ 0 → bytes ≡ []",
     "names": [
       "std.List.List",
@@ -4395,6 +4537,7 @@
     "module": "Rattle.std.specs.Lemmas.Streams",
     "path": "rattle/library/std/specs/Lemmas/Streams.antt",
     "line": 51,
+    "licence": "Apache-2.0",
     "statement": "(count byte : ℕ) (source target : List ℕ) → get_elem? source count ≡ some byte → count < length target → set (take count source ++ drop count target) count byte ≡ take (count + 1) source ++ drop (count + 1) target",
     "names": [
       "Prim.Native.Nat.+",
@@ -4434,6 +4577,7 @@
     "module": "Rattle.std.specs.Lemmas.Streams",
     "path": "rattle/library/std/specs/Lemmas/Streams.antt",
     "line": 63,
+    "licence": "Apache-2.0",
     "statement": "(start index : ℕ) (bytes : List ℕ) → get_elem? (drop start bytes) index ≡ get_elem? bytes (start + index)",
     "names": [
       "Prim.Native.Nat.+",
@@ -4560,6 +4704,7 @@
     "module": "Rattle.std.specs.Lemmas.Streams",
     "path": "rattle/library/std/specs/Lemmas/Streams.antt",
     "line": 85,
+    "licence": "Apache-2.0",
     "statement": "(delimiter : ℕ) (bytes : List ℕ) → lacks delimiter bytes ≡ true → through delimiter bytes ≡ bytes",
     "names": [
       "std.List.List",
@@ -4593,6 +4738,7 @@
     "module": "Rattle.std.specs.Lemmas.Streams",
     "path": "rattle/library/std/specs/Lemmas/Streams.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "(delimiter index : ℕ) (bytes : List ℕ) → lacks delimiter bytes ≡ true → ¬ (get_elem? bytes index ≡ some delimiter)",
     "names": [
       "std.List.List",
@@ -4628,6 +4774,7 @@
     "module": "Rattle.std.specs.Lemmas.Streams",
     "path": "rattle/library/std/specs/Lemmas/Streams.antt",
     "line": 99,
+    "licence": "Apache-2.0",
     "statement": "(delimiter : ℕ) (bytes : List ℕ) → lacks delimiter bytes ≡ false → (front : List ℕ) × (through delimiter bytes ≡ front ++ [ delimiter ])",
     "names": [
       "std.List.++",
@@ -4663,6 +4810,7 @@
     "module": "Rattle.std.specs.Lemmas.Streams",
     "path": "rattle/library/std/specs/Lemmas/Streams.antt",
     "line": 106,
+    "licence": "Apache-2.0",
     "statement": "(found : Bool) → eqb byte delimiter ≡ found → (lacks delimiter rest ≡ false → (front : List ℕ) × (through delimiter rest ≡ front ++ [ delimiter ])) → (front : List ℕ) × (through delimiter (byte ∷ rest) ≡ front ++ [ delimiter ])",
     "names": [
       "std.List.++",
@@ -4694,6 +4842,7 @@
     "module": "Rattle.std.specs.Lemmas.Streams",
     "path": "rattle/library/std/specs/Lemmas/Streams.antt",
     "line": 115,
+    "licence": "Apache-2.0",
     "statement": "(front : List ℕ) (byte : ℕ) → get_elem? (front ++ [ byte ]) (length front) ≡ some byte",
     "names": [
       "std.List.++",
@@ -4728,6 +4877,7 @@
     "module": "Rattle.std.specs.Lemmas.Streams",
     "path": "rattle/library/std/specs/Lemmas/Streams.antt",
     "line": 119,
+    "licence": "Apache-2.0",
     "statement": "(delimiter index : ℕ) (bytes : List ℕ) → lacks delimiter (take index bytes) ≡ true → get_elem? bytes index ≡ some delimiter → take (index + 1) bytes ≡ through delimiter bytes",
     "names": [
       "Prim.Native.Nat.+",
@@ -4765,6 +4915,7 @@
     "module": "Rattle.std.specs.Lemmas.Streams",
     "path": "rattle/library/std/specs/Lemmas/Streams.antt",
     "line": 129,
+    "licence": "Apache-2.0",
     "statement": "(delimiter index byte : ℕ) (bytes : List ℕ) → lacks delimiter (take index bytes) ≡ true → get_elem? bytes index ≡ some byte → ¬ (byte ≡ delimiter) → lacks delimiter (take (index + 1) bytes) ≡ true",
     "names": [
       "Prim.Native.Nat.+",
@@ -4802,6 +4953,7 @@
     "module": "Rattle.std.specs.Lemmas.Streams",
     "path": "rattle/library/std/specs/Lemmas/Streams.antt",
     "line": 140,
+    "licence": "Apache-2.0",
     "statement": "(index byte : ℕ) (bytes : List ℕ) → get_elem? bytes index ≡ some byte → drop index bytes ≡ byte ∷ drop (index + 1) bytes",
     "names": [
       "Prim.Native.Nat.+",
@@ -4837,6 +4989,7 @@
     "module": "Rattle.std.specs.Lemmas.Streams",
     "path": "rattle/library/std/specs/Lemmas/Streams.antt",
     "line": 149,
+    "licence": "Apache-2.0",
     "statement": "(delimiter : ℕ) (bytes : List ℕ) → length (through delimiter bytes) ≡ 0 → bytes ≡ []",
     "names": [
       "std.List.List",
@@ -4869,6 +5022,7 @@
     "module": "Rattle.std.specs.Lemmas.Streams",
     "path": "rattle/library/std/specs/Lemmas/Streams.antt",
     "line": 154,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → (b ≡ true) ⊎ (b ≡ false)",
     "names": [
       "std.Bool.Bool",
@@ -4891,6 +5045,7 @@
     "module": "Rattle.std.specs.Lemmas.Streams",
     "path": "rattle/library/std/specs/Lemmas/Streams.antt",
     "line": 159,
+    "licence": "Apache-2.0",
     "statement": "(delimiter last : ℕ) (shown : List ℕ) → get_elem? (through delimiter shown) (length (through delimiter shown) - 1) ≡ some last → ¬ (last ≡ delimiter) → lacks delimiter shown ≡ true",
     "names": [
       "Prim.Native.Nat.-",
@@ -4929,6 +5084,7 @@
     "module": "Rattle.std.specs.Lemmas.Streams",
     "path": "rattle/library/std/specs/Lemmas/Streams.antt",
     "line": 170,
+    "licence": "Apache-2.0",
     "statement": "(delimiter : ℕ) (shown : List ℕ) → get_elem? (through delimiter shown) (length (through delimiter shown) - 1) ≡ some delimiter → lacks delimiter shown ≡ false",
     "names": [
       "Prim.Native.Nat.-",
@@ -4966,6 +5122,7 @@
     "module": "Rattle.std.specs.Lemmas.Streams",
     "path": "rattle/library/std/specs/Lemmas/Streams.antt",
     "line": 185,
+    "licence": "Apache-2.0",
     "statement": "(position : ℕ) (given old : List ℕ) → length old ≤ position → overwrite position given (old ++ replicate (position + length given - length old) 0) ≡ (old ++ replicate (position - length old) 0) ++ given",
     "names": [
       "Prim.Native.Nat.+",
@@ -5003,6 +5160,7 @@
     "module": "Rattle.std.specs.Lemmas.Streams",
     "path": "rattle/library/std/specs/Lemmas/Streams.antt",
     "line": 200,
+    "licence": "Apache-2.0",
     "statement": "(position : ℕ) (given old : List ℕ) → position ≤ length old → overwrite position given (old ++ replicate (position + length given - length old) 0) ≡ overwrite position given old ++ drop (length old - position) given",
     "names": [
       "Prim.Native.Nat.+",
@@ -5041,6 +5199,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 56,
+    "licence": "Apache-2.0",
     "statement": "{S : Type 0} (reads : Reading S ℕ) (left : S → List ℕ) (known : IsSource reads left) → {before after : S} {got : List ℕ} → Received reads before got after → left before ≡ got ++ left after",
     "names": [
       "std.List.++",
@@ -5075,6 +5234,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 63,
+    "licence": "Apache-2.0",
     "statement": "{S : Type 0} (reads : Reading S ℕ) (left : S → List ℕ) (known : IsSource reads left) → {before after : S} {result : Answer ℕ} → Tries reads before result after → (count : ℕ) × (result ≡ Ok count) × (count ≡ 0 → (left before ≡ []) × (left after ≡ []))",
     "names": [
       "Rattle.std.specs.System.Io.Streams.Answer",
@@ -5111,6 +5271,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 85,
+    "licence": "Apache-2.0",
     "statement": "{S : Type 0} (reads : Reading S ℕ) (left : S → List ℕ) (known : IsSource reads left) → (before : Reader S) (result : Answer (List ℕ)) (after : Reader S) → Refilled reads before result after → (result ≡ Ok after.unread) × (before.unread ++ left before.inner ≡ after.unread ++ left after.inner) × (after.capacity ≡ before.capacity) × (0 < before.capacity → after.unread ≡ [] → left after.inner ≡ [])",
     "names": [
       "std.List.++",
@@ -5150,6 +5311,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 122,
+    "licence": "Apache-2.0",
     "statement": "(delimiter : ℕ) (front rest : List ℕ) → lacks delimiter front ≡ true → through delimiter (front ++ rest) ≡ front ++ through delimiter rest",
     "names": [
       "std.List.++",
@@ -5174,6 +5336,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 128,
+    "licence": "Apache-2.0",
     "statement": "(delimiter : ℕ) (front rest : List ℕ) → lacks delimiter front ≡ false → through delimiter (front ++ rest) ≡ through delimiter front",
     "names": [
       "std.List.++",
@@ -5198,6 +5361,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 134,
+    "licence": "Apache-2.0",
     "statement": "(delimiter : ℕ) (front rest : List ℕ) → lacks delimiter front ≡ true → lacks delimiter (front ++ rest) ≡ lacks delimiter rest",
     "names": [
       "std.List.++",
@@ -5221,6 +5385,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 140,
+    "licence": "Apache-2.0",
     "statement": "(delimiter : ℕ) (shown : List ℕ) → length (through delimiter shown) ≤ length shown",
     "names": [
       "std.List.List",
@@ -5243,6 +5408,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 144,
+    "licence": "Apache-2.0",
     "statement": "(front shown hidden part : List ℕ) → length part ≤ length shown → drop (length (front ++ part)) (front ++ (shown ++ hidden)) ≡ drop (length part) shown ++ hidden",
     "names": [
       "std.List.++",
@@ -5267,6 +5433,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 153,
+    "licence": "Apache-2.0",
     "statement": "{S : Type 0} {fills : Giving S (RefValue (List ℕ))} {consumes : Consuming S} {left : S → List ℕ} (known : LooksAhead fills consumes left) (delimiter : ℕ) → {before after : S} {got : List ℕ} → Steps (PassesOver fills consumes delimiter) before got after → (left before ≡ got ++ left after) × (lacks delimiter got ≡ true)",
     "names": [
       "std.List.++",
@@ -5297,6 +5464,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 230,
+    "licence": "Apache-2.0",
     "statement": "{S : Type 0} (writes : Writing S ℕ) (held : S → List ℕ) (known : IsSink writes held) → {before after : S} {taken : List ℕ} → Sent writes before taken after → held after ≡ held before ++ taken",
     "names": [
       "std.List.++",
@@ -5331,6 +5499,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 237,
+    "licence": "Apache-2.0",
     "statement": "{S : Type 0} (writes : Writing S ℕ) (held : S → List ℕ) (known : IsSink writes held) → (left : List ℕ) (before : S) (given : List ℕ) (result : Done) (after : S) → WritesUpTo writes left before given result after → AppendsAll (held before) given result (held after) × (left ≡ [])",
     "names": [
       "Rattle.std.specs.System.Io.Memory.AppendsAll",
@@ -5367,6 +5536,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 252,
+    "licence": "Apache-2.0",
     "statement": "{S : Type 0} (writes : Writing S ℕ) (held : S → List ℕ) (known : IsSink writes held) → (before : Writer S) (result : Done) (after : Writer S) → Drains writes before result after → (result ≡ Ok tt) × (held after.inner ≡ held before.inner ++ before.pending) × (after.pending ≡ [])",
     "names": [
       "std.List.++",
@@ -5406,6 +5576,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 260,
+    "licence": "Apache-2.0",
     "statement": "{S : Type 0} (writes : Writing S ℕ) (held : S → List ℕ) (known : IsSink writes held) → (before middle : Writer S) (count : ℕ) → MakesRoom writes count before (Ok tt) middle → (held middle.inner ++ middle.pending ≡ held before.inner ++ before.pending) × (middle.capacity ≤ count → 0 < count → middle.pending ≡ [])",
     "names": [
       "std.List.++",
@@ -5436,6 +5607,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 267,
+    "licence": "Apache-2.0",
     "statement": "{S : Type 0} (writes : Writing S ℕ) (held : S → List ℕ) (known : IsSink writes held) → (before after : Writer S) (count error : ℕ) → ¬ (MakesRoom writes count before (Err error) after)",
     "names": [
       "RattleGenerated.Prelude.Err",
@@ -5461,6 +5633,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 313,
+    "licence": "Apache-2.0",
     "statement": "{S X : Type 0} (writes : Writing S ℕ) (part : S → X) (keeps : Keeps writes part) → {before after : S} {taken : List ℕ} → Sent writes before taken after → part after ≡ part before",
     "names": [
       "Rattle.std.specs.Lemmas.StreamsKnown.Keeps",
@@ -5494,6 +5667,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 320,
+    "licence": "Apache-2.0",
     "statement": "{S X : Type 0} (writes : Writing S ℕ) (part : S → X) (keeps : Keeps writes part) → (left : List ℕ) (before : S) (given : List ℕ) (result : Done) (after : S) → WritesUpTo writes left before given result after → part after ≡ part before",
     "names": [
       "Rattle.std.specs.System.Io.Streams.Done",
@@ -5528,6 +5702,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 329,
+    "licence": "Apache-2.0",
     "statement": "{S X : Type 0} (writes : Writing S ℕ) (part : S → X) (keeps : Keeps writes part) → (before after : Writer S) (count : ℕ) (result : Done) → MakesRoom writes count before result after → part after.inner ≡ part before.inner",
     "names": [
       "Rattle.std.specs.System.Io.Streams.Done",
@@ -5552,6 +5727,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 348,
+    "licence": "Apache-2.0",
     "statement": "{S : Type 0} {step : Moving S} (record_of : S → List ℕ) → ((before : S) (more : List ℕ) (after : S) → step before more after → record_of after ≡ record_of before ++ more) → {before after : S} {moved : List ℕ} → Steps step before moved after → record_of after ≡ record_of before ++ moved",
     "names": [
       "std.List.++",
@@ -5585,6 +5761,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 366,
+    "licence": "Apache-2.0",
     "statement": "(delimiter : ℕ) (shown : List ℕ) → take (length (through delimiter shown)) shown ≡ through delimiter shown",
     "names": [
       "std.List.List",
@@ -5608,6 +5785,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 371,
+    "licence": "Apache-2.0",
     "statement": "(delimiter : ℕ) (shown : List ℕ) → lacks delimiter shown ≡ false → lacks delimiter (through delimiter shown) ≡ false",
     "names": [
       "std.List.List",
@@ -5631,6 +5809,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 402,
+    "licence": "Apache-2.0",
     "statement": "{S : Type 0} (reads : Reading S ℕ) (Took : S → List ℕ → Type 0) (known : IsOnRecord reads Took) → (before : Reader S) (shown : List ℕ) (after : Reader S) → Refilled reads before (Ok shown) after → (shown ≡ after.unread) × (after.capacity ≡ before.capacity)",
     "names": [
       "Rattle.std.specs.Lemmas.StreamsKnown.IsOnRecord",
@@ -5657,6 +5836,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 409,
+    "licence": "Apache-2.0",
     "statement": "{S : Type 0} (reads : Reading S ℕ) (Took : S → List ℕ → Type 0) (known : IsOnRecord reads Took) → (before : Reader S) (error : ℕ) (after : Reader S) → Refilled reads before (Err error) after → (after.unread ≡ []) × (after.capacity ≡ before.capacity)",
     "names": [
       "RattleGenerated.Prelude.Err",
@@ -5683,6 +5863,7 @@
     "module": "Rattle.std.specs.Lemmas.StreamsKnown",
     "path": "rattle/library/std/specs/Lemmas/StreamsKnown.antt",
     "line": 450,
+    "licence": "Apache-2.0",
     "statement": "{S : Type 0} (reads : Reading S ℕ) (Took : S → List ℕ → Type 0) (known : IsOnRecord reads Took) → (delimiter : ℕ) → {before after : Reader S} {got : List ℕ} (passed : List ℕ) → Steps (PassesOver (Refills reads) Consumes delimiter) before got after → Passed reads Took known before passed → Passed reads Took known after (passed ++ got) × (lacks delimiter got ≡ true) × (after.capacity ≡ before.capacity)",
     "names": [
       "std.List.++",
@@ -5715,6 +5896,7 @@
     "module": "Rattle.std.specs.System.CStrings",
     "path": "rattle/library/std/specs/System/CStrings.antt",
     "line": 30,
+    "licence": "Apache-2.0",
     "statement": "Option ℕ → (ℕ × Unit {0}) ⊎ (Unit {0} ⊎ ⊥)",
     "names": [
       "std.Option.Option",
@@ -5748,6 +5930,7 @@
     "module": "Rattle.std.specs.System.Env",
     "path": "rattle/library/std/specs/System/Env.antt",
     "line": 94,
+    "licence": "Apache-2.0",
     "statement": "Option (List ℕ) → Unit {0} ⊎ ((List ℕ × Unit {0}) ⊎ ⊥)",
     "names": [
       "std.List.List",
@@ -5782,6 +5965,7 @@
     "module": "Rattle.std.specs.System.Lemmas.Net",
     "path": "rattle/library/std/specs/System/Lemmas/Net.antt",
     "line": 22,
+    "licence": "Apache-2.0",
     "statement": "(test : Bool) → (test ≡ true) ⊎ (test ≡ false)",
     "names": [
       "std.Bool.Bool",
@@ -5885,6 +6069,7 @@
     "module": "Rattle.std.specs.System.Lemmas.Net",
     "path": "rattle/library/std/specs/System/Lemmas/Net.antt",
     "line": 26,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n < 16 → hex_value (hex_digit n) ≡ some n",
     "names": [
       "Prim.Native.Nat.<",
@@ -5908,6 +6093,7 @@
     "module": "Rattle.std.specs.System.Lemmas.Net",
     "path": "rattle/library/std/specs/System/Lemmas/Net.antt",
     "line": 83,
+    "licence": "Apache-2.0",
     "statement": "(segments : List ℕ) → let count = leading_zeros segments in count ≤ length segments × (segments ≡ replicate count 0 ++ drop count segments)",
     "names": [
       "std.List.++",
@@ -5938,6 +6124,7 @@
     "module": "Rattle.std.specs.System.Lemmas.Net",
     "path": "rattle/library/std/specs/System/Lemmas/Net.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "(segments : List ℕ) → let run = longest_zeros segments in run.0 + run.1 ≤ length segments × (segments ≡ take run.0 segments ++ replicate run.1 0 ++ drop (run.0 + run.1) segments)",
     "names": [
       "Prim.Native.Nat.+",
@@ -5982,6 +6169,7 @@
     "module": "Rattle.std.specs.System.Lemmas.Net",
     "path": "rattle/library/std/specs/System/Lemmas/Net.antt",
     "line": 124,
+    "licence": "Apache-2.0",
     "statement": "(ip : ℕ) → ip < 2 ^ 128 → of_segments (segments_of ip) ≡ ip",
     "names": [
       "Prim.Native.Nat.<",
@@ -6015,6 +6203,7 @@
     "module": "Rattle.std.specs.System.Lemmas.Net",
     "path": "rattle/library/std/specs/System/Lemmas/Net.antt",
     "line": 156,
+    "licence": "Apache-2.0",
     "statement": "{Error : Type 0} → (ip : ℕ) (result : Result ℕ Error) → ip < 2 ^ 32 → Parses IsIpv4 (ipv4_text ip) result → result ≡ Ok ip",
     "names": [
       "Prim.Native.Nat.<",
@@ -6051,6 +6240,7 @@
     "module": "Rattle.std.specs.System.Lemmas.Net",
     "path": "rattle/library/std/specs/System/Lemmas/Net.antt",
     "line": 162,
+    "licence": "Apache-2.0",
     "statement": "{Error : Type 0} → (ip : ℕ) (result : Result ℕ Error) → ip < 2 ^ 128 → Parses IsIpv6 (ipv6_text ip) result → result ≡ Ok ip",
     "names": [
       "Prim.Native.Nat.<",
@@ -6087,6 +6277,7 @@
     "module": "Rattle.std.specs.System.Lemmas.Net",
     "path": "rattle/library/std/specs/System/Lemmas/Net.antt",
     "line": 168,
+    "licence": "Apache-2.0",
     "statement": "{Error : Type 0} → (address : SocketV4) (result : Result SocketV4 Error) → address.ip < 2 ^ 32 → address.port < 2 ^ 16 → Parses IsSocketV4 (socket_v4_text address) result → result ≡ Ok address",
     "names": [
       "Prim.Native.Nat.<",
@@ -6123,6 +6314,7 @@
     "module": "Rattle.std.specs.System.Lemmas.Net",
     "path": "rattle/library/std/specs/System/Lemmas/Net.antt",
     "line": 177,
+    "licence": "Apache-2.0",
     "statement": "{Error : Type 0} → (address : SocketV6) (result : Result SocketV6 Error) → address.ip < 2 ^ 128 → address.port < 2 ^ 16 → address.scope_id < 2 ^ 32 → address.flowinfo ≡ 0 → Parses IsSocketV6 (socket_v6_text address) result → result ≡ Ok address",
     "names": [
       "Prim.Native.Nat.<",
@@ -6159,6 +6351,7 @@
     "module": "Rattle.std.specs.System.Net",
     "path": "rattle/library/std/specs/System/Net.antt",
     "line": 211,
+    "licence": "Apache-2.0",
     "statement": "{V4 V6 : Type 0} → V4 ⊎ V6 → (V4 × Unit {0}) ⊎ ((V6 × Unit {0}) ⊎ ⊥)",
     "names": [
       "Unit",
@@ -6190,6 +6383,7 @@
     "module": "Rattle.std.specs.System.Net",
     "path": "rattle/library/std/specs/System/Net.antt",
     "line": 215,
+    "licence": "Apache-2.0",
     "statement": "ℕ ⊎ ℕ → (ℕ × Unit {0}) ⊎ ((ℕ × Unit {0}) ⊎ ⊥)",
     "names": [
       "Unit",
@@ -6222,6 +6416,7 @@
     "module": "Rattle.std.specs.System.Net",
     "path": "rattle/library/std/specs/System/Net.antt",
     "line": 218,
+    "licence": "Apache-2.0",
     "statement": "SocketV4 ⊎ SocketV6 → (SocketV4 × Unit {0}) ⊎ ((SocketV6 × Unit {0}) ⊎ ⊥)",
     "names": [
       "Rattle.std.specs.System.Net.SocketV4",
@@ -6255,6 +6450,7 @@
     "module": "Rattle.std.specs.System.Path",
     "path": "rattle/library/std/specs/System/Path.antt",
     "line": 55,
+    "licence": "Apache-2.0",
     "statement": "(first next : Ordering) → is_eq (and_then first next) ≡ true → (is_eq first ≡ true) × (is_eq next ≡ true)",
     "names": [
       "Rattle.core.specs.Traits.Cmp.Ordering",
@@ -6278,6 +6474,7 @@
     "module": "Rattle.std.specs.System.Path",
     "path": "rattle/library/std/specs/System/Path.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "(xs ys : List Text) → is_eq (list_cmp component_order xs ys) ≡ true → xs ≡ ys",
     "names": [
       "std.List.List",
@@ -6302,6 +6499,7 @@
     "module": "Rattle.std.specs.System.Path",
     "path": "rattle/library/std/specs/System/Path.antt",
     "line": 67,
+    "licence": "Apache-2.0",
     "statement": "(x y : Text) → (is_eq (order x y) ≡ true) ↔ (components x ≡ components y)",
     "names": [
       "Rattle.std.specs.System.Path.Parts.Text",
@@ -6336,6 +6534,7 @@
     "module": "Rattle.std.specs.System.Path",
     "path": "rattle/library/std/specs/System/Path.antt",
     "line": 70,
+    "licence": "Apache-2.0",
     "statement": "(x y : Text) → is_eq (order x y) ≡ true → (state : State) → hash x state ≡ hash y state",
     "names": [
       "Rattle.core.specs.Traits.Hash.State",
@@ -6370,6 +6569,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 44,
+    "licence": "Apache-2.0",
     "statement": "(text : Text) (index byte : ℕ) → HasAt text index byte → text ≡ take index text ++ byte ∷ drop 1 (drop index text)",
     "names": [
       "std.List.++",
@@ -6405,6 +6605,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "(text : Text) (index : ℕ) → drop 1 (drop index text) ≡ drop (suc index) text",
     "names": [
       "Rattle.std.specs.System.Path.Parts.Text",
@@ -6437,6 +6638,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 59,
+    "licence": "Apache-2.0",
     "statement": "(path : Text) → (first : Text) × (rest : List Text) × (pieces path ≡ first ∷ rest)",
     "names": [
       "std.List.List",
@@ -6460,6 +6662,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 66,
+    "licence": "Apache-2.0",
     "statement": "(before after : Text) → pieces (before ++ 47 ∷ after) ≡ pieces before ++ pieces after",
     "names": [
       "std.List.++",
@@ -6482,6 +6685,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 73,
+    "licence": "Apache-2.0",
     "statement": "(piece : Text) → Lacks 47 piece → pieces piece ≡ [ piece ]",
     "names": [
       "Rattle.std.specs.System.Path.Parts.Lacks",
@@ -6503,6 +6707,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 77,
+    "licence": "Apache-2.0",
     "statement": "(front back : List Text) → unskipped (front ++ back) ≡ unskipped front ++ unskipped back",
     "names": [
       "std.List.++",
@@ -6525,6 +6730,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 81,
+    "licence": "Apache-2.0",
     "statement": "(before after : Text) → names (before ++ 47 ∷ after) ≡ names before ++ names after",
     "names": [
       "std.List.++",
@@ -6557,6 +6763,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 84,
+    "licence": "Apache-2.0",
     "statement": "(piece : Text) → Lacks 47 piece → names piece ≡ unskipped [ piece ]",
     "names": [
       "Rattle.std.specs.System.Path.Parts.Lacks",
@@ -6589,6 +6796,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 89,
+    "licence": "Apache-2.0",
     "statement": "(piece rest : Text) → Lacks 47 piece → is_skipped piece ≡ false → has_lead (piece ++ rest) ≡ false",
     "names": [
       "std.List.++",
@@ -6613,6 +6821,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 111,
+    "licence": "Apache-2.0",
     "statement": "(before after : Text) → has_lead (before ++ 47 ∷ after) ≡ false → has_lead before ≡ false",
     "names": [
       "std.List.++",
@@ -6636,6 +6845,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 139,
+    "licence": "Apache-2.0",
     "statement": "(first : ℕ) (before piece : Text) → has_lead (first ∷ before ++ 47 ∷ piece) ≡ true → has_lead (first ∷ before) ≡ true",
     "names": [
       "std.List.++",
@@ -6660,6 +6870,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 161,
+    "licence": "Apache-2.0",
     "statement": "(first : ℕ) (body : Text) → has_lead (first ∷ body) ≡ true → 0 < length body → Lacks 47 body → first ≡ 47",
     "names": [
       "Prim.Native.Nat.<",
@@ -6686,6 +6897,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 184,
+    "licence": "Apache-2.0",
     "statement": "(piece after : Text) → Lacks 47 piece → is_skipped piece ≡ true → names after ≡ [] → (after ≡ []) ⊎ (has_root after ≡ true) → names (piece ++ after) ≡ []",
     "names": [
       "std.List.++",
@@ -6722,6 +6934,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 205,
+    "licence": "Apache-2.0",
     "statement": "(front back : List Text) (one other : Text) → front ++ [ one ] ≡ back ++ [ other ] → (front ≡ back) × (one ≡ other)",
     "names": [
       "std.List.++",
@@ -6754,6 +6967,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 215,
+    "licence": "Apache-2.0",
     "statement": "(front one other : List Text) → front ++ one ≡ front ++ other → one ≡ other",
     "names": [
       "std.List.++",
@@ -6785,6 +6999,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 219,
+    "licence": "Apache-2.0",
     "statement": "(back one other : List Text) → one ++ back ≡ other ++ back → one ≡ other",
     "names": [
       "std.List.++",
@@ -6816,6 +7031,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 225,
+    "licence": "Apache-2.0",
     "statement": "(front : List Text) (last : Text) → ¬ ([] ≡ front ++ [ last ])",
     "names": [
       "std.List.++",
@@ -6848,6 +7064,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 229,
+    "licence": "Apache-2.0",
     "statement": "(front middle back : List Text) (one other : Text) → front ++ [ one ] ≡ middle ++ (back ++ [ other ]) → one ≡ other",
     "names": [
       "std.List.++",
@@ -6879,6 +7096,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 235,
+    "licence": "Apache-2.0",
     "statement": "(path before piece : Text) → path ≡ before ++ 47 ∷ piece → take (length path - length piece - 1) path ≡ before",
     "names": [
       "std.List.++",
@@ -6913,6 +7131,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 242,
+    "licence": "Apache-2.0",
     "statement": "(path : Text) (is_at_start : Bool) (before piece : Text) → IsLast path is_at_start before piece → (passed : Text) × (path ≡ before ++ passed)",
     "names": [
       "std.List.++",
@@ -6946,6 +7165,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 249,
+    "licence": "Apache-2.0",
     "statement": "(path : Text) (is_at_start : Bool) (before piece : Text) → IsLast path is_at_start before piece → is_skipped piece ≡ true → IsBare path is_at_start → ⊥",
     "names": [
       "std.Bool.Bool",
@@ -6971,6 +7191,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 260,
+    "licence": "Apache-2.0",
     "statement": "(path : Text) (is_at_start : Bool) (before piece after : Text) → IsLast path is_at_start before piece → is_skipped piece ≡ true → names after ≡ [] → (after ≡ []) ⊎ (has_root after ≡ true) ⊎ IsBare path is_at_start → (more : Text) × (path ++ after ≡ before ++ more) × (names more ≡ []) × ((more ≡ []) ⊎ (has_root more ≡ true) ⊎ IsBare before is_at_start)",
     "names": [
       "std.List.++",
@@ -7010,6 +7231,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 276,
+    "licence": "Apache-2.0",
     "statement": "(path : Text) (is_at_start : Bool) → IsBare path is_at_start → (is_at_start ≡ true) × (has_lead path ≡ true) → left_in path is_at_start ≡ [ take 1 path ]",
     "names": [
       "std.Bool.Bool",
@@ -7046,6 +7268,7 @@
     "module": "Rattle.std.specs.System.Path.Lemmas",
     "path": "rattle/library/std/specs/System/Path/Lemmas.antt",
     "line": 285,
+    "licence": "Apache-2.0",
     "statement": "(path : Text) (is_at_start : Bool) → IsBare path is_at_start → (is_at_start && has_lead path) ≡ false → left_in path is_at_start ≡ []",
     "names": [
       "std.Bool.&&",
@@ -7081,6 +7304,7 @@
     "module": "Rattle.std.specs.System.Path.Remaining",
     "path": "rattle/library/std/specs/System/Path/Remaining.antt",
     "line": 17,
+    "licence": "Apache-2.0",
     "statement": "{x : Text} {xs : List Text} → ¬ (xs ≡ x ∷ xs)",
     "names": [
       "std.List.List",
@@ -7113,6 +7337,7 @@
     "module": "Rattle.std.specs.System.Path.Remaining",
     "path": "rattle/library/std/specs/System/Path/Remaining.antt",
     "line": 20,
+    "licence": "Apache-2.0",
     "statement": "{x : Text} {xs : List Text} → ¬ (xs ≡ xs ++ [ x ])",
     "names": [
       "std.List.++",
@@ -7145,6 +7370,7 @@
     "module": "Rattle.std.specs.System.Path.Remaining",
     "path": "rattle/library/std/specs/System/Path/Remaining.antt",
     "line": 23,
+    "licence": "Apache-2.0",
     "statement": "(one other : Walking) → one.is_at_start ≡ other.is_at_start → one.rest ≡ other.rest → left one ≡ left other",
     "names": [
       "Rattle.std.specs.System.Path.Parts.Walking",

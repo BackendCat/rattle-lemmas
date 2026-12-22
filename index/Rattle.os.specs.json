@@ -6,6 +6,7 @@
     "module": "Rattle.os.specs.Lemmas.Lock.Basics",
     "path": "rattle/library/os/specs/Lemmas/Lock/Basics.antt",
     "line": 29,
+    "licence": "Apache-2.0",
     "statement": "{b : Bool} → true ≡ b → false ≡ b → ⊥",
     "names": [
       "std.Bool.Bool",
@@ -38,6 +39,7 @@
     "module": "Rattle.os.specs.Lemmas.Lock.Basics",
     "path": "rattle/library/os/specs/Lemmas/Lock/Basics.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → (true ≡ b) ⊎ (false ≡ b)",
     "names": [
       "std.Bool.Bool",
@@ -70,6 +72,7 @@
     "module": "Rattle.os.specs.Lemmas.Lock.Basics",
     "path": "rattle/library/os/specs/Lemmas/Lock/Basics.antt",
     "line": 40,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → type_size (int_type u32) ≡ 4",
     "names": [
       "RattleAssertions.Assertion.Resources",
@@ -103,6 +106,7 @@
     "module": "Rattle.os.specs.Lemmas.Lock.Basics",
     "path": "rattle/library/os/specs/Lemmas/Lock/Basics.antt",
     "line": 43,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {p : Pointer} {v : Value} {xs : Bytes} → Represents (int_type u32) p v xs → read_number S.declarations.target.endianness 4 xs ≡ some (number_of v)",
     "names": [
       "RattleLanguage.Bytes.Bytes",
@@ -142,6 +146,7 @@
     "module": "Rattle.os.specs.Lemmas.Lock.Basics",
     "path": "rattle/library/os/specs/Lemmas/Lock/Basics.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {p : Pointer} {v : Value} {xs : Bytes} → Represents (int_type u32) p v xs → is_some (read_number S.declarations.target.endianness 4 xs) ≡ true",
     "names": [
       "RattleLanguage.Bytes.Bytes",
@@ -181,6 +186,7 @@
     "module": "Rattle.os.specs.Lemmas.Lock.Basics",
     "path": "rattle/library/os/specs/Lemmas/Lock/Basics.antt",
     "line": 57,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {p : Pointer} {xs : Bytes} → Represents (int_type u32) p (a_u32 1) xs → ¬ (read_number S.declarations.target.endianness 4 xs ≡ some 0)",
     "names": [
       "RattleLanguage.Bytes.Bytes",
@@ -220,6 +226,7 @@
     "module": "Rattle.os.specs.Lemmas.Lock.QueueStart",
     "path": "rattle/library/os/specs/Lemmas/Lock/QueueStart.antt",
     "line": 47,
+    "licence": "Apache-2.0",
     "statement": "(q : Share) → (k : ℕ) × (q ≡ share_of k)",
     "names": [
       "RattleAssertions.Shares.Share",
@@ -242,6 +249,7 @@
     "module": "Rattle.os.specs.Lemmas.Lock.WordStart",
     "path": "rattle/library/os/specs/Lemmas/Lock/WordStart.antt",
     "line": 75,
+    "licence": "Apache-2.0",
     "statement": "(q : Share) → (n : ℕ) × (q ≡ share_at n)",
     "names": [
       "RattleAssertions.Shares.Share",

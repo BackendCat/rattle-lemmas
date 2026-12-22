@@ -6,6 +6,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → n N.≤ m → nat (m N.- n) ≡ nat m - nat n",
     "names": [
       "-",
@@ -39,6 +40,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → 0 N.< n → m N.% n ≡ 0 → nat (m N./ n) ≡ nat m / nat n",
     "names": [
       "/",
@@ -73,6 +75,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → int (pos n) ≡ nat n",
     "names": [
       "solver_examples.Casts.int",
@@ -105,6 +108,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 53,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → int (neg_suc n) ≡ neg (nat (suc n))",
     "names": [
       "solver_examples.Casts.int",
@@ -139,6 +143,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 56,
+    "licence": "Apache-2.0",
     "statement": "(a b : Z) → int (Int.add a b) ≡ int a + int b",
     "names": [
       "+",
@@ -171,6 +176,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 59,
+    "licence": "Apache-2.0",
     "statement": "(a b : Z) → int (Int.mul a b) ≡ int a * int b",
     "names": [
       "*",
@@ -203,6 +209,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 62,
+    "licence": "Apache-2.0",
     "statement": "(a : Z) → int (Int.neg a) ≡ neg (int a)",
     "names": [
       "Int.neg",
@@ -235,6 +242,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 65,
+    "licence": "Apache-2.0",
     "statement": "(a b : Z) → int (Int.sub a b) ≡ int a - int b",
     "names": [
       "-",
@@ -267,6 +275,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 68,
+    "licence": "Apache-2.0",
     "statement": "(a : Z) (n : ℕ) → int (Int.pow a n) ≡ int a ^ n",
     "names": [
       "Int.pow",
@@ -300,6 +309,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "(p q : Q) → rat (add_rat p q) ≡ rat p + rat q",
     "names": [
       "+",
@@ -332,6 +342,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 94,
+    "licence": "Apache-2.0",
     "statement": "(p q : Q) → rat (mul_rat p q) ≡ rat p * rat q",
     "names": [
       "*",
@@ -364,6 +375,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 97,
+    "licence": "Apache-2.0",
     "statement": "(p : Q) → rat (inv_rat p) ≡ recip (rat p)",
     "names": [
       "solver.Numbers.Q.Q",
@@ -396,6 +408,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 100,
+    "licence": "Apache-2.0",
     "statement": "(a : Z) → rat (int_rat a) ≡ int a",
     "names": [
       "solver.Numbers.Z.Z",
@@ -428,6 +441,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 114,
+    "licence": "Apache-2.0",
     "statement": "(x : R) (n : ℕ) → x ^ᶻ pos n ≡ x ^ n",
     "names": [
       "R",
@@ -461,6 +475,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 117,
+    "licence": "Apache-2.0",
     "statement": "(x : R) (n : ℕ) → x ^ᶻ neg_suc n ≡ recip (x ^ suc n)",
     "names": [
       "R",
@@ -496,6 +511,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 120,
+    "licence": "Apache-2.0",
     "statement": "(x : R) (a : Z) → x ^ᶻ Int.neg a ≡ recip (x ^ᶻ a)",
     "names": [
       "Int.neg",
@@ -529,6 +545,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 125,
+    "licence": "Apache-2.0",
     "statement": "{x : R} → x ≢ 𝟘 → (a : Z) → x ^ᶻ a ≢ 𝟘",
     "names": [
       "R",
@@ -561,6 +578,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 129,
+    "licence": "Apache-2.0",
     "statement": "{x : R} → x ≢ 𝟘 → (m n k : ℕ) → n N.- m ≡ k → x ^ᶻ Z.sub_nat m n k ≡ x ^ m * recip (x ^ n)",
     "names": [
       "*",
@@ -589,6 +607,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 140,
+    "licence": "Apache-2.0",
     "statement": "{x : R} → x ≢ 𝟘 → (a b : Z) → x ^ᶻ Int.add a b ≡ x ^ᶻ a * x ^ᶻ b",
     "names": [
       "*",
@@ -624,6 +643,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 146,
+    "licence": "Apache-2.0",
     "statement": "{x : R} → x ≢ 𝟘 → (a b : Z) → x ^ᶻ Int.sub a b ≡ x ^ᶻ a * recip (x ^ᶻ b)",
     "names": [
       "*",
@@ -660,6 +680,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 152,
+    "licence": "Apache-2.0",
     "statement": "(a b : Z) (n : ℕ) → int (Int.mul (Int.sub a (pos n)) (Int.add a (pos n))) + int (Int.pow b 2) ≡ int a ^ 2 - nat (n N.* n) + int b * int b",
     "names": [
       "*",
@@ -692,6 +713,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 157,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → n N.≤ m → nat ((m N.- n) N.* 2) + nat n ≡ nat 2 * nat m - nat n",
     "names": [
       "*",
@@ -718,6 +740,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 160,
+    "licence": "Apache-2.0",
     "statement": "(p : Q) (a : Z) → rat (mul_rat (add_rat p (int_rat a)) (inv_rat (int_rat (pos 2)))) ≡ rat p / nat 2 + int a / nat 2",
     "names": [
       "+",
@@ -748,6 +771,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 165,
+    "licence": "Apache-2.0",
     "statement": "(x : R) → x ≢ 𝟘 → x ^ᶻ Int.neg (pos 2) * x ^ 3 + x ^ᶻ neg_suc 0 ≡ x + 𝟙 / x",
     "names": [
       "*",
@@ -778,6 +802,7 @@
     "module": "solver_examples.Casts",
     "path": "antt/lib/solver/examples/src/Casts.antt",
     "line": 168,
+    "licence": "Apache-2.0",
     "statement": "(x : R) (a b : Z) → x ≢ 𝟘 → x ^ᶻ Int.add (Int.sub a b) (pos 1) * x ^ᶻ b ≡ x * x ^ᶻ a",
     "names": [
       "*",

@@ -6,6 +6,7 @@
     "module": "text.TextBytes",
     "path": "antt/lib/native-text/src/TextBytes.antt",
     "line": 22,
+    "licence": "Apache-2.0",
     "statement": "(c : Char) → code c < 0x110000",
     "names": [
       "0x110000",
@@ -37,6 +38,7 @@
     "module": "text.TextBytes",
     "path": "antt/lib/native-text/src/TextBytes.antt",
     "line": 26,
+    "licence": "Apache-2.0",
     "statement": "0xd800 ≤ 0x110000",
     "names": [
       "0x110000",
@@ -57,6 +59,7 @@
     "module": "text.TextBytes",
     "path": "antt/lib/native-text/src/TextBytes.antt",
     "line": 56,
+    "licence": "Apache-2.0",
     "statement": "(c : Char) → code c < 0x80 → encode_utf8 c ≡ code c ∷ᴸ []ᴸ",
     "names": [
       "0x80",
@@ -92,6 +95,7 @@
     "module": "text.TextBytes",
     "path": "antt/lib/native-text/src/TextBytes.antt",
     "line": 81,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n < m * 64 → n / 64 < m",
     "names": [
       "Prim.Native.Nat.*",
@@ -113,6 +117,7 @@
     "module": "text.TextBytes",
     "path": "antt/lib/native-text/src/TextBytes.antt",
     "line": 84,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n < 0x10000 → n / 64 / 64 < 16",
     "names": [
       "Prim.Native.Nat./",
@@ -134,6 +139,7 @@
     "module": "text.TextBytes",
     "path": "antt/lib/native-text/src/TextBytes.antt",
     "line": 87,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n < 0x110000 → n / 64 / 64 / 64 < 5",
     "names": [
       "Prim.Native.Nat./",
@@ -155,6 +161,7 @@
     "module": "text.TextBytes",
     "path": "antt/lib/native-text/src/TextBytes.antt",
     "line": 98,
+    "licence": "Apache-2.0",
     "statement": "(c : Char) → length (encode_utf8 c) ≡ len_utf8 c",
     "names": [
       "Prim.Native.Char.Char",
@@ -187,6 +194,7 @@
     "module": "text.TextBytes",
     "path": "antt/lib/native-text/src/TextBytes.antt",
     "line": 101,
+    "licence": "Apache-2.0",
     "statement": "(c : Char) (i : ℕ) → get_or (encode_utf8 c) i 0 < 256",
     "names": [
       "Prim.Native.Nat.<",
@@ -219,6 +227,7 @@
     "module": "text.TextBytes",
     "path": "antt/lib/native-text/src/TextBytes.antt",
     "line": 104,
+    "licence": "Apache-2.0",
     "statement": "(s : String) → length (bytes s) ≡ len s",
     "names": [
       "Prim.Native.String.String",
@@ -251,6 +260,7 @@
     "module": "text.TextBytes",
     "path": "antt/lib/native-text/src/TextBytes.antt",
     "line": 110,
+    "licence": "Apache-2.0",
     "statement": "(s t : String) → bytes (s ++ t) ≡ bytes s ++ᴸ bytes t",
     "names": [
       "Prim.Native.String.++",
@@ -283,6 +293,7 @@
     "module": "text.TextBytes",
     "path": "antt/lib/native-text/src/TextBytes.antt",
     "line": 117,
+    "licence": "Apache-2.0",
     "statement": "(s : String) (i : ℕ) → get_or (bytes s) i 0 < 256",
     "names": [
       "Prim.Native.Nat.<",
@@ -315,6 +326,7 @@
     "module": "text.TextBytes",
     "path": "antt/lib/native-text/src/TextBytes.antt",
     "line": 123,
+    "licence": "Apache-2.0",
     "statement": "(s : String) {b : ℕ} → Mem b (bytes s) → b < 256",
     "names": [
       "Prim.Native.Nat.<",
@@ -347,6 +359,7 @@
     "module": "text.TextBytes",
     "path": "antt/lib/native-text/src/TextBytes.antt",
     "line": 132,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → joined (n / 64) (continuation n) ≡ n",
     "names": [
       "Prim.Native.Nat./",
@@ -369,6 +382,7 @@
     "module": "text.TextBytes",
     "path": "antt/lib/native-text/src/TextBytes.antt",
     "line": 146,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) (l : List ℕ) → n / 64 < 32 → first_code (two_bytes n ++ᴸ l) ≡ (n, l)",
     "names": [
       "std.List.++",
@@ -394,6 +408,7 @@
     "module": "text.TextBytes",
     "path": "antt/lib/native-text/src/TextBytes.antt",
     "line": 149,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) (l : List ℕ) → n / 64 / 64 < 16 → first_code (three_bytes n ++ᴸ l) ≡ (n, l)",
     "names": [
       "std.List.++",
@@ -419,6 +434,7 @@
     "module": "text.TextBytes",
     "path": "antt/lib/native-text/src/TextBytes.antt",
     "line": 152,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) (l : List ℕ) → first_code (four_bytes n ++ᴸ l) ≡ (n, l)",
     "names": [
       "std.List.++",
@@ -442,6 +458,7 @@
     "module": "text.TextBytes",
     "path": "antt/lib/native-text/src/TextBytes.antt",
     "line": 157,
+    "licence": "Apache-2.0",
     "statement": "(n k : ℕ) (e l : List ℕ) → Form n e k → first_code (e ++ᴸ l) ≡ (n, l)",
     "names": [
       "std.List.++",
@@ -465,6 +482,7 @@
     "module": "text.TextBytes",
     "path": "antt/lib/native-text/src/TextBytes.antt",
     "line": 163,
+    "licence": "Apache-2.0",
     "statement": "(c : Char) (l : List ℕ) → first_code (encode_utf8 c ++ᴸ l) ≡ (code c, l)",
     "names": [
       "std.List.++",
@@ -490,6 +508,7 @@
     "module": "text.TextBytes",
     "path": "antt/lib/native-text/src/TextBytes.antt",
     "line": 167,
+    "licence": "Apache-2.0",
     "statement": "(c d : Char) (l m : List ℕ) → encode_utf8 c ++ᴸ l ≡ encode_utf8 d ++ᴸ m → (c ≡ d) × (l ≡ m)",
     "names": [
       "std.List.++",
@@ -524,6 +543,7 @@
     "module": "text.TextBytes",
     "path": "antt/lib/native-text/src/TextBytes.antt",
     "line": 173,
+    "licence": "Apache-2.0",
     "statement": "(s t : String) → bytes s ≡ bytes t → s ≡ t",
     "names": [
       "Prim.Native.String.String",
@@ -554,6 +574,7 @@
     "module": "text.TextBytes",
     "path": "antt/lib/native-text/src/TextBytes.antt",
     "line": 181,
+    "licence": "Apache-2.0",
     "statement": "bytes \"aλ€\" ≡ 0x61 ∷ᴸ 0xce ∷ᴸ 0xbb ∷ᴸ 0xe2 ∷ᴸ 0x82 ∷ᴸ 0xac ∷ᴸ []ᴸ",
     "names": [
       "\"aλ€\"",

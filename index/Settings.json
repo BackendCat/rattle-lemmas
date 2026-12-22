@@ -6,6 +6,7 @@
     "module": "solver.Settings",
     "path": "antt/lib/solver/src/Settings.antt",
     "line": 30,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} (n : ℕ) (x : A) → shut n x ≡ x",
     "names": [
       "shut",
@@ -36,6 +37,7 @@
     "module": "solver.Settings",
     "path": "antt/lib/solver/src/Settings.antt",
     "line": 56,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {R : Type ℓ} {C : Type 0} (A : Ring R) {K : Numbers C} (φ : Cast A.semiring K) (c : C) → φ.cast c ≡ A.neg A.semiring.𝟙 → (ρ : List R) (σ : List ℕ) (p : Poly C) → value φ ρ σ (Poly.times K c unit p) ≡ A.neg (value φ ρ σ p)",
     "names": [
       "solver.Algebra.Cast",

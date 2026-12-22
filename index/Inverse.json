@@ -6,6 +6,7 @@
     "module": "solver.Inverse",
     "path": "antt/lib/solver/src/Inverse.antt",
     "line": 130,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} (D : Semifield R) {K : Numbers C} (φ : Cast D.semiring K) (ρ : List R) (σ : List ℕ) → {x y : R} → x ≡ inv y → (e k : ℕ) → (x ^ e) ^ k ≡ inv ((y ^ e) ^ k)",
     "names": [
       "solver.Algebra.Cast",
@@ -31,6 +32,7 @@
     "module": "solver.Inverse",
     "path": "antt/lib/solver/src/Inverse.antt",
     "line": 134,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} (D : Semifield R) {K : Numbers C} (φ : Cast D.semiring K) (ρ : List R) (σ : List ℕ) → (n : ℕ) → mono φ ρ σ (under K n) ≡ inv (nat n)",
     "names": [
       "solver.Algebra.Cast",
@@ -58,6 +60,7 @@
     "module": "solver.Inverse",
     "path": "antt/lib/solver/src/Inverse.antt",
     "line": 138,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} (D : Semifield R) {K : Numbers C} (φ : Cast D.semiring K) (ρ : List R) (σ : List ℕ) → (l : List ℕ) → mono φ ρ σ (under_all K l) ≡ inv (nat (Poly.product N.numbers l))",
     "names": [
       "solver.Algebra.Cast",
@@ -87,6 +90,7 @@
     "module": "solver.Inverse",
     "path": "antt/lib/solver/src/Inverse.antt",
     "line": 145,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} (D : Semifield R) {K : Numbers C} (φ : Cast D.semiring K) (ρ : List R) (σ : List ℕ) → (n : ℕ) → mono φ ρ σ (under_all K (N.factors n)) ≡ inv (nat n)",
     "names": [
       "solver.Algebra.Cast",
@@ -115,6 +119,7 @@
     "module": "solver.Inverse",
     "path": "antt/lib/solver/src/Inverse.antt",
     "line": 148,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} (D : Semifield R) {K : Numbers C} (φ : Cast D.semiring K) (ρ : List R) (σ : List ℕ) → (over : C → Poly C) → ((c : C) → value φ ρ σ (over c) ≡ inv (φ.cast c)) → (k : C) (r p : Poly C) → value φ ρ σ (split K over k r p) ≡ inv (value φ ρ σ p)",
     "names": [
       "solver.Algebra.Cast",
@@ -142,6 +147,7 @@
     "module": "solver.Inverse",
     "path": "antt/lib/solver/src/Inverse.antt",
     "line": 165,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} (D : Semifield R) {K : Numbers C} (φ : Cast D.semiring K) (ρ : List R) (σ : List ℕ) → (number : C → Base C) (is-number : (c : C) → base φ ρ σ (number c) ≡ inv (φ.cast c)) → (b : Base C) → base φ ρ σ (flip K number b) ≡ inv (base φ ρ σ b)",
     "names": [
       "solver.Poly.Base",
@@ -169,6 +175,7 @@
     "module": "solver.Inverse",
     "path": "antt/lib/solver/src/Inverse.antt",
     "line": 171,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} (D : Semifield R) {K : Numbers C} (φ : Cast D.semiring K) (ρ : List R) (σ : List ℕ) → (number : C → Base C) (is-number : (c : C) → base φ ρ σ (number c) ≡ inv (φ.cast c)) → (m : Mono C) → value φ ρ σ (flip_mono K number m) ≡ inv (mono φ ρ σ m)",
     "names": [
       "solver.Poly.Base",
@@ -199,6 +206,7 @@
     "module": "solver.Inverse",
     "path": "antt/lib/solver/src/Inverse.antt",
     "line": 187,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} (D : Semifield R) {K : Numbers C} (φ : Cast D.semiring K) (ρ : List R) (σ : List ℕ) → (f : C → C) (cast-inv : (c : C) → φ.cast (f c) ≡ inv (φ.cast c)) (cast-ne-zero : (c : C) → ¬ Holds (K.is_zero c) → φ.cast c ≢ 𝟘) → (c : C) (p : Poly C) → value φ ρ σ (Poly.times K (f c) unit p) ≡ inv (φ.cast c) * value φ ρ σ p",
     "names": [
       "*",
@@ -232,6 +240,7 @@
     "module": "solver.Inverse",
     "path": "antt/lib/solver/src/Inverse.antt",
     "line": 225,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (one-ne-zero : F.ring.semiring.𝟙 ≢ F.ring.semiring.𝟘) (ρ : List R) (σ : List ℕ) → (c : Z) → value (φ F one-ne-zero ρ σ) ρ σ (reciprocal c) ≡ inv ((φ F one-ne-zero ρ σ).cast c)",
     "names": [
       ".cast",
@@ -260,6 +269,7 @@
     "module": "solver.Inverse",
     "path": "antt/lib/solver/src/Inverse.antt",
     "line": 234,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (one-ne-zero : F.ring.semiring.𝟙 ≢ F.ring.semiring.𝟘) (ρ : List R) (σ : List ℕ) → (c : Z) → base (φ F one-ne-zero ρ σ) ρ σ (turned c) ≡ inv ((φ F one-ne-zero ρ σ).cast c)",
     "names": [
       ".cast",
@@ -288,6 +298,7 @@
     "module": "solver.Inverse",
     "path": "antt/lib/solver/src/Inverse.antt",
     "line": 262,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (D : Semifield R) (ρ : List R) (σ : List ℕ) → (n : ℕ) → value (ψ D ρ σ) ρ σ (natural_reciprocal n) ≡ inv (nat n)",
     "names": [
       "std.List.List",

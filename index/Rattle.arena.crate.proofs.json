@@ -6,6 +6,7 @@
     "module": "Rattle.arena.crate.proofs.Bump",
     "path": "rattle/library/arena/proofs/Bump.antt",
     "line": 102,
+    "licence": "Apache-2.0",
     "statement": "(n align : ℕ) → n % align ≤ n × ((n - n % align) % align ≡ 0)",
     "names": [
       "Prim.Native.Nat.%",
@@ -29,6 +30,7 @@
     "module": "Rattle.arena.crate.proofs.Bump",
     "path": "rattle/library/arena/proofs/Bump.antt",
     "line": 109,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → {p : Pointer} {v : Value} {xs : Bytes} → Represents raw_pointer_type p v xs → read_number D.target.endianness (type_size raw_pointer_type) xs ≡ some (pointer_of v).address",
     "names": [
       ".address",
@@ -58,6 +60,7 @@
     "module": "Rattle.arena.crate.proofs.Bump",
     "path": "rattle/library/arena/proofs/Bump.antt",
     "line": 119,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (found : Option ℕ) → bind found (λ n. only_if (leb 0 n) (ptr (record { address = n; provenance = read_provenance (word_bytes D.target) xs }))) ≡ some v → found ≡ some (pointer_of v).address",
     "names": [
       ".address",
@@ -94,6 +97,7 @@
     "module": "Rattle.arena.crate.proofs.Bump",
     "path": "rattle/library/arena/proofs/Bump.antt",
     "line": 134,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (p : Pointer) → p.address < address_space D.target → bind ((layout_for raw_pointer_type).encode 0 (ptr p)) (read_number D.target.endianness (type_size raw_pointer_type)) ≡ some p.address",
     "names": [
       ".encode",
@@ -124,6 +128,7 @@
     "module": "Rattle.arena.crate.proofs.Falling",
     "path": "rattle/library/arena/proofs/Falling.antt",
     "line": 92,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → {p : Pointer} {v : Value} (m : Message) → Represents raw_pointer_type p v m.bytes → address_in m ≡ (pointer_of v).address",
     "names": [
       ".address",
@@ -151,6 +156,7 @@
     "module": "Rattle.arena.crate.proofs.Falling",
     "path": "rattle/library/arena/proofs/Falling.antt",
     "line": 100,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (V : View) (a : ℕ) (saw : V a ≡ true) (found : Message) → (n : ℕ) (passed older : List Message) → All (λ (m : Message). V m.access ≡ false) passed → AtMost a n (passed ++ found ∷ older) → address_in found ≤ n",
     "names": [
       "std.List.++",
@@ -182,6 +188,7 @@
     "module": "Rattle.arena.crate.proofs.Falling",
     "path": "rattle/library/arena/proofs/Falling.antt",
     "line": 110,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (V : View) (a : ℕ) (saw : V a ≡ true) (found : Message) → found.view ⊆ V → (passed older : List Message) → Falls (passed ++ found ∷ older) → (b : ℕ) × (V b ≡ true) × AtMost b (address_in found) (passed ++ found ∷ older)",
     "names": [
       "std.List.++",
@@ -213,6 +220,7 @@
     "module": "Rattle.arena.crate.proofs.Falling",
     "path": "rattle/library/arena/proofs/Falling.antt",
     "line": 122,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (m found : Message) (passed older : List Message) → Falls (m ∷ passed ++ found ∷ older) → is_claimed m.is_update passed ≡ true",
     "names": [
       "std.List.++",
@@ -239,6 +247,7 @@
     "module": "Rattle.arena.crate.proofs.Falling",
     "path": "rattle/library/arena/proofs/Falling.antt",
     "line": 142,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (γ : ℕ) → {V : View} {messages : List Message} (it : Position V messages) → (o : Option ℕ) → mean (falling γ messages) ∗ (ceiling γ) o at V ⊢ truth (IfSome o λ n. address_in it.found ≤ n)",
     "names": [
       "Rattle.arena.crate.proofs.Falling.IfSome",
@@ -274,6 +283,7 @@
     "module": "Rattle.arena.crate.proofs.Laws",
     "path": "rattle/library/arena/proofs/Laws.antt",
     "line": 326,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (value_of : Fields → Value) (X : Members {𝓁}) → (P : Name) (m : Model) (v : Value) → owned value_of X P m v ⇛ exists λ (z : (fields : Fields) × Model × (value_of fields ≡ v)). own P z.1 z.0.parent ∗ mean (fallocated P X.Extra (heap_of X z.1) z.0.start z.0.size 1)",
     "names": [
       "Rattle.arena.specs.Fields",
@@ -309,6 +319,7 @@
     "module": "Rattle.arena.crate.proofs.Laws",
     "path": "rattle/library/arena/proofs/Laws.antt",
     "line": 367,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (it : Defines types.Arena-head.id (arena_meaning S.declarations)) (c : Concrete) (X : Members {𝓁}) → (P : Name) (m : Model) (v : Value) → own (Arena it c X P) m v ⇛ exists λ (z : (fields : Fields) × Model × (arena_value c fields ≡ v)). own P z.1 z.0.parent ∗ mean (fallocated P X.Extra (heap_of X z.1) z.0.start z.0.size 1)",
     "names": [
       "Rattle.arena.crate.proofs.Laws.Arena",
@@ -349,6 +360,7 @@
     "module": "Rattle.arena.crate.proofs.Local.Laws",
     "path": "rattle/library/arena/proofs/Local/Laws.antt",
     "line": 230,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (it : Defines types.local-Arena-head.id (arena_meaning S.declarations)) (c : Concrete) (X : Members {𝓁}) → (P : Name) (a : Model) (parent : Value) (start : Pointer) (size : ℕ) (τ : Token) → DefinesLedger → τ.lifetime ⊑ life_of P → own P a parent ∗ mean (fallocated P X.Extra (heap_of X a) start size 1) ∗ alive τ ⇛ exists λ (z : (m : Model) × (atom : ℕ) × (σ : Token) × ((within atom σ).lifetime ⊑ (heap_from m).life)). mean (free_bytes (heap_from z.0).life start (offset_by start size)) ∗ (unfinished it c X) P z.0 (hollow it c X start size parent) z.1 z.2 τ ∗ alive (within z.1 z.2)",
     "names": [
       ".life",
@@ -400,6 +412,7 @@
     "module": "Rattle.arena.crate.proofs.Local.Laws",
     "path": "rattle/library/arena/proofs/Local/Laws.antt",
     "line": 282,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (it : Defines types.local-Arena-head.id (arena_meaning S.declarations)) (c : Concrete) (X : Members {𝓁}) → (P : Name) (m : Model) (v : Value) → own (Arena it c X P) m v ⇛ exists λ (cell : Value × Model). own (FreeCell (heap_from m).life) cell.1 cell.0 ∗ exists λ (z : (fields : Fields) × Model × (local_arena_value c cell.0 fields ≡ v)). own P z.1 z.0.parent ∗ mean (fallocated P X.Extra (heap_of X z.1) z.0.start z.0.size 1)",
     "names": [
       ".life",

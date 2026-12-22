@@ -1,5 +1,5 @@
 import { notice, renamed } from "./renames.mts";
-import type { Answer, Lemma, Source } from "./card.ts";
+import type { Answer, Lemma, Source, Upstream } from "./card.ts";
 import { normalizeQuery } from "./spelling.mts";
 import type { Hit, Query } from "./rank.mts";
 
@@ -15,11 +15,14 @@ export function example(card: Answer) {
     ...(unfold ? ["unfolding " + unfold] : []), [name, ...parameters, "=", proof].join(" ")].join("\n");
 }
 
+export function upstreamSource(card: Upstream): Source {
+  return { repo: "anthropics/rattle", commit: card.rattle, path: card.sourcePath ?? card.path,
+    line: card.line, licence: card.licence ?? null };
+}
+
 function sources(card: Lemma) {
   const list: Source[] = card.sources.map(({ repo, commit, path, line, licence }) => ({ repo, commit, path, line, licence }));
-  if ("path" in card) list.unshift({
-    repo: "anthropics/rattle", commit: card.rattle, path: card.path, line: card.line, licence: "Apache-2.0",
-  });
+  if ("path" in card) list.unshift(upstreamSource(card));
   return list;
 }
 

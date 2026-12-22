@@ -6,6 +6,7 @@
     "module": "solver_examples.Modules",
     "path": "antt/lib/solver/examples/src/Modules.antt",
     "line": 108,
+    "licence": "Apache-2.0",
     "statement": "{κ} {M : Type κ} (m : AddCommMonoid M) → (n : ℕ) (x : M) → nsmul (suc n) x ≡ nsmul n x + x",
     "names": [
       "+",
@@ -29,6 +30,7 @@
     "module": "solver_examples.Modules",
     "path": "antt/lib/solver/examples/src/Modules.antt",
     "line": 226,
+    "licence": "Apache-2.0",
     "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → (x : G) → x + neg x ≡ 𝟘",
     "names": [
       "+",
@@ -51,6 +53,7 @@
     "module": "solver_examples.Modules",
     "path": "antt/lib/solver/examples/src/Modules.antt",
     "line": 229,
+    "licence": "Apache-2.0",
     "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → (x : G) → neg (neg x) ≡ x",
     "names": [
       "AddCommGroup",
@@ -71,6 +74,7 @@
     "module": "solver_examples.Modules",
     "path": "antt/lib/solver/examples/src/Modules.antt",
     "line": 232,
+    "licence": "Apache-2.0",
     "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → (x y : G) → neg (x + y) ≡ neg x + neg y",
     "names": [
       "+",
@@ -92,6 +96,7 @@
     "module": "solver_examples.Modules",
     "path": "antt/lib/solver/examples/src/Modules.antt",
     "line": 236,
+    "licence": "Apache-2.0",
     "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → (n : ℕ) (x : G) → times g n (neg x) ≡ neg (times g n x)",
     "names": [
       "AddCommGroup",
@@ -114,6 +119,7 @@
     "module": "solver_examples.Modules",
     "path": "antt/lib/solver/examples/src/Modules.antt",
     "line": 240,
+    "licence": "Apache-2.0",
     "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → (n : ℕ) (x : G) → zsmul (Z.neg_nat n) x ≡ neg (times g n x)",
     "names": [
       "AddCommGroup",
@@ -138,6 +144,7 @@
     "module": "solver_examples.Modules",
     "path": "antt/lib/solver/examples/src/Modules.antt",
     "line": 244,
+    "licence": "Apache-2.0",
     "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → (m n k : ℕ) (x : G) → m ≡ k Nat.+ n → times g m x + neg (times g n x) ≡ times g k x",
     "names": [
       "+",
@@ -162,6 +169,7 @@
     "module": "solver_examples.Modules",
     "path": "antt/lib/solver/examples/src/Modules.antt",
     "line": 249,
+    "licence": "Apache-2.0",
     "statement": "{κ} {G : Type κ} (g : AddCommGroup G) → (m n k : ℕ) (x : G) → n Nat.- m ≡ k → zsmul (Z.sub_nat m n k) x ≡ times g m x + neg (times g n x)",
     "names": [
       "+",

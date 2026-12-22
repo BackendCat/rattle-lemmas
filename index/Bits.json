@@ -6,6 +6,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) → 0 < 2 ^ k",
     "names": [
       "Prim.Native.Nat.<",
@@ -58,6 +59,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 34,
+    "licence": "Apache-2.0",
     "statement": "(i j : ℕ) → i ≤ j → 2 ^ i ≤ 2 ^ j",
     "names": [
       "Prim.Native.Nat.^",
@@ -110,6 +112,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 37,
+    "licence": "Apache-2.0",
     "statement": "(i j : ℕ) → i < j → 2 ^ i < 2 ^ j",
     "names": [
       "Prim.Native.Nat.<",
@@ -258,6 +261,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "(n k w a : ℕ) → a < 2 ^ n → n + k ≤ w → a * 2 ^ k < 2 ^ w",
     "names": [
       "Prim.Native.Nat.*",
@@ -291,6 +295,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n < 2 ^ n",
     "names": [
       "Prim.Native.Nat.<",
@@ -321,6 +326,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "(n k : ℕ) → n / 2 ^ suc k ≡ n / 2 / 2 ^ k",
     "names": [
       "Prim.Native.Nat./",
@@ -343,6 +349,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "(n k : ℕ) → n * 2 ^ suc k ≡ n * 2 ^ k * 2",
     "names": [
       "Prim.Native.Nat.*",
@@ -365,6 +372,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 55,
+    "licence": "Apache-2.0",
     "statement": "(n c : ℕ) → n % (c * 2) ≡ n / 2 % c * 2 + n % 2",
     "names": [
       "Prim.Native.Nat.%",
@@ -388,6 +396,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "(n k : ℕ) → n % 2 ^ suc k ≡ n / 2 % 2 ^ k * 2 + n % 2",
     "names": [
       "Prim.Native.Nat.%",
@@ -413,6 +422,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 67,
+    "licence": "Apache-2.0",
     "statement": "(f n : ℕ) → n ≤ f → 0 < n → (2 ^ halvings f n ≤ n) × (n < 2 * 2 ^ halvings f n)",
     "names": [
       "Prim.Native.Nat.*",
@@ -437,6 +447,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 74,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → 0 < n → 2 ^ log2 n ≤ n",
     "names": [
       "Prim.Native.Nat.<",
@@ -469,6 +480,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 77,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n < 2 ^ suc (log2 n)",
     "names": [
       "Prim.Native.Nat.<",
@@ -501,6 +513,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 86,
+    "licence": "Apache-2.0",
     "statement": "(z : ℕ → ℕ) (f : ℕ → ℕ → ℕ) (rest : (b : ℕ) → z b ≡ z (b / 2) * 2 + f zero (b % 2)) → (n a b : ℕ) → a ≤ n → digits z f (suc n) a b ≡ digits z f n a b",
     "names": [
       "Prim.Native.Nat.%",
@@ -528,6 +541,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 93,
+    "licence": "Apache-2.0",
     "statement": "(z : ℕ → ℕ) (f : ℕ → ℕ → ℕ) (rest : (b : ℕ) → z b ≡ z (b / 2) * 2 + f zero (b % 2)) → (n a b : ℕ) → a ≤ n → digits z f n a b ≡ digits z f a a b",
     "names": [
       "Prim.Native.Nat.%",
@@ -554,6 +568,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 97,
+    "licence": "Apache-2.0",
     "statement": "(z : ℕ → ℕ) (f : ℕ → ℕ → ℕ) (rest : (b : ℕ) → z b ≡ z (b / 2) * 2 + f zero (b % 2)) → (a b : ℕ) → bitwise z f a b ≡ bitwise z f (a / 2) (b / 2) * 2 + f (a % 2) (b % 2)",
     "names": [
       "Prim.Native.Nat.%",
@@ -579,6 +594,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 102,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → bit_and a b ≡ bit_and (a / 2) (b / 2) * 2 + min (a % 2) (b % 2)",
     "names": [
       "Prim.Native.Nat.%",
@@ -614,6 +630,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 105,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → bit_or a b ≡ bit_or (a / 2) (b / 2) * 2 + max (a % 2) (b % 2)",
     "names": [
       "Prim.Native.Nat.%",
@@ -649,6 +666,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 108,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℕ) → x < 2 → y < 2 → differ x y ≡ (x + y) % 2",
     "names": [
       "Prim.Native.Nat.%",
@@ -672,6 +690,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 114,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → bit_xor a b ≡ bit_xor (a / 2) (b / 2) * 2 + (a % 2 + b % 2) % 2",
     "names": [
       "Prim.Native.Nat.%",
@@ -706,6 +725,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 121,
+    "licence": "Apache-2.0",
     "statement": "(op : ℕ → ℕ → ℕ) → ((a b : ℕ) → op a b / 2 ≡ op (a / 2) (b / 2)) → (k a b : ℕ) → op a b / 2 ^ k ≡ op (a / 2 ^ k) (b / 2 ^ k)",
     "names": [
       "Prim.Native.Nat./",
@@ -727,6 +747,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 131,
+    "licence": "Apache-2.0",
     "statement": "(k a b : ℕ) → bit_and a b / 2 ^ k ≡ bit_and (a / 2 ^ k) (b / 2 ^ k)",
     "names": [
       "Prim.Native.Nat./",
@@ -759,6 +780,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 134,
+    "licence": "Apache-2.0",
     "statement": "(k a b : ℕ) → bit_or a b / 2 ^ k ≡ bit_or (a / 2 ^ k) (b / 2 ^ k)",
     "names": [
       "Prim.Native.Nat./",
@@ -791,6 +813,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 137,
+    "licence": "Apache-2.0",
     "statement": "(k a b : ℕ) → bit_xor a b / 2 ^ k ≡ bit_xor (a / 2 ^ k) (b / 2 ^ k)",
     "names": [
       "Prim.Native.Nat./",
@@ -823,6 +846,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 144,
+    "licence": "Apache-2.0",
     "statement": "(w n : ℕ) → bit_not w n < 2 ^ w",
     "names": [
       "Prim.Native.Nat.<",
@@ -854,6 +878,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 147,
+    "licence": "Apache-2.0",
     "statement": "(w n : ℕ) → n < 2 ^ w → bit_not w n ≡ 2 ^ w - 1 - n",
     "names": [
       "Prim.Native.Nat.-",
@@ -887,6 +912,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 156,
+    "licence": "Apache-2.0",
     "statement": "(n i : ℕ) → test_bit n i ≡ eqb (n / 2 ^ i % 2) 1",
     "names": [
       "Prim.Native.Nat.%",
@@ -921,6 +947,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 160,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → test_bit n 0 ≡ eqb (n % 2) 1",
     "names": [
       "Prim.Native.Nat.%",
@@ -953,6 +980,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 164,
+    "licence": "Apache-2.0",
     "statement": "(n i : ℕ) → test_bit n (suc i) ≡ test_bit (n / 2) i",
     "names": [
       "Prim.Native.Nat./",
@@ -985,6 +1013,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 168,
+    "licence": "Apache-2.0",
     "statement": "(i : ℕ) → test_bit 0 i ≡ false",
     "names": [
       "std.Bool.false",
@@ -1016,6 +1045,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 172,
+    "licence": "Apache-2.0",
     "statement": "(i : ℕ) → test_bit 1 i ≡ eqb i 0",
     "names": [
       "native.Bool.eqb",
@@ -1047,6 +1077,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 177,
+    "licence": "Apache-2.0",
     "statement": "(w a b : ℕ) → a < 2 ^ w → b < 2 ^ w → ((i : ℕ) → i < w → test_bit a i ≡ test_bit b i) → a ≡ b",
     "names": [
       "Prim.Native.Nat.<",
@@ -1079,6 +1110,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 188,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → ((i : ℕ) → test_bit a i ≡ test_bit b i) → a ≡ b",
     "names": [
       "native.Bits.test_bit",
@@ -1109,6 +1141,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 193,
+    "licence": "Apache-2.0",
     "statement": "(a b i : ℕ) → test_bit (bit_and a b) i ≡ (test_bit a i && test_bit b i)",
     "names": [
       "std.Bool.&&",
@@ -1141,6 +1174,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 197,
+    "licence": "Apache-2.0",
     "statement": "(a b i : ℕ) → test_bit (bit_or a b) i ≡ (test_bit a i || test_bit b i)",
     "names": [
       "Prim.Native.Nat.bit_or",
@@ -1173,6 +1207,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 201,
+    "licence": "Apache-2.0",
     "statement": "(a b i : ℕ) → test_bit (bit_xor a b) i ≡ not (beq (test_bit a i) (test_bit b i))",
     "names": [
       "std.Bool.beq",
@@ -1206,6 +1241,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 206,
+    "licence": "Apache-2.0",
     "statement": "(k n i : ℕ) → test_bit (n / 2 ^ k) i ≡ test_bit n (k + i)",
     "names": [
       "Prim.Native.Nat.+",
@@ -1239,6 +1275,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 210,
+    "licence": "Apache-2.0",
     "statement": "(k n i : ℕ) → test_bit (n % 2 ^ k) i ≡ (ltb i k && test_bit n i)",
     "names": [
       "Prim.Native.Nat.%",
@@ -1273,6 +1310,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 217,
+    "licence": "Apache-2.0",
     "statement": "(k n i : ℕ) → test_bit (n * 2 ^ k) i ≡ (leb k i && test_bit n (i - k))",
     "names": [
       "std.Bool.&&",
@@ -1308,6 +1346,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 225,
+    "licence": "Apache-2.0",
     "statement": "(n i : ℕ) → test_bit (n / 2) i ≡ test_bit n (1 + i)",
     "names": [
       "Prim.Native.Nat.+",
@@ -1340,6 +1379,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 228,
+    "licence": "Apache-2.0",
     "statement": "(n i : ℕ) → test_bit (n % 2) i ≡ (ltb i 1 && test_bit n i)",
     "names": [
       "Prim.Native.Nat.%",
@@ -1373,6 +1413,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 231,
+    "licence": "Apache-2.0",
     "statement": "(n i : ℕ) → test_bit (n * 2) i ≡ (leb 1 i && test_bit n (i - 1))",
     "names": [
       "std.Bool.&&",
@@ -1407,6 +1448,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 234,
+    "licence": "Apache-2.0",
     "statement": "(k i : ℕ) → test_bit (2 ^ k) i ≡ eqb i k",
     "names": [
       "Prim.Native.Nat.^",
@@ -1439,6 +1481,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 239,
+    "licence": "Apache-2.0",
     "statement": "(w n i : ℕ) → n < 2 ^ w → test_bit (2 ^ w - 1 - n) i ≡ (ltb i w && not (test_bit n i))",
     "names": [
       "std.Bool.&&",
@@ -1465,6 +1508,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 246,
+    "licence": "Apache-2.0",
     "statement": "(w n i : ℕ) → test_bit (bit_not w n) i ≡ (ltb i w && not (test_bit n i))",
     "names": [
       "std.Bool.&&",
@@ -1499,6 +1543,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 250,
+    "licence": "Apache-2.0",
     "statement": "(k i : ℕ) → test_bit (2 ^ k - 1) i ≡ ltb i k",
     "names": [
       "Prim.Native.Nat.-",
@@ -1532,6 +1577,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 256,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) (m n i : ℕ) → test_bit (cond b m n) i ≡ cond b (test_bit m i) (test_bit n i)",
     "names": [
       "std.Bool.Bool",
@@ -1564,6 +1610,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 261,
+    "licence": "Apache-2.0",
     "statement": "(k n i : ℕ) → n < 2 ^ k → k ≤ i → test_bit n i ≡ false",
     "names": [
       "Prim.Native.Nat.<",
@@ -1598,6 +1645,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 266,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → bit_and n 1 ≡ cond (test_bit n 0) 1 0",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -1630,6 +1678,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 271,
+    "licence": "Apache-2.0",
     "statement": "(k n : ℕ) → bit_and n (2 ^ k) ≡ cond (test_bit n k) (2 ^ k) 0",
     "names": [
       "Prim.Native.Nat.^",
@@ -1663,6 +1712,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 284,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) → bit_and 0 a ≡ 0",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -1693,6 +1743,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 287,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) → bit_or 0 a ≡ a",
     "names": [
       "Prim.Native.Nat.bit_or",
@@ -1723,6 +1774,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 290,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) → bit_xor 0 a ≡ a",
     "names": [
       "Prim.Native.Nat.bit_xor",
@@ -1753,6 +1805,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 293,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → bit_and a b ≡ bit_and b a",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -1783,6 +1836,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 296,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → bit_or a b ≡ bit_or b a",
     "names": [
       "Prim.Native.Nat.bit_or",
@@ -1813,6 +1867,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 299,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → bit_xor a b ≡ bit_xor b a",
     "names": [
       "Prim.Native.Nat.bit_xor",
@@ -1843,6 +1898,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 302,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) → bit_and a 0 ≡ 0",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -1873,6 +1929,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 305,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) → bit_or a 0 ≡ a",
     "names": [
       "Prim.Native.Nat.bit_or",
@@ -1903,6 +1960,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 308,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) → bit_xor a 0 ≡ a",
     "names": [
       "Prim.Native.Nat.bit_xor",
@@ -1933,6 +1991,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 311,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) → bit_and a a ≡ a",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -1963,6 +2022,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 314,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) → bit_or a a ≡ a",
     "names": [
       "Prim.Native.Nat.bit_or",
@@ -1993,6 +2053,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 317,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) → bit_xor a a ≡ 0",
     "names": [
       "Prim.Native.Nat.bit_xor",
@@ -2023,6 +2084,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 320,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → bit_and (bit_and a b) c ≡ bit_and a (bit_and b c)",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -2053,6 +2115,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 323,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → bit_or (bit_or a b) c ≡ bit_or a (bit_or b c)",
     "names": [
       "Prim.Native.Nat.bit_or",
@@ -2083,6 +2146,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 326,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → bit_xor (bit_xor a b) c ≡ bit_xor a (bit_xor b c)",
     "names": [
       "Prim.Native.Nat.bit_xor",
@@ -2113,6 +2177,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 329,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → bit_and a (bit_and b c) ≡ bit_and b (bit_and a c)",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -2143,6 +2208,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 332,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → bit_or a (bit_or b c) ≡ bit_or b (bit_or a c)",
     "names": [
       "Prim.Native.Nat.bit_or",
@@ -2173,6 +2239,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 335,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → bit_xor a (bit_xor b c) ≡ bit_xor b (bit_xor a c)",
     "names": [
       "Prim.Native.Nat.bit_xor",
@@ -2203,6 +2270,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 338,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → bit_xor a (bit_xor a b) ≡ b",
     "names": [
       "Prim.Native.Nat.bit_xor",
@@ -2288,6 +2356,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 341,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → bit_xor (bit_xor a b) b ≡ a",
     "names": [
       "Prim.Native.Nat.bit_xor",
@@ -2318,6 +2387,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 344,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → (bit_xor a b ≡ 0) ↔ (a ≡ b)",
     "names": [
       "Prim.Native.Nat.bit_xor",
@@ -2432,6 +2502,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 349,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → bit_and a (bit_or b c) ≡ bit_or (bit_and a b) (bit_and a c)",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -2463,6 +2534,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 353,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → bit_and (bit_or a b) c ≡ bit_or (bit_and a c) (bit_and b c)",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -2494,6 +2566,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 357,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → bit_and a (bit_xor b c) ≡ bit_xor (bit_and a b) (bit_and a c)",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -2525,6 +2598,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 361,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → bit_and (bit_xor a b) c ≡ bit_xor (bit_and a c) (bit_and b c)",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -2556,6 +2630,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 365,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → bit_or a (bit_and b c) ≡ bit_and (bit_or a b) (bit_or a c)",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -2587,6 +2662,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 369,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → bit_or (bit_and a b) c ≡ bit_and (bit_or a c) (bit_or b c)",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -2618,6 +2694,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 373,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → bit_and a (bit_or a b) ≡ a",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -2649,6 +2726,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 376,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → bit_or a (bit_and a b) ≡ a",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -2680,6 +2758,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 379,
+    "licence": "Apache-2.0",
     "statement": "(w n : ℕ) → bit_not w (bit_not w n) ≡ n % 2 ^ w",
     "names": [
       "Prim.Native.Nat.%",
@@ -2712,6 +2791,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 382,
+    "licence": "Apache-2.0",
     "statement": "(w a b : ℕ) → bit_not w (bit_and a b) ≡ bit_or (bit_not w a) (bit_not w b)",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -2744,6 +2824,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 385,
+    "licence": "Apache-2.0",
     "statement": "(w a b : ℕ) → bit_not w (bit_or a b) ≡ bit_and (bit_not w a) (bit_not w b)",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -2776,6 +2857,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 389,
+    "licence": "Apache-2.0",
     "statement": "(k a b : ℕ) → bit_and a b % 2 ^ k ≡ bit_and (a % 2 ^ k) (b % 2 ^ k)",
     "names": [
       "Prim.Native.Nat.%",
@@ -2808,6 +2890,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 392,
+    "licence": "Apache-2.0",
     "statement": "(k a b : ℕ) → bit_or a b % 2 ^ k ≡ bit_or (a % 2 ^ k) (b % 2 ^ k)",
     "names": [
       "Prim.Native.Nat.%",
@@ -2840,6 +2923,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 395,
+    "licence": "Apache-2.0",
     "statement": "(k a b : ℕ) → bit_xor a b % 2 ^ k ≡ bit_xor (a % 2 ^ k) (b % 2 ^ k)",
     "names": [
       "Prim.Native.Nat.%",
@@ -2872,6 +2956,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 398,
+    "licence": "Apache-2.0",
     "statement": "(k a b : ℕ) → bit_and a b * 2 ^ k ≡ bit_and (a * 2 ^ k) (b * 2 ^ k)",
     "names": [
       "Prim.Native.Nat.*",
@@ -2904,6 +2989,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 401,
+    "licence": "Apache-2.0",
     "statement": "(k a b : ℕ) → bit_or a b * 2 ^ k ≡ bit_or (a * 2 ^ k) (b * 2 ^ k)",
     "names": [
       "Prim.Native.Nat.*",
@@ -2936,6 +3022,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 404,
+    "licence": "Apache-2.0",
     "statement": "(k a b : ℕ) → bit_xor a b * 2 ^ k ≡ bit_xor (a * 2 ^ k) (b * 2 ^ k)",
     "names": [
       "Prim.Native.Nat.*",
@@ -2968,6 +3055,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 409,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → bit_or a b + bit_and a b ≡ a + b",
     "names": [
       "Prim.Native.Nat.+",
@@ -3000,6 +3088,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 415,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → bit_xor a b + 2 * bit_and a b ≡ a + b",
     "names": [
       "Prim.Native.Nat.*",
@@ -3033,6 +3122,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 421,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → bit_and a b ≤ a",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -3157,6 +3247,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 426,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → bit_and a b ≤ b",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -3202,6 +3293,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 429,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → a ≤ bit_or a b",
     "names": [
       "Prim.Native.Nat.bit_or",
@@ -3232,6 +3324,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 432,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → b ≤ bit_or a b",
     "names": [
       "Prim.Native.Nat.bit_or",
@@ -3262,6 +3355,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 435,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → bit_xor a b ≤ bit_or a b",
     "names": [
       "Prim.Native.Nat.bit_or",
@@ -3293,6 +3387,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 438,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → (bit_or a b ≡ 0) ↔ ((a ≡ 0) × (b ≡ 0))",
     "names": [
       "Prim.Native.Nat.bit_or",
@@ -3340,6 +3435,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 441,
+    "licence": "Apache-2.0",
     "statement": "(k a b : ℕ) → a < 2 ^ k → b < 2 ^ k → bit_or a b < 2 ^ k",
     "names": [
       "Prim.Native.Nat.<",
@@ -3371,6 +3467,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 446,
+    "licence": "Apache-2.0",
     "statement": "(k a b : ℕ) → a < 2 ^ k → b < 2 ^ k → bit_xor a b < 2 ^ k",
     "names": [
       "Prim.Native.Nat.<",
@@ -3402,6 +3499,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 450,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → bit_and a b ≡ 0 → bit_or a b ≡ a + b",
     "names": [
       "Prim.Native.Nat.+",
@@ -3434,6 +3532,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 453,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → bit_and a b ≡ 0 → bit_xor a b ≡ a + b",
     "names": [
       "Prim.Native.Nat.+",
@@ -3466,6 +3565,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 459,
+    "licence": "Apache-2.0",
     "statement": "(k n : ℕ) → bit_and n (2 ^ k - 1) ≡ n % 2 ^ k",
     "names": [
       "Prim.Native.Nat.%",
@@ -3739,6 +3839,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 463,
+    "licence": "Apache-2.0",
     "statement": "(w n : ℕ) → bit_xor (n % 2 ^ w) (2 ^ w - 1) ≡ bit_not w n",
     "names": [
       "Prim.Native.Nat.%",
@@ -3773,6 +3874,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 467,
+    "licence": "Apache-2.0",
     "statement": "(w n m : ℕ) → bit_and n (bit_not w m) + bit_and n m % 2 ^ w ≡ n % 2 ^ w",
     "names": [
       "Prim.Native.Nat.%",
@@ -3807,6 +3909,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 473,
+    "licence": "Apache-2.0",
     "statement": "(w k n : ℕ) → n < 2 ^ w → bit_and n (bit_not w (2 ^ k - 1)) ≡ n / 2 ^ k * 2 ^ k",
     "names": [
       "Prim.Native.Nat.*",
@@ -3843,6 +3946,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 479,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → bit_and a c ≡ 0 → bit_and b c ≡ 0 → bit_and (bit_or a b) c ≡ 0",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -3874,6 +3978,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 484,
+    "licence": "Apache-2.0",
     "statement": "(k a b : ℕ) → a % 2 ^ k ≡ 0 → b < 2 ^ k → bit_and a b ≡ 0",
     "names": [
       "Prim.Native.Nat.%",
@@ -3907,6 +4012,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 492,
+    "licence": "Apache-2.0",
     "statement": "(k a b : ℕ) → b < 2 ^ k → bit_and (a * 2 ^ k) b ≡ 0",
     "names": [
       "Prim.Native.Nat.*",
@@ -3940,6 +4046,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 495,
+    "licence": "Apache-2.0",
     "statement": "(k a b : ℕ) → b < 2 ^ k → bit_and (2 ^ k * a) b ≡ 0",
     "names": [
       "Prim.Native.Nat.*",
@@ -3973,6 +4080,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 500,
+    "licence": "Apache-2.0",
     "statement": "(k a b : ℕ) → b < 2 ^ k → bit_or (a * 2 ^ k) b ≡ a * 2 ^ k + b",
     "names": [
       "Prim.Native.Nat.*",
@@ -4007,6 +4115,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 503,
+    "licence": "Apache-2.0",
     "statement": "(k a b : ℕ) → b < 2 ^ k → bit_xor (a * 2 ^ k) b ≡ a * 2 ^ k + b",
     "names": [
       "Prim.Native.Nat.*",
@@ -4041,6 +4150,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 506,
+    "licence": "Apache-2.0",
     "statement": "(k a b i : ℕ) → i < k → test_bit (a * 2 ^ k + b) i ≡ test_bit b i",
     "names": [
       "Prim.Native.Nat.*",
@@ -4075,6 +4185,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 511,
+    "licence": "Apache-2.0",
     "statement": "(k a b i : ℕ) → b < 2 ^ k → k ≤ i → test_bit (a * 2 ^ k + b) i ≡ test_bit a (i - k)",
     "names": [
       "Prim.Native.Nat.*",
@@ -4111,6 +4222,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 527,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n % 2 < 1 → lowest_bit n ≡ lowest_bit (n / 2) * 2",
     "names": [
       "Prim.Native.Nat.%",
@@ -4135,6 +4247,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 532,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → 1 ≤ n % 2 → lowest_bit n ≡ 1",
     "names": [
       "Prim.Native.Nat.%",
@@ -4157,6 +4270,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 537,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → bit_and n (m * 2) ≡ bit_and (n / 2) m * 2",
     "names": [
       "Prim.Native.Nat.*",
@@ -4179,6 +4293,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 542,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → bit_and n m ≡ bit_and n (bit_and m (m + 1)) + n % lowest_bit (m + 1)",
     "names": [
       "Prim.Native.Nat.%",
@@ -4202,6 +4317,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 565,
+    "licence": "Apache-2.0",
     "statement": "(n c : ℕ) → 0 < c → bit_and c (c - 1) ≡ 0 → bit_and n (c - 1) ≡ n % c",
     "names": [
       "Prim.Native.Nat.%",
@@ -4235,6 +4351,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 573,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → bit_and n m + n % lowest_bit m ≡ bit_and n (bit_and m (m + lowest_bit m)) + n % lowest_bit (m + lowest_bit m)",
     "names": [
       "Prim.Native.Nat.%",
@@ -4268,6 +4385,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 598,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → bit_and n (suc m) + n % lowest_bit (suc m) ≡ bit_and n (bit_and (suc m) (suc m + lowest_bit (suc m))) + n % lowest_bit (suc m + lowest_bit (suc m))",
     "names": [
       "Prim.Native.Nat.%",
@@ -4302,6 +4420,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 604,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → bit_and (suc m) n + n % lowest_bit (suc m) ≡ bit_and n (bit_and (suc m) (suc m + lowest_bit (suc m))) + n % lowest_bit (suc m + lowest_bit (suc m))",
     "names": [
       "Prim.Native.Nat.%",
@@ -4336,6 +4455,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 611,
+    "licence": "Apache-2.0",
     "statement": "(a m b : ℕ) → b < lowest_bit m → bit_and (a * m) b ≡ 0",
     "names": [
       "Prim.Native.Nat.*",
@@ -4369,6 +4489,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 627,
+    "licence": "Apache-2.0",
     "statement": "(a m b : ℕ) → b < lowest_bit (suc m) → bit_and (a * suc m) b ≡ 0",
     "names": [
       "Prim.Native.Nat.*",
@@ -4403,6 +4524,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 630,
+    "licence": "Apache-2.0",
     "statement": "(m a b : ℕ) → b < lowest_bit (suc m) → bit_and (suc m * a) b ≡ 0",
     "names": [
       "Prim.Native.Nat.*",
@@ -4437,6 +4559,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 643,
+    "licence": "Apache-2.0",
     "statement": "(x : ℕ) → bit_and x 255 ≡ x % 256",
     "names": [
       "Prim.Native.Nat.%",
@@ -4458,6 +4581,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 646,
+    "licence": "Apache-2.0",
     "statement": "(hi lo : ℕ) → lo < 256 → bit_and (bit_or (hi * 256) lo) 255 ≡ lo",
     "names": [
       "Prim.Native.Nat.*",
@@ -4481,6 +4605,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 649,
+    "licence": "Apache-2.0",
     "statement": "(b : ℕ) → b < 64 → bit_or 0x80 b ≡ 128 + b",
     "names": [
       "Prim.Native.Nat.+",
@@ -4504,6 +4629,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 652,
+    "licence": "Apache-2.0",
     "statement": "(b : ℕ) → test_bit (bit_and b (bit_not 8 0x10)) 4 ≡ false",
     "names": [
       "0x10",
@@ -4528,6 +4654,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 656,
+    "licence": "Apache-2.0",
     "statement": "(x : ℕ) → x < 256 → bit_or (x * 8 % 256) (x / 32) ≡ x * 8 % 256 + x / 32",
     "names": [
       "Prim.Native.Nat.%",
@@ -4553,6 +4680,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 659,
+    "licence": "Apache-2.0",
     "statement": "(x y z : ℕ) → bit_xor y (bit_and (bit_xor x y) (bit_xor y z)) ≡ bit_xor (bit_xor (bit_and x y) (bit_and x z)) (bit_and y z)",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -4574,6 +4702,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 664,
+    "licence": "Apache-2.0",
     "statement": "(x k i : ℕ) → i ≢ k → test_bit (bit_or x (2 ^ k)) i ≡ test_bit x i",
     "names": [
       "Prim.Native.Nat.^",
@@ -4597,6 +4726,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 668,
+    "licence": "Apache-2.0",
     "statement": "(w x at n v : ℕ) → at + n ≤ w → v < 2 ^ n → bit_or (bit_and x (bit_not w ((2 ^ n - 1) * 2 ^ at))) (v * 2 ^ at) / 2 ^ at % 2 ^ n ≡ v",
     "names": [
       "Prim.Native.Nat.%",
@@ -4627,6 +4757,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 676,
+    "licence": "Apache-2.0",
     "statement": "(x m k : ℕ) → bit_and x m ≡ 0 → bit_and k m ≡ k → bit_and x k ≡ 0",
     "names": [
       "Prim.Native.Nat.bit_and",
@@ -4647,6 +4778,7 @@
     "module": "native.Bits",
     "path": "antt/lib/native/src/Bits.antt",
     "line": 680,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → bit_and (bit_xor a b / 16) (a / 16) ≡ bit_and a (bit_xor a b) / 16",
     "names": [
       "Prim.Native.Nat./",

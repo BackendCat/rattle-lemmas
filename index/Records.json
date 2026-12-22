@@ -6,6 +6,7 @@
     "module": "solver.Records",
     "path": "antt/lib/solver/src/Records.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (S : Semiring R) (dec : (x : R) → Dec (x ≡ S.𝟘)) (mul-recip : (x : R) → x ≢ S.𝟘 → S.◌*◌ x (S.recip x) ≡ S.𝟙) (recip-zero : S.recip S.𝟘 ≡ S.𝟘) → (x y : R) → x ≢ 𝟘 → x * (recip x * y) ≡ y",
     "names": [
       "*",
@@ -30,6 +31,7 @@
     "module": "solver.Records",
     "path": "antt/lib/solver/src/Records.antt",
     "line": 57,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (S : Semiring R) (dec : (x : R) → Dec (x ≡ S.𝟘)) (mul-recip : (x : R) → x ≢ S.𝟘 → S.◌*◌ x (S.recip x) ≡ S.𝟙) (recip-zero : S.recip S.𝟘 ≡ S.𝟘) → (x y : R) → x ≢ 𝟘 → x * y ≡ 𝟙 → recip x ≡ y",
     "names": [
       "*",
@@ -55,6 +57,7 @@
     "module": "solver.Records",
     "path": "antt/lib/solver/src/Records.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (S : Semiring R) (dec : (x : R) → Dec (x ≡ S.𝟘)) (mul-recip : (x : R) → x ≢ S.𝟘 → S.◌*◌ x (S.recip x) ≡ S.𝟙) (recip-zero : S.recip S.𝟘 ≡ S.𝟘) → {x : R} → x ≡ 𝟘 → recip x ≡ 𝟘",
     "names": [
       "Dec",
@@ -78,6 +81,7 @@
     "module": "solver.Records",
     "path": "antt/lib/solver/src/Records.antt",
     "line": 67,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (S : Semiring R) (dec : (x : R) → Dec (x ≡ S.𝟘)) (mul-recip : (x : R) → x ≢ S.𝟘 → S.◌*◌ x (S.recip x) ≡ S.𝟙) (recip-zero : S.recip S.𝟘 ≡ S.𝟘) → Dec (x ≡ 𝟘) → Dec (y ≡ 𝟘) → recip (x * y) ≡ recip x * recip y",
     "names": [
       "*",
@@ -104,6 +108,7 @@
     "module": "solver.Records",
     "path": "antt/lib/solver/src/Records.antt",
     "line": 88,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (S : Semiring R) (dec : (x : R) → Dec (x ≡ S.𝟘)) (mul-recip : (x : R) → x ≢ S.𝟘 → S.◌*◌ x (S.recip x) ≡ S.𝟙) (recip-zero : S.recip S.𝟘 ≡ S.𝟘) → Dec (x ≡ 𝟘) → recip (recip x) ≡ x",
     "names": [
       "Dec",

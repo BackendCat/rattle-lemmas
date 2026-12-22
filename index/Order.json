@@ -6,6 +6,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 314,
+    "licence": "Apache-2.0",
     "statement": "(p q : Point) → Holds (alike p q) → p ≡ q",
     "names": [
       "solver.Algebra.Holds",
@@ -27,6 +28,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 326,
+    "licence": "Apache-2.0",
     "statement": "(a b : Bool) → Holds (beq a b) → a ≡ b",
     "names": [
       "std.Bool.Bool",
@@ -48,6 +50,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 331,
+    "licence": "Apache-2.0",
     "statement": "(x y : Node) → Holds (alike_node x y) → x ≡ y",
     "names": [
       "solver.Algebra.Holds",
@@ -69,6 +72,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 380,
+    "licence": "Apache-2.0",
     "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (a b : A) → a ≈ b → a ≤ b × b ≤ a",
     "names": [
       "Order",
@@ -90,6 +94,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 384,
+    "licence": "Apache-2.0",
     "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → Holds kind.joins → (a b : A) → a ≤ O.join a b × b ≤ O.join a b",
     "names": [
       "solver.Algebra.Holds",
@@ -112,6 +117,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 387,
+    "licence": "Apache-2.0",
     "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → Holds kind.meets → (a b : A) → O.meet a b ≤ a × O.meet a b ≤ b",
     "names": [
       "solver.Algebra.Holds",
@@ -134,6 +140,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 390,
+    "licence": "Apache-2.0",
     "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → Holds (opens_join kind) → (a b c : A) → (¬ (c ≤ O.join a b)) ↔ (¬ (c ≤ a) × ¬ (c ≤ b))",
     "names": [
       "solver.Algebra.Holds",
@@ -159,6 +166,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 401,
+    "licence": "Apache-2.0",
     "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → Holds (opens_meet kind) → (a b c : A) → (¬ (O.meet a b ≤ c)) ↔ (¬ (a ≤ c) × ¬ (b ≤ c))",
     "names": [
       "solver.Algebra.Holds",
@@ -184,6 +192,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 436,
+    "licence": "Apache-2.0",
     "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (p q : Point) → Sound (R O π ν P) P (point O π p ≤ point O π q) (link kind ν p q)",
     "names": [
       "std.List.List",
@@ -212,6 +221,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 449,
+    "licence": "Apache-2.0",
     "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (p q : Point) → Sound (R O π ν P) P (point O π p ≤ point O π q) (under kind ν p q)",
     "names": [
       "std.List.List",
@@ -240,6 +250,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 462,
+    "licence": "Apache-2.0",
     "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → Holds kind.meets → (x : A) (f : Point → Both) → ((r : Point) → Sound (R O π ν P) P (x ≤ point O π r) (f r)) → (q : Point) → Sound (R O π ν P) P (x ≤ point O π q) (each kind ν f q)",
     "names": [
       "solver.OrderSearch.Both",
@@ -271,6 +282,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 471,
+    "licence": "Apache-2.0",
     "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (p q : Point) → Sound (R O π ν P) P (point O π p ≤ point O π q) (at_most kind ν p q)",
     "names": [
       "std.List.List",
@@ -299,6 +311,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 489,
+    "licence": "Apache-2.0",
     "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (p q : Point) → Sound (R O π ν P) P (point O π p < point O π q) (strictly kind ν p q)",
     "names": [
       "<",
@@ -327,6 +340,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 498,
+    "licence": "Apache-2.0",
     "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (p q : Point) → Sound (R O π ν P) P (point O π p ≈ (point O) π q) (equal kind ν p q)",
     "names": [
       "std.List.List",
@@ -355,6 +369,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 518,
+    "licence": "Apache-2.0",
     "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (b : Bool) (p q : Point) → (Holds b → point O π p ≤ point O π q) → ¬ ¬ means (R O π ν P) P (provided kind ν b p q)",
     "names": [
       "std.Bool.Bool",
@@ -386,6 +401,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 524,
+    "licence": "Apache-2.0",
     "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → {X Y : Type κ} → ¬ ¬ X → ¬ ¬ Y → ¬ ¬ (X × Y)",
     "names": [
       "std.List.List",
@@ -409,6 +425,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 527,
+    "licence": "Apache-2.0",
     "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (p : Point) → ¬ ¬ means (R O π ν P) P (parts kind ν p)",
     "names": [
       "std.List.List",
@@ -436,6 +453,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 536,
+    "licence": "Apache-2.0",
     "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (l : List Node) → ¬ ¬ means (R O π ν P) P (laws kind ν l)",
     "names": [
       "std.List.List",
@@ -462,6 +480,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 542,
+    "licence": "Apache-2.0",
     "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (f : ℕ → ℕ → ℕ → Rule) (p a b : Point) (r : List Rule) → ((m i j : ℕ) → node O π ν P m ≡ (false, p) → node O π ν P i ≡ (false, a) → node O π ν P j ≡ (false, b) → valid (R O π ν P) P (f m i j)) → All (valid (R O π ν P) P) r → All (valid (R O π ν P) P) (rule kind ν f p a b r)",
     "names": [
       "solver.OrderSearch.All",
@@ -493,6 +512,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 554,
+    "licence": "Apache-2.0",
     "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (p : Point) (r : List Rule) → All (valid (R O π ν P) P) r → All (valid (R O π ν P) P) (rule_of kind ν p r)",
     "names": [
       "solver.OrderSearch.All",
@@ -521,6 +541,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 576,
+    "licence": "Apache-2.0",
     "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (l : List Node) → All (valid (R O π ν P) P) (rules kind ν l)",
     "names": [
       "solver.OrderSearch.All",
@@ -547,6 +568,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 580,
+    "licence": "Apache-2.0",
     "statement": "{μ κ} {A : Type μ} (O : Order {μ, κ} A) → (π : List A) (ν : List Node) (P : ℕ → Type κ) → (t : Tree) → Holds (refutes (size ν) (rules kind ν ν) (Search.both (laws kind ν ν) t)) → ¬ means (R O π ν P) P t",
     "names": [
       "solver.Algebra.Holds",
@@ -579,6 +601,7 @@
     "module": "solver.Order",
     "path": "antt/lib/solver/src/Order.antt",
     "line": 697,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (π : List A) (ρ : List Ω) (τ : List (Type κ)) → (ν : List Node) → {γ} → (f g : Claims) → Holds (follows_at O.kind ν f g) → say {0} C π ρ τ f → ¬ ¬ (say {γ} C) π ρ τ g",
     "names": [
       "solver.Order.Claims",

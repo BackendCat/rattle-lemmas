@@ -5,7 +5,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 92,
+    "licence": "Apache-2.0",
     "statement": "IsNatHom Mathlibℕ Nativeℕ ℕ≃",
     "names": [
       "native.Str.IsNatHom",
@@ -36,7 +38,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 110,
+    "licence": "Apache-2.0",
     "statement": "Mathlibℕ ≡ Nativeℕ",
     "names": [
       "native.Nat.Mathlibℕ",
@@ -66,7 +70,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 366,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n + zero ≡ n",
     "names": [
       "Prim.Native.Nat.+",
@@ -97,7 +103,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 369,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n + suc m ≡ suc (n + m)",
     "names": [
       "Prim.Native.Nat.+",
@@ -128,7 +136,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 372,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n * zero ≡ zero",
     "names": [
       "Prim.Native.Nat.*",
@@ -159,7 +169,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 375,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n * suc m ≡ n * m + n",
     "names": [
       "Prim.Native.Nat.*",
@@ -191,7 +203,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 378,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n - zero ≡ n",
     "names": [
       "Prim.Native.Nat.-",
@@ -222,7 +236,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 381,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n - suc m ≡ pred (n - m)",
     "names": [
       "Prim.Native.Nat.-",
@@ -254,7 +270,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 384,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n ^ zero ≡ one",
     "names": [
       "Prim.Native.Nat.^",
@@ -286,7 +304,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 388,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n ^ suc m ≡ n ^ m * n",
     "names": [
       "Prim.Native.Nat.*",
@@ -318,7 +338,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 391,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) → min zero m ≡ zero",
     "names": [
       "Prim.Native.Nat.min",
@@ -349,7 +371,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 394,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) → max zero m ≡ m",
     "names": [
       "Prim.Native.Nat.max",
@@ -380,7 +404,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 397,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → max (suc n) (suc m) ≡ suc (max n m)",
     "names": [
       "Prim.Native.Nat.max",
@@ -411,7 +437,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 400,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → suc n ≢ zero",
     "names": [
       "Prim.Native.Nat.suc",
@@ -442,7 +470,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 403,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → zero + n ≡ n",
     "names": [
       "Prim.Native.Nat.+",
@@ -473,7 +503,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 406,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → suc n + m ≡ suc (n + m)",
     "names": [
       "Prim.Native.Nat.+",
@@ -504,7 +536,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 409,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → n + m + k ≡ n + (m + k)",
     "names": [
       "Prim.Native.Nat.+",
@@ -534,7 +568,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 412,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n + m ≡ m + n",
     "names": [
       "Prim.Native.Nat.+",
@@ -564,7 +600,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 415,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → n + (m + k) ≡ m + (n + k)",
     "names": [
       "Prim.Native.Nat.+",
@@ -594,7 +632,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 418,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → zero * n ≡ zero",
     "names": [
       "Prim.Native.Nat.*",
@@ -625,7 +665,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 421,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → suc n * m ≡ n * m + m",
     "names": [
       "Prim.Native.Nat.*",
@@ -657,7 +699,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 424,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n * m ≡ m * n",
     "names": [
       "Prim.Native.Nat.*",
@@ -687,7 +731,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 427,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n * one ≡ n",
     "names": [
       "Prim.Native.Nat.*",
@@ -718,7 +764,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 431,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → one * n ≡ n",
     "names": [
       "Prim.Native.Nat.*",
@@ -749,7 +797,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 435,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → n * (m + k) ≡ n * m + n * k",
     "names": [
       "Prim.Native.Nat.*",
@@ -780,7 +830,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 438,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → (n + m) * k ≡ n * k + m * k",
     "names": [
       "Prim.Native.Nat.*",
@@ -811,7 +863,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 441,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → n * m * k ≡ n * (m * k)",
     "names": [
       "Prim.Native.Nat.*",
@@ -856,7 +910,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 444,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → two * n ≡ n + n",
     "names": [
       "Prim.Native.Nat.*",
@@ -888,7 +944,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 448,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → n * (m * k) ≡ m * (n * k)",
     "names": [
       "Prim.Native.Nat.*",
@@ -918,7 +976,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 451,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → n * m * k ≡ n * k * m",
     "names": [
       "Prim.Native.Nat.*",
@@ -948,7 +1008,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 454,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → three * n ≡ n + n + n",
     "names": [
       "Prim.Native.Nat.*",
@@ -980,7 +1042,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 458,
+    "licence": "Apache-2.0",
     "statement": "IsSet ℕ",
     "names": [
       "IsSet",
@@ -1009,7 +1073,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 461,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → suc m ≡ suc n → m ≡ n",
     "names": [
       "Prim.Native.Nat.suc",
@@ -1039,7 +1105,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 464,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → suc n ≤ suc m → n ≤ m",
     "names": [
       "Prim.Native.Nat.suc",
@@ -1069,7 +1137,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 467,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → ¬ (suc n ≤ zero)",
     "names": [
       "Prim.Native.Nat.suc",
@@ -1101,7 +1171,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 470,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → (suc n ≤ suc m) ↔ (n ≤ m)",
     "names": [
       "Prim.Native.Nat.suc",
@@ -1132,7 +1204,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 473,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n ≤ n",
     "names": [
       "Prim.Native.Nat.ℕ",
@@ -1161,7 +1235,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 476,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≡ m → n ≤ m",
     "names": [
       "Prim.Native.Nat.ℕ",
@@ -1191,7 +1267,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 479,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → (n ≡ m) ⊎ (n < m)",
     "names": [
       "Prim.Native.Nat.<",
@@ -1223,7 +1301,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 482,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → n ≤ suc m",
     "names": [
       "Prim.Native.Nat.suc",
@@ -1253,7 +1333,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 485,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n ≤ suc n",
     "names": [
       "Prim.Native.Nat.suc",
@@ -1283,7 +1365,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 488,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → suc n ≤ m → n ≤ m",
     "names": [
       "Prim.Native.Nat.suc",
@@ -1313,7 +1397,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 491,
+    "licence": "Apache-2.0",
     "statement": "{n m k : ℕ} → n ≤ m → m ≤ k → n ≤ k",
     "names": [
       "Prim.Native.Nat.ℕ",
@@ -1342,7 +1428,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 494,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → m ≤ n → n ≡ m",
     "names": [
       "Prim.Native.Nat.ℕ",
@@ -1372,7 +1460,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 497,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n < suc n",
     "names": [
       "Prim.Native.Nat.<",
@@ -1402,7 +1492,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 500,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → zero < suc n",
     "names": [
       "Prim.Native.Nat.<",
@@ -1433,7 +1525,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 503,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → ¬ (suc n ≤ n)",
     "names": [
       "Prim.Native.Nat.suc",
@@ -1464,7 +1558,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 506,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → ¬ (n < n)",
     "names": [
       "Prim.Native.Nat.<",
@@ -1494,7 +1590,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 509,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n < m → n ≤ m",
     "names": [
       "Prim.Native.Nat.<",
@@ -1524,7 +1622,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 512,
+    "licence": "Apache-2.0",
     "statement": "{n m k : ℕ} → n < m → m ≤ k → n < k",
     "names": [
       "Prim.Native.Nat.<",
@@ -1554,7 +1654,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 515,
+    "licence": "Apache-2.0",
     "statement": "{n m k : ℕ} → n ≤ m → m < k → n < k",
     "names": [
       "Prim.Native.Nat.<",
@@ -1584,7 +1686,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 518,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → ¬ (n ≤ m) → m < n",
     "names": [
       "Prim.Native.Nat.<",
@@ -1615,7 +1719,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 521,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → m < n → ¬ (n ≤ m)",
     "names": [
       "Prim.Native.Nat.<",
@@ -1646,7 +1752,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 524,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → m ≤ n ∨₁ n ≤ m",
     "names": [
       "Prim.Native.Nat.ℕ",
@@ -1676,7 +1784,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 527,
+    "licence": "Apache-2.0",
     "statement": "(n k : ℕ) → n ≤ n + k",
     "names": [
       "Prim.Native.Nat.+",
@@ -1706,7 +1816,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 530,
+    "licence": "Apache-2.0",
     "statement": "(n k : ℕ) {m : ℕ} → n + k ≡ m → n ≤ m",
     "names": [
       "Prim.Native.Nat.+",
@@ -1737,7 +1849,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 533,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → (k : ℕ) × (n + k ≡ m)",
     "names": [
       "Prim.Native.Nat.+",
@@ -1769,7 +1883,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 536,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → n ≢ zero → zero < n",
     "names": [
       "Prim.Native.Nat.<",
@@ -1800,7 +1916,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 539,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → (one ≤ n) ↔ (n ≢ zero)",
     "names": [
       "Prim.Native.Nat.one",
@@ -1833,7 +1951,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 543,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → zero < n → suc (pred n) ≡ n",
     "names": [
       "Prim.Native.Nat.<",
@@ -1866,7 +1986,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 546,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → n ≢ zero → suc (pred n) ≡ n",
     "names": [
       "Prim.Native.Nat.pred",
@@ -1899,7 +2021,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 549,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → n + m + k ≡ n + k + m",
     "names": [
       "Prim.Native.Nat.+",
@@ -1929,7 +2053,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 552,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) {n k : ℕ} → n + m ≡ k + m → n ≡ k",
     "names": [
       "Prim.Native.Nat.+",
@@ -1959,7 +2085,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 555,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) {m k : ℕ} → n + m ≡ n + k → m ≡ k",
     "names": [
       "Prim.Native.Nat.+",
@@ -1989,7 +2117,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 558,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → zero < n → (m k : ℕ) → n * m ≡ n * k → m ≡ k",
     "names": [
       "Prim.Native.Nat.*",
@@ -2021,7 +2151,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 561,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) → zero < m → (n k : ℕ) → n * m ≡ k * m → n ≡ k",
     "names": [
       "Prim.Native.Nat.*",
@@ -2053,7 +2185,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 564,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → (n * m ≡ zero) ↔ ((n ≡ zero) ∨₁ (m ≡ zero))",
     "names": [
       "Prim.Native.Nat.*",
@@ -2086,7 +2220,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 567,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → suc n - suc m ≡ n - m",
     "names": [
       "Prim.Native.Nat.-",
@@ -2117,7 +2253,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 570,
+    "licence": "Apache-2.0",
     "statement": "{n k m : ℕ} → n ≤ k → k < n + m → k - n < m",
     "names": [
       "Prim.Native.Nat.+",
@@ -2149,7 +2287,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 573,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n - n ≡ zero",
     "names": [
       "Prim.Native.Nat.-",
@@ -2180,7 +2320,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 576,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → zero - n ≡ zero",
     "names": [
       "Prim.Native.Nat.-",
@@ -2211,7 +2353,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 579,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n + m - m ≡ n",
     "names": [
       "Prim.Native.Nat.+",
@@ -2242,7 +2386,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 582,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n + m - n ≡ m",
     "names": [
       "Prim.Native.Nat.+",
@@ -2273,7 +2419,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 585,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → n - m ≡ zero",
     "names": [
       "Prim.Native.Nat.-",
@@ -2305,7 +2453,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 588,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n - m ≡ zero → n ≤ m",
     "names": [
       "Prim.Native.Nat.-",
@@ -2337,7 +2487,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 591,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → (n - m ≡ zero) ↔ (n ≤ m)",
     "names": [
       "Prim.Native.Nat.-",
@@ -2370,7 +2522,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 594,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → m ≤ n → n - m + m ≡ n",
     "names": [
       "Prim.Native.Nat.+",
@@ -2402,7 +2556,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 597,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → m ≤ n → m + (n - m) ≡ n",
     "names": [
       "Prim.Native.Nat.+",
@@ -2449,7 +2605,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 600,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → n - (m + k) ≡ n - m - k",
     "names": [
       "Prim.Native.Nat.+",
@@ -2480,7 +2638,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 603,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → n - m - k ≡ n - k - m",
     "names": [
       "Prim.Native.Nat.-",
@@ -2510,7 +2670,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 606,
+    "licence": "Apache-2.0",
     "statement": "{m k : ℕ} → k ≤ m → (n : ℕ) → n + m - k ≡ n + (m - k)",
     "names": [
       "Prim.Native.Nat.+",
@@ -2542,7 +2704,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 609,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) {c : ℕ} → a + b ≡ c → a ≡ c - b",
     "names": [
       "Prim.Native.Nat.+",
@@ -2573,7 +2737,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 612,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → (zero < n - m) ↔ (m < n)",
     "names": [
       "Prim.Native.Nat.-",
@@ -2605,7 +2771,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 615,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n ^ suc m ≡ n * n ^ m",
     "names": [
       "Prim.Native.Nat.*",
@@ -2637,7 +2805,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 618,
+    "licence": "Apache-2.0",
     "statement": "(a m n : ℕ) → a ^ (m + n) ≡ a ^ m * a ^ n",
     "names": [
       "Prim.Native.Nat.*",
@@ -2669,7 +2839,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 621,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → two ^ suc n ≡ two ^ n + two ^ n",
     "names": [
       "Prim.Native.Nat.+",
@@ -2702,7 +2874,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 625,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → (m ≤ suc n) ↔ ((m ≤ n) ⊎ (m ≡ suc n))",
     "names": [
       "Prim.Native.Nat.suc",
@@ -2735,7 +2909,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 628,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n ≤ m + n",
     "names": [
       "Prim.Native.Nat.+",
@@ -2765,7 +2941,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 631,
+    "licence": "Apache-2.0",
     "statement": "{n m k : ℕ} → n < m → m < k → n < k",
     "names": [
       "Prim.Native.Nat.<",
@@ -2794,7 +2972,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 634,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℕ} → b < a → a ≢ b",
     "names": [
       "Prim.Native.Nat.<",
@@ -2824,7 +3004,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 637,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℕ} → a < b → a ≢ b",
     "names": [
       "Prim.Native.Nat.<",
@@ -2854,7 +3036,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 640,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n < m → n ≤ pred m",
     "names": [
       "Prim.Native.Nat.<",
@@ -2885,7 +3069,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 643,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n < pred m → suc n < m",
     "names": [
       "Prim.Native.Nat.<",
@@ -2916,7 +3102,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 646,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → pred n ≤ n",
     "names": [
       "Prim.Native.Nat.pred",
@@ -2946,7 +3134,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 649,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n - m ≤ n",
     "names": [
       "Prim.Native.Nat.-",
@@ -2976,7 +3166,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 652,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → pred n ≤ pred m",
     "names": [
       "Prim.Native.Nat.pred",
@@ -3006,7 +3198,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 655,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → (k : ℕ) → k - m ≤ k - n",
     "names": [
       "Prim.Native.Nat.-",
@@ -3036,7 +3230,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 658,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℕ} → a < b → b - one - a < b",
     "names": [
       "Prim.Native.Nat.-",
@@ -3067,7 +3263,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 662,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) {n m : ℕ} → (n + k ≤ m + k) ↔ (n ≤ m)",
     "names": [
       "Prim.Native.Nat.+",
@@ -3098,7 +3296,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 665,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) {n m : ℕ} → (n + k < m + k) ↔ (n < m)",
     "names": [
       "Prim.Native.Nat.+",
@@ -3129,7 +3329,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 668,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : ℕ} → a ≤ b → c ≤ d → a + c ≤ b + d",
     "names": [
       "Prim.Native.Nat.+",
@@ -3159,7 +3361,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 671,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : ℕ} → a < b → c ≤ d → a + c < b + d",
     "names": [
       "Prim.Native.Nat.+",
@@ -3190,7 +3394,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 674,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : ℕ} → a ≤ b → c < d → a + c < b + d",
     "names": [
       "Prim.Native.Nat.+",
@@ -3221,7 +3427,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 677,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → (zero < n + m) ↔ ((zero < n) ∨₁ (zero < m))",
     "names": [
       "Prim.Native.Nat.+",
@@ -3254,7 +3462,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 680,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℕ} → one ≤ a → one ≤ b → one ≤ a * b",
     "names": [
       "Prim.Native.Nat.*",
@@ -3285,7 +3495,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 684,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → zero < m → one ≤ m ^ n",
     "names": [
       "Prim.Native.Nat.<",
@@ -3318,7 +3530,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 688,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → min (suc n) (suc m) ≡ suc (min n m)",
     "names": [
       "Prim.Native.Nat.min",
@@ -3349,7 +3563,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 691,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → min n zero ≡ zero",
     "names": [
       "Prim.Native.Nat.min",
@@ -3380,7 +3596,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 694,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → min a b ≤ a",
     "names": [
       "Prim.Native.Nat.min",
@@ -3410,7 +3628,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 697,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → min a b ≤ b",
     "names": [
       "Prim.Native.Nat.min",
@@ -3440,7 +3660,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 700,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → a ≤ max a b",
     "names": [
       "Prim.Native.Nat.max",
@@ -3470,7 +3692,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 703,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → b ≤ max a b",
     "names": [
       "Prim.Native.Nat.max",
@@ -3500,7 +3724,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 706,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → min a b ≡ min b a",
     "names": [
       "Prim.Native.Nat.min",
@@ -3530,7 +3756,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 709,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → max a b ≡ max b a",
     "names": [
       "Prim.Native.Nat.max",
@@ -3560,7 +3788,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 712,
+    "licence": "Apache-2.0",
     "statement": "{k a b : ℕ} → k ≤ a → k ≤ b → k ≤ min a b",
     "names": [
       "Prim.Native.Nat.min",
@@ -3590,7 +3820,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 715,
+    "licence": "Apache-2.0",
     "statement": "{a b k : ℕ} → a ≤ k → b ≤ k → max a b ≤ k",
     "names": [
       "Prim.Native.Nat.max",
@@ -3620,7 +3852,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 718,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → max n zero ≡ n",
     "names": [
       "Prim.Native.Nat.max",
@@ -3651,7 +3885,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 721,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → min n m ≡ n",
     "names": [
       "Prim.Native.Nat.min",
@@ -3682,7 +3918,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 724,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → min m n ≡ n",
     "names": [
       "Prim.Native.Nat.min",
@@ -3713,7 +3951,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 727,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → m ≤ n → max n m ≡ n",
     "names": [
       "Prim.Native.Nat.max",
@@ -3744,7 +3984,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 730,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → max n m ≡ m",
     "names": [
       "Prim.Native.Nat.max",
@@ -3775,7 +4017,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 733,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → a - b + b ≡ max a b",
     "names": [
       "Prim.Native.Nat.+",
@@ -3807,7 +4051,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 736,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → a - b + min a b ≡ a",
     "names": [
       "Prim.Native.Nat.+",
@@ -3839,7 +4085,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 739,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → min (a + c) (b + c) ≡ min a b + c",
     "names": [
       "Prim.Native.Nat.+",
@@ -3870,7 +4118,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 742,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → max (a + c) (b + c) ≡ max a b + c",
     "names": [
       "Prim.Native.Nat.+",
@@ -3901,7 +4151,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 745,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → max a b + min a b ≡ a + b",
     "names": [
       "Prim.Native.Nat.+",
@@ -3933,7 +4185,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 748,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → max a (min b c) ≡ min (max a b) (max a c)",
     "names": [
       "Prim.Native.Nat.max",
@@ -3964,7 +4218,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 751,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) → zero % m ≡ zero",
     "names": [
       "Prim.Native.Nat.%",
@@ -3995,7 +4251,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 754,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n % zero ≡ n",
     "names": [
       "Prim.Native.Nat.%",
@@ -4026,7 +4284,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 757,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) {m : ℕ} → zero < m → n % m < m",
     "names": [
       "Prim.Native.Nat.%",
@@ -4057,7 +4317,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 760,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n < m → n % m ≡ n",
     "names": [
       "Prim.Native.Nat.%",
@@ -4103,7 +4365,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 763,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n % n ≡ zero",
     "names": [
       "Prim.Native.Nat.%",
@@ -4134,7 +4398,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 766,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n % m ≤ n",
     "names": [
       "Prim.Native.Nat.%",
@@ -4164,7 +4430,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 769,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n % one ≡ zero",
     "names": [
       "Prim.Native.Nat.%",
@@ -4196,7 +4464,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 773,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → suc n % m ≡ suc (n % m) % m",
     "names": [
       "Prim.Native.Nat.%",
@@ -4227,7 +4497,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 776,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n % m % m ≡ n % m",
     "names": [
       "Prim.Native.Nat.%",
@@ -4257,7 +4529,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 779,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n % suc n ≡ n",
     "names": [
       "Prim.Native.Nat.%",
@@ -4288,7 +4562,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 782,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → (n % m + k) % m ≡ (n + k) % m",
     "names": [
       "Prim.Native.Nat.%",
@@ -4319,7 +4595,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 785,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → (n + m % k) % k ≡ (n + m) % k",
     "names": [
       "Prim.Native.Nat.%",
@@ -4350,7 +4628,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 788,
+    "licence": "Apache-2.0",
     "statement": "(a b m : ℕ) → (a + b) % m ≡ (a % m + b % m) % m",
     "names": [
       "Prim.Native.Nat.%",
@@ -4381,7 +4661,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 791,
+    "licence": "Apache-2.0",
     "statement": "(n k : ℕ) → (n + k) % k ≡ n % k",
     "names": [
       "Prim.Native.Nat.%",
@@ -4412,7 +4694,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 794,
+    "licence": "Apache-2.0",
     "statement": "(n k : ℕ) → (n + k) % n ≡ k % n",
     "names": [
       "Prim.Native.Nat.%",
@@ -4443,7 +4727,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 797,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → m ≤ n → n % m ≡ (n - m) % m",
     "names": [
       "Prim.Native.Nat.%",
@@ -4475,7 +4761,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 800,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → (n ≡ zero) ⊎ (zero < n)",
     "names": [
       "Prim.Native.Nat.<",
@@ -4507,7 +4795,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 803,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} (k : ℕ) → m ≤ n → k * m ≤ k * n",
     "names": [
       "Prim.Native.Nat.*",
@@ -4559,7 +4849,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 806,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} (k : ℕ) → m ≤ n → m * k ≤ n * k",
     "names": [
       "Prim.Native.Nat.*",
@@ -4611,7 +4903,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 809,
+    "licence": "Apache-2.0",
     "statement": "{m n k : ℕ} → m < n → zero < k → k * m < k * n",
     "names": [
       "Prim.Native.Nat.*",
@@ -4642,7 +4936,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 812,
+    "licence": "Apache-2.0",
     "statement": "{m n k : ℕ} → m < n → zero < k → m * k < n * k",
     "names": [
       "Prim.Native.Nat.*",
@@ -4673,7 +4969,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 815,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → zero < m → zero < n → zero < m * n",
     "names": [
       "Prim.Native.Nat.*",
@@ -4704,7 +5002,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 818,
+    "licence": "Apache-2.0",
     "statement": "{m n k : ℕ} → k * m ≤ k * n → zero < k → m ≤ n",
     "names": [
       "Prim.Native.Nat.*",
@@ -4736,7 +5036,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 821,
+    "licence": "Apache-2.0",
     "statement": "{m n k : ℕ} → m * k ≤ n * k → zero < k → m ≤ n",
     "names": [
       "Prim.Native.Nat.*",
@@ -4768,7 +5070,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 824,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) {m n : ℕ} → k * m < k * n → m < n",
     "names": [
       "Prim.Native.Nat.*",
@@ -4798,7 +5102,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 827,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) {m n : ℕ} → m * k < n * k → m < n",
     "names": [
       "Prim.Native.Nat.*",
@@ -4828,7 +5134,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 830,
+    "licence": "Apache-2.0",
     "statement": "{n₁ m₁ n₂ m₂ : ℕ} → n₁ ≤ n₂ → m₁ ≤ m₂ → n₁ * m₁ ≤ n₂ * m₂",
     "names": [
       "Prim.Native.Nat.*",
@@ -4873,7 +5181,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 833,
+    "licence": "Apache-2.0",
     "statement": "{m : ℕ} (n : ℕ) → zero < m → n ≤ n * m",
     "names": [
       "Prim.Native.Nat.*",
@@ -4905,7 +5215,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 836,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → (i : ℕ) → n ^ i ≤ m ^ i",
     "names": [
       "Prim.Native.Nat.^",
@@ -4935,7 +5247,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 839,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → zero < n → {i j : ℕ} → i ≤ j → n ^ i ≤ n ^ j",
     "names": [
       "Prim.Native.Nat.<",
@@ -4967,7 +5281,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 842,
+    "licence": "Apache-2.0",
     "statement": "{a b n : ℕ} → a < b → n ≢ zero → a ^ n < b ^ n",
     "names": [
       "Prim.Native.Nat.<",
@@ -4999,7 +5315,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 845,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n % m + n / m * m ≡ n",
     "names": [
       "Prim.Native.Nat.%",
@@ -5032,7 +5350,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 848,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n % m + m * (n / m) ≡ n",
     "names": [
       "Prim.Native.Nat.%",
@@ -5065,7 +5385,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 851,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → m * (n / m) + n % m ≡ n",
     "names": [
       "Prim.Native.Nat.%",
@@ -5098,7 +5420,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 854,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n / m * m + n % m ≡ n",
     "names": [
       "Prim.Native.Nat.%",
@@ -5131,7 +5455,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 857,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n % m ≡ n - m * (n / m)",
     "names": [
       "Prim.Native.Nat.%",
@@ -5164,7 +5490,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 860,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n % m ≡ n - m * (n / m)",
     "names": [
       "Prim.Native.Nat.%",
@@ -5197,7 +5525,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 863,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n % m ≡ n - n / m * m",
     "names": [
       "Prim.Native.Nat.%",
@@ -5230,7 +5560,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 866,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n < m → n / m ≡ zero",
     "names": [
       "Prim.Native.Nat./",
@@ -5262,7 +5594,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 869,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → zero < m → m ≤ n → n / m ≡ (n - m) / m + one",
     "names": [
       "Prim.Native.Nat.+",
@@ -5298,7 +5632,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 873,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n / zero ≡ zero",
     "names": [
       "Prim.Native.Nat./",
@@ -5329,7 +5665,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 876,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) → zero / m ≡ zero",
     "names": [
       "Prim.Native.Nat./",
@@ -5360,7 +5698,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 879,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n / one ≡ n",
     "names": [
       "Prim.Native.Nat./",
@@ -5391,7 +5731,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 883,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → zero < n → n / n ≡ one",
     "names": [
       "Prim.Native.Nat./",
@@ -5424,7 +5766,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 887,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n / m * m ≤ n",
     "names": [
       "Prim.Native.Nat.*",
@@ -5455,7 +5799,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 890,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → m * (n / m) ≤ n",
     "names": [
       "Prim.Native.Nat.*",
@@ -5486,7 +5832,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 893,
+    "licence": "Apache-2.0",
     "statement": "{k x y : ℕ} → zero < k → (x ≤ y / k) ↔ (x * k ≤ y)",
     "names": [
       "Prim.Native.Nat.*",
@@ -5520,7 +5868,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 896,
+    "licence": "Apache-2.0",
     "statement": "{k x y : ℕ} → zero < k → (x / k < y) ↔ (x < y * k)",
     "names": [
       "Prim.Native.Nat.*",
@@ -5553,7 +5903,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 899,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℕ} → zero < b → a < a / b * b + b",
     "names": [
       "Prim.Native.Nat.*",
@@ -5586,7 +5938,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 902,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) {b : ℕ} → zero < b → a < b * (a / b + one)",
     "names": [
       "Prim.Native.Nat.*",
@@ -5620,7 +5974,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 906,
+    "licence": "Apache-2.0",
     "statement": "(n k : ℕ) → n / k ≤ n",
     "names": [
       "Prim.Native.Nat./",
@@ -5650,7 +6006,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 909,
+    "licence": "Apache-2.0",
     "statement": "{n k : ℕ} → zero < n → one < k → n / k < n",
     "names": [
       "Prim.Native.Nat./",
@@ -5682,7 +6040,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 913,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} (m : ℕ) → zero < n / m → zero < n",
     "names": [
       "Prim.Native.Nat./",
@@ -5713,7 +6073,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 916,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) {k : ℕ} → zero < k → (n + k) / k ≡ n / k + one",
     "names": [
       "Prim.Native.Nat.+",
@@ -5747,7 +6109,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 920,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) {k : ℕ} → zero < k → (k + n) / k ≡ n / k + one",
     "names": [
       "Prim.Native.Nat.+",
@@ -5781,7 +6145,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 924,
+    "licence": "Apache-2.0",
     "statement": "(x z : ℕ) {y : ℕ} → zero < y → (x + y * z) / y ≡ x / y + z",
     "names": [
       "Prim.Native.Nat.*",
@@ -5815,7 +6181,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 927,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℕ) {z : ℕ} → zero < z → (x + y * z) / z ≡ x / z + y",
     "names": [
       "Prim.Native.Nat.*",
@@ -5849,7 +6217,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 930,
+    "licence": "Apache-2.0",
     "statement": "{m : ℕ} → zero < m → (x y : ℕ) → (m * x + y) / m ≡ x + y / m",
     "names": [
       "Prim.Native.Nat.*",
@@ -5883,7 +6253,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 933,
+    "licence": "Apache-2.0",
     "statement": "{m : ℕ} → zero < m → (x y : ℕ) → (x * m + y) / m ≡ x + y / m",
     "names": [
       "Prim.Native.Nat.*",
@@ -5917,7 +6289,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 936,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) {n : ℕ} → zero < n → m * n / n ≡ m",
     "names": [
       "Prim.Native.Nat.*",
@@ -5950,7 +6324,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 939,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) {n : ℕ} → zero < n → n * m / n ≡ m",
     "names": [
       "Prim.Native.Nat.*",
@@ -5983,7 +6359,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 942,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) {m : ℕ} → zero < m → m * n / m ≡ n",
     "names": [
       "Prim.Native.Nat.*",
@@ -6016,7 +6394,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 945,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) {n : ℕ} → zero < n → m * n / n ≡ m",
     "names": [
       "Prim.Native.Nat.*",
@@ -6049,7 +6429,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 948,
+    "licence": "Apache-2.0",
     "statement": "{n m k : ℕ} → zero < n → m ≡ k * n → m / n ≡ k",
     "names": [
       "Prim.Native.Nat.*",
@@ -6082,7 +6464,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 951,
+    "licence": "Apache-2.0",
     "statement": "{n m k : ℕ} → zero < n → m ≡ n * k → m / n ≡ k",
     "names": [
       "Prim.Native.Nat.*",
@@ -6115,7 +6499,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 954,
+    "licence": "Apache-2.0",
     "statement": "{k : ℕ} (n : ℕ) {m : ℕ} → k * n ≤ m → m < (k + one) * n → m / n ≡ k",
     "names": [
       "Prim.Native.Nat.*",
@@ -6150,7 +6536,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 958,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) {m n : ℕ} → m ≤ k * n → m / k ≤ n",
     "names": [
       "Prim.Native.Nat.*",
@@ -6181,7 +6569,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 961,
+    "licence": "Apache-2.0",
     "statement": "(m n k : ℕ) → m / n / k ≡ m / (n * k)",
     "names": [
       "Prim.Native.Nat.*",
@@ -6212,7 +6602,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 964,
+    "licence": "Apache-2.0",
     "statement": "{m : ℕ} (n k : ℕ) → zero < m → m * n / (m * k) ≡ n / k",
     "names": [
       "Prim.Native.Nat.*",
@@ -6245,7 +6637,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 967,
+    "licence": "Apache-2.0",
     "statement": "{m : ℕ} (n k : ℕ) → zero < m → n * m / (k * m) ≡ n / k",
     "names": [
       "Prim.Native.Nat.*",
@@ -6278,7 +6672,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 970,
+    "licence": "Apache-2.0",
     "statement": "(x y z : ℕ) → (x + y * z) % y ≡ x % y",
     "names": [
       "Prim.Native.Nat.%",
@@ -6310,7 +6706,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 973,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → (a * b + c) % a ≡ c % a",
     "names": [
       "Prim.Native.Nat.%",
@@ -6342,7 +6740,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 976,
+    "licence": "Apache-2.0",
     "statement": "(x y z : ℕ) → (x + y * z) % z ≡ x % z",
     "names": [
       "Prim.Native.Nat.%",
@@ -6374,7 +6774,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 979,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → (a * b + c) % b ≡ c % b",
     "names": [
       "Prim.Native.Nat.%",
@@ -6406,7 +6808,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 982,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → m * n % m ≡ zero",
     "names": [
       "Prim.Native.Nat.%",
@@ -6438,7 +6842,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 985,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → m * n % n ≡ zero",
     "names": [
       "Prim.Native.Nat.%",
@@ -6470,7 +6876,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 988,
+    "licence": "Apache-2.0",
     "statement": "(a b n : ℕ) → a % n * b % n ≡ a * b % n",
     "names": [
       "Prim.Native.Nat.%",
@@ -6558,7 +6966,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 991,
+    "licence": "Apache-2.0",
     "statement": "(a b n : ℕ) → a * (b % n) % n ≡ a * b % n",
     "names": [
       "Prim.Native.Nat.%",
@@ -6589,7 +6999,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 994,
+    "licence": "Apache-2.0",
     "statement": "(a b n : ℕ) → a * b % n ≡ a % n * (b % n) % n",
     "names": [
       "Prim.Native.Nat.%",
@@ -6620,7 +7032,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 997,
+    "licence": "Apache-2.0",
     "statement": "(k m n : ℕ) → k * (m - n) ≡ k * m - k * n",
     "names": [
       "Prim.Native.Nat.*",
@@ -6705,7 +7119,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1000,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : ℕ) → a * b * (c * d) ≡ a * c * (b * d)",
     "names": [
       "Prim.Native.Nat.*",
@@ -6750,7 +7166,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1003,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → IsProp (a ∣ b)",
     "names": [
       "IsProp",
@@ -6780,7 +7198,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1006,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) → a ∣ a",
     "names": [
       "Prim.Native.Nat.ℕ",
@@ -6809,7 +7229,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1009,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) → a ∣ zero",
     "names": [
       "Prim.Native.Nat.zero",
@@ -6839,7 +7261,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1012,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → a ∣ b * a",
     "names": [
       "Prim.Native.Nat.*",
@@ -6869,7 +7293,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1015,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → a ∣ a * b",
     "names": [
       "Prim.Native.Nat.*",
@@ -6899,7 +7325,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1018,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) {b c : ℕ} → a ∣ b → b ∣ c → a ∣ c",
     "names": [
       "Prim.Native.Nat.ℕ",
@@ -6928,7 +7356,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1021,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) {b : ℕ} → a ∣ b → (c : ℕ) → a ∣ c * b",
     "names": [
       "Prim.Native.Nat.*",
@@ -6958,7 +7388,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1024,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) {b : ℕ} → a ∣ b → (c : ℕ) → a ∣ b * c",
     "names": [
       "Prim.Native.Nat.*",
@@ -6988,7 +7420,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1027,
+    "licence": "Apache-2.0",
     "statement": "{a : ℕ} → zero ∣ a → a ≡ zero",
     "names": [
       "Prim.Native.Nat.zero",
@@ -7019,7 +7453,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1030,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → (zero ∣ n) ↔ (n ≡ zero)",
     "names": [
       "Prim.Native.Nat.zero",
@@ -7051,7 +7487,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1033,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → one ∣ n",
     "names": [
       "Prim.Native.Nat.one",
@@ -7081,7 +7519,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1037,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) {b c : ℕ} → a ∣ b → a ∣ c → a ∣ b + c",
     "names": [
       "Prim.Native.Nat.+",
@@ -7111,7 +7551,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1040,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) {m n : ℕ} → k ∣ m → (k ∣ n) ↔ (k ∣ m + n)",
     "names": [
       "Prim.Native.Nat.+",
@@ -7142,7 +7584,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1043,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) {m n : ℕ} → k ∣ n → (k ∣ m) ↔ (k ∣ m + n)",
     "names": [
       "Prim.Native.Nat.+",
@@ -7173,7 +7617,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1046,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) {m n : ℕ} → k ∣ n → (k ∣ m % n) ↔ (k ∣ m)",
     "names": [
       "Prim.Native.Nat.%",
@@ -7204,7 +7650,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1049,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → zero < n → m ∣ n → m ≤ n",
     "names": [
       "Prim.Native.Nat.<",
@@ -7236,7 +7684,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1052,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → m ∣ n → n ∣ m → m ≡ n",
     "names": [
       "Prim.Native.Nat.ℕ",
@@ -7266,7 +7716,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1055,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → m ∣ n → zero < n → zero < m",
     "names": [
       "Prim.Native.Nat.<",
@@ -7297,7 +7749,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1058,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → n ∣ one → n ≡ one",
     "names": [
       "Prim.Native.Nat.one",
@@ -7328,7 +7782,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1062,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → (n ∣ one) ↔ (n ≡ one)",
     "names": [
       "Prim.Native.Nat.one",
@@ -7360,7 +7816,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1066,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) {n : ℕ} → m ∣ n → n % m ≡ zero",
     "names": [
       "Prim.Native.Nat.%",
@@ -7392,7 +7850,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1069,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) {n : ℕ} → n % m ≡ zero → m ∣ n",
     "names": [
       "Prim.Native.Nat.%",
@@ -7424,7 +7884,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1072,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) {n : ℕ} → (m ∣ n) ↔ (n % m ≡ zero)",
     "names": [
       "Prim.Native.Nat.%",
@@ -7457,7 +7919,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1075,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) {b : ℕ} → ¬ (a ∣ b) → zero < b % a",
     "names": [
       "Prim.Native.Nat.%",
@@ -7490,7 +7954,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1078,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) {m : ℕ} → n ∣ m → n * (m / n) ≡ m",
     "names": [
       "Prim.Native.Nat.*",
@@ -7522,7 +7988,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1081,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) {m : ℕ} → n ∣ m → m / n * n ≡ m",
     "names": [
       "Prim.Native.Nat.*",
@@ -7554,7 +8022,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1084,
+    "licence": "Apache-2.0",
     "statement": "(c : ℕ) {b : ℕ} (a : ℕ) → c ∣ b → a % b % c ≡ a % c",
     "names": [
       "Prim.Native.Nat.%",
@@ -7585,7 +8055,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1087,
+    "licence": "Apache-2.0",
     "statement": "{k : ℕ} (m : ℕ) {n : ℕ} → zero < k → k * m ∣ k * n → m ∣ n",
     "names": [
       "Prim.Native.Nat.*",
@@ -7617,7 +8089,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1090,
+    "licence": "Apache-2.0",
     "statement": "{k : ℕ} (m : ℕ) {n : ℕ} → zero < k → m * k ∣ n * k → m ∣ n",
     "names": [
       "Prim.Native.Nat.*",
@@ -7649,7 +8123,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1093,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) {m n : ℕ} → k ∣ m → k ∣ n → k ∣ m - n",
     "names": [
       "Prim.Native.Nat.-",
@@ -7679,7 +8155,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1096,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) {n k : ℕ} → k ≤ n → m ∣ n → (m ∣ n - k) ↔ (m ∣ k)",
     "names": [
       "Prim.Native.Nat.-",
@@ -7711,7 +8189,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1099,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) {n k : ℕ} → k ≤ n → m ∣ k → (m ∣ n - k) ↔ (m ∣ n)",
     "names": [
       "Prim.Native.Nat.-",
@@ -7743,7 +8223,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1102,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) {b : ℕ} (c : ℕ) {d : ℕ} → a ∣ b → c ∣ d → a * c ∣ b * d",
     "names": [
       "Prim.Native.Nat.*",
@@ -7773,7 +8255,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1105,
+    "licence": "Apache-2.0",
     "statement": "(b : ℕ) {c : ℕ} (a : ℕ) → b ∣ c → a * b ∣ a * c",
     "names": [
       "Prim.Native.Nat.*",
@@ -7803,7 +8287,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1108,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) {b : ℕ} → a ∣ b → (c : ℕ) → a * c ∣ b * c",
     "names": [
       "Prim.Native.Nat.*",
@@ -7833,7 +8319,9 @@
     "area": "Nat",
     "module": "native.Nat",
     "path": "antt/lib/native/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native/src/Nat.antt",
     "line": 1111,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) {n : ℕ} (m : ℕ) → k ∣ n → m * n / k ≡ m * (n / k)",
     "names": [
       "Prim.Native.Nat.*",
@@ -7865,7 +8353,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 53,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → suc n ≢ zero",
     "names": [
       "suc",
@@ -7896,7 +8386,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 73,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → zero + n ≡ n",
     "names": [
       "+",
@@ -7927,7 +8419,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 78,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → suc n + m ≡ suc (n + m)",
     "names": [
       "+",
@@ -7958,7 +8452,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 83,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → n + m + k ≡ n + (m + k)",
     "names": [
       "+",
@@ -7988,7 +8484,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 88,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n + m ≡ m + n",
     "names": [
       "+",
@@ -8071,7 +8569,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 93,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → n + (m + k) ≡ m + (n + k)",
     "names": [
       "+",
@@ -8101,7 +8601,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 97,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → zero * n ≡ zero",
     "names": [
       "*",
@@ -8132,7 +8634,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 102,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → suc n * m ≡ n * m + m",
     "names": [
       "*",
@@ -8164,7 +8668,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 110,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n * m ≡ m * n",
     "names": [
       "*",
@@ -8194,7 +8700,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 115,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n * one ≡ n",
     "names": [
       "*",
@@ -8225,7 +8733,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 118,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → one * n ≡ n",
     "names": [
       "*",
@@ -8256,7 +8766,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 122,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → n * (m + k) ≡ n * m + n * k",
     "names": [
       "*",
@@ -8287,7 +8799,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 127,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → (n + m) * k ≡ n * k + m * k",
     "names": [
       "*",
@@ -8318,7 +8832,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 135,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → n * m * k ≡ n * (m * k)",
     "names": [
       "*",
@@ -8348,7 +8864,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 140,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → two * n ≡ n + n",
     "names": [
       "*",
@@ -8380,7 +8898,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 145,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → n * (m * k) ≡ m * (n * k)",
     "names": [
       "*",
@@ -8410,7 +8930,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 148,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → n * m * k ≡ n * k * m",
     "names": [
       "*",
@@ -8440,7 +8962,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 152,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → three * n ≡ n + n + n",
     "names": [
       "*",
@@ -8472,7 +8996,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 178,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → Dec (m ≡ n) → Dec (suc m ≡ suc n)",
     "names": [
       "Dec",
@@ -8493,7 +9019,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 190,
+    "licence": "Apache-2.0",
     "statement": "IsSet ℕ",
     "names": [
       "IsSet",
@@ -8522,7 +9050,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 195,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → suc m ≡ suc n → m ≡ n",
     "names": [
       "suc",
@@ -8552,7 +9082,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 224,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → suc n ≤ suc m → n ≤ m",
     "names": [
       "suc",
@@ -8582,7 +9114,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 227,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → ¬ (suc n ≤ zero)",
     "names": [
       "suc",
@@ -8614,7 +9148,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 231,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → (suc n ≤ suc m) ↔ (n ≤ m)",
     "names": [
       "suc",
@@ -8645,7 +9181,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 235,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → IsProp (n ≤ m)",
     "names": [
       "IsProp",
@@ -8675,7 +9213,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 239,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} {i j : Fin n} → i.0 ≡ j.0 → i ≡ j",
     "names": [
       "std.Nat.Fin",
@@ -8705,7 +9245,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 247,
+    "licence": "Apache-2.0",
     "statement": "Dec (x.0 ≡ y.0) → Dec (x ≡ y)",
     "names": [
       "Dec",
@@ -8728,7 +9270,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 252,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n ≤ n",
     "names": [
       "std.Nat.ℕ",
@@ -8757,7 +9301,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 259,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≡ m → n ≤ m",
     "names": [
       "std.Nat.ℕ",
@@ -8787,7 +9333,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 265,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → (n ≡ m) ⊎ (n < m)",
     "names": [
       "<",
@@ -8819,7 +9367,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 270,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → (n ≡ m) ⊎ (n < m) → (suc n ≡ suc m) ⊎ (suc n < suc m)",
     "names": [
       "<",
@@ -8841,7 +9391,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 275,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → n ≤ suc m",
     "names": [
       "suc",
@@ -8871,7 +9423,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 279,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n ≤ suc n",
     "names": [
       "suc",
@@ -8901,7 +9455,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 282,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → suc n ≤ m → n ≤ m",
     "names": [
       "suc",
@@ -8931,7 +9487,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 286,
+    "licence": "Apache-2.0",
     "statement": "{n m k : ℕ} → n ≤ m → m ≤ k → n ≤ k",
     "names": [
       "std.Nat.ℕ",
@@ -8960,7 +9518,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 290,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → m ≤ n → n ≡ m",
     "names": [
       "std.Nat.ℕ",
@@ -8990,7 +9550,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 304,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n < suc n",
     "names": [
       "<",
@@ -9020,7 +9582,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 307,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → zero < suc n",
     "names": [
       "<",
@@ -9051,7 +9615,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 310,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → ¬ (suc n ≤ n)",
     "names": [
       "suc",
@@ -9082,7 +9648,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 314,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → ¬ (n < n)",
     "names": [
       "<",
@@ -9112,7 +9680,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 318,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n < m → n ≤ m",
     "names": [
       "<",
@@ -9142,7 +9712,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 321,
+    "licence": "Apache-2.0",
     "statement": "{n m k : ℕ} → n < m → m ≤ k → n < k",
     "names": [
       "<",
@@ -9172,7 +9744,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 324,
+    "licence": "Apache-2.0",
     "statement": "{n m k : ℕ} → n ≤ m → m < k → n < k",
     "names": [
       "<",
@@ -9202,7 +9776,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 328,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → Dec (n ≤ m)",
     "names": [
       "Dec",
@@ -9232,7 +9808,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 333,
+    "licence": "Apache-2.0",
     "statement": "Dec (n ≤ m) → Dec (suc n ≤ suc m)",
     "names": [
       "Dec",
@@ -9254,7 +9832,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 337,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → Dec (n < m)",
     "names": [
       "<",
@@ -9284,7 +9864,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 341,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → ¬ (n ≤ m) → m < n",
     "names": [
       "<",
@@ -9315,7 +9897,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 347,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → m < n → ¬ (n ≤ m)",
     "names": [
       "<",
@@ -9346,7 +9930,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 351,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → m ≤ n ∨₁ n ≤ m",
     "names": [
       "std.Nat.ℕ",
@@ -9376,7 +9962,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 354,
+    "licence": "Apache-2.0",
     "statement": "Dec (m ≤ n) → m ≤ n ∨₁ n ≤ m",
     "names": [
       "Dec",
@@ -9398,7 +9986,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 360,
+    "licence": "Apache-2.0",
     "statement": "(n k : ℕ) → n ≤ n + k",
     "names": [
       "+",
@@ -9428,7 +10018,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 364,
+    "licence": "Apache-2.0",
     "statement": "(n k : ℕ) {m : ℕ} → n + k ≡ m → n ≤ m",
     "names": [
       "+",
@@ -9459,7 +10051,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 367,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → (k : ℕ) × (n + k ≡ m)",
     "names": [
       "+",
@@ -9491,7 +10085,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 372,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → n ≢ zero → zero < n",
     "names": [
       "<",
@@ -9522,7 +10118,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 376,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → (one ≤ n) ↔ (n ≢ zero)",
     "names": [
       "std.Nat.one",
@@ -9555,7 +10153,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 379,
+    "licence": "Apache-2.0",
     "statement": "one ≤ n → n ≢ zero",
     "names": [
       "n",
@@ -9577,7 +10177,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 382,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → zero < n → suc (pred n) ≡ n",
     "names": [
       "<",
@@ -9610,7 +10212,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 385,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → n ≢ zero → suc (pred n) ≡ n",
     "names": [
       "std.Nat.pred",
@@ -9643,7 +10247,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 389,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → n + m + k ≡ n + k + m",
     "names": [
       "+",
@@ -9673,7 +10279,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 395,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) {n k : ℕ} → n + m ≡ k + m → n ≡ k",
     "names": [
       "+",
@@ -9703,7 +10311,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 399,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) {m k : ℕ} → n + m ≡ n + k → m ≡ k",
     "names": [
       "+",
@@ -9733,7 +10343,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 408,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → zero < n → (m k : ℕ) → n * m ≡ n * k → m ≡ k",
     "names": [
       "*",
@@ -9765,7 +10377,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 416,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) → zero < m → (n k : ℕ) → n * m ≡ k * m → n ≡ k",
     "names": [
       "*",
@@ -9797,7 +10411,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 419,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → (n * m ≡ zero) ↔ ((n ≡ zero) ∨₁ (m ≡ zero))",
     "names": [
       "*",
@@ -9830,7 +10446,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 424,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n * m ≡ zero → (n ≡ zero) ∨₁ (m ≡ zero)",
     "names": [
       "*",
@@ -9852,7 +10470,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 436,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → suc n - suc m ≡ n - m",
     "names": [
       "-",
@@ -9883,7 +10503,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 442,
+    "licence": "Apache-2.0",
     "statement": "{n k m : ℕ} → n ≤ k → k < n + m → k - n < m",
     "names": [
       "+",
@@ -9915,7 +10537,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 451,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n - n ≡ zero",
     "names": [
       "-",
@@ -9946,7 +10570,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 455,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → zero - n ≡ zero",
     "names": [
       "-",
@@ -9977,7 +10603,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 460,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n + m - m ≡ n",
     "names": [
       "+",
@@ -10008,7 +10636,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 464,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n + m - n ≡ m",
     "names": [
       "+",
@@ -10039,7 +10669,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 468,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → n - m ≡ zero",
     "names": [
       "-",
@@ -10071,7 +10703,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 472,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n - m ≡ zero → n ≤ m",
     "names": [
       "-",
@@ -10103,7 +10737,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 478,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → (n - m ≡ zero) ↔ (n ≤ m)",
     "names": [
       "-",
@@ -10136,7 +10772,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 483,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → m ≤ n → n - m + m ≡ n",
     "names": [
       "+",
@@ -10168,7 +10806,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 490,
+    "licence": "Apache-2.0",
     "statement": "m + k ≡ n",
     "names": [
       "+",
@@ -10190,7 +10830,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 493,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → m ≤ n → m + (n - m) ≡ n",
     "names": [
       "+",
@@ -10222,7 +10864,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 499,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → n - (m + k) ≡ n - m - k",
     "names": [
       "+",
@@ -10253,7 +10897,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 503,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → n - m - k ≡ n - k - m",
     "names": [
       "-",
@@ -10283,7 +10929,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 506,
+    "licence": "Apache-2.0",
     "statement": "{m k : ℕ} → k ≤ m → (n : ℕ) → n + m - k ≡ n + (m - k)",
     "names": [
       "+",
@@ -10315,7 +10963,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 511,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) {c : ℕ} → a + b ≡ c → a ≡ c - b",
     "names": [
       "+",
@@ -10346,7 +10996,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 514,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → (zero < n - m) ↔ (m < n)",
     "names": [
       "-",
@@ -10378,7 +11030,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 530,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n ^ suc m ≡ n * n ^ m",
     "names": [
       "*",
@@ -10410,7 +11064,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 534,
+    "licence": "Apache-2.0",
     "statement": "(a m n : ℕ) → a ^ (m + n) ≡ a ^ m * a ^ n",
     "names": [
       "*",
@@ -10442,7 +11098,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 539,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → two ^ suc n ≡ two ^ n + two ^ n",
     "names": [
       "+",
@@ -10475,7 +11133,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 558,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → (m ≤ suc n) ↔ ((m ≤ n) ⊎ (m ≡ suc n))",
     "names": [
       "suc",
@@ -10508,7 +11168,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 561,
+    "licence": "Apache-2.0",
     "statement": "(m ≡ suc n) ⊎ (m < suc n) → (m ≤ n) ⊎ (m ≡ suc n)",
     "names": [
       "<",
@@ -10532,7 +11194,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 565,
+    "licence": "Apache-2.0",
     "statement": "(m ≤ n) ⊎ (m ≡ suc n) → m ≤ suc n",
     "names": [
       "m",
@@ -10555,7 +11219,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 570,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n ≤ m + n",
     "names": [
       "+",
@@ -10585,7 +11251,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 574,
+    "licence": "Apache-2.0",
     "statement": "{n m k : ℕ} → n < m → m < k → n < k",
     "names": [
       "<",
@@ -10614,7 +11282,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 577,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℕ} → b < a → a ≢ b",
     "names": [
       "<",
@@ -10644,7 +11314,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 580,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℕ} → a < b → a ≢ b",
     "names": [
       "<",
@@ -10674,7 +11346,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 585,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n < m → n ≤ pred m",
     "names": [
       "<",
@@ -10705,7 +11379,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 588,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n < pred m → suc n < m",
     "names": [
       "<",
@@ -10736,7 +11412,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 594,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → pred n ≤ n",
     "names": [
       "std.Nat.pred",
@@ -10766,7 +11444,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 598,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n - m ≤ n",
     "names": [
       "-",
@@ -10796,7 +11476,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 603,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → pred n ≤ pred m",
     "names": [
       "std.Nat.pred",
@@ -10826,7 +11508,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 608,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → (k : ℕ) → k - m ≤ k - n",
     "names": [
       "-",
@@ -10856,7 +11540,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 612,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℕ} → a < b → b - one - a < b",
     "names": [
       "-",
@@ -10887,7 +11573,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 617,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) {n m : ℕ} → (n + k ≤ m + k) ↔ (n ≤ m)",
     "names": [
       "+",
@@ -10918,7 +11606,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 622,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) {n m : ℕ} → (n + k < m + k) ↔ (n < m)",
     "names": [
       "+",
@@ -10949,7 +11639,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 630,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : ℕ} → a ≤ b → c ≤ d → a + c ≤ b + d",
     "names": [
       "+",
@@ -10979,7 +11671,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 637,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : ℕ} → a < b → c ≤ d → a + c < b + d",
     "names": [
       "+",
@@ -11010,7 +11704,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 642,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : ℕ} → a ≤ b → c < d → a + c < b + d",
     "names": [
       "+",
@@ -11041,7 +11737,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 647,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → (zero < n + m) ↔ ((zero < n) ∨₁ (zero < m))",
     "names": [
       "+",
@@ -11074,7 +11772,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 652,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} (h : n ≤ m) → le_prop h h ≡ refl",
     "names": [
       "std.Nat.le_prop",
@@ -11106,7 +11806,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 656,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℕ} → one ≤ a → one ≤ b → one ≤ a * b",
     "names": [
       "*",
@@ -11137,7 +11839,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 660,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → zero < m → one ≤ m ^ n",
     "names": [
       "<",
@@ -11170,7 +11874,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 671,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → min (suc n) (suc m) ≡ suc (min n m)",
     "names": [
       "std.Nat.min",
@@ -11201,7 +11907,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 675,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → min n zero ≡ zero",
     "names": [
       "std.Nat.min",
@@ -11232,7 +11940,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 679,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → min a b ≤ a",
     "names": [
       "std.Nat.min",
@@ -11262,7 +11972,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 684,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → min a b ≤ b",
     "names": [
       "std.Nat.min",
@@ -11292,7 +12004,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 695,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → a ≤ max a b",
     "names": [
       "std.Nat.max",
@@ -11322,7 +12036,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 700,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → b ≤ max a b",
     "names": [
       "std.Nat.max",
@@ -11352,7 +12068,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 712,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → min a b ≡ min b a",
     "names": [
       "std.Nat.min",
@@ -11382,7 +12100,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 718,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → max a b ≡ max b a",
     "names": [
       "std.Nat.max",
@@ -11412,7 +12132,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 724,
+    "licence": "Apache-2.0",
     "statement": "{k a b : ℕ} → k ≤ a → k ≤ b → k ≤ min a b",
     "names": [
       "std.Nat.min",
@@ -11442,7 +12164,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 728,
+    "licence": "Apache-2.0",
     "statement": "{a b k : ℕ} → a ≤ k → b ≤ k → max a b ≤ k",
     "names": [
       "std.Nat.max",
@@ -11472,7 +12196,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 733,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → max n zero ≡ n",
     "names": [
       "std.Nat.max",
@@ -11503,7 +12229,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 737,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → min n m ≡ n",
     "names": [
       "std.Nat.min",
@@ -11534,7 +12262,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 741,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → min m n ≡ n",
     "names": [
       "std.Nat.min",
@@ -11565,7 +12295,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 747,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → m ≤ n → max n m ≡ n",
     "names": [
       "std.Nat.max",
@@ -11596,7 +12328,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 751,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → max n m ≡ m",
     "names": [
       "std.Nat.max",
@@ -11627,7 +12361,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 755,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → a - b + b ≡ max a b",
     "names": [
       "+",
@@ -11659,7 +12395,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 761,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → a - b + min a b ≡ a",
     "names": [
       "+",
@@ -11691,7 +12429,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 767,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → min (a + c) (b + c) ≡ min a b + c",
     "names": [
       "+",
@@ -11722,7 +12462,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 771,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → max (a + c) (b + c) ≡ max a b + c",
     "names": [
       "+",
@@ -11753,7 +12495,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 775,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → max a b + min a b ≡ a + b",
     "names": [
       "+",
@@ -11785,7 +12529,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 783,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → max a (min b c) ≡ min (max a b) (max a c)",
     "names": [
       "std.Nat.max",
@@ -11816,7 +12562,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 819,
+    "licence": "Apache-2.0",
     "statement": "(k m n j : ℕ) → k + j ≡ m → mod_helper k m n j ≤ m",
     "names": [
       "+",
@@ -11848,7 +12596,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 824,
+    "licence": "Apache-2.0",
     "statement": "(k m n j : ℕ) → n ≤ j → mod_helper k m n j ≡ k + n",
     "names": [
       "+",
@@ -11870,7 +12620,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 829,
+    "licence": "Apache-2.0",
     "statement": "(k m j : ℕ) → mod_helper k m (suc j) j ≡ zero",
     "names": [
       "std.Nat.mod_helper",
@@ -11892,7 +12644,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 833,
+    "licence": "Apache-2.0",
     "statement": "(k m n j : ℕ) → mod_helper k m n j ≤ k + n",
     "names": [
       "+",
@@ -11913,7 +12667,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 844,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) → zero % m ≡ zero",
     "names": [
       "%",
@@ -11944,7 +12700,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 847,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n % zero ≡ n",
     "names": [
       "%",
@@ -11975,7 +12733,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 851,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) {m : ℕ} → zero < m → n % m < m",
     "names": [
       "%",
@@ -12006,7 +12766,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 856,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n < m → n % m ≡ n",
     "names": [
       "%",
@@ -12037,7 +12799,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 862,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n % n ≡ zero",
     "names": [
       "%",
@@ -12068,7 +12832,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 866,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n % m ≤ n",
     "names": [
       "%",
@@ -12098,7 +12864,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 871,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n % one ≡ zero",
     "names": [
       "%",
@@ -12130,7 +12898,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 880,
+    "licence": "Apache-2.0",
     "statement": "(k m n j : ℕ) → k + j ≡ m → mod_helper k m (suc n) j ≡ mod_helper zero m (suc (mod_helper k m n j)) m",
     "names": [
       "+",
@@ -12153,7 +12923,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 891,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → suc n % m ≡ suc (n % m) % m",
     "names": [
       "%",
@@ -12184,7 +12956,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 896,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n % m % m ≡ n % m",
     "names": [
       "%",
@@ -12214,7 +12988,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 900,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n % suc n ≡ n",
     "names": [
       "%",
@@ -12245,7 +13021,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 903,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → (n % m + k) % m ≡ (n + k) % m",
     "names": [
       "%",
@@ -12276,7 +13054,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 908,
+    "licence": "Apache-2.0",
     "statement": "(n m k : ℕ) → (n + m % k) % k ≡ (n + m) % k",
     "names": [
       "%",
@@ -12307,7 +13087,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 914,
+    "licence": "Apache-2.0",
     "statement": "(a b m : ℕ) → (a + b) % m ≡ (a % m + b % m) % m",
     "names": [
       "%",
@@ -12338,7 +13120,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 917,
+    "licence": "Apache-2.0",
     "statement": "(n k : ℕ) → (n + k) % k ≡ n % k",
     "names": [
       "%",
@@ -12369,7 +13153,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 920,
+    "licence": "Apache-2.0",
     "statement": "(n k : ℕ) → (n + k) % n ≡ k % n",
     "names": [
       "%",
@@ -12400,7 +13186,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 923,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → m ≤ n → n % m ≡ (n - m) % m",
     "names": [
       "%",
@@ -12432,7 +13220,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 933,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → (n ≡ zero) ⊎ (zero < n)",
     "names": [
       "<",
@@ -12464,7 +13254,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 938,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} (k : ℕ) → m ≤ n → k * m ≤ k * n",
     "names": [
       "*",
@@ -12494,7 +13286,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 943,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} (k : ℕ) → m ≤ n → m * k ≤ n * k",
     "names": [
       "*",
@@ -12524,7 +13318,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 948,
+    "licence": "Apache-2.0",
     "statement": "{m n k : ℕ} → m < n → zero < k → k * m < k * n",
     "names": [
       "*",
@@ -12555,7 +13351,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 953,
+    "licence": "Apache-2.0",
     "statement": "{m n k : ℕ} → m < n → zero < k → m * k < n * k",
     "names": [
       "*",
@@ -12586,7 +13384,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 958,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → zero < m → zero < n → zero < m * n",
     "names": [
       "*",
@@ -12617,7 +13417,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 963,
+    "licence": "Apache-2.0",
     "statement": "{m n k : ℕ} → k * m ≤ k * n → zero < k → m ≤ n",
     "names": [
       "*",
@@ -12649,7 +13451,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 966,
+    "licence": "Apache-2.0",
     "statement": "Dec (m ≤ n) → m ≤ n",
     "names": [
       "Dec",
@@ -12670,7 +13474,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 971,
+    "licence": "Apache-2.0",
     "statement": "{m n k : ℕ} → m * k ≤ n * k → zero < k → m ≤ n",
     "names": [
       "*",
@@ -12702,7 +13508,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 977,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) {m n : ℕ} → k * m < k * n → m < n",
     "names": [
       "*",
@@ -12732,7 +13540,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 980,
+    "licence": "Apache-2.0",
     "statement": "Dec (n ≤ m) → m < n",
     "names": [
       "<",
@@ -12754,7 +13564,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 984,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) {m n : ℕ} → m * k < n * k → m < n",
     "names": [
       "*",
@@ -12784,7 +13596,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 992,
+    "licence": "Apache-2.0",
     "statement": "{n₁ m₁ n₂ m₂ : ℕ} → n₁ ≤ n₂ → m₁ ≤ m₂ → n₁ * m₁ ≤ n₂ * m₂",
     "names": [
       "*",
@@ -12814,7 +13628,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 995,
+    "licence": "Apache-2.0",
     "statement": "{m : ℕ} (n : ℕ) → zero < m → n ≤ n * m",
     "names": [
       "*",
@@ -12846,7 +13662,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 998,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ≤ m → (i : ℕ) → n ^ i ≤ m ^ i",
     "names": [
       "^",
@@ -12876,7 +13694,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1002,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → zero < n → {i j : ℕ} → i ≤ j → n ^ i ≤ n ^ j",
     "names": [
       "<",
@@ -12908,7 +13728,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1006,
+    "licence": "Apache-2.0",
     "statement": "{a b n : ℕ} → a < b → n ≢ zero → a ^ n < b ^ n",
     "names": [
       "<",
@@ -12940,7 +13762,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1031,
+    "licence": "Apache-2.0",
     "statement": "(k m n j : ℕ) → div_helper (suc k) m n j ≡ suc (div_helper k m n j)",
     "names": [
       "std.Nat.div_helper",
@@ -12961,7 +13785,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1037,
+    "licence": "Apache-2.0",
     "statement": "(k m n j : ℕ) → n ≤ j → div_helper k m n j ≡ k",
     "names": [
       "std.Nat.div_helper",
@@ -12982,7 +13808,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1043,
+    "licence": "Apache-2.0",
     "statement": "(k m n j : ℕ) → div_helper k m (n + suc j) j ≡ div_helper (suc k) m n m",
     "names": [
       "+",
@@ -13004,7 +13832,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1047,
+    "licence": "Apache-2.0",
     "statement": "(kᵐ kᵈ m n j : ℕ) → kᵐ + j ≡ m → mod_helper kᵐ m n j + div_helper kᵈ m n j * suc m ≡ n + (kᵐ + kᵈ * suc m)",
     "names": [
       "*",
@@ -13028,7 +13858,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1063,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n / suc m ≡ div_helper zero m n m",
     "names": [
       "/",
@@ -13051,7 +13883,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1067,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n % suc m ≡ mod_helper zero m n m",
     "names": [
       "%",
@@ -13074,7 +13908,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1074,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n % m + n / m * m ≡ n",
     "names": [
       "%",
@@ -13107,7 +13943,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1081,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n % m + m * (n / m) ≡ n",
     "names": [
       "%",
@@ -13140,7 +13978,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1084,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → m * (n / m) + n % m ≡ n",
     "names": [
       "%",
@@ -13173,7 +14013,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1087,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n / m * m + n % m ≡ n",
     "names": [
       "%",
@@ -13206,7 +14048,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1090,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n % m ≡ n - m * (n / m)",
     "names": [
       "%",
@@ -13239,7 +14083,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1093,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n % m ≡ n - m * (n / m)",
     "names": [
       "%",
@@ -13272,7 +14118,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1096,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n % m ≡ n - n / m * m",
     "names": [
       "%",
@@ -13305,7 +14153,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1101,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n < m → n / m ≡ zero",
     "names": [
       "/",
@@ -13337,7 +14187,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1106,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → zero < m → m ≤ n → n / m ≡ (n - m) / m + one",
     "names": [
       "+",
@@ -13373,7 +14225,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1117,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n / zero ≡ zero",
     "names": [
       "/",
@@ -13404,7 +14258,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1121,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) → zero / m ≡ zero",
     "names": [
       "/",
@@ -13435,7 +14291,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1124,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n / one ≡ n",
     "names": [
       "/",
@@ -13466,7 +14324,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1131,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → zero < n → n / n ≡ one",
     "names": [
       "/",
@@ -13499,7 +14359,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1141,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n / m * m ≤ n",
     "names": [
       "*",
@@ -13530,7 +14392,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1144,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → m * (n / m) ≤ n",
     "names": [
       "*",
@@ -13561,7 +14425,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1147,
+    "licence": "Apache-2.0",
     "statement": "{k x y : ℕ} → zero < k → (x ≤ y / k) ↔ (x * k ≤ y)",
     "names": [
       "*",
@@ -13595,7 +14461,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1150,
+    "licence": "Apache-2.0",
     "statement": "x ≤ y / k → x * k ≤ y",
     "names": [
       "*",
@@ -13618,7 +14486,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1153,
+    "licence": "Apache-2.0",
     "statement": "y < (y / k + one) * k",
     "names": [
       "*",
@@ -13642,7 +14512,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1159,
+    "licence": "Apache-2.0",
     "statement": "x * k ≤ y → x ≤ y / k",
     "names": [
       "*",
@@ -13665,7 +14537,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1162,
+    "licence": "Apache-2.0",
     "statement": "{k x y : ℕ} → zero < k → (x / k < y) ↔ (x < y * k)",
     "names": [
       "*",
@@ -13698,7 +14572,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1169,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℕ} → zero < b → a < a / b * b + b",
     "names": [
       "*",
@@ -13731,7 +14607,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1173,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) {b : ℕ} → zero < b → a < b * (a / b + one)",
     "names": [
       "*",
@@ -13765,7 +14643,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1178,
+    "licence": "Apache-2.0",
     "statement": "(n k : ℕ) → n / k ≤ n",
     "names": [
       "/",
@@ -13795,7 +14675,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1187,
+    "licence": "Apache-2.0",
     "statement": "(n k : ℕ) → one < k → n ≤ n / k → n + n ≤ n",
     "names": [
       "+",
@@ -13818,7 +14700,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1194,
+    "licence": "Apache-2.0",
     "statement": "{n k : ℕ} → zero < n → one < k → n / k < n",
     "names": [
       "/",
@@ -13850,7 +14734,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1206,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} (m : ℕ) → zero < n / m → zero < n",
     "names": [
       "/",
@@ -13881,7 +14767,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1210,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) {k : ℕ} → zero < k → (n + k) / k ≡ n / k + one",
     "names": [
       "+",
@@ -13915,7 +14803,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1214,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) {k : ℕ} → zero < k → (k + n) / k ≡ n / k + one",
     "names": [
       "+",
@@ -13949,7 +14839,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1217,
+    "licence": "Apache-2.0",
     "statement": "(x z : ℕ) {y : ℕ} → zero < y → (x + y * z) / y ≡ x / y + z",
     "names": [
       "*",
@@ -13983,7 +14875,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1224,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℕ) {z : ℕ} → zero < z → (x + y * z) / z ≡ x / z + y",
     "names": [
       "*",
@@ -14017,7 +14911,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1229,
+    "licence": "Apache-2.0",
     "statement": "{m : ℕ} → zero < m → (x y : ℕ) → (m * x + y) / m ≡ x + y / m",
     "names": [
       "*",
@@ -14051,7 +14947,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1233,
+    "licence": "Apache-2.0",
     "statement": "{m : ℕ} → zero < m → (x y : ℕ) → (x * m + y) / m ≡ x + y / m",
     "names": [
       "*",
@@ -14085,7 +14983,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1237,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) {n : ℕ} → zero < n → m * n / n ≡ m",
     "names": [
       "*",
@@ -14118,7 +15018,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1244,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) {n : ℕ} → zero < n → n * m / n ≡ m",
     "names": [
       "*",
@@ -14151,7 +15053,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1247,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) {m : ℕ} → zero < m → m * n / m ≡ n",
     "names": [
       "*",
@@ -14184,7 +15088,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1250,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) {n : ℕ} → zero < n → m * n / n ≡ m",
     "names": [
       "*",
@@ -14217,7 +15123,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1253,
+    "licence": "Apache-2.0",
     "statement": "{n m k : ℕ} → zero < n → m ≡ k * n → m / n ≡ k",
     "names": [
       "*",
@@ -14250,7 +15158,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1256,
+    "licence": "Apache-2.0",
     "statement": "{n m k : ℕ} → zero < n → m ≡ n * k → m / n ≡ k",
     "names": [
       "*",
@@ -14283,7 +15193,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1259,
+    "licence": "Apache-2.0",
     "statement": "{k : ℕ} (n : ℕ) {m : ℕ} → k * n ≤ m → m < (k + one) * n → m / n ≡ k",
     "names": [
       "*",
@@ -14318,7 +15230,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1265,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) {m n : ℕ} → m ≤ k * n → m / k ≤ n",
     "names": [
       "*",
@@ -14349,7 +15263,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1270,
+    "licence": "Apache-2.0",
     "statement": "(m n k : ℕ) → m / n / k ≡ m / (n * k)",
     "names": [
       "*",
@@ -14380,7 +15296,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1277,
+    "licence": "Apache-2.0",
     "statement": "zero < suc n",
     "names": [
       "<",
@@ -14401,7 +15319,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1280,
+    "licence": "Apache-2.0",
     "statement": "zero < suc k",
     "names": [
       "<",
@@ -14422,7 +15342,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1283,
+    "licence": "Apache-2.0",
     "statement": "m / suc n / suc k ≤ m / (suc n * suc k)",
     "names": [
       "*",
@@ -14446,7 +15368,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1290,
+    "licence": "Apache-2.0",
     "statement": "m / (suc n * suc k) ≤ m / suc n / suc k",
     "names": [
       "*",
@@ -14470,7 +15394,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1299,
+    "licence": "Apache-2.0",
     "statement": "{m : ℕ} (n k : ℕ) → zero < m → m * n / (m * k) ≡ n / k",
     "names": [
       "*",
@@ -14503,7 +15429,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1303,
+    "licence": "Apache-2.0",
     "statement": "{m : ℕ} (n k : ℕ) → zero < m → n * m / (k * m) ≡ n / k",
     "names": [
       "*",
@@ -14536,7 +15464,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1311,
+    "licence": "Apache-2.0",
     "statement": "(x y z : ℕ) → (x + y * z) % y ≡ x % y",
     "names": [
       "%",
@@ -14568,7 +15498,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1318,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → (a * b + c) % a ≡ c % a",
     "names": [
       "%",
@@ -14600,7 +15532,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1322,
+    "licence": "Apache-2.0",
     "statement": "(x y z : ℕ) → (x + y * z) % z ≡ x % z",
     "names": [
       "%",
@@ -14632,7 +15566,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1326,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → (a * b + c) % b ≡ c % b",
     "names": [
       "%",
@@ -14664,7 +15600,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1330,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → m * n % m ≡ zero",
     "names": [
       "%",
@@ -14696,7 +15634,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1334,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → m * n % n ≡ zero",
     "names": [
       "%",
@@ -14728,7 +15668,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1338,
+    "licence": "Apache-2.0",
     "statement": "(a b n : ℕ) → a % n * b % n ≡ a * b % n",
     "names": [
       "%",
@@ -14759,7 +15701,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1345,
+    "licence": "Apache-2.0",
     "statement": "(a b n : ℕ) → a * (b % n) % n ≡ a * b % n",
     "names": [
       "%",
@@ -14790,7 +15734,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1351,
+    "licence": "Apache-2.0",
     "statement": "(a b n : ℕ) → a * b % n ≡ a % n * (b % n) % n",
     "names": [
       "%",
@@ -14821,7 +15767,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1359,
+    "licence": "Apache-2.0",
     "statement": "(k m n : ℕ) → k * (m - n) ≡ k * m - k * n",
     "names": [
       "*",
@@ -14852,7 +15800,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1362,
+    "licence": "Apache-2.0",
     "statement": "Dec (n ≤ m) → k * (m - n) ≡ k * m - k * n",
     "names": [
       "*",
@@ -14877,7 +15827,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1373,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : ℕ) → a * b * (c * d) ≡ a * c * (b * d)",
     "names": [
       "*",
@@ -14907,7 +15859,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1384,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → IsProp (a ∣ b)",
     "names": [
       "IsProp",
@@ -14937,7 +15891,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1389,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) → a ∣ a",
     "names": [
       "std.Nat.ℕ",
@@ -14966,7 +15922,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1392,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) → a ∣ zero",
     "names": [
       "zero",
@@ -14996,7 +15954,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1395,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → a ∣ b * a",
     "names": [
       "*",
@@ -15026,7 +15986,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1398,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → a ∣ a * b",
     "names": [
       "*",
@@ -15056,7 +16018,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1401,
+    "licence": "Apache-2.0",
     "statement": "{a b c : ℕ} → a ∣ b → b ∣ c → a ∣ c",
     "names": [
       "std.Nat.ℕ",
@@ -15085,7 +16049,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1405,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℕ} → a ∣ b → (c : ℕ) → a ∣ c * b",
     "names": [
       "*",
@@ -15115,7 +16081,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1408,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℕ} → a ∣ b → (c : ℕ) → a ∣ b * c",
     "names": [
       "*",
@@ -15145,7 +16113,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1411,
+    "licence": "Apache-2.0",
     "statement": "{a : ℕ} → zero ∣ a → a ≡ zero",
     "names": [
       "zero",
@@ -15176,7 +16146,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1414,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → (zero ∣ n) ↔ (n ≡ zero)",
     "names": [
       "zero",
@@ -15208,7 +16180,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1417,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → one ∣ n",
     "names": [
       "std.Nat.one",
@@ -15238,7 +16212,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1422,
+    "licence": "Apache-2.0",
     "statement": "{a b c : ℕ} → a ∣ b → a ∣ c → a ∣ b + c",
     "names": [
       "+",
@@ -15268,7 +16244,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1426,
+    "licence": "Apache-2.0",
     "statement": "{k m n : ℕ} → k ∣ m → (k ∣ n) ↔ (k ∣ m + n)",
     "names": [
       "+",
@@ -15299,7 +16277,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1434,
+    "licence": "Apache-2.0",
     "statement": "{k m n : ℕ} → k ∣ n → (k ∣ m) ↔ (k ∣ m + n)",
     "names": [
       "+",
@@ -15330,7 +16310,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1439,
+    "licence": "Apache-2.0",
     "statement": "{k m n : ℕ} → k ∣ n → (k ∣ m % n) ↔ (k ∣ m)",
     "names": [
       "%",
@@ -15361,7 +16343,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1443,
+    "licence": "Apache-2.0",
     "statement": "(k ∣ m % n) ↔ (k ∣ m % n + n * (m / n))",
     "names": [
       "%",
@@ -15387,7 +16371,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1448,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → zero < n → m ∣ n → m ≤ n",
     "names": [
       "<",
@@ -15419,7 +16405,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1451,
+    "licence": "Apache-2.0",
     "statement": "(c : ℕ) → n ≡ m * c → zero < n → m ≤ n",
     "names": [
       "*",
@@ -15444,7 +16432,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1455,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → m ∣ n → n ∣ m → m ≡ n",
     "names": [
       "std.Nat.ℕ",
@@ -15474,7 +16464,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1461,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → m ∣ n → zero < n → zero < m",
     "names": [
       "<",
@@ -15505,7 +16497,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1466,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → n ∣ one → n ≡ one",
     "names": [
       "std.Nat.one",
@@ -15536,7 +16530,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1469,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → (n ∣ one) ↔ (n ≡ one)",
     "names": [
       "std.Nat.one",
@@ -15568,7 +16564,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1475,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → m ∣ n → n % m ≡ zero",
     "names": [
       "%",
@@ -15600,7 +16598,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1479,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → n % m ≡ zero → m ∣ n",
     "names": [
       "%",
@@ -15632,7 +16632,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1483,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → (m ∣ n) ↔ (n % m ≡ zero)",
     "names": [
       "%",
@@ -15665,7 +16667,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1486,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → Dec (m ∣ n)",
     "names": [
       "Dec",
@@ -15695,7 +16699,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1489,
+    "licence": "Apache-2.0",
     "statement": "Dec (n % m ≡ zero) → Dec (m ∣ n)",
     "names": [
       "%",
@@ -15719,7 +16725,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1493,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℕ} → ¬ (a ∣ b) → zero < b % a",
     "names": [
       "%",
@@ -15752,7 +16760,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1496,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ∣ m → n * (m / n) ≡ m",
     "names": [
       "*",
@@ -15784,7 +16794,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1502,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → n ∣ m → m / n * n ≡ m",
     "names": [
       "*",
@@ -15816,7 +16828,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1505,
+    "licence": "Apache-2.0",
     "statement": "{c b : ℕ} (a : ℕ) → c ∣ b → a % b % c ≡ a % c",
     "names": [
       "%",
@@ -15847,7 +16861,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1516,
+    "licence": "Apache-2.0",
     "statement": "{k m n : ℕ} → zero < k → k * m ∣ k * n → m ∣ n",
     "names": [
       "*",
@@ -15879,7 +16895,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1520,
+    "licence": "Apache-2.0",
     "statement": "{k m n : ℕ} → zero < k → m * k ∣ n * k → m ∣ n",
     "names": [
       "*",
@@ -15911,7 +16929,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1525,
+    "licence": "Apache-2.0",
     "statement": "{k m n : ℕ} → k ∣ m → k ∣ n → k ∣ m - n",
     "names": [
       "-",
@@ -15941,7 +16961,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1528,
+    "licence": "Apache-2.0",
     "statement": "Dec (n ≤ m) → k ∣ m - n",
     "names": [
       "-",
@@ -15965,7 +16987,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1534,
+    "licence": "Apache-2.0",
     "statement": "{m n k : ℕ} → k ≤ n → m ∣ n → (m ∣ n - k) ↔ (m ∣ k)",
     "names": [
       "-",
@@ -15997,7 +17021,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1543,
+    "licence": "Apache-2.0",
     "statement": "{m n k : ℕ} → k ≤ n → m ∣ k → (m ∣ n - k) ↔ (m ∣ n)",
     "names": [
       "-",
@@ -16029,7 +17055,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1549,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : ℕ} → a ∣ b → c ∣ d → a * c ∣ b * d",
     "names": [
       "*",
@@ -16059,7 +17087,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1553,
+    "licence": "Apache-2.0",
     "statement": "{b c : ℕ} (a : ℕ) → b ∣ c → a * b ∣ a * c",
     "names": [
       "*",
@@ -16089,7 +17119,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1556,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℕ} → a ∣ b → (c : ℕ) → a * c ∣ b * c",
     "names": [
       "*",
@@ -16119,7 +17151,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1559,
+    "licence": "Apache-2.0",
     "statement": "{k n : ℕ} (m : ℕ) → k ∣ n → m * n / k ≡ m * (n / k)",
     "names": [
       "*",
@@ -16151,7 +17185,9 @@
     "area": "Nat",
     "module": "std.Nat",
     "path": "antt/lib/src/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat.antt",
     "line": 1562,
+    "licence": "Apache-2.0",
     "statement": "((k ≡ zero) ⊎ (zero < k)) → m * n / k ≡ m * (n / k)",
     "names": [
       "*",
@@ -16177,7 +17213,9 @@
     "area": "Nat",
     "module": "std.Nat.Fin",
     "path": "antt/lib/src/Nat/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat/Fin.antt",
     "line": 22,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} (i : Fin n) → succ i ≢ zero n",
     "names": [
       "std.Nat.Fin",
@@ -16209,7 +17247,9 @@
     "area": "Nat",
     "module": "std.Nat.Fin",
     "path": "antt/lib/src/Nat/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Nat/Fin.antt",
     "line": 25,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} {i j : Fin n} → succ i ≡ succ j → i ≡ j",
     "names": [
       "std.Nat.Fin",
@@ -16241,6 +17281,7 @@
     "module": "std.Nat.Identity",
     "path": "antt/lib/src/Nat/Identity.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "Id (Le 5 5) (id_subst (Le 5) (to_id (add_comm 2 3)) (rfl≤ 5)) (rfl≤ 5)",
     "names": [
       "Id",
@@ -16264,6 +17305,7 @@
     "module": "std.Nat.Identity",
     "path": "antt/lib/src/Nat/Identity.antt",
     "line": 51,
+    "licence": "Apache-2.0",
     "statement": "Id (Le 8 8) (trans (rfl≤ 8) (id_subst (Le 8) (to_id (zero-add 8)) (rfl≤ (zero + 8)))) (rfl≤ 8)",
     "names": [
       "std.Nat.+",

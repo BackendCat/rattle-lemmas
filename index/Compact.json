@@ -6,6 +6,7 @@
     "module": "reals_classical.Compact",
     "path": "antt/lib/reals-classical/src/Compact.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (c d : R) → 𝟘 ≺ d → ¬ (c + d ≤ c)",
     "names": [
       "reals.Field.CompleteField.+",
@@ -29,6 +30,7 @@
     "module": "reals_classical.Compact",
     "path": "antt/lib/reals-classical/src/Compact.antt",
     "line": 37,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (c d : R) → 𝟘 ≺ d → c ≤ c + d",
     "names": [
       "reals.Field.CompleteField.+",
@@ -51,6 +53,7 @@
     "module": "reals_classical.Compact",
     "path": "antt/lib/reals-classical/src/Compact.antt",
     "line": 40,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (c d x : R) → c - d ≤ x → x ≤ c → c - x ≤± d",
     "names": [
       "reals.Field.CompleteField.-",
@@ -72,6 +75,7 @@
     "module": "reals_classical.Compact",
     "path": "antt/lib/reals-classical/src/Compact.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (c d y : R) → c ≤ y → y ≤ c + d → c - y ≤± d",
     "names": [
       "reals.Field.CompleteField.+",
@@ -94,6 +98,7 @@
     "module": "reals_classical.Compact",
     "path": "antt/lib/reals-classical/src/Compact.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (c d x y z : R) → c - x ≤± d → c - y ≤± d → x ≤ z → z ≤ y → c - z ≤± d",
     "names": [
       "reals.Field.CompleteField.-",
@@ -115,6 +120,7 @@
     "module": "reals_classical.Compact",
     "path": "antt/lib/reals-classical/src/Compact.antt",
     "line": 54,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v e : R) → e ≺ v - u → ((w : R) → v - w ≤± e → u ≺ w) × ((w : R) → u - w ≤± e → w ≺ v)",
     "names": [
       "reals.Field.CompleteField.-",
@@ -137,6 +143,7 @@
     "module": "reals_classical.Compact",
     "path": "antt/lib/reals-classical/src/Compact.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v e w : R) → e ≺ v - u → (v - w ≤± e → u ≺ w) × (u - w ≤± e → w ≺ v)",
     "names": [
       "reals.Field.CompleteField.-",
@@ -159,6 +166,7 @@
     "module": "reals_classical.Compact",
     "path": "antt/lib/reals-classical/src/Compact.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (c u v g e : R) → g ≡ ½ * e → u - v ≤± g → (c - u ≤± g → (c - u ≤± e) × (c - v ≤± e)) × (c - v ≤± g → (c - u ≤± e) × (c - v ≤± e))",
     "names": [
       "reals.Field.CompleteField.*",
@@ -183,6 +191,7 @@
     "module": "reals_classical.Compact",
     "path": "antt/lib/reals-classical/src/Compact.antt",
     "line": 81,
+    "licence": "Apache-2.0",
     "statement": "(u v : ℝ) → u < v → ∥ ( (ε : ℚ) × (Q.𝟘 <ℚ ε) × ((w : ℝ) → v - w ≤± rat ε → u < w) × ((w : ℝ) → u - w ≤± rat ε → w < v)) ∥₁",
     "names": [
       "reals.Field.CompleteField.-",
@@ -221,6 +230,7 @@
     "module": "reals_classical.Compact",
     "path": "antt/lib/reals-classical/src/Compact.antt",
     "line": 123,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℝ) (f : ℝ → ℝ) → a ≤ b → Pointwise a b f → f a ≤ 𝟘 → 𝟘 ≤ f b → (x : ℝ) × In a b x × (f x ≡ 𝟘)",
     "names": [
       "reals.Field.Size.In",
@@ -255,6 +265,7 @@
     "module": "reals_classical.Compact",
     "path": "antt/lib/reals-classical/src/Compact.antt",
     "line": 143,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℝ) (f : ℝ → ℝ) → a ≤ b → Pointwise a b f → (x : ℝ) × In a b x × ((y : ℝ) → In a b y → f y ≤ f x)",
     "names": [
       "reals.Field.Size.In",

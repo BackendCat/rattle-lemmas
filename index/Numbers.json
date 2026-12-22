@@ -6,6 +6,7 @@
     "module": "solver.Numbers.F",
     "path": "antt/lib/solver/src/Numbers/F.antt",
     "line": 69,
+    "licence": "Apache-2.0",
     "statement": "(c d : F) → IsEq (compare c d) → c ≡ d",
     "names": [
       "solver.Numbers.F.F",
@@ -37,6 +38,7 @@
     "module": "solver.Numbers.F",
     "path": "antt/lib/solver/src/Numbers/F.antt",
     "line": 102,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (D : Semifield R) → (d e : ℕ) → recip (nat (suc (pred (suc d Nat.* suc e)))) ≡ recip (nat (suc d) * nat (suc e))",
     "names": [
       "*",
@@ -63,6 +65,7 @@
     "module": "solver.Numbers.F",
     "path": "antt/lib/solver/src/Numbers/F.antt",
     "line": 107,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (D : Semifield R) → (char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘) → (a d g : ℕ) → g ∣ a → g ∣ suc d → cast D (divided a d g) ≡ cast D (frac a d)",
     "names": [
       "solver.Algebra.Semifield",
@@ -91,6 +94,7 @@
     "module": "solver.Numbers.F",
     "path": "antt/lib/solver/src/Numbers/F.antt",
     "line": 117,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (D : Semifield R) → (char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘) → (a d : ℕ) → cast D (lowest a d) ≡ cast D (frac a d)",
     "names": [
       "solver.Algebra.Semifield",
@@ -118,6 +122,7 @@
     "module": "solver.Numbers.N",
     "path": "antt/lib/solver/src/Numbers/N.antt",
     "line": 43,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → Holds (is_zero n) → n ≡ zero",
     "names": [
       "solver.Algebra.Holds",
@@ -150,6 +155,7 @@
     "module": "solver.Numbers.N",
     "path": "antt/lib/solver/src/Numbers/N.antt",
     "line": 47,
+    "licence": "Apache-2.0",
     "statement": "(s p n : ℕ) → product numbers (factors_from s p n) ≡ n",
     "names": [
       "solver.Numbers.N.factors_from",
@@ -172,6 +178,7 @@
     "module": "solver.Numbers.N",
     "path": "antt/lib/solver/src/Numbers/N.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → product numbers (factors n) ≡ n",
     "names": [
       "solver.Numbers.N.factors",
@@ -204,6 +211,7 @@
     "module": "solver.Numbers.N",
     "path": "antt/lib/solver/src/Numbers/N.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → IsEq (compare m n) → m ≡ n",
     "names": [
       "solver.Algebra.IsEq",
@@ -235,6 +243,7 @@
     "module": "solver.Numbers.Q",
     "path": "antt/lib/solver/src/Numbers/Q.antt",
     "line": 104,
+    "licence": "Apache-2.0",
     "statement": "(o : Ordering) (a b : Z) → IsEq (by_den o a b) → IsEq o × (a ≡ b)",
     "names": [
       "solver.Algebra.IsEq",
@@ -258,6 +267,7 @@
     "module": "solver.Numbers.Q",
     "path": "antt/lib/solver/src/Numbers/Q.antt",
     "line": 109,
+    "licence": "Apache-2.0",
     "statement": "(c d : Q) → IsEq (compare c d) → c ≡ d",
     "names": [
       "solver.Algebra.IsEq",
@@ -289,6 +299,7 @@
     "module": "solver.Numbers.Q",
     "path": "antt/lib/solver/src/Numbers/Q.antt",
     "line": 113,
+    "licence": "Apache-2.0",
     "statement": "(k a b : ℕ) → b ≤ k → (gcd k a b ∣ a) × (gcd k a b ∣ b)",
     "names": [
       "solver.Numbers.Q.gcd",
@@ -321,6 +332,7 @@
     "module": "solver.Numbers.Q",
     "path": "antt/lib/solver/src/Numbers/Q.antt",
     "line": 119,
+    "licence": "Apache-2.0",
     "statement": "(q g d : ℕ) → q Nat.* g ≡ suc d → suc d ≡ suc (pred q) Nat.* g",
     "names": [
       "Nat.*",
@@ -353,6 +365,7 @@
     "module": "solver.Numbers.Q",
     "path": "antt/lib/solver/src/Numbers/Q.antt",
     "line": 123,
+    "licence": "Apache-2.0",
     "statement": "(d e : ℕ) → suc (pred (suc d Nat.* suc e)) ≡ suc d Nat.* suc e",
     "names": [
       "Nat.*",
@@ -385,6 +398,7 @@
     "module": "solver.Numbers.Q",
     "path": "antt/lib/solver/src/Numbers/Q.antt",
     "line": 142,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) → (a : Z) → cast F (of_int a) ≡ int F a",
     "names": [
       "solver.Algebra.Field",
@@ -418,6 +432,7 @@
     "module": "solver.Numbers.Q",
     "path": "antt/lib/solver/src/Numbers/Q.antt",
     "line": 157,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) → (d e : ℕ) → recip (nat (suc (pred (suc d Nat.* suc e)))) ≡ recip (nat (suc d) * nat (suc e))",
     "names": [
       "*",
@@ -444,6 +459,7 @@
     "module": "solver.Numbers.Q",
     "path": "antt/lib/solver/src/Numbers/Q.antt",
     "line": 162,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) → (char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘) → (a : Z) (d g : ℕ) → g ∣ Z.abs a → g ∣ suc d → cast F (divided a d g) ≡ cast F (frac a d)",
     "names": [
       "solver.Algebra.Field",
@@ -474,6 +490,7 @@
     "module": "solver.Numbers.Q",
     "path": "antt/lib/solver/src/Numbers/Q.antt",
     "line": 179,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) → (char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘) → (a : Z) (d : ℕ) (b : Z) (e : ℕ) → cast F (across a d b e) ≡ cast F (frac a d) + (cast F) (frac b e)",
     "names": [
       "+",
@@ -503,6 +520,7 @@
     "module": "solver.Numbers.Q",
     "path": "antt/lib/solver/src/Numbers/Q.antt",
     "line": 206,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) → (char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘) → (x y : R) → recip (x * recip y) ≡ y * recip x",
     "names": [
       "*",
@@ -529,6 +547,7 @@
     "module": "solver.Numbers.Z",
     "path": "antt/lib/solver/src/Numbers/Z.antt",
     "line": 97,
+    "licence": "Apache-2.0",
     "statement": "(c : Z) → Holds (is_zero c) → c ≡ pos zero",
     "names": [
       "solver.Algebra.Holds",
@@ -562,6 +581,7 @@
     "module": "solver.Numbers.Z",
     "path": "antt/lib/solver/src/Numbers/Z.antt",
     "line": 101,
+    "licence": "Apache-2.0",
     "statement": "(c d : Z) → IsEq (compare c d) → c ≡ d",
     "names": [
       "solver.Algebra.IsEq",
@@ -593,6 +613,7 @@
     "module": "solver.Numbers.Z",
     "path": "antt/lib/solver/src/Numbers/Z.antt",
     "line": 124,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (A : Ring R) → (m n k : ℕ) → n Nat.- m ≡ k → cast A (sub_nat m n k) ≡ nat m + minus (nat n)",
     "names": [
       "+",
@@ -619,6 +640,7 @@
     "module": "solver.Numbers.Z",
     "path": "antt/lib/solver/src/Numbers/Z.antt",
     "line": 174,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (A : Ring R) → ((n : ℕ) → nat (suc n) ≢ 𝟘) → (m n : ℕ) → nat m ≢ minus (nat (suc n))",
     "names": [
       "solver.Algebra.Ring",

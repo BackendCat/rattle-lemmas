@@ -6,6 +6,7 @@
     "module": "solver_examples.FieldSimpExamples",
     "path": "antt/lib/solver/examples/src/FieldSimpExamples.antt",
     "line": 26,
+    "licence": "Apache-2.0",
     "statement": "(a b : R) → 𝟘 < a → 𝟘 < b → nat 2 ≤ a / b + b / a",
     "names": [
       "+",
@@ -30,6 +31,7 @@
     "module": "solver_examples.FieldSimpExamples",
     "path": "antt/lib/solver/examples/src/FieldSimpExamples.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "(a b : R) → 𝟘 < a → 𝟘 < b → nat 4 / (a + b) ≤ 𝟙 / a + 𝟙 / b",
     "names": [
       "+",
@@ -55,6 +57,7 @@
     "module": "solver_examples.FieldSimpExamples",
     "path": "antt/lib/solver/examples/src/FieldSimpExamples.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "(r : R) → 𝟘 < r → 𝟘 < 𝟙 - r → 𝟙 + r < 𝟙 / (𝟙 - r)",
     "names": [
       "+",
@@ -79,6 +82,7 @@
     "module": "solver_examples.FieldSimpExamples",
     "path": "antt/lib/solver/examples/src/FieldSimpExamples.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "(x y z : R) → x ≢ 𝟘 → y ≢ 𝟘 → x + y ≡ z * (x * y) → 𝟙 / x + 𝟙 / y ≡ z",
     "names": [
       "*",
@@ -104,6 +108,7 @@
     "module": "solver_examples.FieldSimpExamples",
     "path": "antt/lib/solver/examples/src/FieldSimpExamples.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → 𝟘 < y → x / y ≤ nat 3 / nat 2 → nat 2 * x ≤ nat 3 * y",
     "names": [
       "*",
@@ -128,6 +133,7 @@
     "module": "solver_examples.FieldSimpExamples",
     "path": "antt/lib/solver/examples/src/FieldSimpExamples.antt",
     "line": 51,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → 𝟘 < x → 𝟘 < y → x ^ 2 ≤ y * (𝟙 / nat 2) + y ^ 2 * (𝟙 / nat 2) → x / (y + 𝟙) ^ 2 ≤ y / (x * (nat 2 * y + nat 2))",
     "names": [
       "*",
@@ -155,6 +161,7 @@
     "module": "solver_examples.FieldSimpExamples",
     "path": "antt/lib/solver/examples/src/FieldSimpExamples.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : R) → a - b ≢ 𝟘 → a - c ≢ 𝟘 → a - d ≢ 𝟘 → b - a ≢ 𝟘 → b - c ≢ 𝟘 → b - d ≢ 𝟘 → c - a ≢ 𝟘 → c - b ≢ 𝟘 → c - d ≢ 𝟘 → d - a ≢ 𝟘 → d - b ≢ 𝟘 → d - c ≢ 𝟘 → 𝟙 / ((a - b) * (a - c) * (a - d)) + 𝟙 / ((b - a) * (b - c) * (b - d)) + 𝟙 / ((c - a) * (c - b) * (c - d)) + 𝟙 / ((d - a) * (d - b) * (d - c)) ≡ 𝟘",
     "names": [
       "*",
@@ -181,6 +188,7 @@
     "module": "solver_examples.FieldSimpExamples",
     "path": "antt/lib/solver/examples/src/FieldSimpExamples.antt",
     "line": 81,
+    "licence": "Apache-2.0",
     "statement": "(x0 x1 x2 x3 x4 x5 y : R) → x0 + y ≢ 𝟘 → x1 + y ≢ 𝟘 → x2 + y ≢ 𝟘 → x3 + y ≢ 𝟘 → x4 + y ≢ 𝟘 → x5 + y ≢ 𝟘 → x0 / (x0 + y) + x1 / (x1 + y) + x2 / (x2 + y) + x3 / (x3 + y) + x4 / (x4 + y) + x5 / (x5 + y) ≡ nat 6 - (y / (x0 + y) + y / (x1 + y) + y / (x2 + y) + y / (x3 + y) + y / (x4 + y) + y / (x5 + y))",
     "names": [
       "+",

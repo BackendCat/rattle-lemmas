@@ -6,6 +6,7 @@
     "module": "std.Identity",
     "path": "antt/lib/src/Identity.antt",
     "line": 15,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a b : A} → Id A a b → a ≡ b",
     "names": [
       "Id",
@@ -35,6 +36,7 @@
     "module": "std.Identity",
     "path": "antt/lib/src/Identity.antt",
     "line": 22,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a : A} → id_to_path Prim.refl ≡ refl {a = a}",
     "names": [
       "Prim.refl",
@@ -66,6 +68,7 @@
     "module": "std.Identity",
     "path": "antt/lib/src/Identity.antt",
     "line": 27,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a : A} → path_to_id (refl {a = a}) ≡ Prim.refl",
     "names": [
       "Prim.refl",
@@ -97,6 +100,7 @@
     "module": "std.Identity",
     "path": "antt/lib/src/Identity.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} (f : A → B) {a b : A} (q : Id A a b) → ap f (id_to_path q) ≡ id_to_path (id_ap f q)",
     "names": [
       "Id",
@@ -129,6 +133,7 @@
     "module": "std.Identity",
     "path": "antt/lib/src/Identity.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a b : A} (q : Id A a b) → path_to_id (id_to_path q) ≡ q",
     "names": [
       "Id",
@@ -160,6 +165,7 @@
     "module": "std.Identity",
     "path": "antt/lib/src/Identity.antt",
     "line": 56,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a b : A} (p : a ≡ b) → id_to_path (path_to_id p) ≡ p",
     "names": [
       "id_to_path",

@@ -6,6 +6,7 @@
     "module": "reals_classical.Sequences",
     "path": "antt/lib/reals-classical/src/Sequences.antt",
     "line": 33,
+    "licence": "Apache-2.0",
     "statement": "(s : ℕ → ℝ) (b : ℝ) → ((n : ℕ) → s n ≤ s (suc n)) → ((n : ℕ) → s n ≤ b) → (y : ℝ) × Converges s y × ((n : ℕ) → s n ≤ y) × (y ≤ b)",
     "names": [
       "reals.Field.CompleteField.Converges",
@@ -39,6 +40,7 @@
     "module": "reals_classical.Sequences",
     "path": "antt/lib/reals-classical/src/Sequences.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "(N n : ℕ) → N ≤ℕ n → s N ≤ s n",
     "names": [
       "s",
@@ -60,6 +62,7 @@
     "module": "reals_classical.Sequences",
     "path": "antt/lib/reals-classical/src/Sequences.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "(y e u v : ℝ) → y - e ≤ u → u ≤ v → v ≤ y → v - y ≤± e",
     "names": [
       "reals.Field.CompleteField.-",
@@ -81,6 +84,7 @@
     "module": "reals_classical.Sequences",
     "path": "antt/lib/reals-classical/src/Sequences.antt",
     "line": 57,
+    "licence": "Apache-2.0",
     "statement": "(s : ℕ → ℝ) (a b : ℝ) → ((n : ℕ) → In a b (s n)) → (y : ℝ) × In a b y × ((ε : ℚ) → Q.𝟘 <ℚ ε → (N : ℕ) → ∥ ((n : ℕ) × (N ≤ℕ n) × (s n - y ≤± rat ε)) ∥₁)",
     "names": [
       "reals.Field.CompleteField.-",
@@ -111,6 +115,7 @@
     "module": "reals_classical.Sequences",
     "path": "antt/lib/reals-classical/src/Sequences.antt",
     "line": 78,
+    "licence": "Apache-2.0",
     "statement": "(y x z v e : ℝ) → y - x ≤± e → y - z ≤± e → x ≤ v → v ≤ z → v - y ≤± e",
     "names": [
       "reals.Field.CompleteField.-",
@@ -132,6 +137,7 @@
     "module": "reals_classical.Sequences",
     "path": "antt/lib/reals-classical/src/Sequences.antt",
     "line": 83,
+    "licence": "Apache-2.0",
     "statement": "(s : ℕ → ℝ) (a b : ℝ) → ((n : ℕ) → In a b (s n)) → (φ : ℕ → ℕ) × ((n : ℕ) → φ n <ℕ φ (suc n)) × ((y : ℝ) × In a b y × Converges (λ n. s (φ n)) y)",
     "names": [
       "Prim.Native.Nat.<",
@@ -166,6 +172,7 @@
     "module": "reals_classical.Sequences",
     "path": "antt/lib/reals-classical/src/Sequences.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "(y : ℝ) × In a b y × ((ε : ℚ) → Q.𝟘 <ℚ ε → (N : ℕ) → ∥ ((n : ℕ) × (N ≤ℕ n) × (s n - y ≤± rat ε)) ∥₁)",
     "names": [
       "reals.Field.CompleteField.-",
@@ -199,6 +206,7 @@
     "module": "reals_classical.Sequences",
     "path": "antt/lib/reals-classical/src/Sequences.antt",
     "line": 96,
+    "licence": "Apache-2.0",
     "statement": "(k N : ℕ) → (n : ℕ) × ((N ≤ℕ n) × (s n - c.0 ≤± rat (1 // suc k)))",
     "names": [
       "reals.Field.CompleteField.-",
@@ -226,6 +234,7 @@
     "module": "reals_classical.Sequences",
     "path": "antt/lib/reals-classical/src/Sequences.antt",
     "line": 107,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → s (φ n) - c.0 ≤± rat (1 // suc n)",
     "names": [
       "reals.Field.CompleteField.-",
@@ -252,6 +261,7 @@
     "module": "reals_classical.Sequences",
     "path": "antt/lib/reals-classical/src/Sequences.antt",
     "line": 125,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (a w : R) → 𝟘 ≤ w → a ≤ a + whole 2 * w",
     "names": [
       "reals.Field.CompleteField.*",
@@ -275,6 +285,7 @@
     "module": "reals_classical.Sequences",
     "path": "antt/lib/reals-classical/src/Sequences.antt",
     "line": 128,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (a w : R) → a + w + w ≤ a + whole 2 * w",
     "names": [
       "reals.Field.CompleteField.*",
@@ -297,6 +308,7 @@
     "module": "reals_classical.Sequences",
     "path": "antt/lib/reals-classical/src/Sequences.antt",
     "line": 136,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (n : ℕ) → 𝟘 {R = R} < third ^ n",
     "names": [
       "reals.Field.CompleteField.<",
@@ -322,6 +334,7 @@
     "module": "reals_classical.Sequences",
     "path": "antt/lib/reals-classical/src/Sequences.antt",
     "line": 148,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (a t b u c : R) → (a ≤ b) × (b + u ≤ a + t) → In b (b + whole 2 * (third * u)) c → (a ≤ c) × (c + third * u ≤ a + t)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -349,6 +362,7 @@
     "module": "reals_classical.Sequences",
     "path": "antt/lib/reals-classical/src/Sequences.antt",
     "line": 156,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (n m : ℕ) → n ≤ℕ m → (low n ≤ low m) × (low m + third ^ m ≤ low n + third ^ n)",
     "names": [
       "reals.Field.CompleteField.+",
@@ -377,6 +391,7 @@
     "module": "reals_classical.Sequences",
     "path": "antt/lib/reals-classical/src/Sequences.antt",
     "line": 161,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (b u c : R) → 𝟘 ≤ u → b + u ≤ c → b ≤ c",
     "names": [
       "reals.Field.CompleteField.+",
@@ -400,6 +415,7 @@
     "module": "reals_classical.Sequences",
     "path": "antt/lib/reals-classical/src/Sequences.antt",
     "line": 168,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (a t u v e : R) → In a (a + t) u → In a (a + t) v → t - 𝟘 ≤± e → u - v ≤± e",
     "names": [
       "reals.Field.CompleteField.+",

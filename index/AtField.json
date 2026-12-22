@@ -6,6 +6,7 @@
     "module": "solver_examples.AtField",
     "path": "antt/lib/solver/examples/src/AtField.antt",
     "line": 22,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {K : Type ℓ} ⦃c : Field K⦄ ⦃z : CharZero K⦄ → (x : K) → x / # 2 + x / # 2 ≡ x",
     "names": [
       "solver_examples.Classes.#",
@@ -29,6 +30,7 @@
     "module": "solver_examples.AtField",
     "path": "antt/lib/solver/examples/src/AtField.antt",
     "line": 25,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {K : Type ℓ} ⦃c : Field K⦄ ⦃z : CharZero K⦄ → (x y : K) (n : ℕ) → (x * y ^ n) ⁻¹ * # 3 ≡ # 6 / x / (# 2 * y ^ n)",
     "names": [
       "solver_examples.Classes.#",
@@ -55,6 +57,7 @@
     "module": "solver_examples.AtField",
     "path": "antt/lib/solver/examples/src/AtField.antt",
     "line": 28,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {K : Type ℓ} ⦃c : Field K⦄ ⦃z : CharZero K⦄ → (x : K) → # 1 / (# 2 * x + # 2) ≡ (x + 𝟙) ⁻¹ / # 2",
     "names": [
       "solver_examples.Classes.#",
@@ -81,6 +84,7 @@
     "module": "solver_examples.AtField",
     "path": "antt/lib/solver/examples/src/AtField.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {K : Type ℓ} ⦃c : Field K⦄ ⦃z : CharZero K⦄ → (x y : K) → x ≢ 𝟘 → y ≢ 𝟘 → # 1 / x + # 1 / y ≡ (x + y) / (x * y)",
     "names": [
       "solver_examples.Classes.#",
@@ -107,6 +111,7 @@
     "module": "solver_examples.AtField",
     "path": "antt/lib/solver/examples/src/AtField.antt",
     "line": 34,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → x / # 2 + x / # 2 ≡ x",
     "names": [
       "solver_examples.Classes.#",
@@ -129,6 +134,7 @@
     "module": "solver_examples.AtField",
     "path": "antt/lib/solver/examples/src/AtField.antt",
     "line": 37,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → (x + y) * (x - y) ≡ x ^ 2 - y ^ 2",
     "names": [
       "solver_examples.Classes.*",
@@ -152,6 +158,7 @@
     "module": "solver_examples.AtField",
     "path": "antt/lib/solver/examples/src/AtField.antt",
     "line": 40,
+    "licence": "Apache-2.0",
     "statement": "◌≡◌ {A = ℚ} (# 1 / # 2 + # 1 / # 3) (# 5 / # 6)",
     "names": [
       "solver_examples.Classes.#",
@@ -175,6 +182,7 @@
     "module": "solver_examples.AtField",
     "path": "antt/lib/solver/examples/src/AtField.antt",
     "line": 43,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → x ≢ 𝟘 → x + # 1 ≢ 𝟘 → # 1 / (x * (x + # 1)) ≡ x ⁻¹ - # 1 / (x + # 1)",
     "names": [
       "solver_examples.Classes.#",

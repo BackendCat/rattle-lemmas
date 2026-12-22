@@ -6,6 +6,7 @@
     "module": "reals_classical.Sequential",
     "path": "antt/lib/reals-classical/src/Sequential.antt",
     "line": 37,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℝ) (f : ℝ → ℝ) → (x : ℝ) (ε δ : ℚ) (y : ℝ) → IsProp (Far a b f x ε δ y)",
     "names": [
       "reals_classical.Sequential.Far",

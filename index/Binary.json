@@ -5,7 +5,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 55,
+    "licence": "MIT",
     "statement": "(b : Bin) → to_ℕᵇ (sucᵇ b) ≡ suc (to_ℕᵇ b)",
     "names": [
       "std.Binary.Bin",
@@ -37,7 +39,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 60,
+    "licence": "MIT",
     "statement": "(n : ℕ) → to_ℕᵇ (from_ℕᵇ n) ≡ n",
     "names": [
       "std.Binary.from_ℕᵇ",
@@ -68,7 +72,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 65,
+    "licence": "MIT",
     "statement": "(n : ℕ) → from_ℕᵇ (suc (double n)) ≡ b1 (from_ℕᵇ n)",
     "names": [
       "b1",
@@ -101,7 +107,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 69,
+    "licence": "MIT",
     "statement": "(n : ℕ) → from_ℕᵇ (suc (suc (double n))) ≡ b2 (from_ℕᵇ n)",
     "names": [
       "b2",
@@ -134,7 +142,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 73,
+    "licence": "MIT",
     "statement": "(b : Bin) → from_ℕᵇ (to_ℕᵇ b) ≡ b",
     "names": [
       "std.Binary.Bin",
@@ -165,7 +175,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 82,
+    "licence": "MIT",
     "statement": "ℕ ≡ Bin",
     "names": [
       "std.Binary.Bin",
@@ -195,7 +207,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 86,
+    "licence": "MIT",
     "statement": "(i : 𝕀) → ℕ≡Bin i",
     "names": [
       "std.Binary.ℕ≡Bin",
@@ -224,7 +238,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 89,
+    "licence": "MIT",
     "statement": "(i : 𝕀) → ℕ≡Bin i → ℕ≡Bin i → ℕ≡Bin i",
     "names": [
       "std.Binary.ℕ≡Bin",
@@ -253,7 +269,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 97,
+    "licence": "MIT",
     "statement": "zero_along 1 ≡ b0",
     "names": [
       "b0",
@@ -283,7 +301,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 101,
+    "licence": "MIT",
     "statement": "(a b : Bin) → a +ᵇ b ≡ from_ℕᵇ (to_ℕᵇ a + to_ℕᵇ b)",
     "names": [
       "std.Nat.+",
@@ -316,7 +336,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 104,
+    "licence": "MIT",
     "statement": "(a b : Bin) → to_ℕᵇ (a +ᵇ b) ≡ to_ℕᵇ a + to_ℕᵇ b",
     "names": [
       "std.Nat.+",
@@ -348,7 +370,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 108,
+    "licence": "MIT",
     "statement": "(a : Bin) → a +ᵇ b0 ≡ a",
     "names": [
       "+ᵇ",
@@ -379,7 +403,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 112,
+    "licence": "MIT",
     "statement": "(a b : Bin) → a +ᵇ b ≡ b +ᵇ a",
     "names": [
       "+ᵇ",
@@ -409,7 +435,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 115,
+    "licence": "MIT",
     "statement": "(a b c : Bin) → (a +ᵇ b) +ᵇ c ≡ a +ᵇ (b +ᵇ c)",
     "names": [
       "+ᵇ",
@@ -439,7 +467,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 122,
+    "licence": "MIT",
     "statement": "b2 b0 +ᵇ b1 (b1 b0) ≡ b1 (b2 b0)",
     "names": [
       "+ᵇ",
@@ -471,7 +501,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 136,
+    "licence": "MIT",
     "statement": "(m n : ℕ) → double (m + n) ≡ double m + double n",
     "names": [
       "std.Nat.+",
@@ -502,7 +534,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 141,
+    "licence": "MIT",
     "statement": "(x y : Bin) → to_ℕᵇ (x +ᶠ y) ≡ to_ℕᵇ x + to_ℕᵇ y",
     "names": [
       "std.Nat.+",
@@ -534,7 +568,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 166,
+    "licence": "MIT",
     "statement": "◌+ᶠ◌ ≡ ◌+ᵇ◌",
     "names": [
       "std.Path.≡",
@@ -564,7 +600,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 170,
+    "licence": "MIT",
     "statement": "(a : Bin) → a +ᶠ b0 ≡ a",
     "names": [
       "+ᶠ",
@@ -595,7 +633,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 176,
+    "licence": "MIT",
     "statement": "(a b : Bin) → a +ᶠ b ≡ b +ᶠ a",
     "names": [
       "+ᶠ",
@@ -625,7 +665,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 179,
+    "licence": "MIT",
     "statement": "(a b c : Bin) → (a +ᶠ b) +ᶠ c ≡ a +ᶠ (b +ᶠ c)",
     "names": [
       "+ᶠ",
@@ -655,7 +697,9 @@
     "area": "Binary",
     "module": "std.Binary",
     "path": "antt/lib/src/Binary.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Binary.antt",
     "line": 184,
+    "licence": "MIT",
     "statement": "(b2 (b1 (b1 (b1 (b1 (b1 (b1 (b1 (b1 (b1 b0)))))))))) +ᶠ (b2 (b1 (b1 (b1 (b1 (b1 (b1 (b1 (b1 (b1 b0)))))))))) ≡ b2 (b1 (b1 (b1 (b1 (b1 (b1 (b1 (b1 (b1 (b1 b0))))))))))",
     "names": [
       "+ᶠ",

@@ -6,6 +6,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Calls",
     "path": "rattle/library/heap/proofs/Alloc/Calls.antt",
     "line": 84,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : IsAllowed fallible_allocations B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsCalled G B τ t suits used uses private.alloc-header_of-contract → (address : ℕ) → header_size < address → Calls G B τ t suits used uses private.alloc-header_of-contract (record {}) [ (usize_type, a_usize address) ] emp (a_size λ n. n ≡ header_for address) usize_type",
     "names": [
       "Prim.Native.Nat.<",
@@ -50,6 +51,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Calls",
     "path": "rattle/library/heap/proofs/Alloc/Calls.antt",
     "line": 103,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : IsAllowed fallible_allocations B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsCalled G B τ t suits used uses private.alloc-usual_align-contract → (align : ℕ) → IsAlignment align → Calls G B τ t suits used uses private.alloc-usual_align-contract (record {}) [ (usize_type, a_usize align) ] emp (a_size λ n. IsAlignment n × (n % align ≡ 0)) usize_type",
     "names": [
       "Prim.Native.Nat.%",
@@ -94,6 +96,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Calls",
     "path": "rattle/library/heap/proofs/Alloc/Calls.antt",
     "line": 122,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : IsAllowed fallible_allocations B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsCalled G B τ t suits used uses private.alloc-declining-contract → (size : ℕ) → Calls G B τ t suits used uses private.alloc-declining-contract (record {}) [ (usize_type, a_usize size) ] emp (a_size λ n. n ≤ 4096) usize_type",
     "names": [
       "RattleDescriptions.Use.Basics",
@@ -135,6 +138,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Calls",
     "path": "rattle/library/heap/proofs/Alloc/Calls.antt",
     "line": 140,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : IsAllowed fallible_allocations B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsCalled G B τ t suits used uses private.alloc-padding-contract → (size : ℕ) → Calls G B τ t suits used uses private.alloc-padding-contract (record {}) [ (usize_type, a_usize size) ] emp (a_size λ n. n < segment_size) usize_type",
     "names": [
       "Prim.Native.Nat.<",
@@ -177,6 +181,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Calls",
     "path": "rattle/library/heap/proofs/Alloc/Calls.antt",
     "line": 158,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : IsAllowed fallible_allocations B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsCalled G B τ t suits used uses private.alloc-kept-first_slot-contract → (size : ℕ) → Calls G B τ t suits used uses private.alloc-kept-first_slot-contract (record {}) [ (usize_type, a_usize size) ] emp (a_size λ n. n ≤ slots) usize_type",
     "names": [
       "RattleDescriptions.Use.Basics",
@@ -219,6 +224,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Calls",
     "path": "rattle/library/heap/proofs/Alloc/Calls.antt",
     "line": 176,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : IsAllowed fallible_allocations B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsCalled G B τ t suits used uses private.alloc-kept-end_slot-contract → (size : ℕ) → Calls G B τ t suits used uses private.alloc-kept-end_slot-contract (record {}) [ (usize_type, a_usize size) ] emp (a_size λ n. n ≤ slots) usize_type",
     "names": [
       "RattleDescriptions.Use.Basics",
@@ -261,6 +267,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Calls",
     "path": "rattle/library/heap/proofs/Alloc/Calls.antt",
     "line": 264,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (B : Budget) ⦃free : IsAllowed fallible_allocations B.wanted.may⦄ (τ : Token) (t : Thread) (suits : Offers (needs_for B.wanted (own_floor B)) t) (used : List Use) (uses : UsesHold G B.callees used) → IsCalled G B τ t suits used uses contracts.alloc-lent-room_for-contract → (size : ℕ) → Calls G B τ t suits used uses contracts.alloc-lent-room_for-contract (record {}) [ (usize_type, a_usize size) ] emp (a_size λ n. n < 16777216) usize_type",
     "names": [
       "Prim.Native.Nat.<",
@@ -302,6 +309,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Contents",
     "path": "rattle/library/heap/proofs/Alloc/Contents.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (p : Pointer) (low middle high : ℕ) (is_above : low ≤ middle) (is_below : middle ≤ high) → middle ≡ low + (middle - low)",
     "names": [
       "Prim.Native.Nat.+",
@@ -327,6 +335,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Contents",
     "path": "rattle/library/heap/proofs/Alloc/Contents.antt",
     "line": 53,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (p : Pointer) (low middle high : ℕ) (is_above : low ≤ middle) (is_below : middle ≤ high) → middle - low + (high - middle) ≡ high - low",
     "names": [
       "Prim.Native.Nat.+",
@@ -352,6 +361,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Functions",
     "path": "rattle/library/heap/proofs/Alloc/Functions.antt",
     "line": 86,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → eqb (cond b 1 0) 1 ≡ b",
     "names": [
       "std.Bool.Bool",
@@ -373,6 +383,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Functions",
     "path": "rattle/library/heap/proofs/Alloc/Functions.antt",
     "line": 301,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {v : Value} → HasType bool_type v → eqb (number_of (scalar_model v)) 1 ≡ bool_of v",
     "names": [
       "RattleOwnership.Values.HasType",
@@ -400,6 +411,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Laws",
     "path": "rattle/library/heap/proofs/Alloc/Laws.antt",
     "line": 57,
+    "licence": "Apache-2.0",
     "statement": "(low size : ℕ) → low + size - low ≡ size",
     "names": [
       "Prim.Native.Nat.+",
@@ -421,6 +433,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Laws",
     "path": "rattle/library/heap/proofs/Alloc/Laws.antt",
     "line": 66,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → IsValidTarget D.target → type_size raw_pointer_type ≤ 8",
     "names": [
       "RattleLanguage.Types.Declarations",
@@ -443,6 +456,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Laws",
     "path": "rattle/library/heap/proofs/Alloc/Laws.antt",
     "line": 70,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → IsValidTarget D.target → type_align raw_pointer_type ≤ 8",
     "names": [
       "RattleLanguage.Types.Declarations",
@@ -465,6 +479,7 @@
     "module": "Rattle.heap.crate.proofs.Alloc.Laws",
     "path": "rattle/library/heap/proofs/Alloc/Laws.antt",
     "line": 130,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (p : Pointer) (size align : ℕ) → mean (backing p size align) ⊢ truth (0 < align)",
     "names": [
       "Prim.Native.Nat.<",
@@ -491,6 +506,7 @@
     "module": "Rattle.heap.crate.proofs.Calling.Bodies",
     "path": "rattle/library/heap/proofs/Calling/Bodies.antt",
     "line": 164,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (k : Sort) (x : Of k) → read_as k (scalar_model (value_of k x)) (value_of k x) ≡ x",
     "names": [
       "Rattle.heap.crate.proofs.Calling.Bodies.Of",
@@ -516,6 +532,7 @@
     "module": "Rattle.heap.crate.proofs.Calling.Bodies",
     "path": "rattle/library/heap/proofs/Calling/Bodies.antt",
     "line": 169,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (k : Sort) (v : Value) → HasType (scalar (type_of k)) v → v ≡ value_of k (read_as k (scalar_model v) v)",
     "names": [
       "RattleOwnership.Values.HasType",
@@ -544,6 +561,7 @@
     "module": "Rattle.heap.crate.proofs.Calling.Bodies",
     "path": "rattle/library/heap/proofs/Calling/Bodies.antt",
     "line": 206,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {uses : List Use} {B : Budget} {t : Thread} (here : Here uses B t) → (size : ℕ) → B.wanted.may (on_memory (map_pages size)) ≡ true",
     "names": [
       "RattleStatements.Goal.Budget",
@@ -573,6 +591,7 @@
     "module": "Rattle.heap.crate.proofs.Calling.Bodies",
     "path": "rattle/library/heap/proofs/Calling/Bodies.antt",
     "line": 209,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {uses : List Use} {B : Budget} {t : Thread} (here : Here uses B t) → (p : Pointer) (size : ℕ) → B.wanted.may (on_memory (unmap_pages p size)) ≡ true",
     "names": [
       "RattleStatements.Goal.Budget",
@@ -603,6 +622,7 @@
     "module": "Rattle.heap.crate.proofs.Calling.Bodies",
     "path": "rattle/library/heap/proofs/Calling/Bodies.antt",
     "line": 212,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {uses : List Use} {B : Budget} {t : Thread} (here : Here uses B t) → (depth : ℕ) → leb depth (depth_used uses) ≡ true → depth ≤ S.declarations.limits.max_type_depth",
     "names": [
       "RattleStatements.Goal.Budget",
@@ -633,6 +653,7 @@
     "module": "Rattle.heap.crate.proofs.Calling.Bodies",
     "path": "rattle/library/heap/proofs/Calling/Bodies.antt",
     "line": 232,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {uses : List Use} {B : Budget} {t : Thread} (here : Here uses B t) → (id : ℕ) (it : TypeDefinition) → Lists uses (mir_type id it) → S.declarations.types id ≡ some it",
     "names": [
       "RattleStatements.Goal.Budget",
@@ -663,6 +684,7 @@
     "module": "Rattle.heap.crate.proofs.Calling.Bodies",
     "path": "rattle/library/heap/proofs/Calling/Bodies.antt",
     "line": 254,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (s : Spec) (v : Value) → gives s v ⊢ exists λ o. given (v ≡ s.value o) (mean (s.post o))",
     "names": [
       "RattleAssertions.Assertion.Resources",
@@ -690,6 +712,7 @@
     "module": "Rattle.heap.crate.proofs.Calling.Bodies",
     "path": "rattle/library/heap/proofs/Calling/Bodies.antt",
     "line": 325,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {uses : List Use} {B : Budget} {t : Thread} (here : Here uses B t) → {α : Lifetime} {lower : Measure} → α ⊑ [] × Offers (needs_for B.wanted (record (own_floor B) { measure = lower })) t × MayCall (needs_for B.wanted (own_floor B)).fold (needs_for B.wanted (callee_floor B 1)).fold",
     "names": [
       ".fold",
@@ -726,6 +749,7 @@
     "module": "Rattle.heap.crate.proofs.Calling.Bodies",
     "path": "rattle/library/heap/proofs/Calling/Bodies.antt",
     "line": 451,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (G : Basics) (sorts : List Sort) (m : Model) (values : Values) → let passed = from_values (spread (names_for sorts) values) in Typed (concretes (names_for sorts)) passed → mean (ffields (names_for sorts) m values) ⊢ truth (passed ≡ values_read sorts m values)",
     "names": [
       "RattleDescriptions.Use.Basics",
@@ -764,6 +788,7 @@
     "module": "Rattle.heap.crate.proofs.Heap.Cell",
     "path": "rattle/library/heap/proofs/Heap/Cell.antt",
     "line": 100,
+    "licence": "Apache-2.0",
     "statement": "(a : Extent) → Exceeds a 0 → eqb k 0 ≡ true → is_alive k a ≡ true",
     "names": [
       "RattleOwnership.Stage.Exceeds",
@@ -788,6 +813,7 @@
     "module": "Rattle.heap.crate.proofs.Heap.Owning",
     "path": "rattle/library/heap/proofs/Heap/Owning.antt",
     "line": 205,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (count : ℕ) (p : Pointer) → CanOwn (Stack.chain (freed_block P) (λ q. ftruth (q ≡ last)) count p)",
     "names": [
       "Rattle.heap.crate.proofs.Heap.Owning.CanOwn",
@@ -816,6 +842,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Basics",
     "path": "rattle/library/heap/proofs/Laws/Basics.antt",
     "line": 214,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {A : Type 0} → (xs : List A) (Φ : A → Formula) (F : Assertion) (P : A → Type 0) → ((x : A) → mean (Φ x) ∗ F ⊢ truth (P x)) → mean (each xs Φ) ∗ F ⊢ truth (All xs P)",
     "names": [
       "Rattle.heap.specs.State.All",
@@ -844,6 +871,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Basics",
     "path": "rattle/library/heap/proofs/Laws/Basics.antt",
     "line": 228,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (Φ : ℕ → Formula) (exclusive : (k : ℕ) → mean (Φ k) ∗ mean (Φ k) ⊢ never) → (k n : ℕ) → mean (Φ k) ∗ mean (Φ n) ⊢ truth (¬ (k ≡ n))",
     "names": [
       "RattleOwnership.Formula.Formula",
@@ -872,6 +900,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Basics",
     "path": "rattle/library/heap/proofs/Laws/Basics.antt",
     "line": 234,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (Φ : ℕ → Formula) (exclusive : (k : ℕ) → mean (Φ k) ∗ mean (Φ k) ⊢ never) → (n : ℕ) (xs : List ℕ) → All xs (λ k. k < suc n) → IsIn n xs → mean (each xs Φ) ⊢ exists λ (z : (ys : List ℕ) × All ys (λ k. k < n) × (length xs ≡ suc (length ys))). mean (Φ n) ∗ mean (each z.0 Φ)",
     "names": [
       "Prim.Native.Nat.<",
@@ -907,6 +936,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Basics",
     "path": "rattle/library/heap/proofs/Laws/Basics.antt",
     "line": 251,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (Φ : ℕ → Formula) (exclusive : (k : ℕ) → mean (Φ k) ∗ mean (Φ k) ⊢ never) → (n : ℕ) (xs : List ℕ) → All xs (λ k. k < suc n) → All xs (λ k. ¬ (k ≡ n)) → All xs λ k. k < n",
     "names": [
       "Prim.Native.Nat.<",
@@ -938,6 +968,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Basics",
     "path": "rattle/library/heap/proofs/Laws/Basics.antt",
     "line": 257,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (Φ : ℕ → Formula) (exclusive : (k : ℕ) → mean (Φ k) ∗ mean (Φ k) ⊢ never) → (n : ℕ) (xs : List ℕ) → All xs (λ k. k < n) → mean (each xs Φ) ⊢ truth (length xs ≤ n)",
     "names": [
       "Prim.Native.Nat.<",
@@ -970,6 +1001,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Basics",
     "path": "rattle/library/heap/proofs/Laws/Basics.antt",
     "line": 404,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (γ k : ℕ) (p q : Share) (x y : Model) → mean (cell γ k p x) ∗ mean (cell γ k q y) ⊢ truth ((x ≡ y) × ¬ (p ≡ whole))",
     "names": [
       "RattleOwnership.Model.Model",
@@ -1001,6 +1033,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Basics",
     "path": "rattle/library/heap/proofs/Laws/Basics.antt",
     "line": 411,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (γ k : ℕ) (p q : Share) (x y : Model) → mean (cell γ k p x) ∗ mean (cell γ k q y) ⊢ truth (x ≡ y)",
     "names": [
       "RattleOwnership.Model.Model",
@@ -1029,6 +1062,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Basics",
     "path": "rattle/library/heap/proofs/Laws/Basics.antt",
     "line": 423,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (γ k n : ℕ) (q : Share) (x : Model) → mean (cell γ k q x) ∗ mean (cells_from γ n) ⊢ truth (k < n)",
     "names": [
       "Prim.Native.Nat.<",
@@ -1058,6 +1092,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Counter",
     "path": "rattle/library/heap/proofs/Laws/Counter.antt",
     "line": 136,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (p : Pointer) → (γ : ℕ) → (found : Message) (older : List Message) → (m : Message) (passed : List Message) → mean (counted p γ (m ∷ passed ++ found ∷ older)) ⊢ truth (is_claimed m.is_update passed ≡ true)",
     "names": [
       "std.List.++",
@@ -1090,6 +1125,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Counter",
     "path": "rattle/library/heap/proofs/Laws/Counter.antt",
     "line": 142,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (p : Pointer) → (γ : ℕ) → (found : Message) (older : List Message) → (V : View) (n a : ℕ) (passed : List Message) → V a ≡ true → All (λ (m : Message). V m.access ≡ false) passed → n ≤ length (passed ++ found ∷ older) → mean (counted p γ (passed ++ found ∷ older)) ∗ mean (wrote γ n a) ⊢ truth (n ≤ value p γ found older)",
     "names": [
       "std.List.++",
@@ -1129,6 +1165,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Counter",
     "path": "rattle/library/heap/proofs/Laws/Counter.antt",
     "line": 202,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (p : Pointer) → (γ : ℕ) → (V : View) (n a : ℕ) (passed : List Message) (found : Message) (older : List Message) (b : Bool) → ltb 1 n ≡ b → (1 < n → V a ≡ true) → All (λ (m : Message). V m.access ≡ false) passed → mean (counting p γ (passed ++ found ∷ older)) ∗ (wrote_if p γ) b n a ⊢ truth (n ≤ suc (length older))",
     "names": [
       "std.List.++",
@@ -1171,6 +1208,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Division",
     "path": "rattle/library/heap/proofs/Laws/Division.antt",
     "line": 22,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (m n : ℕ) → m < address_space D.target → 0 < n → int_binary (BinaryOp.div strict) (unsigned_word D.target) (pos m) (pos n) ≡ some (a_usize (m / n))",
     "names": [
       "Prim.Native.Nat./",
@@ -1201,6 +1239,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Division",
     "path": "rattle/library/heap/proofs/Laws/Division.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (m n : ℕ) → m < address_space D.target → 0 < n → int_binary (BinaryOp.rem strict) (unsigned_word D.target) (pos m) (pos n) ≡ some (a_usize (m % n))",
     "names": [
       "Prim.Native.Nat.%",
@@ -1231,6 +1270,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
     "path": "rattle/library/heap/proofs/Laws/Fields.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "(s : Segment) (j : ℕ) → j * s.page_size ≤ page_start s j",
     "names": [
       "Prim.Native.Nat.*",
@@ -1253,6 +1293,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
     "path": "rattle/library/heap/proofs/Laws/Fields.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (c : Concrete) (k : ℕ) (p : Pointer) → field_pointer c 0 k p ≡ offset_by p (offset_in (fields_for c 0) k)",
     "names": [
       "RattleLanguage.Types.Concrete",
@@ -1279,6 +1320,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
     "path": "rattle/library/heap/proofs/Laws/Fields.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → 4 ≤ word × word ≤ 8",
     "names": [
       "RattleLanguage.Types.Declarations",
@@ -1300,6 +1342,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
     "path": "rattle/library/heap/proofs/Laws/Fields.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (size : PointerSize) → 4 ≤ word_bytes (of_size size) × word_bytes (of_size size) ≤ 8",
     "names": [
       "RattleLanguage.Types.Declarations",
@@ -1323,6 +1366,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
     "path": "rattle/library/heap/proofs/Laws/Fields.antt",
     "line": 57,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → {s : Segment} (it : IsSegment s) → 0 < s.page_count × s.page_count ≤ 32",
     "names": [
       "Prim.Native.Nat.<",
@@ -1346,6 +1390,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
     "path": "rattle/library/heap/proofs/Laws/Fields.antt",
     "line": 73,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → {s : Segment} (it : IsSegment s) → segment_field s 0 ≡ header_of s",
     "names": [
       "RattleLanguage.Types.Declarations",
@@ -1369,6 +1414,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
     "path": "rattle/library/heap/proofs/Laws/Fields.antt",
     "line": 77,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → {s : Segment} (it : IsSegment s) → (j : ℕ) → page_field s j 0 ≡ page_header s j",
     "names": [
       "RattleLanguage.Types.Declarations",
@@ -1393,6 +1439,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
     "path": "rattle/library/heap/proofs/Laws/Fields.antt",
     "line": 81,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → {s : Segment} (it : IsSegment s) → (offset : ℕ) → offset < segment_size → masked (inside s offset) ≡ header_of s",
     "names": [
       "Prim.Native.Nat.<",
@@ -1420,6 +1467,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
     "path": "rattle/library/heap/proofs/Laws/Fields.antt",
     "line": 84,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → {s : Segment} (it : IsSegment s) → {T : Concrete} (k : ℕ) → get_elem? segment_fields k ≡ some T → offset_in (fields_for SegmentType 0) k + type_size T ≤ header",
     "names": [
       "Prim.Native.Nat.+",
@@ -1453,6 +1501,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
     "path": "rattle/library/heap/proofs/Laws/Fields.antt",
     "line": 90,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → {s : Segment} (it : IsSegment s) → {T : Concrete} (k : ℕ) → get_elem? segment_fields k ≡ some T → masked (segment_field s k) ≡ header_of s",
     "names": [
       "RattleLanguage.Types.Concrete",
@@ -1482,6 +1531,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
     "path": "rattle/library/heap/proofs/Laws/Fields.antt",
     "line": 97,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → {s : Segment} (it : IsSegment s) → (j : ℕ) → j < 32 → masked (page_header s j) ≡ header_of s",
     "names": [
       "Prim.Native.Nat.<",
@@ -1508,6 +1558,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
     "path": "rattle/library/heap/proofs/Laws/Fields.antt",
     "line": 112,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → {P : Page} → IsPage P → P.index < 32",
     "names": [
       "Prim.Native.Nat.<",
@@ -1529,6 +1580,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
     "path": "rattle/library/heap/proofs/Laws/Fields.antt",
     "line": 118,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (P : Page) (i offset : ℕ) (p : Pointer) (it : IsBlock P i) (within : IsInside P i offset p) → let n = block_offset P i + offset in n < segment_size × (n / 2 ^ P.segment.page_shift ≡ P.index)",
     "names": [
       "Prim.Native.Nat.+",
@@ -1563,6 +1615,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
     "path": "rattle/library/heap/proofs/Laws/Fields.antt",
     "line": 152,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (P : Page) (i offset : ℕ) (p : Pointer) (it : IsBlock P i) (within : IsInside P i offset p) → masked p ≡ header_of P.segment",
     "names": [
       "RattleLanguage.Types.Declarations",
@@ -1589,6 +1642,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Fields",
     "path": "rattle/library/heap/proofs/Laws/Fields.antt",
     "line": 158,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (H : Local) (k : ℕ) → local_field H 3 ≡ delayed_top (guest H k)",
     "names": [
       "RattleLanguage.Types.Declarations",
@@ -1613,6 +1667,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Link",
     "path": "rattle/library/heap/proofs/Laws/Link.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "(a : Message) (passed : List Message) (found : Message) (older : List Message) → [ a ] ≡ passed ++ found ∷ older → ([] ≡ passed) × ([ a ] ≡ found ∷ older)",
     "names": [
       "std.List.++",
@@ -1636,6 +1691,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Link",
     "path": "rattle/library/heap/proofs/Laws/Link.antt",
     "line": 98,
+    "licence": "Apache-2.0",
     "statement": "(horizon : ℕ) (a b : Message) (passed : List Message) (found : Message) (older : List Message) → [ a, b ] ≡ passed ++ found ∷ older → NoneBelow horizon passed → (a ≡ found) ⊎ ((b ≡ found) × horizon ≤ a.access)",
     "names": [
       "std.List.++",
@@ -1663,6 +1719,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Link",
     "path": "rattle/library/heap/proofs/Laws/Link.antt",
     "line": 109,
+    "licence": "Apache-2.0",
     "statement": "(o : AtomicOp) → false ≡ reads o → ¬ (needs_a_number o ≡ true)",
     "names": [
       "RattleDenotation.Operations.AtomicOp",
@@ -1687,6 +1744,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Link",
     "path": "rattle/library/heap/proofs/Laws/Link.antt",
     "line": 236,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (p target : Pointer) (carried : Formula) → (w : Option Bytes) → Stores raw_pointer_type p (some (ptr target)) w → (xs : Bytes) × (some xs ≡ w) × (Shows p target carried) target xs",
     "names": [
       "RattleLanguage.Bytes.Bytes",
@@ -1717,6 +1775,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Link",
     "path": "rattle/library/heap/proofs/Laws/Link.antt",
     "line": 242,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (p target : Pointer) (carried : Formula) → {F : Frame} {r : Rvalue} {values : List Value} (l : Link) (me : ℕ) (O : List Obligation) (it : WordOp F r values raw_pointer_type p false λ _ w. some (ptr target) ≡ w) → IsLink p target carried l → MovesFreshlyBy 0 raw_pointer_type l.start (link_state p target carried l) it.op (token l.atom 1) ((mean (right l.writer) ∗ obligations me (to_write l ∷ O)) ∗ mean carried) λ answer. given (it.result answer ≡ some unit) (obligations me O)",
     "names": [
       "RattleOwnership.Formula.Formula",
@@ -1763,6 +1822,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Links",
     "path": "rattle/library/heap/proofs/Laws/Links.antt",
     "line": 48,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → {id : ℕ} {it : TypeDefinition} (fields : List Concrete) (layouts : List Layout) (depth : ℕ) → depth ≡ D.limits.max_type_depth → D.types id ≡ some it → HasVariants (instance_of id no_args) false [ fields ] → bind (defined_variants it no_args) (λ variants. bind (traverse (traverse (layout_within D depth)) variants) (arrange D it.repr variants)) ≡ arrange D it.repr [ fields ] [ layouts ] → (arranged it.repr [ layouts ]).untagged ≡ some 0 → HasLayout (instance_of id no_args) → (shape_for (instance_of id no_args)).untagged ≡ some 0",
     "names": [
       ".untagged",
@@ -1801,6 +1861,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Links",
     "path": "rattle/library/heap/proofs/Laws/Links.antt",
     "line": 92,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (first previous : Pointer) (earlier : List Pointer) → NotNull earlier → IsFirst previous earlier → previous.address ≡ 0 → slot first earlier ≡ first",
     "names": [
       "RattleLanguage.Types.Declarations",
@@ -1825,6 +1886,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Links",
     "path": "rattle/library/heap/proofs/Laws/Links.antt",
     "line": 101,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (first previous : Pointer) (earlier : List Pointer) → IsFirst previous earlier → ¬ (previous.address ≡ 0) → slot first earlier ≡ next_of previous",
     "names": [
       "RattleLanguage.Types.Declarations",
@@ -1850,6 +1912,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Lists",
     "path": "rattle/library/heap/proofs/Laws/Lists.antt",
     "line": 23,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} → {x : A} → ¬ (IsIn x [])",
     "names": [
       "Rattle.heap.specs.Basics.IsIn",
@@ -1869,6 +1932,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Lists",
     "path": "rattle/library/heap/proofs/Laws/Lists.antt",
     "line": 27,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} → {x y : A} {xs : List A} → IsIn x (y ∷ xs) → (x ≡ y) ⊎ IsIn x xs",
     "names": [
       "Rattle.heap.specs.Basics.IsIn",
@@ -1891,6 +1955,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Lists",
     "path": "rattle/library/heap/proofs/Laws/Lists.antt",
     "line": 56,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} → {y : A} (front : List A) (x : A) (back : List A) → IsIn y (front ++ x ∷ back) → (y ≡ x) ⊎ IsIn y (front ++ back)",
     "names": [
       "std.List.++",
@@ -1914,6 +1979,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Lists",
     "path": "rattle/library/heap/proofs/Laws/Lists.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} → (front : List A) (x : A) (back : List A) → length (front ++ x ∷ back) ≡ suc (length (front ++ back))",
     "names": [
       "std.List.++",
@@ -1937,6 +2003,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Lists",
     "path": "rattle/library/heap/proofs/Laws/Lists.antt",
     "line": 69,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} → (P : A → Type 0) → All [] P",
     "names": [
       "Rattle.heap.specs.State.All"
@@ -1955,6 +2022,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Lists",
     "path": "rattle/library/heap/proofs/Laws/Lists.antt",
     "line": 72,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} → {x : A} {xs : List A} (P : A → Type 0) → P x → All xs P → All (x ∷ xs) P",
     "names": [
       "Rattle.heap.specs.State.All",
@@ -1975,6 +2043,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Lists",
     "path": "rattle/library/heap/proofs/Laws/Lists.antt",
     "line": 75,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} → (front : List A) (x : A) (back : List A) (P : A → Type 0) → All (front ++ x ∷ back) P → All (front ++ back) P",
     "names": [
       "std.List.++",
@@ -1996,6 +2065,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Lists",
     "path": "rattle/library/heap/proofs/Laws/Lists.antt",
     "line": 81,
+    "licence": "Apache-2.0",
     "statement": "{A B : Type 0} (f : A → B) → (xs ys : List A) → map f (xs ++ ys) ≡ map f xs ++ map f ys",
     "names": [
       "std.List.++",
@@ -2017,6 +2087,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Lists",
     "path": "rattle/library/heap/proofs/Laws/Lists.antt",
     "line": 85,
+    "licence": "Apache-2.0",
     "statement": "{A B : Type 0} (f : A → B) → {y : B} (xs : List A) → IsIn y (map f xs) → (x : A) × (y ≡ f x) × IsIn x xs",
     "names": [
       "Rattle.heap.specs.Basics.IsIn",
@@ -2039,6 +2110,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Lists",
     "path": "rattle/library/heap/proofs/Laws/Lists.antt",
     "line": 92,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) (xs : List ℕ) → IsIn n xs ⊎ All xs λ k. ¬ (k ≡ n)",
     "names": [
       "Rattle.heap.specs.State.All",
@@ -2063,6 +2135,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Log",
     "path": "rattle/library/heap/proofs/Laws/Log.antt",
     "line": 68,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (entries : List Model) (k : ℕ) → (log_cell entries k ≡ some (whole, nil)) ⊎ ((y : Model) × (log_cell entries k ≡ some (half whole, y)) × IsIn y entries)",
     "names": [
       "Rattle.heap.specs.Basics.IsIn",
@@ -2094,6 +2167,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Modes",
     "path": "rattle/library/heap/proofs/Laws/Modes.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "(g h : Mode) → mode_model g ≡ mode_model h → g ≡ h",
     "names": [
       "Rattle.heap.specs.Remote.Mode",
@@ -2114,6 +2188,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Names",
     "path": "rattle/library/heap/proofs/Laws/Names.antt",
     "line": 65,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → type_size bool_type ≡ 1",
     "names": [
       "RattleAssertions.Assertion.Resources",
@@ -2136,6 +2211,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Names",
     "path": "rattle/library/heap/proofs/Laws/Names.antt",
     "line": 70,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P Q : Page) (there : (page_at P).address ≡ (page_at Q).address) → (field P 18).address ≡ (field Q 18).address",
     "names": [
       ".address",
@@ -2160,6 +2236,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Names",
     "path": "rattle/library/heap/proofs/Laws/Names.antt",
     "line": 74,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P Q : Page) (there : (page_at P).address ≡ (page_at Q).address) → (α β : Lifetime) (σ τ : Token) → σ.lifetime ⊑ α → τ.lifetime ⊑ β → Update borrow_world (fractured_loan α (λ _. name_of P) ∗ fractured_loan β (λ _. name_of Q) ∗ alive σ ∗ alive τ) (given (page_model P ≡ page_model Q) (alive σ ∗ alive τ))",
     "names": [
       ".address",
@@ -2195,6 +2272,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Names",
     "path": "rattle/library/heap/proofs/Laws/Names.antt",
     "line": 127,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P Q : Page) (there : (page_at P).address ≡ (page_at Q).address) → (m n : ℕ) → mean (named P) ∗ mean (named Q) ∗ alive (token P.life m) ∗ alive (token Q.life n) ⇛ given (P ≡ Q) (alive (token P.life m) ∗ alive (token Q.life n))",
     "names": [
       ".address",
@@ -2226,6 +2304,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
     "path": "rattle/library/heap/proofs/Laws/Shapes.antt",
     "line": 118,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → {orders : List (List ℕ)} {id : ℕ} {fields : List Concrete} (it : IsStruct orders id fields) (depth : ℕ) (layouts : List Layout) (found : traverse (layout_within D depth) fields ≡ some layouts) (sound : IsSoundIn orders fields layouts) → shape_by D (layout_within D depth) (instance_of id no_args) ≡ some (shape_in orders layouts)",
     "names": [
       "RattleLanguage.Types.Concrete",
@@ -2258,6 +2337,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
     "path": "rattle/library/heap/proofs/Laws/Shapes.antt",
     "line": 126,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → {orders : List (List ℕ)} {id : ℕ} {fields : List Concrete} (it : IsStruct orders id fields) (depth : ℕ) (layouts : List Layout) (found : traverse (layout_within D depth) fields ≡ some layouts) (sound : IsSoundIn orders fields layouts) → layout_within D (suc depth) (instance_of id no_args) ≡ some (aggregate_layout D.target (instance_of id no_args) (shape_in orders layouts))",
     "names": [
       "RattleLanguage.Types.Concrete",
@@ -2291,6 +2371,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
     "path": "rattle/library/heap/proofs/Laws/Shapes.antt",
     "line": 234,
+    "licence": "Apache-2.0",
     "statement": "{A B : Type 0} (f : A → Option B) (x : A) {y : B} (xs : List A) {ys : List B} → f x ≡ some y → traverse f xs ≡ some ys → traverse f (x ∷ xs) ≡ some (y ∷ ys)",
     "names": [
       "std.List.List",
@@ -2314,6 +2395,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
     "path": "rattle/library/heap/proofs/Laws/Shapes.antt",
     "line": 249,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → {id : ℕ} {it : TypeDefinition} {rest : List Concrete} → D.types id ≡ some it → HasVariants (instance_of id no_args) false [ raw_pointer_type ∷ rest ] → HasLayout (instance_of id no_args) → (less : ℕ) × (suc less ≡ D.limits.max_type_depth)",
     "names": [
       "RattleLanguage.Types.Concrete",
@@ -2347,6 +2429,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
     "path": "rattle/library/heap/proofs/Laws/Shapes.antt",
     "line": 262,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (depth : ℕ) (shape : Shape) → let fields = [ raw_pointer_type ∷ rest ] in bind (traverse (traverse (layout_within D depth)) fields) (arrange D it.repr fields) ≡ some shape → (less : ℕ) × (suc less ≡ depth)",
     "names": [
       "RattleLanguage.Types.Declarations",
@@ -2382,6 +2465,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
     "path": "rattle/library/heap/proofs/Laws/Shapes.antt",
     "line": 270,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (depth count : ℕ) (element : Concrete) (layout : Layout) → layout_within D depth element ≡ some layout → leb (array_shape layout count).size size_limit ≡ true → layout_within D (suc depth) (array_of element count) ≡ some (aggregate_layout D.target (array_of element count) (array_shape layout count))",
     "names": [
       ".size",
@@ -2414,6 +2498,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
     "path": "rattle/library/heap/proofs/Laws/Shapes.antt",
     "line": 290,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (h : HasTypes) (good : Checks alignments) (spare : ℕ) (is_deep : suc (suc (suc (suc spare))) ≡ D.limits.max_type_depth) → (depth : ℕ) → layout_within D (suc (suc depth)) Link ≡ some (link alignments)",
     "names": [
       "Rattle.heap.crate.proofs.Laws.Shapes.Checks",
@@ -2442,6 +2527,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
     "path": "rattle/library/heap/proofs/Laws/Shapes.antt",
     "line": 296,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (h : HasTypes) (good : Checks alignments) (spare : ℕ) (is_deep : suc (suc (suc (suc spare))) ≡ D.limits.max_type_depth) → (depth : ℕ) → traverse (layout_within D (suc (suc depth))) page_fields ≡ some (page_layouts alignments)",
     "names": [
       "Rattle.heap.crate.proofs.Laws.Shapes.Checks",
@@ -2471,6 +2557,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
     "path": "rattle/library/heap/proofs/Laws/Shapes.antt",
     "line": 302,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (h : HasTypes) (good : Checks alignments) (spare : ℕ) (is_deep : suc (suc (suc (suc spare))) ≡ D.limits.max_type_depth) → layout_within D (limit h good spare is_deep) (array_of PageType 32) ≡ some (aggregate_layout D.target (array_of PageType 32) (pages_shape alignments))",
     "names": [
       "Rattle.heap.crate.proofs.Laws.Shapes.Checks",
@@ -2502,6 +2589,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
     "path": "rattle/library/heap/proofs/Laws/Shapes.antt",
     "line": 313,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (h : HasTypes) (good : Checks alignments) (spare : ℕ) (is_deep : suc (suc (suc (suc spare))) ≡ D.limits.max_type_depth) → traverse (layout_within D (limit h good spare is_deep)) segment_fields ≡ some (segment_layouts alignments)",
     "names": [
       "Rattle.heap.crate.proofs.Laws.Shapes.Checks",
@@ -2532,6 +2620,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Shapes",
     "path": "rattle/library/heap/proofs/Laws/Shapes.antt",
     "line": 364,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → D.types types.local-Local-head.id ≡ some mir.local-Local → D.types types.recent-Recent-head.id ≡ some mir.recent-Recent → D.types types.lent-Lent-head.id ≡ some mir.lent-Lent → D.types types.run-Run-head.id ≡ some mir.run-Run → 3 ≤ D.limits.max_type_depth → word_bytes D.target ≤ D.target.int_max_align → D.target.pointer_align ≡ word_bytes D.target → 4096 % type_align LocalType ≡ 0",
     "names": [
       "Prim.Native.Nat.%",
@@ -2565,6 +2654,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Shares",
     "path": "rattle/library/heap/proofs/Laws/Shares.antt",
     "line": 69,
+    "licence": "Apache-2.0",
     "statement": "(x : Logged) → logged_from (logged_model x) ≡ x",
     "names": [
       "Rattle.heap.specs.Pages.Logged",
@@ -2586,6 +2676,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Shares",
     "path": "rattle/library/heap/proofs/Laws/Shares.antt",
     "line": 73,
+    "licence": "Apache-2.0",
     "statement": "(P Q : Page) → page_model P ≡ page_model Q → P ≡ Q",
     "names": [
       "Rattle.heap.specs.Layout.Page",
@@ -2606,6 +2697,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Shares",
     "path": "rattle/library/heap/proofs/Laws/Shares.antt",
     "line": 76,
+    "licence": "Apache-2.0",
     "statement": "(x y : Logged) → logged_model x ≡ logged_model y → x ≡ y",
     "names": [
       "Rattle.heap.specs.Pages.Logged",
@@ -2626,6 +2718,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Spans",
     "path": "rattle/library/heap/proofs/Laws/Spans.antt",
     "line": 20,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → a % b ≡ 0 → b % c ≡ 0 → a % c ≡ 0",
     "names": [
       "Prim.Native.Nat.%",
@@ -2646,6 +2739,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Spans",
     "path": "rattle/library/heap/proofs/Laws/Spans.antt",
     "line": 25,
+    "licence": "Apache-2.0",
     "statement": "(i n : ℕ) → n % 16 ≡ 0 → i * n % 16 ≡ 0",
     "names": [
       "Prim.Native.Nat.%",
@@ -2667,6 +2761,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Spans",
     "path": "rattle/library/heap/proofs/Laws/Spans.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "(address align : ℕ) → 0 < align → padding address align < align",
     "names": [
       "Prim.Native.Nat.<",
@@ -2687,6 +2782,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Spans",
     "path": "rattle/library/heap/proofs/Laws/Spans.antt",
     "line": 34,
+    "licence": "Apache-2.0",
     "statement": "(align : ℕ) → padding 0 align ≡ 0",
     "names": [
       "Rattle.heap.crate.proofs.Laws.Spans.padding",
@@ -2707,6 +2803,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Spans",
     "path": "rattle/library/heap/proofs/Laws/Spans.antt",
     "line": 39,
+    "licence": "Apache-2.0",
     "statement": "(address align : ℕ) → 0 < align → (address + padding address align) % align ≡ 0",
     "names": [
       "Prim.Native.Nat.%",
@@ -2730,6 +2827,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Spans",
     "path": "rattle/library/heap/proofs/Laws/Spans.antt",
     "line": 48,
+    "licence": "Apache-2.0",
     "statement": "{shift size count : ℕ} → IsShape shift size count → size % 16 ≡ 0",
     "names": [
       "Prim.Native.Nat.%",
@@ -2751,6 +2849,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Spans",
     "path": "rattle/library/heap/proofs/Laws/Spans.antt",
     "line": 53,
+    "licence": "Apache-2.0",
     "statement": "{shift size count : ℕ} → IsShape shift size count → size * count ≡ segment_size",
     "names": [
       "Prim.Native.Nat.*",
@@ -2773,6 +2872,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Spans",
     "path": "rattle/library/heap/proofs/Laws/Spans.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "(s : Segment) (j : ℕ) → s.page_size % 16 ≡ 0 → page_start s j % 16 ≡ 0",
     "names": [
       "Prim.Native.Nat.%",
@@ -2795,6 +2895,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Spans",
     "path": "rattle/library/heap/proofs/Laws/Spans.antt",
     "line": 65,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → {s : Segment} → IsSegment s → (j : ℕ) → j < s.page_count → (j + 1) * s.page_size ≤ segment_size × page_end s j ≤ extent",
     "names": [
       "Prim.Native.Nat.*",
@@ -2824,6 +2925,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Stacks",
     "path": "rattle/library/heap/proofs/Laws/Stacks.antt",
     "line": 48,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ (p : Pointer) → IsAtomic raw_pointer_type → IsPlace raw_pointer_type p → p.address % 2 ≡ 0",
     "names": [
       "Prim.Native.Nat.%",
@@ -2848,6 +2950,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Stacks",
     "path": "rattle/library/heap/proofs/Laws/Stacks.antt",
     "line": 56,
+    "licence": "Apache-2.0",
     "statement": "(size : PointerSize) → p.address % word_bytes (of_size size) ≡ 0 → p.address % 2 ≡ 0",
     "names": [
       "Prim.Native.Nat.%",
@@ -2871,6 +2974,7 @@
     "module": "Rattle.heap.crate.proofs.Laws.Stacks",
     "path": "rattle/library/heap/proofs/Laws/Stacks.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (Φ : Pointer → Formula) → (p : Pointer) → mean (pile Φ 0 p) ⊢ truth (p.address % 2 ≡ 0)",
     "names": [
       "Prim.Native.Nat.%",
@@ -2898,6 +3002,7 @@
     "module": "Rattle.heap.crate.proofs.Left.Laws",
     "path": "rattle/library/heap/proofs/Left/Laws.antt",
     "line": 47,
+    "licence": "Apache-2.0",
     "statement": "(x : Status) → is_used x ≡ true → is_held x ≡ false → x ≡ parked",
     "names": [
       "Rattle.heap.specs.Segments.Status",
@@ -2922,6 +3027,7 @@
     "module": "Rattle.heap.crate.proofs.Left.Laws",
     "path": "rattle/library/heap/proofs/Left/Laws.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "(x : Status) → is_held x ≡ true → x ≡ queued",
     "names": [
       "Rattle.heap.specs.Segments.Status",
@@ -2944,6 +3050,7 @@
     "module": "Rattle.heap.crate.proofs.Left.Laws",
     "path": "rattle/library/heap/proofs/Left/Laws.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (Φ : Pointer → Formula) (count : ℕ) (p : Pointer) → ¬ (p.address ≡ 0) → mean (entries Φ 0 count p) ⊢ exists λ (z : (left : ℕ) × left < count). mean (entries Φ 0 (suc z.0) p)",
     "names": [
       "Prim.Native.Nat.<",
@@ -2975,6 +3082,7 @@
     "module": "Rattle.heap.crate.proofs.Left.Laws",
     "path": "rattle/library/heap/proofs/Left/Laws.antt",
     "line": 75,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P : Page) (s : Segment) (j : ℕ) → IsAt P s j → page_header s j ≡ page_at P",
     "names": [
       "Rattle.heap.specs.Pages.IsAt",
@@ -3001,6 +3109,7 @@
     "module": "Rattle.heap.crate.proofs.Left.Laws",
     "path": "rattle/library/heap/proofs/Left/Laws.antt",
     "line": 146,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P : Page) → mean (in_bin P P.bin) ⊢ truth (P.bin < full)",
     "names": [
       "Prim.Native.Nat.<",
@@ -3027,6 +3136,7 @@
     "module": "Rattle.heap.crate.proofs.Left.Laws",
     "path": "rattle/library/heap/proofs/Left/Laws.antt",
     "line": 214,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (e : Entry) (j : ℕ) (inside : j < e.segment.page_count) → e.status j ≡ parked → mean (segment e) ⊢ exists λ (z : (P : Page) × ℕ × IsAt P e.segment j × P.bin < full × IsPage P). mean (words z.0) ∗ mean (life_share z.0 z.1) ∗ (mean (life_share z.0 z.1) -∗ mean (segment e))",
     "names": [
       "RattleAssertions.Assertion.-∗",
@@ -3064,6 +3174,7 @@
     "module": "Rattle.heap.crate.proofs.Lent.Frees",
     "path": "rattle/library/heap/proofs/Lent/Frees.antt",
     "line": 48,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (page : Pointer) (count : ℕ) (start last : Pointer) → ¬ (count ≡ 0) → mean (waiting page count start last) ⊢ exists λ (z : (P : Page) × (more : ℕ) × (page ≡ page_at P) × more < 64 × (count ≡ more + 1)). mean (known z.0) ∗ mean (chain z.0 z.1 start last)",
     "names": [
       "Prim.Native.Nat.+",
@@ -3099,6 +3210,7 @@
     "module": "Rattle.heap.crate.proofs.Lent.Laws",
     "path": "rattle/library/heap/proofs/Lent/Laws.antt",
     "line": 116,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {count : ℕ} (all : List (Place count)) (p : Pointer) → IsFirst p (map header_at all) → ¬ (p.address ≡ 0) → (z : Place count) × (rest : List (Place count)) × (all ≡ z ∷ rest) × (p ≡ header_at z)",
     "names": [
       "Rattle.heap.specs.Queue.IsFirst",
@@ -3129,6 +3241,7 @@
     "module": "Rattle.heap.crate.proofs.Lent.Run",
     "path": "rattle/library/heap/proofs/Lent/Run.antt",
     "line": 77,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (page : Pointer) (count : ℕ) (first last : Pointer) → ¬ (count ≡ 0) → mean (waiting page count first last) ⊢ exists λ (z : (P : Page) × (more : ℕ) × (page ≡ page_at P) × suc more < 64 × (count ≡ more + 1)). mean (known z.0) ∗ mean (chain z.0 z.1 first last)",
     "names": [
       "Prim.Native.Nat.+",
@@ -3165,6 +3278,7 @@
     "module": "Rattle.heap.crate.proofs.Lent.Tally",
     "path": "rattle/library/heap/proofs/Lent/Tally.antt",
     "line": 53,
+    "licence": "Apache-2.0",
     "statement": "(p : Pointer) (back : List Pointer) → IsFirst p back → ¬ (p.address ≡ 0) → (rest : List Pointer) × (back ≡ p ∷ rest) × length rest < length back",
     "names": [
       "Prim.Native.Nat.<",
@@ -3191,6 +3305,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Allocating",
     "path": "rattle/library/heap/proofs/Local/Allocating.antt",
     "line": 99,
+    "licence": "Apache-2.0",
     "statement": "(s : Segment) → 0 < s.page_count → used_pages (fresh s) < s.page_count",
     "names": [
       "Prim.Native.Nat.<",
@@ -3212,6 +3327,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Allocating",
     "path": "rattle/library/heap/proofs/Local/Allocating.antt",
     "line": 102,
+    "licence": "Apache-2.0",
     "statement": "{shift size count : ℕ} → IsShape shift size count → size ≡ segment_size / count",
     "names": [
       "Prim.Native.Nat./",
@@ -3234,6 +3350,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Allocating",
     "path": "rattle/library/heap/proofs/Local/Allocating.antt",
     "line": 109,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (H : Local) → (bin : ℕ) (pages : Pages) (p : Pointer) → bin < full → ¬ (p.address ≡ 0) → at_first_page H running running bin pages p ⊢ exists λ (z : (P : Page) × (p ≡ page_at P) × Holds bin P.block_size). mean (focused H running bin z.0) ∗ mean (known z.0) ∗ mean (page_in z.0 bin)",
     "names": [
       "Prim.Native.Nat.<",
@@ -3274,6 +3391,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Allocating",
     "path": "rattle/library/heap/proofs/Local/Allocating.antt",
     "line": 155,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (H : Local) → (p : Pointer) (size count : ℕ) → eqb p.address 0 ≡ false → mean (state H running) ∗ mean (unless_failed p (new_segment p size count)) ⊢ exists λ (z : (s : Segment) × (p ≡ header_of s) × (s.page_size ≡ size) × (s.page_count ≡ count)). mean (state_without H running [ fresh z.0 ]) ∗ mean (loose (fresh z.0))",
     "names": [
       "Rattle.heap.specs.State.Local",
@@ -3313,6 +3431,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Allocating",
     "path": "rattle/library/heap/proofs/Local/Allocating.antt",
     "line": 172,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (n : ℕ) → 0 < 2 ^ n",
     "names": [
       "Prim.Native.Nat.<",
@@ -3335,6 +3454,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Allocating",
     "path": "rattle/library/heap/proofs/Local/Allocating.antt",
     "line": 176,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (n : ℕ) → 2 ^ n ≤ 16 → 16 % 2 ^ n ≡ 0",
     "names": [
       "Prim.Native.Nat.%",
@@ -3359,6 +3479,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Allocating",
     "path": "rattle/library/heap/proofs/Local/Allocating.antt",
     "line": 186,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {align : ℕ} → IsAlignment align → align ≤ 16 → 16 % align ≡ 0",
     "names": [
       "Prim.Native.Nat.%",
@@ -3383,6 +3504,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Books",
     "path": "rattle/library/heap/proofs/Local/Books.antt",
     "line": 94,
+    "licence": "Apache-2.0",
     "statement": "(phase : Phase) (pages : Pages) (q : ℕ) (front : List Page) (P : Page) (back : List Page) (is : pages q ≡ front ++ P ∷ back) → (x : Page) → IsHoused phase pages x → (x ≡ P) ⊎ IsHoused phase (gone phase pages q front P back is) x",
     "names": [
       "std.List.++",
@@ -3411,6 +3533,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Books",
     "path": "rattle/library/heap/proofs/Local/Books.antt",
     "line": 112,
+    "licence": "Apache-2.0",
     "statement": "(phase : Phase) (pages : Pages) (q : ℕ) (front : List Page) (P : Page) (back : List Page) (is : pages q ≡ front ++ P ∷ back) → (listing : List Entry) (x : Logged) → IsListed listing phase pages x → (x ≡ housed P) ⊎ IsListed listing phase (gone phase pages q front P back is) x",
     "names": [
       "std.List.++",
@@ -3442,6 +3565,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Books",
     "path": "rattle/library/heap/proofs/Local/Books.antt",
     "line": 121,
+    "licence": "Apache-2.0",
     "statement": "(phase : Phase) (pages : Pages) (e : Entry) (rest : List Entry) (x : Logged) → IsListed (e ∷ rest) phase pages x → (x ≡ mapped e.segment) ⊎ IsListed rest phase pages x",
     "names": [
       "Rattle.heap.specs.Segments.Entry",
@@ -3469,6 +3593,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Books",
     "path": "rattle/library/heap/proofs/Local/Books.antt",
     "line": 149,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P : Page) (bin : ℕ) → mean (in_bin P bin) ⊢ truth (bin < full)",
     "names": [
       "Prim.Native.Nat.<",
@@ -3496,6 +3621,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Books",
     "path": "rattle/library/heap/proofs/Local/Books.antt",
     "line": 297,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (e : Entry) (j : ℕ) (x : Status) (rest : List Entry) → All (e ∷ rest) λ d. IsAmong (with_status e j x ∷ rest) d.segment",
     "names": [
       "Rattle.heap.specs.State.All",
@@ -3523,6 +3649,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Ends",
     "path": "rattle/library/heap/proofs/Local/Ends.antt",
     "line": 94,
+    "licence": "Apache-2.0",
     "statement": "(members : List Entry) (p : Pointer) → IsFirst p (map (λ (e : Entry). header_of e.segment) members) → ¬ (p.address ≡ 0) → (e : Entry) × (rest : List Entry) × (members ≡ e ∷ rest) × (p ≡ header_of e.segment)",
     "names": [
       "Rattle.heap.specs.Segments.Entry",
@@ -3550,6 +3677,7 @@
     "module": "Rattle.heap.crate.proofs.Local.FreePage",
     "path": "rattle/library/heap/proofs/Local/FreePage.antt",
     "line": 72,
+    "licence": "Apache-2.0",
     "statement": "{shift size count : ℕ} → IsShape shift size count → (shift ≡ 16 → count ≡ 32) × (shift ≡ 19 → count ≡ 4)",
     "names": [
       "Rattle.heap.specs.Layout.IsShape",
@@ -3571,6 +3699,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Handing",
     "path": "rattle/library/heap/proofs/Local/Handing.antt",
     "line": 168,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (p : Pointer) (size : ℕ) → size < address_space S.declarations.target → mean (unless_failed p (block_for p size)) ⊢ truth (p.address + size < address_space S.declarations.target)",
     "names": [
       "Prim.Native.Nat.+",
@@ -3600,6 +3729,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Handing",
     "path": "rattle/library/heap/proofs/Local/Handing.antt",
     "line": 174,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (b : Bool) → eqb p.address 0 ≡ b → mean (unless_failed p (block_for p size)) ⊢ truth (p.address + size < address_space S.declarations.target)",
     "names": [
       "Prim.Native.Nat.+",
@@ -3633,6 +3763,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Lifespan",
     "path": "rattle/library/heap/proofs/Local/Lifespan.antt",
     "line": 94,
+    "licence": "Apache-2.0",
     "statement": "{c : Contents} → IsValid (emptying full) c → (q : ℕ) → q ≤ full → c.pages q ≡ []",
     "names": [
       "Rattle.heap.specs.State.Contents",
@@ -3657,6 +3788,7 @@
     "module": "Rattle.heap.crate.proofs.Local.State",
     "path": "rattle/library/heap/proofs/Local/State.antt",
     "line": 203,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {A : Type 0} (link : A → Pointer) (top : Pointer) (l : List A) → mean (queue top (map link l)) ⊢ exists λ (z : (p : Pointer) × (((p.address ≡ 0) × (l ≡ [])) ⊎ ((x : A) × (rest : List A) × (l ≡ x ∷ rest) × (p ≡ link x) × ¬ (p.address ≡ 0)))). let head = mean (has_pointer whole top z.0) in lent head head (mean (queue top (map link l)))",
     "names": [
       "std.List.List",
@@ -3694,6 +3826,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Sweeping",
     "path": "rattle/library/heap/proofs/Local/Sweeping.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (Φ : Pointer → Formula) (count : ℕ) (p : Pointer) → ¬ (p.address ≡ 0) → mean (entries Φ 0 count p) ⊢ exists λ (z : (left : ℕ) × left < count). mean (entries Φ 0 (suc z.0) p)",
     "names": [
       "Prim.Native.Nat.<",
@@ -3725,6 +3858,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Unfilled",
     "path": "rattle/library/heap/proofs/Local/Unfilled.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "(p : Pointer) (back : List Entry) → IsFirst p (headers back) → ¬ (p.address ≡ 0) → (e : Entry) × (rest : List Entry) × (back ≡ e ∷ rest) × (p ≡ header_of e.segment) × length rest < length back",
     "names": [
       "Prim.Native.Nat.<",
@@ -3754,6 +3888,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Valid",
     "path": "rattle/library/heap/proofs/Local/Valid.antt",
     "line": 27,
+    "licence": "Apache-2.0",
     "statement": "(pages : Pages) (q : ℕ) (listed : List Page) → updated pages q listed q ≡ listed",
     "names": [
       "std.List.List",
@@ -3777,6 +3912,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Valid",
     "path": "rattle/library/heap/proofs/Local/Valid.antt",
     "line": 30,
+    "licence": "Apache-2.0",
     "statement": "(pages : Pages) (q : ℕ) (listed : List Page) (r : ℕ) → ¬ (r ≡ q) → updated pages q listed r ≡ pages r",
     "names": [
       "std.List.List",
@@ -3801,6 +3937,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Valid",
     "path": "rattle/library/heap/proofs/Local/Valid.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "(pages : Pages) (q : ℕ) (listed : List Page) → updated (updated pages q listed) q (pages q) ≡ pages",
     "names": [
       "std.List.List",
@@ -3824,6 +3961,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Valid",
     "path": "rattle/library/heap/proofs/Local/Valid.antt",
     "line": 65,
+    "licence": "Apache-2.0",
     "statement": "{x : Page} (pages : Pages) (q : ℕ) (front : List Page) (P : Page) (back : List Page) (r : ℕ) → pages q ≡ front ++ P ∷ back → IsIn x (pages r) → (x ≡ P) ⊎ IsIn x (updated pages q (front ++ back) r)",
     "names": [
       "std.List.++",
@@ -3851,6 +3989,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Valid",
     "path": "rattle/library/heap/proofs/Local/Valid.antt",
     "line": 83,
+    "licence": "Apache-2.0",
     "statement": "(n j : ℕ) (status : ℕ → Status) → j < n → status j ≡ unused → used_below n status < n",
     "names": [
       "Prim.Native.Nat.<",
@@ -3874,6 +4013,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Valid",
     "path": "rattle/library/heap/proofs/Local/Valid.antt",
     "line": 92,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) (a b : ℕ → Status) → ((j : ℕ) → is_used (a j) ≡ is_used (b j)) → used_below n a ≡ used_below n b",
     "names": [
       "Rattle.heap.specs.Segments.Status",
@@ -3896,6 +4036,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Valid",
     "path": "rattle/library/heap/proofs/Local/Valid.antt",
     "line": 98,
+    "licence": "Apache-2.0",
     "statement": "(e : Entry) (j : ℕ) (x : Status) → is_used (e.status j) ≡ is_used x → used_pages e ≡ used_pages (with_status e j x)",
     "names": [
       "Rattle.heap.specs.Segments.Entry",
@@ -3920,6 +4061,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Valid",
     "path": "rattle/library/heap/proofs/Local/Valid.antt",
     "line": 122,
+    "licence": "Apache-2.0",
     "statement": "(filled : Bool) (e : Entry) → Fits filled e → eqb (used_pages e) e.segment.page_count ≡ filled",
     "names": [
       "std.Bool.Bool",
@@ -3943,6 +4085,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Valid",
     "path": "rattle/library/heap/proofs/Local/Valid.antt",
     "line": 147,
+    "licence": "Apache-2.0",
     "statement": "(c : Contents) (front : List Entry) (e : Entry) (back : List Entry) → (filled : Bool) → (before after : List Entry) × (entries_of (relisted filled c (front ++ e ∷ back)) ≡ before ++ e ∷ after) × (entries_of (relisted filled c (front ++ back)) ≡ before ++ after)",
     "names": [
       "std.List.++",
@@ -3970,6 +4113,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Valid",
     "path": "rattle/library/heap/proofs/Local/Valid.antt",
     "line": 179,
+    "licence": "Apache-2.0",
     "statement": "(c : Contents) (front : List Entry) (e : Entry) (back : List Entry) → (Holds : Entry → Type 0) → Holds e → All (front ++ back) Holds → All (front ++ e ∷ back) Holds",
     "names": [
       "std.List.++",
@@ -3993,6 +4137,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Valid",
     "path": "rattle/library/heap/proofs/Local/Valid.antt",
     "line": 261,
+    "licence": "Apache-2.0",
     "statement": "(phase : Phase) (c : Contents) → (q : ℕ) (front : List Page) (P : Page) (back : List Page) (is : c.pages q ≡ front ++ P ∷ back) → IsValid phase c → ¬ (IsEmptied phase q)",
     "names": [
       "std.List.++",
@@ -4021,6 +4166,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Valid",
     "path": "rattle/library/heap/proofs/Local/Valid.antt",
     "line": 264,
+    "licence": "Apache-2.0",
     "statement": "(phase : Phase) (c : Contents) → (q : ℕ) (front : List Page) (P : Page) (back : List Page) (is : c.pages q ≡ front ++ P ∷ back) → IsValid phase c → (r : ℕ) → IsEmptied phase r → gone phase c q front P back is r ≡ []",
     "names": [
       "std.List.++",
@@ -4049,6 +4195,7 @@
     "module": "Rattle.heap.crate.proofs.Local.Walk",
     "path": "rattle/library/heap/proofs/Local/Walk.antt",
     "line": 127,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (H : Local) (q : ℕ) → q ≤ full → S.declarations.types types.queue-Link-head.id ≡ some mir.queue-Link → (g : Rest) → ¬ (g.0.address ≡ 0) → mean (ending_in H q g.1) ⊢ exists λ (z : (P : Page) × (at : Spot) × (next : Pointer) × IsFirst next (map page_at at.back) × (g.0 ≡ page_at P) × length at.back < length g.1). let slot = pointer_at (next_of (page_at z.0)) z.2 in lent slot slot (mean (focused_at H running q z.0 z.1)) ∗ mean (queued_page H q z.0)",
     "names": [
       "Prim.Native.Nat.<",
@@ -4101,6 +4248,7 @@
     "module": "Rattle.heap.crate.proofs.Mapping",
     "path": "rattle/library/heap/proofs/Mapping.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "(p : Pointer) (id : ℕ) → block_id p ≡ some id → p ≡ pointer_into id p.address",
     "names": [
       "RattleLanguage.Value.Pointer",
@@ -4124,6 +4272,7 @@
     "module": "Rattle.heap.crate.proofs.Mapping",
     "path": "rattle/library/heap/proofs/Mapping.antt",
     "line": 69,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (p : Pointer) (size : ℕ) → allocation pages p size ⊢ truth ((id : ℕ) × (p ≡ pointer_into id p.address))",
     "names": [
       "RattleLanguage.Value.Pointer",
@@ -4152,6 +4301,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Chains",
     "path": "rattle/library/heap/proofs/Page/Chains.antt",
     "line": 78,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (atomics : SupportsAtomicPointers the_host) (P : Page) → (end : Pointer → Formula) (count : ℕ) (p : Pointer) → mean (Stack.chain (freed_block P) end count p) ⊢ exists λ (z : (all : List ℕ) × (length all ≡ count)). mean (each z.0 (whole_block P))",
     "names": [
       "RattleOwnership.Formula.Formula",
@@ -4188,6 +4338,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Laws",
     "path": "rattle/library/heap/proofs/Page/Laws.antt",
     "line": 68,
+    "licence": "Apache-2.0",
     "statement": "(P : Page) (i : ℕ) → block_offset P (i + 1) ≡ block_offset P i + P.block_size",
     "names": [
       "Prim.Native.Nat.+",
@@ -4210,6 +4361,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Laws",
     "path": "rattle/library/heap/proofs/Page/Laws.antt",
     "line": 71,
+    "licence": "Apache-2.0",
     "statement": "(P : Page) → block_offset P 0 ≡ page_start P.segment P.index",
     "names": [
       "Rattle.heap.specs.Layout.Page",
@@ -4231,6 +4383,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Laws",
     "path": "rattle/library/heap/proofs/Page/Laws.antt",
     "line": 78,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (P : Page) → IsPage P → P.segment.address + page_end P.segment P.index < address_space D.target",
     "names": [
       "Prim.Native.Nat.+",
@@ -4255,6 +4408,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Laws",
     "path": "rattle/library/heap/proofs/Page/Laws.antt",
     "line": 85,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (P : Page) (n : ℕ) → IsPage P → block_offset P n ≤ page_end P.segment P.index → n < address_space D.target",
     "names": [
       "Prim.Native.Nat.<",
@@ -4281,6 +4435,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Laws",
     "path": "rattle/library/heap/proofs/Page/Laws.antt",
     "line": 93,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (P : Page) (n : ℕ) → IsPage P → n ≤ room_in P.segment P.index / P.block_size → block_offset P n ≤ page_end P.segment P.index",
     "names": [
       "Prim.Native.Nat./",
@@ -4307,6 +4462,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Laws",
     "path": "rattle/library/heap/proofs/Page/Laws.antt",
     "line": 103,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (P : Page) (n : ℕ) → IsPage P → block_offset P n ≤ page_end P.segment P.index → n ≤ room_in P.segment P.index / P.block_size",
     "names": [
       "Prim.Native.Nat./",
@@ -4333,6 +4489,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Laws",
     "path": "rattle/library/heap/proofs/Page/Laws.antt",
     "line": 110,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → (P : Page) (n : ℕ) → IsPage P → block_offset P n ≤ page_end P.segment P.index → n < 8192",
     "names": [
       "Prim.Native.Nat.<",
@@ -4358,6 +4515,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Laws",
     "path": "rattle/library/heap/proofs/Page/Laws.antt",
     "line": 122,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → {A : Type 0} {s : Segment} → IsSegment s → (a : A) (p : Pointer) → ◌≡◌ {A = A × Option ((Concrete × Pointer) × Bool)} (a, some ((raw_pointer_type, field_pointer Block 0 0 p), true)) (a, some ((raw_pointer_type, p), true))",
     "names": [
       "Rattle.heap.specs.Stack.Block",
@@ -4389,6 +4547,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Laws",
     "path": "rattle/library/heap/proofs/Page/Laws.antt",
     "line": 228,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P : Page) → (i : ℕ) (rest : List ℕ) (p : Pointer) → mean (free_list P (i ∷ rest) p) ⊢ exists λ (z : (p ≡ block_at P i) × Pointer). (linked P) i z.1 rest",
     "names": [
       "std.List.List",
@@ -4421,6 +4580,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Laws",
     "path": "rattle/library/heap/proofs/Page/Laws.antt",
     "line": 240,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P : Page) → (l : List ℕ) (p : Pointer) → ¬ (p.address ≡ 0) → mean (free_list P l p) ⊢ exists λ (z : (i : ℕ) × Pointer × (rest : List ℕ) × (p ≡ block_at P i) × (length l ≡ length rest + 1)). (linked P) z.0 z.1 z.2",
     "names": [
       "Prim.Native.Nat.+",
@@ -4455,6 +4615,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Laws",
     "path": "rattle/library/heap/proofs/Page/Laws.antt",
     "line": 252,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P : Page) → (l : List ℕ) (p : Pointer) → p.address ≡ 0 → mean (free_list P l p) ⊢ truth (length l ≡ 0)",
     "names": [
       "std.List.List",
@@ -4484,6 +4645,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Laws",
     "path": "rattle/library/heap/proofs/Page/Laws.antt",
     "line": 280,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P : Page) → (b : Bool) (n size : ℕ) → mean (unused_bytes b (offset_by (block_at P n) P.block_size) size) ≡ mean (unused_bytes b (block_at P (suc n)) size)",
     "names": [
       "std.Bool.Bool",
@@ -4512,6 +4674,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Laws",
     "path": "rattle/library/heap/proofs/Page/Laws.antt",
     "line": 287,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P : Page) → (n : ℕ) → IsBlock P n → page_end P.segment P.index - block_offset P n ≡ P.block_size + (page_end P.segment P.index - block_offset P (suc n))",
     "names": [
       "Prim.Native.Nat.+",
@@ -4540,6 +4703,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Laws",
     "path": "rattle/library/heap/proofs/Page/Laws.antt",
     "line": 354,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P : Page) → (n i : ℕ) → mean (whole_block P i) ∗ (uncut P) false n ⊢ truth (i < n)",
     "names": [
       "Prim.Native.Nat.<",
@@ -4569,6 +4733,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Laws",
     "path": "rattle/library/heap/proofs/Page/Laws.antt",
     "line": 432,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P : Page) → (i used : ℕ) → mean (whole_block P i) ∗ mean (lists P used) ⊢ truth (0 < used)",
     "names": [
       "Prim.Native.Nat.<",
@@ -4597,6 +4762,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Lease",
     "path": "rattle/library/heap/proofs/Page/Lease.antt",
     "line": 85,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) (x y : Shape) → only_if b x ≡ some y → x ≡ y",
     "names": [
       "std.Bool.Bool",
@@ -4619,6 +4785,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Lease",
     "path": "rattle/library/heap/proofs/Page/Lease.antt",
     "line": 95,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ {s : Segment} (it : IsSegment s) → D.target.pointer_align ≡ word_bytes D.target → ◌≡◌ {A = ℕ × ℕ} (word, type_align raw_pointer_type) (type_size Block, type_align Block)",
     "names": [
       "A",
@@ -4650,6 +4817,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Lease",
     "path": "rattle/library/heap/proofs/Page/Lease.antt",
     "line": 144,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P : Page) (i offset : ℕ) (p : Pointer) (size align : ℕ) (it : Covers P i offset p size align) → offset_by (block_at P i) offset ≡ p",
     "names": [
       "Rattle.heap.crate.proofs.Page.Lease.Covers",
@@ -4676,6 +4844,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Lease",
     "path": "rattle/library/heap/proofs/Page/Lease.antt",
     "line": 149,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P : Page) (i offset : ℕ) (p : Pointer) (size align : ℕ) (it : Covers P i offset p size align) → P.block_size ≡ offset + (size + (P.block_size - (offset + size)))",
     "names": [
       "Prim.Native.Nat.+",
@@ -4702,6 +4871,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Lease",
     "path": "rattle/library/heap/proofs/Page/Lease.antt",
     "line": 186,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (atomics : SupportsAtomicPointers the_host) (P : Page) → (p : Pointer) → room Block p ∗ mean (freed_block P p) ⊢ exists λ (z : (i : ℕ) × (p ≡ block_at P i)). mean (whole_block P z.0)",
     "names": [
       "Rattle.heap.specs.Stack.Block",
@@ -4737,6 +4907,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Lease",
     "path": "rattle/library/heap/proofs/Page/Lease.antt",
     "line": 283,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (leases : HasLeases) → (atomics : SupportsAtomicPointers the_host) → (p : Pointer) → room Block p ∗ mean (delayed_block p) ⊢ exists λ (z : (P : Page) × (i : ℕ) × (p ≡ block_at P i) × IsInside P i 0 p). mean (known z.0) ∗ mean (whole_block z.0 z.1)",
     "names": [
       "Rattle.heap.specs.Stack.Block",
@@ -4775,6 +4946,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Remote",
     "path": "rattle/library/heap/proofs/Page/Remote.antt",
     "line": 72,
+    "licence": "Apache-2.0",
     "statement": "(size : PointerSize) (old more new : ℕ) → IsWrappedSum (address_space (of_size size)) old (more * 524288) new → (new % 4 ≡ old % 4) × (offset new ≡ offset old) × (count new ≡ (count old + more) % 8192)",
     "names": [
       "Prim.Native.Nat.%",
@@ -4804,6 +4976,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Remote",
     "path": "rattle/library/heap/proofs/Page/Remote.antt",
     "line": 341,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (P : Page) → (aligned : P.segment.address % segment_size ≡ 0) (at more : ℕ) (last : Pointer) → (word : ℕ) → (first_in P.segment word).address % 2 ≡ 0",
     "names": [
       "Prim.Native.Nat.%",
@@ -4831,6 +5004,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Remote",
     "path": "rattle/library/heap/proofs/Page/Remote.antt",
     "line": 458,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (P : Page) → (aligned : P.segment.address % segment_size ≡ 0) (at more : ℕ) (last : Pointer) → (pending : Pointer) (me : ℕ) (O : List Obligation) (i : ℕ) → (may : MayPush (Φ P) last pending me O i) (new : ℕ) (flagged : new % 4 ≡ 2) (is_at : offset new ≡ at) (word : ℕ) → new % 2 ≡ 0",
     "names": [
       "Prim.Native.Nat.%",
@@ -4861,6 +5035,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Shared",
     "path": "rattle/library/heap/proofs/Page/Shared.antt",
     "line": 96,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ {s : Segment} → IsSegment s → (word : ℕ) → s.address + offset word < address_space D.target",
     "names": [
       "Prim.Native.Nat.+",
@@ -4886,6 +5061,7 @@
     "module": "Rattle.heap.crate.proofs.Page.Shared",
     "path": "rattle/library/heap/proofs/Page/Shared.antt",
     "line": 484,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (Φ : Pointer → Formula) (end count : ℕ) (p : Pointer) → ¬ (p.address ≡ end) → mean (entries Φ end count p) ⊢ exists λ (z : (fewer : ℕ) × fewer < count). mean (entries Φ end (suc z.0) p)",
     "names": [
       "Prim.Native.Nat.<",
@@ -4917,6 +5093,7 @@
     "module": "Rattle.heap.crate.proofs.Recent.Laws",
     "path": "rattle/library/heap/proofs/Recent/Laws.antt",
     "line": 183,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (size count : ℕ) (p : Pointer) → p.address ≡ 0 → mean (kept size count p) ⊢ truth (count ≡ 0)",
     "names": [
       "RattleLanguage.Value.Pointer",
@@ -4943,6 +5120,7 @@
     "module": "Rattle.heap.crate.proofs.Segment.Lookups",
     "path": "rattle/library/heap/proofs/Segment/Lookups.antt",
     "line": 66,
+    "licence": "Apache-2.0",
     "statement": "(size : PointerSize) → unary_value UnaryOp.not (word_of size 2097151) ≡ some (word_of size (address_space (of_size size) - segment_size))",
     "names": [
       "Prim.Native.Nat.-",
@@ -4970,6 +5148,7 @@
     "module": "Rattle.heap.crate.proofs.Segment.Lookups",
     "path": "rattle/library/heap/proofs/Segment/Lookups.antt",
     "line": 73,
+    "licence": "Apache-2.0",
     "statement": "(w n mask : ℕ) → (mask / 2 ^ 21 ≡ 2 ^ w - 1) × (mask % 2 ^ 21 ≡ 0) → bit_and n mask ≡ n / 2 ^ 21 % 2 ^ w * 2 ^ 21",
     "names": [
       "Prim.Native.Nat.%",
@@ -4996,6 +5175,7 @@
     "module": "Rattle.heap.crate.proofs.Segment.Lookups",
     "path": "rattle/library/heap/proofs/Segment/Lookups.antt",
     "line": 84,
+    "licence": "Apache-2.0",
     "statement": "(size : PointerSize) (n : ℕ) → let ty = unsigned_word (of_size size) in n < address_space (of_size size) → bit_and (to_bits ty (pos n)) (to_bits ty (pos (address_space (of_size size) - segment_size))) ≡ n - n % segment_size",
     "names": [
       "Prim.Native.Nat.%",
@@ -5029,6 +5209,7 @@
     "module": "Rattle.heap.crate.proofs.Segment.Lookups",
     "path": "rattle/library/heap/proofs/Segment/Lookups.antt",
     "line": 94,
+    "licence": "Apache-2.0",
     "statement": "(size : PointerSize) (amount : ℕ) → amount < 32 → ltb amount (width (unsigned_word (of_size size))) ≡ true",
     "names": [
       "Prim.Native.Nat.<",
@@ -5055,6 +5236,7 @@
     "module": "Rattle.heap.crate.proofs.Segment.Mapping",
     "path": "rattle/library/heap/proofs/Segment/Mapping.antt",
     "line": 68,
+    "licence": "Apache-2.0",
     "statement": "{shift size count : ℕ} → IsShape shift size count → header < size × 0 < count × count ≤ 32",
     "names": [
       "Prim.Native.Nat.<",
@@ -5078,6 +5260,7 @@
     "module": "Rattle.heap.crate.proofs.Segment.Mapping",
     "path": "rattle/library/heap/proofs/Segment/Mapping.antt",
     "line": 74,
+    "licence": "Apache-2.0",
     "statement": "(s : Segment) (j : ℕ) → 0 < j → page_start s j ≡ j * s.page_size",
     "names": [
       "Prim.Native.Nat.*",
@@ -5101,6 +5284,7 @@
     "module": "Rattle.heap.crate.proofs.Segment.Mapping",
     "path": "rattle/library/heap/proofs/Segment/Mapping.antt",
     "line": 345,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (s : Segment) → (it : IsSegment s) → extent - header ≡ reach s s.page_count - header",
     "names": [
       "Prim.Native.Nat.-",
@@ -5127,6 +5311,7 @@
     "module": "Rattle.heap.crate.proofs.Segment.Pages",
     "path": "rattle/library/heap/proofs/Segment/Pages.antt",
     "line": 108,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → {s : Segment} → IsSegment s → (j : ℕ) → j < s.page_count → s.address + page_start s j < address_space D.target",
     "names": [
       "Prim.Native.Nat.+",
@@ -5152,6 +5337,7 @@
     "module": "Rattle.heap.crate.proofs.Segment.Pages",
     "path": "rattle/library/heap/proofs/Segment/Pages.antt",
     "line": 122,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ → {s : Segment} → IsSegment s → (j : ℕ) → j < s.page_count → s.page_shift ≤ 21 × (segment_size / 2 ^ (21 - s.page_shift) ≡ s.page_size) × (page_start s j / 2 ^ s.page_shift ≡ j)",
     "names": [
       "Prim.Native.Nat.-",
@@ -5182,6 +5368,7 @@
     "module": "Rattle.heap.crate.proofs.Segment.Pages",
     "path": "rattle/library/heap/proofs/Segment/Pages.antt",
     "line": 150,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (P : Page) (x : Status) → mean (blank P.segment P.index) ∗ mean (held P.segment P.index x) ⊢ truth (counts_as x ≡ 1)",
     "names": [
       "Rattle.heap.specs.Layout.Page",
@@ -5211,6 +5398,7 @@
     "module": "Rattle.heap.crate.proofs.Segment.Statuses",
     "path": "rattle/library/heap/proofs/Segment/Statuses.antt",
     "line": 26,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → used_below n (λ _. unused) ≡ 0",
     "names": [
       "_.",
@@ -5233,6 +5421,7 @@
     "module": "Rattle.heap.crate.proofs.Segment.Statuses",
     "path": "rattle/library/heap/proofs/Segment/Statuses.antt",
     "line": 30,
+    "licence": "Apache-2.0",
     "statement": "(x : Status) → is_used x ≡ false → x ≡ unused",
     "names": [
       "Rattle.heap.specs.Segments.Status",
@@ -5255,6 +5444,7 @@
     "module": "Rattle.heap.crate.proofs.Segment.Statuses",
     "path": "rattle/library/heap/proofs/Segment/Statuses.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) (status : ℕ → Status) → used_below n status ≤ n",
     "names": [
       "Rattle.heap.specs.Segments.Status",
@@ -5276,6 +5466,7 @@
     "module": "Rattle.heap.crate.proofs.Segment.Statuses",
     "path": "rattle/library/heap/proofs/Segment/Statuses.antt",
     "line": 42,
+    "licence": "Apache-2.0",
     "statement": "(e : Entry) (j : ℕ) (x : Status) → (with_status e j x).status j ≡ x",
     "names": [
       ".status",
@@ -5299,6 +5490,7 @@
     "module": "Rattle.heap.crate.proofs.Segment.Statuses",
     "path": "rattle/library/heap/proofs/Segment/Statuses.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "(e : Entry) (j : ℕ) (x : Status) → (k : ℕ) → ¬ (k ≡ j) → (with_status e j x).status k ≡ e.status k",
     "names": [
       ".status",
@@ -5323,6 +5515,7 @@
     "module": "Rattle.heap.crate.proofs.Segment.Statuses",
     "path": "rattle/library/heap/proofs/Segment/Statuses.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "(e : Entry) (j : ℕ) (x : Status) → (n : ℕ) → n ≤ j → used_below n (with_status e j x).status ≡ used_below n e.status",
     "names": [
       ".status",
@@ -5348,6 +5541,7 @@
     "module": "Rattle.heap.crate.proofs.Segment.Statuses",
     "path": "rattle/library/heap/proofs/Segment/Statuses.antt",
     "line": 53,
+    "licence": "Apache-2.0",
     "statement": "(e : Entry) (j : ℕ) (x : Status) → (n : ℕ) → j < n → used_below n (with_status e j x).status + counts_as (e.status j) ≡ used_below n e.status + counts_as x",
     "names": [
       "Prim.Native.Nat.+",
@@ -5375,6 +5569,7 @@
     "module": "Rattle.heap.crate.proofs.Segment.Statuses",
     "path": "rattle/library/heap/proofs/Segment/Statuses.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "(e : Entry) → used_pages e ≡ 0 → (j : ℕ) → j < e.segment.page_count → e.status j ≡ unused",
     "names": [
       "Prim.Native.Nat.<",
@@ -5398,6 +5593,7 @@
     "module": "Rattle.heap.crate.proofs.Shared",
     "path": "rattle/library/heap/proofs/Shared.antt",
     "line": 101,
+    "licence": "Apache-2.0",
     "statement": "(size : PointerSize) → let word = unsigned_word (of_size size) in unary_value UnaryOp.not (Value.int word (pos 0)) ≡ some (Value.int word (pos (address_space (of_size size) - 1)))",
     "names": [
       "Prim.Native.Nat.-",
@@ -5429,6 +5625,7 @@
     "module": "Rattle.heap.crate.proofs.Size",
     "path": "rattle/library/heap/proofs/Size.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "(target : Target) → 32 ≤ width (unsigned_word target)",
     "names": [
       "RattleLanguage.Target.Target",
@@ -5450,6 +5647,7 @@
     "module": "Rattle.heap.crate.proofs.Size",
     "path": "rattle/library/heap/proofs/Size.antt",
     "line": 39,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) → k < 8 → 1 ≤ 2 ^ k × 2 ^ k ≤ 128 × (2 ^ k < 128 → k < 7)",
     "names": [
       "Prim.Native.Nat.<",
@@ -5472,6 +5670,7 @@
     "module": "Rattle.heap.crate.proofs.Size",
     "path": "rattle/library/heap/proofs/Size.antt",
     "line": 43,
+    "licence": "Apache-2.0",
     "statement": "(target : Target) (n k : ℕ) → n * 2 ^ k ≤ max_size → n * 2 ^ k % address_space target ≡ n * 2 ^ k",
     "names": [
       "Prim.Native.Nat.%",
@@ -5498,6 +5697,7 @@
     "module": "Rattle.heap.crate.proofs.Size",
     "path": "rattle/library/heap/proofs/Size.antt",
     "line": 48,
+    "licence": "Apache-2.0",
     "statement": "(bin : ℕ) → ¬ (bin ≡ 0) → bin < 65 → bin_size bin ≡ bin * 16",
     "names": [
       "Prim.Native.Nat.*",
@@ -5521,6 +5721,7 @@
     "module": "Rattle.heap.crate.proofs.Size",
     "path": "rattle/library/heap/proofs/Size.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "(bin : ℕ) → 65 ≤ bin → bin_size bin ≡ (5 + (bin - 65) % 4) * (256 * 2 ^ ((bin - 65) / 4))",
     "names": [
       "Prim.Native.Nat.%",
@@ -5548,6 +5749,7 @@
     "module": "Rattle.heap.crate.proofs.Size",
     "path": "rattle/library/heap/proofs/Size.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "(step : ℕ) → step < 4 → (n : ℕ) → 1 ≤ n → n ≤ 128 → let size = (5 + step) * (256 * n) in IsBlockSize size × size ≤ max_size",
     "names": [
       "Prim.Native.Nat.*",
@@ -5576,6 +5778,7 @@
     "module": "Rattle.heap.crate.proofs.Size",
     "path": "rattle/library/heap/proofs/Size.antt",
     "line": 70,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) → k < 8 → (size : ℕ) → 1024 * 2 ^ k < size → size ≤ 2048 * 2 ^ k → let step = (size - 1 - 1024 * 2 ^ k) / (256 * 2 ^ k) in step < 4 × size ≤ (5 + step) * (256 * 2 ^ k)",
     "names": [
       "Prim.Native.Nat.*",
@@ -5605,6 +5808,7 @@
     "module": "Rattle.heap.crate.proofs.Size",
     "path": "rattle/library/heap/proofs/Size.antt",
     "line": 92,
+    "licence": "Apache-2.0",
     "statement": "(target : Target) (size k : ℕ) (h : k < 8 × 1024 * 2 ^ k < size) → (2048 * 2 ^ k % address_space target ≡ 2048 * 2 ^ k) × (1024 * 2 ^ k % address_space target ≡ 1024 * 2 ^ k) × (256 * 2 ^ k % address_space target ≡ 256 * 2 ^ k)",
     "names": [
       "Prim.Native.Nat.%",
@@ -5631,6 +5835,7 @@
     "module": "Rattle.heap.crate.proofs.Size",
     "path": "rattle/library/heap/proofs/Size.antt",
     "line": 101,
+    "licence": "Apache-2.0",
     "statement": "(target : Target) (size k : ℕ) (h : k < 8 × 1024 * 2 ^ k < size) → size ≤ 2048 * 2 ^ k % address_space target → let step = (size - 1 - 1024 * 2 ^ k % address_space target) / (256 * 2 ^ k % address_space target) in step < 4 × size ≤ (5 + step) * (256 * 2 ^ k)",
     "names": [
       "Prim.Native.Nat.%",
@@ -5663,6 +5868,7 @@
     "module": "Rattle.heap.crate.proofs.Size",
     "path": "rattle/library/heap/proofs/Size.antt",
     "line": 154,
+    "licence": "Apache-2.0",
     "statement": "size ≤ bin_size ((size + 15) / 16)",
     "names": [
       "Prim.Native.Nat.+",
@@ -5685,6 +5891,7 @@
     "module": "Rattle.heap.crate.proofs.Vacant.Laws",
     "path": "rattle/library/heap/proofs/Vacant/Laws.antt",
     "line": 37,
+    "licence": "Apache-2.0",
     "statement": "(members : List Segment) (p : Pointer) → IsFirst p (map header_of members) → ¬ (p.address ≡ 0) → (s : Segment) × (rest : List Segment) × (members ≡ s ∷ rest) × (p ≡ header_of s)",
     "names": [
       "Rattle.heap.specs.Queue.IsFirst",
@@ -5712,6 +5919,7 @@
     "module": "Rattle.heap.crate.proofs.Vacant.Laws",
     "path": "rattle/library/heap/proofs/Vacant/Laws.antt",
     "line": 44,
+    "licence": "Apache-2.0",
     "statement": "(members : List Segment) (p : Pointer) → IsFirst p (map header_of members) → 0 < length members → (s : Segment) × (rest : List Segment) × (members ≡ s ∷ rest) × (p ≡ header_of s)",
     "names": [
       "Prim.Native.Nat.<",
@@ -5740,6 +5948,7 @@
     "module": "Rattle.heap.crate.proofs.Vacant.Laws",
     "path": "rattle/library/heap/proofs/Vacant/Laws.antt",
     "line": 66,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (p : Pointer) → (count : ℕ) → mean (spares_left p count) ⊢ exists λ (z : (members : List Segment) × (c : Counts) × (length members ≡ count) × AreInRange count c × IsSpares p). (opened p) z.0 count z.1",
     "names": [
       "Rattle.heap.specs.Vacant.AreInRange",
@@ -5774,6 +5983,7 @@
     "module": "Rattle.heap.crate.proofs.Vacant.Mapping",
     "path": "rattle/library/heap/proofs/Vacant/Mapping.antt",
     "line": 62,
+    "licence": "Apache-2.0",
     "statement": "(size : PointerSize) → address_space (of_size size) % segment_size ≡ 0",
     "names": [
       "Prim.Native.Nat.%",
@@ -5797,6 +6007,7 @@
     "module": "Rattle.heap.crate.proofs.Vacant.Mapping",
     "path": "rattle/library/heap/proofs/Vacant/Mapping.antt",
     "line": 67,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (p : Pointer) (size : ℕ) → mean (new_mapping p size) ⊢ truth (p.address + size < address_space S.declarations.target)",
     "names": [
       "Prim.Native.Nat.+",

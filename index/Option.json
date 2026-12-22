@@ -5,7 +5,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 76,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {A : Type ℓ} → (x y : Option A) → code x y → x ≡ y",
     "names": [
       "Option",
@@ -25,7 +27,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 83,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {A : Type ℓ} → (x y : Option A) (p : x ≡ y) → decode x y (encode x y p) ≡ p",
     "names": [
       "Option",
@@ -46,7 +50,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 87,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {A : Type ℓ} → (x : Option A) → decode x x (encode x x refl) ≡ refl",
     "names": [
       "Option",
@@ -68,7 +74,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 93,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {A : Type ℓ} → IsSet A → (x y : Option A) → IsProp (code x y)",
     "names": [
       "IsProp",
@@ -89,7 +97,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 101,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {A : Type ℓ} → IsSet A → IsSet (Option A)",
     "names": [
       "IsSet",
@@ -118,7 +128,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 108,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {A : Type ℓ} → (a b : A) → Path (Option A) (some a) (some b) → a ≡ b",
     "names": [
       "Option",
@@ -234,7 +246,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 112,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {A : Type ℓ} → {a b : A} → Path (Option A) (some a) (some b) ↔ (a ≡ b)",
     "names": [
       "Option",
@@ -266,7 +280,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 117,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {A : Type ℓ} → {a b : A} (p : Path (Option A) (some a) (some b)) → ap {B = Option A} some (some-injective a b p) ≡ p",
     "names": [
       "B",
@@ -300,7 +316,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 122,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {A : Type ℓ} → (a : A) → ¬ Path (Option A) none (some a)",
     "names": [
       "Option",
@@ -375,7 +393,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 126,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {A : Type ℓ} → (a : A) → ¬ Path (Option A) (some a) none",
     "names": [
       "Option",
@@ -407,7 +427,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 132,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {A : Type ℓ} → (o : Option A) → IsProp (Path (Option A) o none)",
     "names": [
       "IsProp",
@@ -438,7 +460,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 139,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {A : Type ℓ} → (o : Option A) → IsProp (code o none)",
     "names": [
       "IsProp",
@@ -459,7 +483,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 145,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {A : Type ℓ} → {a b : A} → Dec (a ≡ b) → Dec (Path (Option A) (some a) (some b))",
     "names": [
       "Dec",
@@ -491,7 +517,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 167,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {A : Type ℓ} {B : Type κ} → (f : A → B) (x : Option A) → Path (Option B) (map f x) none ↔ Path (Option A) x none",
     "names": [
       "Option",
@@ -523,7 +551,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 173,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {A : Type ℓ} {B : Type κ} → (f : A → B) (x : Option A) {b : B} → Path (Option B) (map f x) (some b) ↔ ((a : A) × Path (Option A) x (some a) × (f a ≡ b))",
     "names": [
       "Option",
@@ -557,7 +587,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 190,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {A : Type ℓ} {B : Type κ} → (o : Option A) (g : A → Option B) {x : B} → Path (Option B) (bind o g) (some x) ↔ ((y : A) × Path (Option A) o (some y) × Path (Option B) (g y) (some x))",
     "names": [
       "Option",
@@ -590,7 +622,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 214,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {A : Type ℓ} → {a : A} (x : Option (Option A)) → Mem a (join x) → Mem {A = Option A} (some a) x",
     "names": [
       "std.Option.Mem",
@@ -621,7 +655,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 219,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {A : Type ℓ} → ((o : Option A) × Path (Option (Option A)) x (some o) × Path (Option A) o (some a)) → Mem {A = Option A} (some a) x",
     "names": [
       "std.Option.Mem",
@@ -645,7 +681,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 235,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {A : Type ℓ} → {o : Option A} (h : IsSome o) → Path (Option A) (some (get o h)) o",
     "names": [
       "std.Option.IsSome",
@@ -677,7 +715,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 239,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {A : Type ℓ} → Path (Option A → Option A) (map λ (a : A). a) λ o. o",
     "names": [
       "Option",
@@ -707,7 +747,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 242,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {A : Type ℓ} → (o : Option A) → Path (Option A) (map (λ (a : A). a) o) o",
     "names": [
       "Option",
@@ -727,7 +769,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 247,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {A : Type ℓ} → {o : Option A} {a b : A} → Mem a o → Mem b o → a ≡ b",
     "names": [
       "std.Option.Mem",
@@ -757,7 +801,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 251,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {A : Type ℓ} {B : Type κ} {C : Type μ} → (g : B → C) (f : A → B) (x : Option A) → Path (Option C) (map g (map f x)) (map (λ a. g (f a)) x)",
     "names": [
       "Option",
@@ -787,7 +833,9 @@
     "area": "Option",
     "module": "std.Option",
     "path": "antt/lib/src/Option.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Option.antt",
     "line": 256,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {A : Type ℓ} {B : Type κ} {C : Type μ} → (h : B → C) (g : A → B) (x : Option A) → Path (Option C) (map (λ a. h (g a)) x) (map h (map g x))",
     "names": [
       "Option",

@@ -5,7 +5,9 @@
     "area": "Classical",
     "module": "reals_classical.Classical",
     "path": "antt/lib/reals-classical/src/Classical.antt",
+    "sourcePath": "antt/third_party/cubical/lib/reals-classical/src/Classical.antt",
     "line": 33,
+    "licence": "MIT",
     "statement": "{κ} (P : ℕ → Type κ) → IsProp (Least P)",
     "names": [
       "IsProp",
@@ -25,7 +27,9 @@
     "area": "Classical",
     "module": "reals_classical.Classical",
     "path": "antt/lib/reals-classical/src/Classical.antt",
+    "sourcePath": "antt/third_party/cubical/lib/reals-classical/src/Classical.antt",
     "line": 83,
+    "licence": "MIT",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → (x < y) ⊎ (y ≤ x)",
     "names": [
       "reals.Field.CompleteField.<",
@@ -56,7 +60,9 @@
     "area": "Classical",
     "module": "reals_classical.Classical",
     "path": "antt/lib/reals-classical/src/Classical.antt",
+    "sourcePath": "antt/third_party/cubical/lib/reals-classical/src/Classical.antt",
     "line": 86,
+    "licence": "MIT",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → ¬ (y ≤ x) → x < y",
     "names": [
       "reals.Field.CompleteField.<",
@@ -87,7 +93,9 @@
     "area": "Classical",
     "module": "reals_classical.Classical",
     "path": "antt/lib/reals-classical/src/Classical.antt",
+    "sourcePath": "antt/third_party/cubical/lib/reals-classical/src/Classical.antt",
     "line": 89,
+    "licence": "MIT",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → (x ≤ y) ⊎ (y ≤ x)",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -117,7 +125,9 @@
     "area": "Classical",
     "module": "reals_classical.Classical",
     "path": "antt/lib/reals-classical/src/Classical.antt",
+    "sourcePath": "antt/third_party/cubical/lib/reals-classical/src/Classical.antt",
     "line": 92,
+    "licence": "MIT",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x y : R) → (x < y) ⊎ ((x ≡ y) ⊎ (y < x))",
     "names": [
       "reals.Field.CompleteField.<",
@@ -148,7 +158,9 @@
     "area": "Classical",
     "module": "reals_classical.Classical",
     "path": "antt/lib/reals-classical/src/Classical.antt",
+    "sourcePath": "antt/third_party/cubical/lib/reals-classical/src/Classical.antt",
     "line": 108,
+    "licence": "MIT",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x : R) → ¬ (x ≡ 𝟘) → x * x ⁻¹ ≡ 𝟙",
     "names": [
       "reals.Field.CompleteField.*",
@@ -182,7 +194,9 @@
     "area": "Classical",
     "module": "reals_classical.Classical",
     "path": "antt/lib/reals-classical/src/Classical.antt",
+    "sourcePath": "antt/third_party/cubical/lib/reals-classical/src/Classical.antt",
     "line": 112,
+    "licence": "MIT",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (w : (x < 𝟘) ⊎ ((x ≡ 𝟘) ⊎ (𝟘 < x))) → x * inv_by x w ≡ 𝟙",
     "names": [
       "reals.Field.CompleteField.*",
@@ -208,7 +222,9 @@
     "area": "Classical",
     "module": "reals_classical.Classical",
     "path": "antt/lib/reals-classical/src/Classical.antt",
+    "sourcePath": "antt/third_party/cubical/lib/reals-classical/src/Classical.antt",
     "line": 118,
+    "licence": "MIT",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → 𝟘 {R = R} ⁻¹ ≡ 𝟘",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -239,7 +255,9 @@
     "area": "Classical",
     "module": "reals_classical.Classical",
     "path": "antt/lib/reals-classical/src/Classical.antt",
+    "sourcePath": "antt/third_party/cubical/lib/reals-classical/src/Classical.antt",
     "line": 122,
+    "licence": "MIT",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → (w : (𝟘 {R = R} < 𝟘) ⊎ ((𝟘 {R = R} ≡ 𝟘) ⊎ (𝟘 {R = R} < 𝟘))) → inv_by 𝟘 w ≡ 𝟘",
     "names": [
       "reals.Field.CompleteField.<",
@@ -262,7 +280,9 @@
     "area": "Classical",
     "module": "reals_classical.Classical",
     "path": "antt/lib/reals-classical/src/Classical.antt",
+    "sourcePath": "antt/third_party/cubical/lib/reals-classical/src/Classical.antt",
     "line": 128,
+    "licence": "MIT",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (x : R) → 𝟘 ≤ x → (n : ℕ) × (whole n ≤ x) × (x < whole (suc n))",
     "names": [
       "reals.Field.CompleteField.<",
@@ -298,7 +318,9 @@
     "area": "Classical",
     "module": "reals_classical.Classical",
     "path": "antt/lib/reals-classical/src/Classical.antt",
+    "sourcePath": "antt/third_party/cubical/lib/reals-classical/src/Classical.antt",
     "line": 135,
+    "licence": "MIT",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (n : ℕ) → x < whole n → ∥ ((m : ℕ) × ((whole m ≤ x) × (x < whole (suc m)))) ∥₁",
     "names": [
       "reals.Field.CompleteField.<",

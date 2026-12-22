@@ -5,7 +5,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 53,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} → IsProp A → IsProp B → IsProp (A ↔ B)",
     "names": [
       "IsProp",
@@ -34,7 +36,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 57,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a b : A} → (a ≡ b) ↔ (b ≡ a)",
     "names": [
       "↔",
@@ -63,7 +67,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a b : A} → a ≢ b → b ≢ a",
     "names": [
       "≢"
@@ -91,7 +97,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 65,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a b : A} → (a ≢ b) ↔ (b ≢ a)",
     "names": [
       "↔",
@@ -120,7 +128,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 100,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} → IsProp (A ∨₁ B)",
     "names": [
       "IsProp",
@@ -149,7 +159,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 104,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} → (A ∨₁ B) ↔ (B ∨₁ A)",
     "names": [
       "↔",
@@ -178,7 +190,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 108,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} → (¬ (A ∨₁ B)) ↔ (¬ A × ¬ B)",
     "names": [
       "¬",
@@ -209,7 +223,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 112,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} → IsProp A → (B → A) → (A ∨₁ B) ↔ A",
     "names": [
       "IsProp",
@@ -239,7 +255,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 115,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} → IsProp B → (A → B) → (A ∨₁ B) ↔ B",
     "names": [
       "IsProp",
@@ -269,7 +287,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 120,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} → (Unit {ℓ'} × A) ↔ A",
     "names": [
       "Unit",
@@ -299,7 +319,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 123,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} → (A × Unit {ℓ'}) ↔ A",
     "names": [
       "Unit",
@@ -329,7 +351,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 126,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} → (A → Unit {ℓ'}) ↔ Unit {ℓ'}",
     "names": [
       "Unit",
@@ -358,7 +382,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 129,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} → (Unit {ℓ'} → A) ↔ A",
     "names": [
       "Unit",
@@ -387,7 +413,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 136,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} → IsProp ∥ A ∥₁",
     "names": [
       "IsProp",
@@ -417,7 +445,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 180,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ κ'} → {P : Type ℓ} {A : Type κ} {B : Type κ'} (f : A → B) (d : Dec P) (x : P → A) (y : ¬ P → A) → f (dite d x y) ≡ dite d (λ h. f (x h)) λ h. f (y h)",
     "names": [
       "Dec",
@@ -448,7 +478,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 186,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ κ'} → {P : Type ℓ} {A : Type κ} {B : Type κ'} (f : A → B) (d : Dec P) (a b : A) → f (ite d a b) ≡ ite d (f a) (f b)",
     "names": [
       "Dec",
@@ -478,7 +510,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 192,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} → {P : Type ℓ} {C : Type κ} (d : Dec P) → IsProp P → (h : P) (x : P → C) (y : ¬ P → C) → dite d x y ≡ x h",
     "names": [
       "Dec",
@@ -510,7 +544,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 198,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} → {P : Type ℓ} {C : Type κ} (d : Dec P) (h : ¬ P) (x : P → C) (y : ¬ P → C) → dite d x y ≡ y h",
     "names": [
       "Dec",
@@ -541,7 +577,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 203,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} → {P : Type ℓ} {C : Type κ} (d : Dec P) → P → (a b : C) → ite d a b ≡ a",
     "names": [
       "Dec",
@@ -571,7 +609,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 207,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} → {P : Type ℓ} {C : Type κ} (d : Dec P) → ¬ P → (a b : C) → ite d a b ≡ b",
     "names": [
       "Dec",
@@ -602,7 +642,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 216,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {P : Type ℓ} → IsProp P → IsProp (Dec P)",
     "names": [
       "Dec",
@@ -631,7 +673,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 230,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} → IsProp A → IsProp (Lift {ℓ, ℓ'} A)",
     "names": [
       "IsProp",
@@ -660,7 +704,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 236,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → IsProp (Empty {ℓ})",
     "names": [
       "Empty",
@@ -689,7 +735,9 @@
     "area": "Logic",
     "module": "std.Logic",
     "path": "antt/lib/src/Logic.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic.antt",
     "line": 253,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {α : Type ℓ} → Equivalence (◌≡◌ {A = α})",
     "names": [
       "A",
@@ -719,7 +767,9 @@
     "area": "Logic",
     "module": "std.Logic.Dec",
     "path": "antt/lib/src/Logic/Dec.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic/Dec.antt",
     "line": 18,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {P : Type ℓ} → Dec P → P ∨₁ ¬ P",
     "names": [
       "Dec",
@@ -749,7 +799,9 @@
     "area": "Logic",
     "module": "std.Logic.Dec",
     "path": "antt/lib/src/Logic/Dec.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic/Dec.antt",
     "line": 23,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {P : Type ℓ} → Dec P → (¬ ¬ P) ↔ P",
     "names": [
       "Dec",
@@ -779,7 +831,9 @@
     "area": "Logic",
     "module": "std.Logic.Dec",
     "path": "antt/lib/src/Logic/Dec.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic/Dec.antt",
     "line": 28,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} → Dec A → IsProp B → (A ∨₁ B) ↔ (¬ A → B)",
     "names": [
       "Dec",
@@ -811,7 +865,9 @@
     "area": "Logic",
     "module": "std.Logic.Dec",
     "path": "antt/lib/src/Logic/Dec.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic/Dec.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} → Dec B → IsProp A → (A ∨₁ B) ↔ (¬ B → A)",
     "names": [
       "Dec",
@@ -843,7 +899,9 @@
     "area": "Logic",
     "module": "std.Logic.Dec",
     "path": "antt/lib/src/Logic/Dec.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic/Dec.antt",
     "line": 47,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {P : Type ℓ} {Q : Type ℓ'} → Dec P → Dec Q → Dec (P ∨₁ Q)",
     "names": [
       "Dec",
@@ -872,7 +930,9 @@
     "area": "Logic",
     "module": "std.Logic.Dec",
     "path": "antt/lib/src/Logic/Dec.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic/Dec.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {P : Type ℓ} → Dec P → Dec (¬ P)",
     "names": [
       "Dec",
@@ -901,7 +961,9 @@
     "area": "Logic",
     "module": "std.Logic.Iff",
     "path": "antt/lib/src/Logic/Iff.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic/Iff.antt",
     "line": 14,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} → A ↔ A",
     "names": [
       "std.Logic.↔"
@@ -929,7 +991,9 @@
     "area": "Logic",
     "module": "std.Logic.Iff",
     "path": "antt/lib/src/Logic/Iff.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic/Iff.antt",
     "line": 18,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} → A ↔ B → B ↔ A",
     "names": [
       "std.Logic.↔"
@@ -957,7 +1021,9 @@
     "area": "Logic",
     "module": "std.Logic.Iff",
     "path": "antt/lib/src/Logic/Iff.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic/Iff.antt",
     "line": 22,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ' ℓ''} → {A : Type ℓ} {B : Type ℓ'} {C : Type ℓ''} → A ↔ B → B ↔ C → A ↔ C",
     "names": [
       "std.Logic.↔"
@@ -985,7 +1051,9 @@
     "area": "Logic",
     "module": "std.Logic.Iff",
     "path": "antt/lib/src/Logic/Iff.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic/Iff.antt",
     "line": 26,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} → A ↔ B → (¬ A) ↔ (¬ B)",
     "names": [
       "¬",
@@ -1014,7 +1082,9 @@
     "area": "Logic",
     "module": "std.Logic.Iff",
     "path": "antt/lib/src/Logic/Iff.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic/Iff.antt",
     "line": 30,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ' κ κ'} → {A : Type ℓ} {B : Type ℓ'} {C : Type κ} {D : Type κ'} → A ↔ C → B ↔ D → (A × B) ↔ (C × D)",
     "names": [
       "×",
@@ -1043,7 +1113,9 @@
     "area": "Logic",
     "module": "std.Logic.Iff",
     "path": "antt/lib/src/Logic/Iff.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic/Iff.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ' κ κ'} → {A : Type ℓ} {B : Type ℓ'} {C : Type κ} {D : Type κ'} → A ↔ C → B ↔ D → (A ∨₁ B) ↔ (C ∨₁ D)",
     "names": [
       "std.Logic.↔",
@@ -1072,7 +1144,9 @@
     "area": "Logic",
     "module": "std.Logic.Iff",
     "path": "antt/lib/src/Logic/Iff.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic/Iff.antt",
     "line": 40,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} → A ↔ B → ∥ A ∥₁ ↔ ∥ B ∥₁",
     "names": [
       "std.Logic.↔",
@@ -1102,7 +1176,9 @@
     "area": "Logic",
     "module": "std.Logic.Iff",
     "path": "antt/lib/src/Logic/Iff.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic/Iff.antt",
     "line": 44,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {P : Type ℓ} {Q : Type ℓ'} → P ↔ Q → Dec P ↔ Dec Q",
     "names": [
       "Dec",
@@ -1131,7 +1207,9 @@
     "area": "Logic",
     "module": "std.Logic.Or",
     "path": "antt/lib/src/Logic/Or.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic/Or.antt",
     "line": 19,
+    "licence": "Apache-2.0",
     "statement": "{A : Type ℓ} {B : Type ℓ'} → A → A ∨₁ B",
     "names": [
       "ℓ",
@@ -1161,7 +1239,9 @@
     "area": "Logic",
     "module": "std.Logic.Or",
     "path": "antt/lib/src/Logic/Or.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic/Or.antt",
     "line": 22,
+    "licence": "Apache-2.0",
     "statement": "{A : Type ℓ} {B : Type ℓ'} → B → A ∨₁ B",
     "names": [
       "ℓ",
@@ -1191,7 +1271,9 @@
     "area": "Logic",
     "module": "std.Logic.Or",
     "path": "antt/lib/src/Logic/Or.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic/Or.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "{κ κ'} → {A : Type ℓ} {B : Type ℓ'} {C : Type κ} {D : Type κ'} → (A → C) → (B → D) → A ∨₁ B → C ∨₁ D",
     "names": [
       "ℓ",
@@ -1221,7 +1303,9 @@
     "area": "Logic",
     "module": "std.Logic.Or",
     "path": "antt/lib/src/Logic/Or.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Logic/Or.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "{A : Type ℓ} {B : Type ℓ'} → A ∨₁ B → B ∨₁ A",
     "names": [
       "ℓ",

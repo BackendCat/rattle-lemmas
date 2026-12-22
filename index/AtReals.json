@@ -6,6 +6,7 @@
     "module": "solver_examples.AtReals",
     "path": "antt/lib/solver/examples/src/AtReals.antt",
     "line": 24,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → x Q./ Q.nat 2 Q.+ x Q./ Q.nat 2 ≡ x",
     "names": [
       "Q.+",
@@ -28,6 +29,7 @@
     "module": "solver_examples.AtReals",
     "path": "antt/lib/solver/examples/src/AtReals.antt",
     "line": 27,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → (x Q.+ y) Q.* (x Q.- y) ≡ x Q.^ 2 Q.- y Q.^ 2",
     "names": [
       "Q.*",
@@ -51,6 +53,7 @@
     "module": "solver_examples.AtReals",
     "path": "antt/lib/solver/examples/src/AtReals.antt",
     "line": 30,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) (n : ℕ) → x Q.^ suc n ≡ x Q.^ n Q.* x",
     "names": [
       "Q.*",
@@ -74,6 +77,7 @@
     "module": "solver_examples.AtReals",
     "path": "antt/lib/solver/examples/src/AtReals.antt",
     "line": 33,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℝ) → (x + y) * (x - y) ≡ x ^ 2 - y ^ 2",
     "names": [
       "reals.Field.CompleteField.*",
@@ -97,6 +101,7 @@
     "module": "solver_examples.AtReals",
     "path": "antt/lib/solver/examples/src/AtReals.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "(x : ℝ) → x * whole 2 ⁻¹ + x * whole 2 ⁻¹ + 𝟘 ≡ x * 𝟙",
     "names": [
       "reals.Field.CompleteField.*",

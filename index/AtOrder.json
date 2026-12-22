@@ -6,6 +6,7 @@
     "module": "solver_examples.AtOrder",
     "path": "antt/lib/solver/examples/src/AtOrder.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "(ε : R) → 𝟘 < ε → 𝟘 < ε / # 2",
     "names": [
       "solver_examples.Classes.#",
@@ -28,6 +29,7 @@
     "module": "solver_examples.AtOrder",
     "path": "antt/lib/solver/examples/src/AtOrder.antt",
     "line": 44,
+    "licence": "Apache-2.0",
     "statement": "(x : R) (n : ℕ) → 𝟘 < x → 𝟘 < 𝟙 / (↑ n + 𝟙) * x ^ n",
     "names": [
       "solver_examples.Classes.*",
@@ -55,6 +57,7 @@
     "module": "solver_examples.AtOrder",
     "path": "antt/lib/solver/examples/src/AtOrder.antt",
     "line": 47,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → x ≢ 𝟘 → 𝟘 < y → x * y ^ 3 / # 7 ≢ 𝟘",
     "names": [
       "solver_examples.Classes.#",
@@ -80,6 +83,7 @@
     "module": "solver_examples.AtOrder",
     "path": "antt/lib/solver/examples/src/AtOrder.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "(a b c y : R) → 𝟘 ≤ a → 𝟘 ≤ b → 𝟘 ≤ c → 𝟘 < y → 𝟘 < ((a + (b + y) * (c + y)) * (a + b + y ^ 2) + c) / ((a * b + y) * (b * c + (a + y) / (c + y)) + a ^ 3) + ((a + b) * (b + c) * (a + c)) ^ 2",
     "names": [
       "solver_examples.Classes.*",
@@ -105,6 +109,7 @@
     "module": "solver_examples.AtOrder",
     "path": "antt/lib/solver/examples/src/AtOrder.antt",
     "line": 60,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : R) → a ≤ b → c ≤ d → 𝟘 ≤ a → 𝟘 ≤ c → a * c + # 2 ≤ b * d + # 2",
     "names": [
       "solver_examples.Classes.#",
@@ -128,6 +133,7 @@
     "module": "solver_examples.AtOrder",
     "path": "antt/lib/solver/examples/src/AtOrder.antt",
     "line": 63,
+    "licence": "Apache-2.0",
     "statement": "(a b c : R) → 𝟘 < c → c ≤ b → 𝟘 ≤ a → a / b ≤ a / c",
     "names": [
       "solver_examples.Classes./",
@@ -150,6 +156,7 @@
     "module": "solver_examples.AtOrder",
     "path": "antt/lib/solver/examples/src/AtOrder.antt",
     "line": 66,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) (x : R) → m N.≤ n → 𝟙 ≤ x → x ^ m + ↑ m ≤ x ^ n + ↑ n",
     "names": [
       "solver_examples.Classes.+",
@@ -175,6 +182,7 @@
     "module": "solver_examples.AtOrder",
     "path": "antt/lib/solver/examples/src/AtOrder.antt",
     "line": 69,
+    "licence": "Apache-2.0",
     "statement": "(a b c d x : R) → a ≤ b → c ≤ d → 𝟘 < x → 𝟘 ≤ a → 𝟘 ≤ c → (a + x) ^ 2 * (c + 𝟙) / x ≤ (b + x) ^ 2 * (d + 𝟙) / x",
     "names": [
       "solver_examples.Classes.*",
@@ -201,6 +209,7 @@
     "module": "solver_examples.AtOrder",
     "path": "antt/lib/solver/examples/src/AtOrder.antt",
     "line": 81,
+    "licence": "Apache-2.0",
     "statement": "#◌ {α = R} 2 ≢ 𝟘",
     "names": [
       "#◌",
@@ -223,6 +232,7 @@
     "module": "solver_examples.AtOrder",
     "path": "antt/lib/solver/examples/src/AtOrder.antt",
     "line": 84,
+    "licence": "Apache-2.0",
     "statement": "(x : R) → x - # 1 / # 2 < x + (# 3) ⁻¹",
     "names": [
       "solver_examples.Classes.#",
@@ -247,6 +257,7 @@
     "module": "solver_examples.AtOrder",
     "path": "antt/lib/solver/examples/src/AtOrder.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "(p : Poly Q) → number p ≡ value (Q.casts (Adapter.field c) (char_zero (ordered s))) [] [] p",
     "names": [
       "Adapter.field",
@@ -275,6 +286,7 @@
     "module": "solver_examples.AtOrder",
     "path": "antt/lib/solver/examples/src/AtOrder.antt",
     "line": 105,
+    "licence": "Apache-2.0",
     "statement": "(a b : R) → 𝟘 < a → 𝟘 < b → # 2 ≤ a / b + b / a",
     "names": [
       "solver_examples.Classes.#",

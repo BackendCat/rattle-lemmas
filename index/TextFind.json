@@ -6,6 +6,7 @@
     "module": "text.TextFind",
     "path": "antt/lib/native-text/src/TextFind.antt",
     "line": 24,
+    "licence": "Apache-2.0",
     "statement": "(o : Ordering) (a n : ℕ) → ((same o a n ≡ a) × (o ≡ Ordering.eq)) ⊎ (same o a n ≡ n)",
     "names": [
       "Prim.Native.Nat.Ordering",
@@ -30,6 +31,7 @@
     "module": "text.TextFind",
     "path": "antt/lib/native-text/src/TextFind.antt",
     "line": 30,
+    "licence": "Apache-2.0",
     "statement": "(c d : Char) (s t : String) (y n : ℕ) → ((same (compare_ℕ (code c) (code d)) (begins s t y n) n ≡ begins s t y n) × (compare_ℕ (code c) (code d) ≡ Ordering.eq)) ⊎ (same (compare_ℕ (code c) (code d)) (begins s t y n) n ≡ n) → ((begins s t y n ≡ y) × IsPrefix t s) ⊎ (begins s t y n ≡ n) → ((begins (c ∷ s) (d ∷ t) y n ≡ y) × IsPrefix (d ∷ t) (c ∷ s)) ⊎ (begins (c ∷ s) (d ∷ t) y n ≡ n)",
     "names": [
       "Prim.Native.Char.Char",
@@ -60,6 +62,7 @@
     "module": "text.TextFind",
     "path": "antt/lib/native-text/src/TextFind.antt",
     "line": 43,
+    "licence": "Apache-2.0",
     "statement": "(s t : String) (y n : ℕ) → ((begins s t y n ≡ y) × IsPrefix t s) ⊎ (begins s t y n ≡ n)",
     "names": [
       "text.TextBridge.IsPrefix",
@@ -94,6 +97,7 @@
     "module": "text.TextFind",
     "path": "antt/lib/native-text/src/TextFind.antt",
     "line": 63,
+    "licence": "Apache-2.0",
     "statement": "(t : String) → ((begins [] t 0 1 ≡ 0) × IsPrefix t []) ⊎ (begins [] t 0 1 ≡ 1) → Hit [] t ⊎ (find [] t ≡ suc (len []))",
     "names": [
       "text.TextFind.Hit",
@@ -121,6 +125,7 @@
     "module": "text.TextFind",
     "path": "antt/lib/native-text/src/TextFind.antt",
     "line": 69,
+    "licence": "Apache-2.0",
     "statement": "(c : Char) (s t : String) → ((begins (c ∷ s) t 0 (len_utf8 c + find s t) ≡ 0) × IsPrefix t (c ∷ s)) ⊎ (begins (c ∷ s) t 0 (len_utf8 c + find s t) ≡ len_utf8 c + find s t) → Hit s t ⊎ (find s t ≡ suc (len s)) → Hit (c ∷ s) t ⊎ (find (c ∷ s) t ≡ suc (len (c ∷ s)))",
     "names": [
       "Prim.Native.Nat.+",
@@ -152,6 +157,7 @@
     "module": "text.TextFind",
     "path": "antt/lib/native-text/src/TextFind.antt",
     "line": 84,
+    "licence": "Apache-2.0",
     "statement": "(s t : String) → Hit s t ⊎ (find s t ≡ suc (len s))",
     "names": [
       "text.TextFind.Hit",
@@ -186,6 +192,7 @@
     "module": "text.TextFind",
     "path": "antt/lib/native-text/src/TextFind.antt",
     "line": 90,
+    "licence": "Apache-2.0",
     "statement": "(s t : String) → Hit s t → slice s (find s t) (find s t + len t) ≡ t",
     "names": [
       "Prim.Native.Nat.+",
@@ -220,6 +227,7 @@
     "module": "text.TextFind",
     "path": "antt/lib/native-text/src/TextFind.antt",
     "line": 97,
+    "licence": "Apache-2.0",
     "statement": "(t v : String) (y n : ℕ) → begins (t ++ v) t y n ≡ y",
     "names": [
       "Prim.Native.String.++",
@@ -242,6 +250,7 @@
     "module": "text.TextFind",
     "path": "antt/lib/native-text/src/TextFind.antt",
     "line": 104,
+    "licence": "Apache-2.0",
     "statement": "(s t : String) → ((y n : ℕ) → begins s t y n ≡ y) → find s t ≡ zero",
     "names": [
       "Prim.Native.String.String",
@@ -265,6 +274,7 @@
     "module": "text.TextFind",
     "path": "antt/lib/native-text/src/TextFind.antt",
     "line": 108,
+    "licence": "Apache-2.0",
     "statement": "(c : Char) (s t : String) (k : ℕ) → find s t ≤ k → ((begins (c ∷ s) t 0 (len_utf8 c + find s t) ≡ 0) × IsPrefix t (c ∷ s)) ⊎ (begins (c ∷ s) t 0 (len_utf8 c + find s t) ≡ len_utf8 c + find s t) → find (c ∷ s) t ≤ len_utf8 c + k",
     "names": [
       "Prim.Native.Nat.+",
@@ -295,6 +305,7 @@
     "module": "text.TextFind",
     "path": "antt/lib/native-text/src/TextFind.antt",
     "line": 118,
+    "licence": "Apache-2.0",
     "statement": "(u t v : String) → find (u ++ (t ++ v)) t ≤ len u",
     "names": [
       "Prim.Native.String.++",
@@ -327,6 +338,7 @@
     "module": "text.TextFind",
     "path": "antt/lib/native-text/src/TextFind.antt",
     "line": 130,
+    "licence": "Apache-2.0",
     "statement": "(s t : String) → find s t ≡ suc (len s) → ¬ IsInfix t s",
     "names": [
       "text.TextBridge.IsInfix",
@@ -361,6 +373,7 @@
     "module": "text.TextFind",
     "path": "antt/lib/native-text/src/TextFind.antt",
     "line": 133,
+    "licence": "Apache-2.0",
     "statement": "(u v : String) → s ≡ u ++ (t ++ v) → ⊥",
     "names": [
       "Prim.Native.String.++",

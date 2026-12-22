@@ -6,6 +6,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → compare_ℕ n n ≡ Ordering.eq",
     "names": [
       "Ordering.eq",
@@ -37,6 +38,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "(o p q : Ordering) → (k : ℕ) × (width o p q ≡ suc k)",
     "names": [
       "Prim.Native.Nat.Ordering",
@@ -60,6 +62,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 69,
+    "licence": "Apache-2.0",
     "statement": "(c : Char) → (k : ℕ) × (len_utf8 c ≡ suc k)",
     "names": [
       "Prim.Native.Char.Char",
@@ -93,6 +96,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 72,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) × (width (compare_ℕ (code c) 128) (compare_ℕ (code c) 2048) (compare_ℕ (code c) 65536) ≡ suc k)",
     "names": [
       "c",
@@ -118,6 +122,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 82,
+    "licence": "Apache-2.0",
     "statement": "(s t : String) → len (s ++ t) ≡ len s + len t",
     "names": [
       "Prim.Native.Nat.+",
@@ -150,6 +155,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 93,
+    "licence": "Apache-2.0",
     "statement": "(o : Ordering) → NotGt o → (c : Char) (r : String) → fits o c r ≡ c ∷ r",
     "names": [
       "Prim.Native.Char.Char",
@@ -174,6 +180,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 99,
+    "licence": "Apache-2.0",
     "statement": "(s : String) → slice s zero zero ≡ []",
     "names": [
       "Prim.Native.String.String",
@@ -205,6 +212,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 107,
+    "licence": "Apache-2.0",
     "statement": "(c : Char) (s : String) (n : ℕ) → slice (c ∷ s) zero (len_utf8 c + n) ≡ c ∷ slice s zero n",
     "names": [
       "Prim.Native.Nat.+",
@@ -231,6 +239,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 116,
+    "licence": "Apache-2.0",
     "statement": "(s t : String) → slice (s ++ t) zero (len s) ≡ s",
     "names": [
       "Prim.Native.String.++",
@@ -264,6 +273,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 125,
+    "licence": "Apache-2.0",
     "statement": "(s : String) → slice s zero (len s) ≡ s",
     "names": [
       "Prim.Native.String.String",
@@ -296,6 +306,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 129,
+    "licence": "Apache-2.0",
     "statement": "(c : Char) (u : String) (a b : ℕ) → slice (c ∷ u) (len_utf8 c + a) (len_utf8 c + b) ≡ slice u a b",
     "names": [
       "Prim.Native.Nat.+",
@@ -321,6 +332,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 138,
+    "licence": "Apache-2.0",
     "statement": "len_utf8 c + a ≡ suc ((len_utf8-pos c).0 + a)",
     "names": [
       "Prim.Native.Nat.+",
@@ -346,6 +358,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 142,
+    "licence": "Apache-2.0",
     "statement": "(s t u : String) → slice (s ++ (t ++ u)) (len s) (len s + len t) ≡ t",
     "names": [
       "Prim.Native.Nat.+",
@@ -379,6 +392,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 157,
+    "licence": "Apache-2.0",
     "statement": "(s t : String) → slice (s ++ t) (len s) (len s + len t) ≡ t",
     "names": [
       "Prim.Native.Nat.+",
@@ -412,6 +426,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 164,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) (d : Char) → past (compare_ℕ k zero) d ≡ d",
     "names": [
       "Prim.Native.Char.Char",
@@ -435,6 +450,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 169,
+    "licence": "Apache-2.0",
     "statement": "(w n : ℕ) (d : Char) → past (compare_ℕ (w + n) w) d ≡ d",
     "names": [
       "Prim.Native.Nat.+",
@@ -458,6 +474,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 176,
+    "licence": "Apache-2.0",
     "statement": "(c : Char) (s : String) (k : ℕ) → char_at (c ∷ s) (len_utf8 c + k) ≡ char_at s k",
     "names": [
       "Prim.Native.Nat.+",
@@ -483,6 +500,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 184,
+    "licence": "Apache-2.0",
     "statement": "len_utf8 c + k ≡ suc ((len_utf8-pos c).0 + k)",
     "names": [
       "Prim.Native.Nat.+",
@@ -508,6 +526,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 188,
+    "licence": "Apache-2.0",
     "statement": "(u : String) (c : Char) (v : String) → char_at (u ++ (c ∷ v)) (len u) ≡ c",
     "names": [
       "Prim.Native.String.++",
@@ -542,6 +561,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 198,
+    "licence": "Apache-2.0",
     "statement": "(s : String) → compare s s ≡ Ordering.eq",
     "names": [
       "Ordering.eq",
@@ -573,6 +593,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 205,
+    "licence": "Apache-2.0",
     "statement": "(s : String) → (s == s) ≡ true",
     "names": [
       "text.Text.==",
@@ -604,6 +625,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 209,
+    "licence": "Apache-2.0",
     "statement": "(s t : String) → is_char_boundary (s ++ t) (len s) ≡ true",
     "names": [
       "Prim.Native.String.++",
@@ -637,6 +659,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 214,
+    "licence": "Apache-2.0",
     "statement": "(s : String) → is_char_boundary s zero ≡ true",
     "names": [
       "Prim.Native.String.String",
@@ -669,6 +692,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 219,
+    "licence": "Apache-2.0",
     "statement": "(s : String) → is_char_boundary s (len s) ≡ true",
     "names": [
       "Prim.Native.String.String",
@@ -701,6 +725,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 222,
+    "licence": "Apache-2.0",
     "statement": "(s t : String) → starts_with (s ++ t) s ≡ true",
     "names": [
       "Prim.Native.String.++",
@@ -733,6 +758,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 226,
+    "licence": "Apache-2.0",
     "statement": "(t s : String) → IsPrefix t s → starts_with s t ≡ true",
     "names": [
       "text.TextBridge.IsPrefix",
@@ -765,6 +791,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 229,
+    "licence": "Apache-2.0",
     "statement": "(o : Ordering) → NotGt o → is_le o ≡ true",
     "names": [
       "text.TextPositions.NotGt",
@@ -787,6 +814,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 235,
+    "licence": "Apache-2.0",
     "statement": "(s t u : String) → is_char_boundary (s ++ (t ++ u)) (len s + len t) ≡ true",
     "names": [
       "Prim.Native.Nat.+",
@@ -811,6 +839,7 @@
     "module": "text.TextPositions",
     "path": "antt/lib/native-text/src/TextPositions.antt",
     "line": 242,
+    "licence": "Apache-2.0",
     "statement": "(s t u : String) → get? (s ++ (t ++ u)) (len s) (len s + len t) ≡ some t",
     "names": [
       "Prim.Native.Nat.+",

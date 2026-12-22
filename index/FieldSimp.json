@@ -6,6 +6,7 @@
     "module": "solver.FieldSimp",
     "path": "antt/lib/solver/src/FieldSimp.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {R : Type ℓ} (F : Field R) (x y d : R) → d ≢ F.ring.semiring.𝟘 → (x ≡ y) ↔ (F.ring.semiring.◌*◌ x d ≡ F.ring.semiring.◌*◌ y d)",
     "names": [
       "solver.Algebra.Field",
@@ -37,6 +38,7 @@
     "module": "solver.FieldSimp",
     "path": "antt/lib/solver/src/FieldSimp.antt",
     "line": 98,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {R : Type ℓ} (E : Relation {ℓ, κ, μ} R) {s t : R} → (q : Read E.D.T s t) (c : Cleared E q) ⦃h : Writes E.D.T c.value.0 (cleared E.D E.K q.2 q.3).0⦄ ⦃k : Writes E.D.T c.value.1 (cleared E.D E.K q.2 q.3).1⦄ → Defined E.D E.K q → E.P s t ↔ E.P (run E.D.T q.0 q.1 c.value.0) (run E.D.T q.0 q.1 c.value.1)",
     "names": [
       ".0",

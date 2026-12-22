@@ -6,6 +6,7 @@
     "module": "solver_examples.AtRing",
     "path": "antt/lib/solver/examples/src/AtRing.antt",
     "line": 18,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃c : CommRing R⦄ → (x y : R) → (x + y) * (x - y) ≡ x ^ 2 - y ^ 2",
     "names": [
       "solver_examples.Classes.*",
@@ -29,6 +30,7 @@
     "module": "solver_examples.AtRing",
     "path": "antt/lib/solver/examples/src/AtRing.antt",
     "line": 21,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃c : CommRing R⦄ → (f : R → R) (x : R) → f x - f x + − (− x) ≡ x",
     "names": [
       "solver_examples.Classes.+",
@@ -51,6 +53,7 @@
     "module": "solver_examples.AtRing",
     "path": "antt/lib/solver/examples/src/AtRing.antt",
     "line": 24,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃c : CommRing R⦄ → (x : R) → # 3 * x - # 5 * x + # 1 ≡ 𝟙 - # 2 * x + # 0",
     "names": [
       "solver_examples.Classes.#",
@@ -75,6 +78,7 @@
     "module": "solver_examples.AtRing",
     "path": "antt/lib/solver/examples/src/AtRing.antt",
     "line": 27,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃c : CommRing R⦄ → (x y : R) (n : ℕ) → c.nsmul (suc n) (x - y) + c.nsmul n y ≡ c.nsmul n x + x - y",
     "names": [
       "solver_examples.Classes.+",
@@ -98,6 +102,7 @@
     "module": "solver_examples.AtRing",
     "path": "antt/lib/solver/examples/src/AtRing.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {K : Type ℓ} ⦃c : Field K⦄ → (x y : K) → x ⁻¹ * (x / y) - x / y * x ⁻¹ ≡ 𝟘",
     "names": [
       "solver_examples.Classes.*",

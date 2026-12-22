@@ -6,6 +6,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (p q : Poly C) → IsEq (Poly.order_poly K p q) → value φ ρ σ p ≡ value φ ρ σ q",
     "names": [
       "solver.Algebra.Cast",
@@ -43,6 +44,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 55,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (m n : Mono C) → IsEq (Poly.order K m n) → mono φ ρ σ m ≡ mono φ ρ σ n",
     "names": [
       "solver.Algebra.Cast",
@@ -80,6 +82,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 68,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (a b : Base C) → IsEq (Poly.order_base K a b) → base φ ρ σ a ≡ base φ ρ σ b",
     "names": [
       "solver.Poly.Base",
@@ -107,6 +110,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 86,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (a b c d : R) → a * b * (c * d) ≡ a * c * (b * d)",
     "names": [
       "*",
@@ -131,6 +135,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 90,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (a b c d : R) → a + b + (c + d) ≡ a + c + (b + d)",
     "names": [
       "+",
@@ -155,6 +160,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 94,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (a : Base C) (e : Exp) (k : ℕ) (rest : Mono C → Mono C) (v : R) → ((n : Mono C) → mono φ ρ σ (rest n) ≡ v * (mono φ ρ σ) n) → (n : Mono C) → mono φ ρ σ (Poly.merge_mono K a e k rest n) ≡ (base φ ρ σ a ^ exp σ e) ^ suc k * v * (mono φ ρ σ) n",
     "names": [
       "*",
@@ -188,6 +194,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 132,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (c : C) (m : Mono C) (rest : Poly C → Poly C) (v : R) → ((q : Poly C) → value φ ρ σ (rest q) ≡ v + (value φ ρ σ) q) → (q : Poly C) → value φ ρ σ (Poly.merge K c m rest q) ≡ φ.cast c * (mono φ ρ σ) m + v + (value φ ρ σ) q",
     "names": [
       "*",
@@ -218,6 +225,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 168,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (c : C) → value φ ρ σ (Poly.constant K c) ≡ φ.cast c",
     "names": [
       "solver.Algebra.Cast",
@@ -253,6 +261,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 171,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → value φ ρ σ (Poly.constant K K.one) ≡ 𝟙",
     "names": [
       "solver.Algebra.Cast",
@@ -279,6 +288,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 178,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (b : Base C) → value φ ρ σ (Poly.of_base K b [] 0) ≡ base φ ρ σ b",
     "names": [
       "solver.Poly.Base",
@@ -316,6 +326,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 181,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (p : Poly C) (n : ℕ) → value φ ρ σ (Poly.repeat K p n) ≡ value φ ρ σ p ^ n",
     "names": [
       "solver.Algebra.Cast",
@@ -343,6 +354,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 186,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (x : R) (f e l k : ℕ) → (x ^ N.◌*◌ f e) ^ suc (N.◌+◌ (N.◌+◌ (N.◌*◌ l k) l) k) ≡ (((x ^ f) ^ suc l) ^ e) ^ suc k",
     "names": [
       "solver.Algebra.Cast",
@@ -370,6 +382,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 209,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (e k : ℕ) → (𝟙 ^ e) ^ k ≡ 𝟙",
     "names": [
       "solver.Algebra.Cast",
@@ -395,6 +408,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 212,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (c : C) (e : Exp) (k : ℕ) → value φ ρ σ (Poly.prime_to K c e k) ≡ (φ.cast c ^ exp σ e) ^ suc k",
     "names": [
       "solver.Algebra.Cast",
@@ -424,6 +438,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 227,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (cs : List C) (e : Exp) (k : ℕ) → value φ ρ σ (Poly.primes_to K cs e k) ≡ (φ.cast (Poly.product K cs) ^ exp σ e) ^ suc k",
     "names": [
       "solver.Algebra.Cast",
@@ -454,6 +469,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 239,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (c : C) (e : Exp) (k : ℕ) → value φ ρ σ (Poly.number_to K c e k) ≡ (φ.cast c ^ exp σ e) ^ suc k",
     "names": [
       "solver.Algebra.Cast",
@@ -483,6 +499,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 280,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (x : R) (j : ℕ) → x * x ≡ 𝟙 → x ^ N.◌*◌ 2 j ≡ 𝟙",
     "names": [
       "*",
@@ -510,6 +527,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 284,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (b : Base C) (e : Exp) (k r : ℕ) (m : Mono C) → N.◌%◌ k 2 ≡ r → base φ ρ σ b ^ exp σ e * (base φ ρ σ) b ^ exp σ e ≡ 𝟙 → mono φ ρ σ (Poly.signed K b e r m) ≡ mono φ ρ σ (factor b e k m)",
     "names": [
       "*",
@@ -545,6 +563,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 302,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (m : Mono C) → mono φ ρ σ (Poly.tidy_mono K m) ≡ mono φ ρ σ m",
     "names": [
       "solver.Algebra.Cast",
@@ -571,6 +590,7 @@
     "module": "solver.Value",
     "path": "antt/lib/solver/src/Value.antt",
     "line": 322,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} {C : Type 0} {S : Semiring R} {K : Numbers C} (φ : Cast S K) (ρ : List R) (σ : List ℕ) → (p : Poly C) → value φ ρ σ (Poly.tidy K p) ≡ value φ ρ σ p",
     "names": [
       "solver.Algebra.Cast",

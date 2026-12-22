@@ -6,6 +6,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 25,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → 𝟘 ≤ x ^ 2 + y ^ 2",
     "names": [
       "+",
@@ -28,6 +29,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 28,
+    "licence": "Apache-2.0",
     "statement": "(ε : R) → 𝟘 < ε → 𝟘 < ε / nat 2",
     "names": [
       "/",
@@ -50,6 +52,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "(x : R) (n : ℕ) → 𝟘 < x → 𝟘 < 𝟙 / (nat n + 𝟙) * x ^ n",
     "names": [
       "*",
@@ -77,6 +80,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 34,
+    "licence": "Apache-2.0",
     "statement": "(a b c : R) → 𝟘 < a → 𝟘 ≤ b → 𝟘 < c → 𝟘 < (a + b) * (b + c) / (a * c + b ^ 3)",
     "names": [
       "*",
@@ -102,6 +106,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 37,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → x ≢ 𝟘 → 𝟘 < y → x * y ^ 3 / nat 7 ≢ 𝟘",
     "names": [
       "*",
@@ -127,6 +132,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 40,
+    "licence": "Apache-2.0",
     "statement": "(x : R) → x ≢ 𝟘 → 𝟘 < x ^ 2 + x ^ 4",
     "names": [
       "+",
@@ -150,6 +156,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 43,
+    "licence": "Apache-2.0",
     "statement": "(a b c d e : R) → 𝟘 < a → 𝟘 < b → 𝟘 < c → 𝟘 < d → 𝟘 < e → 𝟘 < a * b * c * d * e * a * b * c",
     "names": [
       "*",
@@ -171,6 +178,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 47,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → 𝟘 < x - y → 𝟘 < (x - y) * nat 3 + (x - y) ^ 2",
     "names": [
       "*",
@@ -196,6 +204,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "(a b c : R) → 𝟘 ≤ a → 𝟘 ≤ b → 𝟘 ≤ c → 𝟘 < a + b + c + a * b + b * c + a * c + 𝟙 + a ^ 2 + b ^ 2",
     "names": [
       "*",
@@ -221,6 +230,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 54,
+    "licence": "Apache-2.0",
     "statement": "(g : R → R) → ((x : R) → 𝟘 < x → 𝟘 < g x) → (a : R) → 𝟘 < a → 𝟘 < g (a * a + 𝟙) / g (nat 2 * a)",
     "names": [
       "*",
@@ -246,6 +256,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "(a b c y : R) → 𝟘 ≤ a → 𝟘 ≤ b → 𝟘 ≤ c → 𝟘 < y → 𝟘 < ((a + (b + y) * (c + y)) * (a + b + y ^ 2) + c) / ((a * b + y) * (b * c + (a + y) / (c + y)) + a ^ 3) + ((a + b) * (b + c) * (a + c)) ^ 2",
     "names": [
       "*",
@@ -271,6 +282,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 68,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → 𝟘 < nat (n N.+ 1) * nat (2 N.^ m N.* (m N.+ 3))",
     "names": [
       "*",
@@ -296,6 +308,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 71,
+    "licence": "Apache-2.0",
     "statement": "(a b x : R) → a < b → x ^ 2 + 𝟙 + a < x ^ 2 + 𝟙 + b",
     "names": [
       "+",
@@ -318,6 +331,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 74,
+    "licence": "Apache-2.0",
     "statement": "(a b x : R) → a ≤ b → x ^ 2 * a ≤ x ^ 2 * b",
     "names": [
       "*",
@@ -339,6 +353,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 77,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : R) → a ≤ b → c ≤ d → 𝟘 ≤ a → 𝟘 ≤ c → a * c + nat 2 ≤ b * d + nat 2",
     "names": [
       "*",
@@ -362,6 +377,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 80,
+    "licence": "Apache-2.0",
     "statement": "(a b : R) (n : ℕ) → 𝟘 ≤ a → a ≤ b → nat 3 * a ^ n ≤ nat 3 * b ^ n",
     "names": [
       "*",
@@ -386,6 +402,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 83,
+    "licence": "Apache-2.0",
     "statement": "(a b c : R) → 𝟘 < c → c ≤ b → 𝟘 ≤ a → a / b ≤ a / c",
     "names": [
       "/",
@@ -408,6 +425,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 86,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : R) → a ≤ b → d ≤ c → (a - c) / nat 2 ≤ (b - d) / nat 2",
     "names": [
       "-",
@@ -430,6 +448,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 89,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) (x : R) → m N.≤ n → 𝟙 ≤ x → x ^ m + nat m ≤ x ^ n + nat n",
     "names": [
       "+",
@@ -455,6 +474,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 92,
+    "licence": "Apache-2.0",
     "statement": "(a b c d x : R) → a ≤ b → c ≤ d → 𝟘 < x → 𝟘 ≤ a → 𝟘 ≤ c → (a + x) ^ 2 * (c + 𝟙) / x ≤ (b + x) ^ 2 * (d + 𝟙) / x",
     "names": [
       "*",
@@ -481,6 +501,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 101,
+    "licence": "Apache-2.0",
     "statement": "(a b : R) → 𝟘 < a → a ≤ b → 𝟙 / (b + 𝟙) ^ 2 ≤ 𝟙 / (a + 𝟙) ^ 2",
     "names": [
       "+",
@@ -506,6 +527,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 104,
+    "licence": "Apache-2.0",
     "statement": "(f : R → R) → ((x y : R) → x ≤ y → f x ≤ f y) → (a b : R) → a ≤ b → f (a + 𝟙) * nat 2 ≤ f (b + 𝟙) * nat 2",
     "names": [
       "*",
@@ -529,6 +551,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 110,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → a N.≤ b → a N.* 2 N.^ a N.+ c N.≤ b N.* 2 N.^ b N.+ c",
     "names": [
       "N.*",
@@ -551,6 +574,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 113,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : R) → a < b → c < d → 𝟘 ≤ a → 𝟘 ≤ c → a * c < b * d",
     "names": [
       "*",
@@ -573,6 +597,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 116,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : R) → a ≤ b → c - a ≤ d → c - b ≤ d",
     "names": [
       "-",
@@ -593,6 +618,7 @@
     "module": "solver_examples.OrderExamples",
     "path": "antt/lib/solver/examples/src/OrderExamples.antt",
     "line": 120,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : R) → a ≤ b → 𝟘 ≤ c → c * b ≤ d → c * a ≤ d",
     "names": [
       "*",

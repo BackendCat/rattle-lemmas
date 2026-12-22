@@ -6,6 +6,7 @@
     "module": "solver_examples.IdealExamples",
     "path": "antt/lib/solver/examples/src/IdealExamples.antt",
     "line": 23,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (A : Ring R) → (x y : R) → x + y ≡ nat 3 → x - y ≡ 𝟙 → nat 2 * x ≡ nat 4",
     "names": [
       "*",
@@ -30,6 +31,7 @@
     "module": "solver_examples.IdealExamples",
     "path": "antt/lib/solver/examples/src/IdealExamples.antt",
     "line": 26,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (A : Ring R) → (x y z : R) → x * y ≡ 𝟙 → x * z ≡ 𝟘 → z ≡ 𝟘",
     "names": [
       "*",
@@ -52,6 +54,7 @@
     "module": "solver_examples.IdealExamples",
     "path": "antt/lib/solver/examples/src/IdealExamples.antt",
     "line": 29,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (A : Ring R) → (s c : R) → s ^ 2 + c ^ 2 ≡ 𝟙 → (c ^ 2 - s ^ 2) ^ 2 + (nat 2 * s * c) ^ 2 ≡ 𝟙",
     "names": [
       "*",
@@ -77,6 +80,7 @@
     "module": "solver_examples.IdealExamples",
     "path": "antt/lib/solver/examples/src/IdealExamples.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (A : Ring R) → (w : R) → w ^ 2 + w + 𝟙 ≡ 𝟘 → w ^ 6 + w ^ 4 + w ^ 2 ≡ 𝟘",
     "names": [
       "+",
@@ -100,6 +104,7 @@
     "module": "solver_examples.IdealExamples",
     "path": "antt/lib/solver/examples/src/IdealExamples.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (A : Ring R) → (a b c : R) → a + b + c ≡ 𝟘 → a * b + b * c + c * a ≡ 𝟘 → a * b * c ≡ 𝟙 → a ^ 3 ≡ 𝟙",
     "names": [
       "*",
@@ -124,6 +129,7 @@
     "module": "solver_examples.IdealExamples",
     "path": "antt/lib/solver/examples/src/IdealExamples.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (char_zero : (n : ℕ) → F.ring.semiring.nat (suc n) ≢ F.ring.semiring.𝟘) → (x y : R) → nat 2 * x + nat 3 * y ≡ nat 7 → x - y ≡ 𝟙 → x * y ≡ nat 2",
     "names": [
       "*",
@@ -151,6 +157,7 @@
     "module": "solver_examples.IdealExamples",
     "path": "antt/lib/solver/examples/src/IdealExamples.antt",
     "line": 53,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (char_zero : (n : ℕ) → F.ring.semiring.nat (suc n) ≢ F.ring.semiring.𝟘) → (x y : R) → x * recip x ≡ 𝟙 → y / x ≡ nat 2 → y ≡ x + x",
     "names": [
       "*",
@@ -179,6 +186,7 @@
     "module": "solver_examples.IdealExamples",
     "path": "antt/lib/solver/examples/src/IdealExamples.antt",
     "line": 56,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (char_zero : (n : ℕ) → F.ring.semiring.nat (suc n) ≢ F.ring.semiring.𝟘) → (a b c d : R) → a + b + c + d ≡ 𝟘 → a * b + b * c + c * d + d * a ≡ 𝟘 → a * b * c + b * c * d + c * d * a + d * a * b ≡ 𝟘 → a * b * c * d ≡ 𝟙 → (b + d) ^ 2 ≡ 𝟘",
     "names": [
       "*",

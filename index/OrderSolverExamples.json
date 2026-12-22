@@ -6,6 +6,7 @@
     "module": "solver_examples.OrderSolverExamples",
     "path": "antt/lib/solver/examples/src/OrderSolverExamples.antt",
     "line": 74,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (a b c : A) → a < b → b ≤ c → a < c",
     "names": [
       "<",
@@ -28,6 +29,7 @@
     "module": "solver_examples.OrderSolverExamples",
     "path": "antt/lib/solver/examples/src/OrderSolverExamples.antt",
     "line": 77,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (a b : A) → a < b → ¬ (b < a)",
     "names": [
       "<",
@@ -50,6 +52,7 @@
     "module": "solver_examples.OrderSolverExamples",
     "path": "antt/lib/solver/examples/src/OrderSolverExamples.antt",
     "line": 80,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (a b c d : A) → a ≈ b → c ≈ b → c < d → a ≈ c × ¬ (d ≈ a)",
     "names": [
       "<",
@@ -74,6 +77,7 @@
     "module": "solver_examples.OrderSolverExamples",
     "path": "antt/lib/solver/examples/src/OrderSolverExamples.antt",
     "line": 83,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (p q : Ω) (a b c : A) → El ((p ⇒ a ≤ᵖ b) ∧ (q ⇒ b <ᵖ c) ∧ neg (a <ᵖ c) ⇒ neg p ∨ᵖ neg q)",
     "names": [
       "<ᵖ",
@@ -101,6 +105,7 @@
     "module": "solver_examples.OrderSolverExamples",
     "path": "antt/lib/solver/examples/src/OrderSolverExamples.antt",
     "line": 87,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (a b c d e f g h i j k l : A) → El ( a ≤ᵖ b ∧ b ≤ᵖ c ∧ c ≤ᵖ d ∧ d <ᵖ e ∧ e ≤ᵖ f ∧ f ≤ᵖ g ∧ g ≤ᵖ h ∧ h ≤ᵖ i ∧ i ≤ᵖ j ∧ j ≤ᵖ k ∧ k ≤ᵖ l ⇒ a <ᵖ l)",
     "names": [
       "<ᵖ",
@@ -126,6 +131,7 @@
     "module": "solver_examples.OrderSolverExamples",
     "path": "antt/lib/solver/examples/src/OrderSolverExamples.antt",
     "line": 110,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (anti : Holds kind.antisym) → (a b : A) → El (a ≤ᵖ b ⇔ a <ᵖ b ∨ᵖ a ≡ᵖ b)",
     "names": [
       "<ᵖ",
@@ -154,6 +160,7 @@
     "module": "solver_examples.OrderSolverExamples",
     "path": "antt/lib/solver/examples/src/OrderSolverExamples.antt",
     "line": 113,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (anti : Holds kind.antisym) → (a b c d : A) → a ≤ b → b ≤ c → c ≤ d → d ≤ a → b ≈ d",
     "names": [
       "solver.Order.Coded",
@@ -178,6 +185,7 @@
     "module": "solver_examples.OrderSolverExamples",
     "path": "antt/lib/solver/examples/src/OrderSolverExamples.antt",
     "line": 124,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (anti : Holds kind.antisym) → (joins : Holds kind.joins) (meets : Holds kind.meets) → (a b : A) → a ∩ (a ∪ b) ≈ a",
     "names": [
       "solver.Order.Coded",
@@ -205,6 +213,7 @@
     "module": "solver_examples.OrderSolverExamples",
     "path": "antt/lib/solver/examples/src/OrderSolverExamples.antt",
     "line": 127,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (anti : Holds kind.antisym) → (joins : Holds kind.joins) (meets : Holds kind.meets) → (a b c : A) → El (a ∪ b ≤ᵖ c ⇔ a ≤ᵖ c ∧ b ≤ᵖ c)",
     "names": [
       "solver.Order.Coded",
@@ -234,6 +243,7 @@
     "module": "solver_examples.OrderSolverExamples",
     "path": "antt/lib/solver/examples/src/OrderSolverExamples.antt",
     "line": 130,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (anti : Holds kind.antisym) → (joins : Holds kind.joins) (meets : Holds kind.meets) → (a b c d : A) → a ∪ b ∪ (c ∪ d) ≈ a ∪ c ∪ (b ∪ d)",
     "names": [
       "solver.Order.Coded",
@@ -260,6 +270,7 @@
     "module": "solver_examples.OrderSolverExamples",
     "path": "antt/lib/solver/examples/src/OrderSolverExamples.antt",
     "line": 133,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (anti : Holds kind.antisym) → (joins : Holds kind.joins) (meets : Holds kind.meets) → (a b c : A) → a ∪ b ∩ c ≤ (a ∪ b) ∩ (a ∪ c)",
     "names": [
       "solver.Order.Coded",
@@ -287,6 +298,7 @@
     "module": "solver_examples.OrderSolverExamples",
     "path": "antt/lib/solver/examples/src/OrderSolverExamples.antt",
     "line": 136,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (anti : Holds kind.antisym) → (joins : Holds kind.joins) (meets : Holds kind.meets) → (a b c d : A) → a ∩ b ≈ c → d ≤ a → d ≤ b → c < d → ⊥",
     "names": [
       "<",
@@ -316,6 +328,7 @@
     "module": "solver_examples.OrderSolverExamples",
     "path": "antt/lib/solver/examples/src/OrderSolverExamples.antt",
     "line": 148,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (anti : Holds kind.antisym) → (joins : Holds kind.joins) (meets : Holds kind.meets) → (tops : Holds kind.tops) (bots : Holds kind.bots) → (a b : A) → El (a ∪ b ≡ᵖ bot ⇔ a ≡ᵖ bot ∧ b ≡ᵖ bot)",
     "names": [
       "solver.Order.Coded",
@@ -348,6 +361,7 @@
     "module": "solver_examples.OrderSolverExamples",
     "path": "antt/lib/solver/examples/src/OrderSolverExamples.antt",
     "line": 151,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (anti : Holds kind.antisym) → (joins : Holds kind.joins) (meets : Holds kind.meets) → (tops : Holds kind.tops) (bots : Holds kind.bots) → (a : A) → El (a <ᵖ top ⇔ neg (a ≡ᵖ top))",
     "names": [
       "<ᵖ",
@@ -380,6 +394,7 @@
     "module": "solver_examples.OrderSolverExamples",
     "path": "antt/lib/solver/examples/src/OrderSolverExamples.antt",
     "line": 163,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (anti : Holds kind.antisym) → (joins : Holds kind.joins) (meets : Holds kind.meets) → (total : Holds kind.total) → (a b : A) → El (a <ᵖ b ∨ᵖ a ≡ᵖ b ∨ᵖ b <ᵖ a)",
     "names": [
       "<ᵖ",
@@ -409,6 +424,7 @@
     "module": "solver_examples.OrderSolverExamples",
     "path": "antt/lib/solver/examples/src/OrderSolverExamples.antt",
     "line": 166,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (anti : Holds kind.antisym) → (joins : Holds kind.joins) (meets : Holds kind.meets) → (total : Holds kind.total) → (a b c : A) → a ∪ b ∩ c ≈ (a ∪ b) ∩ (a ∪ c)",
     "names": [
       "solver.Order.Coded",
@@ -437,6 +453,7 @@
     "module": "solver_examples.OrderSolverExamples",
     "path": "antt/lib/solver/examples/src/OrderSolverExamples.antt",
     "line": 169,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (anti : Holds kind.antisym) → (joins : Holds kind.joins) (meets : Holds kind.meets) → (total : Holds kind.total) → (a b c : A) → a ∩ b ∪ b ∩ c ∪ c ∩ a ≈ (a ∪ b) ∩ (b ∪ c) ∩ (c ∪ a)",
     "names": [
       "solver.Order.Coded",
@@ -465,6 +482,7 @@
     "module": "solver_examples.OrderSolverExamples",
     "path": "antt/lib/solver/examples/src/OrderSolverExamples.antt",
     "line": 173,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (anti : Holds kind.antisym) → (joins : Holds kind.joins) (meets : Holds kind.meets) → (total : Holds kind.total) → (a b c d x : A) → a ∩ b ≤ c ∪ d → c ∩ d ≤ a ∪ b → El (a <ᵖ x ∧ x ≤ᵖ b ∨ᵖ c <ᵖ x ∧ x ≤ᵖ d ⇔ a ∩ c <ᵖ x ∧ x ≤ᵖ b ∪ d)",
     "names": [
       "<ᵖ",
@@ -499,6 +517,7 @@
     "module": "solver_examples.OrderSolverExamples",
     "path": "antt/lib/solver/examples/src/OrderSolverExamples.antt",
     "line": 179,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {A : Type μ} {O : Order {μ, κ} A} (C : Coded L O) → (anti : Holds kind.antisym) → (joins : Holds kind.joins) (meets : Holds kind.meets) → (total : Holds kind.total) → (a b c d e f g h i j k l : A) → El ( (a <ᵖ b ∨ᵖ a ≡ᵖ b) ∧ neg (c <ᵖ b) ∧ (c <ᵖ d ∨ᵖ c ≡ᵖ d) ∧ neg (e <ᵖ d) ∧ neg (f ≤ᵖ e) ∧ (f <ᵖ g ∨ᵖ f ≡ᵖ g) ∧ neg (h <ᵖ g) ∧ (h <ᵖ i ∨ᵖ h ≡ᵖ i) ∧ neg (j <ᵖ i) ∧ (j <ᵖ k ∨ᵖ j ≡ᵖ k) ∧ neg (l <ᵖ k) ⇒ a <ᵖ l)",
     "names": [
       "<ᵖ",
@@ -532,6 +551,7 @@
     "module": "solver_examples.OrderSolverExamples",
     "path": "antt/lib/solver/examples/src/OrderSolverExamples.antt",
     "line": 225,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → (a N.< b) ∨₁ (b ≡ 0) → c N.≤ a → N.max a b ≢ c → c N.< N.max b a",
     "names": [
       "N.<",
@@ -556,6 +576,7 @@
     "module": "solver_examples.OrderSolverExamples",
     "path": "antt/lib/solver/examples/src/OrderSolverExamples.antt",
     "line": 228,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → (N.min a b ≡ a) ↔ (a N.≤ b)",
     "names": [
       "N.min",

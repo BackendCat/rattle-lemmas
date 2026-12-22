@@ -5,7 +5,9 @@
     "area": "Torus",
     "module": "std.Torus",
     "path": "antt/lib/src/Torus.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Torus.antt",
     "line": 42,
+    "licence": "MIT",
     "statement": "(t : T²) → circles_to_torus (torus_to_circles t) ≡ t",
     "names": [
       "std.Torus.T²",
@@ -36,7 +38,9 @@
     "area": "Torus",
     "module": "std.Torus",
     "path": "antt/lib/src/Torus.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Torus.antt",
     "line": 49,
+    "licence": "MIT",
     "statement": "(x y : S¹) → torus_to_circles (c2t x y) ≡ (x, y)",
     "names": [
       "std.Circle.S¹",
@@ -57,7 +61,9 @@
     "area": "Torus",
     "module": "std.Torus",
     "path": "antt/lib/src/Torus.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Torus.antt",
     "line": 56,
+    "licence": "MIT",
     "statement": "(xy : S¹ × S¹) → torus_to_circles (circles_to_torus xy) ≡ xy",
     "names": [
       "std.Circle.S¹",
@@ -89,7 +95,9 @@
     "area": "Torus",
     "module": "std.Torus",
     "path": "antt/lib/src/Torus.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Torus.antt",
     "line": 69,
+    "licence": "MIT",
     "statement": "T² ≃ S¹ × S¹",
     "names": [
       "std.Circle.S¹",
@@ -120,7 +128,9 @@
     "area": "Torus",
     "module": "std.Torus",
     "path": "antt/lib/src/Torus.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Torus.antt",
     "line": 82,
+    "licence": "MIT",
     "statement": "point ≡ point",
     "names": [
       "point",
@@ -149,7 +159,9 @@
     "area": "Torus",
     "module": "std.Torus",
     "path": "antt/lib/src/Torus.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Torus.antt",
     "line": 85,
+    "licence": "MIT",
     "statement": "Path (S¹ × S¹) (base, base) (base, base)",
     "names": [
       "std.Path.Path",
@@ -180,7 +192,9 @@
     "area": "Torus",
     "module": "std.Torus",
     "path": "antt/lib/src/Torus.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Torus.antt",
     "line": 89,
+    "licence": "MIT",
     "statement": "Path (ℤ × ℤ) (winding λ i. (diagonal' i).0, winding λ i. (diagonal' i).1) (one, one)",
     "names": [
       ".0",
@@ -215,7 +229,9 @@
     "area": "Torus",
     "module": "std.Torus",
     "path": "antt/lib/src/Torus.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Torus.antt",
     "line": 94,
+    "licence": "MIT",
     "statement": "point ≡ point",
     "names": [
       "point",
@@ -244,7 +260,9 @@
     "area": "Torus",
     "module": "std.Torus",
     "path": "antt/lib/src/Torus.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Torus.antt",
     "line": 98,
+    "licence": "MIT",
     "statement": "Path (ℤ × ℤ) (winding λ i. (torus_to_circles (back i)).0, winding λ i. (torus_to_circles (back i)).1) (two, one)",
     "names": [
       ".0",

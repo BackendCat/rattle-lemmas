@@ -6,6 +6,7 @@
     "module": "solver_examples.LinearExamples",
     "path": "antt/lib/solver/examples/src/LinearExamples.antt",
     "line": 26,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (A : Ring R) (O : Ordered {ℓ, κ} A) → (x y z : R) → x ≤ y → y < z → x < z",
     "names": [
       "<",
@@ -27,6 +28,7 @@
     "module": "solver_examples.LinearExamples",
     "path": "antt/lib/solver/examples/src/LinearExamples.antt",
     "line": 29,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (A : Ring R) (O : Ordered {ℓ, κ} A) → (x : R) → x < x + nat 2",
     "names": [
       "+",
@@ -49,6 +51,7 @@
     "module": "solver_examples.LinearExamples",
     "path": "antt/lib/solver/examples/src/LinearExamples.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (A : Ring R) (O : Ordered {ℓ, κ} A) → (x y : R) → nat 2 * x + y ≡ nat 5 → x - y ≡ 𝟙 → nat 3 * y ≡ nat 3",
     "names": [
       "*",
@@ -74,6 +77,7 @@
     "module": "solver_examples.LinearExamples",
     "path": "antt/lib/solver/examples/src/LinearExamples.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (A : Ring R) (O : Ordered {ℓ, κ} A) → (x y : R) → ¬ (x ≤ y) → ¬ (y + 𝟙 < x) → ¬ (x + x ≡ y + y + nat 3)",
     "names": [
       "+",
@@ -100,6 +104,7 @@
     "module": "solver_examples.LinearExamples",
     "path": "antt/lib/solver/examples/src/LinearExamples.antt",
     "line": 38,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (A : Ring R) (O : Ordered {ℓ, κ} A) → (x y : R) → x + y < 𝟘 → neg x ≤ y → ⊥",
     "names": [
       "+",
@@ -125,6 +130,7 @@
     "module": "solver_examples.LinearExamples",
     "path": "antt/lib/solver/examples/src/LinearExamples.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (A : Ring R) (O : Ordered {ℓ, κ} A) → (x : R) (n : ℕ) → x - 𝟙 < x + nat n + nat (N.◌*◌ n n) + x ^ 2",
     "names": [
       "+",
@@ -152,6 +158,7 @@
     "module": "solver_examples.LinearExamples",
     "path": "antt/lib/solver/examples/src/LinearExamples.antt",
     "line": 44,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (A : Ring R) (O : Ordered {ℓ, κ} A) → (a b c : R) → 𝟘 ≤ c → a ≤ b → a * c ≤ b * c",
     "names": [
       "*",
@@ -174,6 +181,7 @@
     "module": "solver_examples.LinearExamples",
     "path": "antt/lib/solver/examples/src/LinearExamples.antt",
     "line": 47,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (A : Ring R) (O : Ordered {ℓ, κ} A) → (a b : R) → nat 2 * a * b ≤ a ^ 2 + b ^ 2",
     "names": [
       "*",
@@ -198,6 +206,7 @@
     "module": "solver_examples.LinearExamples",
     "path": "antt/lib/solver/examples/src/LinearExamples.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (A : Ring R) (O : Ordered {ℓ, κ} A) → (a b : R) → 𝟘 ≤ b → a * a ≤ b * b → a ≤ b",
     "names": [
       "*",
@@ -220,6 +229,7 @@
     "module": "solver_examples.LinearExamples",
     "path": "antt/lib/solver/examples/src/LinearExamples.antt",
     "line": 53,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (A : Ring R) (O : Ordered {ℓ, κ} A) → (a b c : R) → a * b + b * c + c * a ≤ a ^ 2 + b ^ 2 + c ^ 2",
     "names": [
       "*",
@@ -243,6 +253,7 @@
     "module": "solver_examples.LinearExamples",
     "path": "antt/lib/solver/examples/src/LinearExamples.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (A : Ring R) (O : Ordered {ℓ, κ} A) → (a b c d : ℕ) → a N.≤ b → c N.< d → a N.* c N.≤ b N.* d",
     "names": [
       "N.*",
@@ -266,6 +277,7 @@
     "module": "solver_examples.LinearExamples",
     "path": "antt/lib/solver/examples/src/LinearExamples.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (A : Ring R) (O : Ordered {ℓ, κ} A) → (x : R) (m n : ℕ) → m N.< n → x ≤ nat m → x + 𝟙 ≤ nat n",
     "names": [
       "+",
@@ -291,6 +303,7 @@
     "module": "solver_examples.LinearExamples",
     "path": "antt/lib/solver/examples/src/LinearExamples.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (A : Ring R) (O : Ordered {ℓ, κ} A) → ((x y : R) → x < y → x + 𝟙 ≤ y) → (x y z : R) → x < y → y < z → x + nat 2 ≤ z",
     "names": [
       "+",
@@ -315,6 +328,7 @@
     "module": "solver_examples.LinearExamples",
     "path": "antt/lib/solver/examples/src/LinearExamples.antt",
     "line": 80,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, κ} F.ring) → (x ε : R) → 𝟘 < ε → x - ε / nat 2 < x + ε / nat 3",
     "names": [
       "+",
@@ -340,6 +354,7 @@
     "module": "solver_examples.LinearExamples",
     "path": "antt/lib/solver/examples/src/LinearExamples.antt",
     "line": 83,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, κ} F.ring) → (a b : R) → a < b → a < (a + b) / nat 2",
     "names": [
       "+",
@@ -363,6 +378,7 @@
     "module": "solver_examples.LinearExamples",
     "path": "antt/lib/solver/examples/src/LinearExamples.antt",
     "line": 86,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, κ} F.ring) → (a b c d : R) → (a * c + b * d) ^ 2 ≤ (a ^ 2 + b ^ 2) * (c ^ 2 + d ^ 2)",
     "names": [
       "*",

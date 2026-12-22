@@ -5,7 +5,9 @@
     "area": "Ordering",
     "module": "std.Ordering",
     "path": "antt/lib/src/Ordering.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Ordering.antt",
     "line": 60,
+    "licence": "Apache-2.0",
     "statement": "lt ≢ eq",
     "names": [
       "eq",
@@ -35,7 +37,9 @@
     "area": "Ordering",
     "module": "std.Ordering",
     "path": "antt/lib/src/Ordering.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Ordering.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "lt ≢ gt",
     "names": [
       "gt",
@@ -65,7 +69,9 @@
     "area": "Ordering",
     "module": "std.Ordering",
     "path": "antt/lib/src/Ordering.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Ordering.antt",
     "line": 68,
+    "licence": "Apache-2.0",
     "statement": "eq ≢ lt",
     "names": [
       "eq",
@@ -95,7 +101,9 @@
     "area": "Ordering",
     "module": "std.Ordering",
     "path": "antt/lib/src/Ordering.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Ordering.antt",
     "line": 72,
+    "licence": "Apache-2.0",
     "statement": "eq ≢ gt",
     "names": [
       "eq",
@@ -125,7 +133,9 @@
     "area": "Ordering",
     "module": "std.Ordering",
     "path": "antt/lib/src/Ordering.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Ordering.antt",
     "line": 76,
+    "licence": "Apache-2.0",
     "statement": "gt ≢ lt",
     "names": [
       "gt",
@@ -155,7 +165,9 @@
     "area": "Ordering",
     "module": "std.Ordering",
     "path": "antt/lib/src/Ordering.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Ordering.antt",
     "line": 80,
+    "licence": "Apache-2.0",
     "statement": "gt ≢ eq",
     "names": [
       "eq",
@@ -185,7 +197,9 @@
     "area": "Ordering",
     "module": "std.Ordering",
     "path": "antt/lib/src/Ordering.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Ordering.antt",
     "line": 96,
+    "licence": "Apache-2.0",
     "statement": "IsSet Ordering",
     "names": [
       "IsSet",
@@ -214,7 +228,9 @@
     "area": "Ordering",
     "module": "std.Ordering",
     "path": "antt/lib/src/Ordering.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Ordering.antt",
     "line": 106,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} {P : Type ℓ} {Q : Type ℓ'} → (dlt : Dec P) (deq : Dec Q) → (compare_of_less_and_eq dlt deq ≡ lt) ↔ P",
     "names": [
       "Dec",
@@ -246,7 +262,9 @@
     "area": "Ordering",
     "module": "std.Ordering",
     "path": "antt/lib/src/Ordering.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Ordering.antt",
     "line": 114,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} {P : Type ℓ} {Q : Type ℓ'} → (dlt : Dec P) (deq : Dec Q) → (compare_of_less_and_eq dlt deq ≡ eq) ↔ ((¬ P) × Q)",
     "names": [
       "Dec",
@@ -280,7 +298,9 @@
     "area": "Ordering",
     "module": "std.Ordering",
     "path": "antt/lib/src/Ordering.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Ordering.antt",
     "line": 122,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} {P : Type ℓ} {Q : Type ℓ'} → (dlt : Dec P) (deq : Dec Q) → (compare_of_less_and_eq dlt deq ≡ gt) ↔ ((¬ P) × (¬ Q))",
     "names": [
       "Dec",
@@ -314,7 +334,9 @@
     "area": "Ordering",
     "module": "std.Ordering",
     "path": "antt/lib/src/Ordering.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Ordering.antt",
     "line": 130,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ' ℓ''} → {P : Type ℓ} {Q : Type ℓ'} {Q' : Type ℓ''} (dlt : Dec P) (deq : Dec Q) (deq' : Dec Q') → (Q → Q') → (Q' → Q) → compare_of_less_and_eq dlt deq ≡ compare_of_less_and_eq dlt deq'",
     "names": [
       "Dec",
@@ -344,7 +366,9 @@
     "area": "Ordering",
     "module": "std.Ordering",
     "path": "antt/lib/src/Ordering.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Ordering.antt",
     "line": 143,
+    "licence": "Apache-2.0",
     "statement": "{o : Ordering} → swap (swap o) ≡ o",
     "names": [
       "std.Ordering.Ordering",
@@ -374,7 +398,9 @@
     "area": "Ordering",
     "module": "std.Ordering",
     "path": "antt/lib/src/Ordering.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Ordering.antt",
     "line": 149,
+    "licence": "Apache-2.0",
     "statement": "{o₁ o₂ : Ordering} → (swap o₁ ≡ swap o₂) ↔ (o₁ ≡ o₂)",
     "names": [
       "std.Ordering.Ordering",

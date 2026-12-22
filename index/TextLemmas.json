@@ -5,7 +5,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 51,
+    "licence": "Apache-2.0",
     "statement": "IsTextHom MathlibText NativeText ℕ≃ Text≃",
     "names": [
       "text.TextStr.IsTextHom",
@@ -37,7 +39,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "MathlibText ≡ NativeText",
     "names": [
       "text.TextLemmas.MathlibText",
@@ -67,7 +71,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 107,
+    "licence": "Apache-2.0",
     "statement": "(l : String) → [] ++ l ≡ l",
     "names": [
       "Prim.Native.String.++",
@@ -97,7 +103,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 110,
+    "licence": "Apache-2.0",
     "statement": "(a : Char) (l₁ l₂ : String) → (a ∷ l₁) ++ l₂ ≡ a ∷ (l₁ ++ l₂)",
     "names": [
       "Prim.Native.String.++",
@@ -129,7 +137,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 113,
+    "licence": "Apache-2.0",
     "statement": "count [] ≡ zero",
     "names": [
       "Prim.Native.String.count",
@@ -159,7 +169,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 116,
+    "licence": "Apache-2.0",
     "statement": "(a : Char) (l : String) → count (a ∷ l) ≡ suc (count l)",
     "names": [
       "Prim.Native.Char.Char",
@@ -192,7 +204,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 119,
+    "licence": "Apache-2.0",
     "statement": "(l : String) → l ++ [] ≡ l",
     "names": [
       "Prim.Native.String.++",
@@ -222,7 +236,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 122,
+    "licence": "Apache-2.0",
     "statement": "(l₁ l₂ l₃ : String) → l₁ ++ l₂ ++ l₃ ≡ l₁ ++ (l₂ ++ l₃)",
     "names": [
       "Prim.Native.String.++",
@@ -252,7 +268,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 125,
+    "licence": "Apache-2.0",
     "statement": "{x : Char} {xs : String} → Path String [] (x ∷ xs) → ⊥",
     "names": [
       "Prim.Native.Char.Char",
@@ -284,7 +302,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 128,
+    "licence": "Apache-2.0",
     "statement": "{x : Char} {xs : String} → Path String (x ∷ xs) [] → ⊥",
     "names": [
       "Prim.Native.Char.Char",
@@ -316,7 +336,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 131,
+    "licence": "Apache-2.0",
     "statement": "{x y : Char} {xs ys : String} → Path String (x ∷ xs) (y ∷ ys) → x ≡ y",
     "names": [
       "Prim.Native.Char.Char",
@@ -348,7 +370,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 134,
+    "licence": "Apache-2.0",
     "statement": "{x y : Char} {xs ys : String} → Path String (x ∷ xs) (y ∷ ys) → xs ≡ ys",
     "names": [
       "Prim.Native.Char.Char",
@@ -380,7 +404,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 137,
+    "licence": "Apache-2.0",
     "statement": "{x y : Char} {xs ys : String} → Path String (x ∷ xs) (y ∷ ys) ↔ ((x ≡ y) × (xs ≡ ys))",
     "names": [
       "Prim.Native.Char.Char",
@@ -414,7 +440,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 141,
+    "licence": "Apache-2.0",
     "statement": "{l : String} → (count l ≡ zero) ↔ (l ≡ [])",
     "names": [
       "Prim.Native.String.String",
@@ -446,7 +474,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 144,
+    "licence": "Apache-2.0",
     "statement": "{l : String} → (zero < count l) ↔ (l ≢ [])",
     "names": [
       "Prim.Native.Nat.<",
@@ -479,7 +509,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 147,
+    "licence": "Apache-2.0",
     "statement": "{l : String} → (count l ≡ one) ↔ ((a : Char) × (l ≡ a ∷ []))",
     "names": [
       "Prim.Native.Char.Char",
@@ -514,7 +546,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 150,
+    "licence": "Apache-2.0",
     "statement": "(s t : String) → count (s ++ t) ≡ count s + count t",
     "names": [
       "Prim.Native.Nat.+",
@@ -546,7 +580,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 153,
+    "licence": "Apache-2.0",
     "statement": "(s t₁ t₂ : String) → s ++ t₁ ≡ s ++ t₂ → t₁ ≡ t₂",
     "names": [
       "Prim.Native.String.++",
@@ -576,7 +612,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 156,
+    "licence": "Apache-2.0",
     "statement": "(s₁ s₂ t : String) → s₁ ++ t ≡ s₂ ++ t → s₁ ≡ s₂",
     "names": [
       "Prim.Native.String.++",
@@ -606,7 +644,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 159,
+    "licence": "Apache-2.0",
     "statement": "(a : Char) (l : String) → Path String (a ∷ l) [] → ⊥",
     "names": [
       "Prim.Native.Char.Char",
@@ -638,7 +678,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 162,
+    "licence": "Apache-2.0",
     "statement": "(s : String) {t : String} → t ≢ [] → s ++ t ≢ []",
     "names": [
       "Prim.Native.String.++",
@@ -668,7 +710,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 165,
+    "licence": "Apache-2.0",
     "statement": "{l : String} (n : ℕ) → count l ≡ n + one → l ≢ []",
     "names": [
       "Prim.Native.Nat.+",
@@ -702,7 +746,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 168,
+    "licence": "Apache-2.0",
     "statement": "(a : Char) (l : String) → l ++ [ a ] ≢ []",
     "names": [
       "Prim.Native.String.++",
@@ -733,7 +779,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 171,
+    "licence": "Apache-2.0",
     "statement": "(l₁ l₂ : String) → IsPrefix l₁ (l₁ ++ l₂)",
     "names": [
       "Prim.Native.String.++",
@@ -763,7 +811,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 174,
+    "licence": "Apache-2.0",
     "statement": "(l₁ l₂ : String) → IsSuffix l₂ (l₁ ++ l₂)",
     "names": [
       "Prim.Native.String.++",
@@ -793,7 +843,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 177,
+    "licence": "Apache-2.0",
     "statement": "{l : String} → IsSuffix [] l",
     "names": [
       "text.TextBridge.IsSuffix",
@@ -822,7 +874,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 180,
+    "licence": "Apache-2.0",
     "statement": "(l : String) → IsSuffix l l",
     "names": [
       "text.TextBridge.IsSuffix",
@@ -851,7 +905,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 183,
+    "licence": "Apache-2.0",
     "statement": "(a : Char) (l : String) → IsSuffix l (a ∷ l)",
     "names": [
       "Prim.Native.Char.Char",
@@ -882,7 +938,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 186,
+    "licence": "Apache-2.0",
     "statement": "(l₁ : String) {l₂ l₃ : String} → IsSuffix l₁ l₂ → IsSuffix l₂ l₃ → IsSuffix l₁ l₃",
     "names": [
       "text.TextBridge.IsSuffix",
@@ -911,7 +969,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 190,
+    "licence": "Apache-2.0",
     "statement": "(l₁ : String) {l₂ : String} → IsSuffix l₁ l₂ → count l₁ ≤ count l₂",
     "names": [
       "text.TextBridge.IsSuffix",
@@ -942,7 +1002,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 193,
+    "licence": "Apache-2.0",
     "statement": "{s₁ s₂ t₁ t₂ : String} → s₁ ++ t₁ ≡ s₂ ++ t₂ → count s₁ ≡ count s₂ → (s₁ ≡ s₂) × (t₁ ≡ t₂)",
     "names": [
       "Prim.Native.String.++",
@@ -974,7 +1036,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 197,
+    "licence": "Apache-2.0",
     "statement": "{l₁ l₂ : String} → IsSuffix l₁ l₂ → count l₁ ≡ count l₂ → l₁ ≡ l₂",
     "names": [
       "text.TextBridge.IsSuffix",
@@ -1005,7 +1069,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 200,
+    "licence": "Apache-2.0",
     "statement": "{l : String} → l ≢ [] → count l - one < count l",
     "names": [
       "Prim.Native.Nat.-",
@@ -1038,7 +1104,9 @@
     "area": "TextLemmas",
     "module": "text.TextLemmas",
     "path": "antt/lib/native-text/src/TextLemmas.antt",
+    "sourcePath": "antt/third_party/lean4/lib/native-text/src/TextLemmas.antt",
     "line": 209,
+    "licence": "Apache-2.0",
     "statement": "{p q : String} → (p ++ q ≡ []) ↔ ((p ≡ []) × (q ≡ []))",
     "names": [
       "Prim.Native.String.++",

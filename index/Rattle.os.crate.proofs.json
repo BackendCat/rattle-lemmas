@@ -6,6 +6,7 @@
     "module": "Rattle.os.crate.proofs.Local.Cells",
     "path": "rattle/library/os/proofs/Local/Cells.antt",
     "line": 96,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → {c V : Concrete} (it : Wraps c V) → {v : Value} → HasType c v → (w : Value) × (wrapped c V w ≡ v) × HasType V w",
     "names": [
       "RattleLanguage.Types.Concrete",
@@ -32,6 +33,7 @@
     "module": "Rattle.os.crate.proofs.Local.Lending",
     "path": "rattle/library/os/proofs/Local/Lending.antt",
     "line": 107,
+    "licence": "Apache-2.0",
     "statement": "(state : ℤ) → not (eqb_ℤ state (pos 1)) ≡ false → ltb_ℤ (pos 1) state ≡ false",
     "names": [
       "RattleIntegers.Integer.eqb_ℤ",
@@ -56,6 +58,7 @@
     "module": "Rattle.os.crate.proofs.Local.List",
     "path": "rattle/library/os/proofs/Local/List.antt",
     "line": 138,
+    "licence": "Apache-2.0",
     "statement": "(stage lowest : ℤ) → ltb_ℤ lowest stage ≡ false → stage_in stage ≤ stage_in lowest",
     "names": [
       "std.Bool.false",
@@ -79,6 +82,7 @@
     "module": "Rattle.os.crate.proofs.Local.Nodes",
     "path": "rattle/library/os/proofs/Local/Nodes.antt",
     "line": 93,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (fields : HasVariants (node_type {𝓁}) false [ [ raw_pointer_type, raw_pointer_type, raw_pointer_type, int_type u64 ] ]) (home : Home) (ν : ℕ) → (σ : Token) (count : ℕ) (p : Pointer) → σ.lifetime ⊑ [ ν ] → ¬ (p.address ≡ 0) → atom_of home 1 ν ∗ mean (fnodes home count p) ∗ alive σ ⇛ exists λ (z : Linked {𝓁} p × Pointer × (fewer : ℕ) × fewer < count). atom_of home 1 ν ∗ (node_open fields home ν) p z.0 σ ∗ (node_at fields home ν) p z.0 z.1 ∗ mean (fnodes home z.2 z.1)",
     "names": [
       "Prim.Native.Nat.<",
@@ -124,6 +128,7 @@
     "module": "Rattle.os.crate.proofs.Local.Spent",
     "path": "rattle/library/os/proofs/Local/Spent.antt",
     "line": 73,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (fields : HasVariants (node_type {𝓁}) false [ [ raw_pointer_type, raw_pointer_type, raw_pointer_type, int_type u64 ] ]) (κ : Lifetime) → 0 < type_size raw_pointer_type",
     "names": [
       "Prim.Native.Nat.<",
@@ -153,6 +158,7 @@
     "module": "Rattle.os.crate.proofs.Local.Spent",
     "path": "rattle/library/os/proofs/Local/Spent.antt",
     "line": 78,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (fields : HasVariants (node_type {𝓁}) false [ [ raw_pointer_type, raw_pointer_type, raw_pointer_type, int_type u64 ] ]) (κ : Lifetime) → (size : PointerSize) → 0 < word_bytes (record S.declarations.target { pointer_size = size })",
     "names": [
       "Prim.Native.Nat.<",
@@ -185,6 +191,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Positions",
     "path": "rattle/library/os/proofs/Lock/Positions.antt",
     "line": 18,
+    "licence": "Apache-2.0",
     "statement": "(passed : List Message) (found : Message) (older : List Message) → ¬ ([] ≡ passed ++ found ∷ older)",
     "names": [
       "std.List.++",
@@ -208,6 +215,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Positions",
     "path": "rattle/library/os/proofs/Lock/Positions.antt",
     "line": 23,
+    "licence": "Apache-2.0",
     "statement": "(a : Message) (passed : List Message) (found : Message) (older : List Message) → [ a ] ≡ passed ++ found ∷ older → (passed ≡ []) × (found ∷ older ≡ [ a ])",
     "names": [
       "std.List.++",
@@ -231,6 +239,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Positions",
     "path": "rattle/library/os/proofs/Lock/Positions.antt",
     "line": 30,
+    "licence": "Apache-2.0",
     "statement": "(V : View) (a b : Message) (passed : List Message) (found : Message) (older : List Message) → [ a, b ] ≡ passed ++ found ∷ older → All (λ (m : Message). V m.access ≡ false) passed → (a ≡ found) ⊎ ((b ≡ found) × (V a.access ≡ false))",
     "names": [
       "std.List.++",
@@ -258,6 +267,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Positions",
     "path": "rattle/library/os/proofs/Lock/Positions.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "(horizon : ℕ) (a b : Message) (passed : List Message) (found : Message) (older : List Message) → [ a, b ] ≡ passed ++ found ∷ older → NoneBelow horizon passed → (a ≡ found) ⊎ ((b ≡ found) × horizon ≤ a.access)",
     "names": [
       "std.List.++",
@@ -285,6 +295,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Promising",
     "path": "rattle/library/os/proofs/Lock/Promising.antt",
     "line": 78,
+    "licence": "Apache-2.0",
     "statement": "(level : Option ℕ) (f : Futex) (fold : Fold) (O : List Obligation) → MayBlock level fold → InOrder level f.place O → (HasLevel level × PrecedesAll (record f { level = level_or_zero level }) O) ⊎ ((may_deadlock fold ≡ true) × (O ≡ []))",
     "names": [
       "RattleTriples.Fold.Fold",
@@ -319,6 +330,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Queue",
     "path": "rattle/library/os/proofs/Lock/Queue.antt",
     "line": 108,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) (u : Value) → only_if (eqb a b) (ptr null) ≡ some u → (a ≡ b) × ((pointer_of u).address ≡ 0)",
     "names": [
       ".address",
@@ -347,6 +359,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Queue",
     "path": "rattle/library/os/proofs/Lock/Queue.antt",
     "line": 113,
+    "licence": "Apache-2.0",
     "statement": "(test : Bool) → eqb a b ≡ test → only_if test (ptr null) ≡ some u → (a ≡ b) × ((pointer_of u).address ≡ 0)",
     "names": [
       ".address",
@@ -377,6 +390,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Queue",
     "path": "rattle/library/os/proofs/Lock/Queue.antt",
     "line": 121,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → only_if (eqb a b) (ptr null) ≡ none → ¬ (a ≡ b)",
     "names": [
       "native.Bool.eqb",
@@ -402,6 +416,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Queue",
     "path": "rattle/library/os/proofs/Lock/Queue.antt",
     "line": 126,
+    "licence": "Apache-2.0",
     "statement": "(fold : Fold) → may_deadlock fold ≡ true → ¬ (IsTotal fold)",
     "names": [
       "RattleTriples.Fold.Fold",
@@ -425,6 +440,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Queue",
     "path": "rattle/library/os/proofs/Lock/Queue.antt",
     "line": 129,
+    "licence": "Apache-2.0",
     "statement": "(m : Option Measure) → may_deadlock (record fold { measure = m }) ≡ true → ¬ (IsTotal (record fold { measure = m }))",
     "names": [
       "RattleTriples.Fold.IsTotal",
@@ -452,6 +468,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Queue",
     "path": "rattle/library/os/proofs/Lock/Queue.antt",
     "line": 352,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ ⦃A : HasAtomics⦄ ⦃W : HasAtomicPointers⦄ (G : Basics) (B : Budget) ⦃allocating : MayAllocate B.wanted.may⦄ (has_wait_for : UseHolds G B.callees calls_wait_for) (has_signal : UseHolds G B.callees calls_signal) (me : ℕ) (O : List Obligation) (l : QueueLock) (guarded : ℕ → Formula) (τ : Token) (p : Pointer) (may : MayQueue (own_fold B) l τ p) → p.address < address_space S.declarations.target",
     "names": [
       "Prim.Native.Nat.<",
@@ -490,6 +507,7 @@
     "module": "Rattle.os.crate.proofs.Lock.QueueSteps",
     "path": "rattle/library/os/proofs/Lock/QueueSteps.antt",
     "line": 124,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ ⦃A : HasAtomics⦄ (l : QueueLock) (guarded : (place : ℕ) → Formula) → (me : ℕ) (O : List Obligation) (p : Pointer) (place access stake : ℕ) (x y : Model) → IsNode p → (mean (fvariable l.last (half whole) x) ∗ mean (fvariable l.last (half whole) y)) ∗ points (int_type u32) whole p (a_u32 0) ∗ obligations me O ∗ mean (fstake l stake) ∗ seen (eqb access) ⇛ mean (ftail l guarded access (ptr p)) ∗ exists λ (z : ℕ × (n : Node) × (place ≡ n.place) × (stake ≡ n.stake)). mean (fheld l guarded p z.0 z.1) ∗ obligations me (owing l.level (debt_of (released l p z.1)) O)",
     "names": [
       "RattleOwnership.Formula.Formula",
@@ -542,6 +560,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Raw",
     "path": "rattle/library/os/proofs/Lock/Raw.antt",
     "line": 117,
+    "licence": "Apache-2.0",
     "statement": "{c : Bool} (b : Bool) → not b ≡ c → b ≡ not c",
     "names": [
       "std.Bool.Bool",
@@ -562,6 +581,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Raw",
     "path": "rattle/library/os/proofs/Lock/Raw.antt",
     "line": 129,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (p : Pointer) → IsPlace flags_type p → field_rooms flags_type p 0 [ int_type u32, int_type u32 ] ≡ two_flags p",
     "names": [
       "RattleOwnership.Values.IsPlace",
@@ -589,6 +609,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Raw",
     "path": "rattle/library/os/proofs/Lock/Raw.antt",
     "line": 152,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (κ : Lifetime) (l : Lock) (P : Formula) (τ : Token) → τ.lifetime ⊑ κ → included κ l.lifetime ∗ mean (is_lock l P) ∗ alive τ ⇛ exists λ (z : (σ : Token) × σ.lifetime ⊑ l.lifetime × IsPlace (raw_lock_type {𝓁}) l.pointer). step_to borrow_world (alive z.0) (alive τ) ∗ alive z.0 ∗ mean ( fshared_word (its_word {𝓁} l) (word_terms l P) l.lifetime ⋆ fshared_word (its_seat {𝓁} l) (seat_terms l P) l.lifetime ⋆ ffractured l.lifetime (fkey l.names.seat.0) ⋆ fqueue (its_queue {𝓁} l) (fseat_before l P))",
     "names": [
       "RattleOwnership.Formula.Formula",
@@ -637,6 +658,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Signal",
     "path": "rattle/library/os/proofs/Lock/Signal.antt",
     "line": 127,
+    "licence": "Apache-2.0",
     "statement": "(o : AtomicOp) → false ≡ op_reads o → ¬ (needs_a_number o ≡ true)",
     "names": [
       "RattleDenotation.Operations.AtomicOp",
@@ -661,6 +683,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Signal",
     "path": "rattle/library/os/proofs/Lock/Signal.antt",
     "line": 131,
+    "licence": "Apache-2.0",
     "statement": "(access : ℕ) (V : View) → V access ≡ true → eqb access ⊆ V",
     "names": [
       "RattleMachine.History.View",
@@ -684,6 +707,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Signal",
     "path": "rattle/library/os/proofs/Lock/Signal.antt",
     "line": 134,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ {c : Concrete} {p : Pointer} (u : Value) (w : Option Bytes) → Stores c p (some u) w → (xs : Bytes) × (some xs ≡ w) × Represents c p u xs",
     "names": [
       "RattleLanguage.Bytes.Bytes",
@@ -712,6 +736,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Signal",
     "path": "rattle/library/os/proofs/Lock/Signal.antt",
     "line": 250,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (s : Signal) (g : SignalNames) (P : Formula) → {F : Frame} {r : Rvalue} {values : List Value} (it : WordOp F r values (int_type u32) s.flag false λ _ w. some (a_u32 1) ≡ w) → MovesFreshlyBy 0 (int_type u32) g.start (fflag s g P) it.op (half_of g.atom) (mean (fright g.setter) ∗ mean P) λ answer. given (it.result answer ≡ some Value.unit) (now_due s g P)",
     "names": [
       "RattleOwnership.Formula.Formula",
@@ -754,6 +779,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Signal",
     "path": "rattle/library/os/proofs/Lock/Signal.antt",
     "line": 310,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (s : Signal) (g : SignalNames) (P : Formula) → {F : Frame} {r : Rvalue} {values : List Value} (it : WordOp F r values (int_type u32) s.flag false λ _ w. some (a_u32 1) ≡ w) → {c : Claim} → Triple c (mean (fsetter s g P) ∗ mean P) (requesting (Request.atomic acquire_release it.op s.flag (type_size (int_type u32)))) λ answer. given (it.result answer ≡ some Value.unit) (now_due s g P)",
     "names": [
       "RattleTriples.Rule.Claim",
@@ -799,6 +825,7 @@
     "module": "Rattle.os.crate.proofs.Lock.StatusOps",
     "path": "rattle/library/os/proofs/Lock/StatusOps.antt",
     "line": 38,
+    "licence": "Apache-2.0",
     "statement": "(t : Status) → status_of (status_number t) ≡ t",
     "names": [
       "Rattle.os.specs.Lock.Statuses.Status",
@@ -820,6 +847,7 @@
     "module": "Rattle.os.crate.proofs.Lock.StatusOps",
     "path": "rattle/library/os/proofs/Lock/StatusOps.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "(t : Status) → status_number t < 4294967296",
     "names": [
       "Prim.Native.Nat.<",
@@ -840,6 +868,7 @@
     "module": "Rattle.os.crate.proofs.Lock.StatusOps",
     "path": "rattle/library/os/proofs/Lock/StatusOps.antt",
     "line": 57,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ (p : Pointer) → (t : Status) (m : Message) → Says p t m → status_in m ≡ t",
     "names": [
       "RattleLanguage.Types.Declarations",
@@ -864,6 +893,7 @@
     "module": "Rattle.os.crate.proofs.Lock.StatusOps",
     "path": "rattle/library/os/proofs/Lock/StatusOps.antt",
     "line": 75,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ (p : Pointer) → (V : View) (m : Message) (older passed : List Message) (found : Message) (rest : List Message) → m ∷ older ≡ passed ++ found ∷ rest → AreUpdates p m older → All (λ (x : Message). V x.access ≡ false) passed → ((passed ≡ []) × (m ∷ older ≡ found ∷ rest)) ⊎ (((b : Bool) → is_claimed b passed ≡ true) × HasStatus p found)",
     "names": [
       "std.List.++",
@@ -898,6 +928,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Statuses",
     "path": "rattle/library/os/proofs/Lock/Statuses.antt",
     "line": 68,
+    "licence": "Apache-2.0",
     "statement": "(access : ℕ) (V : View) → V access ≡ true → eqb access ⊆ V",
     "names": [
       "RattleMachine.History.View",
@@ -921,6 +952,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Tail",
     "path": "rattle/library/os/proofs/Lock/Tail.antt",
     "line": 76,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ (tail : Pointer) → (V : View) (m : Message) (older passed : List Message) (found : Message) (rest : List Message) → m ∷ older ≡ passed ++ found ∷ rest → Chained tail m older → All (λ (x : Message). V x.access ≡ false) passed → ((passed ≡ []) × (m ∷ older ≡ found ∷ rest)) ⊎ ((V m.access ≡ false) × ((b : Bool) → is_claimed b passed ≡ true) × HoldsPointer tail found)",
     "names": [
       "std.List.++",
@@ -955,6 +987,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Tail",
     "path": "rattle/library/os/proofs/Lock/Tail.antt",
     "line": 100,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ (tail : Pointer) → {v : Value} {xs : Bytes} → Represents raw_pointer_type tail v xs → read_number D.target.endianness (type_size raw_pointer_type) xs ≡ some (pointer_of v).address",
     "names": [
       ".address",
@@ -984,6 +1017,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Tail",
     "path": "rattle/library/os/proofs/Lock/Tail.antt",
     "line": 110,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ (tail : Pointer) → (found : Option ℕ) → bind found (λ n. only_if (leb 0 n) (ptr (record { address = n; provenance = read_provenance (word_bytes D.target) xs }))) ≡ some v → found ≡ some (pointer_of v).address",
     "names": [
       ".address",
@@ -1021,6 +1055,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Tail",
     "path": "rattle/library/os/proofs/Lock/Tail.antt",
     "line": 125,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ (tail : Pointer) → (p : Pointer) → p.address < address_space D.target → bind ((layout_for raw_pointer_type).encode 0 (ptr p)) (read_number D.target.endianness (type_size raw_pointer_type)) ≡ some p.address",
     "names": [
       ".encode",
@@ -1051,6 +1086,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Tail",
     "path": "rattle/library/os/proofs/Lock/Tail.antt",
     "line": 269,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (tail : Pointer) (start : View) (C : (access : ℕ) → Value → Formula) → {F : Frame} {r : Rvalue} {values : List Value} {Wrote : Value → Option Value → Type 0} (it : WordOp F r values raw_pointer_type tail true Wrote) (P : Assertion) (Q : Value → Assertion) (on_write : (old new : ℕ) (v u : Value) → Wrote v (some u) → Update step_world (mean (C old v) ∗ P ∗ seen (eqb new)) (mean (C new u) ∗ Q v)) (on_read : (access : ℕ) (latest v : Value) (V W : View) → Wrote v none → (V access ≡ true → latest ≡ v) → Update step_world (mean (C access latest) at W ∗ P at V) (mean (C access latest) at W ∗ Q v at V)) → {c : Claim} {β : Lifetime} (τ : Token) → τ.lifetime ⊑ β → Triple c ((seen start ∗ atomic_invariant β (ftail_body tail start C)) ∗ alive τ ∗ P) (requesting (Request.atomic acquire_release it.op tail (type_size raw_pointer_type))) λ answer. (exists λ (z : (v : Value) × (it.result answer ≡ some v) × HasType raw_pointer_type v). Q z.0) ∗ alive τ",
     "names": [
       "RattleAssertions.Assertion.Assertion",
@@ -1108,6 +1144,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Word",
     "path": "rattle/library/os/proofs/Lock/Word.antt",
     "line": 103,
+    "licence": "Apache-2.0",
     "statement": "(fold : Fold) → may_deadlock fold ≡ true → ¬ (IsTotal fold)",
     "names": [
       "RattleTriples.Fold.Fold",
@@ -1131,6 +1168,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Word",
     "path": "rattle/library/os/proofs/Lock/Word.antt",
     "line": 113,
+    "licence": "Apache-2.0",
     "statement": "(t : Status) → (is_status unlocked t || is_status handed t) ≡ is_open t",
     "names": [
       "Rattle.os.specs.Lock.Statuses.Status",
@@ -1155,6 +1193,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Word",
     "path": "rattle/library/os/proofs/Lock/Word.antt",
     "line": 117,
+    "licence": "Apache-2.0",
     "statement": "(t : Status) → true ≡ is_status demanded t → demanded ≡ t",
     "names": [
       "Rattle.os.specs.Lock.Statuses.Status",
@@ -1177,6 +1216,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Word",
     "path": "rattle/library/os/proofs/Lock/Word.antt",
     "line": 121,
+    "licence": "Apache-2.0",
     "statement": "{c : Bool} (b : Bool) → not b ≡ c → b ≡ not c",
     "names": [
       "std.Bool.Bool",
@@ -1197,6 +1237,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Word",
     "path": "rattle/library/os/proofs/Lock/Word.antt",
     "line": 148,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Word) (T : Terms {𝓁}) (κ : Lifetime) (τ : Token) → τ.lifetime ⊑ κ → mean (fshared_word w T κ) ∗ alive τ ⇛ exists λ (z : (σ : Token) × σ.lifetime ⊑ w.lifetime). mean (fexact_word w T) ∗ alive z.0 ∗ (way_back w T κ τ) z.0",
     "names": [
       "RattleOwnership.Lifetime.Lifetime",
@@ -1231,6 +1272,7 @@
     "module": "Rattle.os.crate.proofs.Lock.Word",
     "path": "rattle/library/os/proofs/Lock/Word.antt",
     "line": 492,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (G : Basics) (B : Budget) (w : Word) (T : Terms {𝓁}) (me : ℕ) (O : List Obligation) (κ : Lifetime) (τ : Token) (lasts : τ.lifetime ⊑ κ) → ⦃allocating : MayAllocate B.wanted.may⦄ (bound place ticket : ℕ) (may : MayBlock w.level (own_fold B)) (later : InOrder w.level bound O) → (news : News) (z : Status × Holder) (mark : Status) → attempted G B w T me O κ τ lasts bound place ticket may later news z mark false ⊢ exists λ (y : (h : Holder) × (holder_futex w h).place ≤ bound × (demanded ≡ z.0 → h ≡ z.1)). mean (fstill_held w T news y.0) ∗ (claiming G B w T me O κ τ lasts bound place ticket may later) (mark, y.0)",
     "names": [
       ".place",
@@ -1282,6 +1324,7 @@
     "module": "Rattle.os.crate.proofs.Lock.WordSleep",
     "path": "rattle/library/os/proofs/Lock/WordSleep.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "(level : Option ℕ) (bound : ℕ) (fold : Fold) (O : List Obligation) → MayBlock level fold → InOrder level bound O → HasLevel level ⊎ ((may_deadlock fold ≡ true) × (O ≡ []))",
     "names": [
       "RattleTriples.Fold.Fold",
@@ -1312,6 +1355,7 @@
     "module": "Rattle.os.crate.proofs.Lock.WordSleep",
     "path": "rattle/library/os/proofs/Lock/WordSleep.antt",
     "line": 105,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (V : View) (since : ℕ) (passed : List Message) (found : Message) (older : List Message) → true ≡ is_mark (status_in found) → All (λ (m : Message). V m.access ≡ false) passed → UnmarkedSince since (writes_in (passed ++ found ∷ older)) → V since ≡ false",
     "names": [
       "std.List.++",
@@ -1345,6 +1389,7 @@
     "module": "Rattle.os.crate.proofs.Lock.WordSteps",
     "path": "rattle/library/os/proofs/Lock/WordSteps.antt",
     "line": 55,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → ¬ (true ≡ b) → false ≡ b",
     "names": [
       "std.Bool.Bool",
@@ -1367,6 +1412,7 @@
     "module": "Rattle.os.crate.proofs.Lock.WordSteps",
     "path": "rattle/library/os/proofs/Lock/WordSteps.antt",
     "line": 59,
+    "licence": "Apache-2.0",
     "statement": "(t : Status) → true ≡ is_mark t → false ≡ is_open t",
     "names": [
       "Rattle.os.specs.Lock.Statuses.Status",
@@ -1390,6 +1436,7 @@
     "module": "Rattle.os.crate.proofs.Lock.WordSteps",
     "path": "rattle/library/os/proofs/Lock/WordSteps.antt",
     "line": 82,
+    "licence": "Apache-2.0",
     "statement": "(h : Holder) → holder_in (holder_model h) ≡ h",
     "names": [
       "Rattle.os.specs.Lock.Word.Holder",
@@ -1411,6 +1458,7 @@
     "module": "Rattle.os.crate.proofs.Lock.WordSteps",
     "path": "rattle/library/os/proofs/Lock/WordSteps.antt",
     "line": 94,
+    "licence": "Apache-2.0",
     "statement": "(c : Claimer) → claimer_in (claimer_model c) ≡ c",
     "names": [
       "Rattle.os.specs.Lock.Word.Claimer",
@@ -1432,6 +1480,7 @@
     "module": "Rattle.os.crate.proofs.Lock.WordSteps",
     "path": "rattle/library/os/proofs/Lock/WordSteps.antt",
     "line": 109,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Word) (T : Terms {𝓁}) → (a b : Holder) → holder w T a ∗ (holder w T) b ⊢ truth (a ≡ b)",
     "names": [
       "Rattle.os.specs.Lock.Word.Holder",
@@ -1460,6 +1509,7 @@
     "module": "Rattle.os.crate.proofs.Lock.WordSteps",
     "path": "rattle/library/os/proofs/Lock/WordSteps.antt",
     "line": 113,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Word) (T : Terms {𝓁}) → (a b : Claimer) → mean (fclaimer w T a) ∗ mean (fclaimer w T b) ⊢ truth (a ≡ b)",
     "names": [
       "Rattle.os.specs.Lock.Word.Claimer",
@@ -1489,6 +1539,7 @@
     "module": "Rattle.os.crate.proofs.Lock.WordSteps",
     "path": "rattle/library/os/proofs/Lock/WordSteps.antt",
     "line": 118,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Word) (T : Terms {𝓁}) → (h : Holder) (c : Claimer) (t : Status) → true ≡ is_open t → mean (fleft_by w T h c t) ⊢ truth (h ≡ nobody)",
     "names": [
       "Rattle.os.specs.Lock.Word.Claimer",
@@ -1522,6 +1573,7 @@
     "module": "Rattle.os.crate.proofs.Lock.WordSteps",
     "path": "rattle/library/os/proofs/Lock/WordSteps.antt",
     "line": 222,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Word) (T : Terms {𝓁}) → (me : ℕ) (O : List Obligation) (place ticket : ℕ) → (level : Option ℕ) (o : Obligation) (news : News) → heard news ∗ mean (fpromised level o true) ⇛ mean (fpromised level o true) ∗ mean (fwhen level (ftruth (¬ (Tells news (is_kept o)))))",
     "names": [
       "std.List.List",
@@ -1560,6 +1612,7 @@
     "module": "Rattle.os.crate.proofs.Lock.WordSteps",
     "path": "rattle/library/os/proofs/Lock/WordSteps.antt",
     "line": 230,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Word) (T : Terms {𝓁}) → (me : ℕ) (O : List Obligation) (place ticket : ℕ) → (news : News) (h : Holder) (c : Claimer) (t mark : Status) → false ≡ is_open t → true ≡ is_mark mark → heard news ∗ mean (fleft_by w T h c t) ⇛ given ((holder_futex w h).place ≤ c.bound) ( mean (fleft_by w T h (record { bound = c.bound; mark = mark; watched = h }) mark) ∗ mean (fstill_held w T news h))",
     "names": [
       ".place",
@@ -1608,6 +1661,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Count",
     "path": "rattle/library/os/proofs/Semaphore/Count.antt",
     "line": 120,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (G : Basics) (B : Budget) (w : Count) (Kept : ℕ → Formula) (me : ℕ) (O : List Obligation) (κ : Lifetime) (τ : Token) (lasts : τ.lifetime ⊑ κ) → shared_count G B w Kept me O κ τ lasts ∗ alive τ ⇛ exists λ (z : (σ : Token) × σ.lifetime ⊑ w.word.lifetime). mean (fexact_count w Kept) ∗ mean (fforsaken w) ∗ alive z.0 ∗ (way_back G B w Kept me O κ τ lasts) z.0",
     "names": [
       "RattleDescriptions.Use.Basics",
@@ -1647,6 +1701,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.NumberOps",
     "path": "rattle/library/os/proofs/Semaphore/NumberOps.antt",
     "line": 39,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ (p : Pointer) → (t : ℕ) (m : Message) → Says p t m → written_in m ≡ t",
     "names": [
       "RattleLanguage.Types.Declarations",
@@ -1671,6 +1726,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.NumberOps",
     "path": "rattle/library/os/proofs/Semaphore/NumberOps.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "⦃D : Declarations⦄ (p : Pointer) → (V : View) (m : Message) (older passed : List Message) (found : Message) (rest : List Message) → m ∷ older ≡ passed ++ found ∷ rest → AreUpdates p m older → All (λ (x : Message). V x.access ≡ false) passed → ((passed ≡ []) × (m ∷ older ≡ found ∷ rest)) ⊎ (((b : Bool) → is_claimed b passed ≡ true) × HasNumber p found)",
     "names": [
       "std.List.++",
@@ -1705,6 +1761,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Numbers",
     "path": "rattle/library/os/proofs/Semaphore/Numbers.antt",
     "line": 70,
+    "licence": "Apache-2.0",
     "statement": "(access : ℕ) (V : View) → V access ≡ true → eqb access ⊆ V",
     "names": [
       "RattleMachine.History.View",
@@ -1728,6 +1785,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Raw",
     "path": "rattle/library/os/proofs/Semaphore/Raw.antt",
     "line": 124,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (G : Basics) (B : Budget) (κ : Lifetime) (s : Semaphore) (Kept : ℕ → Formula) → (τ : Token) → τ.lifetime ⊑ κ → let l = s.lock in included κ l.lifetime ∗ mean (is_semaphore s Kept) ∗ alive τ ⇛ exists λ (z : (σ : Token) × σ.lifetime ⊑ l.lifetime × IsPlace (raw_lock_type {𝓁}) l.pointer). step_to borrow_world (alive z.0) (alive τ) ∗ alive z.0 ∗ mean ( fshared_count (its_count s) Kept l.lifetime ⋆ ffractured l.lifetime (fkey l.names.word.0) ⋆ fshared_word (its_seat {𝓁} l) (demanding_terms s) l.lifetime ⋆ ffractured l.lifetime (fkey l.names.seat.0) ⋆ fqueue (its_queue {𝓁} l) (fmay_sit_before s))",
     "names": [
       "RattleDescriptions.Use.Basics",
@@ -1786,6 +1844,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Roll",
     "path": "rattle/library/os/proofs/Semaphore/Roll.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "(roll : Roll) → first_of roll ≡ none → total_of roll ≡ 0",
     "names": [
       "Rattle.os.specs.Semaphore.Count.Roll",
@@ -1808,6 +1867,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Roll",
     "path": "rattle/library/os/proofs/Semaphore/Roll.antt",
     "line": 74,
+    "licence": "Apache-2.0",
     "statement": "(x : Share × Model) (b : Bool) → b ≡ true → cond b (some x) none ≡ some x",
     "names": [
       "std.Bool.Bool",
@@ -1834,6 +1894,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Roll",
     "path": "rattle/library/os/proofs/Semaphore/Roll.antt",
     "line": 105,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Count) → (i : ℕ) (p q : Share) (x y : Model) → line w i p x ∗ (line w) i q y ⊢ truth ((x ≡ y) × ¬ (p ≡ whole))",
     "names": [
       "Rattle.os.specs.Semaphore.Count.Count",
@@ -1865,6 +1926,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Roll",
     "path": "rattle/library/os/proofs/Semaphore/Roll.antt",
     "line": 110,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Count) → (e : Entry) (roll : Roll) (i : ℕ) → roll_at w false roll i ∗ mean (fbound w e.0 false) ⇛ exists λ (z : (more : Roll) × (total_of more ≡ total_of roll + suc e.1)). (roll_at w) false z.0 i ∗ mean (fentered w e)",
     "names": [
       "Prim.Native.Nat.+",
@@ -1901,6 +1963,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Roll",
     "path": "rattle/library/os/proofs/Semaphore/Roll.antt",
     "line": 136,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Count) → (b : Bool) (e : Entry) (x : Option Entry) (i : ℕ) → mean (fentry w b x i) ∗ (listed_at w) i e ⊢ given (some e ≡ x) (mean (fentry w b none i) ∗ mean (fbound w e.0 b))",
     "names": [
       "std.Bool.Bool",
@@ -1935,6 +1998,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Roll",
     "path": "rattle/library/os/proofs/Semaphore/Roll.antt",
     "line": 151,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Count) → (e : Entry) (rest : Roll) (x : Option Entry) (it : Without e rest) → (some e.0 ≡ first_of (x ∷ rest)) ⊎ (first_of (x ∷ rest) ≡ first_of (x ∷ it.others))",
     "names": [
       "Rattle.os.specs.Semaphore.Count.Count",
@@ -1964,6 +2028,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Roll",
     "path": "rattle/library/os/proofs/Semaphore/Roll.antt",
     "line": 306,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Count) → (level : Option ℕ) (o : Obligation) (news : News) → heard news ∗ mean (fpromised level o true) ⇛ given (HasLevel level → ¬ (Tells news (is_kept o))) (mean (fpromised level o true))",
     "names": [
       "Rattle.os.specs.Semaphore.Count.Count",
@@ -1999,6 +2064,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Sleep",
     "path": "rattle/library/os/proofs/Semaphore/Sleep.antt",
     "line": 73,
+    "licence": "Apache-2.0",
     "statement": "(w : Count) (h : Option Hold) → let f = holder_futex w.word (holder_of w h) in (f.address ≡ w.word.pointer.address) × (f.level ≡ level_or_zero w.word.level) × f.place ≤ 0",
     "names": [
       "Rattle.os.specs.Semaphore.Count.Count",
@@ -2031,6 +2097,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Sleep",
     "path": "rattle/library/os/proofs/Semaphore/Sleep.antt",
     "line": 81,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (V : View) (bound since : ℕ) (passed : List Message) (found : Message) (older : List Message) → written_in found ≡ bound → All (λ (m : Message). V m.access ≡ false) passed → BelowSince bound since (writes_in (passed ++ found ∷ older)) → V since ≡ false",
     "names": [
       "std.List.++",
@@ -2062,6 +2129,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Steps",
     "path": "rattle/library/os/proofs/Semaphore/Steps.antt",
     "line": 76,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → eqb (cond b 1 0) 1 ≡ b",
     "names": [
       "std.Bool.Bool",
@@ -2083,6 +2151,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Steps",
     "path": "rattle/library/os/proofs/Semaphore/Steps.antt",
     "line": 80,
+    "licence": "Apache-2.0",
     "statement": "(h : Option Hold) → watched_in (watched_model h) ≡ h",
     "names": [
       "Rattle.os.specs.Lock.Whole.Hold",
@@ -2105,6 +2174,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Steps",
     "path": "rattle/library/os/proofs/Semaphore/Steps.antt",
     "line": 84,
+    "licence": "Apache-2.0",
     "statement": "(d : Option Demand) → demand_in (demand_model d) ≡ d",
     "names": [
       "Rattle.os.specs.Semaphore.Count.Demand",
@@ -2127,6 +2197,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Steps",
     "path": "rattle/library/os/proofs/Semaphore/Steps.antt",
     "line": 115,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Count) (Kept : ℕ → Formula) → (d : Option Demand) (t access : ℕ) (older : Writes) → mean (fcounting w Kept t access older) ∗ (demander w Kept) d ⊢ exists λ (z : (roll : Roll) × total_of roll + w.lost < the_mark). (demander w Kept d ∗ (demander w Kept) d) ∗ (beside_demand w Kept) d z.0 t ((t, access) ∷ older)",
     "names": [
       "Prim.Native.Nat.+",
@@ -2166,6 +2237,7 @@
     "module": "Rattle.os.crate.proofs.Semaphore.Steps",
     "path": "rattle/library/os/proofs/Semaphore/Steps.antt",
     "line": 138,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (w : Count) (Kept : ℕ → Formula) → (fold : Fold) (me : ℕ) (O : List Obligation) (κ : Lifetime) (τ : Token) (k : Load) (Q : Formula) (i : ℕ) → (roll : Roll) → total_of roll + w.lost ≤ k.most → mean (froll w false roll 0) ∗ (kept w Kept) (total_of roll + w.lost) ∗ credit i ∗ (outside w Kept fold me O κ τ k Q i) ⇛ exists λ (z : (more : Roll) × (total_of more ≡ total_of roll + suc k.extra)). (mean (froll w false z.0 0) ∗ (kept w Kept) (total_of z.0 + w.lost)) ∗ (inside w Kept fold me O κ τ k Q i)",
     "names": [
       "Prim.Native.Nat.+",

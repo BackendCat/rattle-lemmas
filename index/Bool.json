@@ -6,6 +6,7 @@
     "module": "native.Bool",
     "path": "antt/lib/native/src/Bool.antt",
     "line": 22,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → (leb m n ≡ true) ↔ (m ≤ n)",
     "names": [
       "native.Bool.leb",
@@ -68,6 +69,7 @@
     "module": "native.Bool",
     "path": "antt/lib/native/src/Bool.antt",
     "line": 25,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → (leb m n ≡ false) ↔ (n < m)",
     "names": [
       "Prim.Native.Nat.<",
@@ -101,6 +103,7 @@
     "module": "native.Bool",
     "path": "antt/lib/native/src/Bool.antt",
     "line": 28,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → (ltb m n ≡ true) ↔ (m < n)",
     "names": [
       "Prim.Native.Nat.<",
@@ -170,6 +173,7 @@
     "module": "native.Bool",
     "path": "antt/lib/native/src/Bool.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → (ltb m n ≡ false) ↔ (n ≤ m)",
     "names": [
       "std.Bool.false",
@@ -218,6 +222,7 @@
     "module": "native.Bool",
     "path": "antt/lib/native/src/Bool.antt",
     "line": 34,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → (eqb m n ≡ true) ↔ (m ≡ n)",
     "names": [
       "native.Bool.eqb",
@@ -307,6 +312,7 @@
     "module": "native.Bool",
     "path": "antt/lib/native/src/Bool.antt",
     "line": 37,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → (eqb m n ≡ false) ↔ (m ≢ n)",
     "names": [
       "native.Bool.eqb",
@@ -397,6 +403,7 @@
     "module": "native.Bool",
     "path": "antt/lib/native/src/Bool.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) (p : ℕ → Bool) → all_below n p ≡ true → (i : ℕ) → i < n → p i ≡ true",
     "names": [
       "Prim.Native.Nat.<",
@@ -430,6 +437,7 @@
     "module": "native.Bool",
     "path": "antt/lib/native/src/Bool.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) (p : ℕ → Bool) → ((i : ℕ) → i < n → p i ≡ true) → all_below n p ≡ true",
     "names": [
       "Prim.Native.Nat.<",
@@ -463,6 +471,7 @@
     "module": "native.Bool",
     "path": "antt/lib/native/src/Bool.antt",
     "line": 55,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) (f g : ℕ → ℕ) → all_below n (λ i. eqb (f i) (g i)) ≡ true → (i : ℕ) → i < n → f i ≡ g i",
     "names": [
       "Prim.Native.Nat.<",
@@ -496,6 +505,7 @@
     "module": "native.Bool",
     "path": "antt/lib/native/src/Bool.antt",
     "line": 60,
+    "licence": "Apache-2.0",
     "statement": "(i : ℕ) → i < 16 → i * i % 4 < 2",
     "names": [
       "Prim.Native.Nat.%",
@@ -516,7 +526,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 71,
+    "licence": "Apache-2.0",
     "statement": "true ≢ false",
     "names": [
       "false",
@@ -546,7 +558,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 74,
+    "licence": "Apache-2.0",
     "statement": "false ≢ true",
     "names": [
       "false",
@@ -598,7 +612,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 84,
+    "licence": "Apache-2.0",
     "statement": "IsSet Bool",
     "names": [
       "std.Bool.Bool",
@@ -627,7 +643,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 87,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → IsProp (So b)",
     "names": [
       "std.Bool.Bool",
@@ -657,7 +675,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 108,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {P : Type ℓ} → (d : Dec P) → So (decide d) ↔ P",
     "names": [
       "Dec",
@@ -688,7 +708,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 114,
+    "licence": "Apache-2.0",
     "statement": "{a b : Bool} → ((a ≡ not b) → ⊥) ↔ (a ≡ b)",
     "names": [
       "std.Bool.Bool",
@@ -720,7 +742,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 130,
+    "licence": "Apache-2.0",
     "statement": "(a b : Bool) → So (a && b) ↔ (So a × So b)",
     "names": [
       "&&",
@@ -781,7 +805,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 134,
+    "licence": "Apache-2.0",
     "statement": "(a b : Bool) → So (a || b) ↔ (So a ∨₁ So b)",
     "names": [
       "std.Bool.Bool",
@@ -813,7 +839,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 145,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → (true && b) ≡ b",
     "names": [
       "&&",
@@ -844,7 +872,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 148,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → (b && true) ≡ b",
     "names": [
       "&&",
@@ -911,7 +941,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 152,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → (false && b) ≡ false",
     "names": [
       "&&",
@@ -942,7 +974,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 155,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → (b && false) ≡ false",
     "names": [
       "&&",
@@ -1002,7 +1036,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 159,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → (true || b) ≡ true",
     "names": [
       "std.Bool.Bool",
@@ -1033,7 +1069,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 162,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → (b || true) ≡ true",
     "names": [
       "std.Bool.Bool",
@@ -1079,7 +1117,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 166,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → (false || b) ≡ b",
     "names": [
       "std.Bool.Bool",
@@ -1110,7 +1150,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 169,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → (b || false) ≡ b",
     "names": [
       "std.Bool.Bool",
@@ -1163,7 +1205,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 173,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → (b && b) ≡ b",
     "names": [
       "&&",
@@ -1193,7 +1237,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 177,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → (b || b) ≡ b",
     "names": [
       "std.Bool.Bool",
@@ -1223,7 +1269,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 181,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → not (not b) ≡ b",
     "names": [
       "std.Bool.Bool",
@@ -1253,7 +1301,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 185,
+    "licence": "Apache-2.0",
     "statement": "(a b c : Bool) → (a && b && c) ≡ (a && (b && c))",
     "names": [
       "&&",
@@ -1305,7 +1355,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 189,
+    "licence": "Apache-2.0",
     "statement": "(a b c : Bool) → (a || b || c) ≡ (a || (b || c))",
     "names": [
       "std.Bool.Bool",
@@ -1335,7 +1387,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 193,
+    "licence": "Apache-2.0",
     "statement": "(a b : Bool) → (a && b) ≡ (b && a)",
     "names": [
       "&&",
@@ -1387,7 +1441,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 199,
+    "licence": "Apache-2.0",
     "statement": "(a b : Bool) → (a || b) ≡ (b || a)",
     "names": [
       "std.Bool.Bool",
@@ -1417,7 +1473,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 205,
+    "licence": "Apache-2.0",
     "statement": "(a : Bool) → (a && not a) ≡ false",
     "names": [
       "&&",
@@ -1449,7 +1507,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 209,
+    "licence": "Apache-2.0",
     "statement": "(a : Bool) → (not a && a) ≡ false",
     "names": [
       "&&",
@@ -1481,7 +1541,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 213,
+    "licence": "Apache-2.0",
     "statement": "(a : Bool) → (a || not a) ≡ true",
     "names": [
       "std.Bool.Bool",
@@ -1513,7 +1575,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 217,
+    "licence": "Apache-2.0",
     "statement": "(a : Bool) → (not a || a) ≡ true",
     "names": [
       "std.Bool.Bool",
@@ -1545,7 +1609,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 221,
+    "licence": "Apache-2.0",
     "statement": "(a b c : Bool) → (a && (b || c)) ≡ (a && b || a && c)",
     "names": [
       "&&",
@@ -1576,7 +1642,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 225,
+    "licence": "Apache-2.0",
     "statement": "(a b c : Bool) → ((a || b) && c) ≡ (a && c || b && c)",
     "names": [
       "&&",
@@ -1607,7 +1675,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 235,
+    "licence": "Apache-2.0",
     "statement": "(a b c : Bool) → (a || b && c) ≡ ((a || b) && (a || c))",
     "names": [
       "&&",
@@ -1638,7 +1708,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 239,
+    "licence": "Apache-2.0",
     "statement": "(a b c : Bool) → (a && b || c) ≡ ((a || c) && (b || c))",
     "names": [
       "&&",
@@ -1669,7 +1741,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 249,
+    "licence": "Apache-2.0",
     "statement": "(a b : Bool) → (a && (a && b)) ≡ (a && b)",
     "names": [
       "&&",
@@ -1699,7 +1773,9 @@
     "area": "Bool",
     "module": "std.Bool",
     "path": "antt/lib/src/Bool.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Bool.antt",
     "line": 253,
+    "licence": "Apache-2.0",
     "statement": "(a b : Bool) → (a || (a || b)) ≡ (a || b)",
     "names": [
       "std.Bool.Bool",
@@ -1730,6 +1806,7 @@
     "module": "std.Bool.Negation",
     "path": "antt/lib/src/Bool/Negation.antt",
     "line": 21,
+    "licence": "Apache-2.0",
     "statement": "Bool ≃ Bool",
     "names": [
       "std.Bool.Bool",
@@ -1759,6 +1836,7 @@
     "module": "std.Bool.Negation",
     "path": "antt/lib/src/Bool/Negation.antt",
     "line": 24,
+    "licence": "Apache-2.0",
     "statement": "transport (ua not_equiv) true ≡ false",
     "names": [
       "std.Bool.false",
@@ -1792,6 +1870,7 @@
     "module": "std.Bool.Negation",
     "path": "antt/lib/src/Bool/Negation.antt",
     "line": 29,
+    "licence": "Apache-2.0",
     "statement": "transport (sym (ua not_equiv)) true ≡ false",
     "names": [
       "std.Bool.false",
@@ -1826,6 +1905,7 @@
     "module": "std.Bool.Negation",
     "path": "antt/lib/src/Bool/Negation.antt",
     "line": 34,
+    "licence": "Apache-2.0",
     "statement": "(univalence.0 (iso_to_path not_iso)).0 true ≡ false",
     "names": [
       ".0",
@@ -1860,6 +1940,7 @@
     "module": "std.Bool.Negation",
     "path": "antt/lib/src/Bool/Negation.antt",
     "line": 40,
+    "licence": "Apache-2.0",
     "statement": "transport (univalence.1 not_equiv).0.0 true ≡ false",
     "names": [
       ".0.0",
@@ -1894,6 +1975,7 @@
     "module": "std.Bool.Negation",
     "path": "antt/lib/src/Bool/Negation.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "((path_to_equiv (ua not_equiv)).1 true).0.0 ≡ false",
     "names": [
       ".0.0",
@@ -1929,6 +2011,7 @@
     "module": "std.Bool.Negation",
     "path": "antt/lib/src/Bool/Negation.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "unfold path_to_iso in (path_to_iso (ua not_equiv)).linv true ≡ refl",
     "names": [
       ".linv",
@@ -1965,6 +2048,7 @@
     "module": "std.Bool.Negation",
     "path": "antt/lib/src/Bool/Negation.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "from_path_p (λ i. ua not_equiv i) (to_path_p (λ i. ua not_equiv i) {a = true} refl) ≡ refl",
     "names": [
       "a",

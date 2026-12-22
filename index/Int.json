@@ -6,6 +6,7 @@
     "module": "native.Int.Bridge",
     "path": "antt/lib/native/src/Int/Bridge.antt",
     "line": 30,
+    "licence": "Apache-2.0",
     "statement": "(k : Stdℤ) → to_ℤ (from_ℤ k) ≡ k",
     "names": [
       "std.Int.ℤ",
@@ -37,6 +38,7 @@
     "module": "native.Int.Bridge",
     "path": "antt/lib/native/src/Int/Bridge.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "(k : ℤ) → from_ℤ (to_ℤ k) ≡ k",
     "names": [
       "native.Int.Bridge.from_ℤ",
@@ -68,6 +70,7 @@
     "module": "native.Int.Bridge",
     "path": "antt/lib/native/src/Int/Bridge.antt",
     "line": 42,
+    "licence": "Apache-2.0",
     "statement": "Stdℤ ≃ ℤ",
     "names": [
       "std.Int.ℤ",
@@ -98,6 +101,7 @@
     "module": "native.Int.Bridge",
     "path": "antt/lib/native/src/Int/Bridge.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "Stdℤ ≡ ℤ",
     "names": [
       "std.Int.ℤ",
@@ -128,6 +132,7 @@
     "module": "native.Int.Bridge",
     "path": "antt/lib/native/src/Int/Bridge.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "(k : Stdℤ) → from_ℤ (M.suc_ℤ k) ≡ succ (from_ℤ k)",
     "names": [
       "M.suc_ℤ",
@@ -160,6 +165,7 @@
     "module": "native.Int.Bridge",
     "path": "antt/lib/native/src/Int/Bridge.antt",
     "line": 55,
+    "licence": "Apache-2.0",
     "statement": "(k : Stdℤ) → from_ℤ (M.pred_ℤ k) ≡ pred (from_ℤ k)",
     "names": [
       "M.pred_ℤ",
@@ -192,6 +198,7 @@
     "module": "native.Int.Bridge",
     "path": "antt/lib/native/src/Int/Bridge.antt",
     "line": 60,
+    "licence": "Apache-2.0",
     "statement": "(k : Stdℤ) → from_ℤ (M.neg_ℤ k) ≡ neg (from_ℤ k)",
     "names": [
       "M.neg_ℤ",
@@ -224,6 +231,7 @@
     "module": "native.Int.Bridge",
     "path": "antt/lib/native/src/Int/Bridge.antt",
     "line": 66,
+    "licence": "Apache-2.0",
     "statement": "(m k : Stdℤ) → from_ℤ (m M.+ℤ k) ≡ from_ℤ m + from_ℤ k",
     "names": [
       "native.Int.Defs.+",
@@ -256,6 +264,7 @@
     "module": "native.Int.Bridge",
     "path": "antt/lib/native/src/Int/Bridge.antt",
     "line": 75,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → x * succ y ≡ x * y + x",
     "names": [
       "native.Int.Defs.*",
@@ -278,6 +287,7 @@
     "module": "native.Int.Bridge",
     "path": "antt/lib/native/src/Int/Bridge.antt",
     "line": 78,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → x * pred y ≡ x * y - x",
     "names": [
       "native.Int.Defs.*",
@@ -300,6 +310,7 @@
     "module": "native.Int.Bridge",
     "path": "antt/lib/native/src/Int/Bridge.antt",
     "line": 81,
+    "licence": "Apache-2.0",
     "statement": "(m k : Stdℤ) → from_ℤ (m M.*ℤ k) ≡ from_ℤ m * from_ℤ k",
     "names": [
       "native.Int.Defs.*",
@@ -332,6 +343,7 @@
     "module": "native.Int.Bridge",
     "path": "antt/lib/native/src/Int/Bridge.antt",
     "line": 94,
+    "licence": "Apache-2.0",
     "statement": "(k : Stdℤ) → from_ℕ (M.nat_abs k) ≡ nat_abs (from_ℤ k)",
     "names": [
       "M.nat_abs",
@@ -365,6 +377,7 @@
     "module": "native.Int.Bridge",
     "path": "antt/lib/native/src/Int/Bridge.antt",
     "line": 99,
+    "licence": "Apache-2.0",
     "statement": "(m : Stdℤ) (n : U.ℕ) → from_ℤ (M.pow m n) ≡ from_ℤ m ^ from_ℕ n",
     "names": [
       "M.pow",
@@ -399,6 +412,7 @@
     "module": "native.Int.Defs",
     "path": "antt/lib/native/src/Int/Defs.antt",
     "line": 24,
+    "licence": "Apache-2.0",
     "statement": "IsSet Diff",
     "names": [
       "native.Int.Defs.Diff",
@@ -418,6 +432,7 @@
     "module": "native.Int.Defs",
     "path": "antt/lib/native/src/Int/Defs.antt",
     "line": 34,
+    "licence": "Apache-2.0",
     "statement": "IsSet ℤ",
     "names": [
       "IsSet",
@@ -437,6 +452,7 @@
     "module": "native.Int.Defs",
     "path": "antt/lib/native/src/Int/Defs.antt",
     "line": 44,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → ((nf a b).0 ≡ a -ₙ b) × ((nf a b).1 ≡ b -ₙ a)",
     "names": [
       "Prim.Native.Nat.-",
@@ -461,6 +477,7 @@
     "module": "native.Int.Defs",
     "path": "antt/lib/native/src/Int/Defs.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "(x y : Diff) → x ~ y → nf x.0 x.1 ≡ nf y.0 y.1",
     "names": [
       "native.Int.Defs.Diff",
@@ -482,6 +499,7 @@
     "module": "native.Int.Defs",
     "path": "antt/lib/native/src/Int/Defs.antt",
     "line": 96,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : ℕ) → a +ₙ d ≡ c +ₙ b → diff a b ≡ diff c d",
     "names": [
       "Prim.Native.Nat.+",
@@ -503,6 +521,7 @@
     "module": "native.Int.Defs",
     "path": "antt/lib/native/src/Int/Defs.antt",
     "line": 153,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → IsProp (Id ℤ x y)",
     "names": [
       "Id",
@@ -523,6 +542,7 @@
     "module": "native.Int.Defs",
     "path": "antt/lib/native/src/Int/Defs.antt",
     "line": 157,
+    "licence": "Apache-2.0",
     "statement": "{x y z : ℤ} → Id ℤ x z → Id ℤ y z → (up x ≡ up y) × (down x ≡ down y)",
     "names": [
       "Id",
@@ -546,6 +566,7 @@
     "module": "native.Int.Defs",
     "path": "antt/lib/native/src/Int/Defs.antt",
     "line": 160,
+    "licence": "Apache-2.0",
     "statement": "(x : ℤ) → IsProp (View x)",
     "names": [
       "IsProp",
@@ -566,6 +587,7 @@
     "module": "native.Int.Defs",
     "path": "antt/lib/native/src/Int/Defs.antt",
     "line": 266,
+    "licence": "Apache-2.0",
     "statement": "(x : ℤ) → diff (up x) (down x) ≡ x",
     "names": [
       "native.Int.Defs.diff",
@@ -588,6 +610,7 @@
     "module": "native.Int.Defs",
     "path": "antt/lib/native/src/Int/Defs.antt",
     "line": 272,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → up x +ₙ down y ≡ up y +ₙ down x → x ≡ y",
     "names": [
       "Prim.Native.Nat.+",
@@ -610,6 +633,7 @@
     "module": "native.Int.Defs",
     "path": "antt/lib/native/src/Int/Defs.antt",
     "line": 275,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → x ≡ y → up x +ₙ down y ≡ up y +ₙ down x",
     "names": [
       "Prim.Native.Nat.+",
@@ -632,6 +656,7 @@
     "module": "native.Int.Defs",
     "path": "antt/lib/native/src/Int/Defs.antt",
     "line": 282,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → Dec (x ≤ y)",
     "names": [
       "Dec",
@@ -652,6 +677,7 @@
     "module": "native.Int.Defs",
     "path": "antt/lib/native/src/Int/Defs.antt",
     "line": 286,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → Dec (x < y)",
     "names": [
       "<",
@@ -672,6 +698,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 29,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) → (n : ℕ) → of_nat (m N./ n) ≡ of_nat m / of_nat n",
     "names": [
       "native.Int.Defs./",
@@ -694,6 +721,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) → (n : ℕ) → of_nat m / neg_succ n ≡ neg_of_nat (m N./ suc n)",
     "names": [
       "native.Int.Defs./",
@@ -719,6 +747,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) → (n : ℕ) → neg_succ m / of_nat (suc n) ≡ neg_succ (m N./ suc n)",
     "names": [
       "native.Int.Defs./",
@@ -743,6 +772,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 38,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) → (n : ℕ) → neg_succ m / neg_succ n ≡ of_nat (suc (m N./ suc n))",
     "names": [
       "native.Int.Defs./",
@@ -767,6 +797,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) → (n : ℕ) → of_nat (m N.% n) ≡ of_nat m % of_nat n",
     "names": [
       "native.Int.Defs.%",
@@ -789,6 +820,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 44,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) → (b : ℤ) → of_nat m % b ≡ of_nat (m N.% nat_abs b)",
     "names": [
       "native.Int.Defs.%",
@@ -813,6 +845,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 47,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) → (b : ℤ) → neg_succ m % b ≡ diff (nat_abs b) (suc (m N.% nat_abs b))",
     "names": [
       "native.Int.Defs.%",
@@ -839,6 +872,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → a / 𝟘 ≡ 𝟘",
     "names": [
       "native.Int.Defs./",
@@ -860,6 +894,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 55,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) {b : ℤ} → b ≢ 𝟘 → 𝟘 ≤ a % b",
     "names": [
       "native.Int.Defs.%",
@@ -882,6 +917,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 60,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) {b : ℤ} → b ≢ 𝟘 → a % b < abs b",
     "names": [
       "native.Int.Defs.%",
@@ -905,6 +941,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 70,
+    "licence": "Apache-2.0",
     "statement": "(p r a : ℤ) → up p +ₙ up r +ₙ down a ≡ up a +ₙ down p +ₙ down r → p + r ≡ a",
     "names": [
       "native.Int.Defs.+",
@@ -928,6 +965,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 73,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → b * (a / b) + a % b ≡ a",
     "names": [
       "native.Int.Defs.%",
@@ -951,6 +989,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 93,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → a % b ≡ a - b * (a / b)",
     "names": [
       "native.Int.Defs.%",
@@ -974,6 +1013,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 96,
+    "licence": "Apache-2.0",
     "statement": "(p r a : ℤ) → p + r ≡ a → r ≡ a - p",
     "names": [
       "native.Int.Defs.+",
@@ -995,6 +1035,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 99,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → a % 𝟘 ≡ a",
     "names": [
       "native.Int.Defs.%",
@@ -1016,6 +1057,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 103,
+    "licence": "Apache-2.0",
     "statement": "(b k : ℤ) → nat_abs (b * k) <ₙ nat_abs b → k ≡ 𝟘",
     "names": [
       "native.Int.Defs.*",
@@ -1039,6 +1081,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 106,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → m *ₙ n <ₙ m → n ≡ 0",
     "names": [
       "Prim.Native.Nat.*",
@@ -1060,6 +1103,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 111,
+    "licence": "Apache-2.0",
     "statement": "{a b q r : ℤ} → b * q + r ≡ a → 𝟘 ≤ r → r < abs b → (a / b ≡ q) × (a % b ≡ r)",
     "names": [
       "native.Int.Defs.%",
@@ -1088,6 +1132,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 121,
+    "licence": "Apache-2.0",
     "statement": "(p r p' r' a : ℤ) (m : ℕ) → p + r ≡ a → p' + r' ≡ a → 𝟘 ≤ r → r < of_nat m → 𝟘 ≤ r' → r' < of_nat m → nat_abs (p - p') <ₙ m",
     "names": [
       "native.Int.Defs.+",
@@ -1116,6 +1161,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 131,
+    "licence": "Apache-2.0",
     "statement": "(p r : ℤ) → p + r - p ≡ r",
     "names": [
       "native.Int.Defs.+",
@@ -1137,6 +1183,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 134,
+    "licence": "Apache-2.0",
     "statement": "(b : ℤ) → 𝟘 / b ≡ 𝟘",
     "names": [
       "native.Int.Defs./",
@@ -1158,6 +1205,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 138,
+    "licence": "Apache-2.0",
     "statement": "(a c : ℤ) {b : ℤ} → b ≢ 𝟘 → (a + b * c) / b ≡ a / b + c",
     "names": [
       "native.Int.Defs.*",
@@ -1182,6 +1230,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 143,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℤ) → (a + b * c) % b ≡ a % b",
     "names": [
       "native.Int.Defs.%",
@@ -1204,6 +1253,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 151,
+    "licence": "Apache-2.0",
     "statement": "(b : ℤ) → 𝟘 % b ≡ 𝟘",
     "names": [
       "native.Int.Defs.%",
@@ -1225,6 +1275,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 154,
+    "licence": "Apache-2.0",
     "statement": "(c : ℤ) {b : ℤ} → b ≢ 𝟘 → b * c / b ≡ c",
     "names": [
       "native.Int.Defs.*",
@@ -1248,6 +1299,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 158,
+    "licence": "Apache-2.0",
     "statement": "(c : ℤ) {b : ℤ} → b ≢ 𝟘 → c * b / b ≡ c",
     "names": [
       "native.Int.Defs.*",
@@ -1271,6 +1323,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 161,
+    "licence": "Apache-2.0",
     "statement": "(b c : ℤ) → b * c % b ≡ 𝟘",
     "names": [
       "native.Int.Defs.%",
@@ -1293,6 +1346,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 164,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → a / 𝟙 ≡ a",
     "names": [
       "native.Int.Defs./",
@@ -1314,6 +1368,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 167,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → 𝟘 ≤ a → a < abs b → a % b ≡ a",
     "names": [
       "native.Int.Defs.%",
@@ -1338,6 +1393,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 170,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → a % neg b ≡ a % b",
     "names": [
       "native.Int.Defs.%",
@@ -1359,6 +1415,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 175,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → a / neg b ≡ neg (a / b)",
     "names": [
       "native.Int.Defs./",
@@ -1380,6 +1437,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 184,
+    "licence": "Apache-2.0",
     "statement": "{a b c : ℤ} → 𝟘 < b → (c ≤ a / b) ↔ (c * b ≤ a)",
     "names": [
       "native.Int.Defs.*",
@@ -1404,6 +1462,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 193,
+    "licence": "Apache-2.0",
     "statement": "(p r a s : ℤ) → p + r ≡ a → 𝟘 ≤ r → s ≤ p → s ≤ a",
     "names": [
       "native.Int.Defs.+",
@@ -1426,6 +1485,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 196,
+    "licence": "Apache-2.0",
     "statement": "(p r a s b : ℤ) → p + r ≡ a → r < b → s ≤ a → ¬ (p + b ≤ s)",
     "names": [
       "native.Int.Defs.+",
@@ -1449,6 +1509,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 199,
+    "licence": "Apache-2.0",
     "statement": "{a b c : ℤ} → 𝟘 < b → (a / b < c) ↔ (a < c * b)",
     "names": [
       "native.Int.Defs.*",
@@ -1472,6 +1533,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 204,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) (n : ℕ) → 0 <ₙ n → (up (a % of_nat n) +ₙ n *ₙ up (a / of_nat n) +ₙ down a ≡ up a +ₙ n *ₙ down (a / of_nat n)) × (up (a % of_nat n) <ₙ n) × (down (a % of_nat n) ≡ 0)",
     "names": [
       "native.Int.Defs.%",
@@ -1501,6 +1563,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 216,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) (n : ℕ) → 0 <ₙ n → (n *ₙ up (a / of_nat n) +ₙ down a ≤ₙ up a +ₙ n *ₙ down (a / of_nat n)) × (up a +ₙ n *ₙ down (a / of_nat n) <ₙ n *ₙ up (a / of_nat n) +ₙ down a +ₙ n)",
     "names": [
       "Prim.Native.Nat.*",
@@ -1529,6 +1592,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 226,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → IsProp (a ∣ b)",
     "names": [
       "IsProp",
@@ -1549,6 +1613,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 229,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → a ∣ a",
     "names": [
       "native.Int.Defs.ℤ",
@@ -1568,6 +1633,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 232,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → a ∣ 𝟘",
     "names": [
       "native.Int.Defs.ℤ",
@@ -1588,6 +1654,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 235,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → a ∣ a * b",
     "names": [
       "native.Int.Defs.*",
@@ -1608,6 +1675,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 238,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) {b c : ℤ} → a ∣ b → b ∣ c → a ∣ c",
     "names": [
       "native.Int.Defs.ℤ",
@@ -1627,6 +1695,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 241,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) {b c : ℤ} → a ∣ b → a ∣ c → a ∣ b + c",
     "names": [
       "native.Int.Defs.+",
@@ -1647,6 +1716,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 244,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) {b : ℤ} → a ∣ b → a ∣ neg b",
     "names": [
       "native.Int.Defs.neg",
@@ -1667,6 +1737,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 247,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) {b : ℤ} → a ∣ b → b % a ≡ 𝟘",
     "names": [
       "native.Int.Defs.%",
@@ -1689,6 +1760,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 250,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) {b : ℤ} → b % a ≡ 𝟘 → a ∣ b",
     "names": [
       "native.Int.Defs.%",
@@ -1711,6 +1783,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 254,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → Dec (a ∣ b)",
     "names": [
       "Dec",
@@ -1731,6 +1804,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 260,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) {b : ℤ} → a ∣ b → a * (b / a) ≡ b",
     "names": [
       "native.Int.Defs.*",
@@ -1753,6 +1827,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 264,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) {b : ℤ} → a ∣ b → b / a * a ≡ b",
     "names": [
       "native.Int.Defs.*",
@@ -1775,6 +1850,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 267,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → (nat_abs a N.∣ nat_abs b) ↔ (a ∣ b)",
     "names": [
       "N.∣",
@@ -1797,6 +1873,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 271,
+    "licence": "Apache-2.0",
     "statement": "(c : ℕ) → nat_abs b ≡ nat_abs a *ₙ c → b ≡ a * (sign a * sign b * of_nat c)",
     "names": [
       "native.Int.Defs.*",
@@ -1823,6 +1900,7 @@
     "module": "native.Int.Div",
     "path": "antt/lib/native/src/Int/Div.antt",
     "line": 279,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) {b : ℤ} → a ∣ b → nat_abs (b / a) ≡ nat_abs b N./ nat_abs a",
     "names": [
       "native.Int.Defs./",
@@ -1846,6 +1924,7 @@
     "module": "native.Int.Examples",
     "path": "antt/lib/native/src/Int/Examples.antt",
     "line": 18,
+    "licence": "Apache-2.0",
     "statement": "of_nat 5 + neg_of_nat 3 ≡ of_nat 2",
     "names": [
       "native.Int.+",
@@ -1867,6 +1946,7 @@
     "module": "native.Int.Examples",
     "path": "antt/lib/native/src/Int/Examples.antt",
     "line": 21,
+    "licence": "Apache-2.0",
     "statement": "of_nat 3 - of_nat 5 ≡ neg_succ 1",
     "names": [
       "native.Int.-",
@@ -1888,6 +1968,7 @@
     "module": "native.Int.Examples",
     "path": "antt/lib/native/src/Int/Examples.antt",
     "line": 24,
+    "licence": "Apache-2.0",
     "statement": "neg_of_nat 123456789012345678901234567890 * of_nat 987654321098765432109876543210 ≡ neg_of_nat 121932631137021795226185032733622923332237463801111263526900",
     "names": [
       "native.Int.*",
@@ -1909,6 +1990,7 @@
     "module": "native.Int.Examples",
     "path": "antt/lib/native/src/Int/Examples.antt",
     "line": 29,
+    "licence": "Apache-2.0",
     "statement": "(neg_of_nat 7 / of_nat 2 ≡ neg_of_nat 4) × (neg_of_nat 7 % of_nat 2 ≡ 𝟙) × (neg_of_nat 7 / neg_of_nat 2 ≡ of_nat 4) × (of_nat 7 / neg_of_nat 2 ≡ neg_of_nat 3)",
     "names": [
       "native.Int.%",
@@ -1933,6 +2015,7 @@
     "module": "native.Int.Examples",
     "path": "antt/lib/native/src/Int/Examples.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "(neg_of_nat 2 ^ 63 ≡ neg_of_nat 9223372036854775808) × (neg_of_nat 3 ^ 4 ≡ of_nat 81)",
     "names": [
       "native.Int.^",
@@ -1955,6 +2038,7 @@
     "module": "native.Int.Examples",
     "path": "antt/lib/native/src/Int/Examples.antt",
     "line": 39,
+    "licence": "Apache-2.0",
     "statement": "(leb (neg_of_nat 4) 𝟘 ≡ true) × (ltb (of_nat 3) (of_nat 3) ≡ false) × (eqb (diff 7 9) (neg_of_nat 2) ≡ true) × (decide (dec_lt (neg_of_nat 6) (neg_of_nat 5)) ≡ true) × (decide (ℤ_discrete (diff 5 5) 𝟙) ≡ false) × (decide (dec_dvd (neg_of_nat 3) (of_nat 12)) ≡ true)",
     "names": [
       "native.Int.dec_dvd",
@@ -1988,6 +2072,7 @@
     "module": "native.Int.Examples",
     "path": "antt/lib/native/src/Int/Examples.antt",
     "line": 48,
+    "licence": "Apache-2.0",
     "statement": "induction_on (λ _. ℕ) 0 (λ n k. suc k) (λ n k. suc k) (neg_of_nat 5) ≡ 5",
     "names": [
       "_.",
@@ -2011,6 +2096,7 @@
     "module": "native.Int.Examples",
     "path": "antt/lib/native/src/Int/Examples.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → (of_nat m + of_nat n ≡ of_nat (m N.+ n)) × (neg (neg_succ n) ≡ of_nat (suc n)) × (neg_of_nat (suc n) ≡ neg_succ n) × (up (of_nat n) ≡ n) × (down (neg_succ n) ≡ suc n) × (nat_abs (neg_succ n) ≡ suc n) × (sign (of_nat (suc n)) ≡ 𝟙) × (diff n 0 ≡ of_nat n) × (succ (of_nat n) ≡ of_nat (suc n)) × (pred (neg_of_nat n) ≡ neg_succ n)",
     "names": [
       "native.Int.+",
@@ -2046,6 +2132,7 @@
     "module": "native.Int.Examples",
     "path": "antt/lib/native/src/Int/Examples.antt",
     "line": 65,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → x < y → y < x + of_nat 2 → y ≡ x + 𝟙",
     "names": [
       "native.Int.+",
@@ -2069,6 +2156,7 @@
     "module": "native.Int.Examples",
     "path": "antt/lib/native/src/Int/Examples.antt",
     "line": 68,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → of_nat 3 * x + y ≤ of_nat 7 → neg y ≤ x → x ≤ of_nat 3",
     "names": [
       "native.Int.*",
@@ -2092,6 +2180,7 @@
     "module": "native.Int.Examples",
     "path": "antt/lib/native/src/Int/Examples.antt",
     "line": 71,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → neg_of_nat 2 * x ≤ y → y ≤ x * neg_of_nat 3 → x ≤ 𝟘",
     "names": [
       "native.Int.*",
@@ -2114,6 +2203,7 @@
     "module": "native.Int.Examples",
     "path": "antt/lib/native/src/Int/Examples.antt",
     "line": 74,
+    "licence": "Apache-2.0",
     "statement": "(x : ℤ) → (neg_succ 1 * x ≡ neg (x + x)) × (of_nat 2 * of_nat 3 * x ≡ of_nat 6 * x)",
     "names": [
       "native.Int.*",
@@ -2139,6 +2229,7 @@
     "module": "native.Int.Examples",
     "path": "antt/lib/native/src/Int/Examples.antt",
     "line": 77,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → of_nat 2 * x ≢ of_nat 2 * y + 𝟙",
     "names": [
       "native.Int.*",
@@ -2162,6 +2253,7 @@
     "module": "native.Int.Examples",
     "path": "antt/lib/native/src/Int/Examples.antt",
     "line": 80,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → max x y - min x y ≡ abs (x - y)",
     "names": [
       "native.Int.-",
@@ -2185,6 +2277,7 @@
     "module": "native.Int.Examples",
     "path": "antt/lib/native/src/Int/Examples.antt",
     "line": 83,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → leb x y ≡ false → ltb y x ≡ true",
     "names": [
       "std.Bool.false",
@@ -2208,6 +2301,7 @@
     "module": "native.Int.Examples",
     "path": "antt/lib/native/src/Int/Examples.antt",
     "line": 86,
+    "licence": "Apache-2.0",
     "statement": "(x : ℤ) → x % of_nat 2 ≡ 𝟘 → (x + 𝟙) % of_nat 2 ≡ 𝟙",
     "names": [
       "native.Int.%",
@@ -2232,6 +2326,7 @@
     "module": "native.Int.Examples",
     "path": "antt/lib/native/src/Int/Examples.antt",
     "line": 89,
+    "licence": "Apache-2.0",
     "statement": "(x : ℤ) → x < 𝟘 → x / of_nat 3 < 𝟘",
     "names": [
       "native.Int./",
@@ -2254,6 +2349,7 @@
     "module": "native.Int.Examples",
     "path": "antt/lib/native/src/Int/Examples.antt",
     "line": 92,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → (x + 𝟘) * 𝟙 + 𝟘 * y + y * (x - x) ≡ x",
     "names": [
       "native.Int.*",
@@ -2278,6 +2374,7 @@
     "module": "native.Int.Examples",
     "path": "antt/lib/native/src/Int/Examples.antt",
     "line": 95,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → (x + y) * (x - y) + y * y ≡ x * x",
     "names": [
       "native.Int.*",
@@ -2300,6 +2397,7 @@
     "module": "native.Int.Examples",
     "path": "antt/lib/native/src/Int/Examples.antt",
     "line": 98,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → (x + y) * (x + y) ≡ x * x + of_nat 2 * x * y + y * y",
     "names": [
       "native.Int.*",
@@ -2322,6 +2420,7 @@
     "module": "native.Int.Examples",
     "path": "antt/lib/native/src/Int/Examples.antt",
     "line": 101,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → (x < y) ⊎ (y ≤ x)",
     "names": [
       "native.Int.<",
@@ -2343,6 +2442,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 19,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → IsProp (a ≤ b)",
     "names": [
       "IsProp",
@@ -2363,6 +2463,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 22,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → IsProp (a < b)",
     "names": [
       "native.Int.Defs.<",
@@ -2383,6 +2484,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 25,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → a ≤ a",
     "names": [
       "native.Int.Defs.ℤ",
@@ -2402,6 +2504,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 28,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → a ≡ b → a ≤ b",
     "names": [
       "native.Int.Defs.ℤ",
@@ -2422,6 +2525,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "{a b c : ℤ} → a ≤ b → b ≤ c → a ≤ c",
     "names": [
       "native.Int.Defs.ℤ",
@@ -2441,6 +2545,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 34,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → a ≤ b → b ≤ a → a ≡ b",
     "names": [
       "native.Int.Defs.ℤ",
@@ -2461,6 +2566,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 37,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → ¬ (a < a)",
     "names": [
       "native.Int.Defs.<",
@@ -2481,6 +2587,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 40,
+    "licence": "Apache-2.0",
     "statement": "{a b c : ℤ} → a < b → b < c → a < c",
     "names": [
       "native.Int.Defs.<",
@@ -2500,6 +2607,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 43,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → a < b → a ≤ b",
     "names": [
       "native.Int.Defs.<",
@@ -2520,6 +2628,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "{a b c : ℤ} → a < b → b ≤ c → a < c",
     "names": [
       "native.Int.Defs.<",
@@ -2540,6 +2649,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "{a b c : ℤ} → a ≤ b → b < c → a < c",
     "names": [
       "native.Int.Defs.<",
@@ -2560,6 +2670,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → ¬ (a ≤ b) → b < a",
     "names": [
       "native.Int.Defs.<",
@@ -2581,6 +2692,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 55,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → b < a → ¬ (a ≤ b)",
     "names": [
       "native.Int.Defs.<",
@@ -2602,6 +2714,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → ¬ (a < b) → b ≤ a",
     "names": [
       "native.Int.Defs.<",
@@ -2623,6 +2736,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → a < b → a ≢ b",
     "names": [
       "native.Int.Defs.<",
@@ -2643,6 +2757,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → a ≤ b → a ≢ b → a < b",
     "names": [
       "native.Int.Defs.<",
@@ -2664,6 +2779,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 67,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → (a ≤ b) ⊎ (b < a)",
     "names": [
       "native.Int.Defs.<",
@@ -2685,6 +2801,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 70,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → (a ≤ b) ⊎ (b ≤ a)",
     "names": [
       "native.Int.Defs.ℤ",
@@ -2705,6 +2822,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 73,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → (a < b) ⊎ ((a ≡ b) ⊎ (b < a))",
     "names": [
       "native.Int.Defs.<",
@@ -2726,6 +2844,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 79,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → (leb a b ≡ true) ↔ (a ≤ b)",
     "names": [
       "native.Int.Defs.leb",
@@ -2749,6 +2868,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 82,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → (leb a b ≡ false) ↔ (b < a)",
     "names": [
       "native.Int.Defs.<",
@@ -2772,6 +2892,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 85,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → (ltb a b ≡ true) ↔ (a < b)",
     "names": [
       "native.Int.Defs.<",
@@ -2795,6 +2916,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 88,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → (ltb a b ≡ false) ↔ (b ≤ a)",
     "names": [
       "std.Bool.false",
@@ -2818,6 +2940,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → (eqb a b ≡ true) ↔ (a ≡ b)",
     "names": [
       "native.Int.Defs.eqb",
@@ -2840,6 +2963,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 94,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → (eqb a b ≡ false) ↔ (a ≢ b)",
     "names": [
       "native.Int.Defs.eqb",
@@ -2863,6 +2987,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 98,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → (of_nat m ≤ of_nat n) ↔ (m ≤ₙ n)",
     "names": [
       "native.Int.Defs.of_nat",
@@ -2885,6 +3010,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 101,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → (of_nat m < of_nat n) ↔ (m <ₙ n)",
     "names": [
       "native.Int.Defs.<",
@@ -2907,6 +3033,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 104,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : ℕ) → (diff a b ≤ diff c d) ↔ (a +ₙ d ≤ₙ c +ₙ b)",
     "names": [
       "Prim.Native.Nat.+",
@@ -2930,6 +3057,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 107,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → 𝟘 ≤ of_nat n",
     "names": [
       "native.Int.Defs.of_nat",
@@ -2951,6 +3079,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 110,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → neg_succ n < 𝟘",
     "names": [
       "native.Int.Defs.<",
@@ -2972,6 +3101,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 113,
+    "licence": "Apache-2.0",
     "statement": "𝟘 < 𝟙",
     "names": [
       "native.Int.Defs.<",
@@ -2992,6 +3122,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 116,
+    "licence": "Apache-2.0",
     "statement": "{a : ℤ} → 𝟘 ≤ a → of_nat (up a) ≡ a",
     "names": [
       "native.Int.Defs.of_nat",
@@ -3015,6 +3146,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 119,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → a ≤ b → (n : ℕ) × (a + of_nat n ≡ b)",
     "names": [
       "native.Int.Defs.+",
@@ -3039,6 +3171,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 122,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} (n : ℕ) → a + of_nat n ≡ b → a ≤ b",
     "names": [
       "native.Int.Defs.+",
@@ -3062,6 +3195,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 126,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : ℤ} → a ≤ b → c ≤ d → a + c ≤ b + d",
     "names": [
       "native.Int.Defs.+",
@@ -3082,6 +3216,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 129,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → a ≤ b → (c : ℤ) → c + a ≤ c + b",
     "names": [
       "native.Int.Defs.+",
@@ -3102,6 +3237,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 132,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → a ≤ b → (c : ℤ) → a + c ≤ b + c",
     "names": [
       "native.Int.Defs.+",
@@ -3122,6 +3258,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 135,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → a < b → (c : ℤ) → a + c < b + c",
     "names": [
       "native.Int.Defs.+",
@@ -3142,6 +3279,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 138,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → a ≤ b → neg b ≤ neg a",
     "names": [
       "native.Int.Defs.neg",
@@ -3162,6 +3300,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 141,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → a < b → neg b < neg a",
     "names": [
       "native.Int.Defs.<",
@@ -3182,6 +3321,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 144,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → (𝟘 ≤ b - a) ↔ (a ≤ b)",
     "names": [
       "native.Int.Defs.-",
@@ -3204,6 +3344,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 147,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → (𝟘 < b - a) ↔ (a < b)",
     "names": [
       "native.Int.Defs.-",
@@ -3226,6 +3367,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 150,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → 𝟘 ≤ a → 𝟘 ≤ b → 𝟘 ≤ a * b",
     "names": [
       "native.Int.Defs.*",
@@ -3247,6 +3389,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 153,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → 𝟘 < a → 𝟘 < b → 𝟘 < a * b",
     "names": [
       "native.Int.Defs.*",
@@ -3268,6 +3411,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 158,
+    "licence": "Apache-2.0",
     "statement": "{a b c : ℤ} → a ≤ b → 𝟘 ≤ c → a * c ≤ b * c",
     "names": [
       "native.Int.Defs.*",
@@ -3289,6 +3433,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 162,
+    "licence": "Apache-2.0",
     "statement": "{a b c : ℤ} → a ≤ b → 𝟘 ≤ c → c * a ≤ c * b",
     "names": [
       "native.Int.Defs.*",
@@ -3310,6 +3455,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 165,
+    "licence": "Apache-2.0",
     "statement": "{a b c : ℤ} → a < b → 𝟘 < c → a * c < b * c",
     "names": [
       "native.Int.Defs.*",
@@ -3331,6 +3477,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 169,
+    "licence": "Apache-2.0",
     "statement": "{a b c : ℤ} → a < b → 𝟘 < c → c * a < c * b",
     "names": [
       "native.Int.Defs.*",
@@ -3352,6 +3499,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 172,
+    "licence": "Apache-2.0",
     "statement": "{a b c : ℤ} → a * c ≤ b * c → 𝟘 < c → a ≤ b",
     "names": [
       "native.Int.Defs.*",
@@ -3374,6 +3522,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 175,
+    "licence": "Apache-2.0",
     "statement": "{a b c : ℤ} → a * c < b * c → 𝟘 ≤ c → a < b",
     "names": [
       "native.Int.Defs.*",
@@ -3396,6 +3545,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 179,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → 𝟘 ≤ abs a",
     "names": [
       "native.Int.Defs.abs",
@@ -3417,6 +3567,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 182,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → a ≤ abs a",
     "names": [
       "native.Int.Defs.abs",
@@ -3437,6 +3588,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 185,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → neg a ≤ abs a",
     "names": [
       "native.Int.Defs.abs",
@@ -3458,6 +3610,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 188,
+    "licence": "Apache-2.0",
     "statement": "{a : ℤ} → 𝟘 ≤ a → abs a ≡ a",
     "names": [
       "native.Int.Defs.abs",
@@ -3480,6 +3633,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 191,
+    "licence": "Apache-2.0",
     "statement": "{a : ℤ} → a ≤ 𝟘 → abs a ≡ neg a",
     "names": [
       "native.Int.Defs.abs",
@@ -3503,6 +3657,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 194,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → abs a ≡ max a (neg a)",
     "names": [
       "native.Int.Defs.abs",
@@ -3525,6 +3680,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 197,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → abs (neg a) ≡ abs a",
     "names": [
       "native.Int.Defs.abs",
@@ -3546,6 +3702,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 200,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → abs (a * b) ≡ abs a * abs b",
     "names": [
       "native.Int.Defs.*",
@@ -3567,6 +3724,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 203,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → nat_abs (a + b) ≤ₙ nat_abs a +ₙ nat_abs b",
     "names": [
       "native.Int.Defs.+",
@@ -3589,6 +3747,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 206,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → abs (a + b) ≤ abs a + abs b",
     "names": [
       "native.Int.Defs.+",
@@ -3610,6 +3769,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 209,
+    "licence": "Apache-2.0",
     "statement": "sign 𝟘 ≡ 𝟘",
     "names": [
       "native.Int.Defs.sign",
@@ -3630,6 +3790,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 213,
+    "licence": "Apache-2.0",
     "statement": "{a : ℤ} → 𝟘 < a → sign a ≡ 𝟙",
     "names": [
       "native.Int.Defs.<",
@@ -3653,6 +3814,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 220,
+    "licence": "Apache-2.0",
     "statement": "{a : ℤ} → a < 𝟘 → sign a ≡ neg 𝟙",
     "names": [
       "native.Int.Defs.<",
@@ -3677,6 +3839,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 225,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → sign a * abs a ≡ a",
     "names": [
       "native.Int.Defs.*",
@@ -3699,6 +3862,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 232,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → a * sign a ≡ abs a",
     "names": [
       "native.Int.Defs.*",
@@ -3721,6 +3885,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 240,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → min a b ≤ a",
     "names": [
       "native.Int.Defs.min",
@@ -3741,6 +3906,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 243,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → min a b ≤ b",
     "names": [
       "native.Int.Defs.min",
@@ -3761,6 +3927,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 246,
+    "licence": "Apache-2.0",
     "statement": "{a b c : ℤ} → c ≤ a → c ≤ b → c ≤ min a b",
     "names": [
       "native.Int.Defs.min",
@@ -3781,6 +3948,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 249,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → a ≤ b → min a b ≡ a",
     "names": [
       "native.Int.Defs.min",
@@ -3802,6 +3970,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 252,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → b ≤ a → min a b ≡ b",
     "names": [
       "native.Int.Defs.min",
@@ -3823,6 +3992,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 255,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → a ≤ max a b",
     "names": [
       "native.Int.Defs.max",
@@ -3843,6 +4013,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 258,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → b ≤ max a b",
     "names": [
       "native.Int.Defs.max",
@@ -3863,6 +4034,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 261,
+    "licence": "Apache-2.0",
     "statement": "{a b c : ℤ} → a ≤ c → b ≤ c → max a b ≤ c",
     "names": [
       "native.Int.Defs.max",
@@ -3883,6 +4055,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 264,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → b ≤ a → max a b ≡ a",
     "names": [
       "native.Int.Defs.max",
@@ -3904,6 +4077,7 @@
     "module": "native.Int.Order",
     "path": "antt/lib/native/src/Int/Order.antt",
     "line": 267,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → a ≤ b → max a b ≡ b",
     "names": [
       "native.Int.Defs.max",
@@ -3925,6 +4099,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 21,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → up (of_nat n) ≡ n",
     "names": [
       "native.Int.Defs.of_nat",
@@ -3946,6 +4121,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 24,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → down (of_nat n) ≡ 0",
     "names": [
       "native.Int.Defs.down",
@@ -3967,6 +4143,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 27,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → up (neg_succ n) ≡ 0",
     "names": [
       "native.Int.Defs.neg_succ",
@@ -3988,6 +4165,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 30,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → down (neg_succ n) ≡ suc n",
     "names": [
       "native.Int.Defs.down",
@@ -4010,6 +4188,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 33,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → up (diff a b) ≡ a -ₙ b",
     "names": [
       "Prim.Native.Nat.-",
@@ -4032,6 +4211,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → down (diff a b) ≡ b -ₙ a",
     "names": [
       "Prim.Native.Nat.-",
@@ -4054,6 +4234,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 39,
+    "licence": "Apache-2.0",
     "statement": "(x : ℤ) → (up x ≡ 0) ⊎ (down x ≡ 0)",
     "names": [
       "native.Int.Defs.down",
@@ -4076,6 +4257,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 42,
+    "licence": "Apache-2.0",
     "statement": "(x : ℤ) → up (neg x) ≡ down x",
     "names": [
       "native.Int.Defs.down",
@@ -4098,6 +4280,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "(x : ℤ) → down (neg x) ≡ up x",
     "names": [
       "native.Int.Defs.down",
@@ -4120,6 +4303,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 48,
+    "licence": "Apache-2.0",
     "statement": "(x : ℤ) → up (succ x) +ₙ down x ≡ suc (up x) +ₙ down (succ x)",
     "names": [
       "Prim.Native.Nat.+",
@@ -4144,6 +4328,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 51,
+    "licence": "Apache-2.0",
     "statement": "(x : ℤ) → suc (up (pred x)) +ₙ down x ≡ up x +ₙ down (pred x)",
     "names": [
       "Prim.Native.Nat.+",
@@ -4168,6 +4353,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 54,
+    "licence": "Apache-2.0",
     "statement": "(x : ℤ) → nat_abs x ≡ up x +ₙ down x",
     "names": [
       "Prim.Native.Nat.+",
@@ -4191,6 +4377,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "(x : ℤ) → nat_abs x ≡ N.max (up x) (down x)",
     "names": [
       "N.max",
@@ -4214,6 +4401,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → up (x + y) +ₙ down x +ₙ down y ≡ up x +ₙ up y +ₙ down (x + y)",
     "names": [
       "native.Int.Defs.+",
@@ -4237,6 +4425,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 67,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → (up (x * y) ≡ up x *ₙ up y +ₙ down x *ₙ down y) × (down (x * y) ≡ up x *ₙ down y +ₙ down x *ₙ up y)",
     "names": [
       "native.Int.Defs.*",
@@ -4262,6 +4451,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 74,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → up (diff a b) +ₙ b ≡ a +ₙ down (diff a b)",
     "names": [
       "Prim.Native.Nat.+",
@@ -4285,6 +4475,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 77,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → up (x * y) ≡ up x *ₙ up y +ₙ down x *ₙ down y",
     "names": [
       "native.Int.Defs.*",
@@ -4309,6 +4500,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 80,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → down (x * y) ≡ up x *ₙ down y +ₙ down x *ₙ up y",
     "names": [
       "native.Int.Defs.*",
@@ -4333,6 +4525,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 84,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) (x : ℤ) → (up (of_nat n * x) ≡ n *ₙ up x) × (down (of_nat n * x) ≡ n *ₙ down x)",
     "names": [
       "native.Int.Defs.*",
@@ -4359,6 +4552,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 88,
+    "licence": "Apache-2.0",
     "statement": "(x : ℤ) (n : ℕ) → (up (x * of_nat n) ≡ n *ₙ up x) × (down (x * of_nat n) ≡ n *ₙ down x)",
     "names": [
       "native.Int.Defs.*",
@@ -4385,6 +4579,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 92,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) (x : ℤ) → (up (neg_of_nat n * x) ≡ n *ₙ down x) × (down (neg_of_nat n * x) ≡ n *ₙ up x)",
     "names": [
       "native.Int.Defs.*",
@@ -4411,6 +4606,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 97,
+    "licence": "Apache-2.0",
     "statement": "(x : ℤ) (n : ℕ) → (up (x * neg_of_nat n) ≡ n *ₙ down x) × (down (x * neg_of_nat n) ≡ n *ₙ up x)",
     "names": [
       "native.Int.Defs.*",
@@ -4437,6 +4633,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 102,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) (x : ℤ) → (up (neg_succ n * x) ≡ suc n *ₙ down x) × (down (neg_succ n * x) ≡ suc n *ₙ up x)",
     "names": [
       "native.Int.Defs.*",
@@ -4464,6 +4661,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 106,
+    "licence": "Apache-2.0",
     "statement": "(x : ℤ) (n : ℕ) → (up (x * neg_succ n) ≡ suc n *ₙ down x) × (down (x * neg_succ n) ≡ suc n *ₙ up x)",
     "names": [
       "native.Int.Defs.*",
@@ -4491,6 +4689,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 111,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) (x y : ℤ) → (up (of_nat n * x * y) ≡ n *ₙ up (x * y)) × (down (of_nat n * x * y) ≡ n *ₙ down (x * y))",
     "names": [
       "native.Int.Defs.*",
@@ -4517,6 +4716,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 115,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) (n : ℕ) → (up (x * (y * of_nat n)) ≡ n *ₙ up (x * y)) × (down (x * (y * of_nat n)) ≡ n *ₙ down (x * y))",
     "names": [
       "native.Int.Defs.*",
@@ -4543,6 +4743,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 123,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → leb x y ≡ true → up x +ₙ down y ≤ₙ up y +ₙ down x",
     "names": [
       "Prim.Native.Nat.+",
@@ -4568,6 +4769,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 126,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → leb x y ≡ false → up y +ₙ down x <ₙ up x +ₙ down y",
     "names": [
       "Prim.Native.Nat.+",
@@ -4593,6 +4795,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 129,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → ltb x y ≡ true → up x +ₙ down y <ₙ up y +ₙ down x",
     "names": [
       "Prim.Native.Nat.+",
@@ -4618,6 +4821,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 132,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → ltb x y ≡ false → up y +ₙ down x ≤ₙ up x +ₙ down y",
     "names": [
       "Prim.Native.Nat.+",
@@ -4643,6 +4847,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 135,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → eqb x y ≡ true → up x +ₙ down y ≡ up y +ₙ down x",
     "names": [
       "Prim.Native.Nat.+",
@@ -4667,6 +4872,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 138,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → eqb x y ≡ false → up x +ₙ down y ≢ up y +ₙ down x",
     "names": [
       "Prim.Native.Nat.+",
@@ -4692,6 +4898,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 141,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → up x +ₙ down y ≤ₙ up y +ₙ down x → leb x y ≡ true",
     "names": [
       "Prim.Native.Nat.+",
@@ -4717,6 +4924,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 144,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → up x +ₙ down y <ₙ up y +ₙ down x → ltb x y ≡ true",
     "names": [
       "Prim.Native.Nat.+",
@@ -4742,6 +4950,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 147,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → up x +ₙ down y ≡ up y +ₙ down x → eqb x y ≡ true",
     "names": [
       "Prim.Native.Nat.+",
@@ -4766,6 +4975,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 150,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → up y +ₙ down x <ₙ up x +ₙ down y → leb x y ≡ false",
     "names": [
       "Prim.Native.Nat.+",
@@ -4791,6 +5001,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 153,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → up y +ₙ down x ≤ₙ up x +ₙ down y → ltb x y ≡ false",
     "names": [
       "Prim.Native.Nat.+",
@@ -4816,6 +5027,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 156,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → up x +ₙ down y ≢ up y +ₙ down x → eqb x y ≡ false",
     "names": [
       "Prim.Native.Nat.+",
@@ -4841,6 +5053,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 159,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → up (min x y) +ₙ down x +ₙ down y ≡ N.min (up x +ₙ down y) (up y +ₙ down x) +ₙ down (min x y)",
     "names": [
       "Prim.Native.Nat.+",
@@ -4865,6 +5078,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 164,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → leb x y ≡ b → up (cond b x y) +ₙ down x +ₙ down y ≡ N.min (up x +ₙ down y) (up y +ₙ down x) +ₙ down (cond b x y)",
     "names": [
       "Prim.Native.Nat.+",
@@ -4892,6 +5106,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 171,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → up (max x y) +ₙ down x +ₙ down y ≡ N.max (up x +ₙ down y) (up y +ₙ down x) +ₙ down (max x y)",
     "names": [
       "Prim.Native.Nat.+",
@@ -4916,6 +5131,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 176,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → leb x y ≡ b → up (cond b y x) +ₙ down x +ₙ down y ≡ N.max (up x +ₙ down y) (up y +ₙ down x) +ₙ down (cond b y x)",
     "names": [
       "Prim.Native.Nat.+",
@@ -4943,6 +5159,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 183,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → x ≢ y → up x +ₙ down y ≢ up y +ₙ down x",
     "names": [
       "Prim.Native.Nat.+",
@@ -4965,6 +5182,7 @@
     "module": "native.Int.Parts",
     "path": "antt/lib/native/src/Int/Parts.antt",
     "line": 186,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℤ) → ¬ (x ≤ y) → up y +ₙ down x <ₙ up x +ₙ down y",
     "names": [
       "Prim.Native.Nat.+",
@@ -4989,6 +5207,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 19,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → a + b ≡ b + a",
     "names": [
       "native.Int.Defs.+",
@@ -5009,6 +5228,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 22,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℤ) → a + b + c ≡ a + (b + c)",
     "names": [
       "native.Int.Defs.+",
@@ -5029,6 +5249,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 25,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℤ) → a + (b + c) ≡ b + (a + c)",
     "names": [
       "native.Int.Defs.+",
@@ -5049,6 +5270,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 28,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℤ) → a + b + c ≡ a + c + b",
     "names": [
       "native.Int.Defs.+",
@@ -5069,6 +5291,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → a + 𝟘 ≡ a",
     "names": [
       "native.Int.Defs.+",
@@ -5090,6 +5313,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 34,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → 𝟘 + a ≡ a",
     "names": [
       "native.Int.Defs.+",
@@ -5111,6 +5335,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 37,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → a + neg a ≡ 𝟘",
     "names": [
       "native.Int.Defs.+",
@@ -5133,6 +5358,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 40,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → neg a + a ≡ 𝟘",
     "names": [
       "native.Int.Defs.+",
@@ -5155,6 +5381,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 43,
+    "licence": "Apache-2.0",
     "statement": "neg 𝟘 ≡ 𝟘",
     "names": [
       "native.Int.Defs.neg",
@@ -5175,6 +5402,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → neg (neg a) ≡ a",
     "names": [
       "native.Int.Defs.neg",
@@ -5195,6 +5423,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → neg (a + b) ≡ neg a + neg b",
     "names": [
       "native.Int.Defs.+",
@@ -5216,6 +5445,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) {b c : ℤ} → a + b ≡ a + c → b ≡ c",
     "names": [
       "native.Int.Defs.+",
@@ -5236,6 +5466,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 55,
+    "licence": "Apache-2.0",
     "statement": "(b : ℤ) {a c : ℤ} → a + b ≡ c + b → a ≡ c",
     "names": [
       "native.Int.Defs.+",
@@ -5256,6 +5487,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → a + b - b ≡ a",
     "names": [
       "native.Int.Defs.+",
@@ -5277,6 +5509,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → a - b + b ≡ a",
     "names": [
       "native.Int.Defs.+",
@@ -5298,6 +5531,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → a - b ≡ 𝟘 → a ≡ b",
     "names": [
       "native.Int.Defs.-",
@@ -5319,6 +5553,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 67,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → a * b ≡ b * a",
     "names": [
       "native.Int.Defs.*",
@@ -5339,6 +5574,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 70,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℤ) → a * b * c ≡ a * (b * c)",
     "names": [
       "native.Int.Defs.*",
@@ -5359,6 +5595,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 73,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℤ) → a * (b * c) ≡ b * (a * c)",
     "names": [
       "native.Int.Defs.*",
@@ -5379,6 +5616,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 76,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℤ) → a * b * c ≡ a * c * b",
     "names": [
       "native.Int.Defs.*",
@@ -5399,6 +5637,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 79,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → a * 𝟙 ≡ a",
     "names": [
       "native.Int.Defs.*",
@@ -5420,6 +5659,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 82,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → 𝟙 * a ≡ a",
     "names": [
       "native.Int.Defs.*",
@@ -5441,6 +5681,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 85,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → a * 𝟘 ≡ 𝟘",
     "names": [
       "native.Int.Defs.*",
@@ -5462,6 +5703,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 88,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → 𝟘 * a ≡ 𝟘",
     "names": [
       "native.Int.Defs.*",
@@ -5483,6 +5725,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → a * neg b ≡ neg (a * b)",
     "names": [
       "native.Int.Defs.*",
@@ -5504,6 +5747,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 94,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → neg a * b ≡ neg (a * b)",
     "names": [
       "native.Int.Defs.*",
@@ -5525,6 +5769,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 97,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℤ) → a * (b + c) ≡ a * b + a * c",
     "names": [
       "native.Int.Defs.*",
@@ -5546,6 +5791,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 100,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℤ) → (a + b) * c ≡ a * c + b * c",
     "names": [
       "native.Int.Defs.*",
@@ -5567,6 +5813,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 108,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℤ) → a * (b - c) ≡ a * b - a * c",
     "names": [
       "native.Int.Defs.*",
@@ -5588,6 +5835,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 111,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℤ) → (a - b) * c ≡ a * c - b * c",
     "names": [
       "native.Int.Defs.*",
@@ -5609,6 +5857,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 146,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → of_nat m ≡ of_nat n → m ≡ n",
     "names": [
       "native.Int.Defs.of_nat",
@@ -5629,6 +5878,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 149,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → neg_succ m ≡ neg_succ n → m ≡ n",
     "names": [
       "native.Int.Defs.neg_succ",
@@ -5649,6 +5899,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 152,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → of_nat m ≢ neg_succ n",
     "names": [
       "native.Int.Defs.neg_succ",
@@ -5670,6 +5921,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 155,
+    "licence": "Apache-2.0",
     "statement": "𝟘 ≢ 𝟙",
     "names": [
       "std.Logic.≢",
@@ -5690,6 +5942,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 158,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → of_nat (m +ₙ n) ≡ of_nat m + of_nat n",
     "names": [
       "native.Int.Defs.+",
@@ -5712,6 +5965,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 161,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → of_nat (suc n) ≡ of_nat n + 𝟙",
     "names": [
       "native.Int.Defs.+",
@@ -5735,6 +5989,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 164,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → of_nat (m *ₙ n) ≡ of_nat m * of_nat n",
     "names": [
       "native.Int.Defs.*",
@@ -5757,6 +6012,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 167,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → neg_succ n ≡ neg (of_nat n + 𝟙)",
     "names": [
       "native.Int.Defs.+",
@@ -5781,6 +6037,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 171,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → diff a b ≡ of_nat a - of_nat b",
     "names": [
       "native.Int.Defs.-",
@@ -5803,6 +6060,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 174,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : ℕ) → diff a b + diff c d ≡ diff (a +ₙ c) (b +ₙ d)",
     "names": [
       "native.Int.Defs.+",
@@ -5825,6 +6083,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 177,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → neg (diff a b) ≡ diff b a",
     "names": [
       "native.Int.Defs.diff",
@@ -5846,6 +6105,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 180,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : ℕ) → diff a b * diff c d ≡ diff (a *ₙ c +ₙ b *ₙ d) (a *ₙ d +ₙ b *ₙ c)",
     "names": [
       "native.Int.Defs.*",
@@ -5869,6 +6129,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 183,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → diff a b * of_nat c ≡ diff (a *ₙ c) (b *ₙ c)",
     "names": [
       "native.Int.Defs.*",
@@ -5892,6 +6153,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 187,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → nat_abs (of_nat n) ≡ n",
     "names": [
       "native.Int.Defs.nat_abs",
@@ -5913,6 +6175,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 190,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → nat_abs (neg_succ n) ≡ suc n",
     "names": [
       "native.Int.Defs.nat_abs",
@@ -5935,6 +6198,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 193,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → nat_abs (neg a) ≡ nat_abs a",
     "names": [
       "native.Int.Defs.nat_abs",
@@ -5956,6 +6220,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 196,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → nat_abs (a * b) ≡ nat_abs a *ₙ nat_abs b",
     "names": [
       "native.Int.Defs.*",
@@ -5978,6 +6243,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 199,
+    "licence": "Apache-2.0",
     "statement": "{a : ℤ} → nat_abs a ≡ 0 → a ≡ 𝟘",
     "names": [
       "native.Int.Defs.nat_abs",
@@ -5999,6 +6265,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 202,
+    "licence": "Apache-2.0",
     "statement": "{a : ℤ} → a ≢ 𝟘 → 0 <ₙ nat_abs a",
     "names": [
       "Prim.Native.Nat.<",
@@ -6021,6 +6288,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 205,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℤ} → a ≢ 𝟘 → a * b ≡ 𝟘 → b ≡ 𝟘",
     "names": [
       "native.Int.Defs.*",
@@ -6043,6 +6311,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 210,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℤ) → a * b ≡ 𝟘 → (a ≡ 𝟘) ⊎ (b ≡ 𝟘)",
     "names": [
       "native.Int.Defs.*",
@@ -6065,6 +6334,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 216,
+    "licence": "Apache-2.0",
     "statement": "{a b c : ℤ} → a ≢ 𝟘 → a * b ≡ a * c → b ≡ c",
     "names": [
       "native.Int.Defs.*",
@@ -6087,6 +6357,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 221,
+    "licence": "Apache-2.0",
     "statement": "{a b c : ℤ} → c ≢ 𝟘 → a * c ≡ b * c → a ≡ b",
     "names": [
       "native.Int.Defs.*",
@@ -6109,6 +6380,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 225,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) → a ^ 0 ≡ 𝟙",
     "names": [
       "native.Int.Defs.^",
@@ -6130,6 +6402,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 229,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → of_nat (m N.^ n) ≡ of_nat m ^ n",
     "names": [
       "N.^",
@@ -6152,6 +6425,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 233,
+    "licence": "Apache-2.0",
     "statement": "(p m : ℕ) → (neg_of_nat (p *ₙ suc m) ≡ of_nat p * neg_succ m) × (of_nat (p *ₙ suc m) ≡ neg_of_nat p * neg_succ m)",
     "names": [
       "native.Int.Defs.*",
@@ -6178,6 +6452,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 240,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) (n : ℕ) → a ^ suc n ≡ a ^ n * a",
     "names": [
       "native.Int.Defs.*",
@@ -6201,6 +6476,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 249,
+    "licence": "Apache-2.0",
     "statement": "(m j k : ℕ) → n N.% 2 ≡ j → suc n N.% 2 ≡ k → signed k (suc m N.^ suc n) ≡ signed j (suc m N.^ n) * neg_succ m",
     "names": [
       "native.Int.Defs.*",
@@ -6227,6 +6503,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 258,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) (m n : ℕ) → a ^ (m +ₙ n) ≡ a ^ m * a ^ n",
     "names": [
       "native.Int.Defs.*",
@@ -6250,6 +6527,7 @@
     "module": "native.Int.Ring",
     "path": "antt/lib/native/src/Int/Ring.antt",
     "line": 263,
+    "licence": "Apache-2.0",
     "statement": "(a : ℤ) (n : ℕ) → nat_abs (a ^ n) ≡ nat_abs a N.^ n",
     "names": [
       "N.^",
@@ -6273,6 +6551,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 20,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : ℕ) → (diff a b ≡ diff c d) ↔ (a +ₙ d ≡ c +ₙ b)",
     "names": [
       "Prim.Native.Nat.+",
@@ -6295,6 +6574,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 23,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} (s : IsSet A) (f : Diff → A) (h : (x y : Diff) → x ~ y → f x ≡ f y) (a b : ℕ) → lift s f h (diff a b) ≡ f (a, b)",
     "names": [
       "native.Int.Defs.Diff",
@@ -6319,6 +6599,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 33,
+    "licence": "Apache-2.0",
     "statement": "ℤ ≃ Normal ~_normalizer",
     "names": [
       "std.Quot.Lemmas.Normal",
@@ -6340,6 +6621,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (P : ℤ → Type ℓ) (p : (a : ℕ) → P (of_nat a)) (n : (a : ℕ) → P (neg_succ a)) (k : ℕ) → cases {motive = P} p n (of_nat k) ≡ p k",
     "names": [
       "native.Int.Defs.cases",
@@ -6364,6 +6646,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 44,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (P : ℤ → Type ℓ) (p : (a : ℕ) → P (of_nat a)) (n : (a : ℕ) → P (neg_succ a)) (k : ℕ) → cases {motive = P} p n (neg_succ k) ≡ n k",
     "names": [
       "native.Int.Defs.cases",
@@ -6388,6 +6671,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 48,
+    "licence": "Apache-2.0",
     "statement": "(x : ℤ) → succ x ≡ x + 𝟙",
     "names": [
       "native.Int.Defs.+",
@@ -6410,6 +6694,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 51,
+    "licence": "Apache-2.0",
     "statement": "(x : ℤ) → pred x ≡ x - 𝟙",
     "names": [
       "native.Int.Defs.-",
@@ -6432,6 +6717,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 54,
+    "licence": "Apache-2.0",
     "statement": "(x : ℤ) → succ (pred x) ≡ x",
     "names": [
       "native.Int.Defs.pred",
@@ -6453,6 +6739,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 57,
+    "licence": "Apache-2.0",
     "statement": "(x : ℤ) → pred (succ x) ≡ x",
     "names": [
       "native.Int.Defs.pred",
@@ -6474,6 +6761,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 60,
+    "licence": "Apache-2.0",
     "statement": "ℤ ≃ ℤ",
     "names": [
       "native.Int.Defs.ℤ",
@@ -6493,6 +6781,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 80,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (P : ℤ → Type ℓ) (z : P 𝟘) (s : (n : ℕ) → P (of_nat n) → P (succ (of_nat n))) (p : (n : ℕ) → P (neg_of_nat n) → P (pred (neg_of_nat n))) → induction P z s p 𝟘 ≡ z",
     "names": [
       "native.Int.Universal.induction",
@@ -6519,6 +6808,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 84,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (P : ℤ → Type ℓ) (z : P 𝟘) (s : (n : ℕ) → P (of_nat n) → P (succ (of_nat n))) (p : (n : ℕ) → P (neg_of_nat n) → P (pred (neg_of_nat n))) → (n : ℕ) → induction P z s p (succ (of_nat n)) ≡ s n (induction P z s p (of_nat n))",
     "names": [
       "native.Int.Universal.induction",
@@ -6545,6 +6835,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 88,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (P : ℤ → Type ℓ) (z : P 𝟘) (s : (n : ℕ) → P (of_nat n) → P (succ (of_nat n))) (p : (n : ℕ) → P (neg_of_nat n) → P (pred (neg_of_nat n))) → (n : ℕ) → induction P z s p (pred (neg_of_nat n)) ≡ p n (induction P z s p (neg_of_nat n))",
     "names": [
       "native.Int.Universal.induction",
@@ -6571,6 +6862,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 109,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (P : ℤ → Type ℓ) (z : P 𝟘) (s : (x : ℤ) → P x ≃ P (succ x)) → succ_equiv_ind P z s 𝟘 ≡ z",
     "names": [
       "native.Int.Defs.succ",
@@ -6594,6 +6886,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 113,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (P : ℤ → Type ℓ) (z : P 𝟘) (s : (x : ℤ) → P x ≃ P (succ x)) → (x : ℤ) → succ_equiv_ind P z s (succ x) ≡ (s x).0 (succ_equiv_ind P z s x)",
     "names": [
       ".0",
@@ -6618,6 +6911,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 129,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → (x y : G) → x · y · inv y ≡ x",
     "names": [
       "std.Algebra.Group",
@@ -6639,6 +6933,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 132,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → (x y : G) → x · inv y · y ≡ x",
     "names": [
       "std.Algebra.Group",
@@ -6660,6 +6955,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 136,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → (x y z : G) → x · y ≡ z → x ≡ z · inv y",
     "names": [
       "std.Algebra.Group",
@@ -6681,6 +6977,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 140,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → (f : ℕ → G) (h : Additive 𝓖 ◌+ₙ◌ f) → (x : G) (a b : ℕ) → x · f a · f b ≡ x · f b · f a",
     "names": [
       "native.Int.Universal.Additive",
@@ -6704,6 +7001,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 144,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → (f : ℕ → G) (h : Additive 𝓖 ◌+ₙ◌ f) → (x y : Diff) → x ~ y → f x.0 · inv (f x.1) ≡ f y.0 · inv (f y.1)",
     "names": [
       "native.Int.Universal.Additive",
@@ -6730,6 +7028,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 150,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → (f : ℕ → G) (h : Additive 𝓖 ◌+ₙ◌ f) → (a b c d : ℕ) → f a · inv (f b) · (f c · inv (f d)) · f (b +ₙ d) ≡ f (a +ₙ c)",
     "names": [
       "Prim.Native.Nat.+",
@@ -6755,6 +7054,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 163,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → (f : ℕ → G) (h : Additive 𝓖 ◌+ₙ◌ f) → (a b : ℕ) → extend 𝓖 f h (diff a b) ≡ f a · inv (f b)",
     "names": [
       "native.Int.Universal.Additive",
@@ -6781,6 +7081,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 167,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → (f : ℕ → G) (h : Additive 𝓖 ◌+ₙ◌ f) → (n : ℕ) → extend 𝓖 f h (of_nat n) ≡ f n",
     "names": [
       "native.Int.Universal.Additive",
@@ -6805,6 +7106,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 178,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → (f : ℕ → G) (h : Additive 𝓖 ◌+ₙ◌ f) → (g : ℤ → G) → Additive 𝓖 ◌+◌ g → ((n : ℕ) → g (of_nat n) ≡ f n) → (x : ℤ) → g x ≡ extend 𝓖 f h x",
     "names": [
       "native.Int.Universal.Additive",
@@ -6831,6 +7133,7 @@
     "module": "native.Int.Universal",
     "path": "antt/lib/native/src/Int/Universal.antt",
     "line": 185,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {G : Type ℓ} (𝓖 : Group G) → ((g : ℤ → G) × (Additive 𝓖) ◌+◌ g) ≃ ((f : ℕ → G) × (Additive 𝓖) ◌+ₙ◌ f)",
     "names": [
       "native.Int.Universal.Additive",
@@ -6856,6 +7159,7 @@
     "module": "solver_examples.Int",
     "path": "antt/lib/solver/examples/src/Int.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "(a b : Z) → rat (add a b) ≡ rat a Q.+ rat b",
     "names": [
       "Q.+",
@@ -6878,6 +7182,7 @@
     "module": "solver_examples.Int",
     "path": "antt/lib/solver/examples/src/Int.antt",
     "line": 40,
+    "licence": "Apache-2.0",
     "statement": "(a b : Z) → rat (mul a b) ≡ rat a Q.* rat b",
     "names": [
       "Q.*",
@@ -6900,6 +7205,7 @@
     "module": "solver_examples.Int",
     "path": "antt/lib/solver/examples/src/Int.antt",
     "line": 44,
+    "licence": "Apache-2.0",
     "statement": "(a : Z) → rat (neg a) ≡ Q.neg (rat a)",
     "names": [
       "Q.neg",
@@ -6922,6 +7228,7 @@
     "module": "solver_examples.Int",
     "path": "antt/lib/solver/examples/src/Int.antt",
     "line": 48,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → rat (pos n) ≡ Q.nat n",
     "names": [
       "Q.nat",
@@ -6944,6 +7251,7 @@
     "module": "solver_examples.Int",
     "path": "antt/lib/solver/examples/src/Int.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "{a b : Z} → rat a ≡ rat b → a ≡ b",
     "names": [
       "solver.Numbers.Z.Z",
@@ -6964,6 +7272,7 @@
     "module": "solver_examples.Int",
     "path": "antt/lib/solver/examples/src/Int.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "(a b c : Z) → add (add a b) c ≡ add a (add b c)",
     "names": [
       "solver.Numbers.Z.Z",
@@ -6994,6 +7303,7 @@
     "module": "solver_examples.Int",
     "path": "antt/lib/solver/examples/src/Int.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "(a b : Z) → add a b ≡ add b a",
     "names": [
       "solver.Numbers.Z.Z",
@@ -7024,6 +7334,7 @@
     "module": "solver_examples.Int",
     "path": "antt/lib/solver/examples/src/Int.antt",
     "line": 67,
+    "licence": "Apache-2.0",
     "statement": "(a : Z) → add a (pos 0) ≡ a",
     "names": [
       "solver.Numbers.Z.Z",
@@ -7055,6 +7366,7 @@
     "module": "solver_examples.Int",
     "path": "antt/lib/solver/examples/src/Int.antt",
     "line": 70,
+    "licence": "Apache-2.0",
     "statement": "(a : Z) → add a (neg a) ≡ pos 0",
     "names": [
       "solver.Numbers.Z.Z",
@@ -7087,6 +7399,7 @@
     "module": "solver_examples.Int",
     "path": "antt/lib/solver/examples/src/Int.antt",
     "line": 73,
+    "licence": "Apache-2.0",
     "statement": "(a b c : Z) → mul (mul a b) c ≡ mul a (mul b c)",
     "names": [
       "solver.Numbers.Z.Z",
@@ -7117,6 +7430,7 @@
     "module": "solver_examples.Int",
     "path": "antt/lib/solver/examples/src/Int.antt",
     "line": 76,
+    "licence": "Apache-2.0",
     "statement": "(a b : Z) → mul a b ≡ mul b a",
     "names": [
       "solver.Numbers.Z.Z",
@@ -7147,6 +7461,7 @@
     "module": "solver_examples.Int",
     "path": "antt/lib/solver/examples/src/Int.antt",
     "line": 79,
+    "licence": "Apache-2.0",
     "statement": "(a : Z) → mul a (pos 1) ≡ a",
     "names": [
       "solver.Numbers.Z.Z",
@@ -7178,6 +7493,7 @@
     "module": "solver_examples.Int",
     "path": "antt/lib/solver/examples/src/Int.antt",
     "line": 82,
+    "licence": "Apache-2.0",
     "statement": "(a : Z) → mul a (pos 0) ≡ pos 0",
     "names": [
       "solver.Numbers.Z.Z",
@@ -7209,6 +7525,7 @@
     "module": "solver_examples.Int",
     "path": "antt/lib/solver/examples/src/Int.antt",
     "line": 85,
+    "licence": "Apache-2.0",
     "statement": "(a b c : Z) → mul a (add b c) ≡ add (mul a b) (mul a c)",
     "names": [
       "solver.Numbers.Z.Z",
@@ -7240,6 +7557,7 @@
     "module": "solver_examples.Int",
     "path": "antt/lib/solver/examples/src/Int.antt",
     "line": 88,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → pos (suc n) ≡ add (pos n) (pos 1)",
     "names": [
       "solver_examples.Int.add",
@@ -7272,6 +7590,7 @@
     "module": "solver_examples.Int",
     "path": "antt/lib/solver/examples/src/Int.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "(a : Z) → pow a zero ≡ pos 1",
     "names": [
       "solver.Numbers.Z.Z",
@@ -7304,6 +7623,7 @@
     "module": "solver_examples.Int",
     "path": "antt/lib/solver/examples/src/Int.antt",
     "line": 95,
+    "licence": "Apache-2.0",
     "statement": "(a : Z) (n : ℕ) → pow a (suc n) ≡ mul (pow a n) a",
     "names": [
       "solver.Numbers.Z.Z",
@@ -7337,6 +7657,7 @@
     "module": "solver_examples.Int",
     "path": "antt/lib/solver/examples/src/Int.antt",
     "line": 99,
+    "licence": "Apache-2.0",
     "statement": "(a b : Z) → sub a b ≡ add a (neg b)",
     "names": [
       "solver.Numbers.Z.Z",
@@ -7368,7 +7689,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 37,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(k : ℤ) → suc_ℤ (pred_ℤ k) ≡ k",
     "names": [
       "std.Int.pred_ℤ",
@@ -7399,7 +7722,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 42,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(k : ℤ) → pred_ℤ (suc_ℤ k) ≡ k",
     "names": [
       "std.Int.pred_ℤ",
@@ -7430,7 +7755,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 60,
+    "licence": "MIT AND Apache-2.0",
     "statement": "pos (suc (suc zero)) +ℤ negsuc (suc (suc (suc (suc zero)))) ≡ negsuc (suc (suc zero))",
     "names": [
       "+ℤ",
@@ -7453,7 +7780,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 64,
+    "licence": "MIT AND Apache-2.0",
     "statement": "negsuc zero +ℤ pos (suc (suc (suc zero))) ≡ pos (suc (suc zero))",
     "names": [
       "+ℤ",
@@ -7476,7 +7805,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 68,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m k : ℤ) → m +ℤ suc_ℤ k ≡ suc_ℤ (m +ℤ k)",
     "names": [
       "+ℤ",
@@ -7507,7 +7838,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 73,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m k : ℤ) → m +ℤ pred_ℤ k ≡ pred_ℤ (m +ℤ k)",
     "names": [
       "+ℤ",
@@ -7538,7 +7871,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 78,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m k : ℤ) → suc_ℤ m +ℤ k ≡ suc_ℤ (m +ℤ k)",
     "names": [
       "+ℤ",
@@ -7569,7 +7904,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 85,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m k : ℤ) → pred_ℤ m +ℤ k ≡ pred_ℤ (m +ℤ k)",
     "names": [
       "+ℤ",
@@ -7600,7 +7937,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 93,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(k : ℤ) → pos zero +ℤ k ≡ k",
     "names": [
       "+ℤ",
@@ -7632,7 +7971,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 99,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(a b c : ℤ) → (a +ℤ b) +ℤ c ≡ a +ℤ (b +ℤ c)",
     "names": [
       "+ℤ",
@@ -7662,7 +8003,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 106,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(n : ℕ) → pos (suc n) +ℤ negsuc n ≡ pos zero",
     "names": [
       "+ℤ",
@@ -7686,7 +8029,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 113,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(n : ℕ) → negsuc n +ℤ pos (suc n) ≡ pos zero",
     "names": [
       "+ℤ",
@@ -7710,7 +8055,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 120,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(k : ℤ) → k +ℤ neg_ℤ k ≡ pos zero",
     "names": [
       "+ℤ",
@@ -7743,7 +8090,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 125,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(k : ℤ) → neg_ℤ k +ℤ k ≡ pos zero",
     "names": [
       "+ℤ",
@@ -7776,7 +8125,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 130,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m k : ℤ) → m +ℤ k ≡ k +ℤ m",
     "names": [
       "+ℤ",
@@ -7806,7 +8157,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 162,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(k : ℤ) → neg_ℤ (neg_ℤ k) ≡ k",
     "names": [
       "std.Int.neg_ℤ",
@@ -7836,7 +8189,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 167,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(k : ℤ) → neg_ℤ (suc_ℤ k) ≡ pred_ℤ (neg_ℤ k)",
     "names": [
       "std.Int.neg_ℤ",
@@ -7868,7 +8223,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 173,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(k : ℤ) → neg_ℤ (pred_ℤ k) ≡ suc_ℤ (neg_ℤ k)",
     "names": [
       "std.Int.neg_ℤ",
@@ -7900,7 +8257,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 180,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m k : ℤ) → neg_ℤ (m +ℤ k) ≡ neg_ℤ m +ℤ neg_ℤ k",
     "names": [
       "+ℤ",
@@ -7931,7 +8290,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 189,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m k : ℤ) → m +ℤ k -ℤ k ≡ m",
     "names": [
       "+ℤ",
@@ -7962,7 +8323,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 192,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m k : ℤ) → m -ℤ k +ℤ k ≡ m",
     "names": [
       "+ℤ",
@@ -7993,7 +8356,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 196,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m n : ℕ) → pos m +ℤ pos n ≡ pos (m + n)",
     "names": [
       "std.Nat.+",
@@ -8025,7 +8390,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 201,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(n : ℕ) → negsuc n ≡ neg_ℤ (pos n +ℤ one)",
     "names": [
       "+ℤ",
@@ -8059,7 +8426,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 214,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m : ℤ) → m *ℤ one ≡ m",
     "names": [
       "*ℤ",
@@ -8090,7 +8459,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 219,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(k : ℤ) → pos zero *ℤ k ≡ pos zero",
     "names": [
       "*ℤ",
@@ -8122,7 +8493,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 226,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m : ℤ) (n : ℕ) → m *ℤ negsuc n ≡ neg_ℤ (m *ℤ pos (suc n))",
     "names": [
       "*ℤ",
@@ -8157,7 +8530,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 231,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m n : ℕ) → pos m *ℤ pos n ≡ pos (m * n)",
     "names": [
       "std.Nat.*",
@@ -8189,7 +8564,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 236,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m n : ℕ) → pos m *ℤ negsuc n ≡ neg_ℤ (pos (m * suc n))",
     "names": [
       "std.Nat.*",
@@ -8224,7 +8601,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 240,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m k : ℤ) → suc_ℤ m *ℤ k ≡ m *ℤ k +ℤ k",
     "names": [
       "*ℤ",
@@ -8256,7 +8635,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 266,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m k : ℤ) → pred_ℤ m *ℤ k ≡ m *ℤ k -ℤ k",
     "names": [
       "*ℤ",
@@ -8288,7 +8669,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 272,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m k : ℤ) → m *ℤ k ≡ k *ℤ m",
     "names": [
       "*ℤ",
@@ -8318,7 +8701,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 280,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m n : ℕ) → negsuc m *ℤ pos n ≡ neg_ℤ (pos (suc m * n))",
     "names": [
       "std.Nat.*",
@@ -8353,7 +8738,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 287,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m n : ℕ) → negsuc m *ℤ negsuc n ≡ pos (suc m * suc n)",
     "names": [
       "std.Nat.*",
@@ -8387,7 +8774,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 306,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m n : ℕ) → pos m ≢ negsuc n",
     "names": [
       "negsuc",
@@ -8418,7 +8807,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 310,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m n : ℕ) → Dec (m ≡ n) → Dec (pos m ≡ pos n)",
     "names": [
       "Dec",
@@ -8439,7 +8830,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 315,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m n : ℕ) → Dec (m ≡ n) → Dec (negsuc m ≡ negsuc n)",
     "names": [
       "Dec",
@@ -8460,7 +8853,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 327,
+    "licence": "MIT AND Apache-2.0",
     "statement": "IsSet ℤ",
     "names": [
       "IsSet",
@@ -8489,7 +8884,9 @@
     "area": "Int",
     "module": "std.Int",
     "path": "antt/lib/src/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Int.antt",
     "line": 336,
+    "licence": "MIT AND Apache-2.0",
     "statement": "(m : ℤ) (n : ℕ) → pow m (suc n) ≡ m *ℤ pow m n",
     "names": [
       "*ℤ",

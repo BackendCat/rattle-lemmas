@@ -5,7 +5,9 @@
     "area": "Sum",
     "module": "std.Sum",
     "path": "antt/lib/src/Sum.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Sum.antt",
     "line": 53,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'} → (x : A ⊎ B) → Path (A ⊎ B) (⊎_swap (⊎_swap x)) x",
     "names": [
       "std.Path.Path",
@@ -35,7 +37,9 @@
     "area": "Sum",
     "module": "std.Sum",
     "path": "antt/lib/src/Sum.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Sum.antt",
     "line": 74,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'} → (x y : A ⊎ B) → code x y → x ≡ y",
     "names": [
       "code",
@@ -55,7 +59,9 @@
     "area": "Sum",
     "module": "std.Sum",
     "path": "antt/lib/src/Sum.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Sum.antt",
     "line": 81,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'} → (x y : A ⊎ B) (p : x ≡ y) → decode x y (encode x y p) ≡ p",
     "names": [
       "decode",
@@ -76,7 +82,9 @@
     "area": "Sum",
     "module": "std.Sum",
     "path": "antt/lib/src/Sum.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Sum.antt",
     "line": 85,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'} → (x : A ⊎ B) → decode x x (encode x x refl) ≡ refl",
     "names": [
       "decode",
@@ -98,7 +106,9 @@
     "area": "Sum",
     "module": "std.Sum",
     "path": "antt/lib/src/Sum.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Sum.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'} → (a a' : A) → Path (A ⊎ B) (inl a) (inl a') → a ≡ a'",
     "names": [
       "std.Path.Path",
@@ -129,7 +139,9 @@
     "area": "Sum",
     "module": "std.Sum",
     "path": "antt/lib/src/Sum.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Sum.antt",
     "line": 95,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'} → (b b' : B) → Path (A ⊎ B) (inr b) (inr b') → b ≡ b'",
     "names": [
       "std.Path.Path",
@@ -160,7 +172,9 @@
     "area": "Sum",
     "module": "std.Sum",
     "path": "antt/lib/src/Sum.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Sum.antt",
     "line": 99,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'} → {a : A} {b : B} → ¬ Path (A ⊎ B) (inl a) (inr b)",
     "names": [
       "std.Path.Path",
@@ -192,7 +206,9 @@
     "area": "Sum",
     "module": "std.Sum",
     "path": "antt/lib/src/Sum.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Sum.antt",
     "line": 103,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'} → {a : A} {b : B} → ¬ Path (A ⊎ B) (inr b) (inl a)",
     "names": [
       "std.Path.Path",
@@ -224,7 +240,9 @@
     "area": "Sum",
     "module": "std.Sum",
     "path": "antt/lib/src/Sum.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Sum.antt",
     "line": 107,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'} → IsSet A → IsSet B → (x y : A ⊎ B) → IsProp (code x y)",
     "names": [
       "IsProp",
@@ -245,7 +263,9 @@
     "area": "Sum",
     "module": "std.Sum",
     "path": "antt/lib/src/Sum.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Sum.antt",
     "line": 115,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'} → IsSet A → IsSet B → IsSet (A ⊎ B)",
     "names": [
       "IsSet",
@@ -274,7 +294,9 @@
     "area": "Sum",
     "module": "std.Sum",
     "path": "antt/lib/src/Sum.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Sum.antt",
     "line": 126,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'} → Dec (a ≡ a') → Dec (Path (A ⊎ B) (inl a) (inl a'))",
     "names": [
       "Dec",
@@ -298,7 +320,9 @@
     "area": "Sum",
     "module": "std.Sum",
     "path": "antt/lib/src/Sum.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Sum.antt",
     "line": 133,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'} → Dec (b ≡ b') → Dec (Path (A ⊎ B) (inr b) (inr b'))",
     "names": [
       "Dec",
@@ -322,7 +346,9 @@
     "area": "Sum",
     "module": "std.Sum",
     "path": "antt/lib/src/Sum.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Sum.antt",
     "line": 159,
+    "licence": "Apache-2.0",
     "statement": "{ℓ₁ ℓ₂ ℓ₃ ℓ₄ κ κ'} {A : Type ℓ₁} {B : Type ℓ₂} {C : Type ℓ₃} {D : Type ℓ₄} (r : A → C → Type κ) (s : B → D → Type κ') → {a : A} {c : C} → LiftRel r s (inl a) (inl c) ↔ r a c",
     "names": [
       "std.Sum.LiftRel",
@@ -352,7 +378,9 @@
     "area": "Sum",
     "module": "std.Sum",
     "path": "antt/lib/src/Sum.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Sum.antt",
     "line": 163,
+    "licence": "Apache-2.0",
     "statement": "{ℓ₁ ℓ₂ ℓ₃ ℓ₄ κ κ'} {A : Type ℓ₁} {B : Type ℓ₂} {C : Type ℓ₃} {D : Type ℓ₄} (r : A → C → Type κ) (s : B → D → Type κ') → (a : A) (d : D) → ¬ LiftRel r s (inl a) (inr d)",
     "names": [
       "std.Sum.LiftRel",
@@ -383,7 +411,9 @@
     "area": "Sum",
     "module": "std.Sum",
     "path": "antt/lib/src/Sum.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Sum.antt",
     "line": 167,
+    "licence": "Apache-2.0",
     "statement": "{ℓ₁ ℓ₂ ℓ₃ ℓ₄ κ κ'} {A : Type ℓ₁} {B : Type ℓ₂} {C : Type ℓ₃} {D : Type ℓ₄} (r : A → C → Type κ) (s : B → D → Type κ') → (b : B) (c : C) → ¬ LiftRel r s (inr b) (inl c)",
     "names": [
       "std.Sum.LiftRel",
@@ -414,7 +444,9 @@
     "area": "Sum",
     "module": "std.Sum",
     "path": "antt/lib/src/Sum.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Sum.antt",
     "line": 171,
+    "licence": "Apache-2.0",
     "statement": "{ℓ₁ ℓ₂ ℓ₃ ℓ₄ κ κ'} {A : Type ℓ₁} {B : Type ℓ₂} {C : Type ℓ₃} {D : Type ℓ₄} (r : A → C → Type κ) (s : B → D → Type κ') → {b : B} {d : D} → LiftRel r s (inr b) (inr d) ↔ s b d",
     "names": [
       "std.Sum.LiftRel",

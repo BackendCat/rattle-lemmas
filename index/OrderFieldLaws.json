@@ -6,6 +6,7 @@
     "module": "solver.OrderFieldLaws",
     "path": "antt/lib/solver/src/OrderFieldLaws.antt",
     "line": 26,
+    "licence": "Apache-2.0",
     "statement": "{x : R} → 𝟘 < x → 𝟘 < recip x",
     "names": [
       "<",
@@ -37,6 +38,7 @@
     "module": "solver.OrderFieldLaws",
     "path": "antt/lib/solver/src/OrderFieldLaws.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "{x : R} → 𝟘 ≤ x → 𝟘 ≤ recip x",
     "names": [
       "R",
@@ -68,6 +70,7 @@
     "module": "solver.OrderFieldLaws",
     "path": "antt/lib/solver/src/OrderFieldLaws.antt",
     "line": 37,
+    "licence": "Apache-2.0",
     "statement": "{x : R} → x ≢ 𝟘 → recip x ≢ 𝟘",
     "names": [
       "R",
@@ -99,6 +102,7 @@
     "module": "solver.OrderFieldLaws",
     "path": "antt/lib/solver/src/OrderFieldLaws.antt",
     "line": 40,
+    "licence": "Apache-2.0",
     "statement": "{x y : R} → 𝟘 < x → 𝟘 < y → 𝟘 < x / y",
     "names": [
       "/",
@@ -130,6 +134,7 @@
     "module": "solver.OrderFieldLaws",
     "path": "antt/lib/solver/src/OrderFieldLaws.antt",
     "line": 43,
+    "licence": "Apache-2.0",
     "statement": "{x y : R} → 𝟘 ≤ x → 𝟘 ≤ y → 𝟘 ≤ x / y",
     "names": [
       "/",
@@ -161,6 +166,7 @@
     "module": "solver.OrderFieldLaws",
     "path": "antt/lib/solver/src/OrderFieldLaws.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "{x y : R} → x ≢ 𝟘 → y ≢ 𝟘 → x / y ≢ 𝟘",
     "names": [
       "/",
@@ -192,6 +198,7 @@
     "module": "solver.OrderFieldLaws",
     "path": "antt/lib/solver/src/OrderFieldLaws.antt",
     "line": 53,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → 𝟘 < x → x * (recip x * recip y) ≡ recip y",
     "names": [
       "*",
@@ -215,6 +222,7 @@
     "module": "solver.OrderFieldLaws",
     "path": "antt/lib/solver/src/OrderFieldLaws.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → 𝟘 < y → y * (recip x * recip y) ≡ recip x",
     "names": [
       "*",
@@ -238,6 +246,7 @@
     "module": "solver.OrderFieldLaws",
     "path": "antt/lib/solver/src/OrderFieldLaws.antt",
     "line": 63,
+    "licence": "Apache-2.0",
     "statement": "{a b : R} → b ≤ a → 𝟘 < b → recip a ≤ recip b",
     "names": [
       "<",
@@ -270,6 +279,7 @@
     "module": "solver.OrderFieldLaws",
     "path": "antt/lib/solver/src/OrderFieldLaws.antt",
     "line": 69,
+    "licence": "Apache-2.0",
     "statement": "{a b : R} → b < a → 𝟘 < b → recip a < recip b",
     "names": [
       "<",
@@ -301,6 +311,7 @@
     "module": "solver.OrderFieldLaws",
     "path": "antt/lib/solver/src/OrderFieldLaws.antt",
     "line": 75,
+    "licence": "Apache-2.0",
     "statement": "{a b c : R} → a ≤ b → 𝟘 ≤ c → a / c ≤ b / c",
     "names": [
       "/",
@@ -332,6 +343,7 @@
     "module": "solver.OrderFieldLaws",
     "path": "antt/lib/solver/src/OrderFieldLaws.antt",
     "line": 79,
+    "licence": "Apache-2.0",
     "statement": "{a b c : R} → a < b → 𝟘 < c → a / c < b / c",
     "names": [
       "/",
@@ -363,6 +375,7 @@
     "module": "solver.OrderFieldLaws",
     "path": "antt/lib/solver/src/OrderFieldLaws.antt",
     "line": 83,
+    "licence": "Apache-2.0",
     "statement": "{a b c : R} → c ≤ b → 𝟘 ≤ a → 𝟘 < c → a / b ≤ a / c",
     "names": [
       "/",
@@ -395,6 +408,7 @@
     "module": "solver.OrderFieldLaws",
     "path": "antt/lib/solver/src/OrderFieldLaws.antt",
     "line": 87,
+    "licence": "Apache-2.0",
     "statement": "{a b c : R} → c < b → 𝟘 < a → 𝟘 < c → a / b < a / c",
     "names": [
       "/",
@@ -426,6 +440,7 @@
     "module": "solver.OrderFieldLaws",
     "path": "antt/lib/solver/src/OrderFieldLaws.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : R} → a ≤ c → d ≤ b → 𝟘 ≤ c → 𝟘 < d → a / b ≤ c / d",
     "names": [
       "/",

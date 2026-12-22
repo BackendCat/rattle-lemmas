@@ -6,6 +6,7 @@
     "module": "solver.Ring",
     "path": "antt/lib/solver/src/Ring.antt",
     "line": 69,
+    "licence": "Apache-2.0",
     "statement": "(σ : List ℕ) (a : NatExpr) → exps σ (norm_nat a) ≡ run_nat σ a",
     "names": [
       "std.List.List",
@@ -40,6 +41,7 @@
     "module": "solver.Ring",
     "path": "antt/lib/solver/src/Ring.antt",
     "line": 152,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (T : Setting R) → (ρ : List R) (σ : List ℕ) → value T.φ ρ σ (Poly.constant T.K T.K.one) ≡ T.S.𝟙",
     "names": [
       "std.List.List",
@@ -63,6 +65,7 @@
     "module": "solver.Ring",
     "path": "antt/lib/solver/src/Ring.antt",
     "line": 155,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (T : Setting R) → (ρ : List R) (σ : List ℕ) (a : CastExpr) → value T.φ ρ σ (norm_cast T a) ≡ T.S.nat (run_cast σ a)",
     "names": [
       "solver.Ring.CastExpr",
@@ -88,6 +91,7 @@
     "module": "solver.Ring",
     "path": "antt/lib/solver/src/Ring.antt",
     "line": 176,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (T : Setting R) → (ρ : List R) (σ : List ℕ) (a : Expr) → value T.φ ρ σ (norm T a) ≡ run T ρ σ a",
     "names": [
       "solver.Ring.Expr",
@@ -123,6 +127,7 @@
     "module": "solver.Ring",
     "path": "antt/lib/solver/src/Ring.antt",
     "line": 217,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (T : Setting R) → (ρ : List R) (σ : List ℕ) (p q : Poly T.C) → Alike T p q → value T.φ ρ σ p ≡ value T.φ ρ σ q",
     "names": [
       "solver.Ring.Alike",
@@ -157,6 +162,7 @@
     "module": "solver.Ring",
     "path": "antt/lib/solver/src/Ring.antt",
     "line": 223,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (T : Setting R) → IsEq (Poly.order_poly T.K (Poly.tidy T.K p) (Poly.tidy T.K q)) → value T.φ ρ σ p ≡ value T.φ ρ σ q",
     "names": [
       "solver.Algebra.IsEq",
@@ -184,6 +190,7 @@
     "module": "solver.Ring",
     "path": "antt/lib/solver/src/Ring.antt",
     "line": 241,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {R : Type ℓ} ⦃T : Setting R⦄ {s t : R} (q : Read T s t) → Alike T (norm T q.2) (norm T q.3) → s ≡ t",
     "names": [
       "solver.Ring.Alike",

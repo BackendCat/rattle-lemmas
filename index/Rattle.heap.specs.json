@@ -6,6 +6,7 @@
     "module": "Rattle.heap.specs.Label",
     "path": "rattle/library/heap/specs/Label.antt",
     "line": 76,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (a m n : ℕ) (α β : Lifetime) (σ τ : Token) → σ.lifetime ⊑ α → τ.lifetime ⊑ β → Update borrow_world (fractured_loan α (lent_under a m) ∗ fractured_loan β (lent_under a n) ∗ alive σ ∗ alive τ) (truth (m ≡ n))",
     "names": [
       "RattleOwnership.Lifetime.Lifetime",
@@ -37,6 +38,7 @@
     "module": "Rattle.heap.specs.Label",
     "path": "rattle/library/heap/specs/Label.antt",
     "line": 128,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (a m n : ℕ) → Update borrow_world (fractured [] (lent_under a m) ∗ fractured [] (lent_under a n)) (truth (m ≡ n))",
     "names": [
       "RattleAssertions.Assertion.Resources",
@@ -64,6 +66,7 @@
     "module": "Rattle.heap.specs.Label",
     "path": "rattle/library/heap/specs/Label.antt",
     "line": 163,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (s : StaticId) → (G : Assertion) (m n : ℕ) → Update (world G) (mean (labeled s m) ∗ mean (labeled s n)) (truth (m ≡ n))",
     "names": [
       "RattleAssertions.Assertion.Assertion",

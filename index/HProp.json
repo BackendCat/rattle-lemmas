@@ -5,7 +5,9 @@
     "area": "HProp",
     "module": "std.HProp",
     "path": "antt/lib/src/HProp.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HProp.antt",
     "line": 22,
+    "licence": "MIT",
     "statement": "{ℓ} → {A : Type ℓ} → IsProp (IsProp A)",
     "names": [
       "IsProp"
@@ -33,7 +35,9 @@
     "area": "HProp",
     "module": "std.HProp",
     "path": "antt/lib/src/HProp.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HProp.antt",
     "line": 25,
+    "licence": "MIT",
     "statement": "{ℓ} → {A : Type ℓ} → IsProp (IsSet A)",
     "names": [
       "IsProp",
@@ -62,7 +66,9 @@
     "area": "HProp",
     "module": "std.HProp",
     "path": "antt/lib/src/HProp.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HProp.antt",
     "line": 35,
+    "licence": "MIT",
     "statement": "{ℓ} {A B : Type ℓ} (pA : IsProp A) (pB : IsProp B) (f : A → B) (g : B → A) → A ≡ B",
     "names": [
       "IsProp",
@@ -91,7 +97,9 @@
     "area": "HProp",
     "module": "std.HProp",
     "path": "antt/lib/src/HProp.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HProp.antt",
     "line": 43,
+    "licence": "MIT",
     "statement": "{ℓ} → (P Q : HProp {ℓ}) → (P.0 → Q.0) → (Q.0 → P.0) → P ≡ Q",
     "names": [
       "HProp",
@@ -120,7 +128,9 @@
     "area": "HProp",
     "module": "std.HProp",
     "path": "antt/lib/src/HProp.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HProp.antt",
     "line": 46,
+    "licence": "MIT",
     "statement": "{ℓ} → (P Q : HProp {ℓ}) → (P.0 ↔ Q.0) → P ≡ Q",
     "names": [
       "HProp",
@@ -150,7 +160,9 @@
     "area": "HProp",
     "module": "std.HProp",
     "path": "antt/lib/src/HProp.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HProp.antt",
     "line": 54,
+    "licence": "MIT",
     "statement": "{ℓ} → (P Q : HProp {ℓ}) → P ≡ Q → P.0 ↔ Q.0",
     "names": [
       "HProp",
@@ -170,7 +182,9 @@
     "area": "HProp",
     "module": "std.HProp",
     "path": "antt/lib/src/HProp.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HProp.antt",
     "line": 57,
+    "licence": "MIT",
     "statement": "{ℓ} → (P Q : HProp {ℓ}) → P ≡ Q → P ≡ Q",
     "names": [
       "HProp",
@@ -199,7 +213,9 @@
     "area": "HProp",
     "module": "std.HProp",
     "path": "antt/lib/src/HProp.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/HProp.antt",
     "line": 65,
+    "licence": "MIT",
     "statement": "{ℓ} → IsSet (HProp {ℓ})",
     "names": [
       "HProp",

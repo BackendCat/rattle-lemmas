@@ -6,6 +6,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 34,
+    "licence": "Apache-2.0",
     "statement": "(I : Type 0) → {ℓ} → (X : I → Type ℓ) (n : List I) (v : Row I X n) → over I X X (λ i x. x) n v ≡ v",
     "names": [
       "std.List.List",
@@ -37,6 +38,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 38,
+    "licence": "Apache-2.0",
     "statement": "(I : Type 0) → {ℓ κ μ} → (X : I → Type ℓ) (Y : I → Type κ) (Z : I → Type μ) (h : (i : I) → X i → Y i) (k : (i : I) → Y i → Z i) (n : List I) (v : Row I X n) → over I Y Z k n (over I X Y h n v) ≡ over I X Z (λ i x. k i (h i x)) n v",
     "names": [
       "std.List.List",
@@ -68,6 +70,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "(I : Type 0) → {ℓ κ} → (X : I → Type ℓ) (Y : I → Type κ) (h : (i : I) → X i → Y i) (n : List I) (v w : Row I X n) → All I X (λ i x. (y : X i) → h i x ≡ h i y → x ≡ y) n v → over I X Y h n v ≡ over I X Y h n w → v ≡ w",
     "names": [
       "All",
@@ -100,6 +103,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 63,
+    "licence": "Apache-2.0",
     "statement": "(I : Type 0) → {ℓ κ} → (X : I → Type κ) (n : List I) (v : Row I X n) → tabulate {ℓ, κ} I X n (nth I X n v) ≡ v",
     "names": [
       "std.List.List",
@@ -132,6 +136,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 68,
+    "licence": "Apache-2.0",
     "statement": "(I : Type 0) → {ℓ κ μ} → (X : I → Type κ) (Y : I → Type μ) (h : (i : I) → X i → Y i) (n : List I) (k : (i : I) → At {ℓ} I n i → X i) → over I X Y h n (tabulate I X n k) ≡ tabulate I Y n λ i p. h i (k i p)",
     "names": [
       "At",
@@ -164,6 +169,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 82,
+    "licence": "Apache-2.0",
     "statement": "(I : Type 0) → {ℓ κ μ} → (X : I → Type κ) (P : (i : I) → X i → Type μ) (n : List I) (v : Row I X n) → ((i : I) (p : At {ℓ} I n i) → P i (nth I X n v i p)) → All I X P n v",
     "names": [
       "All",
@@ -196,6 +202,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 88,
+    "licence": "Apache-2.0",
     "statement": "(I : Type 0) → {ℓ κ μ} → (X : I → Type ℓ) (P : (i : I) → X i → Type κ) (Q : (i : I) → X i → Type μ) → ((i : I) (x : X i) → P i x → Q i x) → (n : List I) (v : Row I X n) → All I X P n v → All I X Q n v",
     "names": [
       "All",
@@ -226,6 +233,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 102,
+    "licence": "Apache-2.0",
     "statement": "(I : Type 0) → {ℓ κ} → (X : I → Type ℓ) (P : (i : I) → X i → Type κ) (n : List I) (v : Row I X n) (a : All I X P n v) → over I (λ i. (x : X i) × P i x) X (λ i e. e.0) n (proved I X P n v a) ≡ v",
     "names": [
       "All",
@@ -260,6 +268,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 138,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (x : f.Of X) → build I f X (f.shape X x) (children I f X x) ≡ x",
     "names": [
       "Sorted",
@@ -291,6 +300,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 141,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (a : f.Shape) (v : Row I X (arity I f a)) → ◌≡◌ {A = (b : f.Shape) × Row I X (arity I f b)} (f.shape X (build I f X a v), children I f X (build I f X a v)) (a, v)",
     "names": [
       "A",
@@ -326,6 +336,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 147,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (a : f.Shape) (v : Row I X (arity I f a)) → f.map X Y h (build I f X a v) ≡ build I f Y a (over I X Y h (arity I f a) v)",
     "names": [
       "Row",
@@ -359,6 +370,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 151,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (x : f.Of X) → f.map X Y h x ≡ build I f Y (f.shape X x) (over I X Y h (arity I f (f.shape X x)) (children I f X x))",
     "names": [
       "Sorted",
@@ -392,6 +404,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 156,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (x : f.Of X) → f.shape Y (f.map X Y h x) ≡ f.shape X x",
     "names": [
       "Sorted",
@@ -421,6 +434,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 161,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (x : f.Of X) → f.map X X (λ i y. y) x ≡ x",
     "names": [
       "Sorted",
@@ -450,6 +464,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 167,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X Y Z : I → Type ℓ) (h : (i : I) → X i → Y i) (k : (i : I) → Y i → Z i) (x : f.Of X) → f.map Y Z k (f.map X Y h x) ≡ f.map X Z (λ i y. k i (h i y)) x",
     "names": [
       "Sorted",
@@ -479,6 +494,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 176,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X C : I → Type ℓ) (c : (i : I) → X i → C i) (a b : f.Shape) (v : Row I X (arity I f a)) (w : Row I X (arity I f b)) → All I X (λ i x. (y : X i) → c i x ≡ c i y → x ≡ y) (arity I f a) v → build I f C a (over I X C c (arity I f a) v) ≡ build I f C b (over I X C c (arity I f b) w) → ◌≡◌ {A = (s : f.Shape) × Row I X (arity I f s)} (a, v) (b, w)",
     "names": [
       "A",
@@ -516,6 +532,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 198,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (a : f.Shape) (v : Row I X (arity I f a)) → f.map (At I (arity I f a)) X (nth I X (arity I f a) v) (positions I f a) ≡ build I f X a v",
     "names": [
       "At",
@@ -551,6 +568,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 207,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (P : (i : I) → X i → Type ℓ) (a : f.Shape) (v : Row I X (arity I f a)) → All I X P (arity I f a) v → (y : f.Of λ i. (x : X i) × P i x) × (f.map (λ i. (x : X i) × P i x) X (λ i e. e.0) y ≡ build I f X a v)",
     "names": [
       "All",
@@ -585,6 +603,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 216,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (f : Sorted {ℓ} I) → (X : I → Type ℓ) (P : (i : I) → X i → Type ℓ) (x : f.Of X) → All I X P (arity I f (f.shape X x)) (children I f X x) → (y : f.Of λ i. (z : X i) × P i z) × (f.map (λ i. (z : X i) × P i z) X (λ i e. e.0) y ≡ x)",
     "names": [
       "All",
@@ -618,6 +637,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 258,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X : I → Type ℓ) (p : f.Of X × g.Of X) (n : List I) (t : Row I X n) → pair_then I f g X (g.shape X p.1) n ( f.get X (f.shape X p.0) (g.count (g.shape X p.1) n) (f.put X p.0 (g.count (g.shape X p.1) n) (g.put X p.1 n t))) ≡ (p, t)",
     "names": [
       "std.List.List",
@@ -651,6 +671,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 276,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X : I → Type ℓ) (a : f.Shape) (b : g.Shape) (n : List I) (v : Row I X (f.count a (g.count b n))) → let r : f.Of X × Row I X (g.count b n) = f.get X a (g.count b n) v in (pair_under I f g) X n r.0 (g.shape X (g.get X b n r.1).0, g.put X (g.get X b n r.1).0 n (g.get X b n r.1).1) ≡ ((a, b), v)",
     "names": [
       ".0",
@@ -691,6 +712,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 288,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (a : f.Shape) (b : g.Shape) (n : List I) (v : Row I X (f.count a (g.count b n))) → let r : (f.Of X × g.Of X) × Row I X n = (pair_then I f g) X b n (f.get X a (g.count b n) v) in (pair_then I f g) Y b n (f.get Y a (g.count b n) (over I X Y h (f.count a (g.count b n)) v)) ≡ ((f.map X Y h r.0.0, g.map X Y h r.0.1), over I X Y h n r.1)",
     "names": [
       "std.List.List",
@@ -731,6 +753,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 337,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X : I → Type ℓ) (x : f.Of X ⊎ g.Of X) (n : List I) (t : Row I X n) → or_get I f g X (or_shape I f g X x) n (or_put I f g X x n t) ≡ (x, t)",
     "names": [
       "std.List.List",
@@ -766,6 +789,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 342,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X : I → Type ℓ) (a : f.Shape ⊎ g.Shape) (n : List I) (v : Row I X (or_count I f g a n)) → ◌≡◌ {A = (b : f.Shape ⊎ g.Shape) × Row I X (or_count I f g b n)} (or_shape I f g X (or_get I f g X a n v).0, or_put I f g X (or_get I f g X a n v).0 n (or_get I f g X a n v).1) (a, v)",
     "names": [
       ".0",
@@ -806,6 +830,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 350,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (f g : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (a : f.Shape ⊎ g.Shape) (n : List I) (v : Row I X (or_count I f g a n)) → or_get I f g Y a n (over I X Y h (or_count I f g a n) v) ≡ (or_map I f g X Y h (or_get I f g X a n v).0, over I X Y h n (or_get I f g X a n v).1)",
     "names": [
       ".0",
@@ -844,6 +869,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 426,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (g : Sorted {ℓ} I) → (X : I → Type ℓ) (m : Count) (ys : One.Row (g.Of X) m) (n : List I) (t : Row I X n) → row_get I g X m (One.over (g.shape X) m ys) n (row_put I g X m ys n t) ≡ (ys, t)",
     "names": [
       "std.Former.Count",
@@ -880,6 +906,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 441,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (g : Sorted {ℓ} I) → (X : I → Type ℓ) (m : Count) (as' : One.Row g.Shape m) (n : List I) (v : Row I X (row_count I g m as' n)) → ◌≡◌ {A = (b : One.Row g.Shape m) × Row I X (row_count I g m b n)} (One.over (g.shape X) m (row_get I g X m as' n v).0, row_put I g X m (row_get I g X m as' n v).0 n (row_get I g X m as' n v).1) (as', v)",
     "names": [
       ".0",
@@ -921,6 +948,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 455,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (g : Sorted {ℓ} I) → (X Y : I → Type ℓ) (h : (i : I) → X i → Y i) (m : Count) (as' : One.Row g.Shape m) (n : List I) (v : Row I X (row_count I g m as' n)) → row_get I g Y m as' n (over I X Y h (row_count I g m as' n) v) ≡ (One.over (g.map X Y h) m (row_get I g X m as' n v).0, over I X Y h n (row_get I g X m as' n v).1)",
     "names": [
       ".0",
@@ -960,6 +988,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 613,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) → (n : List I) (v : Row I (Mu I s) n) → to_row I s n (of_row I s n v) ≡ v",
     "names": [
       "std.List.List",
@@ -994,6 +1023,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 617,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) → (n : List I) (k : Mus I s n) → of_row I s n (to_row I s n k) ≡ k",
     "names": [
       "std.List.List",
@@ -1027,6 +1057,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 637,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) → {κ} (A : I → Type κ) (step : (i : I) (a : (s i).Shape) → Row I (Mu I s) ((s i).count a []) → Row I A ((s i).count a []) → A i) → (n : List I) (v : Row I (Mu I s) n) → runs I s A step n (of_row I s n v) ≡ over I (Mu I s) A (run I s A step) n v",
     "names": [
       ".Shape",
@@ -1055,6 +1086,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 660,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (i : I) (x : (b i).Of (Mu I s)) → out I s b i (roll I s b i x) ≡ x",
     "names": [
       ".Of",
@@ -1089,6 +1121,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 667,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (i : I) (t : Mu I s i) → roll I s b i (out I s b i t) ≡ t",
     "names": [
       "Body",
@@ -1122,6 +1155,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 674,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (i : I) (x : (b i).Of (Mu I s)) → shape_of I s i (roll I s b i x) ≡ (b i).shape (Mu I s) x",
     "names": [
       ".Of",
@@ -1157,6 +1191,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 679,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (i : I) (t : Mu I s i) → (b i).shape (Mu I s) (out I s b i t) ≡ shape_of I s i t",
     "names": [
       ".shape",
@@ -1191,6 +1226,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 687,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → {κ} (A : I → Type κ) (step : (i : I) (a : (s i).Shape) → Row I (Mu I s) ((s i).count a []) → Row I A ((s i).count a []) → A i) → (i : I) (x : (b i).Of (Mu I s)) → rec I s A step i (roll I s b i x) ≡ step i ((b i).shape (Mu I s) x) (children I (at I s b i) (Mu I s) x) (over I (Mu I s) A (rec I s A step) _ (children I (at I s b i) (Mu I s) x))",
     "names": [
       ".Of",
@@ -1232,6 +1268,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 713,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → {κ} (P : (i : I) → Mu I s i → Type κ) (step : (i : I) (x : (b i).Of (Mu I s)) → All I (Mu I s) P _ (children I (at I s b i) (Mu I s) x) → P i (roll I s b i x)) → (n : List I) (k : Mus I s n) → All I (Mu I s) P n (to_row I s n k)",
     "names": [
       ".Of",
@@ -1270,6 +1307,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 721,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (A : I → Type ℓ) (alg : (i : I) → (b i).Of A → A i) → (i : I) (x : (b i).Of (Mu I s)) → fold I s b A alg i (roll I s b i x) ≡ alg i ((b i).map (Mu I s) A (fold I s b A alg) x)",
     "names": [
       ".Of",
@@ -1305,6 +1343,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 728,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (A : I → Type ℓ) (alg : (i : I) → (b i).Of A → A i) → (h k : (i : I) → Mu I s i → A i) (n : List I) (v : Row I (Mu I s) n) → All I (Mu I s) (λ i t. h i t ≡ k i t) n v → over I (Mu I s) A h n v ≡ over I (Mu I s) A k n v",
     "names": [
       ".Of",
@@ -1331,6 +1370,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 734,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (A : I → Type ℓ) (alg : (i : I) → (b i).Of A → A i) → (h : (i : I) → Mu I s i → A i) → ((i : I) (x : (b i).Of (Mu I s)) → h i (roll I s b i x) ≡ alg i ((b i).map (Mu I s) A h x)) → (i : I) (t : Mu I s i) → h i t ≡ fold I s b A alg i t",
     "names": [
       ".Of",
@@ -1366,6 +1406,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 752,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (A : I → Type ℓ) (alg : (i : I) → (b i).Of (λ j. Mu I s j × A j) → A i) → (h : (i : I) → Mu I s i → A i) (n : List I) (v : Row I (Mu I s) n) → beside I s A n v (over I (Mu I s) A h n v) ≡ over I (Mu I s) (λ j. Mu I s j × A j) (λ i t. (t, h i t)) n v",
     "names": [
       ".Of",
@@ -1393,6 +1434,7 @@
     "module": "std.Sorted",
     "path": "antt/lib/src/Sorted.antt",
     "line": 758,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (I : Type 0) (s : I → Sig {ℓ} I) (b : (i : I) → Body I (s i)) → (A : I → Type ℓ) (alg : (i : I) → (b i).Of (λ j. Mu I s j × A j) → A i) → (i : I) (x : (b i).Of (Mu I s)) → para I s b A alg i (roll I s b i x) ≡ alg i ((b i).map (Mu I s) (λ j. Mu I s j × A j) (λ j t. (t, para I s b A alg j t)) x)",
     "names": [
       ".Of",

@@ -6,6 +6,7 @@
     "module": "solver.SemifieldLaws",
     "path": "antt/lib/solver/src/SemifieldLaws.antt",
     "line": 18,
+    "licence": "Apache-2.0",
     "statement": "recip 𝟙 ≡ 𝟙",
     "names": [
       "recip",
@@ -36,6 +37,7 @@
     "module": "solver.SemifieldLaws",
     "path": "antt/lib/solver/src/SemifieldLaws.antt",
     "line": 26,
+    "licence": "Apache-2.0",
     "statement": "(x : R) (n : ℕ) → recip (x ^ n) ≡ recip x ^ n",
     "names": [
       "R",
@@ -68,6 +70,7 @@
     "module": "solver.SemifieldLaws",
     "path": "antt/lib/solver/src/SemifieldLaws.antt",
     "line": 34,
+    "licence": "Apache-2.0",
     "statement": "(x : R) → x ≢ 𝟘 → recip x * x ≡ 𝟙",
     "names": [
       "*",
@@ -102,6 +105,7 @@
     "module": "solver.SemifieldLaws",
     "path": "antt/lib/solver/src/SemifieldLaws.antt",
     "line": 37,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → y ≢ 𝟘 → x * y * recip y ≡ x",
     "names": [
       "*",
@@ -135,6 +139,7 @@
     "module": "solver.SemifieldLaws",
     "path": "antt/lib/solver/src/SemifieldLaws.antt",
     "line": 40,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → y ≢ 𝟘 → x * recip y * y ≡ x",
     "names": [
       "*",
@@ -168,6 +173,7 @@
     "module": "solver.SemifieldLaws",
     "path": "antt/lib/solver/src/SemifieldLaws.antt",
     "line": 43,
+    "licence": "Apache-2.0",
     "statement": "(x y z : R) → z ≢ 𝟘 → x * z * recip (y * z) ≡ x * recip y",
     "names": [
       "*",
@@ -201,6 +207,7 @@
     "module": "solver.SemifieldLaws",
     "path": "antt/lib/solver/src/SemifieldLaws.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "(z : R) → z ≢ 𝟘 → {x y : R} → x * z ≡ y * z → x ≡ y",
     "names": [
       "*",
@@ -233,6 +240,7 @@
     "module": "solver.SemifieldLaws",
     "path": "antt/lib/solver/src/SemifieldLaws.antt",
     "line": 53,
+    "licence": "Apache-2.0",
     "statement": "(x : R) → x ≢ 𝟘 → {y z : R} → x * y ≡ x * z → y ≡ z",
     "names": [
       "*",
@@ -265,6 +273,7 @@
     "module": "solver.SemifieldLaws",
     "path": "antt/lib/solver/src/SemifieldLaws.antt",
     "line": 56,
+    "licence": "Apache-2.0",
     "statement": "{x y : R} → x ≢ 𝟘 → x * y ≡ 𝟙 → recip x ≡ y",
     "names": [
       "*",
@@ -299,6 +308,7 @@
     "module": "solver.SemifieldLaws",
     "path": "antt/lib/solver/src/SemifieldLaws.antt",
     "line": 59,
+    "licence": "Apache-2.0",
     "statement": "{x y : R} → x ≢ 𝟘 → y ≢ 𝟘 → x * y ≢ 𝟘",
     "names": [
       "*",
@@ -330,6 +340,7 @@
     "module": "solver.SemifieldLaws",
     "path": "antt/lib/solver/src/SemifieldLaws.antt",
     "line": 62,
+    "licence": "Apache-2.0",
     "statement": "{x : R} → x ≢ 𝟘 → (n : ℕ) → x ^ n ≢ 𝟘",
     "names": [
       "R",
@@ -362,6 +373,7 @@
     "module": "solver.SemifieldLaws",
     "path": "antt/lib/solver/src/SemifieldLaws.antt",
     "line": 66,
+    "licence": "Apache-2.0",
     "statement": "{x : R} → x ≢ 𝟘 → recip x ≢ 𝟘",
     "names": [
       "R",
@@ -393,6 +405,7 @@
     "module": "solver.SemifieldLaws",
     "path": "antt/lib/solver/src/SemifieldLaws.antt",
     "line": 69,
+    "licence": "Apache-2.0",
     "statement": "(x : R) → x / 𝟙 ≡ x",
     "names": [
       "/",
@@ -424,6 +437,7 @@
     "module": "solver.SemifieldLaws",
     "path": "antt/lib/solver/src/SemifieldLaws.antt",
     "line": 72,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → y ≢ 𝟘 → x / y * y ≡ x",
     "names": [
       "*",

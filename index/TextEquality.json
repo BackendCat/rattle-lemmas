@@ -6,6 +6,7 @@
     "module": "text.TextEquality",
     "path": "antt/lib/native-text/src/TextEquality.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "(o : Ordering) → IsProp (IsLt o)",
     "names": [
       "Prim.Native.Char.IsLt",
@@ -26,6 +27,7 @@
     "module": "text.TextEquality",
     "path": "antt/lib/native-text/src/TextEquality.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "(o p : Ordering) → IsProp (both o p)",
     "names": [
       "IsProp",
@@ -46,6 +48,7 @@
     "module": "text.TextEquality",
     "path": "antt/lib/native-text/src/TextEquality.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "(o p q : Ordering) → IsProp (scalar o p q)",
     "names": [
       "IsProp",
@@ -66,6 +69,7 @@
     "module": "text.TextEquality",
     "path": "antt/lib/native-text/src/TextEquality.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → IsProp (IsScalar n)",
     "names": [
       "IsProp",
@@ -96,6 +100,7 @@
     "module": "text.TextEquality",
     "path": "antt/lib/native-text/src/TextEquality.antt",
     "line": 55,
+    "licence": "Apache-2.0",
     "statement": "(n a b c : ℕ) → scalar (compare_ℕ n a) (compare_ℕ b n) (compare_ℕ n c) ↔ ((n < a) ⊎ ((b < n) × (n < c)))",
     "names": [
       "Prim.Native.Nat.<",
@@ -120,6 +125,7 @@
     "module": "text.TextEquality",
     "path": "antt/lib/native-text/src/TextEquality.antt",
     "line": 60,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → IsScalar n ↔ ((n < 0xd800) ⊎ ((0xdfff < n) × (n < 0x110000)))",
     "names": [
       "0x110000",
@@ -156,6 +162,7 @@
     "module": "text.TextEquality",
     "path": "antt/lib/native-text/src/TextEquality.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "(c d : Char) → code c ≡ code d → c ≡ d",
     "names": [
       "Prim.Native.Char.Char",
@@ -186,6 +193,7 @@
     "module": "text.TextEquality",
     "path": "antt/lib/native-text/src/TextEquality.antt",
     "line": 76,
+    "licence": "Apache-2.0",
     "statement": "Ordering.lt ≡ Ordering.eq → ⊥",
     "names": [
       "Ordering.eq",
@@ -207,6 +215,7 @@
     "module": "text.TextEquality",
     "path": "antt/lib/native-text/src/TextEquality.antt",
     "line": 79,
+    "licence": "Apache-2.0",
     "statement": "Ordering.gt ≡ Ordering.eq → ⊥",
     "names": [
       "Ordering.eq",
@@ -228,6 +237,7 @@
     "module": "text.TextEquality",
     "path": "antt/lib/native-text/src/TextEquality.antt",
     "line": 83,
+    "licence": "Apache-2.0",
     "statement": "(o r : Ordering) → then o r ≡ Ordering.eq → (o ≡ Ordering.eq) × (r ≡ Ordering.eq)",
     "names": [
       "Prim.Native.Nat.Ordering",
@@ -250,6 +260,7 @@
     "module": "text.TextEquality",
     "path": "antt/lib/native-text/src/TextEquality.antt",
     "line": 89,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → compare_ℕ m n ≡ Ordering.eq → m ≡ n",
     "names": [
       "Ordering.eq",
@@ -271,6 +282,7 @@
     "module": "text.TextEquality",
     "path": "antt/lib/native-text/src/TextEquality.antt",
     "line": 95,
+    "licence": "Apache-2.0",
     "statement": "(c d : Char) → compare_ℕ (code c) (code d) ≡ Ordering.eq → c ≡ d",
     "names": [
       "Prim.Native.Char.Char",
@@ -303,6 +315,7 @@
     "module": "text.TextEquality",
     "path": "antt/lib/native-text/src/TextEquality.antt",
     "line": 99,
+    "licence": "Apache-2.0",
     "statement": "(s t : String) → compare s t ≡ Ordering.eq → s ≡ t",
     "names": [
       "Ordering.eq",
@@ -334,6 +347,7 @@
     "module": "text.TextEquality",
     "path": "antt/lib/native-text/src/TextEquality.antt",
     "line": 106,
+    "licence": "Apache-2.0",
     "statement": "(compare_ℕ (code c) (code d) ≡ Ordering.eq) × (compare s t ≡ Ordering.eq)",
     "names": [
       "Ordering.eq",
@@ -361,6 +375,7 @@
     "module": "text.TextEquality",
     "path": "antt/lib/native-text/src/TextEquality.antt",
     "line": 110,
+    "licence": "Apache-2.0",
     "statement": "(o : Ordering) → is_eq o ≡ true → o ≡ Ordering.eq",
     "names": [
       "Prim.Native.Nat.Ordering",
@@ -383,6 +398,7 @@
     "module": "text.TextEquality",
     "path": "antt/lib/native-text/src/TextEquality.antt",
     "line": 116,
+    "licence": "Apache-2.0",
     "statement": "(s t : String) → ((s == t) ≡ true) ↔ (s ≡ t)",
     "names": [
       "text.Text.==",
@@ -415,6 +431,7 @@
     "module": "text.TextEquality",
     "path": "antt/lib/native-text/src/TextEquality.antt",
     "line": 122,
+    "licence": "Apache-2.0",
     "statement": "(o : Ordering) (c : Char) (r s : String) → IsPrefix r s → IsPrefix (fits o c r) (c ∷ s)",
     "names": [
       "Prim.Native.Char.Char",
@@ -438,6 +455,7 @@
     "module": "text.TextEquality",
     "path": "antt/lib/native-text/src/TextEquality.antt",
     "line": 129,
+    "licence": "Apache-2.0",
     "statement": "(s : String) (k : ℕ) → IsPrefix (slice s zero k) s",
     "names": [
       "text.TextBridge.IsPrefix",
@@ -470,6 +488,7 @@
     "module": "text.TextEquality",
     "path": "antt/lib/native-text/src/TextEquality.antt",
     "line": 137,
+    "licence": "Apache-2.0",
     "statement": "(s t : String) → (starts_with s t ≡ true) ↔ IsPrefix t s",
     "names": [
       "text.TextBridge.IsPrefix",

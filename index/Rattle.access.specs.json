@@ -6,6 +6,7 @@
     "module": "Rattle.access.specs.Elastic",
     "path": "rattle/library/access/specs/Elastic.antt",
     "line": 148,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (G : Basics) (B : Budget) (used : List Use) (uses : UsesHold G B.callees used) → (ids : Ids) (source : SourceType) (members : core_contracts.ops-Drop-Members {𝓁, 𝓁} source.Value) (among : AreAmong accessor_uses used) → {E : Budget} → Destroys G B used uses ids source members among E → [] ⊑ life_in (Held G B used uses ids source members among)",
     "names": [
       "Rattle.access.specs.Shape.AreAmong",
@@ -40,6 +41,7 @@
     "module": "Rattle.access.specs.Item",
     "path": "rattle/library/access/specs/Item.antt",
     "line": 148,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (G : Basics) (B : Budget) (used : List Use) (uses : UsesHold G B.callees used) → (ids : Ids) (source : SourceType) (members : core_contracts.ops-Drop-Members {𝓁, 𝓁} source.Value) (among : AreAmong accessor_uses used) → {E : Budget} → Destroys G B used uses ids source members among E → [] ⊑ life_in (Held G B used uses ids source members among)",
     "names": [
       "Rattle.access.specs.Shape.AreAmong",

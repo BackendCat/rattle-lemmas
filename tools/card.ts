@@ -30,6 +30,8 @@ interface Located extends Card {
   statement: string;
   module: string;
   path: string;
+  sourcePath?: string;
+  licence?: string | null;
   line: number;
 }
 

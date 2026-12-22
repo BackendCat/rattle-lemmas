@@ -5,7 +5,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 28,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a : A} → a ≡ a",
     "names": [
       "≡"
@@ -33,7 +35,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a",
     "names": [
       "≡"
@@ -61,7 +65,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a",
     "names": [
       "≡"
@@ -89,7 +95,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 38,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c",
     "names": [
       "≡"
@@ -117,7 +125,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 44,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a b c : A} → a ≡ b → c ≡ b → a ≡ c",
     "names": [
       "≡"
@@ -145,7 +155,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 55,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y",
     "names": [
       "≡"
@@ -173,7 +185,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ' ℓ''} → {A : Type ℓ} {B : Type ℓ'} {C : Type ℓ''} (f : A → B → C) {x y : A} {u v : B} → x ≡ y → u ≡ v → f x u ≡ f y v",
     "names": [
       "≡"
@@ -201,7 +215,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 65,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g",
     "names": [
       "≡"
@@ -229,7 +245,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 71,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → f ≡ g → (x : A) → f x ≡ g x",
     "names": [
       "≡"
@@ -257,7 +275,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 77,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : A → Type ℓ'} {u v : (x : A) × B x} (p : u.0 ≡ v.0) → PathP (λ i. B (p i)) u.1 v.1 → u ≡ v",
     "names": [
       "PathP",
@@ -287,7 +307,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 82,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : A → Type ℓ'} {u v : (x : A) × B x} → u ≡ v → u.0 ≡ v.0",
     "names": [
       "×",
@@ -316,7 +338,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 124,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} (a : A) → transport refl a ≡ a",
     "names": [
       "refl",
@@ -346,7 +370,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 128,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} (P : A → Type ℓ') {x : A} (u : P x) → subst P refl u ≡ u",
     "names": [
       "refl",
@@ -376,7 +402,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 132,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} (P : A → Type ℓ') {x : A} (v : P x) → subst⁻¹ P refl v ≡ v",
     "names": [
       "refl",
@@ -406,7 +434,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 140,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → (A : 𝕀 → Type ℓ) (r s t : 𝕀) (x : A r) → coe s t (k. A k) (coe r s (k. A k) x) ≡ coe r t (k. A k) x",
     "names": [
       "coe",
@@ -438,7 +468,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 144,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A B : Type ℓ} (p : A ≡ B) (a : A) → transport⁻¹ p (transport p a) ≡ a",
     "names": [
       "transport",
@@ -468,7 +500,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 149,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A B : Type ℓ} (p : A ≡ B) (b : B) → transport p (transport⁻¹ p b) ≡ b",
     "names": [
       "transport",
@@ -498,7 +532,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 154,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} (P : A → Type ℓ') {x y : A} (p : x ≡ y) (u : P x) → subst⁻¹ P p (subst P p u) ≡ u",
     "names": [
       "subst",
@@ -528,7 +564,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 158,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} (P : A → Type ℓ') {x y : A} (p : x ≡ y) (v : P y) → subst P p (subst⁻¹ P p v) ≡ v",
     "names": [
       "subst",
@@ -558,7 +596,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 163,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a b : A} (p : a ≡ b) → p ∙ refl ≡ p",
     "names": [
       "refl",
@@ -588,7 +628,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 166,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a b : A} (p : a ≡ b) → p ∙⁻¹ refl ≡ p",
     "names": [
       "refl",
@@ -618,7 +660,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 192,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {x y : A} (p : x ≡ y) → Path (Singl x) (x, refl) (y, p)",
     "names": [
       "Path",
@@ -649,7 +693,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 210,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {x y : A} (p : x ≡ y) → Path (Cosingl y) (y, refl) (x, p)",
     "names": [
       "Cosingl",
@@ -680,7 +726,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 225,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → (A : 𝕀 → Type ℓ) {a : A 0} {b : A 1} → PathP A a b → coe 0 1 (k. A k) a ≡ b",
     "names": [
       "PathP",
@@ -713,7 +761,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 244,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → (A : 𝕀 → Type ℓ) {a : A 0} {b : A 1} (p : PathP A a b) → to_path_p A (from_path_p A p) ≡ p",
     "names": [
       "PathP",
@@ -745,7 +795,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 256,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → (A : 𝕀 → Type ℓ) (a : A 0) → from_path_p A (to_path_p A {a = a} refl) ≡ refl",
     "names": [
       "from_path_p",
@@ -767,7 +819,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 270,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → (A : 𝕀 → Type ℓ) (a : A 0) {b : A 1} (q : coe 0 1 (k. A k) a ≡ b) → from_path_p A (to_path_p A q) ≡ q",
     "names": [
       "coe",
@@ -801,7 +855,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 279,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} (P : A → Type ℓ') {a b c : A} (p : a ≡ b) (q : b ≡ c) (u : P a) → subst P (p ∙ q) u ≡ subst P q (subst P p u)",
     "names": [
       "subst",
@@ -831,7 +887,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 286,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} (P : A → Type ℓ') {a b c : A} (p : a ≡ b) (q : c ≡ b) (u : P a) → subst P (p ∙⁻¹ q) u ≡ subst⁻¹ P q (subst P p u)",
     "names": [
       "subst",
@@ -862,7 +920,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 297,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a : A} → sym (refl {a = a}) ≡ refl",
     "names": [
       "refl",
@@ -892,7 +952,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 300,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a b : A} (p : a ≡ b) → refl ∙ p ≡ p",
     "names": [
       "refl",
@@ -922,7 +984,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 303,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a b c d : A} (p : a ≡ b) (q : b ≡ c) (r : c ≡ d) → (p ∙ q) ∙ r ≡ p ∙ (q ∙ r)",
     "names": [
       "∙",
@@ -951,7 +1015,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 308,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a b : A} (p : a ≡ b) → p ∙ sym p ≡ refl",
     "names": [
       "refl",
@@ -982,7 +1048,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 311,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a b : A} (p : a ≡ b) → sym p ∙ p ≡ refl",
     "names": [
       "refl",
@@ -1013,7 +1081,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 314,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a b c : A} (p : a ≡ b) (q : c ≡ b) → p ∙⁻¹ q ≡ p ∙ sym q",
     "names": [
       "sym",
@@ -1044,7 +1114,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 321,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a b c : A} (p : a ≡ b) (q : c ≡ b) → (p ∙⁻¹ q) ∙ q ≡ p",
     "names": [
       "∙",
@@ -1074,7 +1146,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 324,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a b c : A} (p : a ≡ b) (q : b ≡ c) → (p ∙ q) ∙⁻¹ q ≡ p",
     "names": [
       "∙",
@@ -1104,7 +1178,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 327,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} {a b c d : A} (p : a ≡ b) (q : b ≡ c) (r : d ≡ c) → p ∙ (q ∙⁻¹ r) ≡ (p ∙ q) ∙⁻¹ r",
     "names": [
       "∙",
@@ -1134,7 +1210,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 338,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {x : A} (P : (y : A) → x ≡ y → Type ℓ') (d : P x refl) → path_j P d refl ≡ d",
     "names": [
       "path_j",
@@ -1164,7 +1242,9 @@
     "area": "Path",
     "module": "std.Path",
     "path": "antt/lib/src/Path.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Path.antt",
     "line": 356,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} (R : A → A → Type ℓ') (s : (x y : A) → R x y → x ≡ y) (r : (x y : A) → x ≡ y → R x y) (α : (x y : A) (u : R x y) → r x y (s x y u) ≡ u) (x : A) → s x x (r x x refl) ≡ refl",
     "names": [
       "refl",

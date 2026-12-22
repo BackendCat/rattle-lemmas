@@ -6,6 +6,7 @@
     "module": "solver.Ordered",
     "path": "antt/lib/solver/src/Ordered.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {A : Ring R} (O : Ordered {ℓ, κ} A) → (k : Bool) (x : R) → Means O k x → 𝟘 ≤ x",
     "names": [
       "std.Bool.Bool",
@@ -29,6 +30,7 @@
     "module": "solver.Ordered",
     "path": "antt/lib/solver/src/Ordered.antt",
     "line": 62,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {A : Ring R} (O : Ordered {ℓ, κ} A) → (x y : R) → 𝟘 ≤ x → y ≤ x + y",
     "names": [
       "+",

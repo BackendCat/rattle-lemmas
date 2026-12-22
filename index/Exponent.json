@@ -6,6 +6,7 @@
     "module": "solver.Exponent",
     "path": "antt/lib/solver/src/Exponent.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → IsEq (compare m n) → m ≡ n",
     "names": [
       "solver.Algebra.IsEq",
@@ -37,6 +38,7 @@
     "module": "solver.Exponent",
     "path": "antt/lib/solver/src/Exponent.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "(m n : Exp) → IsEq (order_exp m n) → m ≡ n",
     "names": [
       "solver.Poly.Exp",
@@ -68,6 +70,7 @@
     "module": "solver.Exponent",
     "path": "antt/lib/solver/src/Exponent.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "(σ : List ℕ) → (i : ℕ) (n : Exp) → exp σ (insert i n) ≡ at 0 σ i * (exp σ) n",
     "names": [
       "Prim.Native.Nat.*",
@@ -93,6 +96,7 @@
     "module": "solver.Exponent",
     "path": "antt/lib/solver/src/Exponent.antt",
     "line": 70,
+    "licence": "Apache-2.0",
     "statement": "(σ : List ℕ) → (m n : Exp) → exp σ (mul_exp m n) ≡ exp σ m * (exp σ) n",
     "names": [
       "Prim.Native.Nat.*",
@@ -127,6 +131,7 @@
     "module": "solver.Exponent",
     "path": "antt/lib/solver/src/Exponent.antt",
     "line": 75,
+    "licence": "Apache-2.0",
     "statement": "(σ : List ℕ) → (n : ℕ) → exps σ (exps_nat n) ≡ n",
     "names": [
       "std.List.List",
@@ -159,6 +164,7 @@
     "module": "solver.Exponent",
     "path": "antt/lib/solver/src/Exponent.antt",
     "line": 79,
+    "licence": "Apache-2.0",
     "statement": "(σ : List ℕ) → (s t : Exps) → exps σ (exps_add s t) ≡ exps σ s + (exps σ) t",
     "names": [
       "Prim.Native.Nat.+",
@@ -193,6 +199,7 @@
     "module": "solver.Exponent",
     "path": "antt/lib/solver/src/Exponent.antt",
     "line": 83,
+    "licence": "Apache-2.0",
     "statement": "(σ : List ℕ) → (a b k l : ℕ) → a * b * suc (k * l + k + l) ≡ a * suc k * (b * suc l)",
     "names": [
       "Prim.Native.Nat.*",
@@ -216,6 +223,7 @@
     "module": "solver.Exponent",
     "path": "antt/lib/solver/src/Exponent.antt",
     "line": 86,
+    "licence": "Apache-2.0",
     "statement": "(σ : List ℕ) → (k : ℕ) (e : Exp) (t : Exps) → exps σ (exps_times k e t) ≡ exp σ e * suc k * (exps σ) t",
     "names": [
       "Prim.Native.Nat.*",
@@ -243,6 +251,7 @@
     "module": "solver.Exponent",
     "path": "antt/lib/solver/src/Exponent.antt",
     "line": 93,
+    "licence": "Apache-2.0",
     "statement": "(σ : List ℕ) → (s t : Exps) → exps σ (exps_mul s t) ≡ exps σ s * (exps σ) t",
     "names": [
       "Prim.Native.Nat.*",
@@ -277,6 +286,7 @@
     "module": "solver.Exponent",
     "path": "antt/lib/solver/src/Exponent.antt",
     "line": 100,
+    "licence": "Apache-2.0",
     "statement": "(σ : List ℕ) → (s : Exps) (n : ℕ) → exps σ (exps_pow s n) ≡ exps σ s ^ n",
     "names": [
       "solver.Poly.Exps",

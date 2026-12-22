@@ -6,6 +6,7 @@
     "module": "reals_classical.Unique",
     "path": "antt/lib/reals-classical/src/Unique.antt",
     "line": 33,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (p d m : R) → p + d ≤ m → p ≤ m - d",
     "names": [
       "reals.Field.CompleteField.+",
@@ -28,6 +29,7 @@
     "module": "reals_classical.Unique",
     "path": "antt/lib/reals-classical/src/Unique.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (x q : R) → neg x ≤ q → neg q ≤ x",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -49,6 +51,7 @@
     "module": "reals_classical.Unique",
     "path": "antt/lib/reals-classical/src/Unique.antt",
     "line": 39,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (d i n : R) → 𝟘 ≺ d → d * i ≡ 𝟙 → i ≺ n → 𝟘 ≺ n",
     "names": [
       "reals.Field.CompleteField.*",
@@ -73,6 +76,7 @@
     "module": "reals_classical.Unique",
     "path": "antt/lib/reals-classical/src/Unique.antt",
     "line": 44,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (d i n e : R) → 𝟘 ≺ d → d * i ≡ 𝟙 → i ≺ n → n * e ≡ 𝟙 → 𝟘 ≺ e → e ≺ d",
     "names": [
       "reals.Field.CompleteField.*",
@@ -97,6 +101,7 @@
     "module": "reals_classical.Unique",
     "path": "antt/lib/reals-classical/src/Unique.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (q e x y : R) → q ≤ x → e ≺ y - x → q + e ≺ y",
     "names": [
       "reals.Field.CompleteField.+",
@@ -120,6 +125,7 @@
     "module": "reals_classical.Unique",
     "path": "antt/lib/reals-classical/src/Unique.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ (sup : HasSuprema {ℓ, ℓ} R) → (T : ℚ → Type 0) → ∥ ((q : ℚ) × T q) ∥₁ → ∥ ((b : R) × ((q : ℚ) → T q → rat q ≤ b)) ∥₁ → (m : R) × ((q : ℚ) → T q → rat q ≤ m) × ((b : R) → ((q : ℚ) → T q → rat q ≤ b) → m ≤ b)",
     "names": [
       "reals_classical.LeastUpperBound.HasSuprema",
@@ -156,6 +162,7 @@
     "module": "reals_classical.Unique",
     "path": "antt/lib/reals-classical/src/Unique.antt",
     "line": 84,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ (sup : HasSuprema {ℓ, ℓ} R) → (x : R) → ∥ ((q : ℚ) × (x < rat q)) ∥₁",
     "names": [
       "reals.Field.CompleteField.<",
@@ -182,6 +189,7 @@
     "module": "reals_classical.Unique",
     "path": "antt/lib/reals-classical/src/Unique.antt",
     "line": 88,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ (sup : HasSuprema {ℓ, ℓ} R) → (d : R) → 𝟘 < d → ∥ ((δ : ℚ) × (Q.𝟘 <ℚ δ) × (rat δ ≺ d)) ∥₁",
     "names": [
       "reals.Field.CompleteField.<",
@@ -212,6 +220,7 @@
     "module": "reals_classical.Unique",
     "path": "antt/lib/reals-classical/src/Unique.antt",
     "line": 98,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ (sup : HasSuprema {ℓ, ℓ} R) → (x y : R) → x < y → ∥ ((q : ℚ) × (x < rat q) × (rat q < y)) ∥₁",
     "names": [
       "reals.Field.CompleteField.<",
@@ -238,6 +247,7 @@
     "module": "reals_classical.Unique",
     "path": "antt/lib/reals-classical/src/Unique.antt",
     "line": 111,
+    "licence": "Apache-2.0",
     "statement": "{R : Type ℓ} ⦃𝓕 : OrderedField R⦄ (sup : HasSuprema {ℓ, ℓ} R) → (x : ℝ) → (r : R) × (to_cut r ≡ x)",
     "names": [
       "reals_classical.LeastUpperBound.HasSuprema",
@@ -262,6 +272,7 @@
     "module": "reals_classical.Unique",
     "path": "antt/lib/reals-classical/src/Unique.antt",
     "line": 122,
+    "licence": "Apache-2.0",
     "statement": "(R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → HasSuprema {ℓ, ℓ} R → (e : ℝ → R) × IsEquiv e × ((q : ℚ) → e (rat q) ≡ rat q) × ((x y : ℝ) → e (x + y) ≡ e x + e y) × ((x y : ℝ) → e (x * y) ≡ e x * e y) × ((x y : ℝ) → (x < y) ↔ (e x < e y))",
     "names": [
       "reals.Field.CompleteField.*",

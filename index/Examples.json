@@ -6,6 +6,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 26,
+    "licence": "Apache-2.0",
     "statement": "123456789012 + 987654321098 ≡ 987654321098 + 123456789012",
     "names": [
       "Prim.Native.Nat.+",
@@ -35,6 +36,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 29,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n + 123456789012 ≡ 123456789012 + n",
     "names": [
       "Prim.Native.Nat.+",
@@ -65,6 +67,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n + 123456789012 + 987654321098 ≡ n + 1111111110110",
     "names": [
       "Prim.Native.Nat.+",
@@ -95,6 +98,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "123456789012 ≤ 987654321098",
     "names": [
       "Prim.Native.Nat.≤"
@@ -123,6 +127,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 40,
+    "licence": "Apache-2.0",
     "statement": "987654321098 ≤ 999999999999",
     "names": [
       "Prim.Native.Nat.≤"
@@ -151,6 +156,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 44,
+    "licence": "Apache-2.0",
     "statement": "123456789012 < 987654321098",
     "names": [
       "Prim.Native.Nat.<"
@@ -179,6 +185,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 48,
+    "licence": "Apache-2.0",
     "statement": "123456789012 ≤ 123456789012",
     "names": [
       "Prim.Native.Nat.≤"
@@ -207,6 +214,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 51,
+    "licence": "Apache-2.0",
     "statement": "123456789012 ≤ 999999999999",
     "names": [
       "Prim.Native.Nat.≤"
@@ -235,6 +243,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 54,
+    "licence": "Apache-2.0",
     "statement": "123456789012 + 987654321098 ≤ 987654321098 + 999999999999",
     "names": [
       "Prim.Native.Nat.+",
@@ -264,6 +273,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 57,
+    "licence": "Apache-2.0",
     "statement": "123456789012 * 1000000 ≤ 987654321098 * 1000000",
     "names": [
       "Prim.Native.Nat.*",
@@ -293,6 +303,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 60,
+    "licence": "Apache-2.0",
     "statement": "123456789012 < 999999999999",
     "names": [
       "Prim.Native.Nat.<"
@@ -321,6 +332,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 63,
+    "licence": "Apache-2.0",
     "statement": "123456789012 ≤ 987654321098",
     "names": [
       "Prim.Native.Nat.≤"
@@ -349,6 +361,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 66,
+    "licence": "Apache-2.0",
     "statement": "0 < 123456789012",
     "names": [
       "Prim.Native.Nat.<"
@@ -377,6 +390,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 69,
+    "licence": "Apache-2.0",
     "statement": "987654321098 - 123456789012 + 123456789012 ≡ 987654321098",
     "names": [
       "Prim.Native.Nat.+",
@@ -407,6 +421,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 72,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n ≤ 123456789012 → 123456789012 ≤ n → n ≡ 123456789012",
     "names": [
       "Prim.Native.Nat.ℕ",
@@ -437,6 +452,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 76,
+    "licence": "Apache-2.0",
     "statement": "987654321098 % 123456789012 < 123456789012",
     "names": [
       "Prim.Native.Nat.%",
@@ -466,6 +482,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 79,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n % 18446744073709551616 < 18446744073709551616",
     "names": [
       "Prim.Native.Nat.%",
@@ -496,6 +513,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 82,
+    "licence": "Apache-2.0",
     "statement": "123456789012 * (987654321098 / 123456789012) + 987654321098 % 123456789012 ≡ 987654321098",
     "names": [
       "Prim.Native.Nat.%",
@@ -528,6 +546,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 86,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n * 4294967296 / 4294967296 ≡ n",
     "names": [
       "Prim.Native.Nat.*",
@@ -559,6 +578,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 89,
+    "licence": "Apache-2.0",
     "statement": "123456789012 ^ 5 ≤ 987654321098 ^ 5",
     "names": [
       "Prim.Native.Nat.^",
@@ -588,6 +608,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 92,
+    "licence": "Apache-2.0",
     "statement": "min 123456789012 987654321098 ≤ 123456789012",
     "names": [
       "Prim.Native.Nat.min",
@@ -617,6 +638,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 95,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → 123456789012 ≤ max n 123456789012",
     "names": [
       "Prim.Native.Nat.max",
@@ -647,6 +669,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 99,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n + 0 ≡ n",
     "names": [
       "Prim.Native.Nat.+",
@@ -677,6 +700,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 102,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n * 123456789012 ≡ n * 123456789011 + n",
     "names": [
       "Prim.Native.Nat.*",
@@ -708,6 +732,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 105,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → max 0 n ≡ n",
     "names": [
       "Prim.Native.Nat.max",
@@ -738,6 +763,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 126,
+    "licence": "Apache-2.0",
     "statement": "is_yes (dec_le 123456789012 987654321098) ≡ true",
     "names": [
       "native.Decide.dec_le",
@@ -769,6 +795,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 130,
+    "licence": "Apache-2.0",
     "statement": "is_yes (dec_le 987654321098 123456789012) ≡ false",
     "names": [
       "native.Decide.dec_le",
@@ -800,6 +827,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 134,
+    "licence": "Apache-2.0",
     "statement": "is_yes (dec_lt 123456789012 123456789012) ≡ false",
     "names": [
       "native.Decide.dec_lt",
@@ -831,6 +859,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 138,
+    "licence": "Apache-2.0",
     "statement": "is_yes (ℕ_discrete 123456789012 123456789012) ≡ true",
     "names": [
       "native.Examples.is_yes",
@@ -862,6 +891,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 142,
+    "licence": "Apache-2.0",
     "statement": "is_yes (ℕ_discrete 123456789012 123456789013) ≡ false",
     "names": [
       "std.Bool.false",
@@ -893,6 +923,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 146,
+    "licence": "Apache-2.0",
     "statement": "is_yes (dec_dvd 3 123456789012) ≡ true",
     "names": [
       "native.Decide.dec_dvd",
@@ -924,6 +955,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 150,
+    "licence": "Apache-2.0",
     "statement": "is_yes (dec_dvd 5 123456789012) ≡ false",
     "names": [
       "native.Decide.dec_dvd",
@@ -955,6 +987,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 158,
+    "licence": "Apache-2.0",
     "statement": "in_a_pair.val ≡ 123456789012",
     "names": [
       "in_a_pair.val",
@@ -984,6 +1017,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 168,
+    "licence": "Apache-2.0",
     "statement": "unbox (box 123456789012 (le_trans a≤b b≤c)) ≡ 123456789012",
     "names": [
       "native.Examples.a≤b",
@@ -1017,6 +1051,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 177,
+    "licence": "Apache-2.0",
     "statement": "in_a_pair ≡ the_same_number",
     "names": [
       "native.Examples.in_a_pair",
@@ -1047,6 +1082,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 181,
+    "licence": "Apache-2.0",
     "statement": "is_yes (Fin-discrete 999999999999 in_a_pair the_same_number) ≡ true",
     "names": [
       "native.Decide.Fin-discrete",
@@ -1080,6 +1116,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 187,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → a ∣ b → b ∣ c → a ∣ c",
     "names": [
       "Prim.Native.Nat.ℕ",
@@ -1099,6 +1136,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 190,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → a ∣ b → (c : ℕ) → a ∣ c * b",
     "names": [
       "Prim.Native.Nat.*",
@@ -1119,6 +1157,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 193,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → a ∣ b → (c : ℕ) → a ∣ b * c",
     "names": [
       "Prim.Native.Nat.*",
@@ -1139,6 +1178,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 196,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → a ∣ b → a ∣ c → a ∣ b + c",
     "names": [
       "Prim.Native.Nat.+",
@@ -1159,6 +1199,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 199,
+    "licence": "Apache-2.0",
     "statement": "(k m n : ℕ) → k ∣ m → (k ∣ n) ↔ (k ∣ m + n)",
     "names": [
       "Prim.Native.Nat.+",
@@ -1180,6 +1221,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 202,
+    "licence": "Apache-2.0",
     "statement": "(k m n : ℕ) → k ∣ n → (k ∣ m) ↔ (k ∣ m + n)",
     "names": [
       "Prim.Native.Nat.+",
@@ -1201,6 +1243,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 205,
+    "licence": "Apache-2.0",
     "statement": "(k m n : ℕ) → k ∣ n → (k ∣ m % n) ↔ (k ∣ m)",
     "names": [
       "Prim.Native.Nat.%",
@@ -1222,6 +1265,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 208,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → m ∣ n → n % m ≡ zero",
     "names": [
       "Prim.Native.Nat.%",
@@ -1244,6 +1288,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 211,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → n % m ≡ zero → m ∣ n",
     "names": [
       "Prim.Native.Nat.%",
@@ -1266,6 +1311,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 214,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → (m ∣ n) ↔ (n % m ≡ zero)",
     "names": [
       "Prim.Native.Nat.%",
@@ -1289,6 +1335,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 217,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → ¬ (a ∣ b) → zero < b % a",
     "names": [
       "Prim.Native.Nat.%",
@@ -1312,6 +1359,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 220,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n ∣ m → n * (m / n) ≡ m",
     "names": [
       "Prim.Native.Nat.*",
@@ -1334,6 +1382,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 223,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → n ∣ m → m / n * n ≡ m",
     "names": [
       "Prim.Native.Nat.*",
@@ -1356,6 +1405,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 226,
+    "licence": "Apache-2.0",
     "statement": "(c b a : ℕ) → c ∣ b → a % b % c ≡ a % c",
     "names": [
       "Prim.Native.Nat.%",
@@ -1377,6 +1427,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 229,
+    "licence": "Apache-2.0",
     "statement": "(k m n : ℕ) → zero < k → k * m ∣ k * n → m ∣ n",
     "names": [
       "Prim.Native.Nat.*",
@@ -1399,6 +1450,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 232,
+    "licence": "Apache-2.0",
     "statement": "(k m n : ℕ) → zero < k → m * k ∣ n * k → m ∣ n",
     "names": [
       "Prim.Native.Nat.*",
@@ -1421,6 +1473,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 235,
+    "licence": "Apache-2.0",
     "statement": "(k m n : ℕ) → k ∣ m → k ∣ n → k ∣ m - n",
     "names": [
       "Prim.Native.Nat.-",
@@ -1441,6 +1494,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 238,
+    "licence": "Apache-2.0",
     "statement": "(m n k : ℕ) → k ≤ n → m ∣ n → (m ∣ n - k) ↔ (m ∣ k)",
     "names": [
       "Prim.Native.Nat.-",
@@ -1463,6 +1517,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 241,
+    "licence": "Apache-2.0",
     "statement": "(m n k : ℕ) → k ≤ n → m ∣ k → (m ∣ n - k) ↔ (m ∣ n)",
     "names": [
       "Prim.Native.Nat.-",
@@ -1485,6 +1540,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 244,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : ℕ) → a ∣ b → c ∣ d → a * c ∣ b * d",
     "names": [
       "Prim.Native.Nat.*",
@@ -1505,6 +1561,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 247,
+    "licence": "Apache-2.0",
     "statement": "(b c a : ℕ) → b ∣ c → a * b ∣ a * c",
     "names": [
       "Prim.Native.Nat.*",
@@ -1525,6 +1582,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 250,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → a ∣ b → (c : ℕ) → a * c ∣ b * c",
     "names": [
       "Prim.Native.Nat.*",
@@ -1545,6 +1603,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 253,
+    "licence": "Apache-2.0",
     "statement": "(k n m : ℕ) → k ∣ n → m * n / k ≡ m * (n / k)",
     "names": [
       "Prim.Native.Nat.*",
@@ -1567,6 +1626,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 256,
+    "licence": "Apache-2.0",
     "statement": "2 ∣ 4 → 4 ∣ 8 → 2 ∣ 8",
     "names": [
       "Prim.Native.Nat.∣"
@@ -1585,6 +1645,7 @@
     "module": "native.Examples",
     "path": "antt/lib/native/src/Examples.antt",
     "line": 259,
+    "licence": "Apache-2.0",
     "statement": "(y : ℕ) → 2 ∣ y → y ∣ 8 → 2 ∣ 8",
     "names": [
       "Prim.Native.Nat.ℕ",

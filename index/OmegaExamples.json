@@ -6,6 +6,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 11,
+    "licence": "Apache-2.0",
     "statement": "(i n : ℕ) → i < n → i + i + 2 ≤ n + n",
     "names": [
       "Prim.Native.Nat.+",
@@ -27,6 +28,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 14,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : ℕ) → a ≤ b → b < c → c ≤ d → a < d",
     "names": [
       "Prim.Native.Nat.<",
@@ -47,6 +49,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 17,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → a + 2 * b + 1 ≡ suc (b + a + b)",
     "names": [
       "Prim.Native.Nat.*",
@@ -69,6 +72,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 20,
+    "licence": "Apache-2.0",
     "statement": "(n i : ℕ) → i < n → n - (i + 1) < n - i",
     "names": [
       "Prim.Native.Nat.+",
@@ -90,6 +94,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 23,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n ≢ 0 → pred n + 1 ≡ n",
     "names": [
       "Prim.Native.Nat.+",
@@ -112,6 +117,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 26,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → min a b ≤ max a b",
     "names": [
       "Prim.Native.Nat.max",
@@ -133,6 +139,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 29,
+    "licence": "Apache-2.0",
     "statement": "(p n : ℕ) → p ≤ n * 8 → (p + 7) / 8 ≤ n",
     "names": [
       "Prim.Native.Nat.*",
@@ -155,6 +162,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) → (a + 2) % 2 ≡ a % 2",
     "names": [
       "Prim.Native.Nat.%",
@@ -176,6 +184,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) → a < 2 ^ 8 → a ≤ 255",
     "names": [
       "Prim.Native.Nat.<",
@@ -197,6 +206,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 39,
+    "licence": "Apache-2.0",
     "statement": "(f : ℕ → ℕ) (a b : ℕ) → f a ≤ b → f a < b + 1",
     "names": [
       "Prim.Native.Nat.+",
@@ -218,6 +228,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 42,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → ¬ (a ≤ b) → b + 1 ≤ a",
     "names": [
       "Prim.Native.Nat.+",
@@ -239,6 +250,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) → ¬ (a < a)",
     "names": [
       "Prim.Native.Nat.<",
@@ -259,6 +271,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 48,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → a < b → a ≢ b",
     "names": [
       "Prim.Native.Nat.<",
@@ -279,6 +292,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 51,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → 2 * a ≡ 2 * b + 1 → ⊥",
     "names": [
       "Prim.Native.Nat.*",
@@ -301,6 +315,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 54,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) (lemma : (x : ℕ) → x ≤ x + b) → a ≤ a + b + 1",
     "names": [
       "Prim.Native.Nat.+",
@@ -321,6 +336,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → a ≤ b → a ≤ suc b",
     "names": [
       "Prim.Native.Nat.suc",
@@ -341,6 +357,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 62,
+    "licence": "Apache-2.0",
     "statement": "{a b : ℕ} → a ≤ b → a ≤ b + 1",
     "names": [
       "Prim.Native.Nat.+",
@@ -361,6 +378,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 66,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n ≤ n + n",
     "names": [
       "Prim.Native.Nat.+",
@@ -381,6 +399,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 70,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → a ≤ b → b - a + c ≡ c + b - a",
     "names": [
       "Prim.Native.Nat.+",
@@ -403,6 +422,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 73,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → ⊥ → a < b",
     "names": [
       "Prim.Native.Nat.<",
@@ -423,6 +443,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 76,
+    "licence": "Apache-2.0",
     "statement": "(a b x y : ℕ) → a < b → b < a → x + 1 ≡ y",
     "names": [
       "Prim.Native.Nat.+",
@@ -444,6 +465,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 79,
+    "licence": "Apache-2.0",
     "statement": "(x : ℕ) → (1 + 1) * x + 2 * 3 * x ≡ 8 * x",
     "names": [
       "Prim.Native.Nat.*",
@@ -465,6 +487,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 82,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) → a / (10 - 2) * 8 + a % 8 ≡ a",
     "names": [
       "Prim.Native.Nat.%",
@@ -489,6 +512,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 86,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℕ) → (x * 0 + 2) * y + 1 ≡ suc ((x * 0 + 2) * y)",
     "names": [
       "Prim.Native.Nat.*",
@@ -511,6 +535,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 99,
+    "licence": "Apache-2.0",
     "statement": "(c : Later) → c.before.x ≤ c.y + 1",
     "names": [
       "Prim.Native.Nat.+",
@@ -531,6 +556,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 102,
+    "licence": "Apache-2.0",
     "statement": "(c : Later) → c.before.x < 100",
     "names": [
       "Prim.Native.Nat.<",
@@ -550,6 +576,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 105,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → (a ≤ b) × ((b ≤ 3) × (2 ≤ a)) → a + b ≤ 6",
     "names": [
       "Prim.Native.Nat.+",
@@ -571,6 +598,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 108,
+    "licence": "Apache-2.0",
     "statement": "(c : Later) (lemma : (e : Earlier) → (e.x < 100) × (0 ≤ e.x)) → c.before.x ≤ 99",
     "names": [
       "Prim.Native.Nat.<",
@@ -593,6 +621,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 112,
+    "licence": "Apache-2.0",
     "statement": "(a b c d e f g h i : ℕ) → a - b ≤ 9 → b - c ≤ 9 → c - d ≤ 9 → d - e ≤ 9 → e - f ≤ 9 → f - g ≤ 9 → g - h ≤ 9 → i ≤ i + 1",
     "names": [
       "Prim.Native.Nat.+",
@@ -614,6 +643,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 123,
+    "licence": "Apache-2.0",
     "statement": "(a b c d e f g h : ℕ) → a - b ≤ 9 → b - c ≤ 9 → c - d ≤ 9 → d - e ≤ 9 → e - f ≤ 9 → f - g ≤ 9 → g - h ≤ 9 → a ≤ a + 1",
     "names": [
       "Prim.Native.Nat.+",
@@ -635,6 +665,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 138,
+    "licence": "Apache-2.0",
     "statement": "(e : Earlier) → earlier_x e ≤ 3 → e.x ≤ 3",
     "names": [
       "native.OmegaExamples.Earlier",
@@ -655,6 +686,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 142,
+    "licence": "Apache-2.0",
     "statement": "(b d x : ℕ) → b * d ≤ x → x < d * b → ⊥",
     "names": [
       "Prim.Native.Nat.*",
@@ -677,6 +709,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 145,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → a * (b * c) ≡ c * (a * b)",
     "names": [
       "Prim.Native.Nat.*",
@@ -697,6 +730,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 148,
+    "licence": "Apache-2.0",
     "statement": "(c x h t : ℕ) → c + x * h + (h + t) ≡ c + (suc x * h + t)",
     "names": [
       "Prim.Native.Nat.*",
@@ -719,6 +753,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 151,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → (a + b) * c ≡ c * b + a * c",
     "names": [
       "Prim.Native.Nat.*",
@@ -740,6 +775,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 154,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → (a + b) * (a + b) ≡ a * a + 2 * (a * b) + b * b",
     "names": [
       "Prim.Native.Nat.*",
@@ -761,6 +797,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 157,
+    "licence": "Apache-2.0",
     "statement": "(m n p : ℕ) → m % 2 ≡ 1 → m ≡ n * (2 * p) → ⊥",
     "names": [
       "Prim.Native.Nat.%",
@@ -783,6 +820,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 160,
+    "licence": "Apache-2.0",
     "statement": "(x s k : ℕ) → x / 2 ^ s % 2 ^ k < 2 ^ k",
     "names": [
       "Prim.Native.Nat.%",
@@ -805,6 +843,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 163,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) → 2 ^ (k + 1) ≡ 2 * 2 ^ k",
     "names": [
       "Prim.Native.Nat.*",
@@ -827,6 +866,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 166,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → (a + b) ^ 2 ≡ a ^ 2 + 2 * (a * b) + b ^ 2",
     "names": [
       "Prim.Native.Nat.*",
@@ -849,6 +889,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 169,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) → 10 ^ k < 10 ^ (k + 1)",
     "names": [
       "Prim.Native.Nat.+",
@@ -870,6 +911,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 172,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) → 0 < 2 ^ k → 2 ^ suc k ≡ 1 → ⊥",
     "names": [
       "Prim.Native.Nat.<",
@@ -893,6 +935,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 175,
+    "licence": "Apache-2.0",
     "statement": "(a b c d l : ℕ) → a * d ≤ c * b → l * a * d ≤ b * l * c",
     "names": [
       "Prim.Native.Nat.*",
@@ -913,6 +956,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 178,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → (a - b) * b ≡ b * (a - b)",
     "names": [
       "Prim.Native.Nat.*",
@@ -934,6 +978,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 181,
+    "licence": "Apache-2.0",
     "statement": "(f : ℕ → ℕ) (a b : ℕ) → f a * f b ≡ f b * f a",
     "names": [
       "Prim.Native.Nat.*",
@@ -954,6 +999,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 184,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) → a * 0 * a ≡ 0",
     "names": [
       "Prim.Native.Nat.*",
@@ -974,6 +1020,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 188,
+    "licence": "Apache-2.0",
     "statement": "(a b c : ℕ) → (a + b + c) * (a + b + c) * ((a + b + c) * (a + b + c)) ≤ (a + b + c) * (a + b + c) * ((a + b + c) * (a + b + c)) + 1",
     "names": [
       "Prim.Native.Nat.*",
@@ -995,6 +1042,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 194,
+    "licence": "Apache-2.0",
     "statement": "(s : ℕ) → (s ≡ 100) ⊎ (s ≡ 3000) → 7 + (s - 7) ≡ s",
     "names": [
       "Prim.Native.Nat.+",
@@ -1017,6 +1065,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 197,
+    "licence": "Apache-2.0",
     "statement": "(k a n : ℕ) → (k < a) ⊎ ((a + n ≤ k) ⊎ (k ≡ a + n + 7)) → 0 < n → k ≢ a",
     "names": [
       "Prim.Native.Nat.+",
@@ -1041,6 +1090,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 200,
+    "licence": "Apache-2.0",
     "statement": "(r u q n : ℕ) → ((r ≡ 0) × (u ≡ q)) ⊎ ((0 < r) × (u ≡ q + 1)) → u ≤ n → q ≤ n",
     "names": [
       "Prim.Native.Nat.+",
@@ -1065,6 +1115,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 203,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → (a ≢ b) ⊎ (¬ (a + 1 ≤ b + 1) ⊎ ⊥) → a ≤ b → a < b",
     "names": [
       "Prim.Native.Nat.+",
@@ -1090,6 +1141,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 206,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → ((a ≢ 0) × ((b ≡ 2) ⊎ (b ≡ 3))) ⊎ (b ≡ 1) → a ≡ 0 → b ≡ 1",
     "names": [
       "×",
@@ -1112,6 +1164,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 209,
+    "licence": "Apache-2.0",
     "statement": "(f : (n : ℕ) → (n ≡ 1) ⊎ (n ≡ 2)) (a : ℕ) → a ≤ 2",
     "names": [
       "Prim.Native.Nat.ℕ",
@@ -1133,6 +1186,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 212,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) → (0 < a) × ((a ≡ 0) ⊎ (a ≡ 5)) → a ≡ 5",
     "names": [
       "Prim.Native.Nat.<",
@@ -1155,6 +1209,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 215,
+    "licence": "Apache-2.0",
     "statement": "(a : ℕ) → (a ≡ 3) ⊎ (a ≡ 4) → 3 ≤ a",
     "names": [
       "Prim.Native.Nat.ℕ",
@@ -1176,6 +1231,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 218,
+    "licence": "Apache-2.0",
     "statement": "(f : (a b : ℕ) → a ≤ b → ℕ) (a b : ℕ) → record { p : a ≤ b; q : f a b p ≡ 3 } ⊎ (a ≡ b) → a ≤ b",
     "names": [
       "b;",
@@ -1200,6 +1256,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 223,
+    "licence": "Apache-2.0",
     "statement": "(i p : ℕ) → 0 < p → (i / p * p + i % p ≡ i) × (i % p < p)",
     "names": [
       "Prim.Native.Nat.%",
@@ -1225,6 +1282,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 226,
+    "licence": "Apache-2.0",
     "statement": "(i p : ℕ) → i % p ≤ i",
     "names": [
       "Prim.Native.Nat.%",
@@ -1245,6 +1303,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 229,
+    "licence": "Apache-2.0",
     "statement": "(i p : ℕ) → i / p < i + 1",
     "names": [
       "Prim.Native.Nat.+",
@@ -1266,6 +1325,7 @@
     "module": "native.OmegaExamples",
     "path": "antt/lib/native/src/OmegaExamples.antt",
     "line": 232,
+    "licence": "Apache-2.0",
     "statement": "(n k p : ℕ) → 0 < p → n / p < k → n < k * p",
     "names": [
       "Prim.Native.Nat.*",

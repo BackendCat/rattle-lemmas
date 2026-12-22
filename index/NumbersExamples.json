@@ -6,6 +6,7 @@
     "module": "solver_examples.NumbersExamples",
     "path": "antt/lib/solver/examples/src/NumbersExamples.antt",
     "line": 17,
+    "licence": "Apache-2.0",
     "statement": "alternating 1000 ≡ pos 500",
     "names": [
       "solver_examples.NumbersExamples.alternating",
@@ -26,6 +27,7 @@
     "module": "solver_examples.NumbersExamples",
     "path": "antt/lib/solver/examples/src/NumbersExamples.antt",
     "line": 24,
+    "licence": "Apache-2.0",
     "statement": "Z.add (power (neg_suc 2) 101) (pos (3 ^ 101)) ≡ pos 0",
     "names": [
       "Z.add",
@@ -49,6 +51,7 @@
     "module": "solver_examples.NumbersExamples",
     "path": "antt/lib/solver/examples/src/NumbersExamples.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "harmonic 30 ≡ frac (pos 9304682830147) 2329089562799",
     "names": [
       "solver.Numbers.Q.frac",
@@ -70,6 +73,7 @@
     "module": "solver_examples.NumbersExamples",
     "path": "antt/lib/solver/examples/src/NumbersExamples.antt",
     "line": 34,
+    "licence": "Apache-2.0",
     "statement": "Q.add (harmonic 300) (Q.neg (harmonic 299)) ≡ frac (pos 1) 299",
     "names": [
       "Q.add",
@@ -93,6 +97,7 @@
     "module": "solver_examples.NumbersExamples",
     "path": "antt/lib/solver/examples/src/NumbersExamples.antt",
     "line": 42,
+    "licence": "Apache-2.0",
     "statement": "telescope 1000 ≡ frac (pos 1000) 1000",
     "names": [
       "solver.Numbers.Q.frac",
@@ -114,6 +119,7 @@
     "module": "solver_examples.NumbersExamples",
     "path": "antt/lib/solver/examples/src/NumbersExamples.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "chain 999 ≡ frac (neg_suc 0) 999",
     "names": [
       "solver_examples.NumbersExamples.chain",

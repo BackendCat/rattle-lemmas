@@ -1,11 +1,13 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
-import { join, posix } from "node:path";
+import { readFileSync, realpathSync } from "node:fs";
+import { join, posix, relative as relativePath } from "node:path";
 import { disambiguate, signature, type Route, type Upstream } from "./card.ts";
 import { avoidLevelCapture, definitions, harvest, moduleArgs, moduleParameters, stripComments } from "./harvest.mts";
 import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts";
 
 interface Module {
+  sourcePath: string;
+  licence: string | null;
   path: string;
   name: string;
   area: string;
@@ -37,6 +39,10 @@ function modules() {
     encoding: "utf8", maxBuffer: 8 * 1024 * 1024,
   }).trim();
   verifyCheckout();
+  // Third-party files follow antt/NOTICE.md and rattle/NOTICE at the reviewed pin.
+  const reviewed = readJson<{ upstream: string; files: Record<string, string> }>(
+    join(root, "data/upstream-licences.json"));
+  const directory = realpathSync(checkout);
   const projects = new Map<string, Project>();
   const result: Module[] = [];
   for (const path of git("ls-files", "antt/lib", "rattle/library").split("\n")) {
@@ -57,10 +63,15 @@ function modules() {
     const relative = lib ? lib[2] : crate![3];
     const root = relative === "Lib";
     const name = root ? prefix : prefix + "." + relative.replaceAll("/", ".");
-    const source = stripComments(readFileSync(join(checkout, path), "utf8"));
+    const sourcePath = relativePath(directory, realpathSync(join(checkout, path)));
+    const raw = readFileSync(join(checkout, sourcePath), "utf8");
+    const licence = sourcePath.includes("/third_party/")
+      ? (reviewed.upstream === upstream ? reviewed.files[sourcePath] ?? null : null)
+      : /^-- SPDX-License-Identifier: (.+)$/m.exec(raw)?.[1] ?? null;
+    const source = stripComments(raw);
     const area = lib ? relative.split("/")[0] : prefix;
     const parameters = moduleParameters(source);
-    result.push({ path, name, source, mount, area, parameters, root });
+    result.push({ path, sourcePath, licence, name, source, mount, area, parameters, root });
   }
   return { files: result, projects: [...projects.values()] };
 }
@@ -143,7 +154,8 @@ export function indexUpstream(audit?: Set<Upstream>) {
       const type = params && route ? avoidLevelCapture(statement, params) : statement;
       const card = {
         id: file.name + "." + name, name, area: file.area, module: file.name,
-        path: file.path, line, ...signature(type, names), rattle: upstream, checked: false, sources: [], also_proved_by: 0,
+        path: file.path, ...(file.sourcePath !== file.path && { sourcePath: file.sourcePath }),
+        line, licence: file.licence, ...signature(type, names), rattle: upstream, checked: false, sources: [], also_proved_by: 0,
       };
       const declaration: Upstream = route ? { ...card, kind: "rattle", ...route } : { ...card, kind: "rattle-private" };
       if (route && (params || context.some(c => /^mod(?:ule)? _ .+ where$/.test(c)))) {

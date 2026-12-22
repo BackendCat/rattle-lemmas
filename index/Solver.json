@@ -6,6 +6,7 @@
     "module": "reals.Solver.Examples",
     "path": "antt/lib/reals/src/Solver/Examples.antt",
     "line": 14,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → 𝟘 ≤ x → x < y → 𝟘 < x + nat 2 * y",
     "names": [
       "reals.Rational.Rat.*",
@@ -30,6 +31,7 @@
     "module": "reals.Solver.Examples",
     "path": "antt/lib/reals/src/Solver/Examples.antt",
     "line": 19,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → (x + y) * (x - y) ≡ x * x - y * y",
     "names": [
       "reals.Rational.Rat.*",
@@ -52,6 +54,7 @@
     "module": "reals.Solver.Examples",
     "path": "antt/lib/reals/src/Solver/Examples.antt",
     "line": 22,
+    "licence": "Apache-2.0",
     "statement": "(x y z : ℚ) → 𝟘 ≤ z → x ≤ y → x * z ≤ y * z",
     "names": [
       "reals.Rational.Rat.*",
@@ -73,6 +76,7 @@
     "module": "reals.Solver.Examples",
     "path": "antt/lib/reals/src/Solver/Examples.antt",
     "line": 25,
+    "licence": "Apache-2.0",
     "statement": "(x y z : ℚ) → (neg z ≤ x) × (x ≤ z) → x ≡ y + 1 // 3 → (y ≤ z) × (neg z - 𝟙 < y)",
     "names": [
       "reals.Rational.Rat.+",
@@ -100,6 +104,7 @@
     "module": "reals.Solver.Examples",
     "path": "antt/lib/reals/src/Solver/Examples.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "(a b c d e f g h i : ℚ) → det a b c d e f g h i * det a b c d e f g h i ≡ det (a * a + b * b + c * c) (a * d + b * e + c * f) (a * g + b * h + c * i) (a * d + b * e + c * f) (d * d + e * e + f * f) (d * g + e * h + f * i) (a * g + b * h + c * i) (d * g + e * h + f * i) (g * g + h * h + i * i)",
     "names": [
       "reals.Rational.Rat.*",
@@ -122,6 +127,7 @@
     "module": "reals.Solver.Examples",
     "path": "antt/lib/reals/src/Solver/Examples.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "(f : ℚ → ℚ) (x : ℚ) → ((y : ℚ) → y ≤ f y) → x ≤ f (f x)",
     "names": [
       "reals.Rational.Rat.ℚ",
@@ -141,6 +147,7 @@
     "module": "reals.Solver.Linear",
     "path": "antt/lib/reals/src/Solver/Linear.antt",
     "line": 33,
+    "licence": "Apache-2.0",
     "statement": "(a b : Bool) → T (a || b) → ¬ T a → ¬ ¬ T b",
     "names": [
       "std.Bool.Bool",
@@ -162,6 +169,7 @@
     "module": "reals.Solver.Linear",
     "path": "antt/lib/reals/src/Solver/Linear.antt",
     "line": 37,
+    "licence": "Apache-2.0",
     "statement": "(m : Monomial) (k : Monomial → Bool) → ((n : Monomial) → ¬ T (k n)) → ¬ T (unless_one m k)",
     "names": [
       "std.Bool.Bool",
@@ -184,6 +192,7 @@
     "module": "reals.Solver.Linear",
     "path": "antt/lib/reals/src/Solver/Linear.antt",
     "line": 65,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (k : Kind) (x : R) → Means 𝓡 k x → rat Rat.𝟘 ≤ x",
     "names": [
       "reals.Solver.Poly.Kind",
@@ -208,6 +217,7 @@
     "module": "reals.Solver.Linear",
     "path": "antt/lib/reals/src/Solver/Linear.antt",
     "line": 70,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → Means 𝓡 zero_is x → x ≡ rat Rat.𝟘",
     "names": [
       "reals.Solver.Linear.Means",
@@ -232,6 +242,7 @@
     "module": "reals.Solver.Linear",
     "path": "antt/lib/reals/src/Solver/Linear.antt",
     "line": 76,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y : R) → rat Rat.𝟘 ≤ x → y ≤ x + y",
     "names": [
       "+",
@@ -255,6 +266,7 @@
     "module": "reals.Solver.Linear",
     "path": "antt/lib/reals/src/Solver/Linear.antt",
     "line": 79,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y : R) → rat Rat.𝟘 ≤ y → x ≤ x + y",
     "names": [
       "+",
@@ -278,6 +290,7 @@
     "module": "reals.Solver.Linear",
     "path": "antt/lib/reals/src/Solver/Linear.antt",
     "line": 102,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y : R) → x ≤ y → rat Rat.𝟘 ≤ y + neg x",
     "names": [
       "+",
@@ -302,6 +315,7 @@
     "module": "reals.Solver.Linear",
     "path": "antt/lib/reals/src/Solver/Linear.antt",
     "line": 105,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y : R) → rat Rat.𝟘 ≤ y + neg x → x ≤ y",
     "names": [
       "+",
@@ -326,6 +340,7 @@
     "module": "reals.Solver.Linear",
     "path": "antt/lib/reals/src/Solver/Linear.antt",
     "line": 111,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → rat Rat.𝟘 ≤ x → neg x ≤ rat Rat.𝟘",
     "names": [
       "reals.Solver.Ordered.OrderedAlgebra",
@@ -349,6 +364,7 @@
     "module": "reals.Solver.Linear",
     "path": "antt/lib/reals/src/Solver/Linear.antt",
     "line": 114,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → neg x ≤ rat Rat.𝟘 → rat Rat.𝟘 ≤ x",
     "names": [
       "reals.Solver.Ordered.OrderedAlgebra",
@@ -372,6 +388,7 @@
     "module": "reals.Solver.Linear",
     "path": "antt/lib/reals/src/Solver/Linear.antt",
     "line": 120,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → x ≤ rat Rat.𝟘 → rat Rat.𝟘 ≤ neg x",
     "names": [
       "reals.Solver.Ordered.OrderedAlgebra",
@@ -395,6 +412,7 @@
     "module": "reals.Solver.Linear",
     "path": "antt/lib/reals/src/Solver/Linear.antt",
     "line": 151,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (k : Kind) (c : ℚ) → T (false_of k c) → ¬ (Means 𝓡) k (rat c)",
     "names": [
       "reals.Solver.Poly.Kind",
@@ -420,6 +438,7 @@
     "module": "reals.Solver.Linear",
     "path": "antt/lib/reals/src/Solver/Linear.antt",
     "line": 159,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (k : Kind) (p : Poly) → T (is_false k p) → ¬ (Means 𝓡) k (value 𝓡 ρ p)",
     "names": [
       "reals.Solver.Poly.Kind",
@@ -447,6 +466,7 @@
     "module": "reals.Solver.Linear",
     "path": "antt/lib/reals/src/Solver/Linear.antt",
     "line": 166,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (fs : List Fact) → AllTrue 𝓡 ρ fs → ¬ T (any_false fs)",
     "names": [
       "reals.Solver.Linear.AllTrue",
@@ -472,6 +492,7 @@
     "module": "reals.Solver.Linear",
     "path": "antt/lib/reals/src/Solver/Linear.antt",
     "line": 176,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (e p : Poly) → Means 𝓡 zero_is (value 𝓡 ρ e) → value 𝓡 ρ (eliminate e p) ≡ value 𝓡 ρ p",
     "names": [
       "std.List.List",
@@ -498,6 +519,7 @@
     "module": "reals.Solver.Linear",
     "path": "antt/lib/reals/src/Solver/Linear.antt",
     "line": 192,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (es : List Poly) (p : Poly) → AllZero 𝓡 ρ es → value 𝓡 ρ (solve es p) ≡ value 𝓡 ρ p",
     "names": [
       "reals.Solver.Linear.AllZero",
@@ -523,6 +545,7 @@
     "module": "reals.Solver.Linear",
     "path": "antt/lib/reals/src/Solver/Linear.antt",
     "line": 302,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (t : Tally) (fs : List Fact) → AllTrue 𝓡 ρ fs → ¬ T (fourier t fs)",
     "names": [
       "reals.Solver.Linear.AllTrue",
@@ -549,6 +572,7 @@
     "module": "reals.Solver.Linear",
     "path": "antt/lib/reals/src/Solver/Linear.antt",
     "line": 311,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (fs : List Fact) → AllTrue 𝓡 ρ fs → ¬ T (rounds fs)",
     "names": [
       "reals.Solver.Linear.AllTrue",
@@ -574,6 +598,7 @@
     "module": "reals.Solver.Linear",
     "path": "antt/lib/reals/src/Solver/Linear.antt",
     "line": 315,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (fs : List Fact) → AllTrue 𝓡 ρ fs → ¬ T (refutes fs)",
     "names": [
       "reals.Solver.Linear.AllTrue",
@@ -599,6 +624,7 @@
     "module": "reals.Solver.Linear",
     "path": "antt/lib/reals/src/Solver/Linear.antt",
     "line": 344,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (fs : List Fact) (e : Expr) → AllTrue 𝓡 ρ fs → T (refutes (put positive (norm (⊖ e)) fs)) → rat Rat.𝟘 ≤ eval 𝓡 ρ e",
     "names": [
       "reals.Solver.Linear.AllTrue",
@@ -632,6 +658,7 @@
     "module": "reals.Solver.Order",
     "path": "antt/lib/reals/src/Solver/Order.antt",
     "line": 57,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (a b c : R) → 𝟘 𝓡 < c → a * c ≤ b * c → ¬ (b < a)",
     "names": [
       "*",
@@ -656,6 +683,7 @@
     "module": "reals.Solver.Order",
     "path": "antt/lib/reals/src/Solver/Order.antt",
     "line": 65,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (a b : R) → 𝟘 𝓡 ≤ b → a * a ≤ b * b → ¬ (b < a)",
     "names": [
       "*",
@@ -680,6 +708,7 @@
     "module": "reals.Solver.Order",
     "path": "antt/lib/reals/src/Solver/Order.antt",
     "line": 113,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x a : R) → x ≤ a → neg x ≤ a → 𝟘 𝓡 ≤ a",
     "names": [
       "reals.Solver.Ordered.OrderedAlgebra",
@@ -702,6 +731,7 @@
     "module": "reals.Solver.Order",
     "path": "antt/lib/reals/src/Solver/Order.antt",
     "line": 119,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → 𝟘 𝓡 ≤ x → neg x ≤ x",
     "names": [
       "reals.Solver.Ordered.OrderedAlgebra",
@@ -724,6 +754,7 @@
     "module": "reals.Solver.Order",
     "path": "antt/lib/reals/src/Solver/Order.antt",
     "line": 125,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → x ≤ 𝟘 𝓡 → x ≤ neg x",
     "names": [
       "reals.Solver.Ordered.OrderedAlgebra",
@@ -746,6 +777,7 @@
     "module": "reals.Solver.Order",
     "path": "antt/lib/reals/src/Solver/Order.antt",
     "line": 137,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y a b : R) → neg x ≤ a → neg y ≤ b → neg (x + y) ≤ a + b",
     "names": [
       "+",
@@ -768,6 +800,7 @@
     "module": "reals.Solver.Order",
     "path": "antt/lib/reals/src/Solver/Order.antt",
     "line": 157,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → neg x * neg x ≡ x * x",
     "names": [
       "*",
@@ -790,6 +823,7 @@
     "module": "reals.Solver.Order",
     "path": "antt/lib/reals/src/Solver/Order.antt",
     "line": 167,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x y a b c : R) → a * a ≡ x * x → b * b ≡ y * y → c * c ≡ x * y * (x * y) → a * b * (a * b) ≤ c * c",
     "names": [
       "*",
@@ -812,6 +846,7 @@
     "module": "reals.Solver.Poly",
     "path": "antt/lib/reals/src/Solver/Poly.antt",
     "line": 115,
+    "licence": "Apache-2.0",
     "statement": "IsProp Empty",
     "names": [
       "reals.Solver.Poly.Empty",
@@ -841,6 +876,7 @@
     "module": "reals.Solver.RatSolve",
     "path": "antt/lib/reals/src/Solver/RatSolve.antt",
     "line": 16,
+    "licence": "Apache-2.0",
     "statement": "(ρ : List ℚ) (a b : Expr) → eval ℚ_algebra ρ a + eval ℚ_algebra ρ b ≡ eval ℚ_algebra ρ (a ⊕ b)",
     "names": [
       "reals.Rational.Rat.+",
@@ -876,6 +912,7 @@
     "module": "reals.Solver.RatSolve",
     "path": "antt/lib/reals/src/Solver/RatSolve.antt",
     "line": 20,
+    "licence": "Apache-2.0",
     "statement": "(ρ : List ℚ) (a b : Expr) → eval ℚ_algebra ρ a * eval ℚ_algebra ρ b ≡ eval ℚ_algebra ρ (a ⊗ b)",
     "names": [
       "reals.Rational.Rat.*",
@@ -911,6 +948,7 @@
     "module": "reals.Solver.RatSolve",
     "path": "antt/lib/reals/src/Solver/RatSolve.antt",
     "line": 24,
+    "licence": "Apache-2.0",
     "statement": "(ρ : List ℚ) (a : Expr) → neg (eval ℚ_algebra ρ a) ≡ eval ℚ_algebra ρ (⊖ a)",
     "names": [
       "reals.Solver.Poly.Expr",
@@ -946,6 +984,7 @@
     "module": "reals.Solver.RatSolve",
     "path": "antt/lib/reals/src/Solver/RatSolve.antt",
     "line": 27,
+    "licence": "Apache-2.0",
     "statement": "(ρ : List ℚ) (a b : ℕ) → a // b ≡ eval ℚ_algebra ρ (lit a b)",
     "names": [
       "reals.Rational.Rat.//",
@@ -981,6 +1020,7 @@
     "module": "reals.Solver.RatSolve",
     "path": "antt/lib/reals/src/Solver/RatSolve.antt",
     "line": 30,
+    "licence": "Apache-2.0",
     "statement": "(ρ : List ℚ) (a b : Expr) → (eval ℚ_algebra ρ a ≤ eval ℚ_algebra ρ b) ↔ Holds ℚ_algebra ρ (claim nonneg (b ⊕ ⊖ a))",
     "names": [
       "reals.Solver.Poly.Expr",
@@ -1020,6 +1060,7 @@
     "module": "reals.Solver.Ring",
     "path": "antt/lib/reals/src/Solver/Ring.antt",
     "line": 40,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {B : Type ℓ} (p : Poly) (k : Poly → B) → computed p k ≡ k p",
     "names": [
       "reals.Solver.Poly.Poly",
@@ -1050,6 +1091,7 @@
     "module": "reals.Solver.Ring",
     "path": "antt/lib/reals/src/Solver/Ring.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "(m n : Monomial) → T (is_eq (order m n)) → m ≡ n",
     "names": [
       "reals.Solver.Poly.Monomial",
@@ -1072,6 +1114,7 @@
     "module": "reals.Solver.Ring",
     "path": "antt/lib/reals/src/Solver/Ring.antt",
     "line": 99,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (x : R) → rat (Rat.neg Rat.𝟙) * x ≡ neg x",
     "names": [
       "*",
@@ -1097,6 +1140,7 @@
     "module": "reals.Solver.Ring",
     "path": "antt/lib/reals/src/Solver/Ring.antt",
     "line": 129,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (i : ℕ) (n : Monomial) → monomial 𝓡 ρ (insert i n) ≡ at 𝓡 ρ i * (monomial 𝓡) ρ n",
     "names": [
       "*",
@@ -1124,6 +1168,7 @@
     "module": "reals.Solver.Ring",
     "path": "antt/lib/reals/src/Solver/Ring.antt",
     "line": 138,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (m n : Monomial) → monomial 𝓡 ρ (product m n) ≡ monomial 𝓡 ρ m * (monomial 𝓡) ρ n",
     "names": [
       "*",
@@ -1149,6 +1194,7 @@
     "module": "reals.Solver.Ring",
     "path": "antt/lib/reals/src/Solver/Ring.antt",
     "line": 147,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (a b c d : R) → a * b * (c * d) ≡ a * c * (b * d)",
     "names": [
       "*",
@@ -1170,6 +1216,7 @@
     "module": "reals.Solver.Ring",
     "path": "antt/lib/reals/src/Solver/Ring.antt",
     "line": 153,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (c : ℚ) (m : Monomial) (p : Poly) → value 𝓡 ρ (keep c m p) ≡ value 𝓡 ρ (term c m p)",
     "names": [
       "std.List.List",
@@ -1197,6 +1244,7 @@
     "module": "reals.Solver.Ring",
     "path": "antt/lib/reals/src/Solver/Ring.antt",
     "line": 165,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (a b v w : R) → a + b + (v + w) ≡ a + v + (b + w)",
     "names": [
       "+",
@@ -1218,6 +1266,7 @@
     "module": "reals.Solver.Ring",
     "path": "antt/lib/reals/src/Solver/Ring.antt",
     "line": 168,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (c : ℚ) (m : Monomial) (f : Poly → Poly) (v : R) → ((q : Poly) → value 𝓡 ρ (f q) ≡ v + (value 𝓡) ρ q) → (q : Poly) → value 𝓡 ρ (merge c m f q) ≡ rat c * (monomial 𝓡) ρ m + v + (value 𝓡) ρ q",
     "names": [
       "*",
@@ -1248,6 +1297,7 @@
     "module": "reals.Solver.Ring",
     "path": "antt/lib/reals/src/Solver/Ring.antt",
     "line": 192,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (c : ℚ) (m : Monomial) (p : Poly) → value 𝓡 ρ (times c m p) ≡ rat c * (monomial 𝓡) ρ m * (value 𝓡) ρ p",
     "names": [
       "*",
@@ -1277,6 +1327,7 @@
     "module": "reals.Solver.Ring",
     "path": "antt/lib/reals/src/Solver/Ring.antt",
     "line": 210,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (p q : Poly) → value 𝓡 ρ (Poly.mul p q) ≡ value 𝓡 ρ p * (value 𝓡) ρ q",
     "names": [
       "*",
@@ -1302,6 +1353,7 @@
     "module": "reals.Solver.Ring",
     "path": "antt/lib/reals/src/Solver/Ring.antt",
     "line": 231,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (𝓡 : OrderedAlgebra {ℓ}) → (ρ : List R) (p : Poly) → Passes (vanishes p) → value 𝓡 ρ p ≡ rat Rat.𝟘",
     "names": [
       "std.List.List",

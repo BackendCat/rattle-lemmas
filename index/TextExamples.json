@@ -6,6 +6,7 @@
     "module": "text.TextExamples",
     "path": "antt/lib/native-text/src/TextExamples.antt",
     "line": 15,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : String) → ((a ++ b) ++ c) ++ d ≡ a ++ (b ++ (c ++ d))",
     "names": [
       "Prim.Native.String.++",
@@ -26,6 +27,7 @@
     "module": "text.TextExamples",
     "path": "antt/lib/native-text/src/TextExamples.antt",
     "line": 18,
+    "licence": "Apache-2.0",
     "statement": "(s t : String) → count ((s ++ t) ++ []) ≡ count s + count t",
     "names": [
       "Prim.Native.Nat.+",
@@ -48,6 +50,7 @@
     "module": "text.TextExamples",
     "path": "antt/lib/native-text/src/TextExamples.antt",
     "line": 22,
+    "licence": "Apache-2.0",
     "statement": "(s t : String) → \"hello, \" ++ s ≡ \"hello, \" ++ t → s ≡ t",
     "names": [
       "\"",
@@ -70,6 +73,7 @@
     "module": "text.TextExamples",
     "path": "antt/lib/native-text/src/TextExamples.antt",
     "line": 25,
+    "licence": "Apache-2.0",
     "statement": "(s : String) → IsPrefix \"aλ\" (\"aλ\" ++ s)",
     "names": [
       "\"aλ\"",
@@ -91,6 +95,7 @@
     "module": "text.TextExamples",
     "path": "antt/lib/native-text/src/TextExamples.antt",
     "line": 29,
+    "licence": "Apache-2.0",
     "statement": "IsSuffix \"λb\" \"aλb\"",
     "names": [
       "\"aλb\"",
@@ -111,6 +116,7 @@
     "module": "text.TextExamples",
     "path": "antt/lib/native-text/src/TextExamples.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "IsSuffix \"b\" \"aλb\"",
     "names": [
       "\"aλb\"",

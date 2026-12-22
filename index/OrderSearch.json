@@ -6,6 +6,7 @@
     "module": "solver.OrderSearch",
     "path": "antt/lib/solver/src/OrderSearch.antt",
     "line": 321,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → Holds (eqb m n) → m ≡ n",
     "names": [
       "solver.Algebra.Holds",
@@ -27,6 +28,7 @@
     "module": "solver.OrderSearch",
     "path": "antt/lib/solver/src/OrderSearch.antt",
     "line": 324,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → eqb m n ≡ b → Holds b → m ≡ n",
     "names": [
       "std.Bool.Bool",
@@ -50,6 +52,7 @@
     "module": "solver.OrderSearch",
     "path": "antt/lib/solver/src/OrderSearch.antt",
     "line": 374,
+    "licence": "Apache-2.0",
     "statement": "{κ} → (l : List Cell) (Q : ℕ → ℕ → Type κ) → Cells l Q → ¬ Holds (clash l)",
     "names": [
       "solver.OrderSearch.Cell",
@@ -74,6 +77,7 @@
     "module": "solver.OrderSearch",
     "path": "antt/lib/solver/src/OrderSearch.antt",
     "line": 421,
+    "licence": "Apache-2.0",
     "statement": "{κ} (R : ℕ → ℕ → Type κ) (P : ℕ → Type κ) → (l : List Cell) → Cells l R → (u : List (ℕ × ℕ)) → All (Apart R P) u → ¬ Holds (merged l u)",
     "names": [
       "All",
@@ -101,6 +105,7 @@
     "module": "solver.OrderSearch",
     "path": "antt/lib/solver/src/OrderSearch.antt",
     "line": 500,
+    "licence": "Apache-2.0",
     "statement": "{κ} (R : ℕ → ℕ → Type κ) (P : ℕ → Type κ) → (trans : (i j k : ℕ) → R i j → R j k → R i k) → (rest : Known → Bool) → Refutes R P rest → (k : Known) → Good R P k → (c : Choice) → Chosen R P c → ¬ Holds (split rest k c)",
     "names": [
       "std.Bool.Bool",
@@ -128,6 +133,7 @@
     "module": "solver.OrderSearch",
     "path": "antt/lib/solver/src/OrderSearch.antt",
     "line": 513,
+    "licence": "Apache-2.0",
     "statement": "{κ} (R : ℕ → ℕ → Type κ) (P : ℕ → Type κ) → (trans : (i j k : ℕ) → R i j → R j k → R i k) → (rest : Known → Bool) → Refutes R P rest → (k : Known) → Good R P k → (o : Option (ℕ × ℕ)) → Due R P o → ¬ Holds (fire rest k o)",
     "names": [
       "std.Bool.Bool",
@@ -156,6 +162,7 @@
     "module": "solver.OrderSearch",
     "path": "antt/lib/solver/src/OrderSearch.antt",
     "line": 527,
+    "licence": "Apache-2.0",
     "statement": "{κ} (R : ℕ → ℕ → Type κ) (P : ℕ → Type κ) → (trans : (i j k : ℕ) → R i j → R j k → R i k) → ((i : ℕ) → R i i) → (n : ℕ) (r : List Rule) → All (valid R P) r → (t : Tree) → Holds (refutes n r t) → ¬ (means R P) t",
     "names": [
       "All",
@@ -193,6 +200,7 @@
     "module": "solver.OrderSearch",
     "path": "antt/lib/solver/src/OrderSearch.antt",
     "line": 566,
+    "licence": "Apache-2.0",
     "statement": "{κ} (R : ℕ → ℕ → Type κ) (P : ℕ → Type κ) → {μ} → {A : Type μ} {a : Both} → Sound R P A a → Sound R P (¬ A) (negated a)",
     "names": [
       "solver.OrderSearch.Both",

@@ -6,6 +6,7 @@
     "module": "solver.Ideal",
     "path": "antt/lib/solver/src/Ideal.antt",
     "line": 48,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {R : Type ℓ} (A : Ring R) (k : Z) → Holds (is_one k) → (x : R) → A.semiring.◌*◌ (Z.cast A k) x ≡ A.semiring.𝟘 → x ≡ A.semiring.𝟘",
     "names": [
       "solver.Algebra.Holds",
@@ -39,6 +40,7 @@
     "module": "solver.Ideal",
     "path": "antt/lib/solver/src/Ideal.antt",
     "line": 71,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (A : Ring R) (h : (n : ℕ) (x : R) → A.semiring.◌*◌ (A.semiring.nat (suc n)) x ≡ A.semiring.𝟘 → x ≡ A.semiring.𝟘) → (k : Z) → Holds (Z.is_pos k) → (x : R) → A.semiring.◌*◌ (Z.cast A k) x ≡ A.semiring.𝟘 → x ≡ A.semiring.𝟘",
     "names": [
       "solver.Algebra.Holds",
@@ -74,6 +76,7 @@
     "module": "solver.Ideal",
     "path": "antt/lib/solver/src/Ideal.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (char_zero : (n : ℕ) → F.ring.semiring.nat (suc n) ≢ F.ring.semiring.𝟘) → (k : Q.Q) → Holds (not (Q.is_zero k)) → (x : R) → F.ring.semiring.◌*◌ (Q.cast F k) x ≡ F.ring.semiring.𝟘 → x ≡ F.ring.semiring.𝟘",
     "names": [
       "solver.Algebra.Field",
@@ -111,6 +114,7 @@
     "module": "solver.Ideal",
     "path": "antt/lib/solver/src/Ideal.antt",
     "line": 100,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (char_zero : (n : ℕ) → F.ring.semiring.nat (suc n) ≢ F.ring.semiring.𝟘) → (b : Bool) → Holds (not b) → ¬ Holds b",
     "names": [
       "std.Bool.Bool",
@@ -136,6 +140,7 @@
     "module": "solver.Ideal",
     "path": "antt/lib/solver/src/Ideal.antt",
     "line": 151,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (I : Ideals R) → (ρ : List R) (σ : List ℕ) → (cs : List (Poly T.C)) (f : Equations) → say I ρ σ f → value T.φ ρ σ (total I cs (facts I f)) ≡ 𝟘",
     "names": [
       "solver.Ideal.Equations",
@@ -166,6 +171,7 @@
     "module": "solver.Ideal",
     "path": "antt/lib/solver/src/Ideal.antt",
     "line": 195,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {R : Type ℓ} ⦃I : Ideals R⦄ {a b l r : R} → l ≡ r → (q : Read I.T (I.T.S.◌+◌ a r) (I.T.S.◌+◌ b l)) → Alike I.T (norm I.T q.2) (norm I.T q.3) → a ≡ b",
     "names": [
       "solver.Ring.Alike",
@@ -198,6 +204,7 @@
     "module": "solver.Ideal",
     "path": "antt/lib/solver/src/Ideal.antt",
     "line": 201,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {R : Type ℓ} {I : Ideals R} {F : Type ℓ} {s t : R} → Facts I F → (q : ReadAll I F s t) (c : Found (Groebner.search I.T.K I.T.minus I.pair (norm I.T (sub q.3 q.4)) (facts I q.2))) → Passes (checks I (norm I.T (sub q.3 q.4)) (facts I q.2) c.value) → s ≡ t",
     "names": [
       "solver.Facts.Facts",

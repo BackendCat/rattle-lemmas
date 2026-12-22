@@ -6,6 +6,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 123,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (x : M) → 𝟘 + x ≡ x",
     "names": [
       "+",
@@ -28,6 +29,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 126,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (x y z : M) → x + (y + z) ≡ y + (x + z)",
     "names": [
       "+",
@@ -49,6 +51,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 129,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (a b c d : M) → a + b + (c + d) ≡ a + c + (b + d)",
     "names": [
       "+",
@@ -70,6 +73,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 140,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (p : Poly T.C) (i : ℕ) (s : Sum T.C) → total V ρ σ τ (keep p i s) ≡ v V ρ σ τ p • at 𝟘 τ i + (total V ρ σ τ) s",
     "names": [
       "+",
@@ -101,6 +105,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 145,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (p : Poly T.C) (i : ℕ) (rest : Sum T.C → Sum T.C) (x : M) → ((t : Sum T.C) → total V ρ σ τ (rest t) ≡ x + (total V ρ σ τ) t) → (t : Sum T.C) → total V ρ σ τ (merge T p i rest t) ≡ v V ρ σ τ p • at 𝟘 τ i + x + (total V ρ σ τ) t",
     "names": [
       "+",
@@ -132,6 +137,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 162,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (s t : Sum T.C) → total V ρ σ τ (add T s t) ≡ total V ρ σ τ s + (total V ρ σ τ) t",
     "names": [
       "+",
@@ -158,6 +164,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 166,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (p : Poly T.C) (s : Sum T.C) → total V ρ σ τ (scale T p s) ≡ v V ρ σ τ p • (total V ρ σ τ) s",
     "names": [
       "std.List.List",
@@ -186,6 +193,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 174,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → v V ρ σ τ (Poly.constant T.K T.K.one) ≡ T.S.𝟙",
     "names": [
       "std.List.List",
@@ -210,6 +218,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 177,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (s : Sum T.C) {x : M} → total V ρ σ τ s ≡ x → total V ρ σ τ (scale T (minus_one T) s) ≡ neg x",
     "names": [
       "std.List.List",
@@ -237,6 +246,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 183,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (a : Vector) → total V ρ σ τ (sum_of T a) ≡ vector V ρ σ τ a",
     "names": [
       "std.List.List",
@@ -263,6 +273,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 195,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (s t : Sum T.C) → IsEq (order T s t) → total V ρ σ τ s ≡ total V ρ σ τ t",
     "names": [
       "solver.Algebra.IsEq",
@@ -289,6 +300,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 205,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) → (ρ : List R) (σ : List ℕ) (τ : List M) → (a b : Vector) → Alike T a b → vector V ρ σ τ a ≡ vector V ρ σ τ b",
     "names": [
       "solver.Module.Alike",
@@ -324,6 +336,7 @@
     "module": "solver.Module",
     "path": "antt/lib/solver/src/Module.antt",
     "line": 216,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} → {R : Type ℓ} {T : Setting R} {M : Type κ} (V : Module T M) {s t : M} (q : Read V s t) → Alike T q.3 q.4 → s ≡ t",
     "names": [
       "solver.Module.Alike",

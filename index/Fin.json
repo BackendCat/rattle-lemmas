@@ -6,6 +6,7 @@
     "module": "native.Fin",
     "path": "antt/lib/native/src/Fin.antt",
     "line": 21,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} (i : Fin n) → i.val < n",
     "names": [
       "Prim.Native.Nat.<",
@@ -36,6 +37,7 @@
     "module": "native.Fin",
     "path": "antt/lib/native/src/Fin.antt",
     "line": 30,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} {i j : Fin n} → i.val ≡ j.val → i ≡ j",
     "names": [
       "Fin",
@@ -66,6 +68,7 @@
     "module": "native.Fin",
     "path": "antt/lib/native/src/Fin.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} (i : Fin n) → succ i ≢ zero n",
     "names": [
       "Fin",
@@ -98,6 +101,7 @@
     "module": "native.Fin",
     "path": "antt/lib/native/src/Fin.antt",
     "line": 40,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} {i j : Fin n} → succ i ≡ succ j → i ≡ j",
     "names": [
       "Fin",
@@ -128,7 +132,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} (i : Fin n) → i.0 < n",
     "names": [
       "std.Nat.<",
@@ -158,7 +164,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} {i j : Fin n} → i.0 ≡ j.0 → i ≡ j",
     "names": [
       "std.Nat.Fin",
@@ -188,7 +196,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} {i j : Fin n} → i.0 ≡ j.0 → i ≡ j",
     "names": [
       "std.Nat.Fin",
@@ -218,7 +228,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} {i j : Fin n} → i ≡ j → i.0 ≡ j.0",
     "names": [
       "std.Nat.Fin",
@@ -248,7 +260,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 55,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} {i j : Fin n} → (i ≡ j) ↔ (i.0 ≡ j.0)",
     "names": [
       "std.Nat.Fin",
@@ -279,7 +293,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} {i j : Fin n} → (i.0 ≡ j.0) ↔ (i ≡ j)",
     "names": [
       "std.Nat.Fin",
@@ -310,7 +326,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} {i j : Fin n} → i.0 ≢ j.0 → i ≢ j",
     "names": [
       "std.Nat.Fin",
@@ -340,7 +358,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} {i j : Fin n} → i ≢ j → i.0 ≢ j.0",
     "names": [
       "std.Nat.Fin",
@@ -370,7 +390,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 72,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → Fin n → zero < n",
     "names": [
       "std.Nat.<",
@@ -401,7 +423,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 79,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → (last n).0 ≡ n",
     "names": [
       ".0",
@@ -432,7 +456,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 105,
+    "licence": "Apache-2.0",
     "statement": "i.0 < n → i.0 + m < n + m",
     "names": [
       "std.Nat.+",
@@ -454,7 +480,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 108,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) → i.0 + k < n + k",
     "names": [
       "std.Nat.+",
@@ -476,7 +504,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 116,
+    "licence": "Apache-2.0",
     "statement": "(k l : ℕ) → k ≤ l → n + k ≤ n + l",
     "names": [
       "std.Nat.+",
@@ -497,7 +527,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 121,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} (i : Fin m) (h : i.0 < n) → (cast_lt i h).0 ≡ i.0",
     "names": [
       ".0",
@@ -530,7 +562,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 125,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} (h : n ≤ m) (i : Fin n) → (cast_le h i).0 ≡ i.0",
     "names": [
       ".0",
@@ -563,7 +597,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 128,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} (e : n ≡ m) (i : Fin n) → (cast e i).0 ≡ i.0",
     "names": [
       ".0",
@@ -595,7 +631,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 131,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} (m : ℕ) (i : Fin n) → (cast_add m i).0 ≡ i.0",
     "names": [
       ".0",
@@ -627,7 +665,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 134,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} (i : Fin n) → (cast_succ i).0 ≡ i.0",
     "names": [
       ".0",
@@ -659,7 +699,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 137,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} (i : Fin n) → (Fin.succ i).0 ≡ suc i.0",
     "names": [
       ".0",
@@ -692,7 +734,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 140,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → (Fin.zero n).0 ≡ zero",
     "names": [
       ".0",
@@ -724,7 +768,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 143,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} (m : ℕ) (i : Fin n) → (add_nat i m).0 ≡ i.0 + m",
     "names": [
       "std.Nat.+",
@@ -757,7 +803,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 147,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) {m : ℕ} (i : Fin m) → (nat_add n i).0 ≡ n + i.0",
     "names": [
       "std.Nat.+",
@@ -790,7 +838,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 155,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} (i : Fin n) → (cast_succ i).0 < (last n).0",
     "names": [
       ".0",
@@ -823,7 +873,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 158,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} (i : Fin n) → Fin.succ (cast_succ i) ≡ cast_succ (Fin.succ i)",
     "names": [
       "std.Nat.Fin",
@@ -855,7 +907,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 161,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → Fin.succ (last n) ≡ last (suc n)",
     "names": [
       "Fin.succ",
@@ -887,7 +941,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 164,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → cast_succ (Fin.zero n) ≡ Fin.zero (suc n)",
     "names": [
       "Fin.zero",
@@ -919,7 +975,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 167,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) (e : n ≡ n) (i : Fin n) → cast e i ≡ i",
     "names": [
       "std.Nat.Fin",
@@ -950,7 +1008,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 176,
+    "licence": "Apache-2.0",
     "statement": "i.0 - m < n",
     "names": [
       "std.Nat.-",
@@ -972,7 +1032,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 179,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) → i.0 - m + k < n + k → i.0 - m < n",
     "names": [
       "std.Nat.+",
@@ -996,7 +1058,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 187,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) → k < suc n → k ≢ zero → Nat.pred k < n",
     "names": [
       "std.Nat.<",
@@ -1020,7 +1084,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 192,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) {m : ℕ} (i : Fin (n + m)) (h : m ≤ i.0) → (sub_nat {n = n} m i h).0 ≡ i.0 - m",
     "names": [
       "std.Nat.+",
@@ -1055,7 +1121,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 197,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} (i : Fin (suc n)) (h : i ≢ Fin.zero n) → (pred i h).0 ≡ Nat.pred i.0",
     "names": [
       ".0",
@@ -1091,7 +1159,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 202,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → IsSet (Fin n)",
     "names": [
       "std.Nat.Fin",
@@ -1121,7 +1191,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 207,
+    "licence": "Apache-2.0",
     "statement": "{k : ℕ} (u : (k ≡ k) ⊎ (k < k)) → u ≡ inl refl",
     "names": [
       "std.Nat.<",
@@ -1144,7 +1216,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 211,
+    "licence": "Apache-2.0",
     "statement": "{k m : ℕ} (p : k < m) (u : (k ≡ m) ⊎ (k < m)) → u ≡ inr p",
     "names": [
       "std.Nat.<",
@@ -1166,7 +1240,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 232,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (z : motive (Fin.zero n)) (s : (i : Fin n) → motive (Fin.succ i)) → cases motive z s (Fin.zero n) ≡ z",
     "names": [
       "std.Nat.Fin",
@@ -1200,7 +1276,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 237,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (z : motive (Fin.zero n)) (s : (i : Fin n) → motive (Fin.succ i)) (i : Fin n) → cases motive z s (Fin.succ i) ≡ s i",
     "names": [
       "std.Nat.Fin",
@@ -1234,7 +1312,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 252,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (z : motive (Fin.zero n)) (s : (i : Fin n) → motive (cast_succ i) → motive (Fin.succ i)) → induction motive z s (Fin.zero n) ≡ z",
     "names": [
       "std.Nat.Fin",
@@ -1269,7 +1349,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 258,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (z : motive (Fin.zero n)) (s : (i : Fin n) → motive (cast_succ i) → motive (Fin.succ i)) (i : Fin n) → induction motive z s (Fin.succ i) ≡ s i (induction motive z s (cast_succ i))",
     "names": [
       "std.Nat.Fin",
@@ -1304,7 +1386,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 281,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (l : motive (last n)) (c : (i : Fin n) → motive (cast_succ i)) (e : n ≡ n) → last_cases_on motive l c (last n) (inl e) ≡ l",
     "names": [
       "std.Nat.Fin",
@@ -1329,7 +1413,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 289,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (l : motive (last n)) (c : (i : Fin n) → motive (cast_succ i)) (i : Fin n) → last_cases_on motive l c (cast_succ i) (inr i.1) ≡ c i",
     "names": [
       "std.Nat.Fin",
@@ -1354,7 +1440,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 297,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (l : motive (last n)) (c : (i : Fin n) → motive (cast_succ i)) → last_cases motive l c (last n) ≡ l",
     "names": [
       "std.Nat.Fin",
@@ -1388,7 +1476,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 303,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {n : ℕ} (motive : Fin (suc n) → Type ℓ) → (l : motive (last n)) (c : (i : Fin n) → motive (cast_succ i)) (i : Fin n) → last_cases motive l c (cast_succ i) ≡ c i",
     "names": [
       "std.Nat.Fin",
@@ -1422,7 +1512,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 319,
+    "licence": "Apache-2.0",
     "statement": "(i : Fin one) → i ≡ Fin.zero zero",
     "names": [
       "std.Nat.Fin",
@@ -1454,7 +1546,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 322,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) → k < one → k ≡ zero",
     "names": [
       "std.Nat.<",
@@ -1476,7 +1570,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 328,
+    "licence": "Apache-2.0",
     "statement": "{a b : Fin two} → ((a ≡ Fin.zero one) ↔ (b ≡ Fin.zero one)) → a ≡ b",
     "names": [
       "std.Nat.Fin",
@@ -1509,7 +1605,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 331,
+    "licence": "Apache-2.0",
     "statement": "(i j : ℕ) (hi : i < two) (hj : j < two) → ((◌≡◌ {A = Fin two} (i, hi) (Fin.zero one)) ↔ (◌≡◌ {A = Fin two} (j, hj) (Fin.zero one))) → ◌≡◌ {A = Fin two} (i, hi) (j, hj)",
     "names": [
       "std.Nat.<",
@@ -1535,7 +1633,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 343,
+    "licence": "Apache-2.0",
     "statement": "IsProp (Fin one)",
     "names": [
       "std.Nat.Fin",
@@ -1565,7 +1665,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 346,
+    "licence": "Apache-2.0",
     "statement": "IsProp (Fin zero)",
     "names": [
       "std.Nat.Fin",
@@ -1595,7 +1697,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 349,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {P : Fin one → Type ℓ} → ((i : Fin one) → P i) ↔ P (Fin.zero zero)",
     "names": [
       "std.Nat.Fin",
@@ -1627,7 +1731,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 355,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {P : Fin two → Type ℓ} → ((i : Fin two) → P i) ↔ (P (Fin.zero one) × P (Fin.succ (Fin.zero zero)))",
     "names": [
       "std.Nat.Fin",
@@ -1662,7 +1768,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 368,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {P : Fin one → Type ℓ} → ((i : Fin one) × P i) ↔ P (Fin.zero zero)",
     "names": [
       "std.Nat.Fin",
@@ -1695,7 +1803,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 372,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {P : Fin two → Type ℓ} → ∥ ((i : Fin two) × P i) ∥₁ ↔ (P (Fin.zero one) ∨₁ P (Fin.succ (Fin.zero zero)))",
     "names": [
       "std.Nat.Fin",
@@ -1733,7 +1843,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 379,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) (hk : k < two) → P (k, hk) → P (Fin.zero one) ∨₁ P (Fin.succ (Fin.zero zero))",
     "names": [
       "std.Nat.<",
@@ -1759,7 +1871,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 394,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) (nz : n ≢ zero) (a : ℕ) → (of_nat n nz a).0 ≡ a % n",
     "names": [
       "std.Nat.%",
@@ -1793,7 +1907,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 398,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) (nz : suc n ≢ zero) → of_nat (suc n) nz zero ≡ Fin.zero n",
     "names": [
       "Fin.zero",
@@ -1827,7 +1943,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 402,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} (nz : n ≢ zero) → of_nat n nz n ≡ of_nat n nz zero",
     "names": [
       "std.Fin.of_nat",
@@ -1859,7 +1977,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 406,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} (nz : n ≢ zero) (x : Fin n) → of_nat n nz x.0 ≡ x",
     "names": [
       "std.Nat.Fin",
@@ -1892,7 +2012,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 410,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) (nz : suc (suc n) ≢ zero) → (of_nat (suc (suc n)) nz one).0 ≡ one",
     "names": [
       ".0",
@@ -1927,7 +2049,9 @@
     "area": "Fin",
     "module": "std.Fin",
     "path": "antt/lib/src/Fin.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Fin.antt",
     "line": 414,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} (nz : suc (suc (suc n)) ≢ zero) → (of_nat (suc (suc (suc n))) nz two).0 ≡ two",
     "names": [
       ".0",

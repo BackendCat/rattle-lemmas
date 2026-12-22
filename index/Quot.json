@@ -5,7 +5,9 @@
     "area": "Quot",
     "module": "std.Quot",
     "path": "antt/lib/src/Quot.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Quot.antt",
     "line": 59,
+    "licence": "Apache-2.0",
     "statement": "{α : Type ℓ} {r : α → α → Type κ} → IsSet (Quot r)",
     "names": [
       "IsSet",
@@ -36,7 +38,9 @@
     "area": "Quot",
     "module": "std.Quot",
     "path": "antt/lib/src/Quot.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Quot.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "{α : Type ℓ} {r : α → α → Type κ} → {μ} → {β : Quot r → Type μ} (βP : (q : Quot r) → IsProp (β q)) (h : (a : α) → β (mk a)) (a : α) → ind {r = r} βP h (mk a) ≡ h a",
     "names": [
       "IsProp",
@@ -70,7 +74,9 @@
     "area": "Quot",
     "module": "std.Quot",
     "path": "antt/lib/src/Quot.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Quot.antt",
     "line": 72,
+    "licence": "Apache-2.0",
     "statement": "{α : Type ℓ} {r : α → α → Type κ} → {μ} {β : Type μ} (βset : IsSet β) → (f : α → β) (h : (a b : α) → r a b → f a ≡ f b) (a : α) → lift {r = r} βset f h (mk a) ≡ f a",
     "names": [
       "IsSet",
@@ -103,7 +109,9 @@
     "area": "Quot",
     "module": "std.Quot",
     "path": "antt/lib/src/Quot.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Quot.antt",
     "line": 106,
+    "licence": "Apache-2.0",
     "statement": "{μ} {α : Type ℓ} {r : α → α → Type κ} → (P : α → HProp {μ}) (h : (a b : α) → r a b → (P a).0 ↔ (P b).0) (q : Quot r) → IsProp (lift_prop P h q).0",
     "names": [
       ".0",
@@ -138,7 +146,9 @@
     "area": "Quot",
     "module": "std.Quot",
     "path": "antt/lib/src/Quot.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Quot.antt",
     "line": 121,
+    "licence": "Apache-2.0",
     "statement": "{α : Type ℓ} (s : Setoid {ℓ, κ} α) → IsSet (Quotient s)",
     "names": [
       "IsSet",
@@ -170,7 +180,9 @@
     "area": "Quot",
     "module": "std.Quot.Defs",
     "path": "antt/lib/src/Quot/Defs.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Quot/Defs.antt",
     "line": 28,
+    "licence": "Apache-2.0",
     "statement": "{α : Type ℓ} {r : α → α → Type κ} → {a b : α} → r a b → ◌≡◌ {A = Quot r} (mk a) (mk b)",
     "names": [
       "A",
@@ -203,7 +215,9 @@
     "area": "Quot",
     "module": "std.Quot.Defs",
     "path": "antt/lib/src/Quot/Defs.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Quot/Defs.antt",
     "line": 51,
+    "licence": "Apache-2.0",
     "statement": "{α : Type ℓ} {r : α → α → Type κ} → (q : Quot r) → ∥ ((a : α) × (◌≡◌ {A = Quot r} (mk a) q)) ∥₁",
     "names": [
       "A",
@@ -239,7 +253,9 @@
     "area": "Quot",
     "module": "std.Quot.Defs",
     "path": "antt/lib/src/Quot/Defs.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Quot/Defs.antt",
     "line": 54,
+    "licence": "Apache-2.0",
     "statement": "{α : Type ℓ} {r : α → α → Type κ} → (a : α) → ∥ ((a' : α) × (◌≡◌ {A = Quot r} (mk a') (mk a))) ∥₁",
     "names": [
       "A",
@@ -265,7 +281,9 @@
     "area": "Quot",
     "module": "std.Quot.Defs",
     "path": "antt/lib/src/Quot/Defs.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Quot/Defs.antt",
     "line": 77,
+    "licence": "Apache-2.0",
     "statement": "{α : Type ℓ} {r : α → α → Type κ} → (q : Quot r) → IsProp (motive q)",
     "names": [
       "IsProp",
@@ -287,7 +305,9 @@
     "area": "Quot",
     "module": "std.Quot.Defs.Quotient",
     "path": "antt/lib/src/Quot/Defs/Quotient.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Quot/Defs/Quotient.antt",
     "line": 27,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {α : Type ℓ} (s : Setoid {ℓ, κ} α) → {a b : α} → s.r a b → ◌≡◌ {A = (Quotient s)} (mk s a) (mk s b)",
     "names": [
       "A",
@@ -319,7 +339,9 @@
     "area": "Quot",
     "module": "std.Quot.Defs.Quotient",
     "path": "antt/lib/src/Quot/Defs/Quotient.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Quot/Defs/Quotient.antt",
     "line": 54,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {α : Type ℓ} (s : Setoid {ℓ, κ} α) → (q : Quotient s) → ∥ ((a : α) × (◌≡◌ {A = (Quotient s)} (mk s a) q)) ∥₁",
     "names": [
       "A",
@@ -354,7 +376,9 @@
     "area": "Quot",
     "module": "std.Quot.Defs.Quotient",
     "path": "antt/lib/src/Quot/Defs/Quotient.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/Quot/Defs/Quotient.antt",
     "line": 109,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ' κ κ'} {α : Type ℓ} {β : Type ℓ'} (sa : Setoid {ℓ, κ} α) (sb : Setoid {ℓ', κ'} β) → {μ} {φ : Type μ} (φset : IsSet φ) → (f : α → β → φ) (c : (a₁ : α) (b₁ : β) (a₂ : α) (b₂ : β) → sa.r a₁ a₂ → sb.r b₁ b₂ → f a₁ b₁ ≡ f a₂ b₂) (a : α) (b : β) → lift₂ sa sb φset f c (mk sa a) (mk sb b) ≡ f a b",
     "names": [
       "IsSet",
@@ -386,7 +410,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 21,
+    "licence": "MIT",
     "statement": "{ℓ κ} → {P : Type ℓ} {C : Type κ} (d : Dec P) (b : C) → ite d b b ≡ b",
     "names": [
       "Dec",
@@ -406,7 +432,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 25,
+    "licence": "MIT",
     "statement": "{ℓ κ} → {P : Type ℓ} {C : Type κ} (d : Dec P) (a b c : C) → ite d a (ite d b c) ≡ ite d a c",
     "names": [
       "Dec",
@@ -426,7 +454,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 30,
+    "licence": "MIT",
     "statement": "{ℓ ℓ' κ} → {P : Type ℓ} {Q : Type ℓ'} {C : Type κ} (d : Dec P) (e : Dec Q) → ¬ (P × Q) → (a b c : C) → ite d a (ite e b c) ≡ ite e b (ite d a c)",
     "names": [
       "Dec",
@@ -448,7 +478,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 54,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} → (k : ℕ) (v : B) (g : Lookup B) → update k v g k ≡ some v",
     "names": [
       "Lookup",
@@ -480,7 +512,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 58,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} → (j k : ℕ) (v : B) (g : Lookup B) → ¬ (j ≡ k) → update k v g j ≡ g j",
     "names": [
       "Lookup",
@@ -512,7 +546,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 67,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} → (k : ℕ) (v w : B) (g : Lookup B) → update k v (update k w g) ≡ update k v g",
     "names": [
       "Lookup",
@@ -543,7 +579,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 71,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} → (k k' : ℕ) (v w : B) (g : Lookup B) → ¬ (k ≡ k') → update k v (update k' w g) ≡ update k' w (update k v g)",
     "names": [
       "Lookup",
@@ -575,7 +613,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 84,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} → (k : ℕ) (g : Lookup B) → erase k g k ≡ none",
     "names": [
       "Lookup",
@@ -607,7 +647,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 88,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} → (j k : ℕ) (g : Lookup B) → ¬ (j ≡ k) → erase k g j ≡ g j",
     "names": [
       "Lookup",
@@ -639,7 +681,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 96,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} → (k : ℕ) (v : B) (g : Lookup B) → erase k (update k v g) ≡ erase k g",
     "names": [
       "Lookup",
@@ -671,7 +715,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 100,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} → (k k' : ℕ) (v : B) (g : Lookup B) → ¬ (k' ≡ k) → update k' v (erase k g) ≡ erase k (update k' v g)",
     "names": [
       "Lookup",
@@ -704,7 +750,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 107,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} → (k : ℕ) (l : List (ℕ × B)) → lookup (drop_key k l) ≡ erase k (lookup l)",
     "names": [
       "std.List.List",
@@ -728,7 +776,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 145,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} → (k : ℕ) (v : B) (l : List (ℕ × B)) → lookup (place k v l) ≡ update k v (lookup l)",
     "names": [
       "std.List.List",
@@ -752,7 +802,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 167,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} → (l : List (ℕ × B)) → lookup l ≡ lookup (sort l)",
     "names": [
       "std.List.List",
@@ -785,7 +837,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 200,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} → (j : ℕ) (l : List (ℕ × B)) → Rising j l → (k : ℕ) → ¬ (j < k) → lookup l k ≡ none",
     "names": [
       "std.Nat.<",
@@ -811,7 +865,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 207,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} → (e : ℕ × B) (l : List (ℕ × B)) → lookup (e ∷ l) e.0 ≡ some e.1",
     "names": [
       "std.List.List",
@@ -835,7 +891,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 212,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} → (e e' : ℕ × B) (l l' : List (ℕ × B)) → Sorted (e' ∷ l') → lookup (e ∷ l) ≡ lookup (e' ∷ l') → ¬ (e.0 < e'.0)",
     "names": [
       "std.Nat.<",
@@ -861,7 +919,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 223,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} → (e e' : ℕ × B) (l l' : List (ℕ × B)) → Sorted (e ∷ l) → Sorted (e' ∷ l') → e.0 ≡ e'.0 → lookup (e ∷ l) ≡ lookup (e' ∷ l') → (j : ℕ) → lookup l j ≡ lookup l' j",
     "names": [
       "std.List.List",
@@ -885,7 +945,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 240,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} → (l l' : List (ℕ × B)) → Sorted l → Sorted l' → lookup l ≡ lookup l' → l ≡ l'",
     "names": [
       "std.List.List",
@@ -918,7 +980,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 259,
+    "licence": "MIT",
     "statement": "{ℓ κ} → {P : Type ℓ} {B : Type κ} (d : Dec P) (b : B) (o o' : Option B) → ite d (some b) (or_else o o') ≡ or_else (ite d (some b) o) o'",
     "names": [
       "Dec",
@@ -941,7 +1005,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 271,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} → (l l' : List (ℕ × B)) → lookup (l ++ l') ≡ merge (lookup l) (lookup l')",
     "names": [
       "std.List.++",
@@ -965,7 +1031,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 308,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → IsSet (Lookup B)",
     "names": [
       "IsSet",
@@ -994,7 +1062,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 315,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (m n : Map B) → get setB m ≡ get setB n → m ≡ n",
     "names": [
       "IsSet",
@@ -1025,7 +1095,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 319,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (m n : Map B) → ((k : ℕ) → get setB m k ≡ get setB n k) → m ≡ n",
     "names": [
       "IsSet",
@@ -1057,7 +1129,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 322,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k : ℕ) → get setB empty k ≡ none",
     "names": [
       "IsSet",
@@ -1090,7 +1164,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 326,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k : ℕ) (v : B) (m : Map B) → get setB (insert k v m) ≡ update k v (get setB m)",
     "names": [
       "IsSet",
@@ -1124,7 +1200,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 331,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k : ℕ) (v : B) (m : Map B) → get setB (insert k v m) k ≡ some v",
     "names": [
       "IsSet",
@@ -1158,7 +1236,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 336,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (j k : ℕ) (v : B) (m : Map B) → ¬ (j ≡ k) → get setB (insert k v m) j ≡ get setB m j",
     "names": [
       "IsSet",
@@ -1192,7 +1272,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 341,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k k' : ℕ) (v w : B) (m : Map B) → get setB (insert k v (insert k' w m)) ≡ update k v (update k' w (get setB m))",
     "names": [
       "IsSet",
@@ -1216,7 +1298,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 345,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k : ℕ) (v w : B) (m : Map B) → insert k v (insert k w m) ≡ insert k v m",
     "names": [
       "IsSet",
@@ -1248,7 +1332,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 350,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k k' : ℕ) (v w : B) (m : Map B) → ¬ (k ≡ k') → insert k v (insert k' w m) ≡ insert k' w (insert k v m)",
     "names": [
       "IsSet",
@@ -1281,7 +1367,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 357,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k : ℕ) (m : Map B) → get setB (remove k m) ≡ erase k (get setB m)",
     "names": [
       "IsSet",
@@ -1315,7 +1403,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 362,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k : ℕ) (m : Map B) → get setB (remove k m) k ≡ none",
     "names": [
       "IsSet",
@@ -1349,7 +1439,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 365,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (j k : ℕ) (m : Map B) → ¬ (j ≡ k) → get setB (remove k m) j ≡ get setB m j",
     "names": [
       "IsSet",
@@ -1383,7 +1475,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 368,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (m n : Map B) → get setB (union m n) ≡ merge (get setB m) (get setB n)",
     "names": [
       "IsSet",
@@ -1416,7 +1510,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 372,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k : ℕ) (v : B) (m : Map B) → remove k (insert k v m) ≡ remove k m",
     "names": [
       "IsSet",
@@ -1449,7 +1545,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 379,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (k k' : ℕ) (v : B) (m : Map B) → ¬ (k' ≡ k) → remove k (insert k' v m) ≡ insert k' v (remove k m)",
     "names": [
       "IsSet",
@@ -1483,7 +1581,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 388,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → IsSet (List (ℕ × B))",
     "names": [
       "IsSet",
@@ -1514,7 +1614,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 397,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (m : Map B) → mk (entries setB m) ≡ m",
     "names": [
       "IsSet",
@@ -1546,7 +1648,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 401,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (m : Map B) → lookup (entries setB m) ≡ get setB m",
     "names": [
       "IsSet",
@@ -1579,7 +1683,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 410,
+    "licence": "MIT",
     "statement": "{ℓ} {B : Type ℓ} (setB : IsSet B) → (l : List (ℕ × B)) → Sorted l → sort l ≡ l",
     "names": [
       "IsSet",
@@ -1613,7 +1719,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 420,
+    "licence": "MIT",
     "statement": "get ℕ_set example 1 ≡ some 9",
     "names": [
       "std.Quot.FinMap.example",
@@ -1635,7 +1743,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 424,
+    "licence": "MIT",
     "statement": "get ℕ_set example 2 ≡ none",
     "names": [
       "std.Quot.FinMap.example",
@@ -1657,7 +1767,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 428,
+    "licence": "MIT",
     "statement": "keys ℕ_set (insert 3 0 (insert 1 9 (insert 2 7 (insert 1 5 empty)))) ≡ 1 ∷ 2 ∷ 3 ∷ []",
     "names": [
       "std.Quot.FinMap.empty",
@@ -1680,7 +1792,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 432,
+    "licence": "MIT",
     "statement": "keys ℕ_set (union (insert 3 0 empty) (insert 1 9 (insert 3 7 empty))) ≡ 1 ∷ 3 ∷ []",
     "names": [
       "std.Quot.FinMap.empty",
@@ -1704,7 +1818,9 @@
     "area": "Quot",
     "module": "std.Quot.FinMap",
     "path": "antt/lib/src/Quot/FinMap.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/FinMap.antt",
     "line": 436,
+    "licence": "MIT",
     "statement": "get ℕ_set (union (insert 3 0 empty) (insert 1 9 (insert 3 7 empty))) 3 ≡ some 0",
     "names": [
       "std.Quot.FinMap.empty",
@@ -1728,7 +1844,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 21,
+    "licence": "MIT",
     "statement": "(a b c d : ℕ) → a + b + (c + d) ≡ a + c + (b + d)",
     "names": [
       "std.Nat.+",
@@ -1748,7 +1866,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 37,
+    "licence": "MIT",
     "statement": "(x y : Diff) → IsProp (x ~ y)",
     "names": [
       "std.Quot.Int.Diff",
@@ -1778,7 +1898,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 99,
+    "licence": "MIT",
     "statement": "(x y z : ℤ') → (x +' y) +' z ≡ x +' (y +' z)",
     "names": [
       "+'",
@@ -1808,7 +1930,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 104,
+    "licence": "MIT",
     "statement": "(x y : ℤ') → x +' y ≡ y +' x",
     "names": [
       "+'",
@@ -1838,7 +1962,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 108,
+    "licence": "MIT",
     "statement": "(x : ℤ') → 0' +' x ≡ x",
     "names": [
       "+'",
@@ -1869,7 +1995,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 112,
+    "licence": "MIT",
     "statement": "(x : ℤ') → x +' 0' ≡ x",
     "names": [
       "+'",
@@ -1900,7 +2028,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 116,
+    "licence": "MIT",
     "statement": "(x : ℤ') → neg' x +' x ≡ 0'",
     "names": [
       "+'",
@@ -1932,7 +2062,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 122,
+    "licence": "MIT",
     "statement": "(x : ℤ') → x +' neg' x ≡ 0'",
     "names": [
       "+'",
@@ -1964,7 +2096,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 151,
+    "licence": "MIT",
     "statement": "(k a b : ℕ) → (k + a) ⊖ (k + b) ≡ a ⊖ b",
     "names": [
       "std.Nat.+",
@@ -1995,7 +2129,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 157,
+    "licence": "MIT",
     "statement": "(x y : Diff) → x ~ y → x.0 ⊖ x.1 ≡ y.0 ⊖ y.1",
     "names": [
       "std.Quot.Int.Diff",
@@ -2016,7 +2152,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 169,
+    "licence": "MIT",
     "statement": "(a b : ℕ) → to_ℤ (mk (a, b)) ≡ a ⊖ b",
     "names": [
       "std.Quot.mk",
@@ -2048,7 +2186,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 188,
+    "licence": "MIT",
     "statement": "(k : ℤ) → to_ℤ (from_ℤ k) ≡ k",
     "names": [
       "std.Quot.Int.from_ℤ",
@@ -2069,7 +2209,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 194,
+    "licence": "MIT",
     "statement": "(a b : ℕ) → from_ℤ (a ⊖ b) ≡ mk (a, b)",
     "names": [
       "std.Quot.Int.from_ℤ",
@@ -2091,7 +2233,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 207,
+    "licence": "MIT",
     "statement": "ℤ' ≡ ℤ",
     "names": [
       "std.Int.ℤ",
@@ -2121,7 +2265,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 212,
+    "licence": "MIT",
     "statement": "(x : ℤ') → ℤ'-Iso-ℤ.fun x ≡ to_ℤ x",
     "names": [
       "std.Quot.Int.to_ℤ",
@@ -2152,7 +2298,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 216,
+    "licence": "MIT",
     "statement": "(x : ℤ') → transport ℤ'≡ℤ x ≡ to_ℤ x",
     "names": [
       "std.Quot.Int.to_ℤ",
@@ -2184,7 +2332,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 227,
+    "licence": "MIT",
     "statement": "ℤ_group_carried.◌·◌ (pos 2) (negsuc 2) ≡ negsuc 0",
     "names": [
       "std.Int.negsuc",
@@ -2205,7 +2355,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 231,
+    "licence": "MIT",
     "statement": "ℤ_group_carried.inv (negsuc 0) ≡ pos 1",
     "names": [
       "std.Int.negsuc",
@@ -2226,7 +2378,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 236,
+    "licence": "MIT",
     "statement": "(a b : ℕ) → suc a ⊖ b ≡ suc_ℤ (a ⊖ b)",
     "names": [
       "std.Nat.suc",
@@ -2248,7 +2402,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 244,
+    "licence": "MIT",
     "statement": "(a b : ℕ) → a ⊖ suc b ≡ pred_ℤ (a ⊖ b)",
     "names": [
       "std.Int.pred_ℤ",
@@ -2270,7 +2426,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 252,
+    "licence": "MIT",
     "statement": "(a b c : ℕ) → (a + c) ⊖ b ≡ (a ⊖ b) +ℤ pos c",
     "names": [
       "std.Nat.+",
@@ -2293,7 +2451,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 256,
+    "licence": "MIT",
     "statement": "(a b d : ℕ) → a ⊖ (b + suc d) ≡ (a ⊖ b) +ℤ negsuc d",
     "names": [
       "std.Nat.+",
@@ -2317,7 +2477,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 260,
+    "licence": "MIT",
     "statement": "(a b c d : ℕ) → (a + c) ⊖ (b + d) ≡ (a ⊖ b) +ℤ (c ⊖ d)",
     "names": [
       "std.Nat.+",
@@ -2339,7 +2501,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 267,
+    "licence": "MIT",
     "statement": "(x y : ℤ') → to_ℤ (x +' y) ≡ to_ℤ x +ℤ to_ℤ y",
     "names": [
       "+'",
@@ -2371,7 +2535,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 275,
+    "licence": "MIT",
     "statement": "(x : ℤ') → ℤ'-GroupIso-ℤ.iso.fun x ≡ to_ℤ x",
     "names": [
       "std.Quot.Int.to_ℤ",
@@ -2402,7 +2568,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 279,
+    "licence": "MIT",
     "statement": "(m n : ℤ) → ℤ_group_carried.◌·◌ m n ≡ m +ℤ n",
     "names": [
       "std.Int.+ℤ",
@@ -2433,7 +2601,9 @@
     "area": "Quot",
     "module": "std.Quot.Int",
     "path": "antt/lib/src/Quot/Int.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Quot/Int.antt",
     "line": 293,
+    "licence": "MIT",
     "statement": "representative (Σ_set ℕ_set λ _. ℕ_set) ~_normalizer (mk (5, 7)) ≡ (0, 2)",
     "names": [
       "_.",
@@ -2457,7 +2627,9 @@
     "area": "Quot",
     "module": "std.Quot.Lemmas",
     "path": "antt/lib/src/Quot/Lemmas.antt",
+    "sourcePath": "antt/third_party/mathlib/lib/src/Quot/Lemmas.antt",
     "line": 85,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {α : Type ℓ} {r : α → α → Type κ} (rP : (a b : α) → IsProp (r a b)) (E : Equivalence r) → (a b : α) → (◌≡◌ {A = Quot r} (mk a) (mk b)) ≃ r a b",
     "names": [
       "A",
@@ -2491,7 +2663,9 @@
     "area": "Quot",
     "module": "std.Quot.Lemmas",
     "path": "antt/lib/src/Quot/Lemmas.antt",
+    "sourcePath": "antt/third_party/mathlib/lib/src/Quot/Lemmas.antt",
     "line": 112,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {α : Type ℓ} {r : α → α → Type κ} (N : Normalizer r) → (a : α) → N.nf (N.nf a) ≡ N.nf a",
     "names": [
       "Normalizer",
@@ -2520,7 +2694,9 @@
     "area": "Quot",
     "module": "std.Quot.Lemmas",
     "path": "antt/lib/src/Quot/Lemmas.antt",
+    "sourcePath": "antt/third_party/mathlib/lib/src/Quot/Lemmas.antt",
     "line": 116,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {α : Type ℓ} {r : α → α → Type κ} (αset : IsSet α) (N : Normalizer r) → IsSet (Normal N)",
     "names": [
       "IsSet",
@@ -2550,7 +2726,9 @@
     "area": "Quot",
     "module": "std.Quot.Lemmas",
     "path": "antt/lib/src/Quot/Lemmas.antt",
+    "sourcePath": "antt/third_party/mathlib/lib/src/Quot/Lemmas.antt",
     "line": 131,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {α : Type ℓ} {r : α → α → Type κ} (αset : IsSet α) (N : Normalizer r) → (q : Quot r) → mk (representative αset N q) ≡ q",
     "names": [
       "IsSet",
@@ -2583,7 +2761,9 @@
     "area": "Quot",
     "module": "std.Quot.Lemmas",
     "path": "antt/lib/src/Quot/Lemmas.antt",
+    "sourcePath": "antt/third_party/mathlib/lib/src/Quot/Lemmas.antt",
     "line": 144,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {α : Type ℓ} {r : α → α → Type κ} (αset : IsSet α) (N : Normalizer r) → Quot r ≃ Normal N",
     "names": [
       "IsSet",
@@ -2615,7 +2795,9 @@
     "area": "Quot",
     "module": "std.Quot.Lemmas",
     "path": "antt/lib/src/Quot/Lemmas.antt",
+    "sourcePath": "antt/third_party/mathlib/lib/src/Quot/Lemmas.antt",
     "line": 179,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {α : Type ℓ} {β : Type κ} (βset : IsSet β) (f : α → β) → (x y : α / Kernel f) → kernel_map βset f x ≡ kernel_map βset f y → x ≡ y",
     "names": [
       "std.Quot./",
@@ -2647,7 +2829,9 @@
     "area": "Quot",
     "module": "std.Quot.Lemmas",
     "path": "antt/lib/src/Quot/Lemmas.antt",
+    "sourcePath": "antt/third_party/mathlib/lib/src/Quot/Lemmas.antt",
     "line": 184,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {α : Type ℓ} {β : Type κ} (βset : IsSet β) (f : α → β) → (g : α → α → α) (g' : β → β → β) (h : (a a' : α) → f (g a a') ≡ g' (f a) (f a')) (x y : α / Kernel f) → kernel_map βset f (kernel_lift₂ f g g' h x y) ≡ g' (kernel_map βset f x) (kernel_map βset f y)",
     "names": [
       "std.Quot./",
@@ -2680,7 +2864,9 @@
     "area": "Quot",
     "module": "std.Quot.Lemmas",
     "path": "antt/lib/src/Quot/Lemmas.antt",
+    "sourcePath": "antt/third_party/mathlib/lib/src/Quot/Lemmas.antt",
     "line": 191,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ ℓ' κ'} → {α : Type ℓ} {β : Type κ} {α' : Type ℓ'} {β' : Type κ'} (βset : IsSet β) (β'set : IsSet β') (f : α → β) (f' : α' → β') (g : α → α') (g' : β → β') (h : (a : α) → f' (g a) ≡ g' (f a)) (x : α / Kernel f) → kernel_map β'set f' (kernel_lift f f' g g' h x) ≡ g' (kernel_map βset f x)",
     "names": [
       "std.Quot./",

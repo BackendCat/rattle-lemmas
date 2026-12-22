@@ -6,6 +6,7 @@
     "module": "native.Decide",
     "path": "antt/lib/native/src/Decide.antt",
     "line": 28,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → IsEq (compare m n) → m ≡ n",
     "names": [
       "native.Decide.IsEq",
@@ -37,6 +38,7 @@
     "module": "native.Decide",
     "path": "antt/lib/native/src/Decide.antt",
     "line": 66,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → Dec (n ≤ m)",
     "names": [
       "Dec",
@@ -67,6 +69,7 @@
     "module": "native.Decide",
     "path": "antt/lib/native/src/Decide.antt",
     "line": 70,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → Dec (n < m)",
     "names": [
       "Prim.Native.Nat.<",
@@ -97,6 +100,7 @@
     "module": "native.Decide",
     "path": "antt/lib/native/src/Decide.antt",
     "line": 74,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → Dec (m ∣ n)",
     "names": [
       "Dec",
@@ -127,6 +131,7 @@
     "module": "native.Decide",
     "path": "antt/lib/native/src/Decide.antt",
     "line": 96,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {C : ℕ → Type ℓ} (h0 : C zero) (h : (n : ℕ) → C n → C (suc n)) → rec {C = C} h0 h zero ≡ h0",
     "names": [
       "rec",
@@ -159,6 +164,7 @@
     "module": "native.Decide",
     "path": "antt/lib/native/src/Decide.antt",
     "line": 101,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {C : ℕ → Type ℓ} (h0 : C zero) (h : (n : ℕ) → C n → C (suc n)) (n : ℕ) → rec {C = C} h0 h (suc n) ≡ h n (rec {C = C} h0 h n)",
     "names": [
       "rec",
@@ -191,6 +197,7 @@
     "module": "native.Decide",
     "path": "antt/lib/native/src/Decide.antt",
     "line": 106,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {α : Type ℓ} (f : α → α) (a : α) → repeat f zero a ≡ a",
     "names": [
       "repeat",
@@ -221,6 +228,7 @@
     "module": "native.Decide",
     "path": "antt/lib/native/src/Decide.antt",
     "line": 110,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {α : Type ℓ} (f : α → α) (n : ℕ) (a : α) → repeat f (suc n) a ≡ f (repeat f n a)",
     "names": [
       "repeat",
@@ -252,6 +260,7 @@
     "module": "native.Decide",
     "path": "antt/lib/native/src/Decide.antt",
     "line": 115,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} (h : n ≤ m) → le_prop h h ≡ refl",
     "names": [
       "native.Bridge.le_prop",
@@ -284,6 +293,7 @@
     "module": "native.Decide",
     "path": "antt/lib/native/src/Decide.antt",
     "line": 122,
+    "licence": "Apache-2.0",
     "statement": "Dec (x.val ≡ y.val) → Dec (x ≡ y)",
     "names": [
       "Dec",

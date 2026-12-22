@@ -6,6 +6,7 @@
     "module": "solver.Tauto",
     "path": "antt/lib/solver/src/Tauto.antt",
     "line": 94,
+    "licence": "Apache-2.0",
     "statement": "(a b : Bool) → Holds (a && b) → Holds a × Holds b",
     "names": [
       "std.Bool.&&",
@@ -37,6 +38,7 @@
     "module": "solver.Tauto",
     "path": "antt/lib/solver/src/Tauto.antt",
     "line": 98,
+    "licence": "Apache-2.0",
     "statement": "(a b : Bool) → Holds (a || b) → ¬ Holds a → Holds b",
     "names": [
       "std.Bool.Bool",
@@ -68,6 +70,7 @@
     "module": "solver.Tauto",
     "path": "antt/lib/solver/src/Tauto.antt",
     "line": 136,
+    "licence": "Apache-2.0",
     "statement": "{κ} (V : ℕ → Type κ) → {μ} → {A : Type μ} {a : Step} → Sound V A a → Sound V (¬ A) (negated a)",
     "names": [
       "Sound",
@@ -90,6 +93,7 @@
     "module": "solver.Tauto",
     "path": "antt/lib/solver/src/Tauto.antt",
     "line": 157,
+    "licence": "Apache-2.0",
     "statement": "{κ} (V : ℕ → Type κ) → {μ} → {A B : Type μ} {a b : Step} → Sound V A a → Sound V B b → Sound V (A ↔ B) (equiv a b)",
     "names": [
       "Sound",
@@ -112,6 +116,7 @@
     "module": "solver.Tauto",
     "path": "antt/lib/solver/src/Tauto.antt",
     "line": 277,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) (A : Type 0) → IfStable b A → Holds b × A",
     "names": [
       "std.Bool.Bool",
@@ -143,6 +148,7 @@
     "module": "solver.Tauto",
     "path": "antt/lib/solver/src/Tauto.antt",
     "line": 361,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {Ω : Type ℓ} (L : Logic {ℓ, κ} Ω) → (ρ : List Ω) (τ : List (Type κ)) → {μ} → (f g : Claims) → Holds (follows f g) → say {0} L ρ τ f → ¬ ¬ (say {μ} L) ρ τ g",
     "names": [
       "solver.Tauto.Claims",
@@ -167,6 +173,7 @@
     "module": "solver.Tauto",
     "path": "antt/lib/solver/src/Tauto.antt",
     "line": 395,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} → {Ω : Type ℓ} {L : Logic {ℓ, κ} Ω} {F : Type κ} {G : Type μ} → Facts L F → (q : Read L F G) → Passes (follows q.2 q.3) → ¬ ¬ G",
     "names": [
       "solver.Facts.Facts",
@@ -200,6 +207,7 @@
     "module": "solver.Tauto",
     "path": "antt/lib/solver/src/Tauto.antt",
     "line": 451,
+    "licence": "Apache-2.0",
     "statement": "{κ} → (p : Stable {κ}) → types.El p ↔ p.type",
     "names": [
       "Stable",

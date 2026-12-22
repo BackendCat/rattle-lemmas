@@ -6,6 +6,7 @@
     "module": "solver_examples.ModuleExamples",
     "path": "antt/lib/solver/examples/src/ModuleExamples.antt",
     "line": 18,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (A : Ring R) {M : Type κ} (V : Module (of_ring A) M) → (a b : R) (x y : M) → (a ⊕ b) • (x - y) + b • y ≡ a • x + b • x - a • y",
     "names": [
       "+",
@@ -31,6 +32,7 @@
     "module": "solver_examples.ModuleExamples",
     "path": "antt/lib/solver/examples/src/ModuleExamples.antt",
     "line": 21,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (A : Ring R) {M : Type κ} (V : Module (of_ring A) M) → (x y z : M) → x + (y - z) - (x - z) + 𝟘 ≡ neg (neg y)",
     "names": [
       "+",
@@ -56,6 +58,7 @@
     "module": "solver_examples.ModuleExamples",
     "path": "antt/lib/solver/examples/src/ModuleExamples.antt",
     "line": 24,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} (A : Ring R) {M : Type κ} (V : Module (of_ring A) M) → (a : R) (x : M) → nat 2 • a • x ≡ a • x + (a * 𝟙) • x",
     "names": [
       "*",

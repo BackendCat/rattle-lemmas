@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { signature, type Family, type Registry, type Source, type Upstream } from "./card.ts";
 import { checkImports, checkLibrary } from "./check.mts";
 import { definitions, harvest, stripComments } from "./harvest.mts";
+import { upstreamSource } from "./output.mts";
 import { permissive } from "./licence.mts";
 import { readJson, root, upstream } from "./paths.mts";
 
@@ -23,9 +24,7 @@ export function author(comment: string): Source | undefined {
 }
 
 function sourcesOf(family: Family, original: Upstream | undefined, comment: string): Source[] {
-  const source = original ? {
-    repo: "anthropics/rattle", commit: upstream, path: original.path, line: original.line, licence: "Apache-2.0",
-  } : author(comment);
+  const source = original ? upstreamSource(original) : author(comment);
   if (!source) {
     if (family.witness !== null) throw new Error("Missing attribution for " + family.id);
     return family.sources;

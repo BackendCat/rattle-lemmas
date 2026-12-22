@@ -6,6 +6,7 @@
     "module": "text.TextBridge",
     "path": "antt/lib/native-text/src/TextBridge.antt",
     "line": 28,
+    "licence": "Apache-2.0",
     "statement": "(l : List Char) → to_list (of_list l) ≡ l",
     "names": [
       "Prim.Native.Char.Char",
@@ -38,6 +39,7 @@
     "module": "text.TextBridge",
     "path": "antt/lib/native-text/src/TextBridge.antt",
     "line": 33,
+    "licence": "Apache-2.0",
     "statement": "(s : String) → of_list (to_list s) ≡ s",
     "names": [
       "Prim.Native.String.String",
@@ -69,6 +71,7 @@
     "module": "text.TextBridge",
     "path": "antt/lib/native-text/src/TextBridge.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "List Char ≃ String",
     "names": [
       "Prim.Native.Char.Char",
@@ -100,6 +103,7 @@
     "module": "text.TextBridge",
     "path": "antt/lib/native-text/src/TextBridge.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "(l m : List Char) → of_list (l ++ᴸ m) ≡ of_list l ++ of_list m",
     "names": [
       "Prim.Native.String.++",
@@ -133,6 +137,7 @@
     "module": "text.TextBridge",
     "path": "antt/lib/native-text/src/TextBridge.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "(l : List Char) → from_ℕ (length l) ≡ count (of_list l)",
     "names": [
       "Prim.Native.Char.Char",

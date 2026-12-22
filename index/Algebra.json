@@ -6,6 +6,7 @@
     "module": "std.Algebra",
     "path": "antt/lib/src/Algebra.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "{A : Type ℓ} (a : A) → IsSet (a ≡ a) → Group (a ≡ a)",
     "names": [
       "Group",
@@ -37,6 +38,7 @@
     "module": "std.Algebra.Ring",
     "path": "antt/lib/src/Algebra/Ring.antt",
     "line": 34,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} → {R : Type ℓ} {S : Type κ} {𝓡 : CommRing R} {𝓢 : CommRing S} (f g : RingHom 𝓡 𝓢) → ((x : R) → f.fun x ≡ g.fun x) → f ≡ g",
     "names": [
       "CommRing",

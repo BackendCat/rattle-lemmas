@@ -6,6 +6,7 @@
     "module": "solver_examples.AtModule",
     "path": "antt/lib/solver/examples/src/AtModule.antt",
     "line": 27,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {M : Type κ} ⦃r : CommRing R⦄ ⦃g : AddCommGroup M⦄ (v : Module R M) → (a b : R) (x y : M) → (a + b) • (x - y) + b • y ≡ a • x - a • y + (b ^ 2 - b * b + b) • x + 𝟘",
     "names": [
       "solver_examples.Classes.*",
@@ -33,6 +34,7 @@
     "module": "solver_examples.AtModule",
     "path": "antt/lib/solver/examples/src/AtModule.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {M : Type κ} ⦃r : CommRing R⦄ ⦃g : AddCommGroup M⦄ (v : Module R M) → (a : R) (x : M) → #◌ {α = R} 2 • a • x ≡ a • x - (− a) • x",
     "names": [
       "#◌",
@@ -59,6 +61,7 @@
     "module": "solver_examples.AtModule",
     "path": "antt/lib/solver/examples/src/AtModule.antt",
     "line": 39,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {R : Type ℓ} {M : Type κ} ⦃r : CommSemiring R⦄ ⦃m : AddCommMonoid M⦄ (v : Module R M) → (a b : R) (x y : M) → (a + b) • (x + y) ≡ b • y + (a • (y + x) + b • x)",
     "names": [
       "solver_examples.Classes.+",
@@ -82,6 +85,7 @@
     "module": "solver_examples.AtModule",
     "path": "antt/lib/solver/examples/src/AtModule.antt",
     "line": 43,
+    "licence": "Apache-2.0",
     "statement": "{κ} {G : Type κ} ⦃g : AddCommGroup G⦄ → (x y z : G) → x + y - (z - x) + (− y) ≡ pos 2 • x - z",
     "names": [
       "solver_examples.Classes.+",
@@ -106,6 +110,7 @@
     "module": "solver_examples.AtModule",
     "path": "antt/lib/solver/examples/src/AtModule.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "{κ} {G : Type κ} ⦃g : AddCommGroup G⦄ → (a b : Z) (x : G) → Int.sub a b • x + b • x + Int.neg (pos 3) • x ≡ a • x - x - x - x",
     "names": [
       "solver_examples.Classes.+",
@@ -132,6 +137,7 @@
     "module": "solver_examples.AtModule",
     "path": "antt/lib/solver/examples/src/AtModule.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "{κ} {M : Type κ} ⦃m : AddCommMonoid M⦄ → (n : ℕ) (x y : M) → x + (y + x) + n • (x + y) ≡ (n + 2) • x + (n + 1) • y + 𝟘",
     "names": [
       "solver_examples.Classes.+",

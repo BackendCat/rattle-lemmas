@@ -5,7 +5,9 @@
     "area": "Equiv",
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Equiv.antt",
     "line": 40,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → (A : Type ℓ) → A ≃ A",
     "names": [
       "≃"
@@ -33,7 +35,9 @@
     "area": "Equiv",
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Equiv.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} (I : Iso A B) {b : B} (fib₀ fib₁ : Fiber I.fun b) → fib₀ ≡ fib₁",
     "names": [
       "Fiber",
@@ -63,7 +67,9 @@
     "area": "Equiv",
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Equiv.antt",
     "line": 79,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} → Iso A B → A ≃ B",
     "names": [
       "Iso",
@@ -92,7 +98,9 @@
     "area": "Equiv",
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Equiv.antt",
     "line": 110,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} → A ≃ B → B ≃ A",
     "names": [
       "≃"
@@ -120,7 +128,9 @@
     "area": "Equiv",
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Equiv.antt",
     "line": 113,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ' ℓ''} → {A : Type ℓ} {B : Type ℓ'} {C : Type ℓ''} → A ≃ B → B ≃ C → A ≃ C",
     "names": [
       "≃"
@@ -148,7 +158,9 @@
     "area": "Equiv",
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Equiv.antt",
     "line": 119,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) ≃ (f ≡ g)",
     "names": [
       "≃",
@@ -177,7 +189,9 @@
     "area": "Equiv",
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Equiv.antt",
     "line": 125,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : A → Type ℓ'} {u v : (x : A) × B x} → ((p : u.0 ≡ v.0) × PathP (λ i. B (p i)) u.1 v.1) ≃ (u ≡ v)",
     "names": [
       "std.Path.PathP",
@@ -208,7 +222,9 @@
     "area": "Equiv",
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Equiv.antt",
     "line": 150,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → (A : 𝕀 → Type ℓ) (a : A 0) (b : A 1) → Iso (PathP A a b) (coe 0 1 (k. A k) a ≡ b)",
     "names": [
       "Iso",
@@ -242,7 +258,9 @@
     "area": "Equiv",
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Equiv.antt",
     "line": 159,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → (A : 𝕀 → Type ℓ) (a : A 0) (b : A 1) → PathP A a b ≃ (coe 0 1 (k. A k) a ≡ b)",
     "names": [
       "std.Path.PathP",
@@ -276,7 +294,9 @@
     "area": "Equiv",
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Equiv.antt",
     "line": 166,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ' ℓ''} → {A : Type ℓ} {B : A → Type ℓ'} {C : A → Type ℓ''} → ((x : A) → B x ≃ C x) → ((x : A) × B x) ≃ ((x : A) × C x)",
     "names": [
       "×",
@@ -305,7 +325,9 @@
     "area": "Equiv",
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Equiv.antt",
     "line": 183,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ' ℓ''} → {A : Type ℓ} {A' : Type ℓ'} (B : A' → Type ℓ'') (e : A ≃ A') → ((x : A) × B (e.0 x)) ≃ ((y : A') × B y)",
     "names": [
       "×",
@@ -334,7 +356,9 @@
     "area": "Equiv",
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Equiv.antt",
     "line": 203,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} → IsContr A → IsProp A",
     "names": [
       "IsContr",
@@ -363,7 +387,9 @@
     "area": "Equiv",
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Equiv.antt",
     "line": 208,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} (h : IsProp A) (a : A) {l₀ l₁ r₀ r₁ : A} (l : l₀ ≡ l₁) (r : r₀ ≡ r₁) (b : l₀ ≡ r₀) (t : l₁ ≡ r₁) → PathP (λ j. l j ≡ r j) b t",
     "names": [
       "IsProp",
@@ -383,7 +409,9 @@
     "area": "Equiv",
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Equiv.antt",
     "line": 222,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} → IsProp (IsContr A)",
     "names": [
       "IsContr",
@@ -412,7 +440,9 @@
     "area": "Equiv",
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Equiv.antt",
     "line": 229,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} (f : A → B) → IsProp (IsEquiv f)",
     "names": [
       "IsEquiv",
@@ -441,7 +471,9 @@
     "area": "Equiv",
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Equiv.antt",
     "line": 232,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} → {A : Type ℓ} {B : Type ℓ'} {e f : A ≃ B} → e.0 ≡ f.0 → e ≡ f",
     "names": [
       "≃",
@@ -470,7 +502,9 @@
     "area": "Equiv",
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Equiv.antt",
     "line": 248,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} → IsProp A → (x y : A) → IsContr (x ≡ y)",
     "names": [
       "IsContr",
@@ -500,7 +534,9 @@
     "area": "Equiv",
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Equiv.antt",
     "line": 251,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {A : Type ℓ} → IsContr A → (x y : A) → IsContr (x ≡ y)",
     "names": [
       "IsContr",
@@ -529,7 +565,9 @@
     "area": "Equiv",
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Equiv.antt",
     "line": 278,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ' ℓ''} {T : Type ℓ} {P : T → Type ℓ'} {Q : T → Type ℓ''} (f : (t : T) → P t → Q t) (cP : IsContr ((t : T) × P t)) (cQ : IsContr ((t : T) × Q t)) → (z : (t : T) × Q t) → image f cP cQ ≡ z",
     "names": [
       "IsContr",
@@ -550,7 +588,9 @@
     "area": "Equiv",
     "module": "std.Equiv",
     "path": "antt/lib/src/Equiv.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Equiv.antt",
     "line": 284,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ' ℓ''} {T : Type ℓ} {P : T → Type ℓ'} {Q : T → Type ℓ''} (f : (t : T) → P t → Q t) (cP : IsContr ((t : T) × P t)) (cQ : IsContr ((t : T) × Q t)) → back f cP cQ (image f cP cQ) ≡ cP.0.1",
     "names": [
       "IsContr",

@@ -6,6 +6,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (n : Count) (v : Row (Mu f) n) → to_row f n (of_row f n v) ≡ v",
     "names": [
       "std.Former.Count",
@@ -40,6 +41,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 53,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (n : Count) (k : Mus f n) → of_row f n (to_row f n k) ≡ k",
     "names": [
       "std.Former.Count",
@@ -73,6 +75,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 63,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (x : f.Of (Mu f)) → out f (roll f x) ≡ x",
     "names": [
       "std.Former.Former",
@@ -105,6 +108,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 69,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (t : Mu f) → roll f (out f t) ≡ t",
     "names": [
       "std.Former.Former",
@@ -137,6 +141,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 79,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (x : f.Of (Mu f)) → shape_of f (roll f x) ≡ f.shape (Mu f) x",
     "names": [
       "std.Former.Former",
@@ -169,6 +174,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 83,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (t : Mu f) → f.shape (Mu f) (out f t) ≡ shape_of f t",
     "names": [
       "std.Former.Former",
@@ -201,6 +207,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 96,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → {κ} (A : Type κ) (step : (a : f.Shape) → Row (Mu f) (arity f a) → Row A (arity f a) → A) → (n : Count) (v : Row (Mu f) n) → runs f A step n (of_row f n v) ≡ over (run f A step) n v",
     "names": [
       "std.Former.Count",
@@ -228,6 +235,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 103,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → {κ} (A : Type κ) (step : (a : f.Shape) → Row (Mu f) (arity f a) → Row A (arity f a) → A) → (x : f.Of (Mu f)) → rec f A step (roll f x) ≡ step (f.shape (Mu f) x) (children f (Mu f) x) (over (rec f A step) _ (children f (Mu f) x))",
     "names": [
       "std.Former.Former",
@@ -264,6 +272,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 122,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → {κ} (P : Mu f → Type κ) (step : (x : f.Of (Mu f)) → All P _ (children f (Mu f) x) → P (roll f x)) → (n : Count) (k : Mus f n) → All P n (to_row f n k)",
     "names": [
       "std.Former.All",
@@ -299,6 +308,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 130,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (A : Type ℓ) (alg : f.Of A → A) → (x : f.Of (Mu f)) → fold f A alg (roll f x) ≡ alg (f.map (Mu f) A (fold f A alg) x)",
     "names": [
       "std.Former.Former",
@@ -331,6 +341,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 135,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (A : Type ℓ) (alg : f.Of A → A) → (h k : Mu f → A) (n : Count) (v : Row (Mu f) n) → All (λ t. h t ≡ k t) n v → over h n v ≡ over k n v",
     "names": [
       "std.Former.All",
@@ -355,6 +366,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 141,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (A : Type ℓ) (alg : f.Of A → A) → (h : Mu f → A) → ((x : f.Of (Mu f)) → h (roll f x) ≡ alg (f.map (Mu f) A h x)) → (t : Mu f) → h t ≡ fold f A alg t",
     "names": [
       "std.Former.Former",
@@ -387,6 +399,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 155,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (A : Type ℓ) (alg : f.Of A → A) → IsSet A → IsContr ((h : Mu f → A) × ((x : f.Of (Mu f)) → h (roll f x) ≡ alg (f.map (Mu f) A h x)))",
     "names": [
       "std.Former.Former",
@@ -421,6 +434,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 170,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (A : Type ℓ) (alg : f.Of (Mu f × A) → A) → (h : Mu f → A) (n : Count) (v : Row (Mu f) n) → beside A n v (over h n v) ≡ over (λ (t : Mu f). (t, h t)) n v",
     "names": [
       "std.Former.Count",
@@ -446,6 +460,7 @@
     "module": "std.Mu",
     "path": "antt/lib/src/Mu.antt",
     "line": 175,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (A : Type ℓ) (alg : f.Of (Mu f × A) → A) → (x : f.Of (Mu f)) → para f A alg (roll f x) ≡ alg (f.map (Mu f) (Mu f × A) (λ t. (t, para f A alg t)) x)",
     "names": [
       "std.Former.Former",

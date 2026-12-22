@@ -6,6 +6,7 @@
     "module": "reals_classical.Theorems",
     "path": "antt/lib/reals-classical/src/Theorems.antt",
     "line": 38,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℝ) → (x < y) ⊎ ((x ≡ y) ⊎ (y < x))",
     "names": [
       "reals.Field.CompleteField.<",
@@ -37,6 +38,7 @@
     "module": "reals_classical.Theorems",
     "path": "antt/lib/reals-classical/src/Theorems.antt",
     "line": 42,
+    "licence": "Apache-2.0",
     "statement": "(x : ℝ) → ¬ (x ≡ 𝟘) → x * x ⁻¹ ≡ 𝟙",
     "names": [
       "reals.Field.CompleteField.*",
@@ -71,6 +73,7 @@
     "module": "reals_classical.Theorems",
     "path": "antt/lib/reals-classical/src/Theorems.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "𝟘 {R = ℝ} ⁻¹ ≡ 𝟘",
     "names": [
       "R",
@@ -103,6 +106,7 @@
     "module": "reals_classical.Theorems",
     "path": "antt/lib/reals-classical/src/Theorems.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "(x : ℝ) → 𝟘 ≤ x → (n : ℕ) × (whole n ≤ x) × (x < whole (suc n))",
     "names": [
       "reals.Field.CompleteField.<",
@@ -138,6 +142,7 @@
     "module": "reals_classical.Theorems",
     "path": "antt/lib/reals-classical/src/Theorems.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ → HasSuprema {ℓ, ℓ} R → (e : ℝ → R) × IsEquiv e × ((q : ℚ) → e (rat q) ≡ rat q) × ((x y : ℝ) → e (x + y) ≡ e x + e y) × ((x y : ℝ) → e (x * y) ≡ e x * e y) × ((x y : ℝ) → (x < y) ↔ (e x < e y))",
     "names": [
       "reals.Field.CompleteField.*",
@@ -177,6 +182,7 @@
     "module": "reals_classical.Theorems",
     "path": "antt/lib/reals-classical/src/Theorems.antt",
     "line": 68,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (e : R → ℝ) × ((x : ℝ) → (r : R) × (e r ≡ x)) × ((q : ℚ) → e (rat q) ≡ rat q) × ((x y : R) → e x + e y ≡ e (x + y)) × ((x y : R) → e x * e y ≡ e (x * y)) × ((x y : R) → (x < y) ↔ (e x < e y))",
     "names": [
       "reals.Field.CompleteField.*",
@@ -216,6 +222,7 @@
     "module": "reals_classical.Theorems",
     "path": "antt/lib/reals-classical/src/Theorems.antt",
     "line": 78,
+    "licence": "Apache-2.0",
     "statement": "(e : ℝ ≃ Quot λ (s t : (u : ℕ → ℚ) × CloseFrom u u). CloseFrom s.0 t.0) × ((x : ℝ) (s : ℕ → ℚ) (c : CloseFrom s s) → Converges (λ n. rat (s n)) x → e.0 x ≡ mk (s, c))",
     "names": [
       "reals_classical.CauchyReal.CloseFrom",
@@ -254,6 +261,7 @@
     "module": "reals_classical.Theorems",
     "path": "antt/lib/reals-classical/src/Theorems.antt",
     "line": 86,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℝ) (f : ℝ → ℝ) → a ≤ b → Pointwise a b f → f a ≤ 𝟘 → 𝟘 ≤ f b → (x : ℝ) × In a b x × (f x ≡ 𝟘)",
     "names": [
       "reals.Field.CompleteField.In",
@@ -288,6 +296,7 @@
     "module": "reals_classical.Theorems",
     "path": "antt/lib/reals-classical/src/Theorems.antt",
     "line": 95,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℝ) (f : ℝ → ℝ) → a ≤ b → Pointwise a b f → (x : ℝ) × In a b x × ((y : ℝ) → In a b y → f y ≤ f x)",
     "names": [
       "reals.Field.CompleteField.In",
@@ -320,6 +329,7 @@
     "module": "reals_classical.Theorems",
     "path": "antt/lib/reals-classical/src/Theorems.antt",
     "line": 102,
+    "licence": "Apache-2.0",
     "statement": "{κ} → (I : Type κ) (l r : I → ℝ) (a b : ℝ) → a ≤ b → ((x : ℝ) → In a b x → ∥ ((i : I) × (l i < x) × (x < r i)) ∥₁) → ∥ ( (n : ℕ) × (pick : ℕ → I) × ((x : ℝ) → In a b x → ∥ ((k : ℕ) × (k ≤ℕ n) × (l (pick k) < x) × (x < r (pick k))) ∥₁)) ∥₁",
     "names": [
       "reals.Field.CompleteField.<",
@@ -356,6 +366,7 @@
     "module": "reals_classical.Theorems",
     "path": "antt/lib/reals-classical/src/Theorems.antt",
     "line": 130,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℝ) (f f' : ℝ → ℝ) → a < b → Pointwise a b f → ((x : ℝ) (h : In a b x) → a < x → x < b → DerivAt (λ y (k : In a b y). f y) x h (f' x)) → (c : ℝ) × (a < c) × (c < b) × (f b - f a ≡ f' c * (b - a))",
     "names": [
       "reals.Field.CompleteField.*",
@@ -393,6 +404,7 @@
     "module": "reals_classical.Theorems",
     "path": "antt/lib/reals-classical/src/Theorems.antt",
     "line": 138,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℝ) (F f : ℝ → ℝ) → Uniform a b f → ((x : ℝ) (h : In a b x) → DerivAt (λ y (k : In a b y). F y) x h (f x)) → HasDeriv a b F f",
     "names": [
       "reals.Analysis.Partial.DerivAt",
@@ -426,6 +438,7 @@
     "module": "reals_classical.Theorems",
     "path": "antt/lib/reals-classical/src/Theorems.antt",
     "line": 145,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℝ) (F f : ℝ → ℝ) (h : a ≤ b) (u : Uniform a b f) → ((x : ℝ) (k : In a b x) → DerivAt (λ y (j : In a b y). F y) x k (f x)) → ∫ a b f h u ≡ F b - F a",
     "names": [
       "reals.Field.CompleteField.-",
@@ -462,6 +475,7 @@
     "module": "reals_classical.Theorems",
     "path": "antt/lib/reals-classical/src/Theorems.antt",
     "line": 151,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℝ) (F : (x : ℝ) → In a b x → ℝ) (f : ℝ → ℝ) (h : a ≤ b) (u : Uniform a b f) → ((x : ℝ) (k : In a b x) → DerivAt F x k (f x)) → (i : In a b a) (j : In a b b) → ∫ a b f h u ≡ F b j - F a i",
     "names": [
       "reals.Field.CompleteField.-",
@@ -497,6 +511,7 @@
     "module": "reals_classical.Theorems",
     "path": "antt/lib/reals-classical/src/Theorems.antt",
     "line": 158,
+    "licence": "Apache-2.0",
     "statement": "(s : ℕ → ℝ) (b : ℝ) → ((n : ℕ) → s n ≤ s (suc n)) → ((n : ℕ) → s n ≤ b) → (y : ℝ) × Converges s y × ((n : ℕ) → s n ≤ y) × (y ≤ b)",
     "names": [
       "reals.Field.CompleteField.Converges",
@@ -530,6 +545,7 @@
     "module": "reals_classical.Theorems",
     "path": "antt/lib/reals-classical/src/Theorems.antt",
     "line": 165,
+    "licence": "Apache-2.0",
     "statement": "(s : ℕ → ℝ) (a b : ℝ) → ((n : ℕ) → In a b (s n)) → (φ : ℕ → ℕ) × ((n : ℕ) → φ n <ℕ φ (suc n)) × ((y : ℝ) × In a b y × Converges (λ n. s (φ n)) y)",
     "names": [
       "Prim.Native.Nat.<",
@@ -564,6 +580,7 @@
     "module": "reals_classical.Theorems",
     "path": "antt/lib/reals-classical/src/Theorems.antt",
     "line": 185,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℝ) (f : ℝ → ℝ) (x : ℝ) → ((s : ℕ → ℝ) → ((n : ℕ) → In a b (s n)) → Converges s x → Converges (λ n. f (s n)) (f x)) → (ε : ℚ) → Q.𝟘 <ℚ ε → ∥ ((δ : ℚ) × (Q.𝟘 <ℚ δ) × ((y : ℝ) → In a b y → x - y ≤± rat δ → f x - f y ≤± rat ε)) ∥₁",
     "names": [
       "reals.Field.CompleteField.-",
@@ -604,6 +621,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 80,
+    "licence": "Apache-2.0",
     "statement": "(x : ℝ) (q : ℚ) → (Below x q ↔ (rat q < x)) × (Above x q ↔ (x < rat q))",
     "names": [
       "reals.Field.CompleteField.<",
@@ -639,6 +657,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 92,
+    "licence": "Apache-2.0",
     "statement": "IsSet ℝ",
     "names": [
       "IsSet",
@@ -668,6 +687,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 96,
+    "licence": "Apache-2.0",
     "statement": "(L U : ℝ → Type 0) → RealCut L U → (x : ℝ) × ((y : ℝ) → L y ↔ (y < x)) × ((y : ℝ) → U y ↔ (x < y))",
     "names": [
       "reals.Field.CompleteField.<",
@@ -700,6 +720,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 102,
+    "licence": "Apache-2.0",
     "statement": "(I : Type 0) (f : I → ℝ) → ∥ I ∥₁ → ∥ ((b : ℚ) × ((i : I) → f i ≤ rat b)) ∥₁ → ((p q : ℚ) → p <ℚ q → ∥ (((i : I) × (rat p < f i)) ⊎ ((i : I) → f i ≤ rat q)) ∥₁) → (m : ℝ) × ((i : I) → f i ≤ m) × ((y : ℝ) → y < m → ∥ ((i : I) × (y < f i)) ∥₁)",
     "names": [
       "reals.Field.CompleteField.<",
@@ -737,6 +758,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 110,
+    "licence": "Apache-2.0",
     "statement": "{κ} → PropResizing {κ, 0} → (I : Type κ) (f : I → ℝ) → ∥ I ∥₁ → ∥ ((b : ℚ) × ((i : I) → f i ≤ rat b)) ∥₁ → ((p q : ℚ) → p <ℚ q → ∥ (((i : I) × (rat p < f i)) ⊎ ((i : I) → f i ≤ rat q)) ∥₁) → (m : ℝ) × ((i : I) → f i ≤ m) × ((y : ℝ) → y < m → ∥ ((i : I) × (y < f i)) ∥₁)",
     "names": [
       "reals.Field.CompleteField.<",
@@ -775,6 +797,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 119,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (e : R → ℝ) × ((q : ℚ) → e (rat q) ≡ rat q) × ((x y : R) → e x + e y ≡ e (x + y)) × ((x y : R) → e x * e y ≡ e (x * y)) × ((x y : R) → (x < y) ↔ (e x < e y))",
     "names": [
       "reals.Field.CompleteField.*",
@@ -813,6 +836,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 133,
+    "licence": "Apache-2.0",
     "statement": "(q : ℚ) → rat {R = ℚ} q ≡ q",
     "names": [
       "R",
@@ -844,6 +868,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 141,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ (p q : ℚ) → (rat {R = R} (p + q) ≡ rat p + rat q) × (rat {R = R} (p * q) ≡ rat p * rat q) × ((p < q) ↔ (rat {R = R} p < rat q))",
     "names": [
       "reals.Field.CompleteField.*",
@@ -880,6 +905,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 148,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ (s : ℕ → ℚ) (q : ℚ) → Converges s q ↔ Converges (λ n. rat {R = R} (s n)) (rat q)",
     "names": [
       "reals.Field.CompleteField.Converges",
@@ -913,6 +939,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 155,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (f g : ℕ → R) (n : ℕ) → sum (λ k. f k * g k) n * sum (λ k. f k * g k) n ≤ sum (λ k. f k * f k) n * sum (λ k. g k * g k) n",
     "names": [
       "reals.Field.CompleteField.*",
@@ -945,6 +972,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 161,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (s t : ℕ → R) (y z : R) → Converges s y → Converges t z → Converges (λ n. s n + t n) (y + z)",
     "names": [
       "reals.Field.CompleteField.+",
@@ -976,6 +1004,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 166,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (s t u : ℕ → R) (y : R) (K : ℕ) → ((n : ℕ) → K ≤ℕ n → In (s n) (u n) (t n)) → Converges s y → Converges u y → Converges t y",
     "names": [
       "reals.Field.CompleteField.Converges",
@@ -1008,6 +1037,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 174,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → {κ} → {D : R → Type κ} (f : (x : R) → D x → R) (s : ℕ → R) (x : R) (i : (n : ℕ) → D (s n)) (h : D x) → ((ε : ℚ) → Q.𝟘 <ℚ ε → Near x λ y k. f y k - f x h ≤± rat ε) → Converges s x → Converges (λ n. f (s n) (i n)) (f x h)",
     "names": [
       "reals.Field.CompleteField.-",
@@ -1045,6 +1075,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 187,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → {κ} → (P : R → Type κ) (f : R → R) (c : R) → c < 𝟙 → Contracts P f c → (y z : R) → P y → P z → f y ≡ y → f z ≡ z → y ≡ z",
     "names": [
       "reals.Field.CompleteField.<",
@@ -1077,6 +1108,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 198,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → {κ} → (P : R → Type κ) (f : R → R) (c : R) → ((y : R) → P y → P (f y)) → Contracts P f c → (x y : R) → P x → P y → f y ≡ y → (n : ℕ) → (𝟙 - c) * abs (orbit f x n - y) ≤ abs (f x - x) * c ^ n",
     "names": [
       "reals.Field.CompleteField.*",
@@ -1115,6 +1147,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 219,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (a b : R) (B : ℕ) → b - a ≤ whole B → a ≤ b → (ε : ℚ) → Q.𝟘 <ℚ ε → (n : ℕ) × (p : ℕ → R) × ((k : ℕ) → In a b (p k)) × ((x : R) → In a b x → ∥ ((k : ℕ) × (k ≤ℕ n) × (x - p k ≤± rat ε)) ∥₁)",
     "names": [
       "reals.Field.CompleteField.-",
@@ -1157,6 +1190,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 232,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (a b : R) (f f' : R → R) → HasDeriv a b f f' → (x : R) (h : In a b x) → DerivAt (λ y (k : In a b y). f y) x h (f' x)",
     "names": [
       "reals.Analysis.Partial.DerivAt",
@@ -1189,6 +1223,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 244,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (s : ℕ → R) (y y' : R) → Converges s y → Converges s y' → y ≡ y'",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -1221,6 +1256,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 248,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (s : ℕ → R) (y : R) → Converges s y → (ε : R) → 𝟘 < ε → ∥ ((N : ℕ) × ((n : ℕ) → N ≤ℕ n → s n - y ≤± ε)) ∥₁",
     "names": [
       "reals.Field.CompleteField.-",
@@ -1260,6 +1296,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 255,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (s t : ℕ → R) (y z : R) → Converges s y → Converges t z → Converges (λ n. s n * t n) (y * z)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -1292,6 +1329,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 260,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (s : ℕ → R) (y : R) (h : (n : ℕ) → s n # 𝟘) (k : y # 𝟘) → Converges s y → Converges (λ n. inv (s n) (h n)) (inv y k)",
     "names": [
       "reals.Field.CompleteField.#",
@@ -1326,6 +1364,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 266,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (x : R) → abs x < 𝟙 → (h : 𝟙 - x # 𝟘) → Converges (sum λ k. x ^ k) (inv (𝟙 - x) h)",
     "names": [
       "reals.Field.CompleteField.#",
@@ -1365,6 +1404,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 270,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (a b : R) → a ≤ b → (ε : ℚ) → Q.𝟘 <ℚ ε → ∥ ( (n : ℕ) × (p : ℕ → R) × ((k : ℕ) → In a b (p k)) × ((x : R) → In a b x → ∥ ((k : ℕ) × (k ≤ℕ n) × (x - p k ≤± rat ε)) ∥₁)) ∥₁",
     "names": [
       "reals.Field.CompleteField.-",
@@ -1407,6 +1447,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 279,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (a b : R) (f : R → R) → a ≤ b → Uniform a b f → ∥ ((L : R) × (𝟘 ≤ L) × ((x : R) → In a b x → f x ≤± L)) ∥₁",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -1444,6 +1485,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 286,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (a b : R) (f : R → R) → a ≤ b → Uniform a b f → f a < 𝟘 → 𝟘 < f b → (ε : ℚ) → Q.𝟘 <ℚ ε → ∥ ((x : R) × In a b x × (f x ≤± rat ε)) ∥₁",
     "names": [
       "reals.Field.CompleteField.<",
@@ -1486,6 +1528,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 296,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (a b : R) (f f' : R → R) (lo : R) → a ≤ b → HasDeriv a b f f' → ((t : R) → In a b t → lo ≤ f' t) → lo * (b - a) ≤ f b - f a",
     "names": [
       "reals.Field.CompleteField.*",
@@ -1520,6 +1563,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 311,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (a b : R) (f f' : R → R) → Deriv a b f f' → HasDeriv a b f f'",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -1551,6 +1595,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 315,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → {κ} → {D : R → Type κ} (f f' : R → R) → DerivEverywhere f f' → (x : R) (h : D x) → DerivAt (λ y (k : D y). f y) x h (f' x)",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -1583,6 +1628,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 321,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → {κ} → {D : R → Type κ} (f : (x : R) → D x → R) (x : R) (h : D x) (d e : R) → LimitPoint D x → DerivAt f x h d → DerivAt f x h e → d ≡ e",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -1615,6 +1661,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 338,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (a b : R) (f f' g g' : R → R) → a ≤ b → HasDeriv a b f f' → HasDeriv a b g g' → HasDeriv a b (λ x. f x * g x) λ x. f' x * g x + f x * g' x",
     "names": [
       "reals.Field.CompleteField.*",
@@ -1648,6 +1695,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 346,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (a b c d : R) (f f' g g' : R → R) → a ≤ b → ((x : R) → In a b x → In c d (g x)) → HasDeriv c d f f' → HasDeriv a b g g' → HasDeriv a b (λ x. f (g x)) λ x. f' (g x) * g' x",
     "names": [
       "reals.Field.CompleteField.*",
@@ -1681,6 +1729,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 355,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (a b : R) (f f' : ℕ → R → R) (g g' : R → R) → ((n : ℕ) → HasDeriv a b (f n) (f' n)) → ((x : R) → In a b x → Converges (λ n. f n x) (g x)) → ConvergesUniformly a b f' g' → HasDeriv a b g g'",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -1715,6 +1764,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 363,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (a b M : R) (f : ℕ → R → R) (n : ℕ) → Derivs a b f n → ((t : R) → In a b t → f (suc n) t ≤± M) → (x y : R) → In a b x → In a b y → f 0 y - taylor f n x y ≤± M * divided (suc n) (abs (y - x))",
     "names": [
       "reals.Field.CompleteField.*",
@@ -1754,6 +1804,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 372,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → {κ} → {D : R → Type κ} (f g : (x : R) → D x → R) (x : R) (h : D x) (d e : R) → DerivAt f x h d → DerivAt g x h e → DerivAt (λ y k. f y k * g y k) x h (d * g x h + f x h * e)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -1786,6 +1837,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 379,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → {κ μ} → {D : R → Type κ} {E : R → Type μ} (f : (x : R) → E x → R) (g : (x : R) → D x → R) (into : (y : R) (k : D y) → E (g y k)) (x : R) (h : D x) (d e : R) → DerivAt f (g x h) (into x h) e → DerivAt g x h d → DerivAt (λ y k. f (g y k) (into y k)) x h (e * d)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -1817,6 +1869,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 388,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ → (x : R) (h : x # 𝟘) → DerivAt inv x h (neg (inv x h * inv x h))",
     "names": [
       "reals.Field.CompleteField.#",
@@ -1852,6 +1905,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 400,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (a : ℕ → R) (z : R) → Converges (sum λ k. abs (a k)) z → (y : R) × Converges (sum a) y × (abs y ≤ z)",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -1888,6 +1942,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 414,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → {κ} → (P : R → Type κ) (f : R → R) (c : R) → ((s : ℕ → R) (y : R) → ((n : ℕ) → P (s n)) → Converges s y → P y) → ((y : R) → P y → P (f y)) → c < 𝟙 → Contracts P f c → (x : R) → P x → (y : R) × P y × (f y ≡ y) × Converges (orbit f x) y",
     "names": [
       "reals.Field.CompleteField.<",
@@ -1926,6 +1981,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 424,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (a b : R) (f : R → R) → a ≤ b → Pointwise a b f → f a < 𝟘 → 𝟘 < f b → (ε : ℚ) → Q.𝟘 <ℚ ε → ∥ ((x : R) × In a b x × (f x ≤± rat ε)) ∥₁",
     "names": [
       "reals.Field.CompleteField.<",
@@ -1969,6 +2025,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 434,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (a b : R) (w : R → ℕ) → a ≤ b → LocallyConstant a b w → w a ≡ w b",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -2003,6 +2060,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 442,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (a b : R) (f : R → R) (h : a ≤ b) (u : Uniform a b f) → Converges (λ n. riemann f n a b) (∫ a b f h u)",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -2038,6 +2096,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 447,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (a b : R) (f g : R → R) (h : a ≤ b) (u : Uniform a b f) (v : Uniform a b g) → ((x : R) → In a b x → f x ≤ g x) → ∫ a b f h u ≤ ∫ a b g h v",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -2072,6 +2131,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 453,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (a b : R) (f g : R → R) (h : a ≤ b) (u : Uniform a b f) (v : Uniform a b g) (w : Uniform a b λ x. f x + g x) → ∫ a b (λ x. f x + g x) h w ≡ ∫ a b f h u + ∫ a b g h v",
     "names": [
       "reals.Field.CompleteField.+",
@@ -2107,6 +2167,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 460,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (a b c : R) (f : R → R) (h : a ≤ b) (u : Uniform a b f) (v : Uniform a b λ x. c * f x) → ∫ a b (λ x. c * f x) h v ≡ c * ∫ a b f h u",
     "names": [
       "reals.Field.CompleteField.*",
@@ -2142,6 +2203,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 466,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (a b : R) (f : ℕ → R → R) (g : R → R) (h : a ≤ b) (u : (n : ℕ) → Uniform a b (f n)) (v : Uniform a b g) → ConvergesUniformly a b f g → Converges (λ n. ∫ a b (f n) h (u n)) (∫ a b g h v)",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -2178,6 +2240,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 474,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (a b c : R) (f : R → R) (h₁ : a ≤ b) (h₂ : b ≤ c) (h₃ : a ≤ c) (u₁ : Uniform a b f) (u₂ : Uniform b c f) (u₃ : Uniform a c f) → ∫ a c f h₃ u₃ ≡ ∫ a b f h₁ u₁ + ∫ b c f h₂ u₂",
     "names": [
       "reals.Field.CompleteField.+",
@@ -2213,6 +2276,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 481,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (a b : R) (F f : R → R) (h : a ≤ b) (u : Uniform a b f) → HasDeriv a b F f → ∫ a b f h u ≡ F b - F a",
     "names": [
       "reals.Field.CompleteField.-",
@@ -2249,6 +2313,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 487,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (a b : R) (f F : R → R) → Uniform a b f → ((x : R) (h : a ≤ x) (u : Uniform a x f) → x ≤ b → F x ≡ ∫ a x f h u) → HasDeriv a b F f",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -2284,6 +2349,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 508,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (a b : R) (f f' g g' : R → R) (h : a ≤ b) (u : Uniform a b λ x. f' x * g x) (v : Uniform a b λ x. f x * g' x) → HasDeriv a b f f' → HasDeriv a b g g' → ∫ a b (λ x. f' x * g x) h u ≡ f b * g b - f a * g a - ∫ a b (λ x. f x * g' x) h v",
     "names": [
       "reals.Field.CompleteField.*",
@@ -2321,6 +2387,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 517,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (a b c d : R) (F f g g' : R → R) (h : a ≤ b) (u : Uniform a b λ x. f (g x) * g' x) → ((x : R) → In a b x → In c d (g x)) → HasDeriv c d F f → HasDeriv a b g g' → ∫ a b (λ x. f (g x) * g' x) h u ≡ F (g b) - F (g a)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -2359,6 +2426,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 526,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (a b c d : R) (f g g' : R → R) (h : a ≤ b) (u : Uniform a b λ x. f (g x) * g' x) (k : g a ≤ g b) (v : Uniform (g a) (g b) f) → Uniform c d f → ((x : R) → In a b x → In c d (g x)) → HasDeriv a b g g' → ∫ a b (λ x. f (g x) * g' x) h u ≡ ∫ (g a) (g b) f k v",
     "names": [
       "reals.Field.CompleteField.*",
@@ -2396,6 +2464,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 536,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (a b : R) (f : ℕ → R → R) (n : ℕ) (h : a ≤ b) (u : Uniform a b λ t. f (suc n) t * divided n (b - t)) → Derivs a b f n → f 0 b - taylor f n a b ≡ ∫ a b (λ t. f (suc n) t * divided n (b - t)) h u",
     "names": [
       "reals.Field.CompleteField.*",
@@ -2437,6 +2506,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 544,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (x : R) → Converges (sum λ k. divided k x) (exp x)",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -2471,6 +2541,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 552,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (x y : R) → exp (x + y) ≡ exp x * exp y",
     "names": [
       "reals.Field.CompleteField.*",
@@ -2505,6 +2576,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 556,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (x : R) → 𝟘 < exp x",
     "names": [
       "reals.Field.CompleteField.<",
@@ -2538,6 +2610,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 568,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (x : R) (h : cos x # 𝟘) → tan x h * cos x ≡ sin x",
     "names": [
       "reals.Field.CompleteField.#",
@@ -2575,6 +2648,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 572,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (x : R) (h : cos x # 𝟘) → DerivAt tan x h (𝟙 + tan x h * tan x h)",
     "names": [
       "reals.Field.CompleteField.#",
@@ -2613,6 +2687,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 576,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (x : R) → sin x * sin x + cos x * cos x ≡ 𝟙",
     "names": [
       "reals.Field.CompleteField.*",
@@ -2649,6 +2724,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 580,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (x y : R) → sin (x + y) ≡ sin x * cos y + cos x * sin y",
     "names": [
       "reals.Field.CompleteField.*",
@@ -2684,6 +2760,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 584,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (x y : R) → cos (x + y) ≡ cos x * cos y - sin x * sin y",
     "names": [
       "reals.Field.CompleteField.*",
@@ -2720,6 +2797,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 589,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (R : Type ℓ) ⦃𝓕 : OrderedField R⦄ ⦃𝓐 : Archimedean R⦄ ⦃𝓒 : Complete R⦄ → (exp {R = R} 𝟘 ≡ 𝟙) × (sin {R = R} 𝟘 ≡ 𝟘) × (cos {R = R} 𝟘 ≡ 𝟙)",
     "names": [
       "reals.Field.CompleteField.Archimedean",
@@ -2757,6 +2835,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 598,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℝ) (f : ℝ → ℝ) → Pointwise a b f → ((x y : ℝ) → In a b x → In a b y → x < y → f x < f y) → a ≤ b → f a ≤ 𝟘 → 𝟘 ≤ f b → (x : ℝ) × In a b x × (f x ≡ 𝟘)",
     "names": [
       "reals.Field.CompleteField.<",
@@ -2792,6 +2871,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 617,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → (I : Type ℓ) (l r : I → ℚ) (a b : ℚ) → Covers I l r a b → (c d : ℚ) → a <ℚ c → c ≤ℚ d → d <ℚ b → ∥ ( (n : ℕ) × (pick : ℕ → I) × Covers ((k : ℕ) × (k ≤ℕ n)) (λ j. l (pick j.0)) (λ j. r (pick j.0)) c d) ∥₁",
     "names": [
       "reals.Rational.Rat.<",
@@ -2828,6 +2908,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 631,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → (I : Type ℓ) (l r : I → ℚ) (a b : ℚ) → Covers I l r a b → (x : ℝ) → rat a < x → x < rat b → ∥ ((i : I) × (rat (l i) < x) × (x < rat (r i))) ∥₁",
     "names": [
       "reals.Field.CompleteField.<",
@@ -2863,6 +2944,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 639,
+    "licence": "Apache-2.0",
     "statement": "In (whole 2) (whole 4) π × (cos (½ * π) ≡ 𝟘)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -2899,6 +2981,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 647,
+    "licence": "Apache-2.0",
     "statement": "(x : ℝ) → (sin (x + whole 2 * π) ≡ sin x) × (cos (x + whole 2 * π) ≡ cos x)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -2935,6 +3018,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 651,
+    "licence": "Apache-2.0",
     "statement": "(x : ℝ) (h : 𝟘 < x) → exp (log x h) ≡ x",
     "names": [
       "reals.Field.CompleteField.<",
@@ -2968,6 +3052,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 655,
+    "licence": "Apache-2.0",
     "statement": "(x : ℝ) (h : 𝟘 < exp x) → log (exp x) h ≡ x",
     "names": [
       "reals.Field.CompleteField.<",
@@ -3001,6 +3086,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 659,
+    "licence": "Apache-2.0",
     "statement": "(x : ℝ) (h : 𝟘 < x) → DerivAt log x h (inv x (inr h))",
     "names": [
       "reals.Field.CompleteField.<",
@@ -3035,6 +3121,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 663,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℝ) (G f : ℝ → ℝ) → 𝟘 < a → ((x : ℝ) (k : 𝟘 < x) → In a b x → log x k ≡ G x) → ((x : ℝ) (k : x # 𝟘) → In a b x → inv x k ≡ f x) → HasDeriv a b G f",
     "names": [
       "reals.Field.CompleteField.#",
@@ -3071,6 +3158,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 671,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℝ) (f : ℝ → ℝ) (h : a ≤ b) (u : Uniform a b f) (p : 𝟘 < a) (q : 𝟘 < b) → ((x : ℝ) (k : x # 𝟘) → In a b x → inv x k ≡ f x) → ∫ a b f h u ≡ log b q - log a p",
     "names": [
       "reals.Field.CompleteField.#",
@@ -3110,6 +3198,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 677,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℝ) (h : 𝟘 < x) (k : 𝟘 < y) (l : 𝟘 < x * y) → log (x * y) l ≡ log x h + log y k",
     "names": [
       "reals.Field.CompleteField.*",
@@ -3144,6 +3233,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 681,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℝ) (h : 𝟘 < x) (k : 𝟘 < y) → x < y → log x h < log y k",
     "names": [
       "reals.Field.CompleteField.<",
@@ -3175,6 +3265,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 685,
+    "licence": "Apache-2.0",
     "statement": "(x : ℝ) (h : 𝟘 < x) (n : ℕ) → pow x h (whole n) ≡ x ^ n",
     "names": [
       "reals.Field.CompleteField.<",
@@ -3210,6 +3301,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 689,
+    "licence": "Apache-2.0",
     "statement": "(x : ℝ) (h : 𝟘 < x) → pow x h ½ ≡ sqrt x",
     "names": [
       "reals.Field.CompleteField.<",
@@ -3244,6 +3336,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 693,
+    "licence": "Apache-2.0",
     "statement": "(x : ℝ) (h : 𝟘 < x) (y z : ℝ) → pow x h (y + z) ≡ pow x h y * pow x h z",
     "names": [
       "reals.Field.CompleteField.*",
@@ -3278,6 +3371,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 697,
+    "licence": "Apache-2.0",
     "statement": "(x : ℝ) (h : 𝟘 < x) (y z : ℝ) (k : 𝟘 < pow x h y) → pow (pow x h y) k z ≡ pow x h (y * z)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -3311,6 +3405,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 702,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℝ) (h : 𝟘 < x) (k : 𝟘 < y) (l : 𝟘 < x * y) (z : ℝ) → pow (x * y) l z ≡ pow x h z * pow y k z",
     "names": [
       "reals.Field.CompleteField.*",
@@ -3344,6 +3439,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 707,
+    "licence": "Apache-2.0",
     "statement": "(y x : ℝ) (h : 𝟘 < x) → DerivAt (λ t k. pow t k y) x h (y * pow x h (y - 𝟙))",
     "names": [
       "reals.Field.CompleteField.*",
@@ -3379,6 +3475,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 715,
+    "licence": "Apache-2.0",
     "statement": "(x : ℝ) → (𝟘 ≤ sqrt x) × (sqrt x * sqrt x ≡ max x 𝟘)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -3414,6 +3511,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 719,
+    "licence": "Apache-2.0",
     "statement": "(x s : ℝ) → 𝟘 ≤ s → s * s ≡ x → sqrt x ≡ s",
     "names": [
       "reals.Field.CompleteField.*",
@@ -3447,6 +3545,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 727,
+    "licence": "Apache-2.0",
     "statement": "(x : ℝ) (h : 𝟘 < x) → DerivAt (λ y (k : 𝟘 < y). sqrt y) x h (½ * inv (sqrt x) (inr (Sqrt.sqrt-pos x h)))",
     "names": [
       "reals.Field.CompleteField.*",
@@ -3485,6 +3584,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 732,
+    "licence": "Apache-2.0",
     "statement": "(t : ℝ) → (neg (½ * π) < atan t) × (atan t < ½ * π) × (sin (atan t) ≡ t * cos (atan t))",
     "names": [
       "reals.Field.CompleteField.*",
@@ -3523,6 +3623,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 737,
+    "licence": "Apache-2.0",
     "statement": "(y x : ℝ) (h : 𝟘 < x + norm x y) → (norm x y * cos (atan2 y x h) ≡ x) × (norm x y * sin (atan2 y x h) ≡ y)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -3561,6 +3662,7 @@
     "module": "reals.Theorems",
     "path": "antt/lib/reals/src/Theorems.antt",
     "line": 742,
+    "licence": "Apache-2.0",
     "statement": "(y x : ℝ) (h : 𝟘 < x + norm x y) → (neg π < atan2 y x h) × (atan2 y x h < π)",
     "names": [
       "reals.Field.CompleteField.+",

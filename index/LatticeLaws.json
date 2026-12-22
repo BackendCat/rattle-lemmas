@@ -6,6 +6,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 23,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → x ≤ max x y",
     "names": [
       "R",
@@ -36,6 +37,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 26,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → y ≤ max x y",
     "names": [
       "R",
@@ -66,6 +68,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 29,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → min x y ≤ x",
     "names": [
       "R",
@@ -96,6 +99,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → min x y ≤ y",
     "names": [
       "R",
@@ -126,6 +130,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "{x y z : R} → x ≤ z → y ≤ z → max x y ≤ z",
     "names": [
       "R",
@@ -156,6 +161,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 38,
+    "licence": "Apache-2.0",
     "statement": "{x y z : R} → z ≤ x → z ≤ y → z ≤ min x y",
     "names": [
       "R",
@@ -186,6 +192,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "{x y z : R} → x < z → y < z → max x y < z",
     "names": [
       "<",
@@ -216,6 +223,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "{x y z : R} → z < x → z < y → z < min x y",
     "names": [
       "<",
@@ -246,6 +254,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 51,
+    "licence": "Apache-2.0",
     "statement": "{x y z : R} → z ≤ x → z ≤ max x y",
     "names": [
       "R",
@@ -276,6 +285,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 54,
+    "licence": "Apache-2.0",
     "statement": "{x y z : R} → z ≤ y → z ≤ max x y",
     "names": [
       "R",
@@ -306,6 +316,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 57,
+    "licence": "Apache-2.0",
     "statement": "{x y z : R} → z < x → z < max x y",
     "names": [
       "<",
@@ -336,6 +347,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 60,
+    "licence": "Apache-2.0",
     "statement": "{x y z : R} → z < y → z < max x y",
     "names": [
       "<",
@@ -366,6 +378,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 63,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : R} → a ≤ b → c ≤ d → max a c ≤ max b d",
     "names": [
       "R",
@@ -396,6 +409,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 66,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : R} → a ≤ b → c ≤ d → min a c ≤ min b d",
     "names": [
       "R",
@@ -426,6 +440,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 69,
+    "licence": "Apache-2.0",
     "statement": "(x : R) → x ≤ abs x",
     "names": [
       "R",
@@ -456,6 +471,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 72,
+    "licence": "Apache-2.0",
     "statement": "(x : R) → neg x ≤ abs x",
     "names": [
       "R",
@@ -487,6 +503,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 75,
+    "licence": "Apache-2.0",
     "statement": "(x : R) → 𝟘 ≤ abs x",
     "names": [
       "R",
@@ -518,6 +535,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 80,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → (abs x ≤ y) ↔ ((neg y ≤ x) × (x ≤ y))",
     "names": [
       "R",
@@ -551,6 +569,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 86,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → (abs x < y) ↔ ((neg y < x) × (x < y))",
     "names": [
       "<",
@@ -584,6 +603,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 92,
+    "licence": "Apache-2.0",
     "statement": "{x : R} → x ≢ 𝟘 → 𝟘 < abs x",
     "names": [
       "<",
@@ -616,6 +636,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 97,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → abs (x + y) ≤ abs x + abs y",
     "names": [
       "+",
@@ -647,6 +668,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 102,
+    "licence": "Apache-2.0",
     "statement": "{x : R} → 𝟘 ≤ x → abs x ≡ x",
     "names": [
       "R",
@@ -679,6 +701,7 @@
     "module": "solver.LatticeLaws",
     "path": "antt/lib/solver/src/LatticeLaws.antt",
     "line": 107,
+    "licence": "Apache-2.0",
     "statement": "{a b : R} → a ≤ b → 𝟘 ≤ a → abs a ≤ abs b",
     "names": [
       "R",

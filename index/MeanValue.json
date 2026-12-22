@@ -6,6 +6,7 @@
     "module": "reals_classical.MeanValue",
     "path": "antt/lib/reals-classical/src/MeanValue.antt",
     "line": 29,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (v u y x d m : R) → v - u - (y - x) * d ≡ v - m * y - (u - m * x) - (y - x) * (d - m)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -27,6 +28,7 @@
     "module": "reals_classical.MeanValue",
     "path": "antt/lib/reals-classical/src/MeanValue.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (v u t d : R) → neg (v - u - t * d) ≡ neg v - neg u - t * neg d",
     "names": [
       "reals.Field.CompleteField.*",
@@ -49,6 +51,7 @@
     "module": "reals_classical.MeanValue",
     "path": "antt/lib/reals-classical/src/MeanValue.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v x y m g t e : R) → g ≡ ½ * e → u - v ≤± g → m * (x - y) ≤± t → t ≤ g → u - m * x - (v - m * y) ≤± e",
     "names": [
       "reals.Field.CompleteField.*",
@@ -73,6 +76,7 @@
     "module": "reals_classical.MeanValue",
     "path": "antt/lib/reals-classical/src/MeanValue.antt",
     "line": 47,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v e : R) → u - v ≤± e → neg u - neg v ≤± e",
     "names": [
       "reals.Field.CompleteField.-",
@@ -94,6 +98,7 @@
     "module": "reals_classical.MeanValue",
     "path": "antt/lib/reals-classical/src/MeanValue.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (c d : R) → 𝟘 ≺ d → (c ≺ c + d) × (c - d ≺ c)",
     "names": [
       "reals.Field.CompleteField.+",
@@ -117,6 +122,7 @@
     "module": "reals_classical.MeanValue",
     "path": "antt/lib/reals-classical/src/MeanValue.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (c d y : R) → (c ≤ y → y ≤ c + d → (y - c ≤± d) × (𝟘 ≤ y - c)) × (y ≤ c → c - d ≤ y → (y - c ≤± d) × (y - c ≤ 𝟘))",
     "names": [
       "reals.Field.CompleteField.+",
@@ -141,6 +147,7 @@
     "module": "reals_classical.MeanValue",
     "path": "antt/lib/reals-classical/src/MeanValue.antt",
     "line": 68,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (v u y c d e s : R) → neg (e * s) ≤ v - u - (y - c) * d → s ≡ y - c → c ≺ y → e ≺ d → u ≺ v",
     "names": [
       "reals.Field.CompleteField.*",
@@ -165,6 +172,7 @@
     "module": "reals_classical.MeanValue",
     "path": "antt/lib/reals-classical/src/MeanValue.antt",
     "line": 74,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (v u y c d e s : R) → neg (e * s) ≤ v - u - (y - c) * d → s ≡ neg (y - c) → y ≺ c → e ≺ 𝟘 - d → u ≺ v",
     "names": [
       "reals.Field.CompleteField.*",
@@ -190,6 +198,7 @@
     "module": "reals_classical.MeanValue",
     "path": "antt/lib/reals-classical/src/MeanValue.antt",
     "line": 85,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (a b : R) → a ≺ b → (a ≺ ½ * (a + b)) × (½ * (a + b) ≺ b)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -213,6 +222,7 @@
     "module": "reals_classical.MeanValue",
     "path": "antt/lib/reals-classical/src/MeanValue.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v : R) → neg u ≤ neg v → v ≤ u",
     "names": [
       "reals.Field.CompleteField.OrderedField",
@@ -233,6 +243,7 @@
     "module": "reals_classical.MeanValue",
     "path": "antt/lib/reals-classical/src/MeanValue.antt",
     "line": 94,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u d a : R) → u - u ≡ d * (a - a)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -254,6 +265,7 @@
     "module": "reals_classical.MeanValue",
     "path": "antt/lib/reals-classical/src/MeanValue.antt",
     "line": 97,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v a b i : R) → (b - a) * i ≡ 𝟙 → u - (v - u) * i * a ≡ v - (v - u) * i * b",
     "names": [
       "reals.Field.CompleteField.*",
@@ -276,6 +288,7 @@
     "module": "reals_classical.MeanValue",
     "path": "antt/lib/reals-classical/src/MeanValue.antt",
     "line": 102,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃𝓕 : OrderedField R⦄ → (u v a b i d : R) → (b - a) * i ≡ 𝟙 → d - (v - u) * i ≡ 𝟘 → v - u ≡ d * (b - a)",
     "names": [
       "reals.Field.CompleteField.*",
@@ -299,6 +312,7 @@
     "module": "reals_classical.MeanValue",
     "path": "antt/lib/reals-classical/src/MeanValue.antt",
     "line": 144,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℝ) → (g : ℝ → ℝ) (c : ℝ) (C : In a b c) (d : ℝ) → a < c → c < b → Slope a b g c C d → ((y : ℝ) → In a b y → g y ≤ g c) → d ≡ 𝟘",
     "names": [
       "reals.Field.CompleteField.<",
@@ -323,6 +337,7 @@
     "module": "reals_classical.MeanValue",
     "path": "antt/lib/reals-classical/src/MeanValue.antt",
     "line": 178,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℝ) → (g : ℝ → ℝ) (c : ℝ) → g a ≡ g b → In a b c → g a < g c → (a < c) × (c < b)",
     "names": [
       "reals.Field.CompleteField.<",
@@ -345,6 +360,7 @@
     "module": "reals_classical.MeanValue",
     "path": "antt/lib/reals-classical/src/MeanValue.antt",
     "line": 184,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℝ) → (g g' : ℝ → ℝ) → a < b → Pointwise a b g → ((x : ℝ) (h : In a b x) → a < x → x < b → DerivAt (λ y (k : In a b y). g y) x h (g' x)) → g a ≡ g b → (c : ℝ) × (a < c) × (c < b) × (g' c ≡ 𝟘)",
     "names": [
       "reals.Field.CompleteField.<",
@@ -381,6 +397,7 @@
     "module": "reals_classical.MeanValue",
     "path": "antt/lib/reals-classical/src/MeanValue.antt",
     "line": 214,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℝ) (f f' : ℝ → ℝ) → a < b → Pointwise a b f → ((x : ℝ) (h : In a b x) → a < x → x < b → DerivAt (λ y (k : In a b y). f y) x h (f' x)) → (c : ℝ) × (a < c) × (c < b) × (f b - f a ≡ f' c * (b - a))",
     "names": [
       "reals.Field.CompleteField.*",
@@ -418,6 +435,7 @@
     "module": "reals_classical.MeanValue",
     "path": "antt/lib/reals-classical/src/MeanValue.antt",
     "line": 227,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℝ) (f f' : ℝ → ℝ) → a ≤ b → ((x : ℝ) (h : In a b x) → DerivAt (λ y (k : In a b y). f y) x h (f' x)) → (c : ℝ) × In a b c × (f b - f a ≡ f' c * (b - a))",
     "names": [
       "reals.Field.CompleteField.*",

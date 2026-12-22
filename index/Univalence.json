@@ -5,7 +5,9 @@
     "area": "Univalence",
     "module": "std.Univalence",
     "path": "antt/lib/src/Univalence.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Univalence.antt",
     "line": 30,
+    "licence": "Apache-2.0",
     "statement": "{A B : Type ℓ} → A ≃ B → A ≡ B",
     "names": [
       "ℓ",
@@ -35,7 +37,9 @@
     "area": "Univalence",
     "module": "std.Univalence",
     "path": "antt/lib/src/Univalence.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Univalence.antt",
     "line": 33,
+    "licence": "Apache-2.0",
     "statement": "{A B : Type ℓ} (e : A ≃ B) (a : A) → transport (ua e) a ≡ e.0 a",
     "names": [
       "std.Path.transport",
@@ -67,7 +71,9 @@
     "area": "Univalence",
     "module": "std.Univalence",
     "path": "antt/lib/src/Univalence.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Univalence.antt",
     "line": 37,
+    "licence": "Apache-2.0",
     "statement": "{A B : Type ℓ} (e : A ≃ B) (b : B) → transport⁻¹ (ua e) b ≡ (e.1 b).0.0",
     "names": [
       ".0.0",
@@ -100,7 +106,9 @@
     "area": "Univalence",
     "module": "std.Univalence",
     "path": "antt/lib/src/Univalence.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Univalence.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "{A B : Type ℓ} → Iso A B → A ≡ B",
     "names": [
       "std.Equiv.Iso",
@@ -130,7 +138,9 @@
     "area": "Univalence",
     "module": "std.Univalence",
     "path": "antt/lib/src/Univalence.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Univalence.antt",
     "line": 55,
+    "licence": "Apache-2.0",
     "statement": "{A B : Type ℓ} (e : A ≃ B) {a : A} {b : B} → PathP (λ i. ua e i) a b → e.0 a ≡ b",
     "names": [
       "std.Path.PathP",
@@ -162,7 +172,9 @@
     "area": "Univalence",
     "module": "std.Univalence",
     "path": "antt/lib/src/Univalence.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Univalence.antt",
     "line": 59,
+    "licence": "Apache-2.0",
     "statement": "{A B : Type ℓ} (e : A ≃ B) (a : A) (b : B) → Iso (PathP (λ i. ua e i) a b) (e.0 a ≡ b)",
     "names": [
       "std.Equiv.Iso",
@@ -195,7 +207,9 @@
     "area": "Univalence",
     "module": "std.Univalence",
     "path": "antt/lib/src/Univalence.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Univalence.antt",
     "line": 89,
+    "licence": "Apache-2.0",
     "statement": "{A B : Type ℓ} → A ≡ B → A ≃ B",
     "names": [
       "ℓ",
@@ -225,7 +239,9 @@
     "area": "Univalence",
     "module": "std.Univalence",
     "path": "antt/lib/src/Univalence.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Univalence.antt",
     "line": 93,
+    "licence": "Apache-2.0",
     "statement": "{A : Type ℓ} → path_to_equiv refl ≡ id_equiv A",
     "names": [
       "std.Equiv.id_equiv",
@@ -257,7 +273,9 @@
     "area": "Univalence",
     "module": "std.Univalence",
     "path": "antt/lib/src/Univalence.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Univalence.antt",
     "line": 97,
+    "licence": "Apache-2.0",
     "statement": "{A B : Type ℓ} (e : A ≃ B) → path_to_equiv (ua e) ≡ e",
     "names": [
       "std.Univalence.path_to_equiv",
@@ -289,7 +307,9 @@
     "area": "Univalence",
     "module": "std.Univalence",
     "path": "antt/lib/src/Univalence.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Univalence.antt",
     "line": 122,
+    "licence": "Apache-2.0",
     "statement": "(B : Type ℓ) → IsContr ((A : Type ℓ) × (A ≃ B))",
     "names": [
       "std.Equiv.IsContr",
@@ -320,7 +340,9 @@
     "area": "Univalence",
     "module": "std.Univalence",
     "path": "antt/lib/src/Univalence.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Univalence.antt",
     "line": 132,
+    "licence": "Apache-2.0",
     "statement": "{A B : Type ℓ} (e : A ≃ B) → Path ((A : Type ℓ) × (A ≃ B)) (A, e) (B, id_equiv B)",
     "names": [
       "std.Path.Path",
@@ -352,7 +374,9 @@
     "area": "Univalence",
     "module": "std.Univalence",
     "path": "antt/lib/src/Univalence.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Univalence.antt",
     "line": 145,
+    "licence": "Apache-2.0",
     "statement": "{ℓ'} → {B : Type ℓ} (P : (A : Type ℓ) → A ≃ B → Type ℓ') (d : P B (id_equiv B)) → equiv_j P d (id_equiv B) ≡ d",
     "names": [
       "equiv_j",
@@ -384,7 +408,9 @@
     "area": "Univalence",
     "module": "std.Univalence",
     "path": "antt/lib/src/Univalence.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Univalence.antt",
     "line": 160,
+    "licence": "Apache-2.0",
     "statement": "{A : Type ℓ} → ua (path_to_equiv (refl {a = A})) ≡ refl",
     "names": [
       "a",
@@ -417,7 +443,9 @@
     "area": "Univalence",
     "module": "std.Univalence",
     "path": "antt/lib/src/Univalence.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Univalence.antt",
     "line": 165,
+    "licence": "Apache-2.0",
     "statement": "{A : Type ℓ} → ua (id_equiv A) ≡ refl",
     "names": [
       "std.Equiv.id_equiv",
@@ -449,7 +477,9 @@
     "area": "Univalence",
     "module": "std.Univalence",
     "path": "antt/lib/src/Univalence.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Univalence.antt",
     "line": 171,
+    "licence": "Apache-2.0",
     "statement": "{A B : Type ℓ} (p : A ≡ B) → ua (path_to_equiv p) ≡ p",
     "names": [
       "std.Univalence.path_to_equiv",
@@ -480,7 +510,9 @@
     "area": "Univalence",
     "module": "std.Univalence",
     "path": "antt/lib/src/Univalence.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Univalence.antt",
     "line": 174,
+    "licence": "Apache-2.0",
     "statement": "{A B : Type ℓ} → Iso (A ≡ B) (A ≃ B)",
     "names": [
       "std.Equiv.Iso",
@@ -511,7 +543,9 @@
     "area": "Univalence",
     "module": "std.Univalence",
     "path": "antt/lib/src/Univalence.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Univalence.antt",
     "line": 184,
+    "licence": "Apache-2.0",
     "statement": "{A B : Type ℓ} → (A ≡ B) ≃ (A ≃ B)",
     "names": [
       "ℓ",
@@ -541,7 +575,9 @@
     "area": "Univalence",
     "module": "std.Univalence",
     "path": "antt/lib/src/Univalence.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Univalence.antt",
     "line": 192,
+    "licence": "Apache-2.0",
     "statement": "{A B : Type ℓ} (e : A ≃ B) → ua (inv_equiv e) ≡ sym (ua e)",
     "names": [
       "std.Equiv.inv_equiv",
@@ -574,7 +610,9 @@
     "area": "Univalence",
     "module": "std.Univalence",
     "path": "antt/lib/src/Univalence.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Univalence.antt",
     "line": 197,
+    "licence": "Apache-2.0",
     "statement": "{A B C : Type ℓ} (e : A ≃ B) (f : B ≃ C) → ua (comp_equiv e f) ≡ ua e ∙ ua f",
     "names": [
       "std.Equiv.comp_equiv",

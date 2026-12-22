@@ -6,6 +6,7 @@
     "module": "std.HubSpoke",
     "path": "antt/lib/src/HubSpoke.antt",
     "line": 20,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {T : Type ℓ} → {a b : T} (e : a ≡ b) → transport (λ j. e j ≡ e j) refl ≡ refl",
     "names": [
       "std.Path.refl",
@@ -26,6 +27,7 @@
     "module": "std.HubSpoke",
     "path": "antt/lib/src/HubSpoke.antt",
     "line": 26,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (T : Type ℓ) (hub : (S¹ → T) → T) (spoke : (s : S¹) (f : S¹ → T) → hub f ≡ f s) → {x : T} (r : x ≡ x) → r ≡ refl",
     "names": [
       "std.Circle.S¹",
@@ -46,6 +48,7 @@
     "module": "std.HubSpoke",
     "path": "antt/lib/src/HubSpoke.antt",
     "line": 34,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (T : Type ℓ) (hub : (S¹ → T) → T) (spoke : (s : S¹) (f : S¹ → T) → hub f ≡ f s) → IsSet T",
     "names": [
       "IsSet",
@@ -76,6 +79,7 @@
     "module": "std.HubSpoke",
     "path": "antt/lib/src/HubSpoke.antt",
     "line": 76,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ'} (T : Type ℓ) {B : Type ℓ'} (setB : IsSet B) → (s : S¹) (f : S¹ → T) (fᴰ : S¹ → B) → rec_hub T setB f fᴰ ≡ fᴰ s",
     "names": [
       "IsSet",

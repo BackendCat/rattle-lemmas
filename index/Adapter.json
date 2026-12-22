@@ -6,6 +6,7 @@
     "module": "solver_examples.Adapter",
     "path": "antt/lib/solver/examples/src/Adapter.antt",
     "line": 56,
+    "licence": "Apache-2.0",
     "statement": "(c : Field R) → CharZero R ⦃i = c.to_nat_cast⦄ → (n : ℕ) → c.to_nat_cast.nat_cast (suc n) ≢ c.to_zero.zero",
     "names": [
       "solver_examples.Classes.CharZero",
@@ -40,6 +41,7 @@
     "module": "solver_examples.Adapter",
     "path": "antt/lib/solver/examples/src/Adapter.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "(c : CommSemiring R) (n : ℕ) (x : R) → c.nsmul n x ≡ c.to_mul.mul (c.to_nat_cast.nat_cast n) x",
     "names": [
       "solver_examples.Classes.CommSemiring",

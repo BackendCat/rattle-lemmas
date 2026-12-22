@@ -5,7 +5,9 @@
     "area": "Circle",
     "module": "std.Circle.LoopSpace",
     "path": "antt/lib/src/Circle/LoopSpace.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Circle/LoopSpace.antt",
     "line": 27,
+    "licence": "Apache-2.0",
     "statement": "ℤ ≃ ℤ",
     "names": [
       "std.Int.ℤ",
@@ -34,7 +36,9 @@
     "area": "Circle",
     "module": "std.Circle.LoopSpace",
     "path": "antt/lib/src/Circle/LoopSpace.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Circle/LoopSpace.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "(p : ΩS¹) → winding (p ∙ loop) ≡ suc_ℤ (winding p)",
     "names": [
       "std.Circle.loop",
@@ -67,7 +71,9 @@
     "area": "Circle",
     "module": "std.Circle.LoopSpace",
     "path": "antt/lib/src/Circle/LoopSpace.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Circle/LoopSpace.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "(p : ΩS¹) → winding (p ∙⁻¹ loop) ≡ pred_ℤ (winding p)",
     "names": [
       "std.Circle.loop",
@@ -100,7 +106,9 @@
     "area": "Circle",
     "module": "std.Circle.LoopSpace",
     "path": "antt/lib/src/Circle/LoopSpace.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Circle/LoopSpace.antt",
     "line": 65,
+    "licence": "Apache-2.0",
     "statement": "(k : ℤ) → winding (int_loop k) ≡ k",
     "names": [
       "std.Circle.LoopSpace.int_loop",
@@ -131,7 +139,9 @@
     "area": "Circle",
     "module": "std.Circle.LoopSpace",
     "path": "antt/lib/src/Circle/LoopSpace.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Circle/LoopSpace.antt",
     "line": 89,
+    "licence": "Apache-2.0",
     "statement": "(x : S¹) → Helix x → base ≡ x",
     "names": [
       "std.Circle.LoopSpace.Helix",
@@ -162,7 +172,9 @@
     "area": "Circle",
     "module": "std.Circle.LoopSpace",
     "path": "antt/lib/src/Circle/LoopSpace.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Circle/LoopSpace.antt",
     "line": 99,
+    "licence": "Apache-2.0",
     "statement": "{x : S¹} (p : base ≡ x) → decode x (encode x p) ≡ p",
     "names": [
       "std.Circle.S¹",
@@ -194,7 +206,9 @@
     "area": "Circle",
     "module": "std.Circle.LoopSpace",
     "path": "antt/lib/src/Circle/LoopSpace.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Circle/LoopSpace.antt",
     "line": 113,
+    "licence": "Apache-2.0",
     "statement": "ΩS¹ ≃ ℤ",
     "names": [
       "std.Circle.ΩS¹",
@@ -224,7 +238,9 @@
     "area": "Circle",
     "module": "std.Circle.LoopSpace",
     "path": "antt/lib/src/Circle/LoopSpace.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Circle/LoopSpace.antt",
     "line": 123,
+    "licence": "Apache-2.0",
     "statement": "(k : ℤ) → int_loop (suc_ℤ k) ≡ int_loop k ∙ loop",
     "names": [
       "std.Circle.LoopSpace.int_loop",
@@ -257,7 +273,9 @@
     "area": "Circle",
     "module": "std.Circle.LoopSpace",
     "path": "antt/lib/src/Circle/LoopSpace.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Circle/LoopSpace.antt",
     "line": 128,
+    "licence": "Apache-2.0",
     "statement": "(k : ℤ) → int_loop (pred_ℤ k) ≡ int_loop k ∙⁻¹ loop",
     "names": [
       "std.Circle.LoopSpace.int_loop",
@@ -290,7 +308,9 @@
     "area": "Circle",
     "module": "std.Circle.LoopSpace",
     "path": "antt/lib/src/Circle/LoopSpace.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Circle/LoopSpace.antt",
     "line": 133,
+    "licence": "Apache-2.0",
     "statement": "(m k : ℤ) → int_loop m ∙ int_loop k ≡ int_loop (m +ℤ k)",
     "names": [
       "std.Int.+ℤ",
@@ -322,7 +342,9 @@
     "area": "Circle",
     "module": "std.Circle.LoopSpace",
     "path": "antt/lib/src/Circle/LoopSpace.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Circle/LoopSpace.antt",
     "line": 148,
+    "licence": "Apache-2.0",
     "statement": "(p q : ΩS¹) → winding (p ∙ q) ≡ winding p +ℤ winding q",
     "names": [
       "std.Int.+ℤ",
@@ -354,7 +376,9 @@
     "area": "Circle",
     "module": "std.Circle.LoopSpace",
     "path": "antt/lib/src/Circle/LoopSpace.antt",
+    "sourcePath": "antt/third_party/redtt/lib/src/Circle/LoopSpace.antt",
     "line": 157,
+    "licence": "Apache-2.0",
     "statement": "IsSet ΩS¹",
     "names": [
       "IsSet",
@@ -384,6 +408,7 @@
     "module": "std.Circle.Winding",
     "path": "antt/lib/src/Circle/Winding.antt",
     "line": 22,
+    "licence": "Apache-2.0",
     "statement": "winding loop ≡ pos (suc zero)",
     "names": [
       "std.Circle.loop",
@@ -417,6 +442,7 @@
     "module": "std.Circle.Winding",
     "path": "antt/lib/src/Circle/Winding.antt",
     "line": 25,
+    "licence": "Apache-2.0",
     "statement": "winding (loop ∙ loop) ≡ pos 2",
     "names": [
       "std.Circle.loop",
@@ -449,6 +475,7 @@
     "module": "std.Circle.Winding",
     "path": "antt/lib/src/Circle/Winding.antt",
     "line": 28,
+    "licence": "Apache-2.0",
     "statement": "winding (sym loop) ≡ negsuc 0",
     "names": [
       "std.Circle.loop",
@@ -481,6 +508,7 @@
     "module": "std.Circle.Winding",
     "path": "antt/lib/src/Circle/Winding.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "winding (sym' loop) ≡ negsuc 0",
     "names": [
       "std.Circle.loop",
@@ -513,6 +541,7 @@
     "module": "std.Circle.Winding",
     "path": "antt/lib/src/Circle/Winding.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "winding (sym loop ∙ sym loop) ≡ negsuc 1",
     "names": [
       "std.Circle.loop",
@@ -546,6 +575,7 @@
     "module": "std.Circle.Winding",
     "path": "antt/lib/src/Circle/Winding.antt",
     "line": 38,
+    "licence": "Apache-2.0",
     "statement": "winding (int_loop (pos 5)) ≡ pos 5",
     "names": [
       "std.Circle.LoopSpace.int_loop",
@@ -577,6 +607,7 @@
     "module": "std.Circle.Winding",
     "path": "antt/lib/src/Circle/Winding.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "winding (int_loop (negsuc 3)) ≡ negsuc 3",
     "names": [
       "std.Circle.LoopSpace.int_loop",
@@ -608,6 +639,7 @@
     "module": "std.Circle.Winding",
     "path": "antt/lib/src/Circle/Winding.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "winding (int_loop (pos 5) ∙ int_loop (negsuc 4)) ≡ pos 0",
     "names": [
       "std.Circle.LoopSpace.int_loop",
@@ -641,6 +673,7 @@
     "module": "std.Circle.Winding",
     "path": "antt/lib/src/Circle/Winding.antt",
     "line": 54,
+    "licence": "Apache-2.0",
     "statement": "transport (ua ΩS¹≃ℤ) (loop ∙ loop) ≡ pos 2",
     "names": [
       "std.Circle.loop",
@@ -675,6 +708,7 @@
     "module": "std.Circle.Winding",
     "path": "antt/lib/src/Circle/Winding.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "winding (transport⁻¹ (ua ΩS¹≃ℤ) (negsuc 1)) ≡ negsuc 1",
     "names": [
       "std.Int.negsuc",

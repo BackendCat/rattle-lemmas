@@ -6,6 +6,7 @@
     "module": "text.Text",
     "path": "antt/lib/native-text/src/Text.antt",
     "line": 53,
+    "licence": "Apache-2.0",
     "statement": "(\"aλ\" == \"aλ\") ≡ true",
     "names": [
       "\"aλ\"",
@@ -27,6 +28,7 @@
     "module": "text.Text",
     "path": "antt/lib/native-text/src/Text.antt",
     "line": 56,
+    "licence": "Apache-2.0",
     "statement": "(\"aλ\" == \"aμ\") ≡ false",
     "names": [
       "\"aλ\"",
@@ -49,6 +51,7 @@
     "module": "text.Text",
     "path": "antt/lib/native-text/src/Text.antt",
     "line": 59,
+    "licence": "Apache-2.0",
     "statement": "starts_with \"aλb\" \"aλ\" ≡ true",
     "names": [
       "\"aλ\"",
@@ -71,6 +74,7 @@
     "module": "text.Text",
     "path": "antt/lib/native-text/src/Text.antt",
     "line": 62,
+    "licence": "Apache-2.0",
     "statement": "starts_with \"\" \"\" ≡ true",
     "names": [
       "\"\"",
@@ -92,6 +96,7 @@
     "module": "text.Text",
     "path": "antt/lib/native-text/src/Text.antt",
     "line": 65,
+    "licence": "Apache-2.0",
     "statement": "starts_with \"aλb\" \"λ\" ≡ false",
     "names": [
       "\"aλb\"",
@@ -114,6 +119,7 @@
     "module": "text.Text",
     "path": "antt/lib/native-text/src/Text.antt",
     "line": 68,
+    "licence": "Apache-2.0",
     "statement": "starts_with \"a\" \"ab\" ≡ false",
     "names": [
       "\"a\"",
@@ -136,6 +142,7 @@
     "module": "text.Text",
     "path": "antt/lib/native-text/src/Text.antt",
     "line": 71,
+    "licence": "Apache-2.0",
     "statement": "is_char_boundary \"λ\" 0 ≡ true",
     "names": [
       "\"λ\"",
@@ -157,6 +164,7 @@
     "module": "text.Text",
     "path": "antt/lib/native-text/src/Text.antt",
     "line": 74,
+    "licence": "Apache-2.0",
     "statement": "is_char_boundary \"λ\" 1 ≡ false",
     "names": [
       "\"λ\"",
@@ -178,6 +186,7 @@
     "module": "text.Text",
     "path": "antt/lib/native-text/src/Text.antt",
     "line": 77,
+    "licence": "Apache-2.0",
     "statement": "is_char_boundary \"λ\" 2 ≡ true",
     "names": [
       "\"λ\"",
@@ -199,6 +208,7 @@
     "module": "text.Text",
     "path": "antt/lib/native-text/src/Text.antt",
     "line": 80,
+    "licence": "Apache-2.0",
     "statement": "is_char_boundary \"λ\" 3 ≡ false",
     "names": [
       "\"λ\"",
@@ -220,6 +230,7 @@
     "module": "text.Text",
     "path": "antt/lib/native-text/src/Text.antt",
     "line": 83,
+    "licence": "Apache-2.0",
     "statement": "get? \"aλb\" 1 3 ≡ some \"λ\"",
     "names": [
       "\"aλb\"",
@@ -242,6 +253,7 @@
     "module": "text.Text",
     "path": "antt/lib/native-text/src/Text.antt",
     "line": 86,
+    "licence": "Apache-2.0",
     "statement": "get? \"aλb\" 2 3 ≡ none",
     "names": [
       "\"aλb\"",
@@ -263,6 +275,7 @@
     "module": "text.Text",
     "path": "antt/lib/native-text/src/Text.antt",
     "line": 89,
+    "licence": "Apache-2.0",
     "statement": "get? \"aλb\" 3 1 ≡ none",
     "names": [
       "\"aλb\"",
@@ -284,6 +297,7 @@
     "module": "text.Text",
     "path": "antt/lib/native-text/src/Text.antt",
     "line": 92,
+    "licence": "Apache-2.0",
     "statement": "get? \"aλb\" 1 5 ≡ none",
     "names": [
       "\"aλb\"",
@@ -305,6 +319,7 @@
     "module": "text.Text",
     "path": "antt/lib/native-text/src/Text.antt",
     "line": 95,
+    "licence": "Apache-2.0",
     "statement": "char_at? \"aλb\" 1 ≡ some \"λ\"",
     "names": [
       "\"aλb\"",
@@ -327,6 +342,7 @@
     "module": "text.Text",
     "path": "antt/lib/native-text/src/Text.antt",
     "line": 98,
+    "licence": "Apache-2.0",
     "statement": "char_at? \"aλb\" 4 ≡ none",
     "names": [
       "\"aλb\"",
@@ -348,6 +364,7 @@
     "module": "text.Text",
     "path": "antt/lib/native-text/src/Text.antt",
     "line": 101,
+    "licence": "Apache-2.0",
     "statement": "char_at? \"aλb\" 2 ≡ none",
     "names": [
       "\"aλb\"",
@@ -369,6 +386,7 @@
     "module": "text.Text",
     "path": "antt/lib/native-text/src/Text.antt",
     "line": 104,
+    "licence": "Apache-2.0",
     "statement": "find? \"aλbλb\" \"λb\" ≡ some 1",
     "names": [
       "\"aλbλb\"",
@@ -391,6 +409,7 @@
     "module": "text.Text",
     "path": "antt/lib/native-text/src/Text.antt",
     "line": 107,
+    "licence": "Apache-2.0",
     "statement": "find? \"aλ\" \"b\" ≡ none",
     "names": [
       "\"aλ\"",
@@ -413,6 +432,7 @@
     "module": "text.Text",
     "path": "antt/lib/native-text/src/Text.antt",
     "line": 110,
+    "licence": "Apache-2.0",
     "statement": "find? \"\" \"\" ≡ some 0",
     "names": [
       "\"\"",

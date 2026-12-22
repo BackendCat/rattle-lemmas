@@ -6,6 +6,7 @@
     "module": "reals_classical.Fundamental",
     "path": "antt/lib/reals-classical/src/Fundamental.antt",
     "line": 23,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : ℝ) (F : ℝ → ℝ) (e t : ℝ) → a ≤ c → d ≤ b → (T : In c d t) (T' : In a b t) → DerivAt (λ y (k : In a b y). F y) t T' e → DerivAt (λ y (k : In c d y). F y) t T e",
     "names": [
       "reals.Analysis.Partial.DerivAt",
@@ -28,6 +29,7 @@
     "module": "reals_classical.Fundamental",
     "path": "antt/lib/reals-classical/src/Fundamental.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "(u v x y fc fx ε A : ℝ) → x ≤ y → v - u ≡ fc * (y - x) → fc - fx ≤± ε → A ≡ y - x → v - u - (y - x) * fx ≤± ε * A",
     "names": [
       "reals.Field.CompleteField.*",
@@ -51,6 +53,7 @@
     "module": "reals_classical.Fundamental",
     "path": "antt/lib/reals-classical/src/Fundamental.antt",
     "line": 42,
+    "licence": "Apache-2.0",
     "statement": "(u v x y fc fx ε A : ℝ) → y ≤ x → u - v ≡ fc * (x - y) → fc - fx ≤± ε → A ≡ neg (y - x) → v - u - (y - x) * fx ≤± ε * A",
     "names": [
       "reals.Field.CompleteField.*",
@@ -75,6 +78,7 @@
     "module": "reals_classical.Fundamental",
     "path": "antt/lib/reals-classical/src/Fundamental.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "(x y c δ : ℝ) → In x y c → y - x ≤± δ → c - x ≤± δ",
     "names": [
       "reals.Field.CompleteField.-",
@@ -96,6 +100,7 @@
     "module": "reals_classical.Fundamental",
     "path": "antt/lib/reals-classical/src/Fundamental.antt",
     "line": 56,
+    "licence": "Apache-2.0",
     "statement": "(x y c δ : ℝ) → In y x c → y - x ≤± δ → c - x ≤± δ",
     "names": [
       "reals.Field.CompleteField.-",
@@ -117,6 +122,7 @@
     "module": "reals_classical.Fundamental",
     "path": "antt/lib/reals-classical/src/Fundamental.antt",
     "line": 60,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℝ) → x ≤ y → 𝟘 ≤ y - x",
     "names": [
       "reals.Field.CompleteField.-",
@@ -138,6 +144,7 @@
     "module": "reals_classical.Fundamental",
     "path": "antt/lib/reals-classical/src/Fundamental.antt",
     "line": 63,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℝ) → y ≤ x → y - x ≤ 𝟘",
     "names": [
       "reals.Field.CompleteField.-",
@@ -159,6 +166,7 @@
     "module": "reals_classical.Fundamental",
     "path": "antt/lib/reals-classical/src/Fundamental.antt",
     "line": 66,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℝ) (F f : ℝ → ℝ) → Uniform a b f → ((x : ℝ) (h : In a b x) → DerivAt (λ y (k : In a b y). F y) x h (f x)) → HasDeriv a b F f",
     "names": [
       "reals.Analysis.Partial.DerivAt",
@@ -192,6 +200,7 @@
     "module": "reals_classical.Fundamental",
     "path": "antt/lib/reals-classical/src/Fundamental.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℝ) (F f : ℝ → ℝ) (h : a ≤ b) (u : Uniform a b f) → ((x : ℝ) (k : In a b x) → DerivAt (λ y (j : In a b y). F y) x k (f x)) → ∫ a b f h u ≡ F b - F a",
     "names": [
       "reals.Field.CompleteField.-",
@@ -228,6 +237,7 @@
     "module": "reals_classical.Fundamental",
     "path": "antt/lib/reals-classical/src/Fundamental.antt",
     "line": 97,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℝ) (F : (x : ℝ) → In a b x → ℝ) (f : ℝ → ℝ) (h : a ≤ b) (u : Uniform a b f) → ((x : ℝ) (k : In a b x) → DerivAt F x k (f x)) → (i : In a b a) (j : In a b b) → ∫ a b f h u ≡ F b j - F a i",
     "names": [
       "reals.Field.CompleteField.-",

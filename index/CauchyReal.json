@@ -6,6 +6,7 @@
     "module": "reals_classical.CauchyReal",
     "path": "antt/lib/reals-classical/src/CauchyReal.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "(p q ε : ℚ) → (Q.abs (p -ℚ q) ≤ℚ ε) ↔ (rat {R = ℝ} p - rat q ≤± rat ε)",
     "names": [
       "reals.Field.CompleteField.-",
@@ -33,6 +34,7 @@
     "module": "reals_classical.CauchyReal",
     "path": "antt/lib/reals-classical/src/CauchyReal.antt",
     "line": 43,
+    "licence": "Apache-2.0",
     "statement": "(u ε : ℚ) → (Q.neg u ≤ℚ ε → Q.neg ε ≤ℚ u) × (Q.neg ε ≤ℚ u → Q.neg u ≤ℚ ε)",
     "names": [
       "Q.neg",
@@ -54,6 +56,7 @@
     "module": "reals_classical.CauchyReal",
     "path": "antt/lib/reals-classical/src/CauchyReal.antt",
     "line": 77,
+    "licence": "Apache-2.0",
     "statement": "(s t : ℕ → ℚ) (x : ℝ) → CloseFrom s t → Converges (λ n. rat (t n)) x → Converges (λ n. rat (s n)) x",
     "names": [
       "reals_classical.CauchyReal.CloseFrom",
@@ -87,6 +90,7 @@
     "module": "reals_classical.CauchyReal",
     "path": "antt/lib/reals-classical/src/CauchyReal.antt",
     "line": 93,
+    "licence": "Apache-2.0",
     "statement": "ℝ ≃ Quot λ (s t : (u : ℕ → ℚ) × CloseFrom u u). CloseFrom s.0 t.0",
     "names": [
       "reals_classical.CauchyReal.CloseFrom",
@@ -121,6 +125,7 @@
     "module": "reals_classical.CauchyReal",
     "path": "antt/lib/reals-classical/src/CauchyReal.antt",
     "line": 107,
+    "licence": "Apache-2.0",
     "statement": "(x : ℝ) (s : ℕ → ℚ) (c : CloseFrom s s) → Converges (λ n. rat (s n)) x → ℝ≃Cauchy.0 x ≡ mk (s, c)",
     "names": [
       "reals_classical.CauchyReal.CloseFrom",

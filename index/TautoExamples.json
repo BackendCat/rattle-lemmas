@@ -6,6 +6,7 @@
     "module": "solver_examples.TautoExamples",
     "path": "antt/lib/solver/examples/src/TautoExamples.antt",
     "line": 21,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {Ω : Type ℓ} (L : Logic {ℓ, κ} Ω) → (p q : Ω) → El (neg (p ∧ q) ⇔ neg p ∨ᵖ neg q)",
     "names": [
       "El",
@@ -29,6 +30,7 @@
     "module": "solver_examples.TautoExamples",
     "path": "antt/lib/solver/examples/src/TautoExamples.antt",
     "line": 24,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {Ω : Type ℓ} (L : Logic {ℓ, κ} Ω) → (p : Ω) → El ((p ∧ top ⇔ p ∨ᵖ bot) ∧ (bot ⇒ p))",
     "names": [
       "El",
@@ -54,6 +56,7 @@
     "module": "solver_examples.TautoExamples",
     "path": "antt/lib/solver/examples/src/TautoExamples.antt",
     "line": 33,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {Ω : Type ℓ} (L : Logic {ℓ, κ} Ω) → (f : ℕ → Ω) (n : ℕ) → El (f n ⇒ f 0) ↔ (¬ El (f 0) → ¬ El (f n))",
     "names": [
       "El",
@@ -77,6 +80,7 @@
     "module": "solver_examples.TautoExamples",
     "path": "antt/lib/solver/examples/src/TautoExamples.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {Ω : Type ℓ} (L : Logic {ℓ, κ} Ω) → (p q : Ω) → El (p ⇔ neg q) → El (q ⇔ p) → ⊥",
     "names": [
       "El",
@@ -99,6 +103,7 @@
     "module": "solver_examples.TautoExamples",
     "path": "antt/lib/solver/examples/src/TautoExamples.antt",
     "line": 43,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {Ω : Type ℓ} (L : Logic {ℓ, κ} Ω) → (a b c d e f : Ω) → El ((a ∨ᵖ b) ∧ (c ∨ᵖ d) ∧ (e ∨ᵖ f) ⇒ a ∧ c ∨ᵖ a ∧ e ∨ᵖ c ∧ e ∨ᵖ b ∧ d ∨ᵖ b ∧ f ∨ᵖ d ∧ f)",
     "names": [
       "El",
@@ -121,6 +126,7 @@
     "module": "solver_examples.TautoExamples",
     "path": "antt/lib/solver/examples/src/TautoExamples.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "{κ} → (A : Type κ) → ¬ ¬ (A ⊎ ¬ A)",
     "names": [
       "¬",
@@ -140,6 +146,7 @@
     "module": "solver_examples.TautoExamples",
     "path": "antt/lib/solver/examples/src/TautoExamples.antt",
     "line": 55,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) (B : Type 0) → (m ≡ n → B) → ¬ B → ¬ (m ≡ n)",
     "names": [
       "¬",
@@ -160,6 +167,7 @@
     "module": "solver_examples.TautoExamples",
     "path": "antt/lib/solver/examples/src/TautoExamples.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "{κ} → Lem {κ} → (A B : Type κ) → (¬ A → B) → A ∨₁ B",
     "names": [
       "Prim.Axiom.Lem",

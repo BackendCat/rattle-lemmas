@@ -6,6 +6,7 @@
     "module": "native.Str",
     "path": "antt/lib/native/src/Str.antt",
     "line": 86,
+    "licence": "Apache-2.0",
     "statement": "{X : Type 0} {s t : NatStr X} → s ≡ t → (x y : X) → s.◌≤◌ x y ≡ t.◌≤◌ x y",
     "names": [
       "NatStr",

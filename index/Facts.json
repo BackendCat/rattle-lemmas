@@ -6,6 +6,7 @@
     "module": "solver.Facts",
     "path": "antt/lib/solver/src/Facts.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → Passes b → Holds b",
     "names": [
       "std.Bool.Bool",

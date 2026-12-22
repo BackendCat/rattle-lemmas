@@ -6,6 +6,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 19,
+    "licence": "Apache-2.0",
     "statement": "(x : R) → neg x + x ≡ 𝟘",
     "names": [
       "+",
@@ -38,6 +39,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 22,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → x + y + neg y ≡ x",
     "names": [
       "+",
@@ -69,6 +71,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 25,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → x + neg y + y ≡ x",
     "names": [
       "+",
@@ -100,6 +103,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 28,
+    "licence": "Apache-2.0",
     "statement": "(z : R) {x y : R} → x + z ≡ y + z → x ≡ y",
     "names": [
       "+",
@@ -130,6 +134,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "(x : R) {y z : R} → x + y ≡ x + z → y ≡ z",
     "names": [
       "+",
@@ -160,6 +165,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "{x y : R} → x + y ≡ 𝟘 → neg x ≡ y",
     "names": [
       "+",
@@ -192,6 +198,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 38,
+    "licence": "Apache-2.0",
     "statement": "neg 𝟘 ≡ 𝟘",
     "names": [
       "neg",
@@ -222,6 +229,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "(x : R) → neg (neg x) ≡ x",
     "names": [
       "R",
@@ -252,6 +260,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 44,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → neg (x + y) ≡ neg x + neg y",
     "names": [
       "+",
@@ -283,6 +292,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → x * neg y ≡ neg (x * y)",
     "names": [
       "*",
@@ -314,6 +324,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 53,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → neg x * y ≡ neg (x * y)",
     "names": [
       "*",
@@ -345,6 +356,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 56,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → neg x * neg y ≡ x * y",
     "names": [
       "*",
@@ -376,6 +388,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 59,
+    "licence": "Apache-2.0",
     "statement": "(x : R) → neg 𝟙 * x ≡ neg x",
     "names": [
       "*",
@@ -408,6 +421,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 62,
+    "licence": "Apache-2.0",
     "statement": "{x : R} → x ≢ 𝟘 → neg x ≢ 𝟘",
     "names": [
       "R",
@@ -439,6 +453,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 65,
+    "licence": "Apache-2.0",
     "statement": "(x : R) → x - x ≡ 𝟘",
     "names": [
       "-",
@@ -470,6 +485,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 68,
+    "licence": "Apache-2.0",
     "statement": "(x : R) → x - 𝟘 ≡ x",
     "names": [
       "-",
@@ -501,6 +517,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 71,
+    "licence": "Apache-2.0",
     "statement": "(x : R) → 𝟘 - x ≡ neg x",
     "names": [
       "-",
@@ -533,6 +550,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 74,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → x - y + y ≡ x",
     "names": [
       "+",
@@ -564,6 +582,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 77,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → x + y - y ≡ x",
     "names": [
       "+",
@@ -595,6 +614,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 80,
+    "licence": "Apache-2.0",
     "statement": "{x y : R} → x + neg y ≡ 𝟘 → x ≡ y",
     "names": [
       "+",
@@ -627,6 +647,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 83,
+    "licence": "Apache-2.0",
     "statement": "{x y : R} → x - y ≡ 𝟘 → x ≡ y",
     "names": [
       "-",
@@ -658,6 +679,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 87,
+    "licence": "Apache-2.0",
     "statement": "(m n k : ℕ) → m ≡ k Nat.+ n → nat m + neg (nat n) ≡ nat k",
     "names": [
       "+",
@@ -691,6 +713,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "((n : ℕ) → nat (suc n) ≢ 𝟘) → (m n : ℕ) → nat m ≡ nat n → m ≡ n",
     "names": [
       "nat",
@@ -724,6 +747,7 @@
     "module": "solver.RingLaws",
     "path": "antt/lib/solver/src/RingLaws.antt",
     "line": 94,
+    "licence": "Apache-2.0",
     "statement": "(j k : ℕ) → m Nat.- n ≡ j → n Nat.- m ≡ k → m ≡ n",
     "names": [
       "Nat.-",

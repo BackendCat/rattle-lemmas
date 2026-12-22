@@ -5,7 +5,9 @@
     "area": "Sip",
     "module": "std.Sip",
     "path": "antt/lib/src/Sip.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Sip.antt",
     "line": 49,
+    "licence": "MIT",
     "statement": "{ℓ ℓ' ℓ''} → {S : Type ℓ → Type ℓ'} {ι : StrEquiv {ℓ, ℓ', ℓ''} S} → UnivalentStr S ι → (A B : TypeWithStr S) → StructuredEquiv ι A B → A ≡ B",
     "names": [
       "StrEquiv",
@@ -37,7 +39,9 @@
     "area": "Sip",
     "module": "std.Sip",
     "path": "antt/lib/src/Sip.antt",
+    "sourcePath": "antt/third_party/cubical/lib/src/Sip.antt",
     "line": 57,
+    "licence": "MIT",
     "statement": "{ℓ ℓ' ℓ''} → {S : Type ℓ → Type ℓ'} {ι : StrEquiv {ℓ, ℓ', ℓ''} S} → UnivalentStr S ι → (A B : TypeWithStr S) → StructuredEquiv ι A B ≃ (A ≡ B)",
     "names": [
       "StrEquiv",
@@ -71,6 +75,7 @@
     "module": "std.Sip.Binary",
     "path": "antt/lib/src/Sip/Binary.antt",
     "line": 26,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → from_ℕᵇ (m + n) ≡ from_ℕᵇ m +ᶠ from_ℕᵇ n",
     "names": [
       "std.Nat.+",
@@ -103,6 +108,7 @@
     "module": "std.Sip.Binary",
     "path": "antt/lib/src/Sip/Binary.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "ℕ_raw_monoid ≡ bin_raw_monoid",
     "names": [
       "std.Sip.Binary.bin_raw_monoid",
@@ -133,6 +139,7 @@
     "module": "std.Sip.Binary",
     "path": "antt/lib/src/Sip/Binary.antt",
     "line": 51,
+    "licence": "Apache-2.0",
     "statement": "IsSet Bin",
     "names": [
       "std.Binary.Bin",
@@ -162,6 +169,7 @@
     "module": "std.Sip.Binary",
     "path": "antt/lib/src/Sip/Binary.antt",
     "line": 54,
+    "licence": "Apache-2.0",
     "statement": "(a b : Bin) → a +ᶠ b ≡ b +ᶠ a",
     "names": [
       "std.Binary.+ᶠ",
@@ -192,6 +200,7 @@
     "module": "std.Sip.Binary",
     "path": "antt/lib/src/Sip/Binary.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "ℕ ≡ Bin",
     "names": [
       "std.Binary.Bin",
@@ -222,6 +231,7 @@
     "module": "std.Sip.Binary",
     "path": "antt/lib/src/Sip/Binary.antt",
     "line": 62,
+    "licence": "Apache-2.0",
     "statement": "transport carrier (suc zero) ≡ b1 b0",
     "names": [
       "std.Binary.b0",
@@ -256,6 +266,7 @@
     "module": "std.Sip.Binary",
     "path": "antt/lib/src/Sip/Binary.antt",
     "line": 69,
+    "licence": "Apache-2.0",
     "statement": "Bin-laws.comm (b1 b0) (b2 b0) ≡ refl",
     "names": [
       "Bin-laws.comm",

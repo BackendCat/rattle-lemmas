@@ -5,7 +5,9 @@
     "area": "WellFounded",
     "module": "std.WellFounded",
     "path": "antt/lib/src/WellFounded.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/WellFounded.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {α : Type ℓ} {r : α → α → Type κ} → {x : α} → IsProp (Acc r x)",
     "names": [
       "std.WellFounded.Defs.Acc.Acc",
@@ -34,7 +36,9 @@
     "area": "WellFounded",
     "module": "std.WellFounded",
     "path": "antt/lib/src/WellFounded.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/WellFounded.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {α : Type ℓ} {r : α → α → Type κ} → {w : α} (b : Acc r w) (h' : (y : α) → r y w → Acc r y) → ((y : α) (p : r y w) (c : Acc r y) → c ≡ h' y p) → b ≡ Acc.intro w h'",
     "names": [
       "std.WellFounded.Defs.Acc.Acc",
@@ -54,7 +58,9 @@
     "area": "WellFounded",
     "module": "std.WellFounded",
     "path": "antt/lib/src/WellFounded.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/WellFounded.antt",
     "line": 63,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {α : Type ℓ} {r : α → α → Type κ} → {z : α} (a b : Acc r z) → b ≡ a",
     "names": [
       "std.WellFounded.Defs.Acc.Acc",
@@ -73,7 +79,9 @@
     "area": "WellFounded",
     "module": "std.WellFounded",
     "path": "antt/lib/src/WellFounded.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/WellFounded.antt",
     "line": 76,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {α : Type ℓ} {r : α → α → Type κ} → IsProp (WellFounded r)",
     "names": [
       "IsProp",
@@ -102,7 +110,9 @@
     "area": "WellFounded",
     "module": "std.WellFounded",
     "path": "antt/lib/src/WellFounded.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/WellFounded.antt",
     "line": 90,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {α : Type ℓ} {r : α → α → Type κ} → {μ} {C : α → Type μ} (F : (x : α) → ((y : α) → r y x → C y) → C x) → (x : α) (acx : Acc r x) → fix_f {r = r} {C = C} F x acx ≡ F x λ (y : α) (p : r y x). fix_f {r = r} {C = C} F y (Acc.inv acx p)",
     "names": [
       "std.WellFounded.Defs.Acc.Acc",
@@ -133,7 +143,9 @@
     "area": "WellFounded",
     "module": "std.WellFounded",
     "path": "antt/lib/src/WellFounded.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/WellFounded.antt",
     "line": 100,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {α : Type ℓ} {r : α → α → Type κ} → (h : WellFounded r) (x : α) → (wrap h x).0 ≡ x",
     "names": [
       ".0",
@@ -164,7 +176,9 @@
     "area": "WellFounded",
     "module": "std.WellFounded",
     "path": "antt/lib/src/WellFounded.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/WellFounded.antt",
     "line": 108,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {α : Type ℓ} {r : α → α → Type κ} → {μ} {C : α → Type μ} (hwf : WellFounded r) (F : (x : α) → ((y : α) → r y x → C y) → C x) → (x : α) → fix {r = r} {C = C} hwf F x ≡ F x λ (y : α) (p : r y x). fix {r = r} {C = C} hwf F y",
     "names": [
       "std.WellFounded.Defs.WellFounded.WellFounded",
@@ -194,7 +208,9 @@
     "area": "WellFounded",
     "module": "std.WellFounded.Defs.Nat",
     "path": "antt/lib/src/WellFounded/Defs/Nat.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/WellFounded/Defs/Nat.antt",
     "line": 14,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → m < n → Acc ◌<◌ m",
     "names": [
       "std.Nat.<",
@@ -215,7 +231,9 @@
     "area": "WellFounded",
     "module": "std.WellFounded.Prod",
     "path": "antt/lib/src/WellFounded/Prod.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/WellFounded/Prod.antt",
     "line": 51,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ' κ κ'} {α : Type ℓ} {β : Type ℓ'} {ra : α → α → Type κ} {rb : β → β → Type κ'} → {p q : α × β} → Lexᴰ ra rb p q ↔ ra p.0 q.0 ⊎ ((p.0 ≡ q.0) × rb p.1 q.1)",
     "names": [
       "Lexᴰ",
@@ -247,7 +265,9 @@
     "area": "WellFounded",
     "module": "std.WellFounded.Prod",
     "path": "antt/lib/src/WellFounded/Prod.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/WellFounded/Prod.antt",
     "line": 54,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ' κ κ'} {α : Type ℓ} {β : Type ℓ'} {ra : α → α → Type κ} {rb : β → β → Type κ'} → {p q : α × β} → Lexᴰ ra rb p q → ra p.0 q.0 ⊎ ((p.0 ≡ q.0) × rb p.1 q.1)",
     "names": [
       "Lexᴰ",
@@ -268,7 +288,9 @@
     "area": "WellFounded",
     "module": "std.WellFounded.Prod",
     "path": "antt/lib/src/WellFounded/Prod.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/WellFounded/Prod.antt",
     "line": 62,
+    "licence": "Apache-2.0",
     "statement": "{ℓ ℓ' κ κ'} {α : Type ℓ} {β : Type ℓ'} {ra : α → α → Type κ} {rb : β → β → Type κ'} → {p q : α × β} → Lex ra rb p q ↔ ra p.0 q.0 ∨₁ ((p.0 ≡ q.0) × rb p.1 q.1)",
     "names": [
       "std.WellFounded.Prod.Lex",
@@ -300,7 +322,9 @@
     "area": "WellFounded",
     "module": "std.WellFounded.Prod",
     "path": "antt/lib/src/WellFounded/Prod.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/WellFounded/Prod.antt",
     "line": 87,
+    "licence": "Apache-2.0",
     "statement": "{ℓ' κ'} {β : Type ℓ'} (rb : β → β → Type κ') → {a₁ : ℕ} {b₁ : β} {a₂ : ℕ} {b₂ : β} → a₁ ≤ a₂ → rb b₁ b₂ → Lex ◌<◌ rb (a₁, b₁) (a₂, b₂)",
     "names": [
       "std.WellFounded.Prod.Lex",
@@ -331,7 +355,9 @@
     "area": "WellFounded",
     "module": "std.WellFounded.Prod",
     "path": "antt/lib/src/WellFounded/Prod.antt",
+    "sourcePath": "antt/third_party/lean4/lib/src/WellFounded/Prod.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "{ℓ' κ'} {β : Type ℓ'} (rb : β → β → Type κ') → (a₁ ≡ a₂) ⊎ (a₁ < a₂) → Lex ◌<◌ rb (a₁, b₁) (a₂, b₂)",
     "names": [
       "std.Nat.<",

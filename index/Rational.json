@@ -6,6 +6,7 @@
     "module": "reals.Rational.RatFacts",
     "path": "antt/lib/reals/src/Rational/RatFacts.antt",
     "line": 19,
+    "licence": "Apache-2.0",
     "statement": "(a b δ : ℚ) → 𝟘 < δ → (n : ℕ) × (b < a + nat n * δ)",
     "names": [
       "reals.Rational.Rat.*",
@@ -41,6 +42,7 @@
     "module": "reals.Rational.RatFacts",
     "path": "antt/lib/reals/src/Rational/RatFacts.antt",
     "line": 23,
+    "licence": "Apache-2.0",
     "statement": "(a b δ i n : ℚ) → 𝟘 < δ → δ * i ≡ 𝟙 → (b - a) * i < n → b < a + n * δ",
     "names": [
       "reals.Rational.Rat.*",
@@ -66,6 +68,7 @@
     "module": "reals.Rational.RatFacts",
     "path": "antt/lib/reals/src/Rational/RatFacts.antt",
     "line": 30,
+    "licence": "Apache-2.0",
     "statement": "(ε : ℚ) → 𝟘 < ε → (N : ℕ) × ((n : ℕ) → N ≤ℕ n → 1 // suc n ≤ ε)",
     "names": [
       "reals.Rational.Rat.//",
@@ -102,6 +105,7 @@
     "module": "reals.Rational.RatFacts",
     "path": "antt/lib/reals/src/Rational/RatFacts.antt",
     "line": 38,
+    "licence": "Apache-2.0",
     "statement": "(u m k ε : ℚ) → u * m ≡ 𝟙 → 𝟘 < u → k ≤ m → 𝟘 < ε → 𝟙 < 𝟘 + k * ε → u ≤ ε",
     "names": [
       "reals.Rational.Rat.*",
@@ -127,6 +131,7 @@
     "module": "reals.Rational.RatFacts",
     "path": "antt/lib/reals/src/Rational/RatFacts.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "(k ε : ℚ) → 𝟘 ≤ k → 𝟘 < ε → (δ : ℚ) × (𝟘 < δ) × (δ ≤ 𝟙) × (k * δ < ε)",
     "names": [
       "reals.Rational.Rat.*",
@@ -161,6 +166,7 @@
     "module": "reals.Rational.RatFacts",
     "path": "antt/lib/reals/src/Rational/RatFacts.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "(k ε : ℚ) → 𝟘 ≤ k → 𝟘 < ε → 𝟘 < k + ε",
     "names": [
       "reals.Rational.Rat.+",
@@ -183,6 +189,7 @@
     "module": "reals.Rational.RatFacts",
     "path": "antt/lib/reals/src/Rational/RatFacts.antt",
     "line": 57,
+    "licence": "Apache-2.0",
     "statement": "(k ε i : ℚ) → 𝟘 ≤ k → 𝟘 < ε → (k + ε) * i ≡ 𝟙 → 𝟘 < i → (𝟘 < ε * i) × (ε * i ≤ 𝟙) × (k * (ε * i) < ε)",
     "names": [
       "reals.Rational.Rat.*",
@@ -209,6 +216,7 @@
     "module": "reals.Rational.RatFacts",
     "path": "antt/lib/reals/src/Rational/RatFacts.antt",
     "line": 72,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) (ε : ℚ) → 𝟘 < ε → (e : ℚ) × (𝟘 < e) × (nat n * e ≤ ε)",
     "names": [
       "reals.Rational.Rat.*",
@@ -244,6 +252,7 @@
     "module": "reals.Rational.RatLaws",
     "path": "antt/lib/reals/src/Rational/RatLaws.antt",
     "line": 17,
+    "licence": "Apache-2.0",
     "statement": "(a b : Frac) → Same a b → mk a ≡ mk b",
     "names": [
       "native.Rat.Frac.Frac",
@@ -275,6 +284,7 @@
     "module": "solver_examples.Rational",
     "path": "antt/lib/solver/examples/src/Rational.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → nat (suc n) ≢ 𝟘",
     "names": [
       "reals.Rational.Rat.nat",

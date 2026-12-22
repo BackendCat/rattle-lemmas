@@ -6,6 +6,7 @@
     "module": "native.Gcd",
     "path": "antt/lib/native/src/Gcd.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → gcd a b ∣ a",
     "names": [
       "native.Gcd.gcd",
@@ -36,6 +37,7 @@
     "module": "native.Gcd",
     "path": "antt/lib/native/src/Gcd.antt",
     "line": 39,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → gcd a b ∣ b",
     "names": [
       "native.Gcd.gcd",
@@ -66,6 +68,7 @@
     "module": "native.Gcd",
     "path": "antt/lib/native/src/Gcd.antt",
     "line": 42,
+    "licence": "Apache-2.0",
     "statement": "(c a b : ℕ) → c ∣ a → c ∣ b → c ∣ gcd a b",
     "names": [
       "native.Gcd.gcd",
@@ -96,6 +99,7 @@
     "module": "native.Gcd",
     "path": "antt/lib/native/src/Gcd.antt",
     "line": 48,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → IsProp (Coprime m n)",
     "names": [
       "native.Gcd.Coprime",
@@ -126,6 +130,7 @@
     "module": "native.Gcd",
     "path": "antt/lib/native/src/Gcd.antt",
     "line": 54,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → Coprime a b ↔ (gcd a b ≡ 1)",
     "names": [
       "native.Gcd.Coprime",
@@ -158,6 +163,7 @@
     "module": "native.Gcd",
     "path": "antt/lib/native/src/Gcd.antt",
     "line": 70,
+    "licence": "Apache-2.0",
     "statement": "(u d e : ℕ) → Coprime u d → d ∣ u * e → d ∣ e",
     "names": [
       "Prim.Native.Nat.*",
@@ -189,6 +195,7 @@
     "module": "native.Gcd",
     "path": "antt/lib/native/src/Gcd.antt",
     "line": 83,
+    "licence": "Apache-2.0",
     "statement": "gcd 280571172992510140037611932413038677189525 453973694165307953197296969697410619233826 ≡ 1",
     "names": [
       "native.Gcd.gcd",

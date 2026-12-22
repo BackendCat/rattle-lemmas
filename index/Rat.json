@@ -6,6 +6,7 @@
     "module": "native.Rat.Dec",
     "path": "antt/lib/native/src/Rat/Dec.antt",
     "line": 17,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → IsProp (T b)",
     "names": [
       "std.Bool.Bool",
@@ -36,6 +37,7 @@
     "module": "native.Rat.Dec",
     "path": "antt/lib/native/src/Rat/Dec.antt",
     "line": 21,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → T (not b) → ¬ T b",
     "names": [
       "std.Bool.Bool",
@@ -67,6 +69,7 @@
     "module": "native.Rat.Dec",
     "path": "antt/lib/native/src/Rat/Dec.antt",
     "line": 33,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → T (leb m n) → m ≤ n",
     "names": [
       "native.Rat.Dec.T",
@@ -98,6 +101,7 @@
     "module": "native.Rat.Dec",
     "path": "antt/lib/native/src/Rat/Dec.antt",
     "line": 39,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → T (ltb m n) → m < n",
     "names": [
       "Prim.Native.Nat.<",
@@ -129,6 +133,7 @@
     "module": "native.Rat.Dec",
     "path": "antt/lib/native/src/Rat/Dec.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → T (eqb m n) → m ≡ n",
     "names": [
       "native.Rat.Dec.T",
@@ -160,6 +165,7 @@
     "module": "native.Rat.Defs",
     "path": "antt/lib/native/src/Rat/Defs.antt",
     "line": 20,
+    "licence": "Apache-2.0",
     "statement": "IsSet ℚ",
     "names": [
       "IsSet",
@@ -179,6 +185,7 @@
     "module": "native.Rat.Defs",
     "path": "antt/lib/native/src/Rat/Defs.antt",
     "line": 28,
+    "licence": "Apache-2.0",
     "statement": "{a b : Frac} → Same a b → mk a ≡ mk b",
     "names": [
       "native.Rat.Frac.Frac",
@@ -200,6 +207,7 @@
     "module": "native.Rat.Defs",
     "path": "antt/lib/native/src/Rat/Defs.antt",
     "line": 42,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {B : Type ℓ} (s : IsSet B) (f : Frac → B) (h : (a b : Frac) → Same a b → f a ≡ f b) (a : Frac) → lift s f h (mk a) ≡ f a",
     "names": [
       "native.Rat.Frac.Frac",
@@ -223,6 +231,7 @@
     "module": "native.Rat.Defs",
     "path": "antt/lib/native/src/Rat/Defs.antt",
     "line": 62,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → {B : Type ℓ} (s : IsSet B) (f : Frac → Frac → B) (l : (a a' b : Frac) → Same a a' → f a b ≡ f a' b) (r : (a b b' : Frac) → Same b b' → f a b ≡ f a b') (a b : Frac) → lift₂ s f l r (mk a) (mk b) ≡ f a b",
     "names": [
       "native.Rat.Frac.Frac",
@@ -246,6 +255,7 @@
     "module": "native.Rat.Defs",
     "path": "antt/lib/native/src/Rat/Defs.antt",
     "line": 130,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {B : Type ℓ} → (b : B) → IsProp (Cosingl b)",
     "names": [
       "std.Path.Cosingl",
@@ -265,6 +275,7 @@
     "module": "native.Rat.Defs",
     "path": "antt/lib/native/src/Rat/Defs.antt",
     "line": 133,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {B : Type ℓ} → (a : Frac) (k : ℚ → B) → Frac.reduced a (λ b. k (mk b)) ≡ k (mk a)",
     "names": [
       "native.Rat.Frac.Frac",
@@ -287,6 +298,7 @@
     "module": "native.Rat.Examples",
     "path": "antt/lib/native/src/Rat/Examples.antt",
     "line": 17,
+    "licence": "Apache-2.0",
     "statement": "(nat 2 + nat 3 ≡ nat 5) × (reduce (nat 2 + nat 3) ≡ nat 5)",
     "names": [
       "native.Rat.+",
@@ -309,6 +321,7 @@
     "module": "native.Rat.Examples",
     "path": "antt/lib/native/src/Rat/Examples.antt",
     "line": 20,
+    "licence": "Apache-2.0",
     "statement": "(decide (ℚ_discrete (1 // 2) (2 // 4)) ≡ true) × (decide (ℚ_discrete (1 // 2) (1 // 3)) ≡ false)",
     "names": [
       "native.Rat.//",
@@ -333,6 +346,7 @@
     "module": "native.Rat.Examples",
     "path": "antt/lib/native/src/Rat/Examples.antt",
     "line": 25,
+    "licence": "Apache-2.0",
     "statement": "(num (1 // 2 - 5 // 6) ≡ neg_of_nat 1) × (den (1 // 2 - 5 // 6) ≡ 3)",
     "names": [
       "native.Rat.-",
@@ -357,6 +371,7 @@
     "module": "native.Rat.Examples",
     "path": "antt/lib/native/src/Rat/Examples.antt",
     "line": 28,
+    "licence": "Apache-2.0",
     "statement": "let x = 123456789012345678901234567890 // 7 * inv (neg (987654321098765432109876543210 // 49)) in (num x ≡ neg_of_nat 96021947) × (den x ≡ 109739369)",
     "names": [
       "native.Rat.*",
@@ -386,6 +401,7 @@
     "module": "native.Rat.Examples",
     "path": "antt/lib/native/src/Rat/Examples.antt",
     "line": 34,
+    "licence": "Apache-2.0",
     "statement": "(floor (fraction (neg_of_nat 7) 2) ≡ neg_of_nat 4) × (ceil (fraction (neg_of_nat 7) 2) ≡ neg_of_nat 3) × (floor (1 // 3 + 2 // 3) ≡ of_nat 1) × (ceil (7 // 2) ≡ of_nat 4)",
     "names": [
       "native.Rat.+",
@@ -412,6 +428,7 @@
     "module": "native.Rat.Examples",
     "path": "antt/lib/native/src/Rat/Examples.antt",
     "line": 42,
+    "licence": "Apache-2.0",
     "statement": "lowest (mk ( frac 6000000000000000000000000000000 10000000000000000000000000000000 5999999999999999999999999999999)) ≡ frac 0 2 2",
     "names": [
       "native.Rat.Frac.frac",
@@ -433,6 +450,7 @@
     "module": "native.Rat.Examples",
     "path": "antt/lib/native/src/Rat/Examples.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "(n d : ℕ) → (fraction (of_nat n) (suc d) ≡ mk (frac n 0 d)) × (fraction (neg_succ n) (suc d) ≡ mk (frac 0 (suc n) d))",
     "names": [
       "native.Rat.Frac.frac",
@@ -459,6 +477,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → IsProp (x ≤ y)",
     "names": [
       "IsProp",
@@ -479,6 +498,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "(a b : Frac) → Below a b → mk a ≤ mk b",
     "names": [
       "native.Rat.Frac.Below",
@@ -500,6 +520,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 40,
+    "licence": "Apache-2.0",
     "statement": "(a b : Frac) → mk a ≤ mk b → Below a b",
     "names": [
       "native.Rat.Frac.Below",
@@ -521,6 +542,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 44,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → T (leb x y) → x ≤ y",
     "names": [
       "native.Rat.Dec.T",
@@ -542,6 +564,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → (x ≤ y) ⊎ (y < x)",
     "names": [
       "native.Rat.Defs.<",
@@ -563,6 +586,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 56,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) → T b ⊎ ¬ T b",
     "names": [
       "std.Bool.Bool",
@@ -584,6 +608,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 60,
+    "licence": "Apache-2.0",
     "statement": "(x y z : ℚ) → x + y + z ≡ x + (y + z)",
     "names": [
       "native.Rat.Defs.+",
@@ -604,6 +629,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → x + y ≡ y + x",
     "names": [
       "native.Rat.Defs.+",
@@ -624,6 +650,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 68,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → x + 𝟘 ≡ x",
     "names": [
       "native.Rat.Defs.+",
@@ -645,6 +672,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 72,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → x + neg x ≡ 𝟘",
     "names": [
       "native.Rat.Defs.+",
@@ -667,6 +695,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 76,
+    "licence": "Apache-2.0",
     "statement": "(x y z : ℚ) → x * y * z ≡ x * (y * z)",
     "names": [
       "native.Rat.Defs.*",
@@ -687,6 +716,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 80,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → x * y ≡ y * x",
     "names": [
       "native.Rat.Defs.*",
@@ -707,6 +737,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 84,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → x * 𝟙 ≡ x",
     "names": [
       "native.Rat.Defs.*",
@@ -728,6 +759,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 88,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → x * 𝟘 ≡ 𝟘",
     "names": [
       "native.Rat.Defs.*",
@@ -749,6 +781,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 92,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → 𝟘 * x ≡ 𝟘",
     "names": [
       "native.Rat.Defs.*",
@@ -770,6 +803,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 95,
+    "licence": "Apache-2.0",
     "statement": "(x y z : ℚ) → x * (y + z) ≡ x * y + x * z",
     "names": [
       "native.Rat.Defs.*",
@@ -791,6 +825,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 99,
+    "licence": "Apache-2.0",
     "statement": "(x y z : ℚ) → x ≤ y → y ≤ z → x ≤ z",
     "names": [
       "native.Rat.Defs.ℚ",
@@ -810,6 +845,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 104,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → x ≤ y → y ≤ x → x ≡ y",
     "names": [
       "native.Rat.Defs.ℚ",
@@ -830,6 +866,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 109,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → ¬ ¬ (x ≤ y) → x ≤ y",
     "names": [
       "¬",
@@ -850,6 +887,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 112,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → ¬ (x ≤ y) → y ≤ x",
     "names": [
       "¬",
@@ -870,6 +908,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 117,
+    "licence": "Apache-2.0",
     "statement": "(x y z : ℚ) → x ≤ y → x + z ≤ y + z",
     "names": [
       "native.Rat.Defs.+",
@@ -890,6 +929,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 125,
+    "licence": "Apache-2.0",
     "statement": "(a b : Frac) → Below (frac 0 0 0) a → Below (frac 0 0 0) b → Below (frac 0 0 0) (Frac.mul a b)",
     "names": [
       "native.Rat.Frac.Below",
@@ -911,6 +951,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 133,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → 𝟘 ≤ x → 𝟘 ≤ y → 𝟘 ≤ x * y",
     "names": [
       "native.Rat.Defs.*",
@@ -932,6 +973,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 141,
+    "licence": "Apache-2.0",
     "statement": "(a b : Frac) → ¬ Below a (frac 0 0 0) → ¬ Below b (frac 0 0 0) → ¬ Below (Frac.mul a b) (frac 0 0 0)",
     "names": [
       "native.Rat.Frac.Below",
@@ -954,6 +996,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 151,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → 𝟘 < x → 𝟘 < y → 𝟘 < x * y",
     "names": [
       "native.Rat.Defs.*",
@@ -975,6 +1018,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 159,
+    "licence": "Apache-2.0",
     "statement": "(a : Frac) (u v : ℕ) → Nat.◌-◌ a.plus a.minus ≡ u → Nat.◌-◌ a.minus a.plus ≡ v → ¬ Same a (frac 0 0 0) → Same (Frac.mul a (Frac.over a.den u v)) (frac 1 0 0)",
     "names": [
       "native.Rat.Frac.Frac",
@@ -1001,6 +1045,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 170,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → ¬ (x ≡ 𝟘) → x * inv x ≡ 𝟙",
     "names": [
       "native.Rat.Defs.*",
@@ -1025,6 +1070,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 174,
+    "licence": "Apache-2.0",
     "statement": "inv 𝟘 ≡ 𝟘",
     "names": [
       "native.Rat.Defs.inv",
@@ -1045,6 +1091,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 178,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → reduce x ≡ x",
     "names": [
       "native.Rat.Defs.reduce",
@@ -1065,6 +1112,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 181,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → nonpos x ≡ leb x 𝟘",
     "names": [
       "native.Rat.Defs.leb",
@@ -1087,6 +1135,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 185,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → T (is_zero x) → x ≡ 𝟘",
     "names": [
       "native.Rat.Dec.T",
@@ -1109,6 +1158,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 193,
+    "licence": "Apache-2.0",
     "statement": "(b : Bool) (x y z : ℚ) → (T b → x ≡ z) → (¬ T b → y ≡ z) → cond b x y ≡ z",
     "names": [
       "std.Bool.Bool",
@@ -1132,6 +1182,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 197,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → x ≤ y → max x y ≡ y",
     "names": [
       "native.Rat.Defs.max",
@@ -1153,6 +1204,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 201,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → y ≤ x → max x y ≡ x",
     "names": [
       "native.Rat.Defs.max",
@@ -1174,6 +1226,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 205,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → x ≤ y → min x y ≡ x",
     "names": [
       "native.Rat.Defs.min",
@@ -1195,6 +1248,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 209,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → y ≤ x → min x y ≡ y",
     "names": [
       "native.Rat.Defs.min",
@@ -1216,6 +1270,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 214,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → nat (Nat.◌+◌ a b) ≡ nat a + nat b",
     "names": [
       "native.Rat.Defs.+",
@@ -1238,6 +1293,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 218,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → nat (Nat.◌*◌ a b) ≡ nat a * nat b",
     "names": [
       "native.Rat.Defs.*",
@@ -1260,6 +1316,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 222,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → Nat.◌≤◌ a b → nat a ≤ nat b",
     "names": [
       "Nat.◌≤◌",
@@ -1281,6 +1338,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 226,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → nat a ≤ nat b → Nat.◌≤◌ a b",
     "names": [
       "Nat.◌≤◌",
@@ -1302,6 +1360,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 230,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → Nat.◌<◌ 0 b → a // b * nat b ≡ nat a",
     "names": [
       "native.Rat.Defs.*",
@@ -1325,6 +1384,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 235,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → 𝟘 ≤ a // b",
     "names": [
       "native.Rat.Defs.//",
@@ -1346,6 +1406,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 241,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → 𝟘 ≤ x → nat (whole_part x) ≤ x",
     "names": [
       "native.Rat.Defs.nat",
@@ -1368,6 +1429,7 @@
     "module": "native.Rat.FieldLaws",
     "path": "antt/lib/native/src/Rat/FieldLaws.antt",
     "line": 249,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → x < nat (suc (whole_part x))",
     "names": [
       "native.Rat.Defs.<",
@@ -1390,6 +1452,7 @@
     "module": "native.Rat.Floor",
     "path": "antt/lib/native/src/Rat/Floor.antt",
     "line": 24,
+    "licence": "Apache-2.0",
     "statement": "(k n : ℤ) {d : ℕ} → 0 <ₙ d → (of_int k ≤ fraction n d) ↔ (k ≤ᶻ n /ᶻ of_nat d)",
     "names": [
       "native.Int./",
@@ -1417,6 +1480,7 @@
     "module": "native.Rat.Floor",
     "path": "antt/lib/native/src/Rat/Floor.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "(k : ℤ) (a : Frac) → (of_int k ≤ mk a) ↔ (k ≤ᶻ quotient a)",
     "names": [
       "native.Rat.Frac.Frac",
@@ -1442,6 +1506,7 @@
     "module": "native.Rat.Floor",
     "path": "antt/lib/native/src/Rat/Floor.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "(a b : Frac) → Frac.Same a b → quotient a ≡ quotient b",
     "names": [
       "native.Rat.Frac.Frac",
@@ -1463,6 +1528,7 @@
     "module": "native.Rat.Floor",
     "path": "antt/lib/native/src/Rat/Floor.antt",
     "line": 38,
+    "licence": "Apache-2.0",
     "statement": "(a b : Frac) → ◌≡◌ {A = ℚ} (mk a) (mk b) → quotient a ≤ᶻ quotient b",
     "names": [
       "A",
@@ -1487,6 +1553,7 @@
     "module": "native.Rat.Floor",
     "path": "antt/lib/native/src/Rat/Floor.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "(k : ℤ) (x : ℚ) → (k ≤ᶻ floor x) ↔ (of_int k ≤ x)",
     "names": [
       "native.Rat.Floor.floor",
@@ -1511,6 +1578,7 @@
     "module": "native.Rat.Floor",
     "path": "antt/lib/native/src/Rat/Floor.antt",
     "line": 54,
+    "licence": "Apache-2.0",
     "statement": "(k : ℤ) (x : ℚ) → (floor x <ᶻ k) ↔ (x < of_int k)",
     "names": [
       "native.Rat.Defs.<",
@@ -1535,6 +1603,7 @@
     "module": "native.Rat.Floor",
     "path": "antt/lib/native/src/Rat/Floor.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → of_int (floor x) ≤ x",
     "names": [
       "native.Rat.Floor.floor",
@@ -1556,6 +1625,7 @@
     "module": "native.Rat.Floor",
     "path": "antt/lib/native/src/Rat/Floor.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → x < of_int (floor x +ᶻ 𝟙)",
     "names": [
       "native.Int.+",
@@ -1579,6 +1649,7 @@
     "module": "native.Rat.Floor",
     "path": "antt/lib/native/src/Rat/Floor.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "(k : ℤ) (x : ℚ) → of_int k ≤ x → x < of_int (k +ᶻ 𝟙) → floor x ≡ k",
     "names": [
       "native.Int.+",
@@ -1605,6 +1676,7 @@
     "module": "native.Rat.Floor",
     "path": "antt/lib/native/src/Rat/Floor.antt",
     "line": 67,
+    "licence": "Apache-2.0",
     "statement": "{x y : ℚ} → x ≤ y → floor x ≤ᶻ floor y",
     "names": [
       "native.Rat.Floor.floor",
@@ -1626,6 +1698,7 @@
     "module": "native.Rat.Floor",
     "path": "antt/lib/native/src/Rat/Floor.antt",
     "line": 70,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) (d : ℕ) → floor (fraction n d) ≡ n /ᶻ of_nat d",
     "names": [
       "native.Int./",
@@ -1650,6 +1723,7 @@
     "module": "native.Rat.Floor",
     "path": "antt/lib/native/src/Rat/Floor.antt",
     "line": 76,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → floor x ≡ num x /ᶻ of_nat (den x)",
     "names": [
       "native.Int./",
@@ -1674,6 +1748,7 @@
     "module": "native.Rat.Floor",
     "path": "antt/lib/native/src/Rat/Floor.antt",
     "line": 79,
+    "licence": "Apache-2.0",
     "statement": "(k : ℤ) → floor (of_int k) ≡ k",
     "names": [
       "native.Rat.Floor.floor",
@@ -1695,6 +1770,7 @@
     "module": "native.Rat.Floor",
     "path": "antt/lib/native/src/Rat/Floor.antt",
     "line": 82,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) (k : ℤ) → floor (x + of_int k) ≡ floor x +ᶻ k",
     "names": [
       "native.Rat.Defs.+",
@@ -1719,6 +1795,7 @@
     "module": "native.Rat.Floor",
     "path": "antt/lib/native/src/Rat/Floor.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) (d : ℕ) → up (n /ᶻ of_nat d) ≡ up n N./ d",
     "names": [
       "native.Int./",
@@ -1743,6 +1820,7 @@
     "module": "native.Rat.Floor",
     "path": "antt/lib/native/src/Rat/Floor.antt",
     "line": 101,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → up (floor x) ≡ whole_part x",
     "names": [
       "native.Rat.Floor.floor",
@@ -1765,6 +1843,7 @@
     "module": "native.Rat.Floor",
     "path": "antt/lib/native/src/Rat/Floor.antt",
     "line": 106,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → (neg x ≤ neg y) ↔ (y ≤ x)",
     "names": [
       "native.Rat.Defs.neg",
@@ -1786,6 +1865,7 @@
     "module": "native.Rat.Floor",
     "path": "antt/lib/native/src/Rat/Floor.antt",
     "line": 113,
+    "licence": "Apache-2.0",
     "statement": "(k : ℤ) (x : ℚ) → (ceil x ≤ᶻ k) ↔ (x ≤ of_int k)",
     "names": [
       "native.Rat.Floor.ceil",
@@ -1810,6 +1890,7 @@
     "module": "native.Rat.Floor",
     "path": "antt/lib/native/src/Rat/Floor.antt",
     "line": 118,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → x ≤ of_int (ceil x)",
     "names": [
       "native.Rat.Floor.ceil",
@@ -1831,6 +1912,7 @@
     "module": "native.Rat.Floor",
     "path": "antt/lib/native/src/Rat/Floor.antt",
     "line": 121,
+    "licence": "Apache-2.0",
     "statement": "(k : ℤ) → ceil (of_int k) ≡ k",
     "names": [
       "native.Rat.Floor.ceil",
@@ -1852,6 +1934,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 102,
+    "licence": "Apache-2.0",
     "statement": "(a b c : Frac) → Below a b → Below b c → Below a c",
     "names": [
       "native.Rat.Frac.Below",
@@ -1881,6 +1964,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 106,
+    "licence": "Apache-2.0",
     "statement": "(a b c : Frac) → Same a b → Same b c → Same a c",
     "names": [
       "native.Rat.Frac.Frac",
@@ -1900,6 +1984,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 109,
+    "licence": "Apache-2.0",
     "statement": "(a a' b : Frac) → Same a a' → Same (add a b) (add a' b)",
     "names": [
       "native.Rat.Frac.Frac",
@@ -1930,6 +2015,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 112,
+    "licence": "Apache-2.0",
     "statement": "(a b b' : Frac) → Same b b' → Same (add a b) (add a b')",
     "names": [
       "native.Rat.Frac.Frac",
@@ -1960,6 +2046,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 115,
+    "licence": "Apache-2.0",
     "statement": "(a a' b : Frac) → Same a a' → Same (mul a b) (mul a' b)",
     "names": [
       "native.Rat.Frac.Frac",
@@ -1990,6 +2077,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 119,
+    "licence": "Apache-2.0",
     "statement": "(a b b' : Frac) → Same b b' → Same (mul a b) (mul a b')",
     "names": [
       "native.Rat.Frac.Frac",
@@ -2020,6 +2108,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 123,
+    "licence": "Apache-2.0",
     "statement": "(a b : Frac) → Same a b → Same (neg a) (neg b)",
     "names": [
       "native.Rat.Frac.Frac",
@@ -2050,6 +2139,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 126,
+    "licence": "Apache-2.0",
     "statement": "(a b : Frac) → Same a b → b.den * (a.plus - a.minus) ≡ a.den * (b.plus - b.minus)",
     "names": [
       "Prim.Native.Nat.*",
@@ -2072,6 +2162,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 131,
+    "licence": "Apache-2.0",
     "statement": "(p q r s : ℕ) → p + s ≡ r + q → p - q ≡ r - s",
     "names": [
       "Prim.Native.Nat.+",
@@ -2093,6 +2184,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 134,
+    "licence": "Apache-2.0",
     "statement": "(d e u v w x : ℕ) → 0 < d → 0 < e → e * u ≡ d * w → e * v ≡ d * x → Same (over d u v) (over e w x)",
     "names": [
       "Prim.Native.Nat.*",
@@ -2116,6 +2208,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 148,
+    "licence": "Apache-2.0",
     "statement": "(a b : Frac) → Same a b → Same (inv a) (inv b)",
     "names": [
       "native.Rat.Frac.Frac",
@@ -2146,6 +2239,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 154,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : ℕ) → 0 < b → 0 < d → a * d ≤ c * b → a / b ≤ c / d",
     "names": [
       "Prim.Native.Nat.*",
@@ -2168,6 +2262,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 161,
+    "licence": "Apache-2.0",
     "statement": "(a b c d : ℕ) → 0 < b → 0 < d → a * d ≡ c * b → a / b ≡ c / d",
     "names": [
       "Prim.Native.Nat.*",
@@ -2190,6 +2285,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 165,
+    "licence": "Apache-2.0",
     "statement": "(a b : Frac) → Same a b → whole_part a ≡ whole_part b",
     "names": [
       "native.Rat.Frac.Frac",
@@ -2221,6 +2317,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 170,
+    "licence": "Apache-2.0",
     "statement": "(a b : Bool) → (T a → T b) → (T b → T a) → a ≡ b",
     "names": [
       "std.Bool.Bool",
@@ -2241,6 +2338,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 176,
+    "licence": "Apache-2.0",
     "statement": "(a a' b : Frac) → Same a a' → below a b ≡ below a' b",
     "names": [
       "native.Rat.Frac.Frac",
@@ -2272,6 +2370,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 181,
+    "licence": "Apache-2.0",
     "statement": "(a b b' : Frac) → Same b b' → below a b ≡ below a b'",
     "names": [
       "native.Rat.Frac.Frac",
@@ -2303,6 +2402,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 186,
+    "licence": "Apache-2.0",
     "statement": "(a : Frac) → nonpos a ≡ below a (frac 0 0 0)",
     "names": [
       "native.Rat.Frac.Frac",
@@ -2335,6 +2435,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 189,
+    "licence": "Apache-2.0",
     "statement": "(a b : Frac) → Same a b → nonpos a ≡ nonpos b",
     "names": [
       "native.Rat.Frac.Frac",
@@ -2366,6 +2467,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 192,
+    "licence": "Apache-2.0",
     "statement": "(a b : Frac) → Same a b → is_zero a ≡ is_zero b",
     "names": [
       "native.Rat.Frac.Frac",
@@ -2397,6 +2499,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 205,
+    "licence": "Apache-2.0",
     "statement": "(a : Frac) → IsProp (Lowest a)",
     "names": [
       "native.Rat.Frac.Frac",
@@ -2427,6 +2530,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 208,
+    "licence": "Apache-2.0",
     "statement": "(a b : Frac) → a.plus ≡ b.plus → a.minus ≡ b.minus → a.den ≡ b.den → a ≡ b",
     "names": [
       "native.Rat.Frac.Frac",
@@ -2456,6 +2560,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 217,
+    "licence": "Apache-2.0",
     "statement": "(p m q n : ℕ) → p * m ≡ 0 → q * n ≡ 0 → p + n ≡ q + m → (p ≡ q) × (m ≡ n)",
     "names": [
       "Prim.Native.Nat.*",
@@ -2478,6 +2583,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 223,
+    "licence": "Apache-2.0",
     "statement": "(a b : Frac) → Lowest a → Lowest b → Same a b → a ≡ b",
     "names": [
       "native.Rat.Frac.Frac",
@@ -2509,6 +2615,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 237,
+    "licence": "Apache-2.0",
     "statement": "(u d g : ℕ) → g ∣ u → g ∣ suc d → u / g * suc d ≡ u * suc (pred (suc d / g))",
     "names": [
       "Prim.Native.Nat.*",
@@ -2533,6 +2640,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 240,
+    "licence": "Apache-2.0",
     "statement": "(v e : ℕ) → v * g ≡ u → e * g ≡ suc d → v * suc d ≡ u * suc (pred e)",
     "names": [
       "Prim.Native.Nat.*",
@@ -2558,6 +2666,7 @@
     "module": "native.Rat.Frac",
     "path": "antt/lib/native/src/Rat/Frac.antt",
     "line": 262,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} {B : Type ℓ} (P : B → Type κ) → (e g d : ℕ) → e * g ≡ suc d → e ≡ suc (pred e)",
     "names": [
       "Prim.Native.Nat.*",
@@ -2580,6 +2689,7 @@
     "module": "native.Rat.LowestTerms",
     "path": "antt/lib/native/src/Rat/LowestTerms.antt",
     "line": 15,
+    "licence": "Apache-2.0",
     "statement": "(a b : Frac) → ◌≡◌ {A = ℚ} (mk a) (mk b) → Same a b",
     "names": [
       "A",
@@ -2603,6 +2713,7 @@
     "module": "native.Rat.LowestTerms",
     "path": "antt/lib/native/src/Rat/LowestTerms.antt",
     "line": 21,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → IsProp (LowestForm x)",
     "names": [
       "IsProp",
@@ -2623,6 +2734,7 @@
     "module": "native.Rat.LowestTerms",
     "path": "antt/lib/native/src/Rat/LowestTerms.antt",
     "line": 26,
+    "licence": "Apache-2.0",
     "statement": "(a : Frac) → Lowest (Frac.reduced a λ b. b) × ◌≡◌ {A = ℚ} (mk (Frac.reduced a λ b. b)) (mk a)",
     "names": [
       "A",
@@ -2648,6 +2760,7 @@
     "module": "native.Rat.LowestTerms",
     "path": "antt/lib/native/src/Rat/LowestTerms.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → mk (lowest x) ≡ x",
     "names": [
       "native.Rat.LowestTerms.lowest",
@@ -2669,6 +2782,7 @@
     "module": "native.Rat.LowestTerms",
     "path": "antt/lib/native/src/Rat/LowestTerms.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "(a : Frac) → Lowest a → lowest (mk a) ≡ a",
     "names": [
       "native.Rat.Frac.Frac",
@@ -2691,6 +2805,7 @@
     "module": "native.Rat.LowestTerms",
     "path": "antt/lib/native/src/Rat/LowestTerms.antt",
     "line": 62,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → 0 < den x",
     "names": [
       "Prim.Native.Nat.<",
@@ -2711,6 +2826,7 @@
     "module": "native.Rat.LowestTerms",
     "path": "antt/lib/native/src/Rat/LowestTerms.antt",
     "line": 65,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → num_up x ≡ num_up y → num_down x ≡ num_down y → den x ≡ den y → x ≡ y",
     "names": [
       "native.Rat.LowestTerms.den",
@@ -2733,6 +2849,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) → fraction n 0 ≡ 𝟘",
     "names": [
       "native.Rat.Num.fraction",
@@ -2754,6 +2871,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "(d : ℕ) → fraction Z.𝟘 d ≡ 𝟘",
     "names": [
       "Z.𝟘",
@@ -2776,6 +2894,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "(a : Frac) → fraction (diff a.plus a.minus) a.den ≡ mk a",
     "names": [
       "native.Rat.Frac.Frac",
@@ -2798,6 +2917,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 54,
+    "licence": "Apache-2.0",
     "statement": "(k : ℕ) → a.den ≡ k → fraction (diff a.plus a.minus) k ≡ mk a",
     "names": [
       "a",
@@ -2824,6 +2944,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → fraction (of_nat a) b ≡ a // b",
     "names": [
       "native.Rat.Defs.//",
@@ -2846,6 +2967,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℤ) {d e : ℕ} → 0 <ₙ d → 0 <ₙ e → (fraction n d ≡ fraction m e) ↔ (n *ᶻ of_nat e ≡ m *ᶻ of_nat d)",
     "names": [
       "native.Int.*",
@@ -2871,6 +2993,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 74,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℤ) {d e : ℕ} → 0 <ₙ d → 0 <ₙ e → (fraction n d ≤ fraction m e) ↔ (n *ᶻ of_nat e ≤ᶻ m *ᶻ of_nat d)",
     "names": [
       "native.Int.*",
@@ -2897,6 +3020,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 84,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℤ) {d e : ℕ} → 0 <ₙ d → 0 <ₙ e → (fraction n d < fraction m e) ↔ (n *ᶻ of_nat e <ᶻ m *ᶻ of_nat d)",
     "names": [
       "native.Int.*",
@@ -2923,6 +3047,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 92,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℤ) {d e : ℕ} → 0 <ₙ d → 0 <ₙ e → fraction n d + fraction m e ≡ fraction (n *ᶻ of_nat e +ᶻ m *ᶻ of_nat d) (d *ₙ e)",
     "names": [
       "native.Int.*",
@@ -2950,6 +3075,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 103,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℤ) (d e : ℕ) → fraction n d * fraction m e ≡ fraction (n *ᶻ m) (d *ₙ e)",
     "names": [
       "native.Rat.Defs.*",
@@ -2974,6 +3100,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 112,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) (d : ℕ) → neg (fraction n d) ≡ fraction (Z.neg n) d",
     "names": [
       "Z.neg",
@@ -2997,6 +3124,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 117,
+    "licence": "Apache-2.0",
     "statement": "(p m d u v : ℕ) → p N.- m ≡ u → m N.- p ≡ v → inv (mk (frac p m d)) ≡ mk (Frac.over (suc d) u v)",
     "names": [
       "Frac.over",
@@ -3022,6 +3150,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 122,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) (d : ℕ) → inv (fraction n d) ≡ fraction (sign n *ᶻ of_nat d) (nat_abs n)",
     "names": [
       "native.Int.*",
@@ -3048,6 +3177,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 140,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) (d k : ℕ) → fraction n d ^ k ≡ fraction (n ^ᶻ k) (d N.^ k)",
     "names": [
       "N.^",
@@ -3072,6 +3202,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 148,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → of_int (of_nat n) ≡ nat n",
     "names": [
       "native.Rat.Defs.nat",
@@ -3094,6 +3225,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 151,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℤ) → of_int (m +ᶻ n) ≡ of_int m + of_int n",
     "names": [
       "native.Rat.Defs.+",
@@ -3116,6 +3248,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 154,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℤ) → of_int (m *ᶻ n) ≡ of_int m * of_int n",
     "names": [
       "native.Rat.Defs.*",
@@ -3138,6 +3271,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 157,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) → of_int (Z.neg n) ≡ neg (of_int n)",
     "names": [
       "Z.neg",
@@ -3160,6 +3294,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 160,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℤ) → of_int (m -ᶻ n) ≡ of_int m - of_int n",
     "names": [
       "native.Rat.Defs.-",
@@ -3182,6 +3317,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 163,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) (k : ℕ) → of_int (n ^ᶻ k) ≡ of_int n ^ k",
     "names": [
       "native.Rat.Defs.^",
@@ -3205,6 +3341,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 168,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℤ} → of_int m ≡ of_int n → m ≡ n",
     "names": [
       "native.Rat.Num.of_int",
@@ -3225,6 +3362,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 171,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℤ} → (of_int m ≤ of_int n) ↔ (m ≤ᶻ n)",
     "names": [
       "native.Rat.Num.of_int",
@@ -3247,6 +3385,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 174,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℤ} → (of_int m < of_int n) ↔ (m <ᶻ n)",
     "names": [
       "native.Rat.Defs.<",
@@ -3269,6 +3408,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 177,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) {d : ℕ} → 0 <ₙ d → fraction n d * of_int (of_nat d) ≡ of_int n",
     "names": [
       "native.Rat.Defs.*",
@@ -3294,6 +3434,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 181,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) (d : ℕ) → fraction n d ≡ of_int n / nat d",
     "names": [
       "native.Rat.Defs./",
@@ -3318,6 +3459,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 188,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → up (num x) ≡ num_up x",
     "names": [
       "native.Rat.Num.num",
@@ -3340,6 +3482,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 192,
+    "licence": "Apache-2.0",
     "statement": "(p m : ℕ) → p *ₙ m ≡ 0 → p N.- m ≡ p",
     "names": [
       "Prim.Native.Nat.*",
@@ -3361,6 +3504,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 196,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → down (num x) ≡ num_down x",
     "names": [
       "native.Int.down",
@@ -3383,6 +3527,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 200,
+    "licence": "Apache-2.0",
     "statement": "(p m : ℕ) → p *ₙ m ≡ 0 → m N.- p ≡ m",
     "names": [
       "Prim.Native.Nat.*",
@@ -3404,6 +3549,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 204,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → fraction (num x) (den x) ≡ x",
     "names": [
       "native.Rat.LowestTerms.den",
@@ -3426,6 +3572,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 211,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) (d : ℕ) → Coprime (nat_abs n) (suc d) → lowest (fraction n (suc d)) ≡ frac (up n) (down n) d",
     "names": [
       "native.Gcd.Coprime",
@@ -3454,6 +3601,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 219,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) {d : ℕ} → 0 <ₙ d → Coprime (nat_abs n) d → num (fraction n d) ≡ n",
     "names": [
       "Prim.Native.Nat.<",
@@ -3479,6 +3627,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 225,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) {d : ℕ} → 0 <ₙ d → Coprime (nat_abs n) d → den (fraction n d) ≡ d",
     "names": [
       "Prim.Native.Nat.<",
@@ -3504,6 +3653,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 229,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → num x ≡ num y → den x ≡ den y → x ≡ y",
     "names": [
       "native.Rat.LowestTerms.den",
@@ -3525,6 +3675,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 232,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → x * of_int (of_nat (den x)) ≡ of_int (num x)",
     "names": [
       "native.Rat.Defs.*",
@@ -3549,6 +3700,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 237,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → of_int (num x) / nat (den x) ≡ x",
     "names": [
       "native.Rat.Defs./",
@@ -3573,6 +3725,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 240,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → (x ≡ y) ↔ (num x *ᶻ of_nat (den y) ≡ num y *ᶻ of_nat (den x))",
     "names": [
       "native.Int.*",
@@ -3597,6 +3750,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 244,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → (x ≤ y) ↔ (num x *ᶻ of_nat (den y) ≤ᶻ num y *ᶻ of_nat (den x))",
     "names": [
       "native.Int.*",
@@ -3622,6 +3776,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 247,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℚ) → (x < y) ↔ (num x *ᶻ of_nat (den y) <ᶻ num y *ᶻ of_nat (den x))",
     "names": [
       "native.Int.*",
@@ -3647,6 +3802,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 250,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) → num (of_int n) ≡ n",
     "names": [
       "native.Rat.Num.num",
@@ -3668,6 +3824,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 253,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) → den (of_int n) ≡ 1",
     "names": [
       "native.Rat.LowestTerms.den",
@@ -3689,6 +3846,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 256,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → den x ≡ 1 → of_int (num x) ≡ x",
     "names": [
       "native.Rat.LowestTerms.den",
@@ -3711,6 +3869,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 259,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → neg x ≡ fraction (Z.neg (num x)) (den x)",
     "names": [
       "Z.neg",
@@ -3735,6 +3894,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 262,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → num (neg x) ≡ Z.neg (num x)",
     "names": [
       "Z.neg",
@@ -3757,6 +3917,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 266,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → den (neg x) ≡ den x",
     "names": [
       "native.Rat.LowestTerms.den",
@@ -3778,6 +3939,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 270,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → (Z.𝟘 ≤ᶻ num x) ↔ (𝟘 ≤ x)",
     "names": [
       "Z.𝟘",
@@ -3802,6 +3964,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 275,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → (Z.𝟘 <ᶻ num x) ↔ (𝟘 < x)",
     "names": [
       "native.Rat.Defs.<",
@@ -3826,6 +3989,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 280,
+    "licence": "Apache-2.0",
     "statement": "(x : ℚ) → (num x ≡ Z.𝟘) ↔ (x ≡ 𝟘)",
     "names": [
       "Z.𝟘",
@@ -3849,6 +4013,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 290,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) {d : ℕ} (p : 0 <ₙ d) → of_nat (g n p) Z.∣ n",
     "names": [
       "Prim.Native.Nat.<",
@@ -3872,6 +4037,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 293,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) {d : ℕ} (p : 0 <ₙ d) → d N./ (g n p) *ₙ (g n p) ≡ d",
     "names": [
       "Prim.Native.Nat.*",
@@ -3896,6 +4062,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 296,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) {d : ℕ} (p : 0 <ₙ d) → 0 <ₙ d N./ (g n p)",
     "names": [
       "Prim.Native.Nat.<",
@@ -3918,6 +4085,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 299,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) {d : ℕ} (p : 0 <ₙ d) → fraction n d ≡ fraction (n /ᶻ of_nat (g n p)) (d N./ (g n p))",
     "names": [
       "native.Int./",
@@ -3944,6 +4112,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 304,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) {d : ℕ} (p : 0 <ₙ d) → (u v c a b : ℤ) → u *ᶻ c ≡ a → v *ᶻ c ≡ b → a *ᶻ v ≡ u *ᶻ b",
     "names": [
       "native.Int.*",
@@ -3966,6 +4135,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 310,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) {d : ℕ} (p : 0 <ₙ d) → num (fraction n d) ≡ n /ᶻ of_nat (gcd (nat_abs n) d)",
     "names": [
       "native.Int./",
@@ -3993,6 +4163,7 @@
     "module": "native.Rat.Num",
     "path": "antt/lib/native/src/Rat/Num.antt",
     "line": 313,
+    "licence": "Apache-2.0",
     "statement": "(n : ℤ) {d : ℕ} (p : 0 <ₙ d) → den (fraction n d) ≡ d N./ gcd (nat_abs n) d",
     "names": [
       "Prim.Native.Nat.<",
@@ -4019,6 +4190,7 @@
     "module": "native.Rat.Order",
     "path": "antt/lib/native/src/Rat/Order.antt",
     "line": 19,
+    "licence": "Apache-2.0",
     "statement": "(p : ℚ) → p ≤ p",
     "names": [
       "native.Rat.Defs.ℚ",
@@ -4038,6 +4210,7 @@
     "module": "native.Rat.Order",
     "path": "antt/lib/native/src/Rat/Order.antt",
     "line": 22,
+    "licence": "Apache-2.0",
     "statement": "(p q : ℚ) → p ≡ q → p ≤ q",
     "names": [
       "native.Rat.Defs.ℚ",
@@ -4058,6 +4231,7 @@
     "module": "native.Rat.Order",
     "path": "antt/lib/native/src/Rat/Order.antt",
     "line": 25,
+    "licence": "Apache-2.0",
     "statement": "(p q : ℚ) → IsProp (p < q)",
     "names": [
       "native.Rat.Defs.<",
@@ -4078,6 +4252,7 @@
     "module": "native.Rat.Order",
     "path": "antt/lib/native/src/Rat/Order.antt",
     "line": 28,
+    "licence": "Apache-2.0",
     "statement": "(p q : ℚ) → (p < q) ⊎ (¬ (p < q))",
     "names": [
       "native.Rat.Defs.<",
@@ -4099,6 +4274,7 @@
     "module": "native.Rat.Order",
     "path": "antt/lib/native/src/Rat/Order.antt",
     "line": 42,
+    "licence": "Apache-2.0",
     "statement": "(p : ℚ) → ¬ (p < p)",
     "names": [
       "native.Rat.Defs.<",
@@ -4119,6 +4295,7 @@
     "module": "native.Rat.Order",
     "path": "antt/lib/native/src/Rat/Order.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "(p q r : ℚ) → p ≤ q → q < r → p < r",
     "names": [
       "native.Rat.Defs.<",
@@ -4139,6 +4316,7 @@
     "module": "native.Rat.Order",
     "path": "antt/lib/native/src/Rat/Order.antt",
     "line": 48,
+    "licence": "Apache-2.0",
     "statement": "(p q r : ℚ) → p < q → q ≤ r → p < r",
     "names": [
       "native.Rat.Defs.<",
@@ -4159,6 +4337,7 @@
     "module": "native.Rat.Order",
     "path": "antt/lib/native/src/Rat/Order.antt",
     "line": 51,
+    "licence": "Apache-2.0",
     "statement": "(p q r : ℚ) → p < q → q < r → p < r",
     "names": [
       "native.Rat.Defs.<",
@@ -4178,6 +4357,7 @@
     "module": "native.Rat.Order",
     "path": "antt/lib/native/src/Rat/Order.antt",
     "line": 54,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → 𝟘 < 1 // suc n",
     "names": [
       "native.Rat.Defs.//",
@@ -4200,6 +4380,7 @@
     "module": "native.Rat.Order",
     "path": "antt/lib/native/src/Rat/Order.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "𝟘 < 𝟙",
     "names": [
       "native.Rat.Defs.<",
@@ -4220,6 +4401,7 @@
     "module": "native.Rat.Order",
     "path": "antt/lib/native/src/Rat/Order.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "(r : ℚ) → 𝟘 < r → r * inv r ≡ 𝟙",
     "names": [
       "native.Rat.Defs.*",
@@ -4244,6 +4426,7 @@
     "module": "native.Rat.Order",
     "path": "antt/lib/native/src/Rat/Order.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "(r : ℚ) → 𝟘 < r → 𝟘 < inv r",
     "names": [
       "native.Rat.Defs.<",
@@ -4265,6 +4448,7 @@
     "module": "native.Rat.Order",
     "path": "antt/lib/native/src/Rat/Order.antt",
     "line": 72,
+    "licence": "Apache-2.0",
     "statement": "(d u v : ℕ) → Nat.◌<◌ 0 d → Nat.◌<◌ 0 u → ¬ Below (Frac.over d u v) (frac 0 0 0)",
     "names": [
       "native.Rat.Frac.Below",
@@ -4288,6 +4472,7 @@
     "module": "native.Rat.Order",
     "path": "antt/lib/native/src/Rat/Order.antt",
     "line": 79,
+    "licence": "Apache-2.0",
     "statement": "(p q : ℚ) → p < q → p < middle p q",
     "names": [
       "native.Rat.Defs.<",
@@ -4308,6 +4493,7 @@
     "module": "native.Rat.Order",
     "path": "antt/lib/native/src/Rat/Order.antt",
     "line": 88,
+    "licence": "Apache-2.0",
     "statement": "(p q : ℚ) → p < q → middle p q < q",
     "names": [
       "native.Rat.Defs.<",
@@ -4328,6 +4514,7 @@
     "module": "native.Rat.Order",
     "path": "antt/lib/native/src/Rat/Order.antt",
     "line": 97,
+    "licence": "Apache-2.0",
     "statement": "(p : ℚ) → p - 𝟙 < p",
     "names": [
       "native.Rat.Defs.-",
@@ -4349,6 +4536,7 @@
     "module": "native.Rat.Order",
     "path": "antt/lib/native/src/Rat/Order.antt",
     "line": 105,
+    "licence": "Apache-2.0",
     "statement": "(p : ℚ) → p < p + 𝟙",
     "names": [
       "native.Rat.Defs.+",
@@ -4370,6 +4558,7 @@
     "module": "native.Rat.Order",
     "path": "antt/lib/native/src/Rat/Order.antt",
     "line": 111,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → nat (suc n) ≡ 𝟙 + nat n",
     "names": [
       "native.Rat.Defs.+",
@@ -4393,6 +4582,7 @@
     "module": "native.Rat.Order",
     "path": "antt/lib/native/src/Rat/Order.antt",
     "line": 114,
+    "licence": "Apache-2.0",
     "statement": "(ε : ℚ) → 𝟘 < ε → 𝟘 < 1 // 2 * ε",
     "names": [
       "native.Rat.Defs.*",
@@ -4415,6 +4605,7 @@
     "module": "native.Rat.Order",
     "path": "antt/lib/native/src/Rat/Order.antt",
     "line": 117,
+    "licence": "Apache-2.0",
     "statement": "(δ η : ℚ) → 𝟘 < δ → 𝟘 < η → (θ : ℚ) × (𝟘 < θ) × (θ ≤ δ) × (θ ≤ η)",
     "names": [
       "native.Rat.Defs.<",
@@ -4437,6 +4628,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 59,
+    "licence": "Apache-2.0",
     "statement": "(a : Frac) → of_nat a.den ≢ Z.𝟘",
     "names": [
       "native.Rat.Frac.Frac",
@@ -4458,6 +4650,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 62,
+    "licence": "Apache-2.0",
     "statement": "(a b : Frac) → top (Frac.add a b) ≡ top a Z.* bottom b Z.+ top b Z.* bottom a",
     "names": [
       "native.Rat.Frac.Frac",
@@ -4482,6 +4675,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 65,
+    "licence": "Apache-2.0",
     "statement": "(a b : Frac) → Frac.Same a b → top a Z.* bottom b ≡ top b Z.* bottom a",
     "names": [
       "native.Rat.Frac.Frac",
@@ -4505,6 +4699,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 72,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (x y z : R) → x * (y * z) ≡ y * (x * z)",
     "names": [
       "*",
@@ -4531,6 +4726,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 78,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (a : Frac) → value 𝓡 f unit a * f.fun (bottom a) ≡ f.fun (top a)",
     "names": [
       "*",
@@ -4561,6 +4757,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 84,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (a : Frac) (x : R) → x * f.fun (bottom a) ≡ f.fun (top a) → value 𝓡 f unit a ≡ x",
     "names": [
       "*",
@@ -4591,6 +4788,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 87,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (a b : Frac) → Frac.Same a b → value 𝓡 f unit a ≡ value 𝓡 f unit b",
     "names": [
       "std.Algebra.Ring.CommRing",
@@ -4619,6 +4817,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 95,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (x c d n : R) → x * d ≡ n → x * c * d ≡ n * c",
     "names": [
       "*",
@@ -4645,6 +4844,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 102,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (a : Frac) → extend 𝓡 f unit (mk a) * f.fun (of_nat a.den) ≡ f.fun (diff a.plus a.minus)",
     "names": [
       "*",
@@ -4676,6 +4876,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 106,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (n : ℤ) → extend 𝓡 f unit (of_int n) ≡ f.fun n",
     "names": [
       "std.Algebra.Ring.CommRing",
@@ -4703,6 +4904,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 112,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (x y : ℚ) → extend 𝓡 f unit (x Q.+ y) ≡ extend 𝓡 f unit x + (extend 𝓡 f unit) y",
     "names": [
       "+",
@@ -4732,6 +4934,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 122,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (x y c d m n : R) → x * c ≡ m → y * d ≡ n → (x + y) * (c * d) ≡ m * d + n * c",
     "names": [
       "*",
@@ -4759,6 +4962,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 126,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (x y : ℚ) → extend 𝓡 f unit (x Q.* y) ≡ extend 𝓡 f unit x * (extend 𝓡 f unit) y",
     "names": [
       "*",
@@ -4788,6 +4992,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 135,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (x y c d m n : R) → x * c ≡ m → y * d ≡ n → x * y * (c * d) ≡ m * n",
     "names": [
       "*",
@@ -4814,6 +5019,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 146,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → (g : RingHom ℚ_ring 𝓡) → ((n : ℤ) → g.fun (of_int n) ≡ f.fun n) → (x : ℚ) → g.fun x ≡ extend 𝓡 f unit x",
     "names": [
       "std.Algebra.Ring.CommRing",
@@ -4843,6 +5049,7 @@
     "module": "native.Rat.Universal",
     "path": "antt/lib/native/src/Rat/Universal.antt",
     "line": 160,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (𝓡 : CommRing R) (f : RingHom ℤ_ring 𝓡) (unit : (n : ℤ) → n ≢ Z.𝟘 → IsUnit 𝓡 (f.fun n)) → IsContr ((g : RingHom ℚ_ring 𝓡) × ((n : ℤ) → g.fun (of_int n) ≡ f.fun n))",
     "names": [
       "std.Algebra.Ring.CommRing",

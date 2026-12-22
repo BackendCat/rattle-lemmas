@@ -6,6 +6,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "(n : M.ℕ) → to_ℕ (from_ℕ n) ≡ n",
     "names": [
       "M.ℕ",
@@ -37,6 +38,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "(m : ℕ) → from_ℕ (to_ℕ m) ≡ m",
     "names": [
       "native.Bridge.from_ℕ",
@@ -68,6 +70,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "M.ℕ ≃ ℕ",
     "names": [
       "M.ℕ",
@@ -98,6 +101,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 54,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → to_ℕ (pred n) ≡ M.pred (to_ℕ n)",
     "names": [
       "M.pred",
@@ -130,6 +134,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 59,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → to_ℕ (m + n) ≡ M.◌+◌ (to_ℕ m) (to_ℕ n)",
     "names": [
       "Prim.Native.Nat.+",
@@ -162,6 +167,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → to_ℕ (m * n) ≡ M.◌*◌ (to_ℕ m) (to_ℕ n)",
     "names": [
       "Prim.Native.Nat.*",
@@ -194,6 +200,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 81,
+    "licence": "Apache-2.0",
     "statement": "(n m : ℕ) → to_ℕ (n ^ m) ≡ M.◌^◌ (to_ℕ n) (to_ℕ m)",
     "names": [
       "M.◌^◌",
@@ -226,6 +233,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 87,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → to_ℕ (min a b) ≡ M.min (to_ℕ a) (to_ℕ b)",
     "names": [
       "M.min",
@@ -258,6 +266,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 93,
+    "licence": "Apache-2.0",
     "statement": "(a b : ℕ) → to_ℕ (max a b) ≡ M.max (to_ℕ a) (to_ℕ b)",
     "names": [
       "M.max",
@@ -290,6 +299,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 100,
+    "licence": "Apache-2.0",
     "statement": "(f : M.ℕ → M.ℕ) (g : ℕ → ℕ) → ((a : ℕ) → to_ℕ (g a) ≡ f (to_ℕ a)) → (m : M.ℕ) → from_ℕ (f m) ≡ g (from_ℕ m)",
     "names": [
       "M.ℕ",
@@ -322,6 +332,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 106,
+    "licence": "Apache-2.0",
     "statement": "(f : M.ℕ → M.ℕ → M.ℕ) (g : ℕ → ℕ → ℕ) → ((a b : ℕ) → to_ℕ (g a b) ≡ f (to_ℕ a) (to_ℕ b)) → (m n : M.ℕ) → from_ℕ (f m n) ≡ g (from_ℕ m) (from_ℕ n)",
     "names": [
       "M.ℕ",
@@ -354,6 +365,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 113,
+    "licence": "Apache-2.0",
     "statement": "(n : M.ℕ) → from_ℕ (M.pred n) ≡ pred (from_ℕ n)",
     "names": [
       "M.pred",
@@ -386,6 +398,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 116,
+    "licence": "Apache-2.0",
     "statement": "(m n : M.ℕ) → from_ℕ (M.◌+◌ m n) ≡ from_ℕ m + from_ℕ n",
     "names": [
       "Prim.Native.Nat.+",
@@ -418,6 +431,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 119,
+    "licence": "Apache-2.0",
     "statement": "(m n : M.ℕ) → from_ℕ (M.◌*◌ m n) ≡ from_ℕ m * from_ℕ n",
     "names": [
       "Prim.Native.Nat.*",
@@ -450,6 +464,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 125,
+    "licence": "Apache-2.0",
     "statement": "(m n : M.ℕ) → from_ℕ (M.◌^◌ m n) ≡ from_ℕ m ^ from_ℕ n",
     "names": [
       "M.ℕ",
@@ -482,6 +497,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 128,
+    "licence": "Apache-2.0",
     "statement": "(m n : M.ℕ) → from_ℕ (M.min m n) ≡ min (from_ℕ m) (from_ℕ n)",
     "names": [
       "M.min",
@@ -514,6 +530,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 131,
+    "licence": "Apache-2.0",
     "statement": "(m n : M.ℕ) → from_ℕ (M.max m n) ≡ max (from_ℕ m) (from_ℕ n)",
     "names": [
       "M.max",
@@ -546,6 +563,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 135,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → IsProp (n ≤ m)",
     "names": [
       "IsProp",
@@ -576,6 +594,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 140,
+    "licence": "Apache-2.0",
     "statement": "{n m : ℕ} → suc n ≤ suc m → n ≤ m",
     "names": [
       "Prim.Native.Nat.suc",
@@ -606,6 +625,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 143,
+    "licence": "Apache-2.0",
     "statement": "{n : ℕ} → ¬ (suc n ≤ zero)",
     "names": [
       "Prim.Native.Nat.suc",
@@ -638,6 +658,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 146,
+    "licence": "Apache-2.0",
     "statement": "{x y : M.ℕ} → M.◌≤◌ x y → from_ℕ x ≤ from_ℕ y",
     "names": [
       "M.ℕ",
@@ -669,6 +690,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 150,
+    "licence": "Apache-2.0",
     "statement": "(x y : M.ℕ) → from_ℕ x ≤ from_ℕ y → M.◌≤◌ x y",
     "names": [
       "M.ℕ",
@@ -700,6 +722,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 156,
+    "licence": "Apache-2.0",
     "statement": "(x y : M.ℕ) → M.◌≤◌ x y ≃ (from_ℕ x ≤ from_ℕ y)",
     "names": [
       "M.ℕ",
@@ -732,6 +755,7 @@
     "module": "native.Bridge",
     "path": "antt/lib/native/src/Bridge.antt",
     "line": 171,
+    "licence": "Apache-2.0",
     "statement": "(m n : ℕ) → IsLe (compare m n) → m ≤ n",
     "names": [
       "native.Bridge.IsLe",

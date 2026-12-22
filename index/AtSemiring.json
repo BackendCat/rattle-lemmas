@@ -6,6 +6,7 @@
     "module": "solver_examples.AtSemiring",
     "path": "antt/lib/solver/examples/src/AtSemiring.antt",
     "line": 21,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃c : CommSemiring R⦄ → (x y : R) → (x + y) ^ 2 ≡ x * x + # 2 * x * y + y ^ 2",
     "names": [
       "solver_examples.Classes.#",
@@ -29,6 +30,7 @@
     "module": "solver_examples.AtSemiring",
     "path": "antt/lib/solver/examples/src/AtSemiring.antt",
     "line": 24,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃c : CommSemiring R⦄ → (x : R) → (x + # 0) * # 1 + x * 𝟘 ≡ x * 𝟙",
     "names": [
       "solver_examples.Classes.#",
@@ -53,6 +55,7 @@
     "module": "solver_examples.AtSemiring",
     "path": "antt/lib/solver/examples/src/AtSemiring.antt",
     "line": 27,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃c : CommSemiring R⦄ → (x y : R) (n m : ℕ) → (x * y) ^ (n + 1) * x ^ (2 * m) ≡ x * (x ^ m * y ^ suc n) * x ^ (m + n)",
     "names": [
       "solver_examples.Classes.*",
@@ -77,6 +80,7 @@
     "module": "solver_examples.AtSemiring",
     "path": "antt/lib/solver/examples/src/AtSemiring.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃c : CommSemiring R⦄ → (x : R) (n m : ℕ) → ↑ ((n + 1) * m) * x ≡ x * ↑ m + ↑ m * ↑ n * x",
     "names": [
       "solver_examples.Classes.*",
@@ -100,6 +104,7 @@
     "module": "solver_examples.AtSemiring",
     "path": "antt/lib/solver/examples/src/AtSemiring.antt",
     "line": 34,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃c : CommSemiring R⦄ → (x : R) → ↑ 3 * x ≡ x + # 2 * x",
     "names": [
       "solver_examples.Classes.#",
@@ -123,6 +128,7 @@
     "module": "solver_examples.AtSemiring",
     "path": "antt/lib/solver/examples/src/AtSemiring.antt",
     "line": 37,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃c : CommSemiring R⦄ → (n : ℕ) → ◌≡◌ {A = R} (↑ (n ^ 2)) (↑ n * ↑ n)",
     "names": [
       "solver_examples.Classes.*",
@@ -147,6 +153,7 @@
     "module": "solver_examples.AtSemiring",
     "path": "antt/lib/solver/examples/src/AtSemiring.antt",
     "line": 40,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃c : CommSemiring R⦄ → (m n : ℕ) → ◌≡◌ {A = R} (↑ (m ^ n)) ((↑ m) ^ n)",
     "names": [
       "A",
@@ -170,6 +177,7 @@
     "module": "solver_examples.AtSemiring",
     "path": "antt/lib/solver/examples/src/AtSemiring.antt",
     "line": 43,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃c : CommSemiring R⦄ → (x : R) (n : ℕ) → x ^ (n Nat.- 1) * x ^ 2 ^ n * x ≡ x ^ (2 ^ n + (n Nat.- 1 + 1))",
     "names": [
       "solver_examples.Classes.*",
@@ -194,6 +202,7 @@
     "module": "solver_examples.AtSemiring",
     "path": "antt/lib/solver/examples/src/AtSemiring.antt",
     "line": 46,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} ⦃c : CommSemiring R⦄ → (x : R) → # 1000000 * x * # 1000000 ≡ # 10 ^ 12 * x",
     "names": [
       "solver_examples.Classes.#",
@@ -216,6 +225,7 @@
     "module": "solver_examples.AtSemiring",
     "path": "antt/lib/solver/examples/src/AtSemiring.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "(x y : ℕ) → (x + y) ^ 2 ≡ x * x + # 2 * x * y + y ^ 2",
     "names": [
       "solver_examples.Classes.#",
@@ -239,6 +249,7 @@
     "module": "solver_examples.AtSemiring",
     "path": "antt/lib/solver/examples/src/AtSemiring.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "(x : ℕ) → (x + 0) * 1 + x * 2 ≡ 3 * x",
     "names": [
       "solver_examples.Classes.*",
@@ -260,6 +271,7 @@
     "module": "solver_examples.AtSemiring",
     "path": "antt/lib/solver/examples/src/AtSemiring.antt",
     "line": 55,
+    "licence": "Apache-2.0",
     "statement": "(x n : ℕ) → x ^ (n + 1) * 2 ^ (n + 2) ≡ 4 * x * x ^ n * 2 ^ n",
     "names": [
       "solver_examples.Classes.*",
@@ -282,6 +294,7 @@
     "module": "solver_examples.AtSemiring",
     "path": "antt/lib/solver/examples/src/AtSemiring.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → n ^ (n + 1) ≡ n * n ^ n",
     "names": [
       "solver_examples.Classes.*",
@@ -304,6 +317,7 @@
     "module": "solver_examples.AtSemiring",
     "path": "antt/lib/solver/examples/src/AtSemiring.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "(f : ℕ → ℕ) (x y : ℕ) → f x * (x Nat.- y + x Nat./ y) ≡ x Nat./ y * f x + (x Nat.- y) * f x",
     "names": [
       "solver_examples.Classes.*",
@@ -327,6 +341,7 @@
     "module": "solver_examples.AtSemiring",
     "path": "antt/lib/solver/examples/src/AtSemiring.antt",
     "line": 65,
+    "licence": "Apache-2.0",
     "statement": "(x : ℕ) → suc x * suc x ≡ x * x + 2 * x + 1",
     "names": [
       "solver_examples.Classes.*",

@@ -6,6 +6,7 @@
     "module": "solver_examples.NormNumExamples",
     "path": "antt/lib/solver/examples/src/NormNumExamples.antt",
     "line": 30,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (S : Semiring R) (injective : (m n : ℕ) → S.nat m ≡ S.nat n → m ≡ n) → nat 2 ≢ 𝟘",
     "names": [
       "solver.Algebra.Semiring",
@@ -29,6 +30,7 @@
     "module": "solver_examples.NormNumExamples",
     "path": "antt/lib/solver/examples/src/NormNumExamples.antt",
     "line": 33,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (S : Semiring R) (injective : (m n : ℕ) → S.nat m ≡ S.nat n → m ≡ n) → nat 2 ^ 10 ≢ nat 10 ^ 3 + 𝟙",
     "names": [
       "+",
@@ -54,6 +56,7 @@
     "module": "solver_examples.NormNumExamples",
     "path": "antt/lib/solver/examples/src/NormNumExamples.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (S : Semiring R) (injective : (m n : ℕ) → S.nat m ≡ S.nat n → m ≡ n) → (f : R → R) (x : R) → f (nat 2 * nat 3 + 𝟙) * x ^ 2 ≡ f (nat 7) * x ^ 2",
     "names": [
       "*",
@@ -79,6 +82,7 @@
     "module": "solver_examples.NormNumExamples",
     "path": "antt/lib/solver/examples/src/NormNumExamples.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (A : Ring R) (char_zero : (n : ℕ) → A.semiring.nat (suc n) ≢ A.semiring.𝟘) → (x : R) → x + 𝟙 ≢ x",
     "names": [
       "+",
@@ -102,6 +106,7 @@
     "module": "solver_examples.NormNumExamples",
     "path": "antt/lib/solver/examples/src/NormNumExamples.antt",
     "line": 55,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (A : Ring R) (char_zero : (n : ℕ) → A.semiring.nat (suc n) ≢ A.semiring.𝟘) → neg 𝟙 ≢ 𝟙",
     "names": [
       "solver.Algebra.Ring",
@@ -125,6 +130,7 @@
     "module": "solver_examples.NormNumExamples",
     "path": "antt/lib/solver/examples/src/NormNumExamples.antt",
     "line": 58,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (A : Ring R) (char_zero : (n : ℕ) → A.semiring.nat (suc n) ≢ A.semiring.𝟘) → (f : R → R) → f (nat 2 - nat 5) + f (neg 𝟙 ^ 3) ≡ f (neg (nat 3)) + f (neg 𝟙)",
     "names": [
       "+",
@@ -153,6 +159,7 @@
     "module": "solver_examples.NormNumExamples",
     "path": "antt/lib/solver/examples/src/NormNumExamples.antt",
     "line": 64,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (A : Ring R) (char_zero : (n : ℕ) → A.semiring.nat (suc n) ≢ A.semiring.𝟘) → (f : R → R) (n : ℕ) (x : R) → f (nat n + x ^ n + nat 0) ≡ f (nat n + x ^ n + 𝟘)",
     "names": [
       "+",
@@ -179,6 +186,7 @@
     "module": "solver_examples.NormNumExamples",
     "path": "antt/lib/solver/examples/src/NormNumExamples.antt",
     "line": 84,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, 0} F.ring) → 𝟙 / nat 2 ≢ 𝟙 / nat 3",
     "names": [
       "/",
@@ -202,6 +210,7 @@
     "module": "solver_examples.NormNumExamples",
     "path": "antt/lib/solver/examples/src/NormNumExamples.antt",
     "line": 87,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, 0} F.ring) → 𝟘 < 𝟙 / nat 2",
     "names": [
       "/",
@@ -226,6 +235,7 @@
     "module": "solver_examples.NormNumExamples",
     "path": "antt/lib/solver/examples/src/NormNumExamples.antt",
     "line": 90,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, 0} F.ring) → nat 2 / nat 3 ≤ nat 3 / nat 4 - recip (nat 12)",
     "names": [
       "-",
@@ -250,6 +260,7 @@
     "module": "solver_examples.NormNumExamples",
     "path": "antt/lib/solver/examples/src/NormNumExamples.antt",
     "line": 93,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, 0} F.ring) → (x : R) → x - 𝟙 / nat 2 < x + recip (nat 100 ^ 10)",
     "names": [
       "+",
@@ -277,6 +288,7 @@
     "module": "solver_examples.NormNumExamples",
     "path": "antt/lib/solver/examples/src/NormNumExamples.antt",
     "line": 96,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, 0} F.ring) → ¬ (nat 3 ≤ neg (nat 2) ^ 1)",
     "names": [
       "solver.Algebra.Field",
@@ -301,6 +313,7 @@
     "module": "solver_examples.NormNumExamples",
     "path": "antt/lib/solver/examples/src/NormNumExamples.antt",
     "line": 99,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, 0} F.ring) → (x : R) → x + 𝟙 ≤ x → ⊥",
     "names": [
       "+",
@@ -324,6 +337,7 @@
     "module": "solver_examples.NormNumExamples",
     "path": "antt/lib/solver/examples/src/NormNumExamples.antt",
     "line": 102,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, 0} F.ring) → (f : R → R) → f (𝟙 / nat 2 + 𝟙 / nat 3) * f (nat 4 / nat 6) ≡ f (nat 5 / nat 6) * f (nat 2 / nat 3)",
     "names": [
       "*",
@@ -349,6 +363,7 @@
     "module": "solver_examples.NormNumExamples",
     "path": "antt/lib/solver/examples/src/NormNumExamples.antt",
     "line": 111,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, 0} F.ring) → (f : R → R) → f (nat 3 / (𝟙 - 𝟙)) ≡ f 𝟘",
     "names": [
       "-",
@@ -374,6 +389,7 @@
     "module": "solver_examples.NormNumExamples",
     "path": "antt/lib/solver/examples/src/NormNumExamples.antt",
     "line": 117,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {R : Type ℓ} (F : Field R) (O : Ordered {ℓ, 0} F.ring) → (x : R) → x * (nat 3 - nat 2) + (𝟙 - 𝟙) ≡ x",
     "names": [
       "*",

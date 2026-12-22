@@ -6,6 +6,7 @@
     "module": "Rattle.alloc.specs.Lemmas.Allocators",
     "path": "rattle/library/alloc/specs/Lemmas/Allocators.antt",
     "line": 243,
+    "licence": "Apache-2.0",
     "statement": "(it : Leasing) (b : Name) → Subtype b (lease_arguments it) → lease_meaning b ≡ leased_from it.heap it.Extra",
     "names": [
       "Rattle.alloc.specs.Lemmas.Allocators.Leasing",
@@ -30,6 +31,7 @@
     "module": "Rattle.alloc.specs.Lemmas.Allocators",
     "path": "rattle/library/alloc/specs/Lemmas/Allocators.antt",
     "line": 395,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ → (own K : Known) (named : Option CallTarget) (f : Callee) → callee_of K named ≡ some f → (target : CallTarget) × (named ≡ some target) × Resolves own target f",
     "names": [
       "RattleSep.Statements.Symbolic.CallTarget",
@@ -58,6 +60,7 @@
     "module": "Rattle.alloc.specs.Lemmas.Allocators",
     "path": "rattle/library/alloc/specs/Lemmas/Allocators.antt",
     "line": 568,
+    "licence": "Apache-2.0",
     "statement": "⦃R : Resources⦄ ⦃S : Setting⦄ (G : Basics) (B : Budget) (used : List Use) (uses : UsesHold G B.callees used) (f : Mir.Function) (method : FunctionContract) (g : method.Generics) (stages : List ℕ) → (it : Leasing) (are_used : AreUsed G B used uses f method g stages it) → (n : ℕ) → native.List.get_or (map (λ it. find_use (key_of_use it) used) (needed G B used uses f method g stages)) n none ≡ native.List.get_or (map some (needed G B used uses f method g stages)) n none",
     "names": [
       "Rattle.alloc.specs.Lemmas.Allocators.AreUsed",
@@ -95,6 +98,7 @@
     "module": "Rattle.alloc.specs.Lemmas.Clearing",
     "path": "rattle/library/alloc/specs/Lemmas/Clearing.antt",
     "line": 16,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} {A : Type 0} {dropped : A → Type ℓ} → (first : A) (rest : List A) → dropped first → All rest dropped → All (first ∷ rest) dropped",
     "names": [
       "Rattle.alloc.specs.Vec.All",
@@ -115,6 +119,7 @@
     "module": "Rattle.alloc.specs.Lemmas.Lists",
     "path": "rattle/library/alloc/specs/Lemmas/Lists.antt",
     "line": 16,
+    "licence": "Apache-2.0",
     "statement": "(models : List Model) → length models ≡ 0 → models ≡ []",
     "names": [
       "std.List.List",
@@ -146,6 +151,7 @@
     "module": "Rattle.alloc.specs.Lemmas.Lists",
     "path": "rattle/library/alloc/specs/Lemmas/Lists.antt",
     "line": 20,
+    "licence": "Apache-2.0",
     "statement": "(models : List Model) → ¬ (length models ≡ 0) → (rest : List Model) × (last : Model) × (models ≡ rest ++ [ last ])",
     "names": [
       "std.List.++",
@@ -180,6 +186,7 @@
     "module": "Rattle.alloc.specs.Lemmas.Lists",
     "path": "rattle/library/alloc/specs/Lemmas/Lists.antt",
     "line": 29,
+    "licence": "Apache-2.0",
     "statement": "(models : List Model) (index : ℕ) → index < length models → drop index models ≡ model_at models index ∷ drop (suc index) models",
     "names": [
       "Prim.Native.Nat.<",
@@ -217,6 +224,7 @@
     "module": "Rattle.alloc.specs.Lemmas.Lists",
     "path": "rattle/library/alloc/specs/Lemmas/Lists.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} (x : A) (list : List A) (index : ℕ) → HasAt list index x → take index list ++ [ x ] ≡ take (suc index) list",
     "names": [
       "std.List.++",
@@ -251,6 +259,7 @@
     "module": "Rattle.alloc.specs.Lemmas.Lists",
     "path": "rattle/library/alloc/specs/Lemmas/Lists.antt",
     "line": 44,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} (decode : Model → A) → (models : List Model) (index : ℕ) (x : A) → HasAt (map decode models) index x → index < length models × (decode (model_at models index) ≡ x)",
     "names": [
       "Prim.Native.Nat.<",
@@ -288,6 +297,7 @@
     "module": "Rattle.alloc.specs.Lemmas.Lists",
     "path": "rattle/library/alloc/specs/Lemmas/Lists.antt",
     "line": 52,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} (decode : Model → A) → {m : Model} (models : List Model) → m ≡ listed models → map decode (unlisted m) ≡ map decode models",
     "names": [
       "std.List.List",
@@ -321,6 +331,7 @@
     "module": "Rattle.alloc.specs.Lemmas.Lists",
     "path": "rattle/library/alloc/specs/Lemmas/Lists.antt",
     "line": 57,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} (decode : Model → A) → (models : List Model) (last : Model) → map decode (models ++ [ last ]) ≡ map decode models ++ [ decode last ]",
     "names": [
       "std.List.++",
@@ -353,6 +364,7 @@
     "module": "Rattle.alloc.specs.Lemmas.Rules",
     "path": "rattle/library/alloc/specs/Lemmas/Rules.antt",
     "line": 20,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} → (list : List A) (i : ℕ) (x : A) → get_elem? list i ≡ some x → drop i list ≡ x ∷ drop (i + 1) list",
     "names": [
       "Prim.Native.Nat.+",
@@ -388,6 +400,7 @@
     "module": "Rattle.alloc.specs.Lemmas.Rules",
     "path": "rattle/library/alloc/specs/Lemmas/Rules.antt",
     "line": 25,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} → (list : List A) (i : ℕ) (x y : A) → get_elem? (take i list ++ x ∷ drop i list) i ≡ some y → y ≡ x",
     "names": [
       "std.List.++",
@@ -424,6 +437,7 @@
     "module": "Rattle.alloc.specs.Lemmas.Rules",
     "path": "rattle/library/alloc/specs/Lemmas/Rules.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} → (list : List A) (i : ℕ) (x y z : A) → get_elem? (take i list ++ x ∷ drop i list) i ≡ some y → set (take i list ++ x ∷ drop i list) i z ≡ take i list ++ z ∷ drop i list",
     "names": [
       "std.List.++",
@@ -461,6 +475,7 @@
     "module": "Rattle.alloc.specs.Lemmas.Rules",
     "path": "rattle/library/alloc/specs/Lemmas/Rules.antt",
     "line": 39,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} → (list : List A) (i : ℕ) (x : A) → get_elem? list i ≡ some x → set list i x ≡ list",
     "names": [
       "std.List.List",
@@ -516,6 +531,7 @@
     "module": "Rattle.alloc.specs.Lemmas.Rules",
     "path": "rattle/library/alloc/specs/Lemmas/Rules.antt",
     "line": 44,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} → (list : List A) (i : ℕ) → drop i (take i list) ≡ []",
     "names": [
       "std.List.List",
@@ -570,6 +586,7 @@
     "module": "Rattle.alloc.specs.Lemmas.Rules",
     "path": "rattle/library/alloc/specs/Lemmas/Rules.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} → (list : List A) (start i : ℕ) (x : A) → start ≤ i → get_elem? list i ≡ some x → drop start (take (suc i) list) ≡ drop start (take i list) ++ [ x ]",
     "names": [
       "std.List.++",
@@ -597,6 +614,7 @@
     "module": "Rattle.alloc.specs.Lemmas.Rules",
     "path": "rattle/library/alloc/specs/Lemmas/Rules.antt",
     "line": 61,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} → (list : List A) (start i : ℕ) (x : A) → start ≤ i → get_elem? list i ≡ some x → drop start (take (i + 1) list) ≡ drop start (take i list) ++ [ x ]",
     "names": [
       "Prim.Native.Nat.+",
@@ -699,6 +717,7 @@
     "module": "Rattle.alloc.specs.Lemmas.Rules",
     "path": "rattle/library/alloc/specs/Lemmas/Rules.antt",
     "line": 68,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} → (list : List A) (count : ℕ) → 0 < count → repeated list count ≡ list ++ repeated list (count - 1)",
     "names": [
       "std.List.++",
@@ -733,6 +752,7 @@
     "module": "Rattle.alloc.specs.Lemmas.Rules",
     "path": "rattle/library/alloc/specs/Lemmas/Rules.antt",
     "line": 75,
+    "licence": "Apache-2.0",
     "statement": "{A : Type 0} → (list : List A) (count : ℕ) → length list ≡ 0 → repeated list count ≡ []",
     "names": [
       "std.List.List",

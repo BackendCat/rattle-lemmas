@@ -6,6 +6,7 @@
     "module": "solver_examples.NormalExamples",
     "path": "antt/lib/solver/examples/src/NormalExamples.antt",
     "line": 28,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → (x - y) ^ 2 ≡ x ^ 2 - x * y * nat 2 + y ^ 2",
     "names": [
       "*",
@@ -30,6 +31,7 @@
     "module": "solver_examples.NormalExamples",
     "path": "antt/lib/solver/examples/src/NormalExamples.antt",
     "line": 31,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) (n : ℕ) → (x ^ n) ^ 2 * x / (nat 2 * y) - nat (n N.+ 1) ≡ neg 𝟙 - nat n + x * x ^ (n N.* 2) * recip y * (𝟙 / nat 2)",
     "names": [
       "*",
@@ -61,6 +63,7 @@
     "module": "solver_examples.NormalExamples",
     "path": "antt/lib/solver/examples/src/NormalExamples.antt",
     "line": 36,
+    "licence": "Apache-2.0",
     "statement": "(f : R → R) (x y : R) → f (x + y - x) ≡ f y",
     "names": [
       "+",
@@ -82,6 +85,7 @@
     "module": "solver_examples.NormalExamples",
     "path": "antt/lib/solver/examples/src/NormalExamples.antt",
     "line": 39,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → x * (y + 𝟙) - x ≤ x + x → x * y ≤ nat 2 * x",
     "names": [
       "*",
@@ -106,6 +110,7 @@
     "module": "solver_examples.NormalExamples",
     "path": "antt/lib/solver/examples/src/NormalExamples.antt",
     "line": 42,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → 𝟘 < x → 𝟘 < y → 𝟘 < (x + y) ^ 2 - (x - y) ^ 2",
     "names": [
       "+",
@@ -129,6 +134,7 @@
     "module": "solver_examples.NormalExamples",
     "path": "antt/lib/solver/examples/src/NormalExamples.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "(x y z : R) → x * y ≡ z → (x + y) ^ 2 - x ^ 2 - y ^ 2 ≡ z * nat 2",
     "names": [
       "*",
@@ -153,6 +159,7 @@
     "module": "solver_examples.NormalExamples",
     "path": "antt/lib/solver/examples/src/NormalExamples.antt",
     "line": 48,
+    "licence": "Apache-2.0",
     "statement": "(x y z : R) → x * y ≡ z → (x + y) ^ 2 - x ^ 2 - y ^ 2 ≡ z * nat 2",
     "names": [
       "*",
@@ -177,6 +184,7 @@
     "module": "solver_examples.NormalExamples",
     "path": "antt/lib/solver/examples/src/NormalExamples.antt",
     "line": 51,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → x * y ≤ 𝟙 → (x + y) ^ 2 - (x - y) ^ 2 ≤ nat 4",
     "names": [
       "*",
@@ -202,6 +210,7 @@
     "module": "solver_examples.NormalExamples",
     "path": "antt/lib/solver/examples/src/NormalExamples.antt",
     "line": 56,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → x * (y + 𝟙) - x ≡ 𝟘 → x * y ≡ 𝟘",
     "names": [
       "*",

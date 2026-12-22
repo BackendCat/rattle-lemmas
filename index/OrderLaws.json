@@ -6,6 +6,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 32,
+    "licence": "Apache-2.0",
     "statement": "(x : R) → x ≤ x",
     "names": [
       "R",
@@ -35,6 +36,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 35,
+    "licence": "Apache-2.0",
     "statement": "{x y z : R} → x ≤ y → y ≤ z → x ≤ z",
     "names": [
       "R",
@@ -64,6 +66,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 38,
+    "licence": "Apache-2.0",
     "statement": "{x y : R} → x < y → x ≤ y",
     "names": [
       "<",
@@ -94,6 +97,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 41,
+    "licence": "Apache-2.0",
     "statement": "{x y z : R} → x < y → y ≤ z → x < z",
     "names": [
       "<",
@@ -124,6 +128,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 44,
+    "licence": "Apache-2.0",
     "statement": "{x y z : R} → x ≤ y → y < z → x < z",
     "names": [
       "<",
@@ -154,6 +159,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 47,
+    "licence": "Apache-2.0",
     "statement": "{x y z : R} → x < y → y < z → x < z",
     "names": [
       "<",
@@ -183,6 +189,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 50,
+    "licence": "Apache-2.0",
     "statement": "{x y : R} → x ≤ y → y ≢ x → x < y",
     "names": [
       "<",
@@ -214,6 +221,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 53,
+    "licence": "Apache-2.0",
     "statement": "{x y : R} → x < y → y ≢ x",
     "names": [
       "<",
@@ -244,6 +252,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 56,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → 𝟘 ≤ y - x → x ≤ y",
     "names": [
       "-",
@@ -275,6 +284,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 60,
+    "licence": "Apache-2.0",
     "statement": "(x y : R) → 𝟘 < y - x → x < y",
     "names": [
       "-",
@@ -306,6 +316,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 66,
+    "licence": "Apache-2.0",
     "statement": "𝟘 < 𝟙",
     "names": [
       "<",
@@ -336,6 +347,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 69,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → 𝟘 ≤ nat n",
     "names": [
       "nat",
@@ -367,6 +379,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 72,
+    "licence": "Apache-2.0",
     "statement": "(n : ℕ) → 0 Nat.< n → 𝟘 < nat n",
     "names": [
       "<",
@@ -399,6 +412,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 76,
+    "licence": "Apache-2.0",
     "statement": "{x y : R} → 𝟘 ≤ x → 𝟘 ≤ y → 𝟘 ≤ x + y",
     "names": [
       "+",
@@ -430,6 +444,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 79,
+    "licence": "Apache-2.0",
     "statement": "{x y : R} → 𝟘 < x → 𝟘 ≤ y → 𝟘 < x + y",
     "names": [
       "+",
@@ -462,6 +477,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 82,
+    "licence": "Apache-2.0",
     "statement": "{x y : R} → 𝟘 ≤ x → 𝟘 < y → 𝟘 < x + y",
     "names": [
       "+",
@@ -494,6 +510,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 85,
+    "licence": "Apache-2.0",
     "statement": "{x y : R} → 𝟘 ≤ x → 𝟘 ≤ y → 𝟘 ≤ x * y",
     "names": [
       "*",
@@ -525,6 +542,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 88,
+    "licence": "Apache-2.0",
     "statement": "{x y : R} → 𝟘 < x → 𝟘 < y → 𝟘 < x * y",
     "names": [
       "*",
@@ -556,6 +574,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 91,
+    "licence": "Apache-2.0",
     "statement": "{x : R} → 𝟘 ≤ x → (n : ℕ) → 𝟘 ≤ x ^ n",
     "names": [
       "R",
@@ -588,6 +607,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 94,
+    "licence": "Apache-2.0",
     "statement": "{x : R} → 𝟘 < x → (n : ℕ) → 𝟘 < x ^ n",
     "names": [
       "<",
@@ -620,6 +640,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 98,
+    "licence": "Apache-2.0",
     "statement": "(x : R) → 𝟘 ≤ x * x",
     "names": [
       "*",
@@ -651,6 +672,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 101,
+    "licence": "Apache-2.0",
     "statement": "{x : R} → x < 𝟘 → 𝟘 < neg x",
     "names": [
       "<",
@@ -682,6 +704,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 104,
+    "licence": "Apache-2.0",
     "statement": "{x : R} → x ≤ 𝟘 → 𝟘 ≤ neg x",
     "names": [
       "R",
@@ -713,6 +736,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 107,
+    "licence": "Apache-2.0",
     "statement": "{x : R} → x ≢ 𝟘 → 𝟘 < x * x",
     "names": [
       "*",
@@ -745,6 +769,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 115,
+    "licence": "Apache-2.0",
     "statement": "{x y : R} → x ≢ 𝟘 → y ≢ 𝟘 → x * y ≢ 𝟘",
     "names": [
       "*",
@@ -776,6 +801,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 121,
+    "licence": "Apache-2.0",
     "statement": "{x : R} → x ≢ 𝟘 → (n : ℕ) → x ^ n ≢ 𝟘",
     "names": [
       "R",
@@ -808,6 +834,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 125,
+    "licence": "Apache-2.0",
     "statement": "{x : R} → x ≢ 𝟘 → neg x ≢ 𝟘",
     "names": [
       "R",
@@ -839,6 +866,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 128,
+    "licence": "Apache-2.0",
     "statement": "(x : R) (n : ℕ) → n Nat.% 2 ≡ 0 → x ^ (n Nat./ 2) * x ^ (n Nat./ 2) ≡ x ^ n",
     "names": [
       "*",
@@ -863,6 +891,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 131,
+    "licence": "Apache-2.0",
     "statement": "(x : R) (n : ℕ) → n Nat.% 2 ≡ 0 → 𝟘 ≤ x ^ n",
     "names": [
       "Nat.%",
@@ -897,6 +926,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 134,
+    "licence": "Apache-2.0",
     "statement": "{x : R} → x ≢ 𝟘 → (n : ℕ) → n Nat.% 2 ≡ 0 → 𝟘 < x ^ n",
     "names": [
       "<",
@@ -932,6 +962,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 143,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : R} → a ≤ b → c ≤ d → a + c ≤ b + d",
     "names": [
       "+",
@@ -962,6 +993,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 148,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : R} → a < b → c ≤ d → a + c < b + d",
     "names": [
       "+",
@@ -993,6 +1025,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 153,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : R} → a ≤ b → c < d → a + c < b + d",
     "names": [
       "+",
@@ -1024,6 +1057,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 158,
+    "licence": "Apache-2.0",
     "statement": "{a b : R} → b ≤ a → neg a ≤ neg b",
     "names": [
       "R",
@@ -1054,6 +1088,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 163,
+    "licence": "Apache-2.0",
     "statement": "{a b : R} → b < a → neg a < neg b",
     "names": [
       "<",
@@ -1084,6 +1119,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 167,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : R} → a ≤ b → d ≤ c → a - c ≤ b - d",
     "names": [
       "-",
@@ -1114,6 +1150,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 171,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : R} → a < b → d ≤ c → a - c < b - d",
     "names": [
       "-",
@@ -1145,6 +1182,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 175,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : R} → a ≤ b → d < c → a - c < b - d",
     "names": [
       "-",
@@ -1176,6 +1214,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 179,
+    "licence": "Apache-2.0",
     "statement": "{a b c : R} → b ≤ c → 𝟘 ≤ a → a * b ≤ a * c",
     "names": [
       "*",
@@ -1207,6 +1246,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 184,
+    "licence": "Apache-2.0",
     "statement": "{a b c : R} → a ≤ b → 𝟘 ≤ c → a * c ≤ b * c",
     "names": [
       "*",
@@ -1238,6 +1278,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 189,
+    "licence": "Apache-2.0",
     "statement": "{a b c : R} → b < c → 𝟘 < a → a * b < a * c",
     "names": [
       "*",
@@ -1269,6 +1310,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 194,
+    "licence": "Apache-2.0",
     "statement": "{a b c : R} → a < b → 𝟘 < c → a * c < b * c",
     "names": [
       "*",
@@ -1300,6 +1342,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 199,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : R} → a ≤ b → c ≤ d → 𝟘 ≤ c → 𝟘 ≤ b → a * c ≤ b * d",
     "names": [
       "*",
@@ -1331,6 +1374,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 202,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : R} → a ≤ b → c ≤ d → 𝟘 ≤ a → 𝟘 ≤ c → a * c ≤ b * d",
     "names": [
       "*",
@@ -1362,6 +1406,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 205,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : R} → a < b → c ≤ d → 𝟘 < c → 𝟘 ≤ b → a * c < b * d",
     "names": [
       "*",
@@ -1394,6 +1439,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 208,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : R} → a ≤ b → c < d → 𝟘 ≤ c → 𝟘 < b → a * c < b * d",
     "names": [
       "*",
@@ -1426,6 +1472,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 211,
+    "licence": "Apache-2.0",
     "statement": "{a b c d : R} → a < b → c < d → 𝟘 ≤ a → 𝟘 ≤ c → a * c < b * d",
     "names": [
       "*",
@@ -1458,6 +1505,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 214,
+    "licence": "Apache-2.0",
     "statement": "{a b : R} → a ≤ b → 𝟘 ≤ a → (n : ℕ) → a ^ n ≤ b ^ n",
     "names": [
       "R",
@@ -1490,6 +1538,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 220,
+    "licence": "Apache-2.0",
     "statement": "{a b : R} → a < b → 𝟘 ≤ a → (n : ℕ) → 0 Nat.< n → a ^ n < b ^ n",
     "names": [
       "<",
@@ -1524,6 +1573,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 227,
+    "licence": "Apache-2.0",
     "statement": "{a : R} → 𝟙 ≤ a → (n : ℕ) → 𝟙 ≤ a ^ n",
     "names": [
       "R",
@@ -1556,6 +1606,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 230,
+    "licence": "Apache-2.0",
     "statement": "{a : R} {m n : ℕ} → m Nat.≤ n → 𝟙 ≤ a → a ^ m ≤ a ^ n",
     "names": [
       "Nat.≤",
@@ -1589,6 +1640,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 235,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → m Nat.≤ n → nat m ≤ nat n",
     "names": [
       "Nat.≤",
@@ -1620,6 +1672,7 @@
     "module": "solver.OrderLaws",
     "path": "antt/lib/solver/src/OrderLaws.antt",
     "line": 240,
+    "licence": "Apache-2.0",
     "statement": "{m n : ℕ} → m Nat.< n → nat m < nat n",
     "names": [
       "<",

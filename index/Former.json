@@ -6,6 +6,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 45,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → (X : Type ℓ) (n : Count) (v : Row X n) → over (λ (x : X). x) n v ≡ v",
     "names": [
       "std.Former.Count",
@@ -37,6 +38,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 49,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} → (X : Type ℓ) (Y : Type κ) (Z : Type μ) (h : X → Y) (k : Y → Z) (n : Count) (v : Row X n) → over k n (over h n v) ≡ over (λ (x : X). k (h x)) n v",
     "names": [
       "std.Former.Count",
@@ -68,6 +70,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 60,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} → (X : Type ℓ) (Y : Type κ) (h : X → Y) (n : Count) (v w : Row X n) → All (λ x. (y : X) → h x ≡ h y → x ≡ y) n v → over h n v ≡ over h n w → v ≡ w",
     "names": [
       "All",
@@ -100,6 +103,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 82,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} → (X : Type κ) (n : Count) (v : Row X n) → tabulate {ℓ, κ} X n (nth X n v) ≡ v",
     "names": [
       "std.Former.Count",
@@ -132,6 +136,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 87,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} → (X : Type κ) (Y : Type μ) (h : X → Y) (n : Count) (k : At {ℓ} n → X) → over h n (tabulate X n k) ≡ tabulate Y n λ p. h (k p)",
     "names": [
       "At",
@@ -164,6 +169,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 98,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} → (X : Type κ) (P : X → Type μ) (n : Count) (v : Row X n) → ((p : At {ℓ} n) → P (nth X n v p)) → All P n v",
     "names": [
       "All",
@@ -196,6 +202,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 104,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ μ} → (X : Type ℓ) (P : X → Type κ) (Q : X → Type μ) → ((x : X) → P x → Q x) → (n : Count) (v : Row X n) → All P n v → All Q n v",
     "names": [
       "All",
@@ -226,6 +233,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 116,
+    "licence": "Apache-2.0",
     "statement": "{ℓ κ} → (X : Type ℓ) (P : X → Type κ) (n : Count) (v : Row X n) (a : All P n v) → over (λ (e : (x : X) × P x). e.0) n (proved X P n v a) ≡ v",
     "names": [
       "All",
@@ -260,6 +268,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 121,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → (n : Count) (v w : Row (Unit {ℓ}) n) → v ≡ w",
     "names": [
       "std.Former.Count",
@@ -291,6 +300,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 153,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (x : f.Of X) → build f X (f.shape X x) (children f X x) ≡ x",
     "names": [
       "Former",
@@ -322,6 +332,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 156,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (a : f.Shape) (v : Row X (arity f a)) → ◌≡◌ {A = (b : f.Shape) × Row X (arity f b)} (f.shape X (build f X a v), children f X (build f X a v)) (a, v)",
     "names": [
       "A",
@@ -357,6 +368,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 162,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (a : f.Shape) (v : Row X (arity f a)) → f.map X Y h (build f X a v) ≡ build f Y a (over h (arity f a) v)",
     "names": [
       "Former",
@@ -390,6 +402,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 166,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (x : f.Of X) → f.map X Y h x ≡ build f Y (f.shape X x) (over h (arity f (f.shape X x)) (children f X x))",
     "names": [
       "Former",
@@ -423,6 +436,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 171,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (x : f.Of X) → f.shape Y (f.map X Y h x) ≡ f.shape X x",
     "names": [
       "Former",
@@ -452,6 +466,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 175,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (x : f.Of X) → f.map X X (λ y. y) x ≡ x",
     "names": [
       "Former",
@@ -481,6 +496,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 181,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (X Y Z : Type ℓ) (h : X → Y) (k : Y → Z) (x : f.Of X) → f.map Y Z k (f.map X Y h x) ≡ f.map X Z (λ y. k (h y)) x",
     "names": [
       "Former",
@@ -510,6 +526,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 190,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (X C : Type ℓ) (c : X → C) (a b : f.Shape) (v : Row X (arity f a)) (w : Row X (arity f b)) → All (λ x. (y : X) → c x ≡ c y → x ≡ y) (arity f a) v → build f C a (over c (arity f a) v) ≡ build f C b (over c (arity f b) w) → ◌≡◌ {A = (s : f.Shape) × Row X (arity f s)} (a, v) (b, w)",
     "names": [
       "A",
@@ -547,6 +564,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 212,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (a : f.Shape) (v : Row X (arity f a)) → f.map (At (arity f a)) X (nth X (arity f a) v) (positions f a) ≡ build f X a v",
     "names": [
       "At",
@@ -582,6 +600,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 221,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (P : X → Type ℓ) (a : f.Shape) (v : Row X (arity f a)) → All P (arity f a) v → (y : f.Of ((x : X) × P x)) × (f.map ((x : X) × P x) X (λ e. e.0) y ≡ build f X a v)",
     "names": [
       "All",
@@ -616,6 +635,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 228,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (X : Type ℓ) (P : X → Type ℓ) (x : f.Of X) → All P (arity f (f.shape X x)) (children f X x) → (y : f.Of ((x : X) × P x)) × (f.map ((x : X) × P x) X (λ e. e.0) y ≡ x)",
     "names": [
       "All",
@@ -649,6 +669,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 238,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (a : f.Shape) → f.shape Unit (emptied f a) ≡ a",
     "names": [
       "Former",
@@ -680,6 +701,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 241,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f : Former {ℓ}) → (x : f.Of Unit) → emptied f (f.shape Unit x) ≡ x",
     "names": [
       "Former",
@@ -711,6 +733,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 284,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f g : Former {ℓ}) → (X : Type ℓ) (p : f.Of X × g.Of X) (n : Count) (t : Row X n) → pair_then f g X (g.shape X p.1) n ( f.get X (f.shape X p.0) (g.count (g.shape X p.1) n) (f.put X p.0 (g.count (g.shape X p.1) n) (g.put X p.1 n t))) ≡ (p, t)",
     "names": [
       "std.Former.Count",
@@ -744,6 +767,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 302,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f g : Former {ℓ}) → (X : Type ℓ) (a : f.Shape) (b : g.Shape) (n : Count) (v : Row X (f.count a (g.count b n))) → let r : f.Of X × Row X (g.count b n) = f.get X a (g.count b n) v in (pair_under f g) X n r.0 (g.shape X (g.get X b n r.1).0, g.put X (g.get X b n r.1).0 n (g.get X b n r.1).1) ≡ ((a, b), v)",
     "names": [
       ".0",
@@ -784,6 +808,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 313,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f g : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (a : f.Shape) (b : g.Shape) (n : Count) (v : Row X (f.count a (g.count b n))) → let r : (f.Of X × g.Of X) × Row X n = (pair_then f g) X b n (f.get X a (g.count b n) v) in (pair_then f g) Y b n (f.get Y a (g.count b n) (over h (f.count a (g.count b n)) v)) ≡ ((f.map X Y h r.0.0, g.map X Y h r.0.1), over h n r.1)",
     "names": [
       "std.Former.Count",
@@ -824,6 +849,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 361,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f g : Former {ℓ}) → (X : Type ℓ) (x : f.Of X ⊎ g.Of X) (n : Count) (t : Row X n) → or_get f g X (or_shape f g X x) n (or_put f g X x n t) ≡ (x, t)",
     "names": [
       "std.Former.Count",
@@ -859,6 +885,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 366,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f g : Former {ℓ}) → (X : Type ℓ) (a : f.Shape ⊎ g.Shape) (n : Count) (v : Row X (or_count f g a n)) → ◌≡◌ {A = (b : f.Shape ⊎ g.Shape) × Row X (or_count f g b n)} (or_shape f g X (or_get f g X a n v).0, or_put f g X (or_get f g X a n v).0 n (or_get f g X a n v).1) (a, v)",
     "names": [
       ".0",
@@ -899,6 +926,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 373,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (f g : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (a : f.Shape ⊎ g.Shape) (n : Count) (v : Row X (or_count f g a n)) → or_get f g Y a n (over h (or_count f g a n) v) ≡ (or_map f g X Y h (or_get f g X a n v).0, over h n (or_get f g X a n v).1)",
     "names": [
       ".0",
@@ -937,6 +965,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 424,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} → (A B : Type ℓ) (C : A → Type ℓ) → ((a : A) → IsProp (C a)) → (u w : ((a : A) × C a) × B) → ◌≡◌ {A = A × B} (u.0.0, u.1) (w.0.0, w.1) → u ≡ w",
     "names": [
       "IsProp",
@@ -968,6 +997,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 476,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (o : Option (g.Of X)) → option_join g X (option_split g X o) ≡ o",
     "names": [
       "Former",
@@ -1000,6 +1030,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 480,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (x : Unit ⊎ g.Of X) → option_split g X (option_join g X x) ≡ x",
     "names": [
       "Former",
@@ -1033,6 +1064,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 511,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (ys : List (g.Of X)) (n : Count) (t : Row X n) → list_get g X (list_map (g.shape X) ys) n (list_put g X ys n t) ≡ (ys, t)",
     "names": [
       "std.Former.Count",
@@ -1068,6 +1100,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 525,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (as' : List g.Shape) (n : Count) (v : Row X (list_count g as' n)) → ◌≡◌ {A = (b : List g.Shape) × Row X (list_count g b n)} (list_map (g.shape X) (list_get g X as' n v).0, list_put g X (list_get g X as' n v).0 n (list_get g X as' n v).1) (as', v)",
     "names": [
       ".0",
@@ -1108,6 +1141,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 537,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (g : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (as' : List g.Shape) (n : Count) (v : Row X (list_count g as' n)) → list_get g Y as' n (over h (list_count g as' n) v) ≡ (list_map (g.map X Y h) (list_get g X as' n v).0, over h n (list_get g X as' n v).1)",
     "names": [
       ".0",
@@ -1146,6 +1180,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 586,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (m : Count) (ys : Row (g.Of X) m) (n : Count) (t : Row X n) → row_get g X m (over (g.shape X) m ys) n (row_put g X m ys n t) ≡ (ys, t)",
     "names": [
       "std.Former.Count",
@@ -1180,6 +1215,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 600,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (g : Former {ℓ}) → (X : Type ℓ) (m : Count) (as' : Row g.Shape m) (n : Count) (v : Row X (row_count g m as' n)) → ◌≡◌ {A = (b : Row g.Shape m) × Row X (row_count g m b n)} (over (g.shape X) m (row_get g X m as' n v).0, row_put g X m (row_get g X m as' n v).0 n (row_get g X m as' n v).1) (as', v)",
     "names": [
       ".0",
@@ -1219,6 +1255,7 @@
     "module": "std.Former",
     "path": "antt/lib/src/Former.antt",
     "line": 613,
+    "licence": "Apache-2.0",
     "statement": "{ℓ} (g : Former {ℓ}) → (X Y : Type ℓ) (h : X → Y) (m : Count) (as' : Row g.Shape m) (n : Count) (v : Row X (row_count g m as' n)) → row_get g Y m as' n (over h (row_count g m as' n) v) ≡ (over (g.map X Y h) m (row_get g X m as' n v).0, over h n (row_get g X m as' n v).1)",
     "names": [
       ".0",
