@@ -1,3 +1,4 @@
+import { record } from "./results.mts";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -28,7 +29,9 @@ test("both release commands check the file digest before passing the same archiv
   const cwd = mkdtempSync(join(tmpdir(), "release-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const digest = createHash("sha256").update("tested").digest("hex");
-  for (const script of [workflow.split("run: |\n").at(-1)!, guide.split("### First version")[1].split("```bash\n")[1].split("```")[0]]) {
+  const scripts = [workflow.split("run: |\n").at(-1)!, guide.split("### First version")[1].split("```bash\n")[1].split("```")[0]];
+  let passed = 0;
+  for (const script of scripts) {
     for (const [bytes, expected, pass] of [["tested", digest, true], ["tampered", digest, false],
       ["tested", "", false], ["tested", digest + "  release.tgz", false]] as const) {
       writeFileSync(join(cwd, "release.tgz"), bytes);
@@ -44,7 +47,9 @@ test("both release commands check the file digest before passing the same archiv
         assert.doesNotMatch(result.stdout, /npm publish/);
       }
     }
+    passed++;
   }
+  record("release", { total: scripts.length, passed });
 });
 
 test("manual bootstrap rejects an archive replaced during login", t => {
