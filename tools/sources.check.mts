@@ -5,7 +5,7 @@ import { realpathSync } from "node:fs";
 import { join, relative } from "node:path";
 import test from "node:test";
 import { createShow } from "./guide.mts";
-import { harvest, stripComments } from "./harvest.mts";
+import { harvest, stripComments, type Head } from "./harvest.mts";
 import { checkout, readJson, root, upstream } from "./paths.mts";
 import { readIndex } from "./query.mts";
 
@@ -17,7 +17,7 @@ function pinnedFiles(paths: Set<string>) {
   const input = [...paths].map(path => upstream + ":" + path + "\n").join("");
   const bytes = execFileSync("git", ["cat-file", "--batch"], { cwd: checkout, input, maxBuffer: 64 << 20 });
   let offset = 0;
-  const files = new Map<string, { names: Map<number, string>; licence: string }>();
+  const files = new Map<string, { heads: Map<number, Head>; lines: string[]; licence: string }>();
   for (const path of paths) {
     const end = bytes.indexOf(10, offset);
     const header = bytes.toString("ascii", offset, end).match(/^[0-9a-f]+ blob (\d+)$/);
@@ -27,8 +27,8 @@ function pinnedFiles(paths: Set<string>) {
     const licence = path.includes("/third_party/") ? review.files[path] :
       /^-- SPDX-License-Identifier: (Apache-2\.0)$/m.exec(raw)?.[1];
     assert.ok(licence, "Review licence for " + path);
-    const names = new Map(harvest(stripComments(raw)).map(head => [head.line, head.name]));
-    files.set(path, { names, licence });
+    const heads = new Map(harvest(stripComments(raw)).map(head => [head.line, head]));
+    files.set(path, { heads, lines: raw.split("\n"), licence });
   }
   assert.equal(offset, bytes.length);
   return files;
@@ -46,15 +46,24 @@ test("source lines point into pinned blobs including third-party ports", () => {
   const declarations = cards.filter(card => "path" in card);
   const paths = new Map(declarations.map(card => [card.path, relative(directory, realpathSync(join(directory, card.path)))]));
   const files = pinnedFiles(new Set(paths.values()));
-  let passed = 0;
+  let passed = 0, helpers = 0;
   for (const card of declarations) {
     const path = paths.get(card.path)!;
-    const { names, licence } = files.get(path)!;
-    const source = show(card.id)!.sources[0];
+    const { heads, lines, licence } = files.get(path)!;
+    const item = show(card.id)!;
+    const source = item.sources[0];
     assert.deepEqual(source, { repo: "anthropics/rattle", commit: upstream, path, line: card.line, licence }, card.id);
-    assert.equal(names.get(source.line), card.name, card.id);
+    const head = heads.get(source.line);
+    assert.ok(head, card.id);
+    assert.equal(head.name, item.name, card.id);
+    assert.ok(lines[source.line - 1].split(/[\s:({\u2983]/u).includes(item.name), card.id);
+    if (item.kind === "rattle-private") {
+      assert.equal(item.statement, head.statement, card.id);
+      helpers++;
+    }
     passed++;
   }
+  record("helpers", { total: declarations.filter(c => c.kind === "rattle-private").length, passed: helpers });
   record("sources", { total: declarations.length, passed });
   console.log(passed, "pinned declaration links checked");
 });
