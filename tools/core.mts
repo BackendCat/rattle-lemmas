@@ -29,7 +29,7 @@ function header(source: string, path: string) {
 
 // Like rattle/reference/mounts, expose only the closure of the definitions
 // standalone AnTT needs. Copy the actual declarations, including equations.
-export function extractCore() {
+export function extractCore(directory = checkout) {
   const files = new Map<string, string>();
   const core = "Rattle/core/specs/";
   files.set("Lib.antt", "pub mod Rattle\npub mod RattleGenerated\n");
@@ -38,7 +38,7 @@ export function extractCore() {
 
   function extract(area: string, imports: string[], names: string[]) {
     const path = "rattle/library/core/specs/" + area + ".antt";
-    const source = readFileSync(join(checkout, path), "utf8");
+    const source = readFileSync(join(directory, path), "utf8");
     const lines = source.split("\n");
     const blocks = source.split("\n\n");
     const definitions = names.map(name => {
@@ -66,7 +66,7 @@ export function extractCore() {
 
   // Preserve Prelude-qualified statement names without mounting the compiler.
   const path = "rattle/logic/generated/src/Prelude.antt";
-  const source = readFileSync(join(checkout, path), "utf8");
+  const source = readFileSync(join(directory, path), "utf8");
   const exports = source.match(/^pub from (?:Prim\.Native\.Nat|native\.\w+|std\.\w+) use.*(?:\n .*)*/gm);
   if (!exports?.length) throw new Error("Missing Prelude exports");
   files.set("RattleGenerated/Lib.antt", "pub mod Prelude\n");

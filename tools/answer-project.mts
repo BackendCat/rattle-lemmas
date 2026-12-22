@@ -6,8 +6,8 @@ import { checkout, readJson, root } from "./paths.mts";
 
 // Crate specs refer to each other through Rattle.<crate>.specs. Preserve
 // those qualified names, even for references within the same crate.
-export function mountSpecs(directory: string, crates = ["core", "alloc", "std"]) {
-  const logic = join(checkout, "rattle/logic");
+export function mountSpecs(directory: string, crates = ["core", "alloc", "std"], directoryRoot = checkout) {
+  const logic = join(directoryRoot, "rattle/logic");
   const generated = join(logic, "generated");
   const config = readJson<{ mounts: Record<string, string> }>(join(generated, "antt-project.json"));
   const mounts = Object.fromEntries(Object.entries(config.mounts).map(([key, path]) => [key, resolve(generated, path)]));
@@ -20,7 +20,7 @@ export function mountSpecs(directory: string, crates = ["core", "alloc", "std"])
   for (const crate of crates) {
     const target = join(directory, "src", crate);
     writeFileSync(target + ".antt", "pub mod specs\n");
-    cpSync(join(checkout, "rattle/library", crate, "specs"), join(target, "specs"),
+    cpSync(join(directoryRoot, "rattle/library", crate, "specs"), join(target, "specs"),
       { recursive: true, dereference: true });
   }
   return project;

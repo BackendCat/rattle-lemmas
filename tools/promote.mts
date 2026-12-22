@@ -1,4 +1,4 @@
-import "./setup.mts";
+import { setupLibrary } from "./setup.mts";
 import { checkedAnswers } from "./answers.mts";
 import { copyFileSync, cpSync, existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -12,6 +12,8 @@ import { prepare, readWitness, select } from "./promotion.mts";
 import { readAllCards } from "./query.mts";
 import { readRetirements } from "./review.mts";
 import { checkedCards, verifyCard } from "./registry.mts";
+
+setupLibrary();
 
 const path = join(root, "data/queue.json");
 const queue = readJson<Queued[]>(path);

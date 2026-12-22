@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { readFileSync, statSync } from "node:fs";
+import { readFileSync, realpathSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,16 +15,24 @@ export function readJson<T>(path: string): T {
   }
 }
 
-export function verifyCheckout() {
+export function checkoutError(checkout: string) {
   const head = statSync(checkout, { throwIfNoEntry: false })?.isDirectory()
-    ? spawnSync("git", ["rev-parse", "HEAD"], { cwd: checkout, encoding: "utf8" }) : undefined;
+    ? spawnSync("git", ["rev-parse", "--show-toplevel", "HEAD"], { cwd: checkout, encoding: "utf8" }) : undefined;
   if (head?.error) throw head.error;
-  if (head?.status !== 0 || head.stdout.trim() !== upstream) {
-    throw new Error("Set RATTLE_UPSTREAM to a checkout of anthropics/rattle at " + upstream);
+  const [directory, revision] = head?.stdout.trim().split("\n") ?? [];
+  if (head?.status !== 0 || directory !== realpathSync(checkout)) return checkout + " is not a Rattle checkout.";
+  if (revision !== upstream) {
+    return checkout + " is at " + revision.slice(0, 7) + ". This version was checked with Rattle " +
+      upstream.slice(0, 7) + ". Check out that commit, or copy the module you need (docs/USING.md).";
   }
   const changes = execFileSync("git", ["diff", "--name-only", "HEAD", "--", "antt", "rattle/library", "rattle/logic"],
     { cwd: checkout, encoding: "utf8" });
   if (changes.trim()) {
-    throw new Error("Expected a clean upstream checkout at " + upstream);
+    return "Expected a clean Rattle checkout at " + upstream;
   }
+}
+
+export function verifyCheckout() {
+  const error = checkoutError(checkout);
+  if (error) throw new Error(error);
 }

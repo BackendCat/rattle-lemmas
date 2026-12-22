@@ -1,10 +1,12 @@
-import "./setup.mts";
+import { setupLibrary } from "./setup.mts";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { indexEcosystem } from "./index-ecosystem.mts";
 import { indexUpstream } from "./index-upstream.mts";
 import { root } from "./paths.mts";
 import { checkedCards } from "./registry.mts";
+
+setupLibrary();
 
 const { cards } = indexUpstream();
 const registry = checkedCards(cards, indexEcosystem(cards));

@@ -1,14 +1,14 @@
 // One file per card, in a different project. The only proof term is the
 // public name in the card's import. Never copy a definition or proof body.
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { mountSpecs } from "./answer-project.mts";
+import { prepareSpecs } from "./setup.mts";
 import type { indexUpstream } from "./index-upstream.mts";
 import { tokens, type Family, type Upstream } from "./card.ts";
 import { levelBinder, stripComments } from "./harvest.mts";
-import { checkout, readJson } from "./paths.mts";
+import { checkout } from "./paths.mts";
 
 // Universe parameters on declarations go before the colon in AnTT.
 export function alias(statement: string, name: string, rhs: string) {
@@ -70,17 +70,7 @@ type Inventory = ReturnType<typeof indexUpstream>;
 
 function mountConsumers(dir: string, projects: Inventory["projects"]) {
   const specs = join(dir, "Rattle");
-  const crates = readdirSync(join(checkout, "rattle/library")).filter(c => c !== "third_party");
-  const project = mountSpecs(specs, crates);
-  // The spec tree has dependencies beyond those of the answer projects.
-  const logic = join(checkout, "rattle/logic");
-  for (const path of ["checker", "floats", "linux/descriptors", "reordering"]) {
-    const directory = join(logic, path);
-    const config = readJson<{ name: string; mounts: Record<string, string> }>(join(directory, "antt-project.json"));
-    project.mounts[config.name] = directory;
-    for (const [name, relative] of Object.entries(config.mounts)) project.mounts[name] = join(directory, relative);
-  }
-  writeFileSync(join(specs, "antt-project.json"), JSON.stringify(project));
+  const project = prepareSpecs(specs, checkout);
   const mounts: Record<string, string> = { ...project.mounts, Rattle: specs };
   for (const p of projects) mounts[p.name] = join(checkout, p.mounts![p.name]);
   // reals_classical.Unique uses excluded middle. This allowance is confined
