@@ -49,10 +49,10 @@ function format(item: ReturnType<typeof fields> & { examples: string[]; renamedF
     ...(evidence?.application ? [] : examples.length ? examples.map(text => "\n" + text) : imports.map(line => "  " + line)),
     ...(instead ? ["  Use " + instead.id + " instead.", ...(instead.statement ? ["  " + instead.statement] : []),
       ...(instead.id.startsWith("tactic.") ? [] : instead.imports.map(line => "  " + line))] : []),
-    ...(related ? ["  Related proof: " + related] : []),
+    ...(related && "steps" in item ? ["  Related proof: " + related] : []),
     ...(evidence ? ["  Evidence from " + evidence.id + (evidence.warning ? ". " + evidence.warning : ""),
       ...(evidence.application ? ["  Checked application\n" + evidence.application] :
-        evidence.statement === statement ? [] : ["  " + (evidence.statement ?? "See the witness source.")])] : [])].join("\n");
+        !("steps" in item) || evidence.statement === statement ? [] : ["  " + (evidence.statement ?? "See the witness source.")])] : [])].join("\n");
 }
 
 function invalid(message: string, usage = false) {
@@ -130,6 +130,9 @@ export async function main([token, ...args]: string[]) {
     if (absent.length) console.log("None of these statements contains " + absent.map(word => JSON.stringify(word)).join(" or ") + ".\n");
   }
   console.log(results.map(format).join("\n\n"));
-  console.log("\nProject settings: " + shell("rattle-lemmas", "show", "--", results[0].evidence?.id ?? results[0].id));
+  const first = results[0];
+  const labelForShow = first.related ? "Related proof" : first.imports.length || first.instead ? "Project settings" : "Sources";
+  const id = first.related ?? first.evidence?.id ?? first.id;
+  console.log("\n" + labelForShow + ": " + shell("rattle-lemmas", "show", "--", id));
   console.log("Compare the premises with your goal, then run antt check.");
 }

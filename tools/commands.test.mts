@@ -39,3 +39,11 @@ test("Bash passes suggested ids as one literal argument after --", () => {
     assert.equal(run.stdout, (found ? "show" : "find") + "\n--\n" + id + "\n");
   }
 });
+
+test("a private family suggests a usable related proof and keeps the witness in show", () => {
+  const find = cli("find", "family.70").stdout;
+  assert.match(find, /Evidence from family\.70/);
+  assert.match(find, /Related proof: rattle-lemmas show -- tactic\.eight/);
+  assert.doesNotMatch(find, /Project settings|length xs/);
+  assert.match(cli("show", "family.70").stdout, /length xs/);
+});
