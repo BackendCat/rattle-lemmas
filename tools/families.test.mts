@@ -77,3 +77,18 @@ test("old JSON site listings require a clean output directory", t => {
   writeFileSync(join(dir, "api/v1/kind/tactic.json"), "{}");
   assert.throws(() => writeSite(dir, cards), /Old site listing .*tactic.json/);
 });
+
+test("resolved and link-only families put the selected witness first", () => {
+  const kinds = new Set<string>();
+  for (const card of cards) {
+    if (!("witness" in card) || !card.witness) continue;
+    const ordered = [...card.sources];
+    ordered.unshift(...ordered.splice(card.witness, 1));
+    const item = show(card.id)!;
+    const hit = search({ name: card.id }).results[0];
+    kinds.add(item.evidence ? "resolved" : "link-only");
+    assert.deepEqual(item.evidence?.sources ?? item.sources, ordered, card.id);
+    if (hit.evidence || hit.sources) assert.deepEqual(hit.evidence?.sources ?? hit.sources, ordered, card.id);
+  }
+  assert.equal(kinds.size, 2);
+});

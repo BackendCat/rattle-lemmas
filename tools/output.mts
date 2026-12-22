@@ -22,6 +22,7 @@ export function upstreamSource(card: Upstream): Source {
 
 function sources(card: Lemma | Answer) {
   const list: Source[] = card.sources.map(({ repo, commit, path, line, licence }) => ({ repo, commit, path, line, licence }));
+  if ("witness" in card && card.witness) list.unshift(...list.splice(card.witness, 1));
   if ("path" in card) list.unshift(upstreamSource(card));
   return list;
 }

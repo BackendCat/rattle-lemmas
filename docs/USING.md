@@ -67,7 +67,8 @@ containing that file. Paths are relative to it. Skip the clone if you
 already have that revision at `rattle/`. For another location, change
 the paths and the argument to `setup`. Review any project axioms.
 
-Text shows the primary source. JSON includes all sources and an
+Text shows the primary source. For a family, the selected witness comes
+first when available. JSON includes all sources and an
 `exampleSources` entry per example in order. Its `copiedFrom` identifies
 the original private declaration when present. A source's `licence` is
 `null` if unknown.
