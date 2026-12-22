@@ -7,7 +7,7 @@ import { cloneAndScan, scanTree, type Scan } from "./corpus.mts";
 import { discover, github, stamp, validateRepo, type Push } from "./github.mts";
 import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts";
 import { readIndex } from "./query.mts";
-import { answersPath, mergeHarvest, removeReviewed, reviewedAnswers } from "./review.mts";
+import { answersPath, mergeHarvest, removalsPath, removeReviewed, reviewedAnswers } from "./review.mts";
 import { initial, record, schedule, upgradeState, type State } from "./state.mts";
 
 const { values } = parseArgs({ options: {
@@ -40,6 +40,7 @@ if (values["review-remove"] !== undefined) {
   const remaining = removeReviewed(state, families(), reviewed, key);
   write(queue, prior.filter(r => r.fingerprint !== key), 2);
   write(answersPath, remaining, 2);
+  write(removalsPath, [...new Set([...readJson<string[]>(removalsPath), key])].sort(), 2);
   console.log("Removed reviewed answer", key);
   process.exit(0);
 }
@@ -128,7 +129,10 @@ for (let i = 0; i < batch.length; i += 2) {
 }
 const baseline = new Set(state.baseline);
 const found = families();
-const rows = mergeHarvest(prior, found.filter(row => !baseline.has(row.fingerprint)), reviewed, reads);
+const previous = process.env.HARVEST_PREVIOUS ? readJson<Queued[]>(process.env.HARVEST_PREVIOUS) : [];
+const proposed = mergeHarvest(prior, found.filter(row => !baseline.has(row.fingerprint)), reviewed, reads);
+const included = new Set(proposed.map(row => row.fingerprint));
+const rows = mergeHarvest(previous.filter(row => included.has(row.fingerprint)), proposed, reviewed, reads);
 const current = new Set(found.map(row => row.fingerprint));
 write(join(root, ".cache/missing-answers.json"), reviewed.filter(r => !current.has(r.fingerprint))
   .map(r => r.fingerprint), 2);

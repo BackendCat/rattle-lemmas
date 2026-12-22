@@ -5,11 +5,13 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  pull-requests: read
 concurrency: harvest
 jobs:
   scan:
     if: github.ref == 'refs/heads/main' && github.repository == 'BackendCat/rattle-lemmas'
     outputs:
+      head: ${{ steps.previous.outputs.head }}
       proposal: ${{ steps.proposal.outputs.artifact-id }}
     runs-on: ubuntu-24.04
     steps:
@@ -24,6 +26,22 @@ jobs:
           path: .cache/harvest.json
           key: harvest-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: harvest-v1-
+      - name: Read the open proposal at a fixed revision
+        id: previous
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(git ls-remote origin refs/heads/harvest/queue | cut -f1)
+          echo "head=$head" >> "$GITHUB_OUTPUT"
+          open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=BackendCat:harvest/queue" --jq '.[0].head.sha // empty')
+          if [[ -n "$open" ]]; then
+            test "$open" = "$head"
+            git fetch --depth=1 --no-tags origin "$head"
+            mkdir -p .cache/previous
+            git show "$head:data/queue.json" > .cache/previous/queue.json
+            git show "$head:data/answers.json" > .cache/previous/answers.json
+            echo "HARVEST_PREVIOUS=.cache/previous/queue.json" >> "$GITHUB_ENV"
+          fi
       - run: npm run harvest
         id: scan
         env:
@@ -43,6 +61,9 @@ jobs:
         with:
           path: .cache/harvest.json
           key: ${{ steps.backlog.outputs.cache-primary-key }}
+      - name: Reject unexplained removals from the open proposal
+        if: env.HARVEST_PREVIOUS != ''
+        run: npx tsx tools/check-proposal.mts
       - name: Check discovery only changed the queue and counts
         run: git diff --exit-code --stat HEAD -- . ':!data/queue.json' ':!data/harvest-summary.json'
       - name: Stage the checked proposal
@@ -80,14 +101,21 @@ jobs:
           path: ${{ runner.temp }}/proposal
       - name: Apply the two checked files
         run: cp "$RUNNER_TEMP/proposal/data/"{queue,harvest-summary}.json data/
-      - name: Open or update the harvest pull request
-        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
-        with:
-          branch: harvest/queue
-          base: main
-          add-paths: |
-            data/queue.json
-            data/harvest-summary.json
-          commit-message: Update the harvest queue
-          title: Update the harvest queue
-          body-path: ${{ runner.temp }}/proposal/harvest.md
+      - name: Open or update only the compared branch revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ needs.scan.outputs.head }}
+        run: |
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          branch=harvest/queue
+          title="Update the harvest queue"
+          body="$RUNNER_TEMP/proposal/harvest.md"
+          git add -- data/queue.json data/harvest-summary.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "$title"
+          git -c credential.helper='!gh auth git-credential' push --force-with-lease="refs/heads/$branch:$EXPECTED" origin "HEAD:refs/heads/$branch"
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=BackendCat:$branch" --jq '.[0].number // empty')
+          if [[ -n "$pr" ]]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/pulls/$pr" -f title="$title" -F body="@$body" --silent
+          else
+            gh pr create --base main --head "$branch" --title "$title" --body-file "$body"
+          fi

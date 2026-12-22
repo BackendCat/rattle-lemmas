@@ -4,7 +4,7 @@ import { join } from "node:path";
 import type { Queued } from "./candidates.mts";
 import { readJson, root } from "./paths.mts";
 import { initial, record, schedule } from "./state.mts";
-import { mergeHarvest, removeReviewed, reviewedAnswers } from "./review.mts";
+import { checkProposal, mergeHarvest, removeReviewed, reviewedAnswers } from "./review.mts";
 
 const reviewed = reviewedAnswers();
 const prior = readJson<Queued[]>(join(root, "data/queue.json"));
@@ -65,4 +65,13 @@ test("a successful read can withdraw text when the selected source loses its lic
   assert.equal(merged.statement, null);
   assert.deepEqual(merged.source, source);
   assert.ok(!merged.witnesses.includes(row.source));
+});
+
+test("an open proposal cannot lose a fingerprint without a matching reviewed removal", () => {
+  const [a, b] = reviewed;
+  assert.doesNotThrow(() => checkProposal([a, b], [b, a], [], []));
+  assert.throws(() => checkProposal([a, b], [a], [], []), new RegExp(b.fingerprint));
+  assert.throws(() => checkProposal([a, b], [a], [b], [a.fingerprint]), /unexplained/i);
+  assert.throws(() => checkProposal([a, b], [a], [], [b.fingerprint]), /unexplained/i);
+  assert.doesNotThrow(() => checkProposal([a, b], [a], [b], [b.fingerprint]));
 });

@@ -56,3 +56,13 @@ export function removeReviewed(state: State, found: Queued[], reviewed: Queued[]
   if (found.some(r => r.fingerprint === key)) throw new Error("Family still present");
   return reviewed.filter(r => r !== row);
 }
+
+export const removalsPath = join(root, "data/review-removals.json");
+
+export function checkProposal(previous: Queued[], next: Queued[], previousAnswers: Queued[], removals: string[]) {
+  const keys = new Set(next.map(row => row.fingerprint));
+  const allowed = new Set(previousAnswers.map(row => row.fingerprint).filter(key => removals.includes(key)));
+  const lost = previous.filter(row => !keys.has(row.fingerprint) && !allowed.has(row.fingerprint));
+  if (lost.length) throw new Error("Unexplained removals from open harvest PR: " +
+    lost.map(row => row.fingerprint).join(", "));
+}
