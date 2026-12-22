@@ -328,7 +328,7 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
     }
   }
 
-  return function query(input: Query): { cards: Hit[]; message?: string } {
+  return function query(input: Query): { cards: Hit[]; message?: string; absent?: string[] } {
     if (input.invalid) return { cards: [], message: "Paste only the AnTT goal." };
     const term = input.name?.trim();
     // Evidence records can be addressed directly without entering goal rankings.
@@ -414,9 +414,8 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
     const cards = [...hits.values()];
     if (requested && requested.size > 1) {
       const absent = [...requested.keys()].filter(word =>
-        !shown.some(entry => requested.get(word)?.has(entry)));
-      if (absent.length) return { cards, message: "None of these statements contains " +
-        absent.map(word => JSON.stringify(word)).join(" or ") + "." };
+        lexical(word) && !shown.some(entry => requested.get(word)?.has(entry)));
+      if (absent.length) return { cards, absent };
     }
     return { cards };
   };
@@ -427,13 +426,27 @@ export function createQuery(cards: Lemma[], sha256: Sha256, aliases: Record<stri
   return (input: Query) => search(input).cards;
 }
 
+function absenceMessage(absent: string[], results: ReturnType<typeof result>[]) {
+  const words = new Set<string>();
+  for (const hit of results) {
+    const text = [hit.statement, hit.instead?.statement, hit.evidence?.statement, ...hit.examples];
+    for (const word of tokens(text.join("\n"))) {
+      words.add(word);
+      for (const part of word.split(".")) words.add(part);
+    }
+  }
+  const missing = absent.filter(word => !words.has(word));
+  if (missing.length) return "None of these statements contains " +
+    missing.map(word => JSON.stringify(word)).join(" or ") + ".";
+}
+
 export function createSearch(cards: Lemma[], sha256: Sha256, release: Release, aliases: Record<string, string> = {}) {
   const search = ranker(cards, sha256, aliases);
   const resolve = createResolver(cards);
   return (input: Query) => {
-    const { cards, message } = search(input);
+    const { cards, message, absent } = search(input);
     const results = cards.map(hit => result(hit, input, resolve(hit)));
-    return searchOutput(release, input, results, message);
+    return searchOutput(release, input, results, absent ? absenceMessage(absent, results) : message);
   };
 }
 

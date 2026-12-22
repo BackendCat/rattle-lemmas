@@ -27,7 +27,8 @@ such as `std.Option.get` means that definition, including known re-exports.
 Use `get` to search across modules. Definition search checks the statement
 shown by `show`, including names like `std.Nat.zero`. Use goal search for
 specialized examples or for operators with their operands. For several
-terms, `message` lists any that occur in none of the displayed matches.
+terms, `message` can flag words missing from both resolved definitions
+and the displayed statements and examples. It skips numbers and operators.
 A successful search can include both results and this message.
 
 Use `--json` with `find` or `show` in scripts. Output is the same in a pipe

@@ -19,7 +19,7 @@ const criteria = [
   ["references", "Public statements list exactly the definitions resolved by AnTT", build],
   ["lookups", "Qualified and short definition queries return genuine matches", tests],
   ["complete", "Complete definition matches rank before partial matches", tests],
-  ["absence", "Absence advice agrees with the definitions in shown hits", tests],
+  ["absence", "Absence advice agrees with definitions and visible statements and examples", tests],
   ["planner", "Visible ids and names rank first", tests],
   ["diagnostics", "Checker excerpts and holes return the intended id in five (sample)", tests],
   ["sources", "Pinned source lines declare the name with a reviewed licence", build],

@@ -64,12 +64,19 @@ test("qualified and short definition searches return only statements using the t
 test("absence advice names exactly the terms missing from shown results", () => {
   const unknown = "MissingModule.never_used";
   const terms = [...expected.keys()];
-  const cases = terms.flatMap((name, i) => [[name, unknown], [name, terms[(i + 1) % terms.length]]]);
+  const cases = terms.flatMap((name, i) =>
+    [unknown, terms[(i + 1) % terms.length], "0", "1", "[]", "+", "\u2261"].map(other => [name, other]));
+  cases.push(["take", "xs"], ["length", "l"], ["reverse", "A"]);
   let passed = 0;
   for (const pair of cases) {
     const { results, message } = find(pair.join(" "));
     assert.ok(results.length, pair.join(" "));
-    const missing = pair.filter(term => !results.some(hit => expected.get(term)?.has(hit.id)));
+    const visible = results.flatMap(hit =>
+      [hit.statement, hit.instead?.statement, hit.evidence?.statement, ...hit.examples]).join("\n");
+    const words = visible.split(/[\s(){}\u2983\u2984,\[\]:]+/);
+    const missing = pair.filter(term => /\p{L}/u.test(short(term)) &&
+      !results.some(hit => expected.get(term)?.has(hit.id)) &&
+      !words.includes(term) && !visible.split(/[\s(){}\u2983\u2984,\[\]:.]+/).includes(term));
     assert.equal(message, missing.length ? "None of these statements contains " +
       missing.map(term => JSON.stringify(term)).join(" or ") + "." : undefined, pair.join(" "));
     passed++;
