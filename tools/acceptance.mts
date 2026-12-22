@@ -13,6 +13,7 @@ const criteria = [
   ["imports", "Printed imports accepted by AnTT", pack],
   ["examples", "Examples accepted by AnTT", pack],
   ["applications", "Family applications accepted by AnTT", pack],
+  ["visibility", "Public and private declarations agree with AnTT exports", build],
   ["statements", "Public upstream statements match declarations", build],
   ["registry", "Library statements match checked declarations", build],
   ["planner", "Visible ids and names rank first", tests],
