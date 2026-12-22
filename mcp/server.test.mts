@@ -178,7 +178,7 @@ test("promotion redirects the original unresolved id and retains its sources", a
   assert.ok(original && "witness" in original);
   delete original.registry;
   const sources = structuredClone(original.sources);
-  const template = cards.find(c => c.home === "registry" && c.family.startsWith("harvest."));
+  const template = cards.find(c => c.id === "elem.is_found");
   assert.ok(template && template.home === "registry");
   const promoted = { ...template, id: "prelude.cond-false", name: "cond-false", module: "rattle_lemmas.Prelude",
     family: "harvest." + original.fingerprint, fingerprint: original.fingerprint, names: original.names,
