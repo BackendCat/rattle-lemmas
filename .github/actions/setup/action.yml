@@ -1,12 +1,17 @@
 name: Set up checks
 description: Install Node dependencies and restore AnTT for the pinned Rattle checkout
+inputs:
+  cache:
+    description: Use npm and checker caches
+    default: 'true'
 runs:
   using: composite
   steps:
-    - uses: actions/setup-node@v7
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: 22
-        cache: npm
+        package-manager-cache: false
+        cache: ${{ inputs.cache == 'true' && 'npm' || '' }}
     - run: npm ci
       shell: bash
     - id: pin
@@ -16,14 +21,15 @@ runs:
         [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
         echo "revision=$revision" >> "$GITHUB_OUTPUT"
         echo "RATTLE_UPSTREAM=$GITHUB_WORKSPACE/.cache/rattle" >> "$GITHUB_ENV"
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         repository: anthropics/rattle
         ref: ${{ steps.pin.outputs.revision }}
         path: .cache/rattle
         fetch-depth: 1
         persist-credentials: false
-    - uses: actions/cache@v6
+    - if: inputs.cache == 'true'
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
       with:
         path: |
           .cache/rattle/antt/target/release/antt

@@ -12,7 +12,7 @@ jobs:
       sha256: ${{ steps.digest.outputs.sha256 }}
       artifact: ${{ steps.archive.outputs.artifact-id }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -22,6 +22,13 @@ jobs:
           version=$(node -p "require('./package.json').version")
           test "$GITHUB_REF_NAME" = "v$version"
       - uses: ./.github/actions/setup
+        with:
+          cache: 'false'
+      - name: Build both checkers from the pinned sources
+        working-directory: .cache/rattle/antt
+        run: |
+          test ! -e target
+          cargo build --locked --release --target-dir target -p antt -p antt-core
       - name: Check and retain the tested package
         env:
           PACK_TEST_OUTPUT: ${{ runner.temp }}/release.tgz
@@ -62,5 +69,6 @@ jobs:
         run: |
           node --version
           npm --version
+          [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
           printf '%s  release.tgz\n' "$EXPECTED" | sha256sum --check
           npm publish ./release.tgz --provenance --access public --ignore-scripts

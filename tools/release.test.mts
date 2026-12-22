@@ -1,0 +1,47 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test from "node:test";
+import { root } from "./paths.mts";
+
+const workflow = readFileSync(join(root, ".github/workflows/release.yml"), "utf8");
+const guide = readFileSync(join(root, "docs/RELEASING.md"), "utf8");
+
+test("release pins external actions and builds checkers in a fresh target", () => {
+  const setup = readFileSync(join(root, ".github/actions/setup/action.yml"), "utf8");
+  for (const [, action] of (workflow + setup).matchAll(/uses: (\S+)/g)) {
+    if (action !== "./.github/actions/setup") assert.match(action, /@[0-9a-f]{40}$/);
+  }
+  assert.match(workflow, /uses: .\/\.github\/actions\/setup\s+with:\s+cache: 'false'/);
+  assert.match(setup, /if: inputs.cache == 'true'\s+uses: actions\/cache@/);
+  assert.match(workflow, /test ! -e target\s+cargo build --locked --release --target-dir target -p antt -p antt-core/);
+  assert.match(workflow, /artifact-ids: \$\{\{ needs.check.outputs.artifact \}\}/);
+  assert.match(workflow, /EXPECTED: \$\{\{ needs.check.outputs.sha256 \}\}/);
+  assert.doesNotMatch(guide, /npm pack\b/);
+});
+
+test("both release commands check the file digest before passing the same archive to npm", t => {
+  const cwd = mkdtempSync(join(tmpdir(), "release-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const digest = createHash("sha256").update("tested").digest("hex");
+  for (const script of [workflow.split("run: |\n").at(-1)!, guide.split("```bash\n")[1].split("```")[0]]) {
+    for (const [bytes, expected, pass] of [["tested", digest, true], ["tampered", digest, false],
+      ["tested", "", false], ["tested", digest + "  release.tgz", false]] as const) {
+      writeFileSync(join(cwd, "release.tgz"), bytes);
+      const result = spawnSync("bash", ["-ec", `
+        npm() { echo "npm $*"; }
+        ${script}
+      `], { cwd, encoding: "utf8", input: expected + "\n", env: { PATH: "/usr/bin:/bin", EXPECTED: expected } });
+      if (pass) {
+        assert.equal(result.status, 0, result.stderr);
+        assert.match(result.stdout, /^npm publish \.\/release\.tgz .*--ignore-scripts/m);
+      } else {
+        assert.notEqual(result.status, 0);
+        assert.doesNotMatch(result.stdout, /npm publish/);
+      }
+    }
+  }
+});

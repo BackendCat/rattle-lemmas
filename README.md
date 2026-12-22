@@ -31,8 +31,11 @@ MCP server for agents, and a harvester that keeps it current.
 
 ## Ask first
 
-Requires Node 22 or newer. With the npm release, run search or start the
-stdio MCP server from any directory.
+Requires Node 22 or newer. Before publication, use the checkout commands
+below and open `docs/INDEX.md`, `docs/USING.md` and `AGENTS.md` locally.
+Versioned documentation links resolve once the matching tag exists.
+After npm publication, run search or start the stdio MCP server from any
+directory.
 
 ```sh
 npx -y rattle-lemmas@0.1.0 find length take

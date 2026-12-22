@@ -7,15 +7,29 @@ successful Release check before approving any deployment.
 
 ## First version
 
-Leave the publish job unapproved and cancel it after the check. Download the
-check's `release-<attempt>` artifact, unpack it and compare `sha256sum release.tgz`
-with the digest logged by that check. Alternatively, in a fresh checkout of
-the exact tag, run `npm ci` and `npm pack`, then use the resulting .tgz below.
-The owner creates the public package from the file with npm login and 2FA.
+The check builds both AnTT binaries from the pinned checkout with a fresh
+Cargo target and the npm and checker caches disabled. It installs and
+tests one archive, checks its bytes against the install lockfile, then
+records its file SHA-256 and uploads it as `release-<attempt>`.
 
-```sh
-npm login --registry=https://registry.npmjs.org
-npm publish ./release.tgz --access public --ignore-scripts --registry=https://registry.npmjs.org
+Leave publish unapproved and cancel the pending deployment after the check.
+Download the successful tag check's artifact for that attempt. Unpack the
+artifact in an empty directory and leave `release.tgz` intact. Get the
+64-character `sha256` value from the same check's digest step. If the file
+or digest is unavailable, repeat the check and use the new pair together.
+
+As the owner with 2FA, run this block in Bash in the download directory.
+Paste only the file digest at the prompt. A mismatch stops the release.
+
+```bash
+(
+  set -e
+  read -rp 'File SHA-256 from the tag check> ' EXPECTED
+  [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
+  printf '%s  release.tgz\n' "$EXPECTED" | sha256sum --check
+  npm login --registry=https://registry.npmjs.org
+  npm publish ./release.tgz --access public --ignore-scripts --registry=https://registry.npmjs.org
+)
 ```
 
 Do not rerun publish for this version.
@@ -29,6 +43,10 @@ environment to `npm-release`. Under Allowed actions enable direct
 `npm publish`. Staging alone is insufficient. Leave `npm dist-tag` disabled.
 No npm token is needed.
 
-Tag the next version and approve its checked deployment. The first successful
-trusted publish must occur within two days of configuration. Delete and
+Tag the next version and approve its checked deployment. Publish downloads
+by the successful check's artifact ID and verifies the file against the
+check's SHA-256 before handing it directly to npm with scripts disabled.
+
+The first successful trusted publish must occur within two days of
+configuration. Delete and
 recreate an expired configuration. See [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/).

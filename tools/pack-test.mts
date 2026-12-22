@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -25,7 +26,7 @@ try {
   execFileSync("npm", ["pack", "--pack-destination", cwd, "--loglevel=error"], { cwd: root, stdio: "inherit" });
   const [tarball] = readdirSync(cwd);
   writeFileSync(join(cwd, "package.json"), "{}\n");
-  execFileSync("npm", ["install", "--omit=dev", "--no-audit", "--no-fund", "--prefer-offline", join(cwd, tarball)],
+  execFileSync("npm", ["install", "--package-lock=true", "--omit=dev", "--no-audit", "--no-fund", "--prefer-offline", join(cwd, tarball)],
     { cwd, stdio: "inherit" });
 
   assert.ok(!existsSync(join(installed, "dist/stale.mjs")), "stale build output in package");
@@ -58,7 +59,11 @@ try {
   mkdirSync(join(cwd, "src"));
   writeFileSync(join(cwd, "src/Lib.antt"), guide.import + "\n");
   execFileSync(join(checkout, "antt/target/release/antt"), ["check", "--no-cache", "src"], { cwd, stdio: "inherit" });
-  if (process.env.PACK_TEST_OUTPUT) copyFileSync(join(cwd, tarball), process.env.PACK_TEST_OUTPUT);
+  const archive = readFileSync(join(cwd, tarball));
+  const lock = JSON.parse(readFileSync(join(cwd, "package-lock.json"), "utf8"));
+  assert.equal(lock.packages["node_modules/rattle-lemmas"].integrity,
+    "sha512-" + createHash("sha512").update(archive).digest("base64"), "archive differs from npm install");
+  if (process.env.PACK_TEST_OUTPUT) writeFileSync(process.env.PACK_TEST_OUTPUT, archive);
   console.log("Installed CLI and MCP tools passed");
 } finally {
   await client.close();
