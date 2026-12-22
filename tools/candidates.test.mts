@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { prepare, readWitness, select } from "./promotion.mts";
 import assert from "node:assert/strict";
@@ -16,7 +17,8 @@ function example(owner: string, licence: string | null, proof: string, variable 
     "fact " + variable + " = " + proof,
   ].join("\n")));
   assert.ok(typeof parsed !== "string");
-  return extract(parsed, { repo: owner + "/r", commit: "a".repeat(40), path: "Test.antt", licence })[0];
+  const commit = createHash("sha256").update(parsed.body).digest("hex");
+  return extract(parsed, { repo: owner + "/r", commit, path: "Test.antt", licence })[0];
 }
 
 test("distinct owners, definitions and proof texts matter, binder spelling does not", () => {
@@ -223,5 +225,17 @@ test("known evidence needs a permissive source and no current answer to enter pr
 
 test("two owners with one proof cannot qualify by changing a digest at a repeated location", () => {
   const a = example("a", "MIT", "refl"), b = example("b", "MIT", "refl");
-  assert.throws(() => group([a, example("A", "MIT", "grind"), b], []), /Duplicate source/);
+  const duplicate = { ...a, source: { ...a.source, repo: "A/r" } };
+  assert.throws(() => group([a, duplicate, b], []), /Duplicate source/);
+  assert.throws(() => group([a, { ...duplicate, proof: "e".repeat(64) }, b], []), /Conflicting/);
+});
+
+test("identical forks preserve attribution but supply just one proof body", () => {
+  const one = example("a", "MIT", "refl");
+  const fork = { ...one, source: { ...one.source, repo: "fork/r" } };
+  assert.deepEqual(group([one, fork], []), []);
+  assert.throws(() => group([one, { ...fork, proof: "f".repeat(64) }], []), /Conflicting/);
+  const [row] = group([one, fork, example("c", "MIT", "grind")], []);
+  assert.equal(row.witnesses.length, 2);
+  assert.equal(row.owners, 3);
 });

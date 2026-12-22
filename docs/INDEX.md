@@ -237,7 +237,10 @@ scan. The shortest permitted copy in that scan wins, then repository, path
 and line. A null statement stays withheld. Additional observations of an
 existing fingerprint, even singletons, append only a fingerprint and source
 to [data/harvest-witnesses.json](../data/harvest-witnesses.json). Identity
-uses repository, revision, path and line. These observations never change
+uses repository, revision, path and line. Forks keep separate source
+records. Copies at the same commit, path and line must agree on family,
+proof hash and normalized length and contribute only one proof body.
+These observations never change
 the queue snapshot, including its witnesses, licence, text or owner count.
 
 Additions and revivals trigger a count refresh and `npm run ci`. Before the

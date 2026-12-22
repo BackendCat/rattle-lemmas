@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { signature, type Lemma, type Recipe, type Source } from "./card.ts";
 import { clean, definitions, harvest, type Head } from "./harvest.mts";
-import { sourceLocation } from "./review.mts";
+import { checkLocations, sourceLocation } from "./review.mts";
 import { fileLicence, permissive } from "./licence.mts";
 
 export interface Candidate {
@@ -112,6 +112,7 @@ function compare(a: Candidate, b: Candidate) {
 }
 
 export function group(candidates: Candidate[], cards: Lemma[], baseline = new Set<string>()): Queued[] {
+  checkLocations(candidates);
   const links = new Map(cards.flatMap(c => "witness" in c ? [[c.fingerprint, c] as const] : []));
   const registry = new Set(cards.filter(c => c.home === "registry" && !("proof" in c)).map(c => c.fingerprint));
   const upstream = new Set(cards.filter(c => "path" in c).map(c => c.fingerprint));

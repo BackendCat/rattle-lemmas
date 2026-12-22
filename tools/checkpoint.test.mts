@@ -41,3 +41,17 @@ test("a scan cannot count conflicting locations, skipped files or more paths tha
   ]) assert.throws(() => check(changes));
   check({ candidates: [row, { ...row, source: { ...source, line: 2 } }] });
 });
+
+test("forks at one Git location must agree on the proof, length and family", () => {
+  const commit = "a".repeat(40);
+  const source = { repo: "one/r", commit, path: "Test.antt", line: 1, licence: "MIT" };
+  const row = { fingerprint: "c".repeat(64), statement: "fact", proof: "d".repeat(64), length: 3, source };
+  const scan = { pushed, commit, files: 1, skipped: [], candidates: [row] };
+  const check = (changes: object) => validateState({ ...initial(), seen: {
+    "one/r": scan, "two/r": { ...scan, candidates: [{ ...row, source: { ...source, repo: "two/r" }, ...changes }] },
+  } });
+  assert.equal(Object.keys(check({}).seen).length, 2);
+  for (const changes of [{ proof: "e".repeat(64) }, { length: 4 }, { fingerprint: "f".repeat(64) }]) {
+    assert.throws(() => check(changes), /Conflicting/);
+  }
+});

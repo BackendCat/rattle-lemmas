@@ -262,7 +262,7 @@ test("only an explicit complete local review can replace a withheld queue row", 
   const state = initial();
   const fingerprint = "f".repeat(64);
   const sources = ["a", "b"].map(owner => ({
-    repo: owner + "/repo", commit: "c".repeat(40), line: 1, path: "Test.antt", licence: "MIT",
+    repo: owner + "/repo", commit: owner.repeat(40), line: 1, path: "Test.antt", licence: "MIT",
   }));
   const row = { fingerprint, source: { ...sources[0], licence: null }, status: "link-only",
     statement: null, owners: 2, witnesses: sources.slice(1) };

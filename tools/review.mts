@@ -28,10 +28,33 @@ export function sourceLocation(source: Source) {
   return JSON.stringify([source.repo.toLowerCase(), source.commit, source.path, source.line]);
 }
 
+// Forks can supply separate attribution, but the bytes at a Git location
+// are fixed. Queue snapshots retain the fingerprint, not the proof digest.
+export function checkLocations(candidates: Candidate[], prior: Queued[] = [], saved: Witness[] = []) {
+  const locations = new Map<string, Witness | Candidate>();
+  function remember(row: Witness | Candidate) {
+    const { commit, path, line } = row.source;
+    const key = JSON.stringify([commit, path, line]);
+    const old = locations.get(key);
+    if (old && (old.fingerprint !== row.fingerprint || ("proof" in old && "proof" in row &&
+        (old.proof !== row.proof || old.length !== row.length)))) {
+      throw new Error("Conflicting harvest evidence at " + key);
+    }
+    locations.set(key, row);
+  }
+  for (const row of prior) {
+    remember(row);
+    for (const source of row.witnesses) remember({ fingerprint: row.fingerprint, source });
+  }
+  saved.forEach(remember);
+  candidates.forEach(remember);
+}
+
 // Queue rows are immutable snapshots. Additional locations never carry text
 // or change the owner count used to check a snapshot or reviewed answer.
 export function propose(prior: Queued[], saved: Witness[], found: Queued[], candidates: Candidate[],
   retirements: Retirement[] = [], confirmed = new Set<string>()) {
+  checkLocations(candidates, prior, saved);
   const retired = new Set(retirements.map(r => r.fingerprint));
   const revived = new Set<string>();
   const committed = new Set(prior.map(row => row.fingerprint));

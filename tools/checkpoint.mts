@@ -1,6 +1,6 @@
 import { z } from "zod/v4";
 import { validateRepo } from "./github.mts";
-import { sourceLocation } from "./review.mts";
+import { checkLocations, sourceLocation } from "./review.mts";
 import { permissive } from "./licence.mts";
 import { initial, upgradeState, type State } from "./state.mts";
 
@@ -70,5 +70,6 @@ export function validateState(input: unknown): State {
       throw new Error("Invalid harvest evidence");
     }
   }
+  checkLocations(Object.values(state.seen).flatMap(scan => scan.candidates));
   return state;
 }

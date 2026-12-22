@@ -57,3 +57,14 @@ test("local review needs complete reads including additional witness paths", () 
   state.seen[source.repo].skipped = [{ path: source.path, reason: "binary" }];
   assert.throws(() => requireComplete(state, row, saved), /complete/);
 });
+
+test("a new family cannot reassign a queued or additional source, even via a fork", () => {
+  const row = prior[0];
+  const fingerprint = "9".repeat(64);
+  const extra = { ...row.source, repo: "more/evidence", line: 7 };
+  for (const source of [row.source, row.witnesses[0], extra, { ...extra, repo: "fork/r" }]) {
+    const candidate = { source, fingerprint, proof: "c".repeat(64), length: 3, statement: "changed" };
+    assert.throws(() => propose([row], [{ fingerprint: row.fingerprint, source: extra }],
+      [{ ...row, fingerprint, source }], [candidate]), /Conflicting/);
+  }
+});

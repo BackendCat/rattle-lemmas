@@ -9,7 +9,7 @@ import { discover, github, stamp, validateRepo, type Push } from "./github.mts";
 import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts";
 import { promoted } from "./index-ecosystem.mts";
 import { readAllCards } from "./query.mts";
-import { propose, readRetirements, retirementsPath, requireComplete, reviewedAnswers, witnessesPath, type Witness } from "./review.mts";
+import { checkLocations, propose, readRetirements, retirementsPath, requireComplete, reviewedAnswers, witnessesPath, type Witness } from "./review.mts";
 import { failedRead, initial, record, reviewedBaseline, scanResult, schedule } from "./state.mts";
 
 const { values } = parseArgs({ options: {
@@ -56,6 +56,7 @@ if (key !== undefined) {
     throw new Error("Retiring a checked declaration needs a separate review");
   }
   if (retirements.some(r => r.fingerprint === key)) throw new Error("Family already retired");
+  checkLocations(candidates(), prior, saved);
   const scan = requireComplete(state, row, saved);
   if (retire) {
     if (candidates().some(c => c.fingerprint === key)) throw new Error("Family still present");
