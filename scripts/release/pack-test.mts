@@ -86,6 +86,7 @@ try {
 /** Returns the archives that `npm pack` wrote. The first one is installed. */
 function packAndInstall(): string[] {
   mkdirSync(join(ROOT, 'dist'), { recursive: true });
+  // The build has to remove what an earlier one left behind.
   writeFileSync(join(ROOT, 'dist/stale.mjs'), '');
   execFileSync('npm', ['pack', '--pack-destination', cwd, '--loglevel=error'], {
     cwd: ROOT,
@@ -195,6 +196,7 @@ function checkFinds() {
   const text = execFileSync(bin, ['find', SWAP_ID], { cwd: outside, encoding: 'utf8' });
   assert.ok(text.includes(importLine(SWAP_ID)));
 
+  // Reading the index leaves out the answers of retired families.
   const tactic = readAllCards().find((card) => card.id === 'tactic.and-right')!;
   if (readRetirements().some((row) => row.fingerprint === tactic.fingerprint)) {
     const reply = JSON.parse(attempt('find', '--json', tactic.id).stdout);
@@ -257,6 +259,7 @@ async function checkInstallSteps(guides: Map<string, Guide>): Promise<Guide> {
   assert.equal(install, `npm install rattle-lemmas@${version}`);
   assert.ok(clone.includes(UPSTREAM));
   assert.equal(setup, 'npx -y rattle-lemmas setup rattle');
+  // Stands in for the clone step, which would download the checkout again.
   symlinkSync(CHECKOUT, join(cwd, 'rattle'), 'dir');
   execFileSync('sh', ['-c', setup], { cwd });
   auditInstalled(cwd, guides);

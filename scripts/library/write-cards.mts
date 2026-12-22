@@ -1,3 +1,14 @@
+/**
+ * Writes a card to `data/cards` for every lemma in `src/`, after adding the re-exports of
+ * renamed lemmas to `src/` and having AnTT accept the library.
+ *
+ * @example
+ * ```sh
+ * npx tsx scripts/library/write-cards.mts
+ * ```
+ * @module
+ */
+
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../cli/paths.mts';
