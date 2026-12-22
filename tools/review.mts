@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import type { Candidate, Queued } from "./candidates.mts";
+import { permissive } from "./licence.mts";
 import { readJson, root } from "./paths.mts";
 import type { Source } from "./card.ts";
 import type { Scan } from "./corpus.mts";
@@ -24,8 +25,10 @@ function retainUnread(old: Queued, next: Queued, reads: Map<string, Scan>) {
     return (!scan || scan.skipped.some(file => file.path === source.path)) && !present.has(location(source));
   });
   if (!retained.length) return next;
+  const restricted = sources.some(s => s.repo.toLowerCase() === old.source.repo.toLowerCase() &&
+    s.path === old.source.path && !permissive.has(s.licence ?? ""));
   sources.push(...retained);
-  const selected = !next.statement && old.statement && retained.includes(old.source) ? old : next;
+  const selected = !next.statement && old.statement && !restricted && retained.includes(old.source) ? old : next;
   const owners = new Set(sources.map(s => s.repo.split("/")[0].toLowerCase())).size;
   return { ...next, owners, source: selected.source, statement: selected.statement,
     witnesses: sources.filter(s => s !== selected.source),

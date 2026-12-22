@@ -90,3 +90,14 @@ test("review evidence contains only changed families, locations, proof digests a
   assert.deepEqual(reviewEvidence([], [row], candidates.slice(1))[0].unavailable, [row.source]);
   assert.throws(() => reviewEvidence([], [row], [{ ...candidates[0], proof: "body" }]), /digest/);
 });
+
+test("later batches respect a cached restriction on a newer revision of the same file", () => {
+  const row = prior.find(r => r.statement)!;
+  const updated = { ...row.source, licence: "custom", commit: "b".repeat(40) };
+  const source = { ...row.witnesses[0], licence: null };
+  const changed: Queued = { ...row, source, witnesses: [updated], statement: null, status: "link-only" };
+  const [merged] = mergeHarvest([row], [changed], []);
+  assert.equal(merged.statement, null);
+  assert.equal(merged.status, "link-only");
+  assert.ok(merged.witnesses.includes(updated));
+});
