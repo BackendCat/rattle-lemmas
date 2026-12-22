@@ -132,6 +132,7 @@ interface Report {
     kernel_checked: boolean;
     counts: { with_holes: number; admitted_by_signature: number };
     leads_to: string[];
+    rests_on?: string[];
   }[];
 }
 
@@ -198,7 +199,7 @@ export function auditConsumers({ cards, named, projects }: Inventory, families?:
     // Exclude the entire affected set, then CI rechecks the filtered project.
     const bad = new Set(report.modules.filter(m => !accepted(m.verdict) || !m.kernel_checked ||
       m.counts.with_holes || m.counts.admitted_by_signature).map(m => m.name));
-    const modules = new Set(report.modules.map(m => m.name));
+    const modules = new Map(report.modules.map(m => [m.name, m]));
     let previous;
     do {
       previous = bad.size;
@@ -210,7 +211,12 @@ export function auditConsumers({ cards, named, projects }: Inventory, families?:
     const verified = new Set<Upstream>();
     for (const [name, card] of files) {
       const key = "Audit." + name;
-      if (!modules.has(key)) throw new Error("Missing consumer module for " + card.id);
+      const module = modules.get(key);
+      if (!module) throw new Error("Missing consumer module for " + card.id);
+      const project = projects.find(p => p.name === Object.keys(card.mount!)[0]);
+      if (module.rests_on?.some(axiom => !project?.axioms?.includes(axiom))) {
+        throw new Error("Unexpected assumption for " + card.id + ": " + module.rests_on.join(", "));
+      }
       if (bad.has(key) || !report.declared[key]?.includes("probe")) failed.push(card);
       else verified.add(card);
     }
