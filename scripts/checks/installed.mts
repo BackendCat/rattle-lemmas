@@ -1,10 +1,10 @@
-import assert from "node:assert/strict";
-import { join } from "node:path";
-import type { Recipe, Upstream } from "../../cli/catalog/card.mts";
-import { stripComments } from "../index/declarations.mts";
-import type { Guide } from "./parity.mts";
-import { readJson, root } from "../../cli/paths.mts";
-import type { Resolution } from "../../cli/search/rank.mts";
+import assert from 'node:assert/strict';
+import { join } from 'node:path';
+import type { Recipe, Upstream } from '../../cli/catalog/card.mts';
+import { readJson, root } from '../../cli/paths.mts';
+import type { Resolution } from '../../cli/search/rank.mts';
+import { stripComments } from '../index/declarations.mts';
+import type { Guide } from './parity.mts';
 
 export function statementProbe(card: Upstream, shown: Guide) {
   // A proof at any universe level also works at level zero. Require the
@@ -17,16 +17,16 @@ export function statementProbe(card: Upstream, shown: Guide) {
 export interface Snippet {
   id: string;
   text: string;
-  kind: "imports" | "examples" | "applications";
+  kind: 'imports' | 'examples' | 'applications';
   declaration?: string;
 }
 
-const recipes = readJson<Record<string, Recipe>>(join(root, "data/family-applications.json"));
+const recipes = readJson<Record<string, Recipe>>(join(root, 'data/family-applications.json'));
 
 function exampleName(recipe: Recipe) {
-  const imports = recipe.imports.join(" ").split(/[,\s]+/);
+  const imports = recipe.imports.join(' ').split(/[,\s]+/);
   let name = recipe.name;
-  while (imports.includes(name)) name += "-example";
+  while (imports.includes(name)) name += '-example';
   return name;
 }
 
@@ -35,32 +35,38 @@ export function snippets({ card, evidence, copy }: Resolution, shown: Guide) {
   const rows: Snippet[] = [];
   function checkImports(expected: string[], actual: string[], file?: string) {
     assert.deepEqual(actual, expected, id);
-    if (!expected.length) return;
-    const text = file ?? actual.join("\n");
-    const lines = stripComments(text).split("\n").map(line => line.trim());
+    if (expected.length === 0) return;
+    const text = file ?? actual.join('\n');
+    const lines = stripComments(text)
+      .split('\n')
+      .map((line) => line.trim());
     for (const line of expected) {
-      assert.ok(/^from .+ use .+/.test(line) && lines.includes(line), id + " missing " + line);
+      assert.ok(/^from .+ use .+/.test(line) && lines.includes(line), `${id} missing ${line}`);
     }
-    rows.push({ id, text, kind: "imports" });
+    rows.push({ id, text, kind: 'imports' });
   }
   checkImports(card.imports ?? [], shown.imports, shown.importFile);
   checkImports(copy?.imports ?? [], shown.instead?.imports ?? []);
 
-  const uses = "applications" in card ? card.applications ?? [] : [];
-  const examples = evidence ? [] : card.kind === "tactic" ? [card] : uses;
+  const uses = 'applications' in card ? (card.applications ?? []) : [];
+  const examples = evidence ? [] : card.kind === 'tactic' ? [card] : uses;
   assert.equal(shown.examples.length, examples.length, id);
   examples.forEach((recipe, i) => {
-    rows.push({ id, text: shown.examples[i], kind: "examples", declaration: exampleName(recipe) });
+    rows.push({ id, text: shown.examples[i], kind: 'examples', declaration: exampleName(recipe) });
   });
   if (evidence) {
-    const recipe = recipes[id] ?? uses.find(a => a.statement === evidence.statement);
+    const recipe = recipes[id] ?? uses.find((a) => a.statement === evidence.statement);
     const text = shown.evidence?.application;
-    assert.equal(!!text, !!recipe, id);
-    if (recipe && text) rows.push({ id, text, kind: "applications", declaration: exampleName(recipe) });
+    assert.equal(Boolean(text), Boolean(recipe), id);
+    if (recipe && text) {
+      rows.push({ id, text, kind: 'applications', declaration: exampleName(recipe) });
+    }
   }
   return rows;
 }
 
 export function checkDeclaration(row: Snippet, names: string[] = []) {
-  if (row.declaration) assert.ok(names.includes(row.declaration), row.id + " missing declaration " + row.declaration);
+  if (row.declaration) {
+    assert.ok(names.includes(row.declaration), `${row.id} missing declaration ${row.declaration}`);
+  }
 }

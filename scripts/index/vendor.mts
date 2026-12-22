@@ -1,7 +1,7 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { extractCore, vendor, verifyVendor } from "../../cli/setup/core.mts";
-import { verifyCheckout } from "../../cli/paths.mts";
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { verifyCheckout } from '../../cli/paths.mts';
+import { extractCore, vendor, verifyVendor } from '../../cli/setup/core.mts';
 
 verifyCheckout();
 const files = extractCore();

@@ -1,4 +1,4 @@
-import { depthChange } from "../query/syntax.mts";
+import { depthChange } from '../query/syntax.mts';
 
 const hole = /^(?:_|\?\d*)$/;
 const variable = /^(?:\$\d+|[\p{L}_][\p{L}\p{N}_'?-]*)$/u;
@@ -18,8 +18,8 @@ function skipTerm(words: string[], start: number, delimiter?: string) {
 // The candidate determines which occurrences are parameters. A free f can
 // match a literal f in one statement and a bound function in another.
 export function matcher(words: string[]) {
-  const holes = words.some(word => hole.test(word));
-  const flexible = words.map(word => variable.test(word) && word !== "Type");
+  const holes = words.some((word) => hole.test(word));
+  const flexible = words.map((word) => variable.test(word) && word !== 'Type');
   const repeated = new Set(words).size < words.length;
   return (candidate: string[], partial: boolean) => {
     if (!holes && words.length !== candidate.length) return false;
@@ -38,10 +38,10 @@ export function matcher(words: string[]) {
         j = skipTerm(candidate, j, delimiter);
         continue;
       }
-      if (target.startsWith("$")) {
-        if (!flexible[i] && !word.startsWith("$")) return false;
-        if (target.includes(".") || word.includes(".")) {
-          if (word.slice(word.indexOf(".")) !== target.slice(target.indexOf("."))) return false;
+      if (target.startsWith('$')) {
+        if (!flexible[i] && !word.startsWith('$')) return false;
+        if (target.includes('.') || word.includes('.')) {
+          if (word.slice(word.indexOf('.')) !== target.slice(target.indexOf('.'))) return false;
           specific = true;
         }
         if (!bindings.has(word)) {
@@ -52,7 +52,7 @@ export function matcher(words: string[]) {
         if (bindings.get(word) !== target) return false;
       } else {
         if (word !== target || bindings.has(word)) return false;
-        if (word !== "\u2261") specific = true;
+        if (word !== '\u2261') specific = true;
       }
       j++;
     }

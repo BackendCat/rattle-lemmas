@@ -1,10 +1,10 @@
-import { writeCounts } from "./counts.mts";
-import { setupLibrary } from "../../cli/setup/setup.mts";
-import { checkedAnswers } from "../library/answers.mts";
-import { indexRegistry } from "../library/registry.mts";
-import { writeIndex } from "./index-files.mts";
-import { indexEcosystem } from "./index-ecosystem.mts";
-import { indexUpstream } from "./index-upstream.mts";
+import { setupLibrary } from '../../cli/setup/setup.mts';
+import { checkedAnswers } from '../library/answers.mts';
+import { indexRegistry } from '../library/registry.mts';
+import { writeCounts } from './counts.mts';
+import { indexEcosystem } from './index-ecosystem.mts';
+import { writeIndex } from './index-files.mts';
+import { indexUpstream } from './index-upstream.mts';
 
 setupLibrary();
 

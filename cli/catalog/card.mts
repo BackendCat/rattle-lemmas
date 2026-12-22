@@ -1,6 +1,7 @@
-import { createHash } from "node:crypto";
-import { fingerprintInput, mentioned, normalize } from "../query/syntax.mts";
-export * from "../query/syntax.mts";
+import { createHash } from 'node:crypto';
+import { fingerprintInput, mentioned, normalize } from '../query/syntax.mts';
+
+export * from '../query/syntax.mts';
 
 export interface Source {
   repo: string;
@@ -56,18 +57,16 @@ interface Unavailable {
   mount?: never;
 }
 
-export type Upstream = Located & (
-  | ({ kind: "rattle" } & Importable)
-  | ({ kind: "rattle-private" } & Unavailable)
-);
+export type Upstream = Located &
+  (({ kind: 'rattle' } & Importable) | ({ kind: 'rattle-private' } & Unavailable));
 
 export type Family = Card & { witness: number | null; library?: string; demonstration?: string } & (
-  | ({ kind: "link-only" } & Unavailable)
-  | ({ kind: "rattle"; declaration: string } & Unavailable)
-  | ({ kind: "rattle-private"; declaration: string } & Unavailable)
-);
+    | ({ kind: 'link-only' } & Unavailable)
+    | ({ kind: 'rattle'; declaration: string } & Unavailable)
+    | ({ kind: 'rattle-private'; declaration: string } & Unavailable)
+  );
 export interface Registry extends Card, Importable {
-  kind: "rattle-lemmas";
+  kind: 'rattle-lemmas';
   statement: string;
   module: string;
   line: number;
@@ -91,13 +90,13 @@ interface CheckedGoal extends Card, Recipe {
 }
 
 export interface Tactic extends CheckedGoal {
-  kind: "tactic";
+  kind: 'tactic';
   target?: never;
   publicRoute?: never;
 }
 
 export interface Application extends CheckedGoal {
-  kind: "rattle" | "rattle-lemmas";
+  kind: 'rattle' | 'rattle-lemmas';
   target: string;
   publicRoute: Route;
 }
@@ -106,20 +105,23 @@ export type Answer = Tactic | Application;
 export type Lemma = Upstream | Family | Registry | Tactic;
 
 export function sha256(input: string): string {
-  return createHash("sha256").update(input).digest("hex");
+  return createHash('sha256').update(input).digest('hex');
 }
 
 export function fingerprint(statement: string, names?: string[]): string {
   return sha256(fingerprintInput(statement, names));
 }
 
-export function signature(statement: string, definitions?: ReadonlyMap<string, string>): Signature & { statement: string } {
-  const names = mentioned(normalize(statement)).map(name => definitions?.get(name) ?? name);
+export function signature(
+  statement: string,
+  definitions?: ReadonlyMap<string, string>,
+): Signature & { statement: string } {
+  const names = mentioned(normalize(statement)).map((name) => definitions?.get(name) ?? name);
   return { statement, names, fingerprint: fingerprint(statement, names) };
 }
 
 export function ownerCount(sources: Source[]): number {
-  return new Set(sources.map(s => s.repo.split("/")[0])).size;
+  return new Set(sources.map((s) => s.repo.split('/')[0])).size;
 }
 
 // Keep the natural module.name when it is unique. Private helpers can
@@ -130,9 +132,9 @@ export function disambiguate(cards: { id: string; fingerprint: string }[]) {
   const used = new Set(counts.keys());
   for (const card of cards) {
     if (counts.get(card.id) === 1) continue;
-    const base = card.id + "~" + card.fingerprint.slice(0, 10);
+    const base = `${card.id}~${card.fingerprint.slice(0, 10)}`;
     let id = base;
-    for (let i = 2; used.has(id); i++) id = base + "-" + i;
+    for (let i = 2; used.has(id); i++) id = `${base}-${i}`;
     card.id = id;
     used.add(id);
   }

@@ -1,18 +1,20 @@
-import { pastedGoal } from "./paste.mts";
-import { renamed } from "../catalog/renames.mts";
-import type { Application, Lemma } from "../catalog/card.mts";
-import { depthChange } from "./syntax.mts";
-import type { Query } from "../search/rank.mts";
+import type { Application, Lemma } from '../catalog/card.mts';
+import { renamed } from '../catalog/renames.mts';
+import type { Query } from '../search/rank.mts';
+import { pastedGoal } from './paste.mts';
+import { depthChange } from './syntax.mts';
 
 export const maxIdentifier = 256;
 
-export const modes = ["goal", "name", "uses"] as const;
+export const modes = ['goal', 'name', 'uses'] as const;
 export const maxDepth = 64;
 export const limit = 4096;
-export const missing = "Give a goal, a lemma name or definitions to search for.";
+export const missing = 'Give a goal, a lemma name or definitions to search for.';
 export function searchError(query: string) {
   if (!query.trim()) return missing;
-  if (query.length > limit) return `The query is ${query.length} characters long. The limit is ${limit}.`;
+  if (query.length > limit) {
+    return `The query is ${query.length} characters long. The limit is ${limit}.`;
+  }
   let depth = 0;
   for (const char of query) {
     depth = Math.max(0, depth + depthChange(char));
@@ -23,18 +25,23 @@ export function searchError(query: string) {
 // A comparison can be part of a declaration (e.g. a<b). Test exact
 // names before syntax, and require spaces around ambiguous operators.
 function looksLikeGoal(text: string) {
-  return /\u25cc/.test(text) || /^[A-Z][\p{L}\p{N}_]*\s/u.test(text) || /[\u2264\u2265<>][\p{L}\p{N}]/u.test(text) ||
-    /\([^)]*\)/.test(text) || /[\u2192\u2194\u2261\u2243:=]|->/.test(text) ||
-    /(?:^|\s)(?:[\p{Sm}&|!*+-]+|\u2237|\u00ac|\/\\|\\\/)(?:\s|$)/u.test(text);
+  return (
+    /\u25cc/.test(text) ||
+    /^[A-Z][\p{L}\p{N}_]*\s/u.test(text) ||
+    /[\u2264\u2265<>][\p{L}\p{N}]/u.test(text) ||
+    /\([^)]*\)/.test(text) ||
+    /[\u2192\u2194\u2261\u2243:=]|->/.test(text) ||
+    /(?:^|\s)(?:[\p{Sm}&|!*+-]+|\u2237|\u00ac|\/\\|\\\/)(?:\s|$)/u.test(text)
+  );
 }
 
 // A checked application names its example, not the declaration it uses.
 export function lookupKeys(card: Lemma | Application) {
   const keys = [card.name];
-  if ("module" in card) keys.push(card.module + "." + card.name);
-  if (!("proof" in card) && card.publicRoute) {
+  if ('module' in card) keys.push(`${card.module}.${card.name}`);
+  if (!('proof' in card) && card.publicRoute) {
     const { module, name } = card.publicRoute;
-    keys.push(name, module + "." + name);
+    keys.push(name, `${module}.${name}`);
   }
   return new Set(keys);
 }
@@ -44,17 +51,22 @@ export function createPlanner(cards: Lemma[]) {
   for (const card of cards) {
     exact.add(card.id);
     for (const key of lookupKeys(card)) exact.add(key);
-    if ("applications" in card) for (const goal of card.applications ?? []) exact.add(goal.name);
+    if ('applications' in card) for (const goal of card.applications ?? []) exact.add(goal.name);
   }
 
-  return function plan(query: string, as?: typeof modes[number]): Query {
+  return function plan(query: string, as?: (typeof modes)[number]): Query {
     const text = query.trim();
-    if (as === "name" || (!as && (exact.has(text) || renamed(text)))) return { name: text };
+    if (as === 'name' || (!as && (exact.has(text) || renamed(text)))) return { name: text };
     if (!as && /^--?\w+$/.test(text)) return { name: text };
-    if (as !== "uses") {
+    if (as !== 'uses') {
       const goal = pastedGoal(text);
       if (!goal) return { invalid: true };
-      if (as === "goal" || goal.statement !== text || looksLikeGoal(text) || /(?:^|\s)(?:_|\?\d*)(?:$|\s)/.test(text)) {
+      if (
+        as === 'goal' ||
+        goal.statement !== text ||
+        looksLikeGoal(text) ||
+        /(?:^|\s)(?:_|\?\d*)(?:$|\s)/.test(text)
+      ) {
         return goal;
       }
     }
