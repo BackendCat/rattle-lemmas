@@ -32,6 +32,8 @@ npx tsx tools/find.mts --statement '(a b : Bool) -> a && b = true -> b = true'
 
 The first result, `tactic.and-right`, suggests `grind`. Combine its
 `imports`, `statement`, `parameters` and `proof` in your AnTT module.
+In a standalone project, [mount `std` and enable `nat`](docs/INDEX.md#checked-proof-lines)
+for this use of `grind`.
 
 ```antt
 from std.Bool use ◌&&◌, Bool, true
