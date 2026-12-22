@@ -3,6 +3,8 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tools } from "../mcp/server.mts";
+import { checkImports } from "./check.mts";
+import { stripComments } from "./harvest.mts";
 import type { Lemma } from "./card.ts";
 import { createShow } from "./guide.mts";
 import { envelope, listing, result } from "./output.mts";
@@ -26,9 +28,12 @@ export function aliases(directory: string, write = false) {
     const path = join(directory, "src", area + ".antt");
     const text = readFileSync(path, "utf8");
     const line = "pub from rattle_lemmas." + target + " use " + name + " as " + old;
-    if (text.split("\n").includes(line)) continue;
-    assert.ok(write, "Missing alias " + line);
-    writeFileSync(path, text.replace(/^(?:--[^\n]*\n|\n)*/, header => header + line + "\n"));
+    const active = stripComments(text).split("\n").some(row => row.trim().replace(/\s+/g, " ") === line);
+    if (write && !active) {
+      writeFileSync(path, text.replace(/^(?:--[^\n]*\n|\n)*/, header => header + line + "\n"));
+    }
+    checkImports(["from rattle_lemmas." + area + " use " + old], directory);
+    assert.ok(write || active, "Wrong alias target, expected " + line);
   }
 }
 

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, readFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -58,10 +58,37 @@ test("an old import, implicit argument, hint, ruleset, search and address surviv
   assert.deepEqual(readJson(join(dir, "redirects.json")), { [slug(old)]: slug(card.id) });
   assert.deepEqual(readJson(join(dir, "api/v1/lemma/" + slug(card.id) + ".json")), show(card.id));
   write("src/Former.antt", "");
-  assert.throws(() => surface([card], dir), /Missing alias/);
+  assert.throws(() => surface([card], dir), /antt check/);
   renames.pop();
   assert.throws(() => compare(before, surface([card], dir), "0.2.0"), /Removed/);
   const retired = surface([card], dir);
   assert.throws(() => compare(after, retired, "0.2.1"), /Removed/);
   compare(after, retired, "0.3.0");
+});
+
+test("only a usable Powers re-export preserves the external import", t => {
+  const saved = renames.splice(0);
+  t.after(() => renames.splice(0, renames.length, ...saved));
+  const dir = mkdtempSync(join(tmpdir(), "powers-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  mkdirSync(join(dir, "src"));
+  const std = join(checkout, "antt/lib");
+  writeFileSync(join(dir, "antt-project.json"), JSON.stringify({ name: "rattle_lemmas",
+    mounts: { std, native: join(std, "native") }, "native-extensions": ["nat"] }));
+  writeFileSync(join(dir, "src/Lib.antt"), "pub mod Powers\npub mod Exponent\n");
+  writeFileSync(join(dir, "src/Exponent.antt"), [
+    "from Prim.Native.Nat use \u2115", "from std.Path use \u25cc\u2261\u25cc, refl",
+    "pub exp256 : (n : \u2115) \u2192 n \u2261 n", "exp256 n = refl", "",
+  ].join("\n"));
+  const path = join(dir, "src/Powers.antt");
+  const line = "pub from rattle_lemmas.Exponent use exp256 as pow256";
+  renames.push({ old: "rattle_lemmas.Powers.pow256", new: "rattle_lemmas.Exponent.exp256", version: "0.1.2" });
+  writeFileSync(path, "{-\n" + line + "\n-}\n");
+  assert.throws(() => aliases(dir), /antt check/);
+  aliases(dir, true);
+  const active = line + " -- explanation\n";
+  writeFileSync(path, active);
+  aliases(dir);
+  aliases(dir, true);
+  assert.equal(readFileSync(path, "utf8"), active);
 });
