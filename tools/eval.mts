@@ -69,8 +69,18 @@ function score(row: Snapshot) {
   return { id: row.id, target, hidden, result, rank, equivalent, first: answers[0]?.id ?? "(no result)" };
 }
 
-function evaluate(label: string, cases: Snapshot[], listMisses = true) {
+export const measurements: { label: string; first: number; five: number; total: number }[] = [];
+
+function measure(label: string, ranks: number[]) {
+  if (!ranks.length) throw new Error("No queries for " + label);
+  measurements.push({ label, first: ranks.filter(rank => rank === 1).length,
+    five: ranks.filter(rank => rank > 0 && rank <= 5).length, total: ranks.length });
+}
+
+function evaluate(label: string, cases: Snapshot[], listMisses = true, grouped?: string) {
   const results = cases.map(score);
+  measure(label, results.map(r => r.rank));
+  if (grouped) measure(grouped, results.map(r => r.result));
   const misses = results.filter(r => !r.target.imports?.[0] || r.rank !== 1);
   console.log(label);
   const copies = results.filter(r => r.hidden);
@@ -97,11 +107,12 @@ function evaluate(label: string, cases: Snapshot[], listMisses = true) {
 
 const holdout = secondOwners();
 const different = holdout.filter(w => w.statement !== rows.find(r => r.id === w.id)!.statement);
-evaluate("Second-owner holdout (same families)", holdout);
-evaluate("ASCII second-owner holdout", holdout.map(row => ({ ...row, statement: transliterate(row.statement!) })), false);
-evaluate("Second-owner subset with different text (misses listed above)", different, false);
-evaluate("Original permissive statement queries", rows.filter(r => r.statement !== null));
-evaluate("Link-only queries by names and fingerprint", rows.filter(r => r.statement === null));
+const original = rows.filter(r => r.statement !== null);
+evaluate("Original statements, separate targets", original, true, "Original statements, grouped imports");
+evaluate("Original definitions and fingerprint only", rows.filter(r => r.statement === null));
+evaluate("Second owner, Unicode", holdout);
+evaluate("Second owner, ASCII", holdout.map(row => ({ ...row, statement: transliterate(row.statement!) })), false);
+evaluate("Second owner with different text", different, false);
 
 // Applications share their declaration's search result. Report separately
 // whether the result selected that specific checked application.
@@ -125,6 +136,8 @@ function replay() {
       exact: hits.findIndex(hit => (hit.application ?? hit).fingerprint === fingerprint && hit.id === id) + 1,
     };
   });
+  measure("Replay of reviewed examples and promotions, supplying lemma", ranks.map(r => r.rank));
+  measure("Replay, exact goal selected", ranks.map(r => r.exact));
   console.log("Replay of indexed goals (" + ranks.length + " reviewed answers and promotions combined)");
   for (const k of [5, 1]) {
     console.log("Top-" + k, "target card", rate(ranks.filter(r => r.rank && r.rank <= k).length, ranks.length),
