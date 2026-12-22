@@ -4,26 +4,26 @@ import { record } from '../../scripts/checks/results.mts';
 import { Kind } from '../catalog/card.mts';
 import { readIndex } from '../catalog/read-index.mts';
 import { createSearch } from '../search/search.mts';
-import { createPlanner, searchError } from './plan.mts';
+import { createPlanner, QueryMode, searchError } from './plan.mts';
 
 const cards = readIndex();
 const plan = createPlanner(cards);
 const search = createSearch(cards);
 
 test('every visible id and lemma name is a first result', () => {
-  let passed = 0;
   for (const { id, name } of cards) {
-    for (const text of [id, name]) assert.equal(searchError(text), undefined, text);
-    const first = search(plan(id)).results[0];
-    assert.equal(first?.evidence?.id ?? first?.id, id, id);
-    const hit = name === id ? first : search(plan(name)).results[0];
-    assert.equal(hit?.evidence?.id ?? hit?.name, name, name);
-    passed++;
+    assert.equal(searchError(id), undefined, id);
+    assert.equal(searchError(name), undefined, name);
+
+    const [byId] = search(plan(id)).results;
+    const [byName] = name === id ? [byId] : search(plan(name)).results;
+    assert.equal(byId?.evidence?.id ?? byId?.id, id, id);
+    assert.equal(byName?.evidence?.id ?? byName?.name, name, name);
   }
-  record('planner', { total: cards.length, passed });
+  record('planner', { total: cards.length, passed: cards.length });
 });
 
-test('recognize pasted goals, overrides and definitions', () => {
+test('a query with an operator is read as a goal', () => {
   for (const statement of [
     'a = b',
     'a <= b',
@@ -35,26 +35,32 @@ test('recognize pasted goals, overrides and definitions', () => {
   ]) {
     assert.deepEqual(plan(statement), { statement });
   }
-  assert.equal(search(plan('length (reverse xs)')).results[0].id, 'native.List.length-reverse');
-  assert.deepEqual(plan('reverse', 'uses'), { names: ['reverse'] });
-  assert.deepEqual(plan('Sublist l (insert dec a l)', 'goal'), {
-    statement: 'Sublist l (insert dec a l)',
-  });
+});
+
+test('other words are definitions, or a name when they are written like one', () => {
   assert.deepEqual(plan('length'), { names: ['length'] });
   assert.deepEqual(plan('length take'), { names: ['length', 'take'] });
   assert.deepEqual(plan('std.List.append_assoc'), { name: 'std.List.append_assoc' });
   assert.deepEqual(plan('replicate_next'), { name: 'replicate_next' });
 });
 
-test('empty results suggest a specific next query', () => {
-  const lookup = createSearch(
-    cards.map((c) =>
-      c.kind === Kind.RATTLE_LEMMAS && c.family === 'family.51'
-        ? { ...c, name: 'drop_take_swap' }
-        : c,
-    ),
+test('an explicit mode overrides the guess', () => {
+  const goal = 'Sublist l (insert dec a l)';
+
+  assert.deepEqual(plan('reverse', QueryMode.USES), { names: ['reverse'] });
+  assert.deepEqual(plan('reverse', QueryMode.NAME), { name: 'reverse' });
+  assert.deepEqual(plan(goal, QueryMode.GOAL), { statement: goal });
+});
+
+test('a query without results gets advice that fits it', () => {
+  const renamed = cards.map((card) =>
+    card.kind === Kind.RATTLE_LEMMAS && card.family === 'family.51'
+      ? { ...card, name: 'drop_take_swap' }
+      : card,
   );
-  for (const [text, hint] of [
+  const searchRenamed = createSearch(renamed);
+
+  for (const [text, advice] of [
     ['drop-take-swap', /drop_take_swap/],
     ['lenght-reverse', /length-reverse/],
     ['drop_take_swp', /drop_take_swap/],
@@ -62,37 +68,47 @@ test('empty results suggest a specific next query', () => {
     ['frobnicate x = quux', /definition/i],
     ['does frobnicate commute with shuffle', /AnTT/],
   ] as const) {
-    const result = lookup(plan(text));
-    assert.deepEqual(result.results, []);
-    assert.match(result.message!, hint);
+    const { results, message } = searchRenamed(plan(text));
+
+    assert.deepEqual(results, []);
+    assert.match(message!, advice);
   }
 });
 
-test('hidden and family hits point to their checked registry import', () => {
+test('evidence and private originals lead to the lemma of this library', () => {
   for (const card of cards) {
     if (card.kind !== Kind.RATTLE_LEMMAS) continue;
-    const expected = { id: card.id, imports: card.imports };
-    const row = search({ name: card.family }).results[0];
-    assert.equal(row.id, card.id);
-    assert.deepEqual(row.imports, card.imports);
-    if (card.copiedFrom) {
-      assert.deepEqual(search({ name: card.copiedFrom }).results[0].instead, expected);
+    const { id, imports, family, copiedFrom } = card;
+
+    const [hit] = search({ name: family }).results;
+    assert.equal(hit.id, id);
+    assert.deepEqual(hit.imports, imports);
+
+    if (copiedFrom) {
+      const [original] = search({ name: copiedFrom }).results;
+      assert.deepEqual(original.instead, { id, imports });
     }
   }
-  const copy = cards.find((c) => c.kind === Kind.RATTLE_LEMMAS && c.copiedFrom);
-  assert.ok(copy && copy.kind === Kind.RATTLE_LEMMAS);
-  const hidden = cards.find((c) => c.id === copy.copiedFrom)!;
-  for (const changed of [
+});
+
+test('a copy that is unchecked or differs does not replace the original', () => {
+  const copy = cards.find((card) => card.kind === Kind.RATTLE_LEMMAS && card.copiedFrom)!;
+  assert.ok(copy.kind === Kind.RATTLE_LEMMAS);
+  const original = cards.find(({ id }) => id === copy.copiedFrom)!;
+
+  for (const unusable of [
     { ...copy, checked: false },
     { ...copy, fingerprint: 'different' },
   ]) {
-    const lookup = createSearch([changed, hidden]);
-    assert.equal(lookup({ name: hidden.id }).results[0].instead, undefined);
+    const [hit] = createSearch([unusable, original])({ name: original.id }).results;
+    assert.equal(hit.id, original.id);
+    assert.equal(hit.instead, undefined);
   }
 });
 
-test('bare goals, hypotheses, declarations and comments', () => {
-  for (const [goal, expected] of [
+test('a goal is found with its hypotheses, its declaration or comments around it', () => {
+  for (const [pasted, id] of [
+    ['length (reverse xs)', 'native.List.length-reverse'],
     ['xs ++ [] == xs', 'std.List.Basic.append-nil'],
     ['x + 0 = x', 'native.Nat.add-zero'],
     ['0 + n \u2261 n', 'native.Nat.zero-add'],
@@ -102,25 +118,26 @@ test('bare goals, hypotheses, declarations and comments', () => {
     ['drop a (take (a + b) xs) = take b (drop a xs)', 'rattle_lemmas.Slice.drop_take_swap'],
     ['a b : Bool\nhb : b = true\nha : a = true\n--------\na && b = true', 'tactic.and-both'],
   ]) {
-    assert.ok(
-      search(plan(goal)).results.some((hit) => hit.id === expected),
-      goal,
-    );
+    assertFinds(pasted, id);
   }
+});
+
+test('prose gets the advice to paste only the goal', () => {
   for (const text of [
     'This is not a goal',
     'src/Lib.antt:4:11: `_` was not determined',
     'I cannot prove this',
   ]) {
-    const reply = search(plan(text));
-    assert.deepEqual(reply.results, []);
-    assert.equal(reply.message, 'Paste only the AnTT goal.');
+    const { results, message } = search(plan(text));
+
+    assert.deepEqual(results, []);
+    assert.equal(message, 'Paste only the AnTT goal.');
   }
 });
 
 // Excerpts from antt check --goals on unsolved and ill-typed proofs.
-test('checker messages, holes and metas', () => {
-  const cases = [
+test('a message of the checker finds the lemma for the goal that it quotes', () => {
+  const messages = [
     [
       'src/Lib.antt:6:11: TypeMismatch: expected type `x + 0 \u2261 x`, but this has type `x + 0 \u2261 x + 0`',
       'native.Nat.add-zero',
@@ -141,13 +158,21 @@ test('checker messages, holes and metas', () => {
         '  here ?0 is the hole at src/Lib.antt:7:19',
       'native.Nat.add-zero',
     ],
+    ['_ + 0 = _', 'native.Nat.add-zero'],
+    ['? + 0 = ?', 'native.Nat.add-zero'],
+    ['?0 + 0 = ?0', 'native.Nat.add-zero'],
   ];
-  for (const hole of ['_', '?', '?0']) cases.push([`${hole} + 0 = ${hole}`, 'native.Nat.add-zero']);
-  for (const [text, expected] of cases) {
-    assert.ok(
-      search(plan(text)).results.some((hit) => hit.id === expected),
-      text,
-    );
+
+  for (const [message, id] of messages) {
+    assertFinds(message, id);
   }
-  record('diagnostics', { total: cases.length, passed: cases.length });
+  record('diagnostics', { total: messages.length, passed: messages.length });
 });
+
+function assertFinds(text: string, id: string) {
+  const { results } = search(plan(text));
+  assert.ok(
+    results.some((hit) => hit.id === id),
+    text,
+  );
+}

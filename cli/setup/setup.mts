@@ -1,3 +1,9 @@
+/**
+ * `rattle-lemmas setup`: connects this library to a Rattle checkout, so that its modules can be
+ * imported, and prints the mounts for the project that imports them.
+ * @module
+ */
+
 import {
   existsSync,
   mkdirSync,
@@ -8,79 +14,117 @@ import {
   symlinkSync,
   writeFileSync,
 } from 'node:fs';
-import { join, relative, resolve } from 'node:path';
-import { CHECKOUT, checkoutError, installedLibrary, ROOT, UPSTREAM } from '../paths.mts';
+import { join, relative } from 'node:path';
+import {
+  CHECKOUT,
+  checkoutError,
+  installedLibrary,
+  ROOT,
+  UPSTREAM,
+  verifyCheckout,
+} from '../paths.mts';
 import { extractCore, VENDOR_DIRECTORY, verifyVendor } from './core.mts';
+import {
+  GENERATED_EXTENSIONS,
+  GENERATED_PATH,
+  NAT_EXTENSIONS,
+  NATIVE_PATH,
+  PROJECT_FILE,
+  STD_PATH,
+} from './project.mts';
 import { prepareSpecs } from './specs.mts';
 
-export function setup(path = CHECKOUT, generated?: string, consumer = true) {
-  const error = checkoutError(path);
-  if (error) return error;
-  if (generated && !existsSync(join(generated, 'antt-project.json'))) {
+const CACHE = join(ROOT, '.cache');
+
+/** The parts of the core specs that generated projects replace with their own. */
+const VENDOR_LINE = /^(?:pub mod Vendor|use rattle_lemmas\.Vendor\.Rattle(?:Generated)?)\n/gm;
+
+/**
+ * Prepares the library and prints what to add to `antt-project.json`.
+ *
+ * @param path - A Rattle checkout.
+ * @param generated - The core specs of a project whose AnTT files Rattle generated.
+ * @returns What is wrong with the arguments, if anything.
+ */
+export function setup(path: string, generated?: string): string | undefined {
+  const problem = checkoutError(path);
+  if (problem) return problem;
+  if (generated && !existsSync(join(generated, PROJECT_FILE))) {
     return `${generated} is not a core specs project.`;
   }
-  const directory = realpathSync(path);
-  verifyVendor(VENDOR_DIRECTORY, extractCore(directory));
-  const cache = join(ROOT, '.cache');
-  mkdirSync(cache, { recursive: true });
-  const link = join(cache, 'upstream');
-  const temporary = `${link}.${process.pid}`;
-  symlinkSync(directory, temporary, 'dir');
-  renameSync(temporary, link);
 
-  if (!consumer) return;
-  prepareSpecs(join(cache, 'specs'), directory);
-  if (generated) prepareGenerated(cache, realpathSync(generated));
-  const fromHere = (path: string) => relative(process.cwd(), path) || '.';
-  const mounts = {
-    rattle_lemmas: installedLibrary() + (generated ? '/.cache/generated' : ''),
-    std: fromHere(resolve(path, 'antt/lib')),
-    native: fromHere(resolve(path, 'antt/lib/native')),
-    ...(generated && {
-      'Rattle.core.specs': fromHere(resolve(generated)),
-      RattleGenerated: fromHere(resolve(path, 'rattle/logic/generated')),
-    }),
-  };
-  console.log(`Rattle ${UPSTREAM}. Merge into antt-project.json`);
-  console.log(
-    JSON.stringify(
-      { mounts, 'native-extensions': generated ? ['nat', 'char', 'string'] : ['nat'] },
-      null,
-      2,
-    ),
-  );
-}
-
-export function setupLibrary() {
-  const error = setup(CHECKOUT, undefined, false);
-  if (error) throw new Error(error);
-}
-
-// Generated projects need the very same Ordering type as their core specs.
-// Prepare a second project using those mounts without changing tracked files.
-function prepareGenerated(cache: string, core: string) {
-  const directory = join(cache, 'generated');
-  const src = join(directory, 'src');
-  mkdirSync(src, { recursive: true });
-  for (const file of readdirSync(join(ROOT, 'src')).filter((f) => f.endsWith('.antt'))) {
-    const text = readFileSync(join(ROOT, 'src', file), 'utf8');
-    writeFileSync(
-      join(src, file),
-      text.replace(/^(?:pub mod Vendor|use rattle_lemmas\.Vendor\.Rattle(?:Generated)?)\n/gm, ''),
-    );
+  const checkout = realpathSync(path);
+  linkCheckout(checkout);
+  prepareSpecs(join(CACHE, 'specs'), checkout);
+  if (generated) {
+    prepareGenerated(realpathSync(generated));
   }
+
+  console.log(`Rattle ${UPSTREAM}. Merge into antt-project.json`);
+  console.log(JSON.stringify(projectSettings(path, generated), null, 2));
+  return undefined;
+}
+
+/** Prepares this checkout of the library for its own checks. */
+export function setupLibrary() {
+  verifyCheckout();
+  linkCheckout(realpathSync(CHECKOUT));
+}
+
+/** The project files of the library refer to Rattle as `.cache/upstream`. */
+function linkCheckout(checkout: string) {
+  verifyVendor(VENDOR_DIRECTORY, extractCore(checkout));
+
+  mkdirSync(CACHE, { recursive: true });
+  const link = join(CACHE, 'upstream');
+  // A rename replaces an existing link in one step.
+  const temporary = `${link}.${process.pid}`;
+  symlinkSync(checkout, temporary, 'dir');
+  renameSync(temporary, link);
+}
+
+/** The settings with paths relative to the current directory, where the user runs `setup`. */
+function projectSettings(checkout: string, generated: string | undefined) {
+  const fromHere = (path: string) => relative(process.cwd(), path) || '.';
+  const library = installedLibrary();
   const mounts = {
-    std: '../upstream/antt/lib',
-    native: '../upstream/antt/lib/native',
-    'Rattle.core.specs': core,
-    RattleGenerated: '../upstream/rattle/logic/generated',
+    rattle_lemmas: generated ? `${library}/.cache/generated` : library,
+    std: fromHere(join(checkout, STD_PATH)),
+    native: fromHere(join(checkout, NATIVE_PATH)),
   };
-  writeFileSync(
-    join(directory, 'antt-project.json'),
-    JSON.stringify({
-      name: 'rattle_lemmas',
-      mounts,
-      'native-extensions': ['nat', 'char', 'string'],
-    }),
-  );
+  if (!generated) return { mounts, 'native-extensions': NAT_EXTENSIONS };
+
+  const generatedMounts = {
+    'Rattle.core.specs': fromHere(generated),
+    RattleGenerated: fromHere(join(checkout, GENERATED_PATH)),
+  };
+  return { mounts: { ...mounts, ...generatedMounts }, 'native-extensions': GENERATED_EXTENSIONS };
+}
+
+/**
+ * Writes a second copy of the library for generated projects. Their lemmas have to use the very
+ * same `Ordering` type as the core specs of the project, not the one vendored here.
+ */
+function prepareGenerated(coreSpecs: string) {
+  const directory = join(CACHE, 'generated');
+  const target = join(directory, 'src');
+  mkdirSync(target, { recursive: true });
+
+  const source = join(ROOT, 'src');
+  for (const file of readdirSync(source).filter((name) => name.endsWith('.antt'))) {
+    const text = readFileSync(join(source, file), 'utf8');
+    writeFileSync(join(target, file), text.replace(VENDOR_LINE, ''));
+  }
+
+  const project = {
+    name: 'rattle_lemmas',
+    mounts: {
+      std: `../upstream/${STD_PATH}`,
+      native: `../upstream/${NATIVE_PATH}`,
+      'Rattle.core.specs': coreSpecs,
+      RattleGenerated: `../upstream/${GENERATED_PATH}`,
+    },
+    'native-extensions': GENERATED_EXTENSIONS,
+  };
+  writeFileSync(join(directory, PROJECT_FILE), JSON.stringify(project));
 }

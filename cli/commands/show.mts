@@ -16,7 +16,8 @@ export function show({ words, json }: Options) {
   if (words.length !== 1 || !isId(id)) throw new UsageError(INVALID_ID);
 
   const cards = readIndex();
-  const guide = installedShow(cards)(id);
+  const showGuide = installedShow(cards);
+  const guide = showGuide(id);
   if (!guide) throw new UsageError(unknownId(id, createSearch(cards)));
   console.log(json ? JSON.stringify(guide) : [guideText(guide), ...directions(guide)].join('\n'));
 }

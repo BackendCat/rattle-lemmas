@@ -19,6 +19,7 @@ import {
   createPlanner,
   INVALID_ID,
   isId,
+  isMode,
   MAX_ID_LENGTH,
   MAX_QUERY_LENGTH,
   MISSING_QUERY,
@@ -31,6 +32,7 @@ import { createSearch } from '../search/search.mts';
 import { type Guide, installedShow, unknownId } from '../show/show.mts';
 
 export const ToolName = { FIND: 'find_lemma', SHOW: 'show_lemma' } as const;
+export type ToolName = (typeof ToolName)[keyof typeof ToolName];
 
 export const TOOLS: Tool[] = [
   {
@@ -82,6 +84,7 @@ export const TOOLS: Tool[] = [
 export async function serve() {
   const cards = readIndex();
   const callTool = createToolCalls(cards);
+
   const server = new Server(
     { name: 'rattle-lemmas', version: RELEASE.version },
     { capabilities: { tools: {} } },
@@ -105,9 +108,8 @@ function createToolCalls(cards: Lemma[]) {
     if (typeof query !== 'string') return failure(MISSING_QUERY);
     const problem = searchError(query);
     if (problem) return failure(problem);
-    const mode = MODES.find((known) => known === as);
-    if (as !== undefined && !mode) return failure(UNKNOWN_MODE);
-    return answer(search(plan(query, mode)));
+    if (as !== undefined && !isMode(as)) return failure(UNKNOWN_MODE);
+    return answer(search(plan(query, as)));
   }
 
   function showLemma({ id }: Arguments) {
@@ -117,13 +119,26 @@ function createToolCalls(cards: Lemma[]) {
   }
 
   return (name: string, args: Arguments): CallToolResult => {
-    const tool = TOOLS.find((known) => known.name === name);
-    if (!tool) return failure(`Unknown tool ${name}.`);
-    const accepted = tool.inputSchema.properties ?? {};
-    const extra = Object.keys(args).find((key) => !Object.hasOwn(accepted, key));
+    const extra = unknownArgument(name, args);
     if (extra) return failure(`Unknown option --${extra}.`);
-    return name === ToolName.SHOW ? showLemma(args) : findLemma(args);
+
+    switch (name) {
+      case ToolName.FIND:
+        return findLemma(args);
+      case ToolName.SHOW:
+        return showLemma(args);
+      default:
+        return failure(`Unknown tool ${name}.`);
+    }
   };
+}
+
+function unknownArgument(name: string, args: Arguments): string | undefined {
+  const tool = TOOLS.find((known) => known.name === name);
+  if (!tool) return undefined;
+
+  const accepted = tool.inputSchema.properties ?? {};
+  return Object.keys(args).find((key) => !Object.hasOwn(accepted, key));
 }
 
 function answer(reply: SearchReply | Guide): CallToolResult {

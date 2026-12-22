@@ -4,19 +4,15 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { ROOT } from './paths.mts';
 
-test('checkout defaults to this clone and honors the explicit override', () => {
-  const resolveCheckout = (override?: string) =>
-    execFileSync(
-      process.execPath,
-      [
-        '--import',
-        'tsx',
-        '--input-type=module',
-        '-e',
-        "import { checkout } from './cli/paths.mts'; console.log(checkout)",
-      ],
-      { cwd: ROOT, encoding: 'utf8', env: { ...process.env, RATTLE_UPSTREAM: override } },
-    ).trim();
-  assert.equal(resolveCheckout(), join(ROOT, '.cache/rattle'));
-  assert.equal(resolveCheckout('alternate'), join(ROOT, 'alternate'));
+test('the checkout is in this clone unless RATTLE_UPSTREAM says otherwise', () => {
+  assert.equal(checkoutWith(undefined), join(ROOT, '.cache/rattle'));
+  assert.equal(checkoutWith('alternate'), join(ROOT, 'alternate'));
 });
+
+/** The path is read once at startup, so each value needs its own process. */
+function checkoutWith(override: string | undefined): string {
+  const script = "import { CHECKOUT } from './cli/paths.mts'; console.log(CHECKOUT)";
+  const args = ['--import', 'tsx', '--input-type=module', '-e', script];
+  const env = { ...process.env, RATTLE_UPSTREAM: override };
+  return execFileSync(process.execPath, args, { cwd: ROOT, encoding: 'utf8', env }).trim();
+}

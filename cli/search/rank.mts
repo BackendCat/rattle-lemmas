@@ -39,7 +39,7 @@ export interface Query {
   readonly statement?: string | undefined;
 
   /** Other readings of the same goal, where an unused hypothesis is an implicit parameter. */
-  readonly parameters?: readonly string[] | undefined;
+  readonly alternatives?: readonly string[] | undefined;
 
   /** Definitions that the lemma has to mention. */
   readonly names?: readonly string[] | undefined;
@@ -55,7 +55,7 @@ export interface Query {
 export type Hit = Lemma & { application?: Application; match: Match };
 
 export interface Ranking {
-  readonly cards: Hit[];
+  readonly hits: Hit[];
 
   /** Advice for a query without hits. */
   readonly message?: string;
@@ -79,26 +79,22 @@ export interface SearchIndex {
   readonly sha256: Sha256;
 }
 
-export function createQuery(cards: Lemma[], sha256: Sha256, aliases?: Record<string, string>) {
-  const rankCards = createRanking(cards, sha256, aliases);
-  return (query: Query) => rankCards(query).cards;
-}
-
+/** @param reexports - The original name of each definition that has a second one. */
 export function createRanking(
   cards: Lemma[],
   sha256: Sha256,
-  aliases: Readonly<Record<string, string>> = {},
+  reexports: Readonly<Record<string, string>> = {},
 ): (query: Query) => Ranking {
-  const origin: Origin = (name) => (Object.hasOwn(aliases, name) ? aliases[name] : name);
+  const origin: Origin = (name) => (Object.hasOwn(reexports, name) ? reexports[name] : name);
   const declarations = declarationsOf(cards);
-  const vocabulary = createVocabulary(declarations, Object.keys(aliases), origin);
+  const vocabulary = createVocabulary(declarations, Object.keys(reexports), origin);
   const entries = createEntries(declarations, vocabulary, origin);
 
   const index: SearchIndex = {
     entries,
     byId: new Map(cards.map((card) => [card.id, card])),
     byName: createNameLookup(entries),
-    usersOf: createDefinitionLookup(entries, aliases),
+    usersOf: createDefinitionLookup(entries, reexports),
     candidatesFor: createGoalLookup(entries),
     vocabulary,
     origin,
@@ -108,12 +104,12 @@ export function createRanking(
 }
 
 function rank(index: SearchIndex, query: Query): Ranking {
-  if (query.invalid) return { cards: [], message: 'Paste only the AnTT goal.' };
+  if (query.invalid) return { hits: [], message: 'Paste only the AnTT goal.' };
 
   // Evidence has ids too, although it never takes part in the ranking.
   const id = query.name?.trim() ?? '';
   const card = index.byId.get(renamed(id)?.new ?? id);
-  if (card) return { cards: [{ ...card, match: Match.EXACT }] };
+  if (card) return { hits: [{ ...card, match: Match.EXACT }] };
 
   const target = createTarget(index, query);
   const words = listedDefinitions(query);
@@ -124,10 +120,10 @@ function rank(index: SearchIndex, query: Query): Ranking {
     const alternative = rankAlternatives(index, query);
     if (alternative) return alternative;
   }
-  if (best.length === 0) return { cards: [], message: adviceForMiss(index, query) };
+  if (best.length === 0) return { hits: [], message: adviceForMiss(index, query) };
 
   const shown = best.map(({ entry }) => entry);
-  return { cards: best.map(toHit), absent: unusedWords(words ?? [], shown, index.usersOf) };
+  return { hits: best.map(toHit), absent: unusedWords(words ?? [], shown, index.usersOf) };
 }
 
 /** The words of a query that lists definitions and nothing else. */
@@ -200,16 +196,18 @@ function keepBest(comparisons: readonly Comparison[], target: SearchTarget): Com
   const best = new Map<string, Comparison>();
   for (const { comparison } of ranked) {
     const { id } = comparison.entry.declaration;
-    if (!best.has(id)) best.set(id, comparison);
+    if (!best.has(id)) {
+      best.set(id, comparison);
+    }
     if (best.size === MAX_HITS) break;
   }
   return [...best.values()];
 }
 
-function rankAlternatives(index: SearchIndex, { parameters = [] }: Query): Ranking | undefined {
-  for (const statement of parameters) {
+function rankAlternatives(index: SearchIndex, { alternatives = [] }: Query): Ranking | undefined {
+  for (const statement of alternatives) {
     const ranking = rank(index, { statement });
-    const [first] = ranking.cards;
+    const [first] = ranking.hits;
     if (first && first.match !== Match.NAMES) return ranking;
   }
   return undefined;

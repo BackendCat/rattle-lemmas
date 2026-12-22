@@ -4,6 +4,7 @@
  * @module
  */
 
+import type { Closeness } from './closeness.mts';
 import type { Entry } from './entries.mts';
 import type { Match } from './match.mts';
 import type { SearchTarget } from './target.mts';
@@ -13,8 +14,7 @@ export interface Comparison {
   readonly entry: Entry;
   readonly match: Match;
 
-  /** A `Closeness`, for a pasted goal. */
-  readonly closeness: number;
+  readonly closeness: Closeness;
 
   /** The share of common vocabulary, from 0 to 1. */
   readonly similarity: number;
@@ -28,22 +28,23 @@ export function scoresOf(comparison: Comparison, target: SearchTarget): number[]
   const { entry, closeness, similarity, usesAll } = comparison;
   const { name, shape } = target;
   const hasSameStatement = target.fingerprint === entry.card.fingerprint;
-  const hasSameConclusion = shape !== undefined && shape.conclusion === entry.shape?.conclusion;
+  const hasSameConclusion =
+    shape !== undefined && shape.conclusionPattern === entry.shape?.conclusionPattern;
 
   return [
-    Number(hasSameStatement),
+    hasSameStatement ? 1 : 0,
     // An example or a re-export can answer to the same name.
-    Number(entry.declaration.name === name),
+    entry.declaration.name === name ? 1 : 0,
     closeness,
-    Number(usesAll),
+    usesAll ? 1 : 0,
     // Explicit modules tell apart definitions with the same short name.
     target.hasNames ? overlap(target.definitions, entry.definitions) : 0,
     similarity,
     // The requested fact can also occur as a mere premise of another lemma.
-    Number(hasSameConclusion),
+    hasSameConclusion ? 1 : 0,
     // Several proofs can state one fact, and only some of them can be imported.
-    Number(entry.card.imports !== undefined),
-    overlap(shape?.types, entry.shape?.types),
+    entry.card.imports ? 1 : 0,
+    overlap(shape?.allNames, entry.shape?.allNames),
     namespaceRank(entry.qualifiedName),
     // The shorter name is the closer completion of a partial one.
     name ? -entry.qualifiedName.length : 0,

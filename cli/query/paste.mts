@@ -43,10 +43,13 @@ export function readGoal(pasted: string): Query {
 /** AnTT comments run to the end of the line or nest between braces. */
 function withoutComments(text: string) {
   let depth = 0;
-  let result = '';
+  let code = '';
   for (let i = 0; i < text.length; i++) {
     if (!depth && text.startsWith('---', i)) {
-      while (text[i] === '-') result += text[i++];
+      // A longer run of dashes is the rule above a conclusion.
+      while (text[i] === '-') {
+        code += text[i++];
+      }
       i--;
     } else if (text.startsWith('{-', i)) {
       depth++;
@@ -54,19 +57,23 @@ function withoutComments(text: string) {
     } else if (depth && text.startsWith('-}', i)) {
       depth--;
       i++;
-      if (!depth) result += ' ';
+      if (!depth) {
+        code += ' ';
+      }
     } else if (!depth && text.startsWith('--', i)) {
-      while (i + 1 < text.length && text[i + 1] !== '\n') i++;
+      while (i + 1 < text.length && text[i + 1] !== '\n') {
+        i++;
+      }
     } else if (!depth) {
-      result += text[i];
+      code += text[i];
     }
   }
-  return result.trim();
+  return code.trim();
 }
 
 /** Reads one hypothesis from each line before `start` and the conclusion from the rest. */
 function readDisplay(lines: readonly string[], start: number): Query {
-  const goal = readConclusion(lines.slice(start).join(' '));
+  const conclusion = readConclusion(lines.slice(start).join(' '));
   const hypotheses = lines.slice(0, start).flatMap((line, i) => {
     const isTitle = /^(?:.*:\d+:\d+: )?goal \?\d* in `/.test(line);
     return isTitle ? [] : [readHypothesis(line, lines.slice(i + 1).join(' '))];
@@ -74,7 +81,7 @@ function readDisplay(lines: readonly string[], start: number): Query {
 
   const premises = hypotheses.map(({ premise }) => premise);
   const binders = hypotheses.map(({ binder }) => binder);
-  const signature = (parts: readonly string[]) => [...parts, goal].join(` ${ARROW} `);
+  const signature = (parts: readonly string[]) => [...parts, conclusion].join(` ${ARROW} `);
   const statement = signature(premises);
 
   // An unnamed instance often precedes the variables it constrains, so everything up to the
@@ -83,7 +90,7 @@ function readDisplay(lines: readonly string[], start: number): Query {
   const mixed = signature([...binders.slice(0, variables), ...premises.slice(variables)]);
   const readings = new Set([mixed, signature(binders)]);
   readings.delete(statement);
-  return readings.size > 0 ? { statement, parameters: [...readings] } : { statement };
+  return readings.size > 0 ? { statement, alternatives: [...readings] } : { statement };
 }
 
 interface Hypothesis {
@@ -127,7 +134,7 @@ function isProse(text: string): boolean {
 /** The type of a declaration, or the statement itself, without the proof below it. */
 function readDeclaration(text: string): string {
   const declaration = /^([\p{L}_][\p{L}\p{N}_?.'-]*)\s*:(?!:)\s*([\s\S]+)/u.exec(text);
-  const [, name, type] = declaration ?? [undefined, undefined, text];
+  const [, name, type = text] = declaration ?? [];
   const lines = type.split('\n');
   const proof = lines.findIndex((line, i) => i > 0 && startsProof(line, lines[i - 1], name));
   return proof < 0 ? type : lines.slice(0, proof).join('\n').trim();

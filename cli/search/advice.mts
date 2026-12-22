@@ -27,8 +27,9 @@ export function adviceForMiss(index: SearchIndex, query: Query): string {
   const onlyName = names?.length === 1 ? names[0] : undefined;
   const word = query.name ?? onlyName;
   const text = statement ?? word;
-  if (word && names && !isDefinitionName(word)) return OPERATOR_ADVICE;
-  if (text && !/[\p{L}\p{N}]/u.test(text)) return OPERATOR_ADVICE;
+  const isOperator = word && names && !isDefinitionName(word);
+  const isOnlySigns = text && !/[\p{L}\p{N}]/u.test(text);
+  if (isOperator || isOnlySigns) return OPERATOR_ADVICE;
 
   if (statement) return GOAL_ADVICE;
   if (!word) return 'Try fewer definition names or paste the AnTT goal.';
@@ -53,10 +54,12 @@ function spellingAdvice(index: SearchIndex, word: string): string {
 function closestNames({ byName, byId }: SearchIndex, word: string): string[] {
   if (word.length < MIN_SUGGESTION_LENGTH) return [];
 
-  const wanted = foldCase(word);
+  const folded = foldCase(word);
   const closest = new Set<string>();
   for (const name of [...byName.keys(), ...byId.keys()]) {
-    if (isOneEditAway(wanted, foldCase(name))) closest.add(name);
+    if (isOneEditAway(folded, foldCase(name))) {
+      closest.add(name);
+    }
     if (closest.size === MAX_SUGGESTIONS) break;
   }
 
@@ -74,7 +77,9 @@ function isOneEditAway(left: string, right: string): boolean {
   if (Math.abs(left.length - right.length) > 1) return false;
 
   let start = 0;
-  while (start < left.length && left[start] === right[start]) start++;
+  while (start < left.length && left[start] === right[start]) {
+    start++;
+  }
   const [a, b] = [left.slice(start), right.slice(start)];
 
   const isAdded = a === b.slice(1);

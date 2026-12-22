@@ -6,6 +6,7 @@
 
 import { lookupKeys } from '../query/plan.mts';
 import { spelling } from '../query/spelling.mts';
+import { lastComponent } from '../query/syntax.mts';
 import { type Entry, isDefinitionName } from './entries.mts';
 import { isHole } from './match.mts';
 import type { Shape } from './shape.mts';
@@ -14,7 +15,9 @@ import type { Shape } from './shape.mts';
 export function createNameLookup(entries: readonly Entry[]): Map<string, Entry[]> {
   const byName = new Map<string, Entry[]>();
   for (const entry of entries) {
-    for (const key of lookupKeys(entry.card)) pushTo(byName, key, entry);
+    for (const key of lookupKeys(entry.card)) {
+      pushTo(byName, key, entry);
+    }
   }
 
   return byName;
@@ -29,18 +32,20 @@ export type DefinitionLookup = (name: string) => ReadonlySet<Entry> | undefined;
  */
 export function createDefinitionLookup(
   entries: readonly Entry[],
-  aliases: Readonly<Record<string, string>>,
+  reexports: Readonly<Record<string, string>>,
 ): DefinitionLookup {
-  const aliasesOf = new Map<string, string[]>();
-  for (const [alias, name] of Object.entries(aliases)) pushTo(aliasesOf, name, alias);
+  const otherNamesOf = new Map<string, string[]>();
+  for (const [name, original] of Object.entries(reexports)) {
+    pushTo(otherNamesOf, original, name);
+  }
 
   const users = new Map<string, Set<Entry>>();
   for (const entry of entries) {
     if (entry.application) continue;
     for (const definition of entry.definitions) {
-      for (const name of [definition, ...(aliasesOf.get(definition) ?? [])]) {
+      for (const name of [definition, ...(otherNamesOf.get(definition) ?? [])]) {
         addUser(users, name, entry);
-        addUser(users, name.split('.').at(-1) ?? name, entry);
+        addUser(users, lastComponent(name), entry);
       }
     }
   }
@@ -68,7 +73,9 @@ export type GoalLookup = (goal: Shape) => readonly Entry[];
 export function createGoalLookup(entries: readonly Entry[]): GoalLookup {
   const positions = new Map<string | number, number[]>();
   for (const [position, { shape, names }] of entries.entries()) {
-    for (const key of shape ? goalKeys(shape) : names) pushTo(positions, key, position);
+    for (const key of shape ? goalKeys(shape) : names) {
+      pushTo(positions, key, position);
+    }
   }
 
   return (goal) => {

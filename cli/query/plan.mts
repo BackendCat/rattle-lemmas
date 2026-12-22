@@ -4,7 +4,13 @@
  * @module
  */
 
-import { type Application, applicationsOf, type Lemma } from '../catalog/card.mts';
+import {
+  type Application,
+  applicationsOf,
+  isAnswer,
+  type Lemma,
+  qualifiedName,
+} from '../catalog/card.mts';
 import { renamed } from '../catalog/renames.mts';
 import type { Query } from '../search/rank.mts';
 import { readGoal } from './paste.mts';
@@ -15,6 +21,10 @@ export const QueryMode = { GOAL: 'goal', NAME: 'name', USES: 'uses' } as const;
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode];
 export const MODES = Object.values(QueryMode);
 
+export function isMode(value: unknown): value is QueryMode {
+  return MODES.some((mode) => mode === value);
+}
+
 /** Limits in characters and open brackets. They bound the time that one query can take. */
 export const MAX_QUERY_LENGTH = 4096;
 export const MAX_ID_LENGTH = 256;
@@ -24,15 +34,14 @@ export const MISSING_QUERY = 'Give a goal, a lemma name or definitions to search
 export const UNKNOWN_MODE = 'Choose goal, name or uses for --as.';
 export const INVALID_ID = 'Give an id returned by find.';
 
-/** Signs of a statement. The operators need spaces around them, because names contain them. */
 const GOAL_SIGNS = [
-  /\u25cc/,
-  /^[A-Z][\p{L}\p{N}_]*\s/u,
-  /[\u2264\u2265<>][\p{L}\p{N}]/u,
-  /\([^)]*\)/,
-  /[\u2192\u2194\u2261\u2243:=]|->/,
-  /(?:^|\s)(?:[\p{Sm}&|!*+-]+|\u2237|\u00ac|\/\\|\\\/)(?:\s|$)/u,
-  /(?:^|\s)(?:_|\?\d*)(?:\s|$)/,
+  /\u25cc/, // The operand of a mixfix name
+  /^[A-Z][\p{L}\p{N}_]*\s/u, // A predicate with arguments
+  /[\u2264\u2265<>][\p{L}\p{N}]/u, // A comparison without spaces
+  /\([^)]*\)/, // Parentheses
+  /[\u2192\u2194\u2261\u2243:=]|->/, // An arrow, an equation or a type
+  /(?:^|\s)(?:[\p{Sm}&|!*+-]+|\u2237|\u00ac|\/\\|\\\/)(?:\s|$)/u, // An operator between spaces
+  /(?:^|\s)(?:_|\?\d*)(?:\s|$)/, // A hole
 ];
 
 /** Without a mode the planner guesses. */
@@ -80,11 +89,8 @@ function allNamesOf(card: Lemma): string[] {
 
 /** The names that lead to a card. An example answers to its own name, not to the lemma's. */
 export function lookupKeys(card: Lemma | Application): Set<string> {
-  const keys = new Set([card.name]);
-  if ('module' in card) {
-    keys.add(`${card.module}.${card.name}`);
-  }
-  if (!('proof' in card) && card.publicRoute) {
+  const keys = new Set([card.name, qualifiedName(card)]);
+  if (!isAnswer(card) && card.publicRoute) {
     const { module, name } = card.publicRoute;
     keys.add(name).add(`${module}.${name}`);
   }

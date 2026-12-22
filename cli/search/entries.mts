@@ -4,8 +4,18 @@
  * @module
  */
 
-import { type Application, applicationsOf, Kind, type Lemma, usesOf } from '../catalog/card.mts';
-import { tokens } from '../query/syntax.mts';
+import {
+  type Application,
+  applicationsOf,
+  declarationOf,
+  isFamily,
+  isUpstream,
+  Kind,
+  type Lemma,
+  qualifiedName,
+  usesOf,
+} from '../catalog/card.mts';
+import { isVariable, lastComponent, tokens } from '../query/syntax.mts';
 import { describe, type Shape, shortName } from './shape.mts';
 
 /** Follows a re-export to the name of the original definition. */
@@ -36,7 +46,7 @@ export interface Entry {
 
 /** A reviewed family is evidence for a declaration and never becomes an entry itself. */
 export function declarationsOf(cards: readonly Lemma[]): Lemma[] {
-  return cards.filter((card) => !('declaration' in card || 'library' in card));
+  return cards.filter((card) => !(isFamily(card) && declarationOf(card)));
 }
 
 export function createEntries(
@@ -66,7 +76,7 @@ function createEntry(
     application,
     card,
     shape: card.statement ? describe(card.statement, vocabulary) : undefined,
-    qualifiedName: 'module' in card ? `${card.module}.${card.name}` : card.name,
+    qualifiedName: qualifiedName(card),
     names: new Set(uses.filter(isDefinitionName).map(shortName)),
     definitions: new Set(uses.map(origin)),
   };
@@ -75,16 +85,20 @@ function createEntry(
 /** The names that the index can recognize in a pasted goal, both qualified and short. */
 export function createVocabulary(
   declarations: readonly Lemma[],
-  aliases: readonly string[],
+  reexports: readonly string[],
   origin: Origin,
 ): Set<string> {
   const vocabulary = new Set<string>();
   for (const declaration of declarations) {
     addDefinitions(vocabulary, declaration);
-    for (const application of applicationsOf(declaration)) addDefinitions(vocabulary, application);
+    for (const application of applicationsOf(declaration)) {
+      addDefinitions(vocabulary, application);
+    }
   }
-  for (const alias of aliases) {
-    if (vocabulary.has(origin(alias))) vocabulary.add(alias);
+  for (const name of reexports) {
+    if (vocabulary.has(origin(name))) {
+      vocabulary.add(name);
+    }
   }
 
   return vocabulary;
@@ -102,8 +116,10 @@ function addDefinitions(vocabulary: Set<string>, card: Lemma | Application) {
 
     // A private abbreviation, such as a local `x`, cannot establish a global short name.
     const isPrivateHelper =
-      card.kind === Kind.RATTLE_PRIVATE && 'module' in card && card.module === module;
-    if (!isPrivateHelper) vocabulary.add(shortName(name));
+      card.kind === Kind.RATTLE_PRIVATE && isUpstream(card) && card.module === module;
+    if (!isPrivateHelper) {
+      vocabulary.add(shortName(name));
+    }
   }
 }
 
@@ -112,6 +128,6 @@ function addDefinitions(vocabulary: Set<string>, card: Lemma | Application) {
  * take part in shapes and fingerprints only.
  */
 export function isDefinitionName(name: string): boolean {
-  const last = name.split('.').at(-1) ?? '';
-  return last !== 'Type' && !last.startsWith('$') && /\p{L}/u.test(last);
+  const last = lastComponent(name);
+  return last !== 'Type' && !isVariable(last) && /\p{L}/u.test(last);
 }

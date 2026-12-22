@@ -13,7 +13,7 @@ import { RELEASE, ROOT, readJson } from '../../cli/paths.mts';
 import { MAX_ID_LENGTH, MAX_NESTING, MAX_QUERY_LENGTH, MODES } from '../../cli/query/plan.mts';
 import { searchReply } from '../../cli/search/reply.mts';
 import { createResolver } from '../../cli/search/resolve.mts';
-import { searchResult } from '../../cli/show/output.mts';
+import { toSearchResult } from '../../cli/show/output.mts';
 import { createShow } from '../../cli/show/show.mts';
 import { checkImports } from '../checks/antt.mts';
 import { record } from '../checks/results.mts';
@@ -179,7 +179,7 @@ function outputs() {
       { names: ['a'] },
       { statement: 'Nat' },
     ]) {
-      const hit = searchResult(
+      const hit = toSearchResult(
         { ...card, match: input.names ? 'names' : 'exact' },
         input,
         resolved,
@@ -253,7 +253,7 @@ export function surface(cards: Lemma[], directory = ROOT): Surface {
     },
     commands: {},
     flags: {},
-    exits: Object.fromEntries(EXIT_MEANINGS.entries()),
+    exits: EXIT_MEANINGS,
     mcp: {},
     json: outputs(),
     choices: { '--as': MODES.join('|') },
@@ -265,7 +265,7 @@ export function surface(cards: Lemma[], directory = ROOT): Surface {
   };
   exportsOf(api, join(directory, 'src'));
   for (const { name } of COMMANDS) api.commands[name] = name;
-  for (const { name, flag, scopes } of FLAGS) api.flags[name] = [flag, ...scopes].join(' ');
+  for (const { spelling, flag, scopes } of FLAGS) api.flags[spelling] = [flag, ...scopes].join(' ');
   for (const { name, inputSchema } of TOOLS) {
     api.mcp[name] = inputSchema.type;
     for (const [field, schema] of Object.entries(inputSchema.properties!)) {

@@ -4,6 +4,8 @@
  * @module
  */
 
+import { lastComponent } from '../query/syntax.mts';
+
 export interface Rename {
   old: string;
   new: string;
@@ -16,7 +18,7 @@ export const RENAMES: Rename[] = [];
 
 /** Finds a rename by the old id or by its last component. */
 export function renamed(name: string): Rename | undefined {
-  return RENAMES.find((rename) => rename.old === name || rename.old.split('.').at(-1) === name);
+  return RENAMES.find((rename) => rename.old === name || lastComponent(rename.old) === name);
 }
 
 /** The public field that tells users about a rename. */

@@ -1,16 +1,11 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
 import test from 'node:test';
-import { ROOT } from '../paths.mts';
+import { cli } from '../testing.mts';
+import { Command, ExitCode } from './options.mts';
 
-function find(...args: string[]) {
-  return spawnSync(process.execPath, ['--import', 'tsx', 'cli/cli.mts', 'find', ...args], {
-    cwd: ROOT,
-    encoding: 'utf8',
-  });
-}
+const find = (...args: string[]) => cli(Command.FIND, ...args);
 
-test('invalid queries have specific diagnostics and exit 2', () => {
+test('invalid queries say what is wrong, without a stack', () => {
   for (const [args, reason] of [
     [[], /Give a goal/],
     [['--limit'], /Unknown option --limit/],
@@ -18,19 +13,27 @@ test('invalid queries have specific diagnostics and exit 2', () => {
     [['x'.repeat(5210)], /5210 characters long.*4096/],
     [['('.repeat(65)], /64 nested/],
   ] as const) {
-    const result = find(...args);
-    assert.equal(result.status, 2);
-    assert.equal(result.stdout, '');
-    assert.match(result.stderr, reason);
-    assert.doesNotMatch(result.stderr, /\bat |ERR_|node:|file:\/\//);
+    const { status, stdout, stderr } = find(...args);
+
+    assert.equal(status, ExitCode.WRONG_INPUT);
+    assert.equal(stdout, '');
+    assert.match(stderr, reason);
+    assert.doesNotMatch(stderr, /\bat |ERR_|node:|file:\/\//);
   }
-  assert.equal(find('-h').status, 0);
 });
 
-test('piped output defaults to text and JSON misses exit 1', () => {
+test('help is not an error', () => {
+  assert.equal(find('-h').status, ExitCode.FOUND);
+});
+
+test('piped output is text by default', () => {
   assert.match(find('length', 'take').stdout, /^Read as definitions/);
   assert.match(find('sorted', 'insert').stdout, /None of these statements contains "sorted"\./);
-  const miss = find('--json', 'take-lenth');
-  assert.equal(miss.status, 1);
-  assert.match(JSON.parse(miss.stdout).message, /take-length, length-take/);
+});
+
+test('a JSON reply without results has advice and its own exit code', () => {
+  const { status, stdout } = find('--json', 'take-lenth');
+
+  assert.equal(status, ExitCode.NOTHING_FOUND);
+  assert.match(JSON.parse(stdout).message, /take-length, length-take/);
 });

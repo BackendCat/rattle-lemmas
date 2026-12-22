@@ -9,10 +9,12 @@ import {
   type Application,
   applicationsOf,
   type Family,
+  isAnswer,
   isFamily,
   isUpstream,
   Kind,
   type Lemma,
+  RATTLE_REPOSITORY,
   type Recipe,
   type Source,
   type Upstream,
@@ -113,9 +115,9 @@ export interface ExampleCredit {
 export const MatchLabel = { NAME: 'name', SAME: 'same', SIMILAR: 'similar', USES: 'uses' } as const;
 export type MatchLabel = (typeof MatchLabel)[keyof typeof MatchLabel];
 
-export function searchResult(hit: Hit, query: Query, resolution: Resolution): SearchResult {
+export function toSearchResult(hit: Hit, query: Query, resolution: Resolution): SearchResult {
   return {
-    ...listing(resolution, hit.application),
+    ...toListing(resolution, hit.application),
     match: matchLabel(hit, query),
     ...renameNotice(renamed(query.name ?? '')),
   };
@@ -125,45 +127,44 @@ function matchLabel(hit: Hit, query: Query): MatchLabel {
   if (query.name) return MatchLabel.NAME;
 
   const { statement } = hit.application ?? hit;
-  const isSame =
-    query.statement && statement && normalizeQuery(query.statement) === normalizeQuery(statement);
-  if (isSame) return MatchLabel.SAME;
+  if (isSameText(query.statement, statement)) return MatchLabel.SAME;
   return hit.match === Match.NAMES ? MatchLabel.USES : MatchLabel.SIMILAR;
 }
 
-export function listing(resolution: Resolution, application?: Application): Listing {
+function isSameText(goal: string | undefined, statement: string | null): boolean {
+  if (!goal || !statement) return false;
+  return normalizeQuery(goal) === normalizeQuery(statement);
+}
+
+export function toListing(resolution: Resolution, application?: Application): Listing {
   const { card } = resolution;
   const proof = application ?? card;
   return {
-    ...summary(resolution),
-    examples: 'proof' in proof ? [exampleFile(proof)] : [],
+    ...toSummary(resolution),
+    examples: isAnswer(proof) ? [exampleFile(proof)] : [],
     ...(card.statement === null && { sources: sourcesOf(card) }),
   };
 }
 
-export function lemmaDetail({ version, rattle }: Release, resolution: Resolution): LemmaDetail {
+export function toLemmaDetail({ version, rattle }: Release, resolution: Resolution): LemmaDetail {
   const { card, evidence } = resolution;
-  const { importFile }: WithContext = card;
   const ownExamples = card.kind === Kind.TACTIC ? [card] : applicationsOf(card);
   const examples = evidence ? [] : ownExamples;
 
   return {
     version,
     rattle,
-    ...summary(resolution),
-    ...(importFile && { importFile }),
+    ...toSummary(resolution),
+    ...(card.importFile && { importFile: card.importFile }),
     examples: examples.map(exampleFile),
-    exampleSources: examples.map(exampleCredit),
+    exampleSources: examples.map(toExampleCredit),
     uses: usesOf(card),
     sources: sourcesOf(card),
   };
 }
 
-/** Written by the index builder for modules with parameters. */
-type WithContext = Lemma & { moduleParameters?: string; importFile?: string };
-
-function summary({ card, evidence, copy, related }: Resolution): LemmaSummary {
-  const { id, kind, name, checked, statement, moduleParameters }: WithContext = card;
+function toSummary({ card, evidence, copy, related }: Resolution): LemmaSummary {
+  const { id, kind, name, checked, statement, moduleParameters } = card;
   return {
     id,
     kind,
@@ -172,13 +173,13 @@ function summary({ card, evidence, copy, related }: Resolution): LemmaSummary {
     statement,
     imports: card.imports ?? [],
     ...(moduleParameters && { moduleParameters }),
-    ...(copy && { instead: replacement(card, copy) }),
+    ...(copy && { instead: toReplacement(card, copy) }),
     ...(related && { related }),
-    ...(evidence && { evidence: evidenceFor(card, evidence) }),
+    ...(evidence && { evidence: toEvidence(card, evidence) }),
   };
 }
 
-function replacement({ statement }: Lemma, copy: Lemma): Replacement {
+function toReplacement({ statement }: Lemma, copy: Lemma): Replacement {
   return {
     id: copy.id,
     imports: copy.imports ?? [],
@@ -186,7 +187,7 @@ function replacement({ statement }: Lemma, copy: Lemma): Replacement {
   };
 }
 
-function evidenceFor(card: Lemma, family: Family): Evidence {
+function toEvidence(card: Lemma, family: Family): Evidence {
   const { id, statement, fingerprint, demonstration } = family;
   const example = statement
     ? applicationsOf(card).find((application) => application.statement === statement)
@@ -204,7 +205,7 @@ function evidenceFor(card: Lemma, family: Family): Evidence {
   };
 }
 
-function exampleCredit(proof: Answer): ExampleCredit {
+function toExampleCredit(proof: Answer): ExampleCredit {
   return {
     ...(proof.copiedFrom && { copiedFrom: proof.copiedFrom }),
     sources: sourcesOf(proof),
@@ -232,13 +233,15 @@ export function exampleFile(proof: Recipe & { statement: string }): string {
 function freeName(preferred: string, imports: readonly string[]): string {
   const imported = new Set(imports.flatMap((line) => line.split(/[, ]+/)));
   let name = preferred;
-  while (imported.has(name)) name += '-example';
+  while (imported.has(name)) {
+    name += '-example';
+  }
   return name;
 }
 
 /** The witness that reviewers selected comes first, and the Rattle source before all others. */
 function sourcesOf(card: Lemma | Answer): Source[] {
-  const sources = card.sources.map(publicSource);
+  const sources = card.sources.map(toPublicSource);
   if (isUpstream(card)) return [upstreamSource(card), ...sources];
   if (!isFamily(card) || !card.witness) return sources;
 
@@ -246,13 +249,13 @@ function sourcesOf(card: Lemma | Answer): Source[] {
   return [witness, ...sources];
 }
 
-function publicSource({ repo, commit, path, line, licence }: Source): Source {
+function toPublicSource({ repo, commit, path, line, licence }: Source): Source {
   return { repo, commit, path, line, licence };
 }
 
 export function upstreamSource(card: Upstream): Source {
   return {
-    repo: 'anthropics/rattle',
+    repo: RATTLE_REPOSITORY,
     commit: card.rattle,
     path: card.sourcePath ?? card.path,
     line: card.line,

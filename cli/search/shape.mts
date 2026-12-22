@@ -4,13 +4,21 @@
  * @module
  */
 
-import { ARROW, depthChange, mentioned, NormalForm, normalize } from '../query/syntax.mts';
-
-const EQUALS = '\u2261';
-const DIFFERS = '\u2262';
-const NOT = '\u00ac';
-const EMPTY_TYPE = '\u22a5';
-const EQUIVALENT = '\u2194';
+import {
+  ARROW,
+  DIFFERS,
+  depthChange,
+  EMPTY_TYPE,
+  EQUALS,
+  EQUIVALENT,
+  isVariable,
+  lastComponent,
+  mentioned,
+  NOT,
+  NormalForm,
+  normalize,
+  opens,
+} from '../query/syntax.mts';
 
 /** Reorienting equations doubles the variants of a statement, so long chains stop here. */
 const MAX_ORIENTATIONS = 16;
@@ -46,13 +54,13 @@ export interface Shape {
   readonly directions: readonly string[];
 
   /** The conclusion alone, for lemmas that prove the same fact from other premises. */
-  readonly conclusion: string;
+  readonly conclusionPattern: string;
 
   /** Short names of the definitions in premises and conclusion. */
   readonly names: ReadonlySet<string>;
 
   /** Short names of all definitions, including those in the types of binders. */
-  readonly types: ReadonlySet<string>;
+  readonly allNames: ReadonlySet<string>;
 
   /** The names as written, where the module can still tell two definitions apart. */
   readonly references: readonly string[];
@@ -66,16 +74,20 @@ export interface Shape {
   readonly hasPremises: boolean;
 }
 
+interface ShapeOptions {
+  /** A pasted goal can project a field from a free variable, as in `item.length`. */
+  readonly freeProjections?: boolean;
+}
+
 /**
  * Reads the shape of a statement in AnTT spelling.
  *
  * @param vocabulary - Definitions of the index. Other names never count as shared vocabulary.
- * @param isQuery - A pasted goal can project a field from a free variable, as in `item.length`.
  */
 export function describe(
   statement: string,
   vocabulary?: ReadonlySet<string>,
-  isQuery = false,
+  { freeProjections = false }: ShapeOptions = {},
 ): Shape {
   const words = normalize(statement, NormalForm.SEARCH);
   const parts = propositions(words);
@@ -83,9 +95,9 @@ export function describe(
   const conclusion = parts.at(-1) ?? [];
 
   const references = mentioned(words).filter((name) => isKnown(name, vocabulary));
-  const types = new Set(references.map(shortName));
-  const names = new Set(mentioned(parts.flat()).filter((name) => types.has(name)));
-  const terms = isQuery ? withFreeProjections(words, vocabulary) : parts;
+  const allNames = new Set(references.map(shortName));
+  const names = new Set(mentioned(parts.flat()).filter((name) => allNames.has(name)));
+  const terms = freeProjections ? withFreeProjections(words, vocabulary) : parts;
 
   return {
     text: words.join(' '),
@@ -94,9 +106,9 @@ export function describe(
     reordered: pattern([conclusion, ...inFixedOrder(premises)]),
     flat: pattern(parts.map(withoutParentheses)),
     directions: directions(premises, conclusion),
-    conclusion: pattern([conclusion]),
+    conclusionPattern: pattern([conclusion]),
     names,
-    types,
+    allNames,
     references: references.filter((name) => names.has(shortName(name))),
     words: terms.flatMap((part, i) => (i === 0 ? part : [ARROW, ...part])),
     conclusionWords: conclusion,
@@ -106,9 +118,9 @@ export function describe(
 
 /** The last component of a name, with one spelling for each constructor. */
 export function shortName(name: string): string {
-  if (name.startsWith('$')) return name;
+  if (isVariable(name)) return name;
 
-  const last = name.split('.').at(-1) || name;
+  const last = lastComponent(name) || name;
   return CONSTRUCTOR_NAMES.get(last) ?? last;
 }
 
@@ -159,7 +171,7 @@ function isBinder(words: Words): boolean {
   let start = 0;
 
   for (const [i, word] of words.entries()) {
-    if (depth === 0 && depthChange(word) !== 1) return false;
+    if (depth === 0 && !opens(word)) return false;
     depth += depthChange(word);
     if (depth > 0) continue;
 
@@ -171,9 +183,8 @@ function isBinder(words: Words): boolean {
 }
 
 /** A group binds variables, and only braces may leave out their type. */
-function bindsNames([bracket, ...group]: Words): boolean {
-  const hasType = group.includes(':');
-  return Boolean(group[0]?.startsWith('$')) && (hasType || bracket === '{');
+function bindsNames([bracket, first = '', ...rest]: Words): boolean {
+  return isVariable(first) && (rest.includes(':') || bracket === '{');
 }
 
 /** Rewrites notation that has a longer or shorter form with the same meaning. */
@@ -205,7 +216,9 @@ function splitOperands(words: Words): Words[] {
   let depth = 0;
 
   for (const word of words) {
-    if (depth === 0) operands.push([]);
+    if (depth === 0) {
+      operands.push([]);
+    }
     operands.at(-1)?.push(word);
     depth += depthChange(word);
   }
@@ -215,7 +228,9 @@ function splitOperands(words: Words): Words[] {
 
 function withoutOuterParentheses(words: Words): Words {
   let term = words;
-  while (isParenthesized(term)) term = term.slice(1, -1);
+  while (isParenthesized(term)) {
+    term = term.slice(1, -1);
+  }
   return term;
 }
 
@@ -239,8 +254,10 @@ function pattern(parts: readonly Words[]): string {
   const numbers = new Map<string, number>();
 
   function numbered(word: string): string {
-    if (!word.startsWith('$')) return word;
-    if (!numbers.has(word)) numbers.set(word, numbers.size);
+    if (!isVariable(word)) return word;
+    if (!numbers.has(word)) {
+      numbers.set(word, numbers.size);
+    }
     return `$${numbers.get(word)}`;
   }
 

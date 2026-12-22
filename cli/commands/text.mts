@@ -4,10 +4,11 @@
  * @module
  */
 
-import { Kind } from '../catalog/card.mts';
+import { isTacticId, Kind } from '../catalog/card.mts';
 import type { Evidence, LemmaSummary, Listing, SearchResult } from '../show/output.mts';
 import { followUp } from '../show/shell.mts';
 import type { Guide } from '../show/show.mts';
+import { Command } from './options.mts';
 
 export function resultText(result: SearchResult): string {
   const { evidence, instead, moduleParameters } = result;
@@ -15,7 +16,7 @@ export function resultText(result: SearchResult): string {
 
   const proofs = proofsOf(result);
   // `show` prints the example of a tactic, which has no import to paste.
-  const isTacticElsewhere = instead?.id.startsWith('tactic.');
+  const isTacticElsewhere = instead !== undefined && isTacticId(instead.id);
   if (proofs.length > 0) {
     lines.push(...proofs.map((proof) => `\n${proof}`));
   } else if (!isTacticElsewhere) {
@@ -32,7 +33,7 @@ export function guideText(guide: Guide): string {
   const { related, evidence, statement } = guide;
   const lines = [...headline(guide), ...replacement(guide)];
   if (related) {
-    lines.push(`  Related proof: ${followUp('show', '--', related)}`);
+    lines.push(`  Related proof: ${followUp(Command.SHOW, '--', related)}`);
   }
 
   lines.push(...evidenceLines(evidence));

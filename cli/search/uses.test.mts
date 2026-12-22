@@ -4,142 +4,166 @@ import test from 'node:test';
 import { record } from '../../scripts/checks/results.mts';
 import { readIndex } from '../catalog/read-index.mts';
 import { ROOT, readJson } from '../paths.mts';
-import { createPlanner, searchError } from '../query/plan.mts';
+import { createPlanner, QueryMode, searchError } from '../query/plan.mts';
+import { lastComponent } from '../query/syntax.mts';
+import type { SearchResult } from '../show/output.mts';
 import { createShow } from '../show/show.mts';
 import { createSearch } from './search.mts';
 
-// Build the inverse relation from show, independently of ranking and spelling.
 const cards = readIndex();
 const show = createShow(cards);
 const search = createSearch(cards);
 const plan = createPlanner(cards);
-const aliases = readJson<Record<string, string>>(join(ROOT, 'data/index/reexports.json'));
-const origins = new Map<string, Set<string>>();
-const excluded = new Set<string>();
-const short = (name: string) => name.split('.').at(-1)!;
-for (const { id } of cards) {
-  const item = show(id)!;
-  for (const name of item.uses) {
-    const origin = Object.hasOwn(aliases, name) ? aliases[name] : name;
-    if (!origins.has(origin)) origins.set(origin, new Set());
-    origins.get(origin)!.add(item.id);
-  }
-}
-const expected = new Map<string, Set<string>>();
-for (const name of new Set([...origins.keys(), ...Object.keys(aliases)])) {
-  const ids = origins.get(Object.hasOwn(aliases, name) ? aliases[name] : name);
-  if (!ids) continue;
-  if (!/\p{L}/u.test(short(name))) {
-    excluded.add(name);
-    continue;
-  }
-  for (const term of [name, short(name)]) {
-    if (!expected.has(term)) expected.set(term, new Set());
-    for (const id of ids) expected.get(term)!.add(id);
-  }
-}
-const find = (term: string) => search(plan(term, 'uses'));
+const reexports = readJson<Record<string, string>>(join(ROOT, 'data/index/reexports.json'));
 
-test('qualified and short definition searches return only statements using the term', () => {
-  // Keep independent positive controls even if a future index drops a use.
-  const controls = ['std.Option.get_or', 'std.Nat.zero'];
-  const missed = controls.filter((term) => find(term).results.length === 0);
-  assert.deepEqual(missed, []);
-  let passed = 0;
-  for (const [term, ids] of expected) {
+// What the search should find comes from `show`, independently of ranking and spelling.
+const usersByDefinition = groupByDefinition();
+const definitions = [...new Set([...usersByDefinition.keys(), ...Object.keys(reexports)])];
+const operators = definitions.filter(
+  (name) => !isWord(name) && usersByDefinition.has(originOf(name)),
+);
+const usersByTerm = groupByTerm();
+
+test('a definition finds only statements that use it, by its qualified and short name', () => {
+  for (const [term, users] of usersByTerm) {
+    const { results } = findUses(term);
+
     assert.equal(searchError(term), undefined, term);
-    const { results } = find(term);
-    assert.ok(results.length, `No results for ${term}`);
-    for (const { id } of results) assert.ok(ids.has(id), `${id} does not use ${term}`);
-    passed++;
-  }
-  console.log(
-    'Excluded uses (no letter in the final component):',
-    JSON.stringify([...excluded].sort()),
-  );
-  for (const term of excluded) {
-    const reply = find(term);
-    assert.equal(reply.results.length, 0, term);
-    assert.match(reply.message!, /operator/, term);
+    assert.ok(results.length > 0, `No results for ${term}`);
+    for (const { id } of results) {
+      assert.ok(users.has(id), `${id} does not use ${term}`);
+    }
   }
   record('lookups', {
-    total: expected.size,
-    passed,
-    note: `${excluded.size} non-words listed separately`,
+    total: usersByTerm.size,
+    passed: usersByTerm.size,
+    note: `${operators.length} non-words listed separately`,
   });
 });
 
-test('absence advice names exactly the terms missing from shown results', () => {
-  const unknown = 'MissingModule.never_used';
-  const terms = [...expected.keys()];
-  const cases = terms.flatMap((name, i) =>
-    [unknown, terms[(i + 1) % terms.length], '0', '1', '[]', '+', '\u2261'].map((other) => [
-      name,
-      other,
-    ]),
-  );
-  cases.push(['take', 'xs'], ['length', 'l'], ['reverse', 'A']);
-  let passed = 0;
-  for (const pair of cases) {
-    const { results, message } = find(pair.join(' '));
-    assert.ok(results.length, pair.join(' '));
-    const visible = results
-      .flatMap((hit) => [
-        hit.statement,
-        hit.instead?.statement,
-        hit.evidence?.statement,
-        ...hit.examples,
-      ])
-      .join('\n');
-    const words = visible.split(/[\s(){}\u2983\u2984,[\]:]+/);
-    const missing = pair.filter(
-      (term) =>
-        /\p{L}/u.test(short(term)) &&
-        !results.some((hit) => expected.get(term)?.has(hit.id)) &&
-        !words.includes(term) &&
-        !visible.split(/[\s(){}\u2983\u2984,[\]:.]+/).includes(term),
-    );
-    assert.equal(
-      message,
+// These do not depend on the uses in the index, which a broken build could lose.
+test('well-known definitions have results', () => {
+  assert.ok(findUses('std.Option.get_or').results.length > 0);
+  assert.ok(findUses('std.Nat.zero').results.length > 0);
+});
 
-      missing.length > 0
-        ? 'None of these statements contains ' +
-            missing.map((term) => JSON.stringify(term)).join(' or ') +
-            '.'
-        : undefined,
-      pair.join(' '),
-    );
-    passed++;
+test('an operator finds nothing and gets advice', () => {
+  for (const operator of operators) {
+    const { results, message } = findUses(operator);
+
+    assert.deepEqual(results, [], operator);
+    assert.match(message!, /operator/, operator);
+  }
+});
+
+test('the advice names exactly the words that are missing from the shown results', () => {
+  const others = ['MissingModule.never_used', '0', '1', '[]', '+', '\u2261'];
+  const terms = [...usersByTerm.keys()];
+  const pairs = terms.flatMap((term, i) => {
+    const neighbour = terms[(i + 1) % terms.length];
+    return [neighbour, ...others].map((other) => [term, other]);
+  });
+  pairs.push(['take', 'xs'], ['length', 'l'], ['reverse', 'A']);
+
+  for (const pair of pairs) {
+    const query = pair.join(' ');
+    const { results, message } = findUses(query);
+    const missing = pair.filter((term) => isWord(term) && !isShown(term, results));
+    const quoted = missing.map((term) => JSON.stringify(term)).join(' or ');
+    const advice = quoted ? `None of these statements contains ${quoted}.` : undefined;
+
+    assert.ok(results.length > 0, query);
+    assert.equal(message, advice, query);
   }
   record('absence', {
-    total: cases.length,
-    passed,
+    total: pairs.length,
+    passed: pairs.length,
     note: 'sample of pairs covering every searchable term',
   });
 });
 
 test('a statement using all requested definitions precedes every partial match', () => {
-  const cases = new Set(['std.List.List std.List.Mem native.List.get_or']);
+  const queries = new Set(['std.List.List std.List.Mem native.List.get_or']);
   for (const { id } of cards) {
-    const names = show(id)!.uses.filter((name) => expected.has(name));
-    if (names.length > 1) cases.add(names.slice(0, 3).join(' '));
-  }
-  for (const query of cases) {
-    const terms = query.split(' ');
-    const complete = (id: string) => terms.every((term) => expected.get(term)?.has(id));
-    const { results } = find(query);
-    assert.ok(results.length > 0 && complete(results[0].id), query);
-    const partial = results.findIndex((hit) => !complete(hit.id));
-    if (partial >= 0) {
-      assert.ok(
-        results.slice(partial).every((hit) => !complete(hit.id)),
-        query,
-      );
+    const terms = show(id)!.uses.filter((name) => usersByTerm.has(name));
+    if (terms.length > 1) {
+      queries.add(terms.slice(0, 3).join(' '));
     }
   }
+
+  for (const query of queries) {
+    const terms = query.split(' ');
+    const usesAll = findUses(query).results.map(({ id }) =>
+      terms.every((term) => usersByTerm.get(term)?.has(id)),
+    );
+
+    assert.equal(usesAll[0], true, query);
+    assert.deepEqual(
+      usesAll,
+      usesAll.toSorted((left, right) => Number(right) - Number(left)),
+      query,
+    );
+  }
   record('complete', {
-    total: cases.size,
-    passed: cases.size,
+    total: queries.size,
+    passed: queries.size,
     note: 'distinct pairs and triples from show',
   });
 });
+
+function findUses(text: string) {
+  return search(plan(text, QueryMode.USES));
+}
+
+/** The ids of the lemmas that use each definition, under its original name. */
+function groupByDefinition(): Map<string, Set<string>> {
+  const users = new Map<string, Set<string>>();
+  for (const card of cards) {
+    const { id, uses } = show(card.id)!;
+    for (const name of uses) {
+      addAll(users, originOf(name), [id]);
+    }
+  }
+  return users;
+}
+
+/** The same by everything that a user can type for the definition. */
+function groupByTerm(): Map<string, Set<string>> {
+  const users = new Map<string, Set<string>>();
+  for (const name of definitions) {
+    const ids = usersByDefinition.get(originOf(name));
+    if (!ids || !isWord(name)) continue;
+    addAll(users, name, ids);
+    addAll(users, lastComponent(name), ids);
+  }
+  return users;
+}
+
+function addAll(groups: Map<string, Set<string>>, key: string, ids: Iterable<string>) {
+  groups.set(key, new Set([...(groups.get(key) ?? []), ...ids]));
+}
+
+function originOf(name: string): string {
+  return Object.hasOwn(reexports, name) ? reexports[name] : name;
+}
+
+function isWord(name: string): boolean {
+  return /\p{L}/u.test(lastComponent(name));
+}
+
+/** Whether a result uses the term, or shows it as a word or as part of a dotted one. */
+function isShown(term: string, results: readonly SearchResult[]): boolean {
+  if (results.some(({ id }) => usersByTerm.get(term)?.has(id))) return true;
+
+  const text = results
+    .flatMap(({ statement, instead, evidence, examples }) => [
+      statement,
+      instead?.statement,
+      evidence?.statement,
+      ...examples,
+    ])
+    .join('\n');
+  const words = text.split(/[\s(){}\u2983\u2984,[\]:]+/);
+  const components = text.split(/[\s(){}\u2983\u2984,[\]:.]+/);
+  return words.includes(term) || components.includes(term);
+}

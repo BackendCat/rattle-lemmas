@@ -1,14 +1,27 @@
 #!/usr/bin/env node
-// Keep startup independent of the syntax and runtime APIs used by dependencies.
-if (Number(process.versions.node.split('.')[0]) < 22) {
-  console.error(`rattle-lemmas needs Node 22 or newer. This is ${process.versions.node}.`);
-  process.exitCode = 3;
+/**
+ * The `rattle-lemmas` command. An old Node has to reach the version check, so everything that
+ * needs newer syntax or a dependency is imported after it.
+ * @module
+ */
+
+const OLDEST_NODE = 22;
+
+/** `ExitCode.CANNOT_RUN` of `commands/options.mts`, which must not be loaded yet. */
+const CANNOT_RUN = 3;
+
+if (Number(process.versions.node.split('.')[0]) < OLDEST_NODE) {
+  fail(`rattle-lemmas needs Node ${OLDEST_NODE} or newer. This is ${process.versions.node}.`);
 } else {
   try {
     const { main } = await import('./commands/main.mts');
     await main(process.argv.slice(2));
   } catch (error) {
-    console.error(error instanceof Error ? error.message : String(error));
-    process.exitCode = 3;
+    fail(error instanceof Error ? error.message : String(error));
   }
+}
+
+function fail(message: string) {
+  console.error(message);
+  process.exitCode = CANNOT_RUN;
 }

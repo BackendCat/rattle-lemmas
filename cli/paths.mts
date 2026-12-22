@@ -61,8 +61,8 @@ export function checkoutError(directory: string): string | undefined {
   if (!top || top !== realpathSync(directory)) return `${directory} is not a Rattle checkout.`;
   if (revision !== UPSTREAM) {
     return (
-      `${directory} is at ${revision.slice(0, 7)}. ` +
-      `This version was checked with Rattle ${UPSTREAM.slice(0, 7)}. ` +
+      `${directory} is at ${shortCommit(revision)}. ` +
+      `This version was checked with Rattle ${shortCommit(UPSTREAM)}. ` +
       'Check out that commit, or copy the module you need (docs/USING.md).'
     );
   }
@@ -73,6 +73,11 @@ export function checkoutError(directory: string): string | undefined {
     { cwd: directory, encoding: 'utf8' },
   );
   return changes.trim() ? `Expected a clean Rattle checkout at ${UPSTREAM}` : undefined;
+}
+
+/** A commit as Git abbreviates it. */
+export function shortCommit(commit: string): string {
+  return commit.slice(0, 7);
 }
 
 /** The top directory and the commit of a Git checkout, or nothing. */

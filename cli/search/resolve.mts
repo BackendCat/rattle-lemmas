@@ -33,8 +33,11 @@ export function createResolver(cards: readonly Lemma[]): Resolver {
   const substituteFor = createSubstituteLookup(cards);
 
   return (card) => {
-    const target = isFamily(card) ? declarationOf(card) : undefined;
-    if (!isFamily(card) || !target) return { card, copy: substituteFor(card) };
+    const unchanged = { card, copy: substituteFor(card) };
+    if (!isFamily(card)) return unchanged;
+
+    const target = declarationOf(card);
+    if (!target) return unchanged;
 
     const declaration = byId.get(target);
     if (!declaration) throw new Error(`Missing declaration ${target}`);
@@ -56,10 +59,10 @@ export function createSubstituteLookup(cards: readonly Lemma[]) {
 
   return (card: Lemma): Lemma | undefined => {
     // A reviewed family link can use different definitions from its witness.
-    if ('library' in card && card.library) return library.get(card.library);
+    if (isFamily(card) && card.library) return library.get(card.library);
     if (card.kind !== Kind.RATTLE_PRIVATE) return undefined;
 
-    const copy = copies.get('declaration' in card ? card.declaration : card.id);
+    const copy = copies.get(isFamily(card) ? card.declaration : card.id);
     return copy?.fingerprint === card.fingerprint ? copy.card : undefined;
   };
 }

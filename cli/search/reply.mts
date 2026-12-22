@@ -7,7 +7,7 @@
 import type { Lemma } from '../catalog/card.mts';
 import type { Release } from '../paths.mts';
 import { QueryMode } from '../query/plan.mts';
-import { type SearchResult, searchResult } from '../show/output.mts';
+import { type SearchResult, toSearchResult } from '../show/output.mts';
 import { absenceAdvice } from './advice.mts';
 import { createRanking, type Query, type Sha256 } from './rank.mts';
 import { createResolver } from './resolve.mts';
@@ -23,18 +23,18 @@ export interface SearchReply extends Release {
 
 export type Search = (query: Query) => SearchReply;
 
-export function createSearch(
+export function createReplies(
   cards: Lemma[],
   sha256: Sha256,
   release: Release,
-  aliases?: Record<string, string>,
+  reexports?: Readonly<Record<string, string>>,
 ): Search {
-  const rank = createRanking(cards, sha256, aliases);
+  const rank = createRanking(cards, sha256, reexports);
   const resolve = createResolver(cards);
 
   return (query) => {
-    const { cards, message, absent = [] } = rank(query);
-    const results = cards.map((hit) => searchResult(hit, query, resolve(hit)));
+    const { hits, message, absent = [] } = rank(query);
+    const results = hits.map((hit) => toSearchResult(hit, query, resolve(hit)));
     return searchReply(release, query, results, message ?? absenceAdvice(absent, results));
   };
 }

@@ -4,11 +4,10 @@
  * @module
  */
 
-import { depthChange } from '../query/syntax.mts';
+import { depthChange, EQUALS, isVariable } from '../query/syntax.mts';
 
-const EQUALS = '\u2261';
 const HOLE = /^(?:_|\?\d*)$/;
-const VARIABLE = /^(?:\$\d+|[\p{L}_][\p{L}\p{N}_'?-]*)$/u;
+const NAME = /^(?:\$\d+|[\p{L}_][\p{L}\p{N}_'?-]*)$/u;
 
 /** How a lemma matched the query, from the strongest evidence to the weakest. */
 export const Match = { EXACT: 'exact', SHAPE: 'shape', NAMES: 'names' } as const;
@@ -39,14 +38,18 @@ export function fits(goal: readonly string[], lemma: readonly string[], isPartia
       continue;
     }
 
-    if (target.startsWith('$')) {
-      if (!isFlexible(word) && !word.startsWith('$')) return false;
+    if (isVariable(target)) {
+      if (!isFlexible(word) && !isVariable(word)) return false;
       if (projection(word) !== projection(target)) return false;
       if (!bind(parameters, word, target)) return false;
-      if (projection(word)) isSpecific = true;
+      if (projection(word)) {
+        isSpecific = true;
+      }
     } else {
       if (word !== target || parameters.has(word)) return false;
-      if (word !== EQUALS) isSpecific = true;
+      if (word !== EQUALS) {
+        isSpecific = true;
+      }
     }
     position++;
   }
@@ -60,7 +63,7 @@ export function isHole(word: string): boolean {
 
 /** Only the lemma tells which names are parameters. A free `f` can also be a literal `f`. */
 function isFlexible(word: string): boolean {
-  return isHole(word) || (VARIABLE.test(word) && word !== 'Type');
+  return isHole(word) || (NAME.test(word) && word !== 'Type');
 }
 
 /** The fields read from a variable, as `.length` in `$1.length`. */

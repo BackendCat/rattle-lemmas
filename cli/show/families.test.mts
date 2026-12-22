@@ -1,131 +1,141 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { writeSite } from '../../scripts/index/site.mts';
-import { declarationOf, isFamily } from '../catalog/card.mts';
+import { declarationOf, isFamily, Kind } from '../catalog/card.mts';
 import { records } from '../catalog/jsonl.mts';
 import { readIndex } from '../catalog/read-index.mts';
 import { RELEASE, ROOT, readJson } from '../paths.mts';
 import { createSearch } from '../search/search.mts';
+import { tempDir } from '../testing.mts';
+import type { Listing } from './output.mts';
 import { createShow } from './show.mts';
 
 const cards = readIndex();
+const families = cards.filter(isFamily);
 const show = createShow(cards);
 const search = createSearch(cards);
 
-test('family lookups distinguish the declaration from the hand-proved statement', () => {
+test('a family answers with a more general declaration and its own statement', () => {
   const id = 'family.167';
-  for (const item of [show(id)!, search({ name: id }).results[0]]) {
-    assert.equal(item.id, 'native.Bits.bit_and-two-pow-sub-one');
-    assert.match(item.statement!, /^\(k n :/);
-    assert.match(item.evidence!.statement!, /bit_and x 15/);
-    assert.match(item.evidence!.application!, /bit_and-two-pow-sub-one 4 x/);
+  for (const answer of [show(id)!, search({ name: id }).results[0]]) {
+    assert.equal(answer.id, 'native.Bits.bit_and-two-pow-sub-one');
+    assert.match(answer.statement!, /^\(k n :/);
+    assert.match(answer.evidence!.statement!, /bit_and x 15/);
+    assert.match(answer.evidence!.application!, /bit_and-two-pow-sub-one 4 x/);
   }
-  for (const card of cards) {
-    if (!isFamily(card)) continue;
-    const target = declarationOf(card);
+});
+
+test('every resolved family shows its declaration and says where the two differ', () => {
+  for (const family of families) {
+    const target = declarationOf(family);
     if (!target) continue;
-    const actual = show(target)!;
-    for (const row of [show(card.id)!, search({ name: card.id }).results[0]]) {
-      assert.equal(row.id, target);
-      assert.deepEqual(row.imports, actual.imports);
-      assert.equal(row.statement, actual.statement);
-      assert.equal(row.evidence!.id, card.id);
-      assert.equal(row.evidence!.statement, card.statement);
-      if (
-        card.statement &&
-        card.statement !== actual.statement &&
-        card.fingerprint !== cards.find((c) => c.id === target)!.fingerprint
-      ) {
-        assert.ok(row.evidence?.application || row.evidence?.warning, card.id);
+
+    const declaration = cards.find(({ id }) => id === target)!;
+    const shown = show(target)!;
+    const mayDiffer =
+      family.statement &&
+      family.statement !== shown.statement &&
+      family.fingerprint !== declaration.fingerprint;
+
+    for (const answer of [show(family.id)!, search({ name: family.id }).results[0]]) {
+      assert.equal(answer.id, target);
+      assert.deepEqual(answer.imports, shown.imports);
+      assert.equal(answer.statement, shown.statement);
+      assert.equal(answer.evidence!.id, family.id);
+      assert.equal(answer.evidence!.statement, family.statement);
+      if (mayDiffer) {
+        assert.ok(answer.evidence!.application || answer.evidence!.warning, family.id);
       }
     }
   }
 });
 
-test('families retain reviewed links to replacements with different premises', () => {
-  assert.equal(show('family.70')!.related, 'tactic.eight');
-  let links = 0;
-  for (const id of Object.keys(readJson<object>(join(ROOT, 'data/replacements.json')))) {
-    const replacement = show(id)!.instead!;
-    const family = cards.find((c) => 'declaration' in c && c.declaration === id)!;
-    const answer = show(family.id)!;
-    if (answer.related) {
-      assert.equal(answer.instead, undefined);
-      links++;
-    }
-    assert.equal(answer.related ?? answer.instead?.id, replacement.id);
+test('a family links to the replacement of its declaration when their premises differ', () => {
+  const replaced = Object.keys(readJson<object>(join(ROOT, 'data/replacements.json')));
+  const answers = replaced.map((id) => {
+    const family = families.find((candidate) => declarationOf(candidate) === id)!;
+    return { family: show(family.id)!, replacement: show(id)!.instead! };
+  });
+
+  for (const { family, replacement } of answers) {
+    assert.equal(family.related ?? family.instead?.id, replacement.id);
   }
-  assert.equal(links, 12);
+  const related = answers.filter(({ family }) => family.related);
+  assert.equal(related.length, 12);
+  assert.ok(related.every(({ family }) => !family.instead));
+  assert.equal(show('family.70')!.related, 'tactic.eight');
 });
 
 test('family URLs resolve without duplicating the declaration in site listings', (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'site-'));
-  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const directory = tempDir(t, 'site-');
+  const api = join(directory, 'api/v1');
   const family = 'family.51';
   const target = show(family)!.id;
+
   writeSite(
-    dir,
-    [family, target].map((id) => cards.find((c) => c.id === id)!),
+    directory,
+    cards.filter(({ id }) => id === family || id === target),
   );
-  const api = join(dir, 'api/v1');
+
   assert.deepEqual(readJson(join(api, 'lemma', `${family}.json`)), show(family));
   assert.deepEqual(readJson(join(api, 'kinds.json')), {
     ...RELEASE,
-    counts: { 'rattle-lemmas': 1 },
+    counts: { [Kind.RATTLE_LEMMAS]: 1 },
   });
-  const results = records<{ id: string; evidence?: unknown }>(
-    join(api, 'kind/rattle-lemmas.jsonl'),
-    { count: 1 },
-  );
-  assert.deepEqual(
-    results.map((row) => row.id),
-    [target],
-  );
-  assert.equal(results[0].evidence, undefined);
+  const [listed] = records<Listing>(join(api, 'kind/rattle-lemmas.jsonl'), { count: 1 });
+  assert.equal(listed.id, target);
+  assert.equal(listed.evidence, undefined);
 });
 
 test('old JSON site listings require a clean output directory', (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'site-'));
-  t.after(() => rmSync(dir, { recursive: true, force: true }));
-  writeSite(dir, []);
-  writeFileSync(join(dir, 'api/v1/kind/tactic.json'), '{}');
-  assert.throws(() => writeSite(dir, cards), /Old site listing .*tactic.json/);
+  const directory = tempDir(t, 'site-');
+  writeSite(directory, []);
+  writeFileSync(join(directory, 'api/v1/kind/tactic.json'), '{}');
+
+  assert.throws(() => writeSite(directory, cards), /Old site listing .*tactic.json/);
 });
 
-test('resolved and link-only families put the selected witness first', () => {
-  const kinds = new Set<string>();
-  for (const card of cards) {
-    if (!isFamily(card) || !card.witness) continue;
-    const ordered = [...card.sources];
-    ordered.unshift(...ordered.splice(card.witness, 1));
-    const item = show(card.id)!;
-    const hit = search({ name: card.id }).results[0];
-    kinds.add(item.evidence ? 'resolved' : 'link-only');
-    assert.deepEqual(item.evidence?.sources ?? item.sources, ordered, card.id);
+test('the witness that reviewers selected comes first', () => {
+  const selected = families.filter(({ witness }) => witness);
+  assert.ok(selected.some(declarationOf));
+  assert.ok(!selected.every(declarationOf));
+
+  for (const { id, sources, witness } of selected) {
+    const ordered = [sources[witness!], ...sources.toSpliced(witness!, 1)];
+    const shown = show(id)!;
+    const [hit] = search({ name: id }).results;
+
+    assert.deepEqual(shown.evidence?.sources ?? shown.sources, ordered, id);
     if (hit.evidence || hit.sources) {
-      assert.deepEqual(hit.evidence?.sources ?? hit.sources, ordered, card.id);
+      assert.deepEqual(hit.evidence?.sources ?? hit.sources, ordered, id);
     }
   }
-  assert.equal(kinds.size, 2);
 });
 
-test('parameterized imports include their module context through every lookup', () => {
+test('an import from a module with parameters comes with a file that has them', () => {
   const declaration = show('family.17')!.id;
   for (const id of ['family.17', declaration, 'solver_examples.Casts.nat-sub']) {
-    const item = show(id)!;
-    const hit = search({ name: id }).results[0];
-    assert.ok(item.moduleParameters, id);
-    assert.equal(hit.moduleParameters, item.moduleParameters);
+    const shown = show(id)!;
+    const [hit] = search({ name: id }).results;
+
+    assert.ok(shown.moduleParameters, id);
+    assert.ok(shown.importFile!.includes(`mod Consumer ${shown.moduleParameters} where`));
+    assert.ok(shown.importFile!.includes(shown.imports[0]));
+    assert.equal(hit.moduleParameters, shown.moduleParameters);
+    assert.deepEqual(hit.imports, shown.imports);
     assert.ok(!('importFile' in hit));
-    assert.deepEqual(hit.imports, item.imports);
-    assert.ok(item.importFile!.includes(`mod Consumer ${item.moduleParameters} where`));
-    assert.ok(item.importFile!.includes(item.imports[0]));
   }
   assert.match(show('solver_examples.Casts.nat-sub')!.importFile!, /^from .* use .+\n/);
-  assert.equal(show('native.List.drop-drop')!.importFile, undefined);
-  assert.equal(show('native.List.drop-drop')!.moduleParameters, undefined);
-  assert.ok(!('moduleParameters' in search({ name: 'native.List.drop-drop' }).results[0]));
+});
+
+test('an ordinary import has no module parameters', () => {
+  const id = 'native.List.drop-drop';
+  const shown = show(id)!;
+  const [hit] = search({ name: id }).results;
+
+  assert.ok(!('importFile' in shown));
+  assert.ok(!('moduleParameters' in shown));
+  assert.ok(!('moduleParameters' in hit));
 });

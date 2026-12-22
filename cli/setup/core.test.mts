@@ -1,25 +1,30 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
+import { tempDir } from '../testing.mts';
 import { verifyVendor } from './core.mts';
 
 test('the vendored tree must match the extracted bytes and paths', (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'vendor-'));
-  t.after(() => rmSync(dir, { recursive: true, force: true }));
-  const files = new Map([['core/Lib.antt', 'pub mod Numbers\n']]);
-  const path = join(dir, 'core/Lib.antt');
-  mkdirSync(join(dir, 'core'));
-  assert.throws(() => verifyVendor(dir, files), /Missing.*Lib.antt/);
-  writeFileSync(path, 'pub mod Numbers\r\n');
-  assert.throws(() => verifyVendor(dir, files), /changed.*Lib.antt/);
-  writeFileSync(path, 'pub mod Numbers\n');
-  verifyVendor(dir, files);
-  writeFileSync(join(dir, 'extra'), '');
-  assert.throws(() => verifyVendor(dir, files), /Unexpected.*extra/);
-  unlinkSync(join(dir, 'extra'));
-  unlinkSync(path);
-  symlinkSync('absent', path);
-  assert.throws(() => verifyVendor(dir, files), /Unexpected.*Lib.antt/);
+  const directory = tempDir(t, 'vendor-');
+  const extracted = new Map([['core/Lib.antt', 'pub mod Numbers\n']]);
+  const libFile = join(directory, 'core/Lib.antt');
+  const extraFile = join(directory, 'extra');
+
+  mkdirSync(join(directory, 'core'));
+  assert.throws(() => verifyVendor(directory, extracted), /Missing.*Lib.antt/);
+
+  writeFileSync(libFile, 'pub mod Numbers\r\n');
+  assert.throws(() => verifyVendor(directory, extracted), /changed.*Lib.antt/);
+
+  writeFileSync(libFile, 'pub mod Numbers\n');
+  verifyVendor(directory, extracted);
+
+  writeFileSync(extraFile, '');
+  assert.throws(() => verifyVendor(directory, extracted), /Unexpected.*extra/);
+
+  unlinkSync(extraFile);
+  unlinkSync(libFile);
+  symlinkSync('absent', libFile);
+  assert.throws(() => verifyVendor(directory, extracted), /Unexpected.*Lib.antt/);
 });

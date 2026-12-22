@@ -39,7 +39,9 @@ export function createTarget(index: SearchIndex, query: Query): SearchTarget {
   const named = index.byName.get(name);
 
   const statement = normalizeQuery(query.statement ?? '');
-  const shape = statement ? describe(statement, index.vocabulary, true) : undefined;
+  const shape = statement
+    ? describe(statement, index.vocabulary, { freeProjections: true })
+    : undefined;
   const statementHash =
     statement && index.sha256(fingerprintInput(statement, query.names?.map(spelling)));
 

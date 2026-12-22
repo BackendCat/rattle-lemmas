@@ -4,8 +4,8 @@
  * @module
  */
 
-import { RELEASE } from '../paths.mts';
-import { MODES, type QueryMode, UNKNOWN_MODE } from '../query/plan.mts';
+import { RELEASE, shortCommit } from '../paths.mts';
+import { isMode, MODES, type QueryMode, UNKNOWN_MODE } from '../query/plan.mts';
 import { followUp } from '../show/shell.mts';
 
 export const Command = {
@@ -59,8 +59,8 @@ export const COMMANDS: readonly CommandEntry[] = [
 ];
 
 interface FlagEntry {
-  /** The spelling, because `-h` and `--help` are one flag. */
-  readonly name: string;
+  /** `-h` and `--help` are two spellings of one flag. */
+  readonly spelling: string;
 
   readonly flag: Flag;
   readonly scopes: readonly (Command | Scope)[];
@@ -70,35 +70,35 @@ interface FlagEntry {
 
 export const FLAGS: readonly FlagEntry[] = [
   {
-    name: '--as',
+    spelling: '--as',
     flag: Flag.MODE,
     scopes: [Command.FIND],
     argument: MODES.join('|'),
     about: 'how to read the query, if the guess is wrong (find)',
   },
   {
-    name: '--json',
+    spelling: '--json',
     flag: Flag.JSON,
     scopes: [Command.FIND, Command.SHOW],
     about: 'print JSON (find, show)',
   },
   {
-    name: '--generated',
+    spelling: '--generated',
     flag: Flag.GENERATED,
     scopes: [Command.SETUP],
     argument: '<path>',
     about: 'core specs of a generated Rattle project (setup)',
   },
-  { name: '--help', flag: Flag.HELP, scopes: [Scope.ANYWHERE], about: 'show this help' },
-  { name: '-h', flag: Flag.HELP, scopes: [Scope.ANYWHERE], about: 'show this help' },
+  { spelling: '--help', flag: Flag.HELP, scopes: [Scope.ANYWHERE], about: 'show this help' },
+  { spelling: '-h', flag: Flag.HELP, scopes: [Scope.ANYWHERE], about: 'show this help' },
   {
-    name: '--version',
+    spelling: '--version',
     flag: Flag.VERSION,
     scopes: [Scope.ROOT],
     about: 'print the package version and Rattle revision',
   },
   {
-    name: '--',
+    spelling: '--',
     flag: Flag.LITERAL,
     scopes: [Command.FIND, Command.SHOW, Command.SETUP, Command.MCP],
     about: 'treat remaining words literally',
@@ -108,27 +108,41 @@ export const FLAGS: readonly FlagEntry[] = [
 export const ExitCode = { FOUND: 0, NOTHING_FOUND: 1, WRONG_INPUT: 2, CANNOT_RUN: 3 } as const;
 export type ExitCode = (typeof ExitCode)[keyof typeof ExitCode];
 
-/** The meanings by exit code, as the help prints them. */
-export const EXIT_MEANINGS = ['found', 'nothing found', 'wrong input', 'cannot run'];
+export const EXIT_MEANINGS: Readonly<Record<ExitCode, string>> = {
+  [ExitCode.FOUND]: 'found',
+  [ExitCode.NOTHING_FOUND]: 'nothing found',
+  [ExitCode.WRONG_INPUT]: 'wrong input',
+  [ExitCode.CANNOT_RUN]: 'cannot run',
+};
 
-export const TITLE = `rattle-lemmas ${RELEASE.version} (Rattle ${RELEASE.rattle.slice(0, 7)})`;
+/** The width of the first column of the help. */
+const COMMAND_WIDTH = 16;
+const FLAG_WIDTH = 22;
+
+export const TITLE = `rattle-lemmas ${RELEASE.version} (Rattle ${shortCommit(RELEASE.rattle)})`;
 export const HELP = `${TITLE}
 Find Rattle lemmas that are already proved and get the import or proof to paste.
 
-${COMMANDS.map((entry) => `  ${followUp()} ${helpLine(entry, 16)}`).join('\n')}
+${COMMANDS.map((entry) => `  ${followUp()} ${helpLine(entry.name, entry, COMMAND_WIDTH)}`).join('\n')}
 
 Examples
-  ${followUp('find', '(xs : List A) -> length (reverse xs) = length xs')}
-  ${followUp('find', 'drop_take_swap')}
-  ${followUp('find', 'length', 'take')}
+  ${followUp(Command.FIND, '(xs : List A) -> length (reverse xs) = length xs')}
+  ${followUp(Command.FIND, 'drop_take_swap')}
+  ${followUp(Command.FIND, 'length', 'take')}
 
 Options
-${FLAGS.map((entry) => `  ${helpLine(entry, 22)}`).join('\n')}
+${FLAGS.map((entry) => `  ${helpLine(entry.spelling, entry, FLAG_WIDTH)}`).join('\n')}
 
-Exit codes: ${EXIT_MEANINGS.map((text, code) => `${code} ${text}`).join(', ')}`;
+Exit codes: ${Object.entries(EXIT_MEANINGS)
+  .map(([code, meaning]) => `${code} ${meaning}`)
+  .join(', ')}`;
 
-function helpLine({ name, argument = '', about }: CommandEntry | FlagEntry, width: number) {
-  return `${name} ${argument}`.padEnd(width) + about;
+function helpLine(
+  word: string,
+  { argument = '', about }: CommandEntry | FlagEntry,
+  width: number,
+): string {
+  return `${word} ${argument}`.padEnd(width) + about;
 }
 
 export interface Options {
@@ -149,7 +163,8 @@ export function readOptions(command: Command, args: string[]): Options {
     const argument = args[i];
     switch (findFlag(argument, command)) {
       case Flag.HELP:
-        return { ...options, help: true };
+        options.help = true;
+        return options;
       case Flag.LITERAL:
         options.words.push(...args.slice(i + 1));
         return options;
@@ -158,11 +173,13 @@ export function readOptions(command: Command, args: string[]): Options {
         break;
       case Flag.MODE:
         if (options.mode) throw unknownOption(argument);
-        options.mode = readMode(args[++i]);
+        i++;
+        options.mode = readMode(args[i]);
         break;
       case Flag.GENERATED:
         if (options.generated) throw unknownOption(argument);
-        options.generated = args[++i];
+        i++;
+        options.generated = args[i];
         if (!options.generated) throw new UsageError('Give the generated core specs path.');
         break;
       case Flag.VERSION: // Accepted only without a command.
@@ -178,16 +195,15 @@ export function readOptions(command: Command, args: string[]): Options {
 export function findFlag(word: string, command?: Command): Flag | undefined {
   const scope = command ?? Scope.ROOT;
   const entry = FLAGS.find(
-    ({ name, scopes }) =>
-      name === word && (scopes.includes(Scope.ANYWHERE) || scopes.includes(scope)),
+    ({ spelling, scopes }) =>
+      spelling === word && (scopes.includes(Scope.ANYWHERE) || scopes.includes(scope)),
   );
   return entry?.flag;
 }
 
 function readMode(word: string | undefined): QueryMode {
-  const mode = MODES.find((known) => known === word);
-  if (!mode) throw new UsageError(UNKNOWN_MODE);
-  return mode;
+  if (!isMode(word)) throw new UsageError(UNKNOWN_MODE);
+  return word;
 }
 
 function unknownOption(word: string): UsageError {

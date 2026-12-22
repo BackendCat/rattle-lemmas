@@ -6,7 +6,7 @@ import { readIndex } from '../../cli/catalog/read-index.mts';
 import { RENAMES } from '../../cli/catalog/renames.mts';
 import { RELEASE } from '../../cli/paths.mts';
 import { createResolver } from '../../cli/search/resolve.mts';
-import { listing } from '../../cli/show/output.mts';
+import { toListing } from '../../cli/show/output.mts';
 import { createShow } from '../../cli/show/show.mts';
 
 export function slug(id: string) {
@@ -21,7 +21,7 @@ export function writeSite(directory: string, cards: Lemma[]) {
   if (old) throw new Error(`Old site listing ${join(listings, old)}. Build in a clean directory.`);
   const show = createShow(cards);
   const resolve = createResolver(cards);
-  const kinds = new Map<string, ReturnType<typeof listing>[]>();
+  const kinds = new Map<string, ReturnType<typeof toListing>[]>();
   const paths = new Set<string>();
   function write(path: string, value: unknown) {
     if (paths.has(path)) throw new Error(`Duplicate site path ${path}`);
@@ -33,7 +33,7 @@ export function writeSite(directory: string, cards: Lemma[]) {
     const resolved = resolve(card);
     write(`api/v1/lemma/${slug(card.id)}.json`, show(card.id));
     if (resolved.evidence) continue;
-    const row = listing(resolved);
+    const row = toListing(resolved);
     const rows = kinds.get(row.kind) ?? [];
     rows.push(row);
     kinds.set(row.kind, rows);

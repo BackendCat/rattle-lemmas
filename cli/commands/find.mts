@@ -9,7 +9,7 @@ import type { SearchReply } from '../search/reply.mts';
 import { createSearch } from '../search/search.mts';
 import type { SearchResult } from '../show/output.mts';
 import { followUp } from '../show/shell.mts';
-import { ExitCode, type Options, UsageError } from './options.mts';
+import { Command, ExitCode, type Options, UsageError } from './options.mts';
 import { resultText } from './text.mts';
 
 const READINGS: Record<QueryMode, string> = {
@@ -20,8 +20,9 @@ const READINGS: Record<QueryMode, string> = {
 
 export function find({ words, json, mode }: Options) {
   const text = words.join(' ');
+  if (!text.trim()) throw new UsageError(MISSING_QUERY, true);
   const problem = searchError(text);
-  if (problem) throw new UsageError(problem, problem === MISSING_QUERY);
+  if (problem) throw new UsageError(problem);
 
   const cards = readIndex();
   const plan = createPlanner(cards);
@@ -47,7 +48,7 @@ function replyText({ results, readAs, message }: SearchReply): string {
 }
 
 function nextStep({ id, related, instead, evidence, imports }: SearchResult): string {
-  const command = followUp('show', '--', related ?? instead?.id ?? evidence?.id ?? id);
+  const command = followUp(Command.SHOW, '--', related ?? instead?.id ?? evidence?.id ?? id);
   const isUsable = related || instead || imports.length > 0;
   if (!isUsable) return `Sources: ${command}`;
 

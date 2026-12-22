@@ -5,27 +5,24 @@
  */
 
 import { join } from 'node:path';
-import { applicationsOf, Kind, type Lemma } from '../catalog/card.mts';
+import { applicationsOf, Kind, type Lemma, RATTLE_REPOSITORY } from '../catalog/card.mts';
 import { renamed, renameNotice } from '../catalog/renames.mts';
 import { DEFAULT_LIBRARY, installedLibrary, RELEASE, ROOT, readJson } from '../paths.mts';
 import { QueryMode, searchError } from '../query/plan.mts';
+import { lastComponent } from '../query/syntax.mts';
 import type { Search } from '../search/reply.mts';
 import { createResolver } from '../search/resolve.mts';
-import { type LemmaDetail, lemmaDetail } from './output.mts';
+import {
+  GENERATED_EXTENSIONS,
+  GENERATED_PATH,
+  type Mounts,
+  NAT_EXTENSIONS,
+  NATIVE_PATH,
+  type Project,
+  STD_PATH,
+} from '../setup/project.mts';
+import { type Evidence, type LemmaDetail, toLemmaDetail } from './output.mts';
 import { followUp } from './shell.mts';
-
-const REPOSITORY = 'https://github.com/anthropics/rattle.git';
-
-/** Generated Rattle code uses characters and strings, the standard library only numbers. */
-const NAT_EXTENSIONS = ['nat'];
-const ALL_EXTENSIONS = ['nat', 'char', 'string'];
-
-/** The part of `antt-project.json` that the printed files need. */
-export interface Project {
-  mounts: Record<string, string>;
-  'native-extensions'?: string[];
-  axioms?: string[];
-}
 
 /** The project of every mounted library, by the name of its mount. */
 export type Projects = Record<string, Project>;
@@ -70,11 +67,11 @@ export function createShow(
     if (!card) return;
 
     const resolution = resolve(card);
-    const lemma = lemmaDetail(RELEASE, resolution);
+    const lemma = toLemmaDetail(RELEASE, resolution);
     const usable = resolution.copy ?? resolution.card;
     return {
       ...lemma,
-      ...setupFor(usable, lemma, projects, library),
+      ...setupFor(usable, lemma.evidence, projects, library),
       ...renameNotice(rename),
     };
   };
@@ -82,48 +79,17 @@ export function createShow(
 
 function setupFor(
   card: Lemma,
-  { evidence }: LemmaDetail,
+  evidence: Evidence | undefined,
   projects: Projects,
   library: string,
 ): Setup {
   if (!card.mount) return { project: { mounts: {} }, steps: [] };
 
-  const examples = evidence ? [] : applicationsOf(card);
-  const mounted = [card, ...examples].flatMap(({ mount }) => Object.keys(mount ?? {}));
-  const imports = evidence?.application ?? '';
-  const usesSpecs =
-    mounted.some((name) => name.startsWith('Rattle.')) || imports.includes('from Rattle.');
-  const usesGenerated =
-    usesSpecs || mounted.includes('RattleGenerated') || imports.includes('from RattleGenerated.');
-  const hasProof = imports !== '' || examples.length > 0 || card.kind === Kind.TACTIC;
-  const isLibrary = card.kind === Kind.RATTLE_LEMMAS;
-
+  const needs = needsOf(card, evidence);
   const [mount] = Object.keys(card.mount);
-  const base = projects[mount] ?? projects.native;
-  const mounts: Record<string, string> = isLibrary ? { rattle_lemmas: library } : {};
-  for (const [name, path] of Object.entries(base.mounts)) {
-    mounts[name] = `rattle/${path}`;
-  }
-  if (hasProof || usesGenerated) {
-    mounts.std = 'rattle/antt/lib';
-    mounts.native = 'rattle/antt/lib/native';
-  }
-  if (usesGenerated) {
-    mounts.RattleGenerated = 'rattle/rattle/logic/generated';
-  }
-  if (usesSpecs) {
-    mounts.Rattle = `${library}/.cache/specs`;
-  }
-
-  const extensions = base['native-extensions'] ?? NAT_EXTENSIONS;
-  const project = {
-    mounts,
-    'native-extensions': usesGenerated ? ALL_EXTENSIONS : extensions,
-    ...(base.axioms && { axioms: base.axioms }),
-  };
   return {
-    project,
-    steps: setupSteps(isLibrary || usesSpecs),
+    project: projectFor(projects[mount] ?? projects.native, needs, library),
+    steps: setupSteps(needs),
     ...(needsStdTypes(card) && {
       requires:
         'Needs Rattle.std.types from a Rattle crate. Standalone setup extracts SeekFrom from std.',
@@ -131,9 +97,65 @@ function setupFor(
   };
 }
 
-function setupSteps(needsPackage: boolean): string[] {
-  const clone = `git clone --depth 1 --revision ${RELEASE.rattle} --no-tags ${REPOSITORY} rattle`;
-  if (!needsPackage) return [clone];
+/** What the printed files import besides the project of the lemma itself. */
+interface Needs {
+  readonly library: boolean;
+
+  /** AnTT's standard library and the native types. */
+  readonly std: boolean;
+
+  /** The proofs that Rattle generates. */
+  readonly generated: boolean;
+
+  /** The specs of Rattle's crates, which `setup` prepares. */
+  readonly specs: boolean;
+}
+
+function needsOf(card: Lemma, evidence: Evidence | undefined): Needs {
+  const file = evidence?.application ?? '';
+  const examples = evidence ? [] : applicationsOf(card);
+  const mounted = [card, ...examples].flatMap(({ mount }) => Object.keys(mount ?? {}));
+
+  const specs = mounted.some((name) => name.startsWith('Rattle.')) || file.includes('from Rattle.');
+  const generated =
+    specs || mounted.includes('RattleGenerated') || file.includes('from RattleGenerated.');
+  const hasProof = file !== '' || examples.length > 0 || card.kind === Kind.TACTIC;
+  return {
+    library: card.kind === Kind.RATTLE_LEMMAS,
+    std: hasProof || generated,
+    generated,
+    specs,
+  };
+}
+
+function projectFor(base: Project, needs: Needs, library: string): Project {
+  const mounts: Mounts = needs.library ? { rattle_lemmas: library } : {};
+  for (const [name, path] of Object.entries(base.mounts)) {
+    mounts[name] = `rattle/${path}`;
+  }
+  if (needs.std) {
+    mounts.std = `rattle/${STD_PATH}`;
+    mounts.native = `rattle/${NATIVE_PATH}`;
+  }
+  if (needs.generated) {
+    mounts.RattleGenerated = `rattle/${GENERATED_PATH}`;
+  }
+  if (needs.specs) {
+    mounts.Rattle = `${library}/.cache/specs`;
+  }
+
+  const extensions = base['native-extensions'] ?? NAT_EXTENSIONS;
+  return {
+    mounts,
+    'native-extensions': needs.generated ? GENERATED_EXTENSIONS : extensions,
+    ...(base.axioms && { axioms: base.axioms }),
+  };
+}
+
+function setupSteps({ library, specs }: Needs): string[] {
+  const repository = `https://github.com/${RATTLE_REPOSITORY}.git`;
+  const clone = `git clone --depth 1 --revision ${RELEASE.rattle} --no-tags ${repository} rattle`;
+  if (!library && !specs) return [clone];
   return [`npm install rattle-lemmas@${RELEASE.version}`, clone, followUp('setup', 'rattle')];
 }
 
@@ -145,7 +167,7 @@ function needsStdTypes({ imports = [] }: Lemma): boolean {
 /** The error for an id without a lemma, with a search that finds something. */
 export function unknownId(id: string, search: Search): string {
   const full = id.trim();
-  const short = full.split('.').at(-1) ?? full;
+  const short = lastComponent(full);
   const canChange = id.includes('.') ? ' Rattle ids can change with the Rattle revision.' : '';
   const problem = `No lemma has the id "${id}".${canChange}`;
 

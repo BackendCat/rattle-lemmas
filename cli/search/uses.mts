@@ -4,6 +4,7 @@
  * @module
  */
 
+import { Closeness } from './closeness.mts';
 import type { Comparison } from './criteria.mts';
 import { type Entry, isDefinitionName } from './entries.mts';
 import type { DefinitionLookup } from './lookups.mts';
@@ -22,7 +23,7 @@ export function compareUses(words: readonly string[], usersOf: DefinitionLookup)
     return {
       entry,
       match: Match.NAMES,
-      closeness: 0,
+      closeness: Closeness.NONE,
       similarity: usedWords / (words.length + otherNames),
       usesAll: usedWords === words.length,
     };

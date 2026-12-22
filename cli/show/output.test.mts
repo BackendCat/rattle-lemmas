@@ -4,30 +4,35 @@ import { readIndex } from '../catalog/read-index.mts';
 import { createSearch } from '../search/search.mts';
 import { createShow } from './show.mts';
 
+const cards = readIndex();
+
 test('adding a stored field cannot extend either public response', () => {
-  const original = readIndex().find((c) => c.id === 'tactic.and-right')!;
-  const extra = {
+  const original = cards.find(({ id }) => id === 'tactic.and-right')!;
+  const extended = {
     ...original,
     privateNote: 'secret',
-    sources: original.sources.map((s) => ({ ...s, privateNote: 'secret' })),
+    sources: original.sources.map((source) => ({ ...source, privateNote: 'secret' })),
   };
-  for (const card of [original, extra]) {
-    const find = createSearch([card])({ name: card.id });
-    const show = createShow([card])(card.id)!;
+
+  for (const card of [original, extended]) {
+    const reply = createSearch([card])({ name: card.id });
+    const shown = createShow([card])(card.id)!;
+
     assert.doesNotMatch(
-      JSON.stringify([find, show]),
+      JSON.stringify([reply, shown]),
       /secret|fingerprint|also_proved_by|parameters|score|closest/,
     );
-    assert.match(show.examples[0], /and-right a b hyp2 = grind$/);
-    assert.deepEqual(find.results[0].examples, show.examples);
+    assert.match(shown.examples[0], /and-right a b hyp2 = grind$/);
+    assert.deepEqual(reply.results[0].examples, shown.examples);
   }
 });
 
 test('a pasted example may use a lemma whose name matches the original goal', () => {
-  const show = createShow(readIndex())('std.List.map-append')!;
+  const { examples } = createShow(cards)('std.List.map-append')!;
+
   assert.ok(
-    show.examples.some(
-      (text) => text.includes('map-append-example :') && text.endsWith('grind (map-append)'),
+    examples.some(
+      (file) => file.includes('map-append-example :') && file.endsWith('grind (map-append)'),
     ),
   );
 });

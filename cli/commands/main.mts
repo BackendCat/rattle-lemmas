@@ -6,7 +6,6 @@
 
 import { find } from './find.mts';
 import {
-  COMMANDS,
   Command,
   ExitCode,
   Flag,
@@ -34,15 +33,17 @@ export async function main([word, ...args]: string[]) {
 
 async function run(word: string | undefined, args: string[]) {
   const flag = word ? findFlag(word) : Flag.HELP;
-  if (flag === Flag.HELP) return console.log(HELP);
-  if (flag === Flag.VERSION) return console.log(TITLE);
+  if (flag === Flag.VERSION) {
+    console.log(TITLE);
+    return;
+  }
 
-  const command = COMMANDS.find(({ name }) => name === word)?.name;
-  if (!command) throw new UsageError(`Unknown command ${word}.`, true);
-  if (command === Command.HELP) return console.log(HELP);
-
-  const options = readOptions(command, args);
-  if (options.help) return console.log(HELP);
+  const command = flag === Flag.HELP ? Command.HELP : readCommand(word);
+  const options = command === Command.HELP ? undefined : readOptions(command, args);
+  if (!options || options.help) {
+    console.log(HELP);
+    return;
+  }
 
   switch (command) {
     case Command.FIND:
@@ -50,15 +51,22 @@ async function run(word: string | undefined, args: string[]) {
     case Command.SHOW:
       return show(options);
     case Command.SETUP:
-      return setup(options);
+      return runSetup(options);
     case Command.MCP:
-      return serve(options);
+      return runServer(options);
+    case Command.HELP: // Printed above.
   }
+}
+
+function readCommand(word: string | undefined): Command {
+  const command = Object.values(Command).find((known) => known === word);
+  if (!command) throw new UsageError(`Unknown command ${word}.`, true);
+  return command;
 }
 
 // The next two load their module on demand, so that a search starts without them.
 
-async function setup({ words, generated }: Options) {
+async function runSetup({ words, generated }: Options) {
   if (words.length !== 1) throw new UsageError('Give the path to a Rattle checkout.', true);
 
   const { setup } = await import('../setup/setup.mts');
@@ -66,7 +74,7 @@ async function setup({ words, generated }: Options) {
   if (problem) throw new UsageError(problem);
 }
 
-async function serve({ words }: Options) {
+async function runServer({ words }: Options) {
   if (words.length > 0) throw new UsageError('mcp takes no arguments.', true);
 
   const { serve } = await import('../mcp/server.mts');

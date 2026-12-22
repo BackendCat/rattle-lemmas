@@ -1,102 +1,135 @@
+/**
+ * Reads `data/index/` and checks it, so that a damaged installation is reported with the file
+ * and line instead of failing somewhere in the search.
+ * @module
+ */
+
 import { join } from 'node:path';
 import { ROOT, readJson } from '../paths.mts';
-import { type Application, isFamily, isUpstream, Kind, type Lemma } from './card.mts';
+import { type Application, isAnswer, isFamily, isUpstream, Kind, type Lemma } from './card.mts';
 import { RecordError, readRecords } from './jsonl.mts';
 import { RETIREMENTS_PATH, retirementsSchema } from './retirements.mts';
 
-// Stable ranking breaks ties in the original scan order, even across areas.
-function scanOrder(a: Lemma, b: Lemma): number {
-  if (isUpstream(a) && isUpstream(b)) {
-    if (a.path === b.path) return a.line - b.line;
-    return a.path < b.path ? -1 : 1;
-  }
-  if (isUpstream(a)) return -1;
-  if (isUpstream(b)) return 1;
-  // Preserve the original tie order independently of display names.
-  const key = (c: Lemma) =>
-    c.kind === Kind.TACTIC && !c.copiedFrom ? `answer.${c.fingerprint}` : c.id;
-  return key(a).localeCompare(key(b), 'en', { numeric: true });
-}
+const DIRECTORY = join(ROOT, 'data/index');
 
+/**
+ * The cards of one area or of all, without harvested proofs that have retired. A declaration
+ * with the same statement stays, because it does not depend on the harvest.
+ */
 export function readIndex(area?: string): Lemma[] {
-  const retired = new Set(
-    retirementsSchema.parse(readJson(RETIREMENTS_PATH)).map((r) => r.fingerprint),
-  );
-  const cards = readAllCards(area);
-  if (retired.size === 0) return cards;
-  // Keep independent declarations available when a harvested proof retires.
-  return cards
-    .filter(
-      (c) =>
-        !((c.kind === Kind.TACTIC || (isFamily(c) && !c.library)) && retired.has(c.fingerprint)),
-    )
-    .map((c) =>
-      'applications' in c && c.applications
-        ? { ...c, applications: c.applications.filter((a) => !retired.has(a.fingerprint)) }
-        : c,
+  const retirements = retirementsSchema.parse(readJson(RETIREMENTS_PATH));
+  const retired = new Set(retirements.map(({ fingerprint }) => fingerprint));
+  const isCurrent = ({ fingerprint }: Lemma | Application) => !retired.has(fingerprint);
+
+  return readAllCards(area)
+    .filter((card) => !isHarvested(card) || isCurrent(card))
+    .map((card) =>
+      'applications' in card && card.applications
+        ? { ...card, applications: card.applications.filter(isCurrent) }
+        : card,
     );
 }
 
-function strings(value: unknown) {
-  return Array.isArray(value) && value.every((s) => typeof s === 'string');
+function isHarvested(card: Lemma): boolean {
+  return card.kind === Kind.TACTIC || (isFamily(card) && !card.library);
 }
 
-function validCard(card: Lemma | Application): boolean {
-  if (
-    !Object.values(Kind).includes(card.kind) ||
-    typeof card.name !== 'string' ||
-    typeof card.fingerprint !== 'string' ||
-    typeof card.checked !== 'boolean' ||
-    !strings(card.names) ||
-    (card.uses !== undefined && !strings(card.uses)) ||
-    !Array.isArray(card.sources) ||
-    !card.sources.every((s) => s && typeof s.repo === 'string')
-  ) {
-    return false;
+/** The same with retired proofs, which audits and the harvest still need. */
+export function readAllCards(area?: string): Lemma[] {
+  const counts = readJson<Record<string, number>>(join(DIRECTORY, 'areas.json'));
+  if (area !== undefined && !Object.hasOwn(counts, area)) {
+    throw new Error(`Unknown lemma area: ${area}`);
   }
+
+  const areas = area === undefined ? Object.keys(counts) : [area];
+  const ids = new Set<string>();
+  return areas.flatMap((name) => readArea(name, counts[name], ids)).sort(inScanOrder);
+}
+
+/** Reads one file and adds its ids to `ids`, which are unique across areas. */
+function readArea(area: string, count: number, ids: Set<string>): Lemma[] {
+  const path = join(DIRECTORY, `${area}.jsonl`);
+  const cards: Lemma[] = [];
+  try {
+    for (const { value: card } of readRecords<Lemma>(path, { count })) {
+      const problem = problemWith(card, area, ids);
+      if (problem) throw new RecordError(path, ` line ${cards.length + 1}: ${problem}`);
+      ids.add(card.id);
+      cards.push(card);
+    }
+    return cards;
+  } catch (error) {
+    const detail = error instanceof RecordError ? error.detail : '';
+    throw new Error(`Cannot read data/index/${area}.jsonl${detail}. Reinstall rattle-lemmas.`);
+  }
+}
+
+function problemWith(card: Lemma, area: string, ids: ReadonlySet<string>): string | undefined {
+  if (typeof card.id !== 'string' || !card.id) return 'Missing id';
+  if (ids.has(card.id)) return `Duplicate id ${card.id}`;
+  if (!isValid(card)) return `Invalid card ${card.id}`;
+  return card.area === area ? undefined : `Wrong area for ${card.id}`;
+}
+
+/** Checks the fields that search and output rely on. */
+function isValid(card: Lemma | Application): boolean {
+  if (!hasCommonFields(card)) return false;
   if (isFamily(card)) {
-    return (
-      (card.statement === null || typeof card.statement === 'string') &&
-      (card.witness === null || Boolean(card.sources[card.witness]))
-    );
+    const { statement, witness, sources } = card;
+    const hasStatement = statement === null || typeof statement === 'string';
+    return hasStatement && (witness === null || Boolean(sources[witness]));
   }
+
   if (typeof card.statement !== 'string') return false;
   if (card.kind === Kind.RATTLE_PRIVATE) return true;
-  if (!strings(card.imports) || !card.mount || typeof card.mount !== 'object') return false;
-  if ('proof' in card) return typeof card.proof === 'string' && strings(card.parameters);
+  if (!isStrings(card.imports) || !isObject(card.mount)) return false;
+  if (isAnswer(card)) return typeof card.proof === 'string' && isStrings(card.parameters);
+  return Boolean(card.publicRoute) && (!card.applications || areExamples(card.applications));
+}
+
+function hasCommonFields(card: Lemma | Application): boolean {
   return (
-    Boolean(card.publicRoute) &&
-    (!card.applications ||
-      (Array.isArray(card.applications) &&
-        card.applications.every((a) => a && typeof a === 'object' && 'proof' in a && validCard(a))))
+    Object.values(Kind).includes(card.kind) &&
+    typeof card.name === 'string' &&
+    typeof card.fingerprint === 'string' &&
+    typeof card.checked === 'boolean' &&
+    isStrings(card.names) &&
+    (card.uses === undefined || isStrings(card.uses)) &&
+    Array.isArray(card.sources) &&
+    card.sources.every((source) => typeof source?.repo === 'string')
   );
 }
 
-// Audits and discovery still need the complete checked evidence.
-export function readAllCards(area?: string): Lemma[] {
-  const directory = join(ROOT, 'data/index');
-  const areas = readJson<Record<string, number>>(join(directory, 'areas.json'));
-  const seen = new Set<string>();
-  function readArea(name: string) {
-    const path = join(directory, `${name}.jsonl`);
-    try {
-      return Array.from(readRecords<Lemma>(path, { count: areas[name] }), ({ value: card }, i) => {
-        const fail = (message: string) => {
-          throw new RecordError(path, ` line ${i + 1}: ${message}`);
-        };
-        if (typeof card.id !== 'string' || !card.id) fail('Missing id');
-        if (seen.has(card.id)) fail(`Duplicate id ${card.id}`);
-        if (!validCard(card)) fail(`Invalid card ${card.id}`);
-        if (card.area !== name) fail(`Wrong area for ${card.id}`);
-        seen.add(card.id);
-        return card;
-      });
-    } catch (error) {
-      const detail = error instanceof RecordError ? error.detail : '';
-      throw new Error(`Cannot read data/index/${name}.jsonl${detail}. Reinstall rattle-lemmas.`);
-    }
+function areExamples(applications: Application[]): boolean {
+  return (
+    Array.isArray(applications) &&
+    applications.every((example) => isObject(example) && isAnswer(example) && isValid(example))
+  );
+}
+
+function isStrings(value: unknown): boolean {
+  return Array.isArray(value) && value.every((item) => typeof item === 'string');
+}
+
+function isObject(value: unknown): value is object {
+  return typeof value === 'object' && value !== null;
+}
+
+/**
+ * Orders declarations by their place in Rattle and everything else by id. Equally good matches
+ * are shown in this order, so it must not change when a display name does.
+ */
+function inScanOrder(left: Lemma, right: Lemma): number {
+  if (isUpstream(left) && isUpstream(right)) {
+    if (left.path === right.path) return left.line - right.line;
+    return left.path < right.path ? -1 : 1;
   }
-  if (area === undefined) return Object.keys(areas).flatMap(readArea).sort(scanOrder);
-  if (!Object.hasOwn(areas, area)) throw new Error(`Unknown lemma area: ${area}`);
-  return readArea(area).sort(scanOrder);
+  if (isUpstream(left)) return -1;
+  if (isUpstream(right)) return 1;
+  return scanKey(left).localeCompare(scanKey(right), 'en', { numeric: true });
+}
+
+function scanKey(card: Lemma): string {
+  const isOwnAnswer = card.kind === Kind.TACTIC && !card.copiedFrom;
+  return isOwnAnswer ? `answer.${card.fingerprint}` : card.id;
 }
