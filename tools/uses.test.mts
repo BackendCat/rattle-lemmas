@@ -76,3 +76,20 @@ test("absence advice names exactly the terms missing from shown results", () => 
   }
   record("absence", { total: cases.length, passed, note: "sample of pairs covering every searchable term" });
 });
+
+test("a statement using all requested definitions precedes every partial match", () => {
+  const cases = new Set(["std.List.List std.List.Mem native.List.get_or"]);
+  for (const { id } of cards) {
+    const names = show(id)!.uses.filter(name => expected.has(name));
+    if (names.length > 1) cases.add(names.slice(0, 3).join(" "));
+  }
+  for (const query of cases) {
+    const terms = query.split(" ");
+    const complete = (id: string) => terms.every(term => expected.get(term)?.has(id));
+    const { results } = find(query);
+    assert.ok(results.length && complete(results[0].id), query);
+    const partial = results.findIndex(hit => !complete(hit.id));
+    if (partial >= 0) assert.ok(results.slice(partial).every(hit => !complete(hit.id)), query);
+  }
+  record("complete", { total: cases.size, passed: cases.size, note: "distinct pairs and triples from show" });
+});

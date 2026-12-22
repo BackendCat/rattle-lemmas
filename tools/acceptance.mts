@@ -18,6 +18,7 @@ const criteria = [
   ["registry", "Library statements match checked declarations", build],
   ["references", "Public statements list exactly the definitions resolved by AnTT", build],
   ["lookups", "Qualified and short definition queries return genuine matches", tests],
+  ["complete", "Complete definition matches rank before partial matches", tests],
   ["absence", "Absence advice agrees with the definitions in shown hits", tests],
   ["planner", "Visible ids and names rank first", tests],
   ["diagnostics", "Checker excerpts and holes return the intended id in five (sample)", tests],

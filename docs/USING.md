@@ -21,7 +21,8 @@ ASCII arrows and equality work. The first line of output tells you how
 `find` read the query. Use `--as goal`, `--as name` or `--as uses` to
 override that choice. On a miss, a suggested command searches only your terms and has a result.
 For a goal with no result, try the definitions it
-uses. A partial match can mention only one of them. A qualified term
+uses. Matches for all definitions come first. Partial matches can mention
+only one of them. A qualified term
 such as `std.Option.get` means that definition, including known re-exports.
 Use `get` to search across modules. Definition search checks the statement
 shown by `show`, including names like `std.Nat.zero`. Use goal search for

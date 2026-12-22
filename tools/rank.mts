@@ -78,6 +78,7 @@ interface Comparison {
   exact: boolean;
   exactName: boolean;
   match: number;
+  complete: boolean;
   similarity: number;
 }
 
@@ -102,6 +103,11 @@ const criteria: Criterion[] = [
     name: "statement shape",
     why: "Similar conclusions and premises say more than shared vocabulary.",
     score: c => c.match,
+  },
+  {
+    name: "all definitions",
+    why: "A complete match takes priority over the size of the statement vocabulary.",
+    score: c => Number(c.complete),
   },
   {
     name: "qualified names",
@@ -377,7 +383,8 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
       if (!name && !exact && !similarity && !match) {
         continue;
       }
-      const comparison = { entry, shape, qualifiedNames, name, exact, exactName, match, similarity };
+      const complete = !!requested && shared.get(entry) === requested.size;
+      const comparison = { entry, shape, qualifiedNames, name, exact, exactName, match, complete, similarity };
       const rank = criteria.map(criterion => criterion.score(comparison));
       const kind: Match = exact || exactName ? "exact" : match ? "shape" : "names";
       ranked.push({ entry, rank, kind });
