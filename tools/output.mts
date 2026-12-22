@@ -1,3 +1,4 @@
+import { notice, renamed } from "./renames.mts";
 import type { Answer, Lemma, Source } from "./card.ts";
 import { normalizeQuery } from "./spelling.mts";
 import type { Hit, Query } from "./rank.mts";
@@ -28,13 +29,17 @@ export function fields(card: Lemma, copy?: Lemma) {
 }
 
 export function result(hit: Hit, input: Query, copy?: Lemma) {
+  const rename = input.name ? renamed(input.name) : undefined;
   const goal = hit.application ?? hit;
   const same = input.statement && goal.statement && normalizeQuery(input.statement) === normalizeQuery(goal.statement);
   const match = input.name ? "name" : same ? "same" : hit.match === "names" ? "uses" : "similar";
-  return {
-    ...fields(hit, copy), match, examples: "proof" in goal ? [example(goal)] : [],
-    ...(hit.statement === null && { sources: sources(hit) }),
-  };
+  return { ...listing(hit, copy, hit.application), match, ...notice(rename) };
+}
+
+export function listing(card: Lemma, copy?: Lemma, use?: Answer) {
+  const goal = use ?? card;
+  return { ...fields(card, copy), examples: "proof" in goal ? [example(goal)] : [],
+    ...(card.statement === null && { sources: sources(card) }) };
 }
 
 export function envelope({ version, rattle }: Release, results: ReturnType<typeof fields>[]) {

@@ -1,3 +1,4 @@
+import { notice, renamed } from "./renames.mts";
 import { join } from "node:path";
 import type { Lemma } from "./card.ts";
 import { readJson, root } from "./paths.mts";
@@ -37,10 +38,11 @@ export function createShow(cards: Lemma[]) {
   const byId = new Map(cards.map(card => [card.id, card]));
   const substitute = createSubstituteLookup(cards);
   return (id: string) => {
-    const card = byId.get(id);
+    const rename = renamed(id);
+    const card = byId.get(rename?.new ?? id);
     if (!card) return;
     const copy = substitute(card);
-    return { ...detail(release, card, copy), ...settings(copy ?? card) };
+    return { ...detail(release, card, copy), ...settings(copy ?? card), ...notice(rename) };
   };
 }
 

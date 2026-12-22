@@ -1,3 +1,4 @@
+import { renamed } from "./renames.mts";
 import type { Application, Lemma, Registry } from "./card.ts";
 import { fingerprintInput, tokens } from "./syntax.mts";
 import { result, type Release } from "./output.mts";
@@ -229,7 +230,7 @@ function ranker(cards: Lemma[], sha256: Sha256) {
   return function query(input: Query) {
     const term = input.name?.trim();
     // Evidence records can be addressed directly without entering goal rankings.
-    const record = term && byId.get(term);
+    const record = term && byId.get(renamed(term)?.new ?? term);
     if (record) return { cards: [{ ...record, match: "exact" as const }] };
     const matches = term ? byName.get(term) : undefined;
     const name = term && (matches || lexical(term)) ? term : undefined;
@@ -281,7 +282,11 @@ export function createSearch(cards: Lemma[], sha256: Sha256, release: Release) {
   return (input: Query) => {
     const { cards, message } = search(input);
     const results = cards.map(hit => result(hit, input, substitute(hit)));
-    const readAs = input.name ? "name" : input.statement ? "goal" : "uses";
-    return { version: release.version, rattle: release.rattle, readAs, results, ...(message && { message }) };
+    return searchOutput(release, input, results, message);
   };
+}
+
+export function searchOutput(release: Release, input: Query, results: ReturnType<typeof result>[], message?: string) {
+  const readAs = input.name ? "name" : input.statement ? "goal" : "uses";
+  return { version: release.version, rattle: release.rattle, readAs, results, ...(message && { message }) };
 }

@@ -1,3 +1,4 @@
+import { aliases } from "./public.mts";
 import { setupLibrary } from "./setup.mts";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -7,6 +8,7 @@ import { root } from "./paths.mts";
 import { checkedCards } from "./registry.mts";
 
 setupLibrary();
+aliases(root, true);
 
 const { cards } = indexUpstream();
 const registry = checkedCards(cards, indexEcosystem(cards));

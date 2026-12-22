@@ -23,6 +23,9 @@ if (!binaries.every(existsSync)) {
 if (!binaries.every(existsSync)) throw new Error("Missing pinned checker binaries");
 
 const { inventory, families } = await import("./build-index.mts");
+const { checkPublic } = await import("./public.mts");
+checkPublic();
+run(process.execPath, ["--import", "tsx", "--test", "tools/public.check.mts"]);
 const { summary } = await import("./numbers.mts");
 assert.deepEqual(summary, readJson(join(root, "data/harvest-summary.json")));
 

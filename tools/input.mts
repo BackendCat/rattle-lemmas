@@ -1,3 +1,4 @@
+import { renamed } from "./renames.mts";
 import type { Application, Lemma } from "./card.ts";
 import { depthChange } from "./syntax.mts";
 import type { Query } from "./rank.mts";
@@ -45,7 +46,7 @@ export function createPlanner(cards: Lemma[]) {
 
   return function plan(query: string, as?: typeof modes[number]): Query {
     const text = query.trim();
-    if (as === "name" || (!as && exact.has(text))) return { name: text };
+    if (as === "name" || (!as && (exact.has(text) || renamed(text)))) return { name: text };
     if (as === "goal" || (!as && looksLikeGoal(text))) return { statement: text };
     if (!as && /^[\p{L}\p{N}_.?-]+$/u.test(text) && /[_.-]/.test(text)) return { name: text };
     return { names: text.split(/[,\s]+/).filter(Boolean) };
