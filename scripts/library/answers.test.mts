@@ -2,20 +2,28 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
-import { applicationsOf, isUpstream, Kind } from '../../cli/catalog/card.mts';
+import { type Answer, applicationsOf, isUpstream, Kind } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ROOT, readJson } from '../../cli/paths.mts';
 import { createQuery, createSearch } from '../../cli/search/search.mts';
 import { FamilyStatus } from '../harvest/candidates.mts';
 import { reviewedAnswers } from '../harvest/review.mts';
-import { answerCard, assignTacticIds, reviewedId, scratchModule } from './answers.mts';
+import {
+  answerCard,
+  assignTacticIds,
+  type IssuedTactics,
+  reviewedId,
+  scratchModule,
+} from './answers.mts';
 
-const queue = reviewedAnswers();
-const index = readAllCards();
-const targets = new Map(index.filter((c) => isUpstream(c) || 'family' in c).map((c) => [c.id, c]));
+const answers = reviewedAnswers();
+const cards = readAllCards();
+const targets = new Map(
+  cards.filter((card) => isUpstream(card) || 'family' in card).map((card) => [card.id, card]),
+);
 
 test('a tactic replays the goal with the recorded definitions and no library imports', () => {
-  const row = queue.find((r) => r.status === FamilyStatus.TACTIC)!;
+  const row = answers.find((answer) => answer.status === FamilyStatus.TACTIC)!;
   const card = answerCard(row, targets);
   const text = scratchModule(card);
   assert.ok(text.endsWith(` = ${card.proof}\n`));
@@ -35,12 +43,12 @@ test('a tactic replays the goal with the recorded definitions and no library imp
 });
 
 test('one-step applications require the exact public target, import and proof', () => {
-  for (const row of queue.filter((r) => r.answer?.target)) {
+  for (const row of answers.filter((answer) => answer.answer?.target)) {
     const card = answerCard(row, targets);
     assert.ok(card.target);
     const declaration = targets.get(card.target);
     assert.ok(declaration?.imports);
-    const saved = declaration.applications?.find((c) => c.fingerprint === row.fingerprint);
+    const saved = declaration.applications?.find((goal) => goal.fingerprint === row.fingerprint);
     assert.deepEqual(card, saved);
     const recipe = row.answer!;
     for (const change of [
@@ -56,72 +64,75 @@ test('one-step applications require the exact public target, import and proof', 
 test('Markdown lists declarations and every checked statement', () => {
   const markdown = readFileSync(join(ROOT, 'data/index/LEMMAS.md'), 'utf8');
   const rows = markdown.split('\n').filter((line) => line.startsWith('| ['));
-  const goals = index.flatMap((c) => applicationsOf(c));
-  assert.equal(rows.length, index.length + goals.length);
+  const goals = cards.flatMap(applicationsOf);
+  assert.equal(rows.length, cards.length + goals.length);
   assert.ok(rows.some((line) => line.includes('| tactic |') && line.includes('`grind`')));
 });
 
 test('lookup by statement and definitions returns one hit per declaration and the right application', () => {
-  const query = createQuery(index);
-  for (const c of index) {
-    for (const goal of applicationsOf(c)) {
+  const query = createQuery(cards);
+  for (const card of cards) {
+    for (const goal of applicationsOf(card)) {
       const hits = query({ statement: goal.statement, names: goal.names });
-      assert.equal(new Set(hits.map((h) => h.id)).size, hits.length);
-      assert.equal(hits[0].id, c.id);
+      assert.equal(new Set(hits.map((hit) => hit.id)).size, hits.length);
+      assert.equal(hits[0].id, card.id);
       assert.equal(hits[0].application?.fingerprint, goal.fingerprint);
     }
   }
 });
 
 test('each replaced private statement finds its checked proof and names its substitute', () => {
-  const search = createSearch(index);
+  const search = createSearch(cards);
   for (const id of Object.keys(readJson<object>(join(ROOT, 'data/replacements.json')))) {
-    const original = index.find((c) => c.id === id)!;
+    const original = cards.find((card) => card.id === id)!;
     const target = search({ name: id }).results[0].instead;
     assert.ok(target, id);
     const results = search({ statement: original.statement! }).results;
-    const replacement = results.find((r) => r.id === target.id);
+    const replacement = results.find((result) => result.id === target.id);
     assert.ok(replacement?.checked && replacement.examples.length > 0, id);
-    assert.ok(
-      results[0].id === target.id ||
-        (results[0].kind === Kind.TACTIC &&
-          results[0].statement === original.statement &&
-          results[0].examples[0].endsWith(' = grind')),
-      id,
-    );
+
+    const [first] = results;
+    const isProvedByGrind =
+      first.kind === Kind.TACTIC &&
+      first.statement === original.statement &&
+      first.examples[0].endsWith(' = grind');
+    assert.ok(first.id === target.id || isProvedByGrind, id);
   }
 });
 
 test('new review targets use the qualified id while historical rows keep their original spelling', () => {
-  const row = queue.find((r) => r.answer?.target === 'powers.pow256')!;
-  const id = index.find((c) => c.kind === Kind.RATTLE_LEMMAS && c.family === 'family.149')!.id;
+  const row = answers.find((answer) => answer.answer?.target === 'powers.pow256')!;
+  const { id } = cards.find(
+    (card) => card.kind === Kind.RATTLE_LEMMAS && card.family === 'family.149',
+  )!;
   assert.equal(reviewedId('powers.pow256'), id);
   assert.equal(reviewedId(id), id);
+
   const { imports, proof } = answerCard(row, targets);
-  assert.equal(
-    answerCard({ ...row, answer: { ...row.answer!, target: id, imports, proof } }, targets).target,
-    id,
-  );
+  const answer = { ...row.answer!, target: id, imports, proof };
+  assert.equal(answerCard({ ...row, answer }, targets).target, id);
 });
 
 test('a new tactic cannot take an issued name, even earlier in review order', () => {
-  const issued = readJson<Parameters<typeof assignTacticIds>[1]>(join(ROOT, 'public.json'));
-  const tactics = index.filter((c) => c.kind === Kind.TACTIC);
-  const original = tactics.find((c) => c.id === 'tactic.counted')!;
-  const newcomer = { ...tactics.find((c) => c.id === 'tactic.is_same')!, name: original.name };
-  const side = tactics.filter((c) => c.id.startsWith('tactic.side~'));
+  const issued = readJson<IssuedTactics>(join(ROOT, 'public.json'));
+  const tactics = cards.filter((card) => card.kind === Kind.TACTIC);
+  const original = tactics.find((card) => card.id === 'tactic.counted')!;
+  const isSame = tactics.find((card) => card.id === 'tactic.is_same')!;
+  const newcomer = { ...isSame, name: original.name };
+  const side = tactics.filter((card) => card.id.startsWith('tactic.side~'));
   assert.equal(side.length, 2);
+
   for (const order of [
     [newcomer, original],
     [original, newcomer],
   ]) {
-    const pair = [...order, ...side].map((c) => ({ ...c, id: `tactic.${c.name}` }));
-    assignTacticIds(pair, issued);
-    assert.equal(pair[order.indexOf(original)].id, original.id);
-    assert.equal(
-      pair[order.indexOf(newcomer)].id,
-      `${original.id}~${newcomer.fingerprint.slice(0, 10)}`,
-    );
-    assert.deepEqual(pair.slice(2), side);
+    const renumbered = [...order, ...side].map((card) => ({ ...card, id: `tactic.${card.name}` }));
+    assignTacticIds(renumbered, issued);
+
+    const idOf = ({ fingerprint }: Answer) =>
+      renumbered.find((card) => card.fingerprint === fingerprint)!.id;
+    assert.equal(idOf(original), original.id);
+    assert.equal(idOf(newcomer), `${original.id}~${newcomer.fingerprint.slice(0, 10)}`);
+    assert.deepEqual(renumbered.slice(2), side);
   }
 });

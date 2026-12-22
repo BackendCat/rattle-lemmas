@@ -4,19 +4,23 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import test from 'node:test';
+import test, { type TestContext } from 'node:test';
 import { ROOT } from '../../cli/paths.mts';
-import { record } from '../checks/results.mts';
+import { Check, record } from '../checks/results.mts';
 import { checkReleasePins } from './release-pins.mts';
 
 const workflow = readFileSync(join(ROOT, '.github/workflows/release.yml'), 'utf8');
 const guide = readFileSync(join(ROOT, 'docs/MAINTAINING.md'), 'utf8');
+const bootstrap = guide.split('### First version')[1].split('```bash\n')[1].split('```')[0];
+const digest = createHash('sha256').update('tested').digest('hex');
 
 test('release pins external actions and builds checkers in a fresh target', () => {
   const setup = readFileSync(join(ROOT, '.github/actions/setup/action.yml'), 'utf8');
   for (const [, action] of (workflow + setup).matchAll(/uses: (\S+)/g)) {
-    if (action !== './.github/actions/setup') assert.match(action, /@[0-9a-f]{40}$/);
+    if (action === './.github/actions/setup') continue;
+    assert.match(action, /@[0-9a-f]{40}$/);
   }
+
   assert.match(workflow, /uses: .\/\.github\/actions\/setup\s+with:\s+cache: 'false'/);
   assert.match(setup, /if: inputs.cache == 'true'\s+uses: actions\/cache@/);
   assert.match(
@@ -29,98 +33,91 @@ test('release pins external actions and builds checkers in a fresh target', () =
 });
 
 test('both release commands check the file digest before passing the same archive to npm', (t) => {
-  const cwd = mkdtempSync(join(tmpdir(), 'release-'));
-  t.after(() => rmSync(cwd, { recursive: true, force: true }));
-  const digest = createHash('sha256').update('tested').digest('hex');
-  const scripts = [
-    workflow.split('run: |\n').at(-1)!,
-    guide.split('### First version')[1].split('```bash\n')[1].split('```')[0],
-  ];
-  let passed = 0;
+  const cwd = scratch(t);
+  const scripts = [workflow.split('run: |\n').at(-1)!, bootstrap];
   for (const script of scripts) {
-    for (const [bytes, expected, pass] of [
-      ['tested', digest, true],
-      ['tampered', digest, false],
-      ['tested', '', false],
-      ['tested', `${digest}  release.tgz`, false],
-    ] as const) {
-      writeFileSync(join(cwd, 'release.tgz'), bytes);
-      const result = spawnSync(
-        'bash',
-        [
-          '-ec',
-          `
-        npm() { echo "npm $*"; }
-        ${script}
-      `,
-        ],
-        {
-          cwd,
-          encoding: 'utf8',
-          input: `${expected}\n`,
-          env: { PATH: `${dirname(process.execPath)}:/usr/bin:/bin`, EXPECTED: expected },
-        },
-      );
-      if (pass) {
-        assert.equal(result.status, 0, result.stderr);
-        assert.match(result.stdout, /^npm publish \.\/release\.tgz .*--ignore-scripts/m);
-      } else {
-        assert.notEqual(result.status, 0);
-        assert.doesNotMatch(result.stdout, /npm publish/);
-      }
+    const published = publish(cwd, script, 'tested', digest);
+    assert.equal(published.status, 0, published.stderr);
+    assert.match(published.stdout, /^npm publish \.\/release\.tgz .*--ignore-scripts/m);
+
+    for (const [bytes, expected] of [
+      ['tampered', digest],
+      ['tested', ''],
+      ['tested', `${digest}  release.tgz`],
+    ]) {
+      const refused = publish(cwd, script, bytes, expected);
+      assert.notEqual(refused.status, 0);
+      assert.doesNotMatch(refused.stdout, /npm publish/);
     }
-    passed++;
   }
-  record('release', { total: scripts.length, passed });
+
+  record(Check.RELEASE, { total: scripts.length, passed: scripts.length });
 });
 
 test('manual bootstrap rejects an archive replaced during login', (t) => {
-  const cwd = mkdtempSync(join(tmpdir(), 'release-'));
-  t.after(() => rmSync(cwd, { recursive: true, force: true }));
-  writeFileSync(join(cwd, 'release.tgz'), 'tested');
-  const script = guide.split('### First version')[1].split('```bash\n')[1].split('```')[0];
-  const result = spawnSync(
-    'bash',
-    [
-      '-ec',
-      `
+  const npm = `
     npm() {
       echo "npm $1"
       if [[ "$1" == login ]]; then echo replaced > release.tgz; fi
-    }
-    ${script}
-  `,
-    ],
-    { cwd, encoding: 'utf8', input: `${createHash('sha256').update('tested').digest('hex')}\n` },
-  );
-  assert.match(result.stdout, /npm login/);
-  assert.notEqual(result.status, 0);
-  assert.doesNotMatch(result.stdout, /npm publish/);
+    }`;
+  const refused = publish(scratch(t), bootstrap, 'tested', digest, npm);
+
+  assert.match(refused.stdout, /npm login/);
+  assert.notEqual(refused.status, 0);
+  assert.doesNotMatch(refused.stdout, /npm publish/);
 });
 
 test('release examples and links follow the manifest without changing historical snapshots', (t) => {
   checkReleasePins(ROOT);
-  const cwd = mkdtempSync(join(tmpdir(), 'release-docs-'));
-  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+
+  const cwd = scratch(t);
   mkdirSync(join(cwd, 'skill'));
-  writeFileSync(join(cwd, 'package.json'), JSON.stringify({ version: '0.1.1' }));
-  const link = 'https://github.com/BackendCat/rattle-lemmas/blob/';
   mkdirSync(join(cwd, 'docs'));
-  const install = join(cwd, 'docs/USING.md');
-  writeFileSync(install, 'npm install rattle-lemmas@0.1.1');
+  writeFileSync(join(cwd, 'package.json'), JSON.stringify({ version: '0.1.1' }));
+  const using = join(cwd, 'docs/USING.md');
+  writeFileSync(using, 'npm install rattle-lemmas@0.1.1');
+  const link = 'https://github.com/BackendCat/rattle-lemmas/blob/';
   const text = `npx -y rattle-lemmas find length take\n${link}${'a'.repeat(40)}/data/queue.jsonl`;
-  for (const file of ['README.md', 'skill/SKILL.md']) writeFileSync(join(cwd, file), text);
+  const files = ['README.md', 'skill/SKILL.md'].map((file) => join(cwd, file));
+  for (const file of files) {
+    writeFileSync(file, text);
+  }
   checkReleasePins(cwd);
-  for (const file of ['README.md', 'skill/SKILL.md']) {
+
+  for (const file of files) {
     for (const stale of [
       'npx -y rattle-lemmas@0.1.1 find length take',
       `${link}v0.1.0/docs/USING.md`,
     ]) {
-      writeFileSync(join(cwd, file), `${text}\n${stale}`);
+      writeFileSync(file, `${text}\n${stale}`);
       assert.throws(() => checkReleasePins(cwd), /must use/);
-      writeFileSync(join(cwd, file), text);
+      writeFileSync(file, text);
     }
   }
-  writeFileSync(install, 'npm install rattle-lemmas@0.1.0');
+
+  writeFileSync(using, 'npm install rattle-lemmas@0.1.0');
   assert.throws(() => checkReleasePins(cwd), /must use/);
 });
+
+function scratch(t: TestContext): string {
+  const directory = mkdtempSync(join(tmpdir(), 'release-'));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  return directory;
+}
+
+/** Runs a release script on an archive, with a stand-in for npm that prints its arguments. */
+function publish(
+  cwd: string,
+  script: string,
+  bytes: string,
+  expected: string,
+  npm = 'npm() { echo "npm $*"; }',
+) {
+  writeFileSync(join(cwd, 'release.tgz'), bytes);
+  return spawnSync('bash', ['-ec', `${npm}\n${script}`], {
+    cwd,
+    encoding: 'utf8',
+    input: `${expected}\n`,
+    env: { PATH: `${dirname(process.execPath)}:/usr/bin:/bin`, EXPECTED: expected },
+  });
+}

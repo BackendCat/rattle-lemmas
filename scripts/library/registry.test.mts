@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
-import { isUpstream } from '../../cli/catalog/card.mts';
+import { isUpstream, Kind, Licence } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { createQuery } from '../../cli/search/search.mts';
@@ -11,7 +11,7 @@ import { harvest, stripComments } from '../index/declarations.mts';
 import { author, verifyCard } from './registry.mts';
 
 const cards = readAllCards();
-const registry = cards.filter((c) => 'family' in c);
+const registry = cards.filter((card) => 'family' in card);
 
 test('private Rattle helpers cite the pinned declaration and its exact signature', () => {
   const helpers = {
@@ -23,19 +23,19 @@ test('private Rattle helpers cite the pinned declaration and its exact signature
     const lines = text.split('\n');
     const heads = harvest(stripComments(text));
     for (const name of names) {
-      const local = heads.find((h) => h.name === name && !h.exported);
+      const local = heads.find((head) => head.name === name && !head.exported);
       assert.ok(local, name);
       const source = author(lines[local.line - 2]?.trim());
       assert.ok(source, `Missing attribution for ${name}`);
       assert.equal(source.repo, 'anthropics/rattle');
       assert.equal(source.commit, UPSTREAM);
-      assert.equal(source.licence, 'Apache-2.0');
+      assert.equal(source.licence, Licence.APACHE);
       const original = cards.find(
-        (c) =>
-          isUpstream(c) &&
-          c.rattle === UPSTREAM &&
-          c.path === source.path &&
-          c.line === source.line,
+        (card) =>
+          isUpstream(card) &&
+          card.rattle === UPSTREAM &&
+          card.path === source.path &&
+          card.line === source.line,
       );
       assert.equal(original?.name, name);
       assert.equal(original.statement, local.statement, name);
@@ -43,36 +43,41 @@ test('private Rattle helpers cite the pinned declaration and its exact signature
   }
 });
 
-test('each proof has one public card and copies preserve the upstream fingerprint', () => {
-  assert.equal(registry.length, 25 + cards.filter((c) => c.id.startsWith('harvest.')).length);
-  assert.equal(new Set(registry.map((c) => c.family)).size, registry.length);
-  assert.equal(registry.filter((c) => c.copiedFrom).length, 13);
+test('each proof has one public card', () => {
+  const promoted = cards.filter((card) => card.id.startsWith('harvest.'));
+  assert.equal(registry.length, 25 + promoted.length);
+  assert.equal(new Set(registry.map((card) => card.family)).size, registry.length);
+
   const query = createQuery(cards);
   for (const card of registry) {
     assert.equal(card.checked, true);
     assert.equal(query({ name: `${card.module}.${card.name}` })[0].id, card.id);
-    const family = cards.find((c) => c.id === card.family);
+    const family = cards.find((other) => other.id === card.family);
     assert.ok(family && 'library' in family && family.library === card.id);
-    if (!card.copiedFrom) continue;
-    const target = cards.find((c) => c.id === card.copiedFrom);
-    assert.equal(target?.kind, 'rattle-private');
-    assert.equal(target.fingerprint, card.fingerprint);
-    assert.equal(target.statement, card.statement);
   }
 });
 
-test('the index rejects stale, unchecked and refused cards', () => {
-  const card = registry[0];
+test('copies preserve the statement and fingerprint of the private declaration', () => {
+  const copies = registry.filter((card) => card.copiedFrom);
+  assert.equal(copies.length, 13);
+  for (const copy of copies) {
+    const original = cards.find((card) => card.id === copy.copiedFrom);
+    assert.equal(original?.kind, Kind.RATTLE_PRIVATE);
+    assert.equal(original.fingerprint, copy.fingerprint);
+    assert.equal(original.statement, copy.statement);
+  }
+});
+
+test('the index rejects stale and unchecked cards', () => {
+  const [card] = registry;
   verifyCard(card, card);
   assert.throws(() => verifyCard({ ...card, statement: 'different' }, card), /Stale/);
   assert.throws(() => verifyCard({ ...card, checked: false }, card), /not accepted/);
-  const refused = { ...card, checked: false };
-  assert.throws(() => verifyCard(refused, card), /not accepted/);
 });
 
 test('the report gate checks assumptions, holes and kernel checks in dependencies too', () => {
   const counts = { axioms: 0, with_holes: 0, admitted_by_signature: 0 };
-  const module = {
+  const dependency = {
     name: 'dependency',
     verdict: 'accepted',
     kernel_checked: true,
@@ -85,7 +90,7 @@ test('the report gate checks assumptions, holes and kernel checks in dependencie
     exit_status: 0,
     sums: { not_admitted: 0, files_that_are_no_modules: 0, libraries_unchecked: 0 },
     trust: { assumed: [], on_trust_by_module: [] },
-    modules: [module],
+    modules: [dependency],
     declared: { dependency: ['fact'] },
   };
   assert.deepEqual(requireAccepted(report), report.declared);
@@ -94,10 +99,10 @@ test('the report gate checks assumptions, holes and kernel checks in dependencie
     requireAccepted({ ...report, trust: { ...report.trust, assumed: ['axiom'] } }),
   );
   assert.throws(() =>
-    requireAccepted({ ...report, modules: [{ ...module, kernel_checked: false }] }),
+    requireAccepted({ ...report, modules: [{ ...dependency, kernel_checked: false }] }),
   );
   for (const key of Object.keys(counts)) {
-    const bad = { ...module, counts: { ...counts, [key]: 1 } };
+    const bad = { ...dependency, counts: { ...counts, [key]: 1 } };
     assert.throws(() => requireAccepted({ ...report, modules: [bad] }), /dependency/);
   }
 });
@@ -107,6 +112,21 @@ test('every Apache author and copied upstream proof has its pinned repository NO
     join(ROOT, 'data/apache-notices.json'),
   );
   const notice = readFileSync(join(ROOT, 'NOTICE'), 'utf8');
+
+  const missing: string[] = [];
+  for (const pin of apachePins()) {
+    assert.ok(Object.hasOwn(reviewed, pin), `Unreviewed Apache source ${pin}`);
+    const texts = reviewed[pin];
+    // A reviewed repository may have no root NOTICE.
+    if (texts === null) continue;
+    assert.ok(texts.length > 0 && texts.every((text) => text.trim()), `Empty notice for ${pin}`);
+    if (!texts.every((text) => notice.includes(text))) missing.push(pin);
+  }
+  assert.deepEqual(missing, [], `Missing source NOTICE for ${missing.join(', ')}`);
+});
+
+/** The repositories and commits of the Apache proofs that ship. */
+function apachePins(): Set<string> {
   const pins = new Set<string>();
   const directory = join(ROOT, 'src');
   for (const file of readdirSync(directory, { recursive: true, encoding: 'utf8' })) {
@@ -115,21 +135,14 @@ test('every Apache author and copied upstream proof has its pinned repository NO
       if (!/^\s*--\s*Author:/.test(line)) continue;
       const source = author(line.trim());
       assert.ok(source, `${file}: invalid author line ${line}`);
-      if (source.licence === 'Apache-2.0') pins.add(`${source.repo}@${source.commit}`);
+      if (source.licence === Licence.APACHE) pins.add(`${source.repo}@${source.commit}`);
     }
   }
+
   // Some upstream copies are attributed in file headers and registry cards.
   for (const card of registry) {
-    const source = card.sources[0];
-    if (source.licence === 'Apache-2.0') pins.add(`${source.repo}@${source.commit}`);
+    const [source] = card.sources;
+    if (source.licence === Licence.APACHE) pins.add(`${source.repo}@${source.commit}`);
   }
-  const missing = [];
-  for (const pin of pins) {
-    assert.ok(Object.hasOwn(reviewed, pin), `Unreviewed Apache source ${pin}`);
-    const texts = reviewed[pin];
-    if (texts === null) continue; // Reviewed repository with no root NOTICE.
-    assert.ok(texts.length > 0 && texts.every((t) => t.trim()), `Empty notice for ${pin}`);
-    if (!texts.every((t) => notice.includes(t))) missing.push(pin);
-  }
-  assert.deepEqual(missing, [], `Missing source NOTICE for ${missing.join(', ')}`);
-});
+  return pins;
+}
