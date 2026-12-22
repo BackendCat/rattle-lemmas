@@ -48,5 +48,5 @@ by the successful check's artifact ID and verifies the file against the
 check's SHA-256 before handing it directly to npm with scripts disabled.
 
 The first successful trusted publish must occur within two days of
-configuration. Delete and
-recreate an expired configuration. See [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/).
+configuration. Delete and recreate an expired configuration.
+See [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/).

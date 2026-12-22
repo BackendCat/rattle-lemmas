@@ -22,7 +22,7 @@ checks do not establish independent authorship.
 | `link-only` | 37 | Only source links are available in the [snapshot queue](https://github.com/BackendCat/rattle-lemmas/blob/ea721251efc6b900022488c31038d74ede94690b/data/queue.json) |
 
 The table uses the [2026-12-21 summary](https://github.com/BackendCat/rattle-lemmas/blob/ea721251efc6b900022488c31038d74ede94690b/data/harvest-summary.json).
-Weekly proposals update the queue and summary separately from this snapshot.
+Weekly proposals add families and witness locations separately from this snapshot.
 In a checkout, `npx tsx tools/numbers.mts` reconciles the current counts.
 
 This repository turns that into a tool: a search index over the pinned
@@ -138,21 +138,19 @@ standalone AnTT project ([Registry imports](https://github.com/BackendCat/rattle
 
 ## Keeping current
 
-The local `npm run harvest` only reads GitHub. It finds repositories pushed
-since the last run through
-the GitHub API (`GITHUB_TOKEN` from the environment), within rate limits and at
-most two requests at a time, reads them from temporary shallow clones and
-groups the statements it finds against the pinned checkout. A local backlog
-carries over what one run does not reach. Published data keeps the repository,
-commit, path, owner handle and licence of each source, plus the statement when
-its licence allows; [docs/INDEX.md](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/docs/INDEX.md) lists what the local cache
-holds. Reviewed answers live in [data/answers.json](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/data/answers.json) and a
-harvest never removes them.
+The local `npm run harvest` reads GitHub using `GITHUB_TOKEN`. It scans
+temporary shallow clones and keeps a local backlog for later batches.
+[The registry guide](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/docs/INDEX.md#keeping-the-registry-current)
+covers complete scans and explicit review of changes and removals.
+Reviewed recipes live in [data/answers.json](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/data/answers.json).
 
-A [weekly workflow](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/.github/workflows/harvest.yml) runs the same harvest on
-GitHub Actions and opens or updates one pull request, "Update the harvest
-queue", when the queue or backlog changes. Promoting a new family into the registry stays
-a manual, reviewed step.
+The [weekly workflow](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/.github/workflows/harvest.yml)
+starts fresh and reads up to 300 repositories. It proposes new families
+in `data/queue.json` and new source locations for existing families in
+`data/harvest-witnesses.json`. Existing rows stay byte-identical, including
+withheld text and owner counts. Unread repositories can be sampled again.
+Only additions trigger a proposal. An open harvest PR stays untouched until
+a maintainer merges or closes it.
 
 `npm run promote -- <family>` copies a permissively licensed proof with its
 author line and licence notice into `src/`, and keeps it only if the checker

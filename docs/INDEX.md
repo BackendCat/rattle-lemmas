@@ -152,61 +152,96 @@ the pinned checker without a cache. This project permits `Prim.Axiom.lem`
 for the classical reals. The registry and proof-line checks remain axiom-free.
 An alias check does not change the proof-line status of a card.
 
-Harvesting is separate. With a clean pinned checkout and authenticated
-GitHub CLI run
+For the first release and later trusted publishes, follow
+[RELEASING.md](RELEASING.md). Release builds both checkers from the pin
+with an empty Cargo target. Both publication paths verify the SHA-256 of
+the archive installed and tested by the tag check.
+
+### Local harvest and review
+
+With a clean pinned checkout and authenticated GitHub CLI run
 
 ```sh
 GITHUB_TOKEN="$(gh auth token)" npm run harvest
 ```
 
-The first search starts at the date in `initial()` in [state.mts](../tools/state.mts).
-Later runs refresh the pushed window, with a one-second boundary overlap.
-Each batch takes up to 300 repositories, reserving up to 30 places for
-the oldest eligible backlog entries. The remaining places go to the newest
-pushes. The ignored `.cache/harvest.json` stores per-head results and pending
-reads. A partial scan completes successfully and reports pending reads.
-After three consecutive read failures a repository waits four weeks before
-automatic retry. Use `npm run harvest -- --retry owner/repo` to retry a
-pending entry immediately without advancing discovery. Fatal discovery or
-validation errors stop the run. Only temporary shallow clones are used.
-Project scripts and hooks are never run.
+The first search starts at the date in [state.mts](../tools/state.mts).
+Later batches refresh the pushed window with a one-second boundary overlap.
+Each reads up to 300 repositories. Up to 30 places go to older pending
+reads, prioritizing fewer failures. After three failures a repository
+waits four weeks before automatic retry. Use
+`npm run harvest -- --retry owner/repo` to retry a pending read immediately.
+The ignored `.cache/harvest.json` stores push times, skipped paths and
+reasons, proof hashes, lengths and eligible statement text. Losing it
+restarts local discovery. Temporary shallow clones are discarded. The
+scanner never runs project scripts or hooks.
 
-The weekly workflow runs on main. Its read-only job validates the restored
-state, scans, saves a new checkpoint, refreshes counts and runs `npm run ci`.
-The writer receives only the queue, summary and PR body. Keep hand edits off
-the bot-owned `harvest/queue` branch. Each open, update or reopen can require
-a maintainer to [approve the PR's CI run](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow).
-The bot's push alone does not start push CI.
+Discovery adds families and witness locations. To change a row, repeat the
+local harvest until all reads finish, including all known witness paths.
+Check `.cache/missing-answers.json` and review the pinned sources. Run one
+of these commands with the full fingerprint.
+
+- `npm run harvest -- --review-update "$fingerprint"` replaces a live row
+  with the full scan's current choice. Rows with reviewed recipes in
+  `data/answers.json` stay pinned.
+- `npm run harvest -- --review-remove "$fingerprint"` removes a missing
+  family, any reviewed answer and its extra locations. Commit the
+  `data/review-removals.json` entry so discovery skips it in future.
+
+Run `npx tsx tools/numbers.mts --refresh`, rebuild and review the diff.
+
+### Weekly additions
+
+The read-only job runs `npm run harvest -- --weekly` on main. It starts
+with the versioned baseline and a fresh search from 2026-12-17. It saves
+and restores no harvest checkpoint. If more than 300 repositories match,
+it takes the 240 most recent pushes and samples 60 others by hashing the
+week and repository name. A failed repository lookup or read is skipped.
+Global search failure stops the job. The summary describes this sample.
+Unread repositories have no persistent queue or guaranteed turn. A later
+sample or a full local scan can find missed families.
+
+New families go to the end of [data/queue.json](../data/queue.json). Admission
+requires two owner handles and two distinct normalized proof hashes in the
+scan. The shortest permitted copy in that scan wins, then repository, path
+and line. A null statement stays withheld. Additional observations of an
+existing fingerprint, even singletons, append only a fingerprint and source
+to [data/harvest-witnesses.json](../data/harvest-witnesses.json). Identity
+uses repository, revision, path and line. These observations never change
+the queue snapshot, including its witnesses, licence, text or owner count.
+
+Only additions trigger a count refresh and `npm run ci`. Before the writer
+receives the three JSON files and PR body, the renderer checks both append-only
+files against the original main revision. The checklist links a 90-day
+artifact with locations, SHA-256 proof digests and normalized block lengths
+for the additions. No backlog-only PR is created.
+
+There is one outstanding review at a time. The writer leaves an open
+`harvest/queue` or `harvest/queue-<run>-<attempt>` PR untouched, even when
+its content is already on main. Close a superseded PR after comparing the
+data. Closing without merging allows rediscovery. Each proposal gets a
+fresh branch. The writer checks main and open PRs before and after creating
+the branch and verifies the head before opening the PR. A race can leave
+an unused branch. Keep hand edits on a separate branch. A maintainer may
+need to [approve the PR's CI run](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+on open, update or reopen. The bot's push alone does not start push CI.
 
 GitHub [disables schedules in public repositories after 60 days of inactivity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
 Under Actions, choose Weekly harvest, Enable workflow, then Run workflow on
 `main` to catch up.
 
-The workflow keeps each validated checkpoint as a 90-day artifact as well
-as an Actions cache entry. It warns on invalid data and tries older
-checkpoints before restarting cold. Delete a corrupt `harvest-v2-<run>-<attempt>`
-entry under Actions, Caches and its matching artifact on the run to
-invalidate both. A cold restart may miss earlier pending reads.
+To replay the historical proposal locally, use the original queue file.
+The replay checks its checksum and uses synthetic digests and lengths for
+grouping. It writes no data and cannot verify the remote proofs.
 
-Temporary clones are discarded. The ignored cache keeps push times, skipped
-paths and reasons, proof hashes, lengths and eligible statement text. Removing
-it loses the backlog and per-head results. The committed queue and reviewed
-answers survive. Discovery merges
-new rows into the queue. It never writes reviewed recipes. Inspect
-`.cache/missing-answers.json` after draining the backlog. To remove a
-reviewed answer run `npm run harvest -- --review-remove "$fingerprint"`
-with the full fingerprint. This requires a complete scan covering the
-witnesses and a family absent from the scan. Commit the resulting
-`data/review-removals.json` record with the queue and answer changes. Rebuild
-and review the diff. The workflow rejects unexplained losses from the open
-PR and refuses to overwrite a branch that moved during the scan.
+```sh
+mkdir -p .cache
+gh api 'repos/BackendCat/rattle-lemmas/contents/data/queue.json?ref=d06e4109d042405faa971dcf3d1566e10cdcb75d' -H 'Accept: application/vnd.github.raw+json' > .cache/pr-queue.json
+npx tsx tools/replay-harvest.mts .cache/pr-queue.json
+```
 
-Review [data/queue.json](../data/queue.json) by fingerprint. Rows require
-two owner handles and two different proof hashes. The shortest permissive
-copy wins, then repository, path and line. A null statement is link only.
-The PR checklist links a 90-day artifact with locations, SHA-256 proof
-digests and normalized block lengths for changed families. Recheck retained
-locations marked `unavailable` against their pinned revisions.
+### Promotion
+
 Matches are exact fingerprints, including hidden upstream declarations.
 `known` identifies matches to the [reviewed baseline](../data/harvest-baseline.json)
 or indexed families without a direct declaration match. Check the `family`
@@ -215,7 +250,9 @@ previously link-only families separately.
 A new row can still be a specialization or use another name for a known
 definition. Compare premises, conclusion and imports with search results.
 
-To try a reviewed new family, use its fingerprint or a unique prefix.
+After review, a `new` or `known` family with a permissive selected source
+and no target or indexed answer can enter promotion. Use its fingerprint
+or a unique prefix.
 
 ```sh
 GITHUB_TOKEN="$(gh auth token)" npm run promote -- "$fingerprint"
@@ -319,9 +356,10 @@ the rattle-lemmas skill directory in your Claude configuration. It can also use 
 
 Run `npx tsx tools/numbers.mts` to recompute the outcome counts from the
 queue, accepted recipes, promotions and index. The [harvest summary](../data/harvest-summary.json)
-records the scan time, repositories seen, pending reads and baseline size
-from the ignored cache. After a harvest, review the queue and rebuild the
-index before running `npx tsx tools/numbers.mts --refresh` to update that snapshot.
+records the scan time, repositories seen, unread repositories and baseline
+size from the last run in `.cache/harvest-result.json`. After a harvest,
+review the queue and rebuild the
+`npx tsx tools/numbers.mts --refresh` to update that snapshot.
 
 The original family snapshot and the subsequent harvest queue cover
 different samples. Queue outcomes describe discovery. Some upstream
