@@ -1,3 +1,4 @@
+import { checkDocs } from "./doc-commands.mts";
 import assert from "node:assert/strict";
 import { exec } from "node:child_process";
 import { once } from "node:events";
@@ -83,7 +84,7 @@ export async function literalConsumers(installed: string, archive: string) {
       '"]\n  insteadOf = https://github.com/anthropics/rattle.git\n');
     const ordinary = process.env.PATH!.split(delimiter).filter(path => !path.endsWith("node_modules/.bin"));
     const env = { HOME: home, TMPDIR: tmpdir(), PATH: [join(checkout, "antt/target/release"), ...ordinary].join(delimiter) };
-    for (const [query, expect, status] of cases) {
+    async function project<T>(check: (cwd: string, run: Run) => Promise<T>) {
       const cwd = mkdtempSync(join(home, "project-"));
       try {
         cpSync(installed, cwd, { recursive: true, verbatimSymlinks: true });
@@ -94,12 +95,17 @@ export async function literalConsumers(installed: string, archive: string) {
           });
         });
         await run("! command -v rattle-lemmas");
-        await follow(cwd, run, query, expect, status);
-        console.log("Followed printed directions:", query);
+        return await check(cwd, run);
       } finally {
         rmSync(cwd, { recursive: true, force: true });
       }
     }
+    const docs = await project((cwd, run) => checkDocs(cwd, env, run));
+    for (const [query, expect, status] of cases) {
+      await project((cwd, run) => follow(cwd, run, query, expect, status));
+      console.log("Followed printed directions:", query);
+    }
+    return docs;
   } finally {
     server.close();
     rmSync(home, { recursive: true, force: true });
