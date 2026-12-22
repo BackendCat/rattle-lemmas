@@ -56,3 +56,20 @@ test("empty results suggest a specific next query", () => {
     assert.match(result.message!, hint);
   }
 });
+
+test("hidden and family hits point to their checked registry import", () => {
+  for (const card of cards) {
+    if (card.home !== "registry") continue;
+    const expected = { id: card.id, import: card.import, status: "accepted" };
+    for (const name of [card.family, card.copiedFrom]) {
+      if (name) assert.deepEqual(search({ name }).cards[0].substitute, expected, name);
+    }
+  }
+  const copy = cards.find(c => c.home === "registry" && c.copiedFrom);
+  assert.ok(copy && copy.home === "registry");
+  const hidden = cards.find(c => c.id === copy.copiedFrom)!;
+  for (const changed of [{ ...copy, checked: {} }, { ...copy, fingerprint: "different" }]) {
+    const lookup = createSearch([changed, hidden]);
+    assert.equal(lookup({ name: hidden.id }).cards[0].substitute, undefined);
+  }
+});

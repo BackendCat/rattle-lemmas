@@ -6,6 +6,7 @@ import { z } from "zod/v4";
 import type { Answer, Lemma } from "../tools/card.ts";
 import { createPlanner, maxIdentifier, searchError } from "../tools/input.mts";
 import { readJson, root, upstream as pin } from "../tools/paths.mts";
+import { createSubstituteLookup } from "../tools/rank.mts";
 import { applicationSummary, createSearch, proofSteps, readIndex, withStatus } from "../tools/query.mts";
 
 const { name, version } = readJson<{ name: string; version: string }>(join(root, "package.json"));
@@ -22,8 +23,7 @@ const cards = readIndex();
 const query = createSearch(cards);
 const plan = createPlanner(cards);
 const byId = new Map(cards.map(card => [card.id, card]));
-const copies = new Map(cards.flatMap(card => card.home === "registry" && card.copiedFrom &&
-  withStatus(card).status === "accepted" ? [[card.copiedFrom, card] as const] : []));
+const substitute = createSubstituteLookup(cards);
 const registryProject = readJson<{ mounts: Record<string, string>; "native-extensions": string[] }>(
   join(root, "antt-project.json"));
 const projects = readJson<Record<string, object>>(join(root, "index/projects.json"));
@@ -60,14 +60,7 @@ function proofGuide(card: Answer) {
 }
 
 function importGuide(card: Lemma) {
-  if ("registry" in card && card.registry) {
-    const proof = byId.get(card.registry);
-    if (proof?.home === "registry") card = proof;
-  }
-  if (card.home === "upstream-hidden") {
-    const copy = copies.get("match" in card ? card.match : card.id);
-    if (copy && copy.fingerprint === card.fingerprint) card = copy;
-  }
+  card = substitute(card) ?? card;
   const route = declarationGuide(card);
   if (!("applications" in card) || !card.applications) return route;
   const applications = card.applications.map(goal => ({ ...applicationSummary(goal), ...proofGuide(goal) }));

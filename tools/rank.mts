@@ -1,4 +1,4 @@
-import type { Application, Lemma } from "./card.ts";
+import type { Application, Lemma, Registry } from "./card.ts";
 import { fingerprintInput, tokens } from "./syntax.mts";
 import { lookupKeys } from "./input.mts";
 import { normalizeQuery, spelling } from "./spelling.mts";
@@ -162,10 +162,28 @@ export function applicationSummary(card: Application) {
 type Match = "exact" | "shape" | "names" | "weak";
 type Hit = ReturnType<typeof withStatus> & { kind: Match; score: number };
 
-function summary(card: Hit) {
+export function createSubstituteLookup(cards: Lemma[]) {
+  const registry = new Map<string, Registry>();
+  const copies = new Map<string, Registry>();
+  for (const card of cards) {
+    if (card.home !== "registry" || withStatus(card).status !== "accepted") continue;
+    registry.set(card.id, card);
+    if (card.copiedFrom) copies.set(card.copiedFrom, card);
+  }
+  return (card: Lemma) => {
+    // A reviewed family link can use different definitions from its witness.
+    if ("registry" in card && card.registry) return registry.get(card.registry);
+    if (card.home !== "upstream-hidden") return;
+    const copy = copies.get("match" in card ? card.match : card.id);
+    if (copy?.fingerprint === card.fingerprint) return copy;
+  };
+}
+
+function summary(card: Hit, copy?: Registry) {
   const { id, name, home, mount, statement, status, upstream, also_proved_by } = card;
   return {
     id, name, home, match: card.kind, score: card.score, import: card.import, mount, statement, status, upstream, also_proved_by,
+    ...(copy && { substitute: { id: copy.id, import: copy.import, status: "accepted" as const } }),
     ...proofSteps(card), application: card.application && applicationSummary(card.application),
     source: statement === null ? card.sources[0] : undefined,
   };
@@ -287,8 +305,10 @@ export function createQuery(cards: Lemma[], sha256: Sha256) {
 
 export function createSearch(cards: Lemma[], sha256: Sha256) {
   const search = ranker(cards, sha256);
+  const substitute = createSubstituteLookup(cards);
+  const summarize = (card: Hit) => summary(card, substitute(card));
   return (input: Query) => {
     const { cards, closest, message } = search(input);
-    return { cards: cards.map(summary), ...(closest && { message, closest: closest.map(summary) }) };
+    return { cards: cards.map(summarize), ...(closest && { message, closest: closest.map(summarize) }) };
   };
 }
