@@ -1,3 +1,2 @@
-import { runFind } from "./search-cli.mts";
-
-runFind(process.argv.slice(2), "npx tsx tools/find.mts");
+process.argv.splice(2, 0, "find");
+await import("./cli.mts");

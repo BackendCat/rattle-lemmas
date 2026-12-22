@@ -1,6 +1,6 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync, statSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const root = fileURLToPath(new URL(".", import.meta.resolve("#manifest")));
@@ -8,7 +8,11 @@ export const upstream = readFileSync(join(root, "UPSTREAM"), "utf8").trim();
 export const checkout = resolve(process.env.RATTLE_UPSTREAM ?? join(root, ".cache/rattle"));
 
 export function readJson<T>(path: string): T {
-  return JSON.parse(readFileSync(path, "utf8"));
+  try {
+    return JSON.parse(readFileSync(path, "utf8"));
+  } catch {
+    throw new Error("Cannot read " + relative(root, path) + ". Reinstall rattle-lemmas.");
+  }
 }
 
 export function verifyCheckout() {
