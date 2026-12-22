@@ -23,15 +23,15 @@ function binderEnd(words: string[], start: number, implicit: boolean): number {
   return start;
 }
 
+export const NormalForm = { FINGERPRINT: 'fingerprint', SEARCH: 'search' } as const;
+export type NormalForm = (typeof NormalForm)[keyof typeof NormalForm];
+
 // Search accepts additional binder spellings without changing the stored
 // fingerprint format used by the index, snapshots and reviewed answers.
-export function normalize(
-  statement: string,
-  mode: 'fingerprint' | 'search' = 'fingerprint',
-): string[] {
+export function normalize(statement: string, form: NormalForm = NormalForm.FINGERPRINT): string[] {
   const words = tokens(statement);
   const scopes = [new Map<string, string>()];
-  const search = mode === 'search';
+  const search = form === NormalForm.SEARCH;
   const implicitBinders = new Set<number>();
   const pendingLets: [string, string][] = [];
   let next = 0;

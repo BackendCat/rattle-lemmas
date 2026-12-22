@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { posix } from 'node:path';
+import { Licence } from '../../cli/catalog/card.mts';
 
-export const permissive = new Set(['MIT', 'Apache-2.0']);
+export const permissive = new Set<string>([Licence.MIT, Licence.APACHE]);
 
 const normalize = (text: string) => text.trim().replace(/\s+/gu, ' ');
 const apache = normalize(
@@ -12,7 +13,7 @@ const grant = mit.slice(mit.indexOf('Permission is hereby granted'));
 
 export function classify(text: string): string | null {
   const body = normalize(text);
-  if (body === apache) return 'Apache-2.0';
+  if (body === apache) return Licence.APACHE;
   if (!body.startsWith('MIT')) return null;
   // Only the copyright year and holder vary. Reject extra lines in this
   // field as well as changes before, within or after the permission grant.
@@ -28,9 +29,11 @@ export function classify(text: string): string | null {
       holder,
     )
   ) {
-    return 'custom';
+    return Licence.CUSTOM;
   }
-  return body.slice(body.indexOf('Permission is hereby granted')) === grant ? 'MIT' : 'custom';
+  return body.slice(body.indexOf('Permission is hereby granted')) === grant
+    ? Licence.MIT
+    : Licence.CUSTOM;
 }
 
 export function licenceFile(path: string) {
@@ -54,5 +57,5 @@ export function directoryLicences(entries: { path: string }[], read: (path: stri
 export function fileLicence(body: string, fallback: string | null) {
   const tags = [...body.matchAll(/SPDX-License-Identifier:[ \t]*([^\r\n]*)/g)];
   if (tags.length === 0) return fallback;
-  return tags.length === 1 && tags[0][1].trim() === fallback ? fallback : 'custom';
+  return tags.length === 1 && tags[0][1].trim() === fallback ? fallback : Licence.CUSTOM;
 }

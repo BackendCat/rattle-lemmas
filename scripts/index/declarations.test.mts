@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { Kind } from '../../cli/catalog/card.mts';
 import { harvest, moduleArgs, moduleParameters, stripComments } from './declarations.mts';
 
 test('extracts multiline signatures and private helpers with source lines', () => {
@@ -61,7 +62,7 @@ test('nested sections apply only the parameters of the defining section', () => 
 test('the public index prints decision procedures and omits failed section types', async () => {
   const { readIndex } = await import('../../cli/catalog/read-index.mts');
   const cards = readIndex('List');
-  const card = cards.find((c) => c.name === 'idx_of-le-length' && c.kind === 'rattle');
+  const card = cards.find((c) => c.name === 'idx_of-le-length' && c.kind === Kind.RATTLE);
   assert.match(card?.statement ?? '', /idx_of dec a l ≤ length l$/);
   assert.ok(
     !cards.some((c) => 'module' in c && c.module === 'std.List' && c.name === 'sum-append'),
@@ -71,7 +72,7 @@ test('the public index prints decision procedures and omits failed section types
 test('public imports instantiate multiline and instance-parameterized modules', async () => {
   const { readIndex } = await import('../../cli/catalog/read-index.mts');
   const module = (area: string, name: string) =>
-    readIndex(area).filter((c) => 'module' in c && c.module === name && c.kind === 'rattle');
+    readIndex(area).filter((c) => 'module' in c && c.module === name && c.kind === Kind.RATTLE);
   const cards = module('M', 'std.M.Indexed');
   assert.equal(cards.length, 10);
   const indexed = cards.find((c) => c.id === 'std.M.Indexed.out-hold');

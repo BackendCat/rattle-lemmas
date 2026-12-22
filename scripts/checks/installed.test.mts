@@ -3,7 +3,7 @@ import test from 'node:test';
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { createResolver } from '../../cli/search/rank.mts';
 import { createShow } from '../../cli/show/show.mts';
-import { checkDeclaration, snippets, statementProbe } from './installed.mts';
+import { checkDeclaration, SnippetKind, snippets, statementProbe } from './installed.mts';
 
 const cards = readIndex();
 const resolve = createResolver(cards);
@@ -40,7 +40,7 @@ test('a comment cannot supply an import or a proof', () => {
     } else {
       guide.examples = ['-- no proof'];
     }
-    const row = snippets(target, guide).find((row) => row.kind !== 'imports')!;
+    const row = snippets(target, guide).find((row) => row.kind !== SnippetKind.IMPORTS)!;
     assert.throws(() => checkDeclaration(row, []), /missing declaration/);
     assert.throws(() => checkDeclaration(row, ['unrelated']), /missing declaration/);
     if (guide.evidence) {

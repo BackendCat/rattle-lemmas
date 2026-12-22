@@ -1,10 +1,11 @@
 import { join } from 'node:path';
-import type { Answer, Registry } from '../../cli/catalog/card.mts';
+import { type Answer, Kind, type Registry } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { readJson, root } from '../../cli/paths.mts';
 import { transliterate } from '../../cli/query/spelling.mts';
 import { createSubstituteLookup } from '../../cli/search/rank.mts';
 import { createQuery } from '../../cli/search/search.mts';
+import { permissive } from '../harvest/licence.mts';
 import { reviewedAnswers } from '../harvest/review.mts';
 import { promoted, readSnapshot, type Snapshot } from '../index/index-ecosystem.mts';
 
@@ -13,7 +14,7 @@ const query = createQuery(cards);
 // Keep each merged library statement distinct for the historical benchmark.
 // The public search groups these goals under one import. Report that rank too.
 const baseline = cards.flatMap((card): typeof cards => {
-  if (card.kind !== 'rattle-lemmas') return [card];
+  if (card.kind !== Kind.RATTLE_LEMMAS) return [card];
   const use = card.applications?.find((a) => a.copiedFrom);
   if (!use) return [card];
   const { name, statement, names, fingerprint, copiedFrom } = use;
@@ -56,7 +57,7 @@ function secondOwners(): Snapshot[] {
       !row ||
       row.witness === null ||
       !source ||
-      !['MIT', 'Apache-2.0'].includes(source.licence ?? '') ||
+      !permissive.has(source.licence ?? '') ||
       source.repo.split('/')[0] === row.sources[row.witness].repo.split('/')[0]
     ) {
       throw new Error(`Invalid second witness for ${id}`);
@@ -79,7 +80,7 @@ function score(row: Snapshot) {
       c.name === expected.name,
   );
   if (!declaration) throw new Error(`Missing upstream target for ${row.id}`);
-  const hidden = declaration.kind === 'rattle-private';
+  const hidden = declaration.kind === Kind.RATTLE_PRIVATE;
   const target = hidden ? substitute(declaration) : declaration;
   if (!target) throw new Error(`Missing checked copy for ${declaration.id}`);
   const input = row.statement
@@ -191,7 +192,7 @@ function replay() {
   const targets = [...reviewedAnswers(), ...promoted()];
   const indexed: { goal: Answer | Registry; id: string }[] = [];
   for (const card of cards) {
-    if (card.kind === 'rattle-lemmas' || card.kind === 'tactic') {
+    if (card.kind === Kind.RATTLE_LEMMAS || card.kind === Kind.TACTIC) {
       indexed.push({ goal: card, id: card.id });
     }
     if ('applications' in card) {

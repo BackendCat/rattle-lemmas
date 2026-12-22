@@ -3,7 +3,7 @@ import { registerHooks } from 'node:module';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import type { Source } from '../../cli/catalog/card.mts';
+import { Kind, type Source } from '../../cli/catalog/card.mts';
 import type { createSearch } from '../../cli/search/search.mts';
 import { followUp } from '../../cli/show/shell.mts';
 import type { createShow } from '../../cli/show/show.mts';
@@ -67,9 +67,9 @@ function checkText(text: string, item: Guide | Search['results'][number]) {
   function contains(value: string) {
     assert.ok(text.includes(value), `${id} missing ${value}`);
   }
-  const note = checked ? 'checked' : kind === 'rattle' ? 'import' : 'no public import';
+  const note = checked ? 'checked' : kind === Kind.RATTLE ? 'import' : 'no public import';
   contains(`${id}   ${kind}, ${note}`);
-  if (kind !== 'tactic' || examples.length === 0) {
+  if (kind !== Kind.TACTIC || examples.length === 0) {
     contains(statement ?? 'See the source for the statement.');
   }
   if (instead) {
@@ -102,7 +102,7 @@ function checkText(text: string, item: Guide | Search['results'][number]) {
       contains(evidence.statement ?? 'See the witness source.');
     }
     for (const [i, credit] of item.exampleSources.entries()) {
-      if (credit.copiedFrom && kind !== 'tactic') {
+      if (credit.copiedFrom && kind !== Kind.TACTIC) {
         contains(`Example ${i + 1} from ${credit.copiedFrom} ${link(credit.sources[0])}`);
       }
     }
@@ -161,7 +161,7 @@ export async function checkParity(installed: string, client: Client) {
         assert.equal(payload.evidence?.id ?? payload.id, id);
         guide = payload;
         guides.set(id, payload);
-        if (payload.kind === 'rattle') {
+        if (payload.kind === Kind.RATTLE) {
           assert.ok(text.split('\n').includes(`  ${payload.statement}`), id);
         }
         checkText(text, payload);

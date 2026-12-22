@@ -1,6 +1,25 @@
 import { createHash } from 'node:crypto';
 import { fingerprintInput, mentioned, normalize } from '../query/syntax.mts';
 
+// Where a proof comes from and how to use it. The spellings in this file
+// are public or stored, so a change breaks readers.
+export const Kind = {
+  // Exported by Rattle, ready to import.
+  RATTLE: 'rattle',
+  // Declared in Rattle without a public import.
+  RATTLE_PRIVATE: 'rattle-private',
+  // Part of this library.
+  RATTLE_LEMMAS: 'rattle-lemmas',
+  // A checked example proof to paste.
+  TACTIC: 'tactic',
+  // Seen elsewhere under terms that do not permit copying.
+  LINK_ONLY: 'link-only',
+} as const;
+export type Kind = (typeof Kind)[keyof typeof Kind];
+
+export const Licence = { MIT: 'MIT', APACHE: 'Apache-2.0', CUSTOM: 'custom' } as const;
+export type Licence = (typeof Licence)[keyof typeof Licence];
+
 export interface Source {
   repo: string;
   commit: string;
@@ -56,15 +75,18 @@ interface Unavailable {
 }
 
 export type Upstream = Located &
-  (({ kind: 'rattle' } & Importable) | ({ kind: 'rattle-private' } & Unavailable));
+  (
+    | ({ kind: typeof Kind.RATTLE } & Importable)
+    | ({ kind: typeof Kind.RATTLE_PRIVATE } & Unavailable)
+  );
 
 export type Family = Card & { witness: number | null; library?: string; demonstration?: string } & (
-    | ({ kind: 'link-only' } & Unavailable)
-    | ({ kind: 'rattle'; declaration: string } & Unavailable)
-    | ({ kind: 'rattle-private'; declaration: string } & Unavailable)
+    | ({ kind: typeof Kind.LINK_ONLY } & Unavailable)
+    | ({ kind: typeof Kind.RATTLE; declaration: string } & Unavailable)
+    | ({ kind: typeof Kind.RATTLE_PRIVATE; declaration: string } & Unavailable)
   );
 export interface Registry extends Card, Importable {
-  kind: 'rattle-lemmas';
+  kind: typeof Kind.RATTLE_LEMMAS;
   statement: string;
   module: string;
   line: number;
@@ -88,13 +110,13 @@ interface CheckedGoal extends Card, Recipe {
 }
 
 export interface Tactic extends CheckedGoal {
-  kind: 'tactic';
+  kind: typeof Kind.TACTIC;
   target?: never;
   publicRoute?: never;
 }
 
 export interface Application extends CheckedGoal {
-  kind: 'rattle' | 'rattle-lemmas';
+  kind: typeof Kind.RATTLE | typeof Kind.RATTLE_LEMMAS;
   target: string;
   publicRoute: Route;
 }

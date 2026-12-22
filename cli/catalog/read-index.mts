@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import { readJson, root } from '../paths.mts';
-import type { Application, Lemma } from './card.mts';
+import { type Application, Kind, type Lemma } from './card.mts';
 import { RecordError, readRecords } from './jsonl.mts';
 import { retirementSnapshot, retirementsPath } from './retirements.mts';
 
@@ -14,7 +14,7 @@ function scanOrder(a: Lemma, b: Lemma): number {
   if ('path' in b) return 1;
   // Preserve the original tie order independently of display names.
   const key = (c: Lemma) =>
-    c.kind === 'tactic' && !c.copiedFrom ? `answer.${c.fingerprint}` : c.id;
+    c.kind === Kind.TACTIC && !c.copiedFrom ? `answer.${c.fingerprint}` : c.id;
   return key(a).localeCompare(key(b), 'en', { numeric: true });
 }
 
@@ -28,7 +28,7 @@ export function readIndex(area?: string): Lemma[] {
   return cards
     .filter(
       (c) =>
-        !((c.kind === 'tactic' || ('witness' in c && !c.library)) && retired.has(c.fingerprint)),
+        !((c.kind === Kind.TACTIC || ('witness' in c && !c.library)) && retired.has(c.fingerprint)),
     )
     .map((c) =>
       'applications' in c && c.applications
@@ -43,7 +43,7 @@ function strings(value: unknown) {
 
 function validCard(card: Lemma | Application): boolean {
   if (
-    !['rattle', 'rattle-private', 'link-only', 'rattle-lemmas', 'tactic'].includes(card.kind) ||
+    !Object.values(Kind).includes(card.kind) ||
     typeof card.name !== 'string' ||
     typeof card.fingerprint !== 'string' ||
     typeof card.checked !== 'boolean' ||
@@ -61,7 +61,7 @@ function validCard(card: Lemma | Application): boolean {
     );
   }
   if (typeof card.statement !== 'string') return false;
-  if (card.kind === 'rattle-private') return true;
+  if (card.kind === Kind.RATTLE_PRIVATE) return true;
   if (!strings(card.imports) || !card.mount || typeof card.mount !== 'object') return false;
   if ('proof' in card) return typeof card.proof === 'string' && strings(card.parameters);
   return (

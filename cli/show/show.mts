@@ -1,8 +1,8 @@
 import { join } from 'node:path';
-import type { Lemma } from '../catalog/card.mts';
+import { Kind, type Lemma } from '../catalog/card.mts';
 import { notice, renamed } from '../catalog/renames.mts';
 import { defaultLibrary, installedLibrary, readJson, release, root } from '../paths.mts';
-import { searchError } from '../query/plan.mts';
+import { QueryMode, searchError } from '../query/plan.mts';
 import { createResolver } from '../search/rank.mts';
 import type { createSearch } from '../search/search.mts';
 import { detail } from './output.mts';
@@ -40,11 +40,11 @@ function settings(
   const specs = keys.some((k) => k.startsWith('Rattle.')) || application?.includes('from Rattle.');
   const generated =
     specs || keys.includes('RattleGenerated') || application?.includes('from RattleGenerated.');
-  const install = card.kind === 'rattle-lemmas' || specs;
-  if (card.kind === 'rattle-lemmas') mounts.rattle_lemmas = library;
+  const install = card.kind === Kind.RATTLE_LEMMAS || specs;
+  if (card.kind === Kind.RATTLE_LEMMAS) mounts.rattle_lemmas = library;
   const base = bases[Object.keys(card.mount)[0]] ?? bases.native;
   for (const [key, path] of Object.entries(base.mounts)) mounts[key] = `rattle/${path}`;
-  if (application || applications.length > 0 || generated || card.kind === 'tactic') {
+  if (application || applications.length > 0 || generated || card.kind === Kind.TACTIC) {
     mounts.std = 'rattle/antt/lib';
     mounts.native = 'rattle/antt/lib/native';
   }
@@ -105,7 +105,7 @@ export function unknownId(id: string, search: ReturnType<typeof createSearch>) {
   for (const name of new Set([id.trim(), id.trim().split('.').at(-1)!])) {
     if (searchError(name) || search({ name }).results.length === 0) continue;
     const label = name === id.trim() ? 'Search for it' : 'Search by short name';
-    return `${message} ${label}: ${followUp('find', '--as', 'name', '--', name)}`;
+    return `${message} ${label}: ${followUp('find', '--as', QueryMode.NAME, '--', name)}`;
   }
   return message;
 }

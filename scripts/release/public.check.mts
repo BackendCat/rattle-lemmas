@@ -3,6 +3,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
+import { Kind } from '../../cli/catalog/card.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { renames } from '../../cli/catalog/renames.mts';
 import { checkout, readJson, root } from '../../cli/paths.mts';
@@ -19,8 +20,8 @@ test('an old import, implicit argument, hint, ruleset, search and address surviv
   const dir = mkdtempSync(join(tmpdir(), 'rename-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const write = (file: string, text: string) => writeFileSync(join(dir, file), text);
-  const card = readIndex().find((c) => c.kind === 'rattle-lemmas' && c.family === 'family.51');
-  assert.ok(card?.kind === 'rattle-lemmas');
+  const card = readIndex().find((c) => c.kind === Kind.RATTLE_LEMMAS && c.family === 'family.51');
+  assert.ok(card?.kind === Kind.RATTLE_LEMMAS);
   const old = 'rattle_lemmas.Former.earlier';
   mkdirSync(join(dir, 'src'));
   const file = `src/${card.area}.antt`;

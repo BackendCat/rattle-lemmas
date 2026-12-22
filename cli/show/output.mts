@@ -1,6 +1,15 @@
-import type { Answer, Lemma, Recipe, Signature, Source, Upstream } from '../catalog/card.mts';
+import {
+  type Answer,
+  Kind,
+  type Lemma,
+  type Recipe,
+  type Signature,
+  type Source,
+  type Upstream,
+} from '../catalog/card.mts';
 import { notice, renamed } from '../catalog/renames.mts';
 import { normalizeQuery } from '../query/spelling.mts';
+import { Match } from '../search/match.mts';
 import type { Hit, Query, Resolution } from '../search/rank.mts';
 
 export interface Release {
@@ -94,8 +103,18 @@ export function result(hit: Hit, input: Query, resolved: Resolution) {
     input.statement &&
     goal.statement &&
     normalizeQuery(input.statement) === normalizeQuery(goal.statement);
-  const match = input.name ? 'name' : same ? 'same' : hit.match === 'names' ? 'uses' : 'similar';
+  const match = matchLabel(input, hit, Boolean(same));
   return { ...listing(resolved, hit.application), match, ...notice(rename) };
+}
+
+// What a result has in common with the query, as the answer reports it.
+export const MatchLabel = { NAME: 'name', SAME: 'same', SIMILAR: 'similar', USES: 'uses' } as const;
+export type MatchLabel = (typeof MatchLabel)[keyof typeof MatchLabel];
+
+function matchLabel(input: Query, hit: Hit, same: boolean): MatchLabel {
+  if (input.name) return MatchLabel.NAME;
+  if (same) return MatchLabel.SAME;
+  return hit.match === Match.NAMES ? MatchLabel.USES : MatchLabel.SIMILAR;
 }
 
 export function listing(resolved: Resolution, use?: Answer) {
@@ -117,7 +136,7 @@ export function detail({ version, rattle }: Release, resolved: Resolution) {
   const { importFile }: WithContext = card;
   const proofs = resolved.evidence
     ? []
-    : card.kind === 'tactic'
+    : card.kind === Kind.TACTIC
       ? [card]
       : 'applications' in card
         ? (card.applications ?? [])

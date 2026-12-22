@@ -1,6 +1,14 @@
+import { Kind } from '../catalog/card.mts';
 import { readIndex } from '../catalog/read-index.mts';
 import { release } from '../paths.mts';
-import { createPlanner, maxIdentifier, missing, modes, searchError } from '../query/plan.mts';
+import {
+  createPlanner,
+  maxIdentifier,
+  missing,
+  modes,
+  QueryMode,
+  searchError,
+} from '../query/plan.mts';
 import { createSearch } from '../search/search.mts';
 import type { fields } from '../show/output.mts';
 import { followUp } from '../show/shell.mts';
@@ -73,11 +81,11 @@ type Printable = ReturnType<typeof fields> & {
 function format(item: Printable) {
   const { id, kind, checked, statement, imports, examples, instead, evidence, related } = item;
   const detail = 'steps' in item;
-  const note = checked ? ', checked' : kind === 'rattle' ? ', import' : ', no public import';
+  const note = checked ? ', checked' : kind === Kind.RATTLE ? ', import' : ', no public import';
   const lines: string[] = [];
   if (item.renamedFrom) lines.push(`${item.renamedFrom} was renamed to ${id}.`);
   lines.push(`${id}   ${kind}${note}`);
-  if (kind !== 'tactic' || examples.length === 0) {
+  if (kind !== Kind.TACTIC || examples.length === 0) {
     lines.push(`  ${statement ?? 'See the source for the statement.'}`);
   }
   if (instead) {
@@ -129,7 +137,7 @@ export async function main([token, ...args]: string[]) {
   const words: string[] = [];
   let json = false;
   let generated: string | undefined;
-  let as: (typeof modes)[number] | undefined;
+  let as: QueryMode | undefined;
   for (let i = 0; i < args.length; i++) {
     const option = args[i];
     const flag = action(option, command);
@@ -188,7 +196,7 @@ export async function main([token, ...args]: string[]) {
     if (item.sources.length > 0) console.log(link(item.sources[0]));
     if (item.evidence?.sources.length) console.log(`Witness ${link(item.evidence.sources[0])}`);
     for (const [i, credit] of item.exampleSources.entries()) {
-      if (credit.copiedFrom && item.kind !== 'tactic') {
+      if (credit.copiedFrom && item.kind !== Kind.TACTIC) {
         console.log(`Example ${i + 1} from ${credit.copiedFrom} ${link(credit.sources[0])}`);
       }
     }
@@ -202,7 +210,12 @@ export async function main([token, ...args]: string[]) {
   const { results, readAs, message } = result;
   if (results.length === 0) process.exitCode = 1;
   if (json) return console.log(JSON.stringify(result));
-  const label = readAs === 'goal' ? 'a goal' : readAs === 'name' ? 'a lemma name' : 'definitions';
+  const label =
+    readAs === QueryMode.GOAL
+      ? 'a goal'
+      : readAs === QueryMode.NAME
+        ? 'a lemma name'
+        : 'definitions';
   if (results.length === 0) return console.log(`Read as ${label}. ${message}`);
   console.log(`Read as ${label}. ${results.length} result${results.length === 1 ? '' : 's'}.\n`);
   if (message) console.log(`${message}\n`);

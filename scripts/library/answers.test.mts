@@ -2,9 +2,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
+import { Kind } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { readJson, root } from '../../cli/paths.mts';
 import { createQuery, createSearch } from '../../cli/search/search.mts';
+import { FamilyStatus } from '../harvest/candidates.mts';
 import { reviewedAnswers } from '../harvest/review.mts';
 import { answerCard, assignTacticIds, reviewedId, scratchModule } from './answers.mts';
 
@@ -13,7 +15,7 @@ const index = readAllCards();
 const targets = new Map(index.filter((c) => 'path' in c || 'family' in c).map((c) => [c.id, c]));
 
 test('a tactic replays the goal with the recorded definitions and no library imports', () => {
-  const row = queue.find((r) => r.status === 'tactic')!;
+  const row = queue.find((r) => r.status === FamilyStatus.TACTIC)!;
   const card = answerCard(row, targets);
   const text = scratchModule(card);
   assert.ok(text.endsWith(` = ${card.proof}\n`));
@@ -83,7 +85,7 @@ test('each replaced private statement finds its checked proof and names its subs
     assert.ok(replacement?.checked && replacement.examples.length > 0, id);
     assert.ok(
       results[0].id === target.id ||
-        (results[0].kind === 'tactic' &&
+        (results[0].kind === Kind.TACTIC &&
           results[0].statement === original.statement &&
           results[0].examples[0].endsWith(' = grind')),
       id,
@@ -93,7 +95,7 @@ test('each replaced private statement finds its checked proof and names its subs
 
 test('new review targets use the qualified id while historical rows keep their original spelling', () => {
   const row = queue.find((r) => r.answer?.target === 'powers.pow256')!;
-  const id = index.find((c) => c.kind === 'rattle-lemmas' && c.family === 'family.149')!.id;
+  const id = index.find((c) => c.kind === Kind.RATTLE_LEMMAS && c.family === 'family.149')!.id;
   assert.equal(reviewedId('powers.pow256'), id);
   assert.equal(reviewedId(id), id);
   const { imports, proof } = answerCard(row, targets);
@@ -105,7 +107,7 @@ test('new review targets use the qualified id while historical rows keep their o
 
 test('a new tactic cannot take an issued name, even earlier in review order', () => {
   const issued = readJson<Parameters<typeof assignTacticIds>[1]>(join(root, 'public.json'));
-  const tactics = index.filter((c) => c.kind === 'tactic');
+  const tactics = index.filter((c) => c.kind === Kind.TACTIC);
   const original = tactics.find((c) => c.id === 'tactic.counted')!;
   const newcomer = { ...tactics.find((c) => c.id === 'tactic.is_same')!, name: original.name };
   const side = tactics.filter((c) => c.id.startsWith('tactic.side~'));

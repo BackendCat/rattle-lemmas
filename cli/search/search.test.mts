@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { disambiguate } from '../catalog/card.mts';
+import { disambiguate, Kind } from '../catalog/card.mts';
 import { readAllCards } from '../catalog/read-index.mts';
 import { usesOf } from '../show/output.mts';
 import { createShow } from '../show/show.mts';
@@ -81,7 +81,7 @@ test('public aliases resolve to one card and separate proofs prefer a public rou
     const target = cards.find((c) => c.imports?.[0] === `from native.Nat use ${name}`)!;
     const answers = query({ fingerprint: target.fingerprint });
     assert.equal(answers[0].id, target.id);
-    assert.ok(answers.some((c) => c.kind === 'rattle-private'));
+    assert.ok(answers.some((c) => c.kind === Kind.RATTLE_PRIVATE));
   }
 });
 
@@ -92,7 +92,7 @@ test('reordering independent premises preserves argument relations', () => {
 });
 
 test('a tactic has the same route rank as an import and wins on its own fingerprint', () => {
-  const tactic = cards.find((c) => c.kind === 'tactic')!;
+  const tactic = cards.find((c) => c.kind === Kind.TACTIC)!;
   const imported = cards.find((c) => 'family' in c)!;
   const tied = {
     ...imported,
@@ -108,7 +108,7 @@ test('a tactic has the same route rank as an import and wins on its own fingerpr
   ]) {
     assert.equal(createQuery(pair)(goal)[0].id, pair[0].id);
   }
-  for (const card of cards.filter((c) => c.kind === 'tactic')) {
+  for (const card of cards.filter((c) => c.kind === Kind.TACTIC)) {
     assert.equal(query({ fingerprint: card.fingerprint })[0].id, card.id);
   }
 });
@@ -196,7 +196,7 @@ test('operator-only overlap is weak and separated from confident matches', () =>
 test('upstream status follows exact imports exercised by accepted lines', () => {
   const imports = new Set(
     cards.flatMap((card) =>
-      card.kind === 'tactic'
+      card.kind === Kind.TACTIC
         ? card.imports
         : 'applications' in card
           ? (card.applications?.flatMap((a) => a.imports) ?? [])
@@ -205,11 +205,11 @@ test('upstream status follows exact imports exercised by accepted lines', () => 
   );
   assert.ok(imports.has('from native.List use drop-take'));
   for (const card of cards) {
-    if (card.kind !== 'rattle' || 'witness' in card) continue;
+    if (card.kind !== Kind.RATTLE || 'witness' in card) continue;
     assert.equal(card.checked, imports.has(card.imports[0]), card.id);
   }
   assert.equal(query({ name: 'native.List.drop-take' })[0].checked, true);
-  assert.ok(cards.some((c) => c.kind === 'link-only'));
+  assert.ok(cards.some((c) => c.kind === Kind.LINK_ONLY));
 });
 
 test('upstream ids are unique across line changes and duplicate names', () => {

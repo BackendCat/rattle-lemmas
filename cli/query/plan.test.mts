@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { record } from '../../scripts/checks/results.mts';
+import { Kind } from '../catalog/card.mts';
 import { readIndex } from '../catalog/read-index.mts';
 import { createSearch } from '../search/search.mts';
 import { createPlanner, searchError } from './plan.mts';
@@ -48,7 +49,9 @@ test('recognize pasted goals, overrides and definitions', () => {
 test('empty results suggest a specific next query', () => {
   const lookup = createSearch(
     cards.map((c) =>
-      c.kind === 'rattle-lemmas' && c.family === 'family.51' ? { ...c, name: 'drop_take_swap' } : c,
+      c.kind === Kind.RATTLE_LEMMAS && c.family === 'family.51'
+        ? { ...c, name: 'drop_take_swap' }
+        : c,
     ),
   );
   for (const [text, hint] of [
@@ -67,7 +70,7 @@ test('empty results suggest a specific next query', () => {
 
 test('hidden and family hits point to their checked registry import', () => {
   for (const card of cards) {
-    if (card.kind !== 'rattle-lemmas') continue;
+    if (card.kind !== Kind.RATTLE_LEMMAS) continue;
     const expected = { id: card.id, imports: card.imports };
     const row = search({ name: card.family }).results[0];
     assert.equal(row.id, card.id);
@@ -76,8 +79,8 @@ test('hidden and family hits point to their checked registry import', () => {
       assert.deepEqual(search({ name: card.copiedFrom }).results[0].instead, expected);
     }
   }
-  const copy = cards.find((c) => c.kind === 'rattle-lemmas' && c.copiedFrom);
-  assert.ok(copy && copy.kind === 'rattle-lemmas');
+  const copy = cards.find((c) => c.kind === Kind.RATTLE_LEMMAS && c.copiedFrom);
+  assert.ok(copy && copy.kind === Kind.RATTLE_LEMMAS);
   const hidden = cards.find((c) => c.id === copy.copiedFrom)!;
   for (const changed of [
     { ...copy, checked: false },

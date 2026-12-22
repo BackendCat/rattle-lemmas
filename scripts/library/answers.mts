@@ -2,6 +2,7 @@ import { join } from 'node:path';
 import {
   type Answer,
   fingerprint,
+  Kind,
   ownerCount,
   type Recipe,
   type Registry,
@@ -11,7 +12,7 @@ import {
 import { renamed } from '../../cli/catalog/renames.mts';
 import { readJson, root, upstream } from '../../cli/paths.mts';
 import { example, upstreamSource } from '../../cli/show/output.mts';
-import type { Queued } from '../harvest/candidates.mts';
+import { FamilyStatus, type Queued } from '../harvest/candidates.mts';
 import { permissive } from '../harvest/licence.mts';
 import { reviewedAnswers } from '../harvest/review.mts';
 import { definitions, harvest } from '../index/declarations.mts';
@@ -129,7 +130,7 @@ export function answerCard(row: Queued, targets: Map<string, Registry | Upstream
   const fact = signature(statement, definitions(goal.join('\n')));
   if (fingerprint !== fact.fingerprint) throw new Error(`Changed goal or definitions for ${name}`);
   const card = {
-    id: status === 'tactic' ? `tactic.${name}` : `answer.${fingerprint}`,
+    id: status === FamilyStatus.TACTIC ? `tactic.${name}` : `answer.${fingerprint}`,
     name,
     area: areaOf(fact.names),
     ...fact,
@@ -141,11 +142,11 @@ export function answerCard(row: Queued, targets: Map<string, Registry | Upstream
     parameters,
     proof,
   };
-  if (status === 'tactic' && !target && !unfold && tactics.has(proof)) {
+  if (status === FamilyStatus.TACTIC && !target && !unfold && tactics.has(proof)) {
     return { ...card, kind: status, mount };
   }
-  const kind = status === 'registry' ? 'rattle-lemmas' : 'rattle';
-  const id = target && status === 'registry' ? reviewedId(target) : target;
+  const kind = status === FamilyStatus.REGISTRY ? Kind.RATTLE_LEMMAS : Kind.RATTLE;
+  const id = target && status === FamilyStatus.REGISTRY ? reviewedId(target) : target;
   const lemma = id ? targets.get(id) : undefined;
   const current = lemma && currentRecipe(answer, lemma);
   if (
@@ -191,7 +192,7 @@ export function assignTacticIds(
     prior.set(`${base}:${fingerprint(statement, JSON.parse(issued.definitions[id]))}`, id);
   }
   for (const card of cards) {
-    if (card.kind !== 'tactic') continue;
+    if (card.kind !== Kind.TACTIC) continue;
     const base = `tactic.${card.name}`;
     const existing = prior.get(`${base}:${card.fingerprint}`);
     if (existing) {
@@ -218,7 +219,9 @@ export function checkedAnswers(declarations: Upstream[], registry: Registry[], l
   const replacements = readJson<Record<string, Recipe>>(join(root, 'data/replacements.json'));
   for (const [id, recipe] of Object.entries(replacements)) {
     const original = targets.get(id);
-    if (original?.kind !== 'rattle-private') throw new Error(`Missing private declaration ${id}`);
+    if (original?.kind !== Kind.RATTLE_PRIVATE) {
+      throw new Error(`Missing private declaration ${id}`);
+    }
     const { statement, also_proved_by, area, rattle } = original;
     const sources = [upstreamSource(original), ...original.sources];
     const fact = signature(statement, definitions(recipe.imports.join('\n')));
@@ -241,7 +244,7 @@ export function checkedAnswers(declarations: Upstream[], registry: Registry[], l
       cards.push({
         ...base,
         id: `tactic.${name}`,
-        kind: 'tactic',
+        kind: Kind.TACTIC,
         imports,
         mount: upstreamMounts(imports),
       });
@@ -266,7 +269,7 @@ export function checkedAnswers(declarations: Upstream[], registry: Registry[], l
   for (const card of cards) {
     const name = `Q${card.fingerprint}`;
     if (standalone.has(name) || local.has(name)) throw new Error(`Duplicate answer ${card.name}`);
-    (card.kind === 'rattle-lemmas' ? local : standalone).set(name, scratchModule(card));
+    (card.kind === Kind.RATTLE_LEMMAS ? local : standalone).set(name, scratchModule(card));
   }
   assignTacticIds(cards, readJson(join(root, 'public.json')));
   checkAnswers(standalone, false);

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { promisify } from 'node:util';
 import { validateRepo } from '../../cli/catalog/retirements.mts';
-import { type Candidate, extract, parseFile, type Skip } from './candidates.mts';
+import { type Candidate, extract, parseFile, SkipReason } from './candidates.mts';
 import { github, ReadFailure } from './github.mts';
 import { directoryLicences } from './licence.mts';
 
@@ -68,7 +68,7 @@ export interface Scan {
   commit: string | null;
   candidates: Candidate[];
   files: number;
-  skipped: { path: string; reason: Skip }[];
+  skipped: { path: string; reason: SkipReason }[];
 }
 
 export function scanTree(
@@ -103,9 +103,9 @@ export function scanTree(
     if (!path.endsWith('.antt') || upstream.has(id)) continue;
     scan.files++;
     const parsed = !mode.startsWith('100')
-      ? 'symlink'
+      ? SkipReason.SYMLINK
       : size > 4 << 20
-        ? 'too-large'
+        ? SkipReason.TOO_LARGE
         : parseFile(git('cat-file', 'blob', id));
     if (typeof parsed === 'string') {
       scan.skipped.push({ path, reason: parsed });

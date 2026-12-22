@@ -19,9 +19,11 @@ import {
 import { createSearch } from '../search/search.mts';
 import { installedShow, unknownId } from '../show/show.mts';
 
+export const ToolName = { FIND: 'find_lemma', SHOW: 'show_lemma' } as const;
+
 export const tools: Tool[] = [
   {
-    name: 'find_lemma',
+    name: ToolName.FIND,
     description:
       'Search for an existing proof before you state or prove a helper lemma in Rattle or AnTT. ' +
       'Paste a goal as the AnTT checker prints it, or pass a lemma name or definitions. Compare premises before using one of the five results.',
@@ -46,7 +48,7 @@ export const tools: Tool[] = [
     },
   },
   {
-    name: 'show_lemma',
+    name: ToolName.SHOW,
     description:
       'Get imports, antt-project.json settings, setup commands, checked examples and sources before editing the proof. ' +
       'Set the library name in antt-project.json to the module prefix of the printed file.',
@@ -94,7 +96,7 @@ export async function serve() {
       );
       if (extra) return error(`Unknown option --${extra}.`);
       const { id, query, as } = args;
-      if (name === 'show_lemma') {
+      if (name === ToolName.SHOW) {
         if (typeof id !== 'string' || !id.trim() || id.length > maxIdentifier) {
           return error('Give an id returned by find.');
         }

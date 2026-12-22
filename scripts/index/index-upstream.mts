@@ -1,7 +1,13 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, realpathSync } from 'node:fs';
 import { join, posix, relative as relativePath } from 'node:path';
-import { disambiguate, type Route, signature, type Upstream } from '../../cli/catalog/card.mts';
+import {
+  disambiguate,
+  Kind,
+  type Route,
+  signature,
+  type Upstream,
+} from '../../cli/catalog/card.mts';
 import { checkout, readJson, root, upstream, verifyCheckout } from '../../cli/paths.mts';
 import {
   avoidLevelCapture,
@@ -127,10 +133,10 @@ function publicImports(files: Module[]) {
   for (const [name, path] of paths) {
     const file = byName.get(name);
     if (!file) continue;
-    for (const [, kind, target, alias] of file.source.matchAll(
+    for (const [, keyword, target, alias] of file.source.matchAll(
       /^pub (mod|use) (\S+)(?: as (\S+))?/gm,
     )) {
-      const child = kind === 'mod' ? `${name}.${target}` : target;
+      const child = keyword === 'mod' ? `${name}.${target}` : target;
       if (!paths.has(child)) paths.set(child, `${path}.${alias ?? target.split('.').at(-1)}`);
     }
   }
@@ -229,8 +235,8 @@ export function indexUpstream(audit?: Set<Upstream>) {
         also_proved_by: 0,
       };
       const declaration: Upstream = route
-        ? { ...card, kind: 'rattle', ...route }
-        : { ...card, kind: 'rattle-private' };
+        ? { ...card, kind: Kind.RATTLE, ...route }
+        : { ...card, kind: Kind.RATTLE_PRIVATE };
       if (!route) {
         const uses = card.names.map(expand);
         if (uses.some((name, i) => name !== card.names[i])) {

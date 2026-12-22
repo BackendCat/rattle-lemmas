@@ -9,6 +9,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js';
 import { writeAreas } from '../../scripts/index/index-files.mts';
 import { linkPromotions } from '../../scripts/library/registry.mts';
+import { Kind } from '../catalog/card.mts';
 import { readAllCards } from '../catalog/read-index.mts';
 import { root } from '../paths.mts';
 
@@ -86,7 +87,7 @@ test('the stdio server finds, identifies and explains how to import a lemma', as
     assert.equal((await client.callTool({ name: 'show_lemma', arguments: { id } })).isError, true);
   }
   for (const copy of readAllCards()) {
-    if (copy.kind !== 'rattle-lemmas' || !copy.copiedFrom) continue;
+    if (copy.kind !== Kind.RATTLE_LEMMAS || !copy.copiedFrom) continue;
     const shown = await call('show_lemma', { id: copy.copiedFrom });
     assert.equal(shown.id, copy.copiedFrom);
     assert.deepEqual(shown.instead, { id: copy.id, imports: copy.imports });
@@ -100,9 +101,9 @@ test('promotion redirects the original unresolved id and retains its sources', a
   delete original.library;
   const sources = structuredClone(original.sources);
   const template = cards.find(
-    (c) => c.kind === 'rattle-lemmas' && c.fingerprint !== original.fingerprint,
+    (c) => c.kind === Kind.RATTLE_LEMMAS && c.fingerprint !== original.fingerprint,
   );
-  assert.ok(template && template.kind === 'rattle-lemmas');
+  assert.ok(template && template.kind === Kind.RATTLE_LEMMAS);
   const promoted = {
     ...template,
     id: 'prelude.cond-false',

@@ -3,6 +3,7 @@ import { copyFileSync, cpSync, mkdirSync, readFileSync, renameSync, writeFileSyn
 import { join } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { ToolName } from '../../cli/mcp/server.mts';
 import { checkout } from '../../cli/paths.mts';
 import { shell } from '../../cli/show/shell.mts';
 
@@ -66,13 +67,13 @@ export async function checkDocs(
         await client.connect(
           new StdioClientTransport({ command: 'sh', args: ['-c', `exec ${command}`], cwd, env }),
         );
-        assert.ok((await client.listTools()).tools.some((tool) => tool.name === 'show_lemma'));
+        assert.ok((await client.listTools()).tools.some((tool) => tool.name === ToolName.SHOW));
         assert.ok(requests.length);
         for (const [, name, args] of requests) {
           const response = await client.callTool({ name, arguments: JSON.parse(args) });
           assert.ok(!response.isError && response.structuredContent, args);
           const data = response.structuredContent as { results?: unknown[]; id?: string };
-          if (name === 'find_lemma') {
+          if (name === ToolName.FIND) {
             assert.ok(data.results?.length, args);
           } else {
             assert.equal(data.id, JSON.parse(args).id);

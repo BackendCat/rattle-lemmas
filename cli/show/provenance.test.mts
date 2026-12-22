@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import test from 'node:test';
+import { Kind } from '../catalog/card.mts';
 import { readIndex } from '../catalog/read-index.mts';
 import { readJson, root } from '../paths.mts';
 import { createShow } from './show.mts';
@@ -14,6 +15,6 @@ test('replacement examples credit the private declaration and its witnesses', ()
     const credit = proof.exampleSources.find((s) => s.copiedFrom === id);
     assert.deepEqual(credit?.sources, original.sources, id);
     assert.equal(proof.exampleSources.length, proof.examples.length);
-    if (proof.kind === 'tactic') assert.deepEqual(proof.sources, original.sources);
+    if (proof.kind === Kind.TACTIC) assert.deepEqual(proof.sources, original.sources);
   }
 });

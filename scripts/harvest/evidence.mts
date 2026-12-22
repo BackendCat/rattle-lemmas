@@ -1,4 +1,5 @@
 import { z } from 'zod/v4';
+import { Licence } from '../../cli/catalog/card.mts';
 import { commit, hash, repo, retirement } from '../../cli/catalog/retirements.mts';
 
 export const path = z
@@ -13,7 +14,7 @@ export const source = z.strictObject({
   commit,
   path,
   line: z.int().positive(),
-  licence: z.enum(['MIT', 'Apache-2.0', 'custom']).nullable(),
+  licence: z.enum(Licence).nullable(),
 });
 
 export const reviewEvidence = z.array(

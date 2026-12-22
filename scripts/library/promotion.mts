@@ -1,8 +1,8 @@
-import { type Lemma, ownerCount, signature } from '../../cli/catalog/card.mts';
+import { Kind, type Lemma, Licence, ownerCount, signature } from '../../cli/catalog/card.mts';
 import { validateRepo } from '../../cli/catalog/retirements.mts';
 import { upstream } from '../../cli/paths.mts';
 import { tokens } from '../../cli/query/syntax.mts';
-import { parseFile, proofBlock, type Queued } from '../harvest/candidates.mts';
+import { FamilyStatus, parseFile, proofBlock, type Queued } from '../harvest/candidates.mts';
 import { github } from '../harvest/github.mts';
 import { classify, fileLicence, licenceFile, permissive } from '../harvest/licence.mts';
 import { definitions, harvest } from '../index/declarations.mts';
@@ -14,7 +14,7 @@ export function select(queue: Queued[], key: string, cards: Lemma[], retired: st
   const row = rows[0];
   if (retired.includes(row.fingerprint)) throw new Error('Family is retired');
   if (
-    (row.status !== 'new' && row.status !== 'known') ||
+    (row.status !== FamilyStatus.NEW && row.status !== FamilyStatus.KNOWN) ||
     !row.statement ||
     !permissive.has(row.source.licence ?? '')
   ) {
@@ -24,7 +24,7 @@ export function select(queue: Queued[], key: string, cards: Lemma[], retired: st
     row.target ||
     cards.some(
       (c) =>
-        (c.fingerprint === row.fingerprint && (c.kind !== 'link-only' || c.library)) ||
+        (c.fingerprint === row.fingerprint && (c.kind !== Kind.LINK_ONLY || c.library)) ||
         ('applications' in c && c.applications?.some((a) => a.fingerprint === row.fingerprint)),
     )
   ) {
@@ -71,19 +71,19 @@ export async function readWitness({ source: { repo, commit, path } }: Queued, re
         new TextDecoder('utf-8', { fatal: true }).decode(data).trim();
       const terms = decode(await blob(licence));
       const fallback = classify(terms);
-      if (fallback !== 'MIT' && fallback !== 'Apache-2.0') {
+      if (fallback !== Licence.MIT && fallback !== Licence.APACHE) {
         throw new Error('Unsupported licence text');
       }
-      const file = fallback === 'MIT' ? 'docs/MIT-notices.txt' : 'NOTICE';
+      const file = fallback === Licence.MIT ? 'docs/MIT-notices.txt' : 'NOTICE';
       const texts =
-        fallback === 'MIT'
+        fallback === Licence.MIT
           ? [terms]
           : await Promise.all(notices.map(async (n) => decode(await blob(n))));
       if (texts.length === 0 || texts.some((t) => !t || t.includes('\0'))) {
         throw new Error('Missing or invalid NOTICE');
       }
       const text = `${repo} at ${commit}\n${texts.join('\n\n')}`;
-      const attribution = { file, text, notices: fallback === 'Apache-2.0' ? texts : [] };
+      const attribution = { file, text, notices: fallback === Licence.APACHE ? texts : [] };
       return { input: await blob(entry), fallback, attribution };
     }
     if (entry.mode !== '040000') throw new Error('Expected source directory');

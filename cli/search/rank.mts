@@ -1,11 +1,17 @@
-import type { Application, Family, Lemma, Registry } from '../catalog/card.mts';
+import {
+  type Application,
+  type Family,
+  Kind,
+  type Lemma,
+  type Registry,
+} from '../catalog/card.mts';
 import { renamed } from '../catalog/renames.mts';
-import { lookupKeys } from '../query/plan.mts';
+import { lookupKeys, QueryMode } from '../query/plan.mts';
 import { normalizeQuery, spelling } from '../query/spelling.mts';
 import { fingerprintInput, tokens } from '../query/syntax.mts';
 import { type Release, result, usesOf } from '../show/output.mts';
 import { followUp } from '../show/shell.mts';
-import { matcher } from './match.mts';
+import { Match, matcher } from './match.mts';
 import { describe, shortName } from './shape.mts';
 
 export interface Query {
@@ -29,7 +35,7 @@ function lexical(name: string) {
 function vocabulary(cards: (Lemma | Application)[]) {
   const known = new Set<string>();
   for (const card of cards) {
-    if (!card.statement || card.kind === 'link-only') continue;
+    if (!card.statement || card.kind === Kind.LINK_ONLY) continue;
     const raw = new Set(tokens(card.statement));
     for (const name of usesOf(card)) {
       const dot = name.lastIndexOf('.');
@@ -37,7 +43,7 @@ function vocabulary(cards: (Lemma | Application)[]) {
       known.add(name);
       // A private abbreviation (e.g. a local x) cannot establish a global name.
       if (
-        card.kind === 'rattle-private' &&
+        card.kind === Kind.RATTLE_PRIVATE &&
         'module' in card &&
         name.slice(0, dot) === card.module
       ) {
@@ -175,7 +181,6 @@ function compare(a: number[], b: number[]): number {
   return 0;
 }
 
-type Match = 'exact' | 'shape' | 'names';
 export type Hit = Lemma & { application?: Application; match: Match };
 
 export function createSubstituteLookup(cards: Lemma[]) {
@@ -183,7 +188,7 @@ export function createSubstituteLookup(cards: Lemma[]) {
   const copies = new Map<string, { target: Lemma; fingerprint: string }>();
   for (const card of cards) {
     if (!card.checked || !card.imports) continue;
-    if (card.kind === 'rattle-lemmas') registry.set(card.id, card);
+    if (card.kind === Kind.RATTLE_LEMMAS) registry.set(card.id, card);
     const examples = 'applications' in card ? (card.applications ?? []) : [];
     for (const goal of [card, ...examples]) {
       if ('copiedFrom' in goal && goal.copiedFrom && goal.checked) {
@@ -194,7 +199,7 @@ export function createSubstituteLookup(cards: Lemma[]) {
   return (card: Lemma) => {
     // A reviewed family link can use different definitions from its witness.
     if ('library' in card && card.library) return registry.get(card.library);
-    if (card.kind !== 'rattle-private') return;
+    if (card.kind !== Kind.RATTLE_PRIVATE) return;
     const copy = copies.get('declaration' in card ? card.declaration : card.id);
     if (copy?.fingerprint === card.fingerprint) return copy.target;
   };
@@ -216,7 +221,7 @@ export function createResolver(cards: Lemma[]) {
       if (target) {
         const card = byId.get(target);
         if (!card) throw new Error(`Missing declaration ${target}`);
-        const copy = card.kind === 'rattle-private' ? substitute(row) : undefined;
+        const copy = card.kind === Kind.RATTLE_PRIVATE ? substitute(row) : undefined;
         const related = !copy ? substitute(card)?.id : undefined;
         return { card, evidence: row, copy, related };
       }
@@ -256,7 +261,7 @@ function noMatch(
   }
   if (!term) return 'Try fewer definition names or paste the AnTT goal.';
   if (input.names && (byName.has(term) || byId.has(renamed(term)?.new ?? term))) {
-    return `No match as a definition. Try ${followUp('find', '--as', 'name', '--', term)}`;
+    return `No match as a definition. Try ${followUp('find', '--as', QueryMode.NAME, '--', term)}`;
   }
   const fold = (value: string) => value.toLowerCase().replaceAll('-', '_');
   const wanted = fold(term);
@@ -376,7 +381,7 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
     const term = input.name?.trim();
     // Evidence records can be addressed directly without entering goal rankings.
     const record = term && byId.get(renamed(term)?.new ?? term);
-    if (record) return { cards: [{ ...record, match: 'exact' as const }] };
+    if (record) return { cards: [{ ...record, match: Match.EXACT }] };
     const matches = term ? byName.get(term) : undefined;
     const name = term && (matches || lexical(term)) ? term : undefined;
     const statement = input.statement && normalizeQuery(input.statement);
@@ -455,7 +460,7 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
         similarity,
       };
       const rank = criteria.map((criterion) => criterion.score(comparison));
-      const kind: Match = exact || exactName ? 'exact' : match ? 'shape' : 'names';
+      const kind = exact || exactName ? Match.EXACT : match ? Match.SHAPE : Match.NAMES;
       ranked.push({ entry, rank, kind });
     }
     ranked.sort((a, b) => compare(a.rank, b.rank));
@@ -477,11 +482,11 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
     // field structure). Prefer a match that accounts for the premises.
     if (
       input.parameters &&
-      shown.every((entry) => hits.get(entry.declaration.id)?.match === 'names')
+      shown.every((entry) => hits.get(entry.declaration.id)?.match === Match.NAMES)
     ) {
       for (const statement of input.parameters) {
         const alternative = query({ statement });
-        if (alternative.cards[0] && alternative.cards[0].match !== 'names') return alternative;
+        if (alternative.cards[0] && alternative.cards[0].match !== Match.NAMES) return alternative;
       }
     }
     if (hits.size === 0) return { cards: [], message: noMatch(input, byName, byId) };
@@ -546,7 +551,11 @@ export function searchOutput(
   results: ReturnType<typeof result>[],
   message?: string,
 ) {
-  const readAs = input.name ? 'name' : input.statement || input.invalid ? 'goal' : 'uses';
+  const readAs = input.name
+    ? QueryMode.NAME
+    : input.statement || input.invalid
+      ? QueryMode.GOAL
+      : QueryMode.USES;
   return {
     version: release.version,
     rattle: release.rattle,

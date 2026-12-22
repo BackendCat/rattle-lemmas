@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import {
   type Family,
+  Kind,
   type Registry,
   type Source,
   signature,
@@ -57,7 +58,9 @@ export function linkPromotions(families: Family[], cards: Registry[]) {
     cards.filter((c) => c.family === `harvest.${c.fingerprint}`).map((c) => [c.fingerprint, c]),
   );
   for (const family of families) {
-    if (family.kind !== 'link-only' || family.library || !family.id.startsWith('family.')) continue;
+    if (family.kind !== Kind.LINK_ONLY || family.library || !family.id.startsWith('family.')) {
+      continue;
+    }
     const card = promoted.get(family.fingerprint);
     if (!card) continue;
     if (!isDeepStrictEqual(new Set(family.names), new Set(card.names))) {
@@ -70,7 +73,9 @@ export function linkPromotions(families: Family[], cards: Registry[]) {
 export function checkedCards(declarations: Upstream[], families: Family[], cwd = root): Registry[] {
   const checked = checkLibrary(cwd);
   const additions = families.filter((f) => f.id.startsWith('harvest.'));
-  const originals = declarations.filter((c) => c.kind === 'rattle-private' && c.sources.length > 0);
+  const originals = declarations.filter(
+    (c) => c.kind === Kind.RATTLE_PRIVATE && c.sources.length > 0,
+  );
   const replacements = readJson<object>(join(root, 'data/replacements.json'));
   const cards: Registry[] = [];
   const directory = join(cwd, 'src');
@@ -113,7 +118,7 @@ export function checkedCards(declarations: Upstream[], families: Family[], cwd =
         (original
           ? families.find((f) => 'declaration' in f && f.declaration === original.id)
           : families.find(
-              (f) => f.id === `family.${recursive.get(name)}` && f.kind === 'link-only',
+              (f) => f.id === `family.${recursive.get(name)}` && f.kind === Kind.LINK_ONLY,
             ));
       if (!family || family.library) throw new Error(`Missing or duplicate family for ${id}`);
       family.library = id;
@@ -125,7 +130,7 @@ export function checkedCards(declarations: Upstream[], families: Family[], cwd =
         line,
         ...fact,
         rattle: upstream,
-        kind: 'rattle-lemmas',
+        kind: Kind.RATTLE_LEMMAS,
         family: family.id,
         ...(original && { copiedFrom: original.id }),
         publicRoute: { module, name },

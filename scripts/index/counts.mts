@@ -1,21 +1,22 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { Kind } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { root } from '../../cli/paths.mts';
 
 export function writeCounts() {
   const cards = readAllCards().filter((c) => !('declaration' in c || 'library' in c));
-  const count = (kind: string) => cards.filter((c) => c.kind === kind).length;
-  const tactics = count('tactic');
+  const count = (kind: Kind) => cards.filter((c) => c.kind === kind).length;
+  const tactics = count(Kind.TACTIC);
   const applications = cards.reduce(
     (n, c) => n + ('applications' in c ? (c.applications?.length ?? 0) : 0),
     0,
   );
   const data = {
-    rattleImports: count('rattle'),
-    libraryLemmas: count('rattle-lemmas'),
-    privateRattleLemmas: count('rattle-private'),
-    linkOnlyLemmas: count('link-only'),
+    rattleImports: count(Kind.RATTLE),
+    libraryLemmas: count(Kind.RATTLE_LEMMAS),
+    privateRattleLemmas: count(Kind.RATTLE_PRIVATE),
+    linkOnlyLemmas: count(Kind.LINK_ONLY),
     tacticExamples: tactics,
     importExamples: applications,
     checkedExamples: tactics + applications,

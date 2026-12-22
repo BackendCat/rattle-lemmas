@@ -13,7 +13,7 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Family, Upstream } from '../../cli/catalog/card.mts';
+import { type Family, Kind, type Upstream } from '../../cli/catalog/card.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { checkout } from '../../cli/paths.mts';
 import { tokens } from '../../cli/query/syntax.mts';
@@ -297,7 +297,7 @@ export function auditConsumers({ cards, named, projects }: Inventory, families?:
   const probes = new Map(named);
   const targets = new Map([...named].map(([card, params]) => [card.id, { card, params }]));
   for (const family of families ?? []) {
-    if (family.kind !== 'rattle') continue;
+    if (family.kind !== Kind.RATTLE) continue;
     const target = targets.get(family.declaration);
     if (!target) continue;
     probes.set({ ...target.card, id: family.id }, target.params);
@@ -306,7 +306,7 @@ export function auditConsumers({ cards, named, projects }: Inventory, families?:
   const local = new Set([...probes.keys()].filter((card) => privateSupport.has(card.id)));
   if (families) {
     for (const card of cards) {
-      if (card.kind !== 'rattle') continue;
+      if (card.kind !== Kind.RATTLE) continue;
       if (privateSupport.has(card.id)) local.add(card);
       if (!named.has(card)) probes.set(card, '');
     }
@@ -388,7 +388,7 @@ export function auditConsumers({ cards, named, projects }: Inventory, families?:
       throw new Error(`Consumer project failed: ${report.verdict} ${result.stderr}`);
     }
     if (families && failed.length === 0) {
-      const declarations = cards.filter((card) => card.kind === 'rattle');
+      const declarations = cards.filter((card) => card.kind === Kind.RATTLE);
       record('statements', {
         total: declarations.length,
         passed: declarations.filter((c) => verified.has(c)).length,
@@ -415,7 +415,7 @@ export function auditInstalled(directory: string, guides: Map<string, Guide>) {
   const resolve = createResolver(cards);
   const inventory = indexUpstream();
   for (const card of inventory.cards) {
-    if (card.kind !== 'rattle') continue;
+    if (card.kind !== Kind.RATTLE) continue;
     Object.assign(card, statementProbe(card, guides.get(card.id)!));
   }
   const families = cards.filter((card): card is Family => 'witness' in card);

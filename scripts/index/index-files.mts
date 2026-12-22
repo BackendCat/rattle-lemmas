@@ -1,6 +1,13 @@
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Answer, Family, Lemma, Recipe, Registry } from '../../cli/catalog/card.mts';
+import {
+  type Answer,
+  type Family,
+  Kind,
+  type Lemma,
+  type Recipe,
+  type Registry,
+} from '../../cli/catalog/card.mts';
 import { writeRecords } from '../../cli/catalog/jsonl.mts';
 import { readJson, root, upstream } from '../../cli/paths.mts';
 import { example } from '../../cli/show/output.mts';
@@ -91,7 +98,7 @@ export function writeIndex(
   const targets = new Map([...declarations, ...registry].map((card) => [card.id, card]));
   const cards: Lemma[] = [...declarations, ...families, ...registry];
   for (const answer of answers) {
-    if (answer.kind === 'tactic') {
+    if (answer.kind === Kind.TACTIC) {
       cards.push(answer);
       continue;
     }
@@ -119,7 +126,7 @@ export function writeIndex(
   }
   const exercised = new Set(answers.flatMap((answer) => (answer.checked ? answer.imports : [])));
   for (const card of declarations) {
-    if (card.kind === 'rattle' && exercised.has(card.imports[0])) card.checked = true;
+    if (card.kind === Kind.RATTLE && exercised.has(card.imports[0])) card.checked = true;
   }
   const areas = groupByArea(cards);
   const directory = join(root, 'data/index');
@@ -148,7 +155,7 @@ export function writeIndex(
   writeFileSync(join(directory, 'reexports.json'), `${JSON.stringify(aliases, null, 2)}\n`);
   writeFileSync(join(directory, 'projects.json'), `${JSON.stringify(setup, null, 2)}\n`);
   writeFileSync(join(directory, 'LEMMAS.md'), markdown(areas));
-  const imports = declarations.filter((c) => c.kind === 'rattle').length;
+  const imports = declarations.filter((c) => c.kind === Kind.RATTLE).length;
   console.log(
     declarations.length,
     'upstream lemmas,',

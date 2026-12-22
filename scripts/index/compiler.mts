@@ -3,7 +3,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, realpathSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Registry, Upstream } from '../../cli/catalog/card.mts';
+import { Kind, type Registry, type Upstream } from '../../cli/catalog/card.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { checkout, root } from '../../cli/paths.mts';
 import { prepareSpecs } from '../../cli/setup/specs.mts';
@@ -144,7 +144,7 @@ function checkIndex(
   const origins = new Set(exports.values());
   const cards = readIndex();
   const show = createShow(cards);
-  const declarations = cards.filter((c) => 'path' in c || c.kind === 'rattle-lemmas');
+  const declarations = cards.filter((c) => 'path' in c || c.kind === Kind.RATTLE_LEMMAS);
   let passed = 0;
   let resolved = 0;
   for (const card of declarations) {
@@ -167,8 +167,8 @@ function checkIndex(
       );
       visible = false;
     }
-    const kind = card.kind === 'rattle-lemmas' ? card.kind : 'rattle';
-    assert.equal(item.kind, visible ? kind : 'rattle-private', card.id);
+    const kind = card.kind === Kind.RATTLE_LEMMAS ? card.kind : Kind.RATTLE;
+    assert.equal(item.kind, visible ? kind : Kind.RATTLE_PRIVATE, card.id);
     assert.equal(item.imports.length > 0, visible, card.id);
     if (visible) {
       assert.deepEqual(item.uses, references.get(card.id), card.id);

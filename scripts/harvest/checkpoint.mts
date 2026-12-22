@@ -1,5 +1,6 @@
 import { z } from 'zod/v4';
 import { commit, date, hash, repo } from '../../cli/catalog/retirements.mts';
+import { SkipReason } from './candidates.mts';
 import { path, source } from './evidence.mts';
 import { permissive } from './licence.mts';
 import { checkLocations, sourceLocation } from './review.mts';
@@ -32,7 +33,7 @@ const scan = z.strictObject({
   skipped: z.array(
     z.strictObject({
       path,
-      reason: z.enum(['invalid-utf8', 'binary', 'unbalanced', 'too-large', 'symlink']),
+      reason: z.enum(SkipReason),
     }),
   ),
 });

@@ -1,4 +1,4 @@
-import { arrow, depthChange, mentioned, normalize } from '../query/syntax.mts';
+import { arrow, depthChange, mentioned, NormalForm, normalize } from '../query/syntax.mts';
 
 const equality = '\u2261';
 const iff = '\u2194';
@@ -144,7 +144,7 @@ function symmetric(parts: string[][]): string {
 }
 
 export function describe(statement: string, known?: ReadonlySet<string>, query = false) {
-  const words = normalize(statement, 'search');
+  const words = normalize(statement, NormalForm.SEARCH);
   // Check qualification before shortening. A projection or an unknown
   // module can have the same last component as an indexed definition.
   const references = mentioned(words).filter(

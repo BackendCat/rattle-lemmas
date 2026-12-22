@@ -6,7 +6,10 @@ import { depthChange } from './syntax.mts';
 
 export const maxIdentifier = 256;
 
-export const modes = ['goal', 'name', 'uses'] as const;
+// How a query is read. The answer repeats the choice in readAs.
+export const QueryMode = { GOAL: 'goal', NAME: 'name', USES: 'uses' } as const;
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode];
+export const modes = Object.values(QueryMode);
 export const maxDepth = 64;
 export const limit = 4096;
 export const missing = 'Give a goal, a lemma name or definitions to search for.';
@@ -54,15 +57,15 @@ export function createPlanner(cards: Lemma[]) {
     if ('applications' in card) for (const goal of card.applications ?? []) exact.add(goal.name);
   }
 
-  return function plan(query: string, as?: (typeof modes)[number]): Query {
+  return function plan(query: string, as?: QueryMode): Query {
     const text = query.trim();
-    if (as === 'name' || (!as && (exact.has(text) || renamed(text)))) return { name: text };
+    if (as === QueryMode.NAME || (!as && (exact.has(text) || renamed(text)))) return { name: text };
     if (!as && /^--?\w+$/.test(text)) return { name: text };
-    if (as !== 'uses') {
+    if (as !== QueryMode.USES) {
       const goal = pastedGoal(text);
       if (!goal) return { invalid: true };
       if (
-        as === 'goal' ||
+        as === QueryMode.GOAL ||
         goal.statement !== text ||
         looksLikeGoal(text) ||
         /(?:^|\s)(?:_|\?\d*)(?:$|\s)/.test(text)

@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Lemma } from '../../cli/catalog/card.mts';
+import { Kind, type Lemma } from '../../cli/catalog/card.mts';
 import { readRecords } from '../../cli/catalog/jsonl.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { notice, renames } from '../../cli/catalog/renames.mts';
@@ -285,7 +285,7 @@ export function surface(cards: Lemma[], directory = root): Surface {
       );
       continue;
     }
-    const statements = card.kind === 'tactic' ? api.tactics : api.lemmas;
+    const statements = card.kind === Kind.TACTIC ? api.tactics : api.lemmas;
     statements[card.id] = card.statement;
     api.definitions[card.id] = JSON.stringify(card.names);
   }

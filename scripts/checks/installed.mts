@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import type { Recipe, Upstream } from '../../cli/catalog/card.mts';
+import { Kind, type Recipe, type Upstream } from '../../cli/catalog/card.mts';
 import { readJson, root } from '../../cli/paths.mts';
 import type { Resolution } from '../../cli/search/rank.mts';
 import { stripComments } from '../index/declarations.mts';
@@ -14,10 +14,17 @@ export function statementProbe(card: Upstream, shown: Guide) {
   return { statement: shown.statement, imports: shown.imports };
 }
 
+export const SnippetKind = {
+  IMPORTS: 'imports',
+  EXAMPLES: 'examples',
+  APPLICATIONS: 'applications',
+} as const;
+export type SnippetKind = (typeof SnippetKind)[keyof typeof SnippetKind];
+
 export interface Snippet {
   id: string;
   text: string;
-  kind: 'imports' | 'examples' | 'applications';
+  kind: SnippetKind;
   declaration?: string;
 }
 
@@ -43,23 +50,28 @@ export function snippets({ card, evidence, copy }: Resolution, shown: Guide) {
     for (const line of expected) {
       assert.ok(/^from .+ use .+/.test(line) && lines.includes(line), `${id} missing ${line}`);
     }
-    rows.push({ id, text, kind: 'imports' });
+    rows.push({ id, text, kind: SnippetKind.IMPORTS });
   }
   checkImports(card.imports ?? [], shown.imports, shown.importFile);
   checkImports(copy?.imports ?? [], shown.instead?.imports ?? []);
 
   const uses = 'applications' in card ? (card.applications ?? []) : [];
-  const examples = evidence ? [] : card.kind === 'tactic' ? [card] : uses;
+  const examples = evidence ? [] : card.kind === Kind.TACTIC ? [card] : uses;
   assert.equal(shown.examples.length, examples.length, id);
   examples.forEach((recipe, i) => {
-    rows.push({ id, text: shown.examples[i], kind: 'examples', declaration: exampleName(recipe) });
+    rows.push({
+      id,
+      text: shown.examples[i],
+      kind: SnippetKind.EXAMPLES,
+      declaration: exampleName(recipe),
+    });
   });
   if (evidence) {
     const recipe = recipes[id] ?? uses.find((a) => a.statement === evidence.statement);
     const text = shown.evidence?.application;
     assert.equal(Boolean(text), Boolean(recipe), id);
     if (recipe && text) {
-      rows.push({ id, text, kind: 'applications', declaration: exampleName(recipe) });
+      rows.push({ id, text, kind: SnippetKind.APPLICATIONS, declaration: exampleName(recipe) });
     }
   }
   return rows;

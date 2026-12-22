@@ -1,14 +1,17 @@
 import type { Snapshot } from '../index/index-ecosystem.mts';
-import type { Queued } from './candidates.mts';
+import { FamilyStatus, type Queued } from './candidates.mts';
+
+export const ReviewKind = { ANSWER: 'answer', PROMOTION: 'promotion' } as const;
+export type ReviewKind = (typeof ReviewKind)[keyof typeof ReviewKind];
 
 // A review supersedes discovery by fingerprint. Never write it back to the queue.
 export function countOutcomes(rows: Queued[], answers: Queued[], promotions: Snapshot[]) {
-  const reviews = new Map<string, { status: Queued['status']; kind: 'answer' | 'promotion' }>();
+  const reviews = new Map<string, { status: FamilyStatus; kind: ReviewKind }>();
   for (const { fingerprint, status } of answers) {
-    reviews.set(fingerprint, { status, kind: 'answer' });
+    reviews.set(fingerprint, { status, kind: ReviewKind.ANSWER });
   }
   for (const { fingerprint } of promotions) {
-    reviews.set(fingerprint, { status: 'registry', kind: 'promotion' });
+    reviews.set(fingerprint, { status: FamilyStatus.REGISTRY, kind: ReviewKind.PROMOTION });
   }
   if (reviews.size !== answers.length + promotions.length) {
     throw new Error('Duplicate reviewed fingerprint');

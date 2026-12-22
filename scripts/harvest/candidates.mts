@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { type Lemma, type Recipe, type Source, signature } from '../../cli/catalog/card.mts';
+import { Kind, type Lemma, type Recipe, type Source, signature } from '../../cli/catalog/card.mts';
 import { clean, definitions, type Head, harvest } from '../index/declarations.mts';
 import { fileLicence, permissive } from './licence.mts';
 import { checkLocations, sourceLocation, witnessKey } from './review.mts';
@@ -12,6 +12,17 @@ export interface Candidate {
   proof: string;
 }
 
+// What became of a family, a statement proved by at least two owners.
+export const FamilyStatus = {
+  NEW: 'new',
+  KNOWN: 'known',
+  UPSTREAM: 'upstream',
+  REGISTRY: 'registry',
+  TACTIC: 'tactic',
+  LINK_ONLY: 'link-only',
+} as const;
+export type FamilyStatus = (typeof FamilyStatus)[keyof typeof FamilyStatus];
+
 export interface Queued {
   fingerprint: string;
   statement: string | null;
@@ -21,7 +32,7 @@ export interface Queued {
   source: Source;
   family?: string;
   target?: string;
-  status: 'new' | 'known' | 'registry' | 'upstream' | 'link-only' | 'tactic';
+  status: FamilyStatus;
   answer?: Recipe;
 }
 
@@ -43,16 +54,23 @@ export function proofBlock(lines: string[], head: Head) {
     .trimEnd();
 }
 
-export type Skip = 'invalid-utf8' | 'binary' | 'unbalanced' | 'too-large' | 'symlink';
+export const SkipReason = {
+  INVALID_UTF8: 'invalid-utf8',
+  BINARY: 'binary',
+  UNBALANCED: 'unbalanced',
+  TOO_LARGE: 'too-large',
+  SYMLINK: 'symlink',
+} as const;
+export type SkipReason = (typeof SkipReason)[keyof typeof SkipReason];
 
 export function parseFile(input: Buffer) {
   let body: string;
   try {
     body = new TextDecoder('utf-8', { fatal: true }).decode(input);
   } catch {
-    return 'invalid-utf8';
+    return SkipReason.INVALID_UTF8;
   }
-  if (body.includes('\0')) return 'binary';
+  if (body.includes('\0')) return SkipReason.BINARY;
   let depth = 0;
   const close: string[] = [];
   const tokens =
@@ -69,7 +87,7 @@ export function parseFile(input: Buffer) {
         depth = 1;
         while (depth) {
           const next = comments.exec(body);
-          if (!next) return 'unbalanced';
+          if (!next) return SkipReason.UNBALANCED;
           depth += next[0] === '{-' ? 1 : -1;
         }
         tokens.lastIndex = comments.lastIndex;
@@ -88,7 +106,7 @@ export function parseFile(input: Buffer) {
     }
   }
   source += body.slice(start);
-  if (close.length > 0 || !balanced) return 'unbalanced';
+  if (close.length > 0 || !balanced) return SkipReason.UNBALANCED;
   return { body, source };
 }
 
@@ -156,7 +174,7 @@ export function group(
     cards.flatMap((c) => ('witness' in c ? [[c.fingerprint, c] as const] : [])),
   );
   const registry = new Set(
-    cards.filter((c) => c.kind === 'rattle-lemmas' && !('proof' in c)).map((c) => c.fingerprint),
+    cards.filter((c) => c.kind === Kind.RATTLE_LEMMAS && !('proof' in c)).map((c) => c.fingerprint),
   );
   const upstream = new Set(cards.filter((c) => 'path' in c).map((c) => c.fingerprint));
   const families = new Map<string, Candidate[]>();
@@ -182,18 +200,18 @@ export function group(
     const { source, statement } = copies[0];
     const link = links.get(fingerprint);
     const status = registry.has(fingerprint)
-      ? 'registry'
+      ? FamilyStatus.REGISTRY
       : upstream.has(fingerprint)
-        ? 'upstream'
+        ? FamilyStatus.UPSTREAM
         : link || baseline.has(fingerprint)
-          ? 'known'
+          ? FamilyStatus.KNOWN
           : statement
-            ? 'new'
-            : 'link-only';
+            ? FamilyStatus.NEW
+            : FamilyStatus.LINK_ONLY;
     const witnesses = copies.slice(1).map((row) => row.source);
     const proofs = copies.map((row) => row.proof);
     const row: Queued = { fingerprint, statement, owners, source, witnesses, proofs, status };
-    if (link && status === 'known') {
+    if (link && status === FamilyStatus.KNOWN) {
       row.family = link.id;
       const target = link.library ?? ('declaration' in link ? link.declaration : undefined);
       if (target) row.target = target;

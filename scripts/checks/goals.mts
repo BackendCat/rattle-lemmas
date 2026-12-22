@@ -1,7 +1,7 @@
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { createPlanner, searchError } from '../../cli/query/plan.mts';
 import { transliterate } from '../../cli/query/spelling.mts';
-import { arrow, depthChange, normalize, tokens } from '../../cli/query/syntax.mts';
+import { arrow, depthChange, NormalForm, normalize, tokens } from '../../cli/query/syntax.mts';
 import { createSearch } from '../../cli/search/search.mts';
 
 // Split only top-level arrows. Preserve each goal's original notation.
@@ -45,7 +45,7 @@ function hypotheses(part: string, index: number) {
 function variants(statement: string) {
   const context = parts(statement);
   const goal = context.pop()!;
-  const normalized = normalize(statement, 'search').slice(-tokens(goal).length);
+  const normalized = normalize(statement, NormalForm.SEARCH).slice(-tokens(goal).length);
   let i = 0;
   const fresh = goal.replace(/[^\s(){}\u2983\u2984,[\]:]+|[^\s]/gu, (word) => {
     const value = normalized[i++];

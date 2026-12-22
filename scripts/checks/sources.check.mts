@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { realpathSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import test from 'node:test';
+import { Kind } from '../../cli/catalog/card.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { checkout, readJson, root, upstream } from '../../cli/paths.mts';
 import { createShow } from '../../cli/show/show.mts';
@@ -77,14 +78,14 @@ test('source lines point into pinned blobs including third-party ports', () => {
     assert.ok(head, card.id);
     assert.equal(head.name, item.name, card.id);
     assert.ok(lines[source.line - 1].split(/[\s:({\u2983]/u).includes(item.name), card.id);
-    if (item.kind === 'rattle-private') {
+    if (item.kind === Kind.RATTLE_PRIVATE) {
       assert.equal(item.statement, head.statement, card.id);
       helpers++;
     }
     passed++;
   }
   record('helpers', {
-    total: declarations.filter((c) => c.kind === 'rattle-private').length,
+    total: declarations.filter((c) => c.kind === Kind.RATTLE_PRIVATE).length,
     passed: helpers,
   });
   record('sources', { total: declarations.length, passed });

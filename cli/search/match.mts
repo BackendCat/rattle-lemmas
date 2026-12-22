@@ -1,5 +1,9 @@
 import { depthChange } from '../query/syntax.mts';
 
+// How a lemma matched the query, from the strongest evidence to the weakest.
+export const Match = { EXACT: 'exact', SHAPE: 'shape', NAMES: 'names' } as const;
+export type Match = (typeof Match)[keyof typeof Match];
+
 const hole = /^(?:_|\?\d*)$/;
 const variable = /^(?:\$\d+|[\p{L}_][\p{L}\p{N}_'?-]*)$/u;
 

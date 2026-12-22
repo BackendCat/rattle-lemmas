@@ -22,7 +22,7 @@ import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { readJson, root } from '../../cli/paths.mts';
 import { promoted } from '../index/index-ecosystem.mts';
 import { answerCard, reviewedId, scratchModule } from '../library/answers.mts';
-import { group, type Queued } from './candidates.mts';
+import { FamilyStatus, group, type Queued } from './candidates.mts';
 import { propose, queueWitnesses, reviewedAnswers, type Witness, witnessKey } from './review.mts';
 import { initial, record, reviewedBaseline } from './state.mts';
 
@@ -131,18 +131,18 @@ for (const name of ['either', 'at_shift', 'get-or-of']) {
     assert.equal(result.status, 0, result.stderr);
     const { outcomes, upstream, registry } = JSON.parse(result.stdout);
     assert.equal(outcomes.new, 0);
-    assert.equal(outcomes[answer.status], answer.status === 'registry' ? 2 : 1);
-    assert.equal(upstream.applications, Number(answer.status === 'upstream'));
-    assert.equal(registry.applications, Number(answer.status === 'registry'));
+    assert.equal(outcomes[answer.status], answer.status === FamilyStatus.REGISTRY ? 2 : 1);
+    assert.equal(upstream.applications, Number(answer.status === FamilyStatus.UPSTREAM));
+    assert.equal(registry.applications, Number(answer.status === FamilyStatus.REGISTRY));
     assert.equal(registry.promotions, 1);
     const search = runTool(cwd, 'cli/cli.mts', 'find', '--json', name);
     assert.equal(search.status, 0, search.stderr);
     const [hit] = JSON.parse(search.stdout).results;
     assert.equal(
       hit.kind,
-      answer.status === 'registry'
+      answer.status === FamilyStatus.REGISTRY
         ? 'rattle-lemmas'
-        : answer.status === 'upstream'
+        : answer.status === FamilyStatus.UPSTREAM
           ? 'rattle'
           : 'tactic',
     );

@@ -102,5 +102,5 @@
       }
     }
   ],
-  "plugins": ["./lint/curly-multi-line.grit"]
+  "plugins": ["./lint/discriminant-literal.grit", "./lint/curly-multi-line.grit"]
 }

@@ -1,6 +1,7 @@
 import { join } from 'node:path';
 import {
   type Family,
+  Kind,
   ownerCount,
   type Signature,
   type Source,
@@ -58,7 +59,7 @@ export function indexEcosystem(cards: Upstream[], additions = promoted()): Famil
       throw new Error(`Stale snapshot or owner count for ${row.id}`);
     }
     const family = { ...row, name: row.id, rattle, checked: false, area: areaOf(row.names) };
-    if (!expected) return { ...family, kind: 'link-only' };
+    if (!expected) return { ...family, kind: Kind.LINK_ONLY };
     const target = byLocation.get(`${expected.path}:${expected.line}`);
     if (target?.name !== expected.name) throw new Error(`Missing reviewed target for ${row.id}`);
     addEvidence(target, row.sources);

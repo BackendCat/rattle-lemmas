@@ -1,9 +1,11 @@
+// A string that decides something is a member of a const object, so a typo or a new member
+// fails to compile. AnTT names its own token kinds, which stay literal here.
 or {
-  `$obj.kind === $value`,
-  `$obj.kind !== $value`,
-  `$obj?.kind === $value`,
-  `$obj?.kind !== $value`
+  `$name === $value`,
+  `$name !== $value`
 } where {
   $value <: string(),
-  register_diagnostic(span=$value, message="Discriminant compared with a string literal: use the const object member (for example Kind.X).")
+  $name <: r"(?s)(?:.*[.])?(?:kind|match|readAs)",
+  $name <: not r"(?s)(?:.*[.])?token[.]kind",
+  register_diagnostic(span=$value, message="Decided by a string literal: use the member of its const object (for example Kind.TACTIC).")
 }

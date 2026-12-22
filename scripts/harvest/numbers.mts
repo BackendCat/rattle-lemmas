@@ -1,10 +1,12 @@
 import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { Kind } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { readJson, root } from '../../cli/paths.mts';
 import { promoted, readSnapshot } from '../index/index-ecosystem.mts';
 import { reviewedId } from '../library/answers.mts';
-import { countOutcomes } from './outcomes.mts';
+import { FamilyStatus } from './candidates.mts';
+import { countOutcomes, ReviewKind } from './outcomes.mts';
 import {
   checkLocations,
   checkRetirementHeads,
@@ -27,12 +29,12 @@ const upstream = { applications: 0, public: 0, hidden: 0 };
 const registry = { applications: 0, promotions: 0, direct: 0 };
 for (const { row, status, kind } of families) {
   const { fingerprint, family, target } = row;
-  if (kind === 'answer') {
-    if (status === 'upstream') upstream.applications++;
-    if (status === 'registry') registry.applications++;
+  if (kind === ReviewKind.ANSWER) {
+    if (status === FamilyStatus.UPSTREAM) upstream.applications++;
+    if (status === FamilyStatus.REGISTRY) registry.applications++;
     continue;
   }
-  if (status === 'known') {
+  if (status === FamilyStatus.KNOWN) {
     const link = cards.find((c) => 'witness' in c && c.fingerprint === fingerprint);
     const expected =
       link && 'witness' in link
@@ -50,20 +52,23 @@ for (const { row, status, kind } of families) {
     continue;
   }
   const matches = cards.filter((c) => c.fingerprint === fingerprint && !('witness' in c));
-  if (status === 'upstream' && matches.some((c) => c.kind === 'rattle')) {
+  if (status === FamilyStatus.UPSTREAM && matches.some((c) => c.kind === Kind.RATTLE)) {
     upstream.public++;
-  } else if (status === 'upstream' && matches.some((c) => c.kind === 'rattle-private')) {
+  } else if (
+    status === FamilyStatus.UPSTREAM &&
+    matches.some((c) => c.kind === Kind.RATTLE_PRIVATE)
+  ) {
     upstream.hidden++;
   } else if (
-    status === 'registry' &&
-    matches.some((c) => c.kind === 'rattle-lemmas' || (c.kind === 'tactic' && c.copiedFrom))
+    status === FamilyStatus.REGISTRY &&
+    matches.some((c) => c.kind === Kind.RATTLE_LEMMAS || (c.kind === Kind.TACTIC && c.copiedFrom))
   ) {
-    if (kind === 'promotion') {
+    if (kind === ReviewKind.PROMOTION) {
       registry.promotions++;
     } else {
       registry.direct++;
     }
-  } else if (status !== 'link-only' && status !== 'new') {
+  } else if (status !== FamilyStatus.LINK_ONLY && status !== FamilyStatus.NEW) {
     throw new Error(`Unresolved family ${fingerprint}`);
   }
 }
