@@ -1,19 +1,22 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { readIndex } from "./query.mts";
 import { checkReleasePins } from "./release-pins.mts";
-import { checkout, root } from "./paths.mts";
+import { checkout, readJson, root } from "./paths.mts";
 
 const cwd = mkdtempSync(join(tmpdir(), "rattle-lemmas-pack-"));
 const bin = join(cwd, "node_modules/.bin/rattle-lemmas");
 const installed = join(cwd, "node_modules/rattle-lemmas");
+const antt = join(checkout, "antt/target/release/antt");
+const std = join(checkout, "antt/lib");
+const toolchain = { std, native: join(std, "native") };
 const client = new Client({ name: "pack-test", version: "1" });
 
 function find(...args: string[]) {
@@ -34,9 +37,19 @@ try {
   checkReleasePins(installed);
   assert.ok(!existsSync(join(installed, "dist/stale.mjs")), "stale build output in package");
   for (const path of ["src", "skill", "docs/Apache-2.0.txt", "docs/MIT-notices.txt", "LICENSE", "NOTICE", "README.md"]) {
-    const files = path === "src" || path === "skill" ? readdirSync(join(root, path)).map(f => join(path, f)) : [path];
+    const files = path === "src" || path === "skill" ? readdirSync(join(root, path), { recursive: true, withFileTypes: true })
+      .filter(entry => entry.isFile()).map(entry => relative(root, join(entry.parentPath, entry.name))) : [path];
     for (const file of files) assert.deepEqual(readFileSync(join(installed, file)), readFileSync(join(root, file)));
   }
+  // Mirror the public index. Only the root std and native mounts are rewritten.
+  const standalone = join(cwd, "standalone");
+  cpSync(join(installed, "src"), join(standalone, "src"), { recursive: true });
+  const config = readJson<{ mounts: Record<string, string> }>(join(installed, "antt-project.json"));
+  Object.assign(config.mounts, toolchain);
+  writeFileSync(join(standalone, "antt-project.json"), JSON.stringify(config));
+  execFileSync(antt, ["check", "src"], { cwd: standalone, stdio: "inherit",
+    env: { ...process.env, ANTT_CACHE_DIR: join(cwd, "antt-cache") } });
+
   assert.match(execFileSync(bin, ["--help"], { cwd, encoding: "utf8" }), /^Usage:/);
   const unknown = spawnSync(bin, ["unknown"], { cwd, encoding: "utf8" });
   assert.equal(unknown.status, 1);
@@ -61,8 +74,17 @@ try {
   const project = { name: "consumer", mounts: { rattle_lemmas: "node_modules/rattle-lemmas" }, "native-extensions": ["nat"] };
   writeFileSync(join(cwd, "antt-project.json"), JSON.stringify(project));
   mkdirSync(join(cwd, "src"));
-  writeFileSync(join(cwd, "src/Lib.antt"), guide.import + "\n");
-  execFileSync(join(checkout, "antt/target/release/antt"), ["check", "--no-cache", "src"], { cwd, stdio: "inherit" });
+  writeFileSync(join(cwd, "src/Lib.antt"), guide.import + "\nfrom rattle_lemmas.Bits use bit-test\n");
+  execFileSync(antt, ["check", "--no-cache", "src"], { cwd, stdio: "inherit" });
+
+  const core = join(cwd, "core");
+  cpSync(join(installed, "src/Vendor/Rattle/core/specs"), join(core, "src"), { recursive: true });
+  writeFileSync(join(core, "antt-project.json"), JSON.stringify({ name: "Core", mounts: toolchain }));
+  execFileSync(bin, ["setup"], { cwd, env: { ...process.env, RATTLE_UPSTREAM: checkout, RATTLE_CORE: core } });
+  project.mounts.rattle_lemmas += "/.cache/generated";
+  project["native-extensions"].push("char", "string");
+  writeFileSync(join(cwd, "antt-project.json"), JSON.stringify(project));
+  execFileSync(antt, ["check", "--no-cache", "src"], { cwd, stdio: "inherit" });
   const archive = readFileSync(join(cwd, tarball));
   const lock = JSON.parse(readFileSync(join(cwd, "package-lock.json"), "utf8"));
   assert.equal(lock.packages["node_modules/rattle-lemmas"].integrity,
