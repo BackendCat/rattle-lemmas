@@ -18,6 +18,7 @@ const criteria = [
   ["registry", "Library statements match checked declarations", build],
   ["references", "Public statements list exactly the definitions resolved by AnTT", build],
   ["lookups", "Qualified and short definition queries return genuine matches", tests],
+  ["absence", "Absence advice agrees with the definitions in shown hits", tests],
   ["planner", "Visible ids and names rank first", tests],
   ["sources", "Pinned source lines declare the name with a reviewed licence", build],
   ["parity", "CLI text, JSON and MCP agree for find and show by id", pack],

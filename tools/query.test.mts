@@ -236,3 +236,17 @@ test("definition searches recognize zero before normalization", () => {
   }
   assert.match(createSearch(cards)({ names: ["std.Path.\u2261"] }).message!, /operator/);
 });
+
+test("definition advice follows shown hits, including qualified terms and re-exports", () => {
+  const search = createSearch(cards);
+  assert.equal(search({ names: ["native.List.length", "leng"] }).message,
+    'None of these statements contains "leng".');
+  assert.equal(search({ names: ["native.List.length", "std.Path.\u2261"] }).message, undefined);
+  for (const names of [["native.List.length", "native.List.take"], ["std.List.length", "std.List.take"]]) {
+    const result = search({ names });
+    assert.ok(result.results.length);
+    assert.equal(result.message, undefined);
+    assert.equal(search({ names: [...names, "unknown.List.take"] }).message,
+      'None of these statements contains "unknown.List.take".');
+  }
+});

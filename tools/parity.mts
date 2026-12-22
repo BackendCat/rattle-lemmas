@@ -106,6 +106,18 @@ export async function checkParity(installed: string, client: Client) {
   const { readIndex }: typeof import("./query.mts") = await import(join(dist, "query.mjs"));
   const cards = readIndex();
   const cli = await batchCli(dist);
+  for (const query of ["std.Option.get_or", "std.Nat.zero", "native.Int.Diff",
+    "native.List.length native.List.take", "native.List.length leng", "native.List.take unknown.List.take"]) {
+    const args = ["find", "--as", "uses", query];
+    const payload: Search = JSON.parse(await cli(...args, "--json"));
+    const text = await cli(...args);
+    const response = await client.callTool({ name: "find_lemma", arguments: { query, as: "uses" } });
+    assert.deepEqual(response.structuredContent, payload, query);
+    assert.deepEqual(response.content, [{ type: "text", text: JSON.stringify(payload) }], query);
+    assert.ok(payload.results.length, query);
+    assert.equal(text.split("\n").find(line => line.startsWith("None of these")), payload.message, query);
+    for (const item of payload.results) checkText(text, item);
+  }
   const kinds = new Map<string, string>();
   let passed = 0;
   for (const { id } of cards) {

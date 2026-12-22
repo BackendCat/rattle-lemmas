@@ -60,3 +60,19 @@ test("qualified and short definition searches return only statements using the t
   }
   record("lookups", { total: expected.size, passed, note: excluded.size + " non-words listed separately" });
 });
+
+test("absence advice names exactly the terms missing from shown results", () => {
+  const unknown = "MissingModule.never_used";
+  const terms = [...expected.keys()];
+  const cases = terms.flatMap((name, i) => [[name, unknown], [name, terms[(i + 1) % terms.length]]]);
+  let passed = 0;
+  for (const pair of cases) {
+    const { results, message } = find(pair.join(" "));
+    assert.ok(results.length, pair.join(" "));
+    const missing = pair.filter(term => !results.some(hit => expected.get(term)?.has(hit.id)));
+    assert.equal(message, missing.length ? "None of these statements contains " +
+      missing.map(term => JSON.stringify(term)).join(" or ") + "." : undefined, pair.join(" "));
+    passed++;
+  }
+  record("absence", { total: cases.length, passed, note: "sample of pairs covering every searchable term" });
+});

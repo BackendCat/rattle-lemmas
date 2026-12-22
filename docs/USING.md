@@ -24,7 +24,9 @@ uses. A partial match can mention only one of them. A qualified term
 such as `std.Option.get` means that definition, including known re-exports.
 Use `get` to search across modules. Definition search checks the statement
 shown by `show`, including names like `std.Nat.zero`. Use goal search for
-specialized examples or for operators with their operands.
+specialized examples or for operators with their operands. For several
+terms, `message` lists any that occur in none of the displayed matches.
+A successful search can include both results and this message.
 
 Use `--json` with `find` or `show` in scripts. Output is the same in a pipe
 and a terminal. Exit 0 means success, 1 means nothing found, 2 means

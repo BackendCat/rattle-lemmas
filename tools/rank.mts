@@ -244,7 +244,6 @@ type Entry = ReturnType<typeof prepare>;
 function definitionLookup(entries: Entry[], aliases: Record<string, string>) {
   const byUse = new Map<string, Set<Entry>>();
   function add(name: string, entry: Entry) {
-    if (!lexical(name)) return;
     for (const key of [name, name.split(".").at(-1)!]) {
       if (!byUse.has(key)) byUse.set(key, new Set());
       byUse.get(key)!.add(entry);
@@ -262,7 +261,10 @@ function definitionLookup(entries: Entry[], aliases: Record<string, string>) {
       for (const alias of spellings.get(name) ?? []) add(alias, entry);
     }
   }
-  return (name: string) => byUse.get(name) ?? byUse.get(spelling(name));
+  return (name: string) => {
+    const translated = spelling(name);
+    return byUse.get(name) ?? (lexical(translated) || !lexical(name) ? byUse.get(translated) : undefined);
+  };
 }
 
 type Sha256 = (input: string) => string;
@@ -305,9 +307,15 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
     const unqualified = new Set(terms?.filter(n => !n.includes(".")).map(spelling).map(shortName));
     const requested = input.names && !statement && !input.fingerprint && !term
       ? new Map(input.names.map(n => [n, lookup(n)])) : undefined;
-    const candidates = requested && new Set([...requested.values()].flatMap(set => set ? [...set] : []));
+    // Operators can occur in the shown hits even though they cannot
+    // select candidates on their own.
+    const shared = new Map<Entry, number>();
+    for (const [word, uses] of requested ?? []) {
+      if (!uses || !lexical(word)) continue;
+      for (const entry of uses) shared.set(entry, (shared.get(entry) ?? 0) + 1);
+    }
     const ranked = [];
-    for (const entry of candidates ?? matches ?? entries) {
+    for (const entry of requested ? shared.keys() : matches ?? entries) {
       const { card, qualified, shape: candidate } = entry;
       const exactName = !!matches;
       if (name && !exactName && !qualified.toLowerCase().includes(name.toLowerCase())) continue;
@@ -315,9 +323,8 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
       const found = shape && !input.names && candidate ? candidate.names : entry.names;
       let similarity = names ? overlap(names, found) : 0;
       if (requested) {
-        let shared = 0;
-        for (const uses of requested.values()) if (uses?.has(entry)) shared++;
-        similarity = shared / (requested.size + Math.max(0, found.size - shared));
+        const count = shared.get(entry)!;
+        similarity = count / (requested.size + Math.max(0, found.size - count));
       } else if (definitions.size && !exact) {
         // Keep the partial-match ranking, but a shared short name alone
         // cannot satisfy a qualified term. Re-exports can also rename it.
@@ -337,15 +344,25 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
     ranked.sort((a, b) => compare(a.rank, b.rank));
     // Score every checked statement, then keep the best match per declaration.
     const hits = new Map<string, Hit>();
-    for (const { entry: { declaration, application }, kind } of ranked) {
-      if (!hits.has(declaration.id)) hits.set(declaration.id, {
+    const shown: Entry[] = [];
+    for (const { entry, kind } of ranked) {
+      const { declaration, application } = entry;
+      if (hits.has(declaration.id)) continue;
+      shown.push(entry);
+      hits.set(declaration.id, {
         ...declaration, ...(application && { application }), match: kind,
       });
       if (hits.size === 5) break;
     }
-    return ranked.length ? { cards: [...hits.values()] } : {
-      cards: [], message: noMatch(input, byName, byId),
-    };
+    if (!hits.size) return { cards: [], message: noMatch(input, byName, byId) };
+    const cards = [...hits.values()];
+    if (requested && requested.size > 1) {
+      const absent = [...requested.keys()].filter(word =>
+        !shown.some(entry => requested.get(word)?.has(entry)));
+      if (absent.length) return { cards, message: "None of these statements contains " +
+        absent.map(word => JSON.stringify(word)).join(" or ") + "." };
+    }
+    return { cards };
   };
 }
 

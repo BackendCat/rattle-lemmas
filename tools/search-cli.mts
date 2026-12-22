@@ -147,12 +147,9 @@ export async function main([token, ...args]: string[]) {
   if (!results.length) process.exitCode = 1;
   if (json) return console.log(JSON.stringify(result));
   const label = readAs === "goal" ? "a goal" : readAs === "name" ? "a lemma name" : "definitions";
-  if (message) return console.log(`Read as ${label}. ${message}`);
+  if (!results.length) return console.log(`Read as ${label}. ${message}`);
   console.log(`Read as ${label}. ${results.length} result${results.length === 1 ? "" : "s"}.\n`);
-  if (input.names && input.names.length > 1 && results.every(r => r.statement)) {
-    const absent = input.names.filter(word => !results.some(r => r.statement?.includes(word)));
-    if (absent.length) console.log("None of these statements contains " + absent.map(word => JSON.stringify(word)).join(" or ") + ".\n");
-  }
+  if (message) console.log(message + "\n");
   console.log(results.map(format).join("\n\n"));
   const first = results[0];
   const labelForShow = first.related ? "Related proof" : first.imports.length || first.instead ? "Project settings" : "Sources";
