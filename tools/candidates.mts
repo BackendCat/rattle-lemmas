@@ -146,7 +146,8 @@ export function group(candidates: Candidate[], cards: Lemma[], baseline = new Se
     const row: Queued = { fingerprint, statement, owners, source, witnesses, proofs, status };
     if (link && status === "known") {
       row.family = link.id;
-      row.target = link.registry ?? ("match" in link ? link.match : undefined);
+      const target = link.registry ?? ("match" in link ? link.match : undefined);
+      if (target) row.target = target;
     }
     queue.push(row);
   }

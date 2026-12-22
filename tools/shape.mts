@@ -1,4 +1,4 @@
-import { arrow, depthChange, mentioned, normalize } from "./card.ts";
+import { arrow, depthChange, mentioned, normalize } from "./syntax.mts";
 
 const equality = "\u2261";
 const iff = "\u2194";

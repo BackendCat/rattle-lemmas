@@ -1,5 +1,5 @@
-import { depthChange } from "./card.ts";
-import type { Query } from "./query.mts";
+import { depthChange } from "./syntax.mts";
+import type { Query } from "./rank.mts";
 
 export const maxIdentifier = 256;
 
