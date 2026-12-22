@@ -455,10 +455,34 @@ test("a multi-batch review keeps each witness once when the third owner becomes 
   batch(latest);
   latest[2].source = { ...latest[2].source, commit: "2".repeat(40), line: 8 };
   assert.deepEqual(batch(latest).evidence, []);
-  assert.deepEqual(update().map(witnessKey).sort(), latest.map(witnessKey).sort());
+  const original = update();
+  assert.deepEqual(original.map(witnessKey).sort(), latest.map(witnessKey).sort());
   const saved = readJson<Witness[]>(extras);
   assert.deepEqual(saved.map(witnessKey), [unrelated, owners[2]].map(witnessKey));
   assert.deepEqual(batch(latest).evidence, []);
+
+  // Let the displaced proof reach the extras file, then fail the larger queue write.
+  latest[1].proof = "e".repeat(64);
+  latest[1].source = { ...latest[1].source, commit: "3".repeat(40) };
+  batch(latest);
+  const before = readFileSync(queue);
+  const interrupted = spawnSync("bash", ["-ec", 'trap "" XFSZ; ulimit -f 128; exec "$@"', "bash",
+    process.execPath, "--import", "tsx", "tools/collect.mts", "--review-update", fingerprint], {
+    cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM: root, PATH: cwd + ":/usr/bin" },
+  });
+  assert.equal(interrupted.status, 1, interrupted.stderr);
+  assert.match(interrupted.stderr, /EFBIG/);
+  assert.deepEqual(readFileSync(queue), before);
+  const displaced = original.find(w => w.source.repo === "b/repo")!;
+  assert.deepEqual(readJson(extras), [...saved, displaced]);
+  assert.deepEqual(update().map(witnessKey).sort(), latest.map(witnessKey).sort());
+  assert.deepEqual(readJson(extras), [...saved, displaced]);
+  assert.deepEqual(batch(latest).evidence, []);
+
+  // The same digest at another line is not an exact replay.
+  writeFileSync(queue, before);
+  write(extras, [...saved, { ...displaced, source: { ...displaced.source, line: 9 } }]);
+  assert.match(runTool(cwd, "tools/collect.mts", "--review-update", fingerprint).stderr, /Duplicate harvest witness/);
 });
 
 test("a complete local review can update a withheld row only before its first commit", t => {

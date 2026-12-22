@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { parseArgs } from "node:util";
+import { isDeepStrictEqual, parseArgs } from "node:util";
 import { additions } from "./append-only.mts";
 import { group, type Queued } from "./candidates.mts";
 import { validateState } from "./checkpoint.mts";
@@ -62,15 +62,16 @@ if (key !== undefined) {
     throw new Error("Retiring a checked declaration needs a separate review");
   }
   if (retirements.some(r => r.fingerprint === key)) throw new Error("Family already retired");
-  checkLocations(candidates(), prior, saved);
-  const scan = requireComplete(state, row, saved);
   if (retire) {
+    checkLocations(candidates(), prior, saved);
+    const scan = requireComplete(state, row, saved);
     if (candidates().some(c => c.fingerprint === key)) throw new Error("Family still present");
     const entry = retirement.parse({ fingerprint: key, date: stamp(Date.now()),
       reason: "no witnesses found in a complete scan", scan, extractionChange });
     checkRetirementHeads(entry, prior, saved);
     write(retirementsPath, [...retirements, entry], 2);
   } else {
+    requireComplete(state, row, saved);
     const { added } = additions("data/queue.json");
     if (prior.indexOf(row) < prior.length - added) throw new Error("Cannot replace a committed queue row");
     const current = families().find(r => r.fingerprint === key);
@@ -81,12 +82,19 @@ if (key !== undefined) {
     // Earlier batches may already have saved some of the full scan's witnesses.
     const included = new Set(queueWitnesses(current).map(witnessKey));
     const { added: extra } = additions("data/harvest-witnesses.json");
-    const retained = saved.filter((witness, i) => {
+    const displaced = queueWitnesses(row).filter(witness => !included.has(witnessKey(witness)));
+
+    // A failed queue write leaves exactly these witnesses at the end of the extras.
+    // Replay only that uncommitted suffix, including the original source locations.
+    const retry = displaced.length > 0 && displaced.length <= extra &&
+      isDeepStrictEqual(saved.slice(-displaced.length), displaced);
+    const previous = retry ? saved.slice(0, -displaced.length) : saved;
+    checkLocations(candidates(), prior, previous);
+    const retained = previous.filter((witness, i) => {
       if (!included.has(witnessKey(witness))) return true;
       if (i < saved.length - extra) throw new Error("Cannot replace a committed harvest witness");
       return false;
     });
-    const displaced = queueWitnesses(row).filter(witness => !included.has(witnessKey(witness)));
     const rows = prior.map(r => r === row ? current : r);
     const witnesses = retained.concat(displaced);
     checkLocations([], rows, witnesses);
