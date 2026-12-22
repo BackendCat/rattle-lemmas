@@ -1,4 +1,4 @@
-import { readIndex } from "./query.mts";
+import { readAllCards, readIndex } from "./query.mts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -85,4 +85,19 @@ test("the site contract covers manifest counts and bare listing records", () => 
     delete json[key];
     assert.throws(() => compare(api, { ...api, json }, "0.1.2"), /Removed/);
   }
+});
+
+test("every issued tactic id and statement is protected, including suffixed ids", () => {
+  const cards = readAllCards();
+  const api = surface(cards);
+  for (const card of cards) {
+    if (card.kind === "tactic") assert.equal(api.tactics[card.id], card.statement);
+    else if (card.kind === "rattle-lemmas") assert.equal(api.lemmas[card.id], card.statement);
+    else if ("witness" in card) assert.ok(api.unversioned[card.id.split(".")[0] + ".*"]);
+    else assert.ok(api.unversioned["Rattle declarations"]);
+  }
+  const counted = cards.find(c => c.id === "tactic.counted")!;
+  assert.throws(() => compare(api, surface(cards.filter(c => c !== counted)), "0.1.2"), /tactic.counted/);
+  counted.statement = "changed";
+  assert.throws(() => compare(api, surface(cards), "0.1.2"), /tactic.counted/);
 });

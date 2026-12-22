@@ -12,14 +12,14 @@ import { writeSite } from "./site.mts";
 import { readRecords } from "./jsonl.mts";
 import { result } from "./output.mts";
 import { readJson, root } from "./paths.mts";
-import { readIndex, release } from "./query.mts";
+import { readAllCards, release } from "./query.mts";
 import { createResolver, searchOutput } from "./rank.mts";
 import { notice, renames } from "./renames.mts";
 import { limit, maxDepth, maxIdentifier, modes } from "./input.mts";
 import { cli, exits } from "./search-cli.mts";
 
 type Fields = Record<string, string>;
-type Surface = Record<"lemmas" | "aliases" | "modules" | "commands" | "flags" | "exits" | "mcp" | "json" |
+type Surface = Record<"lemmas" | "tactics" | "unversioned" | "aliases" | "modules" | "commands" | "flags" | "exits" | "mcp" | "json" |
   "exports" | "definitions" | "limits" | "choices", Fields>;
 
 export function aliases(directory: string, write = false) {
@@ -134,7 +134,9 @@ function exportsOf(api: Surface, path: string, prefix = "rattle_lemmas") {
 
 export function surface(cards: Lemma[], directory = root): Surface {
   aliases(directory);
-  const api: Surface = { modules: {}, exports: {}, definitions: {}, lemmas: {}, aliases: {}, commands: {}, flags: {},
+  const api: Surface = { modules: {}, exports: {}, definitions: {}, lemmas: {}, tactics: {}, aliases: {},
+    unversioned: { "Rattle declarations": "upstream revision", "family.*": "snapshot", "harvest.*": "harvest" },
+    commands: {}, flags: {},
     exits: Object.fromEntries(exits.entries()), mcp: {}, json: outputs(), choices: { "--as": modes.join("|") },
     limits: { query: String(limit), id: String(maxIdentifier), depth: String(maxDepth) } };
   exportsOf(api, join(directory, "src"));
@@ -153,8 +155,13 @@ export function surface(cards: Lemma[], directory = root): Surface {
     }
   }
   for (const card of cards) {
-    if (card.kind !== "rattle-lemmas") continue;
-    api.lemmas[card.id] = card.statement;
+    if ("path" in card) continue; // Rattle owns these declaration ids.
+    if ("witness" in card) {
+      assert.ok(api.unversioned[card.id.split(".")[0] + ".*"], "Unclassified evidence id " + card.id);
+      continue;
+    }
+    const statements = card.kind === "tactic" ? api.tactics : api.lemmas;
+    statements[card.id] = card.statement;
     api.definitions[card.id] = JSON.stringify(card.names);
   }
   for (const r of renames) {
@@ -204,7 +211,7 @@ export function compare(before: Surface, after: Surface, version: string) {
 }
 
 export function checkPublic() {
-  const api = surface(readIndex());
+  const api = surface(readAllCards());
   assert.deepEqual(api, readJson(join(root, "public.json")), "Stale public.json. Run npm run regenerate");
   const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8" });
   const last = git("tag", "--merged", "HEAD", "--sort=-version:refname").split("\n")
@@ -214,4 +221,4 @@ export function checkPublic() {
   console.log("Compatible with", last);
 }
 
-if (import.meta.main) writeFileSync(join(root, "public.json"), JSON.stringify(surface(readIndex()), null, 2) + "\n");
+if (import.meta.main) writeFileSync(join(root, "public.json"), JSON.stringify(surface(readAllCards()), null, 2) + "\n");

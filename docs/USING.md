@@ -347,9 +347,11 @@ release. Look for `renamedFrom` when using an old name or id. A name keeps
 its statement. A different statement gets a new name.
 
 Fields may be added. Ignore the ones you do not know. The order of
-results may improve. Rattle's own lemma ids are Rattle names and may
-change with the Rattle revision. If an id disappears, `show` suggests a
-new search. The JSON metadata and JSONL records under `index/` are internal.
+results may improve. A tactic id stays reserved for its original statement,
+even when a review temporarily hides the proof from search. Rattle's own
+declaration ids can change with the Rattle revision. Evidence ids
+(`family.*` and `harvest.*`) refer to snapshots and are outside the
+compatibility promise. The files under `index/` are internal.
 
 A module you copied stays unchanged. npm installs the version you choose.
 Use an exact version and keep your lockfile to reproduce that choice.

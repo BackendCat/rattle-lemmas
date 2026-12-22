@@ -405,15 +405,21 @@ successful Release check before approving any deployment.
 
 ### Public surface
 
-[public.json](../public.json) records library statements with resolved
+[public.json](../public.json) records library and tactic statements with resolved
 names, alias versions, public modules and exported names (including
 bundled dependencies), CLI commands, flag contexts, exits, input limits,
 MCP arguments and choices. Fixed serialization fixtures cover find, show
-and site kind JSON. Quoted values list closed alternatives. A final `?`
+and the site manifest and JSONL listings. Quoted values list closed alternatives. A final `?`
 marks an optional field. Add a fixture for each new output variant.
 The comparison rejects tighter inputs and allows relaxed limits, extra
 input choices and optional arguments. CI also exercises the installed CLI
 and checks old imports in a separate AnTT project.
+
+Keep `public.json` in place during regeneration. It reserves issued tactic
+ids by name and goal. Another tactic with the same name gets a suffix.
+Retirement hides a proof in search but keeps its checked card, statement
+and id for revival. The `unversioned` section lists the exceptions for
+upstream declarations and snapshot or harvest evidence.
 
 The file does not capture prose, ranking, result counts, individual
 upstream ids, mount keys, proof bodies or types of vendored exports.

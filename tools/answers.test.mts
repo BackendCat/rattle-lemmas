@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
-import { answerCard, scratchModule, reviewedId } from "./answers.mts";
+import { assignTacticIds, answerCard, scratchModule, reviewedId } from "./answers.mts";
 import { reviewedAnswers } from "./review.mts";
 import { readJson, root } from "./paths.mts";
 import { createQuery, createSearch, readAllCards } from "./query.mts";
@@ -83,4 +83,20 @@ test("new review targets use the qualified id while historical rows keep their o
   assert.equal(reviewedId(id), id);
   const { imports, proof } = answerCard(row, targets);
   assert.equal(answerCard({ ...row, answer: { ...row.answer!, target: id, imports, proof } }, targets).target, id);
+});
+
+test("a new tactic cannot take an issued name, even earlier in review order", () => {
+  const issued = readJson<Parameters<typeof assignTacticIds>[1]>(join(root, "public.json"));
+  const tactics = index.filter(c => c.kind === "tactic");
+  const original = tactics.find(c => c.id === "tactic.counted")!;
+  const newcomer = { ...tactics.find(c => c.id === "tactic.is_same")!, name: original.name };
+  const side = tactics.filter(c => c.id.startsWith("tactic.side~"));
+  assert.equal(side.length, 2);
+  for (const order of [[newcomer, original], [original, newcomer]]) {
+    const pair = [...order, ...side].map(c => ({ ...c, id: "tactic." + c.name }));
+    assignTacticIds(pair, issued);
+    assert.equal(pair[order.indexOf(original)].id, original.id);
+    assert.equal(pair[order.indexOf(newcomer)].id, original.id + "~" + newcomer.fingerprint.slice(0, 10));
+    assert.deepEqual(pair.slice(2), side);
+  }
 });

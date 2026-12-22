@@ -169,16 +169,14 @@ test("upstream status follows exact imports exercised by accepted lines", () => 
   assert.ok(cards.some(c => c.kind === "link-only"));
 });
 
-test("upstream and tactic ids are unique across line changes and duplicate names", () => {
+test("upstream ids are unique across line changes and duplicate names", () => {
   assert.equal(new Set(cards.map(c => c.id)).size, cards.length);
-  const named = cards.filter(c => "path" in c || c.kind === "tactic");
+  const named = cards.filter(c => "path" in c);
   const shifted = named.map(c => ({
-    id: ("module" in c ? c.module : "tactic") + "." + c.name,
+    id: c.module + "." + c.name,
     fingerprint: c.fingerprint, line: "line" in c ? c.line + 100 : undefined,
   }));
   disambiguate(shifted);
   assert.deepEqual(shifted.map(c => c.id), named.map(c => c.id));
   assert.ok(named.some(c => c.id === "native.List.drop-take"));
-  assert.ok(named.some(c => c.id === "tactic.and-left"));
-  assert.equal(named.filter(c => c.id.startsWith("tactic.side~")).length, 2);
 });

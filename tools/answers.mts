@@ -3,7 +3,7 @@ import { renamed } from "./renames.mts";
 import { reviewedAnswers } from "./review.mts";
 import { checkAnswers } from "./answer-project.mts";
 import type { Queued } from "./candidates.mts";
-import { disambiguate, ownerCount, signature, type Answer, type Recipe, type Registry, type Upstream } from "./card.ts";
+import { fingerprint, ownerCount, signature, type Answer, type Recipe, type Registry, type Upstream } from "./card.ts";
 import { definitions, harvest } from "./harvest.mts";
 import { areaOf } from "./index-ecosystem.mts";
 import { permissive } from "./licence.mts";
@@ -114,6 +114,37 @@ export function scratchModule(card: Answer) {
   return text;
 }
 
+// public.json doubles as the allocation record. A later review can appear
+// anywhere in the ledger, including before the owner of an unsuffixed id.
+export function assignTacticIds(cards: Answer[], issued: { tactics: Record<string, string>; definitions: Record<string, string> }) {
+  const prior = new Map<string, string>();
+  const used = new Set(Object.keys(issued.tactics));
+  const names = new Set<string>();
+  for (const [id, statement] of Object.entries(issued.tactics)) {
+    const base = id.split("~")[0];
+    names.add(base);
+    prior.set(base + ":" + fingerprint(statement, JSON.parse(issued.definitions[id])), id);
+  }
+  for (const card of cards) {
+    if (card.kind !== "tactic") continue;
+    const base = "tactic." + card.name;
+    const existing = prior.get(base + ":" + card.fingerprint);
+    if (existing) {
+      card.id = existing;
+      continue;
+    }
+    let id = base;
+    if (names.has(base)) {
+      const suffix = base + "~" + card.fingerprint.slice(0, 10);
+      id = suffix;
+      for (let i = 2; used.has(id); i++) id = suffix + "-" + i;
+    }
+    names.add(base);
+    used.add(id);
+    card.id = id;
+  }
+}
+
 export function checkedAnswers(declarations: Upstream[], registry: Registry[], library = root) {
   const targets = new Map([...declarations, ...registry].map(card => [card.id, card]));
   const standalone = new Map<string, string>(), local = new Map<string, string>();
@@ -148,7 +179,7 @@ export function checkedAnswers(declarations: Upstream[], registry: Registry[], l
     (card.kind === "rattle-lemmas" ? local : standalone).set(name, scratchModule(card));
 
   }
-  disambiguate(cards);
+  assignTacticIds(cards, readJson(join(root, "public.json")));
   checkAnswers(standalone, false);
   checkAnswers(local, true, library);
   return cards;
