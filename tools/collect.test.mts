@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, rmSync, symlinkSync, writeFileSync, mkdirSync, readFileSync } from "node:fs";
+import { cpSync, mkdtempSync, readdirSync, rmSync, symlinkSync, writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test, { type TestContext } from "node:test";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
+import { answerCard, scratchModule } from "./answers.mts";
 import { promoted } from "./index-ecosystem.mts";
 import type { Queued } from "./candidates.mts";
 import { readJson, root } from "./paths.mts";
@@ -134,12 +135,15 @@ test("retirement keeps evidence, rejects promoted or live families without write
   const run = (...args: string[]) => spawnSync(process.execPath, ["--import", "tsx", ...args], {
     cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM: root },
   });
+  const allFiles = () => readdirSync(cwd, { recursive: true, withFileTypes: true })
+    .filter(entry => entry.isFile())
+    .map(entry => join(entry.parentPath, entry.name)).sort()
+    .map(path => [path, readFileSync(path)]);
+  const original = allFiles();
   const refused = run("tools/collect.mts", "--review-remove", promotion.fingerprint);
   assert.notEqual(refused.status, 0);
   assert.match(refused.stderr, /checked declaration.*separate review/i);
-  assert.deepEqual(snapshot(), before);
-  assert.equal(readFileSync(cache, "utf8"), JSON.stringify(state));
-  assert.deepEqual(readJson(retired), []);
+  assert.deepEqual(allFiles(), original);
   const result = run("tools/collect.mts", "--review-remove", key);
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(snapshot(), before);
@@ -168,9 +172,44 @@ test("retirement keeps evidence, rejects promoted or live families without write
   assert.equal(JSON.parse(readFileSync(join(cwd, ".cache/harvest-review.json"), "utf8"))[0].fingerprint, key);
   state.discovered = true;
   writeFileSync(cache, JSON.stringify(state));
+  const live = allFiles();
   assert.match(run("tools/collect.mts", "--review-retire", key).stderr, /still present/);
-  assert.deepEqual(snapshot(), before);
+  assert.deepEqual(allFiles(), live);
+});
+
+test("weekly discovery revives a single returning proof without a local checkpoint", t => {
+  const cwd = fixture(t);
+  const row = reviewedAnswers()[0];
+  const retired = join(cwd, "data/review-retirements.json");
+  writeFileSync(retired, JSON.stringify([{ fingerprint: row.fingerprint }]));
+  writeFileSync(join(cwd, "proof.antt"), scratchModule(answerCard(row, new Map())));
+  writeFileSync(join(cwd, "mock.mjs"), `
+    globalThis.fetch = async url => url.includes("search/") ?
+      Response.json({ items: [{ full_name: "returning/proof", private: false, pushed_at: "2026-12-20T00:00:00Z" }],
+        total_count: 1, incomplete_results: false }) : new Response(null, { status: 404 });
+  `);
+  // Supply one blob to the real tree scanner without cloning a remote repository.
+  writeFileSync(join(cwd, "git"), `#!/bin/sh
+case "$1 $2" in
+  "rev-parse HEAD") cat "$(dirname "$0")/UPSTREAM" ;;
+  "diff --name-only"|"ls-tree -rz"|"-c core.hooksPath=/dev/null") ;;
+  "for-each-ref "*|"rev-parse --verify") echo "${row.source.commit}" ;;
+  "ls-tree -rlz") printf '100644 blob ${"b".repeat(40)} 500\\tproof.antt\\0' ;;
+  "cat-file blob") cat "$(dirname "$0")/proof.antt" ;;
+  *) exit 1 ;;
+esac
+`, { mode: 0o755 });
+  const run = spawnSync(process.execPath,
+    ["--import", "tsx", "--import", "./mock.mjs", "tools/collect.mts", "--weekly"], {
+      cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM: cwd, GITHUB_TOKEN: "fixture", PATH: cwd + ":/usr/bin" },
+    });
+  assert.equal(run.status, 0, run.stderr);
   assert.deepEqual(readJson(retired), []);
+  const evidence = readJson<Witness[]>(join(cwd, ".cache/harvest-review.json"));
+  assert.equal(evidence.length, 1);
+  assert.equal(evidence[0].fingerprint, row.fingerprint);
+  assert.equal(evidence[0].source.repo, "returning/proof");
+  assert.deepEqual(readFileSync(join(cwd, "data/queue.json")), readFileSync(join(root, "data/queue.json")));
 });
 
 test("only an explicit complete local review can replace a withheld queue row", t => {
