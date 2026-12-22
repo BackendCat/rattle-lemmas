@@ -1,3 +1,18 @@
+/**
+ * Adds a proof from the review queue to this library, after AnTT has accepted the library with
+ * it. Changes `src/`, `data/cards`, `data/promoted.json`, the index and the licence notices.
+ * Run `npm run regenerate` afterwards.
+ *
+ * Takes the fingerprint of the family, or a unique prefix, then the names of private helpers
+ * that the proof needs. `--module` names the file in `src/` when the usual one does not fit.
+ *
+ * @example
+ * ```sh
+ * npm run promote -- b82a8a6163a7 helper --module Nat
+ * ```
+ * @module
+ */
+
 import {
   copyFileSync,
   cpSync,
@@ -20,86 +35,109 @@ import { indexEcosystem, promoted } from '../index/index-ecosystem.mts';
 import { writeIndex } from '../index/index-files.mts';
 import { indexUpstream } from '../index/index-upstream.mts';
 import { checkedAnswers } from './answers.mts';
-import { prepare, readWitness, select } from './promotion.mts';
+import { type Attribution, appendDeclaration, prepare, readWitness, select } from './promotion.mts';
 import { checkedCards, verifyCard } from './registry.mts';
+
+const LIBRARY_ROOT = 'src/Lib.antt';
 
 setupLibrary();
 
-const queue = readQueue();
-const row = select(
-  queue,
-  process.argv[2],
-  readAllCards(),
-  readRetirements().map((r) => r.fingerprint),
-);
 const { values, positionals } = parseArgs({
-  args: process.argv.slice(3),
   allowPositionals: true,
   options: { module: { type: 'string' } },
 });
+const [fingerprint, ...helpers] = positionals;
+const retired = readRetirements().map((retirement) => retirement.fingerprint);
+const row = select(readQueue(), fingerprint, readAllCards(), retired);
 const { input, fallback, attribution } = await readWitness(row);
-const { area, id, snapshot, append } = prepare(row, input, fallback, positionals, values.module);
+const prepared = prepare(row, input, fallback, helpers, values.module);
+const { area, id, snapshot } = prepared;
+
 const inventory = indexUpstream();
-const { cards: declarations } = inventory;
 const additions = [...promoted(), snapshot];
-const families = indexEcosystem(declarations, additions);
-if (declarations.some((card) => card.fingerprint === row.fingerprint)) {
+const families = indexEcosystem(inventory.cards, additions);
+if (inventory.cards.some((card) => card.fingerprint === row.fingerprint)) {
   throw new Error('Already upstream');
 }
 
 const stage = mkdtempSync(join(tmpdir(), 'promotion-'));
-const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
 try {
-  cpSync(join(ROOT, 'src'), join(stage, 'src'), { recursive: true });
-  copyFileSync(join(ROOT, 'antt-project.json'), join(stage, 'antt-project.json'));
-  symlinkSync(join(ROOT, '.cache'), join(stage, '.cache'), 'dir');
+  copyLibrary(stage);
   const file = `src/${area}.antt`;
-  const target = join(stage, file);
-  if (!existsSync(target)) {
-    const lib = join(stage, 'src/Lib.antt');
-    writeFileSync(lib, `${readFileSync(lib, 'utf8').trimEnd()}\npub mod ${area}\n`);
-  }
-  const original = existsSync(target) ? readFileSync(target, 'utf8') : '';
-  const updated = append(original);
-  const offset =
-    (updated.match(/^(?:from|use) /gm)?.length ?? 0) -
-    (original.match(/^(?:from|use) /gm)?.length ?? 0);
-  writeFileSync(target, updated);
-  const registry = checkedCards(declarations, families, stage);
-  const answers = checkedAnswers(declarations, registry, stage);
-  const card = registry.find((c) => c.id === id && c.family === snapshot.id);
+  const addedLines = stageDeclaration(join(stage, file));
+
+  const registry = checkedCards(inventory.cards, families, stage);
+  const answers = checkedAnswers(inventory.cards, registry, stage);
+  const card = registry.find((entry) => entry.id === id && entry.family === snapshot.id);
   if (!card || card.fingerprint !== row.fingerprint) throw new Error(`No accepted card for ${id}`);
-  for (const existing of registry) {
-    if (existing === card) continue;
-    const stored = readJson<Registry>(join(ROOT, 'data/cards', `${existing.id}.json`));
-    if (existing.area === area) stored.line += offset;
-    verifyCard(stored, existing);
+
+  // New imports push the other declarations of the file down.
+  const others = registry.filter((entry) => entry !== card);
+  for (const other of others) {
+    const stored = readJson<Registry>(cardPath(other.id));
+    if (other.area === area) stored.line += addedLines;
+    verifyCard(stored, other);
   }
-  const notice = join(ROOT, attribution.file);
-  const credits = readFileSync(notice, 'utf8');
-  if (attribution.notices.length > 0) {
-    // A fork can add to a shared notice. Keep its full text at its own pin,
-    // including any additional notices on paths promoted from this revision.
-    const manifest = join(ROOT, 'data/apache-notices.json');
-    const reviewed = readJson<Record<string, string[] | null>>(manifest);
-    const key = `${row.source.repo}@${row.source.commit}`;
-    reviewed[key] = [...new Set([...(reviewed[key] ?? []), ...attribution.notices])];
-    writeFileSync(manifest, json(reviewed));
-  }
-  if (!credits.includes(attribution.text)) {
-    writeFileSync(notice, `${credits.trimEnd()}\n\n${attribution.text}\n`);
-  }
-  writeFileSync(join(ROOT, 'data/cards', `${id}.json`), json(card), { flag: 'wx' });
-  for (const existing of registry) {
-    if (offset && existing.area === area && existing !== card) {
-      writeFileSync(join(ROOT, 'data/cards', `${existing.id}.json`), json(existing));
-    }
-  }
-  for (const name of [file, 'src/Lib.antt']) copyFileSync(join(stage, name), join(ROOT, name));
+
+  writeAttribution(attribution);
+  writeFileSync(cardPath(id), json(card), { flag: 'wx' });
+  const moved = addedLines === 0 ? [] : others.filter((other) => other.area === area);
+  for (const other of moved) writeFileSync(cardPath(other.id), json(other));
+  for (const name of [file, LIBRARY_ROOT]) copyFileSync(join(stage, name), join(ROOT, name));
   writeFileSync(join(ROOT, 'data/promoted.json'), json(additions));
   writeIndex(inventory, families, registry, answers);
+
   console.log(card.imports.join('\n'));
   console.log('Run npm run regenerate before reviewing and committing the promotion.');
 } finally {
   rmSync(stage, { recursive: true, force: true });
+}
+
+function copyLibrary(directory: string) {
+  cpSync(join(ROOT, 'src'), join(directory, 'src'), { recursive: true });
+  copyFileSync(join(ROOT, 'antt-project.json'), join(directory, 'antt-project.json'));
+  symlinkSync(join(ROOT, '.cache'), join(directory, '.cache'), 'dir');
+}
+
+/** Returns the number of import lines that the declaration brought along. */
+function stageDeclaration(target: string): number {
+  const isNew = !existsSync(target);
+  if (isNew) {
+    const library = join(stage, LIBRARY_ROOT);
+    writeFileSync(library, `${readFileSync(library, 'utf8').trimEnd()}\npub mod ${area}\n`);
+  }
+
+  const original = isNew ? '' : readFileSync(target, 'utf8');
+  const updated = appendDeclaration(original, prepared);
+  writeFileSync(target, updated);
+  return importCount(updated) - importCount(original);
+}
+
+function importCount(text: string): number {
+  return text.match(/^(?:from|use) /gm)?.length ?? 0;
+}
+
+function writeAttribution({ file, text, notices }: Attribution) {
+  if (notices.length > 0) {
+    // A fork can add to a shared notice. Keep its full text at its own pin,
+    // including any additional notices on paths promoted from this revision.
+    const path = join(ROOT, 'data/apache-notices.json');
+    const reviewed = readJson<Record<string, string[] | null>>(path);
+    const pin = `${row.source.repo}@${row.source.commit}`;
+    reviewed[pin] = [...new Set([...(reviewed[pin] ?? []), ...notices])];
+    writeFileSync(path, json(reviewed));
+  }
+
+  const credits = readFileSync(join(ROOT, file), 'utf8');
+  if (!credits.includes(text)) {
+    writeFileSync(join(ROOT, file), `${credits.trimEnd()}\n\n${text}\n`);
+  }
+}
+
+function cardPath(card: string): string {
+  return join(ROOT, 'data/cards', `${card}.json`);
+}
+
+function json(value: unknown): string {
+  return `${JSON.stringify(value, null, 2)}\n`;
 }

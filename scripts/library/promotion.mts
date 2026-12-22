@@ -1,3 +1,9 @@
+/**
+ * Takes a proof from another repository into this library: selects its family in the queue,
+ * reads it at its pinned commit together with the licence, and writes it as a declaration.
+ * @module
+ */
+
 import {
   applicationsOf,
   Kind,
@@ -9,38 +15,87 @@ import {
 import { validateRepo } from '../../cli/catalog/retirements.mts';
 import { UPSTREAM } from '../../cli/paths.mts';
 import { tokens } from '../../cli/query/syntax.mts';
+import { OPERAND } from '../checks/consumer-files.mts';
 import { FamilyStatus, parseFile, proofBlock, type Queued } from '../harvest/candidates.mts';
 import { github } from '../harvest/github.mts';
 import { classify, fileLicence, licenceFile, PERMISSIVE } from '../harvest/licence.mts';
-import { definitions, harvest } from '../index/declarations.mts';
+import { definitions, type Head, harvest } from '../index/declarations.mts';
 import { areaOf, type Snapshot } from '../index/index-ecosystem.mts';
+import { authorLine } from './registry.mts';
 
-export function select(queue: Queued[], key: string, cards: Lemma[], retired: string[]) {
-  const rows = queue.filter((row) => key && row.fingerprint.startsWith(key));
+const OBJECT_ID = /^[a-f0-9]{40}(?:[a-f0-9]{24})?$/;
+const TREE_MODE = '040000';
+const FILE_MODE = '100';
+
+/** Modules of the library that hold no lemmas of their own. */
+const RESERVED_AREAS = ['Prelude', 'Lib', 'Vendor'];
+
+export function select(queue: Queued[], key: string, cards: Lemma[], retired: string[]): Queued {
+  const rows = key ? queue.filter((row) => row.fingerprint.startsWith(key)) : [];
   if (rows.length !== 1) throw new Error('Expected one family fingerprint or unique prefix');
-  const row = rows[0];
-  if (retired.includes(row.fingerprint)) throw new Error('Family is retired');
+
+  const [row] = rows;
+  const { fingerprint, status, statement, source, target } = row;
+  if (retired.includes(fingerprint)) throw new Error('Family is retired');
   if (
-    (row.status !== FamilyStatus.NEW && row.status !== FamilyStatus.KNOWN) ||
-    !row.statement ||
-    !PERMISSIVE.has(row.source.licence ?? '')
+    (status !== FamilyStatus.NEW && status !== FamilyStatus.KNOWN) ||
+    !statement ||
+    !PERMISSIVE.has(source.licence ?? '')
   ) {
     throw new Error('Expected an unpromoted family with a permissive source');
   }
-  if (
-    row.target ||
-    cards.some(
-      (c) =>
-        (c.fingerprint === row.fingerprint && (c.kind !== Kind.LINK_ONLY || c.library)) ||
-        applicationsOf(c).some((a) => a.fingerprint === row.fingerprint),
-    )
-  ) {
-    throw new Error('Family already has an indexed answer');
-  }
+
+  const isIndexed = cards.some(
+    (card) => card.fingerprint === fingerprint && (card.kind !== Kind.LINK_ONLY || card.library),
+  );
+  const isApplied = cards
+    .flatMap(applicationsOf)
+    .some((application) => application.fingerprint === fingerprint);
+  if (target || isIndexed || isApplied) throw new Error('Family already has an indexed answer');
   return row;
 }
 
-interface Entry {
+/** The text that this repository has to add for a proof under an Apache or MIT licence. */
+export interface Attribution {
+  file: string;
+  text: string;
+  notices: string[];
+}
+
+export async function readWitness({ source }: Queued, request = github) {
+  const { repo, commit, path } = source;
+  const base = `repos/${validateRepo(repo)}/git/`;
+  if (!OBJECT_ID.test(commit) || /[\r\n\0]/.test(path) || !path.endsWith('.antt')) {
+    throw new Error('Invalid witness location');
+  }
+
+  const { file, licence, notices } = await findWitness(base, commit, path, request);
+  if (!licence) throw new Error('Missing or ambiguous licence text');
+  const terms = decode(await readBlob(base, licence, request));
+  const fallback = classify(terms);
+  if (fallback !== Licence.MIT && fallback !== Licence.APACHE) {
+    throw new Error('Unsupported licence text');
+  }
+
+  const isMit = fallback === Licence.MIT;
+  const noticeFiles = isMit ? [] : notices;
+  const noticeTexts = await Promise.all(
+    noticeFiles.map(async (notice) => decode(await readBlob(base, notice, request))),
+  );
+  const texts = isMit ? [terms] : noticeTexts;
+  if (texts.length === 0 || texts.some((text) => !text || text.includes('\0'))) {
+    throw new Error('Missing or invalid NOTICE');
+  }
+
+  const attribution: Attribution = {
+    file: isMit ? 'docs/MIT-notices.txt' : 'NOTICE',
+    text: `${repo} at ${commit}\n${texts.join('\n\n')}`,
+    notices: noticeTexts,
+  };
+  return { input: await readBlob(base, file, request), fallback, attribution };
+}
+
+interface TreeEntry {
   path: string;
   mode: string;
   sha: string;
@@ -48,90 +103,52 @@ interface Entry {
 
 // Recursive trees can be truncated. Walk only the directories containing
 // the proof and keep the closest licence, including ambiguous overrides.
-export async function readWitness({ source: { repo, commit, path } }: Queued, request = github) {
-  const base = `repos/${validateRepo(repo)}/git/`;
-  const object = /^[a-f0-9]{40}(?:[a-f0-9]{24})?$/;
-  if (!object.test(commit) || /[\r\n\0]/.test(path) || !path.endsWith('.antt')) {
-    throw new Error('Invalid witness location');
-  }
-  async function blob(entry: Entry) {
-    if (!entry.mode.startsWith('100') || !object.test(entry.sha)) throw new Error('Missing blob');
-    const source = await request(`${base}blobs/${entry.sha}`, 'application/vnd.github.raw+json');
-    return Buffer.from(await source.arrayBuffer());
-  }
-  let id = commit;
-  let licence: Entry | undefined;
-  const notices: Entry[] = [];
-  const parts = path.split('/');
-  for (const [i, part] of parts.entries()) {
-    const response = await request(`${base}trees/${id}`);
-    const { tree, truncated }: { tree: Entry[]; truncated: boolean } = await response.json();
+async function findWitness(base: string, commit: string, path: string, request: typeof github) {
+  const notices: TreeEntry[] = [];
+  let licence: TreeEntry | undefined;
+  let file: TreeEntry | undefined;
+  for (const part of path.split('/')) {
+    if (file && file.mode !== TREE_MODE) throw new Error('Expected source directory');
+
+    const response = await request(`${base}trees/${file?.sha ?? commit}`);
+    const { tree, truncated }: { tree: TreeEntry[]; truncated: boolean } = await response.json();
     if (truncated) throw new Error('Incomplete source tree');
-    notices.push(...tree.filter((e) => /^notice(?:\.txt|\.md)?$/i.test(e.path)));
-    const licences = tree.filter((e) => licenceFile(e.path));
+
+    notices.push(...tree.filter((entry) => /^notice(?:\.txt|\.md)?$/i.test(entry.path)));
+    const licences = tree.filter((entry) => licenceFile(entry.path));
     if (licences.length > 0) licence = licences.length === 1 ? licences[0] : undefined;
-    const entry = tree.find((e) => e.path === part);
-    if (!entry || !object.test(entry.sha)) throw new Error('Missing source path');
-    if (i === parts.length - 1) {
-      if (!licence) throw new Error('Missing or ambiguous licence text');
-      const decode = (data: Buffer) =>
-        new TextDecoder('utf-8', { fatal: true }).decode(data).trim();
-      const terms = decode(await blob(licence));
-      const fallback = classify(terms);
-      if (fallback !== Licence.MIT && fallback !== Licence.APACHE) {
-        throw new Error('Unsupported licence text');
-      }
-      const file = fallback === Licence.MIT ? 'docs/MIT-notices.txt' : 'NOTICE';
-      const texts =
-        fallback === Licence.MIT
-          ? [terms]
-          : await Promise.all(notices.map(async (n) => decode(await blob(n))));
-      if (texts.length === 0 || texts.some((t) => !t || t.includes('\0'))) {
-        throw new Error('Missing or invalid NOTICE');
-      }
-      const text = `${repo} at ${commit}\n${texts.join('\n\n')}`;
-      const attribution = { file, text, notices: fallback === Licence.APACHE ? texts : [] };
-      return { input: await blob(entry), fallback, attribution };
-    }
-    if (entry.mode !== '040000') throw new Error('Expected source directory');
-    id = entry.sha;
+
+    file = tree.find((entry) => entry.path === part);
+    if (!file || !OBJECT_ID.test(file.sha)) throw new Error('Missing source path');
   }
-  throw new Error('Missing source path');
+
+  if (!file) throw new Error('Missing source path');
+  return { file, licence, notices };
 }
 
-function imports(source: string, block: string, existing: string) {
-  const known = definitions(existing);
-  const used = new Set(tokens(block));
-  if (used.has('[')) {
-    used.add('[]');
-    used.add('\u2237');
-  }
-  const lines = [];
-  const pattern =
-    /^(?:pub )?from ((?:std|native|Prim|RattleGenerated|Rattle\.core)\.[\w.]+) use[ \t]*([^\n]*(?:\n[ \t]+[^\n]*)*)/gm;
-  for (const [, module, list] of source.matchAll(pattern)) {
-    const items = [];
-    for (const item of list.split(',')) {
-      const [name, alias = name] = item
-        .trim()
-        .replaceAll('\u25cc', '')
-        .split(/\s+as\s+/);
-      if (!alias || !used.has(alias) || known.has(alias)) continue;
-      items.push(item.trim());
-      known.set(alias, `${module}.${name}`);
-    }
-    if (items.length > 0) lines.push(`from ${module} use ${items.join(', ')}`);
-  }
-  for (const namespace of ['Rattle', 'RattleGenerated']) {
-    const alias = `use rattle_lemmas.Vendor.${namespace}`;
-    if (
-      lines.some((l) => l.startsWith(`from ${namespace}.`)) &&
-      !existing.split('\n').includes(alias)
-    ) {
-      lines.unshift(alias);
-    }
-  }
-  return lines.join('\n');
+async function readBlob(base: string, { mode, sha }: TreeEntry, request: typeof github) {
+  if (!mode.startsWith(FILE_MODE) || !OBJECT_ID.test(sha)) throw new Error('Missing blob');
+  const response = await request(`${base}blobs/${sha}`, 'application/vnd.github.raw+json');
+  return Buffer.from(await response.arrayBuffer());
+}
+
+function decode(bytes: Buffer): string {
+  return new TextDecoder('utf-8', { fatal: true }).decode(bytes).trim();
+}
+
+/** A verified proof, ready to go into a file of the library. */
+interface Prepared {
+  area: string;
+  id: string;
+  snapshot: Snapshot;
+
+  /** The declaration under its Author line, after the helpers that it needs. */
+  declaration: string;
+
+  /** The file that it comes from, for its imports. */
+  source: string;
+
+  licence: string | null;
 }
 
 export function prepare(
@@ -141,8 +158,9 @@ export function prepare(
   helpers: string[] = [],
   destination?: string,
 ) {
+  const { source, witnesses, owners } = row;
+  const { line, licence } = source;
   const parsed = parseFile(input);
-  const { repo, commit, path, line, licence } = row.source;
   if (
     typeof parsed === 'string' ||
     fallback !== licence ||
@@ -151,18 +169,17 @@ export function prepare(
   ) {
     throw new Error('Cannot verify source or licence');
   }
+
   const heads = harvest(parsed.source);
-  const head = heads.find((h) => h.line === line);
+  const head = heads.find((candidate) => candidate.line === line);
+  // The name goes into an id and an import, so it cannot be an operator.
   if (!head || head.statement !== row.statement || !/^[\p{L}\p{N}_?'!-]+$/u.test(head.name)) {
     throw new Error('Missing or changed declaration');
   }
+
   const fact = signature(head.statement, definitions(parsed.source, 'local'));
-  const sources = [row.source, ...row.witnesses];
-  if (
-    fact.fingerprint !== row.fingerprint ||
-    row.owners < 2 ||
-    ownerCount(sources) !== row.owners
-  ) {
+  const sources = [source, ...witnesses];
+  if (fact.fingerprint !== row.fingerprint || owners < 2 || ownerCount(sources) !== owners) {
     throw new Error('Changed fingerprint or evidence');
   }
   const snapshot: Snapshot = {
@@ -171,69 +188,121 @@ export function prepare(
     ...fact,
     sources,
     witness: 0,
-    also_proved_by: row.owners,
+    also_proved_by: owners,
     expected: null,
   };
-  const prelude =
-    fact.names.some((n) => n.startsWith('RattleGenerated.Prelude.')) ||
+
+  const usesPrelude =
+    fact.names.some((name) => name.startsWith('RattleGenerated.Prelude.')) ||
     /^(?:pub )?from RattleGenerated\.Prelude use\s/m.test(parsed.source);
-  const area = destination ?? (prelude ? '' : areaOf(fact.names));
-  if (!/^[A-Z][A-Za-z0-9_]*$/.test(area) || ['Prelude', 'Lib', 'Vendor'].includes(area)) {
+  const area = destination ?? areaOf(fact.names);
+  const needsChoice = usesPrelude && destination === undefined;
+  if (needsChoice || !/^[A-Z][A-Za-z0-9_]*$/.test(area) || RESERVED_AREAS.includes(area)) {
     throw new Error('Choose a reviewed destination with --module Area, e.g. --module Nat');
   }
+
   const lines = parsed.source.split('\n');
-  const dependencies = helpers.map((name) => {
-    const matches = heads.filter((h) => h.name === name && h.line < line && h.context.length === 0);
-    if (matches.length !== 1) throw new Error(`Expected one earlier helper: ${name}`);
-    return matches[0];
-  });
-  const declaration = [...dependencies, head]
-    .map((item) => {
-      const visibility = item === head ? 'pub ' : '';
-      const block = proofBlock(lines, item).replace(/^(?:private |pub )?/, visibility);
-      const author =
-        '-- Author: ' +
-        repo +
-        ' ' +
-        commit +
-        ' ' +
-        path +
-        ' (line ' +
-        item.line +
-        ', ' +
-        licence +
-        ')';
-      let text = `${author}\n${block}`;
-      for (const context of item.context.toReversed()) {
-        if (/^mod(?:ule)? _ .* where$/.test(context)) {
-          text = `${context}\n${text.replace(/^./gm, '  $&')}`;
-        }
-      }
-      return text;
-    })
-    .join('\n\n');
-  const append = (existing: string) => {
-    let text = existing;
-    const uses = imports(parsed.source, declaration, existing);
-    const spdx = /^-- SPDX-License-Identifier: (MIT|Apache-2.0)$/m;
-    const original = existing.match(spdx)?.[1];
-    if (original && licence !== original) {
-      text = text.replace(
-        spdx,
-        '-- Each Author line identifies the licence of the following declaration ' +
-          `(MIT or Apache-2.0). Other code is ${original}.`,
-      );
-    }
-    if (uses && text) {
-      // A new import may rely on an alias already in the file.
-      const lastAlias = [...text.matchAll(/^use rattle_lemmas\.Vendor\.\w+\n/gm)].at(-1);
-      const at = lastAlias ? lastAlias.index + lastAlias[0].length : text.search(/^[^-\s]/m);
-      if (at < 0) throw new Error(`No module header in ${area}`);
-      text = `${text.slice(0, at)}${uses}\n${text.slice(at)}`;
-    }
-    const header =
-      text.trimEnd() || [`-- SPDX-License-Identifier: ${licence}`, uses].filter(Boolean).join('\n');
-    return `${[header, declaration].filter(Boolean).join('\n\n')}\n`;
+  const dependencies = helpers.map((name) => earlierHelper(name, heads, line));
+  const declaration = [
+    ...dependencies.map((helper) => attributed(helper, lines, row, '')),
+    attributed(head, lines, row, 'pub '),
+  ].join('\n\n');
+
+  const id = `rattle_lemmas.${area}.${head.name}`;
+  const prepared: Prepared = {
+    area,
+    id,
+    snapshot,
+    declaration,
+    source: parsed.source,
+    licence,
   };
-  return { area, snapshot, append, id: `rattle_lemmas.${area}.${head.name}` };
+  const append = (existing: string) => appendDeclaration(existing, prepared);
+  return { ...prepared, append };
+}
+
+function earlierHelper(name: string, heads: Head[], line: number): Head {
+  const matches = heads.filter(
+    (head) => head.name === name && head.line < line && head.context.length === 0,
+  );
+  if (matches.length !== 1) throw new Error(`Expected one earlier helper: ${name}`);
+  return matches[0];
+}
+
+/** The proof under its Author line, inside the anonymous modules whose parameters it uses. */
+function attributed(head: Head, lines: string[], { source }: Queued, visibility: string): string {
+  const block = proofBlock(lines, head).replace(/^(?:private |pub )?/, visibility);
+  let text = `${authorLine({ ...source, line: head.line })}\n${block}`;
+  for (const context of head.context.toReversed()) {
+    if (/^mod(?:ule)? _ .* where$/.test(context)) {
+      text = `${context}\n${text.replace(/^./gm, '  $&')}`;
+    }
+  }
+  return text;
+}
+
+/** The text of a library file with the declaration at its end. */
+export function appendDeclaration(existing: string, prepared: Prepared): string {
+  const { area, declaration, source, licence } = prepared;
+  const imports = importsFor(declaration, source, existing);
+  const updated = insertImports(mixLicences(existing, licence), imports, area);
+  const newHeader = [`-- SPDX-License-Identifier: ${licence}`, imports].filter(Boolean).join('\n');
+  const header = updated.trimEnd() || newHeader;
+  return `${header}\n\n${declaration}\n`;
+}
+
+/** One licence cannot stand for the whole file once it holds a proof under another one. */
+function mixLicences(text: string, licence: string | null): string {
+  const spdx = /^-- SPDX-License-Identifier: (MIT|Apache-2.0)$/m;
+  const original = text.match(spdx)?.[1];
+  if (!original || original === licence) return text;
+
+  return text.replace(
+    spdx,
+    '-- Each Author line identifies the licence of the following declaration ' +
+      `(MIT or Apache-2.0). Other code is ${original}.`,
+  );
+}
+
+function insertImports(text: string, imports: string, area: string): string {
+  if (!imports || !text) return text;
+
+  // A new import may rely on an alias already in the file.
+  const lastAlias = [...text.matchAll(/^use rattle_lemmas\.Vendor\.\w+\n/gm)].at(-1);
+  const position = lastAlias ? lastAlias.index + lastAlias[0].length : text.search(/^[^-\s]/m);
+  if (position < 0) throw new Error(`No module header in ${area}`);
+  return `${text.slice(0, position)}${imports}\n${text.slice(position)}`;
+}
+
+/** The import lines of the source that the declaration needs and the file does not have. */
+function importsFor(declaration: string, source: string, existing: string): string {
+  const known = definitions(existing);
+  const used = new Set(tokens(declaration));
+  if (used.has('[')) {
+    used.add('[]');
+    used.add('\u2237');
+  }
+
+  const lines: string[] = [];
+  const pattern =
+    /^(?:pub )?from ((?:std|native|Prim|RattleGenerated|Rattle\.core)\.[\w.]+) use[ \t]*([^\n]*(?:\n[ \t]+[^\n]*)*)/gm;
+  for (const [, module, imported] of source.matchAll(pattern)) {
+    const needed: string[] = [];
+    for (const entry of imported.split(',')) {
+      const plain = entry.trim().replaceAll(OPERAND, '');
+      const [name, alias = name] = plain.split(/\s+as\s+/);
+      if (!alias || !used.has(alias) || known.has(alias)) continue;
+      needed.push(entry.trim());
+      known.set(alias, `${module}.${name}`);
+    }
+    if (needed.length > 0) lines.push(`from ${module} use ${needed.join(', ')}`);
+  }
+
+  const present = new Set(existing.split('\n'));
+  for (const namespace of ['Rattle', 'RattleGenerated']) {
+    const alias = `use rattle_lemmas.Vendor.${namespace}`;
+    const isUsed = lines.some((line) => line.startsWith(`from ${namespace}.`));
+    if (isUsed && !present.has(alias)) lines.unshift(alias);
+  }
+  return lines.join('\n');
 }

@@ -12,7 +12,7 @@ import { ARROW, tokens } from '../../cli/query/syntax.mts';
 import { levelBinder, moduleArgs, stripComments } from '../index/declarations.mts';
 
 /** Marks the place of an operand in the name of an operator. */
-const OPERAND = '\u25cc';
+export const OPERAND = '\u25cc';
 const LIST_NAMES = ['[]', `${OPERAND}\u2237${OPERAND}`];
 const NORM = '\u2225';
 const SQUARED = '\u2082';

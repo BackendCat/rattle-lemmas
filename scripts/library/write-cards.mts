@@ -4,11 +4,11 @@ import { ROOT } from '../../cli/paths.mts';
 import { setupLibrary } from '../../cli/setup/setup.mts';
 import { indexEcosystem } from '../index/index-ecosystem.mts';
 import { indexUpstream } from '../index/index-upstream.mts';
-import { aliases } from '../release/public.mts';
+import { writeRenames } from '../release/public.mts';
 import { checkedCards } from './registry.mts';
 
 setupLibrary();
-aliases(ROOT, true);
+writeRenames(ROOT);
 
 const { cards } = indexUpstream();
 const registry = checkedCards(cards, indexEcosystem(cards));

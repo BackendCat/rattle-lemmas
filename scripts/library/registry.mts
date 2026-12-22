@@ -1,5 +1,11 @@
+/**
+ * Reads the lemmas of this library from `src/`, as AnTT accepts them, and connects each one
+ * with the family of proofs that it was made for.
+ * @module
+ */
+
 import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import {
   type Family,
@@ -12,12 +18,12 @@ import {
 import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { upstreamSource } from '../../cli/show/output.mts';
 import { checkImports, checkLibrary } from '../checks/antt.mts';
-import { record } from '../checks/results.mts';
+import { Check, record } from '../checks/results.mts';
 import { PERMISSIVE } from '../harvest/licence.mts';
-import { definitions, harvest, stripComments } from '../index/declarations.mts';
+import { definitions, type Head, harvest, stripComments } from '../index/declarations.mts';
 
 // Reviewed family numbers for proofs with no upstream declaration.
-const recursive = new Map([
+const FAMILY_NUMBERS = new Map([
   ['drop_take_swap', 51],
   ['take-append-add', 78],
   ['take-append-take-drop', 82],
@@ -32,14 +38,125 @@ const recursive = new Map([
   ['length-digits_within', 185],
 ]);
 
-export function author(comment: string): Source | undefined {
-  const match =
-    /^-- Author: (\S+) ([a-f0-9]{40}(?:[a-f0-9]{24})?) (.+) \(line (\d+), ([\w.+-]+)\)$/.exec(
-      comment,
-    );
-  if (!match || !PERMISSIVE.has(match[5])) return;
-  const [, repo, commit, path, line, licence] = match;
-  return { repo, commit, path, line: Number(line), licence };
+/** Where the proofs in the library come from. */
+interface Evidence {
+  /** Private declarations that the library copies. */
+  copied: Upstream[];
+
+  /** Families that a promotion brought in. */
+  additions: Family[];
+
+  families: Family[];
+}
+
+/** A file in `src/`, line by line, with and without its comments. */
+interface LibraryFile {
+  area: string;
+  module: string;
+  lines: string[];
+  code: string[];
+}
+
+export function checkedCards(declarations: Upstream[], families: Family[], cwd = ROOT): Registry[] {
+  const declared = checkLibrary(cwd);
+  const additions = families.filter((family) => family.id.startsWith('harvest.'));
+  const originals = declarations.filter(
+    (card) => card.kind === Kind.RATTLE_PRIVATE && card.sources.length > 0,
+  );
+  const replacements = readJson<object>(join(ROOT, 'data/replacements.json'));
+  const copied = originals.filter((card) => !(card.id in replacements));
+
+  const cards: Registry[] = [];
+  const directory = join(cwd, 'src');
+  const files = readdirSync(directory).filter((file) => file.endsWith('.antt'));
+  for (const name of files.sort()) {
+    const area = basename(name, '.antt');
+    const module = `rattle_lemmas.${area}`;
+    const text = readFileSync(join(directory, name), 'utf8');
+    const source = stripComments(text);
+    const file = { area, module, lines: text.split('\n'), code: source.split('\n') };
+    for (const head of harvest(source)) {
+      if (!head.exported) continue;
+      if (!declared[module]?.includes(head.name)) {
+        throw new Error(`Missing declaration for ${module}.${head.name}`);
+      }
+      cards.push(registryCard(file, head, { copied, additions, families }));
+    }
+  }
+
+  const copies = originals.length - Object.keys(replacements).length;
+  if (cards.length !== copies + FAMILY_NUMBERS.size + additions.length) {
+    throw new Error('Incomplete registry');
+  }
+  checkImports(
+    cards.flatMap((card) => card.imports),
+    cwd,
+  );
+  linkPromotions(families, cards);
+  return cards;
+}
+
+/** Makes the card of a declaration and marks its family as answered by it. */
+function registryCard(file: LibraryFile, head: Head, evidence: Evidence): Registry {
+  const { area, module, lines, code } = file;
+  const { name, statement, line } = head;
+  const id = `${module}.${name}`;
+
+  // Imports in the final anonymous block apply only to its declarations.
+  const scope = code
+    .slice(0, line - 1)
+    .join('\n')
+    .replace(/^ {2}/gm, '');
+  const fact = signature(statement, definitions(scope, module));
+  const original = evidence.copied.find(
+    (card) => card.fingerprint === fact.fingerprint && card.statement === statement,
+  );
+
+  // The Author line stands right above the declaration.
+  const comment = lines[line - 2]?.trim();
+  const added = evidence.additions.find((family) => family.id === `harvest.${fact.fingerprint}`);
+  if (added && !isUnchanged(added, statement, fact.fingerprint, comment)) {
+    throw new Error(`Changed promotion for ${id}`);
+  }
+  const family = added ?? familyOf(name, original, evidence.families);
+  if (!family || family.library) throw new Error(`Missing or duplicate family for ${id}`);
+  family.library = id;
+
+  return {
+    id,
+    name,
+    area,
+    module,
+    line,
+    ...fact,
+    rattle: UPSTREAM,
+    kind: Kind.RATTLE_LEMMAS,
+    family: family.id,
+    ...(original && { copiedFrom: original.id }),
+    publicRoute: { module, name },
+    imports: [`from ${module} use ${name}`],
+    mount: { rattle_lemmas: '.' },
+    checked: true,
+    sources: sourcesOf(family, original, comment),
+    also_proved_by: family.also_proved_by,
+  };
+}
+
+function isUnchanged(added: Family, statement: string, fingerprint: string, comment: string) {
+  return (
+    added.statement === statement &&
+    added.fingerprint === fingerprint &&
+    isDeepStrictEqual(author(comment), added.sources[0])
+  );
+}
+
+function familyOf(name: string, original: Upstream | undefined, families: Family[]) {
+  if (original) {
+    return families.find((family) => 'declaration' in family && family.declaration === original.id);
+  }
+
+  const id = `family.${FAMILY_NUMBERS.get(name)}`;
+  return families.find((family) => family.id === id && family.kind === Kind.LINK_ONLY);
 }
 
 function sourcesOf(family: Family, original: Upstream | undefined, comment: string): Source[] {
@@ -48,15 +165,31 @@ function sourcesOf(family: Family, original: Upstream | undefined, comment: stri
     if (family.witness !== null) throw new Error(`Missing attribution for ${family.id}`);
     return family.sources;
   }
-  return [source, ...family.sources.filter((s) => !isDeepStrictEqual(s, source))];
+  return [source, ...family.sources.filter((other) => !isDeepStrictEqual(other, source))];
+}
+
+export function author(comment: string): Source | undefined {
+  const match =
+    /^-- Author: (\S+) ([a-f0-9]{40}(?:[a-f0-9]{24})?) (.+) \(line (\d+), ([\w.+-]+)\)$/.exec(
+      comment,
+    );
+  if (!match) return;
+
+  const [, repo, commit, path, line, licence] = match;
+  if (!PERMISSIVE.has(licence)) return;
+  return { repo, commit, path, line: Number(line), licence };
+}
+
+/** The comment that `author` reads. */
+export function authorLine({ repo, commit, path, line, licence }: Source): string {
+  return `-- Author: ${repo} ${commit} ${path} (line ${line}, ${licence})`;
 }
 
 // An older unresolved family and the promotion each keep their provenance.
 // Redirect only when both identify the same goal over the same definitions.
 export function linkPromotions(families: Family[], cards: Registry[]) {
-  const promoted = new Map(
-    cards.filter((c) => c.family === `harvest.${c.fingerprint}`).map((c) => [c.fingerprint, c]),
-  );
+  const promotions = cards.filter((card) => card.family === `harvest.${card.fingerprint}`);
+  const promoted = new Map(promotions.map((card) => [card.fingerprint, card]));
   for (const family of families) {
     if (family.kind !== Kind.LINK_ONLY || family.library || !family.id.startsWith('family.')) {
       continue;
@@ -70,108 +203,19 @@ export function linkPromotions(families: Family[], cards: Registry[]) {
   }
 }
 
-export function checkedCards(declarations: Upstream[], families: Family[], cwd = ROOT): Registry[] {
-  const checked = checkLibrary(cwd);
-  const additions = families.filter((f) => f.id.startsWith('harvest.'));
-  const originals = declarations.filter(
-    (c) => c.kind === Kind.RATTLE_PRIVATE && c.sources.length > 0,
-  );
-  const replacements = readJson<object>(join(ROOT, 'data/replacements.json'));
-  const cards: Registry[] = [];
-  const directory = join(cwd, 'src');
-  for (const file of readdirSync(directory)
-    .filter((f) => f.endsWith('.antt'))
-    .sort()) {
-    const area = file.slice(0, -5);
-    const module = `rattle_lemmas.${area}`;
-    const text = readFileSync(join(directory, file), 'utf8');
-    const lines = text.split('\n');
-    const source = stripComments(text);
-    const code = source.split('\n');
-    for (const { name, statement, line, exported } of harvest(source)) {
-      if (!exported) continue;
-      const id = `${module}.${name}`;
-      if (!checked[module]?.includes(name)) throw new Error(`Missing declaration for ${id}`);
-      // Imports in the final anonymous block apply only to its declarations.
-      const prefix = code
-        .slice(0, line - 1)
-        .join('\n')
-        .replace(/^ {2}/gm, '');
-      const fact = signature(statement, definitions(prefix, module));
-      const original = originals.find(
-        (c) =>
-          c.fingerprint === fact.fingerprint &&
-          c.statement === statement &&
-          !(c.id in replacements),
-      );
-      const added = additions.find((f) => f.id === `harvest.${fact.fingerprint}`);
-      if (
-        added &&
-        (added.statement !== statement ||
-          added.fingerprint !== fact.fingerprint ||
-          !isDeepStrictEqual(author(lines[line - 2]?.trim()), added.sources[0]))
-      ) {
-        throw new Error(`Changed promotion for ${id}`);
-      }
-      const family =
-        added ??
-        (original
-          ? families.find((f) => 'declaration' in f && f.declaration === original.id)
-          : families.find(
-              (f) => f.id === `family.${recursive.get(name)}` && f.kind === Kind.LINK_ONLY,
-            ));
-      if (!family || family.library) throw new Error(`Missing or duplicate family for ${id}`);
-      family.library = id;
-      cards.push({
-        id,
-        name,
-        area,
-        module,
-        line,
-        ...fact,
-        rattle: UPSTREAM,
-        kind: Kind.RATTLE_LEMMAS,
-        family: family.id,
-        ...(original && { copiedFrom: original.id }),
-        publicRoute: { module, name },
-        imports: [`from ${module} use ${name}`],
-        mount: { rattle_lemmas: '.' },
-        checked: true,
-        sources: sourcesOf(family, original, lines[line - 2]?.trim()),
-        also_proved_by: family.also_proved_by,
-      });
-    }
-  }
-  if (
-    cards.length !==
-    originals.length - Object.keys(replacements).length + recursive.size + additions.length
-  ) {
-    throw new Error('Incomplete registry');
-  }
-  checkImports(
-    cards.flatMap((card) => card.imports),
-    cwd,
-  );
-  linkPromotions(families, cards);
-  return cards;
-}
-
 export function verifyCard(stored: Registry, actual: Registry) {
-  if (stored.checked !== true) {
-    throw new Error(`Registry card not accepted: ${actual.id}`);
-  }
+  if (stored.checked !== true) throw new Error(`Registry card not accepted: ${actual.id}`);
   if (!isDeepStrictEqual(stored, actual)) throw new Error(`Stale registry card: ${actual.id}`);
 }
 
 export function indexRegistry(declarations: Upstream[], families: Family[]) {
   const cards = checkedCards(declarations, families);
   const directory = join(ROOT, 'data/cards');
-  const total = readdirSync(directory).filter((f) => f.endsWith('.json')).length;
-  let passed = 0;
   for (const card of cards) {
     verifyCard(readJson(join(directory, `${card.id}.json`)), card);
-    passed++;
   }
-  record('registry', { total, passed });
+
+  const stored = readdirSync(directory).filter((file) => file.endsWith('.json'));
+  record(Check.REGISTRY, { total: stored.length, passed: cards.length });
   return cards;
 }
