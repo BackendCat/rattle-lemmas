@@ -2,7 +2,7 @@ import { followUp, shell } from "./shell.mts";
 import { notice, renamed } from "./renames.mts";
 import { join } from "node:path";
 import type { Lemma } from "./card.ts";
-import { readJson, root } from "./paths.mts";
+import { defaultLibrary, installedLibrary, readJson, root } from "./paths.mts";
 import { createResolver } from "./rank.mts";
 import { searchError } from "./input.mts";
 import { createSearch, release } from "./query.mts";
@@ -11,9 +11,8 @@ import { detail } from "./output.mts";
 type Project = { mounts: Record<string, string>; "native-extensions"?: string[]; axioms?: string[] };
 const projects = readJson<Record<string, Project>>(join(root, "index/projects.json"));
 const clone = shell("git", "clone", "--depth", "1", "--revision", release.rattle, "--no-tags", "https://github.com/anthropics/rattle.git", "rattle");
-const library = "node_modules/rattle-lemmas";
 
-function settings(bases: typeof projects, card: Lemma, evidence?: { application?: string }): { project: Project; steps: string[]; requires?: string } {
+function settings(library: string, bases: typeof projects, card: Lemma, evidence?: { application?: string }): { project: Project; steps: string[]; requires?: string } {
   if (!card.mount) return { project: { mounts: {} }, steps: [] };
   const mounts: Record<string, string> = {};
   const application = evidence?.application;
@@ -40,7 +39,11 @@ function settings(bases: typeof projects, card: Lemma, evidence?: { application?
   }) };
 }
 
-export function createShow(cards: Lemma[], bases = projects) {
+export function installedShow(cards: Lemma[]) {
+  return createShow(cards, projects, installedLibrary());
+}
+
+export function createShow(cards: Lemma[], bases = projects, library = defaultLibrary) {
   const byId = new Map(cards.map(card => [card.id, card]));
   const resolve = createResolver(cards);
   return (raw: string) => {
@@ -50,7 +53,7 @@ export function createShow(cards: Lemma[], bases = projects) {
     if (!card) return;
     const resolved = resolve(card);
     const item = detail(release, resolved);
-    return { ...item, ...settings(bases, resolved.copy ?? resolved.card, item.evidence), ...notice(rename) };
+    return { ...item, ...settings(library, bases, resolved.copy ?? resolved.card, item.evidence), ...notice(rename) };
   };
 }
 

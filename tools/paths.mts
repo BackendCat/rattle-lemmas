@@ -1,11 +1,26 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync, realpathSync, statSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const root = fileURLToPath(new URL(".", import.meta.resolve("#manifest")));
 export const upstream = readFileSync(join(root, "UPSTREAM"), "utf8").trim();
 export const checkout = resolve(process.env.RATTLE_UPSTREAM ?? join(root, ".cache/rattle"));
+
+export const defaultLibrary = "node_modules/rattle-lemmas";
+
+// npm can hoist the package above a workspace. A temporary npx install
+// has no project mount, so show the path after a local installation.
+export function installedLibrary() {
+  const cwd = process.cwd();
+  for (let dir = cwd; ; dir = dirname(dir)) {
+    const library = join(dir, defaultLibrary);
+    if (statSync(join(library, "package.json"), { throwIfNoEntry: false })?.isFile()) {
+      return relative(cwd, library).replaceAll("\\", "/");
+    }
+    if (dirname(dir) === dir) return defaultLibrary;
+  }
+}
 
 export function readJson<T>(path: string): T {
   try {

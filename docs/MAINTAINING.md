@@ -465,7 +465,9 @@ the facts shown in text, including setup, files and primary sources.
 The literal test groups the installed answers by kind, replacement,
 related proof, statement availability, module header, prerequisites,
 evidence, file alternatives and setup commands. It follows one printed
-answer per group plus fixed miss and recovery cases. The documentation
+answer per group plus fixed miss and recovery cases. Two npm workspace
+consumers also follow the printed library and specs mounts from a child
+package with a hoisted installation. The documentation
 sample runs standalone shell examples and inline commands in reading
 order from all three installed guides. It fills `<id>` from a search,
 starts the MCP server and checks AnTT consumers. It excludes Claude client

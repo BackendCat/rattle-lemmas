@@ -109,10 +109,18 @@ export async function literalConsumers(installed: string, archive: string, kinds
       '"]\n  insteadOf = https://github.com/anthropics/rattle.git\n');
     const ordinary = process.env.PATH!.split(delimiter).filter(path => !path.endsWith("node_modules/.bin"));
     const env = { HOME: home, TMPDIR: tmpdir(), PATH: [join(checkout, "antt/target/release"), ...ordinary].join(delimiter) };
-    async function project<T>(check: (cwd: string, run: Run) => Promise<T>) {
-      const cwd = mkdtempSync(join(home, "project-"));
+    async function project<T>(check: (cwd: string, run: Run) => Promise<T>, workspace = false) {
+      const root = mkdtempSync(join(home, "project-"));
+      const cwd = workspace ? join(root, "app") : root;
       try {
-        cpSync(installed, cwd, { recursive: true, verbatimSymlinks: true });
+        cpSync(installed, root, { recursive: true, verbatimSymlinks: true });
+        if (workspace) {
+          mkdirSync(cwd);
+          writeFileSync(join(root, "package.json"), JSON.stringify({
+            ...readJson<object>(join(installed, "package.json")), private: true, workspaces: ["app"],
+          }));
+          writeFileSync(join(cwd, "package.json"), JSON.stringify({ name: "app", private: true }));
+        }
         const run: Run = (command, status = 0) => new Promise((resolve, reject) => {
           exec(command, { cwd, env }, (error, stdout, stderr) => {
             if ((error ? error.code : 0) !== status) reject(new Error(command + "\n" + stdout + stderr));
@@ -120,14 +128,16 @@ export async function literalConsumers(installed: string, archive: string, kinds
           });
         });
         await run("! command -v rattle-lemmas");
+        if (workspace) await run("npm install rattle-lemmas@" + pkg.version);
         return await check(cwd, run);
       } finally {
-        rmSync(cwd, { recursive: true, force: true });
+        rmSync(root, { recursive: true, force: true });
       }
     }
     const docs = await project((cwd, run) => checkDocs(cwd, env, run));
     const pending = new Map([...kinds].map(([id, kind]) => [kind, id]));
-    const total = pending.size + cases.filter(([, , status]) => status).length;
+    const workspaces = ["rattle_lemmas.Slice.drop_take_swap", "Rattle.core.specs.Lemmas.Traits.Skipping.no_items"];
+    const total = workspaces.length + pending.size + cases.filter(([, , status]) => status).length;
     let passed = 0;
     for (const [query, expect, status] of cases) {
       const id = await project((cwd, run) => follow(cwd, run, query, expect, status));
@@ -139,6 +149,19 @@ export async function literalConsumers(installed: string, archive: string, kinds
       const result = await project((cwd, run) => follow(cwd, run, query, /./));
       assert.equal(result, id, kind);
       console.log("Followed printed directions:", query, "(" + kind + ")");
+      passed++;
+    }
+    for (const id of workspaces) {
+      await project(async (cwd, run) => {
+        const hoisted = /"\.\.\/node_modules\/rattle-lemmas[\/"]/;
+        const checked: Run = async (command, status) => {
+          const output = await run(command, status);
+          if (command.endsWith(" setup rattle")) assert.match(output, hoisted);
+          return output;
+        };
+        assert.equal(await follow(cwd, checked, shell("find", "--", id), hoisted), id);
+      }, true);
+      console.log("Followed workspace directions:", id);
       passed++;
     }
     assert.equal(passed, total);

@@ -1,7 +1,7 @@
 import { followUp } from "./shell.mts";
 import { createPlanner, modes, searchError, missing, maxIdentifier } from "./input.mts";
 import { createSearch, readIndex, release } from "./query.mts";
-import { createShow, unknownId } from "./guide.mts";
+import { installedShow, unknownId } from "./guide.mts";
 import type { fields } from "./output.mts";
 
 // Spelling, action, accepted context and help.
@@ -122,7 +122,7 @@ export async function main([token, ...args]: string[]) {
   if (command === "show") {
     if (words.length !== 1 || !query.trim() || query.length > maxIdentifier) return invalid("Give an id returned by find.");
     const cards = readIndex();
-    const item = createShow(cards)(query);
+    const item = installedShow(cards)(query);
     if (!item) return invalid(unknownId(query, createSearch(cards)));
     if (json) return console.log(JSON.stringify(item));
     console.log(format(item));

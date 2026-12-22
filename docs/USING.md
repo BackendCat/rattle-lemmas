@@ -144,7 +144,7 @@ Start in the project root. With Git supporting `clone --revision`, run
 
 ```sh
 npm install rattle-lemmas@0.1.1
-git clone --depth 1 --revision "$(cat node_modules/rattle-lemmas/UPSTREAM)" --no-tags https://github.com/anthropics/rattle.git rattle
+git clone --depth 1 --revision "$(node -p "require('node:fs').readFileSync(require.resolve('rattle-lemmas/package.json').replace(/package.json$/, 'UPSTREAM'), 'utf8').trim()")" --no-tags https://github.com/anthropics/rattle.git rattle
 npx rattle-lemmas setup rattle
 ```
 

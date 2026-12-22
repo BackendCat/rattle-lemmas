@@ -1,7 +1,7 @@
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { CallToolRequestSchema, ListToolsRequestSchema, type CallToolResult, type Tool } from "@modelcontextprotocol/sdk/types.js";
-import { createShow, unknownId } from "../tools/guide.mts";
+import { installedShow, unknownId } from "../tools/guide.mts";
 import { createPlanner, limit, maxIdentifier, missing, modes, searchError } from "../tools/input.mts";
 import { createSearch, readIndex, release } from "../tools/query.mts";
 
@@ -39,7 +39,7 @@ export async function serve() {
   const cards = readIndex();
   const plan = createPlanner(cards);
   const search = createSearch(cards);
-  const show = createShow(cards);
+  const show = installedShow(cards);
   const server = new Server({ name: "rattle-lemmas", version: release.version }, { capabilities: { tools: {} } });
   server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools }));
   server.setRequestHandler(CallToolRequestSchema, async ({ params: { name, arguments: args = {} } }) => {

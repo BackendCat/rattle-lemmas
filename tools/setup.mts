@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, symlinkSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { extractCore, vendor, verifyVendor } from "./core.mts";
-import { checkout, root, upstream, checkoutError, readJson } from "./paths.mts";
+import { checkout, installedLibrary, root, upstream, checkoutError, readJson } from "./paths.mts";
 
 import { mountSpecs } from "./answer-project.mts";
 
@@ -51,7 +51,7 @@ export function setup(path = checkout, generated?: string, consumer = true) {
   if (generated) prepareGenerated(cache, realpathSync(generated));
   const fromHere = (path: string) => relative(process.cwd(), path) || ".";
   const mounts = {
-    rattle_lemmas: fromHere(generated ? join(cache, "generated") : root),
+    rattle_lemmas: installedLibrary() + (generated ? "/.cache/generated" : ""),
     std: fromHere(resolve(path, "antt/lib")), native: fromHere(resolve(path, "antt/lib/native")),
     ...(generated && { "Rattle.core.specs": fromHere(resolve(generated)), RattleGenerated: fromHere(resolve(path, "rattle/logic/generated")) }),
   };
