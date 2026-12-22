@@ -24,8 +24,8 @@ export function reviewedAnswers(): Queued[] {
   return readJson(answersPath);
 }
 
-function location(fingerprint: string, source: Source) {
-  return JSON.stringify([fingerprint, source.repo.toLowerCase(), source.commit, source.path, source.line]);
+export function sourceLocation(source: Source) {
+  return JSON.stringify([source.repo.toLowerCase(), source.commit, source.path, source.line]);
 }
 
 // Queue rows are immutable snapshots. Additional locations never carry text
@@ -37,15 +37,15 @@ export function propose(prior: Queued[], saved: Witness[], found: Queued[], cand
   const committed = new Set(prior.map(row => row.fingerprint));
   const families = found.filter(r => !committed.has(r.fingerprint));
   const admitted = new Set(families.map(r => r.fingerprint));
-  const seen = new Set(saved.map(w => location(w.fingerprint, w.source)));
+  const seen = new Set(saved.map(w => sourceLocation(w.source)));
   for (const row of prior) {
-    for (const source of [row.source, ...row.witnesses]) seen.add(location(row.fingerprint, source));
+    for (const source of [row.source, ...row.witnesses]) seen.add(sourceLocation(source));
   }
   const witnesses: Witness[] = [];
   const evidence = [];
   const observed = new Set<string>();
   for (const { fingerprint, source, proof, length } of candidates) {
-    const key = location(fingerprint, source);
+    const key = sourceLocation(source);
     if (observed.has(key) || !(committed.has(fingerprint) || admitted.has(fingerprint))) continue;
     observed.add(key);
     // A single witness, even at the original location, lifts retirement.

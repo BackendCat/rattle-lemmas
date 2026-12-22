@@ -23,3 +23,21 @@ test("checkpoints reject unsafe names, duplicate retries, broken evidence and re
     { seen: { "c/d": { ...scan, candidates: [{ ...row, source: { ...source, licence: null } }] } } },
   ]) assert.throws(() => validateState({ ...state, ...changes }));
 });
+
+test("a scan cannot count conflicting locations, skipped files or more paths than it read", () => {
+  const commit = "a".repeat(40);
+  const source = { repo: "a/r", commit, path: "Test.antt", line: 1, licence: "MIT" };
+  const row = { fingerprint: "c".repeat(64), statement: "fact", proof: "d".repeat(64), length: 3, source };
+  const scan = { pushed, commit, files: 1, skipped: [], candidates: [row] };
+  const check = (changes: object) => validateState({ ...initial(), seen: { "a/r": { ...scan, ...changes } } });
+  const skipped = { path: source.path, reason: "binary" };
+  for (const changes of [
+    { candidates: [row, { ...row, proof: "e".repeat(64) }] },
+    { candidates: [row, { ...row, fingerprint: "f".repeat(64) }] },
+    { files: 2, skipped: [skipped] },
+    { skipped: [{ ...skipped, path: "other.antt" }] },
+    { files: 3, skipped: [skipped, skipped], candidates: [] },
+    { candidates: [row, { ...row, source: { ...source, path: "other.antt" } }] },
+  ]) assert.throws(() => check(changes));
+  check({ candidates: [row, { ...row, source: { ...source, line: 2 } }] });
+});

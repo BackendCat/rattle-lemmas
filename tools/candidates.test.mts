@@ -23,7 +23,7 @@ test("distinct owners, definitions and proof texts matter, binder spelling does 
   const a = example("a", "MIT", "refl"), b = example("b", "MIT", "grind only", "x");
   assert.equal(a.fingerprint, b.fingerprint);
   assert.notEqual(a.fingerprint, signature(a.statement!).fingerprint);
-  assert.deepEqual(group([a, example("A", "MIT", "grind")], []), []);
+  assert.deepEqual(group([a, { ...b, source: { ...b.source, repo: "A/other" } }], []), []);
   assert.deepEqual(group([a, example("b", "MIT", "refl")], []), []);
   assert.deepEqual(group([a, b], []), group([b, a], []));
   assert.equal(group([a, b], [])[0].source.repo, "a/r");
@@ -205,4 +205,9 @@ test("known evidence needs a permissive source and no current answer to enter pr
     const { fingerprint } = cards.find(c => c.id === id)!;
     assert.throws(() => select([{ ...base, fingerprint, status: "known" }], fingerprint), /answer/);
   }
+});
+
+test("two owners with one proof cannot qualify by changing a digest at a repeated location", () => {
+  const a = example("a", "MIT", "refl"), b = example("b", "MIT", "refl");
+  assert.throws(() => group([a, example("A", "MIT", "grind"), b], []), /Duplicate source/);
 });

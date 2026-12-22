@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { signature, type Lemma, type Recipe, type Source } from "./card.ts";
 import { clean, definitions, harvest, type Head } from "./harvest.mts";
+import { sourceLocation } from "./review.mts";
 import { fileLicence, permissive } from "./licence.mts";
 
 export interface Candidate {
@@ -115,7 +116,11 @@ export function group(candidates: Candidate[], cards: Lemma[], baseline = new Se
   const registry = new Set(cards.filter(c => c.home === "registry" && !("proof" in c)).map(c => c.fingerprint));
   const upstream = new Set(cards.filter(c => "path" in c).map(c => c.fingerprint));
   const families = new Map<string, Candidate[]>();
+  const locations = new Set<string>();
   for (const candidate of candidates) {
+    const location = sourceLocation(candidate.source);
+    if (locations.has(location)) throw new Error("Duplicate source location");
+    locations.add(location);
     const key = candidate.fingerprint;
     if (!families.has(key)) families.set(key, []);
     families.get(key)!.push(candidate);

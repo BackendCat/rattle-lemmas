@@ -1,5 +1,6 @@
 import { z } from "zod/v4";
 import { validateRepo } from "./github.mts";
+import { sourceLocation } from "./review.mts";
 import { permissive } from "./licence.mts";
 import { initial, upgradeState, type State } from "./state.mts";
 
@@ -58,9 +59,13 @@ export function validateState(input: unknown): State {
     keys.add(key);
   }
   for (const [key, row] of Object.entries(state.seen)) {
-    if (Date.parse(row.pushed) > Date.now() || (!row.files && row.candidates.length) ||
-        key !== key.toLowerCase() || (!row.commit && row.files) || row.skipped.length > row.files ||
-        row.candidates.some(c => c.source.repo.toLowerCase() !== key || c.source.commit !== row.commit)) {
+    const skipped = new Set(row.skipped.map(file => file.path));
+    const paths = new Set(row.candidates.map(c => c.source.path));
+    const locations = new Set(row.candidates.map(c => sourceLocation(c.source)));
+    if (Date.parse(row.pushed) > Date.now() || key !== key.toLowerCase() || (!row.commit && row.files) ||
+        skipped.size !== row.skipped.length || paths.size + skipped.size > row.files ||
+        locations.size !== row.candidates.length || row.candidates.some(({ source }) =>
+          skipped.has(source.path) || source.repo.toLowerCase() !== key || source.commit !== row.commit)) {
       throw new Error("Invalid harvest evidence");
     }
   }
