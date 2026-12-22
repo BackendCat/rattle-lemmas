@@ -161,19 +161,32 @@ GITHUB_TOKEN="$(gh auth token)" npm run harvest
 
 The first search starts at the date in `initial()` in [state.mts](../tools/state.mts).
 Later runs refresh the pushed window, with a one-second boundary overlap.
-The first 300 unseen or updated repositories are processed newest first.
-The remainder, failed reads and per-head results persist in the ignored
-`.cache/harvest.json`. Rerun to drain the backlog. Use `--retry owner/repo` after `--` to retry
-only a pending entry without advancing discovery. Only temporary shallow
-clones are used. Project scripts and hooks are never run.
+Each batch takes up to 300 repositories, reserving up to 30 places for
+the oldest eligible backlog entries. The remaining places go to the newest
+pushes. The ignored `.cache/harvest.json` stores per-head results and pending
+reads. A partial scan completes successfully and reports pending reads.
+After three consecutive read failures a repository waits four weeks before
+automatic retry. Use `npm run harvest -- --retry owner/repo` to retry a
+pending entry immediately without advancing discovery. Fatal discovery or
+validation errors stop the run. Only temporary shallow clones are used.
+Project scripts and hooks are never run.
 
-The weekly workflow `.github/workflows/harvest.yml` (also runnable by hand)
-does the same with the repository's `GITHUB_TOKEN`. It keeps the backlog in
-the Actions cache, runs `npm run ci`, and opens or updates the pull request
-on the `harvest/queue` branch when `data/queue.json` changes. A cold cache
-starts again from `initial()` and only adds to the committed queue. Approve
-the pull request's CI run by hand: runs started by `GITHUB_TOKEN` do not
-trigger other workflows.
+The weekly workflow runs on main. Its read-only job validates the restored
+state, scans, saves a new checkpoint, refreshes counts and runs `npm run ci`.
+The writer receives only the queue, summary and PR body. Keep hand edits off
+the bot-owned `harvest/queue` branch. Each open, update or reopen can require
+a maintainer to [approve the PR's CI run](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow).
+The bot's push alone does not start push CI.
+
+GitHub [disables schedules in public repositories after 60 days of inactivity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+Under Actions, choose Weekly harvest, Enable workflow, then Run workflow on
+`main` to catch up.
+
+The workflow keeps each validated checkpoint as a 90-day artifact as well
+as an Actions cache entry. It warns on invalid data and tries older
+checkpoints before restarting cold. Delete a corrupt `harvest-v2-<run>-<attempt>`
+entry under Actions, Caches and its matching artifact on the run to
+invalidate both. A cold restart may miss earlier pending reads.
 
 Temporary clones are discarded. The ignored cache keeps push times, skipped
 paths and reasons, proof hashes, lengths and eligible statement text. Removing
@@ -183,12 +196,22 @@ new rows into the queue. It never writes reviewed recipes. Inspect
 `.cache/missing-answers.json` after draining the backlog. To remove a
 reviewed answer run `npm run harvest -- --review-remove "$fingerprint"`
 with the full fingerprint. This requires a complete scan covering the
-witnesses and a family absent from the scan. Rebuild and review the diff.
+witnesses and a family absent from the scan. Commit the resulting
+`data/review-removals.json` record with the queue and answer changes. Rebuild
+and review the diff. The workflow rejects unexplained losses from the open
+PR and refuses to overwrite a branch that moved during the scan.
 
 Review [data/queue.json](../data/queue.json) by fingerprint. Rows require
 two owner handles and two different proof hashes. The shortest permissive
 copy wins, then repository, path and line. A null statement is link only.
+The PR checklist links a 90-day artifact with locations, SHA-256 proof
+digests and normalized block lengths for changed families. Recheck retained
+locations marked `unavailable` against their pinned revisions.
 Matches are exact fingerprints, including hidden upstream declarations.
+`known` identifies matches to the [reviewed baseline](../data/harvest-baseline.json)
+or indexed families without a direct declaration match. Check the `family`
+and `target` fields when present. Review new permissive evidence for
+previously link-only families separately.
 A new row can still be a specialization or use another name for a known
 definition. Compare premises, conclusion and imports with search results.
 
