@@ -6,19 +6,23 @@ permissions:
   contents: read
 jobs:
   check:
+    if: github.repository == 'BackendCat/rattle-lemmas' && !github.event.deleted
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
         with:
+          fetch-depth: 0
           persist-credentials: false
-      - name: Match tag to package version
+      - name: Require a version tag on main
         run: |
+          git merge-base --is-ancestor "${GITHUB_SHA}^{commit}" refs/remotes/origin/main
           version=$(node -p "require('./package.json').version")
           test "$GITHUB_REF_NAME" = "v$version"
       - uses: ./.github/actions/setup
       - run: npm run ci
   publish:
     needs: check
+    environment: npm-release
     runs-on: ubuntu-24.04
     permissions:
       contents: read
