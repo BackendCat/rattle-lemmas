@@ -51,8 +51,10 @@ git clone --depth 1 --revision "$(cat node_modules/rattle-lemmas/UPSTREAM)" --no
 RATTLE_UPSTREAM="$PWD/rattle" node_modules/.bin/rattle-lemmas setup
 ```
 
-Mount `rattle_lemmas` at `node_modules/rattle-lemmas`, resolve registry project
-mounts relative to it and enable `nat`. Repeat setup after reinstalling.
+Mount `rattle_lemmas` at `node_modules/rattle-lemmas` and enable `nat`.
+Repeat setup after reinstalling. The core and Prelude extracts ship with
+the library. To check a clone directly, point `std` and `native` in
+`antt-project.json` at your pinned toolchain and run `antt check src`.
 
 For development, run the source tools from a checkout.
 
@@ -119,7 +121,7 @@ lemma in `proofs/Lib.antt`, either into `default_tactic` for every goal or as
 a hint for one goal. The recipe was built with the Rattle compiler at the
 pinned revision. It works for the modules that build only on the standard
 library (`Bool`, `Bytes`, `Elem`, `Lookup`, `Powers`, `Slice`). The others build
-on Rattle's core specs and do not load in a crate yet. They work from a
+on vendored core specs and need additional files. They work from a
 standalone AnTT project ([Registry imports](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/docs/INDEX.md#registry-imports)).
 
 ## How the answers are checked
@@ -162,7 +164,7 @@ accepts it.
 
 - Pinned to one upstream revision. A new Rattle release means a re-check.
 - AnTT runs on x86-64 Linux only, like Rattle itself.
-- In a Rattle crate, only the standard-library modules load today
+- In a Rattle crate, only the standard-library modules have been verified end to end
   ([docs/USING.md](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/docs/USING.md#which-modules-can-be-copied)).
 - The index answers "has this been proved, and how do I use it". It does not
   search Mathlib or prove new goals.

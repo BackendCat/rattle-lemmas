@@ -95,32 +95,38 @@ definitions. Check any edits in your project.
 
 ## Registry imports
 
-Run `npx tsx tools/setup.mts` here with the pinned checkout available.
-Setup verifies the revision and prepares ignored links under `.cache`. The builder also runs setup. A registry card's mount
-`.` means the root of **this repository**. For example, a sibling project
-can add the following entries to its AnTT project and use
-`from rattle_lemmas.Elem use is_found`.
+The core definitions and Prelude exports are checked in under
+[`src/Vendor`](../src/Vendor). To check a plain clone with an AnTT
+toolchain, point just `std` and `native` in the root `antt-project.json`
+at its `antt/lib` and `antt/lib/native`, then run `antt check src`.
+No Node installation or setup is needed for this check. Both sets of
+definitions belong to the root project so they use the same toolchain.
+
+To use the default paths, run `npx tsx tools/setup.mts` here with the
+pinned checkout available. Setup checks the pin and extracted files
+and links `.cache/upstream`. The builder runs setup too. A registry
+card's mount `.` means the root of **this repository**. A sibling
+project can use `from rattle_lemmas.Elem use is_found` with just
 
 ```json
 {
-  "mounts": {
-    "rattle_lemmas": "../rattle-lemmas",
-    "std": "../rattle-lemmas/.cache/upstream/antt/lib",
-    "native": "../rattle-lemmas/.cache/upstream/antt/lib/native",
-    "RattleGenerated": "../rattle-lemmas/.cache/extracted-prelude",
-    "Rattle.core.specs": "../rattle-lemmas/.cache/core"
-  },
+  "mounts": { "rattle_lemmas": "../rattle-lemmas" },
   "native-extensions": ["nat"]
 }
 ```
 
-Setup extracts standalone core definitions from Traits/Cmp.antt,
-Numbers/Decimal.antt, Numbers/Bits.antt and Text/Utf8.antt. The library
-also mounts a subset of the standard and native re-exports from
-rattle/logic/generated/src/Prelude.antt. For a generated project,
-set `RATTLE_CORE` to its core specs AnTT project directory during setup
-so both projects share definitions, particularly the Ordering datatype.
-Keep the generated project's own mounts. Check your project after importing.
+Keep your own `std` and `native` mounts for direct imports from those
+libraries. To use the standalone core definitions, write
+`use rattle_lemmas.Vendor.Rattle` before `from Rattle.core.specs...`.
+Likewise, `use rattle_lemmas.Vendor.RattleGenerated` brings the extracted
+Prelude into scope.
+
+For a generated project, set `RATTLE_CORE` to its core specs AnTT
+project directory during setup. Mount `rattle_lemmas` at
+`../rattle-lemmas/.cache/generated` in that case. This second project
+uses your core specs so the proofs share the same `Ordering` datatype.
+Keep the generated project's mounts and native extensions. Repeat setup
+after updating the library and check your project after importing.
 
 For a Rattle crate built with Bazel, see [USING.md](USING.md).
 
@@ -142,7 +148,11 @@ HEAD. Run `npx tsx tools/build-index.mts` to regenerate before committing
 changes. CI also rejects obsolete and untracked files under `index/`.
 
 Keep the release binaries with the checkout that built them. On a pin
-change run `npx tsx tools/audit-sections.mts` and review the exclusions
+change, update `UPSTREAM` and the checkout, then regenerate the vendored
+files with `npx tsx tools/vendor.mts`. Review the licence headers, source
+paths, equations and NOTICE. Setup and CI compare the full tree with
+extraction from the pin and fail on changed, missing or extra files.
+Run `npx tsx tools/audit-sections.mts` and review the exclusions
 in `data/unprintable.json` before refreshing the cards and index.
 For named parameterized modules the audit checks one external consumer
 per public declaration, including re-exports. It excludes failures in
@@ -170,7 +180,7 @@ Later batches refresh the pushed window with a one-second boundary overlap.
 Fixed-list lookups always start at the original date. Missed lookups stay
 outstanding until read, including a 404 for a known witness. Run discovery
 again to retry them. A targeted read alone cannot clear a missed lookup.
-Each reads up to 300 repositories. Up to 30 places go to older pending
+Each batch reads up to 300 repositories. Up to 30 places go to older pending
 reads. The least recently attempted eligible retry gets one place.
 Untried reads have priority for the rest. After three failures a repository
 waits four weeks before automatic retry. Use
@@ -180,8 +190,9 @@ reasons, proof hashes, lengths and eligible statement text. Losing it
 restarts local discovery. Temporary shallow clones are discarded. The
 scanner never runs project scripts or hooks.
 
-Discovery adds families and witness locations and revives retired families. To change a row, repeat the
-local harvest until all reads finish, including all known witness paths.
+Discovery adds families and witness locations and revives retired
+families. To change a row, repeat the local harvest until all reads
+finish, including all known witness paths.
 Check `.cache/missing-answers.json` and review the pinned sources. Run one
 of these commands with the full fingerprint.
 
@@ -228,8 +239,8 @@ the queue snapshot, including its witnesses, licence, text or owner count.
 Additions and revivals trigger a count refresh and `npm run ci`. Before the
 writer receives the four JSON files and PR body, the renderer checks both
 append-only files against the original main revision. It allows retirement
-records to disappear only with evidence and lists each revival for review. The checklist links a 90-day
-artifact with locations, SHA-256 proof digests and normalized block lengths
+records to disappear only with evidence and lists each revival for review.
+The checklist links a 90-day artifact with locations, SHA-256 proof digests and normalized block lengths
 for additions and returning witnesses. No backlog-only PR is created.
 
 Normally one harvest review is open at a time. The writer leaves an open

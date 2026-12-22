@@ -14,8 +14,8 @@ Use Bash with a UTF-8 locale and Bazelisk installed as `bazel`. Set `UPSTREAM`
 to a checkout of anthropics/rattle at the pinned revision with a built
 compiler (`rattle/build/rattle`). Set `LEMMAS` to the absolute path of this
 repository or the installed `node_modules/rattle-lemmas` directory. For an npm
-install, read the pin from `$LEMMAS/UPSTREAM`. The `rattle-lemmas setup` command
-prepares standalone AnTT mounts. Bazel supplies its own mounts here. Start in
+install, read the pin from `$LEMMAS/UPSTREAM`. Skip `rattle-lemmas setup`.
+Bazel supplies its own mounts here. Start in
 an empty directory.
 
 ```bash
@@ -62,11 +62,13 @@ Modules that build only on the standard library load in a crate:
 `Bool`, `Bytes`, `Elem`, `Lookup`, `Powers` and `Slice`. They do not import
 each other, so any subset works.
 
-Modules that build on Rattle's core specs do not load this way: `Bits`,
-`Compare`, `Decimal`, `Endian`, `List`, `Nat` and `Prelude`. A library passed
-to `rattle_logic` does not see the core specs, and the build stops with
-`module Rattle: not found`. These modules can be used from a standalone AnTT
-project through the mounts in [Registry imports](INDEX.md#registry-imports).
+The other modules (`Bits`, `Compare`, `Decimal`, `Endian`, `List`, `Nat`
+and `Prelude`) also need `src/Vendor`. If you copy one of those modules,
+copy that whole directory into `registry/src/`, add `pub mod Vendor` to
+`registry/src/Lib.antt` and keep the Rattle notice. The vendored
+`Ordering` is distinct from a generated crate's own type. The crate
+builds below verified the six standard-only modules. For standalone
+use or shared core types see [Registry imports](INDEX.md#registry-imports).
 
 ## The crate
 
@@ -135,7 +137,8 @@ A rule that does not fit the goal changes nothing. With `take_add` in place of
 Built with Bazel 9.3.1 and a compiler bootstrapped from the pinned revision,
 using the plain `bazel build //:windows` shown above. Without flags the rules
 take the compiler at `rattle/build/rattle` in the checkout. The same crate was
-built six ways:
+built six ways before the core definitions were bundled. The last row
+records the missing dependency in that earlier layout.
 
 | `proofs/Lib.antt`                       | Registry library        | Result |
 |-----------------------------------------|-------------------------|--------|
