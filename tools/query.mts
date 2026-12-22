@@ -48,9 +48,9 @@ export function readAllCards(area?: string): Lemma[] {
   function readArea(name: string) {
     const path = join(directory, name + ".jsonl");
     try {
-      return records<Lemma>(path, { count: areas[name] });
+      return records<Lemma>(path, { count: areas[name], unique: "id" });
     } catch (error) {
-      const detail = error instanceof RecordError ? error.message.slice(path.length) : "";
+      const detail = error instanceof RecordError ? error.detail : "";
       throw new Error("Cannot read index/" + name + ".jsonl" + detail + ". Reinstall rattle-lemmas.");
     }
   }

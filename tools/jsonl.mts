@@ -2,7 +2,14 @@ import { isUtf8 } from "node:buffer";
 import { randomUUID } from "node:crypto";
 import { closeSync, openSync, readSync, renameSync, rmSync, writeFileSync } from "node:fs";
 
-export class RecordError extends Error {}
+export class RecordError extends Error {
+  readonly detail: string;
+
+  constructor(path: string, detail: string) {
+    super(path + detail);
+    this.detail = detail;
+  }
+}
 
 interface Options {
   count?: number;
@@ -17,7 +24,7 @@ export function* readRecords<T>(path: string, { count, unique }: Options = {}) {
   const parts: Buffer[] = [];
   const fd = openSync(path, "r");
   let line = 1;
-  const error = (message: string) => new RecordError(path + " line " + line + ": " + message);
+  const error = (message: string) => new RecordError(path, " line " + line + ": " + message);
   try {
     for (;;) {
       const size = readSync(fd, buffer);

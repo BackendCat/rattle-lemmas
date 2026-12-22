@@ -155,6 +155,7 @@ try {
   const first = bytes.subarray(0, bytes.indexOf(10) + 1);
   for (const [contents, problem] of [
     [first, "Expected .* records, found 1"],
+    [Buffer.concat([first, Buffer.from("{}\n")]), "Missing id"],
     [Buffer.concat([first, Buffer.from("{\n")]), "Invalid JSON"],
   ] as const) {
     writeFileSync(listFile, contents);
