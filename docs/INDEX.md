@@ -216,9 +216,8 @@ of these commands with the full fingerprint.
   `data/answers.json` stay pinned.
 - `npm run harvest -- --review-retire "$fingerprint"` retires a family
   only after complete discovery, no outstanding lookups or reads, and no
-  surviving witness, even a singleton. The old `--review-remove` spelling
-  performs the same retirement. A promoted declaration needs a separate
-  review and the command refuses it.
+  surviving witness, even a singleton. The command refuses to retire a
+  promoted declaration, which needs a separate review.
 
 Commit [the retirements](../data/review-retirements.json) with the date,
 reason, scan cursor, repository count and a head for each witness
@@ -303,16 +302,6 @@ on open, update or reopen. The bot's push alone does not start push CI.
 GitHub [disables schedules in public repositories after 60 days of inactivity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
 Under Actions, choose Weekly harvest, Enable workflow, then Run workflow on
 `main` to catch up.
-
-To replay the historical proposal locally, use the original queue file.
-The replay checks its checksum and uses synthetic digests and lengths for
-grouping. It writes no data and cannot verify the remote proofs.
-
-```sh
-mkdir -p .cache
-gh api 'repos/BackendCat/rattle-lemmas/contents/data/queue.json?ref=d06e4109d042405faa971dcf3d1566e10cdcb75d' -H 'Accept: application/vnd.github.raw+json' > .cache/pr-queue.json
-npx tsx tools/replay-harvest.mts .cache/pr-queue.json
-```
 
 ### Promotion
 

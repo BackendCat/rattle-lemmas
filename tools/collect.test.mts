@@ -220,11 +220,11 @@ test("retirement keeps evidence, rejects promoted or live families without write
     .map(entry => join(entry.parentPath, entry.name)).sort()
     .map(path => [path, readFileSync(path)]);
   const original = allFiles();
-  const refused = run("tools/collect.mts", "--review-remove", promotion.fingerprint);
+  const refused = run("tools/collect.mts", "--review-retire", promotion.fingerprint);
   assert.notEqual(refused.status, 0);
   assert.match(refused.stderr, /checked declaration.*separate review/i);
   assert.deepEqual(allFiles(), original);
-  const result = run("tools/collect.mts", "--review-remove", key);
+  const result = run("tools/collect.mts", "--review-retire", key);
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(snapshot(), before);
   const [entry] = JSON.parse(readFileSync(retired, "utf8"));
@@ -386,7 +386,7 @@ test("fixed-list recovery reads a push before the new cursor and retains unresol
     const result = run(status);
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /Harvest partial/);
-    assert.match(run(undefined, "--review-remove", row.fingerprint).stderr, /complete scan/);
+    assert.match(run(undefined, "--review-retire", row.fingerprint).stderr, /complete scan/);
   }
   const result = run();
   assert.equal(result.status, 0, result.stderr);

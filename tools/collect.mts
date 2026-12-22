@@ -16,14 +16,14 @@ import { failedRead, initial, record, reviewedBaseline, scanResult, schedule } f
 
 const { values: { "extraction-change": extractionChange, ...values } } = parseArgs({ options: {
   weekly: { type: "boolean" }, "review-update": { type: "string" },
-  "review-retire": { type: "string" }, "review-remove": { type: "string" },
+  "review-retire": { type: "string" },
   "extraction-change": { type: "string" },
   seed: { type: "string" }, landscape: { type: "string" }, retry: { type: "string", multiple: true },
 } });
 const cache = join(root, ".cache/harvest.json");
 const queue = join(root, "data/queue.json");
 const weekly = values.weekly ?? false;
-const retire = values["review-retire"] ?? values["review-remove"];
+const retire = values["review-retire"];
 if (extractionChange !== undefined && !retire) throw new Error("--extraction-change requires retirement");
 if (weekly && Object.keys(values).length !== 1) throw new Error("Weekly discovery takes no local inputs");
 const state = !weekly && existsSync(cache) ? validateState(readJson(cache)) : initial();
