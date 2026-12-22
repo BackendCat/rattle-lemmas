@@ -83,5 +83,6 @@ test("new review targets use the qualified id while historical rows keep their o
   const id = renamed(old)?.new ?? old;
   assert.equal(reviewedId("powers.pow256"), id);
   assert.equal(reviewedId(id), id);
-  assert.equal(answerCard({ ...row, answer: { ...row.answer!, target: id } }, targets).target, id);
+  const { imports, proof } = answerCard(row, targets);
+  assert.equal(answerCard({ ...row, answer: { ...row.answer!, target: id, imports, proof } }, targets).target, id);
 });
