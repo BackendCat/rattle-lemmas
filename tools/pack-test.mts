@@ -7,7 +7,8 @@ import { join, relative } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-import { readIndex } from "./query.mts";
+import { readAllCards } from "./query.mts";
+import { readRetirements } from "./review.mts";
 import { checkReleasePins } from "./release-pins.mts";
 import { checkout, readJson, root } from "./paths.mts";
 
@@ -57,8 +58,13 @@ try {
   assert.doesNotMatch(unknown.stderr, /\bat |ERR_|node:|file:\/\//);
   assert.equal(find("length", "take"), "native.List.take-length");
   assert.equal(find("--names", "length,take"), "native.List.take-length");
-  const tactic = readIndex().find(c => c.id === "tactic.and-right");
-  if (tactic) assert.equal(find("--statement", "(a b : Bool) -> a && b = true -> b = true"), tactic.id);
+  const tactic = readAllCards().find(c => c.id === "tactic.and-right")!;
+  if (readRetirements().some(row => row.fingerprint === tactic.fingerprint)) {
+    const hits = execFileSync(bin, ["find", "--name", tactic.id], { cwd, encoding: "utf8" });
+    assert.ok(!hits.includes(tactic.id));
+  } else {
+    assert.equal(find("--statement", "(a b : Bool) -> a && b = true -> b = true"), tactic.id);
+  }
   assert.equal(find("--name", "length-take"), "native.List.length-take");
 
   await client.connect(new StdioClientTransport({ command: bin, args: ["mcp"], cwd }));

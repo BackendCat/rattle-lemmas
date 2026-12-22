@@ -6,6 +6,7 @@ import { signature } from "./card.ts";
 import { extract, group, parseFile } from "./candidates.mts";
 import { classify, directoryLicences, fileLicence } from "./licence.mts";
 import { readAllCards } from "./query.mts";
+import { readRetirements } from "./review.mts";
 import { initial } from "./state.mts";
 
 function example(owner: string, licence: string | null, proof: string, variable = "n") {
@@ -200,11 +201,13 @@ test("known evidence needs a permissive source and no current answer to enter pr
   const cards = readAllCards();
   const baseline = new Set(initial().baseline);
   const pair = [example("a", "MIT", "refl"), example("b", "MIT", "grind")];
+  const retired = new Set(readRetirements().map(r => r.fingerprint));
   for (const prefix of ["b65e98a0f7ee", "1a56661ee500"]) {
     const fingerprint = [...baseline, ...cards.map(c => c.fingerprint)].find(f => f.startsWith(prefix))!;
     const [row] = group(pair.map(c => ({ ...c, fingerprint })), cards, baseline);
     assert.equal(row.status, "known");
-    assert.equal(select([row], prefix), row);
+    if (retired.has(fingerprint)) assert.throws(() => select([row], prefix), /retired/);
+    else assert.equal(select([row], prefix), row);
     assert.throws(() => select([{ ...row, statement: null }], prefix));
     assert.throws(() => select([{ ...row, target: "answer" }], prefix));
     assert.throws(() => select([{ ...row, source: { ...row.source, licence: "custom" } }], prefix));
@@ -212,7 +215,8 @@ test("known evidence needs a permissive source and no current answer to enter pr
   const [base] = group(pair, []);
   for (const id of ["family.78", "slice.take-append-add", "native.List.take-length", "tactic.and-right"]) {
     const { fingerprint } = cards.find(c => c.id === id)!;
-    assert.throws(() => select([{ ...base, fingerprint, status: "known" }], fingerprint), /answer/);
+    assert.throws(() => select([{ ...base, fingerprint, status: "known" }], fingerprint),
+      retired.has(fingerprint) ? /retired/ : /answer/);
   }
 });
 

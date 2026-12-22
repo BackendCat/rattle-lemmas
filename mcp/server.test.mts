@@ -3,20 +3,34 @@ import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import test from "node:test";
+import test, { type TestContext } from "node:test";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
 import { linkPromotions } from "../tools/registry.mts";
-import { readAllCards, readIndex } from "../tools/query.mts";
+import { readAllCards } from "../tools/query.mts";
 import { root } from "../tools/paths.mts";
 
+function fixture(t: TestContext) {
+  const cwd = mkdtempSync(join(tmpdir(), "registry-guide-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  for (const path of ["mcp", "tools", "package.json", "UPSTREAM", "antt-project.json"]) {
+    cpSync(join(root, path), join(cwd, path), { recursive: true });
+  }
+  symlinkSync(join(root, "node_modules"), join(cwd, "node_modules"), "dir");
+  mkdirSync(join(cwd, "data"));
+  writeFileSync(join(cwd, "data/review-retirements.json"), "[]");
+  return cwd;
+}
+
 test("the stdio server finds, identifies and explains how to import a lemma", async t => {
+  const cwd = fixture(t);
+  symlinkSync(join(root, "index"), join(cwd, "index"), "dir");
   const client = new Client({ name: "rattle-lemmas-test", version: "1.0.0" });
   t.after(() => client.close());
   await client.connect(new StdioClientTransport({
     command: join(root, "node_modules/.bin/tsx"),
-    args: [join(root, "mcp/server.mts")],
+    args: [join(cwd, "mcp/server.mts")],
     cwd: tmpdir(),
   }));
 
@@ -33,7 +47,7 @@ test("the stdio server finds, identifies and explains how to import a lemma", as
   }
 
   const cli = execFileSync(process.execPath, ["--import", "tsx", "tools/find.mts", "--name", "length-take"],
-    { cwd: root, encoding: "utf8" });
+    { cwd, encoding: "utf8" });
   const hits = await call("find_lemma", { name: "length-take" });
   assert.deepEqual(hits.cards, JSON.parse(cli));
   assert.ok(Array.isArray(hits.cards));
@@ -56,11 +70,11 @@ test("the stdio server finds, identifies and explains how to import a lemma", as
     "native-extensions": ["nat"],
   });
 
-  const visible = readIndex();
-  if (visible.some(c => c.id === "tactic.either")) {
+  const visible = readAllCards();
+  {
     const statement = "(p q : Bool) \u2192 p || q \u2261 true \u2192 (p \u2261 true) \u228e (q \u2261 true)";
     const tacticCli = execFileSync(process.execPath, ["--import", "tsx", "tools/find.mts", "--statement", statement],
-      { cwd: root, encoding: "utf8" });
+      { cwd, encoding: "utf8" });
     const results = await call("find_lemma", { statement });
     assert.deepEqual(results.cards, JSON.parse(tacticCli));
     assert.ok(Array.isArray(results.cards));
@@ -81,7 +95,7 @@ test("the stdio server finds, identifies and explains how to import a lemma", as
     }
   }
 
-  if (visible.some(c => "applications" in c && c.applications?.some(a => a.name === "replicate_next"))) {
+  {
     const app = await call("find_lemma", { name: "replicate_next" });
     assert.ok(Array.isArray(app.cards));
     const step = await call("how_to_import", { id: app.cards[0].id });
@@ -155,7 +169,7 @@ test("the stdio server finds, identifies and explains how to import a lemma", as
   assert.deepEqual(weak.cards, []);
   assert.ok(Array.isArray(weak.closest) && weak.closest[0].match === "weak");
   assert.deepEqual(weak, JSON.parse(execFileSync(process.execPath,
-    ["--import", "tsx", "tools/find.mts", "--statement", nonsense], { cwd: root, encoding: "utf8" })));
+    ["--import", "tsx", "tools/find.mts", "--statement", nonsense], { cwd, encoding: "utf8" })));
 });
 
 test("promotion redirects the original unresolved id and retains its sources", async t => {
@@ -173,14 +187,7 @@ test("promotion redirects the original unresolved id and retains its sources", a
   linkPromotions([original], [template]);
   assert.equal(original.registry, undefined);
   linkPromotions([original], [promoted]);
-  const cwd = mkdtempSync(join(tmpdir(), "promotion-guide-"));
-  t.after(() => rmSync(cwd, { recursive: true, force: true }));
-  for (const path of ["mcp", "tools", "package.json", "UPSTREAM", "antt-project.json"]) {
-    cpSync(join(root, path), join(cwd, path), { recursive: true });
-  }
-  symlinkSync(join(root, "node_modules"), join(cwd, "node_modules"), "dir");
-  mkdirSync(join(cwd, "data"));
-  writeFileSync(join(cwd, "data/review-retirements.json"), "[]");
+  const cwd = fixture(t);
   mkdirSync(join(cwd, "index"));
   writeFileSync(join(cwd, "index/areas.json"), '["Prelude"]');
   writeFileSync(join(cwd, "index/projects.json"), "{}");
