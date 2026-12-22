@@ -1,3 +1,15 @@
+/**
+ * The public contract: every id, name, command, flag, exit code and JSON field that users can
+ * rely on. Run as a script it writes the contract to `public.json`. The checks compare that
+ * file with the code and with the last release.
+ *
+ * @example
+ * ```sh
+ * npx tsx scripts/release/public.mts
+ * ```
+ * @module
+ */
+
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -6,240 +18,96 @@ import { join } from 'node:path';
 import { isFamily, isUpstream, Kind, type Lemma } from '../../cli/catalog/card.mts';
 import { readRecords } from '../../cli/catalog/jsonl.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
-import { RENAMES, renameNotice } from '../../cli/catalog/renames.mts';
-import { COMMANDS, EXIT_MEANINGS, FLAGS } from '../../cli/commands/options.mts';
+import { RENAMES, type Rename, renameNotice } from '../../cli/catalog/renames.mts';
+import { COMMANDS, EXIT_MEANINGS, FLAGS, Scope } from '../../cli/commands/options.mts';
 import { TOOLS } from '../../cli/mcp/server.mts';
 import { RELEASE, ROOT, readJson } from '../../cli/paths.mts';
 import { MAX_ID_LENGTH, MAX_NESTING, MAX_QUERY_LENGTH, MODES } from '../../cli/query/plan.mts';
+import { Match } from '../../cli/search/match.mts';
 import { searchReply } from '../../cli/search/reply.mts';
 import { createResolver } from '../../cli/search/resolve.mts';
 import { toSearchResult } from '../../cli/show/output.mts';
 import { createShow } from '../../cli/show/show.mts';
 import { checkImports } from '../checks/antt.mts';
-import { record } from '../checks/results.mts';
+import { publicName } from '../checks/consumer-files.mts';
+import { Check, record } from '../checks/results.mts';
 import { stripComments } from '../index/declarations.mts';
 import { writeSite } from '../index/site.mts';
+import { RENAMED_ID, SAMPLE_CARDS } from './contract-samples.mts';
+
+export const Section = {
+  LEMMAS: 'lemmas',
+  TACTICS: 'tactics',
+  UNVERSIONED: 'unversioned',
+  ALIASES: 'aliases',
+  MODULES: 'modules',
+  COMMANDS: 'commands',
+  FLAGS: 'flags',
+  EXITS: 'exits',
+  MCP: 'mcp',
+  JSON: 'json',
+  EXPORTS: 'exports',
+  DEFINITIONS: 'definitions',
+  LIMITS: 'limits',
+  CHOICES: 'choices',
+} as const;
+export type Section = (typeof Section)[keyof typeof Section];
 
 type Fields = Record<string, string>;
-type Surface = Record<
-  | 'lemmas'
-  | 'tactics'
-  | 'unversioned'
-  | 'aliases'
-  | 'modules'
-  | 'commands'
-  | 'flags'
-  | 'exits'
-  | 'mcp'
-  | 'json'
-  | 'exports'
-  | 'definitions'
-  | 'limits'
-  | 'choices',
-  Fields
->;
+export type Surface = Record<Section, Fields>;
 
-export function aliases(directory: string, write = false) {
-  for (const r of RENAMES) {
-    const [, area, old] = r.old.split('.');
-    const [, target, name] = r.new.split('.');
-    assert.match(r.old, /^rattle_lemmas\.\w+\.[^.\s]+$/);
-    assert.match(r.new, /^rattle_lemmas\.\w+\.[^.\s]+$/);
-    assert.match(r.version, /^0\.\d+\.\d+$/);
-    assert.notEqual(area, target, 'AnTT cannot re-export from the same module');
-    const path = join(directory, 'src', `${area}.antt`);
-    const text = readFileSync(path, 'utf8');
-    const line = `pub from rattle_lemmas.${target} use ${name} as ${old}`;
-    const active = stripComments(text)
-      .split('\n')
-      .some((row) => row.trim().replace(/\s+/g, ' ') === line);
-    if (write && !active) {
-      writeFileSync(
-        path,
-        text.replace(/^(?:--[^\n]*\n|\n)*/, (header) => `${header + line}\n`),
-      );
-    }
-    checkImports([`from rattle_lemmas.${area} use ${old}`], directory);
-    assert.ok(write || active, `Wrong alias target, expected ${line}`);
+/** The sections with the id of a lemma, which can go when its alias does. */
+const ISSUED_NAMES: Section[] = [
+  Section.LEMMAS,
+  Section.ALIASES,
+  Section.DEFINITIONS,
+  Section.EXPORTS,
+];
+
+/** The value of a name that is public by itself. */
+const PRESENT = 'present';
+
+/** Released before `public.json` existed, so there is nothing to compare with. */
+const FIRST_RELEASE = 'v0.1.0';
+
+export function checkPublic() {
+  const current = surface(readAllCards());
+  const snapshot = readJson<Surface>(join(ROOT, 'public.json'));
+  assert.deepEqual(current, snapshot, 'Stale public.json. Run npm run regenerate');
+
+  const tags = git('tag', '--merged', 'HEAD', '--sort=-version:refname').split('\n');
+  const last = tags.find(isBaseline);
+  if (last) {
+    compare(JSON.parse(git('show', `${last}:public.json`)), current, RELEASE.version);
+    console.log('Compatible with', last);
+  } else {
+    console.log('No published baseline yet. Compatibility checks start with 0.1.1.');
   }
+
+  record(Check.PUBLIC, {
+    total: fieldCount(snapshot),
+    passed: fieldCount(current),
+    note: last ? `public.json and ${last}` : 'public.json, no published baseline',
+  });
 }
 
-// Exercise the serializers independently of which projects and witnesses are indexed.
-function outputs() {
-  const fields: Fields = {};
-  const counts = new Map<string, number>();
-  function observe(key: string, value: unknown) {
-    counts.set(key, (counts.get(key) ?? 0) + 1);
-    const type = /\.(kind|match|readAs)$/.test(key)
-      ? JSON.stringify(value)
-      : value === null
-        ? 'null'
-        : Array.isArray(value)
-          ? 'array'
-          : typeof value;
-    const types = new Set(fields[key]?.split('|'));
-    types.add(type);
-    fields[key] = [...types].sort().join('|');
-    if (Array.isArray(value)) {
-      for (const item of value) observe(`${key}[]`, item);
-    } else if (value && typeof value === 'object') {
-      for (const [name, item] of Object.entries(value)) {
-        observe(`${key}.${key.endsWith('.mounts') || key === 'kinds.counts' ? '*' : name}`, item);
-      }
-    }
-  }
-  const source = { repo: 'a/b', commit: 'c', path: 'A.antt', line: 1, licence: 'MIT' };
-  const common = {
-    name: 'a',
-    statement: 'Bool',
-    fingerprint: 'f',
-    names: ['Bool'],
-    area: 'A',
-    checked: true,
-    rattle: 'r',
-    also_proved_by: 1,
-    sources: [source, { ...source, licence: null }],
-  };
-  const location = { module: 'A', path: source.path, line: 1 };
-  const route = {
-    publicRoute: { module: 'A', name: 'a' },
-    imports: ['from Rattle.std.specs.Lemmas.Fs use a'],
-    mount: { 'Rattle.std': 'std' },
-  };
-  const context = {
-    moduleParameters: '{l}',
-    importFile: 'mod Consumer {l} where\nfrom A {l} use a',
-  };
-  const cards: Lemma[] = [
-    { ...common, ...location, ...route, ...context, id: 'parameterized', kind: 'rattle' },
-    { ...common, ...location, ...route, id: 'public', kind: 'rattle' },
-    { ...common, ...location, id: 'hidden', kind: 'rattle-private' },
-    { ...common, ...location, ...route, id: 'library', kind: 'rattle-lemmas', family: 'family' },
-    {
-      ...common,
-      id: 'proof',
-      kind: 'tactic',
-      statement: 'True',
-      copiedFrom: 'hidden',
-      mount: {},
-      imports: ['from A use a'],
-      parameters: [],
-      proof: 'a',
-    },
-    { ...common, ...location, id: 'private', kind: 'rattle-private' },
-    {
-      ...common,
-      ...location,
-      ...route,
-      id: 'copy',
-      kind: 'rattle-lemmas',
-      family: 'other',
-      copiedFrom: 'private',
-    },
-    { ...common, id: 'simple', kind: 'tactic', mount: {}, imports: [], parameters: [], proof: 'a' },
-    { ...common, id: 'restricted', kind: 'link-only', witness: null, statement: null },
-    {
-      ...common,
-      id: 'family',
-      kind: 'rattle',
-      declaration: 'public',
-      demonstration: 'a',
-      witness: 0,
-    },
-    {
-      ...common,
-      id: 'other',
-      kind: 'rattle-private',
-      declaration: 'hidden',
-      witness: 0,
-      statement: 'True',
-      fingerprint: 'g',
-    },
-    {
-      ...common,
-      id: 'closed',
-      kind: 'rattle',
-      declaration: 'public',
-      witness: null,
-      statement: null,
-    },
-  ];
-  const show = createShow(cards, { native: { mounts: { std: 'std' }, axioms: ['choice'] } });
-  const resolve = createResolver(cards);
-  observe('find', searchReply(RELEASE, {}, [], 'No results'));
-  for (const card of cards) {
-    const resolved = resolve(card);
-    const alias = renameNotice(
-      card.id === 'library' ? { old: 'old', new: card.id, version: '0.1.1' } : undefined,
-    );
-    observe('show', { ...show(card.id), ...alias });
-    for (const input of [
-      { name: 'a' },
-      { statement: 'Bool' },
-      { names: ['a'] },
-      { statement: 'Nat' },
-    ]) {
-      const hit = toSearchResult(
-        { ...card, match: input.names ? 'names' : 'exact' },
-        input,
-        resolved,
-      );
-      observe('find', searchReply(RELEASE, input, [{ ...hit, ...alias }]));
-    }
-  }
-  // Read the files that ship, including any transformations at write time.
-  const directory = mkdtempSync(join(tmpdir(), 'site-contract-'));
-  try {
-    writeSite(directory, cards);
-    const api = join(directory, 'api/v1');
-    const manifest = readJson<{ counts: Record<string, number> }>(join(api, 'kinds.json'));
-    observe('kinds', manifest);
-    for (const [kind, count] of Object.entries(manifest.counts)) {
-      for (const { value } of readRecords(join(api, 'kind', `${kind}.jsonl`), { count })) {
-        observe('kind', value);
-      }
-    }
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
-  }
-  for (const [key, count] of counts) {
-    if (!key.includes('.')) continue;
-    const parent = key.slice(0, key.lastIndexOf('.'));
-    if (!key.endsWith('[]') && count < (counts.get(parent) ?? 0)) fields[key] += '?';
-  }
-  return fields;
+function git(...args: string[]): string {
+  return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' });
 }
 
-function exportsOf(api: Surface, path: string, prefix = 'rattle_lemmas') {
-  const file = existsSync(`${path}.antt`) ? `${path}.antt` : join(path, 'Lib.antt');
-  const text = stripComments(readFileSync(file, 'utf8'));
-  const add = (name: string) => (api.exports[`${prefix}.${name}`] = 'present');
-  for (const [, name] of text.matchAll(/^[ \t]*(?:abbrev )?pub (?!mod |from )(?:data )?(\S+)/gm)) {
-    add(name);
-  }
-  for (const [, body] of text.matchAll(/^pub data .*where((?:\n[ \t]+.*)+)/gm)) {
-    for (const [, name] of body.matchAll(/^\s+(\S+) :/gm)) add(name);
-  }
-  for (const [, names] of text.matchAll(/^pub from \S+ use\s+((?:[^,\n]+,\s*)*[^,\n]+)/gm)) {
-    for (const name of names.split(',')) {
-      add(
-        name
-          .trim()
-          .split(/\s+as\s+/)
-          .at(-1)!,
-      );
-    }
-  }
-  for (const [, name] of text.matchAll(/^pub mod (\w+)/gm)) {
-    const id = `${prefix}.${name}`;
-    api.modules[id] = 'present';
-    exportsOf(api, join(path, name), id);
-  }
+/** A release that this version follows, not the one being built. */
+function isBaseline(tag: string): boolean {
+  if (tag === FIRST_RELEASE || `refs/tags/${tag}` === process.env.GITHUB_REF) return false;
+  return /^v\d+\.\d+\.\d+$/.test(tag);
+}
+
+function fieldCount(contract: Surface): number {
+  return Object.values(contract).flatMap(Object.keys).length;
 }
 
 export function surface(cards: Lemma[], directory = ROOT): Surface {
-  aliases(directory);
-  const api: Surface = {
+  checkRenames(directory);
+  const contract: Surface = {
     modules: {},
     exports: {},
     definitions: {},
@@ -263,127 +131,300 @@ export function surface(cards: Lemma[], directory = ROOT): Surface {
       depth: String(MAX_NESTING),
     },
   };
-  exportsOf(api, join(directory, 'src'));
-  for (const { name } of COMMANDS) api.commands[name] = name;
-  for (const { spelling, flag, scopes } of FLAGS) api.flags[spelling] = [flag, ...scopes].join(' ');
+
+  addExports(contract, join(directory, 'src'), 'rattle_lemmas');
+  for (const { name } of COMMANDS) {
+    contract.commands[name] = name;
+  }
+  for (const { spelling, flag, scopes } of FLAGS) {
+    contract.flags[spelling] = [flag, ...scopes].join(' ');
+  }
+  addTools(contract);
+  addCards(contract, cards);
+  addRenames(contract);
+  return contract;
+}
+
+function addExports(contract: Surface, path: string, prefix: string) {
+  const file = existsSync(`${path}.antt`) ? `${path}.antt` : join(path, 'Lib.antt');
+  const text = stripComments(readFileSync(file, 'utf8'));
+  const names: string[] = [];
+  for (const [, name] of text.matchAll(/^[ \t]*(?:abbrev )?pub (?!mod |from )(?:data )?(\S+)/gm)) {
+    names.push(name);
+  }
+  for (const [, body] of text.matchAll(/^pub data .*where((?:\n[ \t]+.*)+)/gm)) {
+    for (const [, name] of body.matchAll(/^\s+(\S+) :/gm)) names.push(name);
+  }
+  for (const [, entries] of text.matchAll(/^pub from \S+ use\s+((?:[^,\n]+,\s*)*[^,\n]+)/gm)) {
+    names.push(...entries.split(',').map(publicName));
+  }
+  for (const name of names) {
+    contract.exports[`${prefix}.${name}`] = PRESENT;
+  }
+
+  for (const [, name] of text.matchAll(/^pub mod (\w+)/gm)) {
+    const module = `${prefix}.${name}`;
+    contract.modules[module] = PRESENT;
+    addExports(contract, join(path, name), module);
+  }
+}
+
+/** The part of a JSON schema that the tools use for their inputs. */
+interface InputSchema {
+  type: string;
+  enum?: string[];
+  maxLength?: number;
+}
+
+function addTools(contract: Surface) {
   for (const { name, inputSchema } of TOOLS) {
-    api.mcp[name] = inputSchema.type;
-    for (const [field, schema] of Object.entries(inputSchema.properties!)) {
-      const {
-        type,
-        enum: values,
-        maxLength,
-      } = schema as { type: string; enum?: string[]; maxLength?: number };
+    const { type, required = [], properties = {} } = inputSchema;
+    contract.mcp[name] = type;
+    for (const [field, input] of Object.entries(properties as Record<string, InputSchema>)) {
       const key = `${name}.${field}`;
-      api.mcp[key] = type + (inputSchema.required?.includes(field) ? '' : '?');
-      if (maxLength !== undefined) api.limits[key] = String(maxLength);
-      if (values) api.choices[key] = values.join('|');
+      contract.mcp[key] = input.type + (required.includes(field) ? '' : '?');
+      if (input.maxLength !== undefined) contract.limits[key] = String(input.maxLength);
+      if (input.enum) contract.choices[key] = input.enum.join('|');
     }
   }
+}
+
+function addCards(contract: Surface, cards: Lemma[]) {
   for (const card of cards) {
     if (isUpstream(card)) continue; // Rattle owns these declaration ids.
     if (isFamily(card)) {
-      assert.ok(
-        api.unversioned[`${card.id.split('.')[0]}.*`],
-        `Unclassified evidence id ${card.id}`,
-      );
+      const pattern = `${card.id.split('.')[0]}.*`;
+      assert.ok(contract.unversioned[pattern], `Unclassified evidence id ${card.id}`);
       continue;
     }
-    const statements = card.kind === Kind.TACTIC ? api.tactics : api.lemmas;
+
+    const statements = card.kind === Kind.TACTIC ? contract.tactics : contract.lemmas;
     statements[card.id] = card.statement;
-    api.definitions[card.id] = JSON.stringify(card.names);
+    contract.definitions[card.id] = JSON.stringify(card.names);
   }
-  for (const r of RENAMES) {
-    assert.ok(api.modules[r.old.slice(0, r.old.lastIndexOf('.'))], `Unexported alias ${r.old}`);
-    assert.ok(api.lemmas[r.new] && !api.lemmas[r.old], `Invalid rename ${r.old}`);
-    api.lemmas[r.old] = api.lemmas[r.new];
-    api.definitions[r.old] = api.definitions[r.new];
-    api.aliases[r.old] = r.version;
-  }
-  return api;
 }
 
+/** Keeps the old id of a renamed lemma in the contract, with the statement of the new one. */
+function addRenames({ lemmas, definitions, aliases, modules }: Surface) {
+  for (const rename of RENAMES) {
+    const module = rename.old.slice(0, rename.old.lastIndexOf('.'));
+    assert.ok(modules[module], `Unexported alias ${rename.old}`);
+    assert.ok(lemmas[rename.new] && !lemmas[rename.old], `Invalid rename ${rename.old}`);
+    lemmas[rename.old] = lemmas[rename.new];
+    definitions[rename.old] = definitions[rename.new];
+    aliases[rename.old] = rename.version;
+  }
+}
+
+/** Re-exports each renamed lemma from its old module, so that old imports keep working. */
+export function writeRenames(directory: string) {
+  for (const rename of RENAMES) {
+    const { file, line } = reexportOf(rename, directory);
+    const text = readFileSync(file, 'utf8');
+    if (hasLine(text, line)) continue;
+    // A function, because a name can contain "$", which has a meaning in a replacement.
+    const updated = text.replace(/^(?:--[^\n]*\n|\n)*/, (header) => `${header}${line}\n`);
+    writeFileSync(file, updated);
+  }
+  checkRenames(directory);
+}
+
+export function checkRenames(directory: string) {
+  for (const rename of RENAMES) {
+    const { file, line, oldImport } = reexportOf(rename, directory);
+    checkImports([oldImport], directory);
+    assert.ok(hasLine(readFileSync(file, 'utf8'), line), `Wrong alias target, expected ${line}`);
+  }
+}
+
+function reexportOf(rename: Rename, directory: string) {
+  const qualifiedName = /^rattle_lemmas\.\w+\.[^.\s]+$/;
+  assert.match(rename.old, qualifiedName);
+  assert.match(rename.new, qualifiedName);
+  assert.match(rename.version, /^0\.\d+\.\d+$/);
+
+  const [, area, oldName] = rename.old.split('.');
+  const [, target, name] = rename.new.split('.');
+  assert.notEqual(area, target, 'AnTT cannot re-export from the same module');
+  return {
+    file: join(directory, 'src', `${area}.antt`),
+    line: `pub from rattle_lemmas.${target} use ${name} as ${oldName}`,
+    oldImport: `from rattle_lemmas.${area} use ${oldName}`,
+  };
+}
+
+function hasLine(text: string, expected: string): boolean {
+  const lines = stripComments(text).split('\n');
+  return lines.some((line) => line.trim().replace(/\s+/g, ' ') === expected);
+}
+
+/** The JSON fields with their types, read from what the serializers make of the samples. */
+function outputs(): Fields {
+  const observed: Observed = { types: new Map(), counts: new Map() };
+  observe(observed, 'find', searchReply(RELEASE, {}, [], 'No results'));
+  observeLemmas(observed);
+  observeSite(observed);
+
+  const fields: Fields = {};
+  for (const [key, types] of observed.types) {
+    const parent = key.slice(0, key.lastIndexOf('.'));
+    const count = observed.counts.get(key) ?? 0;
+    const isItem = key.endsWith('[]');
+    const isOptional = key.includes('.') && !isItem && count < (observed.counts.get(parent) ?? 0);
+    fields[key] = [...types].sort().join('|') + (isOptional ? '?' : '');
+  }
+  return fields;
+}
+
+interface Observed {
+  types: Map<string, Set<string>>;
+
+  /** How often each key occurred. An optional field occurs less often than its parent. */
+  counts: Map<string, number>;
+}
+
+function observeLemmas(observed: Observed) {
+  const projects = { native: { mounts: { std: 'std' }, axioms: ['choice'] } };
+  const show = createShow(SAMPLE_CARDS, projects);
+  const resolve = createResolver(SAMPLE_CARDS);
+  const rename = { old: 'old', new: RENAMED_ID, version: '0.1.1' };
+  const queries = [{ name: 'a' }, { statement: 'Bool' }, { names: ['a'] }, { statement: 'Nat' }];
+
+  for (const card of SAMPLE_CARDS) {
+    const notice = renameNotice(card.id === RENAMED_ID ? rename : undefined);
+    observe(observed, 'show', { ...show(card.id), ...notice });
+    for (const query of queries) {
+      const match = query.names ? Match.NAMES : Match.EXACT;
+      const result = toSearchResult({ ...card, match }, query, resolve(card));
+      observe(observed, 'find', searchReply(RELEASE, query, [{ ...result, ...notice }]));
+    }
+  }
+}
+
+/** Reads the files that ship, including any transformations at write time. */
+function observeSite(observed: Observed) {
+  const directory = mkdtempSync(join(tmpdir(), 'site-contract-'));
+  try {
+    writeSite(directory, SAMPLE_CARDS);
+    const api = join(directory, 'api/v1');
+    const manifest = readJson<{ counts: Record<string, number> }>(join(api, 'kinds.json'));
+    observe(observed, 'kinds', manifest);
+    for (const [kind, count] of Object.entries(manifest.counts)) {
+      for (const { value } of readRecords(join(api, 'kind', `${kind}.jsonl`), { count })) {
+        observe(observed, 'kind', value);
+      }
+    }
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+}
+
+function observe(observed: Observed, key: string, value: unknown) {
+  const { types, counts } = observed;
+  counts.set(key, (counts.get(key) ?? 0) + 1);
+  types.set(key, (types.get(key) ?? new Set()).add(typeName(key, value)));
+
+  if (Array.isArray(value)) {
+    for (const item of value) observe(observed, `${key}[]`, item);
+  } else if (value && typeof value === 'object') {
+    // The keys of these records are data, not fields.
+    const isOpen = key.endsWith('.mounts') || key === 'kinds.counts';
+    for (const [name, item] of Object.entries(value)) {
+      observe(observed, `${key}.${isOpen ? '*' : name}`, item);
+    }
+  }
+}
+
+/** The type of a value, or the value itself where the set of values is part of the contract. */
+function typeName(key: string, value: unknown): string {
+  if (/\.(kind|match|readAs)$/.test(key)) return JSON.stringify(value);
+  if (value === null) return 'null';
+  return Array.isArray(value) ? 'array' : typeof value;
+}
+
+/** Fails when users of `before` could break with `after`. */
 export function compare(before: Surface, after: Surface, version: string) {
-  const minor = (v: string) => Number(v.split('.')[1]);
   for (const [id, since] of Object.entries(after.aliases)) {
     if (!before.aliases[id]) assert.equal(since, version, `${id} must be introduced in ${version}`);
   }
   for (const [key, type] of Object.entries(after.mcp)) {
-    if (key.includes('.') && before.mcp[key.split('.')[0]] && !before.mcp[key]) {
+    const [tool] = key.split('.');
+    if (key.includes('.') && before.mcp[tool] && !before.mcp[key]) {
       assert.ok(type.endsWith('?'), `New required input ${key}`);
     }
   }
-  for (const section of ['limits', 'choices'] as const) {
-    for (const [key, value] of Object.entries(after[section])) {
-      if (key.includes('.') && !before.mcp[key]) continue;
-      const old = before[section][key];
-      assert.ok(
-        old &&
-          (section === 'limits'
-            ? Number(value) >= Number(old)
-            : old.split('|').every((v) => value.split('|').includes(v))),
-        `Tighter input ${key}`,
-      );
-    }
+  for (const [key, limit] of Object.entries(after.limits)) {
+    if (isNewInput(key, before)) continue;
+    const isKept = before.limits[key] && Number(limit) >= Number(before.limits[key]);
+    assert.ok(isKept, `Tighter input ${key}`);
   }
-  for (const section of Object.keys(before) as (keyof Surface)[]) {
-    if (section === 'limits' || section === 'choices') continue;
+  for (const [key, choices] of Object.entries(after.choices)) {
+    if (isNewInput(key, before)) continue;
+    const isKept = before.choices[key] && includesAll(choices, before.choices[key], '|');
+    assert.ok(isKept, `Tighter input ${key}`);
+  }
+
+  for (const section of Object.keys(before) as Section[]) {
     for (const [key, value] of Object.entries(before[section])) {
-      if (section === 'mcp' && after.mcp[key] === `${value}?`) continue;
-      if (section === 'json' && value.endsWith('?') && after.json[key] === value.slice(0, -1)) {
-        continue;
-      }
-      if (section === 'flags' && after.flags[key]) {
-        const [action, ...scope] = value.split(' ');
-        const [next, ...contexts] = after.flags[key].split(' ');
-        if (
-          action === next &&
-          (contexts.includes('*') || scope.every((s) => contexts.includes(s)))
-        ) {
-          continue;
-        }
-      }
-      const since = before.aliases[key];
-      if (
-        ['lemmas', 'aliases', 'definitions', 'exports'].includes(section) &&
-        since &&
-        !after.lemmas[key] &&
-        version.endsWith('.0') &&
-        minor(version) > minor(since) + Number(!since.endsWith('.0'))
-      ) {
-        continue;
-      }
-      assert.equal(after[section][key], value, `Removed or changed ${section} ${key}`);
+      const next = after[section][key];
+      if (next === value || mayChange(section, value, next)) continue;
+      const isIssuedName = ISSUED_NAMES.includes(section);
+      if (isIssuedName && !after.lemmas[key] && isRetired(before.aliases[key], version)) continue;
+      assert.equal(next, value, `Removed or changed ${section} ${key}`);
     }
   }
 }
 
-export function checkPublic() {
-  const api = surface(readAllCards());
-  const snapshot = readJson<Surface>(join(ROOT, 'public.json'));
-  assert.deepEqual(api, snapshot, 'Stale public.json. Run npm run regenerate');
-  const git = (...args: string[]) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' });
-  const last = git('tag', '--merged', 'HEAD', '--sort=-version:refname')
-    .split('\n')
-    .find(
-      (tag) =>
-        /^v\d+\.\d+\.\d+$/.test(tag) &&
-        tag !== 'v0.1.0' &&
-        `refs/tags/${tag}` !== process.env.GITHUB_REF,
-    );
-  if (last) {
-    compare(JSON.parse(git('show', `${last}:public.json`)), api, RELEASE.version);
-    console.log('Compatible with', last);
-  } else {
-    console.log('No published baseline yet. Compatibility checks start with 0.1.1.');
+function isNewInput(key: string, before: Surface): boolean {
+  return key.includes('.') && !before.mcp[key];
+}
+
+function includesAll(list: string, wanted: string, separator: string): boolean {
+  const present = list.split(separator);
+  return wanted.split(separator).every((word) => present.includes(word));
+}
+
+/** The changes to a value that no user can notice as a loss. */
+function mayChange(section: Section, value: string, next?: string): boolean {
+  switch (section) {
+    case Section.MCP:
+      return next === `${value}?`;
+    case Section.JSON:
+      return value.endsWith('?') && next === value.slice(0, -1);
+    case Section.FLAGS:
+      return next !== undefined && isWiderFlag(value, next);
+    case Section.LIMITS:
+    case Section.CHOICES:
+      return true; // Compared above, where only a tighter input fails.
+    case Section.LEMMAS:
+    case Section.TACTICS:
+    case Section.UNVERSIONED:
+    case Section.ALIASES:
+    case Section.MODULES:
+    case Section.COMMANDS:
+    case Section.EXITS:
+    case Section.EXPORTS:
+    case Section.DEFINITIONS:
+      return false;
   }
-  const entries = (surface: Surface) =>
-    Object.values(surface).reduce((n, fields) => n + Object.keys(fields).length, 0);
-  record('public', {
-    total: entries(snapshot),
-    passed: entries(api),
-    note: last ? `public.json and ${last}` : 'public.json, no published baseline',
-  });
+}
+
+function isWiderFlag(value: string, next: string): boolean {
+  const [flag, ...scopes] = value.split(' ');
+  const [nextFlag, ...nextScopes] = next.split(' ');
+  if (flag !== nextFlag) return false;
+  return nextScopes.includes(Scope.ANYWHERE) || scopes.every((scope) => nextScopes.includes(scope));
+}
+
+/** An alias stays for the minor line that introduced it and for one full line after that. */
+function isRetired(since: string | undefined, version: string): boolean {
+  if (!since || !version.endsWith('.0')) return false;
+  const lastLine = minor(since) + (since.endsWith('.0') ? 0 : 1);
+  return minor(version) > lastLine;
+}
+
+function minor(version: string): number {
+  return Number(version.split('.')[1]);
 }
 
 if (import.meta.main) {

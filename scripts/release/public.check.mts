@@ -12,7 +12,7 @@ import { createSearch } from '../../cli/search/search.mts';
 import { createShow } from '../../cli/show/show.mts';
 import { checkLibrary } from '../checks/antt.mts';
 import { slug, writeSite } from '../index/site.mts';
-import { aliases, compare, surface } from './public.mts';
+import { checkRenames, compare, surface, writeRenames } from './public.mts';
 
 test('an old import, implicit argument, hint, ruleset, search and address survive a rename', (t) => {
   const saved = RENAMES.splice(0);
@@ -37,7 +37,7 @@ test('an old import, implicit argument, hint, ruleset, search and address surviv
   write('src/Former.antt', '');
   const before = surface([{ ...card, id: old, name: 'earlier' }], dir);
   RENAMES.push({ old, new: card.id, version: '0.2.0' });
-  aliases(dir, true);
+  writeRenames(dir);
   const after = surface([card], dir);
   compare(before, after, '0.2.0');
   assert.throws(() => compare(before, { ...after, lemmas: { [old]: 'changed' } }, '0.2.0'));
@@ -125,11 +125,11 @@ test('only a usable Powers re-export preserves the external import', (t) => {
     version: '0.1.2',
   });
   writeFileSync(path, `{-\n${line}\n-}\n`);
-  assert.throws(() => aliases(dir), /antt check/);
-  aliases(dir, true);
+  assert.throws(() => checkRenames(dir), /antt check/);
+  writeRenames(dir);
   const active = `${line} -- explanation\n`;
   writeFileSync(path, active);
-  aliases(dir);
-  aliases(dir, true);
+  checkRenames(dir);
+  writeRenames(dir);
   assert.equal(readFileSync(path, 'utf8'), active);
 });
