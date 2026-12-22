@@ -173,6 +173,12 @@ export function compare(before: Surface, after: Surface, version: string) {
     if (section === "limits" || section === "choices") continue;
     for (const [key, value] of Object.entries(before[section])) {
       if (section === "mcp" && after.mcp[key] === value + "?") continue;
+      if (section === "json" && value.endsWith("?") && after.json[key] === value.slice(0, -1)) continue;
+      if (section === "flags" && after.flags[key]) {
+        const [action, ...scope] = value.split(" ");
+        const [next, ...contexts] = after.flags[key].split(" ");
+        if (action === next && (contexts.includes("*") || scope.every(s => contexts.includes(s)))) continue;
+      }
       const since = before.aliases[key];
       if (["lemmas", "aliases", "definitions", "exports"].includes(section) && since && !after.lemmas[key] &&
           version.endsWith(".0") && minor(version) > minor(since) + Number(!since.endsWith(".0"))) continue;

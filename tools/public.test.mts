@@ -59,3 +59,15 @@ test("removing projects and opening restricted statements leave the contract int
   for (const c of cards) c.statement ??= "released";
   compare(before, surface(cards), "0.1.2");
 });
+
+test("flags can gain contexts and optional output can become guaranteed", () => {
+  const api = surface(readIndex());
+  const flags = (value: string) => ({ ...api, flags: { ...api.flags, "--json": value } });
+  const requires = (type: string) => ({ ...api, json: { ...api.json, "show.requires": type } });
+  compare(api, flags("json setup show find"), "0.1.2");
+  compare(api, requires("string"), "0.1.2");
+  assert.throws(() => compare(api, flags("json setup show"), "0.1.2"));
+  assert.throws(() => compare(api, flags("mode find show"), "0.1.2"));
+  assert.throws(() => compare(requires("string"), api, "0.1.2"));
+  assert.throws(() => compare(api, requires("number"), "0.1.2"));
+});
