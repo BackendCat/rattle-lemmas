@@ -11,6 +11,8 @@ concurrency: harvest
 jobs:
   scan:
     if: github.ref == 'refs/heads/main' && github.repository == 'BackendCat/rattle-lemmas'
+    env:
+      CHECKPOINT: harvest-v2-${{ github.run_id }}-${{ github.run_attempt }}
     outputs:
       head: ${{ steps.previous.outputs.head }}
       proposal: ${{ steps.proposal.outputs.artifact-id }}
@@ -23,9 +25,10 @@ jobs:
       - uses: ./.github/actions/setup
       - uses: actions/cache/restore@v6
         id: backlog
+        continue-on-error: true
         with:
           path: .cache/harvest.json
-          key: harvest-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          key: ${{ env.CHECKPOINT }}
           restore-keys: |
             harvest-v2-
             harvest-v1-
@@ -58,15 +61,16 @@ jobs:
       - name: Retain the validated checkpoint
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ${{ steps.backlog.outputs.cache-primary-key }}
+          name: ${{ env.CHECKPOINT }}
           path: .cache/harvest.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
       - uses: actions/cache/save@v6
+        continue-on-error: true
         with:
           path: .cache/harvest.json
-          key: ${{ steps.backlog.outputs.cache-primary-key }}
+          key: ${{ env.CHECKPOINT }}
       - name: Refresh counts for queue and backlog changes
         id: queue
         run: |

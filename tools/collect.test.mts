@@ -3,17 +3,22 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { cpSync, mkdtempSync, rmSync, symlinkSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import test from "node:test";
+import test, { type TestContext } from "node:test";
 import { readJson, root } from "./paths.mts";
 import { initial } from "./state.mts";
 
-test("a missing HEAD completes with pending reads while discovery errors stop the harvest", t => {
+function fixture(t: TestContext) {
   const cwd = mkdtempSync(join(tmpdir(), "harvest-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
-  for (const path of ["package.json", "tools", "data", "docs", "LICENSE"]) {
+  for (const path of ["package.json", "tools", "data", "docs", "LICENSE", "UPSTREAM"]) {
     cpSync(join(root, path), join(cwd, path), { recursive: true });
   }
   for (const path of ["index", "node_modules"]) symlinkSync(join(root, path), join(cwd, path), "dir");
+  return cwd;
+}
+
+test("a missing HEAD completes with pending reads while discovery errors stop the harvest", t => {
+  const cwd = fixture(t);
   mkdirSync(join(cwd, ".cache"));
   writeFileSync(join(cwd, "UPSTREAM"), execFileSync("git", ["rev-parse", "HEAD"], { cwd: root }));
   const state = initial();
@@ -48,4 +53,37 @@ test("a missing HEAD completes with pending reads while discovery errors stop th
   const invalid = run();
   assert.notEqual(invalid.status, 0);
   assert.match(invalid.stderr, /ZodError/);
+});
+
+test("cache eviction and a corrupt latest run both recover the preceding main workflow checkpoint", t => {
+  const cwd = fixture(t);
+  const state = { ...initial(), pending: [{ repo: "a/missing", pushed: "2026-12-19T00:00:00Z" }] };
+  writeFileSync(join(cwd, "good.json"), JSON.stringify(state));
+  writeFileSync(join(cwd, "gh"), `#!/bin/sh
+    case "$1 $2" in
+      'api repos/test/repo/actions/artifacts?per_page=100')
+        printf '40\\t4\\tharvest-v2-4-1\\n60\\t6\\tharvest-v2-6-1\\n50\\t5\\tharvest-v2-5-1\\n' ;;
+      'api repos/test/repo/actions/runs/6') echo .github/workflows/other.yml ;;
+      'api repos/test/repo/actions/runs/'*) echo .github/workflows/harvest.yml ;;
+      'run download')
+        test "$4" = --name && test "$5" = "harvest-v2-$3-1" && test "$6" = --dir || exit 1
+        case "$3" in
+          4) cat good.json > "$7/harvest.json" ;;
+          5) echo '{}' > "$7/harvest.json" ;;
+          *) exit 1 ;;
+        esac ;;
+      *) exit 1 ;;
+    esac
+  `, { mode: 0o755 });
+  const cache = join(cwd, ".cache/harvest.json");
+  for (const corrupt of [false, true]) {
+    if (corrupt) writeFileSync(cache, "{");
+    const result = spawnSync(process.execPath, ["--import", "tsx", "tools/restore.mts"], {
+      cwd, encoding: "utf8", env: { PATH: cwd + ":/usr/bin", GITHUB_REPOSITORY: "test/repo", CACHE_KEY: "harvest-v2-6-1" },
+    });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stderr.includes("Actions cache"), corrupt);
+    assert.match(result.stderr, /harvest-v2-6-1.*\n.*harvest-v2-5-1/);
+    assert.deepEqual(readJson(cache), state);
+  }
 });
