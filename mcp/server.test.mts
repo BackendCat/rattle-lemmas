@@ -70,12 +70,21 @@ test("the stdio server finds, identifies and explains how to import a lemma", as
     "native-extensions": ["nat"],
   });
 
+  for (const id of ["family.1", "std.Path.\u2219-\u2219\u207b\u00b9", "slice.drop_take_swap"]) {
+    for (const args of [{ name: id }, { names: [id] }]) {
+      const found = await call("find_lemma", args);
+      assert.ok(Array.isArray(found.cards));
+      assert.equal(found.cards[0].id, id);
+    }
+  }
   const visible = readAllCards();
   {
     const statement = "(p q : Bool) \u2192 p || q \u2261 true \u2192 (p \u2261 true) \u228e (q \u2261 true)";
     const tacticCli = execFileSync(process.execPath, ["--import", "tsx", "tools/find.mts", "--statement", statement],
       { cwd, encoding: "utf8" });
     const results = await call("find_lemma", { statement });
+    assert.deepEqual(await call("find_lemma", { names: statement.split(" ") }), results);
+    assert.deepEqual(await call("find_lemma", { names: [statement] }), results);
     assert.deepEqual(results.cards, JSON.parse(tacticCli));
     assert.ok(Array.isArray(results.cards));
     const [tactic] = results.cards;

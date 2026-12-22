@@ -4,7 +4,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod/v4";
 import type { Answer, Lemma } from "../tools/card.ts";
-import { maxIdentifier, searchError } from "../tools/input.mts";
+import { createPlanner, maxIdentifier, searchError } from "../tools/input.mts";
 import { readJson, root, upstream as pin } from "../tools/paths.mts";
 import { applicationSummary, createSearch, proofSteps, readIndex, withStatus } from "../tools/query.mts";
 
@@ -20,6 +20,7 @@ const registrySetup = import.meta.url.endsWith(".mjs")
 
 const cards = readIndex();
 const query = createSearch(cards);
+const plan = createPlanner(cards);
 const byId = new Map(cards.map(card => [card.id, card]));
 const copies = new Map(cards.flatMap(card => card.home === "registry" && card.copiedFrom &&
   withStatus(card).status === "accepted" ? [[card.copiedFrom, card] as const] : []));
@@ -115,16 +116,17 @@ const byCard = { id: text.describe("Exact id returned by find_lemma") };
 
 server.registerTool("find_lemma", {
   description: "Before stating and proving a Rattle helper lemma, search for an existing proof. " +
-    "Give the AnTT statement, names it mentions, or a lemma name. Compare up to five candidates including checked tactic lines.",
+    "Give the AnTT statement, names it mentions, or a lemma name or id. Compare up to five candidates including checked tactic lines.",
   inputSchema: {
     statement: text.optional(),
     names: z.array(text.catch("")).optional(),
     name: text.optional(),
   },
 }, input => {
-  const reason = searchError(input);
+  const planned = plan(input);
+  const reason = searchError(planned);
   if (reason) return error(reason);
-  return answer(query({ ...input, names: input.names?.map(n => n.trim()) }));
+  return answer(query(planned));
 });
 
 server.registerTool("lemma", {

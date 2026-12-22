@@ -1,10 +1,12 @@
-import { searchError } from "./input.mts";
 import { parseArgs } from "node:util";
+import { createPlanner, searchError } from "./input.mts";
 import { createSearch, readIndex, type Query } from "./query.mts";
 
-function argumentsForSearch(args: string[]): Query | undefined {
+export function argumentsForSearch(args: string[], plan: ReturnType<typeof createPlanner>): Query | undefined {
   const { values, positionals, tokens } = parseArgs({
-    args, allowPositionals: true, tokens: true,
+    // parseArgs would treat an ASCII arrow or a leading minus as an option.
+    args: args.map(arg => /^-(?:>|[^a-zA-Z-])/.test(arg) ? " " + arg : arg),
+    allowPositionals: true, tokens: true,
     options: {
       name: { type: "string" },
       names: { type: "string", multiple: true },
@@ -16,23 +18,14 @@ function argumentsForSearch(args: string[]): Query | undefined {
   for (const key of ["name", "statement"]) {
     if (tokens.filter(t => t.kind === "option" && t.name === key).length > 1) throw new Error();
   }
-  const name = values.name;
-  let statement = values.statement;
-  const terms = positionals.join(" ");
-  const groups = values.names ?? [];
-  if (/[\u2192\u2261:]|->/.test(terms) && !statement && !name) statement = terms;
-  else groups.push(...positionals);
-  const names = groups.flatMap(group => {
-    if (!group.trim() || group.split(",").some(s => !s.trim())) throw new Error();
-    return group.trim().split(/[,\s]+/);
-  });
-  return { name, statement, names: names.length ? names : undefined };
+  return plan(values, positionals.map(s => s.trim()));
 }
 
 export function runFind(args: string[], command: string) {
-  const usage = "Usage: " + command + " --statement '...' | --names length,take | length take | --name length-take";
+  const usage = "Usage: " + command + " <name-or-id> | length take | 'a = b' | --statement '...' | --names length,take | --name length-take";
   try {
-    const input = argumentsForSearch(args);
+    const cards = readIndex();
+    const input = argumentsForSearch(args, createPlanner(cards));
     if (!input) console.log(usage);
     else {
       const reason = searchError(input);
@@ -40,7 +33,7 @@ export function runFind(args: string[], command: string) {
         console.error(reason);
         throw new Error();
       }
-      const results = createSearch(readIndex())(input);
+      const results = createSearch(cards)(input);
       console.log(JSON.stringify(results.cards.length ? results.cards : results, null, 2));
     }
   } catch {

@@ -1,12 +1,13 @@
 import type { Application, Lemma } from "./card.ts";
 import { fingerprintInput, tokens } from "./syntax.mts";
+import { lookupKeys } from "./input.mts";
 import { normalizeQuery, spelling } from "./spelling.mts";
 import { describe, shortName } from "./shape.mts";
 
 export interface Query {
-  statement?: string;
-  names?: string[];
-  name?: string;
+  statement?: string | undefined;
+  names?: string[] | undefined;
+  name?: string | undefined;
   fingerprint?: string;
 }
 
@@ -42,10 +43,7 @@ function prepare(known: ReadonlySet<string>, declaration: Lemma, application?: A
   const names = new Set(card.names.filter(lexical).map(shortName));
   const operators = shape?.conclusion.split(" ").filter(w => /^[\p{Sm}&|]+$/u.test(w));
   const qualified = "module" in card ? card.module + "." + card.name : card.name;
-  // An application cites its target. It does not declare the target's name.
-  const route = "proof" in card ? undefined : card.publicRoute;
-  const alias = route && route.module + "." + route.name;
-  return { card, declaration, application, shape, operators, names, qualified, alias, route };
+  return { card, declaration, application, shape, operators, names, qualified };
 }
 
 function overlap(wanted: Set<string>, found: Set<string>): number {
@@ -92,7 +90,7 @@ const criteria: Criterion[] = [
   {
     name: "exact name",
     why: "An explicit name, alias or id should beat a substring.",
-    score: c => Number(c.exactName),
+    score: c => c.name && c.entry.declaration.name === c.name ? 2 : Number(c.exactName),
   },
   {
     name: "statement shape",
@@ -173,6 +171,40 @@ function summary(card: Hit) {
   };
 }
 
+// One insertion, deletion, replacement or adjacent transposition.
+function near(a: string, b: string) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  if (a.length > b.length) return a.slice(i + 1) === b.slice(i);
+  if (b.length > a.length) return b.slice(i + 1) === a.slice(i);
+  return a.slice(i + 1) === b.slice(i + 1) ||
+    (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+}
+
+function noMatch(input: Query, byName: ReadonlyMap<string, unknown>, byId: ReadonlyMap<string, Lemma>) {
+  const prefix = "No confident match. ";
+  const term = input.name?.trim() ?? (input.names?.length === 1 ? input.names[0] : undefined);
+  const text = input.statement ?? term;
+  if (text && !/[\p{L}\p{N}]/u.test(text)) {
+    return prefix + "Include the operands in a full goal or search for a definition. An operator alone is weak evidence.";
+  }
+  if (input.statement) {
+    return prefix + "Try a goal with typed binders and spaces around operators, or search by definition names.";
+  }
+  if (!term) return prefix + "Try fewer definition names or paste the AnTT goal instead of a sentence.";
+  const fold = (value: string) => value.toLowerCase().replaceAll("-", "_");
+  const wanted = fold(term);
+  let suggestion;
+  for (const key of [...byName.keys(), ...byId.keys()]) {
+    const candidate = fold(key);
+    if (candidate === wanted) return prefix + "Try the lemma name or id " + key + ".";
+    if (!suggestion && wanted.length >= 4 && near(wanted, candidate)) suggestion = key;
+  }
+  if (suggestion) return prefix + "Did you mean " + suggestion + "? Try that name or id.";
+  return prefix + "Check the spelling, try a shorter lemma name with --name (MCP name), or paste the AnTT goal.";
+}
+
 type Sha256 = (input: string) => string;
 
 function ranker(cards: Lemma[], sha256: Sha256) {
@@ -183,9 +215,23 @@ function ranker(cards: Lemma[], sha256: Sha256) {
   const entries = declarations.flatMap(card =>
     [prepare(known, card), ...goals(card).map(goal => prepare(known, card, goal))]);
 
+  const byId = new Map(cards.map(card => [card.id, card]));
+  const byName = new Map<string, typeof entries>();
+  for (const entry of entries) {
+    for (const key of lookupKeys(entry.card)) {
+      const matches = byName.get(key);
+      if (matches) matches.push(entry);
+      else byName.set(key, [entry]);
+    }
+  }
+
   return function query(input: Query) {
     const term = input.name?.trim();
-    const name = term && lexical(term) ? term : undefined;
+    // Evidence records can be addressed directly without entering goal rankings.
+    const record = term && byId.get(term);
+    if (record) return { cards: [{ ...withStatus(record), kind: "exact" as const, score: 1 }] };
+    const matches = term ? byName.get(term) : undefined;
+    const name = term && (matches || lexical(term)) ? term : undefined;
     const statement = input.statement && normalizeQuery(input.statement);
     const shape = statement ? describe(statement, known) : undefined;
     const hash = input.fingerprint ?? (statement && sha256(fingerprintInput(statement, input.names?.map(spelling))));
@@ -194,10 +240,9 @@ function ranker(cards: Lemma[], sha256: Sha256) {
     const ranked = [];
     const weak = [];
     const operators = new Set(shape?.conclusion.split(" ").filter(w => /^[\p{Sm}&|]+$/u.test(w)));
-    for (const entry of entries) {
+    for (const entry of matches ?? entries) {
       const { card, qualified, shape: candidate } = entry;
-      const exactName = !!name && (name === card.name || name === qualified || name === card.id ||
-        name === entry.alias || name === entry.route?.name);
+      const exactName = !!matches;
       if (name && !exactName && !qualified.toLowerCase().includes(name.toLowerCase())) continue;
       const exact = hash === card.fingerprint;
       const found = shape && !input.names && candidate ? candidate.names : entry.names;
@@ -230,7 +275,7 @@ function ranker(cards: Lemma[], sha256: Sha256) {
       if (hits.size === 5) break;
     }
     return ranked.length ? { cards: [...hits.values()] } : {
-      cards: [], closest: [...hits.values()], message: "No confident match. Try names from the goal or prove it locally.",
+      cards: [], closest: [...hits.values()], message: noMatch(input, byName, byId),
     };
   };
 }
