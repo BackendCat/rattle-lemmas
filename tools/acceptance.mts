@@ -17,6 +17,7 @@ const criteria = [
   ["statements", "Public upstream statements match declarations", build],
   ["registry", "Library statements match checked declarations", build],
   ["references", "Public statements list exactly the definitions resolved by AnTT", build],
+  ["aliases", "Indexed public aliases agree with AnTT exports, including the generated Prelude", build],
   ["lookups", "Qualified and short definition queries return genuine matches", tests],
   ["complete", "Complete definition matches rank before partial matches", tests],
   ["absence", "Absence advice agrees with definitions and visible statements and examples", tests],

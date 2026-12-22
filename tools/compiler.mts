@@ -32,6 +32,7 @@ function inspect(directory: string, projects: Inventory["projects"]) {
   prepareSpecs(specs, checkout);
   const roots = new Map(projects.map(p => [p.name, join(checkout, p.mounts![p.name])]));
   roots.set("Rattle", specs);
+  roots.set("RattleGenerated", join(checkout, "rattle/logic/generated"));
   roots.set("rattle_lemmas", root);
   const cache = join(directory, "cache");
   const bin = join(checkout, "antt/target/release/antt");
@@ -179,7 +180,30 @@ export function withCompiler(inventory: Inventory, registry: Registry[], write: 
     }
     write();
     checkIndex(compiler, exports, expected);
+    return exports;
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
+}
+
+// Compare the file supplied to CI, before regeneration can repair it.
+// Derive both the target and the set of required aliases from AnTT.
+export function checkAliases(bindings: Map<string, string>, aliases: Record<string, string>) {
+  const origins = new Map<string, string>();
+  for (const [name, target] of bindings) {
+    origins.set(name.replaceAll("\u25cc", ""), target.replaceAll("\u25cc", ""));
+  }
+  assert.equal(origins.get("RattleGenerated.Prelude.length"), "native.List.length");
+  const cards = readIndex();
+  const uses = cards.flatMap(card => [card, ...("applications" in card ? card.applications ?? [] : [])])
+    .flatMap(card => card.uses ?? card.names);
+  const used = new Set(uses.map(name => origins.get(name) ?? name));
+  let total = 0;
+  for (const [name, target] of origins) {
+    if (name === target) continue;
+    if (!used.has(target) && !name.startsWith("RattleGenerated.Prelude.") && !Object.hasOwn(aliases, name)) continue;
+    assert.equal(aliases[name], target, name);
+    total++;
+  }
+  record("aliases", { total, passed: total });
 }

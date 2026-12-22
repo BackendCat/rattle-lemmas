@@ -89,7 +89,7 @@ export function writeIndex(inventory: ReturnType<typeof indexUpstream>, families
   }
   const areas = groupByArea(cards);
   const directory = join(root, "index");
-  withCompiler(inventory, registry, () => writeAreas(directory, areas));
+  const bindings = withCompiler(inventory, registry, () => writeAreas(directory, areas));
   const setup = Object.fromEntries(projects.map(({ name, ...config }) => [name, config]));
   // Follow chains once at build time. Keep only aliases of definitions
   // that occur in an indexed statement, including checked applications.
@@ -103,7 +103,7 @@ export function writeIndex(inventory: ReturnType<typeof indexUpstream>, families
   };
   const used = new Set([...cards, ...answers].flatMap(c => (c.uses ?? c.names).map(origin)));
   const aliases = Object.fromEntries(Object.keys(reexports).map(key => [key, origin(key)])
-    .filter(([key, value]) => key !== value && used.has(value)));
+    .filter(([key, value]) => key !== value && (used.has(value) || key.startsWith("RattleGenerated.Prelude."))));
   writeFileSync(join(directory, "reexports.json"), JSON.stringify(aliases, null, 2) + "\n");
   writeFileSync(join(directory, "projects.json"), JSON.stringify(setup, null, 2) + "\n");
   writeFileSync(join(directory, "LEMMAS.md"), markdown(areas));
@@ -111,6 +111,7 @@ export function writeIndex(inventory: ReturnType<typeof indexUpstream>, families
   console.log(declarations.length, "upstream lemmas,", imports, "importable,",
     declarations.length - imports, "hidden,", families.length, "ecosystem families,", registry.length, "checked registry lemmas,",
     answers.length, "checked proof lines");
+  return bindings;
 }
 
 export function writeAreas(directory: string, areas: [string, Lemma[]][]) {

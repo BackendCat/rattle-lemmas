@@ -441,13 +441,20 @@ elaborator choices. Setup checks the vendored tree against a fresh
 extraction and compares each generated SeekFrom constructor with the
 pinned enum, following the source symlink.
 
+CI reads the saved alias file before rebuilding the index. For each public
+re-export of a used definition, it checks the saved target against AnTT's
+export table, including the real RattleGenerated project. It checks all
+aliases from RattleGenerated.Prelude even when no card uses them.
+
 The definition search test inverts all visible `uses` lists, including
 re-export spellings. It checks each distinct short and qualified query
 for a nonempty answer and validates every hit. Spellings with no letter
 in the final component are listed in the test log and checked for operator
-guidance. The advice sample pairs each searchable term with an unknown
-and with another term. It checks which terms are absent from the hits
-actually shown, even when the type uses a shorter spelling.
+guidance. Distinct pairs and triples from the start of each list test that
+matches using every requested definition precede partial matches.
+The advice sample pairs each searchable term with an unknown, a neighbour,
+zero, one, empty brackets, plus and equality. It checks the resolved
+definitions, visible statements and examples for each word.
 
 Each visible id must rank first. A name must return that name first,
 including when several modules share it. A resolved family keeps its id

@@ -13,5 +13,5 @@ const { cards: declarations } = inventory;
 export const families = indexEcosystem(declarations);
 const registry = indexRegistry(declarations, families);
 const answers = checkedAnswers(declarations, registry);
-writeIndex(inventory, families, registry, answers);
+export const bindings = writeIndex(inventory, families, registry, answers);
 writeCounts();
