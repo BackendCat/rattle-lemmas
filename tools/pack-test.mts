@@ -53,7 +53,8 @@ try {
   mkdirSync(join(root, "dist"), { recursive: true });
   writeFileSync(join(root, "dist/stale.mjs"), "");
   execFileSync("npm", ["pack", "--pack-destination", cwd, "--loglevel=error"], { cwd: root, stdio: "inherit" });
-  const [tarball] = readdirSync(cwd);
+  const archives = readdirSync(cwd).filter(name => name.endsWith(".tgz"));
+  const [tarball] = archives;
   writeFileSync(join(cwd, "package.json"), "{}\n");
   execFileSync("npm", ["install", "--package-lock=true", "--omit=dev", "--no-audit", "--no-fund", "--prefer-offline", join(cwd, tarball)],
     { cwd, stdio: "inherit" });
@@ -195,6 +196,7 @@ try {
   const lock = JSON.parse(readFileSync(join(cwd, "package-lock.json"), "utf8"));
   assert.equal(lock.packages["node_modules/rattle-lemmas"].integrity,
     "sha512-" + createHash("sha512").update(archive).digest("base64"), "archive differs from npm install");
+  record("archive", { total: archives.length, passed: archives.filter(name => name === tarball).length });
   if (process.env.PACK_TEST_OUTPUT) writeFileSync(process.env.PACK_TEST_OUTPUT, archive);
   console.log("Installed CLI and MCP tools passed");
 } finally {
