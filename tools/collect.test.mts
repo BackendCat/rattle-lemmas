@@ -371,3 +371,41 @@ test("MCP hides retired ids and nested applications while keeping their declarat
   const result = await client.callTool({ name: "find_lemma", arguments: { name: "tactic.either" } });
   assert.deepEqual(CallToolResultSchema.parse(result).structuredContent?.cards, []);
 });
+
+test("overlapping searches retain the latest push and cannot clear a failed lookup", t => {
+  const cwd = fixture(t);
+  const repo = "wcygan/rattle";
+  const old = "2026-12-19T00:00:00Z", recent = "2026-12-20T00:00:00Z";
+  const row = { ...tactic, witnesses: [], source: { ...tactic.source, repo } };
+  writeFileSync(join(cwd, "data/queue.json"), JSON.stringify([row]));
+  const cache = join(cwd, ".cache/harvest.json");
+  const state = initial();
+  state.since = old;
+  record(state, { repo, pushed: old }, { commit: "a".repeat(40), files: 0, skipped: [], candidates: [] });
+  writeFileSync(join(cwd, "mock.mjs"), `
+    const pushes = JSON.parse(process.env.PUSHES);
+    globalThis.fetch = async url => {
+      if (url.includes("search/")) {
+        const pushed_at = pushes.shift();
+        const items = pushed_at ? [{ full_name: pushed_at === "${old}" ? "${repo.toUpperCase()}" : "${repo}",
+          private: false, pushed_at }] : [];
+        return Response.json({ items, total_count: items.length, incomplete_results: false });
+      }
+      return new Response(null, { status: 404 });
+    };
+  `);
+  for (const pushes of [[recent, old], [old, recent], [old]]) {
+    state.lookups = pushes.length === 1 ? [repo] : [];
+    writeFileSync(cache, JSON.stringify(state));
+    const run = (...args: string[]) => spawnSync(process.execPath,
+      ["--import", "tsx", "--import", "./mock.mjs", "tools/collect.mts", ...args], { cwd, encoding: "utf8",
+        env: { ...process.env, RATTLE_UPSTREAM: root, GITHUB_TOKEN: "fixture", PUSHES: JSON.stringify(pushes) } });
+    const result = run();
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /Harvest partial/);
+    const saved = readJson<typeof state>(cache);
+    if (pushes.length === 1) assert.deepEqual(saved.lookups, [repo]);
+    else assert.deepEqual(saved.pending.map(p => [p.repo, p.pushed, p.failures]), [[repo, recent, 1]]);
+    assert.match(run("--review-retire", row.fingerprint).stderr, /complete scan/);
+  }
+});

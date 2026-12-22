@@ -102,7 +102,9 @@ export async function discover(since: string, until: string, known: Set<string>,
     if (lookup && (full_name.toLowerCase() !== lookup || pushed_at > until)) throw new Error("Unresolved lookup");
     if (pushed_at < (lookup ? firstPush : since) || pushed_at > until) return;
     const key = validateRepo(full_name).toLowerCase();
-    if (key !== "anthropics/rattle") found.set(key, { repo: full_name, pushed: pushed_at });
+    if (key !== "anthropics/rattle" && pushed_at > (found.get(key)?.pushed ?? "")) {
+      found.set(key, { repo: full_name, pushed: pushed_at });
+    }
   }
   async function search(query: string, first: number, last: number): Promise<void> {
     const range = stamp(first) + ".." + stamp(last);
@@ -125,7 +127,8 @@ export async function discover(since: string, until: string, known: Set<string>,
   const lookups = new Map([...outstanding, ...extra].map(repo => [repo.toLowerCase(), repo]));
   for (const repo of lookups.values()) {
     const key = repo.toLowerCase();
-    if (found.has(key)) continue;
+    // A search hit may be stale. Only a direct lookup resolves a prior miss.
+    if (found.has(key) && !outstanding.includes(key)) continue;
     try {
       remember(await (await github("repos/" + repo)).json(), key);
     } catch (error) {

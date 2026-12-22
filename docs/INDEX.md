@@ -177,8 +177,9 @@ GITHUB_TOKEN="$(gh auth token)" npm run harvest
 
 The first search starts at the date in [state.mts](../tools/state.mts).
 Later batches refresh the pushed window with a one-second boundary overlap.
-Fixed-list lookups always start at the original date. Missed lookups stay
-outstanding until read, including a 404 for a known witness. Run discovery
+Overlapping results keep the newest push per repository. Fixed-list
+lookups always start at the original date. Missed lookups stay outstanding
+until a direct read succeeds, including a 404 for a known witness. Run discovery
 again to retry them. A targeted read alone cannot clear a missed lookup.
 Each batch reads up to 300 repositories. Up to 30 places go to older pending
 reads. The least recently attempted eligible retry gets one place.
