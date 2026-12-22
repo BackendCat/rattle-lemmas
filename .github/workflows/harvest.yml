@@ -35,6 +35,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CACHE_KEY: ${{ steps.backlog.outputs.cache-matched-key }}
       - name: Read the open proposal at a fixed revision
+        shell: bash
         id: previous
         env:
           GH_TOKEN: ${{ github.token }}
@@ -132,6 +133,7 @@ jobs:
       - name: Apply the two checked files
         run: cp "$RUNNER_TEMP/proposal/data/"{queue,harvest-summary}.json data/
       - name: Open or update only the compared branch revision
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           EXPECTED: ${{ needs.scan.outputs.head }}
