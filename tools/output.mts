@@ -5,7 +5,11 @@ import type { Hit, Query } from "./rank.mts";
 
 export interface Release { version: string; rattle: string }
 
-export function example({ name, statement, parameters, imports, unfold, proof }: Answer) {
+export function example(card: Answer) {
+  const { statement, parameters, imports, unfold, proof } = card;
+  const imported = new Set(imports.flatMap(line => line.split(/[, ]+/)));
+  let name = card.name;
+  while (imported.has(name)) name += "-example";
   const type = statement.replace(/^(\{[^ :{}]+\}) \u2192 /, "$1 : ");
   return [...imports, "", name + (type === statement ? " : " : " ") + type,
     ...(unfold ? ["unfolding " + unfold] : []), [name, ...parameters, "=", proof].join(" ")].join("\n");

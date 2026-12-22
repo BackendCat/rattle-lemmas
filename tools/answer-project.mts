@@ -1,6 +1,7 @@
 import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { harvest } from "./harvest.mts";
 import { checkLibrary } from "./check.mts";
 import { checkout, readJson, root } from "./paths.mts";
 
@@ -41,8 +42,8 @@ export function checkAnswers(modules: Map<string, string>, registry: boolean, li
     writeFileSync(join(directory, "src/Lib.antt"), names.map(name => "pub mod " + name + "\n").join(""));
     for (const [name, text] of modules) writeFileSync(join(directory, "src", name + ".antt"), text);
     const declared = checkLibrary(directory);
-    for (const name of names) {
-      if (!declared["Scratch." + name]?.includes("probe")) throw new Error("Missing checked goal " + name);
+    for (const [name, text] of modules) {
+      if (!declared["Scratch." + name]?.includes(harvest(text)[0].name)) throw new Error("Missing checked goal " + name);
     }
   } finally {
     rmSync(directory, { recursive: true, force: true });

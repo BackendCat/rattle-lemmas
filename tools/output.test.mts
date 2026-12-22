@@ -14,3 +14,8 @@ test("adding a stored field cannot extend either public response", () => {
     assert.deepEqual(find.results[0].examples, show.examples);
   }
 });
+
+test("a pasted example may use a lemma whose name matches the original goal", () => {
+  const show = createShow(readIndex())("std.List.map-append")!;
+  assert.ok(show.examples.some(text => text.includes("map-append-example :") && text.endsWith("grind (map-append)")));
+});

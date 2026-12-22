@@ -1,3 +1,4 @@
+import { example } from "./output.mts";
 import { renamed } from "./renames.mts";
 import { reviewedAnswers } from "./review.mts";
 import { checkAnswers } from "./answer-project.mts";
@@ -107,14 +108,9 @@ export function answerCard(row: Queued, targets: Map<string, Registry | Upstream
 }
 
 export function scratchModule(card: Answer) {
-  const { imports, statement, parameters, proof, unfold } = card;
-  // Harvest puts implicit universe parameters before the first arrow.
-  const type = statement.replace(/^(\{[^ :{}]+\}) \u2192 /, "$1 : ");
-  const header = "pub probe " + (type === statement ? ": " : "") + type;
-  const body = ["probe", ...parameters, "=", proof].join(" ");
-  const text = [...imports, header, ...(unfold ? ["unfolding " + unfold] : []), body, ""].join("\n");
+  const text = example(card) + "\n";
   const heads = harvest(text);
-  if (heads.length !== 1 || heads[0].statement !== statement) throw new Error("Changed probe for " + card.name);
+  if (heads.length !== 1 || heads[0].statement !== card.statement) throw new Error("Changed probe for " + card.name);
   return text;
 }
 
