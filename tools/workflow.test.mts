@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { writeRecords } from "./jsonl.mts";
 import { root } from "./paths.mts";
 
 const harvest = readFileSync(join(root, ".github/workflows/harvest.yml"), "utf8");
@@ -92,4 +93,37 @@ test("a concurrent reopen or changed PR head or base requires reconciliation aft
     assert.match(result.stdout, /Reconcile/);
     assert.doesNotMatch(result.stderr, /PATCH|pr close/);
   }
+});
+
+test("the scan, artifact and writer carry the same JSONL queue through Bash", t => {
+  const cwd = mkdtempSync(join(tmpdir(), "runner temp-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const git = (...args: string[]) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
+  const bash = (script: string) => execFileSync("/bin/bash", ["-eo", "pipefail", "-c", script], {
+    cwd, encoding: "utf8", env: { PATH: process.env.PATH, RUNNER_TEMP: cwd, GITHUB_OUTPUT: join(cwd, "output") },
+  });
+  const files = ["harvest-summary.json", "harvest-witnesses.json", "queue.jsonl", "review-retirements.json"];
+  git("init", "--quiet", "--initial-branch=fixture");
+  mkdirSync(join(cwd, "data"));
+  for (const file of files) writeFileSync(join(cwd, "data", file), "");
+  git("add", "data");
+  const tree = git("write-tree");
+  const queue = join(cwd, "data/queue.jsonl");
+  writeRecords(queue, [{ fingerprint: "new" }]);
+  const [gate, stage] = harvest.split("run: |\n").slice(1, 3).map(step => step.split("\n      - ")[0]);
+  const filter = harvest.match(/run: (git diff --exit-code .*)/)![1];
+  // Use a local Git tree in place of the runner's checkout commit.
+  bash('npm() { :; }\nnpx() { :; }\n' + gate.replace("HEAD", tree));
+  assert.equal(readFileSync(join(cwd, "output"), "utf8"), "changed=true\n");
+  bash(filter.replace("HEAD", tree));
+  bash('npx() { echo review; }\n' + stage);
+  const proposal = join(cwd, "proposal/data");
+  assert.deepEqual(readdirSync(proposal).sort(), files);
+  const uploaded = [...harvest.matchAll(/runner.temp }}\/proposal\/data\/(\S+)/g)].map(m => m[1]);
+  assert.deepEqual(uploaded.sort(), files);
+  rmSync(join(cwd, "data"), { recursive: true });
+  mkdirSync(join(cwd, "data"));
+  bash(writer.match(/^ +cp .*\n +git add .*/m)![0]);
+  assert.deepEqual(readFileSync(queue), readFileSync(join(proposal, "queue.jsonl")));
+  assert.equal(git("diff", "--cached", "--name-only", tree), "data/queue.jsonl");
 });
