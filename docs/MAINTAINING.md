@@ -372,6 +372,8 @@ successful Release check before approving any deployment.
    `{ old: "rattle_lemmas.Old.first", new: "rattle_lemmas.New.second", version: "0.2.0" }`.
    Point any earlier aliases directly at the new definition. Update the
    proof's reviewed mapping if it uses a name in `tools/registry.mts`.
+   Move `cards/<old>.json` to `cards/<new>.json` before regenerating.
+   Update any earlier re-export lines to use the final destination.
 3. Run the [regeneration commands](#keeping-the-library-current). The
    card writer adds `pub from rattle_lemmas.New use second as first` to
    the old module. This re-export preserves implicit arguments, grind
@@ -383,7 +385,8 @@ successful Release check before approving any deployment.
    CI compares with the last release. The first baseline is 0.1.1.
 5. To retire the name after a full minor release as an alias, remove both
    the entry and re-export in a minor release and repeat the checks.
-   Follow the [compatibility policy](USING.md#compatibility).
+   Keep historical review targets resolvable in `tools/answers.mts`
+   without editing the queue or its proofs. Follow the [compatibility policy](USING.md#compatibility).
 
 ### Prepare a version
 

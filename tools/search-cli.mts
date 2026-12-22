@@ -8,12 +8,14 @@ export const commands = {
   show: "<id>       imports, project settings, examples and sources",
   setup: "<path>    link the library to your Rattle checkout",
   mcp: "            start the MCP server on stdio",
+  help: "           show this help",
 };
 export const flags = {
   "--as": "goal|name|uses   how to read the query, if the guess is wrong (find)",
   "--json": "               print JSON (find, show)",
   "--generated": "<path>    core specs of a generated Rattle project (setup)",
-  "--help": "", "--version": "",
+  "--help": "               show this help", "-h": "                   show this help",
+  "--version": "            print the package version and Rattle revision",
 };
 export const exits = ["found", "nothing found", "wrong input", "cannot run"];
 const title = "rattle-lemmas " + release.version + " (Rattle " + release.rattle.slice(0, 7) + ")";

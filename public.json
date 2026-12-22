@@ -9,7 +9,19 @@
     "rattle_lemmas.Nat": "present",
     "rattle_lemmas.Powers": "present",
     "rattle_lemmas.Slice": "present",
-    "rattle_lemmas.Vendor": "present"
+    "rattle_lemmas.Vendor": "present",
+    "rattle_lemmas.Vendor.Rattle": "present",
+    "rattle_lemmas.Vendor.Rattle.core": "present",
+    "rattle_lemmas.Vendor.Rattle.core.specs": "present",
+    "rattle_lemmas.Vendor.Rattle.core.specs.Numbers": "present",
+    "rattle_lemmas.Vendor.Rattle.core.specs.Numbers.Bits": "present",
+    "rattle_lemmas.Vendor.Rattle.core.specs.Numbers.Decimal": "present",
+    "rattle_lemmas.Vendor.Rattle.core.specs.Text": "present",
+    "rattle_lemmas.Vendor.Rattle.core.specs.Text.Utf8": "present",
+    "rattle_lemmas.Vendor.Rattle.core.specs.Traits": "present",
+    "rattle_lemmas.Vendor.Rattle.core.specs.Traits.Cmp": "present",
+    "rattle_lemmas.Vendor.RattleGenerated": "present",
+    "rattle_lemmas.Vendor.RattleGenerated.Prelude": "present"
   },
   "lemmas": {
     "rattle_lemmas.Bits.bit-test": "(n t : ℕ) → bit_and (n / 2 ^ t) 1 ≡ cond (test_bit n t) 1 0",
@@ -72,13 +84,15 @@
     "find": "present",
     "show": "present",
     "setup": "present",
-    "mcp": "present"
+    "mcp": "present",
+    "help": "present"
   },
   "flags": {
     "--as": "present",
     "--json": "present",
     "--generated": "present",
     "--help": "present",
+    "-h": "present",
     "--version": "present"
   },
   "exits": {
