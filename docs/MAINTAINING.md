@@ -124,8 +124,9 @@ library.
    these proofs against the witnessed statements.
 4. Regenerate and check as [above](#keeping-the-library-current). CI
    checks the retained aliases together without a cache. This separate
-   audit permits `Prim.Axiom.lem` for the classical reals. It leaves the
-   proof-line status unchanged. The installed package test also checks
+   audit permits `Prim.Axiom.lem` and `Prim.Axiom.ac` for the classical
+   reals. Each probe must stay within its own project's axioms.
+   The proof-line status stays unchanged. The installed test checks
    every printed import and example in its own module with the project
    from `show`. Review the std crate's SeekFrom extraction in setup
    against `rattle/reference/mounts/generate.sh` on a pin change.
@@ -385,19 +386,79 @@ The site builder can read
 `redirects.json` beside `api/` for old and new slugs. Keep search and
 browse assets outside `api/`.
 
+## Release criteria
+
+`npm run ci` prints these results from a fresh run. Each check must report
+a positive total and pass every item. CI fails if a result is missing,
+reported twice or different from this table. After an intentional change,
+run `npx tsx tools/acceptance.mts --write` to run the checks and refresh
+both tables. Review and commit the changes before running CI again.
+
+| Promise | Total | Passed | Command |
+| --- | ---: | ---: | --- |
+| Printed imports accepted by AnTT | 3958 | 3958 | `npm run pack-test` |
+| Examples accepted by AnTT | 216 | 216 | `npm run pack-test` |
+| Family applications accepted by AnTT | 99 | 99 | `npm run pack-test` |
+| Public upstream statements match declarations (9 checked in defining scope) | 3611 | 3611 | `npx tsx tools/ci.mts` |
+| Library statements match checked declarations | 54 | 54 | `npx tsx tools/ci.mts` |
+| Visible ids and names rank first | 11294 | 11294 | `npm test` |
+| Pinned source lines declare the name with a reviewed licence | 10887 | 10887 | `npx tsx tools/ci.mts` |
+| CLI text, JSON and MCP agree for find and show by id | 11294 | 11294 | `npm run pack-test` |
+| Printed directions work for every answer kind | 36 | 36 | `npm run pack-test` |
+| Commands from README, USING and the skill (sample of 23) | 23 | 23 | `npm run pack-test` |
+| Ids, names, commands, flags, exits and fields are compatible (public.json, no published baseline) | 631 | 631 | `npx tsx tools/ci.mts` |
+| Installed archive matches the release candidate | 1 | 1 | `npm run pack-test` |
+| Release commands pass only the tested archive to npm | 2 | 2 | `npm test` |
+
+Each printed import, example and application gets its own consumer.
+For upstream types, AnTT checks a definition with the displayed type
+and the public name as its body. Some types mention private abbreviations
+that AnTT reports as out of scope. [The audit](../tools/audit-consumers.mts)
+lists each id and missing name in `privateSupport`. It checks those aliases
+in copies of the defining modules and tests their public imports separately.
+A new failure blocks CI. Library cards must match the declarations in the
+checked library. Pinned links use the resolved Git blob and declaration
+line, with an Apache header or a reviewed third-party licence.
+
+Each visible id must rank first. A name must return that name first,
+including when several modules share it. A resolved family keeps its id
+as evidence. For every id, the installed CLI and a single MCP session
+must agree on both commands. The check compares the complete JSON and
+the facts shown in text, including setup, files and primary sources.
+
+The literal test groups the installed answers by kind, replacement,
+related proof, statement availability, module header, prerequisites,
+evidence, file alternatives and setup commands. It follows one printed
+answer per group plus fixed miss and recovery cases. The documentation
+sample runs standalone shell examples and inline commands in reading
+order from all three installed guides. It fills `<id>` from a search,
+starts the MCP server and checks AnTT consumers. It excludes Claude client
+registration and the Bazel walkthrough including its `npm ci` prerequisite.
+Those need a client configuration or a separately built Rattle compiler.
+
+The surface count covers entries compared with [public.json](../public.json).
+CI also checks compatibility against the last eligible release when present.
+The archive check compares the tested bytes to the npm install lockfile.
+The release tests exercise the workflow and manual commands with a stand-in
+for npm, including tampered archives.
+
 ## Evaluation
 
 Run `npx tsx tools/eval.mts`. The evaluator resolves the original
 targets by file, line and name. For comparable measurements it counts
 the checked specializations of merged lemmas separately, then also
-reports the actual ranking after grouping by import.
+reports the actual ranking after grouping by import. The [second owner
+queries](../data/holdout.json) also run in ASCII. These are measurements.
+Both CI and the refresh command reject a lower first or top-five rate
+on any set of queries.
 
 | Queries | First | Top five |
 | --- | ---: | ---: |
 | Original statements, separate targets | 87/122 | 117/122 |
 | Original statements, grouped imports | 88/122 | 117/122 |
 | Original definitions and fingerprint only | 0/1 | 0/1 |
-| [Second owner](../data/holdout.json), Unicode or ASCII | 68/89 | 87/89 |
+| Second owner, Unicode | 68/89 | 87/89 |
+| Second owner, ASCII | 68/89 | 87/89 |
 | Second owner with different text | 54/71 | 71/71 |
 | Replay of reviewed examples and promotions, supplying lemma | 219/229 | 229/229 |
 | Replay, exact goal selected | 212/229 | 222/229 |

@@ -45,7 +45,7 @@
     "harvest": "tsx tools/collect.mts",
     "promote": "tsx tools/promote.mts",
     "regenerate": "tsx tools/write-cards.mts && tsx tools/build-index.mts && tsx tools/public.mts && tsx tools/numbers.mts --refresh",
-    "ci": "tsx tools/check-queue.mts && tsc --noEmit && npm test && tsx tools/ci.mts && npm run pack-test || (echo 'For stale generated files, run npm run regenerate' && exit 1)",
+    "ci": "tsx tools/check-queue.mts && tsc --noEmit && tsx tools/acceptance.mts || (echo 'For stale generated files, run npm run regenerate' && exit 1)",
     "pack-test": "tsx tools/pack-test.mts"
   },
   "devDependencies": {

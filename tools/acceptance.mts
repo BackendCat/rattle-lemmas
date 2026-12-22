@@ -1,0 +1,69 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { readJson, root } from "./paths.mts";
+import type { Result } from "./results.mts";
+
+const pack = "npm run pack-test";
+const build = "npx tsx tools/ci.mts";
+const tests = "npm test";
+const criteria = [
+  ["imports", "Printed imports accepted by AnTT", pack],
+  ["examples", "Examples accepted by AnTT", pack],
+  ["applications", "Family applications accepted by AnTT", pack],
+  ["statements", "Public upstream statements match declarations", build],
+  ["registry", "Library statements match checked declarations", build],
+  ["planner", "Visible ids and names rank first", tests],
+  ["sources", "Pinned source lines declare the name with a reviewed licence", build],
+  ["parity", "CLI text, JSON and MCP agree for find and show by id", pack],
+  ["directions", "Printed directions work for every answer kind", pack],
+  ["docs", "Commands from README, USING and the skill", pack],
+  ["public", "Ids, names, commands, flags, exits and fields are compatible", build],
+  ["archive", "Installed archive matches the release candidate", pack],
+  ["release", "Release commands pass only the tested archive to npm", tests],
+];
+
+function table(directory: string) {
+  const lines = ["| Promise | Total | Passed | Command |", "| --- | ---: | ---: | --- |"];
+  for (const [key, promise, command] of criteria) {
+    const { total, passed, note } = readJson<Result>(join(directory, key + ".json"));
+    assert.equal(passed, total, promise);
+    lines.push("| " + promise + (note ? " (" + note + ")" : "") + " | " + total + " | " + passed + " | `" + command + "` |");
+  }
+  return lines.join("\n");
+}
+
+const directory = mkdtempSync(join(tmpdir(), "lemma-results-"));
+try {
+  const env = { ...process.env, LEMMA_RESULTS: directory };
+  for (const [command, ...args] of [["npm", "test"], [process.execPath, "--import", "tsx", "tools/ci.mts"], ["npm", "run", "pack-test"]]) {
+    execFileSync(command, args, { cwd: root, env, stdio: "inherit" });
+  }
+  const { measurements } = await import("./eval.mts");
+  const quality = ["| Queries | First | Top five |", "| --- | ---: | ---: |",
+    ...measurements.map(({ label, first, five, total }) =>
+      "| " + label + " | " + first + "/" + total + " | " + five + "/" + total + " |")].join("\n");
+  const output = table(directory);
+  console.log("\n" + output + "\n\nSearch quality\n\n" + quality);
+  const file = join(root, "docs/MAINTAINING.md");
+  const guide = readFileSync(file, "utf8");
+  const update = guide.replace(/^\| Promise \|[^\n]*(?:\n\|.*)*/m, output)
+    .replace(/^\| Queries \|[^\n]*(?:\n\|.*)*/m, quality);
+  assert.ok(update.includes(output) && update.includes(quality), "Missing release criteria in MAINTAINING.md");
+  for (const { label, first, five, total } of measurements) {
+    const previous = guide.split("\n").find(line => line.startsWith("| " + label + " |"));
+    if (!previous) continue;
+    const rates = [...previous.matchAll(/(\d+)\/(\d+)/g)];
+    assert.equal(rates.length, 2, label);
+    for (const [index, value] of [first, five].entries()) {
+      const [, old, size] = rates[index];
+      assert.ok(value * Number(size) >= Number(old) * total, "Search quality dropped for " + label);
+    }
+  }
+  if (process.argv[2] === "--write") writeFileSync(file, update);
+  else assert.ok(guide === update, "Refresh release criteria with npx tsx tools/acceptance.mts --write");
+} finally {
+  rmSync(directory, { recursive: true, force: true });
+}
