@@ -21,23 +21,31 @@ function fixture(t: TestContext) {
   return cwd;
 }
 
-test("a missing HEAD completes with pending reads while discovery errors stop the harvest", t => {
+test("failed HEAD bodies and fixed-list lookups are isolated, search errors are fatal", t => {
   const cwd = fixture(t);
   const state = initial();
   state.pending = [{ repo: "a/gone", pushed: "2026-12-19T00:00:00Z" }];
   state.seen["a/gone"] = { commit: "a".repeat(40), pushed: "2026-12-18T00:00:00Z",
     files: 0, skipped: [], candidates: [] };
-  writeFileSync(join(cwd, ".cache/harvest.json"), JSON.stringify(state));
+  const cache = join(cwd, ".cache/harvest.json");
+  writeFileSync(cache, JSON.stringify(state));
   writeFileSync(join(cwd, "mock.mjs"), `
-    globalThis.fetch = async url => url.includes("search/") && !process.env.DENY
-      ? Response.json({ items: [], total_count: 0, incomplete_results: false })
-      : new Response(null, { status: 404 });
+    globalThis.fetch = async url => {
+      if (url.includes("search/") && !process.env.DENY)
+        return Response.json({ items: [], total_count: 0, incomplete_results: false });
+      if (url.includes("ari92p/")) return new Response(null, { status: 403 });
+      if (url.includes("/commits/HEAD") || url.includes("bruce3401/"))
+        return new Response(new ReadableStream({start(c) { c.error(new TypeError("terminated")); }}));
+      return new Response(null, { status: 404 });
+    };
   `);
   const run = (deny?: string) => spawnSync(process.execPath,
     ["--import", "tsx", "--import", "./mock.mjs", "tools/collect.mts"], { cwd, encoding: "utf8",
       env: { ...process.env, RATTLE_UPSTREAM: root, GITHUB_TOKEN: "fixture", DENY: deny, HARVEST_PREVIOUS: "" } });
   const result = run();
   assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stderr, /Skipped repository read: a\/gone/);
+  assert.match(result.stdout, /missed lookups 2/);
   assert.deepEqual(readJson(join(cwd, ".cache/harvest-result.json")),
     { outcome: "partial", pending: 1, quarantined: 0 });
   execFileSync(process.execPath, ["--import", "tsx", "tools/numbers.mts", "--refresh"], { cwd });

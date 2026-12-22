@@ -88,6 +88,7 @@ export function stamp(ms: number) {
 }
 
 export async function discover(since: string, until: string) {
+  let missed = 0;
   const found = new Map<string, Push>();
   function remember({ full_name, pushed_at, private: restricted }: Repository) {
     if (restricted !== false || !pushed_at || pushed_at < since || pushed_at > until) return;
@@ -114,10 +115,13 @@ export async function discover(since: string, until: string) {
   for (const query of queries) await search(query, Date.parse(since), Date.parse(until));
   for (const repo of extra) {
     if (found.has(repo.toLowerCase())) continue;
-    const response = await github("repos/" + repo).catch(error => {
-      if (!String(error).includes("HTTP 404")) throw error;
-    });
-    if (response) remember(await response.json());
+    try {
+      remember(await (await github("repos/" + repo)).json());
+    } catch (error) {
+      if (error instanceof ReadFailure && error.message === "GitHub HTTP 404") continue;
+      console.warn("Skipped repository lookup:", repo);
+      missed++;
+    }
   }
-  return [...found.values()];
+  return { pushes: [...found.values()], missed };
 }

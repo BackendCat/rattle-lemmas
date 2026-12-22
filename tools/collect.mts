@@ -5,7 +5,7 @@ import { parseArgs } from "node:util";
 import { group, type Queued } from "./candidates.mts";
 import { validateState } from "./checkpoint.mts";
 import { cloneAndScan, scanTree, type Scan } from "./corpus.mts";
-import { discover, github, ReadFailure, stamp, validateRepo, type Push } from "./github.mts";
+import { discover, github, stamp, validateRepo, type Push } from "./github.mts";
 import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts";
 import { readIndex } from "./query.mts";
 import { answersPath, mergeHarvest, removalsPath, removeReviewed, reviewEvidence, reviewedAnswers } from "./review.mts";
@@ -81,9 +81,10 @@ async function nextBatch() {
   }
   const until = stamp(Date.now());
   const found = await discover(state.since, until);
-  const batch = schedule(state, found, until);
+  const batch = schedule(state, found.pushes, until);
+  if (found.missed) state.discovered = false;
   write(cache, state);
-  console.log("Discovered", found.length, "repos through", until, "pending", state.pending.length);
+  console.log("Discovered", found.pushes.length, "repos through", until, "missed lookups", found.missed);
   return batch;
 }
 
@@ -114,10 +115,9 @@ for (let i = 0; i < batch.length; i += 2) {
   for (const [j, result] of scans.entries()) {
     const push = pair[j];
     if (result.status === "rejected") {
-      if (!(result.reason instanceof ReadFailure)) throw result.reason;
       failedRead(state, push);
       failures.push(push.repo);
-      console.error("Pending retry:", push.repo, result.reason.message.split("\n")[0]);
+      console.error("Skipped repository read:", push.repo);
     } else {
       reads.set(push.repo.toLowerCase(), result.value);
       if (!record(state, push, result.value)) {
