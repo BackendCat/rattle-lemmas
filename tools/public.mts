@@ -1,3 +1,4 @@
+import { record } from "./results.mts";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -214,13 +215,20 @@ export function compare(before: Surface, after: Surface, version: string) {
 
 export function checkPublic() {
   const api = surface(readAllCards());
-  assert.deepEqual(api, readJson(join(root, "public.json")), "Stale public.json. Run npm run regenerate");
+  const snapshot = readJson<Surface>(join(root, "public.json"));
+  assert.deepEqual(api, snapshot, "Stale public.json. Run npm run regenerate");
   const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8" });
   const last = git("tag", "--merged", "HEAD", "--sort=-version:refname").split("\n")
     .find(tag => /^v\d+\.\d+\.\d+$/.test(tag) && tag !== "v0.1.0" && "refs/tags/" + tag !== process.env.GITHUB_REF);
-  if (!last) return console.log("No published baseline yet. Compatibility checks start with 0.1.1.");
-  compare(JSON.parse(git("show", last + ":public.json")), api, release.version);
-  console.log("Compatible with", last);
+  if (last) {
+    compare(JSON.parse(git("show", last + ":public.json")), api, release.version);
+    console.log("Compatible with", last);
+  } else {
+    console.log("No published baseline yet. Compatibility checks start with 0.1.1.");
+  }
+  const entries = (surface: Surface) => Object.values(surface).reduce((n, fields) => n + Object.keys(fields).length, 0);
+  record("public", { total: entries(snapshot), passed: entries(api),
+    note: last ? "public.json and " + last : "public.json, no published baseline" });
 }
 
 if (import.meta.main) writeFileSync(join(root, "public.json"), JSON.stringify(surface(readAllCards()), null, 2) + "\n");
