@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Kind } from '../../cli/catalog/card.mts';
+import { readIndex } from '../../cli/catalog/read-index.mts';
 import { harvest, moduleArgs, moduleParameters, stripComments } from './declarations.mts';
 
 test('extracts multiline signatures and private helpers with source lines', () => {
@@ -18,7 +19,7 @@ test('extracts multiline signatures and private helpers with source lines', () =
   ].join('\n');
   const heads = harvest(stripComments(text));
   assert.deepEqual(
-    heads.map((h) => [h.line, h.name, h.exported]),
+    heads.map((head) => [head.line, head.name, head.exported]),
     [
       [3, 'equal', true],
       [7, 'helper', false],
@@ -59,37 +60,51 @@ test('nested sections apply only the parameters of the defining section', () => 
   assert.equal(heads[0].statement, '(x y : A) → (z : A) → f x y z ≡ g x y z x');
 });
 
-test('the public index prints decision procedures and omits failed section types', async () => {
-  const { readIndex } = await import('../../cli/catalog/read-index.mts');
+test('the public index prints decision procedures and omits failed section types', () => {
   const cards = readIndex('List');
-  const card = cards.find((c) => c.name === 'idx_of-le-length' && c.kind === Kind.RATTLE);
+  const card = cards.find(
+    (shown) => shown.name === 'idx_of-le-length' && shown.kind === Kind.RATTLE,
+  );
   assert.match(card?.statement ?? '', /idx_of dec a l ≤ length l$/);
   assert.ok(
-    !cards.some((c) => 'module' in c && c.module === 'std.List' && c.name === 'sum-append'),
+    !cards.some(
+      (shown) => 'module' in shown && shown.module === 'std.List' && shown.name === 'sum-append',
+    ),
   );
 });
 
-test('public imports instantiate multiline and instance-parameterized modules', async () => {
-  const { readIndex } = await import('../../cli/catalog/read-index.mts');
-  const module = (area: string, name: string) =>
-    readIndex(area).filter((c) => 'module' in c && c.module === name && c.kind === Kind.RATTLE);
-  const cards = module('M', 'std.M.Indexed');
+test('public imports instantiate the parameters of a multiline module header', () => {
+  const cards = importableFrom('std.M.Indexed', 'M');
+  const card = cards.find((shown) => shown.name === 'out-hold');
+
   assert.equal(cards.length, 10);
-  const indexed = cards.find((c) => c.id === 'std.M.Indexed.out-hold');
-  assert.equal(indexed?.imports?.[0], 'from std.M.Indexed S P next use out-hold');
-  assert.equal(indexed.statement, '(i : I) (t : F M i) → out i (hold i t) ≡ t');
-  const reexport = readIndex('List').find((c) => c.id === 'std.List.Basic.Sublist-refl');
-  assert.equal(reexport?.imports?.[0], 'from std.List.Sublist {ℓ} use refl');
-  assert.equal(reexport.statement, "{ℓ'} {A : Type ℓ'} → (l : List A) → Sublist l l");
-  const casts = module('Casts', 'solver_examples.Casts');
-  assert.equal(casts.length, 19);
-  for (const card of casts) {
-    assert.equal(
-      card.imports?.[0],
-      `from solver_examples.Casts {ℓ} {R = R} ⦃F = F⦄ use ${card.name}`,
-    );
+  assert.equal(card?.id, 'std.M.Indexed.out-hold');
+  assert.equal(card.imports?.[0], 'from std.M.Indexed S P next use out-hold');
+  assert.equal(card.statement, '(i : I) (t : F M i) → out i (hold i t) ≡ t');
+});
+
+test('a re-export keeps the levels of the module and the lemma apart', () => {
+  const card = readIndex('List').find((shown) => shown.id === 'std.List.Basic.Sublist-refl');
+
+  assert.equal(card?.imports?.[0], 'from std.List.Sublist {ℓ} use refl');
+  assert.equal(card.statement, "{ℓ'} {A : Type ℓ'} → (l : List A) → Sublist l l");
+});
+
+test('public imports supply instance parameters by name', () => {
+  const cards = importableFrom('solver_examples.Casts', 'Casts');
+
+  assert.equal(cards.length, 19);
+  for (const { name, imports } of cards) {
+    const expected = `from solver_examples.Casts {ℓ} {R = R} ⦃F = F⦄ use ${name}`;
+    assert.equal(imports?.[0], expected);
   }
 });
+
+function importableFrom(module: string, area: string) {
+  return readIndex(area).filter(
+    (card) => 'module' in card && card.module === module && card.kind === Kind.RATTLE,
+  );
+}
 
 test('module imports distinguish top-level groups from binders in their types', () => {
   const parameters = moduleParameters(

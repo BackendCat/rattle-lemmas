@@ -1,4 +1,30 @@
+/**
+ * Finds lemma declarations in AnTT source without the compiler: their names, statements and
+ * the lines they occupy.
+ * @module
+ */
+
 import { ARROW, depthChange, tokens } from '../../cli/query/syntax.mts';
+
+/** A lemma with its complete statement, including the parameters of anonymous modules. */
+export interface Head {
+  name: string;
+  statement: string;
+  line: number;
+  exported: boolean;
+
+  /** The headers around the declaration, outermost first. */
+  context: string[];
+
+  /** The declaration, and the headers whose parameters it receives. */
+  ranges: LineRange[];
+}
+
+/** Both ends belong to the range. */
+export interface LineRange {
+  line: number;
+  end: number;
+}
 
 interface Line {
   line: number;
@@ -6,13 +32,164 @@ interface Line {
   text: string;
 }
 
-export interface Head {
-  name: string;
-  statement: string;
-  line: number;
-  exported: boolean;
-  context: string[];
-  ranges: { line: number; end: number }[];
+interface Scope extends Line {
+  end: number;
+
+  /** What a local definition receives when it is used outside the scope. */
+  args: string[];
+  locals: Set<string>;
+}
+
+interface ParameterGroup {
+  open: string;
+  names: string[];
+  typed: boolean;
+}
+
+const scopeHeader = /^(?:mutual|where|let)$|^(?:pub )?mod(?:ule)? /;
+const anonymousModule = /^mod(?:ule)? _ /;
+const recordOrData = /^(?:pub )?(?:record|data) (\S+)/;
+const declaration =
+  /^((?:(?:opaque|private|abbrev|unfoldable|instance|pub|partial|irreducible)\s+)*)([^\s():{}\u2983\u2984=,;]+)\s*(.*)$/u;
+const otherStatement = /^(?:let|in|from|use|data|record)$/;
+
+const generatedObligation = /(^|\s)(?:\S*-(?:goal|obligation)|\S*\bGoal[_.]\S*)\b/;
+const topLevelArrow = /\u2192(?![^()]*\))/;
+const dataType = /^(?:Type|List|Bool|Option|String|Vec|Array|Result|Pair)(?:\s|$)/;
+const comparison = /[\u2261\u2262\u2264\u2265<>\u2208\u2194\u2243]/;
+const proofPredicate =
+  /^(?:IsProp|IsSet|IsUtf8|Pairwise|Sublist|Nodup|Disjoint|Same|Below|Converges|Deriv|HasDeriv|DerivAt|IsChain|Holds|IsSorted)\b/;
+const proposition =
+  /[\u2261\u2262\u2264\u2265<>\u2208\u2209\u2194\u22a5\u2243\u2245\u2286\u2223\u223c\u2248\u2260\u227a\u2291\u2227\u2228\u00ac]|\b(?:Path|Perm|IsPrefix|IsSuffix|Mem|All|Any|False|True|Decidable|isProp|isSet)\b/u;
+
+// A re-export can bind a universe independently of the exporting module.
+// Keep both levels general, with distinct names in the printed statement.
+export const levelBinder = /(^|\u2192 )\{([^{}:=]+)\} (?:\u2192 )?/gu;
+
+// Keep line numbers through comment removal and
+// track anonymous modules for their implicit parameters, even inside mutual.
+export function harvest(source: string): Head[] {
+  const lines = source
+    .split('\n')
+    .map((text, index) => ({ line: index + 1, text: text.trim(), indent: text.search(/\S/) }))
+    .filter((row) => row.text);
+  const scopes: Scope[] = [];
+  const heads: Head[] = [];
+
+  for (let index = 0; index < lines.length; index++) {
+    const { indent, text } = lines[index];
+    while (scopes.length > 0 && scopes.at(-1)!.indent >= indent) scopes.pop();
+
+    if (scopeHeader.test(text)) {
+      index = openScope(lines, index, scopes);
+      continue;
+    }
+
+    const head = readHead(lines, index, scopes);
+    if (head) heads.push(head);
+  }
+  return heads;
+}
+
+// Returns the index of the last line of the header.
+function openScope(lines: Line[], start: number, scopes: Scope[]): number {
+  const { indent, text, line } = lines[start];
+  let header = text;
+  let last = start;
+  if (/\bmod(?:ule)? /.test(text)) {
+    while (lines[last + 1]?.indent > indent && !header.endsWith('where')) {
+      last++;
+      header += ` ${lines[last].text}`;
+    }
+  }
+
+  const inherited = scopes.at(-1)?.args ?? [];
+  const own = anonymousModule.test(header) ? explicitParameters(header) : [];
+  scopes.push({
+    indent,
+    line,
+    end: lines[last].line,
+    text: qualify(header, scopes),
+    args: [...inherited, ...own],
+    locals: new Set(),
+  });
+  return last;
+}
+
+// Also notes the names that later statements of the section refer to.
+function readHead(lines: Line[], index: number, scopes: Scope[]): Head | undefined {
+  const { indent, text, line } = lines[index];
+  if (!text.includes(':') && !lines[index + 1]?.text.startsWith(':')) return undefined;
+
+  const section = scopes.findLast((scope) => anonymousModule.test(scope.text));
+  const typeName = recordOrData.exec(text)?.[1];
+  if (typeName) {
+    if (section?.args.length) section.locals.add(typeName);
+    return undefined;
+  }
+
+  const match = declaration.exec(text);
+  if (!match || !/^[:({\u2983]|^$/.test(match[3])) return undefined;
+  const [, modifiers, name, start] = match;
+  if (otherStatement.test(name)) return undefined;
+
+  let next = index + 1;
+  while (next < lines.length && (lines[next].indent > indent || lines[next].text === ']')) next++;
+  const signature = [start, ...lines.slice(index + 1, next).map((row) => row.text)].join(' ');
+  const colon = separator(signature);
+  if (colon < 0) return undefined;
+
+  const isLocal = scopes.some((scope) => scope.text === 'where' || scope.text === 'let');
+  if (section?.args.length && !isLocal) section.locals.add(name);
+  if (!hasEquation(lines, next, indent, name)) return undefined;
+
+  const type = clean(signature.slice(colon + 1));
+  if (!isLemma(type)) return undefined;
+
+  const context = scopes.map((scope) => scope.text);
+  const binders = qualify(clean(signature.slice(0, colon)), scopes);
+  const parameterised = scopes.filter((scope) => isParameterisedSection(scope.text));
+  return {
+    name,
+    statement: statementOf(context, binders, qualify(type, scopes)),
+    line,
+    exported: modifiers.includes('pub') && !isLocal,
+    context,
+    ranges: [
+      ...parameterised.map((scope) => ({ line: scope.line, end: scope.end })),
+      { line, end: lines[next - 1].line },
+    ],
+  };
+}
+
+// Use the module of each explicit import or local definition for identity.
+// In particular, std.List and native.List contain identical-looking types.
+export function definitions(source: string, module?: string): Map<string, string> {
+  const names = new Map<string, string>();
+  const imports = /\bfrom[ \t]+(\S+)[^\n]*? use[ \t]*([^\n]*(?:\n[ \t]+[^\n]*)*)/g;
+  for (const [, from, list] of source.matchAll(imports)) {
+    for (const item of list.split(',')) {
+      const [name, alias = name] = plainName(item.trim()).split(/\s+as\s+/);
+      if (alias && !/\s/.test(alias)) names.set(alias, `${from}.${name}`);
+    }
+  }
+  if (module) {
+    for (const [, name] of source.matchAll(
+      /^[ \t]*(?:(?:abbrev|unfoldable|pub|opaque|data|record) )+(\S+)[ \t]*:/gm,
+    )) {
+      names.set(name, `${module}.${name}`);
+    }
+  }
+  return names;
+}
+
+// AnTT marks the argument positions of an operator with dotted circles. The index omits them.
+export function plainName(name: string): string {
+  return name.replaceAll('\u25cc', '');
+}
+
+export function isParameterisedSection(header: string): boolean {
+  return /^mod(?:ule)? _ .+ where$/.test(header);
 }
 
 export function clean(text: string): string {
@@ -30,30 +207,96 @@ export function statementOf(context: string[], pre: string, type: string): strin
   return [...binders, pre, type].filter(Boolean).join(` ${ARROW} `);
 }
 
+// A file's own parameters can span several lines. Exclude child module
+// declarations and anonymous sections.
+export function moduleParameters(source: string): string {
+  const header = /^mod(?:ule)?[ \t]+(?!_\s)\S+\s+([({\u2983].*?(?:\n[ \t]+.*?)*?)\s+where[ \t]*$/mu;
+  return clean(header.exec(source)?.[1] ?? '');
+}
+
+export function moduleArgs(parameters: string): string {
+  // Let explicit values determine implicit arguments (e.g. OrderLaws O).
+  // Without explicit values supply levels, implicits and instances by name.
+  const explicit = explicitParameters(parameters);
+  if (explicit.length > 0) return ` ${explicit.join(' ')}`;
+
+  return parameterGroups(parameters)
+    .flatMap(({ open, names, typed }) => {
+      if (!typed) return [` {${names.join(', ')}}`];
+      const close = open === '{' ? '}' : '\u2984';
+      return names.map((name) => ` ${open}${name} = ${name}${close}`);
+    })
+    .join('');
+}
+
+export function avoidLevelCapture(statement: string, parameters: string): string {
+  const bound = new Set(parameterGroups(parameters).flatMap((group) => group.names));
+  const used = new Set([...bound, ...tokens(statement)]);
+  const renames = new Map<string, string>();
+  for (const [, , group] of statement.matchAll(levelBinder)) {
+    for (const level of tokens(group)) {
+      if (!bound.has(level)) continue;
+      let fresh = `${level}'`;
+      while (used.has(fresh)) fresh += "'";
+      used.add(fresh);
+      renames.set(level, fresh);
+    }
+  }
+  return renames.size > 0
+    ? statement.replace(/[^\s(){}\u2983\u2984,[\]:]+/gu, (word) => renames.get(word) ?? word)
+    : statement;
+}
+
+function explicitParameters(header: string): string[] {
+  return parameterGroups(header)
+    .filter((group) => group.open === '(')
+    .flatMap((group) => group.names);
+}
+
+// Inspect only top-level binders. A parameter's type can itself bind names.
+function parameterGroups(header: string): ParameterGroup[] {
+  const words = tokens(header);
+  const groups: ParameterGroup[] = [];
+  let depth = 0;
+  for (const [index, word] of words.entries()) {
+    if (!depth && depthChange(word) === 1) {
+      let end = index + 1;
+      while (end < words.length && words[end] !== ':' && !depthChange(words[end])) end++;
+      groups.push({ open: word, names: words.slice(index + 1, end), typed: words[end] === ':' });
+    }
+    depth += depthChange(word);
+  }
+  return groups;
+}
+
+function qualify(text: string, scopes: Scope[]) {
+  if (!scopes.some((scope) => scope.locals.size)) return text;
+
+  // Preserve precedence when a local is itself passed as an argument.
+  const reference = /([^\s(){}\u2983\u2984,[\]:]+)( \{[^{}:=]+\})?/gu;
+  return text.replace(reference, (raw, word, levels, offset) => {
+    const [base, ...fields] = word.split('.');
+    const owner = scopes.findLast((scope) => scope.locals.has(base));
+    if (!owner) return raw;
+
+    const applied = [base + (levels ?? ''), ...owner.args].join(' ');
+    if (fields.length > 0) return `(${applied}).${fields.join('.')}`;
+
+    const before = text.slice(0, offset).trimEnd();
+    const standsAlone =
+      !before || /[(\u2983{,:\u2192\u2261\u2264\u2265\u2262\u2194<>]$/u.test(before);
+    return standsAlone ? applied : `(${applied})`;
+  });
+}
+
 // AnTT uses the same syntax for definitions and proofs. Use the scan's
 // conclusion test and require an equation, excluding generated obligations.
-function lemma(type: string): boolean {
-  if (/(^|\s)(?:\S*-(?:goal|obligation)|\S*\bGoal[_.]\S*)\b/.test(type)) return false;
-  const result = type
-    .split(/\u2192(?![^()]*\))/)
-    .at(-1)!
-    .trim();
-  if (
-    /^(?:Type|List|Bool|Option|String|Vec|Array|Result|Pair)(?:\s|$)/.test(result) &&
-    !/[\u2261\u2262\u2264\u2265<>\u2208\u2194\u2243]/.test(result)
-  ) {
-    return false;
-  }
-  if (
-    /^(?:IsProp|IsSet|IsUtf8|Pairwise|Sublist|Nodup|Disjoint|Same|Below|Converges|Deriv|HasDeriv|DerivAt|IsChain|Holds|IsSorted)\b/.test(
-      result,
-    )
-  ) {
-    return true;
-  }
-  return /[\u2261\u2262\u2264\u2265<>\u2208\u2209\u2194\u22a5\u2243\u2245\u2286\u2223\u223c\u2248\u2260\u227a\u2291\u2227\u2228\u00ac]|\b(?:Path|Perm|IsPrefix|IsSuffix|Mem|All|Any|False|True|Decidable|isProp|isSet)\b/u.test(
-    result,
-  );
+function isLemma(type: string): boolean {
+  if (generatedObligation.test(type)) return false;
+
+  const conclusion = type.split(topLevelArrow).at(-1)!.trim();
+  if (dataType.test(conclusion) && !comparison.test(conclusion)) return false;
+  return proofPredicate.test(conclusion) || proposition.test(conclusion);
 }
 
 function separator(start: string): number {
@@ -65,9 +308,6 @@ function separator(start: string): number {
   }
   return -1;
 }
-
-const declaration =
-  /^((?:(?:opaque|private|abbrev|unfoldable|instance|pub|partial|irreducible)\s+)*)([^\s():{}\u2983\u2984=,;]+)\s*(.*)$/u;
 
 function hasEquation(lines: Line[], start: number, indent: number, name: string): boolean {
   for (const row of lines.slice(start)) {
@@ -83,190 +323,4 @@ function hasEquation(lines: Line[], start: number, indent: number, name: string)
     if (/=|\babsurd\b/.test(row.text)) return true;
   }
   return false;
-}
-
-// Inspect only top-level binders. A parameter's type can itself bind names.
-function parameterGroups(header: string) {
-  const words = tokens(header);
-  const groups = [];
-  let depth = 0;
-  for (let i = 0; i < words.length; i++) {
-    const open = words[i];
-    if (!depth && depthChange(open) === 1) {
-      let j = i + 1;
-      while (j < words.length && words[j] !== ':' && !depthChange(words[j])) j++;
-      groups.push({ open, names: words.slice(i + 1, j), typed: words[j] === ':' });
-    }
-    depth += depthChange(open);
-  }
-  return groups;
-}
-
-// A file's own parameters can span several lines. Exclude child module
-// declarations and anonymous sections.
-export function moduleParameters(source: string): string {
-  const header = /^mod(?:ule)?[ \t]+(?!_\s)\S+\s+([({⦃].*?(?:\n[ \t]+.*?)*?)\s+where[ \t]*$/mu;
-  return clean(header.exec(source)?.[1] ?? '');
-}
-
-function explicitParameters(header: string): string[] {
-  return parameterGroups(header)
-    .filter((g) => g.open === '(')
-    .flatMap((g) => g.names);
-}
-
-export function moduleArgs(parameters: string): string {
-  // Let explicit values determine implicit arguments (e.g. OrderLaws O).
-  // Without explicit values supply levels, implicits and instances by name.
-  const explicit = explicitParameters(parameters);
-  if (explicit.length > 0) return ` ${explicit.join(' ')}`;
-  return parameterGroups(parameters)
-    .flatMap(({ open, names, typed }) => {
-      if (!typed) return [` {${names.join(', ')}}`];
-      return names.map((n) => ` ${open}${n} = ${n}${open === '{' ? '}' : '⦄'}`);
-    })
-    .join('');
-}
-
-// A re-export can bind a universe independently of the exporting module.
-// Keep both levels general, with distinct names in the printed statement.
-export const levelBinder = /(^|→ )\{([^{}:=]+)\} (?:→ )?/gu;
-
-export function avoidLevelCapture(statement: string, parameters: string): string {
-  const bound = new Set(parameterGroups(parameters).flatMap((g) => g.names));
-  const used = new Set([...bound, ...tokens(statement)]);
-  const renames = new Map<string, string>();
-  for (const [, , group] of statement.matchAll(levelBinder)) {
-    for (const level of tokens(group)) {
-      if (!bound.has(level)) continue;
-      let fresh = `${level}'`;
-      while (used.has(fresh)) fresh += "'";
-      used.add(fresh);
-      renames.set(level, fresh);
-    }
-  }
-  return renames.size > 0
-    ? statement.replace(/[^\s(){}⦃⦄,[\]:]+/gu, (w) => renames.get(w) ?? w)
-    : statement;
-}
-
-interface Scope extends Line {
-  end: number;
-  args: string[];
-  locals: Set<string>;
-}
-
-function qualify(text: string, contexts: Scope[]) {
-  if (!contexts.some((c) => c.locals.size)) return text;
-  // Preserve precedence when a local is itself passed as an argument.
-  return text.replace(/([^\s(){}⦃⦄,[\]:]+)( \{[^{}:=]+\})?/gu, (raw, word, levels, offset) => {
-    const [base, ...fields] = word.split('.');
-    const scope = contexts.findLast((c) => c.locals.has(base));
-    if (!scope) return raw;
-    const applied = [base + (levels ?? ''), ...scope.args].join(' ');
-    if (fields.length > 0) return `(${applied}).${fields.join('.')}`;
-    const before = text.slice(0, offset).trimEnd();
-    return !before || /[(⦃{,:→≡≤≥≢↔<>]$/u.test(before) ? applied : `(${applied})`;
-  });
-}
-
-// Keep line numbers through comment removal and
-// track anonymous modules for their implicit parameters, even inside mutual.
-export function harvest(source: string): Head[] {
-  const lines = source
-    .split('\n')
-    .map((s, i) => ({
-      line: i + 1,
-      text: s.trim(),
-      indent: s.search(/\S/),
-    }))
-    .filter((row) => row.text);
-  const contexts: Scope[] = [];
-  const heads: Head[] = [];
-  for (let i = 0; i < lines.length; i++) {
-    const { indent, text, line } = lines[i];
-    while (contexts.length > 0 && contexts.at(-1)!.indent >= indent) contexts.pop();
-    if (/^(?:mutual|where|let)$|^(?:pub )?mod(?:ule)? /.test(text)) {
-      let header = text;
-      if (/\bmod(?:ule)? /.test(text)) {
-        while (lines[i + 1]?.indent > indent && !header.endsWith('where')) {
-          header += ` ${lines[++i].text}`;
-        }
-      }
-      const args = /^mod(?:ule)? _ /.test(header)
-        ? [...(contexts.at(-1)?.args ?? []), ...explicitParameters(header)]
-        : (contexts.at(-1)?.args ?? []);
-      contexts.push({
-        indent,
-        line,
-        end: lines[i].line,
-        text: qualify(header, contexts),
-        args,
-        locals: new Set(),
-      });
-      continue;
-    }
-    if (!text.includes(':') && !lines[i + 1]?.text.startsWith(':')) continue;
-    const record = /^(?:pub )?(?:record|data) (\S+)/.exec(text);
-    if (record) {
-      const section = contexts.findLast((c) => /^mod(?:ule)? _ /.test(c.text));
-      if (section?.args.length) section.locals.add(record[1]);
-      continue;
-    }
-    const match = declaration.exec(text);
-    if (!match || !/^[:({\u2983]|^$/.test(match[3])) continue;
-    const [, mods, name] = match;
-    if (/^(?:let|in|from|use|data|record)$/.test(name)) continue;
-    let start = match[3];
-    let j = i + 1;
-    while (j < lines.length && (lines[j].indent > indent || lines[j].text === ']')) {
-      start += ` ${lines[j++].text}`;
-    }
-    const colon = separator(start);
-    if (colon < 0) continue;
-    const section = contexts.findLast((c) => /^mod(?:ule)? _ /.test(c.text));
-    if (section?.args.length && !contexts.some((c) => c.text === 'where' || c.text === 'let')) {
-      section.locals.add(name);
-    }
-    if (!hasEquation(lines, j, indent, name)) continue;
-    const type = clean(start.slice(colon + 1));
-    if (!lemma(type)) continue;
-    const context = contexts.map((c) => c.text);
-    const exported = mods.includes('pub') && !context.some((c) => c === 'where' || c === 'let');
-    const statement = statementOf(
-      context,
-      qualify(clean(start.slice(0, colon)), contexts),
-      qualify(type, contexts),
-    );
-    const ranges = contexts
-      .filter((c) => /^mod(?:ule)? _ .+ where$/.test(c.text))
-      .map(({ line, end }) => ({ line, end }));
-    ranges.push({ line, end: lines[j - 1].line });
-    heads.push({ name, statement, line, exported, context, ranges });
-  }
-  return heads;
-}
-
-// Use the module of each explicit import or local definition for identity.
-// In particular, std.List and native.List contain identical-looking types.
-export function definitions(source: string, module?: string): Map<string, string> {
-  const names = new Map<string, string>();
-  const imports = /\bfrom[ \t]+(\S+)[^\n]*? use[ \t]*([^\n]*(?:\n[ \t]+[^\n]*)*)/g;
-  for (const [, from, list] of source.matchAll(imports)) {
-    for (const item of list.split(',')) {
-      const [name, alias = name] = item
-        .trim()
-        .replaceAll('\u25cc', '')
-        .split(/\s+as\s+/);
-      if (alias && !/\s/.test(alias)) names.set(alias, `${from}.${name}`);
-    }
-  }
-  if (module) {
-    for (const [, name] of source.matchAll(
-      /^[ \t]*(?:(?:abbrev|unfoldable|pub|opaque|data|record) )+(\S+)[ \t]*:/gm,
-    )) {
-      names.set(name, `${module}.${name}`);
-    }
-  }
-  return names;
 }

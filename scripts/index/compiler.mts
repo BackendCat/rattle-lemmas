@@ -1,3 +1,9 @@
+/**
+ * Compares the index with what the pinned AnTT compiler reports: which lemmas can be
+ * imported, by which path, and which definitions their statements use.
+ * @module
+ */
+
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, realpathSync, rmSync } from 'node:fs';
@@ -9,16 +15,26 @@ import {
   Kind,
   type Registry,
   type Upstream,
+  usesOf,
 } from '../../cli/catalog/card.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { CHECKOUT, ROOT } from '../../cli/paths.mts';
 import { prepareSpecs } from '../../cli/setup/specs.mts';
 import { createShow } from '../../cli/show/show.mts';
 import { record } from '../checks/results.mts';
-import type { indexUpstream } from './index-upstream.mts';
+import { plainName } from './declarations.mts';
+import type { Inventory } from './index-upstream.mts';
 import { statementReferences, type Token } from './references.mts';
 
-type Inventory = ReturnType<typeof indexUpstream>;
+/** Every definition of the generated Prelude stays an alias, used or not. */
+export const PRELUDE = 'RattleGenerated.Prelude.';
+
+const ANTT = join(CHECKOUT, 'antt/target/release/antt');
+const SPECS_ROOT = 'Rattle';
+const OUTPUT_LIMIT = 256 << 20;
+const TYPE_LIMIT = '4096';
+const FILES_PER_PRINT = 32;
+
 interface Module {
   name: string;
   file: string;
@@ -33,113 +49,213 @@ interface Binding {
   module: boolean;
 }
 
-function inspect(directory: string, projects: Inventory['projects']) {
-  const specs = join(directory, 'Rattle');
+/** The output of `antt report`. */
+interface Report {
+  modules: Module[];
+  cache_write_failure: unknown;
+}
+
+/** One line of the `antt print` output. */
+interface PrintedModule {
+  module: string;
+  names: Binding[];
+}
+
+/** What one run of the compiler found. */
+interface Inspection {
+  /** The directory of its compiled files. */
+  cache: string;
+
+  /** The directory of each project. */
+  roots: Map<string, string>;
+  modules: Map<string, Module>;
+
+  /** The module of each source file, by real path. */
+  owners: Map<string, string>;
+
+  /** The public names of each module. */
+  bindings: Map<string, Binding[]>;
+}
+
+/**
+ * Records the compiler's names on the cards and its re-exports in the inventory, then checks
+ * the written index against both. Reviewed cards and the discovery ledger retain their
+ * original signatures.
+ *
+ * @param write - writes the index. The check that follows still needs the compiler's
+ *   temporary files.
+ * @returns the definition behind each public name.
+ */
+export function resolveReferences(
+  inventory: Inventory,
+  registry: Registry[],
+  write: () => void,
+): Map<string, string> {
+  const directory = mkdtempSync(join(tmpdir(), 'lemma-compiler-'));
+  try {
+    const compiler = inspect(directory, inventory.projects);
+    const exports = publicNames(compiler);
+    const references = recordUses(compiler, [...inventory.cards, ...registry]);
+    for (const [path, origin] of exports) {
+      if (path !== origin) inventory.reexports[plainName(path)] = plainName(origin);
+    }
+
+    write();
+    checkIndex(compiler, exports, references);
+    return exports;
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+}
+
+function inspect(directory: string, projects: Inventory['projects']): Inspection {
+  const specs = join(directory, SPECS_ROOT);
   prepareSpecs(specs, CHECKOUT);
-  const roots = new Map(projects.map((p) => [p.name, join(CHECKOUT, p.mounts![p.name])]));
-  roots.set('Rattle', specs);
+  const roots = new Map(projects.map(({ name, mounts }) => [name, join(CHECKOUT, mounts[name])]));
+  roots.set(SPECS_ROOT, specs);
   roots.set('RattleGenerated', join(CHECKOUT, 'rattle/logic/generated'));
   roots.set('rattle_lemmas', ROOT);
+
   const cache = join(directory, 'cache');
-  const bin = join(CHECKOUT, 'antt/target/release/antt');
-  const options = {
-    encoding: 'utf8' as const,
-    maxBuffer: 256 << 20,
-    env: { ...process.env, ANTT_CACHE_DIR: cache },
-  };
+  const { modules, owners } = reportModules(roots, cache);
+  return { cache, roots, modules, owners, bindings: readBindings(modules, cache) };
+}
+
+function processOptions(cache: string) {
+  const env = { ...process.env, ANTT_CACHE_DIR: cache };
+  return { encoding: 'utf8' as const, maxBuffer: OUTPUT_LIMIT, env };
+}
+
+function reportModules(roots: Inspection['roots'], cache: string) {
   const owners = new Map<string, string>();
   const modules = new Map<string, Module>();
   for (const [name, cwd] of roots) {
-    const run = spawnSync(bin, ['report', 'src'], { ...options, cwd });
+    const reported = spawnSync(ANTT, ['report', 'src'], { ...processOptions(cache), cwd });
+    if (reported.error) throw reported.error;
+
     // The standalone specs mount lacks some generated crate types. A refused
     // body has no usable exports, but its child modules can still be public.
-    if (run.error || (run.status !== 0 && !(name === 'Rattle' && run.status === 1))) {
-      throw run.error ?? new Error(`Cannot inspect ${name}: ${run.stderr}`);
+    const isRefusedSpecs = name === SPECS_ROOT && reported.status === 1;
+    if (reported.status !== 0 && !isRefusedSpecs) {
+      throw new Error(`Cannot inspect ${name}: ${reported.stderr}`);
     }
-    const report: { modules: Module[]; cache_write_failure: unknown } = JSON.parse(run.stdout);
+
+    const report: Report = JSON.parse(reported.stdout);
     assert.ok(!report.cache_write_failure, `Incomplete compiler cache for ${name}`);
-    for (const mod of report.modules) {
-      if (mod.file) owners.set(realpathSync(mod.file), mod.name);
-      if (mod.name === name || mod.name.startsWith(`${name}.`)) modules.set(mod.name, mod);
+    for (const module of report.modules) {
+      if (module.file) owners.set(realpathSync(module.file), module.name);
+      const isOwn = module.name === name || module.name.startsWith(`${name}.`);
+      if (isOwn) modules.set(module.name, module);
     }
     assert.ok(modules.has(name), name);
   }
-
-  // Read only artifacts produced by this run. The names table already
-  // resolves wildcards, relative imports, renames and re-export chains.
-  const bindings = new Map<string, Binding[]>();
-  const files = readdirSync(cache, { recursive: true, encoding: 'utf8' }).filter(
-    (f) => f.endsWith('.oantt') && !f.endsWith('.decls.oantt'),
-  );
-  for (let i = 0; i < files.length; i += 32) {
-    const paths = files.slice(i, i + 32).map((file) => join(cache, file));
-    const text = execFileSync(bin, ['print', '--json', ...paths], options);
-    for (const line of text.trim().split('\n')) {
-      const row: { module: string; names: Binding[] } = JSON.parse(line);
-      if (modules.has(row.module)) {
-        bindings.set(
-          row.module,
-          row.names.filter((n) => n.pub),
-        );
-      }
-    }
-  }
-  for (const mod of modules.values()) {
-    if (!bindings.has(mod.name)) {
-      assert.equal(mod.verdict, 'rejected:user', `Missing exports for ${mod.name}`);
-    }
-  }
-
-  function tokens(name: string): Token[] {
-    const file = modules.get(name)?.file;
-    assert.ok(file, `Missing module ${name}`);
-    const output = execFileSync(bin, ['tokens', '--type-limit', '4096', file], {
-      ...options,
-      stdio: ['ignore', 'pipe', 'pipe'],
-    });
-    return JSON.parse(output).tokens.filter((t: Token) => t.token.kind !== 'comment');
-  }
-  return { roots, modules, bindings, tokens, owners };
+  return { modules, owners };
 }
 
-type Inspection = ReturnType<typeof inspect>;
+// Read only artifacts produced by this run. The names table already
+// resolves wildcards, relative imports, renames and re-export chains.
+function readBindings(modules: Inspection['modules'], cache: string): Inspection['bindings'] {
+  const bindings = new Map<string, Binding[]>();
+  const files = readdirSync(cache, { recursive: true, encoding: 'utf8' })
+    .filter((file) => file.endsWith('.oantt') && !file.endsWith('.decls.oantt'))
+    .map((file) => join(cache, file));
+  for (let start = 0; start < files.length; start += FILES_PER_PRINT) {
+    const batch = files.slice(start, start + FILES_PER_PRINT);
+    const output = execFileSync(ANTT, ['print', '--json', ...batch], processOptions(cache));
+    for (const line of output.trim().split('\n')) {
+      const { module, names }: PrintedModule = JSON.parse(line);
+      if (!modules.has(module)) continue;
+      const exported = names.filter((binding) => binding.pub);
+      bindings.set(module, exported);
+    }
+  }
+
+  for (const { name, verdict } of modules.values()) {
+    if (!bindings.has(name)) {
+      assert.equal(verdict, 'rejected:user', `Missing exports for ${name}`);
+    }
+  }
+  return bindings;
+}
+
+function sourceFile({ modules }: Inspection, module: string): string {
+  const file = modules.get(module)?.file;
+  assert.ok(file, `Missing module ${module}`);
+  return file;
+}
+
+function readTokens(compiler: Inspection, module: string): Token[] {
+  const file = sourceFile(compiler, module);
+  const output = execFileSync(ANTT, ['tokens', '--type-limit', TYPE_LIMIT, file], {
+    ...processOptions(compiler.cache),
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  const { tokens }: { tokens: Token[] } = JSON.parse(output);
+  return tokens.filter(({ token }) => token.kind !== 'comment');
+}
 
 // A module's child declarations are separate from its exported bindings.
 // Walk outwards from projects (including the prepared specs mount), never
 // from declarations marked public by the index.
-function publicNames({ roots, modules, bindings, tokens }: Inspection) {
-  const parents = new Set([...modules.keys()].map((m) => m.slice(0, m.lastIndexOf('.'))));
+function publicNames(compiler: Inspection): Map<string, string> {
+  const { roots, modules, bindings } = compiler;
+  const parents = new Set(
+    [...modules.keys()].map((module) => module.slice(0, module.lastIndexOf('.'))),
+  );
   const children = new Map<string, string[]>();
   const paths = new Map([...roots.keys()].map((name) => [name, name]));
   const names = new Map<string, string>();
+
   for (const [path, module] of paths) {
     if (parents.has(module) && !children.has(module)) {
-      const header = tokens(module);
-      const exported = header.filter(
-        ({ token }, i) =>
-          token.kind === 'module' &&
-          header[i - 1]?.token.text === 'mod' &&
-          header[i - 2]?.token.text === 'pub',
-      );
-      children.set(
-        module,
-        exported.map((t) => t.token.text),
-      );
+      children.set(module, publicChildren(readTokens(compiler, module)));
     }
     for (const child of children.get(module) ?? []) {
       paths.set(`${path}.${child}`, `${module}.${child}`);
     }
+
     for (const binding of bindings.get(module) ?? []) {
-      const spelling = `${path}.${binding.spelling}`;
-      if (binding.module) {
-        paths.set(spelling, binding.name);
-      } else {
-        names.set(spelling, binding.name);
-      }
+      const target = binding.module ? paths : names;
+      target.set(`${path}.${binding.spelling}`, binding.name);
     }
   }
   console.log('AnTT exports:', names.size, 'names through', paths.size, 'module paths');
   return names;
+}
+
+function publicChildren(tokens: Token[]): string[] {
+  return tokens
+    .filter(
+      ({ token }, index) =>
+        token.kind === 'module' &&
+        tokens[index - 1]?.token.text === 'mod' &&
+        tokens[index - 2]?.token.text === 'pub',
+    )
+    .map(({ token }) => token.text);
+}
+
+// Returns the names in the statement of each card that has a public import.
+function recordUses(compiler: Inspection, cards: (Registry | Upstream)[]) {
+  const byModule = new Map<string, (Registry | Upstream)[]>();
+  for (const card of cards) {
+    if (!card.imports) continue;
+    const neighbours = byModule.get(card.module) ?? [];
+    neighbours.push(card);
+    byModule.set(card.module, neighbours);
+  }
+
+  const context = { owners: compiler.owners, sources: new Map(), sites: new Map() };
+  const references = new Map<string, string[]>();
+  for (const [module, listed] of byModule) {
+    const file = sourceFile(compiler, module);
+    const names = statementReferences(context, file, listed, readTokens(compiler, module));
+    for (const card of listed) {
+      const uses = names.get(card.id)!;
+      references.set(card.id, uses);
+      card.uses = [...uses];
+    }
+  }
+  return references;
 }
 
 function checkIndex(
@@ -150,44 +266,31 @@ function checkIndex(
   const origins = new Set(exports.values());
   const cards = readIndex();
   const show = createShow(cards);
-  const declarations = cards.filter((c) => isUpstream(c) || c.kind === Kind.RATTLE_LEMMAS);
+  const declarations = cards.filter((card) => isUpstream(card) || card.kind === Kind.RATTLE_LEMMAS);
   let passed = 0;
   let resolved = 0;
+
   for (const card of declarations) {
-    const item = show(card.id)!;
+    const guide = show(card.id)!;
     const origin = `${card.module}.${card.name}`;
-    let visible = origins.has(origin);
-    if (visible && !card.imports) {
-      // A local helper may shadow a public definition of the same name.
-      // Require a distinct public declaration site in the compiler tokens.
-      const source = compiler.tokens(card.module);
-      const sites = source.filter(
-        (t, i) =>
-          t.token.kind === 'definition' &&
-          t.token.text === card.name &&
-          source[i - 1]?.token.text === 'pub',
-      );
-      assert.ok(
-        sites.length > 0 && sites.every((t) => t.line !== card.line),
-        `Missing public route for ${card.id}`,
-      );
-      visible = false;
-    }
-    const kind = card.kind === Kind.RATTLE_LEMMAS ? card.kind : Kind.RATTLE;
-    assert.equal(item.kind, visible ? kind : Kind.RATTLE_PRIVATE, card.id);
-    assert.equal(item.imports.length > 0, visible, card.id);
-    if (visible) {
-      assert.deepEqual(item.uses, references.get(card.id), card.id);
+    const isExported = origins.has(origin);
+    if (isExported && !card.imports) requireShadowingSite(compiler, card);
+
+    const isVisible = isExported && card.imports !== undefined;
+    const publicKind = card.kind === Kind.RATTLE_LEMMAS ? card.kind : Kind.RATTLE;
+    assert.equal(guide.kind, isVisible ? publicKind : Kind.RATTLE_PRIVATE, card.id);
+    assert.equal(guide.imports.length > 0, isVisible, card.id);
+    if (isVisible) {
+      assert.deepEqual(guide.uses, references.get(card.id), card.id);
       resolved++;
     }
+
     if (card.publicRoute) {
       const { module, name } = card.publicRoute;
       assert.equal(exports.get(`${module}.${name}`), origin, card.id);
-      assert.equal(item.imports.length, 1, card.id);
-      assert.ok(
-        item.imports[0].startsWith(`from ${module} `) && item.imports[0].endsWith(` use ${name}`),
-        card.id,
-      );
+      assert.equal(guide.imports.length, 1, card.id);
+      const [line] = guide.imports;
+      assert.ok(line.startsWith(`from ${module} `) && line.endsWith(` use ${name}`), card.id);
     }
     passed++;
   }
@@ -195,65 +298,38 @@ function checkIndex(
   record('references', { total: references.size, passed: resolved });
 }
 
-// Compiler references are generated only for the search index. The reviewed
-// cards and discovery ledger retain their original signatures.
-export function withCompiler(inventory: Inventory, registry: Registry[], write: () => void) {
-  const directory = mkdtempSync(join(tmpdir(), 'lemma-compiler-'));
-  try {
-    const compiler = inspect(directory, inventory.projects);
-    const exports = publicNames(compiler);
-    const references = statementReferences(compiler.owners);
-    const groups = new Map<string, (Registry | Upstream)[]>();
-    for (const card of [...inventory.cards, ...registry]) {
-      if (!card.imports) continue;
-      if (!groups.has(card.module)) groups.set(card.module, []);
-      groups.get(card.module)!.push(card);
-    }
-    const expected = new Map<string, string[]>();
-    for (const [module, cards] of groups) {
-      const names = references(compiler.modules.get(module)!.file, cards, compiler.tokens(module));
-      for (const card of cards) {
-        const uses = names.get(card.id)!;
-        expected.set(card.id, uses);
-        card.uses = [...uses];
-      }
-    }
-    for (const [path, origin] of exports) {
-      if (path !== origin) {
-        inventory.reexports[path.replaceAll('\u25cc', '')] = origin.replaceAll('\u25cc', '');
-      }
-    }
-    write();
-    checkIndex(compiler, exports, expected);
-    return exports;
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
-  }
+// A local helper may shadow a public definition of the same name.
+// Require a distinct public declaration site in the compiler tokens.
+function requireShadowingSite(compiler: Inspection, card: Registry | Upstream) {
+  const tokens = readTokens(compiler, card.module);
+  const sites = tokens.filter(
+    ({ token }, index) =>
+      token.kind === 'definition' &&
+      token.text === card.name &&
+      tokens[index - 1]?.token.text === 'pub',
+  );
+  assert.ok(
+    sites.length > 0 && sites.every((site) => site.line !== card.line),
+    `Missing public route for ${card.id}`,
+  );
 }
 
-// Compare the file supplied to CI, before regeneration can repair it.
-// Derive both the target and the set of required aliases from AnTT.
+/**
+ * Compares the file supplied to CI, before regeneration can repair it.
+ * Derives both the target and the set of required aliases from AnTT.
+ */
 export function checkAliases(bindings: Map<string, string>, aliases: Record<string, string>) {
   const origins = new Map<string, string>();
-  for (const [name, target] of bindings) {
-    origins.set(name.replaceAll('\u25cc', ''), target.replaceAll('\u25cc', ''));
-  }
-  assert.equal(origins.get('RattleGenerated.Prelude.length'), 'native.List.length');
-  const cards = readIndex();
-  const uses = cards
-    .flatMap((card) => [card, ...applicationsOf(card)])
-    .flatMap((card) => card.uses ?? card.names);
-  const used = new Set(uses.map((name) => origins.get(name) ?? name));
+  for (const [name, target] of bindings) origins.set(plainName(name), plainName(target));
+  assert.equal(origins.get(`${PRELUDE}length`), 'native.List.length');
+
+  const cards = readIndex().flatMap((card) => [card, ...applicationsOf(card)]);
+  const used = new Set(cards.flatMap(usesOf).map((name) => origins.get(name) ?? name));
   let total = 0;
   for (const [name, target] of origins) {
-    if (name === target) continue;
-    if (
-      !used.has(target) &&
-      !name.startsWith('RattleGenerated.Prelude.') &&
-      !Object.hasOwn(aliases, name)
-    ) {
-      continue;
-    }
+    const isRequired = used.has(target) || name.startsWith(PRELUDE) || Object.hasOwn(aliases, name);
+    if (name === target || !isRequired) continue;
+
     assert.equal(aliases[name], target, name);
     total++;
   }

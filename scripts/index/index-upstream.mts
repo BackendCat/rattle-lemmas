@@ -1,3 +1,9 @@
+/**
+ * Reads every lemma of the pinned Rattle checkout from its source files, with the public
+ * import of each lemma that has one.
+ * @module
+ */
+
 import { execFileSync } from 'node:child_process';
 import { readFileSync, realpathSync } from 'node:fs';
 import { join, posix, relative as relativePath } from 'node:path';
@@ -13,10 +19,30 @@ import {
   avoidLevelCapture,
   definitions,
   harvest,
+  isParameterisedSection,
   moduleArgs,
   moduleParameters,
   stripComments,
 } from './declarations.mts';
+
+export interface Inventory {
+  cards: Upstream[];
+  projects: Project[];
+
+  /** The parameters of the module, for each lemma that can only be imported with them. */
+  named: Map<Upstream, string>;
+
+  /** The definition behind each public name that differs from it. */
+  reexports: Record<string, string>;
+}
+
+/** An `antt-project.json` with all its paths relative to the checkout. */
+interface Project {
+  name: string;
+  mounts: Record<string, string>;
+  'native-extensions'?: string[];
+  axioms?: string[];
+}
 
 interface Module {
   sourcePath: string;
@@ -27,198 +53,39 @@ interface Module {
   mount: Record<string, string>;
   source: string;
   parameters: string;
-  root: boolean;
+  isRoot: boolean;
 }
 
-interface Project {
-  name: string;
-  mounts?: Record<string, string>;
-  'native-extensions'?: string[];
-  axioms?: string[];
+/** The licences of third-party files, as reviewed at one revision of Rattle. */
+interface ReviewedLicences {
+  upstream: string;
+  files: Record<string, string>;
 }
 
-function readProject(directory: string) {
-  const project = readJson<Project>(join(CHECKOUT, directory, 'antt-project.json'));
-  // All paths in the index share the checkout root, even for nested projects.
-  const mounts = { [project.name]: directory };
-  for (const [name, path] of Object.entries(project.mounts ?? {})) {
-    mounts[name] = posix.join(directory, path);
-  }
-  return { ...project, mounts };
+/** Ids of the lemmas that a consumer cannot state, at one revision of Rattle. */
+interface Unprintable {
+  upstream: string;
+  hidden: string[];
 }
 
-function modules() {
-  const git = (...args: string[]) =>
-    execFileSync('git', ['-C', CHECKOUT, ...args], {
-      encoding: 'utf8',
-      maxBuffer: 8 * 1024 * 1024,
-    }).trim();
-  verifyCheckout();
-  // Third-party files follow antt/NOTICE.md and rattle/NOTICE at the reviewed pin.
-  const reviewed = readJson<{ upstream: string; files: Record<string, string> }>(
-    join(ROOT, 'data/upstream-licences.json'),
-  );
-  const directory = realpathSync(CHECKOUT);
-  const projects = new Map<string, Project>();
-  const result: Module[] = [];
-  for (const path of git('ls-files', 'antt/lib', 'rattle/library').split('\n')) {
-    const lib = /^(antt\/lib(?:\/[^/]+)*)\/src\/(.+)\.antt$/.exec(path);
-    const crate = /^rattle\/library\/([^/]+)\/(proofs|specs)\/(.+)\.antt$/.exec(path);
-    if (!lib && !crate) continue;
-    let prefix: string;
-    let mount: Record<string, string>;
-    if (lib) {
-      const directory = lib[1];
-      if (!projects.has(directory)) projects.set(directory, readProject(directory));
-      prefix = projects.get(directory)!.name;
-      mount = { [prefix]: directory };
-    } else {
-      prefix = `Rattle.${crate![1]}${crate![2] === 'proofs' ? '.crate.proofs' : '.specs'}`;
-      mount = { [prefix]: `rattle/library/${crate![1]}/${crate![2]}` };
-    }
-    const relative = lib ? lib[2] : crate![3];
-    const root = relative === 'Lib';
-    const name = root ? prefix : `${prefix}.${relative.replaceAll('/', '.')}`;
-    const sourcePath = relativePath(directory, realpathSync(join(CHECKOUT, path)));
-    const raw = readFileSync(join(CHECKOUT, sourcePath), 'utf8');
-    const licence = sourcePath.includes('/third_party/')
-      ? reviewed.upstream === UPSTREAM
-        ? (reviewed.files[sourcePath] ?? null)
-        : null
-      : (/^-- SPDX-License-Identifier: (.+)$/m.exec(raw)?.[1] ?? null);
-    const source = stripComments(raw);
-    const area = lib ? relative.split('/')[0] : prefix;
-    const parameters = moduleParameters(source);
-    result.push({ path, sourcePath, licence, name, source, mount, area, parameters, root });
-  }
-  return { files: result, projects: [...projects.values()] };
-}
-
-// Private files such as std.List.Basic export individual lemmas via std.List.
-// Follow both module aliases and named re-exports, retaining the original path.
-function publicImports(files: Module[]) {
-  const byName = new Map(files.map((file) => [file.name, file]));
-  const paths = new Map<string, string>();
-  const exports = new Map<string, Route[]>();
-  const stars = new Map<string, string[]>();
-  for (const file of files) {
-    if (file.root && !file.path.includes('/proofs/')) paths.set(file.name, file.name);
-    const reexport =
-      /^(?:unfoldable |abbrev )?pub from (\S+)[^\n]*? use[ \t]*((?:[^\n]*)(?:\n[ \t]+[^\n]*)*)/gm;
-    for (const [, written, list] of file.source.matchAll(reexport)) {
-      const child = `${file.name}.${written}`;
-      const from = byName.has(child) ? child : written;
-      for (const item of list.split(',')) {
-        const [name, alias = name] = item.trim().split(/\s+as\s+/);
-        if (name === '*') {
-          if (!stars.has(from)) stars.set(from, []);
-          stars.get(from)!.push(file.name);
-          continue;
-        }
-        const key = `${from}.${name}`;
-        if (!exports.has(key)) exports.set(key, []);
-        exports.get(key)!.push({ module: file.name, name: alias });
-      }
-    }
-  }
-  // Prefer the defining module when it is public, even if a shorter alias
-  // appears earlier in the traversal.
-  for (const [name] of paths) {
-    const file = byName.get(name)!;
-    for (const [, child] of file.source.matchAll(/^pub mod (\S+)/gm)) {
-      const target = `${name}.${child}`;
-      if (byName.has(target)) paths.set(target, target);
-    }
-  }
-  for (const [name, path] of paths) {
-    const file = byName.get(name);
-    if (!file) continue;
-    for (const [, keyword, target, alias] of file.source.matchAll(
-      /^pub (mod|use) (\S+)(?: as (\S+))?/gm,
-    )) {
-      const child = keyword === 'mod' ? `${name}.${target}` : target;
-      if (!paths.has(child)) paths.set(child, `${path}.${alias ?? target.split('.').at(-1)}`);
-    }
-  }
-  const reexports: Record<string, string> = {};
-  for (const [key, routes] of exports) {
-    for (const { module, name } of routes) {
-      if (!name || /\s/.test(name)) continue;
-      reexports[`${module}.${name}`] = key;
-      const path = paths.get(module);
-      if (path) reexports[`${path}.${name}`] = key;
-    }
-  }
-  for (const [module, path] of paths) {
-    const file = byName.get(module);
-    if (!file || module === path) continue;
-    for (const name of definitions(file.source, module).values()) {
-      if (name.startsWith(`${module}.`)) reexports[path + name.slice(module.length)] = name;
-    }
-  }
-  function resolve(file: Module, name: string) {
-    const routes: Route[] = [{ module: file.name, name }];
-    const seen = new Set<string>();
-    for (const route of routes) {
-      const key = `${route.module}.${route.name}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      const path = paths.get(route.module);
-      if (path) {
-        const target = byName.get(route.module)!;
-        return {
-          parameters: target.parameters,
-          route: {
-            publicRoute: { module: path, name: route.name },
-            imports: [`from ${path}${moduleArgs(target.parameters)} use ${route.name}`],
-            mount: target.mount,
-          },
-        };
-      }
-      routes.push(...(exports.get(key) ?? []));
-      for (const module of stars.get(route.module) ?? []) routes.push({ module, name: route.name });
-    }
-  }
-  return { resolve, reexports };
-}
-
-// Private source links include crate proofs without generated projects.
-// Expand file imports here as well, without changing reviewed identities.
-function moduleImports(source: string) {
-  const modules = new Map<string, string>();
-  const pattern = /^(?:pub[ \t]+)?use[ \t]+(\S+)(.*)$/gm;
-  for (const [, path, rest] of source.matchAll(pattern)) {
-    const alias = /\bas\s+(\S+)\s*$/.exec(rest)?.[1] ?? path.split('.').at(-1)!;
-    modules.set(alias, path);
-  }
-  return (name: string) => {
-    const dot = name.indexOf('.');
-    const path = dot > 0 && modules.get(name.slice(0, dot));
-    return path ? path + name.slice(dot) : name;
-  };
-}
-
-export function indexUpstream(audit?: Set<Upstream>) {
-  const { files, projects } = modules();
-  const checked = audit
-    ? undefined
-    : readJson<{ upstream: string; hidden: string[] }>(join(ROOT, 'data/unprintable.json'));
-  if (checked && checked.upstream !== UPSTREAM) {
-    throw new Error('Run scripts/checks/audit-sections.mts for the current pin');
-  }
-  const hidden = new Set(checked?.hidden);
+/**
+ * @param audit - receives every importable lemma with parameters. The lemmas that an earlier
+ *   audit found unprintable are then kept as well.
+ */
+export function indexUpstream(audit?: Set<Upstream>): Inventory {
+  const { files, projects } = readModules();
+  const hidden = audit ? new Set<string>() : readUnprintable();
   const { resolve, reexports } = publicImports(files);
   const cards: Upstream[] = [];
   const named = new Map<Upstream, string>();
 
   for (const file of files) {
     const names = definitions(file.source, file.name);
-    const expand = moduleImports(file.source);
+    const modules = importedModules(file.source);
     for (const { name, statement, line, exported, context } of harvest(file.source)) {
       const resolved = exported ? resolve(file, name) : undefined;
-      const route = resolved?.route;
-      const params = file.parameters || resolved?.parameters;
-      const type = params && route ? avoidLevelCapture(statement, params) : statement;
+      const parameters = resolved && (file.parameters || resolved.parameters);
+      const type = parameters ? avoidLevelCapture(statement, parameters) : statement;
       const card = {
         id: `${file.name}.${name}`,
         name,
@@ -234,23 +101,247 @@ export function indexUpstream(audit?: Set<Upstream>) {
         sources: [],
         also_proved_by: 0,
       };
-      const declaration: Upstream = route
-        ? { ...card, kind: Kind.RATTLE, ...route }
-        : { ...card, kind: Kind.RATTLE_PRIVATE };
-      if (!route) {
-        const uses = card.names.map(expand);
-        if (uses.some((name, i) => name !== card.names[i])) {
-          declaration.uses = [...new Set(uses)].sort();
-        }
+
+      if (!resolved) {
+        const uses = card.names.map((used) => expandName(used, modules));
+        const isExpanded = uses.some((used, index) => used !== card.names[index]);
+        const expanded = isExpanded && { uses: [...new Set(uses)].sort() };
+        cards.push({ ...card, kind: Kind.RATTLE_PRIVATE, ...expanded });
+        continue;
       }
-      if (route && (params || context.some((c) => /^mod(?:ule)? _ .+ where$/.test(c)))) {
+
+      const declaration: Upstream = { ...card, kind: Kind.RATTLE, ...resolved.route };
+      if (parameters || context.some(isParameterisedSection)) {
         audit?.add(declaration);
-        if (hidden.has(`${file.name}.${name}`)) continue;
-        if (params) named.set(declaration, params);
+        if (hidden.has(card.id)) continue;
+        if (parameters) named.set(declaration, parameters);
       }
       cards.push(declaration);
     }
   }
   disambiguate(cards);
   return { cards, projects, named, reexports };
+}
+
+function readUnprintable(): Set<string> {
+  const { upstream, hidden } = readJson<Unprintable>(join(ROOT, 'data/unprintable.json'));
+  if (upstream !== UPSTREAM) {
+    throw new Error('Run scripts/checks/audit-sections.mts for the current pin');
+  }
+  return new Set(hidden);
+}
+
+function readModules() {
+  verifyCheckout();
+  const tracked = execFileSync('git', ['-C', CHECKOUT, 'ls-files', 'antt/lib', 'rattle/library'], {
+    encoding: 'utf8',
+    maxBuffer: 8 << 20,
+  });
+  const reviewed = readJson<ReviewedLicences>(join(ROOT, 'data/upstream-licences.json'));
+  const checkoutPath = realpathSync(CHECKOUT);
+  const projects = new Map<string, Project>();
+  const files: Module[] = [];
+
+  for (const path of tracked.trim().split('\n')) {
+    const place = libraryFile(path, projects) ?? crateFile(path);
+    if (!place) continue;
+
+    const { prefix, directory, relative, area } = place;
+    const sourcePath = relativePath(checkoutPath, realpathSync(join(CHECKOUT, path)));
+    const text = readFileSync(join(CHECKOUT, sourcePath), 'utf8');
+    const source = stripComments(text);
+    const isRoot = relative === 'Lib';
+    files.push({
+      path,
+      sourcePath,
+      licence: licenceOf(sourcePath, text, reviewed),
+      name: isRoot ? prefix : `${prefix}.${relative.replaceAll('/', '.')}`,
+      source,
+      mount: { [prefix]: directory },
+      area,
+      parameters: moduleParameters(source),
+      isRoot,
+    });
+  }
+  return { files, projects: [...projects.values()] };
+}
+
+// Notes the project of the file, once for all its files.
+function libraryFile(path: string, projects: Map<string, Project>) {
+  const match = /^(antt\/lib(?:\/[^/]+)*)\/src\/(.+)\.antt$/.exec(path);
+  if (!match) return;
+
+  const [, directory, relative] = match;
+  const project = projects.get(directory) ?? readProject(directory);
+  projects.set(directory, project);
+  return { prefix: project.name, directory, relative, area: relative.split('/')[0] };
+}
+
+function crateFile(path: string) {
+  const match = /^rattle\/library\/([^/]+)\/(proofs|specs)\/(.+)\.antt$/.exec(path);
+  if (!match) return;
+
+  const [, crate, tree, relative] = match;
+  const prefix = `Rattle.${crate}${tree === 'proofs' ? '.crate.proofs' : '.specs'}`;
+  return { prefix, directory: `rattle/library/${crate}/${tree}`, relative, area: prefix };
+}
+
+function readProject(directory: string): Project {
+  const manifest = join(CHECKOUT, directory, 'antt-project.json');
+  const project = readJson<Omit<Project, 'mounts'> & Partial<Project>>(manifest);
+
+  // All paths in the index share the checkout root, even for nested projects.
+  const mounts = { [project.name]: directory };
+  for (const [name, path] of Object.entries(project.mounts ?? {})) {
+    mounts[name] = posix.join(directory, path);
+  }
+  return { ...project, mounts };
+}
+
+// Third-party files follow antt/NOTICE.md and rattle/NOTICE at the reviewed pin.
+function licenceOf(sourcePath: string, text: string, reviewed: ReviewedLicences) {
+  if (!sourcePath.includes('/third_party/')) {
+    return /^-- SPDX-License-Identifier: (.+)$/m.exec(text)?.[1] ?? null;
+  }
+  if (reviewed.upstream !== UPSTREAM) return null;
+  return reviewed.files[sourcePath] ?? null;
+}
+
+// Private files such as std.List.Basic export individual lemmas via std.List.
+// Follow both module aliases and named re-exports, retaining the original path.
+function publicImports(files: Module[]) {
+  const byName = new Map(files.map((file) => [file.name, file]));
+  const { exports, wildcards } = reexportsOf(files, byName);
+  const paths = publicPaths(files, byName);
+
+  function resolve(file: Module, name: string) {
+    const routes: Route[] = [{ module: file.name, name }];
+    const seen = new Set<string>();
+    for (const route of routes) {
+      const key = `${route.module}.${route.name}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+
+      const path = paths.get(route.module);
+      if (path) return publicImport(byName.get(route.module)!, { module: path, name: route.name });
+
+      routes.push(...(exports.get(key) ?? []));
+      for (const module of wildcards.get(route.module) ?? []) {
+        routes.push({ module, name: route.name });
+      }
+    }
+    return;
+  }
+
+  return { resolve, reexports: aliasTable(exports, paths, byName) };
+}
+
+function publicImport({ parameters, mount }: Module, publicRoute: Route) {
+  const { module, name } = publicRoute;
+  const imports = [`from ${module}${moduleArgs(parameters)} use ${name}`];
+  return { parameters, route: { publicRoute, imports, mount } };
+}
+
+// Finds which modules export a name of another module, and which export all its names.
+function reexportsOf(files: Module[], byName: Map<string, Module>) {
+  const reexport =
+    /^(?:unfoldable |abbrev )?pub from (\S+)[^\n]*? use[ \t]*((?:[^\n]*)(?:\n[ \t]+[^\n]*)*)/gm;
+  const exports = new Map<string, Route[]>();
+  const wildcards = new Map<string, string[]>();
+
+  for (const file of files) {
+    for (const [, written, items] of file.source.matchAll(reexport)) {
+      const child = `${file.name}.${written}`;
+      const origin = byName.has(child) ? child : written;
+      for (const item of items.split(',')) {
+        const [name, alias = name] = item.trim().split(/\s+as\s+/);
+        if (name === '*') {
+          const modules = wildcards.get(origin) ?? [];
+          modules.push(file.name);
+          wildcards.set(origin, modules);
+          continue;
+        }
+
+        const key = `${origin}.${name}`;
+        const routes = exports.get(key) ?? [];
+        routes.push({ module: file.name, name: alias });
+        exports.set(key, routes);
+      }
+    }
+  }
+  return { exports, wildcards };
+}
+
+// Finds the path by which a consumer can import each public module.
+function publicPaths(files: Module[], byName: Map<string, Module>): Map<string, string> {
+  const paths = new Map<string, string>();
+  for (const file of files) {
+    if (file.isRoot && !file.path.includes('/proofs/')) paths.set(file.name, file.name);
+  }
+
+  // Prefer the defining module when it is public, even if a shorter alias
+  // appears earlier in the traversal.
+  for (const name of paths.keys()) {
+    const file = byName.get(name)!;
+    for (const [, child] of file.source.matchAll(/^pub mod (\S+)/gm)) {
+      const target = `${name}.${child}`;
+      if (byName.has(target)) paths.set(target, target);
+    }
+  }
+
+  const childOrAlias = /^pub (mod|use) (\S+)(?: as (\S+))?/gm;
+  for (const [name, path] of paths) {
+    const file = byName.get(name);
+    if (!file) continue;
+    for (const [, keyword, target, alias] of file.source.matchAll(childOrAlias)) {
+      const child = keyword === 'mod' ? `${name}.${target}` : target;
+      if (!paths.has(child)) paths.set(child, `${path}.${alias ?? target.split('.').at(-1)}`);
+    }
+  }
+  return paths;
+}
+
+function aliasTable(
+  exports: Map<string, Route[]>,
+  paths: Map<string, string>,
+  byName: Map<string, Module>,
+): Record<string, string> {
+  const aliases: Record<string, string> = {};
+  for (const [origin, routes] of exports) {
+    for (const { module, name } of routes) {
+      if (!name || /\s/.test(name)) continue;
+      aliases[`${module}.${name}`] = origin;
+      const path = paths.get(module);
+      if (path) aliases[`${path}.${name}`] = origin;
+    }
+  }
+
+  for (const [module, path] of paths) {
+    const file = byName.get(module);
+    if (!file || module === path) continue;
+    for (const name of definitions(file.source, module).values()) {
+      if (name.startsWith(`${module}.`)) aliases[path + name.slice(module.length)] = name;
+    }
+  }
+  return aliases;
+}
+
+// Private source links include crate proofs without generated projects.
+// Expand file imports here as well, without changing reviewed identities.
+function importedModules(source: string): Map<string, string> {
+  const modules = new Map<string, string>();
+  const pattern = /^(?:pub[ \t]+)?use[ \t]+(\S+)(.*)$/gm;
+  for (const [, path, rest] of source.matchAll(pattern)) {
+    const alias = /\bas\s+(\S+)\s*$/.exec(rest)?.[1] ?? path.split('.').at(-1)!;
+    modules.set(alias, path);
+  }
+  return modules;
+}
+
+function expandName(name: string, modules: Map<string, string>): string {
+  const dot = name.indexOf('.');
+  if (dot <= 0) return name;
+
+  const path = modules.get(name.slice(0, dot));
+  return path ? path + name.slice(dot) : name;
 }

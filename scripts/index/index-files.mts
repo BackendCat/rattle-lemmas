@@ -1,3 +1,8 @@
+/**
+ * Assembles the search index from its parts and writes the files in `data/index`.
+ * @module
+ */
+
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
@@ -11,45 +16,147 @@ import {
   type Lemma,
   type Recipe,
   type Registry,
+  type Upstream,
+  usesOf,
 } from '../../cli/catalog/card.mts';
 import { writeRecords } from '../../cli/catalog/jsonl.mts';
 import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
-import { exampleFile } from '../../cli/show/output.mts';
+import { exampleFile, upstreamSource } from '../../cli/show/output.mts';
 import { importContext } from '../checks/audit-consumers.mts';
-import { withCompiler } from './compiler.mts';
-import type { indexUpstream } from './index-upstream.mts';
+import { PRELUDE, resolveReferences } from './compiler.mts';
+import type { Inventory } from './index-upstream.mts';
 
-function code(value: string): string {
-  return `\x60${value.replaceAll('|', '\\|')}\x60`;
+/** One file of the index. */
+export type Area = [name: string, cards: Lemma[]];
+
+/**
+ * Completes the cards, writes the index and checks it against the compiler.
+ *
+ * @returns the definition behind each public name, from the compiler.
+ */
+export function writeIndex(
+  inventory: Inventory,
+  families: Family[],
+  registry: Registry[],
+  answers: Answer[],
+): Map<string, string> {
+  const { cards: declarations, projects, named, reexports } = inventory;
+  for (const [card, parameters] of named) Object.assign(card, importContext(card, parameters));
+  const targets = new Map([...declarations, ...registry].map((card) => [card.id, card]));
+  attachApplications(targets, answers);
+  addDemonstrations(targets, families);
+  markChecked(declarations, answers);
+
+  const tactics = answers.filter((answer) => answer.kind === Kind.TACTIC);
+  const cards = [...declarations, ...families, ...registry, ...tactics];
+  const areas = groupByArea(cards);
+  const directory = join(ROOT, 'data/index');
+  const bindings = resolveReferences(inventory, registry, () => writeAreas(directory, areas));
+  const setup = Object.fromEntries(projects.map(({ name, ...config }) => [name, config]));
+  writeJson(join(directory, 'reexports.json'), usedAliases(reexports, [...cards, ...answers]));
+  writeJson(join(directory, 'projects.json'), setup);
+  writeFileSync(join(directory, 'LEMMAS.md'), markdown(areas));
+
+  const importable = declarations.filter((card) => card.kind === Kind.RATTLE).length;
+  const hidden = declarations.length - importable;
+  console.log(
+    `${declarations.length} upstream lemmas, ${importable} importable, ${hidden} hidden,`,
+    `${families.length} ecosystem families, ${registry.length} checked registry lemmas,`,
+    `${answers.length} checked proof lines`,
+  );
+  return bindings;
 }
 
-function sourceLink(card: Lemma | Answer): string {
-  if ('family' in card) {
-    return `[${code(card.name)}](../../src/${card.area}.antt#L${card.line})`;
+function attachApplications(targets: Map<string, Upstream | Registry>, answers: Answer[]) {
+  for (const answer of answers) {
+    if (answer.kind === Kind.TACTIC) continue;
+    const target = targets.get(answer.target);
+    if (!target?.imports) throw new Error(`Missing declaration ${answer.target}`);
+    target.applications ??= [];
+    target.applications.push(answer);
   }
-  const source = isUpstream(card)
-    ? {
-        repo: 'anthropics/rattle',
-        commit: UPSTREAM,
-        path: card.sourcePath ?? card.path,
-        line: card.line,
-      }
-    : card.sources[isFamily(card) ? (card.witness ?? 0) : 0];
-  const path = source.path.split('/').map(encodeURIComponent).join('/');
-  const url = `https://github.com/${source.repo}/blob/${source.commit}/${path}`;
-  return `[${code(card.name)}](${url}#L${source.line})`;
 }
 
-function groupByArea(cards: Lemma[]) {
+// These specializations accompany evidence only. They are checked in the
+// installed consumer project and do not enter the ranked goal corpus.
+function addDemonstrations(targets: Map<string, Upstream | Registry>, families: Family[]) {
+  const recipes = readJson<Record<string, Recipe>>(join(ROOT, 'data/family-applications.json'));
+  for (const [id, recipe] of Object.entries(recipes)) {
+    const family = families.find((candidate) => candidate.id === id);
+    const target = family && targets.get(declarationOf(family) ?? '');
+    if (!target?.imports || !family?.statement) {
+      throw new Error(`Missing family application target ${id}`);
+    }
+
+    family.demonstration = exampleFile({
+      ...recipe,
+      imports: [...recipe.imports, ...target.imports],
+      statement: family.statement,
+      proof: recipe.proof.replace('@', target.publicRoute.name),
+    });
+  }
+}
+
+function markChecked(declarations: Upstream[], answers: Answer[]) {
+  const checked = answers.filter((answer) => answer.checked);
+  const exercised = new Set(checked.flatMap((answer) => answer.imports));
+  for (const card of declarations) {
+    if (card.kind === Kind.RATTLE && exercised.has(card.imports[0])) card.checked = true;
+  }
+}
+
+function groupByArea(cards: Lemma[]): Area[] {
   const areas = new Map<string, Lemma[]>();
   for (const card of cards) {
-    if (!areas.has(card.area)) areas.set(card.area, []);
-    areas.get(card.area)!.push(card);
+    const listed = areas.get(card.area) ?? [];
+    listed.push(card);
+    areas.set(card.area, listed);
   }
-  return [...areas.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  return [...areas].sort(([left], [right]) => (left < right ? -1 : 1));
 }
 
-function markdown(areas: [string, Lemma[]][]): string {
+/** Replaces the area files in the directory, and removes those of earlier areas. */
+export function writeAreas(directory: string, areas: Area[]) {
+  const path = join(directory, 'areas.json');
+  const previous = existsSync(path) ? Object.keys(readJson<object>(path)) : [];
+  mkdirSync(directory, { recursive: true });
+  for (const [area, cards] of areas) {
+    writeRecords(join(directory, `${area}.jsonl`), cards);
+  }
+
+  const manifest = Object.fromEntries(areas.map(([area, cards]) => [area, cards.length]));
+  for (const old of previous) {
+    if (Object.hasOwn(manifest, old)) continue;
+    if (!/^[A-Za-z][\w.-]*$/.test(old) || ['areas', 'counts', 'projects'].includes(old)) {
+      throw new Error(`Invalid old area ${old}`);
+    }
+    rmSync(join(directory, `${old}.jsonl`), { force: true });
+  }
+  writeJson(path, manifest);
+}
+
+// Follow chains once at build time. Keep only aliases of definitions
+// that occur in an indexed statement, including checked applications.
+function usedAliases(reexports: Record<string, string>, cards: (Lemma | Answer)[]) {
+  const used = new Set(cards.flatMap(usesOf).map((name) => originOf(name, reexports)));
+  const aliases = Object.keys(reexports)
+    .map((alias) => [alias, originOf(alias, reexports)])
+    .filter(([alias, origin]) => alias !== origin)
+    .filter(([alias, origin]) => used.has(origin) || alias.startsWith(PRELUDE));
+  return Object.fromEntries(aliases);
+}
+
+function originOf(alias: string, reexports: Record<string, string>): string {
+  const seen = new Set<string>();
+  let name = alias;
+  while (Object.hasOwn(reexports, name) && !seen.has(name)) {
+    seen.add(name);
+    name = reexports[name];
+  }
+  return name;
+}
+
+function markdown(areas: Area[]): string {
   const lines = [
     '# Lemmas',
     '',
@@ -69,18 +176,13 @@ function markdown(areas: [string, Lemma[]][]): string {
     );
     for (const card of cards) {
       for (const item of [card, ...applicationsOf(card)]) {
-        const steps =
-          'proof' in item
-            ? [...item.imports, ...(item.unfold ? [`unfolding ${item.unfold}`] : []), item.proof]
-            : (item.imports ?? []);
         const target = isFamily(item) ? declarationOf(item) : undefined;
-        const route = target ? `Evidence for ${code(target)}` : steps.map(code).join('<br>') || '-';
+        const route = target
+          ? `Evidence for ${code(target)}`
+          : stepsOf(item).map(code).join('<br>') || '-';
         const statement = item.statement ? code(item.statement) : 'Link only';
-        lines.push(
-          '| ' +
-            [sourceLink(item), item.kind, route, statement, item.also_proved_by].join(' | ') +
-            ' |',
-        );
+        const cells = [sourceLink(item), item.kind, route, statement, item.also_proved_by];
+        lines.push(`| ${cells.join(' | ')} |`);
       }
     }
     lines.push('');
@@ -88,105 +190,29 @@ function markdown(areas: [string, Lemma[]][]): string {
   return lines.join('\n');
 }
 
-export function writeIndex(
-  inventory: ReturnType<typeof indexUpstream>,
-  families: Family[],
-  registry: Registry[],
-  answers: Answer[],
-) {
-  const { cards: declarations, projects, named, reexports } = inventory;
-  for (const [card, params] of named) Object.assign(card, importContext(card, params));
-  const targets = new Map([...declarations, ...registry].map((card) => [card.id, card]));
-  const cards: Lemma[] = [...declarations, ...families, ...registry];
-  for (const answer of answers) {
-    if (answer.kind === Kind.TACTIC) {
-      cards.push(answer);
-      continue;
-    }
-    const target = targets.get(answer.target);
-    if (!target?.imports) throw new Error(`Missing declaration ${answer.target}`);
-    target.applications ??= [];
-    target.applications.push(answer);
-  }
-  // These specializations accompany evidence only. They are checked in the
-  // installed consumer project and do not enter the ranked goal corpus.
-  const recipes = readJson<Record<string, Recipe>>(join(ROOT, 'data/family-applications.json'));
-  for (const [id, recipe] of Object.entries(recipes)) {
-    const family = families.find((f) => f.id === id);
-    const target = family && targets.get(declarationOf(family) ?? '');
-    if (!target?.imports || !family?.statement) {
-      throw new Error(`Missing family application target ${id}`);
-    }
-    family.demonstration = exampleFile({
-      ...recipe,
-      imports: [...recipe.imports, ...target.imports],
-      statement: family.statement,
-      proof: recipe.proof.replace('@', target.publicRoute.name),
-    });
-  }
-  const exercised = new Set(answers.flatMap((answer) => (answer.checked ? answer.imports : [])));
-  for (const card of declarations) {
-    if (card.kind === Kind.RATTLE && exercised.has(card.imports[0])) card.checked = true;
-  }
-  const areas = groupByArea(cards);
-  const directory = join(ROOT, 'data/index');
-  const bindings = withCompiler(inventory, registry, () => writeAreas(directory, areas));
-  const setup = Object.fromEntries(projects.map(({ name, ...config }) => [name, config]));
-  // Follow chains once at build time. Keep only aliases of definitions
-  // that occur in an indexed statement, including checked applications.
-  const origin = (alias: string) => {
-    const seen = new Set<string>();
-    let name = alias;
-    while (Object.hasOwn(reexports, name) && !seen.has(name)) {
-      seen.add(name);
-      name = reexports[name];
-    }
-    return name;
-  };
-  const used = new Set([...cards, ...answers].flatMap((c) => (c.uses ?? c.names).map(origin)));
-  const aliases = Object.fromEntries(
-    Object.keys(reexports)
-      .map((key) => [key, origin(key)])
-      .filter(
-        ([key, value]) =>
-          key !== value && (used.has(value) || key.startsWith('RattleGenerated.Prelude.')),
-      ),
-  );
-  writeFileSync(join(directory, 'reexports.json'), `${JSON.stringify(aliases, null, 2)}\n`);
-  writeFileSync(join(directory, 'projects.json'), `${JSON.stringify(setup, null, 2)}\n`);
-  writeFileSync(join(directory, 'LEMMAS.md'), markdown(areas));
-  const imports = declarations.filter((c) => c.kind === Kind.RATTLE).length;
-  console.log(
-    declarations.length,
-    'upstream lemmas,',
-    imports,
-    'importable,',
-    declarations.length - imports,
-    'hidden,',
-    families.length,
-    'ecosystem families,',
-    registry.length,
-    'checked registry lemmas,',
-    answers.length,
-    'checked proof lines',
-  );
-  return bindings;
+function stepsOf(item: Lemma | Answer): string[] {
+  if (!('proof' in item)) return item.imports ?? [];
+
+  const unfolding = item.unfold ? [`unfolding ${item.unfold}`] : [];
+  return [...item.imports, ...unfolding, item.proof];
 }
 
-export function writeAreas(directory: string, areas: [string, Lemma[]][]) {
-  const path = join(directory, 'areas.json');
-  const previous = existsSync(path) ? Object.keys(readJson<object>(path)) : [];
-  mkdirSync(directory, { recursive: true });
-  for (const [area, cards] of areas) {
-    writeRecords(join(directory, `${area}.jsonl`), cards);
+function sourceLink(card: Lemma | Answer): string {
+  if ('family' in card) {
+    return `[${code(card.name)}](../../src/${card.area}.antt#L${card.line})`;
   }
-  const manifest = Object.fromEntries(areas.map(([area, cards]) => [area, cards.length]));
-  for (const old of previous) {
-    if (Object.hasOwn(manifest, old)) continue;
-    if (!/^[A-Za-z][\w.-]*$/.test(old) || ['areas', 'counts', 'projects'].includes(old)) {
-      throw new Error(`Invalid old area ${old}`);
-    }
-    rmSync(join(directory, `${old}.jsonl`), { force: true });
-  }
-  writeFileSync(path, `${JSON.stringify(manifest, null, 2)}\n`);
+
+  const witness = isFamily(card) ? (card.witness ?? 0) : 0;
+  const source = isUpstream(card) ? upstreamSource(card) : card.sources[witness];
+  const path = source.path.split('/').map(encodeURIComponent).join('/');
+  const url = `https://github.com/${source.repo}/blob/${source.commit}/${path}`;
+  return `[${code(card.name)}](${url}#L${source.line})`;
+}
+
+function code(text: string): string {
+  return `\x60${text.replaceAll('|', '\\|')}\x60`;
+}
+
+export function writeJson(path: string, content: unknown) {
+  writeFileSync(path, `${JSON.stringify(content, null, 2)}\n`);
 }

@@ -1,31 +1,36 @@
+/**
+ * Counts the lemmas of the finished index for the README and the site.
+ * @module
+ */
+
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { applicationsOf, Kind } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ROOT } from '../../cli/paths.mts';
+import { writeJson } from './index-files.mts';
 
+/** Writes `data/index/counts.json` and the sentence in `README.md`. */
 export function writeCounts() {
-  const cards = readAllCards().filter((c) => !('declaration' in c || 'library' in c));
-  const count = (kind: Kind) => cards.filter((c) => c.kind === kind).length;
-  const tactics = count(Kind.TACTIC);
-  const applications = cards.reduce((n, c) => n + applicationsOf(c).length, 0);
-  const data = {
+  // A family with a declaration would count the same lemma twice.
+  const cards = readAllCards().filter((card) => !('declaration' in card || 'library' in card));
+  const count = (kind: Kind) => cards.filter((card) => card.kind === kind).length;
+  const tacticExamples = count(Kind.TACTIC);
+  const importExamples = cards.flatMap(applicationsOf).length;
+  const counts = {
     rattleImports: count(Kind.RATTLE),
     libraryLemmas: count(Kind.RATTLE_LEMMAS),
     privateRattleLemmas: count(Kind.RATTLE_PRIVATE),
     linkOnlyLemmas: count(Kind.LINK_ONLY),
-    tacticExamples: tactics,
-    importExamples: applications,
-    checkedExamples: tactics + applications,
+    tacticExamples,
+    importExamples,
+    checkedExamples: tacticExamples + importExamples,
   };
-  writeFileSync(join(ROOT, 'data/index/counts.json'), `${JSON.stringify(data, null, 2)}\n`);
-  const summary =
-    data.rattleImports.toLocaleString('en') +
-    ' lemmas to import from Rattle, ' +
-    data.libraryLemmas +
-    ' in this library and ' +
-    data.checkedExamples +
-    ' checked example proofs.';
+  writeJson(join(ROOT, 'data/index/counts.json'), counts);
+
+  const imports = counts.rattleImports.toLocaleString('en');
+  const lemmas = `${imports} lemmas to import from Rattle, ${counts.libraryLemmas} in this library`;
+  const summary = `${lemmas} and ${counts.checkedExamples} checked example proofs.`;
   const path = join(ROOT, 'README.md');
   const text = readFileSync(path, 'utf8');
   const updated = text.replace(/^.* lemmas to import from Rattle, .*$/m, summary);
