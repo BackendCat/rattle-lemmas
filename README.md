@@ -152,8 +152,9 @@ Reviewed recipes live in [data/answers.json](https://github.com/BackendCat/rattl
 
 The [weekly workflow](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/.github/workflows/harvest.yml)
 starts fresh and reads up to 300 repositories. It proposes new families
-in `data/queue.json` and new source locations for existing families in
-`data/harvest-witnesses.json`. Existing rows stay byte-identical, including
+in `data/queue.json` and additional witnesses for existing families in
+`data/harvest-witnesses.json`. A push or line shift that leaves the proof
+unchanged in the same file adds no witness. Existing rows stay byte-identical, including
 withheld text and owner counts. Unread repositories can be sampled again.
 Additions and revivals trigger proposals. Each revival is flagged for review. An open harvest PR stays untouched until
 a maintainer merges or closes it.

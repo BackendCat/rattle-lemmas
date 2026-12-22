@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { Queued } from "./candidates.mts";
 import { retirements, reviewEvidence } from "./evidence.mts";
-import { readRetirements, sourceLocation, witnessSources, type Witness } from "./review.mts";
+import { queueWitnesses, readRetirements, sourceLocation, witnessKey, type Witness } from "./review.mts";
 import { readJson, root } from "./paths.mts";
 
 const path = "data/harvest-summary.json";
@@ -29,9 +29,11 @@ if (revived.length) {
     const row = queue.find(r => r.fingerprint === fingerprint);
     const returning = evidence.filter(e => e.fingerprint === fingerprint);
     if (!row || !returning.length) throw new Error("Missing revival evidence for " + fingerprint);
-    const locations = new Set(witnessSources(row, witnesses).map(sourceLocation));
-    for (const { source } of returning) {
-      if (!locations.has(sourceLocation(source))) {
+    const recorded = queueWitnesses(row).concat(witnesses.filter(w => w.fingerprint === fingerprint));
+    for (const { source, proofSha256: proof } of returning) {
+      const key = witnessKey({ fingerprint, source, proof });
+      if (!recorded.some(w => witnessKey(w) === key &&
+          (w.source.commit !== source.commit || w.source.line === source.line))) {
         throw new Error("Unrecorded revival source for " + fingerprint + " at " + sourceLocation(source));
       }
     }

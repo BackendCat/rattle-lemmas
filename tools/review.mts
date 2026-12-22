@@ -12,7 +12,7 @@ export function readRetirements(): Retirement[] {
 }
 
 export const witnessesPath = join(root, "data/harvest-witnesses.json");
-export type Witness = Pick<Candidate, "fingerprint" | "source">;
+export type Witness = Pick<Candidate, "fingerprint" | "source" | "proof">;
 
 export function reviewedAnswers(): Queued[] {
   return readJson(answersPath);
@@ -22,56 +22,77 @@ export function sourceLocation(source: Source) {
   return JSON.stringify([source.repo.toLowerCase(), source.commit, source.path, source.line]);
 }
 
-// Forks can supply separate attribution, but the bytes at a Git location
-// are fixed. Queue snapshots retain the fingerprint, not the proof digest.
+// Commits and line numbers locate a particular observation. The same proof
+// can move in the file or survive a push without becoming a new witness.
+export function witnessKey({ fingerprint, source, proof }: Witness) {
+  return JSON.stringify([fingerprint, source.repo.toLowerCase(), source.path, proof]);
+}
+
+// Original queue rows are immutable and predate stored proof digests.
+let originalProofs: Record<string, string[]>;
+export function queueWitnesses({ fingerprint, source, witnesses, proofs }: Queued): Witness[] {
+  if (proofs === undefined) {
+    originalProofs ??= readJson(join(root, "data/queue-proofs.json"));
+    proofs = originalProofs[fingerprint];
+  }
+  if (!Array.isArray(proofs) || proofs.length !== witnesses.length + 1) {
+    throw new Error("Missing queue proof digests for " + fingerprint);
+  }
+  return [source, ...witnesses].map((source, i) => ({ fingerprint, source, proof: proofs[i] }));
+}
+
+// Forks can supply separate attribution, but the bytes at a Git location are fixed.
 export function checkLocations(candidates: Candidate[], prior: Queued[] = [], saved: Witness[] = []) {
   const locations = new Map<string, Witness | Candidate>();
+  const seen = new Set<string>();
   function remember(row: Witness | Candidate) {
     const { commit, path, line } = row.source;
     const key = JSON.stringify([commit, path, line]);
+    if (typeof row.proof !== "string" || !/^[0-9a-f]{64}$/.test(row.proof)) throw new Error("Invalid proof digest");
     const old = locations.get(key);
-    if (old && (old.fingerprint !== row.fingerprint || ("proof" in old && "proof" in row &&
-        (old.proof !== row.proof || old.length !== row.length)))) {
+    if (old && (old.fingerprint !== row.fingerprint || old.proof !== row.proof ||
+        ("length" in old && "length" in row && old.length !== row.length))) {
       throw new Error("Conflicting harvest evidence at " + key);
     }
     locations.set(key, row);
   }
-  for (const row of prior) {
+  for (const row of prior.flatMap(queueWitnesses)) {
     remember(row);
-    for (const source of row.witnesses) remember({ fingerprint: row.fingerprint, source });
+    seen.add(witnessKey(row));
   }
-  saved.forEach(remember);
+  for (const row of saved) {
+    remember(row);
+    const key = witnessKey(row);
+    if (seen.has(key)) throw new Error("Duplicate harvest witness");
+    seen.add(key);
+  }
   candidates.forEach(remember);
+  return seen;
 }
 
 // Queue rows are immutable snapshots. Additional locations never carry text
 // or change the owner count used to check a snapshot or reviewed answer.
 export function propose(prior: Queued[], saved: Witness[], found: Queued[], candidates: Candidate[],
   retirements: Retirement[] = [], confirmed = new Set<string>()) {
-  checkLocations(candidates, prior, saved);
+  const seen = checkLocations(candidates, prior, saved);
   const retired = new Set(retirements.map(r => r.fingerprint));
   const revived = new Set<string>();
   const committed = new Set(prior.map(row => row.fingerprint));
   const families = found.filter(r => !committed.has(r.fingerprint));
-  const admitted = new Set(families.map(r => r.fingerprint));
-  const seen = new Set(saved.map(w => sourceLocation(w.source)));
-  for (const row of prior) {
-    for (const source of [row.source, ...row.witnesses]) seen.add(sourceLocation(source));
-  }
+  const admitted = new Set(families.flatMap(r => [r.source, ...r.witnesses].map(sourceLocation)));
   const witnesses: Witness[] = [];
   const evidence = [];
   const observed = new Set<string>();
   for (const { fingerprint, source, proof, length } of candidates) {
-    const key = sourceLocation(source);
-    if (observed.has(key) || !(committed.has(fingerprint) || admitted.has(fingerprint))) continue;
+    const key = witnessKey({ fingerprint, source, proof });
+    if (observed.has(key) || !(committed.has(fingerprint) || admitted.has(sourceLocation(source)))) continue;
     observed.add(key);
     // A single witness, even at the original location, lifts retirement.
     if (retired.has(fingerprint)) {
       if (!confirmed.has(source.repo.toLowerCase())) continue;
       revived.add(fingerprint);
     } else if (seen.has(key)) continue;
-    if (!/^[0-9a-f]{64}$/.test(proof)) throw new Error("Invalid proof digest");
-    if (committed.has(fingerprint) && !seen.has(key)) witnesses.push({ fingerprint, source });
+    if (committed.has(fingerprint) && !seen.has(key)) witnesses.push({ fingerprint, source, proof });
     evidence.push({ fingerprint, source, proofSha256: proof, normalizedLength: length });
   }
   return { rows: prior.concat(families), witnesses: saved.concat(witnesses), evidence,

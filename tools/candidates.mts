@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { signature, type Lemma, type Recipe, type Source } from "./card.ts";
 import { clean, definitions, harvest, type Head } from "./harvest.mts";
-import { checkLocations, sourceLocation } from "./review.mts";
+import { checkLocations, sourceLocation, witnessKey } from "./review.mts";
 import { fileLicence, permissive } from "./licence.mts";
 
 export interface Candidate {
@@ -17,6 +17,7 @@ export interface Queued {
   statement: string | null;
   owners: number;
   witnesses: Source[];
+  proofs?: string[];
   source: Source;
   family?: string;
   target?: string;
@@ -130,12 +131,19 @@ export function group(candidates: Candidate[], cards: Lemma[], baseline = new Se
   for (const [fingerprint, rows] of families) {
     const owners = new Set(rows.map(c => c.source.repo.split("/")[0].toLowerCase())).size;
     if (owners < 2 || new Set(rows.map(c => c.proof)).size < 2) continue;
-    const { source, statement } = rows.sort(compare)[0];
+    const distinct = new Map<string, Candidate>();
+    for (const row of rows.sort(compare)) {
+      const key = witnessKey(row);
+      if (!distinct.has(key)) distinct.set(key, row);
+    }
+    const copies = [...distinct.values()];
+    const { source, statement } = copies[0];
     const link = links.get(fingerprint);
     const status = registry.has(fingerprint) ? "registry" : upstream.has(fingerprint) ? "upstream" :
       link || baseline.has(fingerprint) ? "known" : statement ? "new" : "link-only";
-    const witnesses = rows.slice(1).map(row => row.source);
-    const row: Queued = { fingerprint, statement, owners, source, witnesses, status };
+    const witnesses = copies.slice(1).map(row => row.source);
+    const proofs = copies.map(row => row.proof);
+    const row: Queued = { fingerprint, statement, owners, source, witnesses, proofs, status };
     if (link && status === "known") {
       row.family = link.id;
       row.target = link.registry ?? ("match" in link ? link.match : undefined);

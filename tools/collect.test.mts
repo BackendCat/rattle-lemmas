@@ -11,14 +11,14 @@ import { answerCard, scratchModule } from "./answers.mts";
 import { readAllCards } from "./query.mts";
 import type { Queued } from "./candidates.mts";
 import { readJson, root } from "./paths.mts";
-import { reviewedAnswers, type Witness } from "./review.mts";
+import { queueWitnesses, reviewedAnswers, type Witness } from "./review.mts";
 import { initial, record, reviewedBaseline } from "./state.mts";
 
 const tactic = reviewedAnswers().find(row => row.answer?.name === "either")!;
 const letters = reviewedAnswers().find(row => row.answer?.name === "some-letters")!;
 const promotion = readAllCards("Elem").find(card => card.id === "elem.is_found")!;
 const declaration: Queued = { fingerprint: promotion.fingerprint, statement: promotion.statement,
-  source: promotion.sources[0], witnesses: [], owners: 1, status: "new" };
+  source: promotion.sources[0], witnesses: [], proofs: ["a".repeat(64)], owners: 1, status: "new" };
 
 function retirement(row: Queued) {
   const heads = Object.fromEntries([row.source, ...row.witnesses].map(s => [s.repo.toLowerCase(), null]));
@@ -35,7 +35,7 @@ function fixture(t: TestContext, answer = tactic) {
   for (const path of ["index", "node_modules"]) symlinkSync(join(root, path), join(cwd, path), "dir");
   mkdirSync(join(cwd, ".cache"));
   mkdirSync(join(cwd, "data"));
-  for (const file of ["families", "harvest-baseline"]) {
+  for (const file of ["families", "harvest-baseline", "queue-proofs"]) {
     cpSync(join(root, "data", file + ".json"), join(cwd, "data", file + ".json"));
   }
   const data = { answers: [answer], queue: [answer, declaration], promoted: [promotion],
@@ -167,20 +167,22 @@ test("revival requires every returning location to belong to the proposed family
   const body = renderer(cwd);
   writeFileSync(join(cwd, "base/data/review-retirements.json"), JSON.stringify([retirement(letters)]));
   const { fingerprint, source } = letters;
+  const proof = queueWitnesses(letters)[0].proof;
   const render = (...sources: Witness["source"][]) => {
     writeFileSync(join(cwd, ".cache/harvest-review.json"), JSON.stringify(sources.map(source => ({
-      fingerprint, source, proofSha256: "d8e7426c931bce3dfde8f464180603232f844c53abcd49045ed8f89e828de0d3", normalizedLength: 69,
+      fingerprint, source, proofSha256: proof, normalizedLength: 69,
     }))));
     return body();
   };
   const extra = { ...source, repo: "new/repo" };
   assert.equal(render(source).status, 0);
   assert.equal(render(letters.witnesses[0]).status, 0);
+  assert.equal(render({ ...source, commit: "9".repeat(40), line: 1 }).status, 0);
   for (const invalid of [other.source, extra, { ...source, line: source.line + 1 }]) {
     assert.notEqual(render(invalid).status, 0);
     assert.notEqual(render(source, invalid).status, 0);
   }
-  writeFileSync(join(cwd, "data/harvest-witnesses.json"), JSON.stringify([{ fingerprint, source: extra }]));
+  writeFileSync(join(cwd, "data/harvest-witnesses.json"), JSON.stringify([{ fingerprint, source: extra, proof }]));
   assert.equal(render(extra).status, 0);
 });
 
@@ -195,8 +197,10 @@ test("review requires real additions and refuses a changed committed field", t =
   writeFileSync(previous, JSON.stringify([retirement(rows[0])]));
   assert.match(body().stderr, /Missing revival evidence/);
   const artifact = join(cwd, ".cache/harvest-review.json");
-  const witness = { fingerprint: key, source: rows[0].source, proofSha256: "a".repeat(64), normalizedLength: 1 };
-  for (const invalid of [{ fingerprint: key }, { ...witness, proofSha256: "bad" }, { ...witness, normalizedLength: 0 },
+  const witness = { fingerprint: key, source: rows[0].source,
+    proofSha256: queueWitnesses(tactic)[0].proof, normalizedLength: 1 };
+  for (const invalid of [{ fingerprint: key }, { ...witness, proofSha256: "bad" },
+    { ...witness, proofSha256: "b".repeat(64) }, { ...witness, normalizedLength: 0 },
     { ...witness, source: { ...witness.source, path: "../Test.antt" } }]) {
     writeFileSync(artifact, JSON.stringify([invalid]));
     assert.notEqual(body().status, 0);
@@ -212,7 +216,7 @@ test("review requires real additions and refuses a changed committed field", t =
   writeFileSync(retirements, "[]\n");
   const saved = join(cwd, "data/harvest-witnesses.json");
   writeFileSync(saved, JSON.stringify([...readJson<unknown[]>(saved), { fingerprint: rows[0].fingerprint,
-    source: { ...rows[0].source, repo: "new/repo" } }], null, 2) + "\n");
+    proof: witness.proofSha256, source: { ...rows[0].source, repo: "new/repo" } }], null, 2) + "\n");
   const result = body();
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /Net families added relative to main \| 0/);
@@ -265,7 +269,7 @@ test("retirement keeps evidence, rejects promoted or live families without write
   assert.doesNotMatch(search(), /tactic.either/);
   const { source, statement } = row;
   record(state, { repo: source.repo, pushed: state.since }, { commit: source.commit, files: 1, skipped: [],
-    candidates: [{ fingerprint: key, source, statement, proof: "a".repeat(64), length: 1 }] });
+    candidates: [{ fingerprint: key, source, statement, proof: queueWitnesses(tactic)[0].proof, length: 1 }] });
   writeFileSync(cache, JSON.stringify(state));
   writeFileSync(join(cwd, "mock.mjs"), `
     globalThis.fetch = async url => {
@@ -308,7 +312,7 @@ test("retirement keeps evidence, rejects promoted or live families without write
   assert.deepEqual(allFiles(), live);
 });
 
-test("an offline seed cannot revive a proof but fresh weekly discovery can", t => {
+test("weekly discovery revives an offline proof once and ignores a later push with the same proof", t => {
   const cwd = fixture(t);
   const row = tactic;
   const before = readFileSync(join(cwd, "data/queue.json"));
@@ -327,7 +331,7 @@ case "$1 $2" in
   "diff --name-only"|"ls-tree -rz") ;;
   "-c core.hooksPath=/dev/null")
     echo "$https_proxy $HTTPS_PROXY $no_proxy $NO_PROXY $GITHUB_TOKEN" > "$(dirname "$0")/clone-env" ;;
-  "for-each-ref "*|"rev-parse --verify") echo "${row.source.commit}" ;;
+  "for-each-ref "*|"rev-parse --verify") cat "$(dirname "$0")/revision" ;;
   "ls-tree -rlz") printf '100644 blob ${"b".repeat(40)} 500\\tproof.antt\\0' ;;
   "cat-file blob") cat "$(dirname "$0")/proof.antt" ;;
   *) exit 1 ;;
@@ -342,6 +346,7 @@ esac
   writeFileSync(join(cwd, "sample.json"), JSON.stringify([
     { repo: "returning/proof", pushed: initial().since, rev: row.source.commit },
   ]));
+  writeFileSync(join(cwd, "revision"), row.source.commit);
   const seed = collect("--seed", cwd);
   assert.equal(seed.status, 0, seed.stderr);
   assert.equal(readJson<ReturnType<typeof initial>>(join(cwd, ".cache/harvest.json")).seen["returning/proof"].candidates.length, 1);
@@ -354,6 +359,15 @@ esac
   assert.equal(evidence.length, 1);
   assert.equal(evidence[0].fingerprint, row.fingerprint);
   assert.equal(evidence[0].source.repo, "returning/proof");
+  const path = join(cwd, "data/harvest-witnesses.json");
+  const saved = readJson<Witness[]>(path);
+  assert.equal(saved.length, 1);
+  writeFileSync(join(cwd, "revision"), "9".repeat(40));
+  const again = collect("--weekly");
+  assert.equal(again.status, 0, again.stderr);
+  assert.match(again.stdout, /cloned: 1/);
+  assert.deepEqual(readJson(path), saved);
+  assert.deepEqual(readJson(join(cwd, ".cache/harvest-review.json")), []);
   assert.deepEqual(readFileSync(join(cwd, "data/queue.json")), before);
 });
 
@@ -370,7 +384,7 @@ if [ "$1" = show ]; then cat original; else exec /usr/bin/git "$@"; fi
     repo: owner + "/repo", commit: owner.repeat(40), line: 1, path: "Test.antt", licence: "MIT",
   }));
   const row = { fingerprint, source: { ...sources[0], licence: null }, status: "link-only",
-    statement: null, owners: 2, witnesses: sources.slice(1) };
+    statement: null, owners: 2, witnesses: sources.slice(1), proofs: ["0".repeat(64), "1".repeat(64)] };
   writeFileSync(queue, JSON.stringify([row]));
   for (const [i, source] of sources.entries()) {
     record(state, { repo: source.repo, pushed: state.since }, { commit: source.commit, files: 1, skipped: [],
@@ -395,7 +409,7 @@ if [ "$1" = show ]; then cat original; else exec /usr/bin/git "$@"; fi
 test("fixed-list recovery reads a push before the new cursor and retains unresolved witnesses", t => {
   const cwd = fixture(t);
   const repo = "ari92p/rattle-arm64";
-  const row = { ...tactic, witnesses: [], source: { ...tactic.source, repo } };
+  const row = { ...tactic, witnesses: [], proofs: ["a".repeat(64)], source: { ...tactic.source, repo } };
   writeFileSync(join(cwd, "data/queue.json"), JSON.stringify([row]));
   const cache = join(cwd, ".cache/harvest.json");
   const state = initial();
@@ -513,7 +527,7 @@ test("overlapping searches retain the latest push and cannot clear a failed look
   const cwd = fixture(t);
   const repo = "wcygan/rattle";
   const old = "2026-12-19T00:00:00Z", recent = "2026-12-20T00:00:00Z";
-  const row = { ...tactic, witnesses: [], source: { ...tactic.source, repo } };
+  const row = { ...tactic, witnesses: [], proofs: ["a".repeat(64)], source: { ...tactic.source, repo } };
   writeFileSync(join(cwd, "data/queue.json"), JSON.stringify([row]));
   const cache = join(cwd, ".cache/harvest.json");
   const state = initial();
@@ -590,7 +604,7 @@ test("retirement at a witness revision requires a recorded extraction change", t
   const heads: Record<string, string | null> = entry.scan.heads;
   for (const witness of [source, letters.witnesses[0], extra, { ...extra, commit: source.commit }]) {
     if (witness === extra) {
-      writeFileSync(join(cwd, "data/harvest-witnesses.json"), JSON.stringify([{ fingerprint, source: extra }]));
+      writeFileSync(join(cwd, "data/harvest-witnesses.json"), JSON.stringify([{ fingerprint, source: extra, proof: "e".repeat(64) }]));
       entry.scan.repositoriesSeen++;
     }
     heads[witness.repo.toLowerCase()] = witness.commit;
@@ -641,7 +655,7 @@ test("count refresh rejects incomplete retirements and checks every recorded wit
   }
   assert.equal(refresh(entry).status, 0);
   writeFileSync(join(cwd, "data/harvest-witnesses.json"), JSON.stringify([
-    { fingerprint: tactic.fingerprint, source: { ...tactic.source, repo: "extra/r" } },
+    { ...queueWitnesses(tactic)[0], source: { ...tactic.source, repo: "extra/r" } },
   ]));
   assert.notEqual(refresh(entry).status, 0);
   scan.heads["extra/r"] = null;

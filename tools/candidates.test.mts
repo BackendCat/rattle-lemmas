@@ -8,6 +8,7 @@ import { extract, group, parseFile } from "./candidates.mts";
 import { classify, directoryLicences, fileLicence } from "./licence.mts";
 import { readAllCards } from "./query.mts";
 import { reviewedBaseline } from "./state.mts";
+import { propose } from "./review.mts";
 
 function example(owner: string, licence: string | null, proof: string, variable = "n") {
   const parsed = parseFile(Buffer.from([
@@ -35,6 +36,28 @@ test("distinct owners, definitions and proof texts matter, binder spelling does 
     const rows = [a, b].map(c => ({ ...c, fingerprint: card.fingerprint }));
     assert.equal(group(rows, [card])[0].status, home === "registry" ? home : "upstream");
   }
+});
+
+test("a push or line shift adds no witness, while another proof, file or fork counts", () => {
+  const a = example("a", "MIT", "refl"), b = example("b", "MIT", "grind");
+  const scan = [{ ...a, source: { ...a.source, line: 55 } }, a, b];
+  const first = propose([], [], group(scan, []), scan);
+  assert.deepEqual(first.rows[0].witnesses, [b.source]);
+  assert.deepEqual(first.evidence.map(row => row.source), [a.source, b.source]);
+  const moved = { ...a, source: { ...a.source, repo: "A/r", commit: "1".repeat(40), line: 20 } };
+  const second = propose(first.rows, [], [], [moved]);
+  assert.deepEqual(second.witnesses, []);
+  assert.deepEqual(second.evidence, []);
+  const changed = example("a", "MIT", "grind only");
+  const fork = { ...a, source: { ...a.source, repo: "fork/r" } };
+  const file = { ...a, source: { ...a.source, path: "More.antt" } };
+  const extra = propose(first.rows, [], [], [changed, fork, file]);
+  assert.equal(extra.witnesses.length, 3);
+  const again = propose(first.rows, extra.witnesses, [], [
+    { ...changed, source: { ...changed.source, commit: "2".repeat(40) } },
+  ]);
+  assert.deepEqual(again.witnesses, extra.witnesses);
+  assert.deepEqual(again.evidence, []);
 });
 
 test("only permissive statements survive, even if the shortest proof is restricted", () => {

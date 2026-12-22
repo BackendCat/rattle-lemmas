@@ -271,22 +271,28 @@ sample or a full local scan can find missed families.
 New families go to the end of [data/queue.json](../data/queue.json). Admission
 requires two owner handles and two distinct normalized proof hashes in the
 scan. The shortest permitted copy in that scan wins, then repository, path
-and line. A null statement stays withheld. Additional observations of an
-existing fingerprint, even singletons, append only a fingerprint and source
-to [data/harvest-witnesses.json](../data/harvest-witnesses.json). Identity
-uses repository, revision, path and line. Forks keep separate source
-records. Copies at the same commit, path and line must agree on family,
-proof hash and normalized length and contribute only one proof body.
-These observations never change the queue snapshot, including its
-witnesses, licence, text or owner count.
+and line. A null statement stays withheld. New rows store normalized proof
+SHA-256 digests in `proofs`, starting with the selected source and then in
+witness order. [data/queue-proofs.json](../data/queue-proofs.json) supplies
+the same lists by fingerprint for the original immutable rows.
+
+Within a family, a witness is identified by repository (case insensitive),
+file path and proof digest. A later commit or line shift alone adds nothing.
+A different proof, file or fork counts separately. New witnesses for existing
+families, even singletons, append a fingerprint, source and proof digest to
+[data/harvest-witnesses.json](../data/harvest-witnesses.json). The source
+keeps the commit and line for review. Copies at the same commit, path and
+line must agree on family and proof hash, and scans must agree on normalized
+length. Observations leave the queue's witnesses, licence, text and owner
+count unchanged.
 
 Additions and revivals trigger a count refresh and `npm run ci`. Before the
 writer receives the four JSON files and PR body, the renderer checks both
 append-only files against the original main revision. It allows retirement
 records to disappear only with a returning witness and lists each
-revival for review. Every returning location in the artifact must match
-the revived fingerprint in the proposed queue or additional witnesses,
-including locations appended in this run. The renderer also checks the
+revival for review. Each returning proof in the artifact must match a
+witness of the revived family in the proposed queue or additional witnesses.
+The same revision must also match the recorded line. The renderer checks the
 digest format and requires a positive normalized length.
 The checklist links a 90-day artifact with locations, SHA-256 proof digests and normalized block lengths
 for additions and returning witnesses. No backlog-only PR is created.
