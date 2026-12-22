@@ -24,6 +24,7 @@ test("invalid queries have specific diagnostics and exit 2", () => {
 
 test("piped output defaults to text and JSON misses exit 1", () => {
   assert.match(find("length", "take").stdout, /^Read as definitions/);
+  assert.match(find("sorted", "insert").stdout, /None of these statements contains "sorted"\./);
   const miss = find("--json", "take-lenth");
   assert.equal(miss.status, 1);
   assert.match(JSON.parse(miss.stdout).message, /take-length, length-take/);

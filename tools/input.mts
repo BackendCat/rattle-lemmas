@@ -21,7 +21,7 @@ export function searchError(query: string) {
 // A comparison can be part of a declaration (e.g. a<b). Test exact
 // names before syntax, and require spaces around ambiguous operators.
 function looksLikeGoal(text: string) {
-  return /[\u2192\u2194\u2261\u2243:=]|->/.test(text) ||
+  return /\([^)]*\)/.test(text) || /[\u2192\u2194\u2261\u2243:=]|->/.test(text) ||
     /(?:^|\s)(?:[\p{Sm}&|!*+-]+|\u2237|\u00ac|\/\\|\\\/)(?:\s|$)/u.test(text);
 }
 

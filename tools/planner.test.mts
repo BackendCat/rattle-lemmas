@@ -20,6 +20,7 @@ test("recognize pasted goals, overrides and definitions", () => {
     "(xs : List A) -> length (reverse xs) = length xs"]) {
     assert.deepEqual(plan(statement), { statement });
   }
+  assert.equal(search(plan("length (reverse xs)")).results[0].id, "native.List.length-reverse");
   assert.deepEqual(plan("reverse", "uses"), { names: ["reverse"] });
   assert.deepEqual(plan("Sublist l (insert dec a l)", "goal"), { statement: "Sublist l (insert dec a l)" });
   assert.deepEqual(plan("length"), { names: ["length"] });

@@ -92,13 +92,18 @@ export async function main([command, ...args]: string[]) {
   const error = searchError(query);
   if (error) return invalid(error, error === missing);
   const cards = readIndex();
-  const result = createSearch(cards)(createPlanner(cards)(query, as));
+  const input = createPlanner(cards)(query, as);
+  const result = createSearch(cards)(input);
   const { results, readAs, message } = result;
   if (!results.length) process.exitCode = 1;
   if (json) return console.log(JSON.stringify(result));
   if (message) return console.log(message);
   const label = readAs === "goal" ? "a goal" : readAs === "name" ? "a lemma name" : "definitions";
   console.log(`Read as ${label}. ${results.length} result${results.length === 1 ? "" : "s"}.\n`);
+  if (input.names && input.names.length > 1 && results.every(r => r.statement)) {
+    const absent = input.names.filter(word => !results.some(r => r.statement?.includes(word)));
+    if (absent.length) console.log("None of these statements contains " + absent.map(word => JSON.stringify(word)).join(" or ") + ".\n");
+  }
   console.log(results.map(format).join("\n\n"));
   console.log("\nProject settings: rattle-lemmas show " + results[0].id);
   console.log("Compare the premises with your goal, then run antt check.");
