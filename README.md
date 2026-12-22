@@ -168,9 +168,12 @@ accepts it.
 
 MIT, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Some modules adapt proofs from
 Rattle and from community projects under Apache-2.0
-([docs/Apache-2.0.txt](docs/Apache-2.0.txt)); file headers say which parts.
-Every copied proof keeps an author line with repository, revision and path, and
-MIT copies keep their notices in [docs/MIT-notices.txt](docs/MIT-notices.txt).
+([docs/Apache-2.0.txt](docs/Apache-2.0.txt)). For community copies, read the
+author line for the repository, revision and path. MIT notices are in
+[docs/MIT-notices.txt](docs/MIT-notices.txt). For upstream adaptations, check
+the module header and [UPSTREAM](UPSTREAM). For a registry card with
+`copiedFrom`, the first source returned by MCP `lemma(id)` identifies the
+original declaration by revision, path and line.
 Statements whose source does not allow copying are linked, never copied.
 
 ## How this was built
