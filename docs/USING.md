@@ -18,7 +18,8 @@ npx rattle-lemmas show native.List.length-reverse
 Include the types and premises when you know them. Quote shell operators.
 ASCII arrows and equality work. The first line of output tells you how
 `find` read the query. Use `--as goal`, `--as name` or `--as uses` to
-override that choice. For a goal with no result, try the definitions it
+override that choice. On a miss, a suggested command searches only your terms and has a result.
+For a goal with no result, try the definitions it
 uses. A partial match can mention only one of them. A qualified term
 such as `std.Option.get` means that definition, including known re-exports.
 Use `get` to search across modules.
@@ -65,7 +66,9 @@ more general statement.
 Pass the exact id to `show`. It returns the lemma, all examples,
 `uses` (qualified definitions), `sources`, a `project` block to merge into
 `antt-project.json` and ordered `steps`. Run the steps from the directory
-containing that file. Paths are relative to it. Skip the clone if you
+containing that file. Paths are relative to it. For a fresh project, use
+the printed name and save one of the files shown. Merge the settings
+from `show` and run `antt check src`. Skip the clone if you
 already have that revision at `rattle/`. For another location, change
 the paths and the argument to `setup`. Review any project axioms.
 

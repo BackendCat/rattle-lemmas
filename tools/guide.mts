@@ -1,10 +1,11 @@
-import { shell } from "./shell.mts";
+import { followUp, shell } from "./shell.mts";
 import { notice, renamed } from "./renames.mts";
 import { join } from "node:path";
 import type { Lemma } from "./card.ts";
 import { readJson, root } from "./paths.mts";
 import { createResolver } from "./rank.mts";
-import { release } from "./query.mts";
+import { searchError } from "./input.mts";
+import { createSearch, release } from "./query.mts";
 import { detail } from "./output.mts";
 
 type Project = { mounts: Record<string, string>; "native-extensions"?: string[]; axioms?: string[] };
@@ -32,7 +33,7 @@ function settings(bases: typeof projects, card: Lemma, evidence?: { application?
   if (specs) mounts.Rattle = library + "/.cache/specs";
   const project = { mounts, "native-extensions": generated ? ["nat", "char", "string"] : base["native-extensions"] ?? ["nat"],
     ...(base.axioms && { axioms: base.axioms }) };
-  const steps = install ? [shell("npm", "install", "rattle-lemmas@" + release.version), clone, shell("npx", "rattle-lemmas", "setup", "rattle")] : [clone];
+  const steps = install ? [shell("npm", "install", "rattle-lemmas@" + release.version), clone, followUp("setup", "rattle")] : [clone];
   const needsTypes = card.imports?.some(line => /^from Rattle\.std\.specs\.Lemmas\.(Fs|InMemory|StreamsKnown) /.test(line));
   return { project, steps, ...(needsTypes && {
     requires: "Needs Rattle.std.types from a Rattle crate. Standalone setup extracts SeekFrom from std.",
@@ -53,7 +54,13 @@ export function createShow(cards: Lemma[], bases = projects) {
   };
 }
 
-export function unknownId(id: string) {
+export function unknownId(id: string, search: ReturnType<typeof createSearch>) {
   const revision = id.includes(".") ? " Rattle ids can change with the Rattle revision." : "";
-  return `No lemma has the id "${id}".${revision} Search for it: ${shell("rattle-lemmas", "find", "--", id)}`;
+  const message = `No lemma has the id "${id}".${revision}`;
+  for (const name of new Set([id.trim(), id.trim().split(".").at(-1)!])) {
+    if (searchError(name) || !search({ name }).results.length) continue;
+    const label = name === id.trim() ? "Search for it" : "Search by short name";
+    return message + " " + label + ": " + followUp("find", "--as", "name", "--", name);
+  }
+  return message;
 }

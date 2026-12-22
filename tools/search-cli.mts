@@ -1,4 +1,4 @@
-import { shell } from "./shell.mts";
+import { followUp } from "./shell.mts";
 import { createPlanner, modes, searchError, missing, maxIdentifier } from "./input.mts";
 import { createSearch, readIndex, release } from "./query.mts";
 import { createShow, unknownId } from "./guide.mts";
@@ -28,35 +28,55 @@ const title = "rattle-lemmas " + release.version + " (Rattle " + release.rattle.
 const help = title + `
 Find out whether a Rattle or AnTT lemma is already proved, and how to use it.
 
-${cli.filter(([, , scope]) => scope === "command").map(([name, , , text]) => "  rattle-lemmas " + name + " " + text).join("\n")}
+${cli.filter(([, , scope]) => scope === "command").map(([name, , , text]) => "  " + followUp(name) + " " + text).join("\n")}
 
 Examples
-  ${shell("rattle-lemmas", "find", "(xs : List A) -> length (reverse xs) = length xs")}
-  ${shell("rattle-lemmas", "find", "drop_take_swap")}
-  ${shell("rattle-lemmas", "find", "length", "take")}
+  ${followUp("find", "(xs : List A) -> length (reverse xs) = length xs")}
+  ${followUp("find", "drop_take_swap")}
+  ${followUp("find", "length", "take")}
 
 Options
 ${cli.filter(([, , scope]) => scope !== "command").map(([name, , , text]) => "  " + name + " " + text).join("\n")}
 
 Exit codes: ${exits.map((text, code) => code + " " + text).join(", ")}`;
 
-function format(item: ReturnType<typeof fields> & { examples: string[]; renamedFrom?: string; importFile?: string; moduleParameters?: string }) {
+type Printable = ReturnType<typeof fields> & {
+  examples: string[];
+  renamedFrom?: string;
+  importFile?: string;
+  moduleParameters?: string;
+};
+
+function format(item: Printable) {
   const { id, kind, checked, statement, imports, examples, instead, evidence, related } = item;
-  const file = item.importFile;
+  const detail = "steps" in item;
   const note = checked ? ", checked" : kind === "rattle" ? ", import" : ", no public import";
-  return [...(item.renamedFrom ? [item.renamedFrom + " was renamed to " + id + "."] : []),
-    id + "   " + kind + note,
-    ...(kind === "tactic" && examples.length ? [] : ["  " + (statement ?? "See the source for the statement.")]),
-    ...(file ? ["\nSave as src/Lib.antt in project Consumer\n" + file] : []),
-    ...(evidence?.application ? [] : examples.length ? examples.map(text => "\n" + text) :
-      file ? [] : imports.map(line => "  " + line)),
-    ...(item.moduleParameters && !file ? ["  Needs module parameters " + item.moduleParameters] : []),
-    ...(instead ? ["  Use " + instead.id + " instead.", ...(instead.statement ? ["  " + instead.statement] : []),
-      ...(instead.id.startsWith("tactic.") ? [] : instead.imports.map(line => "  " + line))] : []),
-    ...(related && "steps" in item ? ["  Related proof: " + related] : []),
-    ...(evidence ? ["  Evidence from " + evidence.id + (evidence.warning ? ". " + evidence.warning : ""),
-      ...(evidence.application ? ["  Checked application\n" + evidence.application] :
-        !("steps" in item) || evidence.statement === statement ? [] : ["  " + (evidence.statement ?? "See the witness source.")])] : [])].join("\n");
+  const lines: string[] = [];
+  if (item.renamedFrom) lines.push(item.renamedFrom + " was renamed to " + id + ".");
+  lines.push(id + "   " + kind + note);
+  if (kind !== "tactic" || !examples.length) lines.push("  " + (statement ?? "See the source for the statement."));
+  if (instead) {
+    lines.push("  Use " + instead.id + " instead.");
+    if (instead.statement) lines.push("  " + instead.statement);
+  }
+  if (related && detail) lines.push("  Related proof: " + followUp("show", "--", related));
+  if (evidence) {
+    lines.push("  Evidence from " + evidence.id + (evidence.warning ? ". " + evidence.warning : ""));
+    if (evidence.application) lines.push("  Checked application");
+    else if (detail && evidence.statement !== statement) lines.push("  " + (evidence.statement ?? "See the witness source."));
+  }
+  const files = evidence?.application ? [evidence.application] : [...examples];
+  const ready = instead?.imports ?? imports;
+  if (detail) {
+    if (item.importFile) files.unshift(item.importFile);
+    else if (!files.length && ready.length) files.push(ready.join("\n"));
+    files.forEach((file, i) => lines.push("\n" + (i ? "Or save" : "Save") + " as src/Lib.antt in project Consumer", file));
+  } else {
+    if (files.length) lines.push(...files.map(text => "\n" + text));
+    else if (!instead?.id.startsWith("tactic.")) lines.push(...ready.map(line => "  " + line));
+    if (item.moduleParameters) lines.push("  Needs module parameters " + item.moduleParameters);
+  }
+  return lines.join("\n");
 }
 
 function invalid(message: string, usage = false) {
@@ -102,11 +122,12 @@ export async function main([token, ...args]: string[]) {
   const query = words.join(" ");
   if (command === "show") {
     if (words.length !== 1 || !query.trim() || query.length > maxIdentifier) return invalid("Give an id returned by find.");
-    const item = createShow(readIndex())(query);
-    if (!item) return invalid(unknownId(query));
+    const cards = readIndex();
+    const item = createShow(cards)(query);
+    if (!item) return invalid(unknownId(query, createSearch(cards)));
     if (json) return console.log(JSON.stringify(item));
     console.log(format(item));
-    if (item.requires) console.log(item.requires);
+    if (item.requires) console.log("\n" + item.requires);
     if (item.steps.length) console.log("\n" + item.steps.join("\n") + "\nMerge into antt-project.json\n" + JSON.stringify(item.project, null, 2));
     const link = (s: typeof item.sources[number]) => `https://github.com/${s.repo}/blob/${s.commit}/${s.path}#L${s.line}`;
     if (item.sources.length) console.log(link(item.sources[0]));
@@ -137,7 +158,7 @@ export async function main([token, ...args]: string[]) {
   console.log(results.map(hit => format({ ...hit, moduleParameters: show(hit.id)?.moduleParameters })).join("\n\n"));
   const first = results[0];
   const labelForShow = first.related ? "Related proof" : first.imports.length || first.instead ? "Project settings" : "Sources";
-  const id = first.related ?? first.evidence?.id ?? first.id;
-  console.log("\n" + labelForShow + ": " + shell("rattle-lemmas", "show", "--", id));
-  console.log("Compare the premises with your goal, then run antt check.");
+  const id = first.related ?? first.instead?.id ?? first.evidence?.id ?? first.id;
+  console.log("\n" + labelForShow + ": " + followUp("show", "--", id));
+  if (labelForShow !== "Sources") console.log("Compare the premises with your goal, then run antt check src");
 }

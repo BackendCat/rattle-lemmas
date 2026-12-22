@@ -56,6 +56,7 @@ try {
     { cwd, stdio: "inherit" });
 
   checkReleasePins(installed);
+  assert.ok(!existsSync(join(installed, "docs/banner.png")));
   assert.ok(!existsSync(join(installed, "dist/stale.mjs")), "stale build output in package");
   for (const path of ["src", "skill", "docs/Apache-2.0.txt", "docs/USING.md", "docs/MIT-notices.txt", "LICENSE", "NOTICE", "README.md"]) {
     const files = path === "src" || path === "skill" ? readdirSync(join(root, path), { recursive: true, withFileTypes: true })
@@ -120,7 +121,7 @@ try {
   assert.equal(steps[0], "npm install rattle-lemmas@" + readJson<{ version: string }>(join(installed, "package.json")).version);
   assert.ok(steps[1].includes(upstream));
   symlinkSync(checkout, join(cwd, "rattle"), "dir");
-  assert.equal(steps[2], 'npx rattle-lemmas setup rattle');
+  assert.equal(steps[2], 'npx -y rattle-lemmas setup rattle');
   execFileSync("sh", ["-c", steps[2]], { cwd });
   await auditInstalled(cwd);
   const { mounts } = guide.project as { mounts: Record<string, string> };

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
+import { followUp } from "./shell.mts";
 import { root } from "./paths.mts";
 
 function cli(...args: string[]) {
@@ -31,19 +32,31 @@ test("a definition miss can still be a lemma name", () => {
 
 test("Bash passes suggested ids as one literal argument after --", () => {
   for (const id of ["native.Examples.a<b", "doesn't", "two words", "-unknown", "$(exit 4)"]) {
-    const found = id.startsWith("native");
-    const { stdout, stderr } = found ? cli("find", "a<b") : cli("show", "--", id);
-    const line = (stdout + stderr).split(found ? "Project settings: " : "Search for it: ")[1].split("\n")[0];
-    const run = spawnSync("bash", ["-c", 'function rattle-lemmas { printf "%s\\n" "$@"; }\n' + line], { encoding: "utf8" });
+    const line = followUp("show", "--", id);
+    if (id.startsWith("native")) assert.ok(cli("find", "a<b").stdout.includes(line));
+    const run = spawnSync("bash", ["-c", 'function npx { printf "%s\\n" "$@"; }\n' + line], { encoding: "utf8" });
     assert.equal(run.status, 0, run.stderr);
-    assert.equal(run.stdout, (found ? "show" : "find") + "\n--\n" + id + "\n");
+    assert.equal(run.stdout, "-y\nrattle-lemmas\nshow\n--\n" + id + "\n");
   }
 });
 
 test("a private family suggests a usable related proof and keeps the witness in show", () => {
   const find = cli("find", "family.70").stdout;
   assert.match(find, /Evidence from family\.70/);
-  assert.match(find, /Related proof: rattle-lemmas show -- tactic\.eight/);
+  assert.match(find, /Related proof: npx -y rattle-lemmas show -- tactic\.eight/);
   assert.doesNotMatch(find, /Project settings|length xs/);
   assert.match(cli("show", "family.70").stdout, /length xs/);
+});
+
+test("miss advice uses only productive searches on the original terms", () => {
+  for (const query of ["(a b : Nat) -> b < a -> a < b", "rotate (b : Bag) = cycle b"]) {
+    const miss = cli("find", query);
+    assert.equal(miss.status, 1);
+    assert.doesNotMatch(miss.stdout, /rattle-lemmas find|length reverse/);
+  }
+  assert.doesNotMatch(cli("show", "rattle_lemmas.Prelude.le_replicate0").stderr, /rattle-lemmas find/);
+  const recovery = cli("show", "rattle_lemmas.Bits.fewer_zeros");
+  assert.equal(recovery.status, 2);
+  assert.match(recovery.stderr, /npx -y rattle-lemmas find --as name -- fewer_zeros/);
+  assert.equal(cli("find", "--as", "name", "--", "fewer_zeros").status, 0);
 });

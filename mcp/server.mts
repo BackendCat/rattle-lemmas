@@ -51,7 +51,7 @@ export async function serve() {
     if (name === "show_lemma") {
       if (typeof id !== "string" || !id.trim() || id.length > maxIdentifier) return error("Give an id returned by find.");
       const found = show(id);
-      return found ? answer(found) : error(unknownId(id));
+      return found ? answer(found) : error(unknownId(id, search));
     }
     if (typeof query !== "string") return error(missing);
     const reason = searchError(query);
