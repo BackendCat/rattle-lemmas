@@ -1,3 +1,29 @@
+/**
+ * Harvests repeated proofs from public Rattle repositories into the review queue.
+ *
+ * Without a mode it finds the repositories pushed to since the last run, reads up to 300 of
+ * them and adds new families to `data/queue.jsonl` and new locations of known families to
+ * `data/harvest-witnesses.json`. A returning proof lifts its entry in
+ * `data/review-retirements.json`. The other modes work offline, on the last scan.
+ *
+ * Flags:
+ * - `--weekly` starts from nothing and leaves the local checkpoint alone.
+ * - `--retry <owner/repo>` reads only this pending repository. It can be repeated.
+ * - `--landscape <directory>` reuses the clones of an earlier landscape survey.
+ * - `--seed <directory>` starts the checkpoint from the clones of an earlier sample.
+ * - `--review-update <fingerprint>` replaces an uncommitted queue row by the current family.
+ * - `--review-retire <fingerprint>` records that a complete scan has no witness of a family.
+ * - `--extraction-change <text>` says which change of the scanner explains the retirement.
+ *
+ * Keeps the checkpoint in `.cache/harvest.json` and leaves its evidence and counts beside it.
+ * GitHub requests need `GITHUB_TOKEN`. A repository that cannot be read is reported and stays
+ * pending. Exits with 1 on a failed search, an invalid input or inconsistent evidence.
+ *
+ * @example
+ * npm run harvest -- --weekly
+ * @module
+ */
+
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -11,31 +37,74 @@ import {
 } from '../../cli/catalog/retirements.mts';
 import { CHECKOUT, ROOT, readJson, UPSTREAM, verifyCheckout } from '../../cli/paths.mts';
 import { promoted } from '../index/index-ecosystem.mts';
-import { additions, recordAdditions } from './append-only.mts';
+import { addedItems, addedRecords, GIT_OUTPUT_LIMIT } from './append-only.mts';
 import { group } from './candidates.mts';
 import { validateState } from './checkpoint.mts';
 import { cloneAndScan, type Scan, scanTree } from './corpus.mts';
-import { discover, github, type Push, stamp } from './github.mts';
+import { discover, github, type Push, repoKey, stamp } from './github.mts';
 import { countOutcomes } from './outcomes.mts';
 import {
   checkLocations,
   checkRetirementHeads,
+  EVIDENCE_PATH,
+  type Proposal,
   propose,
-  queuePath,
+  QUEUE_FILE,
+  QUEUE_PATH,
   queueWitnesses,
+  readBaseline,
   readQueue,
   readRetirements,
+  readWitnesses,
   requireComplete,
   reviewedAnswers,
+  WITNESSES_FILE,
   type Witness,
-  witnessesPath,
   witnessKey,
 } from './review.mts';
-import { failedRead, initial, REVIEWED_BASELINE, record, scanResult, schedule } from './state.mts';
+import {
+  BATCH_LIMIT,
+  failedRead,
+  HARVEST_RESULT_PATH,
+  type HarvestResult,
+  initial,
+  record,
+  scanResult,
+  schedule,
+} from './state.mts';
 
-const {
-  values: { 'extraction-change': extractionChange, ...values },
-} = parseArgs({
+interface SeedHead extends Push {
+  rev: string;
+}
+
+interface LandscapePush {
+  fullName: string;
+  pushedAt: string;
+}
+
+interface LandscapeClone {
+  directory: string;
+  pushed: string;
+  commit: string;
+}
+
+interface Reads {
+  changed: Scan[];
+
+  /** Repositories, by key, that still hold a retired proof. */
+  confirmed: Set<string>;
+  failed: number;
+  unchanged: number;
+  reused: number;
+  cloned: number;
+}
+
+const CONCURRENT_READS = 2;
+const PROGRESS_EVERY = 20;
+const CHECKPOINT_PATH = join(ROOT, '.cache/harvest.json');
+
+const baseline = readBaseline();
+const { values: flags } = parseArgs({
   options: {
     weekly: { type: 'boolean' },
     'review-update': { type: 'string' },
@@ -46,282 +115,370 @@ const {
     retry: { type: 'string', multiple: true },
   },
 });
-const cache = join(ROOT, '.cache/harvest.json');
-const weekly = values.weekly ?? false;
-const retire = values['review-retire'];
+const weekly = flags.weekly ?? false;
+const retire = flags['review-retire'];
+const update = flags['review-update'];
+const extractionChange = flags['extraction-change'];
 if (extractionChange !== undefined && !retire) {
   throw new Error('--extraction-change requires retirement');
 }
-if (weekly && Object.keys(values).length !== 1) {
-  throw new Error('Weekly discovery takes no local inputs');
-}
-const state = !weekly && existsSync(cache) ? validateState(readJson(cache)) : initial();
+const modes = Object.keys(flags).filter((flag) => flag !== 'extraction-change');
+if (weekly && modes.length > 1) throw new Error('Weekly discovery takes no local inputs');
+
+const useCheckpoint = !weekly && existsSync(CHECKPOINT_PATH);
+const state = useCheckpoint ? validateState(readJson(CHECKPOINT_PATH)) : initial();
 const cards = readAllCards();
-const prior = readQueue();
-const saved = readJson<Witness[]>(witnessesPath);
+const queue = readQueue();
+const savedWitnesses = readWitnesses();
 const retirements = readRetirements();
-const retired = new Set(retirements.map((r) => r.fingerprint));
-const matchesRetirement = (scan: Scan) => scan.candidates.some((c) => retired.has(c.fingerprint));
-
-function write(path: string, data: unknown, indent?: number) {
-  const temporary = `${path}.${process.pid}`;
-  writeFileSync(temporary, `${JSON.stringify(data, null, indent)}\n`);
-  renameSync(temporary, path);
-}
-
-function saveState() {
-  if (!weekly) write(cache, validateState(state));
-}
-
-verifyCheckout();
-const tree = execFileSync('git', ['ls-tree', '-rz', UPSTREAM], {
-  cwd: CHECKOUT,
-  encoding: 'utf8',
-  maxBuffer: 64 << 20,
-});
-const pinned = new Set(
-  tree
-    .split('\0')
-    .filter((line) => line.endsWith('.antt'))
-    .map((line) => line.slice(12, line.indexOf('\t'))),
-);
-const candidates = () => Object.values(state.seen).flatMap((row) => row.candidates);
-const families = () => group(candidates(), cards, new Set(REVIEWED_BASELINE));
-
+const retired = new Set(retirements.map((entry) => entry.fingerprint));
+const pinnedBlobs = readPinnedBlobs();
 const reviewed = reviewedAnswers();
 const promotions = promoted();
-const key = retire ?? values['review-update'];
-if (key !== undefined) {
-  const row = prior.find((r) => r.fingerprint === key);
-  if (Object.keys(values).length !== 1 || !row) {
-    throw new Error('Review one exact queue fingerprint');
-  }
-  if (retire && promotions.some((r) => r.fingerprint === key)) {
+
+if (retire !== undefined) {
+  retireFamily(retire);
+} else if (update !== undefined) {
+  replaceQueueRow(update);
+} else if (flags.seed) {
+  seedFrom(flags.seed);
+} else {
+  await harvestPushes();
+}
+
+function readPinnedBlobs() {
+  verifyCheckout();
+  const listing = execFileSync('git', ['ls-tree', '-rz', UPSTREAM], {
+    cwd: CHECKOUT,
+    encoding: 'utf8',
+    maxBuffer: GIT_OUTPUT_LIMIT,
+  });
+  const sources = listing.split('\0').filter((line) => line.endsWith('.antt'));
+  // A line is "<mode> blob <id>\t<path>", and the id starts at column 12.
+  return new Set(sources.map((line) => line.slice(12, line.indexOf('\t'))));
+}
+
+function retireFamily(fingerprint: string) {
+  const row = reviewedRow(fingerprint);
+  if (isPromoted(fingerprint)) {
     throw new Error('Retiring a checked declaration needs a separate review');
   }
-  if (retirements.some((r) => r.fingerprint === key)) throw new Error('Family already retired');
-  if (retire) {
-    checkLocations(candidates(), prior, saved);
-    const scan = requireComplete(state, row, saved);
-    if (candidates().some((c) => c.fingerprint === key)) throw new Error('Family still present');
-    const entry = retirementSchema.parse({
-      fingerprint: key,
-      date: stamp(Date.now()),
-      reason: 'no witnesses found in a complete scan',
-      scan,
-      extractionChange,
-    });
-    checkRetirementHeads(entry, prior, saved);
-    write(RETIREMENTS_PATH, [...retirements, entry], 2);
-  } else {
-    requireComplete(state, row, saved);
-    const added = recordAdditions('data/queue.jsonl');
-    const keep = prior.indexOf(row);
-    if (keep < prior.length - added) throw new Error('Cannot replace a committed queue row');
-    const current = families().find((r) => r.fingerprint === key);
-    if (
-      !current ||
-      reviewed.some((r) => r.fingerprint === key) ||
-      promotions.some((r) => r.fingerprint === key)
-    ) {
-      throw new Error('Expected an unreviewed live family');
-    }
+  if (retired.has(fingerprint)) throw new Error('Family already retired');
 
-    // Earlier batches may already have saved some of the full scan's witnesses.
-    const included = new Set(queueWitnesses(current).map(witnessKey));
-    const { added: extra } = additions('data/harvest-witnesses.json');
-    const displaced = queueWitnesses(row).filter((witness) => !included.has(witnessKey(witness)));
-
-    // A failed queue write leaves exactly these witnesses at the end of the extras.
-    // Replay only that uncommitted suffix, including the original source locations.
-    const retry =
-      displaced.length > 0 &&
-      displaced.length <= extra &&
-      isDeepStrictEqual(saved.slice(-displaced.length), displaced);
-    const previous = retry ? saved.slice(0, -displaced.length) : saved;
-    checkLocations(candidates(), prior, previous);
-    const retained = previous.filter((witness, i) => {
-      if (!included.has(witnessKey(witness))) return true;
-      if (i < saved.length - extra) throw new Error('Cannot replace a committed harvest witness');
-      return false;
-    });
-    const rows = prior.map((r) => (r === row ? current : r));
-    const witnesses = retained.concat(displaced);
-    checkLocations([], rows, witnesses);
-    if (retained.length !== saved.length || displaced.length > 0) {
-      write(witnessesPath, witnesses, 2);
-    }
-    writeRecords(queuePath, rows.slice(keep), { keep });
+  checkLocations(seenCandidates(), queue, savedWitnesses);
+  const completeScan = requireComplete(state, row, savedWitnesses);
+  if (seenCandidates().some((candidate) => candidate.fingerprint === fingerprint)) {
+    throw new Error('Family still present');
   }
-  process.exit(0);
+
+  const entry = retirementSchema.parse({
+    fingerprint,
+    date: stamp(Date.now()),
+    reason: 'no witnesses found in a complete scan',
+    scan: completeScan,
+    extractionChange,
+  });
+  checkRetirementHeads(entry, queue, savedWitnesses);
+  writeJson(RETIREMENTS_PATH, [...retirements, entry], 2);
 }
 
-mkdirSync(join(ROOT, '.cache'), { recursive: true });
+function replaceQueueRow(fingerprint: string) {
+  const row = reviewedRow(fingerprint);
+  if (retired.has(fingerprint)) throw new Error('Family already retired');
+  requireComplete(state, row, savedWitnesses);
+
+  const rowIndex = queue.indexOf(row);
+  if (rowIndex < queue.length - addedRecords(QUEUE_FILE)) {
+    throw new Error('Cannot replace a committed queue row');
+  }
+
+  const rescanned = repeatedFamilies().find((family) => family.fingerprint === fingerprint);
+  const isReviewed = reviewed.some((answer) => answer.fingerprint === fingerprint);
+  if (!rescanned || isReviewed || isPromoted(fingerprint)) {
+    throw new Error('Expected an unreviewed live family');
+  }
+
+  // Earlier batches may already have saved some of the full scan's witnesses.
+  const included = new Set(queueWitnesses(rescanned).map(witnessKey));
+  const displaced = queueWitnesses(row).filter((witness) => !included.has(witnessKey(witness)));
+  const { added: uncommitted } = addedItems(WITNESSES_FILE);
+  const settled = withoutReplay(displaced, uncommitted);
+  checkLocations(seenCandidates(), queue, settled);
+
+  const committed = savedWitnesses.length - uncommitted;
+  const isSuperseded = (witness: Witness) => included.has(witnessKey(witness));
+  if (settled.slice(0, committed).some(isSuperseded)) {
+    throw new Error('Cannot replace a committed harvest witness');
+  }
+  const retained = settled.filter((witness) => !isSuperseded(witness));
+
+  const rows = queue.with(rowIndex, rescanned);
+  const witnesses = [...retained, ...displaced];
+  checkLocations([], rows, witnesses);
+  if (retained.length !== savedWitnesses.length || displaced.length > 0) {
+    writeWitnesses(witnesses);
+  }
+  writeRecords(QUEUE_PATH, rows.slice(rowIndex), { keep: rowIndex });
+}
+
+// A failed queue write leaves exactly the displaced witnesses at the end of the extras.
+// Replay only that uncommitted suffix, including the original source locations.
+function withoutReplay(displaced: Witness[], uncommitted: number) {
+  const count = displaced.length;
+  if (count === 0 || count > uncommitted) return savedWitnesses;
+
+  const isReplay = isDeepStrictEqual(savedWitnesses.slice(-count), displaced);
+  return isReplay ? savedWitnesses.slice(0, -count) : savedWitnesses;
+}
+
+function reviewedRow(fingerprint: string) {
+  const row = queue.find((queued) => queued.fingerprint === fingerprint);
+  if (modes.length > 1 || !row) throw new Error('Review one exact queue fingerprint');
+  return row;
+}
+
+function isPromoted(fingerprint: string) {
+  return promotions.some((promotion) => promotion.fingerprint === fingerprint);
+}
 
 // Import the previous sample from its local Git objects, without a GitHub request.
-if (values.seed) {
-  if (existsSync(cache)) throw new Error('Cannot seed an existing harvest');
-  const sample = readJson<(Push & { rev: string })[]>(join(values.seed, 'sample.json'));
-  for (const row of sample) {
-    const directory = join(values.seed, 'clones', validateRepo(row.repo).replace('/', '__'));
-    record(state, row, scanTree(directory, row.repo, row.rev, pinned));
+function seedFrom(directory: string) {
+  prepareCache();
+  if (existsSync(CHECKPOINT_PATH)) throw new Error('Cannot seed an existing harvest');
+
+  const sample = readJson<SeedHead[]>(join(directory, 'sample.json'));
+  for (const head of sample) {
+    const clone = cloneDirectory(directory, validateRepo(head.repo));
+    record(state, head, scanTree(clone, head.repo, head.rev, pinnedBlobs));
   }
   saveState();
-  console.log('Seeded', sample.length, 'heads and', families().length, 'repeated fingerprints');
-  process.exit(0);
+
+  const repeated = repeatedFamilies().length;
+  console.log('Seeded', sample.length, 'heads and', repeated, 'repeated fingerprints');
 }
 
-const local = new Map<string, { pushed: string; commit: string }>();
-if (values.landscape) {
-  const pushes = readJson<{ fullName: string; pushedAt: string }[]>(
-    join(values.landscape, 'clones/.landscape-search.json'),
+async function harvestPushes() {
+  prepareCache();
+  const landscape = flags.landscape
+    ? readLandscape(flags.landscape)
+    : new Map<string, LandscapeClone>();
+  const batch = await nextBatch();
+  const reads = await readBatch(batch, landscape);
+
+  const candidates = seenCandidates();
+  const repeated = repeatedFamilies();
+  if (!weekly) writeMissingAnswers();
+  const proposal = propose(
+    { queue, savedWitnesses, retirements },
+    { repeated, candidates, confirmed: reads.confirmed },
   );
-  const dates = new Map(pushes.map((p) => [p.fullName, p.pushedAt]));
-  const text = readFileSync(join(values.landscape, 'landscape.md'), 'utf8');
-  for (const [, repo, commit] of text.matchAll(
-    /github\.com\/([\w.-]+\/[\w.-]+)\/tree\/([a-f0-9]{64}|[a-f0-9]{40})/g,
-  )) {
-    const pushed = dates.get(repo);
-    if (pushed) local.set(repo, { pushed, commit });
-  }
+  const { outcomes } = countOutcomes(proposal.rows, reviewed, promotions);
+  writeProposal(proposal);
+
+  console.log({
+    seen: batch.length,
+    changed: reads.changed.length,
+    unchanged: reads.unchanged,
+    reused: reads.reused,
+    cloned: reads.cloned,
+    failures: reads.failed,
+    pending: state.pending.length,
+    files: reads.changed.reduce((total, scan) => total + scan.files, 0),
+    candidates: reads.changed.reduce((total, scan) => total + scan.candidates.length, 0),
+    families: proposal.rows.length,
+  });
+  for (const [status, count] of Object.entries(outcomes)) console.log(status, count);
+  printSkipped(reads.changed);
+
+  const result = scanResult(state);
+  const harvest: HarvestResult = {
+    through: state.since,
+    repositoriesSeen: Object.keys(state.seen).length,
+    ...result,
+    missed: state.lookups.length,
+    baselineFingerprints: baseline.length,
+  };
+  writeJson(HARVEST_RESULT_PATH, harvest);
+  console.log('Harvest', result.outcome, 'additional locations', proposal.evidence.length);
 }
 
-async function nextBatch() {
-  if (values.retry) {
-    const pending = state.pending.filter((row) => values.retry!.includes(row.repo));
-    if (pending.length !== values.retry.length || pending.length > 300) {
-      throw new Error('Expected pending repos');
-    }
-    return pending;
+function readLandscape(directory: string) {
+  const pushes = readJson<LandscapePush[]>(join(directory, 'clones/.landscape-search.json'));
+  const pushTimes = new Map(pushes.map((push) => [push.fullName, push.pushedAt]));
+  const survey = readFileSync(join(directory, 'landscape.md'), 'utf8');
+  const treeLink = /github\.com\/([\w.-]+\/[\w.-]+)\/tree\/([a-f0-9]{64}|[a-f0-9]{40})/g;
+
+  const clones = new Map<string, LandscapeClone>();
+  for (const [, repo, commit] of survey.matchAll(treeLink)) {
+    const pushed = pushTimes.get(repo);
+    if (pushed) clones.set(repo, { directory: cloneDirectory(directory, repo), pushed, commit });
   }
+  return clones;
+}
+
+function cloneDirectory(directory: string, repo: string) {
+  return join(directory, 'clones', repo.replace('/', '__'));
+}
+
+async function nextBatch(): Promise<Push[]> {
+  if (flags.retry) return pendingReads(flags.retry);
+
   const until = stamp(Date.now());
-  const known = new Set([...Object.keys(state.seen), ...state.lookups]);
-  for (const row of prior) {
-    for (const source of [row.source, ...row.witnesses]) known.add(source.repo.toLowerCase());
-  }
-  for (const { source } of saved) known.add(source.repo.toLowerCase());
-  const found = await discover(state.since, until, known, state.lookups);
-  state.lookups = found.missed;
+  const { pushes, missed } = await discover(state.since, until, knownRepos(), state.lookups);
+  state.lookups = missed;
+
   // A checkout can acquire a retirement while retaining a pre-retirement scan.
   // Request confirmation even without a new push. Keep existing retry state.
   for (const scan of Object.values(state.seen)) {
-    const match = scan.candidates.find((c) => retired.has(c.fingerprint));
-    if (match) state.pending.push({ repo: match.source.repo, pushed: scan.pushed });
+    const returning = retiredCandidate(scan);
+    if (returning) state.pending.push({ repo: returning.source.repo, pushed: scan.pushed });
   }
-  const batch = schedule(state, found.pushes, until, weekly);
-  if (state.lookups.length > 0) state.discovered = false;
+
+  const batch = schedule(state, pushes, until, weekly);
+  if (missed.length > 0) state.discovered = false;
   saveState();
-  console.log(
-    'Discovered',
-    found.pushes.length,
-    'repos through',
-    until,
-    'missed lookups',
-    state.lookups.length,
-  );
+  console.log(`Discovered ${pushes.length} repos through ${until} missed lookups ${missed.length}`);
   return batch;
 }
 
-const batch = await nextBatch();
-const updated: Scan[] = [];
-const confirmed = new Set<string>();
-let reused = 0;
-let cloned = 0;
-let unchanged = 0;
-async function scan(push: Push) {
-  const { repo, pushed } = push;
-  let previous: Scan | undefined = state.seen[repo.toLowerCase()];
-  const cached = local.get(repo);
-  if (cached?.pushed === pushed && values.landscape) {
-    reused++;
-    previous = scanTree(
-      join(values.landscape, 'clones', repo.replace('/', '__')),
-      repo,
-      cached.commit,
-      pinned,
-    );
-    if (!matchesRetirement(previous)) return previous;
+function pendingReads(repos: string[]) {
+  const pending = state.pending.filter((read) => repos.includes(read.repo));
+  if (pending.length !== repos.length || pending.length > BATCH_LIMIT) {
+    throw new Error('Expected pending repos');
   }
-  if (previous?.commit) {
-    const response = await github(
-      `repos/${validateRepo(repo)}/commits/HEAD`,
-      'application/vnd.github.sha',
-    );
-    if ((await response.text()).trim() === previous.commit) return previous;
-  }
-  cloned++;
-  return cloneAndScan(repo, pinned);
+  return pending;
 }
 
-const failures: string[] = [];
-for (let i = 0; i < batch.length; i += 2) {
-  const pair = batch.slice(i, i + 2);
-  const scans = await Promise.allSettled(pair.map(scan));
-  for (const [j, result] of scans.entries()) {
-    const push = pair[j];
-    if (result.status === 'rejected') {
-      failedRead(state, push, stamp(Date.now()));
-      failures.push(push.repo);
-      console.error('Skipped repository read:', push.repo);
-    } else {
-      if (matchesRetirement(result.value)) confirmed.add(push.repo.toLowerCase());
-      if (!record(state, push, result.value)) {
-        unchanged++;
-        continue;
+function knownRepos() {
+  const sources = [
+    ...queue.flatMap((row) => [row.source, ...row.witnesses]),
+    ...savedWitnesses.map((witness) => witness.source),
+  ];
+  const recorded = sources.map((source) => repoKey(source.repo));
+  return new Set([...Object.keys(state.seen), ...state.lookups, ...recorded]);
+}
+
+async function readBatch(batch: Push[], landscape: Map<string, LandscapeClone>): Promise<Reads> {
+  const reads: Reads = {
+    changed: [],
+    confirmed: new Set(),
+    failed: 0,
+    unchanged: 0,
+    reused: 0,
+    cloned: 0,
+  };
+  for (let start = 0; start < batch.length; start += CONCURRENT_READS) {
+    const pushes = batch.slice(start, start + CONCURRENT_READS);
+    const outcomes = await Promise.allSettled(
+      pushes.map((push) => readRepository(push, landscape.get(push.repo), reads)),
+    );
+    for (const [index, outcome] of outcomes.entries()) {
+      if (outcome.status === 'rejected') {
+        keepPending(pushes[index], reads);
+      } else {
+        recordScan(pushes[index], outcome.value, reads);
       }
-      if (!result.value.commit) console.log('Empty repository:', push.repo);
-      updated.push(result.value);
     }
+    saveState();
+
+    const done = start + pushes.length;
+    if (done % PROGRESS_EVERY === 0) console.log(done, 'of', batch.length);
   }
-  saveState();
-  if ((i + pair.length) % 20 === 0) console.log(i + pair.length, 'of', batch.length);
+  return reads;
 }
-const found = families();
-if (!weekly) {
-  const current = new Set(candidates().map((row) => row.fingerprint));
-  write(
-    join(ROOT, '.cache/missing-answers.json'),
-    reviewed.filter((r) => !current.has(r.fingerprint)).map((r) => r.fingerprint),
-    2,
-  );
+
+async function readRepository(
+  { repo, pushed }: Push,
+  clone: LandscapeClone | undefined,
+  reads: Reads,
+): Promise<Scan> {
+  let previous: Scan | undefined = state.seen[repoKey(repo)];
+  if (clone?.pushed === pushed) {
+    reads.reused++;
+    previous = scanTree(clone.directory, repo, clone.commit, pinnedBlobs);
+    if (!retiredCandidate(previous)) return previous;
+  }
+
+  if (previous?.commit) {
+    const path = `repos/${validateRepo(repo)}/commits/HEAD`;
+    const response = await github(path, 'application/vnd.github.sha');
+    const head = await response.text();
+    if (head.trim() === previous.commit) return previous;
+  }
+
+  reads.cloned++;
+  return cloneAndScan(repo, pinnedBlobs);
 }
-const proposal = propose(prior, saved, found, candidates(), retirements, confirmed);
-const { rows, witnesses, evidence } = proposal;
-const { outcomes } = countOutcomes(rows, reviewed, promotions);
-if (proposal.revived.length > 0) {
-  write(RETIREMENTS_PATH, proposal.retirements, 2);
-  console.log('Revived families for review:', proposal.revived.join(', '));
+
+function keepPending(push: Push, reads: Reads) {
+  failedRead(state, push, stamp(Date.now()));
+  reads.failed++;
+  console.error('Skipped repository read:', push.repo);
 }
-if (rows.length > prior.length) {
-  writeRecords(queuePath, rows.slice(prior.length), { keep: prior.length });
+
+function recordScan(push: Push, scan: Scan, reads: Reads) {
+  if (retiredCandidate(scan)) reads.confirmed.add(repoKey(push.repo));
+
+  const moved = record(state, push, scan);
+  if (!moved) {
+    reads.unchanged++;
+    return;
+  }
+  if (!scan.commit) console.log('Empty repository:', push.repo);
+  reads.changed.push(scan);
 }
-if (witnesses.length > saved.length) write(witnessesPath, witnesses, 2);
-write(join(ROOT, '.cache/harvest-review.json'), evidence, 2);
-console.log({
-  seen: batch.length,
-  changed: updated.length,
-  unchanged,
-  reused,
-  cloned,
-  failures: failures.length,
-  pending: state.pending.length,
-  files: updated.reduce((n, r) => n + r.files, 0),
-  candidates: updated.reduce((n, r) => n + r.candidates.length, 0),
-  families: rows.length,
-});
-for (const [status, count] of Object.entries(outcomes)) console.log(status, count);
-for (const reason of new Set(updated.flatMap((row) => row.skipped.map((file) => file.reason)))) {
-  console.log(
-    reason,
-    updated.flatMap((row) => row.skipped).filter((file) => file.reason === reason).length,
-  );
+
+function retiredCandidate(scan: Scan) {
+  return scan.candidates.find((candidate) => retired.has(candidate.fingerprint));
 }
-const result = scanResult(state);
-write(join(ROOT, '.cache/harvest-result.json'), {
-  through: state.since,
-  repositoriesSeen: Object.keys(state.seen).length,
-  ...result,
-  missed: state.lookups.length,
-  baselineFingerprints: REVIEWED_BASELINE.length,
-});
-console.log('Harvest', result.outcome, 'additional locations', evidence.length);
+
+function seenCandidates() {
+  return Object.values(state.seen).flatMap((scan) => scan.candidates);
+}
+
+function repeatedFamilies() {
+  return group(seenCandidates(), cards, new Set(baseline));
+}
+
+function writeMissingAnswers() {
+  const live = new Set(seenCandidates().map((candidate) => candidate.fingerprint));
+  const missing = reviewed.map((row) => row.fingerprint).filter((answer) => !live.has(answer));
+  writeJson(join(ROOT, '.cache/missing-answers.json'), missing, 2);
+}
+
+function writeProposal(proposal: Proposal) {
+  if (proposal.revived.length > 0) {
+    writeJson(RETIREMENTS_PATH, proposal.retirements, 2);
+    console.log('Revived families for review:', proposal.revived.join(', '));
+  }
+  if (proposal.rows.length > queue.length) {
+    writeRecords(QUEUE_PATH, proposal.rows.slice(queue.length), { keep: queue.length });
+  }
+  if (proposal.witnesses.length > savedWitnesses.length) writeWitnesses(proposal.witnesses);
+  writeJson(EVIDENCE_PATH, proposal.evidence, 2);
+}
+
+function printSkipped(scans: Scan[]) {
+  const skipped = scans.flatMap((scan) => scan.skipped);
+  for (const reason of new Set(skipped.map((file) => file.reason))) {
+    console.log(reason, skipped.filter((file) => file.reason === reason).length);
+  }
+}
+
+function prepareCache() {
+  mkdirSync(join(ROOT, '.cache'), { recursive: true });
+}
+
+function saveState() {
+  if (!weekly) writeJson(CHECKPOINT_PATH, validateState(state));
+}
+
+function writeWitnesses(witnesses: Witness[]) {
+  writeJson(join(ROOT, WITNESSES_FILE), witnesses, 2);
+}
+
+function writeJson(path: string, content: unknown, indent?: number) {
+  const temporary = `${path}.${process.pid}`;
+  writeFileSync(temporary, `${JSON.stringify(content, null, indent)}\n`);
+  renameSync(temporary, path);
+}

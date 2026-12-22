@@ -1,3 +1,16 @@
+/**
+ * Counts what became of every queued family, after checking that the counts reconcile with
+ * the reviews, the retirements and the index.
+ *
+ * Prints the summary. `--refresh` takes the scan from `.cache/harvest-result.json`, if there
+ * is one, and writes `data/harvest-summary.json`. Exits with 1 when something does not
+ * reconcile. Importing this file runs the same checks and gives the summary to CI.
+ *
+ * @example
+ * npx tsx scripts/harvest/numbers.mts --refresh
+ * @module
+ */
+
 import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { declarationOf, isFamily, Kind } from '../../cli/catalog/card.mts';
@@ -5,67 +18,46 @@ import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ROOT, readJson } from '../../cli/paths.mts';
 import { promoted, readSnapshot } from '../index/index-ecosystem.mts';
 import { reviewedId } from '../library/answers.mts';
-import { FamilyStatus } from './candidates.mts';
-import { countOutcomes, ReviewKind } from './outcomes.mts';
+import { FamilyStatus, type Queued } from './candidates.mts';
+import { countOutcomes, type Outcomes, type ReviewedFamily, ReviewKind } from './outcomes.mts';
 import {
   checkLocations,
   checkRetirementHeads,
+  readBaseline,
   readQueue,
   readRetirements,
+  readWitnesses,
   reviewedAnswers,
-  type Witness,
-  witnessesPath,
 } from './review.mts';
-import { REVIEWED_BASELINE } from './state.mts';
+import { HARVEST_RESULT_PATH, type HarvestResult } from './state.mts';
 
-const path = join(ROOT, 'data/harvest-summary.json');
+export interface HarvestSummary {
+  scan: HarvestResult;
+  retired: string[];
+  originalFamilies: number;
+  families: number;
+  outcomes: Outcomes;
+  upstream: { applications: number; public: number; hidden: number };
+  registry: { applications: number; promotions: number; direct: number };
+}
+
+const summaryPath = join(ROOT, 'data/harvest-summary.json');
 const refresh = process.argv.includes('--refresh');
-const rows = readQueue();
+
+const baseline = readBaseline();
+const queue = readQueue();
 const cards = readAllCards();
 const answers = reviewedAnswers();
 const promotions = promoted();
-const { outcomes, families } = countOutcomes(rows, answers, promotions);
+
+const { outcomes, families } = countOutcomes(queue, answers, promotions);
 const upstream = { applications: 0, public: 0, hidden: 0 };
 const registry = { applications: 0, promotions: 0, direct: 0 };
-for (const { row, status, kind } of families) {
-  const { fingerprint, family, target } = row;
-  if (kind === ReviewKind.ANSWER) {
-    if (status === FamilyStatus.UPSTREAM) upstream.applications++;
-    if (status === FamilyStatus.REGISTRY) registry.applications++;
-    continue;
-  }
-  if (status === FamilyStatus.KNOWN) {
-    const link = cards.filter(isFamily).find((c) => c.fingerprint === fingerprint);
-    const expected = link && declarationOf(link);
-    const actual = target && link?.library ? reviewedId(target) : target;
-    if (
-      (!link && !REVIEWED_BASELINE.includes(fingerprint)) ||
-      family !== link?.id ||
-      actual !== expected
-    ) {
-      throw new Error(`Unresolved prior evidence ${fingerprint}`);
-    }
-    continue;
-  }
-  const matches = cards.filter((c) => c.fingerprint === fingerprint && !isFamily(c));
-  if (status === FamilyStatus.UPSTREAM && matches.some((c) => c.kind === Kind.RATTLE)) {
-    upstream.public++;
-  } else if (
-    status === FamilyStatus.UPSTREAM &&
-    matches.some((c) => c.kind === Kind.RATTLE_PRIVATE)
-  ) {
-    upstream.hidden++;
-  } else if (
-    status === FamilyStatus.REGISTRY &&
-    matches.some((c) => c.kind === Kind.RATTLE_LEMMAS || (c.kind === Kind.TACTIC && c.copiedFrom))
-  ) {
-    if (kind === ReviewKind.PROMOTION) {
-      registry.promotions++;
-    } else {
-      registry.direct++;
-    }
-  } else if (status !== FamilyStatus.LINK_ONLY && status !== FamilyStatus.NEW) {
-    throw new Error(`Unresolved family ${fingerprint}`);
+for (const family of families) {
+  if (family.kind === ReviewKind.ANSWER) {
+    countAnswer(family.status);
+  } else {
+    countDeclaration(family);
   }
 }
 if (
@@ -75,37 +67,103 @@ if (
   throw new Error('Missing reviewed rows');
 }
 
-const result = join(ROOT, '.cache/harvest-result.json');
-const scan =
-  refresh && existsSync(result) ? readJson(result) : readJson<{ scan: unknown }>(path).scan;
-const saved = readJson<Witness[]>(witnessesPath);
-checkLocations([], rows, saved);
-const retired = readRetirements().map((entry) => {
-  checkRetirementHeads(entry, rows, saved);
-  return entry.fingerprint;
-});
+const scan = readScan();
+const retired = checkedRetirements();
+const counted = Object.values(outcomes).reduce((total, count) => total + count);
 if (
-  new Set(retired).size !== retired.length ||
-  promotions.some((row) => retired.includes(row.fingerprint))
-) {
-  throw new Error('Invalid retired family');
-}
-if (
-  Object.values(outcomes).reduce((a, b) => a + b) !== rows.length ||
+  counted !== queue.length ||
   outcomes.upstream !== upstream.applications + upstream.public + upstream.hidden ||
   outcomes.registry !== registry.applications + registry.promotions + registry.direct
 ) {
   throw new Error('Harvest counts do not reconcile');
 }
-export const summary = {
+
+export const summary: HarvestSummary = {
   scan,
   retired,
   originalFamilies: readSnapshot().length,
-  families: rows.length,
+  families: queue.length,
   outcomes,
   upstream,
   registry,
 };
 const json = JSON.stringify(summary, null, 2);
-if (refresh) writeFileSync(path, `${json}\n`);
+if (refresh) writeFileSync(summaryPath, `${json}\n`);
 console.log(json);
+
+function countAnswer(status: FamilyStatus) {
+  if (status === FamilyStatus.UPSTREAM) upstream.applications++;
+  if (status === FamilyStatus.REGISTRY) registry.applications++;
+}
+
+function countDeclaration({ row, status, kind }: ReviewedFamily) {
+  const { fingerprint } = row;
+  const declared = cards.filter((card) => card.fingerprint === fingerprint && !isFamily(card));
+  switch (status) {
+    case FamilyStatus.KNOWN:
+      checkKnown(row);
+      return;
+    case FamilyStatus.UPSTREAM:
+      if (declared.some((card) => card.kind === Kind.RATTLE)) {
+        upstream.public++;
+      } else if (declared.some((card) => card.kind === Kind.RATTLE_PRIVATE)) {
+        upstream.hidden++;
+      } else {
+        throw new Error(`Unresolved family ${fingerprint}`);
+      }
+      return;
+    case FamilyStatus.REGISTRY: {
+      const isChecked = declared.some(
+        (card) =>
+          card.kind === Kind.RATTLE_LEMMAS || (card.kind === Kind.TACTIC && card.copiedFrom),
+      );
+      if (!isChecked) throw new Error(`Unresolved family ${fingerprint}`);
+      if (kind === ReviewKind.PROMOTION) {
+        registry.promotions++;
+      } else {
+        registry.direct++;
+      }
+      return;
+    }
+    case FamilyStatus.TACTIC:
+      throw new Error(`Unresolved family ${fingerprint}`);
+    case FamilyStatus.NEW:
+    case FamilyStatus.LINK_ONLY:
+      return;
+  }
+}
+
+function checkKnown({ fingerprint, family, target }: Queued) {
+  const link = cards.filter(isFamily).find((card) => card.fingerprint === fingerprint);
+  const declaration = link && declarationOf(link);
+  const recordedTarget = target && link?.library ? reviewedId(target) : target;
+  if (
+    (!link && !baseline.includes(fingerprint)) ||
+    family !== link?.id ||
+    recordedTarget !== declaration
+  ) {
+    throw new Error(`Unresolved prior evidence ${fingerprint}`);
+  }
+}
+
+function readScan(): HarvestResult {
+  if (refresh && existsSync(HARVEST_RESULT_PATH)) return readJson(HARVEST_RESULT_PATH);
+  return readJson<HarvestSummary>(summaryPath).scan;
+}
+
+function checkedRetirements() {
+  const savedWitnesses = readWitnesses();
+  checkLocations([], queue, savedWitnesses);
+
+  const retirements = readRetirements();
+  for (const entry of retirements) checkRetirementHeads(entry, queue, savedWitnesses);
+
+  const fingerprints = retirements.map((entry) => entry.fingerprint);
+  if (
+    new Set(fingerprints).size !== fingerprints.length ||
+    promotions.some((promotion) => fingerprints.includes(promotion.fingerprint))
+  ) {
+    throw new Error('Invalid retired family');
+  }
+  return fingerprints;
+}

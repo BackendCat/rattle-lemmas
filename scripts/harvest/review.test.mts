@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import type { Queued } from './candidates.mts';
+import { Licence } from '../../cli/catalog/card.mts';
+import { FamilyStatus, type Queued, SkipReason } from './candidates.mts';
 import { propose, requireComplete } from './review.mts';
 import { initial, record, schedule } from './state.mts';
 
@@ -9,9 +10,9 @@ const source = {
   commit: '1'.repeat(40),
   path: 'Test.antt',
   line: 1,
-  licence: 'MIT',
+  licence: Licence.MIT,
 };
-const prior: Queued[] = [
+const queue: Queued[] = [
   {
     fingerprint: '1'.repeat(64),
     source,
@@ -19,7 +20,7 @@ const prior: Queued[] = [
     owners: 2,
     witnesses: [{ ...source, repo: 'two/r' }],
     proofs: ['c'.repeat(64), 'c'.repeat(64)],
-    status: 'registry',
+    status: FamilyStatus.REGISTRY,
     family: 'family.1',
     target: 'test.fact',
   },
@@ -30,46 +31,52 @@ const prior: Queued[] = [
     owners: 2,
     witnesses: [],
     proofs: ['a'.repeat(64)],
-    status: 'link-only',
+    status: FamilyStatus.LINK_ONLY,
   },
 ];
-const scan = { commit: 'a', files: 1, candidates: [], skipped: [] };
+const emptyRead = { commit: 'a', files: 1, candidates: [], skipped: [] };
 
 test('every committed field survives conflicting rediscovery, including nulls and reviewed rows', () => {
-  const before = prior.map((row) => JSON.stringify(row));
-  const changed = prior.map((row) => ({
+  const before = queue.map((row) => JSON.stringify(row));
+  const repeated = queue.map((row) => ({
     ...row,
     statement: row.statement ? null : 'restored',
-    status: 'new' as const,
+    status: FamilyStatus.NEW,
     owners: 99,
     witnesses: [],
-    source: { ...row.source, licence: 'custom' },
+    source: { ...row.source, licence: Licence.CUSTOM },
   }));
-  const candidates = changed.map(({ fingerprint, source }) => ({
+  const candidates = repeated.map(({ fingerprint, source }) => ({
     fingerprint,
     statement: 'text',
     source: { ...source, commit: 'a'.repeat(40) },
     proof: 'b'.repeat(64),
     length: 1,
   }));
-  const next = propose(prior, [], changed, candidates, []);
+
+  const next = propose({ queue, savedWitnesses: [] }, { repeated, candidates });
+
   assert.deepEqual(
     next.rows.map((row) => JSON.stringify(row)),
     before,
   );
-  assert.equal(next.witnesses.length, prior.length);
-  assert.equal(next.evidence.length, prior.length);
+  assert.equal(next.witnesses.length, queue.length);
+  assert.equal(next.evidence.length, queue.length);
   assert.doesNotMatch(JSON.stringify(next), /"restored"/);
   assert.doesNotMatch(JSON.stringify([next.witnesses, next.evidence]), /statement/);
-  const repeated = propose(next.rows, next.witnesses, [], candidates, []);
-  assert.deepEqual(repeated.witnesses, next.witnesses);
-  assert.deepEqual(repeated.evidence, []);
+
+  const again = propose(
+    { queue: next.rows, savedWitnesses: next.witnesses },
+    { repeated: [], candidates },
+  );
+  assert.deepEqual(again.witnesses, next.witnesses);
+  assert.deepEqual(again.evidence, []);
 });
 
 test('singletons add locations only, even after a restricted family drops below threshold', () => {
-  const row = { ...prior[0], statement: null, status: 'link-only' as const };
+  const row = { ...queue[0], statement: null, status: FamilyStatus.LINK_ONLY };
   const { fingerprint, source } = row;
-  const extra = { ...source, repo: 'other/repo', licence: 'MIT' };
+  const extra = { ...source, repo: 'other/repo', licence: Licence.MIT };
   const single = {
     fingerprint,
     source: extra,
@@ -77,37 +84,55 @@ test('singletons add locations only, even after a restricted family drops below 
     proof: 'c'.repeat(64),
     length: 3,
   };
-  const next = propose([row], [], [], [single, single, { ...single, source }], []);
+  const recorded = { queue: [row], savedWitnesses: [] };
+
+  const next = propose(recorded, {
+    repeated: [],
+    candidates: [single, single, { ...single, source }],
+  });
+
   assert.deepEqual(next.rows, [row]);
   assert.deepEqual(next.witnesses, [{ fingerprint, source: extra, proof: 'c'.repeat(64) }]);
   assert.deepEqual(next.evidence, [
     { fingerprint, source: extra, proofSha256: single.proof, normalizedLength: 3 },
   ]);
-  assert.deepEqual(propose([], [], [row], [single]).rows, [row]);
-  assert.throws(() => propose([row], [], [], [{ ...single, proof: 'body' }], []), /digest/);
+
+  const first = propose(
+    { queue: [], savedWitnesses: [] },
+    { repeated: [row], candidates: [single] },
+  );
+  assert.deepEqual(first.rows, [row]);
+  const damaged = { ...single, proof: 'body' };
+  assert.throws(() => propose(recorded, { repeated: [], candidates: [damaged] }), /digest/);
 });
 
 test('local review needs complete reads including additional witness paths', () => {
   const state = initial();
-  const row = prior[0];
+  const row = queue[0];
   const source = { ...row.source, repo: 'more/evidence' };
   const saved = [{ fingerprint: row.fingerprint, source, proof: 'c'.repeat(64) }];
+
   assert.throws(() => requireComplete(state, row, saved), /complete/);
+
   schedule(state, [], state.since);
   for (const { repo } of [row.source, ...row.witnesses]) {
-    record(state, { repo, pushed: state.since }, scan);
+    record(state, { repo, pushed: state.since }, emptyRead);
   }
   assert.throws(() => requireComplete(state, row, saved), /complete/);
-  record(state, { repo: source.repo, pushed: state.since }, scan);
+
+  record(state, { repo: source.repo, pushed: state.since }, emptyRead);
   requireComplete(state, row, saved);
-  state.seen[source.repo].skipped = [{ path: source.path, reason: 'binary' }];
+
+  state.seen[source.repo].skipped = [{ path: source.path, reason: SkipReason.BINARY }];
   assert.throws(() => requireComplete(state, row, saved), /complete/);
 });
 
 test('a new family cannot reassign a queued or additional source, even via a fork', () => {
-  const row = prior[0];
+  const row = queue[0];
   const fingerprint = '9'.repeat(64);
   const extra = { ...row.source, repo: 'more/evidence', line: 7 };
+  const savedWitnesses = [{ fingerprint: row.fingerprint, source: extra, proof: 'c'.repeat(64) }];
+
   for (const source of [row.source, row.witnesses[0], extra, { ...extra, repo: 'fork/r' }]) {
     const candidate = {
       source,
@@ -119,10 +144,8 @@ test('a new family cannot reassign a queued or additional source, even via a for
     assert.throws(
       () =>
         propose(
-          [row],
-          [{ fingerprint: row.fingerprint, source: extra, proof: 'c'.repeat(64) }],
-          [{ ...row, fingerprint, source }],
-          [candidate],
+          { queue: [row], savedWitnesses },
+          { repeated: [{ ...row, fingerprint, source }], candidates: [candidate] },
         ),
       /Conflicting/,
     );

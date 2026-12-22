@@ -1,3 +1,8 @@
+/**
+ * Validates the local harvest checkpoint before a run relies on it.
+ * @module
+ */
+
 import { z } from 'zod/v4';
 import {
   commitSchema,
@@ -7,21 +12,32 @@ import {
 } from '../../cli/catalog/retirements.mts';
 import { SkipReason } from './candidates.mts';
 import { pathSchema, sourceSchema } from './evidence.mts';
-import { PERMISSIVE } from './licence.mts';
+import { repoKey } from './github.mts';
+import { isPermissive } from './licence.mts';
 import { checkLocations, sourceLocation } from './review.mts';
-import { initial, type State, schedule } from './state.mts';
+import {
+  initial,
+  LICENCE_VERSION,
+  MAX_FAILURES,
+  QUARANTINE,
+  type SeenScan,
+  type State,
+  schedule,
+} from './state.mts';
 
-const count = z.int().nonnegative();
-const pending = z
+const countSchema = z.int().nonnegative();
+const pendingSchema = z
   .strictObject({
     repo: repoSchema,
     pushed: dateSchema,
-    failures: count.optional(),
+    failures: countSchema.optional(),
     lastAttempt: dateSchema.optional(),
     retryAfter: dateSchema.optional(),
   })
-  .refine((row) => Boolean(row.retryAfter) === (row.failures ?? 0) >= 3);
-const candidate = z
+  // A repository waits in quarantine exactly when it has failed often enough.
+  .refine((read) => (read.retryAfter !== undefined) === (read.failures ?? 0) >= MAX_FAILURES);
+
+const candidateSchema = z
   .strictObject({
     fingerprint: hashSchema,
     statement: z.string().min(1).nullable(),
@@ -29,89 +45,99 @@ const candidate = z
     proof: hashSchema,
     source: sourceSchema,
   })
-  .refine((row) => (row.statement !== null) === PERMISSIVE.has(row.source.licence ?? ''));
-const scan = z.strictObject({
+  // The text is kept exactly when the licence permits copying it.
+  .refine(({ statement, source }) => (statement !== null) === isPermissive(source.licence));
+
+const skippedFileSchema = z.strictObject({ path: pathSchema, reason: z.enum(SkipReason) });
+const scanSchema = z.strictObject({
   pushed: dateSchema,
   commit: commitSchema.nullable(),
-  files: count,
-  candidates: z.array(candidate),
-  skipped: z.array(
-    z.strictObject({
-      path: pathSchema,
-      reason: z.enum(SkipReason),
-    }),
-  ),
-});
-const schema = z.strictObject({
-  licenceVersion: z.literal(1),
-  since: dateSchema,
-  discovered: z.boolean().optional(),
-  lookups: z.array(repoSchema.transform((name) => name.toLowerCase())).default([]),
-  baseline: z.array(hashSchema).optional(),
-  pending: z.array(pending),
-  seen: z.record(repoSchema, scan),
+  files: countSchema,
+  candidates: z.array(candidateSchema),
+  skipped: z.array(skippedFileSchema),
 });
 
+const stateSchema = z.strictObject({
+  licenceVersion: z.literal(LICENCE_VERSION),
+  since: dateSchema,
+  discovered: z.boolean().optional(),
+  lookups: z.array(repoSchema.transform(repoKey)).default([]),
+  baseline: z.array(hashSchema).optional(),
+  pending: z.array(pendingSchema),
+  seen: z.record(repoSchema, scanSchema),
+});
+const legacySchema = stateSchema
+  .omit({ licenceVersion: true })
+  .extend({ seen: z.record(repoSchema, z.object({ pushed: dateSchema })) });
+
 export function validateState(saved: unknown): State {
-  let input = saved;
-  // Legacy scans contribute push times only. Never reuse their licence decisions.
-  if (input && typeof input === 'object' && !('licenceVersion' in input)) {
-    const old = schema
-      .omit({ licenceVersion: true })
-      .extend({
-        seen: z.record(repoSchema, z.object({ pushed: dateSchema })),
-      })
-      .parse(input);
-    const fresh = initial();
-    fresh.pending = old.pending;
-    fresh.lookups = old.lookups;
-    schedule(
-      fresh,
-      Object.entries(old.seen).map(([repo, { pushed }]) => ({ repo, pushed })),
-      old.since,
-    );
-    fresh.discovered = false;
-    input = fresh;
-  }
-  const { baseline, ...state } = schema.parse(input);
-  // Older checkpoints cannot establish that fixed-list discovery finished.
+  const input = isLegacy(saved) ? upgradeLegacy(saved) : saved;
+
+  // Older checkpoints carry the baseline that data/harvest-baseline.json now owns.
+  const { baseline, ...state } = stateSchema.parse(input);
+  // They also cannot establish that fixed-list discovery finished.
   if (!Object.hasOwn(input as object, 'lookups')) state.discovered = false;
-  if (Date.parse(state.since) > Date.now()) throw new Error('Future harvest cursor');
+
+  const now = Date.now();
+  if (Date.parse(state.since) > now) throw new Error('Future harvest cursor');
+  checkPending(state, now);
+  for (const [key, scan] of Object.entries(state.seen)) checkScan(key, scan, now);
+  checkLocations(Object.values(state.seen).flatMap((scan) => scan.candidates));
+
+  return state;
+}
+
+function isLegacy(saved: unknown) {
+  return typeof saved === 'object' && saved !== null && !('licenceVersion' in saved);
+}
+
+// Legacy scans contribute push times only. Never reuse their licence decisions.
+function upgradeLegacy(saved: unknown): State {
+  const { pending, lookups, seen, since } = legacySchema.parse(saved);
+  const pushes = Object.entries(seen).map(([repo, { pushed }]) => ({ repo, pushed }));
+
+  const state = { ...initial(), pending, lookups };
+  schedule(state, pushes, since);
+  return { ...state, discovered: false };
+}
+
+function checkPending(state: State, now: number) {
   const keys = new Set<string>();
-  for (const row of state.pending) {
-    const key = row.repo.toLowerCase();
+  for (const { repo, pushed, failures, lastAttempt, retryAfter } of state.pending) {
+    const key = repoKey(repo);
     if (
-      (row.lastAttempt && (!row.failures || Date.parse(row.lastAttempt) > Date.now())) ||
-      Date.parse(row.pushed) > Date.now() ||
-      (row.retryAfter && Date.parse(row.retryAfter) > Date.now() + 28 * 86400000) ||
+      Date.parse(pushed) > now ||
+      (lastAttempt && (!failures || Date.parse(lastAttempt) > now)) ||
+      (retryAfter && Date.parse(retryAfter) > now + QUARANTINE) ||
       keys.has(key) ||
-      row.pushed < (state.seen[key]?.pushed ?? '')
+      pushed < (state.seen[key]?.pushed ?? '')
     ) {
       throw new Error('Invalid pending read');
     }
     keys.add(key);
   }
-  for (const [key, row] of Object.entries(state.seen)) {
-    const skipped = new Set(row.skipped.map((file) => file.path));
-    const paths = new Set(row.candidates.map((c) => c.source.path));
-    const locations = new Set(row.candidates.map((c) => sourceLocation(c.source)));
-    if (
-      Date.parse(row.pushed) > Date.now() ||
-      key !== key.toLowerCase() ||
-      (!row.commit && row.files) ||
-      skipped.size !== row.skipped.length ||
-      paths.size + skipped.size > row.files ||
-      locations.size !== row.candidates.length ||
-      row.candidates.some(
-        ({ source }) =>
-          skipped.has(source.path) ||
-          source.repo.toLowerCase() !== key ||
-          source.commit !== row.commit,
-      )
-    ) {
-      throw new Error('Invalid harvest evidence');
-    }
+}
+
+function checkScan(
+  key: string,
+  { pushed, commit, files, skipped, candidates }: SeenScan,
+  now: number,
+) {
+  const skippedPaths = new Set(skipped.map((file) => file.path));
+  const paths = new Set(candidates.map((candidate) => candidate.source.path));
+  const locations = new Set(candidates.map((candidate) => sourceLocation(candidate.source)));
+  if (
+    Date.parse(pushed) > now ||
+    key !== repoKey(key) ||
+    (!commit && files > 0) ||
+    skippedPaths.size !== skipped.length ||
+    paths.size + skippedPaths.size > files ||
+    locations.size !== candidates.length ||
+    candidates.some(
+      ({ source }) =>
+        skippedPaths.has(source.path) || repoKey(source.repo) !== key || source.commit !== commit,
+    )
+  ) {
+    throw new Error('Invalid harvest evidence');
   }
-  checkLocations(Object.values(state.seen).flatMap((scan) => scan.candidates));
-  return state;
 }

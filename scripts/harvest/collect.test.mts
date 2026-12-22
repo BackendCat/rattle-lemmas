@@ -2,47 +2,63 @@ import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import {
   cpSync,
+  existsSync,
   mkdirSync,
-  mkdtempSync,
   readdirSync,
   readFileSync,
-  rmSync,
   statSync,
   symlinkSync,
   writeFileSync,
 } from 'node:fs';
-import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test, { type TestContext } from 'node:test';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js';
+import { Kind, Licence } from '../../cli/catalog/card.mts';
 import { records, writeRecords } from '../../cli/catalog/jsonl.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
+import type { Retirement } from '../../cli/catalog/retirements.mts';
+import { ToolName } from '../../cli/mcp/server.mts';
 import { ROOT, readJson } from '../../cli/paths.mts';
 import { promoted } from '../index/index-ecosystem.mts';
 import { answerCard, reviewedId, scratchModule } from '../library/answers.mts';
-import { FamilyStatus, group, type Queued } from './candidates.mts';
-import { propose, queueWitnesses, reviewedAnswers, type Witness, witnessKey } from './review.mts';
-import { initial, REVIEWED_BASELINE, record } from './state.mts';
+import { type Candidate, FamilyStatus, group, type Queued } from './candidates.mts';
+import {
+  type Evidence,
+  propose,
+  queueWitnesses,
+  readBaseline,
+  reviewedAnswers,
+  type Witness,
+  witnessKey,
+} from './review.mts';
+import { type HarvestResult, initial, record, type State } from './state.mts';
+import { EMPTY_SCAN, expectOk, tempDir } from './test-support.mts';
 
-const tactic = reviewedAnswers().find((row) => row.answer?.name === 'either')!;
-const letters = reviewedAnswers().find((row) => row.answer?.name === 'some-letters')!;
-const dropped = reviewedId('elem.at_dropped');
-const promotion = readAllCards().find((card) => card.id === dropped)!;
-const declaration: Queued = {
-  fingerprint: promotion.fingerprint,
-  statement: promotion.statement,
-  source: promotion.sources[0],
+const COLLECT = 'scripts/harvest/collect.mts';
+const NUMBERS = 'scripts/harvest/numbers.mts';
+
+const eitherAnswer = answerNamed('either');
+const lettersAnswer = answerNamed('some-letters');
+const promotedCard = readAllCards().find((card) => card.id === reviewedId('elem.at_dropped'))!;
+const promotedRow: Queued = {
+  fingerprint: promotedCard.fingerprint,
+  statement: promotedCard.statement,
+  source: promotedCard.sources[0],
   witnesses: [],
   proofs: ['a'.repeat(64)],
   owners: 1,
-  status: 'new',
+  status: FamilyStatus.NEW,
 };
 
-function retirement(row: Queued) {
+function answerNamed(name: string) {
+  return reviewedAnswers().find((row) => row.answer?.name === name)!;
+}
+
+function retirement(row: Queued): Retirement {
   const heads = Object.fromEntries(
-    [row.source, ...row.witnesses].map((s) => [s.repo.toLowerCase(), null]),
+    [row.source, ...row.witnesses].map((source) => [source.repo.toLowerCase(), null]),
   );
   return {
     fingerprint: row.fingerprint,
@@ -52,9 +68,8 @@ function retirement(row: Queued) {
   };
 }
 
-function fixture(t: TestContext, answer = tactic) {
-  const cwd = mkdtempSync(join(tmpdir(), 'harvest-'));
-  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+function fixture(t: TestContext, answer = eitherAnswer) {
+  const cwd = tempDir(t, 'harvest-');
   for (const path of [
     'package.json',
     'antt-project.json',
@@ -74,37 +89,54 @@ function fixture(t: TestContext, answer = tactic) {
   for (const file of ['families.jsonl', 'harvest-baseline.json']) {
     cpSync(join(ROOT, 'data', file), join(cwd, 'data', file));
   }
-  writeRecords(join(cwd, 'data/queue-proofs.jsonl'), [
-    { fingerprint: answer.fingerprint, proofs: queueWitnesses(answer).map((w) => w.proof) },
-  ]);
+
+  const proofs = queueWitnesses(answer).map((witness) => witness.proof);
+  writeRecords(join(cwd, 'data/queue-proofs.jsonl'), [{ fingerprint: answer.fingerprint, proofs }]);
   writeRecords(join(cwd, 'data/answers.jsonl'), [answer]);
-  writeRecords(join(cwd, 'data/queue.jsonl'), [answer, declaration]);
-  const data = {
-    promoted: [promotion],
-    'harvest-witnesses': [],
-    'review-retirements': [],
-    'harvest-summary': {
-      scan: { repositoriesSeen: 0, pending: 0, missed: 0 },
-      families: 2,
-      outcomes: {},
-    },
-  };
-  for (const [file, value] of Object.entries(data)) {
-    writeFileSync(join(cwd, 'data', `${file}.json`), `${JSON.stringify(value, null, 2)}\n`);
-  }
+  writeRecords(join(cwd, 'data/queue.jsonl'), [answer, promotedRow]);
+  writeJson(join(cwd, 'data/promoted.json'), [promotedCard]);
+  writeJson(join(cwd, 'data/harvest-witnesses.json'), []);
+  writeJson(join(cwd, 'data/review-retirements.json'), []);
+  writeJson(join(cwd, 'data/harvest-summary.json'), {
+    scan: { repositoriesSeen: 0, pending: 0, missed: 0 },
+    families: 2,
+    outcomes: {},
+  });
   writeFileSync(join(cwd, 'UPSTREAM'), execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT }));
+  mockFetch(cwd, 'throw new Error("Unexpected request")');
   return cwd;
 }
 
 // The index and cards are directories below the harvest records.
 function copyRecords(from: string, to: string) {
-  const data = join(from, 'data');
-  for (const entry of readdirSync(data, { withFileTypes: true })) {
-    if (entry.isFile()) cpSync(join(data, entry.name), join(to, 'data', entry.name));
+  const directory = join(from, 'data');
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    if (entry.isFile()) cpSync(join(directory, entry.name), join(to, 'data', entry.name));
   }
 }
 
-function runTool(cwd: string, ...args: string[]) {
+function writeJson(path: string, content: unknown) {
+  writeFileSync(path, `${JSON.stringify(content, null, 2)}\n`);
+}
+
+function readData(cwd: string, files: string[]) {
+  return files.map((file) => readFileSync(join(cwd, 'data', file), 'utf8'));
+}
+
+function allFiles(cwd: string) {
+  return readdirSync(cwd, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => join(entry.parentPath, entry.name))
+    .sort()
+    .map((path) => [path, readFileSync(path)]);
+}
+
+function readEvidence(cwd: string) {
+  return readJson<Evidence[]>(join(cwd, '.cache/harvest-review.json'));
+}
+
+// A git script in the fixture stands in for the real program.
+function runTool(cwd: string, args: string[], env: NodeJS.ProcessEnv = {}) {
   return spawnSync(process.execPath, ['--import', 'tsx', ...args], {
     cwd,
     encoding: 'utf8',
@@ -113,45 +145,96 @@ function runTool(cwd: string, ...args: string[]) {
       RATTLE_UPSTREAM: ROOT,
       GITHUB_TOKEN: 'fixture',
       PATH: `${cwd}:/usr/bin`,
+      ...env,
     },
   });
 }
 
-for (const name of ['either', 'at_shift', 'get-or-of']) {
+function collect(cwd: string, args: string[] = [], env: NodeJS.ProcessEnv = {}) {
+  return runTool(cwd, ['--import', './mock.mjs', COLLECT, ...args], env);
+}
+
+function refreshNumbers(cwd: string) {
+  return runTool(cwd, [NUMBERS, '--refresh']);
+}
+
+const emptySearch = 'Response.json({ items: [], total_count: 0, incomplete_results: false })';
+const notFound = 'new Response(null, { status: 404 })';
+const oldRepository =
+  'Response.json({ full_name: url.split("repos/")[1], private: false, pushed_at: "2026-12-16T00:00:00Z" })';
+
+function mockFetch(cwd: string, body: string) {
+  writeFileSync(join(cwd, 'mock.mjs'), `globalThis.fetch = async url => {\n${body}\n};\n`);
+}
+
+// Returns the Node arguments that keep the time at one moment.
+function stopClock(cwd: string, now: string) {
+  writeFileSync(join(cwd, 'clock.mjs'), `Date.now = () => Date.parse("${now}");\n`);
+  return ['--import', './clock.mjs'];
+}
+
+function writeGit(cwd: string, script: string) {
+  writeFileSync(join(cwd, 'git'), `#!/bin/sh\n${script}`, { mode: 0o755 });
+}
+
+async function connect(t: TestContext, cwd: string, imports: string[] = []) {
+  const client = new Client({ name: 'harvest-test', version: '1' });
+  t.after(() => client.close());
+  const args = ['--import', 'tsx', ...imports, 'cli/cli.mts', 'mcp'];
+  await client.connect(new StdioClientTransport({ command: process.execPath, args, cwd }));
+  return client;
+}
+
+for (const { name, status, count, kind, applications, proof } of [
+  {
+    name: 'either',
+    status: FamilyStatus.TACTIC,
+    count: 1,
+    kind: Kind.TACTIC,
+    applications: { upstream: 0, registry: 0 },
+    proof: 'grind',
+  },
+  {
+    name: 'at_shift',
+    status: FamilyStatus.UPSTREAM,
+    count: 1,
+    kind: Kind.RATTLE,
+    applications: { upstream: 1, registry: 0 },
+    proof: 'grind (at_offset)',
+  },
+  {
+    name: 'get-or-of',
+    status: FamilyStatus.REGISTRY,
+    // The promoted row of the fixture counts here as well.
+    count: 2,
+    kind: Kind.RATTLE_LEMMAS,
+    applications: { upstream: 0, registry: 1 },
+    proof: 'grind (get_or-of-get_elem?)',
+  },
+]) {
   test(`a frozen new family can receive a checked answer for ${name}`, (t) => {
-    const answer = reviewedAnswers().find((row) => row.answer?.name === name)!;
+    const answer = answerNamed(name);
     const cwd = fixture(t, answer);
     const queue = join(cwd, 'data/queue.jsonl');
     const discovery = records<Queued>(join(ROOT, 'data/queue.jsonl')).find(
       (row) => row.fingerprint === answer.fingerprint,
     )!;
-    writeRecords(queue, [{ ...discovery, status: 'new' }, declaration]);
+    writeRecords(queue, [{ ...discovery, status: FamilyStatus.NEW }, promotedRow]);
     const frozen = readFileSync(queue, 'utf8');
-    const result = runTool(cwd, 'scripts/harvest/numbers.mts', '--refresh');
-    assert.equal(result.status, 0, result.stderr);
-    const { outcomes, upstream, registry } = JSON.parse(result.stdout);
-    assert.equal(outcomes.new, 0);
-    assert.equal(outcomes[answer.status], answer.status === FamilyStatus.REGISTRY ? 2 : 1);
-    assert.equal(upstream.applications, Number(answer.status === FamilyStatus.UPSTREAM));
-    assert.equal(registry.applications, Number(answer.status === FamilyStatus.REGISTRY));
+
+    const { outcomes, upstream, registry } = JSON.parse(expectOk(refreshNumbers(cwd)).stdout);
+    assert.equal(outcomes[FamilyStatus.NEW], 0);
+    assert.equal(outcomes[status], count);
+    assert.equal(upstream.applications, applications.upstream);
+    assert.equal(registry.applications, applications.registry);
     assert.equal(registry.promotions, 1);
-    const search = runTool(cwd, 'cli/cli.mts', 'find', '--json', name);
-    assert.equal(search.status, 0, search.stderr);
+
+    const search = expectOk(runTool(cwd, ['cli/cli.mts', 'find', '--json', name]));
     const [hit] = JSON.parse(search.stdout).results;
-    assert.equal(
-      hit.kind,
-      answer.status === FamilyStatus.REGISTRY
-        ? 'rattle-lemmas'
-        : answer.status === FamilyStatus.UPSTREAM
-          ? 'rattle'
-          : 'tactic',
-    );
+    assert.equal(hit.kind, kind);
     assert.equal(hit.checked, true);
-    assert.ok(
-      hit.examples[0].endsWith(
-        name === 'get-or-of' ? 'grind (get_or-of-get_elem?)' : answer.answer!.proof,
-      ),
-    );
+    assert.ok(hit.examples[0].endsWith(proof));
+
     assert.equal(readFileSync(queue, 'utf8'), frozen);
   });
 }
@@ -162,20 +245,13 @@ test('weekly harvest logs the summary outcomes for a promotion of a frozen new f
   const queue = join(cwd, 'data/queue.jsonl');
   const rows = records<Queued>(queue);
   const [first] = promoted();
-  rows.find((row) => row.fingerprint === first.fingerprint)!.status = 'new';
+  rows.find((row) => row.fingerprint === first.fingerprint)!.status = FamilyStatus.NEW;
   writeRecords(queue, rows);
-  writeFileSync(
-    join(cwd, 'mock.mjs'),
-    `
-    globalThis.fetch = async url => url.includes("search/") ?
-      Response.json({ items: [], total_count: 0, incomplete_results: false }) :
-      Response.json({ full_name: url.split("repos/")[1], private: false, pushed_at: "2026-12-16T00:00:00Z" });
-  `,
-  );
-  const weekly = runTool(cwd, '--import', './mock.mjs', 'scripts/harvest/collect.mts', '--weekly');
-  assert.equal(weekly.status, 0, weekly.stderr);
-  const summary = runTool(cwd, 'scripts/harvest/numbers.mts', '--refresh');
-  assert.equal(summary.status, 0, summary.stderr);
+  mockFetch(cwd, `return url.includes("search/") ? ${emptySearch} : ${oldRepository};`);
+
+  const weekly = expectOk(collect(cwd, ['--weekly']));
+  const summary = expectOk(refreshNumbers(cwd));
+
   for (const [status, count] of Object.entries(JSON.parse(summary.stdout).outcomes)) {
     assert.match(weekly.stdout, new RegExp(`^${status} ${count}$`, 'm'));
   }
@@ -187,390 +263,319 @@ test('a truncated reviewed baseline key stops local and weekly harvest before di
   const keys = readJson<string[]>(path);
   keys[14] = keys[14].slice(0, -1);
   writeFileSync(path, JSON.stringify(keys));
-  writeFileSync(
-    join(cwd, 'mock.mjs'),
-    `
-    globalThis.fetch = async url => {
-      console.log("fetch", url);
-      return Response.json({ items: [], total_count: 0, incomplete_results: false });
-    };
-  `,
-  );
+  mockFetch(cwd, `console.log("fetch", url);\nreturn ${emptySearch};`);
+
   for (const args of [[], ['--weekly']]) {
-    const result = spawnSync(
-      process.execPath,
-      ['--import', 'tsx', '--import', './mock.mjs', 'scripts/harvest/collect.mts', ...args],
-      {
-        cwd,
-        encoding: 'utf8',
-        env: { ...process.env, RATTLE_UPSTREAM: ROOT, GITHUB_TOKEN: 'fixture' },
-      },
-    );
-    assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /ZodError/);
-    assert.doesNotMatch(result.stdout, /fetch/);
+    const refused = collect(cwd, args);
+    assert.notEqual(refused.status, 0);
+    assert.match(refused.stderr, /ZodError/);
+    assert.doesNotMatch(refused.stdout, /fetch/);
     assert.deepEqual(readdirSync(join(cwd, '.cache')), []);
   }
 });
 
 test('failed HEAD bodies and fixed-list lookups are isolated, search errors are fatal', (t) => {
   const cwd = fixture(t);
+  const cache = join(cwd, '.cache/harvest.json');
   const state = initial();
   state.pending = [{ repo: 'a/gone', pushed: '2026-12-19T00:00:00Z' }];
   state.seen['a/gone'] = {
+    ...EMPTY_SCAN,
     commit: 'a'.repeat(40),
     pushed: '2026-12-18T00:00:00Z',
-    files: 0,
-    skipped: [],
-    candidates: [],
   };
-  const cache = join(cwd, '.cache/harvest.json');
   writeFileSync(cache, JSON.stringify(state));
-  writeFileSync(
-    join(cwd, 'mock.mjs'),
+  mockFetch(
+    cwd,
     `
-    globalThis.fetch = async url => {
-      if (url.includes("search/") && !process.env.DENY)
-        return Response.json({ items: [], total_count: 0, incomplete_results: false });
-      if (url.includes("ari92p/")) return new Response(null, { status: 403 });
-      if (url.includes("/commits/HEAD") || url.includes("bruce3401/"))
-        return new Response(new ReadableStream({start(c) { c.error(new TypeError("terminated")); }}));
-      if (url.includes("repos/")) return Response.json({
-        full_name: url.split("repos/")[1], private: false, pushed_at: "2026-12-16T00:00:00Z" });
-      return new Response(null, { status: 404 });
-    };
+    if (url.includes("search/") && !process.env.DENY) return ${emptySearch};
+    if (url.includes("ari92p/")) return new Response(null, { status: 403 });
+    if (url.includes("/commits/HEAD") || url.includes("bruce3401/"))
+      return new Response(new ReadableStream({start(c) { c.error(new TypeError("terminated")); }}));
+    return url.includes("repos/") ? ${oldRepository} : ${notFound};
   `,
   );
-  const run = (deny?: string, ...args: string[]) =>
-    spawnSync(
-      process.execPath,
-      ['--import', 'tsx', '--import', './mock.mjs', 'scripts/harvest/collect.mts', ...args],
-      {
-        cwd,
-        encoding: 'utf8',
-        env: { ...process.env, RATTLE_UPSTREAM: ROOT, GITHUB_TOKEN: 'fixture', DENY: deny },
-      },
-    );
   const files = ['queue.jsonl', 'harvest-witnesses.json', 'harvest-summary.json'];
-  const snapshot = () => files.map((file) => readFileSync(join(cwd, 'data', file)));
-  const before = snapshot();
-  const result = run();
-  assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stderr, /Skipped repository read: a\/gone/);
-  const counts = () =>
-    readJson<{ missed: number; pending: number; baselineFingerprints: number }>(
-      join(cwd, '.cache/harvest-result.json'),
-    );
-  assert.equal(counts().pending, 1);
-  assert.equal(counts().missed, 2);
-  const fatal = run('yes');
+  const before = readData(cwd, files);
+  const readResult = () => readJson<HarvestResult>(join(cwd, '.cache/harvest-result.json'));
+
+  const isolated = expectOk(collect(cwd));
+  assert.match(isolated.stderr, /Skipped repository read: a\/gone/);
+  assert.equal(readResult().pending, 1);
+  assert.equal(readResult().missed, 2);
+
+  const fatal = collect(cwd, [], { DENY: 'yes' });
   assert.notEqual(fatal.status, 0);
   assert.match(fatal.stderr, /GitHub HTTP 404/);
+
   for (const stale of ['{', JSON.stringify({ ...state, baseline: ['1'.repeat(64)] })]) {
     writeFileSync(cache, stale);
-    const weekly = run(undefined, '--weekly');
-    assert.equal(weekly.status, 0, weekly.stderr);
+    expectOk(collect(cwd, ['--weekly']));
+
     assert.equal(readFileSync(cache, 'utf8'), stale);
-    assert.equal(counts().pending, 0);
-    assert.equal(counts().missed, 2);
-    assert.equal(counts().baselineFingerprints, REVIEWED_BASELINE.length);
-    assert.deepEqual(readJson(join(cwd, '.cache/harvest-review.json')), []);
-    assert.deepEqual(snapshot(), before);
+    assert.equal(readResult().pending, 0);
+    assert.equal(readResult().missed, 2);
+    assert.equal(readResult().baselineFingerprints, readBaseline().length);
+    assert.deepEqual(readEvidence(cwd), []);
+    assert.deepEqual(readData(cwd, files), before);
   }
 });
 
-function renderer(cwd: string) {
-  const git = join(cwd, 'git');
-  mkdirSync(join(cwd, 'base'));
+// Commits the present records, as far as a review can tell.
+function prepareReviewBase(cwd: string) {
+  mkdirSync(join(cwd, 'base/data'), { recursive: true });
   copyRecords(cwd, join(cwd, 'base'));
-  writeFileSync(
-    git,
-    // biome-ignore lint/suspicious/noTemplateCurlyInString: this is a shell expansion.
-    '#!/bin/sh\nif [ "$1" = show ]; then cat "base/${2#HEAD:}"; else exec /usr/bin/git "$@"; fi\n',
-    { mode: 0o755 },
-  );
-  return () =>
-    spawnSync(process.execPath, ['--import', 'tsx', 'scripts/harvest/harvest-pr.mts'], {
-      cwd,
-      encoding: 'utf8',
-      env: { ...process.env, PATH: `${cwd}:/usr/bin`, REVIEW_URL: 'https://example.org/evidence' },
-    });
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: this is a shell expansion.
+  const show = 'if [ "$1" = show ]; then cat "base/${2#HEAD:}"; else exec /usr/bin/git "$@"; fi\n';
+  writeGit(cwd, show);
+}
+
+function renderReview(cwd: string) {
+  const env = { REVIEW_URL: 'https://example.org/evidence' };
+  return runTool(cwd, ['scripts/harvest/harvest-pr.mts'], env);
+}
+
+function renderRevival(cwd: string, sources: Queued['source'][]) {
+  const evidence = queueWitnesses(lettersAnswer)[0];
+  const returning = sources.map((source) => ({
+    fingerprint: evidence.fingerprint,
+    source,
+    proofSha256: evidence.proof,
+    normalizedLength: 69,
+  }));
+  writeJson(join(cwd, '.cache/harvest-review.json'), returning);
+  return renderReview(cwd);
 }
 
 test('revival requires every returning location to belong to the proposed family', (t) => {
-  const cwd = fixture(t, letters);
-  const other = {
+  const cwd = fixture(t, lettersAnswer);
+  const other: Queued = {
     fingerprint: 'b65e98a0f7eebcba59be1b6ae18b6037850061a12376987c15cac781d98a1498',
     source: {
       repo: 'punnerud/rattle-macos',
       path: 'rattle/tools/arm64-port/M7-symbols/Symbols.antt',
       commit: 'bbf5471177013b4b6d11187172279194828a420e',
       line: 112,
-      licence: 'Apache-2.0',
+      licence: Licence.APACHE,
     },
     witnesses: [],
     proofs: ['a'.repeat(64)],
     owners: 1,
     statement: null,
-    status: 'link-only',
+    status: FamilyStatus.LINK_ONLY,
   };
-  writeRecords(join(cwd, 'data/queue.jsonl'), [letters, other]);
-  const body = renderer(cwd);
-  writeFileSync(
-    join(cwd, 'base/data/review-retirements.json'),
-    JSON.stringify([retirement(letters)]),
-  );
-  const { fingerprint, source } = letters;
-  const proof = queueWitnesses(letters)[0].proof;
-  const render = (...sources: Witness['source'][]) => {
-    writeFileSync(
-      join(cwd, '.cache/harvest-review.json'),
-      JSON.stringify(
-        sources.map((source) => ({
-          fingerprint,
-          source,
-          proofSha256: proof,
-          normalizedLength: 69,
-        })),
-      ),
-    );
-    return body();
-  };
+  writeRecords(join(cwd, 'data/queue.jsonl'), [lettersAnswer, other]);
+  prepareReviewBase(cwd);
+  writeJson(join(cwd, 'base/data/review-retirements.json'), [retirement(lettersAnswer)]);
+  const { source } = lettersAnswer;
   const extra = { ...source, repo: 'new/repo' };
-  assert.equal(render(source).status, 0);
-  assert.equal(render(letters.witnesses[0]).status, 0);
-  assert.equal(render({ ...source, commit: '9'.repeat(40), line: 1 }).status, 0);
+
+  expectOk(renderRevival(cwd, [source]));
+  expectOk(renderRevival(cwd, [lettersAnswer.witnesses[0]]));
+  expectOk(renderRevival(cwd, [{ ...source, commit: '9'.repeat(40), line: 1 }]));
+
   for (const invalid of [other.source, extra, { ...source, line: source.line + 1 }]) {
-    assert.notEqual(render(invalid).status, 0);
-    assert.notEqual(render(source, invalid).status, 0);
+    assert.notEqual(renderRevival(cwd, [invalid]).status, 0);
+    assert.notEqual(renderRevival(cwd, [source, invalid]).status, 0);
   }
-  writeFileSync(
-    join(cwd, 'data/harvest-witnesses.json'),
-    JSON.stringify([{ fingerprint, source: extra, proof }]),
-  );
-  assert.equal(render(extra).status, 0);
+
+  const recorded = { ...queueWitnesses(lettersAnswer)[0], source: extra };
+  writeFileSync(join(cwd, 'data/harvest-witnesses.json'), JSON.stringify([recorded]));
+  expectOk(renderRevival(cwd, [extra]));
 });
 
 test('review requires real additions and refuses a changed committed field', (t) => {
   const cwd = fixture(t);
-  const body = renderer(cwd);
-  assert.match(body().stderr, /Expected only additions/);
+  prepareReviewBase(cwd);
   const queue = join(cwd, 'data/queue.jsonl');
-  const rows = records<Queued>(queue);
-  const previous = join(cwd, 'base/data/review-retirements.json');
-  const key = rows[0].fingerprint;
-  writeFileSync(previous, JSON.stringify([retirement(rows[0])]));
-  assert.match(body().stderr, /Missing revival evidence/);
-  const artifact = join(cwd, '.cache/harvest-review.json');
-  const witness = {
-    fingerprint: key,
-    source: rows[0].source,
-    proofSha256: queueWitnesses(tactic)[0].proof,
-    normalizedLength: 1,
-  };
-  for (const invalid of [
-    { fingerprint: key },
-    { ...witness, proofSha256: 'bad' },
-    { ...witness, proofSha256: 'b'.repeat(64) },
-    { ...witness, normalizedLength: 0 },
-    { ...witness, source: { ...witness.source, path: '../Test.antt' } },
-  ]) {
-    writeFileSync(artifact, JSON.stringify([invalid]));
-    assert.notEqual(body().status, 0);
-  }
-  writeFileSync(artifact, JSON.stringify([witness]));
-  const revival = body();
-  assert.equal(revival.status, 0, revival.stderr);
-  assert.match(revival.stdout, new RegExp(`Review revived family .*${key}`));
-  writeFileSync(previous, '[]\n');
+  const committedRetirements = join(cwd, 'base/data/review-retirements.json');
   const retirements = join(cwd, 'data/review-retirements.json');
-  writeFileSync(retirements, JSON.stringify([retirement(rows[0])]));
-  assert.match(body().stderr, /Changed retirements/);
-  writeFileSync(retirements, '[]\n');
-  const saved = join(cwd, 'data/harvest-witnesses.json');
-  writeFileSync(
-    saved,
-    `${JSON.stringify(
-      [
-        ...readJson<unknown[]>(saved),
-        {
-          fingerprint: rows[0].fingerprint,
-          proof: witness.proofSha256,
-          source: { ...rows[0].source, repo: 'new/repo' },
-        },
-      ],
-      null,
-      2,
-    )}\n`,
-  );
-  const result = body();
-  assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /Net families added relative to main \| 0/);
-  assert.match(result.stdout, /Additional locations for existing families \| 1/);
-  assert.match(result.stdout, /normalized lengths\]\(https:\/\/example.org\/evidence\)/);
+  const witnesses = join(cwd, 'data/harvest-witnesses.json');
+  const evidence = join(cwd, '.cache/harvest-review.json');
+  const { fingerprint, source, proof } = queueWitnesses(eitherAnswer)[0];
+  const returning = { fingerprint, source, proofSha256: proof, normalizedLength: 1 };
+
+  assert.match(renderReview(cwd).stderr, /Expected only additions/);
+
+  writeJson(committedRetirements, [retirement(eitherAnswer)]);
+  assert.match(renderReview(cwd).stderr, /Missing revival evidence/);
+
+  for (const invalid of [
+    { fingerprint },
+    { ...returning, proofSha256: 'bad' },
+    { ...returning, proofSha256: 'b'.repeat(64) },
+    { ...returning, normalizedLength: 0 },
+    { ...returning, source: { ...source, path: '../Test.antt' } },
+  ]) {
+    writeJson(evidence, [invalid]);
+    assert.notEqual(renderReview(cwd).status, 0);
+  }
+
+  writeJson(evidence, [returning]);
+  const revival = expectOk(renderReview(cwd));
+  assert.match(revival.stdout, new RegExp(`Review revived family .*${fingerprint}`));
+
+  writeJson(committedRetirements, []);
+  writeJson(retirements, [retirement(eitherAnswer)]);
+  assert.match(renderReview(cwd).stderr, /Changed retirements/);
+
+  writeJson(retirements, []);
+  writeJson(witnesses, [{ fingerprint, proof, source: { ...source, repo: 'new/repo' } }]);
+  const addition = expectOk(renderReview(cwd));
+  assert.match(addition.stdout, /Net families added relative to main \| 0/);
+  assert.match(addition.stdout, /Additional locations for existing families \| 1/);
+  assert.match(addition.stdout, /normalized lengths\]\(https:\/\/example.org\/evidence\)/);
+
+  const rows = records<Queued>(queue);
   writeFileSync(queue, readFileSync(queue, 'utf8').replace('{', '{ '));
-  assert.match(body().stderr, /Changed committed rows/);
+  assert.match(renderReview(cwd).stderr, /Changed committed rows/);
+
   rows[0].owners++;
   writeRecords(queue, rows);
-  assert.match(body().stderr, /Changed committed rows/);
+  assert.match(renderReview(cwd).stderr, /Changed committed rows/);
 });
 
-test('retirement keeps evidence, rejects promoted or live families without writes and revives on one witness', (t) => {
-  const cwd = fixture(t);
-  const row = tactic;
-  const key = row.fingerprint;
+const recordFiles = [
+  'queue.jsonl',
+  'answers.jsonl',
+  'harvest-witnesses.json',
+  'harvest-summary.json',
+  'promoted.json',
+];
+
+// A complete scan in which every recorded repository has lost its proofs.
+function emptiedState() {
   const state = initial();
   state.discovered = true;
-  for (const { repo } of [row.source, ...row.witnesses, declaration.source]) {
-    record(
-      state,
-      { repo, pushed: state.since },
-      { commit: null, files: 0, skipped: [], candidates: [] },
-    );
+  for (const { repo } of [eitherAnswer.source, ...eitherAnswer.witnesses, promotedRow.source]) {
+    record(state, { repo, pushed: state.since }, EMPTY_SCAN);
   }
-  const cache = join(cwd, '.cache/harvest.json');
-  const retired = join(cwd, 'data/review-retirements.json');
-  const snapshot = () =>
-    [
-      'queue.jsonl',
-      'answers.jsonl',
-      'harvest-witnesses.json',
-      'harvest-summary.json',
-      'promoted.json',
-    ].map((file) => readFileSync(join(cwd, 'data', file), 'utf8'));
-  writeFileSync(cache, JSON.stringify(state));
-  const before = snapshot();
-  const run = (...args: string[]) =>
-    spawnSync(process.execPath, ['--import', 'tsx', ...args], {
-      cwd,
-      encoding: 'utf8',
-      env: { ...process.env, RATTLE_UPSTREAM: ROOT },
-    });
-  const allFiles = () =>
-    readdirSync(cwd, { recursive: true, withFileTypes: true })
-      .filter((entry) => entry.isFile())
-      .map((entry) => join(entry.parentPath, entry.name))
-      .sort()
-      .map((path) => [path, readFileSync(path)]);
-  const original = allFiles();
-  const refused = run('scripts/harvest/collect.mts', '--review-retire', promotion.fingerprint);
+  return state;
+}
+
+function returnedState() {
+  const state = emptiedState();
+  const { source, statement } = eitherAnswer;
+  const candidate = { ...queueWitnesses(eitherAnswer)[0], statement, length: 1 };
+  const scan = { ...EMPTY_SCAN, commit: source.commit, files: 1, candidates: [candidate] };
+  record(state, { repo: source.repo, pushed: state.since }, scan);
+  return state;
+}
+
+function findEither(cwd: string) {
+  const search = runTool(cwd, ['cli/cli.mts', 'find', '--json', 'tactic.either']);
+  return JSON.stringify(JSON.parse(search.stdout).results);
+}
+
+test('a promoted family cannot retire, and the refusal writes nothing', (t) => {
+  const cwd = fixture(t);
+  writeFileSync(join(cwd, '.cache/harvest.json'), JSON.stringify(emptiedState()));
+  const before = allFiles(cwd);
+
+  const refused = collect(cwd, ['--review-retire', promotedCard.fingerprint]);
+
   assert.notEqual(refused.status, 0);
   assert.match(refused.stderr, /checked declaration.*separate review/i);
-  assert.deepEqual(allFiles(), original);
-  const result = run('scripts/harvest/collect.mts', '--review-retire', key);
-  assert.equal(result.status, 0, result.stderr);
-  assert.deepEqual(snapshot(), before);
-  const [entry] = JSON.parse(readFileSync(retired, 'utf8'));
-  assert.equal(entry.fingerprint, key);
+  assert.deepEqual(allFiles(cwd), before);
+});
+
+test('retirement keeps the evidence and hides the lemma', (t) => {
+  const cwd = fixture(t);
+  const state = emptiedState();
+  const { fingerprint } = eitherAnswer;
+  writeFileSync(join(cwd, '.cache/harvest.json'), JSON.stringify(state));
+  const before = readData(cwd, recordFiles);
+
+  expectOk(collect(cwd, ['--review-retire', fingerprint]));
+
+  assert.deepEqual(readData(cwd, recordFiles), before);
+  const [entry] = readJson<Retirement[]>(join(cwd, 'data/review-retirements.json'));
+  assert.equal(entry.fingerprint, fingerprint);
   assert.equal(entry.reason, 'no witnesses found in a complete scan');
   assert.match(entry.date, /^\d{4}-\d{2}-\d{2}/);
   assert.equal(entry.scan.through, state.since);
-  assert.deepEqual(JSON.parse(run('scripts/harvest/numbers.mts').stdout).retired, [key]);
-  const search = () =>
-    JSON.stringify(
-      JSON.parse(run('cli/cli.mts', 'find', '--json', 'tactic.either').stdout).results,
-    );
-  assert.doesNotMatch(search(), /tactic.either/);
-  const { source, statement } = row;
-  record(
-    state,
-    { repo: source.repo, pushed: state.since },
-    {
-      commit: source.commit,
-      files: 1,
-      skipped: [],
-      candidates: [
-        { fingerprint: key, source, statement, proof: queueWitnesses(tactic)[0].proof, length: 1 },
-      ],
-    },
-  );
-  writeFileSync(cache, JSON.stringify(state));
-  writeFileSync(
-    join(cwd, 'mock.mjs'),
+  assert.deepEqual(JSON.parse(runTool(cwd, [NUMBERS]).stdout).retired, [fingerprint]);
+  assert.doesNotMatch(findEither(cwd), /tactic.either/);
+});
+
+test('a retired family returns only once a read confirms one witness', (t) => {
+  const cwd = fixture(t);
+  const { fingerprint, source } = eitherAnswer;
+  const retirements = join(cwd, 'data/review-retirements.json');
+  const entry = retirement(eitherAnswer);
+  writeJson(retirements, [entry]);
+  writeFileSync(join(cwd, '.cache/harvest.json'), JSON.stringify(returnedState()));
+  mockFetch(
+    cwd,
     `
-    globalThis.fetch = async url => {
-      if (url.includes("search/")) return Response.json({ items: [], total_count: 0, incomplete_results: false });
-      if (url.endsWith("commits/HEAD")) {
-        console.log("read HEAD");
-        if (process.env.CONFIRM) return new Response("${source.commit}");
-      }
-      return new Response(null, { status: 404 });
-    };
+    if (url.includes("search/")) return ${emptySearch};
+    if (url.endsWith("commits/HEAD")) {
+      console.log("read HEAD");
+      if (process.env.CONFIRM) return new Response("${source.commit}");
+    }
+    return ${notFound};
   `,
   );
-  const scan = (confirm: boolean, ...args: string[]) => {
-    const result = spawnSync(
-      process.execPath,
-      ['--import', 'tsx', '--import', './mock.mjs', 'scripts/harvest/collect.mts', ...args],
-      {
-        cwd,
-        encoding: 'utf8',
-        env: {
-          ...process.env,
-          RATTLE_UPSTREAM: ROOT,
-          GITHUB_TOKEN: 'fixture',
-          CONFIRM: confirm ? 'yes' : '',
-        },
-      },
-    );
-    assert.equal(result.status, 0, result.stderr);
-    return result.stdout;
-  };
+  const before = readData(cwd, recordFiles);
   const retry = ['--retry', source.repo];
+
   for (const args of [[], retry, retry]) {
-    const output = scan(false, ...args);
-    assert.match(output, /read HEAD/);
-    assert.match(output, /Harvest partial/);
-    assert.deepEqual(readJson(retired), [entry]);
-    assert.deepEqual(readJson(join(cwd, '.cache/harvest-review.json')), []);
+    const { stdout } = expectOk(collect(cwd, args));
+    assert.match(stdout, /read HEAD/);
+    assert.match(stdout, /Harvest partial/);
+    assert.deepEqual(readJson(retirements), [entry]);
+    assert.deepEqual(readEvidence(cwd), []);
   }
-  assert.doesNotMatch(scan(true), /read HEAD/);
-  assert.deepEqual(readJson(retired), [entry]);
-  assert.match(scan(true, ...retry), /unchanged: 1/);
-  assert.deepEqual(readJson(retired), []);
-  assert.deepEqual(snapshot(), before);
-  assert.match(search(), /tactic.either/);
-  assert.equal(
-    JSON.parse(readFileSync(join(cwd, '.cache/harvest-review.json'), 'utf8'))[0].fingerprint,
-    key,
-  );
-  state.discovered = true;
-  writeFileSync(cache, JSON.stringify(state));
-  const live = allFiles();
-  assert.match(run('scripts/harvest/collect.mts', '--review-retire', key).stderr, /still present/);
-  assert.match(
-    run(
-      'scripts/harvest/collect.mts',
-      '--review-retire',
-      key,
-      '--extraction-change',
-      'Changed rule',
-    ).stderr,
-    /still present/,
-  );
-  assert.deepEqual(allFiles(), live);
+
+  const quarantined = expectOk(collect(cwd, [], { CONFIRM: 'yes' }));
+  assert.doesNotMatch(quarantined.stdout, /read HEAD/);
+  assert.deepEqual(readJson(retirements), [entry]);
+
+  const confirmed = expectOk(collect(cwd, retry, { CONFIRM: 'yes' }));
+  assert.match(confirmed.stdout, /unchanged: 1/);
+  assert.deepEqual(readJson(retirements), []);
+  assert.deepEqual(readData(cwd, recordFiles), before);
+  assert.match(findEither(cwd), /tactic.either/);
+  assert.equal(readEvidence(cwd)[0].fingerprint, fingerprint);
+});
+
+test('a live family cannot retire, and the refusal writes nothing', (t) => {
+  const cwd = fixture(t);
+  writeFileSync(join(cwd, '.cache/harvest.json'), JSON.stringify(returnedState()));
+  const before = allFiles(cwd);
+
+  const retire = ['--review-retire', eitherAnswer.fingerprint];
+  for (const args of [retire, [...retire, '--extraction-change', 'Changed rule']]) {
+    assert.match(collect(cwd, args).stderr, /still present/);
+  }
+
+  assert.deepEqual(allFiles(cwd), before);
 });
 
 test('weekly discovery revives an offline proof once and ignores a later push with the same proof', (t) => {
   const cwd = fixture(t);
-  const row = tactic;
-  const before = readFileSync(join(cwd, 'data/queue.jsonl'));
-  const retired = join(cwd, 'data/review-retirements.json');
-  writeFileSync(retired, JSON.stringify([retirement(row)]));
-  writeFileSync(join(cwd, 'proof.antt'), scratchModule(answerCard(row, new Map())));
-  writeFileSync(
-    join(cwd, 'mock.mjs'),
+  const { fingerprint, source } = eitherAnswer;
+  const repo = 'returning/proof';
+  const queue = readFileSync(join(cwd, 'data/queue.jsonl'));
+  const retirements = join(cwd, 'data/review-retirements.json');
+  const witnesses = join(cwd, 'data/harvest-witnesses.json');
+  writeJson(retirements, [retirement(eitherAnswer)]);
+  writeFileSync(join(cwd, 'proof.antt'), scratchModule(answerCard(eitherAnswer, new Map())));
+  writeFileSync(join(cwd, 'revision'), source.commit);
+  mkdirSync(join(cwd, 'clones/returning__proof'), { recursive: true });
+  writeJson(join(cwd, 'sample.json'), [{ repo, pushed: initial().since, rev: source.commit }]);
+  mockFetch(
+    cwd,
     `
-    globalThis.fetch = async url => url.includes("search/") ?
-      Response.json({ items: [{ full_name: "returning/proof", private: false, pushed_at: "2026-12-20T00:00:00Z" }],
-        total_count: 1, incomplete_results: false }) : new Response(null, { status: 404 });
+    const item = { full_name: "${repo}", private: false, pushed_at: "2026-12-20T00:00:00Z" };
+    return url.includes("search/") ?
+      Response.json({ items: [item], total_count: 1, incomplete_results: false }) : ${notFound};
   `,
   );
   // Supply one blob to the real tree scanner without cloning a remote repository.
-  writeFileSync(
-    join(cwd, 'git'),
-    `#!/bin/sh
-case "$1 $2" in
+  writeGit(
+    cwd,
+    `case "$1 $2" in
   "rev-parse --show-toplevel") pwd -P; cat "$(dirname "$0")/UPSTREAM" ;;
   "rev-parse HEAD") cat "$(dirname "$0")/UPSTREAM" ;;
   "diff --name-only"|"ls-tree -rz") ;;
@@ -582,59 +587,36 @@ case "$1 $2" in
   *) exit 1 ;;
 esac
 `,
-    { mode: 0o755 },
   );
-  const collect = (...args: string[]) =>
-    spawnSync(
-      process.execPath,
-      ['--import', 'tsx', '--import', './mock.mjs', 'scripts/harvest/collect.mts', ...args],
-      {
-        cwd,
-        encoding: 'utf8',
-        env: {
-          ...process.env,
-          RATTLE_UPSTREAM: cwd,
-          GITHUB_TOKEN: 'fixture',
-          PATH: `${cwd}:/usr/bin`,
-          https_proxy: 'lower',
-          HTTPS_PROXY: 'upper',
-          no_proxy: 'local',
-          NO_PROXY: 'internal',
-        },
-      },
-    );
-  mkdirSync(join(cwd, 'clones/returning__proof'), { recursive: true });
-  writeFileSync(
-    join(cwd, 'sample.json'),
-    JSON.stringify([{ repo: 'returning/proof', pushed: initial().since, rev: row.source.commit }]),
-  );
-  writeFileSync(join(cwd, 'revision'), row.source.commit);
-  const seed = collect('--seed', cwd);
-  assert.equal(seed.status, 0, seed.stderr);
-  assert.equal(
-    readJson<ReturnType<typeof initial>>(join(cwd, '.cache/harvest.json')).seen['returning/proof']
-      .candidates.length,
-    1,
-  );
-  assert.equal(readJson<Witness[]>(retired).length, 1);
-  const run = collect('--weekly');
-  assert.equal(run.status, 0, run.stderr);
+  const env = {
+    RATTLE_UPSTREAM: cwd,
+    https_proxy: 'lower',
+    HTTPS_PROXY: 'upper',
+    no_proxy: 'local',
+    NO_PROXY: 'internal',
+  };
+
+  expectOk(collect(cwd, ['--seed', cwd], env));
+  const { seen } = readJson<State>(join(cwd, '.cache/harvest.json'));
+  assert.equal(seen[repo].candidates.length, 1);
+  assert.equal(readJson<Retirement[]>(retirements).length, 1);
+
+  expectOk(collect(cwd, ['--weekly'], env));
   assert.equal(readFileSync(join(cwd, 'clone-env'), 'utf8'), 'lower upper local internal \n');
-  assert.deepEqual(readJson(retired), []);
-  const evidence = readJson<Witness[]>(join(cwd, '.cache/harvest-review.json'));
-  assert.equal(evidence.length, 1);
-  assert.equal(evidence[0].fingerprint, row.fingerprint);
-  assert.equal(evidence[0].source.repo, 'returning/proof');
-  const path = join(cwd, 'data/harvest-witnesses.json');
-  const saved = readJson<Witness[]>(path);
+  assert.deepEqual(readJson(retirements), []);
+  const [returning, ...others] = readEvidence(cwd);
+  assert.equal(returning.fingerprint, fingerprint);
+  assert.equal(returning.source.repo, repo);
+  assert.deepEqual(others, []);
+  const saved = readJson<Witness[]>(witnesses);
   assert.equal(saved.length, 1);
+
   writeFileSync(join(cwd, 'revision'), '9'.repeat(40));
-  const again = collect('--weekly');
-  assert.equal(again.status, 0, again.stderr);
+  const again = expectOk(collect(cwd, ['--weekly'], env));
   assert.match(again.stdout, /cloned: 1/);
-  assert.deepEqual(readJson(path), saved);
-  assert.deepEqual(readJson(join(cwd, '.cache/harvest-review.json')), []);
-  assert.deepEqual(readFileSync(join(cwd, 'data/queue.jsonl')), before);
+  assert.deepEqual(readJson(witnesses), saved);
+  assert.deepEqual(readEvidence(cwd), []);
+  assert.deepEqual(readFileSync(join(cwd, 'data/queue.jsonl')), queue);
 });
 
 test('a multi-batch review keeps each witness once when the third owner becomes the selected source', (t) => {
@@ -642,262 +624,232 @@ test('a multi-batch review keeps each witness once when the third owner becomes 
   copyRecords(ROOT, cwd);
   const queue = join(cwd, 'data/queue.jsonl');
   const extras = join(cwd, 'data/harvest-witnesses.json');
-  const write = (path: string, rows: unknown) =>
-    writeFileSync(path, `${JSON.stringify(rows, null, 2)}\n`);
   const committed = records<Queued>(queue);
   const unrelated = {
-    ...queueWitnesses(tactic)[0],
-    source: { ...tactic.source, repo: 'extra/repo' },
+    ...queueWitnesses(eitherAnswer)[0],
+    source: { ...eitherAnswer.source, repo: 'extra/repo' },
   };
-  write(extras, [unrelated]);
-  const render = renderer(cwd);
-  const fingerprint = 'f'.repeat(64);
+  writeJson(extras, [unrelated]);
+  prepareReviewBase(cwd);
   const state = initial();
   state.discovered = true;
-  const owners = ['a', 'b', 'c'].map((owner, i) => ({
+  const fingerprint = 'f'.repeat(64);
+  const owners = ['a', 'b', 'c'].map((owner, index) => ({
     fingerprint,
     proof: owner.repeat(64),
-    length: 3 - i,
+    length: 3 - index,
     statement: 'permitted'.repeat(128),
     source: {
       repo: `${owner}/repo`,
       commit: owner.repeat(40),
       path: 'Test.antt',
       line: 1,
-      licence: 'MIT',
+      licence: Licence.MIT,
     },
   }));
-  function batch(scan: typeof owners) {
-    for (const candidate of scan) {
-      const { repo, commit } = candidate.source;
-      record(
-        state,
-        { repo, pushed: state.since },
-        { commit, files: 1, skipped: [], candidates: [candidate] },
-      );
-    }
-    const proposal = propose(records<Queued>(queue), readJson(extras), group(scan, []), scan);
-    writeRecords(queue, proposal.rows);
-    write(extras, proposal.witnesses);
-    write(join(cwd, '.cache/harvest.json'), state);
-    return proposal;
-  }
-  function refresh() {
-    const result = runTool(cwd, 'scripts/harvest/numbers.mts', '--refresh');
-    assert.equal(result.status, 0, result.stderr);
-    const body = render();
-    assert.equal(body.status, 0, body.stderr);
-  }
-  function update() {
-    const result = runTool(cwd, 'scripts/harvest/collect.mts', '--review-update', fingerprint);
-    assert.equal(result.status, 0, result.stderr);
-    refresh();
-    const rows = records<Queued>(queue);
-    assert.deepEqual(rows.slice(0, -1), committed);
-    assert.equal(rows.at(-1)!.source.repo, 'c/repo');
-    return queueWitnesses(rows.at(-1)!);
-  }
-  batch(owners.slice(0, 2));
-  assert.equal(batch(owners).witnesses.length, 2);
-  refresh();
-  assert.deepEqual(update().map(witnessKey).sort(), owners.map(witnessKey).sort());
-  assert.deepEqual(readJson(extras), [unrelated]);
-  assert.deepEqual(batch(owners).evidence, []);
 
-  const latest = owners.map((row) => ({
-    ...row,
-    source: { ...row.source, commit: `1${row.source.commit.slice(1)}`, line: 5 },
+  saveBatch(cwd, state, owners.slice(0, 2));
+  assert.equal(saveBatch(cwd, state, owners).witnesses.length, 2);
+  expectReviewable(cwd);
+  const first = updateLastRow(cwd, committed);
+  assert.deepEqual(first.map(witnessKey).sort(), owners.map(witnessKey).sort());
+  assert.deepEqual(readJson(extras), [unrelated]);
+  assert.deepEqual(saveBatch(cwd, state, owners).evidence, []);
+
+  const latest = owners.map((owner) => ({
+    ...owner,
+    source: { ...owner.source, commit: `1${owner.source.commit.slice(1)}`, line: 5 },
   }));
   latest[2].proof = 'd'.repeat(64);
-  batch(latest);
+  saveBatch(cwd, state, latest);
   latest[2].source = { ...latest[2].source, commit: '2'.repeat(40), line: 8 };
-  assert.deepEqual(batch(latest).evidence, []);
-  const original = update();
-  assert.deepEqual(original.map(witnessKey).sort(), latest.map(witnessKey).sort());
+  assert.deepEqual(saveBatch(cwd, state, latest).evidence, []);
+  const second = updateLastRow(cwd, committed);
+  assert.deepEqual(second.map(witnessKey).sort(), latest.map(witnessKey).sort());
   const saved = readJson<Witness[]>(extras);
   assert.deepEqual(saved.map(witnessKey), [unrelated, owners[2]].map(witnessKey));
-  assert.deepEqual(batch(latest).evidence, []);
+  assert.deepEqual(saveBatch(cwd, state, latest).evidence, []);
 
   // Let the displaced proof reach the extras file, then fail the larger queue write.
   latest[1].proof = 'e'.repeat(64);
   latest[1].source = { ...latest[1].source, commit: '3'.repeat(40) };
-  batch(latest);
+  saveBatch(cwd, state, latest);
   const before = readFileSync(queue);
-  // Allow the Git snapshot to fit. The appended row spans more than one extra KiB.
-  const limit = Math.ceil(statSync(join(cwd, 'base/data/queue.jsonl')).size / 1024);
-  const interrupted = spawnSync(
-    'bash',
-    [
-      '-ec',
-      `trap "" XFSZ; ulimit -f ${limit}; exec "$@"`,
-      'bash',
-      process.execPath,
-      '--import',
-      'tsx',
-      'scripts/harvest/collect.mts',
-      '--review-update',
-      fingerprint,
-    ],
-    {
-      cwd,
-      encoding: 'utf8',
-      env: { ...process.env, RATTLE_UPSTREAM: ROOT, PATH: `${cwd}:/usr/bin` },
-    },
-  );
+  const interrupted = updateWithFullDisk(cwd, fingerprint);
   assert.equal(interrupted.status, 1, interrupted.stderr);
   assert.match(interrupted.stderr, /EFBIG/);
   assert.deepEqual(readFileSync(queue), before);
-  const displaced = original.find((w) => w.source.repo === 'b/repo')!;
+  const displaced = second.find((witness) => witness.source.repo === 'b/repo')!;
   assert.deepEqual(readJson(extras), [...saved, displaced]);
-  assert.deepEqual(update().map(witnessKey).sort(), latest.map(witnessKey).sort());
+  const third = updateLastRow(cwd, committed);
+  assert.deepEqual(third.map(witnessKey).sort(), latest.map(witnessKey).sort());
   assert.deepEqual(readJson(extras), [...saved, displaced]);
-  assert.deepEqual(batch(latest).evidence, []);
+  assert.deepEqual(saveBatch(cwd, state, latest).evidence, []);
 
   // The same digest at another line is not an exact replay.
   writeFileSync(queue, before);
-  write(extras, [...saved, { ...displaced, source: { ...displaced.source, line: 9 } }]);
-  assert.match(
-    runTool(cwd, 'scripts/harvest/collect.mts', '--review-update', fingerprint).stderr,
-    /Duplicate harvest witness/,
-  );
+  writeJson(extras, [...saved, { ...displaced, source: { ...displaced.source, line: 9 } }]);
+  assert.match(collect(cwd, ['--review-update', fingerprint]).stderr, /Duplicate harvest witness/);
 });
+
+// Does what a harvest does with a scan, without reading any repository.
+function saveBatch(cwd: string, state: State, candidates: Candidate[]) {
+  const queue = join(cwd, 'data/queue.jsonl');
+  const extras = join(cwd, 'data/harvest-witnesses.json');
+  for (const candidate of candidates) {
+    const { repo, commit } = candidate.source;
+    const scan = { commit, files: 1, skipped: [], candidates: [candidate] };
+    record(state, { repo, pushed: state.since }, scan);
+  }
+
+  const proposal = propose(
+    { queue: records(queue), savedWitnesses: readJson(extras) },
+    { repeated: group(candidates, []), candidates },
+  );
+  writeRecords(queue, proposal.rows);
+  writeJson(extras, proposal.witnesses);
+  writeJson(join(cwd, '.cache/harvest.json'), state);
+  return proposal;
+}
+
+function expectReviewable(cwd: string) {
+  expectOk(refreshNumbers(cwd));
+  expectOk(renderReview(cwd));
+}
+
+function updateLastRow(cwd: string, committed: Queued[]) {
+  const queue = join(cwd, 'data/queue.jsonl');
+  const { fingerprint } = records<Queued>(queue).at(-1)!;
+  expectOk(collect(cwd, ['--review-update', fingerprint]));
+  expectReviewable(cwd);
+
+  const rows = records<Queued>(queue);
+  const updated = rows.pop()!;
+  assert.deepEqual(rows, committed);
+  assert.equal(updated.source.repo, 'c/repo');
+  return queueWitnesses(updated);
+}
+
+function updateWithFullDisk(cwd: string, fingerprint: string) {
+  // Allow the Git snapshot to fit. The appended row spans more than one extra KiB.
+  const limit = Math.ceil(statSync(join(cwd, 'base/data/queue.jsonl')).size / 1024);
+  const limited = `trap "" XFSZ; ulimit -f ${limit}; exec "$@"`;
+  const update = ['--import', 'tsx', COLLECT, '--review-update', fingerprint];
+  return spawnSync('bash', ['-ec', limited, 'bash', process.execPath, ...update], {
+    cwd,
+    encoding: 'utf8',
+    env: { ...process.env, RATTLE_UPSTREAM: ROOT, PATH: `${cwd}:/usr/bin` },
+  });
+}
 
 test('a complete local review can update a withheld row only before its first commit', (t) => {
   const cwd = fixture(t);
   const queue = join(cwd, 'data/queue.jsonl');
-  writeFileSync(
-    join(cwd, 'git'),
-    `#!/bin/sh
-case "$1 $2" in
+  writeGit(
+    cwd,
+    `case "$1 $2" in
   "show HEAD:data/queue.jsonl") cat original ;;
   "show HEAD:data/harvest-witnesses.json") echo "[]" ;;
   *) exec /usr/bin/git "$@" ;;
 esac
 `,
-    { mode: 0o755 },
   );
   writeRecords(join(cwd, 'original'), []);
-  const state = initial();
   const fingerprint = 'f'.repeat(64);
-  const sources = ['a', 'b'].map((owner) => ({
-    repo: `${owner}/repo`,
-    commit: owner.repeat(40),
-    line: 1,
-    path: 'Test.antt',
-    licence: 'MIT',
-  }));
-  const row = {
+  const candidates = ['a', 'b'].map((owner, index) => ({
     fingerprint,
-    source: { ...sources[0], licence: null },
-    status: 'link-only',
+    length: index + 1,
+    proof: String(index).repeat(64),
+    statement: 'permitted',
+    source: {
+      repo: `${owner}/repo`,
+      commit: owner.repeat(40),
+      line: 1,
+      path: 'Test.antt',
+      licence: Licence.MIT,
+    },
+  }));
+  const withheld = {
+    fingerprint,
+    source: { ...candidates[0].source, licence: null },
+    status: FamilyStatus.LINK_ONLY,
     statement: null,
     owners: 2,
-    witnesses: sources.slice(1),
-    proofs: ['0'.repeat(64), '1'.repeat(64)],
+    witnesses: [candidates[1].source],
+    proofs: candidates.map((candidate) => candidate.proof),
   };
-  writeRecords(queue, [row]);
+  writeRecords(queue, [withheld]);
   writeRecords(join(cwd, 'data/queue-proofs.jsonl'), []);
-  for (const [i, source] of sources.entries()) {
-    record(
-      state,
-      { repo: source.repo, pushed: state.since },
-      {
-        commit: source.commit,
-        files: 1,
-        skipped: [],
-        candidates: [
-          {
-            source,
-            fingerprint,
-            length: i + 1,
-            proof: String(i).repeat(64),
-            statement: 'permitted',
-          },
-        ],
-      },
-    );
+  const state = initial();
+  for (const candidate of candidates) {
+    const { repo, commit } = candidate.source;
+    const scan = { commit, files: 1, skipped: [], candidates: [candidate] };
+    record(state, { repo, pushed: state.since }, scan);
   }
-  const run = (...args: string[]) => {
-    writeFileSync(join(cwd, '.cache/harvest.json'), JSON.stringify(state));
-    return spawnSync(
-      process.execPath,
-      ['--import', 'tsx', 'scripts/harvest/collect.mts', ...args, '--review-update', fingerprint],
-      {
-        cwd,
-        encoding: 'utf8',
-        env: { ...process.env, RATTLE_UPSTREAM: ROOT, PATH: `${cwd}:/usr/bin` },
-      },
-    );
-  };
-  assert.match(run().stderr, /complete scan/);
+  const update = ['--review-update', fingerprint];
+
+  writeFileSync(join(cwd, '.cache/harvest.json'), JSON.stringify(state));
+  assert.match(collect(cwd, update).stderr, /complete scan/);
+
   state.discovered = true;
-  assert.notEqual(run('--weekly').status, 0);
-  assert.deepEqual(records<Queued>(queue), [row]);
-  const result = run();
-  assert.equal(result.status, 0, result.stderr);
+  writeFileSync(join(cwd, '.cache/harvest.json'), JSON.stringify(state));
+  assert.notEqual(collect(cwd, ['--weekly', ...update]).status, 0);
+  assert.deepEqual(records<Queued>(queue), [withheld]);
+
+  expectOk(collect(cwd, update));
   assert.equal(records<Queued>(queue)[0].statement, 'permitted');
+
   cpSync(queue, join(cwd, 'original'));
-  assert.match(run().stderr, /committed queue row/);
+  assert.match(collect(cwd, update).stderr, /committed queue row/);
 });
+
+// Leaves one queued family whose only witness is in the given repository.
+function queueOnly(cwd: string, repo: string) {
+  const row = {
+    ...eitherAnswer,
+    witnesses: [],
+    proofs: ['a'.repeat(64)],
+    source: { ...eitherAnswer.source, repo },
+  };
+  writeRecords(join(cwd, 'data/queue.jsonl'), [row]);
+  writeRecords(join(cwd, 'data/queue-proofs.jsonl'), []);
+}
 
 test('fixed-list recovery reads a push before the new cursor and retains unresolved witnesses', (t) => {
   const cwd = fixture(t);
   const repo = 'ari92p/rattle-arm64';
-  const row = {
-    ...tactic,
-    witnesses: [],
-    proofs: ['a'.repeat(64)],
-    source: { ...tactic.source, repo },
-  };
-  writeRecords(join(cwd, 'data/queue.jsonl'), [row]);
-  writeRecords(join(cwd, 'data/queue-proofs.jsonl'), []);
+  queueOnly(cwd, repo);
   const cache = join(cwd, '.cache/harvest.json');
   const state = initial();
   state.since = '2026-12-19T00:00:00Z';
-  record(
-    state,
-    { repo, pushed: '2026-12-18T00:00:00Z' },
-    { commit: 'a'.repeat(40), files: 0, skipped: [], candidates: [] },
-  );
+  const scan = { ...EMPTY_SCAN, commit: 'a'.repeat(40) };
+  record(state, { repo, pushed: '2026-12-18T00:00:00Z' }, scan);
   writeFileSync(cache, JSON.stringify(state));
-  writeFileSync(
-    join(cwd, 'mock.mjs'),
+  mockFetch(
+    cwd,
     `
-    globalThis.fetch = async url => {
-      if (url.includes("search/")) return Response.json({ items: [], total_count: 0, incomplete_results: false });
-      if (url.endsWith("commits/HEAD")) {
-        console.log("read HEAD");
-        return new Response("a".repeat(40));
-      }
-      if (url.endsWith("${repo}")) {
-        if (process.env.FAIL) return new Response(null, { status: Number(process.env.FAIL) });
-        return Response.json({ full_name: "${repo}", pushed_at: "2026-12-20T00:00:00Z", private: false });
-      }
-      return new Response(null, { status: 404 });
-    };
+    if (url.includes("search/")) return ${emptySearch};
+    if (url.endsWith("commits/HEAD")) {
+      console.log("read HEAD");
+      return new Response("a".repeat(40));
+    }
+    if (!url.endsWith("${repo}")) return ${notFound};
+    if (process.env.FAIL) return new Response(null, { status: Number(process.env.FAIL) });
+    return Response.json({ full_name: "${repo}", pushed_at: "2026-12-20T00:00:00Z", private: false });
   `,
   );
-  const run = (fail?: string, ...args: string[]) =>
-    spawnSync(
-      process.execPath,
-      ['--import', 'tsx', '--import', './mock.mjs', 'scripts/harvest/collect.mts', ...args],
-      {
-        cwd,
-        encoding: 'utf8',
-        env: { ...process.env, RATTLE_UPSTREAM: ROOT, GITHUB_TOKEN: 'fixture', FAIL: fail },
-      },
-    );
+
   for (const status of ['403', '404']) {
-    const result = run(status);
-    assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /Harvest partial/);
-    assert.match(run(undefined, '--review-retire', row.fingerprint).stderr, /complete scan/);
+    const failed = expectOk(collect(cwd, [], { FAIL: status }));
+    assert.match(failed.stdout, /Harvest partial/);
+    const retire = collect(cwd, ['--review-retire', eitherAnswer.fingerprint]);
+    assert.match(retire.stderr, /complete scan/);
   }
-  const result = run();
-  assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /read HEAD/);
-  assert.match(result.stdout, /Harvest complete/);
-  assert.equal(readJson<typeof state>(cache).seen[repo].pushed, '2026-12-20T00:00:00Z');
+
+  const recovered = expectOk(collect(cwd));
+  assert.match(recovered.stdout, /read HEAD/);
+  assert.match(recovered.stdout, /Harvest complete/);
+  assert.equal(readJson<State>(cache).seen[repo].pushed, '2026-12-20T00:00:00Z');
 });
 
 test('invalid timestamps never replace a valid checkpoint or seed an unreadable one', (t) => {
@@ -908,180 +860,141 @@ test('invalid timestamps never replace a valid checkpoint or seed an unreadable 
   const rev = readFileSync(join(cwd, 'UPSTREAM'), 'utf8').trim();
   mkdirSync(join(cwd, 'clones'));
   symlinkSync(ROOT, join(cwd, 'clones/a__test'));
-  writeFileSync(join(cwd, 'sample.json'), JSON.stringify([{ repo, pushed, rev }]));
-  writeFileSync(
-    join(cwd, 'mock.mjs'),
+  writeJson(join(cwd, 'sample.json'), [{ repo, pushed, rev }]);
+  mockFetch(
+    cwd,
     `
-    globalThis.fetch = async url => url.includes("search/") ? Response.json({
-      items: [{ full_name: "${repo}", private: false, pushed_at: "${pushed}" }],
-      total_count: 1, incomplete_results: false
-    }) : new Response(null, { status: 404 });
+    const item = { full_name: "${repo}", private: false, pushed_at: "${pushed}" };
+    return url.includes("search/") ?
+      Response.json({ items: [item], total_count: 1, incomplete_results: false }) : ${notFound};
   `,
   );
-  const run = (...args: string[]) =>
-    spawnSync(
-      process.execPath,
-      ['--import', 'tsx', '--import', './mock.mjs', 'scripts/harvest/collect.mts', ...args],
-      {
-        cwd,
-        encoding: 'utf8',
-        env: { ...process.env, RATTLE_UPSTREAM: ROOT, GITHUB_TOKEN: 'fixture' },
-      },
-    );
-  assert.notEqual(run('--seed', cwd).status, 0);
-  assert.throws(() => readFileSync(cache), /ENOENT/);
+
+  assert.notEqual(collect(cwd, ['--seed', cwd]).status, 0);
+  assert.ok(!existsSync(cache));
+
   const state = initial();
-  record(
-    state,
-    { repo, pushed: state.since },
-    { commit: rev, files: 0, skipped: [], candidates: [] },
-  );
+  record(state, { repo, pushed: state.since }, { ...EMPTY_SCAN, commit: rev });
   const before = JSON.stringify(state);
   writeFileSync(cache, before);
-  assert.notEqual(run().status, 0);
+  assert.notEqual(collect(cwd).status, 0);
   assert.equal(readFileSync(cache, 'utf8'), before);
 });
 
 test('a slow clock blocks future retirement reviews but still loads the snapshot in CLI and MCP', async (t) => {
-  const cwd = fixture(t, letters);
+  const cwd = fixture(t, lettersAnswer);
   const path = join(cwd, 'data/review-retirements.json');
-  const entry = retirement(letters);
+  const entry = retirement(lettersAnswer);
   entry.date = '2026-12-22T10:16:28Z';
   entry.scan.through = '2026-12-21T18:25:37Z';
-  writeFileSync(path, JSON.stringify([entry]));
-  writeFileSync(join(cwd, 'clock.mjs'), 'Date.now = () => Date.parse("2026-12-22T10:16:27Z");');
-  const args = ['--import', 'tsx', '--import', './clock.mjs'];
-  const run = (...command: string[]) =>
-    spawnSync(process.execPath, [...args, ...command], { cwd, encoding: 'utf8' });
-  assert.notEqual(run('scripts/harvest/numbers.mts', '--refresh').status, 0);
-  const find = () => run('cli/cli.mts', 'find', '--json', 'length,take');
-  const hits = find();
-  assert.equal(hits.status, 0, hits.stderr);
-  assert.equal(JSON.parse(hits.stdout).results[0].id, 'native.List.take-length');
-  const id = 'tactic.some-letters';
-  const hidden = run('cli/cli.mts', 'find', '--json', id);
-  assert.equal(hidden.status, 1, hidden.stderr);
-  assert.deepEqual(JSON.parse(hidden.stdout).results, []);
+  writeJson(path, [entry]);
+  const slowClock = stopClock(cwd, '2026-12-22T10:16:27Z');
+  const find = (query: string) =>
+    runTool(cwd, [...slowClock, 'cli/cli.mts', 'find', '--json', query]);
+  const visible = 'native.List.take-length';
+  const hidden = 'tactic.some-letters';
 
-  const client = new Client({ name: 'snapshot-test', version: '1' });
-  t.after(() => client.close());
-  await client.connect(
-    new StdioClientTransport({
-      command: process.execPath,
-      args: [...args, 'cli/cli.mts', 'mcp'],
-      cwd,
-    }),
-  );
-  assert.equal((await client.callTool({ name: 'show_lemma', arguments: { id } })).isError, true);
-  assert.ok(
-    !(await client.callTool({ name: 'show_lemma', arguments: { id: 'native.List.take-length' } }))
-      .isError,
-  );
+  assert.notEqual(runTool(cwd, [...slowClock, NUMBERS, '--refresh']).status, 0);
 
-  writeFileSync(path, JSON.stringify([{ ...entry, date: '2026-12-20T00:00:00Z' }]));
-  assert.notEqual(find().status, 0, 'consumers still reject a cursor later than retirement');
+  const hits = expectOk(find('length,take'));
+  assert.equal(JSON.parse(hits.stdout).results[0].id, visible);
+  const miss = find(hidden);
+  assert.equal(miss.status, 1, miss.stderr);
+  assert.deepEqual(JSON.parse(miss.stdout).results, []);
+
+  const client = await connect(t, cwd, slowClock);
+  const refused = await client.callTool({ name: ToolName.SHOW, arguments: { id: hidden } });
+  assert.equal(refused.isError, true);
+  const shown = await client.callTool({ name: ToolName.SHOW, arguments: { id: visible } });
+  assert.ok(!shown.isError);
+
+  writeJson(path, [{ ...entry, date: '2026-12-20T00:00:00Z' }]);
+  const contradictory = find('length,take');
+  assert.notEqual(contradictory.status, 0, 'consumers still reject a cursor later than retirement');
 });
 
 test('MCP hides retired ids and nested applications while keeping their declarations', async (t) => {
   const cwd = fixture(t);
   const application = reviewedAnswers().find((row) => row.answer?.target)!;
-  writeFileSync(
-    join(cwd, 'data/review-retirements.json'),
-    JSON.stringify([tactic, application].map(retirement)),
-  );
-  const client = new Client({ name: 'retirement-test', version: '1' });
-  t.after(() => client.close());
-  await client.connect(
-    new StdioClientTransport({
-      command: process.execPath,
-      args: ['--import', 'tsx', 'cli/cli.mts', 'mcp'],
-      cwd,
-    }),
-  );
-  for (const name of ['show_lemma']) {
-    assert.equal(
-      (await client.callTool({ name, arguments: { id: 'tactic.either' } })).isError,
-      true,
-    );
-    const target = await client.callTool({ name, arguments: { id: application.answer!.target } });
-    assert.ok(!target.isError);
-    assert.ok(!JSON.stringify(target.structuredContent).includes(application.fingerprint));
-  }
-  const result = await client.callTool({
-    name: 'find_lemma',
+  const { target } = application.answer!;
+  const retired = [eitherAnswer, application].map(retirement);
+  writeJson(join(cwd, 'data/review-retirements.json'), retired);
+  const client = await connect(t, cwd);
+
+  const hidden = await client.callTool({
+    name: ToolName.SHOW,
+    arguments: { id: 'tactic.either' },
+  });
+  assert.equal(hidden.isError, true);
+
+  const declaration = await client.callTool({ name: ToolName.SHOW, arguments: { id: target } });
+  assert.ok(!declaration.isError);
+  assert.ok(!JSON.stringify(declaration.structuredContent).includes(application.fingerprint));
+
+  const search = await client.callTool({
+    name: ToolName.FIND,
     arguments: { query: 'tactic.either' },
   });
-  assert.deepEqual(CallToolResultSchema.parse(result).structuredContent?.results, []);
+  assert.deepEqual(CallToolResultSchema.parse(search).structuredContent?.results, []);
 });
 
-test('overlapping searches retain the latest push and cannot clear a failed lookup', (t) => {
+const trackedFork = 'wcygan/rattle';
+const oldPush = '2026-12-19T00:00:00Z';
+const recentPush = '2026-12-20T00:00:00Z';
+
+// Each search answers with the next push from PUSHES. Direct lookups fail.
+function overlappingSearches(t: TestContext, lookups: string[]) {
   const cwd = fixture(t);
-  const repo = 'wcygan/rattle';
-  const old = '2026-12-19T00:00:00Z';
-  const recent = '2026-12-20T00:00:00Z';
-  const row = {
-    ...tactic,
-    witnesses: [],
-    proofs: ['a'.repeat(64)],
-    source: { ...tactic.source, repo },
-  };
-  writeRecords(join(cwd, 'data/queue.jsonl'), [row]);
-  writeRecords(join(cwd, 'data/queue-proofs.jsonl'), []);
-  const cache = join(cwd, '.cache/harvest.json');
+  queueOnly(cwd, trackedFork);
   const state = initial();
-  state.since = old;
-  record(
-    state,
-    { repo, pushed: old },
-    { commit: 'a'.repeat(40), files: 0, skipped: [], candidates: [] },
-  );
-  writeFileSync(
-    join(cwd, 'mock.mjs'),
+  state.since = oldPush;
+  state.lookups = lookups;
+  const scan = { ...EMPTY_SCAN, commit: 'a'.repeat(40) };
+  record(state, { repo: trackedFork, pushed: oldPush }, scan);
+  writeFileSync(join(cwd, '.cache/harvest.json'), JSON.stringify(state));
+  mockFetch(
+    cwd,
     `
-    const pushes = JSON.parse(process.env.PUSHES);
-    globalThis.fetch = async url => {
-      if (url.includes("search/")) {
-        const pushed_at = pushes.shift();
-        const items = pushed_at ? [{ full_name: pushed_at === "${old}" ? "${repo.toUpperCase()}" : "${repo}",
-          private: false, pushed_at }] : [];
-        return Response.json({ items, total_count: items.length, incomplete_results: false });
-      }
-      return new Response(null, { status: 404 });
-    };
+    if (!url.includes("search/")) return ${notFound};
+    globalThis.pushes ??= JSON.parse(process.env.PUSHES);
+    const pushed_at = pushes.shift();
+    const full_name = pushed_at === "${oldPush}" ? "${trackedFork.toUpperCase()}" : "${trackedFork}";
+    const items = pushed_at ? [{ full_name, private: false, pushed_at }] : [];
+    return Response.json({ items, total_count: items.length, incomplete_results: false });
   `,
   );
-  for (const pushes of [[recent, old], [old, recent], [old]]) {
-    state.lookups = pushes.length === 1 ? [repo.toUpperCase()] : [];
-    writeFileSync(cache, JSON.stringify(state));
-    const run = (...args: string[]) =>
-      spawnSync(
-        process.execPath,
-        ['--import', 'tsx', '--import', './mock.mjs', 'scripts/harvest/collect.mts', ...args],
-        {
-          cwd,
-          encoding: 'utf8',
-          env: {
-            ...process.env,
-            RATTLE_UPSTREAM: ROOT,
-            GITHUB_TOKEN: 'fixture',
-            PUSHES: JSON.stringify(pushes),
-          },
-        },
-      );
-    const result = run();
-    assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /Harvest partial/);
-    const saved = readJson<typeof state>(cache);
-    if (pushes.length === 1) {
-      assert.deepEqual(saved.lookups, [repo]);
-    } else {
-      assert.deepEqual(
-        saved.pending.map((p) => [p.repo, p.pushed, p.failures]),
-        [[repo, recent, 1]],
-      );
-    }
-    assert.match(run('--review-retire', row.fingerprint).stderr, /complete scan/);
-  }
+  return cwd;
+}
+
+for (const { order, pushes } of [
+  { order: 'newest first', pushes: [recentPush, oldPush] },
+  { order: 'oldest first', pushes: [oldPush, recentPush] },
+]) {
+  test(`overlapping searches retain the latest push, ${order}`, (t) => {
+    const cwd = overlappingSearches(t, []);
+
+    const scan = expectOk(collect(cwd, [], { PUSHES: JSON.stringify(pushes) }));
+
+    assert.match(scan.stdout, /Harvest partial/);
+    const { pending } = readJson<State>(join(cwd, '.cache/harvest.json'));
+    assert.deepEqual(
+      pending.map((read) => [read.repo, read.pushed, read.failures]),
+      [[trackedFork, recentPush, 1]],
+    );
+    const retire = collect(cwd, ['--review-retire', eitherAnswer.fingerprint]);
+    assert.match(retire.stderr, /complete scan/);
+  });
+}
+
+test('a search hit cannot clear a failed lookup', (t) => {
+  const cwd = overlappingSearches(t, [trackedFork.toUpperCase()]);
+
+  const scan = expectOk(collect(cwd, [], { PUSHES: JSON.stringify([oldPush]) }));
+
+  assert.match(scan.stdout, /Harvest partial/);
+  assert.deepEqual(readJson<State>(join(cwd, '.cache/harvest.json')).lookups, [trackedFork]);
+  const retire = collect(cwd, ['--review-retire', eitherAnswer.fingerprint]);
+  assert.match(retire.stderr, /complete scan/);
 });
 
 test('a failed manual retry starts quarantine at the attempt time without advancing discovery', (t) => {
@@ -1090,126 +1003,91 @@ test('a failed manual retry starts quarantine at the attempt time without advanc
   const cache = join(cwd, '.cache/harvest.json');
   const since = '2026-12-19T00:00:00Z';
   const now = '2027-01-19T00:00:00Z';
-  writeFileSync(
-    cache,
-    JSON.stringify({
-      ...initial(),
-      since,
-      pending: [{ repo, pushed: since, failures: 2, lastAttempt: since }],
-      seen: {
-        [repo]: {
-          commit: 'a'.repeat(40),
-          pushed: initial().since,
-          files: 0,
-          candidates: [],
-          skipped: [],
-        },
-      },
-    }),
-  );
-  writeFileSync(
-    join(cwd, 'mock.mjs'),
-    `
-    Date.now = () => Date.parse("${now}");
-    globalThis.fetch = async url => url.includes("search/") ?
-      Response.json({ items: [], total_count: 0, incomplete_results: false }) : new Response(null, { status: 404 });
-  `,
-  );
-  const run = (...args: string[]) => {
-    const result = spawnSync(
-      process.execPath,
-      ['--import', 'tsx', '--import', './mock.mjs', 'scripts/harvest/collect.mts', ...args],
-      {
-        cwd,
-        encoding: 'utf8',
-        env: { ...process.env, RATTLE_UPSTREAM: ROOT, GITHUB_TOKEN: 'fixture' },
-      },
-    );
-    assert.equal(result.status, 0, result.stderr);
-    return readJson<ReturnType<typeof initial>>(cache);
-  };
-  const failed = run('--retry', repo);
+  const state = initial();
+  state.since = since;
+  state.pending = [{ repo, pushed: since, failures: 2, lastAttempt: since }];
+  state.seen[repo] = { ...EMPTY_SCAN, commit: 'a'.repeat(40), pushed: initial().since };
+  writeFileSync(cache, JSON.stringify(state));
+  mockFetch(cwd, `return url.includes("search/") ? ${emptySearch} : ${notFound};`);
+  const later = [...stopClock(cwd, now), '--import', './mock.mjs', COLLECT];
+
+  expectOk(runTool(cwd, [...later, '--retry', repo]));
+  const failed = readJson<State>(cache);
   assert.equal(failed.since, since);
   assert.equal(failed.pending[0].lastAttempt, now);
   assert.equal(failed.pending[0].retryAfter, '2027-02-16T00:00:00Z');
-  const next = run();
+
+  expectOk(runTool(cwd, later));
+  const next = readJson<State>(cache);
   assert.equal(next.since, now);
   assert.ok(!('baseline' in next));
   assert.deepEqual(next.pending, failed.pending);
 });
 
 test('retirement at a witness revision requires a recorded extraction change', (t) => {
-  const cwd = fixture(t, letters);
+  const cwd = fixture(t, lettersAnswer);
   const path = join(cwd, 'data/review-retirements.json');
-  const entry = retirement(letters);
-  const { source, fingerprint } = letters;
-  const run = (...args: string[]) =>
-    spawnSync(process.execPath, ['--import', 'tsx', ...args], {
-      cwd,
-      encoding: 'utf8',
-      env: { ...process.env, RATTLE_UPSTREAM: ROOT },
-    });
-  const refresh = () => run('scripts/harvest/numbers.mts', '--refresh');
+  const entry = retirement(lettersAnswer);
+  const { heads } = entry.scan;
+  const { source, fingerprint } = lettersAnswer;
   const extra = { ...source, repo: 'extra/r', commit: 'e'.repeat(40) };
-  const heads: Record<string, string | null> = entry.scan.heads;
-  for (const witness of [
-    source,
-    letters.witnesses[0],
-    extra,
-    { ...extra, commit: source.commit },
-  ]) {
-    if (witness === extra) {
-      writeFileSync(
-        join(cwd, 'data/harvest-witnesses.json'),
-        JSON.stringify([{ fingerprint, source: extra, proof: 'e'.repeat(64) }]),
-      );
-      entry.scan.repositoriesSeen++;
-    }
-    heads[witness.repo.toLowerCase()] = witness.commit;
-    writeFileSync(path, JSON.stringify([entry]));
-    const refused = refresh();
-    assert.notEqual(refused.status, 0);
-    assert.match(refused.stderr, /witness revision/);
-    heads[witness.repo.toLowerCase()] = null;
-  }
+
+  expectWitnessRevisionRefused(cwd, entry, source);
+  expectWitnessRevisionRefused(cwd, entry, lettersAnswer.witnesses[0]);
+
+  const extraWitness = { fingerprint, source: extra, proof: 'e'.repeat(64) };
+  writeJson(join(cwd, 'data/harvest-witnesses.json'), [extraWitness]);
+  entry.scan.repositoriesSeen++;
+  heads[extra.repo] = null;
+  expectWitnessRevisionRefused(cwd, entry, extra);
+  expectWitnessRevisionRefused(cwd, entry, { ...extra, commit: source.commit });
+
   heads[source.repo] = 'f'.repeat(40);
-  writeFileSync(path, JSON.stringify([entry]));
-  assert.equal(refresh().status, 0);
+  writeJson(path, [entry]);
+  expectOk(refreshNumbers(cwd));
+
   heads[source.repo] = source.commit;
-  writeFileSync(path, JSON.stringify([{ ...entry, extractionChange: '  ' }]));
-  assert.notEqual(refresh().status, 0);
-  writeFileSync(path, '[]');
+  writeJson(path, [{ ...entry, extractionChange: '  ' }]);
+  assert.notEqual(refreshNumbers(cwd).status, 0);
+
+  writeJson(path, []);
   const state = initial();
   state.discovered = true;
   for (const [repo, commit] of Object.entries(heads)) {
-    record(state, { repo, pushed: state.since }, { commit, files: 0, skipped: [], candidates: [] });
+    record(state, { repo, pushed: state.since }, { ...EMPTY_SCAN, commit });
   }
   writeFileSync(join(cwd, '.cache/harvest.json'), JSON.stringify(state));
-  const retire = (...args: string[]) =>
-    run('scripts/harvest/collect.mts', '--review-retire', fingerprint, ...args);
-  assert.match(retire().stderr, /witness revision/);
-  assert.notEqual(retire('--extraction-change', '  ').status, 0);
+  const retire = ['--review-retire', fingerprint];
+  assert.match(collect(cwd, retire).stderr, /witness revision/);
+  assert.notEqual(collect(cwd, [...retire, '--extraction-change', '  ']).status, 0);
   assert.deepEqual(readJson(path), []);
+
   const note = 'The scanner now excludes generated declarations.';
-  const result = retire('--extraction-change', note);
-  assert.equal(result.status, 0, result.stderr);
-  assert.equal(readJson<{ extractionChange: string }[]>(path)[0].extractionChange, note);
-  assert.equal(refresh().status, 0);
+  expectOk(collect(cwd, [...retire, '--extraction-change', note]));
+  assert.equal(readJson<Retirement[]>(path)[0].extractionChange, note);
+  expectOk(refreshNumbers(cwd));
 });
+
+function expectWitnessRevisionRefused(
+  cwd: string,
+  entry: Retirement,
+  { repo, commit }: Queued['source'],
+) {
+  const heads = { ...entry.scan.heads, [repo.toLowerCase()]: commit };
+  const atWitness = { ...entry, scan: { ...entry.scan, heads } };
+  writeJson(join(cwd, 'data/review-retirements.json'), [atWitness]);
+
+  const refused = refreshNumbers(cwd);
+  assert.notEqual(refused.status, 0);
+  assert.match(refused.stderr, /witness revision/);
+}
 
 test('count refresh rejects incomplete retirements and checks every recorded witness repo', (t) => {
   const cwd = fixture(t);
-  const entry = retirement(tactic);
   const path = join(cwd, 'data/review-retirements.json');
-  const refresh = (data: unknown) => {
-    writeFileSync(path, JSON.stringify([data]));
-    return spawnSync(
-      process.execPath,
-      ['--import', 'tsx', 'scripts/harvest/numbers.mts', '--refresh'],
-      { cwd, encoding: 'utf8' },
-    );
-  };
+  const entry = retirement(eitherAnswer);
   const { scan } = entry;
+
   for (const invalid of [
     { fingerprint: entry.fingerprint },
     { ...entry, date: '2099-01-01T00:00:00Z' },
@@ -1219,19 +1097,21 @@ test('count refresh rejects incomplete retirements and checks every recorded wit
     { ...entry, scan: { ...scan, heads: { 'one/r': 'bad' } } },
     { ...entry, scan: { ...scan, heads: { 'one/r': null } } },
   ]) {
-    assert.notEqual(refresh(invalid).status, 0);
+    writeJson(path, [invalid]);
+    assert.notEqual(refreshNumbers(cwd).status, 0);
   }
-  assert.equal(refresh(entry).status, 0);
-  writeFileSync(
-    join(cwd, 'data/harvest-witnesses.json'),
-    JSON.stringify([
-      { ...queueWitnesses(tactic)[0], source: { ...tactic.source, repo: 'extra/r' } },
-    ]),
-  );
-  assert.notEqual(refresh(entry).status, 0);
+  writeJson(path, [entry]);
+  expectOk(refreshNumbers(cwd));
+
+  const [witness] = queueWitnesses(eitherAnswer);
+  const extra = { ...witness, source: { ...witness.source, repo: 'extra/r' } };
+  writeJson(join(cwd, 'data/harvest-witnesses.json'), [extra]);
+  assert.notEqual(refreshNumbers(cwd).status, 0);
+
   scan.heads['extra/r'] = null;
   scan.repositoriesSeen++;
-  assert.equal(refresh(entry).status, 0);
+  writeJson(path, [entry]);
+  expectOk(refreshNumbers(cwd));
 });
 
 test('two weekly scans append new lines once and preserve all earlier queue and proof bytes', (t) => {
@@ -1244,37 +1124,20 @@ test('two weekly scans append new lines once and preserve all earlier queue and 
   const prefix = readFileSync(queue);
   const proofs = readFileSync(digests);
   const count = records(queue).length;
-  writeFileSync(
-    join(cwd, 'mock.mjs'),
+  mockFetch(
+    cwd,
     `
     const items = ["a/proof", "b/proof"].map(full_name =>
       ({ full_name, private: false, pushed_at: "2026-12-20T00:00:00Z" }));
-    globalThis.fetch = async url => url.includes("search/") ?
-      Response.json({ items, total_count: 2, incomplete_results: false }) :
-      Response.json({ full_name: url.split("repos/")[1], private: false, pushed_at: "2026-12-16T00:00:00Z" });
+    return url.includes("search/") ?
+      Response.json({ items, total_count: 2, incomplete_results: false }) : ${oldRepository};
   `,
   );
-  for (const [owner, proof] of [
-    ['a', 'refl'],
-    ['b', 'grind'],
-  ]) {
-    writeFileSync(
-      join(cwd, `${owner}.antt`),
-      [
-        '-- SPDX-License-Identifier: MIT',
-        'from RattleGenerated.Prelude use \u2115, \u25cc+\u25cc, \u25cc\u2261\u25cc, refl',
-        ...[731, 732].flatMap((n) => [
-          `pub offset${n} : (n : \u2115) \u2192 n + ${n} \u2261 n + ${n}`,
-          `offset${n} n = ${proof}`,
-        ]),
-        '',
-      ].join('\n'),
-    );
-  }
-  writeFileSync(
-    join(cwd, 'git'),
-    `#!/bin/sh
-case "$1 $2" in
+  writeFileSync(join(cwd, 'a.antt'), offsetProofs('refl'));
+  writeFileSync(join(cwd, 'b.antt'), offsetProofs('grind'));
+  writeGit(
+    cwd,
+    `case "$1 $2" in
   "-c core.hooksPath=/dev/null")
     case "$8" in */a/proof.git) echo a ;; */b/proof.git) echo b ;; *) exit 1 ;; esac > "$9/owner" ;;
   "for-each-ref "*|"rev-parse --verify") printf '%040d\\n' 0 | tr 0 "$(cat owner)" ;;
@@ -1283,23 +1146,30 @@ case "$1 $2" in
   *) exec /usr/bin/git "$@" ;;
 esac
 `,
-    { mode: 0o755 },
   );
-  function scan(locations: number) {
-    const result = runTool(
-      cwd,
-      '--import',
-      './mock.mjs',
-      'scripts/harvest/collect.mts',
-      '--weekly',
-    );
-    assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, new RegExp(`Harvest complete additional locations ${locations}`));
-    assert.equal(records(queue).length, count + 2);
-    assert.deepEqual(readFileSync(digests), proofs);
-    return readFileSync(queue);
-  }
-  const first = scan(4);
-  assert.deepEqual(first.subarray(0, prefix.length), prefix);
-  assert.deepEqual(scan(0), first);
+
+  const first = expectOk(collect(cwd, ['--weekly']));
+  const appended = readFileSync(queue);
+  assert.match(first.stdout, /Harvest complete additional locations 4/);
+  assert.equal(records(queue).length, count + 2);
+  assert.deepEqual(appended.subarray(0, prefix.length), prefix);
+  assert.deepEqual(readFileSync(digests), proofs);
+
+  const second = expectOk(collect(cwd, ['--weekly']));
+  assert.match(second.stdout, /Harvest complete additional locations 0/);
+  assert.deepEqual(readFileSync(queue), appended);
+  assert.deepEqual(readFileSync(digests), proofs);
 });
+
+function offsetProofs(proof: string) {
+  const facts = [731, 732].flatMap((offset) => [
+    `pub offset${offset} : (n : \u2115) \u2192 n + ${offset} \u2261 n + ${offset}`,
+    `offset${offset} n = ${proof}`,
+  ]);
+  return [
+    '-- SPDX-License-Identifier: MIT',
+    'from RattleGenerated.Prelude use \u2115, \u25cc+\u25cc, \u25cc\u2261\u25cc, refl',
+    ...facts,
+    '',
+  ].join('\n');
+}

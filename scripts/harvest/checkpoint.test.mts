@@ -1,101 +1,90 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { Licence } from '../../cli/catalog/card.mts';
+import { SkipReason } from './candidates.mts';
 import { validateState } from './checkpoint.mts';
 import { initial } from './state.mts';
 
 const pushed = '2026-12-18T00:00:00Z';
 const valid = { ...initial(), since: pushed, pending: [{ repo: 'a/b', pushed }] };
 
-test('checkpoints reject unsafe names, duplicate retries, broken evidence and restricted text', () => {
-  const commit = 'a'.repeat(40);
-  const source = { repo: 'c/d', path: 'src/A.antt', commit, line: 1, licence: 'MIT' };
-  const row = {
+const commit = 'a'.repeat(40);
+
+function candidateIn(repo: string) {
+  return {
     fingerprint: 'c'.repeat(64),
     statement: 'fact',
-    source,
-    length: 1,
     proof: 'd'.repeat(64),
+    length: 3,
+    source: { repo, commit, path: 'Test.antt', line: 1, licence: Licence.MIT },
   };
-  const scan = { commit, candidates: [row], files: 1, skipped: [], pushed };
-  const state = { ...valid, seen: { 'c/d': scan } };
+}
+
+function scanOf(repo: string) {
+  return { pushed, commit, files: 1, skipped: [], candidates: [candidateIn(repo)] };
+}
+
+test('checkpoints reject unsafe names, duplicate retries, broken evidence and restricted text', () => {
+  const repo = 'c/d';
+  const [read] = valid.pending;
+  const scan = scanOf(repo);
+  const candidate = candidateIn(repo);
+  const restricted = { ...candidate, source: { ...candidate.source, licence: null } };
+  const state = { ...valid, seen: { [repo]: scan } };
+
   assert.deepEqual(validateState(state), state);
   for (const changes of [
-    { seen: { 'c/d': { ...scan, files: 0 } } },
-    { seen: { 'c/d': { ...scan, pushed: '2099-01-01T00:00:00Z' } } },
-    { pending: [{ ...valid.pending[0], failures: 3, retryAfter: '2099-01-01T00:00:00Z' }] },
-    { pending: [{ ...valid.pending[0], failures: 1, lastAttempt: '2099-01-01T00:00:00Z' }] },
+    { seen: { [repo]: { ...scan, files: 0 } } },
+    { seen: { [repo]: { ...scan, pushed: '2099-01-01T00:00:00Z' } } },
+    { pending: [{ ...read, failures: 3, retryAfter: '2099-01-01T00:00:00Z' }] },
+    { pending: [{ ...read, failures: 1, lastAttempt: '2099-01-01T00:00:00Z' }] },
     { licenceVersion: 2 },
     { since: 'bad' },
     { baseline: ['bad'] },
     { pending: [{ repo: '../x', pushed }] },
-    { pending: [...valid.pending, ...valid.pending] },
+    { pending: [read, read] },
     { seen: { 'e/f': scan } },
-    { seen: { 'c/d': { ...scan, commit: 'b'.repeat(40) } } },
-    { seen: { 'c/d': { ...scan, candidates: [{ ...row, proof: 'body' }] } } },
-    {
-      seen: { 'c/d': { ...scan, candidates: [{ ...row, source: { ...source, licence: null } }] } },
-    },
+    { seen: { [repo]: { ...scan, commit: 'b'.repeat(40) } } },
+    { seen: { [repo]: { ...scan, candidates: [{ ...candidate, proof: 'body' }] } } },
+    { seen: { [repo]: { ...scan, candidates: [restricted] } } },
   ]) {
     assert.throws(() => validateState({ ...state, ...changes }));
   }
 });
 
 test('a scan cannot count conflicting locations, skipped files or more paths than it read', () => {
-  const commit = 'a'.repeat(40);
-  const source = { repo: 'a/r', commit, path: 'Test.antt', line: 1, licence: 'MIT' };
-  const row = {
-    fingerprint: 'c'.repeat(64),
-    statement: 'fact',
-    proof: 'd'.repeat(64),
-    length: 3,
-    source,
-  };
-  const scan = { pushed, commit, files: 1, skipped: [], candidates: [row] };
-  const check = (changes: object) =>
-    validateState({ ...initial(), seen: { 'a/r': { ...scan, ...changes } } });
-  const skipped = { path: source.path, reason: 'binary' };
+  const candidate = candidateIn('a/r');
+  const { source } = candidate;
+  const skipped = { path: source.path, reason: SkipReason.BINARY };
+  const validateScan = (changes: object) =>
+    validateState({ ...initial(), seen: { 'a/r': { ...scanOf('a/r'), ...changes } } });
+
   for (const changes of [
-    { candidates: [row, { ...row, proof: 'e'.repeat(64) }] },
-    { candidates: [row, { ...row, fingerprint: 'f'.repeat(64) }] },
+    { candidates: [candidate, { ...candidate, proof: 'e'.repeat(64) }] },
+    { candidates: [candidate, { ...candidate, fingerprint: 'f'.repeat(64) }] },
     { files: 2, skipped: [skipped] },
     { skipped: [{ ...skipped, path: 'other.antt' }] },
     { files: 3, skipped: [skipped, skipped], candidates: [] },
-    { candidates: [row, { ...row, source: { ...source, path: 'other.antt' } }] },
+    { candidates: [candidate, { ...candidate, source: { ...source, path: 'other.antt' } }] },
   ]) {
-    assert.throws(() => check(changes));
+    assert.throws(() => validateScan(changes));
   }
-  check({ candidates: [row, { ...row, source: { ...source, line: 2 } }] });
+  validateScan({ candidates: [candidate, { ...candidate, source: { ...source, line: 2 } }] });
 });
 
 test('forks at one Git location must agree on the proof, length and family', () => {
-  const commit = 'a'.repeat(40);
-  const source = { repo: 'one/r', commit, path: 'Test.antt', line: 1, licence: 'MIT' };
-  const row = {
-    fingerprint: 'c'.repeat(64),
-    statement: 'fact',
-    proof: 'd'.repeat(64),
-    length: 3,
-    source,
+  const validateFork = (changes: object) => {
+    const fork = { ...scanOf('two/r'), candidates: [{ ...candidateIn('two/r'), ...changes }] };
+    return validateState({ ...initial(), seen: { 'one/r': scanOf('one/r'), 'two/r': fork } });
   };
-  const scan = { pushed, commit, files: 1, skipped: [], candidates: [row] };
-  const check = (changes: object) =>
-    validateState({
-      ...initial(),
-      seen: {
-        'one/r': scan,
-        'two/r': {
-          ...scan,
-          candidates: [{ ...row, source: { ...source, repo: 'two/r' }, ...changes }],
-        },
-      },
-    });
-  assert.equal(Object.keys(check({}).seen).length, 2);
+
+  assert.equal(Object.keys(validateFork({}).seen).length, 2);
   for (const changes of [
     { proof: 'e'.repeat(64) },
     { length: 4 },
     { fingerprint: 'f'.repeat(64) },
   ]) {
-    assert.throws(() => check(changes), /Conflicting/);
+    assert.throws(() => validateFork(changes), /Conflicting/);
   }
 });
 
@@ -103,14 +92,16 @@ test('versioned baselines supersede validated legacy copies and old scans become
   const baseline = ['a'.repeat(64)];
   assert.deepEqual(validateState({ ...valid, baseline }), valid);
   assert.ok(!('baseline' in initial()));
+
   const old = {
     since: pushed,
     baseline,
     discovered: true,
     lookups: ['missed/r'],
     pending: [{ repo: 'A/b', pushed: initial().since, failures: 1 }],
-    seen: { 'a/b': { pushed, licence: 'MIT' }, 'other/r': { pushed: initial().since } },
+    seen: { 'a/b': { pushed, licence: Licence.MIT }, 'other/r': { pushed: initial().since } },
   };
+
   const migrated = validateState(old);
   assert.deepEqual(migrated, {
     ...initial(),
@@ -122,6 +113,7 @@ test('versioned baselines supersede validated legacy copies and old scans become
       { repo: 'other/r', pushed: initial().since },
     ],
   });
+
   assert.deepEqual(validateState(migrated), migrated);
   assert.throws(() => validateState({ ...old, baseline: ['bad'] }));
   assert.throws(() =>

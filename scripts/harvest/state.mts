@@ -1,106 +1,165 @@
-import { createHash } from 'node:crypto';
-import { join } from 'node:path';
-import { hashSchema } from '../../cli/catalog/retirements.mts';
-import { ROOT, readJson } from '../../cli/paths.mts';
-import type { Scan } from './corpus.mts';
-import { firstPush, type Push, stamp } from './github.mts';
+/**
+ * The harvest checkpoint: which repositories were read, which wait for a read, and which
+ * of them the next batch takes.
+ * @module
+ */
 
-interface Pending extends Push {
+import { join } from 'node:path';
+import { sha256 } from '../../cli/catalog/card.mts';
+import { ROOT } from '../../cli/paths.mts';
+import type { Scan } from './corpus.mts';
+import { FIRST_PUSH, type Push, repoKey, stamp } from './github.mts';
+
+/** Scans made under another version of the licence rules are never reused. */
+export const LICENCE_VERSION = 1;
+
+/** The most repositories that one run reads. */
+export const BATCH_LIMIT = 300;
+const WEEKLY_SAMPLE = 60;
+const BACKLOG_RESERVE = 30;
+
+const DAY = 86400000;
+export const MAX_FAILURES = 3;
+export const QUARANTINE = 28 * DAY;
+
+export interface Pending extends Push {
   failures?: number;
   lastAttempt?: string;
   retryAfter?: string;
 }
 
+export interface SeenScan extends Scan {
+  pushed: string;
+}
+
 export interface State {
-  licenceVersion: 1;
+  licenceVersion: typeof LICENCE_VERSION;
   since: string;
   discovered?: boolean;
   lookups: string[];
   pending: Pending[];
-  seen: Record<string, Scan & { pushed: string }>;
+  seen: Record<string, SeenScan>;
 }
 
-export const REVIEWED_BASELINE = hashSchema
-  .array()
-  .parse(readJson(join(ROOT, 'data/harvest-baseline.json')));
+export const ScanOutcome = { PARTIAL: 'partial', COMPLETE: 'complete' } as const;
+export type ScanOutcome = (typeof ScanOutcome)[keyof typeof ScanOutcome];
+
+export interface ScanResult {
+  outcome: ScanOutcome;
+  pending: number;
+  quarantined: number;
+}
+
+/** What a harvest leaves for the summary. */
+export interface HarvestResult extends ScanResult {
+  through: string;
+  repositoriesSeen: number;
+  missed: number;
+  baselineFingerprints: number;
+}
+
+export const HARVEST_RESULT_PATH = join(ROOT, '.cache/harvest-result.json');
 
 export function initial(): State {
-  return { licenceVersion: 1, since: firstPush, lookups: [], pending: [], seen: {} };
-}
-
-export function schedule(state: State, pushes: Push[], until: string, weekly = false) {
-  const backlog = new Set(state.pending.map((row) => row.repo.toLowerCase()));
-  const pending = new Map<string, Pending>();
-  // Pending confirmations may have the same timestamp as the cached scan.
-  const newer = pushes.filter((p) => p.pushed > (state.seen[p.repo.toLowerCase()]?.pushed ?? ''));
-  for (const row of [...state.pending, ...newer]) {
-    const key = row.repo.toLowerCase();
-    if (row.pushed > (pending.get(key)?.pushed ?? '')) {
-      pending.set(key, { ...pending.get(key), ...row });
-    }
-  }
-  state.pending = [...pending.values()].sort((a, b) =>
-    a.pushed === b.pushed ? (a.repo < b.repo ? -1 : 1) : a.pushed > b.pushed ? -1 : 1,
-  );
-  state.since = until;
-  state.discovered = true;
-  const ready = state.pending.filter((row) => !row.retryAfter || row.retryAfter <= until);
-  if (ready.length <= 300) return ready;
-  if (weekly) {
-    // Resample older pushes without storing a cursor or a retry queue.
-    const week = Math.floor(Date.parse(until) / (7 * 86400000));
-    const sample = ready.slice(240).map((row) => ({
-      row,
-      rank: createHash('sha256')
-        .update(week + row.repo.toLowerCase())
-        .digest('hex'),
-    }));
-    return ready.slice(0, 240).concat(
-      sample
-        .sort((a, b) => a.rank.localeCompare(b.rank))
-        .slice(0, 60)
-        .map((s) => s.row),
-    );
-  }
-  const waiting = ready.filter((row) => backlog.has(row.repo.toLowerCase())).reverse();
-  const retries = waiting
-    .filter((row) => row.failures)
-    .sort((a, b) => (a.lastAttempt ?? '').localeCompare(b.lastAttempt ?? ''));
-  // Give the least recently attempted retry a turn even at steady capacity.
-  // Untried reads retain priority for the other reserved places.
-  const reserved = [
-    ...retries.slice(0, 1),
-    ...waiting.filter((row) => !row.failures),
-    ...retries.slice(1),
-  ].slice(0, 30);
-  return [
-    ...ready.filter((row) => !reserved.includes(row)).slice(0, 300 - reserved.length),
-    ...reserved,
-  ];
-}
-
-export function failedRead(state: State, push: Push, attempted: string) {
-  const row = state.pending.find((item) => item.repo.toLowerCase() === push.repo.toLowerCase());
-  if (!row) throw new Error('Failed read outside pending batch');
-  row.lastAttempt = attempted;
-  row.failures = (row.failures ?? 0) + 1;
-  if (row.failures >= 3) row.retryAfter = stamp(Date.parse(attempted) + 28 * 86400000);
-}
-
-export function scanResult(state: State, now = stamp(Date.now())) {
-  const pending = state.pending.length;
   return {
-    outcome: pending || state.lookups.length > 0 || !state.discovered ? 'partial' : 'complete',
-    pending,
-    quarantined: state.pending.filter((row) => row.retryAfter && row.retryAfter > now).length,
+    licenceVersion: LICENCE_VERSION,
+    since: FIRST_PUSH,
+    lookups: [],
+    pending: [],
+    seen: {},
   };
 }
 
-export function record(state: State, push: Push, scan: Scan) {
-  const key = push.repo.toLowerCase();
+export function schedule(state: State, pushes: Push[], until: string, weekly = false): Pending[] {
+  const backlog = new Set(state.pending.map((read) => repoKey(read.repo)));
+
+  state.pending = mergePending(state, pushes).sort(newestFirst);
+  state.since = until;
+  state.discovered = true;
+
+  const ready = state.pending.filter((read) => !read.retryAfter || read.retryAfter <= until);
+  if (ready.length <= BATCH_LIMIT) return ready;
+  return weekly ? weeklySample(ready, until) : withBacklogTurns(ready, backlog);
+}
+
+function mergePending(state: State, pushes: Push[]): Pending[] {
+  // Pending confirmations may have the same timestamp as the cached scan.
+  const newer = pushes.filter(
+    ({ repo, pushed }) => pushed > (state.seen[repoKey(repo)]?.pushed ?? ''),
+  );
+
+  const merged = new Map<string, Pending>();
+  for (const read of [...state.pending, ...newer]) {
+    const key = repoKey(read.repo);
+    const earlier = merged.get(key);
+    if (read.pushed > (earlier?.pushed ?? '')) merged.set(key, { ...earlier, ...read });
+  }
+  return [...merged.values()];
+}
+
+function newestFirst(a: Pending, b: Pending) {
+  if (a.pushed !== b.pushed) return a.pushed > b.pushed ? -1 : 1;
+  return a.repo < b.repo ? -1 : 1;
+}
+
+// Resample older pushes without storing a cursor or a retry queue.
+function weeklySample(ready: Pending[], until: string) {
+  const week = Math.floor(Date.parse(until) / (7 * DAY));
+  const newest = ready.slice(0, BATCH_LIMIT - WEEKLY_SAMPLE);
+  const older = ready.slice(BATCH_LIMIT - WEEKLY_SAMPLE);
+
+  older.sort((a, b) => weeklyRank(a, week).localeCompare(weeklyRank(b, week)));
+  return [...newest, ...older.slice(0, WEEKLY_SAMPLE)];
+}
+
+function weeklyRank(read: Pending, week: number) {
+  return sha256(week + repoKey(read.repo));
+}
+
+// Give the least recently attempted retry a turn even at steady capacity.
+// Untried reads retain priority for the other reserved places.
+function withBacklogTurns(ready: Pending[], backlog: Set<string>) {
+  const waiting = ready.filter((read) => backlog.has(repoKey(read.repo))).reverse();
+  const untried = waiting.filter((read) => !read.failures);
+  const retries = waiting
+    .filter((read) => read.failures)
+    .sort((a, b) => (a.lastAttempt ?? '').localeCompare(b.lastAttempt ?? ''));
+  const turns = [...retries.slice(0, 1), ...untried, ...retries.slice(1)];
+
+  const reserved = turns.slice(0, BACKLOG_RESERVE);
+  const others = ready.filter((read) => !reserved.includes(read));
+  return [...others.slice(0, BATCH_LIMIT - reserved.length), ...reserved];
+}
+
+export function failedRead(state: State, push: Push, attempted: string) {
+  const read = state.pending.find((pending) => repoKey(pending.repo) === repoKey(push.repo));
+  if (!read) throw new Error('Failed read outside pending batch');
+
+  read.lastAttempt = attempted;
+  read.failures = (read.failures ?? 0) + 1;
+  if (read.failures >= MAX_FAILURES) read.retryAfter = stamp(Date.parse(attempted) + QUARANTINE);
+}
+
+/** Stores a finished read and returns whether the head moved since the previous one. */
+export function record(state: State, push: Push, scan: Scan): boolean {
+  const key = repoKey(push.repo);
   const previous = state.seen[key];
-  state.pending = state.pending.filter((row) => row.repo.toLowerCase() !== key);
-  const changed = previous?.commit !== scan.commit;
-  state.seen[key] = { ...(changed ? scan : previous), pushed: push.pushed };
-  return changed;
+  const moved = previous?.commit !== scan.commit;
+  const kept = moved ? scan : previous;
+
+  state.pending = state.pending.filter((read) => repoKey(read.repo) !== key);
+  state.seen[key] = { ...kept, pushed: push.pushed };
+  return moved;
+}
+
+export function isComplete(state: State): boolean {
+  return state.discovered === true && state.lookups.length === 0 && state.pending.length === 0;
+}
+
+export function scanResult(state: State, now = stamp(Date.now())): ScanResult {
+  return {
+    outcome: isComplete(state) ? ScanOutcome.COMPLETE : ScanOutcome.PARTIAL,
+    pending: state.pending.length,
+    quarantined: state.pending.filter((read) => read.retryAfter && read.retryAfter > now).length,
+  };
 }

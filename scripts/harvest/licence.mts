@@ -1,52 +1,64 @@
+/**
+ * Decides which licence covers a harvested file, and whether that licence permits copying.
+ * @module
+ */
+
 import { readFileSync } from 'node:fs';
 import { posix } from 'node:path';
 import { Licence } from '../../cli/catalog/card.mts';
 
 export const PERMISSIVE = new Set<string>([Licence.MIT, Licence.APACHE]);
 
-const normalize = (text: string) => text.trim().replace(/\s+/gu, ' ');
+const GRANT_START = 'Permission is hereby granted';
+const mitHeader =
+  /^MIT\s+License\s+Copyright[ \t]+(?:\(c\)[ \t]+)?\d{4}(?:-\d{4})?[ \t]+([^\r\n]+?)\s+Permission is hereby granted/u;
+const plainHolder = /^[\p{L}\p{N}][\p{L}\p{N} .,'&_-]{0,119}$/u;
+const restriction =
+  /\b(?:only|restrict\w*|non-?commercial|redistribut\w*|evaluation|condition\w*|except|prohibit\w*)\b/i;
+
 const apache = normalize(
   readFileSync(new URL('../../docs/Apache-2.0.txt', import.meta.url), 'utf8'),
 );
 const mit = normalize(readFileSync(new URL('../../LICENSE', import.meta.url), 'utf8'));
-const grant = mit.slice(mit.indexOf('Permission is hereby granted'));
+const mitGrant = mit.slice(mit.indexOf(GRANT_START));
 
-export function classify(text: string): string | null {
+export function isPermissive(licence: string | null): boolean {
+  return licence !== null && PERMISSIVE.has(licence);
+}
+
+export function classify(text: string): Licence | null {
   const body = normalize(text);
   if (body === apache) return Licence.APACHE;
   if (!body.startsWith('MIT')) return null;
+
   // Only the copyright year and holder vary. Reject extra lines in this
   // field as well as changes before, within or after the permission grant.
-  const prefix = text
-    .trim()
-    .match(
-      /^MIT\s+License\s+Copyright[ \t]+(?:\(c\)[ \t]+)?\d{4}(?:-\d{4})?[ \t]+([^\r\n]+?)\s+Permission is hereby granted/u,
-    );
-  const holder = prefix?.[1] ?? '';
-  if (
-    !/^[\p{L}\p{N}][\p{L}\p{N} .,'&_-]{0,119}$/u.test(holder) ||
-    /\b(?:only|restrict\w*|non-?commercial|redistribut\w*|evaluation|condition\w*|except|prohibit\w*)\b/i.test(
-      holder,
-    )
-  ) {
-    return Licence.CUSTOM;
-  }
-  return body.slice(body.indexOf('Permission is hereby granted')) === grant
-    ? Licence.MIT
-    : Licence.CUSTOM;
+  const holder = mitHeader.exec(text.trim())?.[1] ?? '';
+  if (!plainHolder.test(holder) || restriction.test(holder)) return Licence.CUSTOM;
+
+  const grant = body.slice(body.indexOf(GRANT_START));
+  return grant === mitGrant ? Licence.MIT : Licence.CUSTOM;
 }
 
-export function licenceFile(path: string) {
-  return /^(?:licen[cs]e|copying)(?:\.[\w.-]+)?$/i.test(path);
+function normalize(text: string) {
+  return text.trim().replace(/\s+/gu, ' ');
 }
 
-export function directoryLicences(entries: { path: string }[], read: (path: string) => string) {
-  const licences = new Map<string, string | null>();
-  for (const { path } of entries) {
-    if (!licenceFile(posix.basename(path))) continue;
-    const folder = posix.dirname(path);
-    licences.set(folder, licences.has(folder) ? null : classify(read(path)));
+export function licenceFile(name: string): boolean {
+  return /^(?:licen[cs]e|copying)(?:\.[\w.-]+)?$/i.test(name);
+}
+
+export function directoryLicences<Entry extends { path: string }>(
+  entries: Entry[],
+  read: (entry: Entry) => string,
+) {
+  const licences = new Map<string, Licence | null>();
+  for (const entry of entries) {
+    if (!licenceFile(posix.basename(entry.path))) continue;
+    const folder = posix.dirname(entry.path);
+    licences.set(folder, licences.has(folder) ? null : classify(read(entry)));
   }
+
   return (path: string) => {
     let folder = posix.dirname(path);
     while (folder !== '.' && !licences.has(folder)) folder = posix.dirname(folder);
