@@ -5,29 +5,47 @@
 [![Node >= 22](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](package.json)
 [![MCP server](https://img.shields.io/badge/MCP-server-8A2BE2.svg)](#for-agents)
 
-Search for AnTT lemmas while proving a [Rattle](https://github.com/anthropics/rattle)
-contract. The CLI and MCP server search the Rattle libraries, this repository's
+Before proving a helper lemma for a [Rattle](https://github.com/anthropics/rattle)
+contract, check whether someone has already proved it. AnTT tactics don't
+perform induction, so people often reprove list and arithmetic facts by hand.
+
+The CLI and MCP server search the Rattle libraries, this repository's
 checked lemmas (the registry) and proofs found in public projects. A result
 can give you an import, a proof line or a link to the source.
 
+| [Summary date](docs/INDEX.md#harvest-counts) | Upstream lemmas | Ecosystem families | Checked registry lemmas | Checked proof lines |
+| --- | ---: | ---: | ---: | ---: |
+| [2026-12-21](data/harvest-summary.json) | 10,887 | 241 | 70 | 200 |
+
 ## Install
 
-Use Node 22 or newer and npm. The index is in the repository, so you can
-search offline after installing the dependencies.
+With Node 22 or newer and npm, run either command from any directory.
+The package includes the index, so searches run offline after installation.
+
+```sh
+npx -y rattle-lemmas@0.1.0 find length take
+npx -y rattle-lemmas@0.1.0 mcp
+```
+
+The first command searches for lemmas about `length` and `take`. The second
+starts the [MCP server](#for-agents) over stdio.
+
+To contribute, run the tools from a checkout.
 
 ```sh
 git clone https://github.com/BackendCat/rattle-lemmas.git
 cd rattle-lemmas
 npm ci
+npx tsx tools/find.mts length take
 ```
 
 ## Find a proof
 
-From the repository root, search for the statement you need. You can type
-`->` and `=` in place of `→` and `≡`.
+Search for the statement you need. You can type `->` for the arrow and
+`=` for equality.
 
 ```sh
-npx tsx tools/find.mts --statement '(a b : Bool) -> a && b = true -> b = true'
+npx -y rattle-lemmas@0.1.0 find --statement '(a b : Bool) -> a && b = true -> b = true'
 ```
 
 The first result, `tactic.and-right`, suggests `grind`. Combine its
@@ -49,7 +67,19 @@ the checker in your project. If you only know the names involved, see
 
 ## For agents
 
-Run `npx tsx mcp/server.mts` from the repository root for a stdio MCP server.
+For clients that use `mcpServers`, add this entry to your MCP configuration.
+
+```json
+{
+  "mcpServers": {
+    "rattle-lemmas": {
+      "command": "npx",
+      "args": ["-y", "rattle-lemmas@0.1.0", "mcp"]
+    }
+  }
+}
+```
+
 Use `find_lemma` to search, then pass a result's `id` to `lemma` for the full
 statement and sources or `how_to_import` for project setup.
 See [client setup](docs/INDEX.md#mcp-and-skill), [AGENTS.md](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/AGENTS.md)
@@ -71,8 +101,7 @@ and the [Claude skill](skill/SKILL.md).
   a rule for every goal and a hint for one goal. Six modules have been
   checked in a crate.
 - [Set up a standalone AnTT project](docs/INDEX.md#registry-imports).
-  The guide also covers local installs with `npm install rattle-lemmas@0.1.0`
-  when the package is available from your registry.
+  The guide also covers [local npm installs](docs/INDEX.md#from-a-local-npm-install).
 - [Rebuild the index and review new proofs](docs/INDEX.md#keeping-the-registry-current).
 - [Check search accuracy](docs/INDEX.md#evaluation).
 
