@@ -108,7 +108,7 @@ use the full library with its bundled core definitions.
 Start in the project root. With Git supporting `clone --revision`, run
 
 ```sh
-npm install rattle-lemmas@0.1.0
+npm install rattle-lemmas@0.1.1
 git clone --depth 1 --revision "$(cat node_modules/rattle-lemmas/UPSTREAM)" --no-tags https://github.com/anthropics/rattle.git rattle
 npx rattle-lemmas setup rattle
 ```
