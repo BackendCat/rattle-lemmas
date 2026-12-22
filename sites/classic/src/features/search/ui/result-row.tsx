@@ -68,7 +68,7 @@ type ActionProps = Pick<ResultRowProps, "result" | "explainParameters">
 
 // The one thing to paste.
 function Action({ result, explainParameters }: ActionProps) {
-  const { kind, instead, moduleParameters, evidence } = result
+  const { id, kind, renamedFrom, instead, moduleParameters, evidence } = result
   const paste = pasteOf(result)
   if (!paste)
     return (
@@ -79,6 +79,11 @@ function Action({ result, explainParameters }: ActionProps) {
     )
   return (
     <div className="flex flex-col gap-2">
+      {renamedFrom ? (
+        <p>
+          {renamedFrom} was renamed to {id}.
+        </p>
+      ) : null}
       {instead ? (
         <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <span className="font-semibold">Import this one instead</span>

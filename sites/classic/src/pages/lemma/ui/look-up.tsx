@@ -1,16 +1,16 @@
 import { CLASSIC_BASE, SITE_ORIGIN } from "@site/shared/config"
-import { followUp, lemmaJsonPath } from "@site/shared/lemma"
+import { followUp, lemmaJsonPath, pageSlug } from "@site/shared/lemma"
 import type { Lemma } from "@site/shared/lemma"
 
 import { CopyField } from "@/shared/ui/copy-field"
 
 type LookUpProps = {
   lemma: Lemma
-  slug: string
 }
 
-export function LookUp({ lemma, slug }: LookUpProps) {
+export function LookUp({ lemma }: LookUpProps) {
   const { statement, evidence } = lemma
+  const slug = pageSlug(lemma)
   const id = evidence?.id ?? lemma.id
   return (
     <div className="flex flex-col gap-5">

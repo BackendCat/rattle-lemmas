@@ -31,10 +31,9 @@ import { SetupSteps } from "./setup-steps"
 
 type LemmaPageProps = {
   lemma: Lemma
-  slug: string
 }
 
-export function LemmaPage({ lemma, slug }: LemmaPageProps) {
+export function LemmaPage({ lemma }: LemmaPageProps) {
   const { id, kind, checked, uses, sources, evidence, rattle } = lemma
   const module = moduleOf(lemma)
   const topic = topicOf({ module, uses })
@@ -118,7 +117,7 @@ export function LemmaPage({ lemma, slug }: LemmaPageProps) {
             </Panel>
           ) : null}
           <Panel title="Find it again">
-            <LookUp lemma={lemma} slug={slug} />
+            <LookUp lemma={lemma} />
           </Panel>
         </aside>
       </div>

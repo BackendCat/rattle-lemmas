@@ -1,9 +1,5 @@
-import {
-  IndexState,
-  QueryMode,
-  resultSlug,
-  useLemmaSearch,
-} from "@site/shared/search"
+import { pageSlug } from "@site/shared/lemma"
+import { IndexState, QueryMode, useLemmaSearch } from "@site/shared/search"
 import type { SearchOutcome } from "@site/shared/search"
 import { useNavigate } from "@tanstack/react-router"
 import { useEffect, useRef, useState } from "react"
@@ -55,7 +51,7 @@ export function SearchPanel({
     if (first)
       void navigate({
         to: "/lemma/$slug/",
-        params: { slug: resultSlug(first) },
+        params: { slug: pageSlug(first) },
       })
   }, [current, navigate])
 
@@ -86,7 +82,7 @@ export function SearchPanel({
         if (result)
           void navigate({
             to: "/lemma/$slug/",
-            params: { slug: resultSlug(result) },
+            params: { slug: pageSlug(result) },
           })
       }
     }

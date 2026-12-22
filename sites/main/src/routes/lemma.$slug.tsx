@@ -2,6 +2,7 @@ import {
   lemmaJsonPath,
   lemmaSlug,
   lemmaTitle,
+  pageSlug,
   readLemma,
 } from "@site/shared/lemma"
 import { createFileRoute, notFound } from "@tanstack/react-router"
@@ -15,7 +16,7 @@ export const Route = createFileRoute("/lemma/$slug")({
     if (!lemma) throw notFound()
     return lemma
   },
-  head: ({ loaderData: lemma, params }) => {
+  head: ({ loaderData: lemma }) => {
     if (!lemma) return {}
     // An evidence record shows a declaration that has a page of its own.
     const { meta, links } = pageHead({
@@ -26,7 +27,7 @@ export const Route = createFileRoute("/lemma/$slug")({
     const json = {
       rel: "alternate",
       type: "application/json",
-      href: lemmaJsonPath(params.slug),
+      href: lemmaJsonPath(pageSlug(lemma)),
     }
     return { meta, links: [...links, json] }
   },
@@ -34,7 +35,5 @@ export const Route = createFileRoute("/lemma/$slug")({
 })
 
 function LemmaRoute() {
-  return (
-    <LemmaPage lemma={Route.useLoaderData()} slug={Route.useParams().slug} />
-  )
+  return <LemmaPage lemma={Route.useLoaderData()} />
 }

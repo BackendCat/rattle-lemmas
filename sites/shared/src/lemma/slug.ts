@@ -12,3 +12,11 @@ export function lemmaSlug(id: string) {
     ? id
     : `${readable}~${sha256Hex(id).slice(0, HASH_LENGTH)}`
 }
+
+type Shown = { id: string; evidence?: { id: string } }
+
+// A record of evidence has a page of its own, though it shows the id of the
+// lemma that answers it.
+export function pageSlug({ id, evidence }: Shown) {
+  return lemmaSlug(evidence?.id ?? id)
+}

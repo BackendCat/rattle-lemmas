@@ -17,12 +17,13 @@ export function lemmaJsonPath(slug: string) {
   return `/api/v1/lemma/${slug}.json`
 }
 
+// An old id leads to the lemma that has its new name.
 export async function readLemma(slug: string) {
-  return readJson<Lemma>(lemmaJsonPath(slug).slice(1))
-}
-
-export function readRedirects() {
-  return readRequired<Record<string, string>>("redirects.json")
+  const read = (name: string) => readJson<Lemma>(lemmaJsonPath(name).slice(1))
+  const lemma = await read(slug)
+  if (lemma) return lemma
+  const redirects = await readRequired<Record<string, string>>("redirects.json")
+  return Object.hasOwn(redirects, slug) ? read(redirects[slug]) : undefined
 }
 
 async function readRequired<TData>(path: string) {

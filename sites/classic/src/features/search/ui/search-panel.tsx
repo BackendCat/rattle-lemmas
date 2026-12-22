@@ -1,7 +1,7 @@
+import { pageSlug } from "@site/shared/lemma"
 import {
   IndexState,
   QueryMode,
-  resultSlug,
   retryIndex,
   useLemmaSearch,
 } from "@site/shared/search"
@@ -60,7 +60,7 @@ export function SearchPanel({
     if (first)
       void navigate({
         to: "/lemma/",
-        search: { id: resultSlug(first) },
+        search: { id: pageSlug(first) },
       })
   }, [current, navigate])
 
@@ -91,7 +91,7 @@ export function SearchPanel({
         if (result)
           void navigate({
             to: "/lemma/",
-            search: { id: resultSlug(result) },
+            search: { id: pageSlug(result) },
           })
       }
     }

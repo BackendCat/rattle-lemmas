@@ -16,7 +16,7 @@ export {
   lemmaTitle,
   moduleOf,
 } from "./identity.ts"
-export { lemmaSlug } from "./slug.ts"
+export { lemmaSlug, pageSlug } from "./slug.ts"
 export { shortCommit, sourceUrl } from "./source-url.ts"
 export { breakAtRelation } from "./break-at-relation.ts"
 export { splitStatement } from "./split-statement.ts"
@@ -34,6 +34,5 @@ export {
   readLemma,
   readManifest,
   readModule,
-  readRedirects,
 } from "./read-data.ts"
 export { followUp, normalizeQuery } from "../package.ts"

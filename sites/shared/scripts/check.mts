@@ -353,6 +353,8 @@ async function mainOnly() {
     await visitor.goto(`${SITE}/lemma/${old}/`)
     await visitor.waitForURL(`${SITE}/lemma/${current}/`, TIMEOUT)
     checks[`main: ${old} leads to ${current}`] = true
+    await visit(visitor, `/classic/lemma/?id=${old}`, TITLE)
+    checks[`classic: ${old} opens ${current}`] = true
   }
   await visit(visitor, `/classic/lemma/${LEMMAS.library}/`, TITLE)
   checks["classic: a lemma address of the main form opens"] =

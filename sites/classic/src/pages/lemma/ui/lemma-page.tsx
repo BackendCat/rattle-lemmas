@@ -44,7 +44,7 @@ function LoadedLemma({ slug }: { slug: string }) {
 
   switch (data.state) {
     case DataState.READY:
-      return <LemmaArticle lemma={data.value} slug={slug} />
+      return <LemmaArticle lemma={data.value} />
     case DataState.MISSING:
       return <NotFoundPage requested={slug} />
     default:
@@ -52,12 +52,7 @@ function LoadedLemma({ slug }: { slug: string }) {
   }
 }
 
-type LemmaArticleProps = {
-  lemma: Lemma
-  slug: string
-}
-
-function LemmaArticle({ lemma, slug }: LemmaArticleProps) {
+function LemmaArticle({ lemma }: { lemma: Lemma }) {
   const { id, kind, checked, statement, evidence, uses, sources } = lemma
   const module = moduleOf(lemma)
 
@@ -151,7 +146,7 @@ function LemmaArticle({ lemma, slug }: LemmaArticleProps) {
       ) : null}
 
       <Section title="Look up or share">
-        <LookUp lemma={lemma} slug={slug} />
+        <LookUp lemma={lemma} />
       </Section>
     </article>
   )

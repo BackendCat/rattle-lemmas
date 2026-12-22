@@ -1,7 +1,6 @@
 import { TEST_ID } from "@site/shared/config"
-import { lemmaSlug, pasteOf } from "@site/shared/lemma"
+import { lemmaSlug, pageSlug, pasteOf } from "@site/shared/lemma"
 import type { SearchResult } from "@site/shared/lemma"
-import { resultSlug } from "@site/shared/search"
 import type { ResultNote } from "@site/shared/search"
 import { Link } from "@tanstack/react-router"
 
@@ -35,7 +34,7 @@ export function ResultRow({
     >
       <LemmaRow
         highlighted={selected}
-        slug={resultSlug(result)}
+        slug={pageSlug(result)}
         lemma={{ ...result, ...note }}
       >
         <div className="flex flex-col gap-2 pt-2">
@@ -50,12 +49,17 @@ type PasteProps = Pick<ResultRowProps, "result" | "explainParameters">
 
 // The one thing to take away.
 function Paste({ result, explainParameters }: PasteProps) {
-  const { kind, instead, moduleParameters, evidence } = result
+  const { id, kind, renamedFrom, instead, moduleParameters, evidence } = result
   const paste = pasteOf(result)
   if (!paste)
     return <p className="text-muted-foreground">{KIND_COPY[kind].next}</p>
   return (
     <>
+      {renamedFrom ? (
+        <p className="text-soft-foreground">
+          {renamedFrom} was renamed to {id}.
+        </p>
+      ) : null}
       {instead ? (
         <p className="text-soft-foreground">
           Import this one instead:{" "}
