@@ -49,7 +49,7 @@
     "UPSTREAM"
   ],
   "scripts": {
-    "prebuild": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "prebuild": "tsx scripts/release/clean.mts",
     "build": "tsc -p tsconfig.build.json",
     "prepack": "npm run build",
     "test": "tsx --test 'cli/**/*.test.mts' 'scripts/**/*.test.mts'",
