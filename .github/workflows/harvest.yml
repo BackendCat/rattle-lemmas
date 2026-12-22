@@ -1,0 +1,61 @@
+name: Weekly harvest
+on:
+  schedule:
+    - cron: '23 3 * * 3'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: harvest
+jobs:
+  harvest:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: actions/cache/restore@v6
+        id: backlog
+        with:
+          path: .cache/harvest.json
+          key: harvest-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: harvest-v1-
+      - run: npm run harvest
+        id: scan
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Refresh counts when the queue changes
+        id: queue
+        run: |
+          changed=$(git diff --name-only HEAD -- data/queue.json)
+          if [[ -n "$changed" ]]; then
+            npx tsx tools/numbers.mts --refresh
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - run: npm run ci
+      - name: Save progress including pending retries
+        if: ${{ !cancelled() && steps.scan.outcome != 'skipped' && hashFiles('.cache/harvest.json') != '' }}
+        uses: actions/cache/save@v6
+        with:
+          path: .cache/harvest.json
+          key: ${{ steps.backlog.outputs.cache-primary-key }}
+      - name: Check discovery only changed the queue and counts
+        run: git diff --exit-code --stat HEAD -- . ':!data/queue.json' ':!data/harvest-summary.json'
+      - name: Propose discovery changes
+        if: steps.queue.outputs.changed == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          date_utc=$(date -u +%F)
+          branch="harvest/$date_utc"
+          title="Update the harvest queue for $date_utc"
+          body="$RUNNER_TEMP/harvest.md"
+          npx tsx tools/harvest-pr.mts > "$body"
+          git switch -c "$branch"
+          git add -- data/queue.json data/harvest-summary.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "$title"
+          git -c 'credential.helper=!gh auth git-credential' push origin "$branch"
+          gh pr create --base "$BASE" --head "$branch" --title "$title" --body-file "$body"
