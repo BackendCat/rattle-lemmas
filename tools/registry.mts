@@ -33,6 +33,22 @@ function sourcesOf(family: Family, original: Upstream | undefined, comment: stri
   return [source, ...family.sources.filter(s => !isDeepStrictEqual(s, source))];
 }
 
+// An older unresolved family and the promotion each keep their provenance.
+// Redirect only when both identify the same goal over the same definitions.
+export function linkPromotions(families: Family[], cards: Registry[]) {
+  const promoted = new Map(cards.filter(c => c.family === "harvest." + c.fingerprint)
+    .map(c => [c.fingerprint, c]));
+  for (const family of families) {
+    if (family.home !== "link-only" || family.registry || !family.id.startsWith("family.")) continue;
+    const card = promoted.get(family.fingerprint);
+    if (!card) continue;
+    if (!isDeepStrictEqual(new Set(family.names), new Set(card.names))) {
+      throw new Error("Changed definitions for " + family.id);
+    }
+    family.registry = card.id;
+  }
+}
+
 export function checkedCards(declarations: Upstream[], families: Family[], cwd = root): Registry[] {
   const checked = checkLibrary(cwd);
   const additions = families.filter(f => f.id.startsWith("harvest."));
@@ -74,6 +90,7 @@ export function checkedCards(declarations: Upstream[], families: Family[], cwd =
   }
   if (cards.length !== originals.length + recursive.size + additions.length) throw new Error("Incomplete registry");
   checkImports(cards.map(card => card.import), cwd);
+  linkPromotions(families, cards);
   return cards;
 }
 

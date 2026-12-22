@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
-import { readIndex } from "../tools/query.mts";
+import { linkPromotions } from "../tools/registry.mts";
+import { readAllCards, readIndex } from "../tools/query.mts";
 import { root } from "../tools/paths.mts";
 
 test("the stdio server finds, identifies and explains how to import a lemma", async t => {
@@ -155,4 +157,47 @@ test("the stdio server finds, identifies and explains how to import a lemma", as
   assert.ok(Array.isArray(weak.closest) && weak.closest[0].match === "weak");
   assert.deepEqual(weak, JSON.parse(execFileSync(process.execPath,
     ["--import", "tsx", "tools/find.mts", "--statement", nonsense], { cwd: root, encoding: "utf8" })));
+});
+
+test("promotion redirects the original unresolved id and retains its sources", async t => {
+  const cards = readAllCards();
+  const original = cards.find(c => c.id === "family.14");
+  assert.ok(original && "witness" in original);
+  delete original.registry;
+  const sources = structuredClone(original.sources);
+  const template = cards.find(c => c.home === "registry" && c.family.startsWith("harvest."));
+  assert.ok(template && template.home === "registry");
+  const promoted = { ...template, id: "prelude.cond-false", name: "cond-false", module: "rattle_lemmas.Prelude",
+    family: "harvest." + original.fingerprint, fingerprint: original.fingerprint, names: original.names,
+    statement: original.statement!, import: "from rattle_lemmas.Prelude use cond-false" };
+  assert.throws(() => linkPromotions([original], [{ ...promoted, names: ["different"] }]), /definitions/);
+  linkPromotions([original], [template]);
+  assert.equal(original.registry, undefined);
+  linkPromotions([original], [promoted]);
+  const cwd = mkdtempSync(join(tmpdir(), "promotion-guide-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  for (const path of ["mcp", "tools", "package.json", "UPSTREAM", "antt-project.json"]) {
+    cpSync(join(root, path), join(cwd, path), { recursive: true });
+  }
+  symlinkSync(join(root, "node_modules"), join(cwd, "node_modules"), "dir");
+  mkdirSync(join(cwd, "data"));
+  writeFileSync(join(cwd, "data/review-retirements.json"), "[]");
+  mkdirSync(join(cwd, "index"));
+  writeFileSync(join(cwd, "index/areas.json"), '["Prelude"]');
+  writeFileSync(join(cwd, "index/projects.json"), "{}");
+  writeFileSync(join(cwd, "index/Prelude.json"), JSON.stringify([original, promoted]));
+  const client = new Client({ name: "promotion-test", version: "1" });
+  t.after(() => client.close());
+  await client.connect(new StdioClientTransport({ command: process.execPath,
+    args: ["--import", "tsx", "mcp/server.mts"], cwd }));
+  async function call(name: string, args: object) {
+    return CallToolResultSchema.parse(await client.callTool({ name, arguments: { ...args } })).structuredContent!;
+  }
+  const guide = await call("how_to_import", { id: original.id });
+  assert.equal(guide.import, promoted.import);
+  assert.equal(guide.home, "registry");
+  assert.deepEqual((await call("lemma", { id: original.id })).sources, sources);
+  const hits = await call("find_lemma", { statement: original.statement, names: original.names });
+  assert.ok(Array.isArray(hits.cards));
+  assert.deepEqual(hits.cards.map(c => c.id), [promoted.id]);
 });
