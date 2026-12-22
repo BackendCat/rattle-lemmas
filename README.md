@@ -9,19 +9,21 @@ Before you prove a helper lemma for a [Rattle](https://github.com/anthropics/rat
 contract, ask whether someone already did.
 
 Rattle proves contracts in AnTT, and AnTT tactics do no induction, so list and
-arithmetic facts get proved by hand, over and over. We read 1,373 public Rattle
-repositories and found 292 statements that at least two different owners each
-proved with their own proof. Most of that work was not needed:
+arithmetic facts get proved by hand, over and over. The 2026-12-21 harvest
+covered 1,373 public repositories and found 292 statement families with at
+least two owner handles and two distinct normalized proof hashes. These
+checks do not establish independent authorship.
 
 | Harvest outcome | Statements | What it means |
 |---|---:|---|
 | `tactic` | 99 | No lemma needed: the default `grind` closes it as stated |
 | `upstream` | 109 | Already in the pinned Rattle libraries: 8 as a public lemma, 86 in one step from one, 15 only as a hidden lemma |
 | `registry` | 47 | In this repository: 29 checked copies, 15 one-step uses of them, 3 direct |
-| `link-only` | 37 | Proved elsewhere under terms we cannot copy; listed in [data/queue.json](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/data/queue.json) |
+| `link-only` | 37 | Only source links are available in the [snapshot queue](https://github.com/BackendCat/rattle-lemmas/blob/ea721251efc6b900022488c31038d74ede94690b/data/queue.json) |
 
-The counts come from [data/harvest-summary.json](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/data/harvest-summary.json);
-`npx tsx tools/numbers.mts` reconciles them with the tracked data.
+The table uses the [2026-12-21 summary](https://github.com/BackendCat/rattle-lemmas/blob/ea721251efc6b900022488c31038d74ede94690b/data/harvest-summary.json).
+Weekly proposals update the queue and summary separately from this snapshot.
+In a checkout, `npx tsx tools/numbers.mts` reconciles the current counts.
 
 This repository turns that into a tool: a search index over the pinned
 upstream libraries, the ecosystem and a small checked library, a CLI and an
@@ -124,15 +126,17 @@ standalone AnTT project ([Registry imports](https://github.com/BackendCat/rattle
   axioms. `npm run ci` re-checks all of them without a cache and fails if the
   rebuilt index differs from the committed one.
 - A statement is never weakened to make it check.
-- Search is measured on a frozen set of 89 real lemmas that a second owner
-  re-proved: the right answer is in the top five for 87 (68 at rank one), the
-  same when the queries are rewritten in ASCII. Replaying the 229 statements
-  from the last harvest finds all of them in the top five.
+- On 89 frozen queries from second-owner repositories, the expected answer
+  ranks in the top five for 87 and first for 68, including with ASCII queries.
+  In a separate replay of 229 reviewed answers and promotions, the top five
+  contain the target card for 229 and the exact goal for 222. A declaration
+  can serve several goals.
   `npx tsx tools/eval.mts` reproduces these numbers.
 
 ## Keeping current
 
-`npm run harvest` finds Rattle repositories pushed since the last run through
+The local `npm run harvest` only reads GitHub. It finds repositories pushed
+since the last run through
 the GitHub API (`GITHUB_TOKEN` from the environment), within rate limits and at
 most two requests at a time, reads them from temporary shallow clones and
 groups the statements it finds against the pinned checkout. A local backlog
@@ -144,13 +148,12 @@ harvest never removes them.
 
 A [weekly workflow](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/.github/workflows/harvest.yml) runs the same harvest on
 GitHub Actions and opens or updates one pull request, "Update the harvest
-queue", when the queue changes. Promoting a new family into the registry stays
+queue", when the queue or backlog changes. Promoting a new family into the registry stays
 a manual, reviewed step.
 
 `npm run promote -- <family>` copies a permissively licensed proof with its
 author line and licence notice into `src/`, and keeps it only if the checker
-accepts it. Promotion is a reviewed, manual step. The harvester only reads from
-GitHub; it never opens issues, pull requests or comments.
+accepts it.
 
 ## Limits
 
