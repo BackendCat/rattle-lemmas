@@ -2,7 +2,7 @@ import { record } from "./results.mts";
 // One file per card. Each alias uses just the public name as its proof.
 // A few private type dependencies require the original lexical scope.
 import { execFileSync, spawnSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { prepareSpecs } from "./setup.mts";
@@ -161,7 +161,10 @@ function localAliases(dir: string, projects: Inventory["projects"], local: Set<U
       console.log(card.id, "`" + missing + "` is not in scope. Checking in a copy of " + card.module);
       return alias(card.statement, "probe" + index, card.name);
     });
-    writeFileSync(file, source + "\n" + probes.join("\n"));
+    // Replace the entry itself even if a recursive project copy preserved
+    // a symlink to a third-party source.
+    writeFileSync(file + ".probe", source + "\n" + probes.join("\n"), { flag: "wx" });
+    renameSync(file + ".probe", file);
     const output = execFileSync(join(checkout, "antt/target/release/antt"), ["report", "--no-cache", file],
       { encoding: "utf8", maxBuffer: 128 << 20 });
     const report: { verdict: string; trust: { assumed: string[]; on_trust: string[] }; declarations: {
