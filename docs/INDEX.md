@@ -234,9 +234,12 @@ the same revision no longer qualifies with
 Review the nonempty `extractionChange` explanation in the retirement record.
 This exception still requires a complete scan with no surviving witnesses.
 
-The queue, reviewed answers and extra locations stay intact.
-CLI and MCP hide retired proof lines and
-unresolved family cards. Independent declarations remain available.
+Maintainer validation rejects future retirement dates. The CLI and MCP
+validate the reviewed snapshot without consulting the consumer's clock.
+The scan cursor must still be at or before retirement.
+The queue, reviewed answers and extra locations stay intact. CLI and MCP
+hide retired proof lines and unresolved family cards. Independent
+declarations remain available.
 Restart a running MCP server after a retirement or revival.
 One witness can lift retirement after a successful read in a later local
 or weekly run. The collector schedules cached matches for confirmation

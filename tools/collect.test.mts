@@ -423,6 +423,36 @@ test("invalid timestamps never replace a valid checkpoint or seed an unreadable 
   assert.equal(readFileSync(cache, "utf8"), before);
 });
 
+test("a slow clock blocks future retirement reviews but still loads the snapshot in CLI and MCP", async t => {
+  const cwd = fixture(t, letters);
+  const path = join(cwd, "data/review-retirements.json");
+  const entry = retirement(letters);
+  entry.date = "2026-12-22T10:16:28Z";
+  entry.scan.through = "2026-12-21T18:25:37Z";
+  writeFileSync(path, JSON.stringify([entry]));
+  writeFileSync(join(cwd, "clock.mjs"), 'Date.now = () => Date.parse("2026-12-22T10:16:27Z");');
+  const args = ["--import", "tsx", "--import", "./clock.mjs"];
+  const run = (...command: string[]) => spawnSync(process.execPath, [...args, ...command], { cwd, encoding: "utf8" });
+  assert.notEqual(run("tools/numbers.mts", "--refresh").status, 0);
+  const find = () => run("tools/cli.mts", "find", "--names", "length,take");
+  const hits = find();
+  assert.equal(hits.status, 0, hits.stderr);
+  assert.equal(JSON.parse(hits.stdout)[0].id, "native.List.take-length");
+  const id = "tactic.some-letters";
+  const hidden = run("tools/find.mts", "--name", id);
+  assert.equal(hidden.status, 0, hidden.stderr);
+  assert.deepEqual(JSON.parse(hidden.stdout).cards, []);
+
+  const client = new Client({ name: "snapshot-test", version: "1" });
+  t.after(() => client.close());
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: [...args, "tools/cli.mts", "mcp"], cwd }));
+  assert.equal((await client.callTool({ name: "lemma", arguments: { id } })).isError, true);
+  assert.ok(!(await client.callTool({ name: "lemma", arguments: { id: "native.List.take-length" } })).isError);
+
+  writeFileSync(path, JSON.stringify([{ ...entry, date: "2026-12-20T00:00:00Z" }]));
+  assert.notEqual(find().status, 0, "consumers still reject a cursor later than retirement");
+});
+
 test("MCP hides retired ids and nested applications while keeping their declarations", async t => {
   const cwd = fixture(t);
   const application = reviewedAnswers().find(row => row.answer?.target)!;

@@ -1,7 +1,8 @@
 import { join } from "node:path";
 import { fingerprint, tokens, type Application, type Lemma } from "./card.ts";
 import { readJson, root } from "./paths.mts";
-import { readRetirements } from "./review.mts";
+import { retirementSnapshot } from "./evidence.mts";
+import { retirementsPath } from "./review.mts";
 import { normalizeQuery, spelling } from "./spelling.mts";
 import { describe, shortName } from "./shape.mts";
 
@@ -26,7 +27,7 @@ function scanOrder(a: Lemma, b: Lemma): number {
 }
 
 export function readIndex(area?: string): Lemma[] {
-  const retired = new Set(readRetirements().map(r => r.fingerprint));
+  const retired = new Set(retirementSnapshot.parse(readJson(retirementsPath)).map(r => r.fingerprint));
   const cards = readAllCards(area);
   if (!retired.size) return cards;
   // Keep independent declarations available when a harvested proof retires.

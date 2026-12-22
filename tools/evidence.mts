@@ -23,9 +23,13 @@ export const retirement = z.strictObject({
   }),
 }).refine(({ date, scan }) => {
   const keys = Object.keys(scan.heads);
-  return scan.through <= date && Date.parse(date) <= Date.now() && keys.length > 0 &&
+  return scan.through <= date && keys.length > 0 &&
     keys.length <= scan.repositoriesSeen && keys.every(key => key === key.toLowerCase());
 }, "Invalid retirement scan");
 
 export type Retirement = z.infer<typeof retirement>;
-export const retirements = z.array(retirement);
+// Only maintainers compare dates with the local clock. A reviewed snapshot
+// must remain readable on a consumer with a slow or frozen clock.
+export const retirementSnapshot = z.array(retirement);
+export const retirements = z.array(retirement.refine(({ date }) => Date.parse(date) <= Date.now(),
+  "Future retirement date"));
