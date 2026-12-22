@@ -8,6 +8,8 @@ export const TEST_ID = {
   LEMMA_TITLE: "lemma-title",
   LEMMA_IMPORT: "lemma-import",
   LEMMA_SEQUENT: "lemma-sequent",
+  TOP_ROW: "top-row",
+  PROJECT_ROW: "project-row",
   CATALOG_ROW: "catalog-row",
   BROWSE_MODULE: "browse-module",
 } as const

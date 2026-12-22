@@ -1,4 +1,4 @@
-export { KIND_ORDER, LemmaKind } from "./types.ts"
+export { KIND_ORDER, LemmaKind, MIN_TOP_AUTHORS } from "./types.ts"
 export type {
   KindModules,
   Lemma,
@@ -6,7 +6,10 @@ export type {
   LemmaSummary,
   Manifest,
   ModuleList,
+  Project,
+  ProjectSummary,
   SearchResult,
+  TopLemma,
 } from "./types.ts"
 export { Topic, topicOf } from "./topic.ts"
 export {
@@ -34,5 +37,8 @@ export {
   readLemma,
   readManifest,
   readModule,
+  readProject,
+  readProjects,
+  readTop,
 } from "./read-data.ts"
 export { followUp, normalizeQuery } from "../package.ts"

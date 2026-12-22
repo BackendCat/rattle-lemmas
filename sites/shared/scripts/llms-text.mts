@@ -16,7 +16,13 @@ const KIND_USE: Record<LemmaKind, string> = {
   "link-only": "Proved in public projects. Read the sources.",
 }
 
-export function llmsText({ version, rattle, kinds, kindBytes }: Manifest) {
+export function llmsText({
+  version,
+  rattle,
+  kinds,
+  kindBytes,
+  projects,
+}: Manifest) {
   const lemmas = KIND_ORDER.reduce((sum, kind) => sum + kinds[kind], 0)
   return `# rattle-lemmas
 
@@ -40,6 +46,8 @@ ${KIND_ORDER.map(
   (kind) =>
     `- [${kind}](${SITE_ORIGIN}/api/v1/kind/${kind}.jsonl): ${kinds[kind]} lemmas, ${megabytes(kindBytes[kind])}, one JSON object a line. ${KIND_USE[kind]}`
 ).join("\n")}
+- [Lemmas proved again by many people](${SITE_ORIGIN}/top/): what not to prove once more.
+- [Projects](${SITE_ORIGIN}/projects/): the ${projects} public repositories those proofs were found in.
 - [Counts](${SITE_ORIGIN}/api/v1/kinds.json): lemmas of each kind, package version, Rattle revision.
 - One lemma: ${SITE_ORIGIN}/api/v1/lemma/{slug}.json, the output of show --json. The page is lemma/{slug}/.
 - [Old ids](${SITE_ORIGIN}/redirects.json): old slug to new slug.

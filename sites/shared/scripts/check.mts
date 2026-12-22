@@ -67,6 +67,9 @@ const DESIGNS = [
         name: "browse-module",
         path: "/browse/rattle-lemmas/rattle_lemmas.Slice/",
       },
+      { name: "top", path: "/top/" },
+      { name: "projects", path: "/projects/" },
+      { name: "project", path: "/projects/jpg/roarproof/" },
       { name: "designs", path: "/designs/" },
       { name: "not-found", path: "/lemma/not.a.lemma/" },
     ] satisfies Screen[],
@@ -335,7 +338,39 @@ async function indexFailure({ name, base, failure }: Design) {
   await context.close()
 }
 
+// The menu of narrow screens by keyboard, and the filter of the projects.
+async function navigation() {
+  const page = await open({ viewport: { width: 360, height: 740 } })
+  await visit(page, "/browse/")
+  const menu = page.getByRole("button", { name: "Menu" })
+  const sections = page.getByRole("navigation", { name: "Main" })
+  checks["main: the header fits at 360"] = await page.evaluate(
+    () => document.documentElement.scrollWidth <= window.innerWidth
+  )
+  await menu.press("Enter")
+  await page.screenshot({ path: join(SHOTS, "main-menu-360-dark.png") })
+  await page.keyboard.press("Escape")
+  checks["main: Escape closes the menu"] = !(await sections.isVisible())
+  await menu.press("Enter")
+  await page.keyboard.press("Tab")
+  await page.keyboard.press("Tab")
+  await page.keyboard.press("Enter")
+  await page.waitForURL(`${SITE}/top/`, TIMEOUT)
+  checks["main: the menu works by keyboard and closes on a new page"] =
+    !(await sections.isVisible())
+
+  await visit(page, "/projects/")
+  await page.getByRole("textbox", { name: "Filter" }).fill("ROARPROOF")
+  checks["main: projects are filtered by name"] =
+    (await page.locator(byTestId(TEST_ID.PROJECT_ROW)).count()) === 1
+  await page.getByRole("link", { name: "roarproof" }).click()
+  await page.waitForURL(`${SITE}/projects/jpg/roarproof/`, TIMEOUT)
+  checks["main: a project opens from the list"] = true
+  await page.context().close()
+}
+
 async function mainOnly() {
+  await navigation()
   const context = await browser.newContext({ javaScriptEnabled: false })
   const page = await context.newPage()
   await page.goto(`${SITE}/lemma/${LEMMAS.library}/`)

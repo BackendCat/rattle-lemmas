@@ -30,6 +30,7 @@ import { INDEX_PATH } from "../src/search/index-file.ts"
 import type { IndexHeader } from "../src/search/index-file.ts"
 import { llmsText } from "./llms-text.mts"
 import { DATA, REPOSITORY } from "./paths.mts"
+import { repeatedProofs } from "./repeated-proofs.mts"
 import { sitemap } from "./sitemap.mts"
 
 const INDEX_WARNING_BYTES = 4 * 1024 * 1024
@@ -44,10 +45,22 @@ writeIndex(cards)
 const lemmas = cards.filter(isListed).map(summarize)
 const browse = KIND_ORDER.map((kind) => writeModules(kind, lemmas))
 write("data/browse.json", browse)
+const { top, projects } = repeatedProofs(cards)
+write("data/top.json", top)
+write(
+  "data/projects.json",
+  projects.map(({ repo, licences, lemmas: { length: count } }) => ({
+    repo,
+    licences,
+    count,
+  }))
+)
+for (const project of projects)
+  write(`data/projects/${project.repo}.json`, project)
 const manifest = buildManifest(cards, lemmas)
 write("data/manifest.json", manifest)
 writeFileSync(join(DATA, "llms.txt"), llmsText(manifest))
-writeFileSync(join(DATA, "sitemap.xml"), sitemap(lemmas, browse))
+writeFileSync(join(DATA, "sitemap.xml"), sitemap(lemmas, browse, projects))
 
 const seconds = ((performance.now() - started) / 1000).toFixed(1)
 console.log(
@@ -115,6 +128,7 @@ function buildManifest(records: IndexCard[], all: LemmaSummary[]): Manifest {
     records: records.length,
     checked: all.filter(({ checked }) => checked).length,
     families,
+    projects: projects.length,
     scan: {
       through: scan.through,
       repositoriesSeen: scan.repositoriesSeen,

@@ -1,5 +1,13 @@
 import { DATA_DIRECTORY } from "../config/index.ts"
-import type { KindModules, Lemma, Manifest, ModuleList } from "./types.ts"
+import type {
+  KindModules,
+  Lemma,
+  Manifest,
+  ModuleList,
+  Project,
+  ProjectSummary,
+  TopLemma,
+} from "./types.ts"
 
 export function readManifest() {
   return readRequired<Manifest>("data/manifest.json")
@@ -11,6 +19,18 @@ export function readBrowse() {
 
 export function readModule(kind: string, moduleSlug: string) {
   return readJson<ModuleList>(`data/browse/${kind}/${moduleSlug}.json`)
+}
+
+export function readTop() {
+  return readRequired<TopLemma[]>("data/top.json")
+}
+
+export function readProjects() {
+  return readRequired<ProjectSummary[]>("data/projects.json")
+}
+
+export function readProject(repo: string) {
+  return readJson<Project>(`data/projects/${repo}.json`)
 }
 
 export function lemmaJsonPath(slug: string) {

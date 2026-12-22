@@ -46,6 +46,30 @@ export type ModuleList = {
   items: LemmaSummary[]
 }
 
+// A list of what everybody proves again starts here.
+export const MIN_TOP_AUTHORS = 5
+
+export type TopLemma = LemmaSummary & {
+  moduleParameters?: string
+  // The lemma that `paste` belongs to, when this one cannot be imported.
+  instead?: string
+}
+
+export type ProjectSummary = {
+  // owner/name on GitHub.
+  repo: string
+  licences: string[]
+  count: number
+}
+
+export type ProjectLemma = LemmaSummary & { places: LemmaSource[] }
+
+export type Project = {
+  repo: string
+  licences: string[]
+  lemmas: ProjectLemma[]
+}
+
 export type Manifest = {
   version: string
   rattle: string
@@ -55,6 +79,8 @@ export type Manifest = {
   records: number
   checked: number
   families: number
+  // Public repositories with a proof of a listed lemma.
+  projects: number
   scan: { through: string; repositoriesSeen: number; pending: number }
   // Bytes as downloaded: the search index is compressed, the listings are not.
   indexBytes: number
