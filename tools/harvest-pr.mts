@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { readRetirements, type Retirement } from "./review.mts";
 import { readJson, root } from "./paths.mts";
 
 const path = "data/harvest-summary.json";
@@ -23,7 +24,25 @@ function additions(file: string) {
 }
 const added = additions("data/queue.json");
 const extra = additions("data/harvest-witnesses.json");
-if (!(added || extra) || families - previous.families !== added) throw new Error("Expected only additions");
+const before: Retirement[] = JSON.parse(committed("data/review-retirements.json"));
+const after = readRetirements();
+const active = new Set(after.map(row => row.fingerprint));
+if (JSON.stringify(before.filter(r => active.has(r.fingerprint))) !== JSON.stringify(after)) {
+  throw new Error("Changed retirements beyond revival");
+}
+const revived = before.filter(r => !active.has(r.fingerprint));
+if (revived.length) {
+  const file = join(root, ".cache/harvest-review.json");
+  const evidence = existsSync(file) ? readJson<{ fingerprint: string }[]>(file) : [];
+  for (const { fingerprint } of revived) {
+    if (!/^[a-f0-9]{64}$/.test(fingerprint) || !evidence.some(e => e.fingerprint === fingerprint)) {
+      throw new Error("Missing revival evidence");
+    }
+  }
+}
+if (!(added || extra || revived.length) || families - previous.families !== added) {
+  throw new Error("Expected only additions or revivals");
+}
 const { GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID, GITHUB_RUN_ATTEMPT } = process.env;
 const review = process.env.REVIEW_URL;
 if (!review) throw new Error("Missing review artifact URL");
@@ -37,6 +56,7 @@ console.log(`| Harvest | Count |
 | Unread repositories | ${scan.pending} |
 | Net families added relative to main | ${added} |
 | Additional locations for existing families | ${extra} |
+| Revived families | ${revived.length} |
 | Baseline or family matches | ${outcomes.known} |
 | Families with status \`new\` | ${outcomes.new} |
 
@@ -45,8 +65,8 @@ A maintainer may need to approve the separate PR workflow.
 
 Review against [the registry guide](${repo}/blob/HEAD/docs/INDEX.md#keeping-the-registry-current).
 
-- [ ] Compare fingerprints, premises, conclusions and imports with existing hits.
-- [ ] Check [new locations, proof hashes and normalized lengths](${review}).
+${revived.map(r => "- [ ] Review revived family \x60" + r.fingerprint + "\x60 against the returning witness.\n").join("")}- [ ] Compare fingerprints, premises, conclusions and imports with existing hits.
+- [ ] Check [witness locations, proof hashes and normalized lengths](${review}).
 - [ ] For new families verify two owners, distinct proofs and the shortest permitted copy in this scan.
 - [ ] Review additional locations separately. Keep existing rows and withheld text unchanged.
 - [ ] Leave promotion for a separate manual review of the proof, licence and notices.`);

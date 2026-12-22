@@ -86,6 +86,19 @@ test("review requires real additions and refuses a changed committed field", t =
   assert.match(body().stderr, /Expected only additions/);
   const queue = join(cwd, "data/queue.json");
   const rows = readJson<Queued[]>(queue);
+  const previous = join(cwd, "base/data/review-retirements.json");
+  const key = rows[0].fingerprint;
+  writeFileSync(previous, JSON.stringify([{ fingerprint: key }]));
+  assert.match(body().stderr, /Missing revival evidence/);
+  writeFileSync(join(cwd, ".cache/harvest-review.json"), JSON.stringify([{ fingerprint: key }]));
+  const revival = body();
+  assert.equal(revival.status, 0, revival.stderr);
+  assert.match(revival.stdout, new RegExp("Review revived family .*" + key));
+  writeFileSync(previous, "[]\n");
+  const retirements = join(cwd, "data/review-retirements.json");
+  writeFileSync(retirements, JSON.stringify([{ fingerprint: key }]));
+  assert.match(body().stderr, /Changed retirements/);
+  writeFileSync(retirements, "[]\n");
   const saved = join(cwd, "data/harvest-witnesses.json");
   writeFileSync(saved, JSON.stringify([...readJson<unknown[]>(saved), { fingerprint: rows[0].fingerprint,
     source: { ...rows[0].source, repo: "new/repo" } }], null, 2) + "\n");

@@ -141,7 +141,9 @@ standalone AnTT project ([Registry imports](https://github.com/BackendCat/rattle
 The local `npm run harvest` reads GitHub using `GITHUB_TOKEN`. It scans
 temporary shallow clones and keeps a local backlog for later batches.
 [The registry guide](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/docs/INDEX.md#keeping-the-registry-current)
-covers complete scans and explicit review of changes and removals.
+covers complete scans and review of changes and retirements. Retirement
+keeps the evidence and hides the answer from search and MCP. One returning
+witness restores it automatically.
 Reviewed recipes live in [data/answers.json](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/data/answers.json).
 
 The [weekly workflow](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/.github/workflows/harvest.yml)
@@ -149,7 +151,7 @@ starts fresh and reads up to 300 repositories. It proposes new families
 in `data/queue.json` and new source locations for existing families in
 `data/harvest-witnesses.json`. Existing rows stay byte-identical, including
 withheld text and owner counts. Unread repositories can be sampled again.
-Only additions trigger a proposal. An open harvest PR stays untouched until
+Additions and revivals trigger proposals. Each revival is flagged for review. An open harvest PR stays untouched until
 a maintainer merges or closes it.
 
 `npm run promote -- <family>` copies a permissively licensed proof with its

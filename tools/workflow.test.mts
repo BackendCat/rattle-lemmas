@@ -31,6 +31,9 @@ function write(env: Record<string, string | undefined>) {
 
 test("no cache, no checkpoint and no proposal for an empty data delta", () => {
   assert.match(harvest, /npm run harvest -- --weekly/);
+  assert.match(harvest, /git diff --name-only HEAD .*data\/review-retirements.json/);
+  assert.match(harvest, /proposal\/data\/review-retirements.json/);
+  assert.match(writer, /git add .*review-retirements/);
   assert.doesNotMatch(harvest, /checkpoint|actions\/cache|restore\.mts|harvest\.json/i);
   assert.match(harvest, /if: needs.scan.outputs.proposal != ''/);
   const gate = harvest.split("run: |\n")[1].split("\n      - name:")[0];

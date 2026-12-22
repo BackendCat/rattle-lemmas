@@ -21,18 +21,18 @@ jobs:
       - run: npm run harvest -- --weekly
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - name: Propose only additions
+      - name: Propose additions and revivals
         id: queue
         shell: bash
         run: |
-          changed=$(git diff --name-only HEAD -- data/queue.json data/harvest-witnesses.json)
+          changed=$(git diff --name-only HEAD -- data/queue.json data/harvest-witnesses.json data/review-retirements.json)
           if [[ -n "$changed" ]]; then
             npx tsx tools/numbers.mts --refresh
             npm run ci
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Check the changed paths
-        run: git diff --exit-code --stat HEAD -- . ':!data/queue.json' ':!data/harvest-witnesses.json' ':!data/harvest-summary.json'
+        run: git diff --exit-code --stat HEAD -- . ':!data/queue.json' ':!data/harvest-witnesses.json' ':!data/harvest-summary.json' ':!data/review-retirements.json'
       - name: Attach witness locations, proof digests and lengths
         id: evidence
         if: steps.queue.outputs.changed == 'true'
@@ -49,7 +49,7 @@ jobs:
         if: steps.queue.outputs.changed == 'true'
         run: |
           mkdir -p "$RUNNER_TEMP/proposal/data"
-          cp data/{queue,harvest-witnesses,harvest-summary}.json "$RUNNER_TEMP/proposal/data/"
+          cp data/{queue,harvest-witnesses,harvest-summary,review-retirements}.json "$RUNNER_TEMP/proposal/data/"
           npx tsx tools/harvest-pr.mts > "$RUNNER_TEMP/proposal/harvest.md"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         id: proposal
@@ -60,6 +60,7 @@ jobs:
             ${{ runner.temp }}/proposal/data/queue.json
             ${{ runner.temp }}/proposal/data/harvest-witnesses.json
             ${{ runner.temp }}/proposal/data/harvest-summary.json
+            ${{ runner.temp }}/proposal/data/review-retirements.json
             ${{ runner.temp }}/proposal/harvest.md
           if-no-files-found: error
   write:
@@ -97,8 +98,8 @@ jobs:
           check_base
           branch=harvest/queue-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT
           title="Update the harvest queue"
-          cp "$RUNNER_TEMP/proposal/data/"{queue,harvest-witnesses,harvest-summary}.json data/
-          git add -- data/{queue,harvest-witnesses,harvest-summary}.json
+          cp "$RUNNER_TEMP/proposal/data/"{queue,harvest-witnesses,harvest-summary,review-retirements}.json data/
+          git add -- data/{queue,harvest-witnesses,harvest-summary,review-retirements}.json
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "$title"
           git -c credential.helper='!gh auth git-credential' push --force-with-lease="refs/heads/$branch:" origin "HEAD:refs/heads/$branch"
           check_base

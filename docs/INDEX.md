@@ -167,6 +167,9 @@ GITHUB_TOKEN="$(gh auth token)" npm run harvest
 
 The first search starts at the date in [state.mts](../tools/state.mts).
 Later batches refresh the pushed window with a one-second boundary overlap.
+Fixed-list lookups always start at the original date. Missed lookups stay
+outstanding until read, including a 404 for a known witness. Run discovery
+again to retry them. A targeted read alone cannot clear a missed lookup.
 Each reads up to 300 repositories. Up to 30 places go to older pending
 reads, prioritizing fewer failures. After three failures a repository
 waits four weeks before automatic retry. Use
@@ -176,7 +179,7 @@ reasons, proof hashes, lengths and eligible statement text. Losing it
 restarts local discovery. Temporary shallow clones are discarded. The
 scanner never runs project scripts or hooks.
 
-Discovery adds families and witness locations. To change a row, repeat the
+Discovery adds families and witness locations and revives retired families. To change a row, repeat the
 local harvest until all reads finish, including all known witness paths.
 Check `.cache/missing-answers.json` and review the pinned sources. Run one
 of these commands with the full fingerprint.
@@ -184,13 +187,24 @@ of these commands with the full fingerprint.
 - `npm run harvest -- --review-update "$fingerprint"` replaces a live row
   with the full scan's current choice. Rows with reviewed recipes in
   `data/answers.json` stay pinned.
-- `npm run harvest -- --review-remove "$fingerprint"` removes a missing
-  family, any reviewed answer and its extra locations. Commit the
-  `data/review-removals.json` entry so discovery skips it in future.
+- `npm run harvest -- --review-retire "$fingerprint"` retires a family
+  only after complete discovery, no outstanding lookups or reads, and no
+  surviving witness, even a singleton. The old `--review-remove` spelling
+  performs the same retirement. A promoted declaration needs a separate
+  review and the command refuses it.
+
+Commit [the retirements](../data/review-retirements.json) with the date,
+reason, scan cursor and witness heads. The queue, reviewed answers and
+extra locations stay intact. CLI and MCP hide retired proof lines and
+unresolved family cards. Independent declarations remain available.
+A later local or weekly scan lifts retirement on even one witness,
+including one at a previously recorded location.
 
 Run `npx tsx tools/numbers.mts --refresh`, rebuild and review the diff.
+The summary lists retired fingerprints separately. Totals still count
+all retained rows.
 
-### Weekly additions
+### Weekly additions and revivals
 
 The read-only job runs `npm run harvest -- --weekly` on main. It starts
 with the versioned baseline and a fresh search from 2026-12-17. It saves
@@ -210,11 +224,12 @@ to [data/harvest-witnesses.json](../data/harvest-witnesses.json). Identity
 uses repository, revision, path and line. These observations never change
 the queue snapshot, including its witnesses, licence, text or owner count.
 
-Only additions trigger a count refresh and `npm run ci`. Before the writer
-receives the three JSON files and PR body, the renderer checks both append-only
-files against the original main revision. The checklist links a 90-day
+Additions and revivals trigger a count refresh and `npm run ci`. Before the
+writer receives the four JSON files and PR body, the renderer checks both
+append-only files against the original main revision. It allows retirement
+records to disappear only with evidence and lists each revival for review. The checklist links a 90-day
 artifact with locations, SHA-256 proof digests and normalized block lengths
-for the additions. No backlog-only PR is created.
+for additions and returning witnesses. No backlog-only PR is created.
 
 There is one outstanding review at a time. The writer leaves an open
 `harvest/queue` or `harvest/queue-<run>-<attempt>` PR untouched, even when
