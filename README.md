@@ -122,6 +122,11 @@ its licence allows; [docs/INDEX.md](docs/INDEX.md) lists what the local cache
 holds. Reviewed answers live in [data/answers.json](data/answers.json) and a
 harvest never removes them.
 
+A [weekly workflow](.github/workflows/harvest.yml) runs the same harvest on
+GitHub Actions and opens or updates one pull request, "Update the harvest
+queue", when the queue changes. Promoting a new family into the registry stays
+a manual, reviewed step.
+
 `npm run promote -- <family>` copies a permissively licensed proof with its
 author line and licence notice into `src/`, and keeps it only if the checker
 accepts it. Promotion is a reviewed, manual step. The harvester only reads from

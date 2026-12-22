@@ -167,6 +167,14 @@ The remainder, failed reads and per-head results persist in the ignored
 only a pending entry without advancing discovery. Only temporary shallow
 clones are used. Project scripts and hooks are never run.
 
+The weekly workflow `.github/workflows/harvest.yml` (also runnable by hand)
+does the same with the repository's `GITHUB_TOKEN`. It keeps the backlog in
+the Actions cache, runs `npm run ci`, and opens or updates the pull request
+on the `harvest/queue` branch when `data/queue.json` changes. A cold cache
+starts again from `initial()` and only adds to the committed queue. Approve
+the pull request's CI run by hand: runs started by `GITHUB_TOKEN` do not
+trigger other workflows.
+
 Temporary clones are discarded. The ignored cache keeps push times, skipped
 paths and reasons, proof hashes, lengths and eligible statement text. Removing
 it loses the backlog and per-head results. The committed queue and reviewed
