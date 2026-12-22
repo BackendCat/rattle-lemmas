@@ -1,3 +1,4 @@
+import { renamed } from "./renames.mts";
 import { reviewedAnswers } from "./review.mts";
 import { checkAnswers } from "./answer-project.mts";
 import type { Queued } from "./candidates.mts";
@@ -45,12 +46,21 @@ const moved = new Map([
   ["list.same_parts", "std.List.append_inj"],
 ]);
 
+function qualified(id: string) {
+  return id.startsWith("rattle_lemmas.") ? id : "rattle_lemmas." + id[0].toUpperCase() + id.slice(1);
+}
+
+export function reviewedId(id: string) {
+  const original = moved.get(id) ?? qualified(id);
+  return renamed(original)?.new ?? original;
+}
+
 const bridge = ["from native.List use from_ℕ-length", "from native.Bridge use to_ℕ-from_ℕ"];
 function currentRecipe(recipe: Recipe, lemma: Registry | Upstream) {
   const { target, imports, proof, name } = recipe;
-  if (!target || !moved.has(target)) return recipe;
-  const [area, old] = target.split(".");
-  const module = "rattle_lemmas." + area[0].toUpperCase() + area.slice(1);
+  if (!target || (!moved.has(target) && !renamed(qualified(target)))) return recipe;
+  const [, area, old] = qualified(target).split(".");
+  const module = "rattle_lemmas." + area;
   if (imports.at(-1) !== "from " + module + " use " + old || proof !== "grind (" + old + ")") {
     throw new Error("Unexpected historical proof for " + name);
   }
@@ -83,7 +93,7 @@ export function answerCard(row: Queued, targets: Map<string, Registry | Upstream
   };
   if (status === "tactic" && !target && !unfold && tactics.has(proof)) return { ...card, kind: status, mount };
   const kind = status === "registry" ? "rattle-lemmas" : "rattle";
-  const id = target && status === "registry" ? moved.get(target) ?? "rattle_lemmas." + target[0].toUpperCase() + target.slice(1) : target;
+  const id = target && status === "registry" ? reviewedId(target) : target;
   const lemma = id && targets.get(id);
   const current = lemma && currentRecipe(answer, lemma);
   if (!lemma || !lemma.imports || !current || (target !== "list.same_parts" &&
@@ -125,10 +135,12 @@ export function checkedAnswers(declarations: Upstream[], registry: Registry[], l
       const imports = recipe.imports;
       cards.push({ ...base, id: "tactic." + name, kind: "tactic", imports, mount: upstreamMounts(imports) });
     } else {
-      const lemma = targets.get(target);
+      const id = renamed(target)?.new ?? target;
+      const lemma = targets.get(id);
       if (!lemma?.imports) throw new Error("Missing replacement " + target);
       const goal = target === "std.List.append_inj" ? [...recipe.imports, ...bridge] : recipe.imports;
-      cards.push({ ...base, id: "answer." + fact.fingerprint, kind: lemma.kind, target,
+      cards.push({ ...base, id: "answer." + fact.fingerprint, kind: lemma.kind, target: id,
+        proof: proof.replace(target.split(".").at(-1)!, lemma.name),
         imports: [...goal, ...lemma.imports], publicRoute: lemma.publicRoute,
         mount: { ...upstreamMounts(goal), ...lemma.mount } });
     }

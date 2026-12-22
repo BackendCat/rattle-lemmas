@@ -1,3 +1,4 @@
+import { reviewedId } from "./answers.mts";
 import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Queued } from "./candidates.mts";
@@ -29,8 +30,9 @@ for (const { row, status, kind } of families) {
   }
   if (status === "known") {
     const link = cards.find(c => "witness" in c && c.fingerprint === fingerprint);
-    if ((!link && !reviewedBaseline.includes(fingerprint)) || family !== link?.id ||
-        target !== (link && "witness" in link ? link.library?.replace(/^rattle_lemmas\.([A-Z])/, (_, c) => c.toLowerCase()) ?? ("declaration" in link ? link.declaration : undefined) : undefined)) {
+    const expected = link && "witness" in link ? link.library ?? ("declaration" in link ? link.declaration : undefined) : undefined;
+    const actual = target && link && "witness" in link && link.library ? reviewedId(target) : target;
+    if ((!link && !reviewedBaseline.includes(fingerprint)) || family !== link?.id || actual !== expected) {
       throw new Error("Unresolved prior evidence " + fingerprint);
     }
     continue;
