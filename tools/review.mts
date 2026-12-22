@@ -1,5 +1,6 @@
 import { join } from "node:path";
-import type { Queued } from "./candidates.mts";
+import { isDeepStrictEqual } from "node:util";
+import type { Candidate, Queued } from "./candidates.mts";
 import { readJson, root } from "./paths.mts";
 import type { Source } from "./card.ts";
 import type { Scan } from "./corpus.mts";
@@ -65,4 +66,24 @@ export function checkProposal(previous: Queued[], next: Queued[], previousAnswer
   const lost = previous.filter(row => !keys.has(row.fingerprint) && !allowed.has(row.fingerprint));
   if (lost.length) throw new Error("Unexplained removals from open harvest PR: " +
     lost.map(row => row.fingerprint).join(", "));
+}
+
+export function reviewEvidence(prior: Queued[], rows: Queued[], candidates: Candidate[]) {
+  const main = new Map(prior.map(row => [row.fingerprint, row]));
+  const evidence = new Map(candidates.map(c => [c.fingerprint + location(c.source), c]));
+  return rows.filter(row => !isDeepStrictEqual(main.get(row.fingerprint), row)).map(row => {
+    const unavailable: Source[] = [];
+    const witnesses = [];
+    for (const { repo, path, line, commit, licence } of [row.source, ...row.witnesses]) {
+      const source = { repo, path, line, commit, licence };
+      const candidate = evidence.get(row.fingerprint + location(source));
+      if (!candidate) {
+        unavailable.push(source);
+        continue;
+      }
+      if (!/^[0-9a-f]{64}$/.test(candidate.proof)) throw new Error("Invalid proof digest");
+      witnesses.push({ source, proofSha256: candidate.proof, normalizedLength: candidate.length });
+    }
+    return { fingerprint: row.fingerprint, witnesses, unavailable };
+  });
 }

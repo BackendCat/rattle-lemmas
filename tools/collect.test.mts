@@ -33,6 +33,13 @@ test("a missing HEAD completes with pending reads while discovery errors stop th
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(readJson(join(cwd, ".cache/harvest-result.json")),
     { outcome: "partial", pending: 1, quarantined: 0 });
+  execFileSync(process.execPath, ["--import", "tsx", "tools/numbers.mts", "--refresh"], { cwd });
+  const body = execFileSync(process.execPath, ["--import", "tsx", "tools/harvest-pr.mts"], {
+    cwd, encoding: "utf8", env: { ...process.env, REVIEW_URL: "https://example.org/evidence",
+      GIT_DIR: execFileSync("git", ["rev-parse", "--absolute-git-dir"], { cwd: root, encoding: "utf8" }).trim() },
+  });
+  assert.match(body, /Partial scan.*1 pending/);
+  assert.match(body, /normalized lengths\]\(https:\/\/example.org\/evidence\)/);
   const fatal = run("yes");
   assert.notEqual(fatal.status, 0);
   assert.match(fatal.stderr, /GitHub HTTP 404/);

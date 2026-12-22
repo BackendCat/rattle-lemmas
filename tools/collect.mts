@@ -8,7 +8,7 @@ import { cloneAndScan, scanTree, type Scan } from "./corpus.mts";
 import { discover, github, ReadFailure, stamp, validateRepo, type Push } from "./github.mts";
 import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts";
 import { readIndex } from "./query.mts";
-import { answersPath, mergeHarvest, removalsPath, removeReviewed, reviewedAnswers } from "./review.mts";
+import { answersPath, mergeHarvest, removalsPath, removeReviewed, reviewEvidence, reviewedAnswers } from "./review.mts";
 import { failedRead, initial, record, reviewedBaseline, scanResult, schedule } from "./state.mts";
 
 const { values } = parseArgs({ options: {
@@ -140,6 +140,8 @@ const current = new Set(found.map(row => row.fingerprint));
 write(join(root, ".cache/missing-answers.json"), reviewed.filter(r => !current.has(r.fingerprint))
   .map(r => r.fingerprint), 2);
 write(queue, rows, 2);
+write(join(root, ".cache/harvest-review.json"),
+  reviewEvidence(prior, rows, Object.values(state.seen).flatMap(row => row.candidates)), 2);
 console.log({ seen: batch.length, changed: updated.length, unchanged, reused, cloned, failures: failures.length,
   pending: state.pending.length, files: updated.reduce((n, r) => n + r.files, 0),
   candidates: updated.reduce((n, r) => n + r.candidates.length, 0), families: rows.length });

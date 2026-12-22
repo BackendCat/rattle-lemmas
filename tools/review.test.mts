@@ -4,7 +4,7 @@ import { join } from "node:path";
 import type { Queued } from "./candidates.mts";
 import { readJson, root } from "./paths.mts";
 import { initial, record, schedule } from "./state.mts";
-import { checkProposal, mergeHarvest, removeReviewed, reviewedAnswers } from "./review.mts";
+import { checkProposal, mergeHarvest, removeReviewed, reviewEvidence, reviewedAnswers } from "./review.mts";
 
 const reviewed = reviewedAnswers();
 const prior = readJson<Queued[]>(join(root, "data/queue.json"));
@@ -74,4 +74,19 @@ test("an open proposal cannot lose a fingerprint without a matching reviewed rem
   assert.throws(() => checkProposal([a, b], [a], [b], [a.fingerprint]), /unexplained/i);
   assert.throws(() => checkProposal([a, b], [a], [], [b.fingerprint]), /unexplained/i);
   assert.doesNotThrow(() => checkProposal([a, b], [a], [b], [b.fingerprint]));
+});
+
+test("review evidence contains only changed families, locations, proof digests and normalized lengths", () => {
+  const [row, unchanged] = prior;
+  const candidates = [row.source, ...row.witnesses].map((source, i) => ({
+    source, fingerprint: row.fingerprint, proof: i.toString(16).padStart(64, "0"), length: i + 1, statement: "private",
+  }));
+  const evidence = reviewEvidence([unchanged], [unchanged, row], candidates);
+  assert.deepEqual(evidence, [{
+    fingerprint: row.fingerprint,
+    witnesses: candidates.map(c => ({ source: c.source, proofSha256: c.proof, normalizedLength: c.length })),
+    unavailable: [],
+  }]);
+  assert.deepEqual(reviewEvidence([], [row], candidates.slice(1))[0].unavailable, [row.source]);
+  assert.throws(() => reviewEvidence([], [row], [{ ...candidates[0], proof: "body" }]), /digest/);
 });
