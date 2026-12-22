@@ -443,10 +443,19 @@ review the queue and rebuild the index before running
 `npx tsx tools/numbers.mts --refresh` to update that snapshot. If there
 is no local scan, refreshing counts preserves the recorded scan details.
 
+Each committed queue row freezes the discovery record. To answer a family
+discovered as `new`, add the reviewed recipe with the same fingerprint to
+[data/answers.json](../data/answers.json) and rebuild the index. Leave the
+queue unchanged. Search uses the checked recipes and declarations in the
+index. The harvest log and summary use the reviewed outcome by fingerprint
+when present. A recipe supplies its `tactic`, `upstream` or `registry` status,
+and a promotion supplies `registry`. Each family can have only one review.
+Otherwise the discovery status still applies.
+
 The original family snapshot and the subsequent harvest queue cover
-different samples. Queue outcomes describe discovery. Some upstream
-matches are hidden and some registry answers apply a declaration to a
-different statement. The queue itself holds the new link-only references.
+different samples. Some upstream matches are hidden and some registry
+answers apply a declaration to a different statement. The queue itself
+holds the new link-only references.
 Two different handles and proof hashes do not establish independent authorship.
 
 ## Evaluation

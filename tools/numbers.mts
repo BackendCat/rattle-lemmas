@@ -2,6 +2,7 @@ import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Queued } from "./candidates.mts";
 import { promoted, readSnapshot } from "./index-ecosystem.mts";
+import { countOutcomes } from "./outcomes.mts";
 import { readJson, root } from "./paths.mts";
 import { readAllCards } from "./query.mts";
 import { checkLocations, checkRetirementHeads, readRetirements, reviewedAnswers, witnessesPath, type Witness } from "./review.mts";
@@ -11,19 +12,17 @@ const path = join(root, "data/harvest-summary.json");
 const refresh = process.argv.includes("--refresh");
 const rows = readJson<Queued[]>(join(root, "data/queue.json"));
 const cards = readAllCards();
-const reviewed = new Map(reviewedAnswers().map(row => [row.fingerprint, row.status]));
-const promotions = new Set(promoted().map(row => row.fingerprint));
-const outcomes = { tactic: 0, upstream: 0, registry: 0, "link-only": 0, new: 0, known: 0 };
+const answers = reviewedAnswers();
+const promotions = promoted();
+const { outcomes, families } = countOutcomes(rows, answers, promotions);
 const upstream = { applications: 0, public: 0, hidden: 0 };
 const registry = { applications: 0, promotions: 0, direct: 0 };
 const seen = new Set<string>();
-for (const { fingerprint, status: original, family, target } of rows) {
-  const status = promotions.has(fingerprint) ? "registry" : original;
+for (const { row, status, kind } of families) {
+  const { fingerprint, family, target } = row;
   if (seen.has(fingerprint)) throw new Error("Duplicate queue fingerprint");
   seen.add(fingerprint);
-  outcomes[status]++;
-  if (reviewed.has(fingerprint)) {
-    if (reviewed.get(fingerprint) !== status) throw new Error("Changed answer status");
+  if (kind === "answer") {
     if (status === "upstream") upstream.applications++;
     if (status === "registry") registry.applications++;
     continue;
@@ -40,12 +39,12 @@ for (const { fingerprint, status: original, family, target } of rows) {
   if (status === "upstream" && matches.some(c => c.home === "upstream")) upstream.public++;
   else if (status === "upstream" && matches.some(c => c.home === "upstream-hidden")) upstream.hidden++;
   else if (status === "registry" && matches.some(c => c.home === "registry")) {
-    if (promotions.has(fingerprint)) registry.promotions++;
+    if (kind === "promotion") registry.promotions++;
     else registry.direct++;
   } else if (status !== "link-only" && status !== "new") throw new Error("Unresolved family " + fingerprint);
 }
-if (reviewed.size !== outcomes.tactic + upstream.applications + registry.applications ||
-    registry.promotions !== promotions.size) throw new Error("Missing reviewed rows");
+if (answers.length !== outcomes.tactic + upstream.applications + registry.applications ||
+    registry.promotions !== promotions.length) throw new Error("Missing reviewed rows");
 
 const result = join(root, ".cache/harvest-result.json");
 const scan = refresh && existsSync(result) ? readJson(result) : readJson<{ scan: unknown }>(path).scan;
@@ -55,7 +54,7 @@ const retired = readRetirements().map(entry => {
   checkRetirementHeads(entry, rows, saved);
   return entry.fingerprint;
 });
-if (new Set(retired).size !== retired.length || retired.some(key => promotions.has(key))) {
+if (new Set(retired).size !== retired.length || promotions.some(row => retired.includes(row.fingerprint))) {
   throw new Error("Invalid retired family");
 }
 if (Object.values(outcomes).reduce((a, b) => a + b) !== rows.length ||

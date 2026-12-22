@@ -10,6 +10,7 @@ import { retirement } from "./evidence.mts";
 import { discover, github, stamp, validateRepo, type Push } from "./github.mts";
 import { checkout, readJson, root, upstream, verifyCheckout } from "./paths.mts";
 import { promoted } from "./index-ecosystem.mts";
+import { countOutcomes } from "./outcomes.mts";
 import { readAllCards } from "./query.mts";
 import { checkLocations, checkRetirementHeads, propose, readRetirements, retirementsPath, requireComplete,
   reviewedAnswers, witnessesPath, type Witness } from "./review.mts";
@@ -52,11 +53,12 @@ const candidates = () => Object.values(state.seen).flatMap(row => row.candidates
 const families = () => group(candidates(), cards, new Set(reviewedBaseline));
 
 const reviewed = reviewedAnswers();
+const promotions = promoted();
 const key = retire ?? values["review-update"];
 if (key !== undefined) {
   const row = prior.find(r => r.fingerprint === key);
   if (Object.keys(values).length !== 1 || !row) throw new Error("Review one exact queue fingerprint");
-  if (retire && promoted().some(r => r.fingerprint === key)) {
+  if (retire && promotions.some(r => r.fingerprint === key)) {
     throw new Error("Retiring a checked declaration needs a separate review");
   }
   if (retirements.some(r => r.fingerprint === key)) throw new Error("Family already retired");
@@ -184,6 +186,7 @@ if (!weekly) {
 }
 const proposal = propose(prior, saved, found, candidates(), retirements, confirmed);
 const { rows, witnesses, evidence } = proposal;
+const { outcomes } = countOutcomes(rows, reviewed, promotions);
 if (proposal.revived.length) {
   write(retirementsPath, proposal.retirements, 2);
   console.log("Revived families for review:", proposal.revived.join(", "));
@@ -194,9 +197,7 @@ write(join(root, ".cache/harvest-review.json"), evidence, 2);
 console.log({ seen: batch.length, changed: updated.length, unchanged, reused, cloned, failures: failures.length,
   pending: state.pending.length, files: updated.reduce((n, r) => n + r.files, 0),
   candidates: updated.reduce((n, r) => n + r.candidates.length, 0), families: rows.length });
-for (const status of ["new", "known", "upstream", "registry", "tactic", "link-only"]) {
-  console.log(status, rows.filter(row => row.status === status).length);
-}
+for (const [status, count] of Object.entries(outcomes)) console.log(status, count);
 for (const reason of new Set(updated.flatMap(row => row.skipped.map(file => file.reason)))) {
   console.log(reason, updated.flatMap(row => row.skipped).filter(file => file.reason === reason).length);
 }

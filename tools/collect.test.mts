@@ -8,6 +8,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
 import { answerCard, scratchModule } from "./answers.mts";
+import { promoted } from "./index-ecosystem.mts";
 import { readAllCards } from "./query.mts";
 import type { Queued } from "./candidates.mts";
 import { readJson, root } from "./paths.mts";
@@ -47,6 +48,61 @@ function fixture(t: TestContext, answer = tactic) {
   writeFileSync(join(cwd, "UPSTREAM"), execFileSync("git", ["rev-parse", "HEAD"], { cwd: root }));
   return cwd;
 }
+
+function runTool(cwd: string, ...args: string[]) {
+  return spawnSync(process.execPath, ["--import", "tsx", ...args], {
+    cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM: root, GITHUB_TOKEN: "fixture" },
+  });
+}
+
+for (const name of ["either", "at_shift", "get-or-of"]) {
+  test("a frozen new family can receive a checked answer for " + name, t => {
+    const answer = reviewedAnswers().find(row => row.answer?.name === name)!;
+    const cwd = fixture(t, answer);
+    const queue = join(cwd, "data/queue.json");
+    const discovery = readJson<Queued[]>(join(root, "data/queue.json"))
+      .find(row => row.fingerprint === answer.fingerprint)!;
+    const frozen = JSON.stringify([{ ...discovery, status: "new" }, declaration], null, 2) + "\n";
+    writeFileSync(queue, frozen);
+    const result = runTool(cwd, "tools/numbers.mts", "--refresh");
+    assert.equal(result.status, 0, result.stderr);
+    const { outcomes, upstream, registry } = JSON.parse(result.stdout);
+    assert.equal(outcomes.new, 0);
+    assert.equal(outcomes[answer.status], answer.status === "registry" ? 2 : 1);
+    assert.equal(upstream.applications, Number(answer.status === "upstream"));
+    assert.equal(registry.applications, Number(answer.status === "registry"));
+    assert.equal(registry.promotions, 1);
+    const search = runTool(cwd, "tools/find.mts", "--name", name);
+    assert.equal(search.status, 0, search.stderr);
+    const [hit] = JSON.parse(search.stdout);
+    assert.equal(hit.home, answer.status);
+    assert.equal((hit.application ?? hit).status, "accepted");
+    assert.equal((hit.application ?? hit).proof, answer.answer!.proof);
+    assert.equal(readFileSync(queue, "utf8"), frozen);
+  });
+}
+
+test("weekly harvest logs the summary outcomes for a promotion of a frozen new family", t => {
+  const cwd = fixture(t);
+  cpSync(join(root, "data"), join(cwd, "data"), { recursive: true });
+  const queue = join(cwd, "data/queue.json");
+  const rows = readJson<Queued[]>(queue);
+  const [first] = promoted();
+  rows.find(row => row.fingerprint === first.fingerprint)!.status = "new";
+  writeFileSync(queue, JSON.stringify(rows));
+  writeFileSync(join(cwd, "mock.mjs"), `
+    globalThis.fetch = async url => url.includes("search/") ?
+      Response.json({ items: [], total_count: 0, incomplete_results: false }) :
+      Response.json({ full_name: url.split("repos/")[1], private: false, pushed_at: "2026-12-16T00:00:00Z" });
+  `);
+  const weekly = runTool(cwd, "--import", "./mock.mjs", "tools/collect.mts", "--weekly");
+  assert.equal(weekly.status, 0, weekly.stderr);
+  const summary = runTool(cwd, "tools/numbers.mts", "--refresh");
+  assert.equal(summary.status, 0, summary.stderr);
+  for (const [status, count] of Object.entries(JSON.parse(summary.stdout).outcomes)) {
+    assert.match(weekly.stdout, new RegExp("^" + status + " " + count + "$", "m"));
+  }
+});
 
 test("a truncated reviewed baseline key stops local and weekly harvest before discovery", t => {
   const cwd = fixture(t);
