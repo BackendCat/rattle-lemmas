@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
-import { renamed } from "./renames.mts";
 import { answerCard, scratchModule, reviewedId } from "./answers.mts";
 import type { Queued } from "./candidates.mts";
 import { readJson, root } from "./paths.mts";
@@ -79,8 +78,7 @@ test("each replaced private statement finds its checked proof and names its subs
 
 test("new review targets use the qualified id while historical rows keep their original spelling", () => {
   const row = queue.find(r => r.answer?.target === "powers.pow256")!;
-  const old = "rattle_lemmas.Powers.pow256";
-  const id = renamed(old)?.new ?? old;
+  const id = index.find(c => c.kind === "rattle-lemmas" && c.family === "family.149")!.id;
   assert.equal(reviewedId("powers.pow256"), id);
   assert.equal(reviewedId(id), id);
   const { imports, proof } = answerCard(row, targets);

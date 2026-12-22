@@ -79,7 +79,7 @@ try {
   const goal = "(t : Bool) \u2192 (t \u2261 true) \u228e (t \u2261 false)";
   assert.equal(JSON.parse(run("find", "--json", goal)).results[0].match, "similar");
   assert.equal(spawnSync(bin, ["find", "--as", "name", "--", "--help"], { cwd }).status, 1);
-  for (const args of [["unknown"], ["setup"], ["setup", "missing"], ["find", "--limit"], ["show", "drop_take_swap"]]) {
+  for (const args of [["unknown"], ["setup"], ["setup", "missing"], ["find", "--limit"], ["show", "invalid.id"]]) {
     const run = spawnSync(bin, args, { cwd, encoding: "utf8" });
     assert.equal(run.status, 2, run.stderr);
     assert.doesNotMatch(run.stderr, /\bat |ERR_|node:|file:\/\//);

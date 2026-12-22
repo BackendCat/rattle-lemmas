@@ -7,7 +7,7 @@ import test, { type TestContext } from "node:test";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
-import { answerCard, scratchModule } from "./answers.mts";
+import { answerCard, reviewedId, scratchModule } from "./answers.mts";
 import { promoted } from "./index-ecosystem.mts";
 import { readAllCards } from "./query.mts";
 import { group, type Queued } from "./candidates.mts";
@@ -17,7 +17,8 @@ import { initial, record, reviewedBaseline } from "./state.mts";
 
 const tactic = reviewedAnswers().find(row => row.answer?.name === "either")!;
 const letters = reviewedAnswers().find(row => row.answer?.name === "some-letters")!;
-const promotion = readAllCards("Elem").find(card => card.id === "rattle_lemmas.Elem.get_elem?-drop")!;
+const dropped = reviewedId("elem.at_dropped");
+const promotion = readAllCards().find(card => card.id === dropped)!;
 const declaration: Queued = { fingerprint: promotion.fingerprint, statement: promotion.statement,
   source: promotion.sources[0], witnesses: [], proofs: ["a".repeat(64)], owners: 1, status: "new" };
 

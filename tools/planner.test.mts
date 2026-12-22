@@ -32,12 +32,14 @@ test("recognize pasted goals, overrides and definitions", () => {
 });
 
 test("empty results suggest a specific next query", () => {
+  const lookup = createSearch(cards.map(c => c.kind === "rattle-lemmas" && c.family === "family.51"
+    ? { ...c, name: "drop_take_swap" } : c));
   for (const [text, hint] of [
     ["drop-take-swap", /drop_take_swap/], ["lenght-reverse", /length-reverse/],
     ["drop_take_swp", /drop_take_swap/], ["+", /operator/i],
     ["frobnicate x = quux", /definition/i], ["does frobnicate commute with shuffle", /AnTT/],
   ] as const) {
-    const result = search(plan(text));
+    const result = lookup(plan(text));
     assert.deepEqual(result.results, []);
     assert.match(result.message!, hint);
   }
