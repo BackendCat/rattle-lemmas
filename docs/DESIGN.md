@@ -3,7 +3,7 @@
 The index answers two questions for an AnTT goal. Is there a reusable declaration?
 Can a short checked proof solve this particular statement? A declaration may
 serve many goals. Search returns it once, with the best matching application.
-The [index guide](INDEX.md) covers commands, mounts and maintenance.
+See [usage](USING.md) and [maintenance](MAINTAINING.md).
 
 ## Evidence and identity
 
@@ -39,12 +39,12 @@ The CLI and MCP server read those files offline. They share normalization,
 ranking and summaries. Exact fingerprints precede structural matches and
 lexical overlap. Operators contribute to structure. Only identifiers
 contribute to name overlap. Scores express ranking evidence, never proof
-validity. Weak suggestions stay separate from usable results.
+validity. Shared definitions alone are labelled `uses`.
 
 ## Evaluation
 
 The evaluator resolves each expected declaration by source location and name.
-Hidden targets require a checked registry copy with the same fingerprint.
+Hidden targets require a checked proof with the same fingerprint.
 It reports exact card identity and agreement on a public import separately.
 The second-owner holdout tests other witnesses of known families. Its ASCII
 variant applies one transliteration table to every statement.

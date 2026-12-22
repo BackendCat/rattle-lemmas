@@ -9,7 +9,7 @@ import { root } from "./paths.mts";
 import { checkReleasePins } from "./release-pins.mts";
 
 const workflow = readFileSync(join(root, ".github/workflows/release.yml"), "utf8");
-const guide = readFileSync(join(root, "docs/RELEASING.md"), "utf8");
+const guide = readFileSync(join(root, "docs/MAINTAINING.md"), "utf8");
 
 test("release pins external actions and builds checkers in a fresh target", () => {
   const setup = readFileSync(join(root, ".github/actions/setup/action.yml"), "utf8");
@@ -28,7 +28,7 @@ test("both release commands check the file digest before passing the same archiv
   const cwd = mkdtempSync(join(tmpdir(), "release-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const digest = createHash("sha256").update("tested").digest("hex");
-  for (const script of [workflow.split("run: |\n").at(-1)!, guide.split("```bash\n")[1].split("```")[0]]) {
+  for (const script of [workflow.split("run: |\n").at(-1)!, guide.split("### First version")[1].split("```bash\n")[1].split("```")[0]]) {
     for (const [bytes, expected, pass] of [["tested", digest, true], ["tampered", digest, false],
       ["tested", "", false], ["tested", digest + "  release.tgz", false]] as const) {
       writeFileSync(join(cwd, "release.tgz"), bytes);
@@ -51,7 +51,7 @@ test("manual bootstrap rejects an archive replaced during login", t => {
   const cwd = mkdtempSync(join(tmpdir(), "release-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   writeFileSync(join(cwd, "release.tgz"), "tested");
-  const script = guide.split("```bash\n")[1].split("```")[0];
+  const script = guide.split("### First version")[1].split("```bash\n")[1].split("```")[0];
   const result = spawnSync("bash", ["-ec", `
     npm() {
       echo "npm $1"
@@ -71,15 +71,19 @@ test("release examples and links follow the manifest without changing historical
   mkdirSync(join(cwd, "skill"));
   writeFileSync(join(cwd, "package.json"), JSON.stringify({ version: "0.1.1" }));
   const link = "https://github.com/BackendCat/rattle-lemmas/blob/";
-  const example = "npx -y rattle-lemmas@0.1.1 find length take";
-  const text = [example, link + "v0.1.1/docs/INDEX.md", link + "a".repeat(40) + "/data/queue.json"].join("\n");
+  mkdirSync(join(cwd, "docs"));
+  const install = join(cwd, "docs/USING.md");
+  writeFileSync(install, "npm install rattle-lemmas@0.1.1");
+  const text = "npx -y rattle-lemmas find length take\n" + link + "a".repeat(40) + "/data/queue.json";
   for (const file of ["README.md", "skill/SKILL.md"]) writeFileSync(join(cwd, file), text);
   checkReleasePins(cwd);
   for (const file of ["README.md", "skill/SKILL.md"]) {
-    for (const stale of [example.replace("0.1.1", "0.1.0"), link + "v0.1.0/docs/INDEX.md"]) {
+    for (const stale of ["npx -y rattle-lemmas@0.1.1 find length take", link + "v0.1.0/docs/USING.md"]) {
       writeFileSync(join(cwd, file), text + "\n" + stale);
       assert.throws(() => checkReleasePins(cwd), /must use/);
       writeFileSync(join(cwd, file), text);
     }
   }
+  writeFileSync(install, "npm install rattle-lemmas@0.1.0");
+  assert.throws(() => checkReleasePins(cwd), /must use/);
 });

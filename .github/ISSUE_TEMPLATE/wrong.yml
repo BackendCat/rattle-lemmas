@@ -1,0 +1,21 @@
+name: Wrong result
+description: Report an incorrect match, import, example or source.
+body:
+  - type: input
+    id: lemma
+    attributes:
+      label: Lemma id or search query
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package version and Rattle revision
+      description: Copy the output of rattle-lemmas --version.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened and what did you expect?
+      description: Include the smallest example and any checker message you can share.
+    validations:
+      required: true

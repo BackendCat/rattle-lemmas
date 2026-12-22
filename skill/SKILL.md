@@ -1,25 +1,15 @@
 ---
 name: rattle-lemmas
-description: Search for existing AnTT proofs and imports before writing a helper lemma for a Rattle spec, contract or open goal.
+description: Find an AnTT proof or import before writing a helper lemma in Rattle.
 license: MIT
 ---
 
-# Find a Rattle helper lemma
-
-Before you state and prove a helper lemma, query rattle-lemmas.
-
-Call MCP `find_lemma` with the AnTT goal as `statement`, a list of `names`
-it mentions, or a guessed lemma `name`. Without MCP, run
-`npx -y rattle-lemmas@0.1.0 find length take` or
-`npx tsx tools/find.mts --names length,take` in the rattle-lemmas checkout,
-substituting names from the goal. Use `--statement '...'` for a whole goal.
-
-Compare premises and definitions with `lemma(id)`. For `tactic`, use
-the `proof` line with the listed `imports`. For `upstream` or
-`registry`, follow `how_to_import(id)` or the CLI mount and import line.
-Check the proof in your project. Skip refused cards.
-
-For `upstream-hidden`, ask `how_to_import` for a checked registry copy or
-look for a public equivalent. For `upstream`, `accepted` means a checked
-proof imported this route. An `inferred` route comes from exports.
-If no hit fits or the only match is `link-only`, prove the helper locally.
+Search before proving a helper. Use Node 22 or newer.
+Run `npx -y rattle-lemmas find '(xs : List A) -> length (reverse xs) = length xs'`.
+For a name try `npx -y rattle-lemmas find drop_take_swap`.
+For definitions try `npx -y rattle-lemmas find length take`.
+Use `--as goal`, `--as name` or `--as uses` to correct a misread query.
+Run `npx -y rattle-lemmas show <id>` for setup, examples and sources.
+Compare premises and definitions. Follow `instead` for a private lemma.
+Paste a matching example or use the import. Check the proof in your project.
+If no result fits, try the definitions from the goal before proving it locally.

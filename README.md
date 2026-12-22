@@ -5,105 +5,47 @@
 [![Node >= 22](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](package.json)
 [![MCP server](https://img.shields.io/badge/MCP-server-8A2BE2.svg)](#for-agents)
 
-Before proving a helper lemma for a [Rattle](https://github.com/anthropics/rattle)
-contract, check whether someone has already proved it. AnTT tactics don't
-perform induction, so people often reprove list and arithmetic facts by hand.
+Has this Rattle lemma already been proved? Search by goal or name and get
+the import or proof to paste. The CLI and MCP server search the same local index.
 
-The CLI and MCP server search the Rattle libraries, this repository's
-checked lemmas (the registry) and proofs found in public projects. A result
-can give you an import, a proof line or a link to the source.
+3,611 lemmas to import from Rattle, 54 in this library and 216 checked example proofs.
 
-| [Summary date](docs/INDEX.md#harvest-counts) | Upstream lemmas | Ecosystem families | Checked registry lemmas | Checked proof lines |
-| --- | ---: | ---: | ---: | ---: |
-| [2026-12-21](data/harvest-summary.json) | 10,887 | 241 | 70 | 200 |
+## Try a search
 
-## Install
-
-With Node 22 or newer and npm, run either command from any directory.
-The package includes the index, so searches run offline after installation.
+With Node 22 or newer, run
 
 ```sh
-npx -y rattle-lemmas@0.1.0 find length take
-npx -y rattle-lemmas@0.1.0 mcp
+npx -y rattle-lemmas find '(a b : Bool) -> a && b = true -> b = true'
+npx -y rattle-lemmas find drop_take_swap
+npx -y rattle-lemmas find length reverse
+npx -y rattle-lemmas show rattle_lemmas.Slice.drop_take_swap
 ```
 
-The first command searches for lemmas about `length` and `take`. The second
-starts the [MCP server](#for-agents) over stdio.
+Compare the premises and definitions with your goal. The first command
+gives a complete example using `grind`. For an import, pass the id to
+`show` for project settings and sources. Run `antt check src` in your project.
 
-To contribute, run the tools from a checkout.
-
-```sh
-git clone https://github.com/BackendCat/rattle-lemmas.git
-cd rattle-lemmas
-npm ci
-npx tsx tools/find.mts length take
-```
-
-## Find a proof
-
-Search for the statement you need. You can type `->` for the arrow and
-`=` for equality.
-
-```sh
-npx -y rattle-lemmas@0.1.0 find --statement '(a b : Bool) -> a && b = true -> b = true'
-```
-
-The first result, `tactic.and-right`, suggests `grind`. Combine its
-`imports`, `statement`, `parameters` and `proof` in your AnTT module.
-In a standalone project, [mount `std` and enable `nat`](docs/INDEX.md#checked-proof-lines)
-for this use of `grind`.
-
-```antt
-from std.Bool use ◌&&◌, Bool, true
-from std.Path use ◌≡◌
-
-and-right : (a b : Bool) → a && b ≡ true → b ≡ true
-and-right a b hyp2 = grind
-```
-
-Compare the premises, conclusion and definitions with your goal, then run
-the checker in your project. If you only know the names involved, see
-[search options and result fields](docs/INDEX.md#search).
+[Copy one module or set up a project](docs/USING.md#standalone-antt) |
+[Use a Rattle crate](docs/USING.md#rattle-with-bazel) |
+[Read the JSON](docs/USING.md#results)
 
 ## For agents
 
-For clients that use `mcpServers`, add this entry to your MCP configuration.
-
-```json
-{
-  "mcpServers": {
-    "rattle-lemmas": {
-      "command": "npx",
-      "args": ["-y", "rattle-lemmas@0.1.0", "mcp"]
-    }
-  }
-}
+```sh
+claude mcp add rattle-lemmas -- npx -y rattle-lemmas mcp
 ```
 
-Use `find_lemma` to search, then pass a result's `id` to `lemma` for the full
-statement and sources or `how_to_import` for project setup.
-See [client setup](docs/INDEX.md#mcp-and-skill), [AGENTS.md](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/AGENTS.md)
-and the [Claude skill](skill/SKILL.md).
+Call `find_lemma` with `{"query":"length reverse"}`, then `show_lemma`
+with an id from the results. See the [client configuration](docs/USING.md#mcp)
+and [skill](skill/SKILL.md).
 
-## Limits
+## Help improve the library
 
-- The checker uses the Rattle revision in [UPSTREAM](UPSTREAM). AnTT and
-  Rattle need x86-64 Linux. Search only needs Node and the dependencies.
-- AnTT checked the registry lemmas and proof lines at that revision without
-  holes or axioms. An `inferred` import comes from the source exports.
-  A hidden lemma has no public upstream import.
-- Search ranks existing results. It can miss a proof or suggest a similar
-  statement with different assumptions.
+[Report a missing lemma or a wrong result](https://github.com/BackendCat/rattle-lemmas/issues/new/choose).
 
-## Guides
-
-- [Use a registry lemma in a Bazel crate](docs/USING.md). The example covers
-  a rule for every goal and a hint for one goal. Six modules have been
-  checked in a crate.
-- [Set up a standalone AnTT project](docs/INDEX.md#registry-imports).
-  The guide also covers [local npm installs](docs/INDEX.md#from-a-local-npm-install).
-- [Rebuild the index and review new proofs](docs/INDEX.md#keeping-the-registry-current).
-- [Check search accuracy](docs/INDEX.md#evaluation).
+[Maintenance and releases](docs/MAINTAINING.md) |
+[Search evaluation](docs/MAINTAINING.md#evaluation) |
+[Compatibility](docs/USING.md#compatibility)
 
 ## Licence and provenance
 

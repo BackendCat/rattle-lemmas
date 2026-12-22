@@ -1,8 +1,8 @@
 {
   "name": "rattle-lemmas",
   "version": "0.1.0",
-  "description": "Search Rattle and AnTT lemmas, checked proofs and import guides from the CLI or MCP.",
-  "keywords": ["rattle", "antt", "lemmas", "formal-verification", "mcp"],
+  "description": "Find out whether a Rattle or AnTT lemma is already proved, and get the import or proof to paste. CLI and MCP server.",
+  "keywords": ["rattle", "antt", "lemmas", "formal-verification", "theorem-proving", "proof-search", "mcp", "mcp-server"],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/BackendCat/rattle-lemmas.git"
@@ -29,6 +29,7 @@
     "LICENSE",
     "NOTICE",
     "docs/Apache-2.0.txt",
+    "docs/USING.md",
     "docs/MIT-notices.txt",
     "UPSTREAM"
   ],

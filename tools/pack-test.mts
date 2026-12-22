@@ -54,7 +54,7 @@ try {
 
   checkReleasePins(installed);
   assert.ok(!existsSync(join(installed, "dist/stale.mjs")), "stale build output in package");
-  for (const path of ["src", "skill", "docs/Apache-2.0.txt", "docs/MIT-notices.txt", "LICENSE", "NOTICE", "README.md"]) {
+  for (const path of ["src", "skill", "docs/Apache-2.0.txt", "docs/USING.md", "docs/MIT-notices.txt", "LICENSE", "NOTICE", "README.md"]) {
     const files = path === "src" || path === "skill" ? readdirSync(join(root, path), { recursive: true, withFileTypes: true })
       .filter(entry => entry.isFile()).map(entry => relative(root, join(entry.parentPath, entry.name))) : [path];
     for (const file of files) assert.deepEqual(readFileSync(join(installed, file)), readFileSync(join(root, file)));
@@ -101,7 +101,7 @@ try {
   assert.ok(steps[1].includes(upstream));
   symlinkSync(checkout, join(cwd, "rattle"), "dir");
   assert.equal(steps[2], 'npx rattle-lemmas setup rattle');
-  execFileSync("sh", ["-c", steps[2]], { cwd, env: { ...process.env, RATTLE_CORE: undefined } });
+  execFileSync("sh", ["-c", steps[2]], { cwd });
   const { mounts } = guide.project as { mounts: Record<string, string> };
   assert.equal(mounts.rattle_lemmas, "node_modules/rattle-lemmas");
   for (const mount of Object.values(mounts)) assert.ok(existsSync(join(cwd, mount)), mount);

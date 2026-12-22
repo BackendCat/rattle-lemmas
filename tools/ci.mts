@@ -32,10 +32,10 @@ assert.deepEqual(summary, readJson(join(root, "data/harvest-summary.json")));
 const failed = auditConsumers(inventory, families);
 if (failed.length) throw new Error("Unusable public imports: " + failed.map(c => c.id).join(", "));
 const areas = readJson<string[]>(join(root, "index/areas.json"));
-const expected = new Set(["areas.json", "projects.json", "LEMMAS.md", ...areas.map(area => area + ".json")]);
+const expected = new Set(["areas.json", "counts.json", "projects.json", "LEMMAS.md", ...areas.map(area => area + ".json")]);
 for (const name of readdirSync(join(root, "index"))) {
   if (!expected.has(name)) throw new Error("Stale index file: " + name);
 }
-run("git", ["diff", "--exit-code", "--stat", "HEAD", "--", "index"]);
+run("git", ["diff", "--exit-code", "--stat", "HEAD", "--", "index", "README.md"]);
 const untracked = execFileSync("git", ["ls-files", "--others", "--", "index"], { cwd: root, encoding: "utf8" });
 if (untracked) throw new Error("Untracked index files: " + untracked);

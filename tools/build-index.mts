@@ -1,3 +1,4 @@
+import { writeCounts } from "./counts.mts";
 import { setupLibrary } from "./setup.mts";
 import { checkedAnswers } from "./answers.mts";
 import { indexRegistry } from "./registry.mts";
@@ -13,3 +14,4 @@ export const families = indexEcosystem(declarations);
 const registry = indexRegistry(declarations, families);
 const answers = checkedAnswers(declarations, registry);
 writeIndex(declarations, projects, families, registry, answers);
+writeCounts();

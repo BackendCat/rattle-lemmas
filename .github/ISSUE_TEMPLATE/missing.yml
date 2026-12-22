@@ -1,0 +1,19 @@
+name: Missing lemma
+description: Suggest a goal or a proof that search should find.
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to prove?
+      description: Include the AnTT statement, imports and definitions if available.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: search
+    attributes:
+      label: Which query did you try?
+  - type: input
+    id: source
+    attributes:
+      label: Link to an existing proof, if known

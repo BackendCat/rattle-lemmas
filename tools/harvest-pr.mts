@@ -62,7 +62,7 @@ console.log(`| Harvest | Count |
 [The harvest run](${run}) passed \`npm run ci\` on these changes, including the installed package test.
 A maintainer may need to approve the separate PR workflow.
 
-Review against [the registry guide](${repo}/blob/HEAD/docs/INDEX.md#keeping-the-registry-current).
+Review against [the maintenance guide](${repo}/blob/HEAD/docs/MAINTAINING.md#keeping-the-library-current).
 
 ${revived.map(r => "- [ ] Review revived family \x60" + r.fingerprint + "\x60 against the returning witness.\n").join("")}- [ ] Compare fingerprints, premises, conclusions and imports with existing hits.
 - [ ] Check [witness locations, proof hashes and normalized lengths](${review}).

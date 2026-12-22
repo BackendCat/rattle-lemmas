@@ -1,4 +1,175 @@
-# Using a registry lemma in a Rattle crate
+# Using rattle-lemmas
+
+[Search](#search) | [Results](#results) | [MCP](#mcp) |
+[Standalone AnTT](#standalone-antt) | [Rattle with Bazel](#rattle-with-bazel) |
+[Compatibility](#compatibility)
+
+## Search
+
+Use Node 22 or newer. From a project with the package installed, try
+
+```sh
+npx rattle-lemmas find '(a b : Bool) -> a && b = true -> b = true'
+npx rattle-lemmas find length-reverse
+npx rattle-lemmas find length take
+npx rattle-lemmas show native.List.length-reverse
+```
+
+Include the types and premises when you know them. Quote shell operators.
+ASCII arrows and equality work. The first line of output tells you how
+`find` read the query. Use `--as goal`, `--as name` or `--as uses` to
+override that choice. For a goal with no result, try the definitions it
+uses. A partial match can mention only one of them.
+
+Use `--json` with `find` or `show` in scripts. Output is the same in a pipe
+and a terminal. Exit 0 means success, 1 means nothing found, 2 means
+wrong input and 3 means the command could not run. Use `--help` for the
+command list and `--version` for the package and Rattle revision.
+
+## Results
+
+Both JSON commands include the package `version` and the Rattle commit
+`rattle`. Search returns `readAs` and up to five `results` in order. A miss
+has an empty array and a `message`. Each result gives its `id`, `name`,
+`kind`, `statement`, `match`, `checked`, `imports` and `examples`.
+
+| Kind | How to use it |
+| --- | --- |
+| `tactic` | Paste the complete example, including its imports. |
+| `rattle` | Use the public Rattle import, even when it re-exports the definition. |
+| `rattle-lemmas` | Copy a module or mount the library as described below. |
+| `rattle-private` | There is no public import. If present, `instead` gives the replacement id and imports. Run `show` on that id for examples. |
+| `link-only` | Consult the sources. If the licence restricts reproduction, the statement is `null`. |
+
+`checked` means AnTT ran this import or proof here at the stated Rattle
+revision. Rattle proves its own public lemmas. An import marked
+"import not tried here" has no local example exercising it.
+
+A `match` of `same` means the goal text matches after normalization,
+`similar` indicates a related structure, `name` is a name search and
+`uses` indicates shared definitions. Check the premises, argument order
+and definitions. For example, `native.List.length` and `std.List.length`
+use different natural numbers. The selected example may specialize a
+more general statement.
+
+Pass the exact id to `show`. It returns the lemma, all examples,
+`uses` (qualified definitions), `sources`, a `project` block to merge into
+`antt-project.json` and ordered `steps`. Run the steps from the directory
+containing that file. Paths are relative to it. Skip the clone if you
+already have that revision at `rattle/`. For another location, change
+the paths and the argument to `setup`. Review any project axioms.
+
+## MCP
+
+Start a stdio server with `npx -y rattle-lemmas mcp`. For clients using
+a JSON configuration, add
+
+```json
+{
+  "mcpServers": {
+    "rattle-lemmas": {
+      "command": "npx",
+      "args": ["-y", "rattle-lemmas", "mcp"]
+    }
+  }
+}
+```
+
+| Tool | Input | Output |
+| --- | --- | --- |
+| `find_lemma` | `{"query":"length take","as":"uses"}` | Same as `find --json`. Omit `as` for automatic interpretation. |
+| `show_lemma` | `{"id":"native.List.take-length"}` | Same as `show --json`. |
+
+A miss is an ordinary response. Wrong input returns `isError`.
+The query limit is 4096 characters and 64 nested brackets.
+The [optional skill](../skill/SKILL.md) also works with the CLI alone.
+
+## Standalone AnTT
+
+### Copy one module
+
+In a project with `std`, `native` and the `nat` extension, copy
+[Slice.antt](../src/Slice.antt) into `src/`. If the project is named
+`app`, put these lines in `src/Lib.antt` before your declarations.
+
+```antt
+pub mod Slice
+from app.Slice use drop_take_swap
+```
+
+Run `antt check src`. The same approach works for `Elem`, `Lookup` and
+`Powers`. Keep the credits, [notice](../NOTICE), [Apache licence](Apache-2.0.txt)
+and applicable [MIT notices](MIT-notices.txt). These modules need no
+package mount or setup. For `Bits`, `Decimal`, `Endian`, `List` and `Nat`
+use the full library with its bundled core definitions.
+
+### Use the package
+
+Start in the project root. With Git supporting `clone --revision`, run
+
+```sh
+npm install rattle-lemmas@0.1.0
+git clone --depth 1 --revision "$(cat node_modules/rattle-lemmas/UPSTREAM)" --no-tags https://github.com/anthropics/rattle.git rattle
+npx rattle-lemmas setup rattle
+```
+
+Merge the printed mounts and extensions, preserving your project name
+and other settings. Repeat setup after reinstalling. To build the checker
+from the same revision, see the [toolchain instructions](https://github.com/BackendCat/rattle-lemmas/blob/HEAD/docs/MAINTAINING.md#pinned-checkout).
+For a proof using only a public Rattle import or a tactic, use the
+smaller project and steps returned by `show`.
+
+For example, this consumer checks after setup.
+
+```antt
+from rattle_lemmas.Slice use drop_take_swap
+from native.List use drop, take
+from Prim.Native.Nat use ℕ, ◌+◌
+from std.List use List
+from std.Path use ◌≡◌
+
+window : {A : Type 0} → (a b : ℕ) → (xs : List A) → drop a (take (a + b) xs) ≡ take b (drop a xs)
+window a b xs = drop_take_swap a b xs
+```
+
+Add the imports before existing declarations. Run `antt check src` in
+the consuming project.
+
+### Core definitions and generated projects
+
+Use `use rattle_lemmas.Vendor.Rattle` before core imports to refer to the
+bundled definitions. `use rattle_lemmas.Vendor.RattleGenerated` opens the
+bundled Prelude. For Rattle specifications, `show` can instead give a
+`Rattle` mount prepared by setup. A raw specs directory lacks its project.
+
+When sharing core types with an existing generated Rattle project, run
+`npx rattle-lemmas setup rattle --generated path/to/core/specs` with the
+directory containing the core specs project file. Use the printed
+`.cache/generated` mount. Preserve the generated mounts and the
+`nat`, `char` and `string` extensions. Repeat after changes to the library.
+
+## Parameterized imports
+
+Use the same module arguments for the lemma and the definitions in its
+statement. For example, put this alias in `src/Lib.antt` in a project
+named `Example` with `std` mounted. Change the module header if you use
+another project name.
+
+```antt
+from std.Path use ◌≡◌
+mod Example {ι ℓ ℓ'} {I : Type ι} (S : I → Type ℓ) (P : (i : I) → S i → Type ℓ')
+    (next : (i : I) (s : S i) → P i s → I) where
+from std.M.Indexed S P next use out-hold
+from std.M.Indexed S P next use F, M, hold, out
+probe : (i : I) (t : F M i) → out i (hold i t) ≡ t
+probe = out-hold
+```
+
+For `solver_examples.Casts`, supply the level, carrier and instance as in
+`from solver_examples.Casts {ℓ} {R = R} ⦃F = F⦄ use nat-sub`. The statement
+uses operations opened from `F.field` as in the source module.
+
+## Rattle with Bazel
 
 This example proves a slice contract using `drop_take_swap` from
 [Slice.antt](../src/Slice.antt). You'll copy the module into a Bazel
@@ -6,7 +177,7 @@ This example proves a slice contract using `drop_take_swap` from
 in `proofs/Lib.antt`. Choose either a rule for every goal or a hint for
 one goal.
 
-## Setup
+### Setup
 
 Use x86-64 Linux with AVX2, GCC, network access, Bash with a UTF-8
 locale and Bazelisk installed as `bazel`. Allow 16 GiB of memory and
@@ -19,7 +190,7 @@ alone doesn't produce the compiler.
 
 Start in the rattle-lemmas checkout after `npm ci`. Set `UPSTREAM` to
 the absolute path of the Rattle checkout, one level above its `rattle/`
-directory. These commands assume the [default location](INDEX.md#pinned-checkout).
+directory. These commands assume the [default location](https://github.com/BackendCat/rattle-lemmas/blob/HEAD/docs/MAINTAINING.md#pinned-checkout).
 
 ```bash
 LEMMAS="$PWD"
@@ -34,7 +205,7 @@ an installed package, set `LEMMAS` to the absolute path of
 `node_modules/rattle-lemmas` and `UPSTREAM` to your built checkout.
 Bazel supplies the mounts, so skip `rattle-lemmas setup`.
 
-## Create the crate
+### Create the crate
 
 In the same shell, change to an empty directory. The following files
 define the local Rattle dependency, the proof library and the `windows`
@@ -47,25 +218,25 @@ bazel_dep(name = "rattle")
 local_path_override(module_name = "rattle", path = "$UPSTREAM/rattle")
 END
 
-mkdir -p registry/src src proofs
-cp "$LEMMAS/src/Slice.antt" registry/src/
-cp "$LEMMAS/docs/Apache-2.0.txt" "$LEMMAS/NOTICE" registry/
-echo 'pub mod Slice' > registry/src/Lib.antt
-cat > registry/antt-project.json <<'END'
+mkdir -p library/src src proofs
+cp "$LEMMAS/src/Slice.antt" library/src/
+cp "$LEMMAS/docs/Apache-2.0.txt" "$LEMMAS/NOTICE" library/
+echo 'pub mod Slice' > library/src/Lib.antt
+cat > library/antt-project.json <<'END'
 {
   "name": "rattle_lemmas",
   "mounts": {"std": "../antt/lib", "native": "../antt/lib/native"},
   "native-extensions": ["nat"]
 }
 END
-cat > registry/BUILD.bazel <<'END'
+cat > library/BUILD.bazel <<'END'
 load("@rattle//bazel:antt.bzl", "antt_library")
 antt_library(name = "lemmas")
 END
 cat > BUILD.bazel <<'END'
 load("@rattle//bazel:proofs.bzl", "rattle_logic")
 load("@rattle//bazel:rules.bzl", "rattle_library")
-rattle_logic(name = "logic", libraries = {"//registry:lemmas": "rattle_lemmas"})
+rattle_logic(name = "logic", libraries = {"//library:lemmas": "rattle_lemmas"})
 rattle_library(name = "windows", logic = ":logic")
 END
 ```
@@ -74,7 +245,7 @@ The name `rattle_lemmas` in the project file and the `libraries` mapping
 becomes the prefix of the AnTT import. Leave the two relative mounts as
 shown. Bazel creates those paths during the build.
 
-## The slice contract
+### The slice contract
 
 The function returns a window of `count` elements starting at `start`.
 Its postcondition describes the window by dropping the prefix first.
@@ -100,19 +271,17 @@ that goal.
 goal returns, line 6 : ⟦result.now ≡ take count (drop start xs.now)⟧ ...
 ```
 
-If you have a source checkout, run this search in a subshell so you
-stay in the crate directory. With a local npm install, use the same
-`--statement` argument with `"$LEMMAS/../.bin/rattle-lemmas" find`.
+Find the lemma using the goal.
 
-```bash
-(cd "$LEMMAS" && npx tsx tools/find.mts --statement '(a b : Nat) (xs : List A) -> drop a (take (a + b) xs) = take b (drop a xs)')
+```sh
+npx -y rattle-lemmas find '(a b : Nat) (xs : List A) -> drop a (take (a + b) xs) = take b (drop a xs)'
 ```
 
 The results include `native.List.drop-take` from Rattle and
-`slice.drop_take_swap` from the registry. The two options below use
-the registry import. Each replaces the entire `proofs/Lib.antt` file.
+`rattle_lemmas.Slice.drop_take_swap` from this library. Both options below
+use the latter. Each replaces the entire `proofs/Lib.antt` file.
 
-## Option 1 — a rule for every goal
+### Use a rule for every goal
 
 Add `drop_take_swap` to the rules available to `default_tactic`.
 
@@ -126,7 +295,7 @@ END
 bazel build //:windows
 ```
 
-## Option 2 — a hint for one goal
+### Give a hint for one goal
 
 Keep `auto` as the default. The generated `Rattle.windows.crate.needs`
 module names the return goal of `window` as `window-returns-goal`.
@@ -147,34 +316,21 @@ END
 bazel build //:windows
 ```
 
-## Which modules can be copied
+The Bazel example was tested with Bazel 9.3.1 and Rattle `3237c14` on
+2026-12-21. Both the rule and the hint built. The stock tactic alone
+failed on `window-returns`.
 
-The six modules checked in a crate use only the standard library.
-You can copy any subset of `Bool`, `Bytes`, `Elem`, `Lookup`, `Powers` and
-`Slice` into `registry/src/`. Add one `pub mod` line per module to
-`registry/src/Lib.antt`. Keep the source credits and the applicable
-[notices](../NOTICE) and [MIT notices](MIT-notices.txt).
+## Compatibility
 
-`Bits`, `Compare`, `Decimal`, `Endian`, `List`, `Nat` and `Prelude` also need
-the core definitions in [src/Vendor](../src/Vendor). If you try one of
-these in a crate, copy that directory into `registry/src/`, add
-`pub mod Vendor` and keep the Rattle notice. The bundled `Ordering`
-is a distinct type from the one in a generated crate. See
-[registry imports](INDEX.md#registry-imports) for standalone use and
-for projects that need to share core types.
+In 0.x a patch release never breaks the interface. A minor release can
+retire a name only after it has been an alias for at least one minor
+release. Look for `renamedFrom` when using an old name or id. A name keeps
+its statement. A different statement gets a new name.
 
-## Verified
+Fields may be added. Ignore the ones you do not know. The order of
+results may improve. Rattle's own lemma ids are Rattle names and may
+change with the Rattle revision. If an id disappears, `show` suggests a
+new search. The files under `index/*.json` are internal.
 
-The table records builds on 2026-12-21 with Bazel 9.3.1, the compiler
-bootstrapped at `3237c14` and `bazel build //:windows` without extra flags.
-The last row used a copy of `List` without the core definitions now in
-`src/Vendor`. It shows the missing dependency in that layout.
-
-| `proofs/Lib.antt`                       | Registry library        | Result |
-|-----------------------------------------|-------------------------|--------|
-| stock `auto`                            | `Slice`                 | fails on `window-returns` |
-| ruleset with `drop_take_swap`           | `Slice`                 | builds |
-| hint `grind drop_take_swap`             | `Slice`                 | builds |
-| ruleset with `take_add`                 | `Slice`                 | fails on `window-returns` |
-| ruleset with `drop_take_swap`           | six standard-only modules | builds |
-| ruleset, plus `List`                    | six modules and `List`  | fails: `module Rattle: not found` |
+A module you copied stays unchanged. npm installs the version you choose.
+Use an exact version and keep your lockfile to reproduce that choice.
