@@ -101,3 +101,19 @@ test("old pending reads get capacity even when each window fills a new batch", (
   }
   assert.ok(!state.pending.some(row => row.repo.startsWith("old/")));
 });
+
+test("four cohorts of old failures cannot occupy the local reserve or persist across weekly samples", () => {
+  const old = Array.from({ length: 120 }, (_, i) => ({ repo: "old/" + i, pushed: stamp(i * 1000), failures: 3 }));
+  const healthy = { repo: "old/healthy", pushed: stamp(121000) };
+  const local = initial();
+  local.pending = [...old, healthy];
+  let selected = 0;
+  const fresh = Array.from({ length: 300 }, (_, i) => ({ repo: "fresh/" + i, pushed: stamp(200000 + i * 1000) }));
+  assert.ok(schedule(local, fresh, stamp(500000)).some(p => p.repo === healthy.repo));
+  for (let week = 0; week < 52; week++) {
+    const batch = schedule(initial(), [...old, healthy, ...fresh], stamp((week + 1) * 7 * 86400000), true);
+    assert.equal(batch.length, 300);
+    if (batch.some(p => p.repo === healthy.repo)) selected++;
+  }
+  assert.ok(selected > 0 && selected < 52);
+});

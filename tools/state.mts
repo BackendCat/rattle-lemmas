@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { readJson, root } from "./paths.mts";
 import type { Scan } from "./corpus.mts";
@@ -23,7 +24,7 @@ export function initial(): State {
   return { licenceVersion: 1, since: "2026-12-17T00:00:00Z", pending: [], seen: {}, baseline: [...reviewedBaseline] };
 }
 
-export function schedule(state: State, pushes: Push[], until: string) {
+export function schedule(state: State, pushes: Push[], until: string, weekly = false) {
   const backlog = new Set(state.pending.map(row => row.repo.toLowerCase()));
   const pending = new Map<string, Pending>();
   for (const row of [...state.pending, ...pushes]) {
@@ -38,7 +39,15 @@ export function schedule(state: State, pushes: Push[], until: string) {
   state.discovered = true;
   const ready = state.pending.filter(row => !row.retryAfter || row.retryAfter <= until);
   if (ready.length <= 300) return ready;
-  const oldest = ready.filter(row => backlog.has(row.repo.toLowerCase())).slice(-30);
+  if (weekly) {
+    // Resample older pushes without storing a cursor or a retry queue.
+    const week = Math.floor(Date.parse(until) / (7 * 86400000));
+    const sample = ready.slice(240).map(row => ({ row,
+      rank: createHash("sha256").update(week + row.repo.toLowerCase()).digest("hex") }));
+    return ready.slice(0, 240).concat(sample.sort((a, b) => a.rank.localeCompare(b.rank)).slice(0, 60).map(s => s.row));
+  }
+  const oldest = ready.filter(row => backlog.has(row.repo.toLowerCase()))
+    .sort((a, b) => (b.failures ?? 0) - (a.failures ?? 0)).slice(-30);
   return [...ready.filter(row => !oldest.includes(row)).slice(0, 300 - oldest.length), ...oldest];
 }
 
