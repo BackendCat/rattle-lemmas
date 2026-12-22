@@ -203,7 +203,9 @@ fingerprints. New checkpoints omit the baseline.
 The ignored `.cache/harvest.json` stores push times, skipped paths and
 reasons, proof hashes, lengths and eligible statement text. Losing it
 restarts local discovery. Temporary shallow clones are discarded. The
-scanner never runs project scripts or hooks.
+scanner never runs project scripts or hooks. Git clones inherit HTTP, HTTPS,
+ALL and NO proxy environment variables in upper or lower case. They do
+not inherit the GitHub token or global Git configuration.
 
 Discovery adds families and witness locations and revives retired
 families. To change a row, repeat the local harvest until all reads

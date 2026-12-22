@@ -296,7 +296,9 @@ test("an offline seed cannot revive a proof but fresh weekly discovery can", t =
   writeFileSync(join(cwd, "git"), `#!/bin/sh
 case "$1 $2" in
   "rev-parse HEAD") cat "$(dirname "$0")/UPSTREAM" ;;
-  "diff --name-only"|"ls-tree -rz"|"-c core.hooksPath=/dev/null") ;;
+  "diff --name-only"|"ls-tree -rz") ;;
+  "-c core.hooksPath=/dev/null")
+    echo "$https_proxy $HTTPS_PROXY $no_proxy $NO_PROXY $GITHUB_TOKEN" > "$(dirname "$0")/clone-env" ;;
   "for-each-ref "*|"rev-parse --verify") echo "${row.source.commit}" ;;
   "ls-tree -rlz") printf '100644 blob ${"b".repeat(40)} 500\\tproof.antt\\0' ;;
   "cat-file blob") cat "$(dirname "$0")/proof.antt" ;;
@@ -305,7 +307,8 @@ esac
 `, { mode: 0o755 });
   const collect = (...args: string[]) => spawnSync(process.execPath,
     ["--import", "tsx", "--import", "./mock.mjs", "tools/collect.mts", ...args], {
-      cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM: cwd, GITHUB_TOKEN: "fixture", PATH: cwd + ":/usr/bin" },
+      cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM: cwd, GITHUB_TOKEN: "fixture", PATH: cwd + ":/usr/bin",
+        https_proxy: "lower", HTTPS_PROXY: "upper", no_proxy: "local", NO_PROXY: "internal" },
     });
   mkdirSync(join(cwd, "clones/returning__proof"), { recursive: true });
   writeFileSync(join(cwd, "sample.json"), JSON.stringify([
@@ -317,6 +320,7 @@ esac
   assert.equal(readJson<Witness[]>(retired).length, 1);
   const run = collect("--weekly");
   assert.equal(run.status, 0, run.stderr);
+  assert.equal(readFileSync(join(cwd, "clone-env"), "utf8"), "lower upper local internal \n");
   assert.deepEqual(readJson(retired), []);
   const evidence = readJson<Witness[]>(join(cwd, ".cache/harvest-review.json"));
   assert.equal(evidence.length, 1);

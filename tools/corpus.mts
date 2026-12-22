@@ -10,6 +10,8 @@ import { directoryLicences } from "./licence.mts";
 
 const env = { PATH: process.env.PATH, GIT_TERMINAL_PROMPT: "0", GIT_CONFIG_NOSYSTEM: "1",
   GIT_CONFIG_GLOBAL: "/dev/null", GIT_LFS_SKIP_SMUDGE: "1" };
+// Only the network step needs proxies. Keep tokens and Git overrides out of child processes.
+const proxies = Object.fromEntries(Object.entries(process.env).filter(([key]) => /^(https?|all|no)_proxy$/i.test(key)));
 const run = promisify(execFile);
 
 export async function cloneAndScan(repo: string, pinned: Set<string>): Promise<Scan> {
@@ -19,7 +21,7 @@ export async function cloneAndScan(repo: string, pinned: Set<string>): Promise<S
     for (let attempt = 0; ; attempt++) {
       try {
         await run("git", ["-c", "core.hooksPath=/dev/null", "clone", "--depth", "1",
-          "--no-tags", "--no-checkout", url, directory], { env, timeout: 300000 });
+          "--no-tags", "--no-checkout", url, directory], { env: { ...env, ...proxies }, timeout: 300000 });
         break;
       } catch {
         if (attempt === 2) throw new ReadFailure("Shallow clone failed for " + repo);
