@@ -72,18 +72,18 @@ test("three consecutive failures quarantine a repo for four weeks and success cl
   for (let i = 0; i < 3; i++) {
     const [next] = schedule(state, [push], stamp(i * day));
     assert.equal(next.repo, push.repo);
-    failedRead(state, next);
+    failedRead(state, next, state.since);
   }
-  assert.deepEqual(scanResult(state), { outcome: "partial", pending: 1, quarantined: 1 });
+  assert.deepEqual(scanResult(state, state.since), { outcome: "partial", pending: 1, quarantined: 1 });
   assert.deepEqual(schedule(state, [{ ...push, pushed: stamp(3 * day) }], stamp(29 * day)), []);
   const [retry] = schedule(state, [], stamp(30 * day));
   assert.equal(retry.repo, push.repo);
   assert.equal(retry.pushed, stamp(3 * day));
   record(state, retry, { commit: null, candidates: [], files: 0, skipped: [] });
-  assert.deepEqual(scanResult(state), { outcome: "complete", pending: 0, quarantined: 0 });
+  assert.deepEqual(scanResult(state, state.since), { outcome: "complete", pending: 0, quarantined: 0 });
   const [fresh] = schedule(state, [{ ...push, pushed: stamp(31 * day) }], stamp(32 * day));
-  failedRead(state, fresh);
-  assert.equal(scanResult(state).quarantined, 0);
+  failedRead(state, fresh, state.since);
+  assert.equal(scanResult(state, state.since).quarantined, 0);
 });
 
 test("old pending reads get capacity even when each window fills a new batch", () => {
@@ -135,7 +135,7 @@ test("steady arrivals leave room for untried reads and rotate eligible retries",
       for (const row of batch) {
         if (row.failures) {
           tried.add(row.repo);
-          failedRead(state, row);
+          failedRead(state, row, state.since);
         } else record(state, row, { commit: null, files: 0, skipped: [], candidates: [] });
       }
     }

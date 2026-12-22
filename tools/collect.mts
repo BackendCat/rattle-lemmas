@@ -152,7 +152,7 @@ for (let i = 0; i < batch.length; i += 2) {
   for (const [j, result] of scans.entries()) {
     const push = pair[j];
     if (result.status === "rejected") {
-      failedRead(state, push);
+      failedRead(state, push, stamp(Date.now()));
       failures.push(push.repo);
       console.error("Skipped repository read:", push.repo);
     } else {

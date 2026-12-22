@@ -16,6 +16,7 @@ test("checkpoints reject unsafe names, duplicate retries, broken evidence and re
   for (const changes of [
     { seen: { "c/d": { ...scan, files: 0 } } }, { seen: { "c/d": { ...scan, pushed: "2099-01-01T00:00:00Z" } } },
     { pending: [{ ...valid.pending[0], failures: 3, retryAfter: "2099-01-01T00:00:00Z" }] },
+    { pending: [{ ...valid.pending[0], failures: 1, lastAttempt: "2099-01-01T00:00:00Z" }] },
     { licenceVersion: 2 }, { since: "bad" }, { baseline: ["bad"] }, { pending: [{ repo: "../x", pushed }] },
     { pending: [...valid.pending, ...valid.pending] }, { seen: { "e/f": scan } },
     { seen: { "c/d": { ...scan, commit: "b".repeat(40) } } },

@@ -194,8 +194,9 @@ again to retry them. A targeted read alone cannot clear a missed lookup.
 Each batch reads up to 300 repositories. Up to 30 places go to older pending
 reads. The least recently attempted eligible retry gets one place.
 Untried reads have priority for the rest. After three failures a repository
-waits four weeks before automatic retry. Use
+waits four weeks from the last failed attempt before automatic retry. Use
 `npm run harvest -- --retry owner/repo` to retry a pending read immediately.
+A manual retry leaves the discovery cursor unchanged.
 The ignored `.cache/harvest.json` stores push times, skipped paths and
 reasons, proof hashes, lengths and eligible statement text. Losing it
 restarts local discovery. Temporary shallow clones are discarded. The

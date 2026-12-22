@@ -409,3 +409,32 @@ test("overlapping searches retain the latest push and cannot clear a failed look
     assert.match(run("--review-retire", row.fingerprint).stderr, /complete scan/);
   }
 });
+
+test("a failed manual retry starts quarantine at the attempt time without advancing discovery", t => {
+  const cwd = fixture(t);
+  const repo = "old/repo";
+  const cache = join(cwd, ".cache/harvest.json");
+  const since = "2026-12-19T00:00:00Z";
+  const now = "2027-01-19T00:00:00Z";
+  writeFileSync(cache, JSON.stringify({ ...initial(), since, pending: [
+    { repo, pushed: since, failures: 2, lastAttempt: since },
+  ], seen: { [repo]: { commit: "a".repeat(40), pushed: initial().since, files: 0, candidates: [], skipped: [] } } }));
+  writeFileSync(join(cwd, "mock.mjs"), `
+    Date.now = () => Date.parse("${now}");
+    globalThis.fetch = async url => url.includes("search/") ?
+      Response.json({ items: [], total_count: 0, incomplete_results: false }) : new Response(null, { status: 404 });
+  `);
+  const run = (...args: string[]) => {
+    const result = spawnSync(process.execPath, ["--import", "tsx", "--import", "./mock.mjs", "tools/collect.mts", ...args],
+      { cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM: root, GITHUB_TOKEN: "fixture" } });
+    assert.equal(result.status, 0, result.stderr);
+    return readJson<ReturnType<typeof initial>>(cache);
+  };
+  const failed = run("--retry", repo);
+  assert.equal(failed.since, since);
+  assert.equal(failed.pending[0].lastAttempt, now);
+  assert.equal(failed.pending[0].retryAfter, "2027-02-16T00:00:00Z");
+  const next = run();
+  assert.equal(next.since, now);
+  assert.deepEqual(next.pending, failed.pending);
+});

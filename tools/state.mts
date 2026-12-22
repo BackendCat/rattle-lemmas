@@ -59,18 +59,18 @@ export function schedule(state: State, pushes: Push[], until: string, weekly = f
   return [...ready.filter(row => !reserved.includes(row)).slice(0, 300 - reserved.length), ...reserved];
 }
 
-export function failedRead(state: State, push: Push) {
+export function failedRead(state: State, push: Push, attempted: string) {
   const row = state.pending.find(item => item.repo.toLowerCase() === push.repo.toLowerCase());
   if (!row) throw new Error("Failed read outside pending batch");
-  row.lastAttempt = state.since;
+  row.lastAttempt = attempted;
   row.failures = (row.failures ?? 0) + 1;
-  if (row.failures >= 3) row.retryAfter = stamp(Date.parse(state.since) + 28 * 86400000);
+  if (row.failures >= 3) row.retryAfter = stamp(Date.parse(attempted) + 28 * 86400000);
 }
 
-export function scanResult(state: State) {
+export function scanResult(state: State, now = stamp(Date.now())) {
   const pending = state.pending.length;
   return { outcome: pending || state.lookups.length || !state.discovered ? "partial" : "complete", pending,
-    quarantined: state.pending.filter(row => row.retryAfter && row.retryAfter > state.since).length };
+    quarantined: state.pending.filter(row => row.retryAfter && row.retryAfter > now).length };
 }
 
 export function record(state: State, push: Push, scan: Scan) {

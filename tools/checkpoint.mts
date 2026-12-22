@@ -54,7 +54,7 @@ export function validateState(input: unknown): State {
   const keys = new Set<string>();
   for (const row of state.pending) {
     const key = row.repo.toLowerCase();
-    if ((row.lastAttempt && (!row.failures || row.lastAttempt > state.since)) ||
+    if ((row.lastAttempt && (!row.failures || Date.parse(row.lastAttempt) > Date.now())) ||
         Date.parse(row.pushed) > Date.now() || (row.retryAfter && Date.parse(row.retryAfter) > Date.now() + 28 * 86400000) ||
         keys.has(key) || row.pushed < (state.seen[key]?.pushed ?? "")) throw new Error("Invalid pending read");
     keys.add(key);
