@@ -1,0 +1,39 @@
+// A control statement whose body sits on the next line must wrap it in braces, like ESLint
+// `curly: "multi-line"`; a one-line guard such as `if (done) return;` stays unbraced. Biome's
+// useBlockStatements has only the "always" form, hence this plugin. Known gap: a condition that
+// itself spans lines is not checked.
+or {
+  JsIfStatement(consequent=$body) as $stmt where {
+    $body <: not JsBlockStatement(),
+    $stmt <: r"(?s)if\s*\([^\n]*\)[ \t]*\n.*",
+    register_diagnostic(span=$body, message="The body is on its own line: wrap it in braces. One-line guards may stay unbraced.")
+  },
+  JsElseClause(alternate=$body) as $stmt where {
+    $body <: not or {
+      JsBlockStatement(),
+      JsIfStatement()
+    },
+    $stmt <: r"(?s)else[ \t]*\n.*",
+    register_diagnostic(span=$body, message="The body is on its own line: wrap it in braces. One-line guards may stay unbraced.")
+  },
+  JsForStatement(body=$body) as $stmt where {
+    $body <: not JsBlockStatement(),
+    $stmt <: r"(?s)for\s*\([^\n]*\)[ \t]*\n.*",
+    register_diagnostic(span=$body, message="The body is on its own line: wrap it in braces. One-line guards may stay unbraced.")
+  },
+  JsForOfStatement(body=$body) as $stmt where {
+    $body <: not JsBlockStatement(),
+    $stmt <: r"(?s)for\s*\([^\n]*\)[ \t]*\n.*",
+    register_diagnostic(span=$body, message="The body is on its own line: wrap it in braces. One-line guards may stay unbraced.")
+  },
+  JsForInStatement(body=$body) as $stmt where {
+    $body <: not JsBlockStatement(),
+    $stmt <: r"(?s)for\s*\([^\n]*\)[ \t]*\n.*",
+    register_diagnostic(span=$body, message="The body is on its own line: wrap it in braces. One-line guards may stay unbraced.")
+  },
+  JsWhileStatement(body=$body) as $stmt where {
+    $body <: not JsBlockStatement(),
+    $stmt <: r"(?s)while\s*\([^\n]*\)[ \t]*\n.*",
+    register_diagnostic(span=$body, message="The body is on its own line: wrap it in braces. One-line guards may stay unbraced.")
+  }
+}

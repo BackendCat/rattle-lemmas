@@ -1,0 +1,9 @@
+or {
+  `$obj.kind === $value`,
+  `$obj.kind !== $value`,
+  `$obj?.kind === $value`,
+  `$obj?.kind !== $value`
+} where {
+  $value <: string(),
+  register_diagnostic(span=$value, message="Discriminant compared with a string literal: use the const object member (for example Kind.X).")
+}

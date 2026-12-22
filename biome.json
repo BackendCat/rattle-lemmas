@@ -1,0 +1,107 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.8/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": [
+      "**",
+      "!.github",
+      "!data",
+      "!docs",
+      "!public.json",
+      "!package-lock.json",
+      "!src",
+      "!**/*.md"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "trailingCommas": "all"
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        "noEnum": "error",
+        "noDefaultExport": "error",
+        "noParameterAssign": "error",
+        "noNestedTernary": "error",
+        "noUselessElse": "error",
+        "useCollapsedElseIf": "error",
+        "useConst": "error",
+        "useTemplate": "error",
+        "useImportType": "error",
+        "useExportType": "error",
+        "useThrowNewError": "error",
+        "useExplicitLengthCheck": "error",
+        "noNonNullAssertion": "off"
+      },
+      "suspicious": {
+        "noFallthroughSwitchClause": "error",
+        "useDefaultSwitchClauseLast": "error",
+        "useErrorMessage": "error",
+        "noImportCycles": "error"
+      },
+      "complexity": {
+        "noUselessTernary": "error",
+        "noUselessRename": "error",
+        "noImplicitCoercions": "error",
+        "noUselessUndefined": "error"
+      },
+      "performance": {
+        "noBarrelFile": "error",
+        "noReExportAll": "error"
+      },
+      "nursery": {
+        "useExhaustiveSwitchCases": "error",
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["cli/**", "!cli/**/*.test.mts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["**/scripts/**"],
+                    "message": "The shipped program in cli never imports from scripts."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.test.mts", "**/*.check.mts"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noSkippedTests": "error",
+            "noFocusedTests": "error"
+          }
+        }
+      }
+    }
+  ],
+  "plugins": ["./lint/discriminant-literal.grit", "./lint/curly-multi-line.grit"]
+}

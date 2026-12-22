@@ -2,7 +2,16 @@
   "name": "rattle-lemmas",
   "version": "0.1.1",
   "description": "Find Rattle and AnTT lemmas that are already proved, and get the import or proof to paste. CLI, MCP server and a checked lemma library.",
-  "keywords": ["rattle", "antt", "lemmas", "formal-verification", "theorem-proving", "proof-search", "mcp", "mcp-server"],
+  "keywords": [
+    "rattle",
+    "antt",
+    "lemmas",
+    "formal-verification",
+    "theorem-proving",
+    "proof-search",
+    "mcp",
+    "mcp-server"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/BackendCat/rattle-lemmas.git"
@@ -14,7 +23,9 @@
   "bin": {
     "rattle-lemmas": "dist/cli.mjs"
   },
-  "exports": { "./package.json": "./package.json" },
+  "exports": {
+    "./package.json": "./package.json"
+  },
   "imports": {
     "#manifest": "./package.json"
   },
@@ -42,6 +53,9 @@
     "build": "tsc -p tsconfig.build.json",
     "prepack": "npm run build",
     "test": "tsx --test 'cli/**/*.test.mts' 'scripts/**/*.test.mts'",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
     "harvest": "tsx scripts/harvest/collect.mts",
     "promote": "tsx scripts/library/promote.mts",
     "regenerate": "tsx scripts/library/write-cards.mts && tsx scripts/index/build-index.mts && tsx scripts/release/public.mts && tsx scripts/harvest/numbers.mts --refresh",
@@ -49,6 +63,7 @@
     "pack-test": "tsx scripts/release/pack-test.mts"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.8",
     "@types/node": "^22.20.8",
     "tsx": "^4.23.16",
     "typescript": "5.9"
