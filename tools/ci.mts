@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -22,6 +23,9 @@ if (!binaries.every(existsSync)) {
 if (!binaries.every(existsSync)) throw new Error("Missing pinned checker binaries");
 
 const { inventory, families } = await import("./build-index.mts");
+const { summary } = await import("./numbers.mts");
+assert.deepEqual(summary, readJson(join(root, "data/harvest-summary.json")));
+
 const failed = auditConsumers(inventory, families);
 if (failed.length) throw new Error("Unusable public imports: " + failed.map(c => c.id).join(", "));
 const areas = readJson<string[]>(join(root, "index/areas.json"));

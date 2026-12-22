@@ -52,7 +52,12 @@ const retired = readRetirements().map(r => r.fingerprint);
 if (new Set(retired).size !== retired.length || retired.some(key => !seen.has(key) || promotions.has(key))) {
   throw new Error("Invalid retired family");
 }
-const summary = { scan, retired, originalFamilies: readSnapshot().length, families: rows.length, outcomes, upstream, registry };
+if (Object.values(outcomes).reduce((a, b) => a + b) !== rows.length ||
+    outcomes.upstream !== upstream.applications + upstream.public + upstream.hidden ||
+    outcomes.registry !== registry.applications + registry.promotions + registry.direct) {
+  throw new Error("Harvest counts do not reconcile");
+}
+export const summary = { scan, retired, originalFamilies: readSnapshot().length, families: rows.length, outcomes, upstream, registry };
 const json = JSON.stringify(summary, null, 2);
 if (refresh) writeFileSync(path, json + "\n");
 console.log(json);

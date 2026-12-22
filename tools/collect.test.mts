@@ -8,21 +8,35 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
 import { answerCard, scratchModule } from "./answers.mts";
-import { promoted } from "./index-ecosystem.mts";
+import { readAllCards } from "./query.mts";
 import type { Queued } from "./candidates.mts";
 import { readJson, root } from "./paths.mts";
 import { reviewedAnswers, type Witness } from "./review.mts";
 import { initial, record } from "./state.mts";
 
+const tactic = reviewedAnswers().find(row => row.answer?.name === "either")!;
+const promotion = readAllCards("Elem").find(card => card.id === "elem.is_found")!;
+const declaration: Queued = { fingerprint: promotion.fingerprint, statement: promotion.statement,
+  source: promotion.sources[0], witnesses: [], owners: 1, status: "registry" };
+
 function fixture(t: TestContext) {
   const cwd = mkdtempSync(join(tmpdir(), "harvest-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
-  for (const path of ["package.json", "antt-project.json", "mcp", "tools", "data", "docs", "LICENSE", "UPSTREAM"]) {
+  for (const path of ["package.json", "antt-project.json", "mcp", "tools", "docs", "LICENSE", "UPSTREAM"]) {
     cpSync(join(root, path), join(cwd, path), { recursive: true });
   }
   for (const path of ["index", "node_modules"]) symlinkSync(join(root, path), join(cwd, path), "dir");
   mkdirSync(join(cwd, ".cache"));
-  writeFileSync(join(cwd, "data/review-retirements.json"), "[]\n");
+  mkdirSync(join(cwd, "data"));
+  for (const file of ["families", "harvest-baseline"]) {
+    cpSync(join(root, "data", file + ".json"), join(cwd, "data", file + ".json"));
+  }
+  const data = { answers: [tactic], queue: [tactic, declaration], promoted: [promotion],
+    "harvest-witnesses": [], "review-retirements": [],
+    "harvest-summary": { scan: { repositoriesSeen: 0, pending: 0, missed: 0 }, families: 2, outcomes: {} } };
+  for (const [file, value] of Object.entries(data)) {
+    writeFileSync(join(cwd, "data", file + ".json"), JSON.stringify(value, null, 2) + "\n");
+  }
   writeFileSync(join(cwd, "UPSTREAM"), execFileSync("git", ["rev-parse", "HEAD"], { cwd: root }));
   return cwd;
 }
@@ -50,6 +64,9 @@ test("failed HEAD bodies and fixed-list lookups are isolated, search errors are 
   const run = (deny?: string, ...args: string[]) => spawnSync(process.execPath,
     ["--import", "tsx", "--import", "./mock.mjs", "tools/collect.mts", ...args], { cwd, encoding: "utf8",
       env: { ...process.env, RATTLE_UPSTREAM: root, GITHUB_TOKEN: "fixture", DENY: deny } });
+  const files = ["queue", "harvest-witnesses", "harvest-summary"];
+  const snapshot = () => files.map(file => readFileSync(join(cwd, "data", file + ".json")));
+  const before = snapshot();
   const result = run();
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stderr, /Skipped repository read: a\/gone/);
@@ -69,9 +86,7 @@ test("failed HEAD bodies and fixed-list lookups are isolated, search errors are 
     assert.equal(counts().missed, 2);
     assert.equal(counts().baselineFingerprints, initial().baseline.length);
     assert.deepEqual(readJson(join(cwd, ".cache/harvest-review.json")), []);
-    for (const file of ["queue", "harvest-witnesses", "harvest-summary"]) {
-      assert.deepEqual(readFileSync(join(cwd, "data", file + ".json")), readFileSync(join(root, "data", file + ".json")));
-    }
+    assert.deepEqual(snapshot(), before);
   }
 });
 
@@ -117,13 +132,11 @@ test("review requires real additions and refuses a changed committed field", t =
 
 test("retirement keeps evidence, rejects promoted or live families without writes and revives on one witness", t => {
   const cwd = fixture(t);
-  const row = reviewedAnswers()[0];
+  const row = tactic;
   const key = row.fingerprint;
-  const promotion = promoted()[0];
   const state = initial();
   state.discovered = true;
-  const saved = readJson<Witness[]>(join(cwd, "data/harvest-witnesses.json"));
-  for (const { repo } of [row.source, ...row.witnesses, ...promotion.sources, ...saved.map(w => w.source)]) {
+  for (const { repo } of [row.source, ...row.witnesses, declaration.source]) {
     record(state, { repo, pushed: state.since }, { commit: null, files: 0, skipped: [], candidates: [] });
   }
   const cache = join(cwd, ".cache/harvest.json");
@@ -179,7 +192,8 @@ test("retirement keeps evidence, rejects promoted or live families without write
 
 test("weekly discovery revives a single returning proof without a local checkpoint", t => {
   const cwd = fixture(t);
-  const row = reviewedAnswers()[0];
+  const row = tactic;
+  const before = readFileSync(join(cwd, "data/queue.json"));
   const retired = join(cwd, "data/review-retirements.json");
   writeFileSync(retired, JSON.stringify([{ fingerprint: row.fingerprint }]));
   writeFileSync(join(cwd, "proof.antt"), scratchModule(answerCard(row, new Map())));
@@ -209,7 +223,7 @@ esac
   assert.equal(evidence.length, 1);
   assert.equal(evidence[0].fingerprint, row.fingerprint);
   assert.equal(evidence[0].source.repo, "returning/proof");
-  assert.deepEqual(readFileSync(join(cwd, "data/queue.json")), readFileSync(join(root, "data/queue.json")));
+  assert.deepEqual(readFileSync(join(cwd, "data/queue.json")), before);
 });
 
 test("only an explicit complete local review can replace a withheld queue row", t => {
@@ -244,7 +258,7 @@ test("only an explicit complete local review can replace a withheld queue row", 
 test("fixed-list recovery reads a push before the new cursor and retains unresolved witnesses", t => {
   const cwd = fixture(t);
   const repo = "ari92p/rattle-arm64";
-  const row = { ...reviewedAnswers()[0], witnesses: [], source: { ...reviewedAnswers()[0].source, repo } };
+  const row = { ...tactic, witnesses: [], source: { ...tactic.source, repo } };
   writeFileSync(join(cwd, "data/queue.json"), JSON.stringify([row]));
   const cache = join(cwd, ".cache/harvest.json");
   const state = initial();
@@ -313,7 +327,7 @@ test("invalid timestamps never replace a valid checkpoint or seed an unreadable 
 test("MCP hides retired ids and nested applications while keeping their declarations", async t => {
   const cwd = fixture(t);
   const application = reviewedAnswers().find(row => row.answer?.target)!;
-  writeFileSync(join(cwd, "data/review-retirements.json"), JSON.stringify([reviewedAnswers()[0], application]));
+  writeFileSync(join(cwd, "data/review-retirements.json"), JSON.stringify([tactic, application]));
   const client = new Client({ name: "retirement-test", version: "1" });
   t.after(() => client.close());
   await client.connect(new StdioClientTransport({ command: process.execPath,

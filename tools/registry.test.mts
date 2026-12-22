@@ -4,7 +4,6 @@ import { join } from "node:path";
 import test from "node:test";
 import { requireAccepted } from "./check.mts";
 import { harvest, stripComments } from "./harvest.mts";
-import { promoted } from "./index-ecosystem.mts";
 import { readJson, root, upstream } from "./paths.mts";
 import { createQuery, readAllCards, withStatus } from "./query.mts";
 import { author, verifyCard } from "./registry.mts";
@@ -39,7 +38,7 @@ test("private Rattle helpers cite the pinned declaration and its exact signature
 });
 
 test("each proof has one public card and copies preserve the upstream fingerprint", () => {
-  assert.equal(registry.length, 41 + promoted().length);
+  assert.equal(registry.length, 41 + cards.filter(c => c.id.startsWith("harvest.")).length);
   assert.equal(new Set(registry.map(c => c.family)).size, registry.length);
   assert.equal(registry.filter(c => c.copiedFrom).length, 29);
   const query = createQuery(cards);

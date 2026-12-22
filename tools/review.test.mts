@@ -1,12 +1,16 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { join } from "node:path";
 import type { Queued } from "./candidates.mts";
-import { readJson, root } from "./paths.mts";
 import { initial, record, schedule } from "./state.mts";
 import { propose, requireComplete } from "./review.mts";
 
-const prior = readJson<Queued[]>(join(root, "data/queue.json"));
+const source = { repo: "one/repo", commit: "1".repeat(40), path: "Test.antt", line: 1, licence: "MIT" };
+const prior: Queued[] = [
+  { fingerprint: "1".repeat(64), source, statement: "checked", owners: 2, witnesses: [{ ...source, repo: "two/r" }],
+    status: "registry", family: "family.1", target: "test.fact" },
+  { fingerprint: "2".repeat(64), source: { ...source, line: 2, licence: null }, statement: null,
+    owners: 2, witnesses: [], status: "link-only" },
+];
 const scan = { commit: "a", files: 1, candidates: [], skipped: [] };
 
 test("every committed field survives conflicting rediscovery, including nulls and reviewed rows", () => {
