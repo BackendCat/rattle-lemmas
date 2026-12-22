@@ -10,7 +10,7 @@ import { describe, shortName } from "./shape.mts";
 
 export interface Query {
   invalid?: boolean;
-  parameters?: string;
+  parameters?: string[];
   statement?: string | undefined;
   names?: string[] | undefined;
   name?: string | undefined;
@@ -398,8 +398,10 @@ function ranker(cards: Lemma[], sha256: Sha256, aliases: Record<string, string>)
     // An unused hypothesis can also be an implicit parameter (e.g. a
     // field structure). Prefer a match that accounts for the premises.
     if (input.parameters && shown.every(entry => hits.get(entry.declaration.id)?.match === "names")) {
-      const alternative = query({ statement: input.parameters });
-      if (alternative.cards[0] && alternative.cards[0].match !== "names") return alternative;
+      for (const statement of input.parameters) {
+        const alternative = query({ statement });
+        if (alternative.cards[0] && alternative.cards[0].match !== "names") return alternative;
+      }
     }
     if (!hits.size) return { cards: [], message: noMatch(input, byName, byId) };
     const cards = [...hits.values()];

@@ -133,8 +133,9 @@ export function describe(statement: string, known?: ReadonlySet<string>, query =
   // Preserve the conclusion when comparing differently ordered hypotheses.
   const ordered = parts.slice(0, -1).sort((a, b) => pattern([a]).localeCompare(pattern([b])));
   // Keep the base of a free projection for variable matching. A known
-  // qualified definition still uses the ordinary short-name comparison.
-  const projection = (word: string) => word.includes(".") && !word.startsWith("$") && !known?.has(word);
+  // qualified definition or a local module alias (List, N, Q, etc.)
+  // still uses the ordinary short-name comparison.
+  const projection = (word: string) => word.includes(".") && !/^[$\p{Lu}]/u.test(word) && !known?.has(word);
   const terms = query && words.some(projection)
     ? propositions(words.map(w => projection(w) ? "$" + w : w)) : parts;
   const body = terms.length > 1 ? terms.flatMap((part, i) => i ? [arrow, ...part] : part) : terms[0] ?? [];

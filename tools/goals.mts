@@ -2,7 +2,6 @@ import { createPlanner, searchError } from "./input.mts";
 import { createSearch, readIndex } from "./query.mts";
 import { arrow, depthChange, normalize, tokens } from "./syntax.mts";
 import { transliterate } from "./spelling.mts";
-import { describe } from "./shape.mts";
 
 // Split only top-level arrows. Preserve each goal's original notation.
 function parts(statement: string) {
@@ -56,19 +55,30 @@ export function pastedGoals() {
   const targets = cards.filter(card => card.imports);
   const labels = ["Conclusion", "Fresh variables", "ASCII conclusion", "Goal display", "Declaration"];
   const queries = targets.map(card => variants(card.statement!));
+  // Count only the pasted conclusion, even for a contradiction whose
+  // last premise and bottom are represented as a disequality in search.
+  const conclusions = queries.map(([, fresh]) => {
+    const ids = new Map<string, number>();
+    return fresh.replace(/fresh\d+/g, name => {
+      if (!ids.has(name)) ids.set(name, ids.size);
+      return "$" + ids.get(name);
+    });
+  });
+  const counts = new Map<string, number>();
+  for (const key of conclusions) counts.set(key, (counts.get(key) ?? 0) + 1);
   return labels.map((label, i) => {
     const misses = new Map<string, number>();
     const ranks = queries.map((forms, j) => {
       const text = forms[i];
-      const { id, statement } = targets[j];
+      const { id } = targets[j];
       const input = plan(text);
       const hits = searchError(text) ? [] : search(input).results;
       const rank = hits.findIndex(hit => hit.id === id) + 1;
       if (!rank) {
-        const conclusion = describe(statement!).conclusion;
-        const tied = hits.filter(hit => hit.statement && describe(hit.statement).conclusion === conclusion);
+        const key = conclusions[j];
         const cause = searchError(text) ? "input limit" : !input.statement ? "interpretation" :
-          tied.length === 5 ? "shared conclusion" : hits.length ? "other ranking" : "no match";
+          /^\$\d+( \u2261 \$\d+)?$/.test(key) ? "variable or variable equality" :
+          counts.get(key)! > 5 ? "shared conclusion" : hits.length ? "other ranking" : "no match";
         misses.set(cause, (misses.get(cause) ?? 0) + 1);
       }
       return rank;

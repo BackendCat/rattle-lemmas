@@ -31,6 +31,7 @@ function display(text: string) {
     ? conclusion.split("(normal form not shown:")[0].trim().replace(/\?\d+(?: +[\p{L}_][\p{L}\p{N}_']*)*/gu, "?")
     : conclusion.trim();
   const parts = [], binders = [];
+  let lastBinder = 0;
   for (const [i, line] of lines.slice(0, index).entries()) {
     if (/^(?:.*:\d+:\d+: )?goal \?\d* in `/.test(line)) continue;
     const hypothesis = /^([^:]+?)\s*:\s*(.+)$/.exec(line);
@@ -45,12 +46,16 @@ function display(text: string) {
       /^(?:Type|Level|Bool|Nat|List|\u2115)(?:\s|$)/.test(type);
     const group = "(" + line + ")";
     parts.push(binder ? group : type);
+    if (binder) lastBinder = parts.length;
     binders.push(group);
   }
   const signature = (context: string[]) => [...context, goal].join(" " + arrow + " ");
   const statement = signature(parts);
-  const parameters = signature(binders);
-  return statement === parameters ? { statement } : { statement, parameters };
+  // An unnamed instance often precedes the variables it constrains.
+  // Leave the trailing premises intact when trying that interpretation.
+  const mixed = signature([...binders.slice(0, lastBinder), ...parts.slice(lastBinder)]);
+  const parameters = [...new Set([mixed, signature(binders)])].filter(s => s !== statement);
+  return parameters.length ? { statement, parameters } : { statement };
 }
 
 function prose(text: string) {

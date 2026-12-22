@@ -485,7 +485,8 @@ Acceptance also searches for each importable lemma and tactic by its
 conclusion, with fresh parameter names, with the supported ASCII spellings,
 as a context and goal, and as a declaration with a hole. A hit must return
 the target id. The run groups misses by input handling, lack of a match,
-five answers with the same conclusion, and other ranking losses.
+variable goals and equalities between variables, other conclusions shared
+by more than five importable ids, and other ranking losses.
 The checker sample in tools/planner.test.mts uses four excerpts from the
 pinned checker (type mismatch, two unsolved terms and a displayed meta)
 and three arithmetic goals with _, ? and ?0.
