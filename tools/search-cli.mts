@@ -50,13 +50,14 @@ function invalid(message: string, usage = false) {
 }
 
 export async function main([command, ...args]: string[]) {
-  if (!command || command === "help" || [command, ...args].some(a => a === "-h" || a === "--help")) return console.log(help);
+  if (!command || command === "help" || command === "-h" || command === "--help") return console.log(help);
   if (command === "--version") return console.log(title);
   if (!Object.hasOwn(commands, command)) return invalid("Unknown command " + command + ".", true);
   const words: string[] = [];
   let json = false, generated, as;
   for (let i = 0; i < args.length; i++) {
     const option = args[i];
+    if (option === "-h" || option === "--help") return console.log(help);
     if (option === "--") { words.push(...args.slice(i + 1)); break; }
     if (option === "--json" && ["find", "show"].includes(command)) json = true;
     else if (option === "--as" && command === "find" && !as) {

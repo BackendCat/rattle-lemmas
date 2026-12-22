@@ -37,7 +37,8 @@ function settings(card: Lemma): { project: Project; steps: string[] } {
 export function createShow(cards: Lemma[]) {
   const byId = new Map(cards.map(card => [card.id, card]));
   const substitute = createSubstituteLookup(cards);
-  return (id: string) => {
+  return (raw: string) => {
+    const id = raw.trim();
     const rename = renamed(id);
     const card = byId.get(rename?.new ?? id);
     if (!card) return;
