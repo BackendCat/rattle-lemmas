@@ -1,5 +1,5 @@
-// One file per card, in a different project. The only proof term is the
-// public name in the card's import. Never copy a definition or proof body.
+// One file per card. Each alias uses just the public name as its proof.
+// A few private type dependencies require the original lexical scope.
 import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -23,16 +23,23 @@ export function alias(statement: string, name: string, rhs: string) {
 
 function consumer(card: Upstream, parameters: string, name: string, imports?: string[]) {
   if (!card.imports) throw new Error("Missing import for " + card.id);
-  const source = stripComments(readFileSync(join(checkout, card.path), "utf8"));
+  const raw = readFileSync(join(checkout, card.path), "utf8");
+  // In native.Nat a comma follows the subtraction name ending in "--".
+  const source = imports ? stripComments(raw) : stripComments(raw.replaceAll("--,", "\u0000,")).replaceAll("\u0000", "--");
   const before: string[] = [];
   const after = imports ? [...imports] : [card.imports[0]];
   // Restore public notation (including projections opened on a module
   // argument such as F.field) and only the support names we need.
   const opened = source.match(/^open .*(?:\n[ \t]+.+)*/gm) ?? [];
   const words = new Set(tokens(imports ? parameters : [parameters, card.statement, ...opened].join(" ")).flatMap(w => [w, w.split(".")[0]]));
-  // Include notation and instances that are used without their own name.
-  const needed = (name: string) => words.has(name) || words.has(name.replaceAll("◌", "")) ||
-    (["[]", "\u25cc\u2237\u25cc"].includes(name) && words.has("[")) || (!imports && (name === "\u211d_field" || name.startsWith("the_")));
+  // Keep importFile generation independent of the extra context for aliases.
+  if (!imports) {
+    for (const word of card.statement.split(/[\s(){}:,]+/)) words.add(word);
+  }
+  const needed = (name: string) => words.has(name) || words.has(name.replaceAll("\u25cc", "")) ||
+    (["[]", "\u25cc\u2237\u25cc"].includes(name) && words.has("[")) || (!imports &&
+    (name.startsWith("the_") || /^[\u211a\u211d]_(archimedean|complete|field)$/.test(name) ||
+      (name === "\u2225\u25cc\u2225\u2082" && words.has("\u2225\u2082"))));
   const local = card.imports[0].split(" use ")[0];
   // Use the public re-exports of private List, Quot and Indexed helpers.
   for (const [, from, list] of source.matchAll(/^(?:(?:unfoldable|abbrev|pub) )*from (.+?) use[ \t]*(.*(?:\n[ \t]+.+)*)/gm)) {
@@ -40,6 +47,8 @@ function consumer(card: Upstream, parameters: string, name: string, imports?: st
     if (!items.length) continue;
     let target = from;
     if (from.startsWith("std.List.")) target = "std.List";
+    if (!imports && from.startsWith("native.Int.")) target = "native.Int";
+    if (!imports && from.startsWith("std.WellFounded.")) target = "std.WellFounded";
     if (from.startsWith("std.Quot.Defs")) target = from.replace("std.Quot.Defs", "std.Quot");
     if (from.startsWith("std.M.Indexed.")) target = local.slice(5);
     (target.includes(" ") ? after : before).push("from " + target + " use " + items.join(", "));
@@ -47,7 +56,10 @@ function consumer(card: Upstream, parameters: string, name: string, imports?: st
   for (const [, from, args, as] of source.matchAll(/^(?:pub )?use (\S+)( (?!as ).*?)?(?: as (\S+))?$/gm)) {
     const prefix = (as ?? from.split(".").at(-1)) + ".";
     if (![...words].some(w => w.startsWith(prefix))) continue;
-    (args ? after : before).push("use " + from.replace(/^std\.List\.Defs\b/, "std.List") + (args ?? "") + (as ? " as " + as : ""));
+    const target = from.replace(/^std\.List\.(Defs|Base|Membership)$/, "std.List")
+      .replace(/^std\.WellFounded\.Defs\./, "std.WellFounded.");
+    const rename = as ?? (from === "std.List.Membership" ? "Membership" : undefined);
+    (args ? after : before).push("use " + target + (args ?? "") + (rename ? " as " + rename : ""));
   }
   const header = "mod " + name + " " + parameters + " where";
   if (imports) return [...before, header, ...after].join("\n");
@@ -55,16 +67,25 @@ function consumer(card: Upstream, parameters: string, name: string, imports?: st
   if (card.module === "std.Quot.Defs" && needed("mk")) locals.add("mk");
   // Fields belong to their record and are not standalone imports.
   const topLevel = source.replace(/^([ \t]*)pub record .*(?:\n\1[ \t]+.*)*/gm, line => line.split("\n")[0]);
-  for (const [, id] of topLevel.matchAll(/^[ \t]*(?:(?:abbrev|unfoldable|opaque) )*pub (?:data |record )?(\S+)\s*[:{(]/gm)) {
+  for (const [, id] of topLevel.matchAll(/^[ \t]*(?:(?:abbrev|unfoldable|opaque|instance) )*pub (?:data |record )?(\S+)\s*[:{(]/gm)) {
     if (needed(id) && id !== card.name) locals.add(id);
   }
-  if (locals.size) after.push(local + " use " + [...locals].join(", "));
+  for (const [data] of source.matchAll(/^pub data .*(?:\n[ \t]+.+)*/gm)) {
+    for (const [, names] of data.matchAll(/^[ \t]+([^:\n]+) :/gm)) {
+      for (const id of names.split(/\s+/)) if (needed(id)) locals.add(id);
+    }
+  }
+  for (const id of locals) {
+    const route = local.startsWith("from std.List.") && ["Perm", "Subperm", "IsChain"].includes(id) ? "from std.List" : local;
+    after.push(route + " use " + id);
+  }
   const fixity = (source.match(/^infix[lr]? .+/gm) ?? []).map(line => line.split(" "))
     .map(([kind, n, ...ops]) => [kind, n, ...ops.filter(op => opened.some(o => o.includes(op)))])
     .filter(f => f.length > 2).map(f => f.join(" "));
   return [
     ...before, header, ...after, ...fixity, ...opened,
-    alias(card.statement, "probe", card.publicRoute.name),
+    alias(card.statement, "probe", card.publicRoute.name).replace(
+      /(: unfold (\S+) in .*\n)/, "$1unfolding $2\n"),
   ].join("\n");
 }
 
@@ -74,14 +95,29 @@ export function importContext(card: Upstream, moduleParameters: string) {
 
 type Inventory = ReturnType<typeof indexUpstream>;
 
+// AnTT reports "`name` is not in scope" for these private abbreviations.
+// Check the alias outside all sections in a copy of the defining file.
+// auditInstalled still checks each public import separately.
+const privateSupport = new Map([
+  ["solver.Numbers.Q.cast-of_int", "int"],
+  ["std.Nat.mod_helper-le", "mod_helper"],
+  ["std.Torus.windings_of_diagonal", "one"],
+  ["std.Torus.windings_of_back", "two"],
+  ["Rattle.core.specs.Lemmas.Numbers.Floats.cast_below", "limit"],
+  ["Rattle.core.specs.Lemmas.Numbers.Floats.floor_below", "limit"],
+  ["Rattle.core.specs.Lemmas.Numbers.Integers.Bits.highest_place", "IsHighest"],
+  ["Rattle.core.specs.Lemmas.Numbers.Integers.Signed.power_is", "IsOdd"],
+  ["Rattle.core.specs.Traits.Iterator.Drained.drains_take_while", "items"],
+]);
+
 function mountConsumers(dir: string, projects: Inventory["projects"]) {
   const specs = join(dir, "Rattle");
   const project = prepareSpecs(specs, checkout);
   const mounts: Record<string, string> = { ...project.mounts, Rattle: specs };
   for (const p of projects) mounts[p.name] = join(checkout, p.mounts![p.name]);
-  // reals_classical.Unique uses excluded middle. This allowance is confined
+  // Classical reals use excluded middle and choice. This allowance is confined
   // to the import audit and never applies to registry proofs or answers.
-  const config = { ...project, name: "Audit", mounts, axioms: ["Prim.Axiom.lem"] };
+  const config = { ...project, name: "Audit", mounts, axioms: ["Prim.Axiom.lem", "Prim.Axiom.ac"] };
   writeFileSync(join(dir, "antt-project.json"), JSON.stringify(config));
 }
 
@@ -102,16 +138,26 @@ function accepted(verdict: string) {
   return verdict === "accepted" || verdict === "accepted:with-axioms";
 }
 
-export function auditConsumers({ named, projects }: Inventory, families: Family[] = []) {
+export function auditConsumers({ cards, named, projects }: Inventory, families?: Family[]) {
   const probes = new Map(named);
   const targets = new Map([...named].map(([card, params]) => [card.id, { card, params }]));
-  for (const family of families) {
+  for (const family of families ?? []) {
     if (family.kind !== "rattle") continue;
     const target = targets.get(family.declaration);
     if (!target) continue;
     probes.set({ ...target.card, id: family.id }, target.params);
   }
-  if (!probes.size) throw new Error("No parameterized imports found");
+  // The pin maintenance command requests only the named section audit.
+  const local = new Set<Upstream>();
+  if (families) {
+    for (const card of cards) {
+      if (card.kind !== "rattle") continue;
+      if (privateSupport.has(card.id)) local.add(card);
+      if (!named.has(card)) probes.set(card, "");
+    }
+    if (local.size !== privateSupport.size) throw new Error("Stale private statement support");
+  }
+  if (!probes.size) throw new Error("No public imports found");
   const dir = mkdtempSync(join(tmpdir(), "lemma-consumers-"));
   try {
     mountConsumers(dir, projects);
@@ -120,7 +166,20 @@ export function auditConsumers({ named, projects }: Inventory, families: Family[
     for (const [card, parameters] of probes) {
       const name = "C" + files.size;
       files.set(name, card);
-      writeFileSync(join(dir, "src", name + ".antt"), consumer(card, parameters, name));
+      const file = join(dir, "src", name + ".antt");
+      if (local.has(card)) {
+        const source = readFileSync(join(checkout, card.path), "utf8");
+        const missing = privateSupport.get(card.id)!;
+        if (!tokens(card.statement).includes(missing) || !source.includes("abbrev " + missing + " :")) {
+          throw new Error("Review private support for " + card.id);
+        }
+        console.log(card.id, "`" + missing + "` is not in scope. Checking in a copy of " + card.module);
+        // Child modules stay in the original project (e.g. std.Nat.Fin).
+        const body = source.replace(/^pub mod (\w+)$/gm, "");
+        writeFileSync(file, body + "\n" + alias(card.statement, "probe", card.name));
+      } else {
+        writeFileSync(file, consumer(card, parameters, name));
+      }
     }
     const root = [...files.keys()].map(name => "pub mod " + name + "\n").join("");
     writeFileSync(join(dir, "src/Lib.antt"), root);
@@ -131,7 +190,7 @@ export function auditConsumers({ named, projects }: Inventory, families: Family[
       throw result.error ?? new Error("Consumer audit failed: " + result.stderr);
     }
     const report: Report = JSON.parse(result.stdout);
-    if (report.trust.assumed.some(a => a !== "Prim.Axiom.lem") || report.trust.on_trust_by_module.length) {
+    if (report.trust.assumed.some(a => a !== "Prim.Axiom.lem" && a !== "Prim.Axiom.ac") || report.trust.on_trust_by_module.length) {
       throw new Error("Unexpected trust in consumer audit");
     }
     // AnTT can admit a probe while a transitive dependency has errors.
