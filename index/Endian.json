@@ -4,7 +4,7 @@
     "name": "joined_again",
     "area": "Endian",
     "module": "rattle_lemmas.Endian",
-    "line": 12,
+    "line": 13,
     "statement": "(count n : ℕ) → n < 256 ^ count → of_little_endian (little_endian count n) ≡ n",
     "names": [
       "Prim.Native.Nat.<",
@@ -128,7 +128,7 @@
     "name": "half_again",
     "area": "Endian",
     "module": "rattle_lemmas.Endian",
-    "line": 18,
+    "line": 19,
     "statement": "(n : ℕ) → n < 2 ^ 64 → of_big_endian (big_endian 8 n) ≡ n",
     "names": [
       "Prim.Native.Nat.<",

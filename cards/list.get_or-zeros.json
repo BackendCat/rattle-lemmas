@@ -3,7 +3,7 @@
   "name": "get_or-zeros",
   "area": "List",
   "module": "rattle_lemmas.List",
-  "line": 99,
+  "line": 100,
   "statement": "(L o : ℕ) → get_or (replicate L zero) o zero ≡ zero",
   "names": [
     "native.List.get_or",

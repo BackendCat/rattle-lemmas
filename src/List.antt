@@ -9,6 +9,7 @@
 -- rattle/library/core/proofs/Sequences/Slice/Cutting.antt
 
 from Prim.Native.Nat use suc, zero, ℕ, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌^◌, ◌≤◌
+use rattle_lemmas.Vendor.Rattle
 from Rattle.core.specs.Numbers.Bits use of_big_endian
 from native.List use
     drop, drop-eq-get_or-cons, get_elem?, get_or, length, length-append, length-drop, replicate,

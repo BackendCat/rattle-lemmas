@@ -3,7 +3,7 @@
   "name": "of_big_endian-append",
   "area": "List",
   "module": "rattle_lemmas.List",
-  "line": 69,
+  "line": 70,
   "statement": "(xs ys : List ℕ) → of_big_endian (xs ++ ys) ≡ of_big_endian xs * 256 ^ length ys + of_big_endian ys",
   "names": [
     "Prim.Native.Nat.*",

@@ -3,7 +3,7 @@
   "name": "joined_again",
   "area": "Endian",
   "module": "rattle_lemmas.Endian",
-  "line": 12,
+  "line": 13,
   "statement": "(count n : ℕ) → n < 256 ^ count → of_little_endian (little_endian count n) ≡ n",
   "names": [
     "Prim.Native.Nat.<",

@@ -3,7 +3,7 @@
   "name": "count_ones-same",
   "area": "Bits",
   "module": "rattle_lemmas.Bits",
-  "line": 39,
+  "line": 41,
   "statement": "(w m n : ℕ) → ((i : ℕ) → i < w → test_bit m i ≡ test_bit n i) → count_ones w m ≡ count_ones w n",
   "names": [
     "Prim.Native.Nat.<",

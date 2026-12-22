@@ -3,7 +3,7 @@
   "name": "half_again",
   "area": "Endian",
   "module": "rattle_lemmas.Endian",
-  "line": 18,
+  "line": 19,
   "statement": "(n : ℕ) → n < 2 ^ 64 → of_big_endian (big_endian 8 n) ≡ n",
   "names": [
     "Prim.Native.Nat.<",

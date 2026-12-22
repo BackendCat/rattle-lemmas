@@ -36,7 +36,8 @@ function registryGuide(card: Extract<Lemma, { home: "registry" }>) {
       "native-extensions": registryProject["native-extensions"],
     },
     setup: registrySetup + " For generated projects set RATTLE_CORE to the same core " +
-      "specs project during setup. Keep generated mounts including RattleGenerated. Add missing mounts and enable nat.",
+      "specs project during setup and mount rattle_lemmas at the resulting .cache/generated directory. " +
+      "Keep generated mounts including RattleGenerated. Enable nat, char and string.",
   };
 }
 

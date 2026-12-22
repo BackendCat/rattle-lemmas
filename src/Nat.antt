@@ -9,6 +9,7 @@
 -- rattle/library/core/proofs/Numbers/Elementary/Nearest/Powers.antt
 
 from Prim.Native.Nat use suc, zero, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌^◌, ◌∣◌, ◌≤◌
+use rattle_lemmas.Vendor.Rattle
 from Rattle.core.specs.Numbers.Bits use big_endian, count_ones, of_big_endian
 from native.Bits use two-pow-pos
 from native.Decide use dec_le

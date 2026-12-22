@@ -1,7 +1,9 @@
 -- Each Author line identifies the licence of the following declaration (MIT or Apache-2.0). Other code is MIT.
 from Prim.Native.Nat use suc, zero
+use rattle_lemmas.Vendor.Rattle
 from Rattle.core.specs.Numbers.Bits use little_endian, of_little_endian
 from Rattle.core.specs.Text.Utf8 use encode, encode_all
+use rattle_lemmas.Vendor.RattleGenerated
 from RattleGenerated.Prelude use
     List, Some, [], drop, inl, inr, length, refl, take, ℕ, ◌*◌, ◌++◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌^◌, ◌∷◌,
     ◌≡◌, ◌≤◌, ◌⊎◌

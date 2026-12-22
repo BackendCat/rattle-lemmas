@@ -111,8 +111,7 @@ test("the stdio server finds, identifies and explains how to import a lemma", as
     assert.equal(viaOriginal.status, "accepted");
   }
   assert.deepEqual(registry.project, {
-    mounts: { rattle_lemmas: ".", std: ".cache/upstream/antt/lib", native: ".cache/upstream/antt/lib/native",
-      "Rattle.core.specs": ".cache/core", RattleGenerated: ".cache/extracted-prelude" },
+    mounts: { rattle_lemmas: ".", std: ".cache/upstream/antt/lib", native: ".cache/upstream/antt/lib/native" },
     "native-extensions": ["nat"],
   });
 

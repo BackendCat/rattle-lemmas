@@ -4,7 +4,7 @@
     "name": "length-digits_within",
     "area": "Decimal",
     "module": "rattle_lemmas.Decimal",
-    "line": 7,
+    "line": 8,
     "statement": "(fuel n : ℕ) → length (digits_within fuel n) ≤ suc fuel",
     "names": [
       "Rattle.core.specs.Numbers.Decimal.digits_within",

@@ -3,7 +3,7 @@
   "name": "was_equal",
   "area": "Compare",
   "module": "rattle_lemmas.Compare",
-  "line": 10,
+  "line": 11,
   "statement": "(a b : ℕ) → nat_cmp a b ≡ Equal → a ≡ b",
   "names": [
     "Rattle.core.specs.Traits.Cmp.Equal",

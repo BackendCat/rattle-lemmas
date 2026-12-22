@@ -4,6 +4,7 @@
 -- rattle/library/core/proofs/Numbers/Floats/Tie.antt
 
 from Prim.Native.Nat use ℕ
+use rattle_lemmas.Vendor.Rattle
 from Rattle.core.specs.Traits.Cmp use Equal, nat_cmp
 from std.Path use ◌≡◌
 

@@ -30926,7 +30926,7 @@
     "name": "same_parts",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 34,
+    "line": 35,
     "statement": "{A : Type 0} → (front back one other : List A) → front ++ back ≡ one ++ other → length front ≡ length one → (front ≡ one) × (back ≡ other)",
     "names": [
       "std.List.++",
@@ -31135,7 +31135,7 @@
     "name": "front_of_front",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 41,
+    "line": 42,
     "statement": "{A : Type 0} (count more : ℕ) (items : List A) → count ≤ more → take count (take more items) ≡ take count items",
     "names": [
       "std.List.List",
@@ -31204,7 +31204,7 @@
     "name": "four_more",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 54,
+    "line": 55,
     "statement": "(old : List ℕ) (a b c d : ℕ) → (((old ++ [ a ]) ++ [ b ]) ++ [ c ]) ++ [ d ] ≡ old ++ [ a, b, c, d ]",
     "names": [
       "std.List.++",
@@ -31258,7 +31258,7 @@
     "name": "drop_set",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 57,
+    "line": 58,
     "statement": "(bytes : List ℕ) (index byte : ℕ) → index < length bytes → drop index (set bytes index byte) ≡ byte ∷ drop (index + 1) bytes",
     "names": [
       "Prim.Native.Nat.+",
@@ -31324,7 +31324,7 @@
     "name": "joined",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 65,
+    "line": 66,
     "statement": "{A : Type 0} → {a b c d : List A} → a ≡ b → c ≡ d → a ++ c ≡ b ++ d",
     "names": [
       "std.List.++",
@@ -31377,7 +31377,7 @@
     "name": "of_big_endian-append",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 69,
+    "line": 70,
     "statement": "(xs ys : List ℕ) → of_big_endian (xs ++ ys) ≡ of_big_endian xs * 256 ^ length ys + of_big_endian ys",
     "names": [
       "Prim.Native.Nat.*",
@@ -31498,7 +31498,7 @@
     "name": "take_at_suc",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 79,
+    "line": 80,
     "statement": "{ℓ} → {A : Type ℓ} (l : List A) (i : ℕ) (v : A) → get_elem? l i ≡ some v → take (suc i) l ≡ take i l ++ [ v ]",
     "names": [
       "std.List.++",
@@ -31555,7 +31555,7 @@
     "name": "get_or_at",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 85,
+    "line": 86,
     "statement": "{ℓ} → {A : Type ℓ} (l : List A) (i : ℕ) (v d : A) → get_elem? l i ≡ some v → get_or l i d ≡ v",
     "names": [
       "std.List.List",
@@ -31603,7 +31603,7 @@
     "name": "extend_prefix",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 91,
+    "line": 92,
     "statement": "(bytes : List ℕ) (start end : ℕ) → start ≤ end → take start bytes ++ drop start (take end bytes) ≡ take end bytes",
     "names": [
       "std.List.++",
@@ -31652,7 +31652,7 @@
     "name": "get_or-zeros",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 99,
+    "line": 100,
     "statement": "(L o : ℕ) → get_or (replicate L zero) o zero ≡ zero",
     "names": [
       "native.List.get_or",
@@ -31699,7 +31699,7 @@
     "name": "read-at",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 106,
+    "line": 107,
     "statement": "(xs : List ℕ) (i x : ℕ) → get_elem? xs i ≡ some x → (i < length xs) × (get_or xs i 0 ≡ x)",
     "names": [
       "Prim.Native.Nat.<",
@@ -31757,7 +31757,7 @@
     "name": "reading-value-step",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 116,
+    "line": 117,
     "statement": "(be : List ℕ) (i : ℕ) → i < length be → of_big_endian (drop (length be - (i + 1)) be) ≡ get_or be (length be - 1 - i) 0 * 256 ^ i + of_big_endian (drop (length be - i) be)",
     "names": [
       "Prim.Native.Nat.*",
@@ -31811,7 +31811,7 @@
     "name": "drop_at_suc",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 132,
+    "line": 133,
     "statement": "{ℓ} → {A : Type ℓ} (l : List A) (i : ℕ) (v : A) → get_elem? l i ≡ some v → drop i l ≡ v ∷ drop (suc i) l",
     "names": [
       "std.List.List",
@@ -31868,7 +31868,7 @@
     "name": "set-zeros",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 138,
+    "line": 139,
     "statement": "(k v : ℕ) (ys : List ℕ) → set (replicate (suc k) 0 ++ ys) k v ≡ replicate k 0 ++ (v ∷ ys)",
     "names": [
       "std.List.++",
@@ -31925,7 +31925,7 @@
     "name": "from_the_end",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 144,
+    "line": 145,
     "statement": "(text : List ℕ) → (text ≡ []) ⊎ ((front : List ℕ) × (last : ℕ) × (text ≡ front ++ [ last ]))",
     "names": [
       "std.List.++",
@@ -31973,7 +31973,7 @@
     "name": "of_big_endian-snoc",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 153,
+    "line": 154,
     "statement": "(xs : List ℕ) (x : ℕ) → of_big_endian (xs ++ [ x ]) ≡ of_big_endian xs * 256 + x",
     "names": [
       "Prim.Native.Nat.*",
@@ -32029,7 +32029,7 @@
     "name": "win-take",
     "area": "List",
     "module": "rattle_lemmas.List",
-    "line": 157,
+    "line": 158,
     "statement": "(n o k : ℕ) (l : List ℕ) → o + n ≤ k → take n (drop o (take k l)) ≡ take n (drop o l)",
     "names": [
       "Prim.Native.Nat.+",

@@ -5,6 +5,7 @@
 -- rattle/library/core/proofs/Numbers/Integers/Wide.antt
 
 from Prim.Native.Nat use suc, zero, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌/◌, ◌<◌, ◌^◌
+use rattle_lemmas.Vendor.Rattle
 from Rattle.core.specs.Numbers.Bits use big_endian, little_endian, of_big_endian, of_little_endian
 from native.Nat use pow-suc
 from std.Path use ap, ◌∙◌, ◌≡◌

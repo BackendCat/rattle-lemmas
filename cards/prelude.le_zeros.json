@@ -3,7 +3,7 @@
   "name": "le_zeros",
   "area": "Prelude",
   "module": "rattle_lemmas.Prelude",
-  "line": 71,
+  "line": 73,
   "statement": "(xs : List ℕ) (n : ℕ) → of_little_endian (xs ++ replicate n 0) ≡ of_little_endian xs",
   "names": [
     "RattleGenerated.Prelude.++",

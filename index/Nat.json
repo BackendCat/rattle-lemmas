@@ -16560,7 +16560,7 @@
     "name": "cases_lt",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 25,
+    "line": 26,
     "statement": "(a b : ℕ) → (a < b) ⊎ (b ≤ a)",
     "names": [
       "Prim.Native.Nat.<",
@@ -16663,7 +16663,7 @@
     "name": "three_ways",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 28,
+    "line": 29,
     "statement": "(m n : ℕ) → m < n ⊎ ((m ≡ n) ⊎ n < m)",
     "names": [
       "Prim.Native.Nat.<",
@@ -16731,7 +16731,7 @@
     "name": "mod-pow-mod",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 37,
+    "line": 38,
     "statement": "(limit base n : ℕ) → (base % limit) ^ n % limit ≡ base ^ n % limit",
     "names": [
       "Prim.Native.Nat.%",
@@ -16792,7 +16792,7 @@
     "name": "one_more_unit",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 47,
+    "line": 48,
     "statement": "(unit i j : ℕ) → i < j → i * unit + unit ≤ j * unit",
     "names": [
       "Prim.Native.Nat.*",
@@ -16847,7 +16847,7 @@
     "name": "below_or_same",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 52,
+    "line": 53,
     "statement": "(j i : ℕ) → j < suc i → (j < i) ⊎ (j ≡ i)",
     "names": [
       "Prim.Native.Nat.<",
@@ -16902,7 +16902,7 @@
     "name": "order",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 55,
+    "line": 56,
     "statement": "(a b : ℕ) → (a ≤ b) ⊎ (b < a)",
     "names": [
       "Prim.Native.Nat.<",
@@ -16956,7 +16956,7 @@
     "name": "gcd_step",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 59,
+    "line": 60,
     "statement": "(a b : ℕ) → gcd b (a % b) ≡ gcd a b",
     "names": [
       "Prim.Native.Nat.%",
@@ -17009,7 +17009,7 @@
     "name": "pow-mul",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 69,
+    "line": 70,
     "statement": "(a m k : ℕ) → a ^ (m * k) ≡ (a ^ m) ^ k",
     "names": [
       "Prim.Native.Nat.*",
@@ -17133,7 +17133,7 @@
     "name": "count_ones-le-width",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 78,
+    "line": 79,
     "statement": "(w n : ℕ) → count_ones w n ≤ w",
     "names": [
       "Rattle.core.specs.Numbers.Bits.count_ones",
@@ -17178,7 +17178,7 @@
     "name": "dvd-sub-of-mod",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 85,
+    "line": 86,
     "statement": "(r x y : ℕ) → x % r ≡ y % r → r ∣ x - y",
     "names": [
       "Prim.Native.Nat.%",
@@ -17253,7 +17253,7 @@
     "name": "of_big_endian-big_endian",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 121,
+    "line": 122,
     "statement": "(count n : ℕ) → of_big_endian (big_endian count n) ≡ n % 256 ^ count",
     "names": [
       "Prim.Native.Nat.%",
@@ -17308,7 +17308,7 @@
     "name": "shifted-back",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 134,
+    "line": 135,
     "statement": "(a q d r p : ℕ) → 0 < p → a * p ≡ q * (d * p) + r → r < d * p → (a ≡ q * d + r / p) × (r / p < d)",
     "names": [
       "Prim.Native.Nat.*",
@@ -17385,7 +17385,7 @@
     "name": "pow-rem",
     "area": "Nat",
     "module": "rattle_lemmas.Nat",
-    "line": 165,
+    "line": 166,
     "statement": "(r x a b : ℕ) → 1 < r → x ^ a % r ≡ 1 → x ^ b % r ≡ 1 → x ^ (a % b) % r ≡ 1",
     "names": [
       "Prim.Native.Nat.%",

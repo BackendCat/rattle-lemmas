@@ -1,6 +1,7 @@
 -- SPDX-License-Identifier: MIT
 
 from Prim.Native.Nat use suc, zero, ℕ, ◌/◌, ◌≤◌
+use rattle_lemmas.Vendor.Rattle
 from Rattle.core.specs.Numbers.Decimal use digits_within
 from native.List use length, lengths
 

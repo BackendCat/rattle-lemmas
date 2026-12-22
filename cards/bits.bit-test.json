@@ -3,7 +3,7 @@
   "name": "bit-test",
   "area": "Bits",
   "module": "rattle_lemmas.Bits",
-  "line": 22,
+  "line": 24,
   "statement": "(n t : ℕ) → bit_and (n / 2 ^ t) 1 ≡ cond (test_bit n t) 1 0",
   "names": [
     "Prim.Native.Nat./",

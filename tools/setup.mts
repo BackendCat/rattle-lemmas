@@ -1,19 +1,32 @@
-import { mkdirSync, realpathSync, renameSync, symlinkSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { extractCore, extractPrelude } from "./core.mts";
+import { extractCore, vendor, verifyVendor } from "./core.mts";
 import { checkout, root, verifyCheckout } from "./paths.mts";
 
-const cache = join(root, ".cache");
-
-function mount(name: string, directory: string) {
-  const link = join(cache, name);
-  const temporary = link + "." + process.pid;
-  symlinkSync(realpathSync(directory), temporary, "dir");
-  renameSync(temporary, link);
-}
-
 verifyCheckout();
+verifyVendor(vendor, extractCore());
+const cache = join(root, ".cache");
 mkdirSync(cache, { recursive: true });
-mount("upstream", checkout);
-mount("core", process.env.RATTLE_CORE ?? extractCore());
-extractPrelude();
+const link = join(cache, "upstream");
+const temporary = link + "." + process.pid;
+symlinkSync(realpathSync(checkout), temporary, "dir");
+renameSync(temporary, link);
+
+// Generated projects need the very same Ordering type as their core specs.
+// Prepare a second project using those mounts without changing tracked files.
+if (process.env.RATTLE_CORE) {
+  const core = realpathSync(process.env.RATTLE_CORE);
+  const directory = join(cache, "generated");
+  const src = join(directory, "src");
+  mkdirSync(src, { recursive: true });
+  for (const file of readdirSync(join(root, "src")).filter(f => f.endsWith(".antt"))) {
+    const text = readFileSync(join(root, "src", file), "utf8");
+    writeFileSync(join(src, file), text.replace(/^(?:pub mod Vendor|use rattle_lemmas\.Vendor\.Rattle(?:Generated)?)\n/gm, ""));
+  }
+  const mounts = { std: "../upstream/antt/lib", native: "../upstream/antt/lib/native",
+    "Rattle.core.specs": core, RattleGenerated: "../upstream/rattle/logic/generated" };
+  writeFileSync(join(directory, "antt-project.json"), JSON.stringify({
+    name: "rattle_lemmas", mounts, "native-extensions": ["nat", "char", "string"],
+  }));
+  console.log("For this generated project mount rattle_lemmas at", directory);
+}

@@ -4,7 +4,9 @@
 -- rattle/library/core/proofs/Values/Bits.antt
 
 from Prim.Native.Nat use bit_and, suc, zero, ℕ, ◌%◌, ◌+◌, ◌/◌, ◌<◌, ◌^◌, ◌≤◌
+use rattle_lemmas.Vendor.Rattle
 from Rattle.core.specs.Numbers.Bits use count_ones
+use rattle_lemmas.Vendor.RattleGenerated
 from RattleGenerated.Prelude use inl, inr, ◌⊎◌
 from native.Bits use
     bit_and-one, eq_of_test_bit-eq, test_bit, test_bit-div-two-pow, test_bit-mod-two-pow,
