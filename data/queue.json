@@ -1,5 +1,203 @@
 [
   {
+    "fingerprint": "e6ade24db1cd42e78146de1f3a8cd0ce72a02cf39472a42ff103ca3cd94a8ed6",
+    "statement": "(b : Bool) → (b ≡ true) ⊎ (b ≡ false)",
+    "owners": 10,
+    "source": {
+      "repo": "crutcher/jattle",
+      "path": "crates/ir/lemmas/Dominance.antt",
+      "commit": "a195d43a87eec104f57def7833f3a70b068a4b8f",
+      "licence": "MIT",
+      "line": 19
+    },
+    "witnesses": [
+      {
+        "repo": "crutcher/jattle",
+        "path": "crates/types/lemmas/Atoms.antt",
+        "commit": "a195d43a87eec104f57def7833f3a70b068a4b8f",
+        "licence": "MIT",
+        "line": 21
+      },
+      {
+        "repo": "crutcher/jattle",
+        "path": "crates/types/lemmas/Sets.antt",
+        "commit": "a195d43a87eec104f57def7833f3a70b068a4b8f",
+        "licence": "MIT",
+        "line": 78
+      },
+      {
+        "repo": "allwinlucious/verified-trajectories",
+        "path": "rattle/brake/proofs/Area.antt",
+        "commit": "f7ccbe67e524ff57efb6e4b3e4d06166ce783af0",
+        "licence": "MIT",
+        "line": 36
+      },
+      {
+        "repo": "allwinlucious/verified-trajectories",
+        "path": "rattle/brake/proofs/Scale.antt",
+        "commit": "f7ccbe67e524ff57efb6e4b3e4d06166ce783af0",
+        "licence": "MIT",
+        "line": 47
+      },
+      {
+        "repo": "PLUGS-Alliance/Kirchhoff",
+        "path": "circuit/proofs/Volts.antt",
+        "commit": "7f224e2b56c949999aece886718107861e132d8b",
+        "licence": "Apache-2.0",
+        "line": 239
+      },
+      {
+        "repo": "vpetreski/proofloop",
+        "path": "proofs/insertion-sort/Solution.antt",
+        "commit": "f331783b965ca81ca7f705d1741223ee1c3af785",
+        "licence": "Apache-2.0",
+        "line": 9
+      },
+      {
+        "repo": "vpetreski/proofloop",
+        "path": "runs/insertion-sort/20261219T003439Z/round-01.antt",
+        "commit": "f331783b965ca81ca7f705d1741223ee1c3af785",
+        "licence": "Apache-2.0",
+        "line": 9
+      },
+      {
+        "repo": "jonnyzzz/ij-rattle",
+        "path": "src/test/testData/rattle/rattle/examples/rounding/proofs/Balls.antt",
+        "commit": "9e969277dd79d284fb8221f7dcc4931914a9f0e71933a417706dcccc4ece7927",
+        "licence": "Apache-2.0",
+        "line": 208
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/logic/sep/src/State/Finding.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": "Apache-2.0",
+        "line": 87
+      },
+      {
+        "repo": "Zu67/rattle-research",
+        "path": "columnar/rattle_simd_compress/proofs/Lib.antt",
+        "commit": "3773a8ed58a8dc9f8654a83095c1b5626a6ce164",
+        "licence": "MIT",
+        "line": 518
+      },
+      {
+        "repo": "Zu67/rattle-research",
+        "path": "columnar/rattle_simd_compress/proofs/Lib.antt",
+        "commit": "3773a8ed58a8dc9f8654a83095c1b5626a6ce164",
+        "licence": "MIT",
+        "line": 532
+      },
+      {
+        "repo": "Zu67/rattle-research",
+        "path": "columnar/rattle_simd_perf/proofs/Lib.antt",
+        "commit": "3773a8ed58a8dc9f8654a83095c1b5626a6ce164",
+        "licence": "MIT",
+        "line": 84
+      },
+      {
+        "repo": "allwinlucious/verified-trajectories",
+        "path": "rattle/scurve/proofs/With.antt",
+        "commit": "f7ccbe67e524ff57efb6e4b3e4d06166ce783af0",
+        "licence": "MIT",
+        "line": 44
+      },
+      {
+        "repo": "punnerud/rattle-macos",
+        "path": "rattle/tools/arm64-port/M7-arm-events/src/Lib.antt",
+        "commit": "76b79d6cffa8f74ad68d4f4b974f2f194688a02a",
+        "licence": "Apache-2.0",
+        "line": 937
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/password/specs/Lemmas/Colons.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 65
+      },
+      {
+        "repo": "Enter-tainer/libultrahdr-rattle",
+        "path": "proofs/RoundTrip.antt",
+        "commit": "e06c0bfd04c0394e9c9beda08192f49bbdec49b1",
+        "licence": null,
+        "line": 506
+      }
+    ],
+    "status": "upstream"
+  },
+  {
+    "fingerprint": "1a56661ee5000e6aee07bcc3ef1e00332a3d166a7eca77d9499f7e7a747fe812",
+    "statement": "(k : ℕ) → eqb k k ≡ true",
+    "owners": 6,
+    "source": {
+      "repo": "mengyun250-max/rattle-arm64",
+      "path": "rattle/compiler/backend/arm64/proofs/execution/src/Closed.antt",
+      "commit": "f095abff94b46113eb8b855a5bd9b3617248571e",
+      "licence": "Apache-2.0",
+      "line": 85
+    },
+    "witnesses": [
+      {
+        "repo": "openrattleorg/rattle",
+        "path": "rattle/compiler/backend/abi/ffi/adapters/proofs/Answers/Code.antt",
+        "commit": "fd3cc8ea601c09a8067e27d0b47831d514ec29a0",
+        "licence": "Apache-2.0",
+        "line": 15
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/logic/sep/src/Statements/Effects.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": "Apache-2.0",
+        "line": 81
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/logic/sep/src/State/Word.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": "Apache-2.0",
+        "line": 162
+      },
+      {
+        "repo": "dkropachev/cpp-contracts",
+        "path": "cpp_contracts/lifetime/ProofLemmas.antt",
+        "commit": "f8fb8cd365da0c86cfa8e7aba3e9cf9a0794efe7",
+        "licence": "Apache-2.0",
+        "line": 9
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/logic/semantics/machine/src/WeakBasics.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": "Apache-2.0",
+        "line": 73
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/json/specs/Lemmas/Scalars.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 41
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "kernel/proofs/Steps.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 20
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "proofs/src/Reduction.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": null,
+        "line": 14
+      }
+    ],
+    "status": "new"
+  },
+  {
     "fingerprint": "24348842fc57d6341d884b0fe610f95f684957a2bcba29020510a9c6533006b3",
     "statement": "(p q : Bool) → p || q ≡ true → (p ≡ true) ⊎ (q ≡ true)",
     "owners": 6,
@@ -149,6 +347,182 @@
     "status": "tactic"
   },
   {
+    "fingerprint": "b88ef9e8488ab3e13490270e468b95c26f9f9b37e50aa5e4661b4f00312c836a",
+    "statement": "(a b : ℕ) → (a < b) ⊎ (b ≤ a)",
+    "owners": 6,
+    "source": {
+      "repo": "Zu67/rattle-research",
+      "path": "columnar/rattle_simd_compress/harness/proofs/Lib.antt",
+      "commit": "3773a8ed58a8dc9f8654a83095c1b5626a6ce164",
+      "licence": "MIT",
+      "line": 30
+    },
+    "witnesses": [
+      {
+        "repo": "Zu67/rattle-research",
+        "path": "columnar/rattle_simd_compress/proofs/Lib.antt",
+        "commit": "3773a8ed58a8dc9f8654a83095c1b5626a6ce164",
+        "licence": "MIT",
+        "line": 239
+      },
+      {
+        "repo": "Zu67/rattle-research",
+        "path": "columnar/rattle_simd_compress/proofs/Lib.antt",
+        "commit": "3773a8ed58a8dc9f8654a83095c1b5626a6ce164",
+        "licence": "MIT",
+        "line": 798
+      },
+      {
+        "repo": "Zu67/rattle-research",
+        "path": "columnar/rattle_simd_compress/proofs/Lib.antt",
+        "commit": "3773a8ed58a8dc9f8654a83095c1b5626a6ce164",
+        "licence": "MIT",
+        "line": 886
+      },
+      {
+        "repo": "Zu67/rattle-research",
+        "path": "columnar/rattle_simd_compress/proofs/Lib.antt",
+        "commit": "3773a8ed58a8dc9f8654a83095c1b5626a6ce164",
+        "licence": "MIT",
+        "line": 968
+      },
+      {
+        "repo": "Zu67/rattle-research",
+        "path": "columnar/rattle_simd_lib/proofs/Lib.antt",
+        "commit": "3773a8ed58a8dc9f8654a83095c1b5626a6ce164",
+        "licence": "MIT",
+        "line": 249
+      },
+      {
+        "repo": "Zu67/rattle-research",
+        "path": "columnar/rattle_simd_perf/proofs/Lib.antt",
+        "commit": "3773a8ed58a8dc9f8654a83095c1b5626a6ce164",
+        "licence": "MIT",
+        "line": 81
+      },
+      {
+        "repo": "Zu67/rattle-research",
+        "path": "spark/vendor/rattle_simd_lib/proofs/Lib.antt",
+        "commit": "3773a8ed58a8dc9f8654a83095c1b5626a6ce164",
+        "licence": "MIT",
+        "line": 249
+      },
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "path": "src/Nat.antt",
+        "commit": "431f84ffeb7e361e410b41f7a0d935708ec12450",
+        "licence": "MIT",
+        "line": 25
+      },
+      {
+        "repo": "exgota/rattle-serve",
+        "path": "source/v3/llama2_rt/replication/run24/kernels/attn_zmm/proofs/Qk.antt",
+        "commit": "bd12de1390e3c665bd547e847c677963b2520329",
+        "licence": "Apache-2.0",
+        "line": 30
+      },
+      {
+        "repo": "exgota/rattle-serve",
+        "path": "source/v3/llama2_rt/replication/run24/kernels/fused_q4_14/proofs/Fuse.antt",
+        "commit": "bd12de1390e3c665bd547e847c677963b2520329",
+        "licence": "Apache-2.0",
+        "line": 37
+      },
+      {
+        "repo": "exgota/rattle-serve",
+        "path": "source/v3/llama2_rt/replication/run24/kernels/fused_q6_7/proofs/Fuse.antt",
+        "commit": "bd12de1390e3c665bd547e847c677963b2520329",
+        "licence": "Apache-2.0",
+        "line": 33
+      },
+      {
+        "repo": "exgota/rattle-serve",
+        "path": "source/v4/llama2_rt/replication/run24/kernels/attn_zmm/proofs/Qk.antt",
+        "commit": "bd12de1390e3c665bd547e847c677963b2520329",
+        "licence": "Apache-2.0",
+        "line": 30
+      },
+      {
+        "repo": "exgota/rattle-serve",
+        "path": "source/v4/llama2_rt/replication/run24/kernels/fused_q4_14/proofs/Fuse.antt",
+        "commit": "bd12de1390e3c665bd547e847c677963b2520329",
+        "licence": "Apache-2.0",
+        "line": 37
+      },
+      {
+        "repo": "exgota/rattle-serve",
+        "path": "source/v4/llama2_rt/replication/run24/kernels/fused_q6_7/proofs/Fuse.antt",
+        "commit": "bd12de1390e3c665bd547e847c677963b2520329",
+        "licence": "Apache-2.0",
+        "line": 33
+      },
+      {
+        "repo": "Sikbik/fluxd-rattle",
+        "path": "bnfield/proofs/Fq29x4Math.antt",
+        "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
+        "licence": null,
+        "line": 29
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/ppu/proofs/Theorems.antt",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
+        "licence": null,
+        "line": 57
+      },
+      {
+        "repo": "Sikbik/fluxd-rattle",
+        "path": "bnfield/proofs/Lib.antt",
+        "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
+        "licence": null,
+        "line": 392
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/lexicon/specs/Lemmas/Runs.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 175
+      },
+      {
+        "repo": "Sikbik/fluxd-rattle",
+        "path": "digest/proofs/Sha256x8Common.antt",
+        "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
+        "licence": null,
+        "line": 53
+      },
+      {
+        "repo": "Sikbik/fluxd-rattle",
+        "path": "digest/proofs/Lib.antt",
+        "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
+        "licence": null,
+        "line": 45
+      },
+      {
+        "repo": "Sikbik/fluxd-rattle",
+        "path": "ed25519/proofs/Lib.antt",
+        "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
+        "licence": null,
+        "line": 32
+      },
+      {
+        "repo": "Sikbik/fluxd-rattle",
+        "path": "secp/proofs/Lib.antt",
+        "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
+        "licence": null,
+        "line": 50
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/curve/specs/Lemmas/Signatures.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 140
+      }
+    ],
+    "status": "registry"
+  },
+  {
     "fingerprint": "0369bb63375a827e45b6b548dce88d0c5453f44e4638b9f7cd5d44366c07e3c9",
     "statement": "{a b : Bool} → (a && b) ≡ true → (a ≡ true) × (b ≡ true)",
     "owners": 5,
@@ -256,54 +630,258 @@
     "status": "tactic"
   },
   {
-    "fingerprint": "2a8765c819fded9d61a44526c9ad2a32d2a300cbda17a8a412f81275a83a2c7e",
-    "statement": "{A : Type 0} (l : List A) (i : ℕ) (x : A) → get_elem? l i ≡ some x → i < length l",
+    "fingerprint": "112d67a298a1ae116ac3ca807e1ff3b9c2cdf5336f40eeeb4b15919a83b3113c",
+    "statement": "(xs : List ℕ) → length xs ≡ 0 → xs ≡ []",
     "owners": 5,
     "source": {
-      "repo": "mmurshed/biginteger-rattle",
-      "path": "mul/specs/Leaves.antt",
-      "commit": "23d5fac173aad53d96fad862c31412243e30dcb2",
-      "licence": "MIT",
-      "line": 269
+      "repo": "saggl/rattle-wasm-runtime",
+      "path": "proofs/Preservation.antt",
+      "commit": "1a2ffda55c6ed8ce964dada33d5b0fe7a2f55b91",
+      "licence": "Apache-2.0",
+      "line": 457
     },
     "witnesses": [
       {
-        "repo": "mmurshed/biginteger-rattle",
-        "path": "mul/specs/Leaves.antt",
-        "commit": "23d5fac173aad53d96fad862c31412243e30dcb2",
+        "repo": "hikashop-nicolas/rattle-web",
+        "path": "tlsweb/proofs/Lib.antt",
+        "commit": "b51c221515e1528fb98b81aaab81efbbb9571b8c",
         "licence": "MIT",
-        "line": 20
+        "line": 453
       },
       {
-        "repo": "wcygan/rattle",
-        "path": "rattle/compiler/backend/refinement/arm64/src/ExprCompiler.antt",
-        "commit": "02ea19c125823f1d4cf46880b03e409fd852e521",
-        "licence": "Apache-2.0",
-        "line": 335
+        "repo": "hikashop-nicolas/rattle-web",
+        "path": "tlsweb/proofs/Lib.antt",
+        "commit": "b51c221515e1528fb98b81aaab81efbbb9571b8c",
+        "licence": "MIT",
+        "line": 1480
       },
       {
-        "repo": "bigthonk/exograph",
-        "path": "rattle/rt/crates/exo_config/proofs/Flat.antt",
-        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
-        "licence": "Apache-2.0",
-        "line": 92
+        "repo": "hikashop-nicolas/rattle-web",
+        "path": "tlsweb/proofs/Lib.antt",
+        "commit": "b51c221515e1528fb98b81aaab81efbbb9571b8c",
+        "licence": "MIT",
+        "line": 239
       },
       {
-        "repo": "mikolalysenko/ratnes",
-        "path": "crates/search/proofs/Invariants/Table.antt",
-        "commit": "48892d4de4e88e8f7e80ab6ce6b042b70ac29b25",
-        "licence": null,
-        "line": 89
+        "repo": "benelog/keratine",
+        "path": "keratine-mysql/proofs/Fields.antt",
+        "commit": "04e0aac7a3eb1b528d2f41e399926c56e1460404",
+        "licence": "MIT",
+        "line": 46
       },
       {
-        "repo": "jsl/cascabel",
-        "path": "tools/shed/proved/specs/Common.antt",
-        "commit": "c98f0d210e99fdefc5e9ce252f82a96ff72ec60b",
-        "licence": null,
-        "line": 33
+        "repo": "ryogrid/JomoDB_rattle",
+        "path": "crates/jomodb/proofs/Page.antt",
+        "commit": "23ced9119be62b51f92a87f65c29739f6f45469c",
+        "licence": "MIT",
+        "line": 799
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/store/specs/Lemmas/ImageFiles.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 180
       }
     ],
-    "status": "upstream"
+    "status": "new"
+  },
+  {
+    "fingerprint": "24fbe86dae48602205c3eb8a8da1f2e6c0fd27d4dbda3967c45756bd58f5dc8a",
+    "statement": "{A : Type 0} {a b : A} → some a ≡ some b → a ≡ b",
+    "owners": 5,
+    "source": {
+      "repo": "Nuel-osas/rattle-bcs",
+      "path": "spec/src/Steps.antt",
+      "commit": "c1c2caf418b78696743dfcdb11a9ee42bcc667f5",
+      "licence": "Apache-2.0",
+      "line": 26
+    },
+    "witnesses": [
+      {
+        "repo": "pmarreck/rattle",
+        "path": "lab/backend/x86_64/proofs/src/EvalExpr.antt",
+        "commit": "f69ea54547ff47962a2d3a74fc98d238d5278195",
+        "licence": "Apache-2.0",
+        "line": 47
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/cbor/proofs/Drop.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 18
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/json/proofs/Drop.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 18
+      },
+      {
+        "repo": "pookey/fet-rattle",
+        "path": "rattle/valid/proofs/Cells.antt",
+        "commit": "83205e978412b5fe0df33b5617f4fd97a8bbc455",
+        "licence": null,
+        "line": 13
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/password/specs/Lemmas/Memory.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 161
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/mst/proofs/Walk/Diff.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 94
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/mst/specs/Lemmas/Walk/Diff.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 29
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/mst/specs/Lemmas/Walk/EachStep.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 30
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/mst/specs/Lemmas/Walk/Enter.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 48
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/mst/specs/Lemmas/Walk/Lighter.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 60
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/mst/specs/Lemmas/Walk/Next.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 24
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/mst/specs/Lemmas/Walk/Rounds.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 18
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/mst/specs/Lemmas/Walk/Side.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 43
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/mst/specs/Lemmas/Walk/Stays.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 23
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/mst/specs/Lemmas/Walk/Through.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 34
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/mst/specs/Lemmas/Memory/Whole.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 33
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "spec/src/Stub/Ahead.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 189
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "spec/src/Stub/Steps.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 60
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "spec/src/Stub/Translates.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 284
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "wip/spec/src/Stub/Ahead.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 189
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "wip/spec/src/Stub/Roams.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 62
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "wip/spec/src/Stub/Translates.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 291
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "wip/spec/src/Stub/Works.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 55
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "klink/linked/lemmas/Reached.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 281
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/mst/specs/Lemmas/NoLie.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 45
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/mst/specs/Lemmas/Relay.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 69
+      }
+    ],
+    "status": "new"
   },
   {
     "fingerprint": "65d00e21886cd6b05040e00ff160b0c9d719e4ef0c9c709a939b6d44eae66d37",
@@ -425,6 +1003,119 @@
       }
     ],
     "status": "tactic"
+  },
+  {
+    "fingerprint": "76e3186a808526cb9c56e013800bdea939387b07a8f0a8728c7f0eb07cb451c8",
+    "statement": "(a b : Bool) → (a && b) ≡ true → (a ≡ true) × (b ≡ true)",
+    "owners": 5,
+    "source": {
+      "repo": "JackDanger/danger",
+      "path": "rattle/rattle/logic/sep/src/Statements/Rules.antt",
+      "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+      "licence": "Apache-2.0",
+      "line": 88
+    },
+    "witnesses": [
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/third_party/rust/logic/semantics/language/src/Proofs/Usable/Arrangements.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": "Apache-2.0",
+        "line": 207
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/logic/sep/src/Places/Restricted.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": "Apache-2.0",
+        "line": 73
+      },
+      {
+        "repo": "pmarreck/rattle",
+        "path": "lab/backend/arm64/proofs/src/Values.antt",
+        "commit": "f69ea54547ff47962a2d3a74fc98d238d5278195",
+        "licence": "Apache-2.0",
+        "line": 63
+      },
+      {
+        "repo": "Nuel-osas/rattle-bcs",
+        "path": "spec/src/Steps.antt",
+        "commit": "c1c2caf418b78696743dfcdb11a9ee42bcc667f5",
+        "licence": "Apache-2.0",
+        "line": 18
+      },
+      {
+        "repo": "pmarreck/rattle",
+        "path": "lab/backend/x86_64/proofs/src/EvalExpr.antt",
+        "commit": "f69ea54547ff47962a2d3a74fc98d238d5278195",
+        "licence": "Apache-2.0",
+        "line": 78
+      },
+      {
+        "repo": "pmarreck/rattle",
+        "path": "lab/backend/x86_64/proofs/src/Lower.antt",
+        "commit": "f69ea54547ff47962a2d3a74fc98d238d5278195",
+        "licence": "Apache-2.0",
+        "line": 392
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "spec/src/Stub/Same.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 176
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "wip/spec/src/Stub/Same.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 176
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/curve/proofs/Impls.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 11
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/curve/specs/Lemmas/Tables.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 62
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "wip/spec/src/Stub/Handled.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 149
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/http_wire/specs/Lemmas/ReadFrames.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 302
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "wip/spec/src/Stub/Saves.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 340
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "proofs/src/Reduction.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": null,
+        "line": 17
+      }
+    ],
+    "status": "upstream"
   },
   {
     "fingerprint": "9167a2b76343cad4606c25d448039fd6733762aaf957704e6542fa81b5f1978d",
@@ -596,6 +1287,126 @@
       }
     ],
     "status": "tactic"
+  },
+  {
+    "fingerprint": "bf16d6ee1b94dd821e60aa1b7c976cfb96df40fa18aa3198308905579cf268b3",
+    "statement": "(b : Bool) → (b ≡ true) ⊎ (b ≡ false)",
+    "owners": 5,
+    "source": {
+      "repo": "hikashop-nicolas/rattle-web",
+      "path": "fcgi/proofs/Cgi.antt",
+      "commit": "b51c221515e1528fb98b81aaab81efbbb9571b8c",
+      "licence": "MIT",
+      "line": 41
+    },
+    "witnesses": [
+      {
+        "repo": "hikashop-nicolas/rattle-web",
+        "path": "h2/proofs/HpackTheorems.antt",
+        "commit": "b51c221515e1528fb98b81aaab81efbbb9571b8c",
+        "licence": "MIT",
+        "line": 379
+      },
+      {
+        "repo": "hikashop-nicolas/rattle-web",
+        "path": "h2/proofs/ServeTheorems.antt",
+        "commit": "b51c221515e1528fb98b81aaab81efbbb9571b8c",
+        "licence": "MIT",
+        "line": 22
+      },
+      {
+        "repo": "hikashop-nicolas/rattle-web",
+        "path": "h2/specs/Close.antt",
+        "commit": "b51c221515e1528fb98b81aaab81efbbb9571b8c",
+        "licence": "MIT",
+        "line": 16
+      },
+      {
+        "repo": "hikashop-nicolas/rattle-web",
+        "path": "tlsweb/proofs/Lib.antt",
+        "commit": "b51c221515e1528fb98b81aaab81efbbb9571b8c",
+        "licence": "MIT",
+        "line": 899
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/exact/proofs/Ports.antt",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
+        "licence": null,
+        "line": 12
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/exact/proofs/Socket.antt",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
+        "licence": null,
+        "line": 20
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/nes/specs/WatchData.antt",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
+        "licence": null,
+        "line": 23
+      },
+      {
+        "repo": "ErikGoldman/Uroko",
+        "path": "rattle/jobs/lemmas/Scheduled.antt",
+        "commit": "f2c60bce922409e6c075254ba3794d319c485901",
+        "licence": null,
+        "line": 30
+      },
+      {
+        "repo": "ErikGoldman/uroko-sync",
+        "path": "rattle/replay/proofs/Create.antt",
+        "commit": "c9cb5e7204b2223cc0ac60e00593a6e37deec85b",
+        "licence": null,
+        "line": 10
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/cart/specs/Facts.antt",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
+        "licence": null,
+        "line": 125
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/nes/specs/Facts.antt",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
+        "licence": null,
+        "line": 528
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/lift/proofs/R1Clock.antt",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
+        "licence": null,
+        "line": 15
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/store/specs/Lemmas/Feeds.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 669
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/exact/proofs/Choices.antt",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
+        "licence": null,
+        "line": 11
+      },
+      {
+        "repo": "mingyang91/rcore-rattle",
+        "path": "kernel/specs/Space.antt",
+        "commit": "3036bd15aa4a4398f5a3302f5cf4d8acb4835eab",
+        "licence": null,
+        "line": 92
+      }
+    ],
+    "status": "new"
   },
   {
     "fingerprint": "d27b5ed7b9287b551a97953f53dfebbdc2e209f6146dd4129c00a00fff1f151a",
@@ -819,42 +1630,6 @@
     "status": "tactic"
   },
   {
-    "fingerprint": "166436a06cc7f7143f04270a7e3243edf35f99729b31a09790e07f954c5ff8c3",
-    "statement": "(n v : ℕ) → length (little_endian n v) ≡ n",
-    "owners": 4,
-    "source": {
-      "repo": "bigthonk/exograph",
-      "path": "rattle/rt/crates/exo_text/proofs/Run.antt",
-      "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
-      "licence": "Apache-2.0",
-      "line": 21
-    },
-    "witnesses": [
-      {
-        "repo": "saggl/rattle-wasm-runtime",
-        "path": "proofs/CoreMemory.antt",
-        "commit": "dc29a3feaaf38cd045d04fc7482bd3d958e754dd",
-        "licence": "Apache-2.0",
-        "line": 151
-      },
-      {
-        "repo": "ErikGoldman/Uroko",
-        "path": "rattle/persist/proofs/Bytes.antt",
-        "commit": "47aadced8a124b2a24b24a70f26568e1bb6284b3",
-        "licence": null,
-        "line": 11
-      },
-      {
-        "repo": "greglum/kurokeep-rattle",
-        "path": "crates/chacha20poly1305/lemmas/Opening.antt",
-        "commit": "d0c0b38b31634c7415a20875220d88fc6dbc8d2f",
-        "licence": null,
-        "line": 36
-      }
-    ],
-    "status": "registry"
-  },
-  {
     "fingerprint": "182b1dabd9df0669e295e3da63d90ae8088e3dbaa06b755caa6fb28534d5987c",
     "statement": "{A : Type 0} (front rest : List A) → drop (length front) (front ++ rest) ≡ rest",
     "owners": 4,
@@ -1034,82 +1809,61 @@
     "status": "tactic"
   },
   {
-    "fingerprint": "4ba52f1c9ea1ac8e56ecba86a500784c301bd7d2a6063c0f4430f1d5744dd223",
-    "statement": "(k : ℕ) → k ≤ k",
+    "fingerprint": "553607652980f52f9b0e5732950b7e9537396a84af1a8dde1921b7b875c85bca",
+    "statement": "(x y : ℕ) → (x ≤ y) ⊎ (y < x)",
     "owners": 4,
     "source": {
-      "repo": "dberget/pcbl",
-      "path": "geometry/specs/Sweep.antt",
-      "commit": "887fb93d211f9bdb2cc2fe7479b377b1b18993dc",
-      "licence": "Apache-2.0",
-      "line": 76
+      "repo": "BackendCat/rattle-lemmas",
+      "path": "src/Nat.antt",
+      "commit": "431f84ffeb7e361e410b41f7a0d935708ec12450",
+      "licence": "MIT",
+      "line": 130
     },
     "witnesses": [
       {
-        "repo": "dberget/pcbl",
-        "path": "geometry/specs/Sweep.antt",
-        "commit": "887fb93d211f9bdb2cc2fe7479b377b1b18993dc",
+        "repo": "BackendCat/rattle-lemmas",
+        "path": "src/Nat.antt",
+        "commit": "431f84ffeb7e361e410b41f7a0d935708ec12450",
+        "licence": "MIT",
+        "line": 55
+      },
+      {
+        "repo": "jonnyzzz/ij-rattle",
+        "path": "src/test/testData/rattle/rattle/examples/rounding/proofs/Lines.antt",
+        "commit": "9e969277dd79d284fb8221f7dcc4931914a9f0e71933a417706dcccc4ece7927",
         "licence": "Apache-2.0",
-        "line": 59
+        "line": 58
       },
       {
-        "repo": "mmurshed/biginteger-rattle",
-        "path": "mul/specs/Planning.antt",
-        "commit": "23d5fac173aad53d96fad862c31412243e30dcb2",
-        "licence": "MIT",
-        "line": 124
-      },
-      {
-        "repo": "mmurshed/biginteger-rattle",
-        "path": "mul/specs/Sheets.antt",
-        "commit": "23d5fac173aad53d96fad862c31412243e30dcb2",
-        "licence": "MIT",
-        "line": 37
-      },
-      {
-        "repo": "mmurshed/biginteger-rattle",
-        "path": "mul/specs/Strands.antt",
-        "commit": "23d5fac173aad53d96fad862c31412243e30dcb2",
-        "licence": "MIT",
-        "line": 208
-      },
-      {
-        "repo": "mmurshed/biginteger-rattle",
-        "path": "mul/specs/Strands.antt",
-        "commit": "23d5fac173aad53d96fad862c31412243e30dcb2",
-        "licence": "MIT",
-        "line": 318
-      },
-      {
-        "repo": "mmurshed/biginteger-rattle",
-        "path": "mul/specs/Strands.antt",
-        "commit": "23d5fac173aad53d96fad862c31412243e30dcb2",
-        "licence": "MIT",
-        "line": 380
-      },
-      {
-        "repo": "JackDanger/danger",
-        "path": "rattle/rattle/logic/contracts/tests/src/Threads/Condvar/App.antt",
-        "commit": "2e9abfa068fa926bebb0715e3f15f1d349f61a4f",
+        "repo": "vpetreski/proofloop",
+        "path": "proofs/avl/Solution.antt",
+        "commit": "f331783b965ca81ca7f705d1741223ee1c3af785",
         "licence": "Apache-2.0",
-        "line": 311
+        "line": 27
       },
       {
-        "repo": "mmurshed/biginteger-rattle",
-        "path": "mul/specs/Nodes.antt",
-        "commit": "23d5fac173aad53d96fad862c31412243e30dcb2",
-        "licence": "MIT",
-        "line": 279
-      },
-      {
-        "repo": "New1Direction/rattle",
-        "path": "gallery/08-token-bucket/adversary/TacticInSpec.antt",
-        "commit": "f42da9729aaf9f27771eedefe3bb9be108ff0ac9",
+        "repo": "vpetreski/proofloop",
+        "path": "runs/avl/20261219T004645Z/round-01.antt",
+        "commit": "f331783b965ca81ca7f705d1741223ee1c3af785",
         "licence": "Apache-2.0",
-        "line": 4
+        "line": 27
+      },
+      {
+        "repo": "vpetreski/proofloop",
+        "path": "runs/avl/20261219T004645Z/round-02.antt",
+        "commit": "f331783b965ca81ca7f705d1741223ee1c3af785",
+        "licence": "Apache-2.0",
+        "line": 27
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/hash/specs/Lemmas/Macs.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 200
       }
     ],
-    "status": "upstream"
+    "status": "registry"
   },
   {
     "fingerprint": "65a65c082eea9012a0ffe7608b1ea96595325cb6416b9591a204951b5e606759",
@@ -1197,6 +1951,63 @@
     "status": "upstream"
   },
   {
+    "fingerprint": "6d9248b44b903df40a0e711d8a8a80d71030ff03589979c8aeba3193064e4f52",
+    "statement": "(a b : Bool) → (a && b) ≡ true → b ≡ true",
+    "owners": 4,
+    "source": {
+      "repo": "JackDanger/danger",
+      "path": "rattle/rattle/logic/sep/src/State/Allocating.antt",
+      "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+      "licence": "Apache-2.0",
+      "line": 86
+    },
+    "witnesses": [
+      {
+        "repo": "crutcher/jattle",
+        "path": "crates/types/lemmas/Atoms.antt",
+        "commit": "a195d43a87eec104f57def7833f3a70b068a4b8f",
+        "licence": "MIT",
+        "line": 29
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "wip/spec/src/Stub/Entered.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 55
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "wip/spec/src/Stub/Pieces.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 30
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "wip/spec/src/Stub/Trip.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 84
+      },
+      {
+        "repo": "Sikbik/fluxd-rattle",
+        "path": "processstats/specs/Lib.antt",
+        "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
+        "licence": null,
+        "line": 397
+      },
+      {
+        "repo": "Sikbik/fluxd-rattle",
+        "path": "scheduler/specs/Lib.antt",
+        "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
+        "licence": null,
+        "line": 1492
+      }
+    ],
+    "status": "upstream"
+  },
+  {
     "fingerprint": "71ca6683cb1beb6b0744431c57d1ecea7bfd1f201e2efc7e95dcbd4721ac771d",
     "statement": "(front other rest : List ℕ) → front ++ rest ≡ other ++ rest → front ≡ other",
     "owners": 4,
@@ -1278,42 +2089,6 @@
         "commit": "47aadced8a124b2a24b24a70f26568e1bb6284b3",
         "licence": null,
         "line": 44
-      }
-    ],
-    "status": "registry"
-  },
-  {
-    "fingerprint": "b2376d14a883cdd90051405c3d19ca612d18f9a00fb54d92efecbdeb9d33dbd8",
-    "statement": "{E : Type 0} (xs : List E) (y : E) → get_elem? xs (length xs - 1) ≡ Some y → xs ≡ take (length xs - 1) xs ++ [ y ]",
-    "owners": 4,
-    "source": {
-      "repo": "ryogrid/JomoDB_rattle",
-      "path": "crates/jomodb/proofs/Algebra.antt",
-      "commit": "9f34d27f776001da025286c76758296ea12fdecb",
-      "licence": "MIT",
-      "line": 13704
-    },
-    "witnesses": [
-      {
-        "repo": "bigthonk/exograph",
-        "path": "rattle/rt/crates/exo_diff/proofs/Histogram.antt",
-        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
-        "licence": "Apache-2.0",
-        "line": 142
-      },
-      {
-        "repo": "jsl/cascabel",
-        "path": "json/proofs/Sizes.antt",
-        "commit": "c98f0d210e99fdefc5e9ce252f82a96ff72ec60b",
-        "licence": null,
-        "line": 31
-      },
-      {
-        "repo": "doflip/rattleboard",
-        "path": "journal/proofs/Changes.antt",
-        "commit": "941da1197025d12fa87247c17ed1c17dec5b82c1",
-        "licence": null,
-        "line": 36
       }
     ],
     "status": "registry"
@@ -1460,6 +2235,56 @@
       }
     ],
     "status": "tactic"
+  },
+  {
+    "fingerprint": "fb069f6a2cc8d3f89aca7047b9fa3157dbbb4c68d7c21d4b433970a47d8da8e7",
+    "statement": "(a b : Bool) → (a && b) ≡ true → a ≡ true",
+    "owners": 4,
+    "source": {
+      "repo": "JackDanger/danger",
+      "path": "rattle/rattle/logic/sep/src/State/Allocating.antt",
+      "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+      "licence": "Apache-2.0",
+      "line": 83
+    },
+    "witnesses": [
+      {
+        "repo": "crutcher/jattle",
+        "path": "crates/types/lemmas/Atoms.antt",
+        "commit": "a195d43a87eec104f57def7833f3a70b068a4b8f",
+        "licence": "MIT",
+        "line": 25
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/library/core/proofs/Numbers/Integers/NonZero/Ranges.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": "Apache-2.0",
+        "line": 71
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/mst/specs/Lemmas/Memory/GivingLoop.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 152
+      },
+      {
+        "repo": "Sikbik/fluxd-rattle",
+        "path": "scheduler/specs/Lib.antt",
+        "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
+        "licence": null,
+        "line": 1488
+      },
+      {
+        "repo": "Sikbik/fluxd-rattle",
+        "path": "processstats/specs/Lib.antt",
+        "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
+        "licence": null,
+        "line": 393
+      }
+    ],
+    "status": "upstream"
   },
   {
     "fingerprint": "038b741384fe71f94f413b7bb96bd4e58768adf242126a85833335497448aefc",
@@ -1664,6 +2489,64 @@
     "status": "upstream"
   },
   {
+    "fingerprint": "14cdad8426fe5742bb12ff3e12684699600b945957b332a229d5d101281cafe4",
+    "statement": "{A : Type 0} (xs ys : List A) → length (xs ++ ys) ≡ length xs + length ys",
+    "owners": 3,
+    "source": {
+      "repo": "pmarreck/rattle",
+      "path": "lab/backend/x86_64/proofs/src/Lower.antt",
+      "commit": "f69ea54547ff47962a2d3a74fc98d238d5278195",
+      "licence": "Apache-2.0",
+      "line": 177
+    },
+    "witnesses": [
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/logic/linux/host/src/Proofs.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": "Apache-2.0",
+        "line": 300
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/lexicon/specs/Lemmas/Graphemes.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 38
+      }
+    ],
+    "status": "new"
+  },
+  {
+    "fingerprint": "166436a06cc7f7143f04270a7e3243edf35f99729b31a09790e07f954c5ff8c3",
+    "statement": "(n v : ℕ) → length (little_endian n v) ≡ n",
+    "owners": 3,
+    "source": {
+      "repo": "BackendCat/rattle-lemmas",
+      "path": "src/Prelude.antt",
+      "commit": "431f84ffeb7e361e410b41f7a0d935708ec12450",
+      "licence": "MIT",
+      "line": 17
+    },
+    "witnesses": [
+      {
+        "repo": "saggl/rattle-wasm-runtime",
+        "path": "proofs/CoreMemory.antt",
+        "commit": "1a2ffda55c6ed8ce964dada33d5b0fe7a2f55b91",
+        "licence": "Apache-2.0",
+        "line": 170
+      },
+      {
+        "repo": "ErikGoldman/Uroko",
+        "path": "rattle/persist/proofs/Bytes.antt",
+        "commit": "f2c60bce922409e6c075254ba3794d319c485901",
+        "licence": null,
+        "line": 11
+      }
+    ],
+    "status": "registry"
+  },
+  {
     "fingerprint": "1c2e0f0ecc4160635b78f4cf7234c41ef9286dd490dfc7fc48503de925853e29",
     "statement": "(m n : ℕ) → eqb m n ≡ eqb n m",
     "owners": 3,
@@ -1835,33 +2718,69 @@
     "status": "upstream"
   },
   {
-    "fingerprint": "2da2b4983a2c7dd603592ab49f07df465a98f6730bd48d087f3785b884191e7a",
-    "statement": "(a b : ℕ) → nat_cmp a b ≡ Equal → a ≡ b",
+    "fingerprint": "29a210823e919df00974bd024b829427d6b9dbf7e2a62f06d43b83f63d18d9e3",
+    "statement": null,
     "owners": 3,
     "source": {
-      "repo": "iluebbe/coildate",
-      "path": "coildate/proofs/CalendarLaws.antt",
-      "commit": "8b7fda01b8ae2db22d994af95a8b46a501a85995",
-      "licence": "Apache-2.0",
-      "line": 197
+      "repo": "JackDanger/danger",
+      "path": "proofs/src/AcquireOrder.antt",
+      "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+      "licence": null,
+      "line": 30
     },
     "witnesses": [
       {
-        "repo": "bigthonk/exograph",
-        "path": "rattle/rt/crates/exo_text/specs/Order.antt",
-        "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
-        "licence": "Apache-2.0",
-        "line": 197
+        "repo": "Sikbik/fluxd-rattle",
+        "path": "digest/proofs/Sha256x8Common.antt",
+        "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
+        "licence": null,
+        "line": 46
       },
       {
-        "repo": "umairhaider/rattle-api",
-        "path": "crates/json_parse/proofs/Object.antt",
-        "commit": "3bc4acde9e0b717b5270923e0ac5260fded3137b",
-        "licence": "MIT",
-        "line": 46
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/search/proofs/Invariants/Table.antt",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
+        "licence": null,
+        "line": 132
       }
     ],
-    "status": "registry"
+    "status": "upstream"
+  },
+  {
+    "fingerprint": "2a8765c819fded9d61a44526c9ad2a32d2a300cbda17a8a412f81275a83a2c7e",
+    "statement": "{A : Type 0} (xs : List A) (i : ℕ) (a : A) → get_elem? xs i ≡ some a → i < length xs",
+    "owners": 3,
+    "source": {
+      "repo": "pmarreck/rattle",
+      "path": "lab/backend/arm64/proofs/src/Source.antt",
+      "commit": "f69ea54547ff47962a2d3a74fc98d238d5278195",
+      "licence": "Apache-2.0",
+      "line": 23
+    },
+    "witnesses": [
+      {
+        "repo": "pmarreck/rattle",
+        "path": "lab/backend/x86_64/proofs/src/Lower.antt",
+        "commit": "f69ea54547ff47962a2d3a74fc98d238d5278195",
+        "licence": "Apache-2.0",
+        "line": 172
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/password/proofs/Mixing.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 75
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/search/proofs/Invariants/Table.antt",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
+        "licence": null,
+        "line": 89
+      }
+    ],
+    "status": "upstream"
   },
   {
     "fingerprint": "354c81d1ac86a0aba599dcf128b1621f580c748aabbd6d83e99ca8aa86573ceb",
@@ -1893,47 +2812,104 @@
     "status": "upstream"
   },
   {
-    "fingerprint": "36ae86994bb74da92763a6392ccf5efed329fa28474b2e342cfa7713c8588f96",
-    "statement": "(b : List ℕ) (i c : ℕ) → get_elem? b i ≡ some c → drop i b ≡ c ∷ drop (i + 1) b",
+    "fingerprint": "3e81a70ed9b5aa939df96808a5f81be51f5547929b6948e03566f299b36da44a",
+    "statement": "{A : Type 0} (l : List A) (j : ℕ) (v : A) → get_elem? l j ≡ Some v → j < length l",
     "owners": 3,
     "source": {
-      "repo": "AnshulDesai/rjq",
-      "path": "proved/uri/proofs/Lib.antt",
-      "commit": "a248455f8abeb69638139f10387354e9dd29180a",
+      "repo": "hikashop-nicolas/rattle-web",
+      "path": "tlsweb/proofs/Deadline.antt",
+      "commit": "b51c221515e1528fb98b81aaab81efbbb9571b8c",
       "licence": "MIT",
-      "line": 108
+      "line": 30
     },
     "witnesses": [
       {
-        "repo": "braininahat/vespr",
-        "path": "json/proofs/Text.antt",
-        "commit": "918f334b64a08558f31bc801daeaa448a2955e85",
+        "repo": "ErikGoldman/uroko-sync",
+        "path": "rattle/component/proofs/Archetypes.antt",
+        "commit": "c9cb5e7204b2223cc0ac60e00593a6e37deec85b",
+        "licence": null,
+        "line": 57
+      },
+      {
+        "repo": "ErikGoldman/uroko-sync",
+        "path": "rattle/replay/proofs/Entries.antt",
+        "commit": "c9cb5e7204b2223cc0ac60e00593a6e37deec85b",
+        "licence": null,
+        "line": 32
+      },
+      {
+        "repo": "ErikGoldman/uroko-sync",
+        "path": "rattle/server/proofs/Lists.antt",
+        "commit": "c9cb5e7204b2223cc0ac60e00593a6e37deec85b",
+        "licence": null,
+        "line": 41
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/store/specs/Lemmas/Keys.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 607
+      }
+    ],
+    "status": "new"
+  },
+  {
+    "fingerprint": "47a7bdc7bd8d8b98c9b13392955faa0efa99a7fdd8a3b1df0cef5c28fa576030",
+    "statement": "(i j : ℕ) → (i < j) ⊎ ((i ≡ j) ⊎ (j < i))",
+    "owners": 3,
+    "source": {
+      "repo": "PLUGS-Alliance/Kirchhoff",
+      "path": "board/proofs/Lists.antt",
+      "commit": "7f224e2b56c949999aece886718107861e132d8b",
+      "licence": "Apache-2.0",
+      "line": 25
+    },
+    "witnesses": [
+      {
+        "repo": "PLUGS-Alliance/Kirchhoff",
+        "path": "circuit/proofs/Lists.antt",
+        "commit": "7f224e2b56c949999aece886718107861e132d8b",
         "licence": "Apache-2.0",
         "line": 11
       },
       {
-        "repo": "jiayaoqijia/uuid-rattle",
-        "path": "uuid/proofs/Errors.antt",
-        "commit": "13b7ea7168b1ce84eb322bfbef8df5ee770d2b24",
-        "licence": "GPL-3.0-only",
-        "line": 72
+        "repo": "PLUGS-Alliance/Kirchhoff",
+        "path": "family/proofs/Apart.antt",
+        "commit": "7f224e2b56c949999aece886718107861e132d8b",
+        "licence": "Apache-2.0",
+        "line": 14
       },
       {
-        "repo": "jiayaoqijia/discv5-rattle",
-        "path": "crypto/aes_core/proofs/State.antt",
-        "commit": "2ad3f67a1a4fff5af8e98690dda6ec81a1850826",
-        "licence": "GPL-3.0-only",
-        "line": 58
+        "repo": "vpetreski/proofloop",
+        "path": "proofs/avl/Solution.antt",
+        "commit": "f331783b965ca81ca7f705d1741223ee1c3af785",
+        "licence": "Apache-2.0",
+        "line": 16
       },
       {
-        "repo": "jiayaoqijia/openssl-rattle",
-        "path": "crypto/aes_core/proofs/State.antt",
-        "commit": "43cc3746b402e8f8d1c53a0adc402b763df2dcdb",
-        "licence": "GPL-3.0-only",
-        "line": 58
+        "repo": "vpetreski/proofloop",
+        "path": "runs/avl/20261219T004645Z/round-01.antt",
+        "commit": "f331783b965ca81ca7f705d1741223ee1c3af785",
+        "licence": "Apache-2.0",
+        "line": 16
+      },
+      {
+        "repo": "vpetreski/proofloop",
+        "path": "runs/avl/20261219T004645Z/round-02.antt",
+        "commit": "f331783b965ca81ca7f705d1741223ee1c3af785",
+        "licence": "Apache-2.0",
+        "line": 16
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/search/proofs/Invariants/Table.antt",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
+        "licence": null,
+        "line": 537
       }
     ],
-    "status": "upstream"
+    "status": "new"
   },
   {
     "fingerprint": "4a6d3c26a953233bef1e0409f754ceeac70a6f5627ff8e6dacc14c79702a90fc",
@@ -1963,6 +2939,42 @@
       }
     ],
     "status": "tactic"
+  },
+  {
+    "fingerprint": "4ba52f1c9ea1ac8e56ecba86a500784c301bd7d2a6063c0f4430f1d5744dd223",
+    "statement": "(k : ℕ) → k ≤ k",
+    "owners": 3,
+    "source": {
+      "repo": "dberget/pcbl",
+      "path": "geometry/specs/Sweep.antt",
+      "commit": "47317faf5ada8eb1b65b5a0d97f89758e5b2870d",
+      "licence": "Apache-2.0",
+      "line": 76
+    },
+    "witnesses": [
+      {
+        "repo": "dberget/pcbl",
+        "path": "geometry/specs/Sweep.antt",
+        "commit": "47317faf5ada8eb1b65b5a0d97f89758e5b2870d",
+        "licence": "Apache-2.0",
+        "line": 59
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/logic/contracts/tests/src/Threads/Condvar/App.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": "Apache-2.0",
+        "line": 311
+      },
+      {
+        "repo": "New1Direction/rattle",
+        "path": "gallery/08-token-bucket/adversary/TacticInSpec.antt",
+        "commit": "6f578d5c4a144453c35c545b4e37e472bdd43044",
+        "licence": "Apache-2.0",
+        "line": 4
+      }
+    ],
+    "status": "upstream"
   },
   {
     "fingerprint": "4c3c6128b715768ae40673ce2a80391d94699f261355743702de2acbe8e9c5ec",
@@ -2218,6 +3230,49 @@
     "status": "upstream"
   },
   {
+    "fingerprint": "6dfb3d77b7bbbf9487d2bc4bc5818d7bdd8c9e440c942364cab03fbc83457b82",
+    "statement": "(j i : ℕ) → (j < i) ⊎ (i ≤ j)",
+    "owners": 3,
+    "source": {
+      "repo": "hikashop-nicolas/rattle-web",
+      "path": "tlsweb/proofs/Lib.antt",
+      "commit": "b51c221515e1528fb98b81aaab81efbbb9571b8c",
+      "licence": "MIT",
+      "line": 640
+    },
+    "witnesses": [
+      {
+        "repo": "ErikGoldman/Uroko",
+        "path": "rattle/registry/proofs/Restore.antt",
+        "commit": "f2c60bce922409e6c075254ba3794d319c485901",
+        "licence": null,
+        "line": 110
+      },
+      {
+        "repo": "ErikGoldman/Uroko",
+        "path": "rattle/registry/proofs/Worlds.antt",
+        "commit": "f2c60bce922409e6c075254ba3794d319c485901",
+        "licence": null,
+        "line": 154
+      },
+      {
+        "repo": "ErikGoldman/Uroko",
+        "path": "rattle/schedule/proofs/Compact.antt",
+        "commit": "f2c60bce922409e6c075254ba3794d319c485901",
+        "licence": null,
+        "line": 261
+      },
+      {
+        "repo": "adamm285-dev/rattle-scales",
+        "path": "core/proofs/CoreProofs.antt",
+        "commit": "48a04e610cf45ec0b094da235077c3247ecb971e",
+        "licence": null,
+        "line": 91
+      }
+    ],
+    "status": "new"
+  },
+  {
     "fingerprint": "6e353f10a872f5d525f58c335472b23d6c0c2b6c377bfb9c44eb8b24cbb2572b",
     "statement": "(a b : ℕ) → eqb a b ≡ false → eqb b a ≡ false",
     "owners": 3,
@@ -2259,6 +3314,78 @@
       }
     ],
     "status": "tactic"
+  },
+  {
+    "fingerprint": "7f207a384df2cf28a138533efc2412f82febfe9cb97577d17856fd6f4ca14abb",
+    "statement": "{A : Type 0} (xs : List A) → length xs ≡ 0 → xs ≡ []",
+    "owners": 3,
+    "source": {
+      "repo": "crutcher/jattle",
+      "path": "crates/lower/proofs/Desugar.antt",
+      "commit": "a195d43a87eec104f57def7833f3a70b068a4b8f",
+      "licence": "MIT",
+      "line": 34
+    },
+    "witnesses": [
+      {
+        "repo": "crutcher/jattle",
+        "path": "crates/lower/proofs/RevalUnpack.antt",
+        "commit": "a195d43a87eec104f57def7833f3a70b068a4b8f",
+        "licence": "MIT",
+        "line": 30
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/json/specs/Lemmas/Entries.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 82
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/search/proofs/Functional.antt",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
+        "licence": null,
+        "line": 204
+      }
+    ],
+    "status": "upstream"
+  },
+  {
+    "fingerprint": "82302e20efdd45dd6a85cd8a84e9f45075b7cda3081985ca7a0c36c2acb57485",
+    "statement": "(xs : List ℕ) (i v : ℕ) → get_elem? xs i ≡ Some v → get_or xs i 0 ≡ v",
+    "owners": 3,
+    "source": {
+      "repo": "hikashop-nicolas/rattle-web",
+      "path": "tlsweb/proofs/Lib.antt",
+      "commit": "b51c221515e1528fb98b81aaab81efbbb9571b8c",
+      "licence": "MIT",
+      "line": 195
+    },
+    "witnesses": [
+      {
+        "repo": "hikashop-nicolas/rattle-web",
+        "path": "tls/proofs/Lib.antt",
+        "commit": "b51c221515e1528fb98b81aaab81efbbb9571b8c",
+        "licence": "MIT",
+        "line": 1082
+      },
+      {
+        "repo": "ryogrid/JomoDB_rattle",
+        "path": "crates/jomodb/proofs/Page.antt",
+        "commit": "23ced9119be62b51f92a87f65c29739f6f45469c",
+        "licence": "MIT",
+        "line": 760
+      },
+      {
+        "repo": "ErikGoldman/Uroko",
+        "path": "rattle/schedule/proofs/Lists.antt",
+        "commit": "f2c60bce922409e6c075254ba3794d319c485901",
+        "licence": null,
+        "line": 56
+      }
+    ],
+    "status": "new"
   },
   {
     "fingerprint": "84ab53c66114daf7f0554b2b14da07ea7678195c51de7cd2b565837094bfed73",
@@ -2316,6 +3443,63 @@
       }
     ],
     "status": "tactic"
+  },
+  {
+    "fingerprint": "88100cd0d6f6edb49cdf36ecd33f02148c67fb5acae12d3c47549b033f22a86a",
+    "statement": "(a b : Bool) → (a && b) ≡ true → (a ≡ true) × (b ≡ true)",
+    "owners": 3,
+    "source": {
+      "repo": "ReuHomi/spacedepth",
+      "path": "spacedepth/proofs/Csr.antt",
+      "commit": "c25df83657a74e622fd8958252aec980cb1a7b20",
+      "licence": "Apache-2.0",
+      "line": 19
+    },
+    "witnesses": [
+      {
+        "repo": "ErikGoldman/Uroko",
+        "path": "rattle/registry/lemmas/Queries.antt",
+        "commit": "f2c60bce922409e6c075254ba3794d319c485901",
+        "licence": null,
+        "line": 144
+      },
+      {
+        "repo": "ErikGoldman/Uroko",
+        "path": "rattle/registry/lemmas/Worlds.antt",
+        "commit": "f2c60bce922409e6c075254ba3794d319c485901",
+        "licence": null,
+        "line": 56
+      },
+      {
+        "repo": "ErikGoldman/Uroko",
+        "path": "rattle/registry/proofs/Visits.antt",
+        "commit": "f2c60bce922409e6c075254ba3794d319c485901",
+        "licence": null,
+        "line": 33
+      },
+      {
+        "repo": "ErikGoldman/Uroko",
+        "path": "rattle/storage/lemmas/Histories.antt",
+        "commit": "f2c60bce922409e6c075254ba3794d319c485901",
+        "licence": null,
+        "line": 83
+      },
+      {
+        "repo": "ErikGoldman/Uroko",
+        "path": "rattle/storage/proofs/Slots.antt",
+        "commit": "f2c60bce922409e6c075254ba3794d319c485901",
+        "licence": null,
+        "line": 284
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/store/specs/Lemmas/Feeds.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 119
+      }
+    ],
+    "status": "new"
   },
   {
     "fingerprint": "969e8c4a6681298892d8c7feddb1affa9870fd804c05165f7794e4aaa4b1dadb",
@@ -2565,6 +3749,178 @@
       }
     ],
     "status": "upstream"
+  },
+  {
+    "fingerprint": "a67303278ed0e91f74592a459f278ced65c7edd276a276abfb71a526b5b0a6c0",
+    "statement": "(b : Bool) → (b && true) ≡ b",
+    "owners": 3,
+    "source": {
+      "repo": "JackDanger/danger",
+      "path": "rattle/rattle/compiler/backend/abi/layout/usable/src/Proofs/Arrangements.antt",
+      "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+      "licence": "Apache-2.0",
+      "line": 153
+    },
+    "witnesses": [
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "wip/spec/src/Stub/Debugged.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 72
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/car/proofs/Read.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 88
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/store/proofs/Heads.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 25
+      }
+    ],
+    "status": "upstream"
+  },
+  {
+    "fingerprint": "b2376d14a883cdd90051405c3d19ca612d18f9a00fb54d92efecbdeb9d33dbd8",
+    "statement": "{E : Type 0} (xs : List E) (y : E) → get_elem? xs (length xs - 1) ≡ Some y → xs ≡ take (length xs - 1) xs ++ [ y ]",
+    "owners": 3,
+    "source": {
+      "repo": "ryogrid/JomoDB_rattle",
+      "path": "crates/jomodb/proofs/Algebra.antt",
+      "commit": "23ced9119be62b51f92a87f65c29739f6f45469c",
+      "licence": "MIT",
+      "line": 13704
+    },
+    "witnesses": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "path": "src/Prelude.antt",
+        "commit": "431f84ffeb7e361e410b41f7a0d935708ec12450",
+        "licence": "MIT",
+        "line": 79
+      },
+      {
+        "repo": "doflip/rattleboard",
+        "path": "journal/proofs/Changes.antt",
+        "commit": "ab9c1977c35761a4ad3345d7e8125df8e9620c68",
+        "licence": null,
+        "line": 36
+      }
+    ],
+    "status": "registry"
+  },
+  {
+    "fingerprint": "b65e98a0f7eebcba59be1b6ae18b6037850061a12376987c15cac781d98a1498",
+    "statement": "(a b : Bool) → a && b ≡ true → (a ≡ true) × (b ≡ true)",
+    "owners": 3,
+    "source": {
+      "repo": "punnerud/rattle-macos",
+      "path": "rattle/tools/arm64-port/M7-symbols/Symbols.antt",
+      "commit": "76b79d6cffa8f74ad68d4f4b974f2f194688a02a",
+      "licence": "Apache-2.0",
+      "line": 112
+    },
+    "witnesses": [
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/logic/sep/src/Statements/Aligned.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": "Apache-2.0",
+        "line": 92
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/compiler/backend/refinement/behavior/tests/src/Exploring.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": "Apache-2.0",
+        "line": 150
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/logic/semantics/machine/src/WeakBasics.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": "Apache-2.0",
+        "line": 31
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "klink/running/lemmas/Claimed.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 43
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "spec/src/Screen.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 66
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "wip/spec/src/Screen.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 66
+      }
+    ],
+    "status": "new"
+  },
+  {
+    "fingerprint": "b93e184a452b944269b89c10649ef431e70cda9844b86702182a3a0bab3ed2b6",
+    "statement": null,
+    "owners": 3,
+    "source": {
+      "repo": "haileyok/diamondback",
+      "path": "crates/token/specs/Lemmas/Case.antt",
+      "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+      "licence": "custom",
+      "line": 61
+    },
+    "witnesses": [
+      {
+        "repo": "Dicklesworthstone/beads_rattle",
+        "path": "beads_rattle/proofs/Rings.antt",
+        "commit": "98ccd5abe4518b57f97dcd32f1709796fe3eb89f",
+        "licence": "custom",
+        "line": 78
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/curve/proofs/Impls.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 52
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/curve/specs/Lemmas/Limbs.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 95
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/curve/specs/Lemmas/Keys.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 59
+      },
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "path": "src/Bool.antt",
+        "commit": "431f84ffeb7e361e410b41f7a0d935708ec12450",
+        "licence": "custom",
+        "line": 14
+      }
+    ],
+    "status": "registry"
   },
   {
     "fingerprint": "bce5c1bca93bf224520477471abe9d508cd1d2255c81a82a1d66566dabee4885",
@@ -2844,29 +4200,65 @@
     "statement": null,
     "owners": 3,
     "source": {
-      "repo": "Sikbik/fluxd-rattle",
-      "path": "utxo/specs/Lib.antt",
-      "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
-      "licence": null,
-      "line": 280
+      "repo": "haileyok/diamondback",
+      "path": "crates/mst/specs/Lemmas/Covers.antt",
+      "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+      "licence": "custom",
+      "line": 119
     },
     "witnesses": [
       {
-        "repo": "jiayaoqijia/fixedbitset-rattle",
-        "path": "fixedbitset/proofs/Numbers.antt",
-        "commit": "59e74573a99f2abd4d2cdb14620dd74f137413c6",
-        "licence": "GPL-3.0-only",
-        "line": 303
+        "repo": "Sikbik/fluxd-rattle",
+        "path": "utxo/specs/Lib.antt",
+        "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
+        "licence": null,
+        "line": 280
       },
       {
         "repo": "JackDanger/danger",
         "path": "proofs/src/Unwinds.antt",
-        "commit": "2e9abfa068fa926bebb0715e3f15f1d349f61a4f",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
         "licence": null,
         "line": 115
       }
     ],
     "status": "link-only"
+  },
+  {
+    "fingerprint": "d3f309d9bff52f1615433725d0e2c9ed3f51173ed03996a5333ea7ede4153663",
+    "statement": "(n : ℕ) → 0 < length (of_natural n)",
+    "owners": 3,
+    "source": {
+      "repo": "jonnyzzz/ij-rattle",
+      "path": "src/test/testData/rattle/rattle/examples/exprc/proofs/Link/Print/Numbers.antt",
+      "commit": "9e969277dd79d284fb8221f7dcc4931914a9f0e71933a417706dcccc4ece7927",
+      "licence": "Apache-2.0",
+      "line": 46
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/json/specs/Lemmas/Integers.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 191
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/json/specs/Lemmas/Digits.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 225
+      },
+      {
+        "repo": "Enter-tainer/libultrahdr-rattle",
+        "path": "proofs/RefineFmt2.antt",
+        "commit": "e06c0bfd04c0394e9c9beda08192f49bbdec49b1",
+        "licence": null,
+        "line": 506
+      }
+    ],
+    "status": "new"
   },
   {
     "fingerprint": "d956d98993b10404f13381c7853f77480fc46f27aa767b43ec024e4e24031e03",
@@ -3306,6 +4698,28 @@
     "status": "upstream"
   },
   {
+    "fingerprint": "004d19b1c7f03f87ecf520994821679aa95e493f0240ab6b63869624365b7060",
+    "statement": "{A : Type 0} (l : List A) (i : ℕ) {a : A} → get_elem? l i ≡ some a → set l i a ≡ l",
+    "owners": 2,
+    "source": {
+      "repo": "crutcher/jattle",
+      "path": "crates/ir/proofs/Dominance.antt",
+      "commit": "a195d43a87eec104f57def7833f3a70b068a4b8f",
+      "licence": "MIT",
+      "line": 19
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/mst/proofs/Walk/Record.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 189
+      }
+    ],
+    "status": "new"
+  },
+  {
     "fingerprint": "01e4ec3654fe576c88700aaa7da575b51bef131c936ee3aa7d1a7d44e3134f8e",
     "statement": "(a b : List ℕ) → a ++ b ≡ [] → a ≡ []",
     "owners": 2,
@@ -3326,6 +4740,42 @@
       }
     ],
     "status": "tactic"
+  },
+  {
+    "fingerprint": "029872e7a5658eb1ded899e13a1a3ea2f94cea617d18bce961100971d5fe4b00",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "haileyok/diamondback",
+      "path": "crates/json/specs/Lemmas/Base64.antt",
+      "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+      "licence": "custom",
+      "line": 344
+    },
+    "witnesses": [
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/cart/proofs/StateCodec.antt",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
+        "licence": null,
+        "line": 73
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/ppu/proofs/StateCodec.antt",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
+        "licence": null,
+        "line": 22
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/json/proofs/Reading.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 36
+      }
+    ],
+    "status": "link-only"
   },
   {
     "fingerprint": "035158cd6f6744ad84b075c51291d302a6905b877bf14ef2741bdbadeeacec7d",
@@ -3384,6 +4834,28 @@
       }
     ],
     "status": "tactic"
+  },
+  {
+    "fingerprint": "0691b8d1bcc4624f031519f666e5c10443f58eda3afeba9d37821cc91c61ece3",
+    "statement": "(a b : ℕ) → (a ≡ b) ⊎ (a ≡ b → ⊥)",
+    "owners": 2,
+    "source": {
+      "repo": "by77er/rattle-h2",
+      "path": "core/proofs/Histories.antt",
+      "commit": "b04ee5b259ebb49ca14e18cb52c57dbb505604c9",
+      "licence": "Apache-2.0",
+      "line": 257
+    },
+    "witnesses": [
+      {
+        "repo": "ErikGoldman/uroko-sync",
+        "path": "rattle/server/proofs/Lists.antt",
+        "commit": "c9cb5e7204b2223cc0ac60e00593a6e37deec85b",
+        "licence": null,
+        "line": 46
+      }
+    ],
+    "status": "new"
   },
   {
     "fingerprint": "06b9d1e96c08104b4a7517140dd425155edc1a8b61f64f706d622e4ad1d8d2f6",
@@ -3524,6 +4996,28 @@
     "status": "link-only"
   },
   {
+    "fingerprint": "0a60eecf775c6f656324fcd82ad48a481aa3f3b90e0ae9a572e6018cfa293892",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "haileyok/diamondback",
+      "path": "crates/json/specs/Lemmas/Runs.antt",
+      "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+      "licence": "custom",
+      "line": 223
+    },
+    "witnesses": [
+      {
+        "repo": "Dicklesworthstone/beads_rattle",
+        "path": "beads_rattle/proofs/Facts.antt",
+        "commit": "98ccd5abe4518b57f97dcd32f1709796fe3eb89f",
+        "licence": "custom",
+        "line": 28
+      }
+    ],
+    "status": "link-only"
+  },
+  {
     "fingerprint": "0d6ed6e6ab0103bf8e6540066d549d4d571e163ec1ea9656a49aac111256e25d",
     "statement": "(x : ℕ) → bit_and x 63 ≡ x % 64",
     "owners": 2,
@@ -3580,6 +5074,35 @@
       }
     ],
     "status": "tactic"
+  },
+  {
+    "fingerprint": "0f67c8a44a411fbc3d3b6f8ac3169f49b5c0d99140ca114cdaab142a82e0b67c",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "mikolalysenko/ratnes",
+      "path": "crates/nes/specs/Facts.antt",
+      "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
+      "licence": null,
+      "line": 894
+    },
+    "witnesses": [
+      {
+        "repo": "Enter-tainer/libultrahdr-rattle",
+        "path": "proofs/JpegIfdct.antt",
+        "commit": "e06c0bfd04c0394e9c9beda08192f49bbdec49b1",
+        "licence": null,
+        "line": 51
+      },
+      {
+        "repo": "Enter-tainer/libultrahdr-rattle",
+        "path": "proofs/JpegIslow.antt",
+        "commit": "e06c0bfd04c0394e9c9beda08192f49bbdec49b1",
+        "licence": null,
+        "line": 104
+      }
+    ],
+    "status": "link-only"
   },
   {
     "fingerprint": "0fdfdbc6d4a0451d2f63cd9f559a5fe83ca06d822c129e8f261d6af5711c4455",
@@ -3646,6 +5169,35 @@
       }
     ],
     "status": "tactic"
+  },
+  {
+    "fingerprint": "12b8397836b8f8cf2fb7f8bfbe1460dfa702a2a9a25bef7e557e40fa010a450f",
+    "statement": "(a b : ℕ) → ltb a b ≡ true → a < b",
+    "owners": 2,
+    "source": {
+      "repo": "sadovsky/rattletoads",
+      "path": "core/proofs/QuietUnits.antt",
+      "commit": "d0badb6a0f7f3ad87966b5ce792f4c3837185dd1",
+      "licence": "MIT",
+      "line": 72
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/store/specs/Lemmas/Reading.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 419
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/store/specs/Lemmas/Replays.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 40
+      }
+    ],
+    "status": "new"
   },
   {
     "fingerprint": "132e4fb35538eb481d48dcc573442f6de91b4810578cb1b21ebfc5dc75cae596",
@@ -3852,6 +5404,50 @@
     "status": "upstream"
   },
   {
+    "fingerprint": "193baa286038cd4bfe9bcc7ad67c6ee993f1e7cb8e8114755a395f98f88b5821",
+    "statement": "(l : List ℕ) → length l ≡ 8 → l ≡ [ get_or l 0 0, get_or l 1 0, get_or l 2 0, get_or l 3 0, get_or l 4 0, get_or l 5 0, get_or l 6 0, get_or l 7 0 ]",
+    "owners": 2,
+    "source": {
+      "repo": "openrattleorg/rattle",
+      "path": "stack/crypto/proofs/Fips.antt",
+      "commit": "fd3cc8ea601c09a8067e27d0b47831d514ec29a0",
+      "licence": "Apache-2.0",
+      "line": 103
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/encoding/proofs/Blocks.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 95
+      }
+    ],
+    "status": "new"
+  },
+  {
+    "fingerprint": "1c070b1c7e26a39bc609da57a91ef18f2d9f2fc6074083100f533c12f6a96ab2",
+    "statement": "{E : Type 0} (xs : List E) → take (length xs) xs ≡ xs",
+    "owners": 2,
+    "source": {
+      "repo": "ryogrid/JomoDB_rattle",
+      "path": "crates/jomodb/proofs/Algebra.antt",
+      "commit": "23ced9119be62b51f92a87f65c29739f6f45469c",
+      "licence": "MIT",
+      "line": 13688
+    },
+    "witnesses": [
+      {
+        "repo": "ErikGoldman/Uroko",
+        "path": "rattle/persist/proofs/RowLists.antt",
+        "commit": "f2c60bce922409e6c075254ba3794d319c485901",
+        "licence": null,
+        "line": 53
+      }
+    ],
+    "status": "new"
+  },
+  {
     "fingerprint": "1e47589e211bbcbf3d4291026c9843649094b4fb31708f60d6362186a5b880e2",
     "statement": "{ℓ} → {A : Type ℓ} (l : List A) (i : ℕ) → length l ≤ i → drop i l ≡ []",
     "owners": 2,
@@ -4009,26 +5605,19 @@
     "statement": null,
     "owners": 2,
     "source": {
-      "repo": "jiayaoqijia/zmij-rattle",
-      "path": "zmij/specs/Lemmas/Shortest.antt",
-      "commit": "f1c0efa22198815cefb460c35a7b3c894987ce55",
-      "licence": "GPL-3.0-only",
-      "line": 66
+      "repo": "Sikbik/fluxd-rattle",
+      "path": "processstats/specs/Lib.antt",
+      "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
+      "licence": null,
+      "line": 409
     },
     "witnesses": [
       {
-        "repo": "jiayaoqijia/blake3-rattle",
-        "path": "blake3/proofs/Tree.antt",
-        "commit": "914329844e79c4cb918f4176ede1ab09b8a17188",
-        "licence": "GPL-3.0-only",
-        "line": 16
-      },
-      {
-        "repo": "Sikbik/fluxd-rattle",
-        "path": "processstats/specs/Lib.antt",
-        "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
-        "licence": null,
-        "line": 409
+        "repo": "haileyok/diamondback",
+        "path": "crates/hash/specs/Lemmas/Macs.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 57
       }
     ],
     "status": "link-only"
@@ -4158,6 +5747,28 @@
     "status": "registry"
   },
   {
+    "fingerprint": "2b7960868805d2e6acb463f98fdf1f2e3a92cdce8e6daac87ab3ecd85b34e595",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "haileyok/diamondback",
+      "path": "crates/http_wire/specs/Lemmas/Frames.antt",
+      "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+      "licence": "custom",
+      "line": 51
+    },
+    "witnesses": [
+      {
+        "repo": "Sikbik/fluxd-rattle",
+        "path": "blake/proofs/Lib.antt",
+        "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
+        "licence": null,
+        "line": 30
+      }
+    ],
+    "status": "link-only"
+  },
+  {
     "fingerprint": "2c2d147c9abf9dacd082e25357de9ed82d562f953d5edf57579d012932da9af9",
     "statement": null,
     "owners": 2,
@@ -4178,6 +5789,72 @@
       }
     ],
     "status": "link-only"
+  },
+  {
+    "fingerprint": "2da2b4983a2c7dd603592ab49f07df465a98f6730bd48d087f3785b884191e7a",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "haileyok/diamondback",
+      "path": "crates/mst/specs/Lemmas/Order.antt",
+      "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+      "licence": "custom",
+      "line": 19
+    },
+    "witnesses": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "path": "src/Compare.antt",
+        "commit": "431f84ffeb7e361e410b41f7a0d935708ec12450",
+        "licence": "custom",
+        "line": 10
+      }
+    ],
+    "status": "registry"
+  },
+  {
+    "fingerprint": "2de50cf9e3277b214449c88a2f2750a0168b6c1a52870f9fa986d38aae03627d",
+    "statement": "{A : Type 0} (l : List A) (i : ℕ) (a : A) → i < length l → get_elem? (set l i a) i ≡ Some a",
+    "owners": 2,
+    "source": {
+      "repo": "hikashop-nicolas/rattle-web",
+      "path": "tlsweb/proofs/Deadline.antt",
+      "commit": "b51c221515e1528fb98b81aaab81efbbb9571b8c",
+      "licence": "MIT",
+      "line": 18
+    },
+    "witnesses": [
+      {
+        "repo": "ErikGoldman/uroko-sync",
+        "path": "rattle/server/proofs/Lists.antt",
+        "commit": "c9cb5e7204b2223cc0ac60e00593a6e37deec85b",
+        "licence": null,
+        "line": 20
+      }
+    ],
+    "status": "new"
+  },
+  {
+    "fingerprint": "2df53f651e826b19494f6763e1f7817b5885f50e1df59e34cf2e5dbbb025f792",
+    "statement": "(fuel n : ℕ) → length (digits_within fuel n) ≤ suc fuel",
+    "owners": 2,
+    "source": {
+      "repo": "BackendCat/rattle-lemmas",
+      "path": "src/Decimal.antt",
+      "commit": "431f84ffeb7e361e410b41f7a0d935708ec12450",
+      "licence": "MIT",
+      "line": 7
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/json/specs/Lemmas/Integers.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 183
+      }
+    ],
+    "status": "registry"
   },
   {
     "fingerprint": "2f4de4a7dc2fcc8f9778dbf870d5841f8be987abccbb090d12065c3829db06dc",
@@ -4397,6 +6074,108 @@
     "status": "upstream"
   },
   {
+    "fingerprint": "33c6e3008615082d413d4c560810f9a98ffe12100e7822ca9c5c06bfccaf946d",
+    "statement": "false ≡ true → ⊥",
+    "owners": 2,
+    "source": {
+      "repo": "aosen-xiong/pico-proof-compare",
+      "path": "antt/src/Readonly.antt",
+      "commit": "dfd07f3c0cf834c76652a78c1290bcae2eae3902",
+      "licence": "MIT",
+      "line": 35
+    },
+    "witnesses": [
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/compiler/backend/codegen/optimizing/passes/vector/proofs/Answers/Sums/FoldsIn.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": "custom",
+        "line": 58
+      }
+    ],
+    "status": "new"
+  },
+  {
+    "fingerprint": "349791dbb1f2f134d736d5623b2a5b226bf4ade6f600b2bfcc7c9107880628d4",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "Enter-tainer/libultrahdr-rattle",
+      "path": "proofs/JpegIfdct.antt",
+      "commit": "e06c0bfd04c0394e9c9beda08192f49bbdec49b1",
+      "licence": null,
+      "line": 62
+    },
+    "witnesses": [
+      {
+        "repo": "Enter-tainer/libultrahdr-rattle",
+        "path": "proofs/JpegIslow.antt",
+        "commit": "e06c0bfd04c0394e9c9beda08192f49bbdec49b1",
+        "licence": null,
+        "line": 115
+      },
+      {
+        "repo": "Sikbik/fluxd-rattle",
+        "path": "syncbench/specs/Lib.antt",
+        "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
+        "licence": null,
+        "line": 304
+      }
+    ],
+    "status": "link-only"
+  },
+  {
+    "fingerprint": "357ab269b71e6d5a092bd23dfad175873c46dcb5fb308cc7a85e37a57f5dafcd",
+    "statement": "(x y n : ℕ) → 0 < n → x ≤ y → x / n ≤ y / n",
+    "owners": 2,
+    "source": {
+      "repo": "JackDanger/danger",
+      "path": "rattle/rattle/compiler/backend/codegen/optimizing/passes/simplify/lemmas/Walking/Relating/Reaching/Numbers.antt",
+      "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+      "licence": "Apache-2.0",
+      "line": 342
+    },
+    "witnesses": [
+      {
+        "repo": "JackDanger/danger",
+        "path": "rattle/rattle/compiler/backend/codegen/optimizing/passes/vector/lemmas/Planning/Bounded.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": "Apache-2.0",
+        "line": 219
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/lift/proofs/PotLemmas.antt",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
+        "licence": null,
+        "line": 58
+      }
+    ],
+    "status": "new"
+  },
+  {
+    "fingerprint": "36ae86994bb74da92763a6392ccf5efed329fa28474b2e342cfa7713c8588f96",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "haileyok/diamondback",
+      "path": "crates/http_wire/specs/Lemmas/Steps.antt",
+      "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+      "licence": "custom",
+      "line": 17
+    },
+    "witnesses": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "path": "src/Bytes.antt",
+        "commit": "431f84ffeb7e361e410b41f7a0d935708ec12450",
+        "licence": "custom",
+        "line": 17
+      }
+    ],
+    "status": "upstream"
+  },
+  {
     "fingerprint": "38fff74ad94e4132d296688ba8f05981f019392f3667eabb441f06bd3c957d82",
     "statement": "(a b d : ℕ) → 0 < d → a ≤ b → a / d ≤ b / d",
     "owners": 2,
@@ -4514,6 +6293,50 @@
     "status": "upstream"
   },
   {
+    "fingerprint": "3c5eead1e854516a1d4f0759c7c7c92adfb9d9d86eb4ec5fb1899357a0a10585",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "edmer664/vial",
+      "path": "proofs/Lib.antt",
+      "commit": "5a00f20d9499445aa5b6ec69a4a938abb03c2281",
+      "licence": null,
+      "line": 15
+    },
+    "witnesses": [
+      {
+        "repo": "adamm285-dev/rattle-scales",
+        "path": "core/proofs/CoreProofs.antt",
+        "commit": "48a04e610cf45ec0b094da235077c3247ecb971e",
+        "licence": null,
+        "line": 46
+      }
+    ],
+    "status": "link-only"
+  },
+  {
+    "fingerprint": "3d705ad02c40a1ae77cdb0d1104e46546cf05f6c21e29f7657e8563b5467cbda",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "ErikGoldman/Uroko",
+      "path": "rattle/jobs/proofs/Hooks.antt",
+      "commit": "f2c60bce922409e6c075254ba3794d319c485901",
+      "licence": null,
+      "line": 53
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/store/proofs/Tails.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 106
+      }
+    ],
+    "status": "link-only"
+  },
+  {
     "fingerprint": "3d71cdd2bacde911c3068fa8dad387b6790793963d7cec569617a5755a0f8b19",
     "statement": "(xs : List ℕ) (i j x : ℕ) → i ≤ j → get_elem? xs j ≡ Some x → drop i (take (j + 1) xs) ≡ drop i (take j xs) ++ [ x ]",
     "owners": 2,
@@ -4580,6 +6403,28 @@
     "status": "upstream"
   },
   {
+    "fingerprint": "40f806b78ff0ce1de3fee7239a2ea12788c0cae800a61961af459b4049441c1c",
+    "statement": "(l : List ℕ) (n : ℕ) → length (drop n l) ≡ length l - n",
+    "owners": 2,
+    "source": {
+      "repo": "KentBeck/BPlusTreeRattle",
+      "path": "proofs/Page.antt",
+      "commit": "860c6c9b713bfa4da294905cf1bc615cd6da3659",
+      "licence": "MIT",
+      "line": 81
+    },
+    "witnesses": [
+      {
+        "repo": "ryogrid/JomoDB_rattle",
+        "path": "crates/jomodb/proofs/Codec.antt",
+        "commit": "23ced9119be62b51f92a87f65c29739f6f45469c",
+        "licence": "MIT",
+        "line": 1249
+      }
+    ],
+    "status": "new"
+  },
+  {
     "fingerprint": "4441cd22c00a90c0eef165230eb529a3dbe89ddd094559e0d998aab67fb168f5",
     "statement": "(o : Option ℕ) → ((x : ℕ) → o ≡ Some x → ⊥) → o ≡ None",
     "owners": 2,
@@ -4622,6 +6467,57 @@
       }
     ],
     "status": "tactic"
+  },
+  {
+    "fingerprint": "45b676b9c4e83f28db829bcf804512395766627a798a53e6044981b7c52c61c7",
+    "statement": "{A : Type 0} (xs : List A) → length xs ≡ 0 → xs ≡ []",
+    "owners": 2,
+    "source": {
+      "repo": "hikashop-nicolas/rattle-web",
+      "path": "tls/proofs/Lib.antt",
+      "commit": "b51c221515e1528fb98b81aaab81efbbb9571b8c",
+      "licence": "MIT",
+      "line": 3081
+    },
+    "witnesses": [
+      {
+        "repo": "ryogrid/JomoDB_rattle",
+        "path": "crates/jomodb/proofs/Page.antt",
+        "commit": "23ced9119be62b51f92a87f65c29739f6f45469c",
+        "licence": "MIT",
+        "line": 805
+      }
+    ],
+    "status": "new"
+  },
+  {
+    "fingerprint": "4683afe6b42f479a72aca3e066d136b7f5669f465236ae32da82ccbf8ac1cb2c",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "haileyok/diamondback",
+      "path": "crates/encoding/specs/Lemmas/Blocks.antt",
+      "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+      "licence": "custom",
+      "line": 100
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/syntax/specs/Lemmas/Tid.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 75
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/lift/proofs/AbsProofs.antt",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
+        "licence": null,
+        "line": 76
+      }
+    ],
+    "status": "link-only"
   },
   {
     "fingerprint": "478cb0dd81c4818a8c5b710bb06435f33124cc5dd85ecf226b82101aacb7a823",
@@ -4685,6 +6581,56 @@
         "commit": "e0d15a59821139ef4ce48a209f882e0bab4a9a1f",
         "licence": "GPL-3.0-only",
         "line": 249
+      }
+    ],
+    "status": "link-only"
+  },
+  {
+    "fingerprint": "4c3ba060a056d10fa443f65c144bbdd593222a8a74d4ba1bd69e3492712a61d1",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "Dicklesworthstone/beads_rattle",
+      "path": "beads_rattle/proofs/Rings.antt",
+      "commit": "98ccd5abe4518b57f97dcd32f1709796fe3eb89f",
+      "licence": "custom",
+      "line": 324
+    },
+    "witnesses": [
+      {
+        "repo": "JackDanger/danger",
+        "path": "proofs/src/Completion.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": null,
+        "line": 175
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "proofs/src/Completion.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": null,
+        "line": 196
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "proofs/src/Completion.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": null,
+        "line": 202
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "proofs/src/Completion.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": null,
+        "line": 269
+      },
+      {
+        "repo": "JackDanger/danger",
+        "path": "proofs/src/Barriers.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": null,
+        "line": 435
       }
     ],
     "status": "link-only"
@@ -4905,6 +6851,42 @@
     "status": "registry"
   },
   {
+    "fingerprint": "4ef8cf16b53866e5cc77738cae9d328ecbef0968b5b38d02610c07c26d9b9fc5",
+    "statement": "{x y : Bool} → x ≡ true → y ≡ true → (x && y) ≡ true",
+    "owners": 2,
+    "source": {
+      "repo": "punnerud/rattle-macos",
+      "path": "rattle/tools/arm64-port/M7-grammar/Certified.antt",
+      "commit": "76b79d6cffa8f74ad68d4f4b974f2f194688a02a",
+      "licence": "Apache-2.0",
+      "line": 19
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/http_wire/specs/Lemmas/Chunks.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 707
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/http_wire/specs/Lemmas/OneReading.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 231
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/mst/specs/Lemmas/Memory/GivingLoop.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 320
+      }
+    ],
+    "status": "new"
+  },
+  {
     "fingerprint": "4f5f73c4605fd17567c36c7caba4a652c050bd48a5438b07baaf7dbc61000c75",
     "statement": null,
     "owners": 2,
@@ -4922,6 +6904,28 @@
         "commit": "bfb519718dae3649ae2c16e3d5e1bc7d95560377",
         "licence": "GPL-3.0-only",
         "line": 34
+      }
+    ],
+    "status": "link-only"
+  },
+  {
+    "fingerprint": "4f6ec10fc9bf16f90b4b43bc2aac70122cfee9ac709eae92b1b8d7da64aaabc5",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "haileyok/diamondback",
+      "path": "crates/hash/specs/Lemmas/Sha1.antt",
+      "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+      "licence": "custom",
+      "line": 114
+    },
+    "witnesses": [
+      {
+        "repo": "Sikbik/fluxd-rattle",
+        "path": "digest/proofs/Sha256Asm.antt",
+        "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
+        "licence": null,
+        "line": 587
       }
     ],
     "status": "link-only"
@@ -5128,17 +7132,17 @@
     "statement": "(w n : ℕ) → count_ones w n ≤ w",
     "owners": 2,
     "source": {
-      "repo": "yazzang-homelab/gjc-rattle",
-      "path": "proofs/Lib.antt",
-      "commit": "be78ec9a148cb88f9e857a4bd74ada9761e13754",
+      "repo": "BackendCat/rattle-lemmas",
+      "path": "src/Nat.antt",
+      "commit": "431f84ffeb7e361e410b41f7a0d935708ec12450",
       "licence": "MIT",
-      "line": 214
+      "line": 78
     },
     "witnesses": [
       {
         "repo": "crutcher/jattle",
         "path": "crates/facts/lemmas/Bits.antt",
-        "commit": "b35ea42a304724e36a1da2a2154d4873902793b9",
+        "commit": "a195d43a87eec104f57def7833f3a70b068a4b8f",
         "licence": "MIT",
         "line": 54
       }
@@ -5166,6 +7170,28 @@
       }
     ],
     "status": "upstream"
+  },
+  {
+    "fingerprint": "58c119c08edd62db0a7f70f608e36a0323a95e13a5d24e8dc65fa8af33925bca",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "haileyok/diamondback",
+      "path": "crates/store/specs/Lemmas/Keys.antt",
+      "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+      "licence": "custom",
+      "line": 612
+    },
+    "witnesses": [
+      {
+        "repo": "ErikGoldman/Uroko",
+        "path": "rattle/registry/proofs/Worlds.antt",
+        "commit": "f2c60bce922409e6c075254ba3794d319c485901",
+        "licence": null,
+        "line": 343
+      }
+    ],
+    "status": "link-only"
   },
   {
     "fingerprint": "591a8964e7cd117daee9f54616883e5eb63c1f47d692f0cd09ee3409e9891389",
@@ -5347,6 +7373,28 @@
       }
     ],
     "status": "upstream"
+  },
+  {
+    "fingerprint": "5f8c27ae65aa410e818027f650778bcee53e72ffd83c27165f5f769e14a7651f",
+    "statement": "(r q : List ℕ) → length q ≤ length (r ++ q)",
+    "owners": 2,
+    "source": {
+      "repo": "hikashop-nicolas/rattle-web",
+      "path": "http/proofs/Render.antt",
+      "commit": "b51c221515e1528fb98b81aaab81efbbb9571b8c",
+      "licence": "MIT",
+      "line": 30
+    },
+    "witnesses": [
+      {
+        "repo": "benelog/keratine",
+        "path": "kera-json/proofs/RoundTrip.antt",
+        "commit": "04e0aac7a3eb1b528d2f41e399926c56e1460404",
+        "licence": "MIT",
+        "line": 379
+      }
+    ],
+    "status": "new"
   },
   {
     "fingerprint": "5fb162004e9722a18fe5f65826d22aff2d73f1832c8d7f051de42258f7301f04",
@@ -5566,6 +7614,71 @@
       }
     ],
     "status": "upstream"
+  },
+  {
+    "fingerprint": "68b3dd00afe35cbab961bb412379e0f22c670eed64a4b193f1da22f1a03f75c0",
+    "statement": "(a b : Bool) → (a && b) ≡ true → a ≡ true",
+    "owners": 2,
+    "source": {
+      "repo": "chtouroudev-ui/Ironwire",
+      "path": "crates/json/proofs/Doc.antt",
+      "commit": "972b4d0af1b45e16984f0b531ad1d1e869bf9fdf",
+      "licence": "Apache-2.0",
+      "line": 9
+    },
+    "witnesses": [
+      {
+        "repo": "chtouroudev-ui/Ironwire",
+        "path": "crates/paths/proofs/Safe.antt",
+        "commit": "972b4d0af1b45e16984f0b531ad1d1e869bf9fdf",
+        "licence": "Apache-2.0",
+        "line": 17
+      },
+      {
+        "repo": "chtouroudev-ui/Ironwire",
+        "path": "crates/response/proofs/Roundtrip.antt",
+        "commit": "972b4d0af1b45e16984f0b531ad1d1e869bf9fdf",
+        "licence": "Apache-2.0",
+        "line": 13
+      },
+      {
+        "repo": "chtouroudev-ui/Ironwire",
+        "path": "crates/router/proofs/Index.antt",
+        "commit": "972b4d0af1b45e16984f0b531ad1d1e869bf9fdf",
+        "licence": "Apache-2.0",
+        "line": 34
+      },
+      {
+        "repo": "Sikbik/fluxd-rattle",
+        "path": "syncbench/specs/Lib.antt",
+        "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
+        "licence": null,
+        "line": 298
+      }
+    ],
+    "status": "new"
+  },
+  {
+    "fingerprint": "69062e1dc2d2c8d12fcb97654d27344f971ba61159f1c93c49be171d67139b4f",
+    "statement": "(o : Option ℕ) → (o ≡ None) ⊎ ((j : ℕ) × (o ≡ Some j))",
+    "owners": 2,
+    "source": {
+      "repo": "hikashop-nicolas/rattle-web",
+      "path": "fcgi/proofs/Cgi.antt",
+      "commit": "b51c221515e1528fb98b81aaab81efbbb9571b8c",
+      "licence": "MIT",
+      "line": 212
+    },
+    "witnesses": [
+      {
+        "repo": "mingyang91/rcore-rattle",
+        "path": "kernel/specs/Paging.antt",
+        "commit": "3036bd15aa4a4398f5a3302f5cf4d8acb4835eab",
+        "licence": null,
+        "line": 327
+      }
+    ],
+    "status": "new"
   },
   {
     "fingerprint": "693c19f5beefe73d1f7d92f3e96a3503778c09ecd8e4c96053364ba9198499dc",
@@ -5871,7 +7984,7 @@
     "source": {
       "repo": "Enter-tainer/libultrahdr-rattle",
       "path": "proofs/RefineFmt5.antt",
-      "commit": "e95ebbf65ad6b6de6b4f28496623f730a0eb1ee5",
+      "commit": "e06c0bfd04c0394e9c9beda08192f49bbdec49b1",
       "licence": null,
       "line": 73
     },
@@ -5879,14 +7992,14 @@
       {
         "repo": "mikolalysenko/ratnes",
         "path": "crates/ppu/proofs/Lib.antt",
-        "commit": "48892d4de4e88e8f7e80ab6ce6b042b70ac29b25",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
         "licence": null,
-        "line": 603
+        "line": 613
       },
       {
         "repo": "Enter-tainer/libultrahdr-rattle",
         "path": "proofs/RefineFmt.antt",
-        "commit": "e95ebbf65ad6b6de6b4f28496623f730a0eb1ee5",
+        "commit": "e06c0bfd04c0394e9c9beda08192f49bbdec49b1",
         "licence": null,
         "line": 102
       }
@@ -5967,6 +8080,28 @@
     "status": "upstream"
   },
   {
+    "fingerprint": "7281d10bcda04dd7a38bdb307b1c53a98a6d5b005f70aa90fffdc0bb105c3973",
+    "statement": "{A : Type 0} → (xs ys zs : List A) → (xs ++ ys) ++ zs ≡ xs ++ (ys ++ zs)",
+    "owners": 2,
+    "source": {
+      "repo": "CuKhoi/provenjwt",
+      "path": "third_party/rattle-seeds/hmac/proofs/Lib.antt",
+      "commit": "2ffc520c66e64d08afa647681a5ffa37d3618fb7",
+      "licence": "Apache-2.0",
+      "line": 43
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/curve/specs/Lemmas/Filling.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 27
+      }
+    ],
+    "status": "new"
+  },
+  {
     "fingerprint": "72d3bae65dcceaf7b216e948caf7016a93a13dee495ee2f67c7eba8b2814327b",
     "statement": "(a b : Bool) → (a || b) ≡ true → (a ≡ true) ⊎ (b ≡ true)",
     "owners": 2,
@@ -6018,6 +8153,28 @@
     "status": "upstream"
   },
   {
+    "fingerprint": "7403b9db42f676f07d7f444326cad4292c008bcc2a4d688cc75ad9cf9266d6ba",
+    "statement": "{A : Type 0} (a b : A) → Some a ≡ Some b → a ≡ b",
+    "owners": 2,
+    "source": {
+      "repo": "benelog/keratine",
+      "path": "kera-json/proofs/Write.antt",
+      "commit": "04e0aac7a3eb1b528d2f41e399926c56e1460404",
+      "licence": "MIT",
+      "line": 105
+    },
+    "witnesses": [
+      {
+        "repo": "ErikGoldman/Uroko",
+        "path": "rattle/registry/proofs/Groups.antt",
+        "commit": "f2c60bce922409e6c075254ba3794d319c485901",
+        "licence": null,
+        "line": 103
+      }
+    ],
+    "status": "new"
+  },
+  {
     "fingerprint": "79018f6da59f28e158ba4106ee4b97428318253ad42777eb66b4ce04754a8293",
     "statement": "(few many n : ℕ) → few ≤ many → n % 2 ^ many ≡ 0 → n % 2 ^ few ≡ 0",
     "owners": 2,
@@ -6038,6 +8195,28 @@
       }
     ],
     "status": "registry"
+  },
+  {
+    "fingerprint": "791aecbad4d9e2adbef7c36dc5309524fc4dbc646087039e4b13a9e136cf9090",
+    "statement": "{A : Type 0} {a : A} → none ≡ some a → ⊥",
+    "owners": 2,
+    "source": {
+      "repo": "Nuel-osas/rattle-bcs",
+      "path": "spec/src/Skip.antt",
+      "commit": "c1c2caf418b78696743dfcdb11a9ee42bcc667f5",
+      "licence": "Apache-2.0",
+      "line": 64
+    },
+    "witnesses": [
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "spec/src/Stub/Theorem.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 95
+      }
+    ],
+    "status": "new"
   },
   {
     "fingerprint": "7a5fb9bd0b67c182236030d8796e8380694e211b5ec8bd9dd124c205427a9353",
@@ -6068,7 +8247,7 @@
     "source": {
       "repo": "Enter-tainer/libultrahdr-rattle",
       "path": "proofs/RefineFmt5.antt",
-      "commit": "e95ebbf65ad6b6de6b4f28496623f730a0eb1ee5",
+      "commit": "e06c0bfd04c0394e9c9beda08192f49bbdec49b1",
       "licence": null,
       "line": 70
     },
@@ -6076,9 +8255,9 @@
       {
         "repo": "mikolalysenko/ratnes",
         "path": "crates/ppu/proofs/Lib.antt",
-        "commit": "48892d4de4e88e8f7e80ab6ce6b042b70ac29b25",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
         "licence": null,
-        "line": 599
+        "line": 609
       }
     ],
     "status": "link-only"
@@ -6250,6 +8429,42 @@
     "status": "upstream"
   },
   {
+    "fingerprint": "800a4fb128fd11ccd7d6bf7f63714edd8dde0df1934d8736b033869f0b02ee08",
+    "statement": "(bytes : List ℕ) (index found : ℕ) → get_elem? bytes index ≡ some found → get_or bytes index 0 ≡ found",
+    "owners": 2,
+    "source": {
+      "repo": "JackDanger/danger",
+      "path": "rattle/rattle/library/std/proofs/System/Fs/Status.antt",
+      "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+      "licence": "Apache-2.0",
+      "line": 599
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/http_wire/specs/Lemmas/Answers.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 58
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/json/specs/Lemmas/Places.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 45
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/mst/proofs/Node/Facts.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 29
+      }
+    ],
+    "status": "upstream"
+  },
+  {
     "fingerprint": "803c49c89cd11730676bd52de72c81f23bf24932fb70ec09ec2e3a9bee313899",
     "statement": "(xs : List ℕ) (n i v : ℕ) → drop n (set xs (n + i) v) ≡ set (drop n xs) i v",
     "owners": 2,
@@ -6270,6 +8485,42 @@
       }
     ],
     "status": "upstream"
+  },
+  {
+    "fingerprint": "80cd450bd3bca393ce39dbf126a7287ed3cd9418cbb2c217f713855e1db2368f",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "Dicklesworthstone/beads_rattle",
+      "path": "beads_rattle/proofs/Rings.antt",
+      "commit": "98ccd5abe4518b57f97dcd32f1709796fe3eb89f",
+      "licence": "custom",
+      "line": 311
+    },
+    "witnesses": [
+      {
+        "repo": "Dicklesworthstone/beads_rattle",
+        "path": "beads_rattle/proofs/Rings.antt",
+        "commit": "98ccd5abe4518b57f97dcd32f1709796fe3eb89f",
+        "licence": "custom",
+        "line": 332
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/http_wire/specs/Lemmas/Parts.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 200
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/http_wire/specs/Lemmas/Facts.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 30
+      }
+    ],
+    "status": "link-only"
   },
   {
     "fingerprint": "80e39e2a52401ffd727deb6bef2c4e2dbe5b091446743874b0cab278d6547960",
@@ -6382,6 +8633,28 @@
     "status": "upstream"
   },
   {
+    "fingerprint": "8669bd282a9127c8be96271d0e62966f4e80ba90d2452b3062cd488db68a8a1a",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "haileyok/diamondback",
+      "path": "crates/mst/specs/Lemmas/Memory/Spans.antt",
+      "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+      "licence": "custom",
+      "line": 178
+    },
+    "witnesses": [
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "wip/spec/src/Stub/Debugged.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 77
+      }
+    ],
+    "status": "link-only"
+  },
+  {
     "fingerprint": "8674bb26243b5399d75cbd3b385f63bfe171db9c3eff38666b8c0100357d1506",
     "statement": "(L o : ℕ) → get_or (replicate L zero) o zero ≡ zero",
     "owners": 2,
@@ -6433,6 +8706,86 @@
     "status": "upstream"
   },
   {
+    "fingerprint": "87b9fedfb2bfb2cf830a317e5dcae39282616c41fc1d994251df8ee3a3f65e2c",
+    "statement": "(digits : List ℕ) → AreDigits digits → IsUtf8 digits",
+    "owners": 2,
+    "source": {
+      "repo": "benelog/keratine",
+      "path": "kera-json/proofs/Steps.antt",
+      "commit": "04e0aac7a3eb1b528d2f41e399926c56e1460404",
+      "licence": "MIT",
+      "line": 308
+    },
+    "witnesses": [
+      {
+        "repo": "doflip/rattleboard",
+        "path": "json/proofs/Numbers.antt",
+        "commit": "ab9c1977c35761a4ad3345d7e8125df8e9620c68",
+        "licence": null,
+        "line": 153
+      }
+    ],
+    "status": "new"
+  },
+  {
+    "fingerprint": "88f41facf9bf3ed43c418930693846748a82a0246a97bacfb66802637e822a15",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "BackendCat/rattle-lemmas",
+      "path": "src/Bytes.antt",
+      "commit": "431f84ffeb7e361e410b41f7a0d935708ec12450",
+      "licence": "custom",
+      "line": 25
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/curve/specs/Lemmas/Limbs.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 31
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/cbor/specs/Lemmas/Steps.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 178
+      }
+    ],
+    "status": "registry"
+  },
+  {
+    "fingerprint": "88f9a809448fed4578e9800fe88702c51320e279cce2627948feb6f2c141da23",
+    "statement": "{A : Type 0} (xs : List A) → xs ++ [] ≡ xs",
+    "owners": 2,
+    "source": {
+      "repo": "Zu67/rattle-research",
+      "path": "columnar/rattle_simd_compress/proofs/Lib.antt",
+      "commit": "3773a8ed58a8dc9f8654a83095c1b5626a6ce164",
+      "licence": "MIT",
+      "line": 162
+    },
+    "witnesses": [
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "spec/src/Stub/Caches.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 107
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "wip/spec/src/Stub/Caches.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 107
+      }
+    ],
+    "status": "new"
+  },
+  {
     "fingerprint": "89831139f2346f8914a27540f7e0ffd322dee90d747550a09a46d2e092f89cdf",
     "statement": "(b : Bool) → not b ≡ false → b ≡ true",
     "owners": 2,
@@ -6459,20 +8812,13 @@
     "statement": null,
     "owners": 2,
     "source": {
-      "repo": "jiayaoqijia/blake3-rattle",
-      "path": "blake3/proofs/Bytes.antt",
-      "commit": "914329844e79c4cb918f4176ede1ab09b8a17188",
-      "licence": "GPL-3.0-only",
-      "line": 73
+      "repo": "haileyok/diamondback",
+      "path": "crates/password/specs/Lemmas/Octets.antt",
+      "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+      "licence": "custom",
+      "line": 34
     },
     "witnesses": [
-      {
-        "repo": "jiayaoqijia/bytes-rattle",
-        "path": "bytes/specs/Lemmas.antt",
-        "commit": "2fa237928b7f1392cb9adafd94cd7308de054e3b",
-        "licence": "GPL-3.0-only",
-        "line": 35
-      },
       {
         "repo": "Sikbik/fluxd-rattle",
         "path": "wire/specs/Lib.antt",
@@ -6501,6 +8847,35 @@
         "commit": "3d93148f78c438ad01256f5828d73d2131eaafc6",
         "licence": "custom",
         "line": 136
+      }
+    ],
+    "status": "link-only"
+  },
+  {
+    "fingerprint": "8c0d1e98cec1389605b41d0231f9a1c61b01972880eb4b8abfc054b81c507bc3",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "sujayakar/popcorn",
+      "path": "spec/src/Stub/File.antt",
+      "commit": "40192423007a0a8eb56be200860af597dacc663f",
+      "licence": null,
+      "line": 43
+    },
+    "witnesses": [
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "wip/spec/src/Stub/File.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 44
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/password/specs/Lemmas/Mixing.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 20
       }
     ],
     "status": "link-only"
@@ -6608,13 +8983,35 @@
     "status": "link-only"
   },
   {
+    "fingerprint": "9023250f6d12edb3acc44678839271b38042b694023882d4e6e06b48d9498561",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "doflip/rattleboard",
+      "path": "journal/proofs/Reader.antt",
+      "commit": "ab9c1977c35761a4ad3345d7e8125df8e9620c68",
+      "licence": null,
+      "line": 29
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/store/specs/Lemmas/Keys.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 917
+      }
+    ],
+    "status": "link-only"
+  },
+  {
     "fingerprint": "9072cd1d6daadc719a999d62f427ceab0401a688ee2324f45134b8fa4782439b",
     "statement": null,
     "owners": 2,
     "source": {
       "repo": "mikolalysenko/ratnes",
       "path": "crates/search/proofs/Invariants/Table.antt",
-      "commit": "48892d4de4e88e8f7e80ab6ce6b042b70ac29b25",
+      "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
       "licence": null,
       "line": 135
     },
@@ -6622,7 +9019,7 @@
       {
         "repo": "JackDanger/danger",
         "path": "proofs/src/AcquireOrder.antt",
-        "commit": "2e9abfa068fa926bebb0715e3f15f1d349f61a4f",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
         "licence": null,
         "line": 26
       }
@@ -6692,17 +9089,17 @@
     "statement": null,
     "owners": 2,
     "source": {
-      "repo": "jiayaoqijia/zmij-rattle",
-      "path": "zmij/proofs/Text.antt",
-      "commit": "f1c0efa22198815cefb460c35a7b3c894987ce55",
-      "licence": "GPL-3.0-only",
-      "line": 25
+      "repo": "haileyok/diamondback",
+      "path": "crates/json/specs/Lemmas/Digits.antt",
+      "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+      "licence": "custom",
+      "line": 107
     },
     "witnesses": [
       {
         "repo": "Enter-tainer/libultrahdr-rattle",
         "path": "proofs/RefineFmt2.antt",
-        "commit": "e95ebbf65ad6b6de6b4f28496623f730a0eb1ee5",
+        "commit": "e06c0bfd04c0394e9c9beda08192f49bbdec49b1",
         "licence": null,
         "line": 607
       }
@@ -6766,6 +9163,35 @@
       }
     ],
     "status": "registry"
+  },
+  {
+    "fingerprint": "927bead1303277e2cc6bcd1a10b8575a80d99018450bfc65d61f8a72c23ab8ab",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "haileyok/diamondback",
+      "path": "crates/hash/specs/Lemmas/Macs.antt",
+      "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+      "licence": "custom",
+      "line": 54
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/mst/specs/Lemmas/Walk/Enter.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 29
+      },
+      {
+        "repo": "sujayakar/popcorn",
+        "path": "wip/spec/src/Stub/Entered.antt",
+        "commit": "40192423007a0a8eb56be200860af597dacc663f",
+        "licence": null,
+        "line": 47
+      }
+    ],
+    "status": "link-only"
   },
   {
     "fingerprint": "927dd9e80a40776ad39aad842d8374fdff3a2eca8e6cd8aaf6ec7913dcbc19bc",
@@ -6920,7 +9346,7 @@
     "source": {
       "repo": "sujayakar/popcorn",
       "path": "klink/linked/lemmas/Reached.antt",
-      "commit": "4092ca789209af9e64bc12bdf2634d53203b0dd6",
+      "commit": "40192423007a0a8eb56be200860af597dacc663f",
       "licence": null,
       "line": 274
     },
@@ -6928,12 +9354,34 @@
       {
         "repo": "mikolalysenko/ratnes",
         "path": "crates/search/proofs/Invariants/Table.antt",
-        "commit": "48892d4de4e88e8f7e80ab6ce6b042b70ac29b25",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
         "licence": null,
         "line": 51
       }
     ],
     "status": "link-only"
+  },
+  {
+    "fingerprint": "9abb84d9ab81e21887493c72fd04e3b1e6ed93f832bb0701522d1fa86117f1ae",
+    "statement": "{A : Type 0} (a : List A) (c v : A) (t : List A) → set (a ++ c ∷ t) (length a) v ≡ a ++ v ∷ t",
+    "owners": 2,
+    "source": {
+      "repo": "BackendCat/rattle-lemmas",
+      "path": "src/Lookup.antt",
+      "commit": "431f84ffeb7e361e410b41f7a0d935708ec12450",
+      "licence": "MIT",
+      "line": 20
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/mst/proofs/Edit/Parts.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 67
+      }
+    ],
+    "status": "registry"
   },
   {
     "fingerprint": "9f29fe6007e97fa2cdfec55843c5aee80dc18215480d62dfacae357bb9bba153",
@@ -7007,6 +9455,50 @@
       }
     ],
     "status": "registry"
+  },
+  {
+    "fingerprint": "a1ac12e8e65442cdbda738d84eb0bdda97ac4df6169f6d536a3b6cba37bd2776",
+    "statement": "(a b : ℕ) → a ≤ b → a * a ≤ b * b",
+    "owners": 2,
+    "source": {
+      "repo": "danmcleran/tinymind-rattle",
+      "path": "tinymind/proofs/InverseRoots.antt",
+      "commit": "452a4f9ba5a2caa4c19d6cad955a3755dc1bf006",
+      "licence": "MIT",
+      "line": 6
+    },
+    "witnesses": [
+      {
+        "repo": "longma7532-hash/manning-mcp",
+        "path": "hidraulica/proofs/Lib.antt",
+        "commit": "be7630743ee9ea92f35e25cbb1b10d2ad8a0fecf",
+        "licence": null,
+        "line": 25
+      }
+    ],
+    "status": "new"
+  },
+  {
+    "fingerprint": "a530e7f5e703e348636cc79c251e1277e502167b9e8a88993c09385c15f77463",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "BackendCat/rattle-lemmas",
+      "path": "src/Elem.antt",
+      "commit": "431f84ffeb7e361e410b41f7a0d935708ec12450",
+      "licence": "custom",
+      "line": 84
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/json/specs/Lemmas/Runs.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 243
+      }
+    ],
+    "status": "upstream"
   },
   {
     "fingerprint": "a554f7226d7204c714968aab84297580d54582fb1c0322b8cad80c0af16e4ae5",
@@ -7162,6 +9654,49 @@
     "status": "link-only"
   },
   {
+    "fingerprint": "af23c129f66cd51f91f42ac53fbaa5c4ad1427d0d785e50b7b2df897e701f248",
+    "statement": "(a b : ℕ) → ltb a b ≡ false → b ≤ a",
+    "owners": 2,
+    "source": {
+      "repo": "sadovsky/rattletoads",
+      "path": "core/proofs/QuietUnits.antt",
+      "commit": "d0badb6a0f7f3ad87966b5ce792f4c3837185dd1",
+      "licence": "MIT",
+      "line": 75
+    },
+    "witnesses": [
+      {
+        "repo": "sadovsky/rattletoads",
+        "path": "core/proofs/QuietSprites.antt",
+        "commit": "d0badb6a0f7f3ad87966b5ce792f4c3837185dd1",
+        "licence": "MIT",
+        "line": 629
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/store/specs/Lemmas/Reading.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 422
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/store/specs/Lemmas/Versions.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 265
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/store/specs/Lemmas/Replays.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 43
+      }
+    ],
+    "status": "new"
+  },
+  {
     "fingerprint": "af8d894025e19434d94e4ecd360a39ca6c6ab9c0a0eb142fe6f062af995f9d89",
     "statement": "{a e : ℕ} → Some a ≡ Some e → a ≡ e",
     "owners": 2,
@@ -7218,6 +9753,28 @@
       }
     ],
     "status": "tactic"
+  },
+  {
+    "fingerprint": "b1c7a303d2a2c8219933a7065e33f16a9d1a7c5bbff5cd11957d5d5df16a3ea2",
+    "statement": "(x : Bool) → not x ≡ true → x ≡ false",
+    "owners": 2,
+    "source": {
+      "repo": "by77er/rattle-grpc",
+      "path": "protobuf/lemmas/Values.antt",
+      "commit": "083a82a32c19e1a41e6e7d442bf7a83c72366cfb",
+      "licence": "Apache-2.0",
+      "line": 82
+    },
+    "witnesses": [
+      {
+        "repo": "Enter-tainer/libultrahdr-rattle",
+        "path": "proofs/JpegBits.antt",
+        "commit": "e06c0bfd04c0394e9c9beda08192f49bbdec49b1",
+        "licence": null,
+        "line": 393
+      }
+    ],
+    "status": "new"
   },
   {
     "fingerprint": "b1d1ae8ff666651c96237ee8fd27020009fc53a3b2a0d1e8cdcc3aca4b8fc944",
@@ -7307,33 +9864,70 @@
     "status": "registry"
   },
   {
-    "fingerprint": "b5f21c8810943f3ecc16271d06ac7e0c0d7c900a63223e649fdf7e35fc78fc80",
-    "statement": "(xs : List ℕ) (i x : ℕ) → get_elem? xs i ≡ some x → (i < length xs) × (get_or xs i 0 ≡ x)",
+    "fingerprint": "b4476d08f75a6b493bd94cbe4af74e25d62596394375665a7f9286100dae9251",
+    "statement": null,
     "owners": 2,
     "source": {
-      "repo": "scadastrangelove/rattle-in-peace",
-      "path": "companion/runs/K2-length/author-2/proofs-post/Decimal.antt",
-      "commit": "038168b6a831985e5207c03d1d59645c70310be6",
-      "licence": "Apache-2.0",
-      "line": 194
+      "repo": "BackendCat/rattle-lemmas",
+      "path": "src/Elem.antt",
+      "commit": "431f84ffeb7e361e410b41f7a0d935708ec12450",
+      "licence": "custom",
+      "line": 97
     },
     "witnesses": [
       {
-        "repo": "scadastrangelove/rattle-in-peace",
-        "path": "companion/runs/K2-length/author-2/proofs/Decimal.antt",
-        "commit": "038168b6a831985e5207c03d1d59645c70310be6",
-        "licence": "Apache-2.0",
-        "line": 194
-      },
-      {
-        "repo": "mmurshed/biginteger-rattle",
-        "path": "mul/specs/States.antt",
-        "commit": "23d5fac173aad53d96fad862c31412243e30dcb2",
-        "licence": "MIT",
-        "line": 35
+        "repo": "haileyok/diamondback",
+        "path": "crates/json/specs/Lemmas/Digits.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 297
       }
     ],
     "status": "registry"
+  },
+  {
+    "fingerprint": "b5f21c8810943f3ecc16271d06ac7e0c0d7c900a63223e649fdf7e35fc78fc80",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "BackendCat/rattle-lemmas",
+      "path": "src/List.antt",
+      "commit": "431f84ffeb7e361e410b41f7a0d935708ec12450",
+      "licence": "custom",
+      "line": 106
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/encoding/specs/Lemmas/Conversion.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 700
+      }
+    ],
+    "status": "registry"
+  },
+  {
+    "fingerprint": "b83453358089dee9e75b1633f34932e4b3c180be138b4ca8b9e44f0cc2c866b3",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "haileyok/diamondback",
+      "path": "crates/cbor/specs/Lemmas/Cursor.antt",
+      "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+      "licence": "custom",
+      "line": 376
+    },
+    "witnesses": [
+      {
+        "repo": "JackDanger/danger",
+        "path": "proofs/src/Reduction.antt",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": null,
+        "line": 8
+      }
+    ],
+    "status": "link-only"
   },
   {
     "fingerprint": "b98ab29d09246509050e043332ea0a768f65c6d18bb64b19c0edcf9a079b26f3",
@@ -7378,6 +9972,28 @@
       }
     ],
     "status": "registry"
+  },
+  {
+    "fingerprint": "bad6749ef61282aeb60370c3084d0a0c2f8ea32c31905ec22dbdd062cd7a5abc",
+    "statement": "{A : Type 0} (xs : List A) (x : A) → get_elem? (xs ++ [ x ]) (length xs) ≡ Some x",
+    "owners": 2,
+    "source": {
+      "repo": "ryogrid/JomoDB_rattle",
+      "path": "crates/jomodb/proofs/LockManager.antt",
+      "commit": "23ced9119be62b51f92a87f65c29739f6f45469c",
+      "licence": "MIT",
+      "line": 248
+    },
+    "witnesses": [
+      {
+        "repo": "ErikGoldman/Uroko",
+        "path": "rattle/registry/proofs/Rebuilds.antt",
+        "commit": "f2c60bce922409e6c075254ba3794d319c485901",
+        "licence": null,
+        "line": 55
+      }
+    ],
+    "status": "new"
   },
   {
     "fingerprint": "bc0738289491a5448bd46db07701dfc0fd74851e1bd2b7b1154b66597204e345",
@@ -7569,21 +10185,64 @@
     "status": "tactic"
   },
   {
+    "fingerprint": "c27d40f465a086ca453b73a76da94bd548f63916893883e39dbee36a941b1709",
+    "statement": "(k r : List ℕ) → take (length k) (k ++ r) ≡ k",
+    "owners": 2,
+    "source": {
+      "repo": "Nuel-osas/rattle-bcs",
+      "path": "spec/src/Skip.antt",
+      "commit": "c1c2caf418b78696743dfcdb11a9ee42bcc667f5",
+      "licence": "Apache-2.0",
+      "line": 342
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/json/specs/Lemmas/Escapes.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 362
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/cbor/specs/Lemmas/Loops.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 493
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/http_wire/specs/Lemmas/ReadFrames.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 53
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/json/specs/Lemmas/Runs.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 131
+      }
+    ],
+    "status": "new"
+  },
+  {
     "fingerprint": "c2842766b5fd0e42b0f0285f99af9c89844e4af12d27b372fd11f1b863cbcea3",
     "statement": null,
     "owners": 2,
     "source": {
-      "repo": "jiayaoqijia/percent-encoding-rattle",
-      "path": "percent_encoding/specs/Lemmas.antt",
-      "commit": "34b6df0f8349cf8b18faa7a63048a6ce5805ec79",
-      "licence": "GPL-3.0-only",
-      "line": 174
+      "repo": "haileyok/diamondback",
+      "path": "crates/mst/specs/Lemmas/Covers.antt",
+      "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+      "licence": "custom",
+      "line": 123
     },
     "witnesses": [
       {
         "repo": "JackDanger/danger",
         "path": "proofs/src/Unwinds.antt",
-        "commit": "2e9abfa068fa926bebb0715e3f15f1d349f61a4f",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
         "licence": null,
         "line": 119
       }
@@ -7618,6 +10277,28 @@
       }
     ],
     "status": "upstream"
+  },
+  {
+    "fingerprint": "c461767ba766d33a8d1b3f05f0671dc8f5ded04e2274589c740070ea551157e6",
+    "statement": "(is_total : Bool) → (is_total ≡ true → ⊥) → false ≡ is_total",
+    "owners": 2,
+    "source": {
+      "repo": "JackDanger/danger",
+      "path": "rattle/rattle/library/std/proofs/Concurrency/Thread/ScopedLaws.antt",
+      "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+      "licence": "Apache-2.0",
+      "line": 113
+    },
+    "witnesses": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "path": "src/Bool.antt",
+        "commit": "431f84ffeb7e361e410b41f7a0d935708ec12450",
+        "licence": "custom",
+        "line": 10
+      }
+    ],
+    "status": "registry"
   },
   {
     "fingerprint": "c55329fd77b1492b9a1a250e92bd7ff578996965177aa7ba27b6d7b5b5e079b8",
@@ -7773,6 +10454,28 @@
     "status": "tactic"
   },
   {
+    "fingerprint": "c9e161f01602a12a6323bf8c088688ce17fab65b5bd346ec81d4eaa4a3f37dd4",
+    "statement": "(count n : ℕ) → length (big_endian count n) ≡ count",
+    "owners": 2,
+    "source": {
+      "repo": "BackendCat/rattle-lemmas",
+      "path": "src/Nat.antt",
+      "commit": "431f84ffeb7e361e410b41f7a0d935708ec12450",
+      "licence": "MIT",
+      "line": 93
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/cbor/specs/Lemmas/Cursor.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 78
+      }
+    ],
+    "status": "new"
+  },
+  {
     "fingerprint": "cac0e7ff0c8f737803fad74400a0755df01c19d1a2164411fe814acc08eaa88a",
     "statement": "(xs : List ℕ) (b t : ℕ) → t < b → get_elem? (take b xs) t ≡ get_elem? xs t",
     "owners": 2,
@@ -7793,6 +10496,28 @@
       }
     ],
     "status": "upstream"
+  },
+  {
+    "fingerprint": "cb14a289854c341d45465d63f503b81e7acc5b281b5cb47eef872b62d399bb37",
+    "statement": "(n : ℕ) → 10 ≤ n → of_natural n ≡ of_natural (n / 10) ++ [ 48 + n % 10 ]",
+    "owners": 2,
+    "source": {
+      "repo": "jonnyzzz/ij-rattle",
+      "path": "src/test/testData/rattle/rattle/examples/exprc/proofs/Link/Print/Numbers.antt",
+      "commit": "9e969277dd79d284fb8221f7dcc4931914a9f0e71933a417706dcccc4ece7927",
+      "licence": "Apache-2.0",
+      "line": 32
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/json/specs/Lemmas/Digits.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 57
+      }
+    ],
+    "status": "new"
   },
   {
     "fingerprint": "cb1be6b889cd31975c6ca2be6022052a8913000be88cde2354bed68ad46e0988",
@@ -7970,39 +10695,39 @@
   },
   {
     "fingerprint": "cf361a4839144a21497cb1dc9c208e153a9b5d350dbaeaede946a7ce2b574f21",
-    "statement": null,
+    "statement": "(l : List ℕ) (i v : ℕ) → i < length l → get_elem? l i ≡ some v → get_or l i 0 ≡ v",
     "owners": 2,
     "source": {
-      "repo": "zerosize-dev/cap",
-      "path": "rattle_json/json/proofs/Index8.antt",
-      "commit": "87decd38babd96634dfa44957e5ca0ada8fa286b",
-      "licence": null,
-      "line": 43
+      "repo": "openrattleorg/rattle",
+      "path": "stack/crypto/hmac/proofs/Key.antt",
+      "commit": "fd3cc8ea601c09a8067e27d0b47831d514ec29a0",
+      "licence": "Apache-2.0",
+      "line": 32
     },
     "witnesses": [
       {
-        "repo": "zerosize-dev/cap",
-        "path": "rattle_json/json/proofs/Index8P.antt",
-        "commit": "87decd38babd96634dfa44957e5ca0ada8fa286b",
-        "licence": null,
-        "line": 27
+        "repo": "openrattleorg/rattle",
+        "path": "stack/crypto/proofs/Fips.antt",
+        "commit": "fd3cc8ea601c09a8067e27d0b47831d514ec29a0",
+        "licence": "Apache-2.0",
+        "line": 119
       },
       {
-        "repo": "zerosize-dev/cap",
-        "path": "rattle_json/json/proofs/Utf8Lanes.antt",
-        "commit": "87decd38babd96634dfa44957e5ca0ada8fa286b",
-        "licence": null,
-        "line": 21
+        "repo": "haileyok/diamondback",
+        "path": "crates/password/specs/Lemmas/Same.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 14
       },
       {
-        "repo": "jiayaoqijia/memchr-rattle",
-        "path": "memchr/proofs/Turns.antt",
-        "commit": "70a47f8bef258f4eae153a3c6f4dd6046ebe2cfa",
-        "licence": "GPL-3.0-only",
-        "line": 132
+        "repo": "haileyok/diamondback",
+        "path": "crates/token/specs/Lemmas/Same.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 14
       }
     ],
-    "status": "link-only"
+    "status": "new"
   },
   {
     "fingerprint": "d0269fd528dabc3e72ef64b1fbcee18001e803513f980bee57223c132d551506",
@@ -8028,32 +10753,47 @@
   },
   {
     "fingerprint": "d0b294499d057f70c57312c049ca40b9109658645013392f719ec0dd42f0237a",
-    "statement": "(l : List ℕ) (j : ℕ) → j < length l → drop j l ≡ get_or l j 0 ∷ drop (suc j) l",
+    "statement": null,
     "owners": 2,
     "source": {
-      "repo": "aeyakovenko/svm-antt",
-      "path": "src/sBPF/CpiSeeds.antt",
-      "commit": "0257302fc7e4acd4704ca69f3fd8af4973deaf75",
-      "licence": "Apache-2.0",
-      "line": 24
+      "repo": "haileyok/diamondback",
+      "path": "crates/json/specs/Lemmas/Places.antt",
+      "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+      "licence": "custom",
+      "line": 105
     },
     "witnesses": [
       {
-        "repo": "aeyakovenko/percolator-antt",
-        "path": "src/Prog/InsBridgeD.antt",
-        "commit": "1c1f9414541822e4005f729cf5f044ca0394d94e",
-        "licence": "Apache-2.0",
-        "line": 30
-      },
-      {
         "repo": "JackDanger/danger",
         "path": "rattle/rattle/library/core/proofs/Sequences/Slice/Comparing.antt",
-        "commit": "2e9abfa068fa926bebb0715e3f15f1d349f61a4f",
-        "licence": "Apache-2.0",
+        "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+        "licence": "custom",
         "line": 122
       }
     ],
     "status": "upstream"
+  },
+  {
+    "fingerprint": "d1f7dfa99f07bcf460736cfacb86e60ac09681fd3b4986e8e6ff8e2dba77ae27",
+    "statement": "{A : Type 0} (a b : A) → some a ≡ some b → a ≡ b",
+    "owners": 2,
+    "source": {
+      "repo": "papaonlegs/rattle-registry",
+      "path": "third_party/coilson/proofs/FitsLaws.antt",
+      "commit": "ba7e56e85046ed22a9ae3e536419d83ca748640d",
+      "licence": "Apache-2.0",
+      "line": 80
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/mst/specs/Lemmas/Memory/Clauses.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 24
+      }
+    ],
+    "status": "new"
   },
   {
     "fingerprint": "d251e9d49894c90c0fd11962a656088df215141abf50cb92d3f6eb24eb2968e2",
@@ -8098,28 +10838,6 @@
       }
     ],
     "status": "upstream"
-  },
-  {
-    "fingerprint": "d3f309d9bff52f1615433725d0e2c9ed3f51173ed03996a5333ea7ede4153663",
-    "statement": null,
-    "owners": 2,
-    "source": {
-      "repo": "jsl/cascabel",
-      "path": "db/schema/proofs/Forms.antt",
-      "commit": "c98f0d210e99fdefc5e9ce252f82a96ff72ec60b",
-      "licence": null,
-      "line": 80
-    },
-    "witnesses": [
-      {
-        "repo": "Enter-tainer/libultrahdr-rattle",
-        "path": "proofs/RefineFmt2.antt",
-        "commit": "e95ebbf65ad6b6de6b4f28496623f730a0eb1ee5",
-        "licence": null,
-        "line": 506
-      }
-    ],
-    "status": "link-only"
   },
   {
     "fingerprint": "d5b07258d8958d0e10055c2e9c12d55fb2b87b58c8ab399003ed9b2c084aefa5",
@@ -8333,6 +11051,49 @@
     "status": "upstream"
   },
   {
+    "fingerprint": "dfb0b55389845c8daf31ed006aab9b6c5c2e040d7967a199f09cde3d87c280ba",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "BackendCat/rattle-lemmas",
+      "path": "src/Endian.antt",
+      "commit": "431f84ffeb7e361e410b41f7a0d935708ec12450",
+      "licence": "custom",
+      "line": 12
+    },
+    "witnesses": [
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/apu/proofs/Codec.antt",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
+        "licence": null,
+        "line": 18
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/cart/proofs/Codec.antt",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
+        "licence": null,
+        "line": 18
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/cpu/proofs/Codec.antt",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
+        "licence": null,
+        "line": 18
+      },
+      {
+        "repo": "mikolalysenko/ratnes",
+        "path": "crates/ppu/proofs/Codec.antt",
+        "commit": "6a95c9fd4b3a1a67a504d2225491c787efd30efc",
+        "licence": null,
+        "line": 18
+      }
+    ],
+    "status": "registry"
+  },
+  {
     "fingerprint": "e08894d6bc553dd49a520f8e6a29a17de6d641b9300826e5c29bf2a77648abd0",
     "statement": "(i j : ℕ) → 2 ^ i < 2 ^ j → i < j",
     "owners": 2,
@@ -8450,6 +11211,42 @@
     "status": "upstream"
   },
   {
+    "fingerprint": "e4e87a6579db26038389ff155f94bd009e5614902d52afd3a348d1d57ae2f767",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "haileyok/diamondback",
+      "path": "crates/store/proofs/Feed.antt",
+      "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+      "licence": "custom",
+      "line": 55
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/store/proofs/Recovery.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 22
+      },
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/store/proofs/Check.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 148
+      },
+      {
+        "repo": "davidlbowman/qedact",
+        "path": "io/wire/proofs/Message.antt",
+        "commit": "4251174b9ff6b55aa9fa32ce014e1d1a0cc44da3",
+        "licence": null,
+        "line": 11
+      }
+    ],
+    "status": "link-only"
+  },
+  {
     "fingerprint": "e5790fe9a80faf7176eddafd948b80d6a65a460ba55916269531de1919f3fd87",
     "statement": "(xs ys : List ℕ) → of_big_endian (xs ++ ys) ≡ of_big_endian xs * 256 ^ length ys + of_big_endian ys",
     "owners": 2,
@@ -8542,6 +11339,28 @@
     "status": "registry"
   },
   {
+    "fingerprint": "e7b811af0ac059553298164eca7bdb78eab90db05f0e4ca0a5ffb886f930fae5",
+    "statement": null,
+    "owners": 2,
+    "source": {
+      "repo": "Sikbik/fluxd-rattle",
+      "path": "bnfield/proofs/Lib.antt",
+      "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
+      "licence": null,
+      "line": 4196
+    },
+    "witnesses": [
+      {
+        "repo": "Dicklesworthstone/beads_rattle",
+        "path": "beads_rattle/proofs/Facts.antt",
+        "commit": "98ccd5abe4518b57f97dcd32f1709796fe3eb89f",
+        "licence": "custom",
+        "line": 39
+      }
+    ],
+    "status": "upstream"
+  },
+  {
     "fingerprint": "e8c7395bbb84d622f49597fa6bb962ecc1fac9e2a7a99b1d66c6939fcb1c54ac",
     "statement": "(n : ℕ) → 256 ^ suc n ≡ 256 * 256 ^ n",
     "owners": 2,
@@ -8569,6 +11388,28 @@
       }
     ],
     "status": "tactic"
+  },
+  {
+    "fingerprint": "e968921d1d2bd5de652d85fd3f5677399554ce8385b5955956cb9ea0fee2f247",
+    "statement": "(y : Bool) → not (not y) ≡ y",
+    "owners": 2,
+    "source": {
+      "repo": "JackDanger/danger",
+      "path": "rattle/rattle/compiler/backend/codegen/optimizing/x86/theory/select/specs/Lemmas/Rules/Carry.antt",
+      "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+      "licence": "Apache-2.0",
+      "line": 360
+    },
+    "witnesses": [
+      {
+        "repo": "mengyun250-max/rattle-arm64",
+        "path": "rattle/compiler/backend/arm64/proofs/src/Flags.antt",
+        "commit": "f095abff94b46113eb8b855a5bd9b3617248571e",
+        "licence": "Apache-2.0",
+        "line": 65
+      }
+    ],
+    "status": "upstream"
   },
   {
     "fingerprint": "eb3299dfaec756b7ccf674efa0f68d51ca8f6196d611d02d47439928303f2dfe",
@@ -8631,6 +11472,99 @@
         "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
         "licence": "Apache-2.0",
         "line": 143
+      }
+    ],
+    "status": "upstream"
+  },
+  {
+    "fingerprint": "ece7a91e1cf42151422b15b127fe868c58adb231f2391c20719c11f9b2bdec83",
+    "statement": "{A : Type 0} (xs : List A) → drop (length xs) xs ≡ []",
+    "owners": 2,
+    "source": {
+      "repo": "ryogrid/JomoDB_rattle",
+      "path": "crates/jomodb/proofs/Tx.antt",
+      "commit": "23ced9119be62b51f92a87f65c29739f6f45469c",
+      "licence": "MIT",
+      "line": 338
+    },
+    "witnesses": [
+      {
+        "repo": "ErikGoldman/Uroko",
+        "path": "rattle/persist/proofs/RowLists.antt",
+        "commit": "f2c60bce922409e6c075254ba3794d319c485901",
+        "licence": null,
+        "line": 57
+      }
+    ],
+    "status": "new"
+  },
+  {
+    "fingerprint": "ed712395b5df0f1f23c9e2b0e0cd06c4350b9cb143dc4a817912a1c431af9ff9",
+    "statement": "(a b c : List ℕ) → (a ++ b) ++ c ≡ a ++ (b ++ c)",
+    "owners": 2,
+    "source": {
+      "repo": "JackDanger/danger",
+      "path": "rattle/rattle/tests/programs/cp/proofs/Calls.antt",
+      "commit": "8205a072ef171069b0b835693d9b05c9365d5600",
+      "licence": "Apache-2.0",
+      "line": 40
+    },
+    "witnesses": [
+      {
+        "repo": "vpetreski/proofloop",
+        "path": "proofs/avl/Solution.antt",
+        "commit": "f331783b965ca81ca7f705d1741223ee1c3af785",
+        "licence": "Apache-2.0",
+        "line": 68
+      },
+      {
+        "repo": "vpetreski/proofloop",
+        "path": "runs/avl/20261219T004645Z/round-01.antt",
+        "commit": "f331783b965ca81ca7f705d1741223ee1c3af785",
+        "licence": "Apache-2.0",
+        "line": 68
+      },
+      {
+        "repo": "vpetreski/proofloop",
+        "path": "runs/avl/20261219T004645Z/round-02.antt",
+        "commit": "f331783b965ca81ca7f705d1741223ee1c3af785",
+        "licence": "Apache-2.0",
+        "line": 68
+      },
+      {
+        "repo": "vpetreski/proofloop",
+        "path": "bench/claude-sonnet-5-5/proofs/avl/Solution.antt",
+        "commit": "f331783b965ca81ca7f705d1741223ee1c3af785",
+        "licence": "Apache-2.0",
+        "line": 22
+      },
+      {
+        "repo": "vpetreski/proofloop",
+        "path": "bench/claude-sonnet-5-5/runs/avl/20261219T005801Z/round-01.antt",
+        "commit": "f331783b965ca81ca7f705d1741223ee1c3af785",
+        "licence": "Apache-2.0",
+        "line": 22
+      },
+      {
+        "repo": "vpetreski/proofloop",
+        "path": "bench/claude-haiku-5-5/proofs/avl/Solution.antt",
+        "commit": "f331783b965ca81ca7f705d1741223ee1c3af785",
+        "licence": "Apache-2.0",
+        "line": 265
+      },
+      {
+        "repo": "vpetreski/proofloop",
+        "path": "bench/claude-haiku-5-5/runs/avl/20261219T005801Z/round-11.antt",
+        "commit": "f331783b965ca81ca7f705d1741223ee1c3af785",
+        "licence": "Apache-2.0",
+        "line": 265
+      },
+      {
+        "repo": "vpetreski/proofloop",
+        "path": "bench/claude-haiku-5-5/runs/avl/20261219T005801Z/round-12.antt",
+        "commit": "f331783b965ca81ca7f705d1741223ee1c3af785",
+        "licence": "Apache-2.0",
+        "line": 265
       }
     ],
     "status": "upstream"
@@ -8722,6 +11656,56 @@
       }
     ],
     "status": "upstream"
+  },
+  {
+    "fingerprint": "ef6805e6f2aec61165a0c9fec426d6cd85902cdd438b2a3179282f8c367e5420",
+    "statement": "(a b : Bool) → (a && b) ≡ true → b ≡ true",
+    "owners": 2,
+    "source": {
+      "repo": "chtouroudev-ui/Ironwire",
+      "path": "crates/config/proofs/Walk.antt",
+      "commit": "972b4d0af1b45e16984f0b531ad1d1e869bf9fdf",
+      "licence": "Apache-2.0",
+      "line": 10
+    },
+    "witnesses": [
+      {
+        "repo": "chtouroudev-ui/Ironwire",
+        "path": "crates/json/proofs/Doc.antt",
+        "commit": "972b4d0af1b45e16984f0b531ad1d1e869bf9fdf",
+        "licence": "Apache-2.0",
+        "line": 13
+      },
+      {
+        "repo": "chtouroudev-ui/Ironwire",
+        "path": "crates/paths/proofs/Safe.antt",
+        "commit": "972b4d0af1b45e16984f0b531ad1d1e869bf9fdf",
+        "licence": "Apache-2.0",
+        "line": 21
+      },
+      {
+        "repo": "chtouroudev-ui/Ironwire",
+        "path": "crates/response/proofs/Roundtrip.antt",
+        "commit": "972b4d0af1b45e16984f0b531ad1d1e869bf9fdf",
+        "licence": "Apache-2.0",
+        "line": 17
+      },
+      {
+        "repo": "chtouroudev-ui/Ironwire",
+        "path": "crates/router/proofs/Index.antt",
+        "commit": "972b4d0af1b45e16984f0b531ad1d1e869bf9fdf",
+        "licence": "Apache-2.0",
+        "line": 38
+      },
+      {
+        "repo": "Sikbik/fluxd-rattle",
+        "path": "syncbench/specs/Lib.antt",
+        "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
+        "licence": null,
+        "line": 301
+      }
+    ],
+    "status": "new"
   },
   {
     "fingerprint": "efd14bec80c4d5d506488cbea932b715f96c5a56b8d0759eac3d132cf24a08c2",
@@ -9169,6 +12153,28 @@
       }
     ],
     "status": "upstream"
+  },
+  {
+    "fingerprint": "fae3f802e7e91463180a4e51f9d06129c8a6fbf84ce5315f29d77aa9c7e6a876",
+    "statement": "(x c : ℕ) → (x ≡ c → ⊥) → eqb x c ≡ false",
+    "owners": 2,
+    "source": {
+      "repo": "benelog/keratine",
+      "path": "kera-json/proofs/Steps.antt",
+      "commit": "04e0aac7a3eb1b528d2f41e399926c56e1460404",
+      "licence": "MIT",
+      "line": 623
+    },
+    "witnesses": [
+      {
+        "repo": "haileyok/diamondback",
+        "path": "crates/store/specs/Lemmas/Numbers.antt",
+        "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+        "licence": "custom",
+        "line": 216
+      }
+    ],
+    "status": "new"
   },
   {
     "fingerprint": "fb7db1774d817d58218a095254ae28c694e59515aaa331e13677e124238598d3",
