@@ -94,6 +94,12 @@ function imports(source: string, block: string, existing: string) {
     }
     if (items.length) lines.push("from " + module + " use " + items.join(", "));
   }
+  for (const namespace of ["Rattle", "RattleGenerated"]) {
+    const alias = "use rattle_lemmas.Vendor." + namespace;
+    if (lines.some(l => l.startsWith("from " + namespace + ".")) && !existing.split("\n").includes(alias)) {
+      lines.unshift(alias);
+    }
+  }
   return lines.join("\n");
 }
 
@@ -143,7 +149,9 @@ export function prepare(row: Queued, input: Buffer, fallback: string | null, hel
         "(MIT or Apache-2.0). Other code is " + original + ".");
     }
     if (uses && existing) {
-      const at = existing.search(/^(?:(?:pub )?from |use |[^-\s])/m);
+      // A new import may rely on an alias already in the file.
+      const lastAlias = [...existing.matchAll(/^use rattle_lemmas\.Vendor\.\w+\n/gm)].at(-1);
+      const at = lastAlias ? lastAlias.index + lastAlias[0].length : existing.search(/^[^-\s]/m);
       if (at < 0) throw new Error("No module header in " + area);
       existing = existing.slice(0, at) + uses + "\n" + existing.slice(at);
     }

@@ -79,6 +79,15 @@ test("promotion rechecks provenance, statement and definitions before copying", 
   assert.match(proof, /line 3, MIT\)\nhelp :/);
   assert.doesNotMatch(proof, /pub help/);
   assert.throws(() => prepare(moved, withHelper, "MIT", ["missing"]), /earlier helper/);
+  const withCore = Buffer.from(body.toString().replace(", refl", ", refl\nfrom Rattle.core.specs.Numbers.Bits use count_ones")
+    .replace("= refl", "= count_ones"));
+  const extended = prepare({ ...row, source: { ...row.source, line: 4 } }, withCore, "MIT");
+  const alias = "use rattle_lemmas.Vendor.Rattle\n";
+  const imported = "from Rattle.core.specs.Numbers.Bits use count_ones";
+  assert.ok(extended.append("").includes(alias + "from Prim.Native.Nat"));
+  const reused = extended.append("-- Header\nfrom std.Path use refl\n" + alias + "pub earlier : Type 1\nearlier = Type 0\n");
+  assert.equal(reused.split(alias).length, 2);
+  assert.ok(reused.indexOf(imported) > reused.indexOf(alias));
   const existing = "-- Header\nfrom Prim.Native.Nat use \u2115\n\npub earlier : Type 1\nearlier = Type 0\n";
   const updated = append(existing);
   assert.ok(updated.indexOf("from std.Path") < updated.indexOf("pub earlier"));

@@ -35,7 +35,7 @@ try {
   }
   const original = existsSync(target) ? readFileSync(target, "utf8") : "";
   const updated = append(original);
-  const offset = (updated.match(/^from /gm)?.length ?? 0) - (original.match(/^from /gm)?.length ?? 0);
+  const offset = (updated.match(/^(?:from|use) /gm)?.length ?? 0) - (original.match(/^(?:from|use) /gm)?.length ?? 0);
   writeFileSync(target, updated);
   const registry = checkedCards(declarations, families, stage);
   const answers = checkedAnswers(declarations, registry, stage);
