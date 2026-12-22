@@ -3,7 +3,7 @@
   "name": "drop_take_swap",
   "area": "Slice",
   "module": "rattle_lemmas.Slice",
-  "line": 12,
+  "line": 13,
   "statement": "{A : Type 0} → (a b : ℕ) → (xs : List A) → drop a (take (a + b) xs) ≡ take b (drop a xs)",
   "names": [
     "Prim.Native.Nat.+",

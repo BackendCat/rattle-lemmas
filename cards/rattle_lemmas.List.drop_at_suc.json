@@ -3,7 +3,7 @@
   "name": "drop_at_suc",
   "area": "List",
   "module": "rattle_lemmas.List",
-  "line": 133,
+  "line": 123,
   "statement": "{ℓ} → {A : Type ℓ} (l : List A) (i : ℕ) (v : A) → get_elem? l i ≡ some v → drop i l ≡ v ∷ drop (suc i) l",
   "names": [
     "std.List.List",

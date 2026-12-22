@@ -3,7 +3,7 @@
   "name": "get_elem?-append-singleton",
   "area": "Lookup",
   "module": "rattle_lemmas.Lookup",
-  "line": 43,
+  "line": 49,
   "statement": "{A : Type 0} (xs : List A) (y : A) (i : ℕ) {x : A} → get_elem? (xs ++ [ y ]) i ≡ some x → (get_elem? xs i ≡ some x) ⊎ ((i ≡ length xs) × (x ≡ y))",
   "names": [
     "std.List.++",

@@ -1,0 +1,49 @@
+{
+  "id": "rattle_lemmas.List.get_elem?-of-map",
+  "name": "get_elem?-of-map",
+  "area": "List",
+  "module": "rattle_lemmas.List",
+  "line": 173,
+  "statement": "{A B : Type 0} (f : A → B) (xs : List A) (i : ℕ) (y : B) → get_elem? (map f xs) i ≡ Some y → (x : A) × (get_elem? xs i ≡ Some x) × (y ≡ f x)",
+  "names": [
+    "RattleGenerated.Prelude.List",
+    "RattleGenerated.Prelude.Some",
+    "native.List.get_elem?",
+    "std.List.map",
+    "×",
+    "RattleGenerated.Prelude.ℕ",
+    "RattleGenerated.Prelude.≡"
+  ],
+  "fingerprint": "8f233dca202137d9daac1c942208c563036ccfeb6feea03ee476066756ebff62",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "harvest.8f233dca202137d9daac1c942208c563036ccfeb6feea03ee476066756ebff62",
+  "publicRoute": {
+    "module": "rattle_lemmas.List",
+    "name": "get_elem?-of-map"
+  },
+  "imports": [
+    "from rattle_lemmas.List use get_elem?-of-map"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "bigthonk/exograph",
+      "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+      "path": "rattle/rt/crates/exo_access/proofs/Texts.antt",
+      "line": 168,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "mikekelly/rattle-mldsa",
+      "path": "mldsa/proofs/VerifyTwin.antt",
+      "commit": "69823756d10ff24c7a8e2e420477f68d9b54f634",
+      "licence": "MIT",
+      "line": 46
+    }
+  ],
+  "also_proved_by": 2
+}

@@ -36509,8 +36509,7 @@
     "checked": false,
     "area": "Rattle.core.specs",
     "declaration": "Rattle.core.specs.Lemmas.Objects.TypeIds.both_ways",
-    "kind": "rattle-private",
-    "library": "rattle_lemmas.Bool.both_ways"
+    "kind": "rattle-private"
   },
   {
     "id": "family.114",
@@ -36593,8 +36592,7 @@
     "checked": false,
     "area": "Rattle.core.specs",
     "declaration": "Rattle.core.specs.Lemmas.Traits.Listing.Results.below_or_same",
-    "kind": "rattle-private",
-    "library": "rattle_lemmas.Nat.below_or_same"
+    "kind": "rattle-private"
   },
   {
     "id": "family.166",
@@ -36641,6 +36639,109 @@
     ],
     "mount": {
       "Rattle.core.specs": "rattle/library/core/specs"
+    }
+  },
+  {
+    "statement": "(a b : Bool) → (a ≡ true → b ≡ true) → (b ≡ true → a ≡ true) → a ≡ b",
+    "names": [
+      "std.Bool.Bool",
+      "std.Bool.true",
+      "std.Path.≡"
+    ],
+    "fingerprint": "b93e184a452b944269b89c10649ef431e70cda9844b86702182a3a0bab3ed2b6",
+    "copiedFrom": "Rattle.core.specs.Lemmas.Objects.TypeIds.both_ways",
+    "area": "Rattle.core.specs",
+    "name": "both_ways",
+    "proof": "grind",
+    "parameters": [
+      "a",
+      "b",
+      "f",
+      "g"
+    ],
+    "sources": [
+      {
+        "repo": "Dicklesworthstone/beads_rattle",
+        "path": "beads_rattle/proofs/Rings.antt",
+        "line": 78,
+        "commit": "77f42f670f884931966de7f6cf0b6679d0ce909f",
+        "licence": "custom"
+      },
+      {
+        "repo": "jiayaoqijia/bit-vec-rattle",
+        "path": "bit_vec/specs/Lemmas/Order.antt",
+        "line": 107,
+        "commit": "9dddc912c58f7696be4bd6e4cf076cbaf9174313",
+        "licence": "GPL-3.0-only"
+      },
+      {
+        "repo": "nazeeh111/WireWitness",
+        "path": "theory/hindsight/Lib.antt",
+        "line": 130,
+        "commit": "a26bce580c671e994162a3be510e71d4898b149c",
+        "licence": "Apache-2.0"
+      }
+    ],
+    "also_proved_by": 3,
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": true,
+    "id": "tactic.both_ways",
+    "kind": "tactic",
+    "imports": [
+      "from std.Bool use Bool, true",
+      "from std.Path use ◌≡◌"
+    ],
+    "mount": {
+      "std": "antt/lib"
+    }
+  },
+  {
+    "statement": "(j i : ℕ) → j < suc i → (j < i) ⊎ (j ≡ i)",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "std.Logic.⊎"
+    ],
+    "fingerprint": "e921e3e97025bdb8142eca83ea10ad462691596142bb0d364e1c2a4500dfbc8a",
+    "copiedFrom": "Rattle.core.specs.Lemmas.Traits.Listing.Results.below_or_same",
+    "area": "Rattle.core.specs",
+    "name": "below_or_same",
+    "proof": "grind",
+    "parameters": [
+      "j",
+      "i",
+      "less"
+    ],
+    "sources": [
+      {
+        "repo": "Daiius/rattle-tests",
+        "path": "httpd/servers/epoll/proofs/News.antt",
+        "line": 26,
+        "commit": "889f6a96ba898b80af985b3b426f68e7b31043bf",
+        "licence": null
+      },
+      {
+        "repo": "hikashop-nicolas/rattle-web",
+        "path": "tlsweb/proofs/Deadline.antt",
+        "line": 35,
+        "commit": "c4e4c3abb37acf3ab1b73ce7d2327117f6eefcb3",
+        "licence": "MIT"
+      }
+    ],
+    "also_proved_by": 2,
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "checked": true,
+    "id": "tactic.below_or_same",
+    "kind": "tactic",
+    "imports": [
+      "from Prim.Native.Nat use ◌<◌, suc, ℕ",
+      "from std.Path use ◌≡◌",
+      "from std.Logic use ◌⊎◌"
+    ],
+    "mount": {
+      "std": "antt/lib"
     }
   }
 ]

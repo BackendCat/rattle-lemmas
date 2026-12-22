@@ -13,9 +13,8 @@ const registry = cards.filter(c => "family" in c);
 
 test("private Rattle helpers cite the pinned declaration and its exact signature", () => {
   const helpers = {
-    Bytes: ["drop_at"],
-    Elem: ["same_elements", "inside", "up_to", "at_set_other"],
-    List: ["takes_front", "two_more", "three_more"],
+    Elem: ["same_elements", "at_set_other"],
+    List: ["two_more", "three_more"],
   };
   for (const [area, names] of Object.entries(helpers)) {
     const text = readFileSync(join(root, "src", area + ".antt"), "utf8");
@@ -38,9 +37,9 @@ test("private Rattle helpers cite the pinned declaration and its exact signature
 });
 
 test("each proof has one public card and copies preserve the upstream fingerprint", () => {
-  assert.equal(registry.length, 41 + cards.filter(c => c.id.startsWith("harvest.")).length);
+  assert.equal(registry.length, 25 + cards.filter(c => c.id.startsWith("harvest.")).length);
   assert.equal(new Set(registry.map(c => c.family)).size, registry.length);
-  assert.equal(registry.filter(c => c.copiedFrom).length, 29);
+  assert.equal(registry.filter(c => c.copiedFrom).length, 13);
   const query = createQuery(cards);
   for (const card of registry) {
     assert.equal(card.checked, true);
@@ -51,7 +50,7 @@ test("each proof has one public card and copies preserve the upstream fingerprin
     const target = cards.find(c => c.id === card.copiedFrom);
     assert.equal(target?.kind, "rattle-private");
     assert.equal(target.fingerprint, card.fingerprint);
-    assert.equal(target.name, card.name);
+    assert.equal(target.statement, card.statement);
   }
 });
 

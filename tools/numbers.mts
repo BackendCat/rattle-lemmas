@@ -38,7 +38,7 @@ for (const { row, status, kind } of families) {
   const matches = cards.filter(c => c.fingerprint === fingerprint && !("witness" in c));
   if (status === "upstream" && matches.some(c => c.kind === "rattle")) upstream.public++;
   else if (status === "upstream" && matches.some(c => c.kind === "rattle-private")) upstream.hidden++;
-  else if (status === "registry" && matches.some(c => c.kind === "rattle-lemmas")) {
+  else if (status === "registry" && matches.some(c => c.kind === "rattle-lemmas" || (c.kind === "tactic" && c.copiedFrom))) {
     if (kind === "promotion") registry.promotions++;
     else registry.direct++;
   } else if (status !== "link-only" && status !== "new") throw new Error("Unresolved family " + fingerprint);

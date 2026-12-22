@@ -12,29 +12,17 @@ from Prim.Native.Nat use suc, zero, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌-◌, ◌
 use rattle_lemmas.Vendor.Rattle
 from Rattle.core.specs.Numbers.Bits use big_endian, count_ones, of_big_endian
 from native.Bits use two-pow-pos
-from native.Decide use dec_le
 from native.Gcd use dvd-gcd, gcd, gcd-dvd_left, gcd-dvd_right
 from native.List use length
 from native.Nat use
-    add-mul, add-mul-mod_self_left, div-add-mod, dvd-mod_iff, dvd-mul_right, dvd-sub, dvd_antisymm,
+    add-mul-mod_self_left, div-add-mod, dvd-mod_iff, dvd-mul_right, dvd-sub, dvd_antisymm,
     mod-eq_of_lt, mod-lt, mod-mod, mod-mul-mod, mul-add, mul-div_cancel, mul-le-mul,
-    mul-le-mul_left, mul-le-mul_right, mul-mod, mul-mod-mod, mul_assoc, mul_comm, one-mul, pow-add,
+    mul-le-mul_left, mul-mod, mul-mod-mod, mul_assoc, mul_comm, one-mul, pow-add,
     pow-suc, pow-succ', pow-zero
 from std.Logic use inl, inr, ◌⊎◌
 from std.Path use ap, refl, subst, sym, ◌∙◌, ◌≡◌
 
-pub cases_lt : (a b : ℕ) → (a < b) ⊎ (b ≤ a)
-cases_lt _ _ = grind
-
-pub three_ways : (m n : ℕ) → m < n ⊎ ((m ≡ n) ⊎ n < m)
-three_ways zero zero = inr (inl refl)
-three_ways zero (suc _) = inl (omega only)
-three_ways (suc _) zero = inr (inr (omega only))
-three_ways (suc m) (suc n) = elim (three_ways m n) [
-  | inl less ↦ inl (omega only less)
-  | inr other ↦ elim other [ inl same ↦ inr (inl (omega only same)) | inr more ↦ inr (inr (omega only more)) ]
-]
-
+-- Reducing the base before exponentiation leaves the final remainder unchanged.
 pub mod-pow-mod : (limit base n : ℕ) → (base % limit) ^ n % limit ≡ base ^ n % limit
 mod-pow-mod limit base zero = ap (λ it. it % limit) (pow-zero (base % limit) ∙ sym (pow-zero base))
 mod-pow-mod limit base (suc n) =
@@ -45,17 +33,7 @@ mod-pow-mod limit base (suc n) =
     ∙ mul-mod-mod base _ limit
     ∙ ap (λ it. it % limit) (sym (pow-succ' base n))
 
-pub one_more_unit : (unit i j : ℕ) → i < j → i * unit + unit ≤ j * unit
-one_more_unit unit i j less =
-    let scaled : (i + 1) * unit ≤ j * unit = mul-le-mul_right unit (omega only less) in
-    omega only (scaled, add-mul i 1 unit)
-
-pub below_or_same : (j i : ℕ) → j < suc i → (j < i) ⊎ (j ≡ i)
-below_or_same _ _ below = grind only below
-
-pub order : (a b : ℕ) → (a ≤ b) ⊎ (b < a)
-order a b = elim (dec_le a b) [ yes h ↦ inl h | no h ↦ inr (omega only h) ]
-
+-- Replacing the pair by the second number and the remainder preserves their greatest common divisor.
 -- Author: ndokutovich/definitely-proved 130ecf79951e754cdb097b771a75b377f41b0a09 ports/use-arithmetic/proofs/Lib.antt (line 16, Apache-2.0)
 pub gcd_step : (a b : ℕ) → gcd b (a % b) ≡ gcd a b
 gcd_step a b = dvd_antisymm
@@ -66,6 +44,7 @@ gcd_step a b = dvd_antisymm
     (gcd-dvd_right a b)
     ((dvd-mod_iff (gcd a b) (gcd-dvd_right a b)).1 (gcd-dvd_left a b)))
 
+-- Raising a number to a product of exponents is the same as applying the two powers successively.
 -- Author: bigthonk/exograph 814532774a27b2a352b0b5467f7a15168a7f0cc6 rattle/rt/crates/exo_x25519/proofs/Pratt.antt (line 32, Apache-2.0)
 pub pow-mul : (a m k : ℕ) → a ^ (m * k) ≡ (a ^ m) ^ k
 pow-mul a m zero =
@@ -75,6 +54,7 @@ pow-mul a m (suc k) =
   ap (λ t. a ^ t) e ∙ pow-add a (m * k) m ∙ ap (λ t. t * a ^ m) (pow-mul a m k)
     ∙ sym (pow-suc (a ^ m) k)
 
+-- The count of set bits never exceeds the bit width.
 -- Author: yazzang-homelab/gjc-rattle be78ec9a148cb88f9e857a4bd74ada9761e13754 proofs/Lib.antt (line 214, MIT)
 pub count_ones-le-width : (w n : ℕ) → count_ones w n ≤ w
 count_ones-le-width zero _ = omega
@@ -82,6 +62,7 @@ count_ones-le-width (suc w) n =
     let ih = count_ones-le-width w n in
     grind_qf only (ih)
 
+-- If two numbers have the same remainder, their natural-number difference is divisible by the modulus.
 -- Author: mikekelly/rattle-ed448 b54961643988ccb9aed80e916afd2c6ebfd58cb1 ed448spec/lemmas/Primes.antt (line 45, MIT)
 pub dvd-sub-of-mod : (r x y : ℕ) → x % r ≡ y % r → r ∣ x - y
 dvd-sub-of-mod r x y h =
@@ -118,6 +99,7 @@ mod-mul-split n p q pos_p pos_q =
       omega only (lo_small, mul-le-mul_left p mid_small, mul-add p mid 1) in
     rw (ap (λ k. k % (p * q)) whole) (add-mul-mod_self_left (lo + p * mid) (p * q) hi ∙ mod-eq_of_lt small)
 
+-- Encoding then decoding in big-endian order keeps the low bytes that fit in the requested width.
 -- Author: bigthonk/exograph 814532774a27b2a352b0b5467f7a15168a7f0cc6 rattle/rt/crates/exo_bignum/proofs/Invariants/Bytes.antt (line 51, Apache-2.0)
 pub of_big_endian-big_endian : (count n : ℕ) → of_big_endian (big_endian count n) ≡ n % 256 ^ count
 of_big_endian-big_endian zero n = omega only
@@ -131,10 +113,11 @@ of_big_endian-big_endian (suc count) n =
 split : (x y : ℕ) → (x ≤ y) ⊎ (y < x)
 split x y = omega
 
+-- Scaling the dividend and divisor by the same positive factor preserves the quotient and scales the remainder back by division.
 -- Author: mmurshed/biginteger-rattle 23d5fac173aad53d96fad862c31412243e30dcb2 div/specs/Limb.antt (line 181, MIT)
-pub shifted-back :
+pub div-mod-unique-scaled :
     (a q d r p : ℕ) → 0 < p → a * p ≡ q * (d * p) + r → r < d * p → (a ≡ q * d + r / p) × (r / p < d)
-shifted-back a q d r p positive kept less =
+div-mod-unique-scaled a q d r p positive kept less =
     let k = a - q * d in
     let r-is : r ≡ k * p = elim (split (q * d) a) [
       inl under ↦
@@ -162,6 +145,7 @@ one-pow (suc n) = pow-suc 1 n ∙ omega only (one-pow n)
 pow-one-mod : (r y c : ℕ) → 1 < r → y % r ≡ 1 → y ^ c % r ≡ 1
 pow-one-mod r y c lt h = sym (mod-pow-mod r y c) ∙ ap (λ t. t ^ c % r) h ∙ ap (λ t. t % r) (one-pow c) ∙ mod-eq_of_lt lt
 
+-- If two powers of a base both give remainder one modulo a number greater than one, so does the power with exponent a modulo b.
 -- Author: mikekelly/rattle-ed448 b54961643988ccb9aed80e916afd2c6ebfd58cb1 ed448spec/lemmas/Pocklington.antt (line 78, MIT)
 pub pow-rem : (r x a b : ℕ) → 1 < r → x ^ a % r ≡ 1 → x ^ b % r ≡ 1 → x ^ (a % b) % r ≡ 1
 pow-rem r x a b lt ha hb =

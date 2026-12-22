@@ -3,7 +3,7 @@
   "name": "pow256",
   "area": "Powers",
   "module": "rattle_lemmas.Powers",
-  "line": 9,
+  "line": 10,
   "statement": "(n : ℕ) → 256 ^ n ≡ 2 ^ (8 * n)",
   "names": [
     "Prim.Native.Nat.*",

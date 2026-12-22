@@ -15,11 +15,13 @@ from native.Nat use mod-lt
 from std.Bool use cond
 from std.Path use ap, refl, ◌∙◌, ◌≡◌
 
-pub fewer_zeros : (few many n : ℕ) → few ≤ many → n % 2 ^ many ≡ 0 → n % 2 ^ few ≡ 0
-fewer_zeros few many n h e =
+-- A number divisible by a power of two is divisible by every smaller power of two.
+pub mod-two-pow_of_le : (few many n : ℕ) → few ≤ many → n % 2 ^ many ≡ 0 → n % 2 ^ few ≡ 0
+mod-two-pow_of_le few many n h e =
     eq_of_test_bit-eq _ _
       λ i. grind_qf (test_bit-mod-two-pow few n i, test_bit-mod-two-pow many n i, zero-test_bit i)
 
+-- Dividing by two to a power and masking the low bit reads the bit at that position.
 -- Author: mikekelly/rattle-x25519 ea26aec2742b2e7912277d69ffac4de0197cc6a7 rfc7748/lemmas/Bits.antt (line 13, MIT)
 pub bit-test : (n t : ℕ) → bit_and (n / 2 ^ t) 1 ≡ cond (test_bit n t) 1 0
 bit-test n t =
@@ -37,6 +39,7 @@ bit-value n i =
       | inr o ↦ grind (o, test_bit_def n i)
     ]
 
+-- Numbers that agree on the first w bits have the same count of set bits in that width.
 -- Author: crutcher/jattle b35ea42a304724e36a1da2a2154d4873902793b9 crates/facts/lemmas/Bits.antt (line 27, MIT)
 pub count_ones-same : (w m n : ℕ) → ((i : ℕ) → i < w → test_bit m i ≡ test_bit n i) → count_ones w m ≡ count_ones w n
 count_ones-same zero m n _ = refl

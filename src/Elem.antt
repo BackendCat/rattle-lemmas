@@ -12,34 +12,29 @@
 -- rattle/library/std/proofs/Collections/Deque/Editing.antt
 
 from Prim.Native.Nat use suc, zero, ℕ, ◌+◌, ◌-◌, ◌<◌, ◌≤◌
-from native.List use drop, get_elem?, get_elem?-eq-none, get_or, length, lengths, set, take, take-length
+from native.List use drop, get_elem?, get_elem?-eq-none, get_or, length, lengths, set
 from std.List use List, [], map, ◌++◌, ◌∷◌
 from std.Logic use ◌≢◌
 from std.Option use some
 from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
 
-pub is_found :
-    {A : Type 0} (v : List A) (i : ℕ) (x or : A) → get_elem? v i ≡ some x → get_or v i or ≡ x
-unfolding get_elem? get_or
-is_found [] i x or h = grind
-is_found (a ∷ _) zero x or h = grind
-is_found (_ ∷ rest) (suc i) x or h = is_found rest i x or h
-
 mod _ {A : Type 0} where
-  pub at_dropped : (list : List A) (n i : ℕ) → get_elem? (drop n list) i ≡ get_elem? list (n + i)
-  at_dropped list zero i = ap (get_elem? list) omega
-  at_dropped [] (suc _) _ = refl
-  at_dropped (x ∷ rest) (suc n) i =
+  -- Reading index i after dropping n items reads index n + i of the original list.
+  pub get_elem?-drop : (list : List A) (n i : ℕ) → get_elem? (drop n list) i ≡ get_elem? list (n + i)
+  get_elem?-drop list zero i = ap (get_elem? list) omega
+  get_elem?-drop [] (suc _) _ = refl
+  get_elem?-drop (x ∷ rest) (suc n) i =
       let later : suc (n + i) ≡ suc n + i = omega in
-      at_dropped rest n i ∙ ap (get_elem? (x ∷ rest)) later
+      get_elem?-drop rest n i ∙ ap (get_elem? (x ∷ rest)) later
 
-  pub in_second : (first second : List A) (k : ℕ)
+  -- A read past the first list in a concatenation reads the second list at the offset from the join.
+  pub get_elem?-append_right : (first second : List A) (k : ℕ)
       → length first ≤ k
       → get_elem? (first ++ second) k ≡ get_elem? second (k - length first)
-  in_second [] second _ _ = ap (get_elem? second) (omega only)
-  in_second (_ ∷ _) _ zero past = absurd (omega only past)
-  in_second (_ ∷ rest) second (suc k) past =
-      in_second rest second k (omega only past) ∙ ap (get_elem? second) (omega only)
+  get_elem?-append_right [] second _ _ = ap (get_elem? second) (omega only)
+  get_elem?-append_right (_ ∷ _) _ zero past = absurd (omega only past)
+  get_elem?-append_right (_ ∷ rest) second (suc k) past =
+      get_elem?-append_right rest second k (omega only past) ∙ ap (get_elem? second) (omega only)
 
   -- Author: anthropics/rattle 3237c1496bb7566637d2bacf51c67d8c984d4e56 rattle/library/core/specs/Lemmas/Unsafe/Elements.antt (line 32, Apache-2.0)
   same_elements : (one other : List A) → ((i : ℕ) → get_elem? one i ≡ get_elem? other i) → one ≡ other
@@ -48,56 +43,41 @@ mod _ {A : Type 0} where
   same_elements (_ ∷ _) [] each = absurd (grind only (each 0))
   same_elements (_ ∷ one) (_ ∷ other) each = grind only (each 0, same_elements one other λ i. each (suc i))
 
-ruleset by_index = (lengths, at_dropped, get_elem?-eq-none)
+ruleset by_index = (lengths, get_elem?-drop, get_elem?-eq-none)
 
-pub same_lists : {A : Type 0} {one other : List A} → length one ≡ length other
+-- Equal-length lists are equal when their optional reads agree at every valid index.
+pub ext_get_elem?_of_length : {A : Type 0} {one other : List A} → length one ≡ length other
     → ((i : ℕ) → i < length one → get_elem? one i ≡ get_elem? other i)
     → one ≡ other
-same_lists {one} {other} is each = same_elements one other λ i. grind only (by_index, is, each i)
+ext_get_elem?_of_length {one} {other} is each = same_elements one other λ i. grind only (by_index, is, each i)
 
-pub last_of : (front : List ℕ) (x : ℕ) → get_elem? (front ++ [ x ]) (length (front ++ [ x ]) - 1) ≡ some x
-last_of [] x = refl
-last_of (y ∷ front) x =
+-- Appending one number makes it the value at the last index.
+pub get_elem?-append-last : (front : List ℕ) (x : ℕ) → get_elem? (front ++ [ x ]) (length (front ++ [ x ]) - 1) ≡ some x
+get_elem?-append-last [] x = refl
+get_elem?-append-last (y ∷ front) x =
     let e : suc (length (front ++ [ x ]) - 1) ≡ length (y ∷ (front ++ [ x ])) - 1 = grind only lengths in
-    ap (get_elem? (y ∷ (front ++ [ x ]))) (sym e) ∙ last_of front x
+    ap (get_elem? (y ∷ (front ++ [ x ]))) (sym e) ∙ get_elem?-append-last front x
 
-pub alike : (one other : List ℕ)
+-- Equal-length lists of natural numbers are equal if all in-bounds reads with default zero agree.
+pub ext_get_or_zero : (one other : List ℕ)
     → length one ≡ length other
     → ((i : ℕ) → i < length one → get_or one i 0 ≡ get_or other i 0)
     → one ≡ other
-alike [] [] _ _ = refl
-alike [] (_ ∷ _) as_long _ = absurd (omega only as_long)
-alike (_ ∷ _) [] as_long _ = absurd (omega only as_long)
-alike (_ ∷ one) (_ ∷ other) as_long each =
-    let later = alike one other (omega only as_long) λ i below. each (suc i) (omega only below) in
+ext_get_or_zero [] [] _ _ = refl
+ext_get_or_zero [] (_ ∷ _) as_long _ = absurd (omega only as_long)
+ext_get_or_zero (_ ∷ _) [] as_long _ = absurd (omega only as_long)
+ext_get_or_zero (_ ∷ one) (_ ∷ other) as_long each =
+    let later = ext_get_or_zero one other (omega only as_long) λ i below. each (suc i) (omega only below) in
     λ j. each 0 omega j ∷ later j
 
 mod _ {A B : Type 0} where
-  pub at_map : (f : A → B) (list : List A) (i : ℕ) (x : A)
+  -- Mapping a function over a list maps the value found at each valid index.
+  pub get_elem?-map : (f : A → B) (list : List A) (i : ℕ) (x : A)
       → get_elem? list i ≡ some x
       → get_elem? (map f list) i ≡ some (f x)
-  at_map _ [] _ _ found = absurd (grind only found)
-  at_map _ (_ ∷ _) zero _ found = grind only found
-  at_map f (_ ∷ rest) (suc i) x found = at_map f rest i x found
-
--- Author: anthropics/rattle 3237c1496bb7566637d2bacf51c67d8c984d4e56 rattle/library/core/proofs/Values/Text/Lines.antt (line 26, Apache-2.0)
-inside : (xs : List ℕ) (i x : ℕ) → get_elem? xs i ≡ some x → i < length xs
-inside [] i x e = absurd (cc only e)
-inside (_ ∷ _) zero x e = omega only
-inside (_ ∷ xs) (suc i) x e = omega only (inside xs i x e)
-
--- Author: anthropics/rattle 3237c1496bb7566637d2bacf51c67d8c984d4e56 rattle/library/core/proofs/Values/Text/Lines.antt (line 47, Apache-2.0)
-up_to : (xs : List ℕ) (i x : ℕ) → get_elem? xs i ≡ some x → take (i + 1) xs ≡ take i xs ++ [ x ]
-up_to [] i x e = absurd (cc only e)
-up_to (y ∷ xs) zero x e = cc only e
-up_to (y ∷ xs) (suc i) x e =
-    let next : suc i + 1 ≡ suc (i + 1) = omega only in
-    ap (λ k. take k (y ∷ xs)) next ∙ ap (λ rest. y ∷ rest) (up_to xs i x e)
-
-pub ends_with : (xs : List ℕ) (x : ℕ) → get_elem? xs (length xs - 1) ≡ some x → xs ≡ take (length xs - 1) xs ++ [ x ]
-ends_with xs x e =
-    let all : length xs - 1 + 1 ≡ length xs = omega only (inside xs _ x e) in
-    sym (take-length xs) ∙ ap (λ k. take k xs) (sym all) ∙ up_to xs _ x e
+  get_elem?-map _ [] _ _ found = absurd (grind only found)
+  get_elem?-map _ (_ ∷ _) zero _ found = grind only found
+  get_elem?-map f (_ ∷ rest) (suc i) x found = get_elem?-map f rest i x found
 
 mod _ {A : Type 0} where
   -- Author: anthropics/rattle 3237c1496bb7566637d2bacf51c67d8c984d4e56 rattle/library/core/specs/Lemmas/Unsafe/Elements.antt (line 48, Apache-2.0)
@@ -109,5 +89,6 @@ mod _ {A : Type 0} where
   at_set_other (_ ∷ rest) (suc i) (suc k) v differs = at_set_other rest i k v λ e. differs (ap suc e)
 
 mod _ {A : Type 0} (list : List A) where
-  pub after_set : (i : ℕ) (x : A) → drop (i + 1) (set list i x) ≡ drop (i + 1) list
-  after_set i x = same_elements _ _ λ k. grind only (by_index, at_set_other list i (i + 1 + k) x)
+  -- Dropping through the updated index leaves the same suffix as before the update.
+  pub drop-suc-set : (i : ℕ) (x : A) → drop (i + 1) (set list i x) ≡ drop (i + 1) list
+  drop-suc-set i x = same_elements _ _ λ k. grind only (by_index, at_set_other list i (i + 1 + k) x)

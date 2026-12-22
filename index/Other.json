@@ -1183,7 +1183,7 @@
     "checked": false,
     "area": "Other",
     "kind": "link-only",
-    "library": "rattle_lemmas.Prelude.little_endian-length"
+    "library": "rattle_lemmas.Endian.little_endian-length"
   },
   {
     "id": "harvest.4fa27c26a79208fc1a3591e01f2d3f205ea5f11ba139219ac7535b2c05f0fff6",
@@ -1219,7 +1219,7 @@
     "checked": false,
     "area": "Other",
     "kind": "link-only",
-    "library": "rattle_lemmas.Prelude.encode_all_append"
+    "library": "rattle_lemmas.List.encode_all_append"
   },
   {
     "id": "harvest.6c075c2482ee523eb4a243f2e6974160f26a210d9e683993ff5eaf7a357ec361",
@@ -1257,7 +1257,7 @@
     "checked": false,
     "area": "Other",
     "kind": "link-only",
-    "library": "rattle_lemmas.Prelude.drop-off"
+    "library": "rattle_lemmas.List.drop-off"
   },
   {
     "id": "tactic.not-true",

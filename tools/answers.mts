@@ -5,7 +5,8 @@ import { disambiguate, ownerCount, signature, type Answer, type Recipe, type Reg
 import { definitions, harvest } from "./harvest.mts";
 import { areaOf } from "./index-ecosystem.mts";
 import { permissive } from "./licence.mts";
-import { root, upstream } from "./paths.mts";
+import { join } from "node:path";
+import { readJson, root, upstream } from "./paths.mts";
 
 const tactics = new Set(["grind", "grind_qf", "omega", "simp", "first_of (omega, grind)"]);
 const identifier = /^[\p{L}_][\p{L}\p{N}_?'!-]*$/u;
@@ -35,6 +36,34 @@ function application(recipe: Recipe, target: Registry | Upstream) {
   return args.every(arg => !arg || arg === "+" || /^\d+$/.test(arg) || recipe.parameters.includes(arg));
 }
 
+// The review ledger preserves the exact import and proof recorded at discovery.
+const moved = new Map([
+  ["elem.is_found", "rattle_lemmas.List.get_or-of-get_elem?"],
+  ["elem.at_dropped", "rattle_lemmas.Elem.get_elem?-drop"],
+  ["elem.at_map", "rattle_lemmas.Elem.get_elem?-map"],
+  ["endian.joined_again", "rattle_lemmas.Endian.of_little_endian-little_endian"],
+  ["list.same_parts", "std.List.append_inj"],
+]);
+
+const bridge = ["from native.List use from_ℕ-length", "from native.Bridge use to_ℕ-from_ℕ"];
+function currentRecipe(recipe: Recipe, lemma: Registry | Upstream) {
+  const { target, imports, proof, name } = recipe;
+  if (!target || !moved.has(target)) return recipe;
+  const [area, old] = target.split(".");
+  const module = "rattle_lemmas." + area[0].toUpperCase() + area.slice(1);
+  if (imports.at(-1) !== "from " + module + " use " + old || proof !== "grind (" + old + ")") {
+    throw new Error("Unexpected historical proof for " + name);
+  }
+  const goal = imports.slice(0, -1);
+  if (target === "list.same_parts") {
+    const args = name === "snoc-eq" ? " {s₁ = s} {s₂ = t} {t₁ = [ x ]} {t₂ = [ y ]}" : "";
+    const parts = "append_inj" + args + " hyp5 (grind (from_ℕ-length, to_ℕ-from_ℕ))";
+    return { ...recipe, imports: [...goal, ...bridge, ...lemma.imports!],
+      proof: name === "snoc-eq" ? "grind (" + parts + ")" : parts };
+  }
+  return { ...recipe, imports: [...goal, ...lemma.imports!], proof: "grind (" + lemma.publicRoute!.name + ")" };
+}
+
 export function answerCard(row: Queued, targets: Map<string, Registry | Upstream>): Answer {
   const { answer, status, source, witnesses, statement, fingerprint, owners } = row;
   const sources = [source, ...witnesses];
@@ -54,14 +83,16 @@ export function answerCard(row: Queued, targets: Map<string, Registry | Upstream
   };
   if (status === "tactic" && !target && !unfold && tactics.has(proof)) return { ...card, kind: status, mount };
   const kind = status === "registry" ? "rattle-lemmas" : "rattle";
-  const id = target && status === "registry" ? "rattle_lemmas." + target[0].toUpperCase() + target.slice(1) : target;
+  const id = target && status === "registry" ? moved.get(target) ?? "rattle_lemmas." + target[0].toUpperCase() + target.slice(1) : target;
   const lemma = id && targets.get(id);
-  if (!lemma || !lemma.imports || lemma.kind !== kind || !application(answer, lemma)) {
+  const current = lemma && currentRecipe(answer, lemma);
+  if (!lemma || !lemma.imports || !current || (target !== "list.same_parts" &&
+      (lemma.kind !== kind || !application(current, lemma)))) {
     throw new Error("Invalid tactic or public application for " + name);
   }
   return {
-    ...card, kind: lemma.kind, target: lemma.id, publicRoute: lemma.publicRoute,
-    mount: { ...mount, ...lemma.mount }, ...(unfold && { unfold }),
+    ...card, imports: current.imports, proof: current.proof, kind: lemma.kind, target: lemma.id, publicRoute: lemma.publicRoute,
+    mount: { ...upstreamMounts(current.imports.slice(0, -1)), ...lemma.mount }, ...(unfold && { unfold }),
   };
 }
 
@@ -80,13 +111,33 @@ export function scratchModule(card: Answer) {
 export function checkedAnswers(declarations: Upstream[], registry: Registry[], library = root) {
   const targets = new Map([...declarations, ...registry].map(card => [card.id, card]));
   const standalone = new Map<string, string>(), local = new Map<string, string>();
-  const cards: Answer[] = [];
-  for (const row of reviewedAnswers()) {
-    const card = answerCard(row, targets);
+  const cards = reviewedAnswers().map(row => answerCard(row, targets));
+  const replacements = readJson<Record<string, Recipe>>(join(root, "data/replacements.json"));
+  for (const [id, recipe] of Object.entries(replacements)) {
+    const original = targets.get(id);
+    if (original?.kind !== "rattle-private") throw new Error("Missing private declaration " + id);
+    const { statement, sources, also_proved_by, area, rattle } = original;
+    const fact = signature(statement, definitions(recipe.imports.join("\n")));
+    if (original.fingerprint !== fact.fingerprint) throw new Error("Changed definitions for " + id);
+    const { name, proof, parameters, target } = recipe;
+    const base = { ...fact, copiedFrom: id, area, name, proof, parameters, sources, also_proved_by, rattle, checked: true };
+    if (!target) {
+      const imports = recipe.imports;
+      cards.push({ ...base, id: "tactic." + name, kind: "tactic", imports, mount: upstreamMounts(imports) });
+    } else {
+      const lemma = targets.get(target);
+      if (!lemma?.imports) throw new Error("Missing replacement " + target);
+      const goal = target === "std.List.append_inj" ? [...recipe.imports, ...bridge] : recipe.imports;
+      cards.push({ ...base, id: "answer." + fact.fingerprint, kind: lemma.kind, target,
+        imports: [...goal, ...lemma.imports], publicRoute: lemma.publicRoute,
+        mount: { ...upstreamMounts(goal), ...lemma.mount } });
+    }
+  }
+  for (const card of cards) {
     const name = "Q" + card.fingerprint;
     if (standalone.has(name) || local.has(name)) throw new Error("Duplicate answer " + card.name);
     (card.kind === "rattle-lemmas" ? local : standalone).set(name, scratchModule(card));
-    cards.push(card);
+
   }
   disambiguate(cards);
   checkAnswers(standalone, false);

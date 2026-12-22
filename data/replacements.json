@@ -1,0 +1,252 @@
+{
+  "Rattle.core.specs.Lemmas.Objects.TypeIds.both_ways": {
+    "name": "both_ways",
+    "imports": [
+      "from std.Bool use Bool, true",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "a",
+      "b",
+      "f",
+      "g"
+    ],
+    "proof": "grind"
+  },
+  "Rattle.std.crate.proofs.Concurrency.Sync.Mutex.never_true": {
+    "name": "never_true",
+    "imports": [
+      "from std.Bool use Bool, false, true",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "b",
+      "h"
+    ],
+    "proof": "grind"
+  },
+  "Rattle.std.crate.proofs.System.Net.Words.drop_none": {
+    "name": "drop_none",
+    "imports": [
+      "from std.List use List",
+      "from native.List use drop",
+      "from Prim.Native.Nat use ℕ",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "list"
+    ],
+    "proof": "grind"
+  },
+  "Rattle.std.crate.proofs.System.Net.Words.four": {
+    "name": "four",
+    "imports": [
+      "from std.List use List, [], ◌∷◌",
+      "from native.List use get_elem?, length",
+      "from std.Option use some",
+      "from Prim.Native.Nat use ℕ",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "list",
+      "a",
+      "b",
+      "c",
+      "d",
+      "n",
+      "x",
+      "y",
+      "z",
+      "w"
+    ],
+    "proof": "grind"
+  },
+  "Rattle.std.crate.proofs.System.Net.Words.eight": {
+    "name": "eight",
+    "imports": [
+      "from std.List use List, [], ◌∷◌",
+      "from native.List use get_elem?, length",
+      "from std.Option use some",
+      "from Prim.Native.Nat use ℕ",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "list",
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h",
+      "n",
+      "p",
+      "q",
+      "r",
+      "s",
+      "t",
+      "u",
+      "v",
+      "w"
+    ],
+    "proof": "grind"
+  },
+  "Rattle.core.crate.proofs.Numbers.Floats.Tie.was_equal": {
+    "name": "was_equal",
+    "imports": [
+      "from Rattle.core.specs.Traits.Cmp use Equal, nat_cmp",
+      "from Prim.Native.Nat use ℕ",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "a",
+      "b",
+      "h"
+    ],
+    "proof": "grind"
+  },
+  "Rattle.core.crate.proofs.Numbers.Integers.Wide.half_again": {
+    "name": "half_again",
+    "imports": [
+      "from Prim.Native.Nat use ◌<◌, ◌^◌, ℕ",
+      "from Rattle.core.specs.Numbers.Bits use big_endian, of_big_endian",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "n",
+      "fits"
+    ],
+    "proof": "grind"
+  },
+  "Rattle.core.crate.proofs.Sequences.Slice.Cutting.joined": {
+    "name": "joined",
+    "imports": [
+      "from std.List use ◌++◌, List",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "left",
+      "right"
+    ],
+    "proof": "grind"
+  },
+  "Rattle.core.specs.Lemmas.Traits.Listing.Results.below_or_same": {
+    "name": "below_or_same",
+    "imports": [
+      "from Prim.Native.Nat use ◌<◌, suc, ℕ",
+      "from std.Path use ◌≡◌",
+      "from std.Logic use ◌⊎◌"
+    ],
+    "parameters": [
+      "j",
+      "i",
+      "less"
+    ],
+    "proof": "grind"
+  },
+  "Rattle.core.crate.proofs.Sequences.TwoWay.Cases.cases_lt": {
+    "name": "cases_lt",
+    "imports": [
+      "from Prim.Native.Nat use ◌<◌, ℕ, ◌≤◌",
+      "from std.Logic use ◌⊎◌"
+    ],
+    "parameters": [
+      "a",
+      "b"
+    ],
+    "proof": "grind"
+  },
+  "Rattle.std.crate.proofs.Collections.Ordered.Walks.Gaps.one_more_unit": {
+    "name": "one_more_unit",
+    "imports": [
+      "from Prim.Native.Nat use ◌*◌, ◌+◌, ◌<◌, ℕ, ◌≤◌"
+    ],
+    "parameters": [
+      "unit",
+      "i",
+      "j",
+      "less"
+    ],
+    "proof": "grind"
+  },
+  "Rattle.core.crate.proofs.Numbers.Elementary.Nearest.Powers.order": {
+    "name": "order",
+    "imports": [
+      "from Prim.Native.Nat use ◌<◌, ℕ, ◌≤◌",
+      "from std.Logic use ◌⊎◌"
+    ],
+    "parameters": [
+      "a",
+      "b"
+    ],
+    "proof": "grind"
+  },
+  "Rattle.std.crate.proofs.Collections.Ordered.Places.Naming.three_ways": {
+    "name": "three_ways",
+    "imports": [
+      "from Prim.Native.Nat use ◌<◌, ℕ",
+      "from std.Path use ◌≡◌",
+      "from std.Logic use ◌⊎◌"
+    ],
+    "parameters": [
+      "m",
+      "n"
+    ],
+    "proof": "grind"
+  },
+  "Rattle.std.crate.proofs.Collections.Ordered.Walks.Testing.same_parts": {
+    "name": "same_parts",
+    "imports": [
+      "from std.List use ◌++◌, List",
+      "from native.List use length",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "front",
+      "back",
+      "one",
+      "other",
+      "same",
+      "count"
+    ],
+    "proof": "append_inj same (grind (from_ℕ-length, to_ℕ-from_ℕ))",
+    "target": "std.List.append_inj"
+  },
+  "Rattle.core.crate.proofs.Numbers.Elementary.Proofs.Lanes.Lists.is_found": {
+    "name": "is_found",
+    "imports": [
+      "from std.List use List",
+      "from native.List use get_elem?, get_or",
+      "from std.Option use some",
+      "from Prim.Native.Nat use ℕ",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "v",
+      "i",
+      "x",
+      "or",
+      "h"
+    ],
+    "proof": "grind (get_or-of-get_elem?)",
+    "target": "rattle_lemmas.List.get_or-of-get_elem?"
+  },
+  "Rattle.core.crate.proofs.Values.Text.Lines.ends_with": {
+    "name": "ends_with",
+    "imports": [
+      "from std.List use ◌++◌, List, [], ◌∷◌",
+      "from Prim.Native.Nat use ◌-◌, ℕ",
+      "from native.List use get_elem?, length, take",
+      "from std.Option use some",
+      "from std.Path use ◌≡◌"
+    ],
+    "parameters": [
+      "xs",
+      "x",
+      "e"
+    ],
+    "proof": "grind (eq-take-append-last)",
+    "target": "rattle_lemmas.List.eq-take-append-last"
+  }
+}

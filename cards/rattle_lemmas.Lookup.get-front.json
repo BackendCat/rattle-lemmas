@@ -3,7 +3,7 @@
   "name": "get-front",
   "area": "Lookup",
   "module": "rattle_lemmas.Lookup",
-  "line": 32,
+  "line": 36,
   "statement": "{A : Type 0} (xs : List A) (y z : A) (k : ℕ) → get_elem? xs k ≡ some z → get_elem? (xs ++ [ y ]) k ≡ some z",
   "names": [
     "std.List.++",

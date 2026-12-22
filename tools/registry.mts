@@ -9,7 +9,7 @@ import { readJson, root, upstream } from "./paths.mts";
 
 // Reviewed family numbers for proofs with no upstream declaration.
 const recursive = new Map([
-  ["drop_take_swap", 51], ["take-append-add", 78], ["take_add", 82], ["take-le", 85],
+  ["drop_take_swap", 51], ["take-append-add", 78], ["take-append-take-drop", 82], ["take-le", 85],
   ["set-mid", 87], ["replicate-items", 93], ["get_elem?-append-singleton", 101],
   ["get-front", 129], ["drop-split", 144], ["pow256", 149], ["same-elem", 176],
   ["length-digits_within", 185],
@@ -53,6 +53,7 @@ export function checkedCards(declarations: Upstream[], families: Family[], cwd =
   const checked = checkLibrary(cwd);
   const additions = families.filter(f => f.id.startsWith("harvest."));
   const originals = declarations.filter(c => c.kind === "rattle-private" && c.sources.length > 0);
+  const replacements = readJson<object>(join(root, "data/replacements.json"));
   const cards: Registry[] = [];
   const directory = join(cwd, "src");
   for (const file of readdirSync(directory).filter(f => f.endsWith(".antt")).sort()) {
@@ -61,13 +62,15 @@ export function checkedCards(declarations: Upstream[], families: Family[], cwd =
     const text = readFileSync(join(directory, file), "utf8");
     const lines = text.split("\n");
     const source = stripComments(text);
-    const names = definitions(source, module);
+    const code = source.split("\n");
     for (const { name, statement, line, exported } of harvest(source)) {
       if (!exported) continue;
       const id = module + "." + name;
       if (!checked[module]?.includes(name)) throw new Error("Missing declaration for " + id);
-      const fact = signature(statement, names);
-      const original = originals.find(c => c.name === name && c.fingerprint === fact.fingerprint);
+      // Imports in the final anonymous block apply only to its declarations.
+      const prefix = code.slice(0, line - 1).join("\n").replace(/^  /gm, "");
+      const fact = signature(statement, definitions(prefix, module));
+      const original = originals.find(c => c.fingerprint === fact.fingerprint && c.statement === statement && !(c.id in replacements));
       const added = additions.find(f => f.id === "harvest." + fact.fingerprint);
       if (added && (added.statement !== statement || added.fingerprint !== fact.fingerprint ||
           !isDeepStrictEqual(author(lines[line - 2]?.trim()), added.sources[0]))) {
@@ -88,7 +91,7 @@ export function checkedCards(declarations: Upstream[], families: Family[], cwd =
       });
     }
   }
-  if (cards.length !== originals.length + recursive.size + additions.length) throw new Error("Incomplete registry");
+  if (cards.length !== originals.length - Object.keys(replacements).length + recursive.size + additions.length) throw new Error("Incomplete registry");
   checkImports(cards.flatMap(card => card.imports), cwd);
   linkPromotions(families, cards);
   return cards;

@@ -3,7 +3,7 @@
   "name": "drop-split",
   "area": "Slice",
   "module": "rattle_lemmas.Slice",
-  "line": 36,
+  "line": 40,
   "statement": "{A : Type 0} (word : List A) (j : ℕ) → j < length word → (x : A) × (drop j word ≡ x ∷ drop (suc j) word)",
   "names": [
     "Prim.Native.Nat.<",

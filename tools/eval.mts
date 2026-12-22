@@ -1,3 +1,4 @@
+import { createSubstituteLookup } from "./rank.mts";
 import type { Answer, Registry } from "./card.ts";
 import { join } from "node:path";
 import { promoted, readSnapshot, type Snapshot } from "./index-ecosystem.mts";
@@ -8,6 +9,19 @@ import { createQuery, readAllCards } from "./query.mts";
 
 const cards = readAllCards();
 const query = createQuery(cards);
+// Keep each merged library statement distinct for the historical benchmark.
+// The public search groups these goals under one import. Report that rank too.
+const baseline = cards.flatMap((card): typeof cards => {
+  if (card.kind !== "rattle-lemmas") return [card];
+  const use = card.applications?.find(a => a.copiedFrom);
+  if (!use) return [card];
+  const { name, statement, names, fingerprint, copiedFrom } = use;
+  return [{ ...card, applications: [] }, { ...card, id: use.id, name, statement, names, fingerprint,
+    copiedFrom: copiedFrom!, applications: card.applications!.filter(a => a !== use) }];
+});
+const goals = createQuery(baseline);
+const substitute = createSubstituteLookup(baseline);
+const current = createSubstituteLookup(cards);
 const rows = readSnapshot().filter(row => row.expected);
 if (rows.length !== 123) throw new Error("Expected all 123 covered families");
 
@@ -42,32 +56,35 @@ function score(row: Snapshot) {
   const declaration = cards.find(c => "path" in c && c.path === expected.path &&
     c.line === expected.line && c.name === expected.name);
   if (!declaration) throw new Error("Missing upstream target for " + row.id);
-  const target = declaration.kind === "rattle-private"
-    ? cards.find(c => c.kind === "rattle-lemmas" && c.copiedFrom === declaration.id &&
-        c.fingerprint === declaration.fingerprint && c.checked)
-    : declaration;
+  const hidden = declaration.kind === "rattle-private";
+  const target = hidden ? substitute(declaration) : declaration;
   if (!target) throw new Error("Missing checked copy for " + declaration.id);
-  const answers = query(row.statement
+  const input = row.statement
     ? { statement: row.statement }
-    : { names: row.names, fingerprint: row.fingerprint });
+    : { names: row.names, fingerprint: row.fingerprint };
+  const answers = goals(input);
   const rank = answers.findIndex(answer => answer.id === target.id) + 1;
-  const equivalent = answers.findIndex(answer => !!target.imports?.[0] && answer.imports?.[0] === target.imports?.[0]) + 1;
-  return { id: row.id, target, rank, equivalent, first: answers[0]?.id ?? "(no result)" };
+  const result = hidden ? query(input).findIndex(hit => hit.id === current(declaration)?.id) + 1 : rank;
+  const equivalent = hidden ? rank : answers.findIndex(answer => answer.imports?.[0] === target.imports?.[0]) + 1;
+  return { id: row.id, target, hidden, result, rank, equivalent, first: answers[0]?.id ?? "(no result)" };
 }
 
 function evaluate(label: string, cases: Snapshot[], listMisses = true) {
   const results = cases.map(score);
   const misses = results.filter(r => !r.target.imports?.[0] || r.rank !== 1);
   console.log(label);
-  const copies = results.filter(r => r.target.kind === "rattle-lemmas");
+  const copies = results.filter(r => r.hidden);
   if (copies.length) {
-    console.log("Hidden targets with a top-5 library import", rate(copies.filter(r => r.rank).length, copies.length));
+    console.log("Hidden targets with a top-5 checked replacement", rate(copies.filter(r => r.rank).length, copies.length));
   }
   for (const k of [5, 1]) {
     const hits = results.filter(r => r.rank > 0 && r.rank <= k);
     const imports = results.filter(r => r.equivalent > 0 && r.equivalent <= k);
     console.log("Top-" + k, "strict", rate(hits.length, results.length),
       "| import-equivalent", rate(imports.length, results.length));
+  }
+  if (copies.length) {
+    console.log("After grouping examples by import, top 1 and top 5", rate(results.filter(r => r.result === 1).length, results.length), rate(results.filter(r => r.result > 0 && r.result <= 5).length, results.length));
   }
   if (!listMisses) return;
   console.log("All top-1 import misses (" + misses.length + "). A dash means outside the top five.");

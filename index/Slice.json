@@ -4,7 +4,7 @@
     "name": "drop_take_swap",
     "area": "Slice",
     "module": "rattle_lemmas.Slice",
-    "line": 12,
+    "line": 13,
     "statement": "{A : Type 0} → (a b : ℕ) → (xs : List A) → drop a (take (a + b) xs) ≡ take b (drop a xs)",
     "names": [
       "Prim.Native.Nat.+",
@@ -66,7 +66,7 @@
     "name": "take-append-add",
     "area": "Slice",
     "module": "rattle_lemmas.Slice",
-    "line": 21,
+    "line": 23,
     "statement": "{A : Type 0} (xs ys : List A) (n : ℕ) → take (length xs + n) (xs ++ ys) ≡ xs ++ take n ys",
     "names": [
       "Prim.Native.Nat.+",
@@ -118,11 +118,11 @@
     "also_proved_by": 3
   },
   {
-    "id": "rattle_lemmas.Slice.take_add",
-    "name": "take_add",
+    "id": "rattle_lemmas.Slice.take-append-take-drop",
+    "name": "take-append-take-drop",
     "area": "Slice",
     "module": "rattle_lemmas.Slice",
-    "line": 26,
+    "line": 29,
     "statement": "{A : Type 0} (a b : ℕ) (xs : List A) → a ≤ b → take a xs ++ take (b - a) (drop a xs) ≡ take b xs",
     "names": [
       "std.List.++",
@@ -140,10 +140,10 @@
     "family": "family.82",
     "publicRoute": {
       "module": "rattle_lemmas.Slice",
-      "name": "take_add"
+      "name": "take-append-take-drop"
     },
     "imports": [
-      "from rattle_lemmas.Slice use take_add"
+      "from rattle_lemmas.Slice use take-append-take-drop"
     ],
     "mount": {
       "rattle_lemmas": "."
@@ -186,7 +186,7 @@
     "name": "drop-split",
     "area": "Slice",
     "module": "rattle_lemmas.Slice",
-    "line": 36,
+    "line": 40,
     "statement": "{A : Type 0} (word : List A) (j : ℕ) → j < length word → (x : A) × (drop j word ≡ x ∷ drop (suc j) word)",
     "names": [
       "Prim.Native.Nat.<",

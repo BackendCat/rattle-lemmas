@@ -5,7 +5,7 @@ import test from "node:test";
 import { answerCard, scratchModule } from "./answers.mts";
 import type { Queued } from "./candidates.mts";
 import { readJson, root } from "./paths.mts";
-import { createQuery, readAllCards } from "./query.mts";
+import { createQuery, createSearch, readAllCards } from "./query.mts";
 
 const queue = readJson<Queued[]>(join(root, "data/answers.json"));
 const index = readAllCards();
@@ -59,5 +59,19 @@ test("lookup by statement and definitions returns one hit per declaration and th
       assert.equal(hits[0].id, c.id);
       assert.equal(hits[0].application?.fingerprint, goal.fingerprint);
     }
+  }
+});
+
+test("each replaced private statement finds its checked proof and names its substitute", () => {
+  const search = createSearch(index);
+  for (const id of Object.keys(readJson<object>(join(root, "data/replacements.json")))) {
+    const original = index.find(c => c.id === id)!;
+    const target = search({ name: id }).results[0].instead;
+    assert.ok(target, id);
+    const results = search({ statement: original.statement! }).results;
+    const replacement = results.find(r => r.id === target.id);
+    assert.ok(replacement?.checked && replacement.examples.length, id);
+    assert.ok(results[0].id === target.id || (results[0].kind === "tactic" &&
+      results[0].statement === original.statement && results[0].examples[0].endsWith(" = grind")), id);
   }
 });

@@ -3,7 +3,7 @@
   "name": "same-elem",
   "area": "Lookup",
   "module": "rattle_lemmas.Lookup",
-  "line": 38,
+  "line": 43,
   "statement": "{A : Type 0} (l : List A) (i : ℕ) (v w : A) → get_elem? (set l i v) i ≡ some w → w ≡ v",
   "names": [
     "std.List.List",

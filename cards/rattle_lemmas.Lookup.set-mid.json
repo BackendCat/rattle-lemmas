@@ -3,7 +3,7 @@
   "name": "set-mid",
   "area": "Lookup",
   "module": "rattle_lemmas.Lookup",
-  "line": 20,
+  "line": 22,
   "statement": "{A : Type 0} (a : List A) (c v : A) (t : List A) → set (a ++ c ∷ t) (length a) v ≡ a ++ v ∷ t",
   "names": [
     "std.List.++",

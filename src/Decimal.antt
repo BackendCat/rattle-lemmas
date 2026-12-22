@@ -5,6 +5,7 @@ use rattle_lemmas.Vendor.Rattle
 from Rattle.core.specs.Numbers.Decimal use digits_within
 from native.List use length, lengths
 
+-- The decimal digit list has at most one more entry than the fuel supplied.
 pub length-digits_within : (fuel n : ℕ) → length (digits_within fuel n) ≤ suc fuel
 length-digits_within zero _ = omega
 length-digits_within (suc fuel) n = grind only (lengths, length-digits_within fuel (n / 10))

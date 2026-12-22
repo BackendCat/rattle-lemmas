@@ -1,0 +1,50 @@
+{
+  "id": "rattle_lemmas.List.drop-at",
+  "name": "drop-at",
+  "area": "List",
+  "module": "rattle_lemmas.List",
+  "line": 190,
+  "statement": "(m r : List ℕ) (c : ℕ) → drop (suc (length m)) (m ++ (c ∷ r)) ≡ r",
+  "names": [
+    "RattleGenerated.Prelude.++",
+    "RattleGenerated.Prelude.List",
+    "RattleGenerated.Prelude.drop",
+    "RattleGenerated.Prelude.length",
+    "Prim.Native.Nat.suc",
+    "RattleGenerated.Prelude.ℕ",
+    "RattleGenerated.Prelude.∷",
+    "RattleGenerated.Prelude.≡"
+  ],
+  "fingerprint": "de89401e7c5504ada693523f7ddb9235afd62bc312c910e2ba7830d3784fc0a3",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "harvest.de89401e7c5504ada693523f7ddb9235afd62bc312c910e2ba7830d3784fc0a3",
+  "publicRoute": {
+    "module": "rattle_lemmas.List",
+    "name": "drop-at"
+  },
+  "imports": [
+    "from rattle_lemmas.List use drop-at"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "hikashop-nicolas/rattle-web",
+      "commit": "661ff0706c3bc0c74a7ebbe90891b0d2decfdbf2",
+      "path": "http/proofs/Grammar.antt",
+      "line": 51,
+      "licence": "MIT"
+    },
+    {
+      "repo": "bigthonk/exograph",
+      "path": "rattle/rt/crates/exo_vault/proofs/Frontmatter.antt",
+      "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
+      "licence": "Apache-2.0",
+      "line": 449
+    }
+  ],
+  "also_proved_by": 2
+}

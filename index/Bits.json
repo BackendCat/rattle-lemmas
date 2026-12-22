@@ -5320,11 +5320,11 @@
     "library": "rattle_lemmas.Bits.count_ones-same"
   },
   {
-    "id": "rattle_lemmas.Bits.fewer_zeros",
-    "name": "fewer_zeros",
+    "id": "rattle_lemmas.Bits.mod-two-pow_of_le",
+    "name": "mod-two-pow_of_le",
     "area": "Bits",
     "module": "rattle_lemmas.Bits",
-    "line": 18,
+    "line": 19,
     "statement": "(few many n : ℕ) → few ≤ many → n % 2 ^ many ≡ 0 → n % 2 ^ few ≡ 0",
     "names": [
       "Prim.Native.Nat.%",
@@ -5340,10 +5340,10 @@
     "copiedFrom": "Rattle.core.crate.proofs.Values.Bits.fewer_zeros",
     "publicRoute": {
       "module": "rattle_lemmas.Bits",
-      "name": "fewer_zeros"
+      "name": "mod-two-pow_of_le"
     },
     "imports": [
-      "from rattle_lemmas.Bits use fewer_zeros"
+      "from rattle_lemmas.Bits use mod-two-pow_of_le"
     ],
     "mount": {
       "rattle_lemmas": "."
@@ -5379,7 +5379,7 @@
     "name": "bit-test",
     "area": "Bits",
     "module": "rattle_lemmas.Bits",
-    "line": 24,
+    "line": 26,
     "statement": "(n t : ℕ) → bit_and (n / 2 ^ t) 1 ≡ cond (test_bit n t) 1 0",
     "names": [
       "Prim.Native.Nat./",
@@ -5428,7 +5428,7 @@
     "name": "count_ones-same",
     "area": "Bits",
     "module": "rattle_lemmas.Bits",
-    "line": 41,
+    "line": 44,
     "statement": "(w m n : ℕ) → ((i : ℕ) → i < w → test_bit m i ≡ test_bit n i) → count_ones w m ≡ count_ones w n",
     "names": [
       "Prim.Native.Nat.<",

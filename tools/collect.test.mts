@@ -17,7 +17,7 @@ import { initial, record, reviewedBaseline } from "./state.mts";
 
 const tactic = reviewedAnswers().find(row => row.answer?.name === "either")!;
 const letters = reviewedAnswers().find(row => row.answer?.name === "some-letters")!;
-const promotion = readAllCards("Elem").find(card => card.id === "rattle_lemmas.Elem.is_found")!;
+const promotion = readAllCards("Elem").find(card => card.id === "rattle_lemmas.Elem.get_elem?-drop")!;
 const declaration: Queued = { fingerprint: promotion.fingerprint, statement: promotion.statement,
   source: promotion.sources[0], witnesses: [], proofs: ["a".repeat(64)], owners: 1, status: "new" };
 
@@ -77,7 +77,7 @@ for (const name of ["either", "at_shift", "get-or-of"]) {
     const [hit] = JSON.parse(search.stdout).results;
     assert.equal(hit.kind, answer.status === "registry" ? "rattle-lemmas" : answer.status === "upstream" ? "rattle" : "tactic");
     assert.equal(hit.checked, true);
-    assert.ok(hit.examples[0].endsWith(answer.answer!.proof));
+    assert.ok(hit.examples[0].endsWith(name === "get-or-of" ? "grind (get_or-of-get_elem?)" : answer.answer!.proof));
     assert.equal(readFileSync(queue, "utf8"), frozen);
   });
 }

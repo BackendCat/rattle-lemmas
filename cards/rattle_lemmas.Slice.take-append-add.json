@@ -3,7 +3,7 @@
   "name": "take-append-add",
   "area": "Slice",
   "module": "rattle_lemmas.Slice",
-  "line": 21,
+  "line": 23,
   "statement": "{A : Type 0} (xs ys : List A) (n : ℕ) → take (length xs + n) (xs ++ ys) ≡ xs ++ take n ys",
   "names": [
     "Prim.Native.Nat.+",

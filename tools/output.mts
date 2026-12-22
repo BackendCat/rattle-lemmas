@@ -1,4 +1,4 @@
-import type { Answer, Lemma, Registry, Source } from "./card.ts";
+import type { Answer, Lemma, Source } from "./card.ts";
 import { normalizeQuery } from "./spelling.mts";
 import type { Hit, Query } from "./rank.mts";
 
@@ -18,16 +18,16 @@ function sources(card: Lemma) {
   return list;
 }
 
-export function fields(card: Lemma, copy?: Registry) {
+export function fields(card: Lemma, copy?: Lemma) {
   const { id, name, kind, statement } = card;
   const imports = card.imports ?? [];
   return {
     id, kind, name, checked: card.checked,
-    statement, imports, ...(copy && { instead: { id: copy.id, imports: copy.imports } }),
+    statement, imports, ...(copy && { instead: { id: copy.id, imports: copy.imports ?? [] } }),
   };
 }
 
-export function result(hit: Hit, input: Query, copy?: Registry) {
+export function result(hit: Hit, input: Query, copy?: Lemma) {
   const goal = hit.application ?? hit;
   const same = input.statement && goal.statement && normalizeQuery(input.statement) === normalizeQuery(goal.statement);
   const match = input.name ? "name" : same ? "same" : hit.match === "names" ? "uses" : "similar";
@@ -41,7 +41,7 @@ export function envelope({ version, rattle }: Release, results: ReturnType<typeo
   return { version, rattle, results };
 }
 
-export function detail({ version, rattle }: Release, card: Lemma, copy?: Registry) {
+export function detail({ version, rattle }: Release, card: Lemma, copy?: Lemma) {
   const examples = card.kind === "tactic" ? [example(card)] :
     "applications" in card ? (card.applications ?? []).map(example) : [];
   return { version, rattle, ...fields(card, copy), examples, uses: card.names, sources: sources(card) };

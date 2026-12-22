@@ -3,7 +3,7 @@
   "name": "replicate-items",
   "area": "Lookup",
   "module": "rattle_lemmas.Lookup",
-  "line": 25,
+  "line": 28,
   "statement": "{A : Type 0} (n : ℕ) (x : A) (m : ℕ) (e : A) → get_elem? (replicate n x) m ≡ some e → e ≡ x",
   "names": [
     "native.List.get_elem?",

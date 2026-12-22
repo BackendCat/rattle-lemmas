@@ -1,0 +1,48 @@
+{
+  "id": "rattle_lemmas.List.nil-or-snoc",
+  "name": "nil-or-snoc",
+  "area": "List",
+  "module": "rattle_lemmas.List",
+  "line": 137,
+  "statement": "(text : List ℕ) → (text ≡ []) ⊎ ((front : List ℕ) × (last : ℕ) × (text ≡ front ++ [ last ]))",
+  "names": [
+    "std.List.++",
+    "std.List.List",
+    "×",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡",
+    "std.Logic.⊎"
+  ],
+  "fingerprint": "c6d3cc2d03a7b1eda89aefd7e9b7d3f3a111428f0661c006b119008aeb43fe05",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "harvest.c6d3cc2d03a7b1eda89aefd7e9b7d3f3a111428f0661c006b119008aeb43fe05",
+  "publicRoute": {
+    "module": "rattle_lemmas.List",
+    "name": "nil-or-snoc"
+  },
+  "imports": [
+    "from rattle_lemmas.List use nil-or-snoc"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "openrattleorg/rattle",
+      "commit": "e1df765de96c3e2d42bfffa58b7c9e45b7ac2528",
+      "path": "rattle/examples/http/grammar/src/Values.antt",
+      "line": 66,
+      "licence": "Apache-2.0"
+    },
+    {
+      "repo": "jiayaoqijia/aho-corasick-rattle",
+      "path": "aho_corasick/proofs/States.antt",
+      "commit": "90a51feb51eeace143dba23c58cc13b60de6a4ab",
+      "licence": "GPL-3.0-only",
+      "line": 20
+    }
+  ],
+  "also_proved_by": 2
+}

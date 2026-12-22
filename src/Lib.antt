@@ -1,7 +1,4 @@
 pub mod Bits
-pub mod Bool
-pub mod Bytes
-pub mod Compare
 pub mod Decimal
 pub mod Elem
 pub mod Endian
@@ -10,5 +7,4 @@ pub mod Lookup
 pub mod Nat
 pub mod Powers
 pub mod Slice
-pub mod Prelude
 pub mod Vendor

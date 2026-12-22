@@ -80,6 +80,7 @@ export interface Recipe {
 }
 
 interface CheckedGoal extends Card, Recipe {
+  copiedFrom?: string;
   statement: string;
   mount: Record<string, string>;
 }

@@ -166,7 +166,7 @@ test("mixed files scope the licences and copied Apache credits ship in NOTICE", 
   const notice = readFileSync(new URL("../NOTICE", import.meta.url), "utf8");
   assert.match(notice, /Copyright 2026 Definitely Proved contributors/);
   assert.match(notice, /Copyright 2026 the coilmend authors/);
-  for (const area of ["Bits", "Nat", "Prelude"]) {
+  for (const area of ["Bits", "Nat", "List", "Endian"]) {
     const header = readFileSync(new URL("../src/" + area + ".antt", import.meta.url), "utf8").split("from Prim")[0];
     assert.match(header, /MIT/);
     assert.match(header, /Apache-2.0/);

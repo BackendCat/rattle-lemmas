@@ -148,18 +148,23 @@ export type Hit = Lemma & { application?: Application; match: Match };
 
 export function createSubstituteLookup(cards: Lemma[]) {
   const registry = new Map<string, Registry>();
-  const copies = new Map<string, Registry>();
+  const copies = new Map<string, { target: Lemma; fingerprint: string }>();
   for (const card of cards) {
-    if (card.kind !== "rattle-lemmas" || !card.checked) continue;
-    registry.set(card.id, card);
-    if (card.copiedFrom) copies.set(card.copiedFrom, card);
+    if (!card.checked || !card.imports) continue;
+    if (card.kind === "rattle-lemmas") registry.set(card.id, card);
+    const examples = "applications" in card ? card.applications ?? [] : [];
+    for (const goal of [card, ...examples]) {
+      if ("copiedFrom" in goal && goal.copiedFrom && goal.checked) {
+        copies.set(goal.copiedFrom, { target: card, fingerprint: goal.fingerprint });
+      }
+    }
   }
   return (card: Lemma) => {
     // A reviewed family link can use different definitions from its witness.
     if ("library" in card && card.library) return registry.get(card.library);
     if (card.kind !== "rattle-private") return;
     const copy = copies.get("declaration" in card ? card.declaration : card.id);
-    if (copy?.fingerprint === card.fingerprint) return copy;
+    if (copy?.fingerprint === card.fingerprint) return copy.target;
   };
 }
 

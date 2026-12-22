@@ -1,595 +1,10 @@
 [
   {
-    "id": "rattle_lemmas.Elem.is_found",
-    "name": "is_found",
+    "id": "rattle_lemmas.Elem.get_elem?-drop",
+    "name": "get_elem?-drop",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
-    "line": 21,
-    "statement": "{A : Type 0} (v : List A) (i : ℕ) (x or : A) → get_elem? v i ≡ some x → get_or v i or ≡ x",
-    "names": [
-      "std.List.List",
-      "native.List.get_elem?",
-      "native.List.get_or",
-      "std.Option.some",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "9238fbd6addb292877e4ee729c427987083a78a3867db48714eedcd38694c32f",
-    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "kind": "rattle-lemmas",
-    "family": "family.1",
-    "copiedFrom": "Rattle.core.crate.proofs.Numbers.Elementary.Proofs.Lanes.Lists.is_found",
-    "publicRoute": {
-      "module": "rattle_lemmas.Elem",
-      "name": "is_found"
-    },
-    "imports": [
-      "from rattle_lemmas.Elem use is_found"
-    ],
-    "mount": {
-      "rattle_lemmas": "."
-    },
-    "checked": true,
-    "sources": [
-      {
-        "repo": "anthropics/rattle",
-        "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-        "path": "rattle/library/core/proofs/Numbers/Elementary/Proofs/Lanes/Lists.antt",
-        "line": 56,
-        "licence": "Apache-2.0"
-      },
-      {
-        "repo": "apenugon/rattle-seeds",
-        "path": "base64/proofs/Lib.antt",
-        "line": 279,
-        "commit": "93962b78623c50eece71e7803cc2682968bd0d36",
-        "licence": "Apache-2.0"
-      },
-      {
-        "repo": "AVALON-NETWORK/verifconf",
-        "path": "analyse/proofs/Lib.antt",
-        "line": 59,
-        "commit": "ef92ec0794ff6ad366811b49ae799afcda4ff4ce",
-        "licence": "MIT"
-      },
-      {
-        "repo": "BuiltByGoat/rattle-bip39",
-        "path": "proofs/Lib.antt",
-        "line": 34,
-        "commit": "42cb6a7d3c7df4bae5e9ad35030f0cc0a5226c4c",
-        "licence": "MIT"
-      },
-      {
-        "repo": "Daiius/rattle-tests",
-        "path": "httpd/servers/epoll/proofs/Table.antt",
-        "line": 164,
-        "commit": "889f6a96ba898b80af985b3b426f68e7b31043bf",
-        "licence": null
-      },
-      {
-        "repo": "Dicklesworthstone/beads_rattle",
-        "path": "beads_rattle/proofs/Facts.antt",
-        "line": 23,
-        "commit": "77f42f670f884931966de7f6cf0b6679d0ce909f",
-        "licence": "custom"
-      },
-      {
-        "repo": "Ephemeral6/OpenSciLang",
-        "path": "kernel/heat_io/app/proofs/Lib.antt",
-        "line": 41,
-        "commit": "a6df137cc2fadd9067f62d00e89928d6a8ce501d",
-        "licence": "Apache-2.0"
-      },
-      {
-        "repo": "glebvmx/rattle-rnd",
-        "path": "proofs/Parsing.antt",
-        "line": 59,
-        "commit": "48b6026e3ab4edff0a3c3dacf2e4c04607b3ecfa",
-        "licence": "Apache-2.0"
-      },
-      {
-        "repo": "hikashop-nicolas/rattle-web",
-        "path": "tls/proofs/Lib.antt",
-        "line": 1082,
-        "commit": "c4e4c3abb37acf3ab1b73ce7d2327117f6eefcb3",
-        "licence": "MIT"
-      },
-      {
-        "repo": "iluebbe/coilbig",
-        "path": "coilbig/proofs/ValueLaws.antt",
-        "line": 103,
-        "commit": "c2ae22abfa47b87f1933ec2916aee8d4fe0e962a",
-        "licence": "Apache-2.0"
-      },
-      {
-        "repo": "jiayaoqijia/qpack-rattle",
-        "path": "hpack/proofs/Rows.antt",
-        "line": 75,
-        "commit": "94fe5dbb0592a087aa420041c127cb013542e47c",
-        "licence": "GPL-3.0-only"
-      },
-      {
-        "repo": "jpg/roarproof",
-        "path": "proofs/ArrayKernels.antt",
-        "line": 105,
-        "commit": "0ddd7414d003347061e0128bd0663d27fa19a198",
-        "licence": "Apache-2.0"
-      },
-      {
-        "repo": "liubf21/rattle-lz4",
-        "path": "proofs/DecodeFast.antt",
-        "line": 194,
-        "commit": "fb57570f54c17d80dd889d09ef2da71cabb0e51e",
-        "licence": "Apache-2.0"
-      },
-      {
-        "repo": "LJ-XRPL/challenger",
-        "path": "experimental/rattle/xrpl-light-rattle/proofs/Words.antt",
-        "line": 25,
-        "commit": "145923371e3ec2de58f3178f507870a60905c66c",
-        "licence": "MIT"
-      },
-      {
-        "repo": "mikekelly/rattle-ed448",
-        "path": "ed448/proofs/Bytes.antt",
-        "line": 70,
-        "commit": "466766c4e57b90e1aadfe9986b7930e39eeaf180",
-        "licence": "MIT"
-      },
-      {
-        "repo": "mikolalysenko/ratdis",
-        "path": "specs/Checksum.antt",
-        "line": 349,
-        "commit": "8737aa7f76fc2e4756281ce4e940e79b63349995",
-        "licence": null
-      },
-      {
-        "repo": "oddurs/sidewinder",
-        "path": "aead/proofs/Lib.antt",
-        "line": 48,
-        "commit": "ae24b5f51bfb1f8639d04a66a81c2a2c61ebac58",
-        "licence": "MIT"
-      },
-      {
-        "repo": "RattleSolana/boros",
-        "path": "examples/permutation/epoch_order/proofs/Lib.antt",
-        "line": 18,
-        "commit": "09a130a8bb7bd44781cc690d7bc270a6489f7969",
-        "licence": "Apache-2.0"
-      },
-      {
-        "repo": "zerosize-dev/cap",
-        "path": "rattle_json/json/proofs/Index8.antt",
-        "line": 43,
-        "commit": "b5b5e5de17a5cbf6dadfdfaecf0a47eb615a69d2",
-        "licence": null
-      }
-    ],
-    "also_proved_by": 18,
-    "applications": [
-      {
-        "id": "answer.acc029e342d63422101d9d352e39ff19a5f9f40911c5e91c20e34a2612b6f86e",
-        "name": "get-or-of",
-        "area": "List",
-        "statement": "{A : Type 0} (l : List A) (i : ℕ) (x d : A) → get_elem? l i ≡ Some x → get_or l i d ≡ x",
-        "names": [
-          "RattleGenerated.Prelude.List",
-          "RattleGenerated.Prelude.Some",
-          "native.List.get_elem?",
-          "native.List.get_or",
-          "RattleGenerated.Prelude.ℕ",
-          "RattleGenerated.Prelude.≡"
-        ],
-        "fingerprint": "acc029e342d63422101d9d352e39ff19a5f9f40911c5e91c20e34a2612b6f86e",
-        "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-        "sources": [
-          {
-            "repo": "bigthonk/exograph",
-            "path": "rattle/rt/crates/exo_der/proofs/Lemmas.antt",
-            "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
-            "licence": "Apache-2.0",
-            "line": 101
-          },
-          {
-            "repo": "ryogrid/JomoDB_rattle",
-            "path": "crates/jomodb/proofs/Page.antt",
-            "commit": "9f34d27f776001da025286c76758296ea12fdecb",
-            "licence": "MIT",
-            "line": 768
-          },
-          {
-            "repo": "jsl/cascabel",
-            "path": "client/expr/specs/Facts.antt",
-            "commit": "c98f0d210e99fdefc5e9ce252f82a96ff72ec60b",
-            "licence": null,
-            "line": 578
-          },
-          {
-            "repo": "ErikGoldman/Uroko",
-            "path": "rattle/bit_buffer/lemmas/Bits.antt",
-            "commit": "47aadced8a124b2a24b24a70f26568e1bb6284b3",
-            "licence": null,
-            "line": 124
-          },
-          {
-            "repo": "ErikGoldman/Uroko",
-            "path": "rattle/schedule/proofs/Stages.antt",
-            "commit": "47aadced8a124b2a24b24a70f26568e1bb6284b3",
-            "licence": null,
-            "line": 82
-          },
-          {
-            "repo": "ErikGoldman/Uroko",
-            "path": "rattle/jobs/proofs/Runs.antt",
-            "commit": "47aadced8a124b2a24b24a70f26568e1bb6284b3",
-            "licence": null,
-            "line": 44
-          }
-        ],
-        "also_proved_by": 4,
-        "checked": true,
-        "imports": [
-          "from RattleGenerated.Prelude use List, Some, ℕ, ◌≡◌",
-          "from native.List use get_elem?, get_or",
-          "from rattle_lemmas.Elem use is_found"
-        ],
-        "parameters": [
-          "l",
-          "i",
-          "x",
-          "d",
-          "hyp4"
-        ],
-        "proof": "grind (is_found)",
-        "kind": "rattle-lemmas",
-        "target": "rattle_lemmas.Elem.is_found",
-        "publicRoute": {
-          "module": "rattle_lemmas.Elem",
-          "name": "is_found"
-        },
-        "mount": {
-          "RattleGenerated": "rattle/logic/generated",
-          "native": "antt/lib/native",
-          "rattle_lemmas": "."
-        }
-      },
-      {
-        "id": "answer.f490c614721d203356922a7d959a94721a6a74aa0f319fdc81678fb38bea02dd",
-        "name": "or_found",
-        "area": "List",
-        "statement": "{A : Type 0} (items : List A) (index : ℕ) (other item : A) → get_elem? items index ≡ some item → get_or items index other ≡ item",
-        "names": [
-          "std.List.List",
-          "native.List.get_elem?",
-          "native.List.get_or",
-          "std.Option.some",
-          "Prim.Native.Nat.ℕ",
-          "std.Path.≡"
-        ],
-        "fingerprint": "f490c614721d203356922a7d959a94721a6a74aa0f319fdc81678fb38bea02dd",
-        "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-        "sources": [
-          {
-            "repo": "JackDanger/danger",
-            "path": "rattle/rattle/compiler/backend/passes/optimize/lemmas/Locals/Planning.antt",
-            "commit": "2e9abfa068fa926bebb0715e3f15f1d349f61a4f",
-            "licence": "Apache-2.0",
-            "line": 259
-          },
-          {
-            "repo": "OnlyMyRailgun/rattle-roaringbitmap",
-            "path": "proofs/Compact.antt",
-            "commit": "873172b6a0aede3353a0f73c7e9e27f533ad8669",
-            "licence": "custom",
-            "line": 58
-          },
-          {
-            "repo": "Daiius/rattle-tests",
-            "path": "httpd/servers/epoll/proofs/Table.antt",
-            "commit": "889f6a96ba898b80af985b3b426f68e7b31043bf",
-            "licence": null,
-            "line": 164
-          },
-          {
-            "repo": "Daiius/rattle-tests",
-            "path": "runtime/parts/server/proofs/Table.antt",
-            "commit": "889f6a96ba898b80af985b3b426f68e7b31043bf",
-            "licence": null,
-            "line": 174
-          }
-        ],
-        "also_proved_by": 3,
-        "checked": true,
-        "imports": [
-          "from std.List use List",
-          "from native.List use get_elem?, get_or",
-          "from std.Option use some",
-          "from Prim.Native.Nat use ℕ",
-          "from std.Path use ◌≡◌",
-          "from rattle_lemmas.Elem use is_found"
-        ],
-        "parameters": [
-          "items",
-          "index",
-          "other",
-          "item",
-          "hyp4"
-        ],
-        "proof": "grind (is_found)",
-        "kind": "rattle-lemmas",
-        "target": "rattle_lemmas.Elem.is_found",
-        "publicRoute": {
-          "module": "rattle_lemmas.Elem",
-          "name": "is_found"
-        },
-        "mount": {
-          "std": "antt/lib",
-          "native": "antt/lib/native",
-          "rattle_lemmas": "."
-        }
-      },
-      {
-        "id": "answer.4e9781a12913768e70c9efdfa2e6e3565d5aaa315afb0fedcb2bd0b7acc820b6",
-        "name": "get_or_some",
-        "area": "List",
-        "statement": "{A : Type 0} → (l : List A) (i : ℕ) (v d : A) → get_elem? l i ≡ some v → get_or l i d ≡ v",
-        "names": [
-          "std.List.List",
-          "native.List.get_elem?",
-          "native.List.get_or",
-          "std.Option.some",
-          "Prim.Native.Nat.ℕ",
-          "std.Path.≡"
-        ],
-        "fingerprint": "4e9781a12913768e70c9efdfa2e6e3565d5aaa315afb0fedcb2bd0b7acc820b6",
-        "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-        "sources": [
-          {
-            "repo": "ZW471/ml-with-rattle",
-            "path": "crates/rt_tensor/proofs/MoveLemmas.antt",
-            "commit": "1a5abb042afaebf0bb3996f31bef2174509c0153",
-            "licence": "Apache-2.0",
-            "line": 80
-          },
-          {
-            "repo": "mikolalysenko/ratnes",
-            "path": "crates/lift/proofs/AbsProofs.antt",
-            "commit": "48892d4de4e88e8f7e80ab6ce6b042b70ac29b25",
-            "licence": null,
-            "line": 910
-          }
-        ],
-        "also_proved_by": 2,
-        "checked": true,
-        "imports": [
-          "from std.List use List",
-          "from native.List use get_elem?, get_or",
-          "from std.Option use some",
-          "from Prim.Native.Nat use ℕ",
-          "from std.Path use ◌≡◌",
-          "from rattle_lemmas.Elem use is_found"
-        ],
-        "parameters": [
-          "l",
-          "i",
-          "v",
-          "d",
-          "hyp4"
-        ],
-        "proof": "grind (is_found)",
-        "kind": "rattle-lemmas",
-        "target": "rattle_lemmas.Elem.is_found",
-        "publicRoute": {
-          "module": "rattle_lemmas.Elem",
-          "name": "is_found"
-        },
-        "mount": {
-          "std": "antt/lib",
-          "native": "antt/lib/native",
-          "rattle_lemmas": "."
-        }
-      },
-      {
-        "id": "answer.9276de982ef8e3e7d966cafcafebd28e5e97fdcdcba4ea8b1b4f302c413fa821",
-        "name": "get_or_of_some",
-        "area": "List",
-        "statement": "(l : List ℕ) (i v d : ℕ) → get_elem? l i ≡ some v → get_or l i d ≡ v",
-        "names": [
-          "std.List.List",
-          "native.List.get_elem?",
-          "native.List.get_or",
-          "std.Option.some",
-          "Prim.Native.Nat.ℕ",
-          "std.Path.≡"
-        ],
-        "fingerprint": "9276de982ef8e3e7d966cafcafebd28e5e97fdcdcba4ea8b1b4f302c413fa821",
-        "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-        "sources": [
-          {
-            "repo": "ZW471/ml-with-rattle",
-            "path": "crates/rt_tensor/proofs/Permute.antt",
-            "commit": "1a5abb042afaebf0bb3996f31bef2174509c0153",
-            "licence": "Apache-2.0",
-            "line": 29
-          },
-          {
-            "repo": "joshuaTTL/evm-rattle",
-            "path": "keccak/lemmas/Sponge.antt",
-            "commit": "1d129db617c9990e59bea24f4829e3adf5fc7452",
-            "licence": null,
-            "line": 178
-          },
-          {
-            "repo": "joshuaTTL/evm-rattle",
-            "path": "precompiles/lemmas/Sha256Blocks.antt",
-            "commit": "1d129db617c9990e59bea24f4829e3adf5fc7452",
-            "licence": null,
-            "line": 29
-          }
-        ],
-        "also_proved_by": 2,
-        "checked": true,
-        "imports": [
-          "from std.List use List",
-          "from native.List use get_elem?, get_or",
-          "from std.Option use some",
-          "from Prim.Native.Nat use ℕ",
-          "from std.Path use ◌≡◌",
-          "from rattle_lemmas.Elem use is_found"
-        ],
-        "parameters": [
-          "l",
-          "i",
-          "v",
-          "d",
-          "hyp4"
-        ],
-        "proof": "grind (is_found)",
-        "kind": "rattle-lemmas",
-        "target": "rattle_lemmas.Elem.is_found",
-        "publicRoute": {
-          "module": "rattle_lemmas.Elem",
-          "name": "is_found"
-        },
-        "mount": {
-          "std": "antt/lib",
-          "native": "antt/lib/native",
-          "rattle_lemmas": "."
-        }
-      },
-      {
-        "id": "answer.b2563153ae5904687090786f7e59a57f6363eb2019ddf01681af8ec1f4c93fd9",
-        "name": "get_or-of-at",
-        "area": "List",
-        "statement": "(l : List ℕ) (i v d : ℕ) → get_elem? l i ≡ Some v → get_or l i d ≡ v",
-        "names": [
-          "RattleGenerated.Prelude.List",
-          "RattleGenerated.Prelude.Some",
-          "native.List.get_elem?",
-          "native.List.get_or",
-          "RattleGenerated.Prelude.ℕ",
-          "RattleGenerated.Prelude.≡"
-        ],
-        "fingerprint": "b2563153ae5904687090786f7e59a57f6363eb2019ddf01681af8ec1f4c93fd9",
-        "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-        "sources": [
-          {
-            "repo": "bigthonk/exograph",
-            "path": "rattle/rt/crates/exo_rsa/proofs/Spec.antt",
-            "commit": "814532774a27b2a352b0b5467f7a15168a7f0cc6",
-            "licence": "Apache-2.0",
-            "line": 28
-          },
-          {
-            "repo": "ZW471/ml-with-rattle",
-            "path": "crates/rt_nn/specs/Lib.antt",
-            "commit": "1a5abb042afaebf0bb3996f31bef2174509c0153",
-            "licence": "Apache-2.0",
-            "line": 377
-          }
-        ],
-        "also_proved_by": 2,
-        "checked": true,
-        "imports": [
-          "from RattleGenerated.Prelude use List, Some, ℕ, ◌≡◌",
-          "from native.List use get_elem?, get_or",
-          "from rattle_lemmas.Elem use is_found"
-        ],
-        "parameters": [
-          "l",
-          "i",
-          "v",
-          "d",
-          "hyp4"
-        ],
-        "proof": "grind (is_found)",
-        "kind": "rattle-lemmas",
-        "target": "rattle_lemmas.Elem.is_found",
-        "publicRoute": {
-          "module": "rattle_lemmas.Elem",
-          "name": "is_found"
-        },
-        "mount": {
-          "RattleGenerated": "rattle/logic/generated",
-          "native": "antt/lib/native",
-          "rattle_lemmas": "."
-        }
-      },
-      {
-        "id": "answer.c19d063641f537854ddcb45cb4115ea11c4502811bf56afe39bc47362f9482ce",
-        "name": "get_or-found",
-        "area": "List",
-        "statement": "{A : Type 0} (l : List A) (i : ℕ) (d : A) {x : A} → get_elem? l i ≡ some x → get_or l i d ≡ x",
-        "names": [
-          "std.List.List",
-          "native.List.get_elem?",
-          "native.List.get_or",
-          "std.Option.some",
-          "Prim.Native.Nat.ℕ",
-          "std.Path.≡"
-        ],
-        "fingerprint": "c19d063641f537854ddcb45cb4115ea11c4502811bf56afe39bc47362f9482ce",
-        "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-        "sources": [
-          {
-            "repo": "crutcher/jattle",
-            "path": "crates/lower/proofs/Reval.antt",
-            "commit": "b35ea42a304724e36a1da2a2154d4873902793b9",
-            "licence": "MIT",
-            "line": 377
-          },
-          {
-            "repo": "jiayaoqijia/scrypt-rattle",
-            "path": "scrypt/proofs/Bytes.antt",
-            "commit": "dae58aa49f17921f9f603ea529bc283a8d332582",
-            "licence": "GPL-3.0-only",
-            "line": 148
-          },
-          {
-            "repo": "jiayaoqijia/aho-corasick-rattle",
-            "path": "aho_corasick/proofs/Lanes.antt",
-            "commit": "90a51feb51eeace143dba23c58cc13b60de6a4ab",
-            "licence": "GPL-3.0-only",
-            "line": 53
-          }
-        ],
-        "also_proved_by": 2,
-        "checked": true,
-        "imports": [
-          "from std.List use List",
-          "from native.List use get_elem?, get_or",
-          "from std.Option use some",
-          "from Prim.Native.Nat use ℕ",
-          "from std.Path use ◌≡◌",
-          "from rattle_lemmas.Elem use is_found"
-        ],
-        "parameters": [
-          "l",
-          "i",
-          "d",
-          "hyp3"
-        ],
-        "proof": "grind (is_found)",
-        "kind": "rattle-lemmas",
-        "target": "rattle_lemmas.Elem.is_found",
-        "publicRoute": {
-          "module": "rattle_lemmas.Elem",
-          "name": "is_found"
-        },
-        "mount": {
-          "std": "antt/lib",
-          "native": "antt/lib/native",
-          "rattle_lemmas": "."
-        }
-      }
-    ]
-  },
-  {
-    "id": "rattle_lemmas.Elem.at_dropped",
-    "name": "at_dropped",
-    "area": "Elem",
-    "module": "rattle_lemmas.Elem",
-    "line": 29,
+    "line": 23,
     "statement": "{A : Type 0} → (list : List A) (n i : ℕ) → get_elem? (drop n list) i ≡ get_elem? list (n + i)",
     "names": [
       "Prim.Native.Nat.+",
@@ -606,10 +21,10 @@
     "copiedFrom": "Rattle.std.crate.proofs.Collections.Deque.Lists.at_dropped",
     "publicRoute": {
       "module": "rattle_lemmas.Elem",
-      "name": "at_dropped"
+      "name": "get_elem?-drop"
     },
     "imports": [
-      "from rattle_lemmas.Elem use at_dropped"
+      "from rattle_lemmas.Elem use get_elem?-drop"
     ],
     "mount": {
       "rattle_lemmas": "."
@@ -720,19 +135,19 @@
           "from std.List use List",
           "from native.List use drop, get_elem?",
           "from std.Path use ◌≡◌",
-          "from rattle_lemmas.Elem use at_dropped"
+          "from rattle_lemmas.Elem use get_elem?-drop"
         ],
         "parameters": [
           "xs",
           "s",
           "k"
         ],
-        "proof": "grind (at_dropped)",
+        "proof": "grind (get_elem?-drop)",
         "kind": "rattle-lemmas",
-        "target": "rattle_lemmas.Elem.at_dropped",
+        "target": "rattle_lemmas.Elem.get_elem?-drop",
         "publicRoute": {
           "module": "rattle_lemmas.Elem",
-          "name": "at_dropped"
+          "name": "get_elem?-drop"
         },
         "mount": {
           "std": "antt/lib",
@@ -743,11 +158,11 @@
     ]
   },
   {
-    "id": "rattle_lemmas.Elem.in_second",
-    "name": "in_second",
+    "id": "rattle_lemmas.Elem.get_elem?-append_right",
+    "name": "get_elem?-append_right",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
-    "line": 36,
+    "line": 31,
     "statement": "{A : Type 0} → (first second : List A) (k : ℕ) → length first ≤ k → get_elem? (first ++ second) k ≡ get_elem? second (k - length first)",
     "names": [
       "std.List.++",
@@ -766,10 +181,10 @@
     "copiedFrom": "Rattle.core.crate.proofs.Numbers.Simd.Moves.in_second",
     "publicRoute": {
       "module": "rattle_lemmas.Elem",
-      "name": "in_second"
+      "name": "get_elem?-append_right"
     },
     "imports": [
-      "from rattle_lemmas.Elem use in_second"
+      "from rattle_lemmas.Elem use get_elem?-append_right"
     ],
     "mount": {
       "rattle_lemmas": "."
@@ -808,11 +223,11 @@
     "also_proved_by": 3
   },
   {
-    "id": "rattle_lemmas.Elem.same_lists",
-    "name": "same_lists",
+    "id": "rattle_lemmas.Elem.ext_get_elem?_of_length",
+    "name": "ext_get_elem?_of_length",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
-    "line": 53,
+    "line": 49,
     "statement": "{A : Type 0} {one other : List A} → length one ≡ length other → ((i : ℕ) → i < length one → get_elem? one i ≡ get_elem? other i) → one ≡ other",
     "names": [
       "Prim.Native.Nat.<",
@@ -829,10 +244,10 @@
     "copiedFrom": "Rattle.std.crate.proofs.Collections.Linked.Nodes.same_lists",
     "publicRoute": {
       "module": "rattle_lemmas.Elem",
-      "name": "same_lists"
+      "name": "ext_get_elem?_of_length"
     },
     "imports": [
-      "from rattle_lemmas.Elem use same_lists"
+      "from rattle_lemmas.Elem use ext_get_elem?_of_length"
     ],
     "mount": {
       "rattle_lemmas": "."
@@ -878,11 +293,11 @@
     "also_proved_by": 4
   },
   {
-    "id": "rattle_lemmas.Elem.last_of",
-    "name": "last_of",
+    "id": "rattle_lemmas.Elem.get_elem?-append-last",
+    "name": "get_elem?-append-last",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
-    "line": 58,
+    "line": 55,
     "statement": "(front : List ℕ) (x : ℕ) → get_elem? (front ++ [ x ]) (length (front ++ [ x ]) - 1) ≡ some x",
     "names": [
       "std.List.++",
@@ -901,10 +316,10 @@
     "copiedFrom": "Rattle.core.crate.proofs.Values.Text.Lines.last_of",
     "publicRoute": {
       "module": "rattle_lemmas.Elem",
-      "name": "last_of"
+      "name": "get_elem?-append-last"
     },
     "imports": [
-      "from rattle_lemmas.Elem use last_of"
+      "from rattle_lemmas.Elem use get_elem?-append-last"
     ],
     "mount": {
       "rattle_lemmas": "."
@@ -936,11 +351,11 @@
     "also_proved_by": 2
   },
   {
-    "id": "rattle_lemmas.Elem.alike",
-    "name": "alike",
+    "id": "rattle_lemmas.Elem.ext_get_or_zero",
+    "name": "ext_get_or_zero",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
-    "line": 64,
+    "line": 62,
     "statement": "(one other : List ℕ) → length one ≡ length other → ((i : ℕ) → i < length one → get_or one i 0 ≡ get_or other i 0) → one ≡ other",
     "names": [
       "Prim.Native.Nat.<",
@@ -957,10 +372,10 @@
     "copiedFrom": "Rattle.core.crate.proofs.Sequences.Slice.ByWords.Sameness.alike",
     "publicRoute": {
       "module": "rattle_lemmas.Elem",
-      "name": "alike"
+      "name": "ext_get_or_zero"
     },
     "imports": [
-      "from rattle_lemmas.Elem use alike"
+      "from rattle_lemmas.Elem use ext_get_or_zero"
     ],
     "mount": {
       "rattle_lemmas": "."
@@ -992,11 +407,11 @@
     "also_proved_by": 2
   },
   {
-    "id": "rattle_lemmas.Elem.at_map",
-    "name": "at_map",
+    "id": "rattle_lemmas.Elem.get_elem?-map",
+    "name": "get_elem?-map",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
-    "line": 76,
+    "line": 75,
     "statement": "{A B : Type 0} → (f : A → B) (list : List A) (i : ℕ) (x : A) → get_elem? list i ≡ some x → get_elem? (map f list) i ≡ some (f x)",
     "names": [
       "std.List.List",
@@ -1013,10 +428,10 @@
     "copiedFrom": "Rattle.core.crate.proofs.Numbers.Simd.Floats.at_map",
     "publicRoute": {
       "module": "rattle_lemmas.Elem",
-      "name": "at_map"
+      "name": "get_elem?-map"
     },
     "imports": [
-      "from rattle_lemmas.Elem use at_map"
+      "from rattle_lemmas.Elem use get_elem?-map"
     ],
     "mount": {
       "rattle_lemmas": "."
@@ -1093,7 +508,7 @@
           "from std.Option use some",
           "from Prim.Native.Nat use ℕ",
           "from std.Path use ◌≡◌",
-          "from rattle_lemmas.Elem use at_map"
+          "from rattle_lemmas.Elem use get_elem?-map"
         ],
         "parameters": [
           "f",
@@ -1101,12 +516,12 @@
           "index",
           "hyp3"
         ],
-        "proof": "grind (at_map)",
+        "proof": "grind (get_elem?-map)",
         "kind": "rattle-lemmas",
-        "target": "rattle_lemmas.Elem.at_map",
+        "target": "rattle_lemmas.Elem.get_elem?-map",
         "publicRoute": {
           "module": "rattle_lemmas.Elem",
-          "name": "at_map"
+          "name": "get_elem?-map"
         },
         "mount": {
           "std": "antt/lib",
@@ -1151,7 +566,7 @@
           "from RattleGenerated.Prelude use List, Some, ℕ, ◌≡◌",
           "from native.List use get_elem?",
           "from std.List use map",
-          "from rattle_lemmas.Elem use at_map"
+          "from rattle_lemmas.Elem use get_elem?-map"
         ],
         "parameters": [
           "f",
@@ -1160,12 +575,12 @@
           "a",
           "hyp4"
         ],
-        "proof": "grind (at_map)",
+        "proof": "grind (get_elem?-map)",
         "kind": "rattle-lemmas",
-        "target": "rattle_lemmas.Elem.at_map",
+        "target": "rattle_lemmas.Elem.get_elem?-map",
         "publicRoute": {
           "module": "rattle_lemmas.Elem",
-          "name": "at_map"
+          "name": "get_elem?-map"
         },
         "mount": {
           "RattleGenerated": "rattle/logic/generated",
@@ -1177,77 +592,11 @@
     ]
   },
   {
-    "id": "rattle_lemmas.Elem.ends_with",
-    "name": "ends_with",
+    "id": "rattle_lemmas.Elem.drop-suc-set",
+    "name": "drop-suc-set",
     "area": "Elem",
     "module": "rattle_lemmas.Elem",
-    "line": 97,
-    "statement": "(xs : List ℕ) (x : ℕ) → get_elem? xs (length xs - 1) ≡ some x → xs ≡ take (length xs - 1) xs ++ [ x ]",
-    "names": [
-      "std.List.++",
-      "Prim.Native.Nat.-",
-      "std.List.List",
-      "native.List.get_elem?",
-      "native.List.length",
-      "std.Option.some",
-      "native.List.take",
-      "Prim.Native.Nat.ℕ",
-      "std.Path.≡"
-    ],
-    "fingerprint": "b4476d08f75a6b493bd94cbe4af74e25d62596394375665a7f9286100dae9251",
-    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "kind": "rattle-lemmas",
-    "family": "family.111",
-    "copiedFrom": "Rattle.core.crate.proofs.Values.Text.Lines.ends_with",
-    "publicRoute": {
-      "module": "rattle_lemmas.Elem",
-      "name": "ends_with"
-    },
-    "imports": [
-      "from rattle_lemmas.Elem use ends_with"
-    ],
-    "mount": {
-      "rattle_lemmas": "."
-    },
-    "checked": true,
-    "sources": [
-      {
-        "repo": "anthropics/rattle",
-        "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-        "path": "rattle/library/core/proofs/Values/Text/Lines.antt",
-        "line": 54,
-        "licence": "Apache-2.0"
-      },
-      {
-        "repo": "jiayaoqijia/rbtree-rattle",
-        "path": "rbtree/proofs/Passing.antt",
-        "line": 406,
-        "commit": "317b83734cb48fa0fee6f60f3837fe50f118dc80",
-        "licence": "GPL-3.0-only"
-      },
-      {
-        "repo": "liubf21/rattle-bpe",
-        "path": "proofs/Decode.antt",
-        "line": 55,
-        "commit": "8761961ec01643613521d0fca5c5af848131c9eb",
-        "licence": "Apache-2.0"
-      },
-      {
-        "repo": "mikolalysenko/ratdis",
-        "path": "specs/Pool.antt",
-        "line": 111,
-        "commit": "8737aa7f76fc2e4756281ce4e940e79b63349995",
-        "licence": null
-      }
-    ],
-    "also_proved_by": 3
-  },
-  {
-    "id": "rattle_lemmas.Elem.after_set",
-    "name": "after_set",
-    "area": "Elem",
-    "module": "rattle_lemmas.Elem",
-    "line": 112,
+    "line": 93,
     "statement": "{A : Type 0} (list : List A) → (i : ℕ) (x : A) → drop (i + 1) (set list i x) ≡ drop (i + 1) list",
     "names": [
       "Prim.Native.Nat.+",
@@ -1264,10 +613,10 @@
     "copiedFrom": "Rattle.std.crate.proofs.Collections.Deque.Editing.after_set",
     "publicRoute": {
       "module": "rattle_lemmas.Elem",
-      "name": "after_set"
+      "name": "drop-suc-set"
     },
     "imports": [
-      "from rattle_lemmas.Elem use after_set"
+      "from rattle_lemmas.Elem use drop-suc-set"
     ],
     "mount": {
       "rattle_lemmas": "."

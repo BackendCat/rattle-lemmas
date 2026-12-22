@@ -26,7 +26,7 @@ function scanOrder(a: Lemma, b: Lemma): number {
   if ("path" in a) return -1;
   if ("path" in b) return 1;
   // Preserve the original tie order independently of display names.
-  const key = (c: Lemma) => c.kind === "tactic" ? "answer." + c.fingerprint : c.id;
+  const key = (c: Lemma) => c.kind === "tactic" && !c.copiedFrom ? "answer." + c.fingerprint : c.id;
   return key(a).localeCompare(key(b), "en", { numeric: true });
 }
 

@@ -1,5 +1,5 @@
 -- Copyright 2026 Anthropic PBC
--- SPDX-License-Identifier: Apache-2.0
+-- Each Author line identifies the licence of the following declaration (MIT or Apache-2.0). Other code is Apache-2.0.
 -- Adapted for standalone import from anthropics/rattle (see UPSTREAM)
 -- rattle/library/std/proofs/Collections/Ordered/Walks/Runs.antt
 -- rattle/library/std/proofs/Collections/Ordered/Walks/Testing.antt
@@ -10,6 +10,8 @@
 
 from Prim.Native.Nat use suc, zero, ℕ, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌^◌, ◌≤◌
 use rattle_lemmas.Vendor.Rattle
+use rattle_lemmas.Vendor.RattleGenerated
+from Rattle.core.specs.Text.Utf8 use encode, encode_all
 from Rattle.core.specs.Numbers.Bits use of_big_endian
 from native.List use
     drop, drop-eq-get_or-cons, get_elem?, get_or, length, length-append, length-drop, replicate,
@@ -20,28 +22,10 @@ from std.Logic use inl, inr, ◌⊎◌
 from std.Option use none-ne-some, some, some-injective
 from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
 
-mod _ {A : Type 0} where
-  -- Author: anthropics/rattle 3237c1496bb7566637d2bacf51c67d8c984d4e56 rattle/library/std/proofs/Collections/Ordered/Walks/Runs.antt (line 16, Apache-2.0)
-  takes_front : (front back : List A) (count : ℕ)
-      → count ≡ length front
-      → (take count (front ++ back) ≡ front) × (drop count (front ++ back) ≡ back)
-  takes_front [] _ zero _ = (refl, refl)
-  takes_front [] _ (suc _) is = absurd (grind only is)
-  takes_front (_ ∷ _) _ zero is = absurd (grind only is)
-  takes_front (first ∷ rest) back (suc count) is =
-      let others = takes_front rest back count (grind only is) in
-      (ap (λ it. first ∷ it) others.0, others.1)
-
-  pub same_parts : (front back one other : List A)
-      → front ++ back ≡ one ++ other
-      → length front ≡ length one
-      → (front ≡ one) × (back ≡ other)
-  same_parts front back one other same count =
-      grind only (same, takes_front front back _ refl, takes_front one other _ count)
-
-pub front_of_front : {A : Type 0} (count more : ℕ) (items : List A)
+-- Taking a shorter prefix of a longer prefix gives the same result as taking it directly.
+pub take-take_of_le : {A : Type 0} (count more : ℕ) (items : List A)
     → count ≤ more → take count (take more items) ≡ take count items
-front_of_front count more items fits =
+take-take_of_le count more items fits =
     take-take count more items ∙ ap (λ n. take n items) (min-eq_left fits)
 
 -- Author: anthropics/rattle 3237c1496bb7566637d2bacf51c67d8c984d4e56 rattle/library/std/proofs/Text.antt (line 174, Apache-2.0)
@@ -52,9 +36,11 @@ two_more old a b = append_assoc old [ a ] [ b ]
 three_more : (old : List ℕ) (a b c : ℕ) → ((old ++ [ a ]) ++ [ b ]) ++ [ c ] ≡ old ++ [ a, b, c ]
 three_more old a b c = ap (λ it. it ++ [ c ]) (two_more old a b) ∙ append_assoc old [ a, b ] [ c ]
 
-pub four_more : (old : List ℕ) (a b c d : ℕ) → (((old ++ [ a ]) ++ [ b ]) ++ [ c ]) ++ [ d ] ≡ old ++ [ a, b, c, d ]
-four_more old a b c d = ap (λ it. it ++ [ d ]) (three_more old a b c) ∙ append_assoc old [ a, b, c ] [ d ]
+-- Appending four numbers one by one gives the same list as appending them together.
+pub append-four : (old : List ℕ) (a b c d : ℕ) → (((old ++ [ a ]) ++ [ b ]) ++ [ c ]) ++ [ d ] ≡ old ++ [ a, b, c, d ]
+append-four old a b c d = ap (λ it. it ++ [ d ]) (three_more old a b c) ∙ append_assoc old [ a, b, c ] [ d ]
 
+-- Dropping up to an updated index leaves the new byte followed by the original suffix after it.
 pub drop_set : (bytes : List ℕ) (index byte : ℕ)
     → index < length bytes
     → drop index (set bytes index byte) ≡ byte ∷ drop (index + 1) bytes
@@ -62,10 +48,7 @@ drop_set [] _ _ h = absurd (grind only h)
 drop_set (_ ∷ _) zero _ _ = refl
 drop_set (_ ∷ rest) (suc index) byte h = grind only (drop_set rest index byte (grind only h))
 
-mod _ {A : Type 0} where
-  pub joined : {a b c d : List A} → a ≡ b → c ≡ d → a ++ c ≡ b ++ d
-  joined left right = λ i. left i ++ right i
-
+-- Concatenating big-endian lists shifts the first value by the byte length of the second and adds the second value.
 -- Author: bigthonk/exograph 814532774a27b2a352b0b5467f7a15168a7f0cc6 rattle/rt/crates/exo_bignum/proofs/Invariants/Bytes.antt (line 13, Apache-2.0)
 pub of_big_endian-append : (xs ys : List ℕ)
     → of_big_endian (xs ++ ys) ≡ of_big_endian xs * 256 ^ length ys + of_big_endian ys
@@ -76,26 +59,30 @@ of_big_endian-append (x ∷ xs) ys =
       rw (length-append xs ys) (pow-add 256 (length xs) (length ys)) in
     rw power (grind only (rest, mul_assoc, add-mul))
 
+-- Taking through a valid index appends the item there to the preceding prefix.
 -- Author: braininahat/vespr 918f334b64a08558f31bc801daeaa448a2955e85 tables/proofs/Lists.antt (line 24, Apache-2.0)
 pub take_at_suc {ℓ} : {A : Type ℓ} (l : List A) (i : ℕ) (v : A) → get_elem? l i ≡ some v → take (suc i) l ≡ take i l ++ [ v ]
 take_at_suc [] i v h = grind
 take_at_suc (x ∷ xs) zero v h = grind
 take_at_suc (x ∷ xs) (suc i) v h = ap (λ r. x ∷ r) (take_at_suc xs i v h)
 
+-- A successful optional read gives the same value with any fallback.
 -- Author: braininahat/vespr 918f334b64a08558f31bc801daeaa448a2955e85 tokenizer/proofs/Lists.antt (line 188, Apache-2.0)
-pub get_or_at {ℓ} : {A : Type ℓ} (l : List A) (i : ℕ) (v d : A) → get_elem? l i ≡ some v → get_or l i d ≡ v
-get_or_at [] i v d h = grind
-get_or_at (x ∷ xs) zero v d h = grind
-get_or_at (x ∷ xs) (suc i) v d h = get_or_at xs i v d h
+pub get_or-of-get_elem? {ℓ} : {A : Type ℓ} (l : List A) (i : ℕ) (v d : A) → get_elem? l i ≡ some v → get_or l i d ≡ v
+get_or-of-get_elem? [] i v d h = grind
+get_or-of-get_elem? (x ∷ xs) zero v d h = grind
+get_or-of-get_elem? (x ∷ xs) (suc i) v d h = get_or-of-get_elem? xs i v d h
 
+-- Appending the intervening slice to a shorter prefix gives the longer prefix.
 -- Author: 3vilM33pl3/rattle-sctp 9cae3a569b7ade15b8910ea41f4deba12737a8b3 rattle/library/sctp_control/specs/Lib.antt (line 55, Apache-2.0)
-pub extend_prefix : (bytes : List ℕ) (start end : ℕ) → start ≤ end →
+pub take-append-drop-take : (bytes : List ℕ) (start end : ℕ) → start ≤ end →
     take start bytes ++ drop start (take end bytes) ≡ take end bytes
-extend_prefix bytes start end ordered =
+take-append-drop-take bytes start end ordered =
     let same = take-take start end bytes ∙ ap (λ n. take n bytes) (min-eq_left ordered) in
     ap (λ xs. xs ++ drop start (take end bytes)) (sym same)
         ∙ take-append-drop start (take end bytes)
 
+-- Reading a list of zeros with default zero always gives zero.
 -- Author: aeyakovenko/svm-antt 0257302fc7e4acd4704ca69f3fd8af4973deaf75 src/Bytes.antt (line 65, Apache-2.0)
 pub get_or-zeros : (L o : ℕ) → get_or (replicate L zero) o zero ≡ zero
 unfolding replicate
@@ -103,6 +90,7 @@ get_or-zeros zero o = refl
 get_or-zeros (suc L) zero = refl
 get_or-zeros (suc L) (suc o) = get_or-zeros L o
 
+-- A successful optional read proves the index is in bounds and a read with default zero returns that value.
 -- Author: scadastrangelove/rattle-in-peace 038168b6a831985e5207c03d1d59645c70310be6 companion/runs/K2-length/author-2/proofs-post/Decimal.antt (line 194, Apache-2.0)
 pub read-at : (xs : List ℕ) (i x : ℕ)
     → get_elem? xs i ≡ some x
@@ -113,6 +101,7 @@ read-at (y ∷ ys) (suc i) x e =
   let rest = read-at ys i x e in
   (omega rest.0, rest.1)
 
+-- Extending a big-endian suffix one byte to the left adds that byte times 256 raised to the old suffix length.
 -- Author: bigthonk/exograph 814532774a27b2a352b0b5467f7a15168a7f0cc6 rattle/rt/crates/exo_bignum/proofs/Invariants/Reading.antt (line 112, Apache-2.0)
 pub reading-value-step : (be : List ℕ) (i : ℕ) → i < length be
     → of_big_endian (drop (length be - (i + 1)) be)
@@ -129,32 +118,95 @@ reading-value-step be i lt =
       ∙ ap (λ t. get_or be k 0 * 256 ^ t + of_big_endian rest) len
       ∙ ap (λ r. get_or be k 0 * 256 ^ i + of_big_endian r) e3
 
+-- Dropping up to a valid index leaves the item there followed by the suffix after it.
 -- Author: braininahat/vespr 918f334b64a08558f31bc801daeaa448a2955e85 tables/proofs/Lists.antt (line 16, Apache-2.0)
 pub drop_at_suc {ℓ} : {A : Type ℓ} (l : List A) (i : ℕ) (v : A) → get_elem? l i ≡ some v → drop i l ≡ v ∷ drop (suc i) l
 drop_at_suc [] i v h = grind
 drop_at_suc (x ∷ xs) zero v h = grind
 drop_at_suc (x ∷ xs) (suc i) v h = drop_at_suc xs i v h
 
+-- Writing at the last zero of a nonempty zero prefix preserves the earlier zeros and the suffix.
 -- Author: bigthonk/exograph 814532774a27b2a352b0b5467f7a15168a7f0cc6 rattle/rt/crates/exo_bignum/proofs/Invariants/Bytes.antt (line 75, Apache-2.0)
 pub set-zeros : (k v : ℕ) (ys : List ℕ) → set (replicate (suc k) 0 ++ ys) k v ≡ replicate k 0 ++ (v ∷ ys)
 unfolding replicate set
 set-zeros zero v ys = refl
 set-zeros (suc k) v ys = rw (set-zeros k v ys)
 
+-- A list of numbers is empty or splits into a prefix and one last number.
 -- Author: openrattleorg/rattle e1df765de96c3e2d42bfffa58b7c9e45b7ac2528 rattle/examples/http/grammar/src/Values.antt (line 66, Apache-2.0)
-pub from_the_end :
+pub nil-or-snoc :
     (text : List ℕ) → (text ≡ []) ⊎ ((front : List ℕ) × (last : ℕ) × (text ≡ front ++ [ last ]))
-from_the_end [] = inl refl
-from_the_end (x ∷ xs) = elim (from_the_end xs) [
+nil-or-snoc [] = inl refl
+nil-or-snoc (x ∷ xs) = elim (nil-or-snoc xs) [
   | inl empty ↦ inr ([], x, rw empty refl)
   | inr it ↦ inr (x ∷ it.0, it.1, rw it.2 refl)
 ]
 
+-- Appending a byte multiplies the big-endian value by 256 and adds that byte.
 -- Author: bigthonk/exograph 814532774a27b2a352b0b5467f7a15168a7f0cc6 rattle/rt/crates/exo_bignum/proofs/Invariants/Bytes.antt (line 22, Apache-2.0)
 pub of_big_endian-snoc : (xs : List ℕ) (x : ℕ) → of_big_endian (xs ++ [ x ]) ≡ of_big_endian xs * 256 + x
 of_big_endian-snoc xs x = of_big_endian-append xs [ x ] ∙ omega only
 
+-- Truncating a list after the end of a slice leaves that slice unchanged.
 -- Author: aeyakovenko/svm-antt 0257302fc7e4acd4704ca69f3fd8af4973deaf75 src/sBPF/CpiDec.antt (line 560, Apache-2.0)
-pub win-take : (n o k : ℕ) (l : List ℕ) → o + n ≤ k → take n (drop o (take k l)) ≡ take n (drop o l)
-win-take n o k l h = ap (take n) (native.List.drop-take o k l) ∙ native.List.take-take n (k - o) (drop o l)
+pub take-drop-take : (n o k : ℕ) (l : List ℕ) → o + n ≤ k → take n (drop o (take k l)) ≡ take n (drop o l)
+take-drop-take n o k l h = ap (take n) (native.List.drop-take o k l) ∙ native.List.take-take n (k - o) (drop o l)
   ∙ ap (λ q. take q (drop o l)) (native.Nat.min-eq_left {n = n} {m = k - o} (omega h))
+
+mod _ where
+  from RattleGenerated.Prelude use
+      List, Some, [], drop, inl, inr, length, refl, take, ℕ, ◌*◌, ◌++◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌^◌, ◌∷◌,
+      ◌≡◌, ◌≤◌, ◌⊎◌
+
+  from native.List use drop-append, drop_of_length-le, get_elem?-eq-get_or, get_elem?-eq-none, take-length, take-suc
+  from std.List use map
+
+  -- UTF-8 encoding distributes over list concatenation.
+  -- Author: bigthonk/exograph 814532774a27b2a352b0b5467f7a15168a7f0cc6 rattle/rt/crates/exo_text/proofs/Plan.antt (line 188, Apache-2.0)
+  pub encode_all_append : (xs ys : List ℕ) → encode_all (xs ++ ys) ≡ encode_all xs ++ encode_all ys
+  encode_all_append [] _ = refl
+  encode_all_append (x ∷ xs) ys =
+      ap (λ r. encode x ++ r) (encode_all_append xs ys) ∙ sym (append_assoc (encode x) (encode_all xs) (encode_all ys))
+
+  -- A successful read from a mapped list comes from an original value at the same index.
+  -- Author: bigthonk/exograph 814532774a27b2a352b0b5467f7a15168a7f0cc6 rattle/rt/crates/exo_access/proofs/Texts.antt (line 168, Apache-2.0)
+  pub get_elem?-of-map : {A B : Type 0} (f : A → B) (xs : List A) (i : ℕ) (y : B)
+      → get_elem? (map f xs) i ≡ Some y → (x : A) × (get_elem? xs i ≡ Some x) × (y ≡ f x)
+  get_elem?-of-map _ [] _ _ g = absurd (grind (g))
+  get_elem?-of-map f (x ∷ xs) zero y g = (x, refl, grind (g))
+  get_elem?-of-map f (x ∷ xs) (suc i) y g = get_elem?-of-map f xs i y g
+
+  -- Dropping the first list and k more items from a concatenation drops k items from the second list.
+  -- Author: mikekelly/rattle-http1 035478dda4948a3703af4dfe3f744a85e7e7af43 rfc9112/theorems/lemmas/Sendable.antt (line 54, MIT)
+  pub drop-off : (a b : List ℕ) (k : ℕ) → drop (length a + k) (a ++ b) ≡ drop k b
+  drop-off a b k =
+      let e : length a + k - length a ≡ k = omega in
+      drop-append (length a + k) a b
+        ∙ ap (λ w. w ++ drop (length a + k - length a) b) (drop_of_length-le a {i = length a + k} (omega))
+        ∙ ap (λ j. drop j b) e
+
+  -- Dropping a prefix and the next item leaves the remaining list.
+  -- Author: hikashop-nicolas/rattle-web 661ff0706c3bc0c74a7ebbe90891b0d2decfdbf2 http/proofs/Grammar.antt (line 51, MIT)
+  pub drop-at : (m r : List ℕ) (c : ℕ) → drop (suc (length m)) (m ++ (c ∷ r)) ≡ r
+  drop-at [] r c = refl
+  drop-at (x ∷ m) r c = grind (drop-at m r c)
+
+  -- When a read finds the last item, the list equals its preceding prefix followed by that item.
+  -- Author: bigthonk/exograph 814532774a27b2a352b0b5467f7a15168a7f0cc6 rattle/rt/crates/exo_diff/proofs/Histogram.antt (line 142, Apache-2.0)
+  pub eq-take-append-last : {R : Type 0} (S : List R) (q : R) → get_elem? S (length S - 1) ≡ Some q →
+      S ≡ take (length S - 1) S ++ [ q ]
+  eq-take-append-last S q got =
+      let c : (length S - 1 < length S) ⊎ (length S ≤ length S - 1) = omega in
+      elim c [
+      | inl lt ↦
+          let at : get_or S (length S - 1) q ≡ q =
+            some-injective (get_or S (length S - 1) q) q (sym (get_elem?-eq-get_or S q lt) ∙ got) in
+          let sk : suc (length S - 1) ≡ length S = omega in
+          let whole : take (suc (length S - 1)) S ≡ S = ap (λ m. take m S) sk ∙ take-length S in
+          sym whole ∙ take-suc S (length S - 1) q lt ∙ ap (λ y. take (length S - 1) S ++ [ y ]) at
+      | inr le ↦
+          let none_is = get_elem?-eq-none S le in
+          let bad = sym none_is ∙ got in
+          let never : ⊥ = cc bad in
+          absurd never
+      ]
