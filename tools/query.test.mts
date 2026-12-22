@@ -129,33 +129,32 @@ test("statement overlap needs a free, known definition", () => {
     "frobnicate unknown.length ≡ quux",
   ]) {
     const result = search({ statement });
-    assert.equal(result.cards.length, 0, statement);
-    assert.match(result.message!, /no confident match/i);
+    assert.equal(result.results.length, 0, statement);
+    assert.match(result.message!, /nothing in the index/i);
   }
-  const known = search({ statement: "frobnicate length ≡ quux" }).cards;
-  assert.equal(known[0].match, "names");
-  assert.equal(search({ statement: "frobnicate π ≡ quux" }).cards[0].match, "names");
+  const known = search({ statement: "frobnicate length ≡ quux" }).results;
+  assert.equal(known[0].match, "uses");
+  assert.equal(search({ statement: "frobnicate π ≡ quux" }).results[0].match, "uses");
   for (const statement of [
     "frobnicate f xs length ≡ quux", "frobnicate native.List.length ≡ quux",
     "frobnicate (λ length. length) length ≡ quux",
     "let length = length in frobnicate length ≡ quux",
-  ]) assert.deepEqual(search({ statement }).cards, known);
+  ]) assert.deepEqual(search({ statement }).results, known);
 });
 
 test("operator-only overlap is weak and separated from confident matches", () => {
   const search = createSearch(cards);
   const weak = search({ statement: "(f : Foo) → frobnicate f ≡ quux" });
-  assert.deepEqual(weak.cards, []);
-  assert.match(weak.message!, /no confident match/i);
-  assert.ok(weak.closest!.length > 0);
-  assert.ok(weak.closest!.every(hit => hit.match === "weak" && hit.score === 0));
-  assert.deepEqual(search({ names: ["≡", "→", "++", "&&", "Type", ":", "(", "◌+◌"] }).cards, []);
-  for (const name of [".", "-", "=", "≡", "std.Path.◌≡◌"]) assert.deepEqual(search({ name }).cards, []);
-  const [named] = search({ names: ["length", "take"] }).cards;
-  assert.equal(named.match, "names");
-  assert.ok(named.score > 0);
-  assert.equal(search({ name: "length-take" }).cards[0].match, "exact");
-  assert.equal(search({ statement: "(a b : Bool) -> a && b = true -> b = true" }).cards[0].match, "shape");
+  assert.deepEqual(weak.results, []);
+  assert.match(weak.message!, /nothing in the index/i);
+  assert.ok(!("closest" in weak));
+  assert.deepEqual(search({ names: ["≡", "→", "++", "&&", "Type", ":", "(", "◌+◌"] }).results, []);
+  for (const name of [".", "-", "=", "≡", "std.Path.◌≡◌"]) assert.deepEqual(search({ name }).results, []);
+  const [named] = search({ names: ["length", "take"] }).results;
+  assert.equal(named.match, "uses");
+  assert.ok(!("score" in named));
+  assert.equal(search({ name: "length-take" }).results[0].match, "name");
+  assert.equal(search({ statement: "(a b : Bool) -> a && b = true -> b = true" }).results[0].match, "same");
 });
 
 test("upstream status follows exact imports exercised by accepted lines", () => {

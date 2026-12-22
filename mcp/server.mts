@@ -1,19 +1,31 @@
-import { join } from "node:path";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { z } from "zod/v4";
-import { createImportGuide } from "../tools/guide.mts";
-import { createPlanner, maxIdentifier, searchError } from "../tools/input.mts";
-import { readJson, root } from "../tools/paths.mts";
-import { createSearch, readIndex, withStatus } from "../tools/query.mts";
+import { CallToolRequestSchema, ListToolsRequestSchema, type CallToolResult, type Tool } from "@modelcontextprotocol/sdk/types.js";
+import { createShow, unknownId } from "../tools/guide.mts";
+import { createPlanner, limit, maxIdentifier, missing, modes, searchError } from "../tools/input.mts";
+import { createSearch, readIndex, release } from "../tools/query.mts";
 
-const { name, version } = readJson<{ name: string; version: string }>(join(root, "package.json"));
-const cards = readIndex();
-const query = createSearch(cards);
-const plan = createPlanner(cards);
-const byId = new Map(cards.map(card => [card.id, card]));
-const importGuide = createImportGuide(cards);
+export const tools: Tool[] = [
+  {
+    name: "find_lemma",
+    description: "Search for an existing proof before you state or prove a helper lemma in Rattle or AnTT. " +
+      "Pass a goal, lemma name or definitions. Compare premises before using one of the five results.",
+    annotations: { readOnlyHint: true },
+    inputSchema: { type: "object", additionalProperties: false, required: ["query"], properties: {
+      query: { type: "string", maxLength: limit,
+        description: "A goal like '(xs : List A) -> length (reverse xs) = length xs', a lemma name like 'drop_take_swap', or definitions like 'length take'. ASCII operators work." },
+      as: { type: "string", enum: modes, description: "Set only if readAs shows the query was misread." },
+    } },
+  },
+  {
+    name: "show_lemma",
+    description: "Get imports, antt-project.json settings, setup commands, checked examples and sources before editing the proof.",
+    annotations: { readOnlyHint: true },
+    inputSchema: { type: "object", additionalProperties: false, required: ["id"], properties: {
+      id: { type: "string", maxLength: maxIdentifier, description: "An id returned by find_lemma." },
+    } },
+  },
+];
 
 function answer(value: Record<string, unknown>): CallToolResult {
   return { content: [{ type: "text", text: JSON.stringify(value) }], structuredContent: value };
@@ -23,40 +35,30 @@ function error(text: string): CallToolResult {
   return { content: [{ type: "text", text }], isError: true };
 }
 
-const server = new McpServer({ name, version });
-const text = z.string();
-const byCard = { id: text.describe("Exact id returned by find_lemma") };
-
-server.registerTool("find_lemma", {
-  description: "Before stating and proving a Rattle helper lemma, search for an existing proof. " +
-    "Give the AnTT statement, names it mentions, or a lemma name or id. Compare up to five candidates including checked tactic lines.",
-  inputSchema: {
-    statement: text.optional(),
-    names: z.array(text.catch("")).optional(),
-    name: text.optional(),
-  },
-}, input => {
-  const planned = plan(input);
-  const reason = searchError(planned);
-  if (reason) return error(reason);
-  return answer(query(planned));
-});
-
-server.registerTool("lemma", {
-  description: "When a search hit looks useful, check its full statement, definitions and sources against your goal.",
-  inputSchema: byCard,
-}, ({ id }) => {
-  const card = id.length <= maxIdentifier && byId.get(id.trim());
-  return card ? answer(withStatus(card)) : error("Unknown lemma id.");
-});
-
-server.registerTool("how_to_import", {
-  description: "Once a lemma fits, get the exact import, mount and project setup before editing the proof. " +
-    "For unavailable lemmas, find out why they cannot be imported.",
-  inputSchema: byCard,
-}, ({ id }) => {
-  const card = id.length <= maxIdentifier && byId.get(id.trim());
-  return card ? answer(importGuide(card)) : error("Unknown lemma id.");
-});
-
-await server.connect(new StdioServerTransport());
+export async function serve() {
+  const cards = readIndex();
+  const plan = createPlanner(cards);
+  const search = createSearch(cards);
+  const show = createShow(cards);
+  const server = new Server({ name: "rattle-lemmas", version: release.version }, { capabilities: { tools: {} } });
+  server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools }));
+  server.setRequestHandler(CallToolRequestSchema, async ({ params: { name, arguments: args = {} } }) => {
+    const tool = tools.find(t => t.name === name);
+    if (!tool) return error("Unknown tool " + name + ".");
+    const extra = Object.keys(args).find(key => !Object.hasOwn(tool.inputSchema.properties!, key));
+    if (extra) return error("Unknown option --" + extra + ".");
+    const { id, query, as } = args;
+    if (name === "show_lemma") {
+      if (typeof id !== "string" || !id.trim() || id.length > maxIdentifier) return error("Give an id returned by find.");
+      const found = show(id.trim());
+      return found ? answer(found) : error(unknownId(id));
+    }
+    if (typeof query !== "string") return error(missing);
+    const reason = searchError(query);
+    if (reason) return error(reason);
+    const mode = modes.find(m => m === as);
+    if (as !== undefined && !mode) return error("Choose goal, name or uses for --as.");
+    return answer(search(plan(query, mode)));
+  });
+  await server.connect(new StdioServerTransport());
+}

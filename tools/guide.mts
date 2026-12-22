@@ -1,101 +1,50 @@
-import { join, posix } from "node:path";
-import type { Answer, Lemma } from "./card.ts";
-import { readJson, root, upstream as pin } from "./paths.mts";
-import { applicationSummary, createSubstituteLookup, proofSteps, withStatus } from "./rank.mts";
+import { join } from "node:path";
+import type { Lemma } from "./card.ts";
+import { readJson, root } from "./paths.mts";
+import { createSubstituteLookup } from "./rank.mts";
+import { release } from "./query.mts";
+import { detail } from "./output.mts";
 
-type Mounts = Record<string, string>;
-type Project = { mounts: Mounts; "native-extensions"?: string[]; axioms?: string[] };
-type Layout = "npm" | "checkout";
-
-const { version } = readJson<{ version: string }>(join(root, "package.json"));
-const registry = readJson<Project>(join(root, "antt-project.json"));
+type Project = { mounts: Record<string, string>; "native-extensions"?: string[]; axioms?: string[] };
 const projects = readJson<Record<string, Project>>(join(root, "index/projects.json"));
-const locate = `git clone --depth 1 --revision ${pin} --no-tags https://github.com/anthropics/rattle.git rattle`;
-const check = "antt check src";
+const clone = `git clone --depth 1 --revision ${release.rattle} --no-tags https://github.com/anthropics/rattle.git rattle`;
+const library = "node_modules/rattle-lemmas";
 
-function relativeTo(directory: string, mounts: Mounts) {
-  return Object.fromEntries(Object.entries(mounts).map(([key, path]) => [key, posix.join(directory, path)]));
-}
-
-function registrySettings(layout: Layout) {
-  const npm = layout === "npm";
-  const directory = npm ? "node_modules/rattle-lemmas" : "../rattle-lemmas";
-  const install = npm ? `npm install rattle-lemmas@${version}` : "(cd ../rattle-lemmas && npm ci)";
-  const setup = npm ? 'RATTLE_UPSTREAM="$PWD/rattle" node_modules/.bin/rattle-lemmas setup'
-    : '(cd ../rattle-lemmas && RATTLE_UPSTREAM="$OLDPWD/rattle" npx tsx tools/setup.mts)';
-  const mount = { rattle_lemmas: directory };
-  return {
-    mount,
-    project: {
-      mounts: { ...mount, ...relativeTo(directory, registry.mounts) },
-      "native-extensions": registry["native-extensions"],
-    },
-    steps: { install, locate, setup, check },
-    setup: "From the consumer directory, use a clean pinned checkout at rattle/ or clone it with Git supporting --revision.\n" +
-      [install, locate, setup].join("\n") +
-      "\nMerge project into antt-project.json. Repeat setup after reinstalling. " +
-      "For generated projects set RATTLE_CORE to the same core specs project during setup and mount rattle_lemmas " +
-      "at the printed .cache/generated directory. Keep generated mounts including RattleGenerated. Enable nat, char and string.",
-  };
-}
-
-function upstreamSettings(mount: Mounts, project: Project) {
-  return {
-    mount: relativeTo("rattle", mount),
-    project: { ...project, mounts: relativeTo("rattle", project.mounts) },
-    steps: { locate, check },
-    setup: "Use the pinned checkout at rattle/ beside antt-project.json. Merge project into that file. " +
-      "Review any declared axioms before relying on this project.",
-  };
-}
-
-function proofGuide(card: Answer, layout: Layout) {
-  const instructions = " Copy imports and use the proof with the listed parameters." +
-    (card.unfold ? " Put unfolding " + card.unfold + " under the signature." : "");
-  const generated = Object.keys(card.mount).some(key => key.startsWith("Rattle"));
-  const settings = card.home === "registry" ? registrySettings(layout) : upstreamSettings(card.mount, {
-    mounts: { std: "antt/lib", native: "antt/lib/native", ...card.mount }, "native-extensions": ["nat"],
-  });
-  if (generated) {
-    const registrySetup = card.home === "registry" ? settings.setup + " " : "";
-    return {
-      mount: card.mount,
-      setup: registrySetup + "Use the generated Rattle project for Rattle specs and Prelude imports." + instructions,
-    };
+function settings(card: Lemma): { project: Project; steps: string[] } {
+  if (!card.mount) return { project: { mounts: {} }, steps: [] };
+  const mounts: Record<string, string> = {};
+  const applications = "applications" in card ? card.applications ?? [] : [];
+  const keys = [card, ...applications].flatMap(c => Object.keys(c.mount ?? {}));
+  const specs = keys.some(k => k.startsWith("Rattle."));
+  const generated = specs || keys.includes("RattleGenerated");
+  const install = card.home === "registry" || specs;
+  if (card.home === "registry") mounts.rattle_lemmas = library;
+  const base = projects[Object.keys(card.mount)[0]] ?? projects.native;
+  for (const [key, path] of Object.entries(base.mounts)) mounts[key] = "rattle/" + path;
+  if (applications.length || generated || card.home === "tactic") {
+    mounts.std = "rattle/antt/lib";
+    mounts.native = "rattle/antt/lib/native";
   }
-  return { ...settings, setup: settings.setup + instructions };
+  if (generated) mounts.RattleGenerated = "rattle/rattle/logic/generated";
+  if (specs) mounts.Rattle = library + "/.cache/specs";
+  const project = { mounts, "native-extensions": generated ? ["nat", "char", "string"] : base["native-extensions"] ?? ["nat"],
+    ...(base.axioms && { axioms: base.axioms }) };
+  const steps = install ? [`npm install rattle-lemmas@${release.version}`, clone, "npx rattle-lemmas setup rattle"] : [clone];
+  return { project, steps };
 }
 
-function declarationGuide(card: Lemma, layout: Layout) {
-  const { id, home, upstream, status, mount } = withStatus(card);
-  const info = { id, home, upstream, status };
-  if (home === "upstream-hidden") {
-    return { ...info, reason: "No public import. Look for a public equivalent or prove it locally." };
-  }
-  if (home === "link-only") {
-    return { ...info, reason: "No indexed import. Prove the fact locally." };
-  }
-  if (card.home === "tactic") return { ...info, ...proofSteps(card), ...proofGuide(card, layout) };
-  const route = { ...info, import: card.import };
-  if (card.home === "registry") return { ...route, ...registrySettings(layout) };
-  const [namespace] = Object.keys(mount);
-  if (namespace.startsWith("Rattle.")) {
-    return {
-      ...route, mount,
-      setup: "Use the generated Rattle project for " + namespace +
-        ". The source directory alone lacks generated types. Supply any module arguments in scope.",
-    };
-  }
-  return { ...route, ...upstreamSettings(mount, projects[namespace]) };
-}
-
-export function createImportGuide(cards: Lemma[], layout: Layout = import.meta.url.endsWith(".mjs") ? "npm" : "checkout") {
+export function createShow(cards: Lemma[]) {
+  const byId = new Map(cards.map(card => [card.id, card]));
   const substitute = createSubstituteLookup(cards);
-  return function importGuide(card: Lemma) {
-    card = substitute(card) ?? card;
-    const route = declarationGuide(card, layout);
-    if (!("applications" in card) || !card.applications) return route;
-    const applications = card.applications.map(goal => ({ ...applicationSummary(goal), ...proofGuide(goal, layout) }));
-    return { ...route, applications };
+  return (id: string) => {
+    const card = byId.get(id);
+    if (!card) return;
+    const copy = substitute(card);
+    return { ...detail(release, card, copy), ...settings(copy ?? card) };
   };
+}
+
+export function unknownId(id: string) {
+  const revision = id.includes(".") ? " Rattle ids can change with the Rattle revision." : "";
+  return `No lemma has the id "${id}".${revision} Search for it: rattle-lemmas find ${id}`;
 }

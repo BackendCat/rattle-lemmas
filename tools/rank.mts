@@ -1,5 +1,6 @@
 import type { Application, Lemma, Registry } from "./card.ts";
 import { fingerprintInput, tokens } from "./syntax.mts";
+import { result, type Release } from "./output.mts";
 import { lookupKeys } from "./input.mts";
 import { normalizeQuery, spelling } from "./spelling.mts";
 import { describe, shortName } from "./shape.mts";
@@ -41,9 +42,8 @@ function prepare(known: ReadonlySet<string>, declaration: Lemma, application?: A
   const card = application ?? declaration;
   const shape = card.statement ? describe(card.statement, known) : undefined;
   const names = new Set(card.names.filter(lexical).map(shortName));
-  const operators = shape?.conclusion.split(" ").filter(w => /^[\p{Sm}&|]+$/u.test(w));
   const qualified = "module" in card ? card.module + "." + card.name : card.name;
-  return { card, declaration, application, shape, operators, names, qualified };
+  return { card, declaration, application, shape, names, qualified };
 }
 
 function overlap(wanted: Set<string>, found: Set<string>): number {
@@ -148,19 +148,8 @@ export function withStatus(card: Lemma, application?: Application) {
   return { ...card, status, ...(application && { application }) };
 }
 
-export function proofSteps(card: Lemma | Application) {
-  if (!("proof" in card)) return {};
-  const { imports, parameters, unfold, proof, target } = card;
-  return { imports, parameters, unfold, proof, target };
-}
-
-export function applicationSummary(card: Application) {
-  const { name, statement, fingerprint, mount, checked, upstream } = card;
-  return { name, statement, fingerprint, mount, status: checked[upstream.slice(0, 7)], ...proofSteps(card) };
-}
-
-type Match = "exact" | "shape" | "names" | "weak";
-type Hit = ReturnType<typeof withStatus> & { kind: Match; score: number };
+type Match = "exact" | "shape" | "names";
+export type Hit = ReturnType<typeof withStatus> & { kind: Match };
 
 export function createSubstituteLookup(cards: Lemma[]) {
   const registry = new Map<string, Registry>();
@@ -179,16 +168,6 @@ export function createSubstituteLookup(cards: Lemma[]) {
   };
 }
 
-function summary(card: Hit, copy?: Registry) {
-  const { id, name, home, mount, statement, status, upstream, also_proved_by } = card;
-  return {
-    id, name, home, match: card.kind, score: card.score, import: card.import, mount, statement, status, upstream, also_proved_by,
-    ...(copy && { substitute: { id: copy.id, import: copy.import, status: "accepted" as const } }),
-    ...proofSteps(card), application: card.application && applicationSummary(card.application),
-    source: statement === null ? card.sources[0] : undefined,
-  };
-}
-
 // One insertion, deletion, replacement or adjacent transposition.
 function near(a: string, b: string) {
   if (Math.abs(a.length - b.length) > 1) return false;
@@ -201,26 +180,30 @@ function near(a: string, b: string) {
 }
 
 function noMatch(input: Query, byName: ReadonlyMap<string, unknown>, byId: ReadonlyMap<string, Lemma>) {
-  const prefix = "No confident match. ";
-  const term = input.name?.trim() ?? (input.names?.length === 1 ? input.names[0] : undefined);
+  const term = input.name ?? (input.names?.length === 1 ? input.names[0] : undefined);
   const text = input.statement ?? term;
   if (text && !/[\p{L}\p{N}]/u.test(text)) {
-    return prefix + "Include the operands in a full goal or search for a definition. An operator alone is weak evidence.";
+    return "Include the operands of the operator in a goal or search for a definition.";
   }
   if (input.statement) {
-    return prefix + "Try a goal with typed binders and spaces around operators, or search by definition names.";
+    return "Nothing in the index matches this goal. Try the definitions it mentions: rattle-lemmas find length reverse\n" +
+      "If that fails, try grind as the proof, then prove it by induction. Report a missing lemma: " +
+      "https://github.com/BackendCat/rattle-lemmas/issues/new/choose";
   }
-  if (!term) return prefix + "Try fewer definition names or paste the AnTT goal instead of a sentence.";
+  if (!term) return "Try fewer definition names or paste the AnTT goal.";
   const fold = (value: string) => value.toLowerCase().replaceAll("-", "_");
   const wanted = fold(term);
-  let suggestion;
+  const suggestions = new Set<string>();
   for (const key of [...byName.keys(), ...byId.keys()]) {
-    const candidate = fold(key);
-    if (candidate === wanted) return prefix + "Try the lemma name or id " + key + ".";
-    if (!suggestion && wanted.length >= 4 && near(wanted, candidate)) suggestion = key;
+    if (wanted.length >= 4 && near(wanted, fold(key))) suggestions.add(key);
+    if (suggestions.size === 3) break;
   }
-  if (suggestion) return prefix + "Did you mean " + suggestion + "? Try that name or id.";
-  return prefix + "Check the spelling, try a shorter lemma name with --name (MCP name), or paste the AnTT goal.";
+  for (const key of [...suggestions]) {
+    const reversed = key.split("-").reverse().join("-");
+    if (byName.has(reversed)) suggestions.add(reversed);
+  }
+  const hint = suggestions.size ? "Closest names: " + [...suggestions].join(", ") + "." : "Check the spelling or paste the AnTT goal.";
+  return `No lemma is called "${term}". ${hint}`;
 }
 
 type Sha256 = (input: string) => string;
@@ -247,7 +230,7 @@ function ranker(cards: Lemma[], sha256: Sha256) {
     const term = input.name?.trim();
     // Evidence records can be addressed directly without entering goal rankings.
     const record = term && byId.get(term);
-    if (record) return { cards: [{ ...withStatus(record), kind: "exact" as const, score: 1 }] };
+    if (record) return { cards: [{ ...withStatus(record), kind: "exact" as const }] };
     const matches = term ? byName.get(term) : undefined;
     const name = term && (matches || lexical(term)) ? term : undefined;
     const statement = input.statement && normalizeQuery(input.statement);
@@ -256,8 +239,6 @@ function ranker(cards: Lemma[], sha256: Sha256) {
     const names = input.names ? new Set(input.names.map(spelling).filter(lexical).map(shortName)) : shape?.names;
     const qualifiedNames = new Set(input.names?.filter(n => n.includes(".") && lexical(n)));
     const ranked = [];
-    const weak = [];
-    const operators = new Set(shape?.conclusion.split(" ").filter(w => /^[\p{Sm}&|]+$/u.test(w)));
     for (const entry of matches ?? entries) {
       const { card, qualified, shape: candidate } = entry;
       const exactName = !!matches;
@@ -267,33 +248,24 @@ function ranker(cards: Lemma[], sha256: Sha256) {
       const similarity = names ? overlap(names, found) : 0;
       const match = shape && candidate ? shapeRank(shape, candidate) : 0;
       if (!name && !exact && !similarity && !match) {
-        if (!ranked.length && shape && candidate && operators.size && entry.operators?.some(w => operators.has(w))) {
-          weak.push({ entry, rank: [overlap(shape.types, candidate.types), Number(!!card.import)],
-            kind: "weak" as const, score: 0 });
-        }
         continue;
       }
       const comparison = { entry, shape, qualifiedNames, name, exact, exactName, match, similarity };
       const rank = criteria.map(criterion => criterion.score(comparison));
       const kind: Match = exact || exactName ? "exact" : match ? "shape" : "names";
-      // Evidence bands summarize the primary match. The complete vector
-      // breaks ties within a band and remains the ordering authority.
-      const lexicalScore = name ? name.length / qualified.length : similarity;
-      const score = kind === "exact" ? 1 : match ? (6 + match) / 13 : lexicalScore * 0.4;
-      ranked.push({ entry, rank, kind, score });
+      ranked.push({ entry, rank, kind });
     }
-    const pool = ranked.length ? ranked : weak;
-    pool.sort((a, b) => compare(a.rank, b.rank));
+    ranked.sort((a, b) => compare(a.rank, b.rank));
     // Score every checked statement, then keep the best match per declaration.
     const hits = new Map<string, Hit>();
-    for (const { entry: { declaration, application }, kind, score } of pool) {
+    for (const { entry: { declaration, application }, kind } of ranked) {
       if (!hits.has(declaration.id)) hits.set(declaration.id, {
-        ...withStatus(declaration, application), kind, score,
+        ...withStatus(declaration, application), kind,
       });
       if (hits.size === 5) break;
     }
     return ranked.length ? { cards: [...hits.values()] } : {
-      cards: [], closest: [...hits.values()], message: noMatch(input, byName, byId),
+      cards: [], message: noMatch(input, byName, byId),
     };
   };
 }
@@ -303,12 +275,13 @@ export function createQuery(cards: Lemma[], sha256: Sha256) {
   return (input: Query) => search(input).cards;
 }
 
-export function createSearch(cards: Lemma[], sha256: Sha256) {
+export function createSearch(cards: Lemma[], sha256: Sha256, release: Release) {
   const search = ranker(cards, sha256);
   const substitute = createSubstituteLookup(cards);
-  const summarize = (card: Hit) => summary(card, substitute(card));
   return (input: Query) => {
-    const { cards, closest, message } = search(input);
-    return { cards: cards.map(summarize), ...(closest && { message, closest: closest.map(summarize) }) };
+    const { cards, message } = search(input);
+    const results = cards.map(hit => result(hit, input, substitute(hit)));
+    const readAs = input.name ? "name" : input.statement ? "goal" : "uses";
+    return { version: release.version, rattle: release.rattle, readAs, results, ...(message && { message }) };
   };
 }

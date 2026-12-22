@@ -1,17 +1,26 @@
-import { parseArgs } from "node:util";
-import { join } from "node:path";
-import { createPlanner, searchError } from "./input.mts";
-import { createSearch, readIndex } from "./query.mts";
-import { readJson, root, upstream } from "./paths.mts";
+import { createPlanner, modes, searchError, missing, maxIdentifier } from "./input.mts";
+import { createSearch, readIndex, release } from "./query.mts";
+import { createShow, unknownId } from "./guide.mts";
+import type { fields } from "./output.mts";
 
-const { version } = readJson<{ version: string }>(join(root, "package.json"));
-const title = "rattle-lemmas " + version + " (Rattle " + upstream.slice(0, 7) + ")";
+export const commands = {
+  find: "<query>    search by goal, lemma name or definitions",
+  show: "<id>       imports, project settings, examples and sources",
+  setup: "<path>    link the library to your Rattle checkout",
+  mcp: "            start the MCP server on stdio",
+};
+export const flags = {
+  "--as": "goal|name|uses   how to read the query, if the guess is wrong (find)",
+  "--json": "               print JSON (find, show)",
+  "--generated": "<path>    core specs of a generated Rattle project (setup)",
+  "--help": "", "--version": "",
+};
+export const exits = ["found", "nothing found", "wrong input", "cannot run"];
+const title = "rattle-lemmas " + release.version + " (Rattle " + release.rattle.slice(0, 7) + ")";
 const help = title + `
 Find out whether a Rattle or AnTT lemma is already proved, and how to use it.
 
-  rattle-lemmas find <query>    search by goal, lemma name or definitions
-  rattle-lemmas setup <path>    link the library to your Rattle checkout
-  rattle-lemmas mcp             start the MCP server on stdio
+${Object.entries(commands).map(([name, text]) => "  rattle-lemmas " + name + " " + text).join("\n")}
 
 Examples
   rattle-lemmas find '(xs : List A) -> length (reverse xs) = length xs'
@@ -19,19 +28,16 @@ Examples
   rattle-lemmas find length take
 
 Options
-  --help, --version
+${Object.entries(flags).map(([name, text]) => "  " + name + " " + text).join("\n")}
 
-Exit codes: 0 found, 1 nothing found, 2 wrong input, 3 cannot run`;
+Exit codes: ${exits.map((text, code) => code + " " + text).join(", ")}`;
 
-export function argumentsForSearch(args: string[], plan: ReturnType<typeof createPlanner>) {
-  const { values, positionals } = parseArgs({
-    args: args.map(arg => /^-(?:>|[^a-zA-Z-])/.test(arg) ? " " + arg : arg),
-    allowPositionals: true,
-    options: {
-      name: { type: "string" }, names: { type: "string", multiple: true }, statement: { type: "string" },
-    },
-  });
-  return plan(values, positionals.map(s => s.trim()));
+function format(item: ReturnType<typeof fields> & { examples: string[] }) {
+  const { id, kind, checked, statement, imports, examples, instead } = item;
+  const note = checked ? ", checked" : kind === "upstream" ? ", import not tried here" : ", no public import";
+  return [id + "   " + kind + note, "  " + (statement ?? "See the source for the statement."),
+    ...(!examples.length ? imports.map(line => "  " + line) : examples.map(text => "\n" + text)),
+    ...(instead ? ["  Use " + instead.id + " instead.", ...instead.imports.map(line => "  " + line)] : [])].join("\n");
 }
 
 function invalid(message: string, usage = false) {
@@ -43,26 +49,56 @@ function invalid(message: string, usage = false) {
 export async function main([command, ...args]: string[]) {
   if (!command || command === "help" || [command, ...args].some(a => a === "-h" || a === "--help")) return console.log(help);
   if (command === "--version") return console.log(title);
-  if (command === "mcp" && !args.length) {
-    await import("../mcp/server.mts");
+  if (!Object.hasOwn(commands, command)) return invalid("Unknown command " + command + ".", true);
+  const words: string[] = [];
+  let json = false, generated, as;
+  for (let i = 0; i < args.length; i++) {
+    const option = args[i];
+    if (option === "--") { words.push(...args.slice(i + 1)); break; }
+    if (option === "--json" && ["find", "show"].includes(command)) json = true;
+    else if (option === "--as" && command === "find" && !as) {
+      const mode = args[++i];
+      as = modes.find(m => m === mode);
+      if (!as) return invalid("Choose goal, name or uses for --as.");
+    } else if (option === "--generated" && command === "setup" && !generated) {
+      generated = args[++i];
+      if (!generated) return invalid("Give the generated core specs path.");
+    } else if (/^--|^-[a-z]/i.test(option)) return invalid("Unknown option " + option + ".", true);
+    else words.push(option);
+  }
+  if (command === "mcp") {
+    if (words.length) return invalid("mcp takes no arguments.", true);
+    return (await import("../mcp/server.mts")).serve();
+  }
+  if (command === "setup") {
+    if (words.length !== 1) return invalid("Give the path to a Rattle checkout.", true);
+    const { setup } = await import("./setup.mts");
+    const error = setup(words[0], generated);
+    if (error) invalid(error);
     return;
   }
-  if (command === "setup" && !args.length) {
-    await import("./setup.mts");
+  const query = words.join(" ");
+  if (command === "show") {
+    if (words.length !== 1 || !query.trim() || query.length > maxIdentifier) return invalid("Give an id returned by find.");
+    const item = createShow(readIndex())(query);
+    if (!item) return invalid(unknownId(query));
+    if (json) return console.log(JSON.stringify(item));
+    console.log(format(item));
+    if (item.steps.length) console.log("\n" + item.steps.join("\n") + "\nMerge into antt-project.json\n" + JSON.stringify(item.project, null, 2));
+    for (const s of item.sources) console.log(`https://github.com/${s.repo}/blob/${s.commit}/${s.path}#L${s.line}`);
     return;
   }
-  if (command !== "find") return invalid("Unknown command or arguments: " + command, true);
-  if (!args.length) return invalid("Give a goal, a lemma name or definitions to search for.", true);
+  const error = searchError(query);
+  if (error) return invalid(error, error === missing);
   const cards = readIndex();
-  let input;
-  try {
-    input = argumentsForSearch(args, createPlanner(cards));
-  } catch (error) {
-    return invalid(error instanceof Error ? error.message.split(". ")[0] : "Invalid query.", true);
-  }
-  const reason = searchError(input);
-  if (reason) return invalid(reason);
-  const result = createSearch(cards)(input);
-  console.log(JSON.stringify(result.cards.length ? result.cards : result, null, 2));
-  if (!result.cards.length) process.exitCode = 1;
+  const result = createSearch(cards)(createPlanner(cards)(query, as));
+  const { results, readAs, message } = result;
+  if (!results.length) process.exitCode = 1;
+  if (json) return console.log(JSON.stringify(result));
+  if (message) return console.log(message);
+  const label = readAs === "goal" ? "a goal" : readAs === "name" ? "a lemma name" : "definitions";
+  console.log(`Read as ${label}. ${results.length} result${results.length === 1 ? "" : "s"}.\n`);
+  console.log(results.map(format).join("\n\n"));
+  console.log("\nProject settings: rattle-lemmas show " + results[0].id);
+  console.log("Compare the premises with your goal, then run antt check.");
 }

@@ -4,22 +4,17 @@ import type { Query } from "./rank.mts";
 
 export const maxIdentifier = 256;
 
-export function searchError({ name, names, statement }: Query) {
-  if (statement !== undefined) {
-    if (statement.length > 4096) return "Statement limit is 4096 characters.";
-    if (!statement.trim()) return "Supply a nonempty statement.";
-    let depth = 0;
-    for (const char of statement) {
-      depth = Math.max(0, depth + depthChange(char));
-      if (depth > 64) return "Statement nesting limit is 64.";
-    }
+export const modes = ["goal", "name", "uses"] as const;
+export const limit = 4096;
+export const missing = "Give a goal, a lemma name or definitions to search for.";
+export function searchError(query: string) {
+  if (!query.trim()) return missing;
+  if (query.length > limit) return `The query is ${query.length} characters long. The limit is ${limit}.`;
+  let depth = 0;
+  for (const char of query) {
+    depth = Math.max(0, depth + depthChange(char));
+    if (depth > 64) return "The goal has more than 64 nested brackets.";
   }
-  if (names && (names.length === 0 || names.length > 128)) return "Supply 1 to 128 names.";
-  const invalid = (term: string) => term.length > maxIdentifier || !term.trim();
-  if ((name !== undefined && invalid(name)) || names?.some(invalid)) {
-    return "Names must contain 1 to " + maxIdentifier + " characters.";
-  }
-  if (!name && !names && !statement) return "Supply statement, names or name.";
 }
 
 // A comparison can be part of a declaration (e.g. a<b). Test exact
@@ -48,31 +43,11 @@ export function createPlanner(cards: Lemma[]) {
     if ("applications" in card) for (const goal of card.applications ?? []) exact.add(goal.name);
   }
 
-  // The CLI supplies positionals separately from explicit --names.
-  // MCP's names array doubles as positional input when given on its own.
-  return function plan(input: Query, positionals?: string[]): Query {
-    const { name, statement, names } = input;
-    const explicit = name !== undefined || statement !== undefined;
-    if (positionals === undefined) {
-      if (!names?.length || names.length > 128 || names.some(n => !n.trim())) return input;
-      if (explicit) return { ...input, names: names.map(n => n.trim()) };
-    }
-    const terms = positionals ?? names ?? [];
-    const groups = positionals ? names ?? [] : [];
-    const text = terms.join(" ").trim();
-    if (!explicit && !groups.length && exact.has(text)) return { name: text };
-    if (!explicit && looksLikeGoal(text)) {
-      return { statement: text, ...(groups.length && { names: groups.flatMap(splitNames) }) };
-    }
-    const words = [...groups, ...terms].flatMap(splitNames);
-    return {
-      ...(name !== undefined && { name }),
-      ...(statement !== undefined && { statement }),
-      ...(words.length && { names: words }),
-    };
+  return function plan(query: string, as?: typeof modes[number]): Query {
+    const text = query.trim();
+    if (as === "name" || (!as && exact.has(text))) return { name: text };
+    if (as === "goal" || (!as && looksLikeGoal(text))) return { statement: text };
+    if (!as && /^[\p{L}\p{N}_.?-]+$/u.test(text) && /[_.-]/.test(text)) return { name: text };
+    return { names: text.split(/[,\s]+/).filter(Boolean) };
   };
-}
-
-function splitNames(group: string) {
-  return group.split(",").flatMap(part => part.trim().split(/\s+/));
 }

@@ -1,18 +1,20 @@
 import { join } from "node:path";
 import { sha256, type Lemma } from "./card.ts";
-import { readJson, root } from "./paths.mts";
+import { readJson, root, upstream } from "./paths.mts";
 import { retirementSnapshot } from "./evidence.mts";
 import { retirementsPath } from "./review.mts";
 import * as rank from "./rank.mts";
 
-export { applicationSummary, proofSteps, withStatus, type Query } from "./rank.mts";
+export { withStatus, type Query } from "./rank.mts";
 
 export function createQuery(cards: Lemma[]) {
   return rank.createQuery(cards, sha256);
 }
 
+export const release = { version: readJson<{ version: string }>(join(root, "package.json")).version, rattle: upstream };
+
 export function createSearch(cards: Lemma[]) {
-  return rank.createSearch(cards, sha256);
+  return rank.createSearch(cards, sha256, release);
 }
 
 // Stable ranking breaks ties in the original scan order, even across areas.

@@ -8,30 +8,23 @@ function find(...args: string[]) {
     { cwd: root, encoding: "utf8" });
 }
 
-function invalid(...args: string[]) {
-  const result = find(...args);
-  assert.equal(result.status, 1);
-  assert.equal(result.stdout, "");
-  assert.match(result.stderr, /Usage:/);
-  assert.doesNotMatch(result.stderr, /\bat |ERR_|node:|file:\/\//);
-  assert.ok(result.stderr.length < 300);
-}
-
-test("bad arguments produce short usage with no stack or path", () => {
-  for (const args of [[], ["--bogus"], ["--statement"], ["--name", "  "], ["--statement", "  "],
-    ["--names", ", "], ["--name", "one", "--name", "two"]]) invalid(...args);
+test("invalid queries have specific diagnostics and exit 2", () => {
+  for (const [args, reason] of [
+    [[], /Give a goal/], [["--limit"], /Unknown option --limit/], [["--as", "bad"], /Choose goal/],
+    [["x".repeat(5210)], /5210 characters long.*4096/], [["(".repeat(65)], /64 nested/],
+  ] as const) {
+    const result = find(...args);
+    assert.equal(result.status, 2);
+    assert.equal(result.stdout, "");
+    assert.match(result.stderr, reason);
+    assert.doesNotMatch(result.stderr, /\bat |ERR_|node:|file:\/\//);
+  }
   assert.equal(find("-h").status, 0);
 });
 
-test("positional words are names", () => {
-  const words = find("length", "append");
-  assert.equal(words.status, 0);
-  assert.deepEqual(JSON.parse(words.stdout), JSON.parse(find("--names", "length,append").stdout));
-});
-
-test("CLI bounds statement size, depth, name count and identifier length", () => {
-  invalid("--statement", "x".repeat(4097));
-  invalid("--statement", "(".repeat(65) + "x" + ")".repeat(65));
-  invalid("--name", "x".repeat(257));
-  invalid("--names", Array(129).fill("length").join(","));
+test("piped output defaults to text and JSON misses exit 1", () => {
+  assert.match(find("length", "take").stdout, /^Read as definitions/);
+  const miss = find("--json", "take-lenth");
+  assert.equal(miss.status, 1);
+  assert.match(JSON.parse(miss.stdout).message, /take-length, length-take/);
 });
