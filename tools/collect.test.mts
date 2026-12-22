@@ -47,6 +47,28 @@ function fixture(t: TestContext) {
   return cwd;
 }
 
+test("a truncated reviewed baseline key stops local and weekly harvest before discovery", t => {
+  const cwd = fixture(t);
+  const path = join(cwd, "data/harvest-baseline.json");
+  const keys = readJson<string[]>(path);
+  keys[14] = keys[14].slice(0, -1);
+  writeFileSync(path, JSON.stringify(keys));
+  writeFileSync(join(cwd, "mock.mjs"), `
+    globalThis.fetch = async url => {
+      console.log("fetch", url);
+      return Response.json({ items: [], total_count: 0, incomplete_results: false });
+    };
+  `);
+  for (const args of [[], ["--weekly"]]) {
+    const result = spawnSync(process.execPath, ["--import", "tsx", "--import", "./mock.mjs", "tools/collect.mts", ...args],
+      { cwd, encoding: "utf8", env: { ...process.env, RATTLE_UPSTREAM: root, GITHUB_TOKEN: "fixture" } });
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /ZodError/);
+    assert.doesNotMatch(result.stdout, /fetch/);
+    assert.deepEqual(readdirSync(join(cwd, ".cache")), []);
+  }
+});
+
 test("failed HEAD bodies and fixed-list lookups are isolated, search errors are fatal", t => {
   const cwd = fixture(t);
   const state = initial();

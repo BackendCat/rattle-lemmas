@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { readJson, root } from "./paths.mts";
 import type { Scan } from "./corpus.mts";
+import { hash } from "./evidence.mts";
 import { firstPush, stamp, type Push } from "./github.mts";
 
 interface Pending extends Push {
@@ -19,7 +20,7 @@ export interface State {
   seen: Record<string, Scan & { pushed: string }>;
 }
 
-export const reviewedBaseline = readJson<string[]>(join(root, "data/harvest-baseline.json"));
+export const reviewedBaseline = hash.array().parse(readJson(join(root, "data/harvest-baseline.json")));
 
 export function initial(): State {
   return { licenceVersion: 1, since: firstPush, lookups: [], pending: [], seen: {} };

@@ -197,6 +197,9 @@ Untried reads have priority for the rest. After three failures a repository
 waits four weeks from the last failed attempt before automatic retry. Use
 `npm run harvest -- --retry owner/repo` to retry a pending read immediately.
 A manual retry leaves the discovery cursor unchanged.
+Local and weekly harvests validate [the reviewed baseline](../data/harvest-baseline.json)
+before discovery. It must be an array of 64-character lowercase hexadecimal
+fingerprints. New checkpoints omit the baseline.
 The ignored `.cache/harvest.json` stores push times, skipped paths and
 reasons, proof hashes, lengths and eligible statement text. Losing it
 restarts local discovery. Temporary shallow clones are discarded. The
