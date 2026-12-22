@@ -2,7 +2,7 @@ import { z } from "zod/v4";
 import { commit, date, hash, path, repo, source } from "./evidence.mts";
 import { checkLocations, sourceLocation } from "./review.mts";
 import { permissive } from "./licence.mts";
-import { initial, upgradeState, type State } from "./state.mts";
+import { initial, schedule, type State } from "./state.mts";
 
 const count = z.int().nonnegative();
 const pending = z.strictObject({
@@ -19,7 +19,7 @@ const scan = z.strictObject({
 });
 const schema = z.strictObject({
   licenceVersion: z.literal(1), since: date, discovered: z.boolean().optional(),
-  lookups: z.array(repo).default([]), baseline: z.array(hash), pending: z.array(pending), seen: z.record(repo, scan),
+  lookups: z.array(repo).default([]), baseline: z.array(hash).optional(), pending: z.array(pending), seen: z.record(repo, scan),
 });
 
 export function validateState(input: unknown): State {
@@ -28,17 +28,14 @@ export function validateState(input: unknown): State {
     const old = schema.omit({ licenceVersion: true }).extend({
       seen: z.record(repo, z.object({ pushed: date })),
     }).parse(input);
-    const state = initial();
-    state.pending = old.pending;
-    state.baseline = old.baseline;
-    state.since = old.since;
-    delete state.licenceVersion;
-    for (const [key, { pushed }] of Object.entries(old.seen)) {
-      state.seen[key] = { pushed, commit: null, files: 0, candidates: [], skipped: [] };
-    }
-    return validateState(upgradeState(state));
+    const fresh = initial();
+    fresh.pending = old.pending;
+    fresh.lookups = old.lookups;
+    schedule(fresh, Object.entries(old.seen).map(([repo, { pushed }]) => ({ repo, pushed })), old.since);
+    fresh.discovered = false;
+    input = fresh;
   }
-  const state = schema.parse(input);
+  const { baseline, ...state } = schema.parse(input);
   // Older checkpoints cannot establish that fixed-list discovery finished.
   if (!Object.hasOwn(input as object, "lookups")) state.discovered = false;
   if (Date.parse(state.since) > Date.now()) throw new Error("Future harvest cursor");

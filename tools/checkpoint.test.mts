@@ -56,3 +56,18 @@ test("forks at one Git location must agree on the proof, length and family", () 
     assert.throws(() => check(changes), /Conflicting/);
   }
 });
+
+test("versioned baselines supersede validated legacy copies and old scans become pending reads", () => {
+  const baseline = ["a".repeat(64)];
+  assert.deepEqual(validateState({ ...valid, baseline }), valid);
+  assert.ok(!("baseline" in initial()));
+  const old = { since: pushed, baseline, discovered: true, lookups: ["missed/r"],
+    pending: [{ repo: "A/b", pushed: initial().since, failures: 1 }],
+    seen: { "a/b": { pushed, licence: "MIT" }, "other/r": { pushed: initial().since } } };
+  const migrated = validateState(old);
+  assert.deepEqual(migrated, { ...initial(), since: pushed, discovered: false, lookups: old.lookups,
+    pending: [{ repo: "a/b", pushed, failures: 1 }, { repo: "other/r", pushed: initial().since }] });
+  assert.deepEqual(validateState(migrated), migrated);
+  assert.throws(() => validateState({ ...old, baseline: ["bad"] }));
+  assert.throws(() => validateState({ ...old, seen: { "a/b": { pushed: "2099-01-01T00:00:00Z" } } }));
+});

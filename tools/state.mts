@@ -11,19 +11,18 @@ interface Pending extends Push {
 }
 
 export interface State {
-  licenceVersion?: number;
+  licenceVersion: 1;
   since: string;
   discovered?: boolean;
   lookups: string[];
   pending: Pending[];
   seen: Record<string, Scan & { pushed: string }>;
-  baseline: string[];
 }
 
 export const reviewedBaseline = readJson<string[]>(join(root, "data/harvest-baseline.json"));
 
 export function initial(): State {
-  return { licenceVersion: 1, since: firstPush, lookups: [], pending: [], seen: {}, baseline: [...reviewedBaseline] };
+  return { licenceVersion: 1, since: firstPush, lookups: [], pending: [], seen: {} };
 }
 
 export function schedule(state: State, pushes: Push[], until: string, weekly = false) {
@@ -80,16 +79,4 @@ export function record(state: State, push: Push, scan: Scan) {
   const changed = previous?.commit !== scan.commit;
   state.seen[key] = { ...(changed ? scan : previous), pushed: push.pushed };
   return changed;
-}
-
-// Older cache entries retain only a label. Re-read their full licence blobs
-// before using them, even if a repository's HEAD has not moved.
-export function upgradeState(state: State): State {
-  if (state.licenceVersion === 1) return state;
-  const fresh = initial();
-  fresh.baseline = state.baseline;
-  fresh.pending = [...state.pending, ...Object.entries(state.seen).map(([repo, scan]) => ({ repo, pushed: scan.pushed }))];
-  schedule(fresh, [], state.since);
-  fresh.discovered = false;
-  return fresh;
 }

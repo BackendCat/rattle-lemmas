@@ -7,7 +7,7 @@ import { signature } from "./card.ts";
 import { extract, group, parseFile } from "./candidates.mts";
 import { classify, directoryLicences, fileLicence } from "./licence.mts";
 import { readAllCards } from "./query.mts";
-import { initial } from "./state.mts";
+import { reviewedBaseline } from "./state.mts";
 
 function example(owner: string, licence: string | null, proof: string, variable = "n") {
   const parsed = parseFile(Buffer.from([
@@ -186,7 +186,7 @@ test("cold harvests recognize baseline fingerprints and the registry link for fa
   const cards = readAllCards();
   const fingerprint = cards.find(c => c.id === "family.78")!.fingerprint;
   assert.match(fingerprint, /^0aa002e9e668/);
-  const baseline = initial().baseline;
+  const baseline = reviewedBaseline;
   assert.equal(baseline.length, 180);
   assert.ok(baseline.includes(fingerprint));
   const copies = [example("a", "MIT", "refl"), example("b", "MIT", "grind")].map(c => ({ ...c, fingerprint }));
@@ -200,7 +200,7 @@ test("cold harvests recognize baseline fingerprints and the registry link for fa
 
 test("known evidence needs a permissive source and no current answer to enter promotion", () => {
   const cards = readAllCards();
-  const baseline = new Set(initial().baseline);
+  const baseline = new Set(reviewedBaseline);
   const pair = [example("a", "MIT", "refl"), example("b", "MIT", "grind")];
   const link = cards.find(c => c.id === "family.36");
   assert.ok(link && link.home === "link-only");

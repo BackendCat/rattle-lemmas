@@ -22,7 +22,6 @@ const queue = join(root, "data/queue.json");
 const weekly = values.weekly ?? false;
 if (weekly && Object.keys(values).length !== 1) throw new Error("Weekly discovery takes no local inputs");
 const state = !weekly && existsSync(cache) ? validateState(readJson(cache)) : initial();
-state.baseline = reviewedBaseline;
 const cards = readAllCards();
 const prior = readJson<Queued[]>(queue);
 const saved = readJson<Witness[]>(witnessesPath);
@@ -170,7 +169,6 @@ for (let i = 0; i < batch.length; i += 2) {
 }
 const found = families();
 if (!weekly) {
-  saveState();
   const current = new Set(candidates().map(row => row.fingerprint));
   write(join(root, ".cache/missing-answers.json"), reviewed.filter(r => !current.has(r.fingerprint))
     .map(r => r.fingerprint), 2);

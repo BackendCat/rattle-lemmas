@@ -12,7 +12,7 @@ import { readAllCards } from "./query.mts";
 import type { Queued } from "./candidates.mts";
 import { readJson, root } from "./paths.mts";
 import { reviewedAnswers, type Witness } from "./review.mts";
-import { initial, record } from "./state.mts";
+import { initial, record, reviewedBaseline } from "./state.mts";
 
 const tactic = reviewedAnswers().find(row => row.answer?.name === "either")!;
 const promotion = readAllCards("Elem").find(card => card.id === "elem.is_found")!;
@@ -90,7 +90,7 @@ test("failed HEAD bodies and fixed-list lookups are isolated, search errors are 
     assert.equal(readFileSync(cache, "utf8"), stale);
     assert.equal(counts().pending, 0);
     assert.equal(counts().missed, 2);
-    assert.equal(counts().baselineFingerprints, initial().baseline.length);
+    assert.equal(counts().baselineFingerprints, reviewedBaseline.length);
     assert.deepEqual(readJson(join(cwd, ".cache/harvest-review.json")), []);
     assert.deepEqual(snapshot(), before);
   }
@@ -449,6 +449,7 @@ test("a failed manual retry starts quarantine at the attempt time without advanc
   assert.equal(failed.pending[0].retryAfter, "2027-02-16T00:00:00Z");
   const next = run();
   assert.equal(next.since, now);
+  assert.ok(!("baseline" in next));
   assert.deepEqual(next.pending, failed.pending);
 });
 
