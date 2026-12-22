@@ -10,6 +10,7 @@ Before you state and prove a helper lemma, query rattle-lemmas.
 
 Call MCP `find_lemma` with the AnTT goal as `statement`, a list of `names`
 it mentions, or a guessed lemma `name`. Without MCP, run
+`npx -y rattle-lemmas@0.1.0 find length take` or
 `npx tsx tools/find.mts --names length,take` in the rattle-lemmas checkout,
 substituting names from the goal. Use `--statement '...'` for a whole goal.
 

@@ -5,8 +5,18 @@ import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod/v4";
 import type { Answer, Lemma } from "../tools/card.ts";
 import { maxIdentifier, searchError } from "../tools/input.mts";
-import { readJson, root } from "../tools/paths.mts";
+import { readJson, root, upstream as pin } from "../tools/paths.mts";
 import { applicationSummary, createSearch, proofSteps, readIndex, withStatus } from "../tools/query.mts";
+
+const { name, version } = readJson<{ name: string; version: string }>(join(root, "package.json"));
+const registrySetup = import.meta.url.endsWith(".mjs")
+  ? `With Git supporting --revision, run in the consumer directory:\n` +
+    `npm install rattle-lemmas@${version}\n` +
+    `git clone --depth 1 --revision ${pin} --no-tags https://github.com/anthropics/rattle.git rattle\n` +
+    'RATTLE_UPSTREAM="$PWD/rattle" node_modules/.bin/rattle-lemmas setup\n' +
+    "Resolve registry project mounts from node_modules/rattle-lemmas. Mount rattle_lemmas there."
+  : "Run npm ci and RATTLE_UPSTREAM=/path/to/pinned/rattle npx tsx tools/setup.mts in the rattle-lemmas checkout. " +
+    "Resolve registry project mounts from that root. Mount rattle_lemmas there.";
 
 const cards = readIndex();
 const query = createSearch(cards);
@@ -25,8 +35,7 @@ function registryGuide(card: Extract<Lemma, { home: "registry" }>) {
       mounts: { ...mount, ...registryProject.mounts },
       "native-extensions": registryProject["native-extensions"],
     },
-    setup: "Run npx tsx tools/setup.mts in rattle-lemmas with RATTLE_UPSTREAM set to the pinned checkout. " +
-      "Resolve mounts from the rattle-lemmas root. For generated projects set RATTLE_CORE to the same core " +
+    setup: registrySetup + " For generated projects set RATTLE_CORE to the same core " +
       "specs project during setup. Keep generated mounts including RattleGenerated. Add missing mounts and enable nat.",
   };
 }
@@ -34,7 +43,7 @@ function registryGuide(card: Extract<Lemma, { home: "registry" }>) {
 function proofGuide(card: Answer) {
   const generated = Object.keys(card.mount).some(key => key.startsWith("Rattle"));
   const setup = [
-    card.home === "registry" && "Run npx tsx tools/setup.mts in rattle-lemmas with RATTLE_UPSTREAM set. Mount rattle_lemmas at that root.",
+    card.home === "registry" && registrySetup,
     generated && "Use the generated Rattle project for Rattle specs and Prelude imports.",
     "Resolve upstream mounts from the pinned checkout. Enable nat. Copy imports and use the proof with the listed parameters.",
     card.unfold && "Put unfolding " + card.unfold + " under the signature.",
@@ -99,7 +108,6 @@ function error(text: string): CallToolResult {
   return { content: [{ type: "text", text }], isError: true };
 }
 
-const { name, version } = readJson<{ name: string; version: string }>(join(root, "package.json"));
 const server = new McpServer({ name, version });
 const text = z.string();
 const byCard = { id: text.describe("Exact id returned by find_lemma") };

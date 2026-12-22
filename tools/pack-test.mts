@@ -4,8 +4,9 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFile
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-import { root } from "./paths.mts";
+import { checkout, root } from "./paths.mts";
 
 const cwd = mkdtempSync(join(tmpdir(), "rattle-lemmas-pack-"));
 const bin = join(cwd, "node_modules/.bin/rattle-lemmas");
@@ -45,6 +46,18 @@ try {
   await client.connect(new StdioClientTransport({ command: bin, args: ["mcp"], cwd }));
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map(tool => tool.name).sort(), ["find_lemma", "how_to_import", "lemma"]);
+  const guide = CallToolResultSchema.parse(await client.callTool({ name: "how_to_import", arguments: { id: "elem.is_found" } })).structuredContent;
+  assert.ok(guide);
+  assert.equal(guide.import, "from rattle_lemmas.Elem use is_found");
+  assert.match(String(guide.setup), /RATTLE_UPSTREAM=.*node_modules\/\.bin\/rattle-lemmas setup/);
+  execFileSync(bin, ["setup"], { cwd, env: { ...process.env, RATTLE_UPSTREAM: checkout, RATTLE_CORE: undefined } });
+  const { mounts } = guide.project as { mounts: Record<string, string> };
+  for (const mount of Object.values(mounts)) assert.ok(existsSync(join(installed, mount)), mount);
+  const project = { name: "consumer", mounts: { rattle_lemmas: "node_modules/rattle-lemmas" }, "native-extensions": ["nat"] };
+  writeFileSync(join(cwd, "antt-project.json"), JSON.stringify(project));
+  mkdirSync(join(cwd, "src"));
+  writeFileSync(join(cwd, "src/Lib.antt"), guide.import + "\n");
+  execFileSync(join(checkout, "antt/target/release/antt"), ["check", "--no-cache", "src"], { cwd, stdio: "inherit" });
   if (process.env.PACK_TEST_OUTPUT) copyFileSync(join(cwd, tarball), process.env.PACK_TEST_OUTPUT);
   console.log("Installed CLI and MCP tools passed");
 } finally {

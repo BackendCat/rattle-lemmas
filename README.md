@@ -18,9 +18,9 @@ proved with their own proof. Most of that work was not needed:
 | `tactic` | 99 | No lemma needed: the default `grind` closes it as stated |
 | `upstream` | 109 | Already in the pinned Rattle libraries: 8 as a public lemma, 86 in one step from one, 15 only as a hidden lemma |
 | `registry` | 47 | In this repository: 29 checked copies, 15 one-step uses of them, 3 direct |
-| `link-only` | 37 | Proved elsewhere under terms we cannot copy; listed in [data/queue.json](data/queue.json) |
+| `link-only` | 37 | Proved elsewhere under terms we cannot copy; listed in [data/queue.json](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/data/queue.json) |
 
-The counts come from [data/harvest-summary.json](data/harvest-summary.json);
+The counts come from [data/harvest-summary.json](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/data/harvest-summary.json);
 `npx tsx tools/numbers.mts` reconciles them with the tracked data.
 
 This repository turns that into a tool: a search index over the pinned
@@ -29,7 +29,27 @@ MCP server for agents, and a harvester that keeps it current.
 
 ## Ask first
 
-Requires Node 22 or newer.
+Requires Node 22 or newer. With the npm release, run search or start the
+stdio MCP server from any directory.
+
+```sh
+npx -y rattle-lemmas@0.1.0 find length take
+npx -y rattle-lemmas@0.1.0 mcp
+```
+
+To mount registry lemmas in a standalone project, use a local install and Git
+with `clone --revision` support. In the consumer directory run
+
+```sh
+npm install rattle-lemmas@0.1.0
+git clone --depth 1 --revision "$(cat node_modules/rattle-lemmas/UPSTREAM)" --no-tags https://github.com/anthropics/rattle.git rattle
+RATTLE_UPSTREAM="$PWD/rattle" node_modules/.bin/rattle-lemmas setup
+```
+
+Mount `rattle_lemmas` at `node_modules/rattle-lemmas`, resolve registry project
+mounts relative to it and enable `nat`. Repeat setup after reinstalling.
+
+For development, run the source tools from a checkout.
 
 ```sh
 git clone https://github.com/BackendCat/rattle-lemmas && cd rattle-lemmas && npm ci
@@ -69,12 +89,12 @@ Abbreviated:
   the closest hits separately, instead of passing them off as answers.
 
 Compare premises and conclusion with your goal before you use a hit: search
-ranks, the checker decides. [docs/INDEX.md](docs/INDEX.md) explains every field,
+ranks, the checker decides. [docs/INDEX.md](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/docs/INDEX.md) explains every field,
 mounts and the setup a standalone project needs.
 
 ## For agents
 
-[AGENTS.md](AGENTS.md) is one screen and starts with the query. The MCP server
+[AGENTS.md](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/AGENTS.md) is one screen and starts with the query. The MCP server
 runs over stdio; from the repository root:
 
 ```sh
@@ -88,14 +108,14 @@ Claude is in [skill/SKILL.md](skill/SKILL.md).
 
 ## Using a registry lemma in a Rattle crate
 
-[docs/USING.md](docs/USING.md) walks through it with a real crate: copy the
+[docs/USING.md](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/docs/USING.md) walks through it with a real crate: copy the
 module into a small `antt_library`, pass it to `rattle_logic`, and import the
 lemma in `proofs/Lib.antt`, either into `default_tactic` for every goal or as
 a hint for one goal. The recipe was built with the Rattle compiler at the
 pinned revision. It works for the modules that build only on the standard
 library (`Bool`, `Bytes`, `Elem`, `Lookup`, `Powers`, `Slice`). The others build
 on Rattle's core specs and do not load in a crate yet. They work from a
-standalone AnTT project ([Registry imports](docs/INDEX.md#registry-imports)).
+standalone AnTT project ([Registry imports](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/docs/INDEX.md#registry-imports)).
 
 ## How the answers are checked
 
@@ -118,11 +138,11 @@ most two requests at a time, reads them from temporary shallow clones and
 groups the statements it finds against the pinned checkout. A local backlog
 carries over what one run does not reach. Published data keeps the repository,
 commit, path, owner handle and licence of each source, plus the statement when
-its licence allows; [docs/INDEX.md](docs/INDEX.md) lists what the local cache
-holds. Reviewed answers live in [data/answers.json](data/answers.json) and a
+its licence allows; [docs/INDEX.md](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/docs/INDEX.md) lists what the local cache
+holds. Reviewed answers live in [data/answers.json](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/data/answers.json) and a
 harvest never removes them.
 
-A [weekly workflow](.github/workflows/harvest.yml) runs the same harvest on
+A [weekly workflow](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/.github/workflows/harvest.yml) runs the same harvest on
 GitHub Actions and opens or updates one pull request, "Update the harvest
 queue", when the queue changes. Promoting a new family into the registry stays
 a manual, reviewed step.
@@ -137,7 +157,7 @@ GitHub; it never opens issues, pull requests or comments.
 - Pinned to one upstream revision. A new Rattle release means a re-check.
 - AnTT runs on x86-64 Linux only, like Rattle itself.
 - In a Rattle crate, only the standard-library modules load today
-  ([docs/USING.md](docs/USING.md#which-modules-can-be-copied)).
+  ([docs/USING.md](https://github.com/BackendCat/rattle-lemmas/blob/v0.1.0/docs/USING.md#which-modules-can-be-copied)).
 - The index answers "has this been proved, and how do I use it". It does not
   search Mathlib or prove new goals.
 
