@@ -8,8 +8,10 @@ one goal.
 
 ## Setup
 
-Use x86-64 Linux, Bash with a UTF-8 locale and Bazelisk installed as
-`bazel`. You need a Rattle checkout at the revision in [UPSTREAM](../UPSTREAM)
+Use x86-64 Linux with AVX2, GCC, network access, Bash with a UTF-8
+locale and Bazelisk installed as `bazel`. Allow 16 GiB of memory and
+about 10 GB of disk for the build. You need a Rattle checkout at the
+revision in [UPSTREAM](../UPSTREAM)
 with the compiler already built. Follow Rattle's
 [build instructions](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md#building-from-source)
 if you don't have `rattle/build/rattle` yet. Building the AnTT checker
@@ -99,8 +101,8 @@ goal returns, line 6 : ⟦result.now ≡ take count (drop start xs.now)⟧ ...
 ```
 
 If you have a source checkout, run this search in a subshell so you
-stay in the crate directory. For the installed CLI, use the same
-`--statement` argument with `rattle-lemmas find`.
+stay in the crate directory. With a local npm install, use the same
+`--statement` argument with `"$LEMMAS/../.bin/rattle-lemmas" find`.
 
 ```bash
 (cd "$LEMMAS" && npx tsx tools/find.mts --statement '(a b : Nat) (xs : List A) -> drop a (take (a + b) xs) = take b (drop a xs)')
