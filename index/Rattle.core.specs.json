@@ -37782,6 +37782,13 @@
     ],
     "sources": [
       {
+        "repo": "anthropics/rattle",
+        "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "path": "rattle/library/core/specs/Lemmas/Objects/TypeIds.antt",
+        "line": 18,
+        "licence": "Apache-2.0"
+      },
+      {
         "repo": "Dicklesworthstone/beads_rattle",
         "path": "beads_rattle/proofs/Rings.antt",
         "line": 78,
@@ -37836,6 +37843,13 @@
       "less"
     ],
     "sources": [
+      {
+        "repo": "anthropics/rattle",
+        "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "path": "rattle/library/core/specs/Lemmas/Traits/Listing/Results.antt",
+        "line": 33,
+        "licence": "Apache-2.0"
+      },
       {
         "repo": "Daiius/rattle-tests",
         "path": "httpd/servers/epoll/proofs/News.antt",

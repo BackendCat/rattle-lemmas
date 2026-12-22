@@ -20,7 +20,7 @@ export function upstreamSource(card: Upstream): Source {
     line: card.line, licence: card.licence ?? null };
 }
 
-function sources(card: Lemma) {
+function sources(card: Lemma | Answer) {
   const list: Source[] = card.sources.map(({ repo, commit, path, line, licence }) => ({ repo, commit, path, line, licence }));
   if ("path" in card) list.unshift(upstreamSource(card));
   return list;
@@ -54,7 +54,10 @@ export function envelope({ version, rattle }: Release, results: ReturnType<typeo
 }
 
 export function detail({ version, rattle }: Release, card: Lemma, copy?: Lemma) {
-  const examples = card.kind === "tactic" ? [example(card)] :
-    "applications" in card ? (card.applications ?? []).map(example) : [];
-  return { version, rattle, ...fields(card, copy), examples, uses: card.names, sources: sources(card) };
+  const proofs = card.kind === "tactic" ? [card] : "applications" in card ? card.applications ?? [] : [];
+  const exampleSources = proofs.map(proof => ({
+    ...(proof.copiedFrom && { copiedFrom: proof.copiedFrom }), sources: sources(proof),
+  }));
+  return { version, rattle, ...fields(card, copy), examples: proofs.map(example), exampleSources,
+    uses: card.names, sources: sources(card) };
 }

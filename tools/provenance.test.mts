@@ -1,0 +1,19 @@
+import assert from "node:assert/strict";
+import { join } from "node:path";
+import test from "node:test";
+import { createShow } from "./guide.mts";
+import { readJson, root } from "./paths.mts";
+import { readIndex } from "./query.mts";
+
+test("replacement examples credit the private declaration and its witnesses", () => {
+  const show = createShow(readIndex());
+  assert.equal(show("tactic.eight")!.sources[0].repo, "anthropics/rattle");
+  for (const id of Object.keys(readJson<object>(join(root, "data/replacements.json")))) {
+    const original = show(id)!;
+    const proof = show(original.instead!.id)!;
+    const credit = proof.exampleSources.find(s => s.copiedFrom === id);
+    assert.deepEqual(credit?.sources, original.sources, id);
+    assert.equal(proof.exampleSources.length, proof.examples.length);
+    if (proof.kind === "tactic") assert.deepEqual(proof.sources, original.sources);
+  }
+});

@@ -1,4 +1,4 @@
-import { example } from "./output.mts";
+import { example, upstreamSource } from "./output.mts";
 import { renamed } from "./renames.mts";
 import { reviewedAnswers } from "./review.mts";
 import { checkAnswers } from "./answer-project.mts";
@@ -122,7 +122,8 @@ export function checkedAnswers(declarations: Upstream[], registry: Registry[], l
   for (const [id, recipe] of Object.entries(replacements)) {
     const original = targets.get(id);
     if (original?.kind !== "rattle-private") throw new Error("Missing private declaration " + id);
-    const { statement, sources, also_proved_by, area, rattle } = original;
+    const { statement, also_proved_by, area, rattle } = original;
+    const sources = [upstreamSource(original), ...original.sources];
     const fact = signature(statement, definitions(recipe.imports.join("\n")));
     if (original.fingerprint !== fact.fingerprint) throw new Error("Changed definitions for " + id);
     const { name, proof, parameters, target } = recipe;
