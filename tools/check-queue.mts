@@ -1,6 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { git, recordAdditions } from "./append-only.mts";
+import { readQueue } from "./review.mts";
 import { root } from "./paths.mts";
 
 // Actions supplies the PR base or the tip before a push to main (possibly several commits).
@@ -42,3 +43,4 @@ if (git("rev-parse", "--is-shallow-repository").trim() === "true") {
 check("HEAD");
 const baseline = base();
 if (baseline) check(baseline);
+readQueue();

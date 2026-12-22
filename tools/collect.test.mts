@@ -38,9 +38,12 @@ function fixture(t: TestContext, answer = tactic) {
   for (const path of ["index", "node_modules"]) symlinkSync(join(root, path), join(cwd, path), "dir");
   mkdirSync(join(cwd, ".cache"));
   mkdirSync(join(cwd, "data"));
-  for (const file of ["families.jsonl", "harvest-baseline.json", "queue-proofs.jsonl"]) {
+  for (const file of ["families.jsonl", "harvest-baseline.json"]) {
     cpSync(join(root, "data", file), join(cwd, "data", file));
   }
+  writeRecords(join(cwd, "data/queue-proofs.jsonl"), [
+    { fingerprint: answer.fingerprint, proofs: queueWitnesses(answer).map(w => w.proof) },
+  ]);
   writeRecords(join(cwd, "data/answers.jsonl"), [answer]);
   writeRecords(join(cwd, "data/queue.jsonl"), [answer, declaration]);
   const data = { promoted: [promotion],
@@ -195,7 +198,7 @@ test("revival requires every returning location to belong to the proposed family
   const other = { fingerprint: "b65e98a0f7eebcba59be1b6ae18b6037850061a12376987c15cac781d98a1498",
     source: { repo: "punnerud/rattle-macos", path: "rattle/tools/arm64-port/M7-symbols/Symbols.antt",
       commit: "bbf5471177013b4b6d11187172279194828a420e", line: 112, licence: "Apache-2.0" },
-    witnesses: [], owners: 1, statement: null, status: "link-only" };
+    witnesses: [], proofs: ["a".repeat(64)], owners: 1, statement: null, status: "link-only" };
   writeRecords(join(cwd, "data/queue.jsonl"), [letters, other]);
   const body = renderer(cwd);
   writeFileSync(join(cwd, "base/data/review-retirements.json"), JSON.stringify([retirement(letters)]));
@@ -511,6 +514,7 @@ esac
   const row = { fingerprint, source: { ...sources[0], licence: null }, status: "link-only",
     statement: null, owners: 2, witnesses: sources.slice(1), proofs: ["0".repeat(64), "1".repeat(64)] };
   writeRecords(queue, [row]);
+  writeRecords(join(cwd, "data/queue-proofs.jsonl"), []);
   for (const [i, source] of sources.entries()) {
     record(state, { repo: source.repo, pushed: state.since }, { commit: source.commit, files: 1, skipped: [],
       candidates: [{ source, fingerprint, length: i + 1, proof: String(i).repeat(64), statement: "permitted" }] });
@@ -536,6 +540,7 @@ test("fixed-list recovery reads a push before the new cursor and retains unresol
   const repo = "ari92p/rattle-arm64";
   const row = { ...tactic, witnesses: [], proofs: ["a".repeat(64)], source: { ...tactic.source, repo } };
   writeRecords(join(cwd, "data/queue.jsonl"), [row]);
+  writeRecords(join(cwd, "data/queue-proofs.jsonl"), []);
   const cache = join(cwd, ".cache/harvest.json");
   const state = initial();
   state.since = "2026-12-19T00:00:00Z";
@@ -654,6 +659,7 @@ test("overlapping searches retain the latest push and cannot clear a failed look
   const old = "2026-12-19T00:00:00Z", recent = "2026-12-20T00:00:00Z";
   const row = { ...tactic, witnesses: [], proofs: ["a".repeat(64)], source: { ...tactic.source, repo } };
   writeRecords(join(cwd, "data/queue.jsonl"), [row]);
+  writeRecords(join(cwd, "data/queue-proofs.jsonl"), []);
   const cache = join(cwd, ".cache/harvest.json");
   const state = initial();
   state.since = old;

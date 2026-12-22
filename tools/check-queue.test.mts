@@ -20,7 +20,7 @@ function repository(t: TestContext) {
   // Model a checkout at the tip of the remote default branch.
   git("symbolic-ref", "refs/remotes/origin/main", "HEAD");
   for (const file of ["package.json", "UPSTREAM", "tools/check-queue.mts", "tools/append-only.mts", "tools/paths.mts",
-    "tools/jsonl.mts", queue, proofs]) cpSync(join(root, file), join(cwd, file));
+    "tools/jsonl.mts", "tools/review.mts", "tools/evidence.mts", "tools/github.mts", queue, proofs]) cpSync(join(root, file), join(cwd, file));
   symlinkSync(join(root, "node_modules"), join(cwd, "node_modules"), "dir");
   function commit(...files: string[]) {
     git("add", "tools", "package.json", "UPSTREAM", ...files);
@@ -85,7 +85,7 @@ test("CI protects the committed queue prefix against HEAD, the first parent and 
   const { cwd, commit, check, read, write } = repository(t);
   const base = commit(queue, proofs);
   const original = read(queue);
-  writeRecords(join(cwd, queue), [...records<object>(join(cwd, queue)), { fingerprint: "extra" }]);
+  writeRecords(join(cwd, queue), [...records<object>(join(cwd, queue)), { fingerprint: "f".repeat(64), witnesses: [], proofs: ["b".repeat(64)] }]);
   commit(queue);
   const result = check(base);
   assert.equal(result.status, 0, result.stderr);
@@ -121,6 +121,7 @@ test("the proof file can be introduced and extended without rewriting or shadowi
   const rows = records<{ fingerprint: string; proofs: string[] }>(join(cwd, proofs));
   const extra = { fingerprint: "0".repeat(64), proofs: ["0".repeat(64)] };
   writeRecords(join(cwd, proofs), [...rows, extra]);
+  write(queue, read(queue) + JSON.stringify({ fingerprint: extra.fingerprint, witnesses: [] }) + "\n");
   const extended = check();
   assert.equal(extended.status, 0, extended.stderr);
   for (const fingerprint of [rows[0].fingerprint, extra.fingerprint]) {
@@ -136,13 +137,13 @@ test("the proof file can be introduced and extended without rewriting or shadowi
 test("the first conversion compares both the old queue array and the old proof map", t => {
   const { cwd, commit, check, write, git } = repository(t);
   const old = ["data/queue.json", "data/queue-proofs.json"];
-  const row = { fingerprint: "first", owners: 2 };
-  const proof = { fingerprint: "first", proofs: ["one", "two"] };
+  const row = { fingerprint: "1".repeat(64), owners: 2, witnesses: [{}] };
+  const proof = { fingerprint: row.fingerprint, proofs: ["a".repeat(64), "b".repeat(64)] };
   write(old[0], JSON.stringify([row], null, 2));
-  write(old[1], JSON.stringify({ first: proof.proofs }, null, 2));
+  write(old[1], JSON.stringify({ [row.fingerprint]: proof.proofs }, null, 2));
   const base = commit(...old);
   git("rm", ...old);
-  writeRecords(join(cwd, queue), [row, { fingerprint: "new" }]);
+  writeRecords(join(cwd, queue), [row, { fingerprint: "2".repeat(64), witnesses: [], proofs: ["b".repeat(64)] }]);
   writeRecords(join(cwd, proofs), [proof]);
   commit(queue, proofs);
   const result = check(base);
@@ -165,4 +166,30 @@ test("CI reports leftover JSON files even when untracked", t => {
     assert.ok(check().stderr.includes("Remove obsolete " + file));
     rmSync(join(cwd, file));
   }
+});
+
+test("new proof records must correspond exactly to rows without inline digests", t => {
+  const { commit, check, read, write } = repository(t);
+  commit(queue, proofs);
+  const original = read(proofs);
+  const fingerprint = "f".repeat(64);
+  const entry = { fingerprint, proofs: ["a".repeat(64)] };
+  const row = { fingerprint, witnesses: [] };
+  const prefix = read(queue);
+  function append(record: object) {
+    write(proofs, original + JSON.stringify(record) + "\n");
+    return check().status;
+  }
+  assert.notEqual(append(entry), 0);
+  assert.notEqual(append({ fingerprint: "not-an-id", proofs: false }), 0);
+  write(queue, prefix + JSON.stringify({ ...row, proofs: ["b".repeat(64)] }) + "\n");
+  assert.notEqual(append(entry), 0);
+  write(proofs, original);
+  assert.equal(check().status, 0);
+  write(queue, prefix + JSON.stringify(row) + "\n");
+  assert.notEqual(check().status, 0);
+  for (const invalid of [false, [], ["bad"], ["A".repeat(64)], [...entry.proofs, ...entry.proofs]]) {
+    assert.notEqual(append({ fingerprint, proofs: invalid }), 0);
+  }
+  assert.equal(append(entry), 0);
 });

@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { retirements, type Retirement } from "./evidence.mts";
+import { hash, retirements, type Retirement } from "./evidence.mts";
 import type { Candidate, Queued } from "./candidates.mts";
 import { readRecords, records } from "./jsonl.mts";
 import { readJson, root } from "./paths.mts";
@@ -16,7 +16,24 @@ export type Witness = Pick<Candidate, "fingerprint" | "source" | "proof">;
 
 export const queuePath = join(root, "data/queue.jsonl");
 export function readQueue(): Queued[] {
-  return records(queuePath, { unique: "fingerprint" });
+  const rows = records<Queued>(queuePath, { unique: "fingerprint" });
+  const path = join(root, "data/queue-proofs.jsonl");
+  const entries = readRecords<{ fingerprint: string; proofs: string[] }>(path, { unique: "fingerprint" });
+  const external = new Map<string, string[]>();
+  const needed = new Set(rows.filter(r => r.proofs === undefined).map(r => r.fingerprint));
+  for (const { value } of entries) {
+    if (!needed.has(value.fingerprint)) throw new Error("Unexpected queue-proofs.jsonl entry " + value.fingerprint);
+    external.set(value.fingerprint, value.proofs);
+  }
+  for (const { fingerprint, proofs, witnesses } of rows) {
+    const digests = proofs === undefined ? external.get(fingerprint) : proofs;
+    if (!hash.safeParse(fingerprint).success || !Array.isArray(witnesses) || !Array.isArray(digests) ||
+        digests.length !== witnesses.length + 1 || digests.some(p => !hash.safeParse(p).success)) {
+      throw new Error("Invalid queue proof digests for " + fingerprint);
+    }
+  }
+  originalProofs = external;
+  return rows;
 }
 
 export function reviewedAnswers(): Queued[] {
@@ -37,13 +54,7 @@ export function witnessKey({ fingerprint, source, proof }: Witness) {
 let originalProofs: Map<string, string[]>;
 export function queueWitnesses({ fingerprint, source, witnesses, proofs }: Queued): Witness[] {
   if (proofs === undefined) {
-    if (!originalProofs) {
-      const path = join(root, "data/queue-proofs.jsonl");
-      const entries = readRecords<{ fingerprint: string; proofs: string[] }>(path, { unique: "fingerprint" });
-      const map = new Map<string, string[]>();
-      for (const { value } of entries) map.set(value.fingerprint, value.proofs);
-      originalProofs = map;
-    }
+    if (!originalProofs) readQueue();
     proofs = originalProofs.get(fingerprint);
   }
   if (!Array.isArray(proofs) || proofs.length !== witnesses.length + 1) {

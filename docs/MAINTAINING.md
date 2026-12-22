@@ -326,7 +326,10 @@ the primary source on each library card offline.
 Committed discoveries and proof digests are append-only. Each committed
 line of `data/queue.jsonl` and `data/queue-proofs.jsonl` must remain in
 place byte for byte. CI rejects duplicate fingerprints, including those
-in the appended lines. For a baseline from before the conversion, CI
+in the appended lines. Each queue row must have one lowercase SHA-256
+digest per source, in order. Only rows without inline `proofs` may have
+a digest record in `queue-proofs.jsonl`, and each needs exactly one.
+For a baseline from before the conversion, CI
 converts the queue array and proof map from Git to temporary JSONL and
 checks the same prefix. It checks HEAD and, when available, an earlier
 revision.
