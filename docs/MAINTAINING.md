@@ -396,21 +396,24 @@ both tables. Review and commit the changes before running CI again.
 
 | Promise | Total | Passed | Command |
 | --- | ---: | ---: | --- |
-| Printed imports accepted by AnTT | 4349 | 4349 | `npm run pack-test` |
-| Examples accepted by AnTT | 216 | 216 | `npm run pack-test` |
-| Family applications accepted by AnTT | 99 | 99 | `npm run pack-test` |
+| Named imports present and accepted by AnTT | 4349 | 4349 | `npm run pack-test` |
+| Named examples declared and accepted by AnTT | 216 | 216 | `npm run pack-test` |
+| Named family applications declared and accepted by AnTT | 99 | 99 | `npm run pack-test` |
 | Public and private declarations agree with AnTT exports | 10941 | 10941 | `npx tsx tools/ci.mts` |
-| Public upstream statements match declarations (15 checked in defining scope) | 4002 | 4002 | `npx tsx tools/ci.mts` |
+| Installed show statements and imports match public declarations (15 checked in defining scope) | 4002 | 4002 | `npm run pack-test` |
 | Library statements match checked declarations | 54 | 54 | `npx tsx tools/ci.mts` |
 | Public statements list exactly the definitions resolved by AnTT | 4056 | 4056 | `npx tsx tools/ci.mts` |
-| Qualified and short definition queries return genuine matches (335 non-words listed separately) | 11765 | 11765 | `npm test` |
-| Absence advice agrees with the definitions in shown hits (sample of pairs covering every searchable term) | 23530 | 23530 | `npm test` |
+| Indexed public aliases agree with AnTT exports, including the generated Prelude | 2201 | 2201 | `npx tsx tools/ci.mts` |
+| Qualified and short definition queries return genuine matches (338 non-words listed separately) | 11793 | 11793 | `npm test` |
+| Complete definition matches rank before partial matches (distinct pairs and triples from show) | 5700 | 5700 | `npm test` |
+| Absence advice agrees with definitions and visible statements and examples (sample of pairs covering every searchable term) | 82554 | 82554 | `npm test` |
 | Visible ids and names rank first | 11294 | 11294 | `npm test` |
+| Checker excerpts and holes return the intended id in five (sample) | 7 | 7 | `npm test` |
 | Pinned source lines declare the name with a reviewed licence | 10887 | 10887 | `npx tsx tools/ci.mts` |
 | Private statements match the types extracted from pinned sources | 6885 | 6885 | `npx tsx tools/ci.mts` |
 | Vendored files and SeekFrom constructors match pinned extractions | 16 | 16 | `npx tsx tools/ci.mts` |
 | CLI text, JSON and MCP agree for find and show by id | 11294 | 11294 | `npm run pack-test` |
-| Printed directions work for every answer kind | 36 | 36 | `npm run pack-test` |
+| Printed directions work for every answer kind | 38 | 38 | `npm run pack-test` |
 | Commands from README, USING and the skill (sample of 23) | 23 | 23 | `npm run pack-test` |
 | Ids, names, commands, flags, exits and fields are compatible (public.json, no published baseline) | 631 | 631 | `npx tsx tools/ci.mts` |
 | Installed archive matches the release candidate | 1 | 1 | `npm run pack-test` |
@@ -507,14 +510,19 @@ and three arithmetic goals with _, ? and ?0.
 
 | Queries | First | Top five |
 | --- | ---: | ---: |
-| Original statements, separate targets | 87/122 | 117/122 |
-| Original statements, grouped imports | 88/122 | 117/122 |
+| Original statements, separate targets | 88/122 | 117/122 |
+| Original statements, grouped imports | 89/122 | 117/122 |
 | Original definitions and fingerprint only | 0/1 | 0/1 |
 | Second owner, Unicode | 68/89 | 87/89 |
 | Second owner, ASCII | 68/89 | 87/89 |
 | Second owner with different text | 54/71 | 71/71 |
 | Replay of reviewed examples and promotions, supplying lemma | 219/229 | 229/229 |
 | Replay, exact goal selected | 212/229 | 222/229 |
+| Conclusion | 2931/4168 | 3771/4168 |
+| Fresh variables | 2958/4168 | 3781/4168 |
+| ASCII conclusion | 2829/4168 | 3672/4168 |
+| Goal display | 3721/4168 | 4160/4168 |
+| Declaration | 3855/4168 | 4168/4168 |
 
 ## Releasing rattle-lemmas
 
