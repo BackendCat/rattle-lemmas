@@ -1,24 +1,15 @@
 import { z } from "zod/v4";
-import { validateRepo } from "./github.mts";
+import { commit, date, hash, path, repo, source } from "./evidence.mts";
 import { checkLocations, sourceLocation } from "./review.mts";
 import { permissive } from "./licence.mts";
 import { initial, upgradeState, type State } from "./state.mts";
 
-const date = z.iso.datetime({ precision: 0 });
 const count = z.int().nonnegative();
-const hash = z.string().regex(/^[a-f0-9]{64}$/);
-const commit = z.string().regex(/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/);
-const repo = z.string().transform(validateRepo);
-const path = z.string().endsWith(".antt").refine(s => !s.includes("\0") &&
-  !s.split("/").some(part => !part || part === "." || part === ".."));
 const pending = z.strictObject({
   repo, pushed: date, failures: count.optional(), lastAttempt: date.optional(), retryAfter: date.optional(),
 }).refine(row => Boolean(row.retryAfter) === ((row.failures ?? 0) >= 3));
 const candidate = z.strictObject({
-  fingerprint: hash, statement: z.string().min(1).nullable(), length: count, proof: hash,
-  source: z.strictObject({
-    repo, commit, path, line: z.int().positive(), licence: z.enum(["MIT", "Apache-2.0", "custom"]).nullable(),
-  }),
+  fingerprint: hash, statement: z.string().min(1).nullable(), length: z.int().positive(), proof: hash, source,
 }).refine(row => (row.statement !== null) === permissive.has(row.source.licence ?? ""));
 const scan = z.strictObject({
   pushed: date, commit: commit.nullable(), files: count, candidates: z.array(candidate),

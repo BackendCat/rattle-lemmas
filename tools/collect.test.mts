@@ -19,6 +19,12 @@ const promotion = readAllCards("Elem").find(card => card.id === "elem.is_found")
 const declaration: Queued = { fingerprint: promotion.fingerprint, statement: promotion.statement,
   source: promotion.sources[0], witnesses: [], owners: 1, status: "registry" };
 
+function retirement(row: Queued) {
+  const heads = Object.fromEntries([row.source, ...row.witnesses].map(s => [s.repo.toLowerCase(), null]));
+  return { fingerprint: row.fingerprint, date: "2026-12-19T00:00:00Z", reason: "no witnesses found in a complete scan",
+    scan: { through: initial().since, repositoriesSeen: Object.keys(heads).length, heads } };
+}
+
 function fixture(t: TestContext) {
   const cwd = mkdtempSync(join(tmpdir(), "harvest-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
@@ -104,15 +110,22 @@ test("review requires real additions and refuses a changed committed field", t =
   const rows = readJson<Queued[]>(queue);
   const previous = join(cwd, "base/data/review-retirements.json");
   const key = rows[0].fingerprint;
-  writeFileSync(previous, JSON.stringify([{ fingerprint: key }]));
+  writeFileSync(previous, JSON.stringify([retirement(rows[0])]));
   assert.match(body().stderr, /Missing revival evidence/);
-  writeFileSync(join(cwd, ".cache/harvest-review.json"), JSON.stringify([{ fingerprint: key }]));
+  const artifact = join(cwd, ".cache/harvest-review.json");
+  const witness = { fingerprint: key, source: rows[0].source, proofSha256: "a".repeat(64), normalizedLength: 1 };
+  for (const invalid of [{ fingerprint: key }, { ...witness, proofSha256: "bad" }, { ...witness, normalizedLength: 0 },
+    { ...witness, source: { ...witness.source, path: "../Test.antt" } }]) {
+    writeFileSync(artifact, JSON.stringify([invalid]));
+    assert.notEqual(body().status, 0);
+  }
+  writeFileSync(artifact, JSON.stringify([witness]));
   const revival = body();
   assert.equal(revival.status, 0, revival.stderr);
   assert.match(revival.stdout, new RegExp("Review revived family .*" + key));
   writeFileSync(previous, "[]\n");
   const retirements = join(cwd, "data/review-retirements.json");
-  writeFileSync(retirements, JSON.stringify([{ fingerprint: key }]));
+  writeFileSync(retirements, JSON.stringify([retirement(rows[0])]));
   assert.match(body().stderr, /Changed retirements/);
   writeFileSync(retirements, "[]\n");
   const saved = join(cwd, "data/harvest-witnesses.json");
@@ -216,7 +229,7 @@ test("an offline seed cannot revive a proof but fresh weekly discovery can", t =
   const row = tactic;
   const before = readFileSync(join(cwd, "data/queue.json"));
   const retired = join(cwd, "data/review-retirements.json");
-  writeFileSync(retired, JSON.stringify([{ fingerprint: row.fingerprint }]));
+  writeFileSync(retired, JSON.stringify([retirement(row)]));
   writeFileSync(join(cwd, "proof.antt"), scratchModule(answerCard(row, new Map())));
   writeFileSync(join(cwd, "mock.mjs"), `
     globalThis.fetch = async url => url.includes("search/") ?
@@ -357,7 +370,7 @@ test("invalid timestamps never replace a valid checkpoint or seed an unreadable 
 test("MCP hides retired ids and nested applications while keeping their declarations", async t => {
   const cwd = fixture(t);
   const application = reviewedAnswers().find(row => row.answer?.target)!;
-  writeFileSync(join(cwd, "data/review-retirements.json"), JSON.stringify([tactic, application]));
+  writeFileSync(join(cwd, "data/review-retirements.json"), JSON.stringify([tactic, application].map(retirement)));
   const client = new Client({ name: "retirement-test", version: "1" });
   t.after(() => client.close());
   await client.connect(new StdioClientTransport({ command: process.execPath,
@@ -437,4 +450,29 @@ test("a failed manual retry starts quarantine at the attempt time without advanc
   const next = run();
   assert.equal(next.since, now);
   assert.deepEqual(next.pending, failed.pending);
+});
+
+test("count refresh rejects incomplete retirements and checks every recorded witness repo", t => {
+  const cwd = fixture(t);
+  const entry = retirement(tactic);
+  const path = join(cwd, "data/review-retirements.json");
+  const refresh = (data: unknown) => {
+    writeFileSync(path, JSON.stringify([data]));
+    return spawnSync(process.execPath, ["--import", "tsx", "tools/numbers.mts", "--refresh"], { cwd, encoding: "utf8" });
+  };
+  const { scan } = entry;
+  for (const invalid of [{ fingerprint: entry.fingerprint }, { ...entry, date: "2099-01-01T00:00:00Z" },
+    { ...entry, reason: "other" }, { ...entry, scan: { ...scan, through: "2026-12-20T00:00:00Z" } },
+    { ...entry, scan: { ...scan, repositoriesSeen: 1 } }, { ...entry, scan: { ...scan, heads: { "one/r": "bad" } } },
+    { ...entry, scan: { ...scan, heads: { "one/r": null } } }]) {
+    assert.notEqual(refresh(invalid).status, 0);
+  }
+  assert.equal(refresh(entry).status, 0);
+  writeFileSync(join(cwd, "data/harvest-witnesses.json"), JSON.stringify([
+    { fingerprint: tactic.fingerprint, source: { ...tactic.source, repo: "extra/r" } },
+  ]));
+  assert.notEqual(refresh(entry).status, 0);
+  scan.heads["extra/r"] = null;
+  scan.repositoriesSeen++;
+  assert.equal(refresh(entry).status, 0);
 });

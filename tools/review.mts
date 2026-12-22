@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import { retirements, type Retirement } from "./evidence.mts";
 import type { Candidate, Queued } from "./candidates.mts";
 import { readJson, root } from "./paths.mts";
 import type { Source } from "./card.ts";
@@ -6,15 +7,8 @@ import type { State } from "./state.mts";
 
 export const answersPath = join(root, "data/answers.json");
 export const retirementsPath = join(root, "data/review-retirements.json");
-export interface Retirement {
-  fingerprint: string;
-  date: string;
-  reason: "no witnesses found in a complete scan";
-  scan: { through: string; repositoriesSeen: number; heads: Record<string, string | null> };
-}
-
 export function readRetirements(): Retirement[] {
-  return readJson(retirementsPath);
+  return retirements.parse(readJson(retirementsPath));
 }
 
 export const witnessesPath = join(root, "data/harvest-witnesses.json");
@@ -84,9 +78,13 @@ export function propose(prior: Queued[], saved: Witness[], found: Queued[], cand
     retirements: retirements.filter(r => !revived.has(r.fingerprint)), revived: [...revived] };
 }
 
-export function requireComplete(state: State, row: Queued, saved: Witness[]) {
+export function witnessSources(row: Queued, saved: Witness[]) {
   const extra = saved.filter(w => w.fingerprint === row.fingerprint).map(w => w.source);
-  const sources = [row.source, ...row.witnesses, ...extra];
+  return [row.source, ...row.witnesses, ...extra];
+}
+
+export function requireComplete(state: State, row: Queued, saved: Witness[]) {
+  const sources = witnessSources(row, saved);
   if (!state.discovered || state.lookups.length || state.pending.length || sources.some(s => {
     const scan = state.seen[s.repo.toLowerCase()];
     return !scan || scan.skipped.some(file => file.path === s.path);

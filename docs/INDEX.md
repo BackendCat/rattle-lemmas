@@ -185,7 +185,7 @@ With a clean pinned checkout and authenticated GitHub CLI run
 GITHUB_TOKEN="$(gh auth token)" npm run harvest
 ```
 
-The first search starts at the date in [state.mts](../tools/state.mts).
+The first search starts at the date in [github.mts](../tools/github.mts).
 Later batches refresh the pushed window with a one-second boundary overlap.
 Overlapping results keep the newest push per repository. Fixed-list
 lookups always start at the original date. Missed lookups stay outstanding
@@ -218,8 +218,10 @@ of these commands with the full fingerprint.
   review and the command refuses it.
 
 Commit [the retirements](../data/review-retirements.json) with the date,
-reason, scan cursor and witness heads. The queue, reviewed answers and
-extra locations stay intact. CLI and MCP hide retired proof lines and
+reason, scan cursor, repository count and a head for each witness
+repository (null for an empty repository). Count verification checks
+these records against the queue and additional locations. The queue,
+reviewed answers and extra locations stay intact. CLI and MCP hide retired proof lines and
 unresolved family cards. Independent declarations remain available.
 Restart a running MCP server after a retirement or revival.
 One witness can lift retirement after a successful read in a later local
@@ -258,7 +260,9 @@ witnesses, licence, text or owner count.
 Additions and revivals trigger a count refresh and `npm run ci`. Before the
 writer receives the four JSON files and PR body, the renderer checks both
 append-only files against the original main revision. It allows retirement
-records to disappear only with evidence and lists each revival for review.
+records to disappear only with a returning witness and lists each
+revival for review. It checks the source location, proof digest and
+positive normalized length in the artifact.
 The checklist links a 90-day artifact with locations, SHA-256 proof digests and normalized block lengths
 for additions and returning witnesses. No backlog-only PR is created.
 

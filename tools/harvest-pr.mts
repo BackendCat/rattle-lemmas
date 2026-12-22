@@ -1,7 +1,8 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { readRetirements, type Retirement } from "./review.mts";
+import { retirements, reviewEvidence } from "./evidence.mts";
+import { readRetirements } from "./review.mts";
 import { readJson, root } from "./paths.mts";
 
 const path = "data/harvest-summary.json";
@@ -24,7 +25,7 @@ function additions(file: string) {
 }
 const added = additions("data/queue.json");
 const extra = additions("data/harvest-witnesses.json");
-const before: Retirement[] = JSON.parse(committed("data/review-retirements.json"));
+const before = retirements.parse(JSON.parse(committed("data/review-retirements.json")));
 const after = readRetirements();
 const active = new Set(after.map(row => row.fingerprint));
 if (JSON.stringify(before.filter(r => active.has(r.fingerprint))) !== JSON.stringify(after)) {
@@ -33,9 +34,9 @@ if (JSON.stringify(before.filter(r => active.has(r.fingerprint))) !== JSON.strin
 const revived = before.filter(r => !active.has(r.fingerprint));
 if (revived.length) {
   const file = join(root, ".cache/harvest-review.json");
-  const evidence = existsSync(file) ? readJson<{ fingerprint: string }[]>(file) : [];
+  const evidence = existsSync(file) ? reviewEvidence.parse(readJson(file)) : [];
   for (const { fingerprint } of revived) {
-    if (!/^[a-f0-9]{64}$/.test(fingerprint) || !evidence.some(e => e.fingerprint === fingerprint)) {
+    if (!evidence.some(e => e.fingerprint === fingerprint)) {
       throw new Error("Missing revival evidence");
     }
   }
