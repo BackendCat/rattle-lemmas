@@ -6,6 +6,7 @@ import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import type { createShow } from "./guide.mts";
 import type { createSearch } from "./query.mts";
 import type { Source } from "./card.ts";
+import { directionKind } from "./literal.mts";
 import { followUp } from "./shell.mts";
 
 // Run the installed CLI entry point repeatedly. Cache only its immutable
@@ -105,6 +106,7 @@ export async function checkParity(installed: string, client: Client) {
   const { readIndex }: typeof import("./query.mts") = await import(join(dist, "query.mjs"));
   const cards = readIndex();
   const cli = await batchCli(dist);
+  const kinds = new Map<string, string>();
   let passed = 0;
   for (const { id } of cards) {
     let guide: Guide | undefined;
@@ -123,6 +125,7 @@ export async function checkParity(installed: string, client: Client) {
         const [first] = result.results;
         assert.equal(first.evidence?.id ?? first.id, id);
         assert.ok(guide);
+        kinds.set(id, directionKind(guide));
         for (const key of ["name", "id", "kind", "checked", "statement", "imports", "instead", "related", "evidence", "moduleParameters"] as const) {
           assert.deepEqual(first[key], guide[key], id + " " + key);
         }
@@ -135,5 +138,5 @@ export async function checkParity(installed: string, client: Client) {
     passed++;
   }
   console.log(passed, "ids agree across CLI text, JSON and MCP");
-  return { total: cards.length, passed };
+  return { total: cards.length, passed, kinds };
 }

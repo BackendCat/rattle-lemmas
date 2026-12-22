@@ -58,7 +58,6 @@ try {
     { cwd, stdio: "inherit" });
 
   checkReleasePins(installed);
-  await literalConsumers(cwd, tarball);
   assert.ok(!existsSync(join(installed, "docs/banner.png")));
   assert.ok(!existsSync(join(installed, "dist/stale.mjs")), "stale build output in package");
   for (const path of ["src", "skill", "docs/Apache-2.0.txt", "docs/USING.md", "docs/MIT-notices.txt", "LICENSE", "NOTICE", "README.md"]) {
@@ -109,7 +108,8 @@ try {
   assert.equal(find("--as", "name", "length-take"), "native.List.length-take");
 
   await client.connect(new StdioClientTransport({ command: bin, args: ["mcp"], cwd }));
-  await checkParity(installed, client);
+  const { kinds } = await checkParity(installed, client);
+  await literalConsumers(cwd, tarball, kinds);
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map(tool => tool.name).sort(), ["find_lemma", "show_lemma"]);
   const [fin] = (await show("std.Quot.FinMap.update_same")).sources as Source[];

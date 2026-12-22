@@ -1,3 +1,5 @@
+import { shell } from "./shell.mts";
+import type { createShow } from "./guide.mts";
 import { checkDocs } from "./doc-commands.mts";
 import assert from "node:assert/strict";
 import { exec } from "node:child_process";
@@ -21,7 +23,15 @@ async function follow(cwd: string, run: Run, query: string, expect: RegExp, stat
     return;
   }
   const find = status ? await run(capture(reply, /npx -y rattle-lemmas find .*$/m)) : reply;
-  const show = await run(capture(find, /^(?:Project settings|Related proof): (.+)$/m, 1));
+  const first = find.split("\n\n")[1];
+  const id = first.match(/^  Evidence from (\S+?)(?:\. |$)/m)?.[1] ?? first.split(" ")[0];
+  const show = await run(capture(find, /^(?:Project settings|Related proof|Sources): (.+)$/m, 1));
+  if (/^Sources:/m.test(find)) {
+    assert.match(show, /^https:\/\/github\.com\/.+#L\d+$/m);
+    assert.doesNotMatch(find + show, /antt check|^Save as /m);
+    assert.match(reply + find + show, expect);
+    return id;
+  }
   assert.match(reply + find + show, expect);
   if (find.includes("Needs module parameters")) assert.doesNotMatch(find, /^mod /m);
   const check = capture(find, /antt check.*$/m);
@@ -39,12 +49,27 @@ async function follow(cwd: string, run: Run, query: string, expect: RegExp, stat
     writeFileSync(join(cwd, merge[1]), JSON.stringify({ name, ...JSON.parse(merge[2]) }));
     await run(check);
   }
+  return id;
 }
 
 function capture(text: string, pattern: RegExp, group = 0) {
   const match = text.match(pattern);
   assert.ok(match, text);
   return match[group];
+}
+
+// Group by the decisions a reader must make. Keep the printed reader
+// independent of this inventory: it gets a query, never a guide or id map.
+export function directionKind(item: NonNullable<ReturnType<ReturnType<typeof createShow>>>) {
+  const { kind, instead, related, evidence, examples, importFile, requires, steps } = item;
+  return [
+    kind, item.statement === null && "withheld",
+    instead && (instead.id.startsWith("tactic.") ? "tactic replacement" : "import replacement"),
+    related && "related", importFile && "module", requires && "prerequisite",
+    evidence && (evidence.application ? "application" : evidence.warning ? "warning" : "witness"),
+    examples.length && (examples.length > 1 ? "alternatives" : "example"),
+    ...steps.map(step => step.split(" ")[0]),
+  ].filter(Boolean).join(" ");
 }
 
 const cases = [
@@ -63,7 +88,7 @@ const cases = [
 
 // Provide only the prerequisites and local mirrors of the two transports.
 // npm can install the unpublished version, and git clones the actual pin.
-export async function literalConsumers(installed: string, archive: string) {
+export async function literalConsumers(installed: string, archive: string, kinds: Map<string, string>) {
   const bytes = readFileSync(join(installed, archive));
   const pkg = readJson<{ name: string; version: string }>(join(installed, "node_modules/rattle-lemmas/package.json"));
   const home = mkdtempSync(join(tmpdir(), "literal-"));
@@ -101,11 +126,24 @@ export async function literalConsumers(installed: string, archive: string) {
       }
     }
     const docs = await project((cwd, run) => checkDocs(cwd, env, run));
+    const pending = new Map([...kinds].map(([id, kind]) => [kind, id]));
+    const total = pending.size + cases.filter(([, , status]) => status).length;
+    let passed = 0;
     for (const [query, expect, status] of cases) {
-      await project((cwd, run) => follow(cwd, run, query, expect, status));
+      const id = await project((cwd, run) => follow(cwd, run, query, expect, status));
+      if (status || pending.delete(kinds.get(id!)!)) passed++;
       console.log("Followed printed directions:", query);
     }
-    return docs;
+    for (const [kind, id] of pending) {
+      const query = shell("find", "--", id);
+      const result = await project((cwd, run) => follow(cwd, run, query, /./));
+      assert.equal(result, id, kind);
+      console.log("Followed printed directions:", query, "(" + kind + ")");
+      passed++;
+    }
+    assert.equal(passed, total);
+    console.log(passed, "direction kinds including miss and recovery paths");
+    return { docs, directions: { total, passed } };
   } finally {
     server.close();
     rmSync(home, { recursive: true, force: true });
