@@ -3,7 +3,7 @@ import { notice, renamed } from "./renames.mts";
 import { join } from "node:path";
 import type { Lemma } from "./card.ts";
 import { readJson, root } from "./paths.mts";
-import { createSubstituteLookup } from "./rank.mts";
+import { createResolver } from "./rank.mts";
 import { release } from "./query.mts";
 import { detail } from "./output.mts";
 
@@ -12,18 +12,19 @@ const projects = readJson<Record<string, Project>>(join(root, "index/projects.js
 const clone = shell("git", "clone", "--depth", "1", "--revision", release.rattle, "--no-tags", "https://github.com/anthropics/rattle.git", "rattle");
 const library = "node_modules/rattle-lemmas";
 
-function settings(card: Lemma): { project: Project; steps: string[]; requires?: string } {
+function settings(card: Lemma, evidence?: { application?: string }): { project: Project; steps: string[]; requires?: string } {
   if (!card.mount) return { project: { mounts: {} }, steps: [] };
   const mounts: Record<string, string> = {};
-  const applications = "applications" in card ? card.applications ?? [] : [];
+  const application = evidence?.application;
+  const applications = !evidence && "applications" in card ? card.applications ?? [] : [];
   const keys = [card, ...applications].flatMap(c => Object.keys(c.mount ?? {}));
-  const specs = keys.some(k => k.startsWith("Rattle."));
-  const generated = specs || keys.includes("RattleGenerated");
+  const specs = keys.some(k => k.startsWith("Rattle.")) || application?.includes("from Rattle.");
+  const generated = specs || keys.includes("RattleGenerated") || application?.includes("from RattleGenerated.");
   const install = card.kind === "rattle-lemmas" || specs;
   if (card.kind === "rattle-lemmas") mounts.rattle_lemmas = library;
   const base = projects[Object.keys(card.mount)[0]] ?? projects.native;
   for (const [key, path] of Object.entries(base.mounts)) mounts[key] = "rattle/" + path;
-  if (applications.length || generated || card.kind === "tactic") {
+  if (application || applications.length || generated || card.kind === "tactic") {
     mounts.std = "rattle/antt/lib";
     mounts.native = "rattle/antt/lib/native";
   }
@@ -40,14 +41,15 @@ function settings(card: Lemma): { project: Project; steps: string[]; requires?: 
 
 export function createShow(cards: Lemma[]) {
   const byId = new Map(cards.map(card => [card.id, card]));
-  const substitute = createSubstituteLookup(cards);
+  const resolve = createResolver(cards);
   return (raw: string) => {
     const id = raw.trim();
     const rename = renamed(id);
     const card = byId.get(rename?.new ?? id);
     if (!card) return;
-    const copy = substitute(card);
-    return { ...detail(release, card, copy), ...settings(copy ?? card), ...notice(rename) };
+    const resolved = resolve(card);
+    const item = detail(release, resolved);
+    return { ...item, ...settings(resolved.copy ?? resolved.card, item.evidence), ...notice(rename) };
   };
 }
 

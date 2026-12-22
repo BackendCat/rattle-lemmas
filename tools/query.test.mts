@@ -162,7 +162,7 @@ test("upstream status follows exact imports exercised by accepted lines", () => 
     "applications" in card ? card.applications?.flatMap(a => a.imports) ?? [] : []));
   assert.ok(imports.has("from native.List use drop-take"));
   for (const card of cards) {
-    if (card.kind !== "rattle") continue;
+    if (card.kind !== "rattle" || "witness" in card) continue;
     assert.equal(card.checked, imports.has(card.imports[0]), card.id);
   }
   assert.equal(query({ name: "native.List.drop-take" })[0].checked, true);

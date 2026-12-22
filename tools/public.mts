@@ -8,7 +8,7 @@ import { createShow } from "./guide.mts";
 import { envelope, listing, result } from "./output.mts";
 import { readJson, root } from "./paths.mts";
 import { readIndex, release } from "./query.mts";
-import { createSubstituteLookup, searchOutput } from "./rank.mts";
+import { createResolver, searchOutput } from "./rank.mts";
 import { notice, renames } from "./renames.mts";
 import { commands, exits, flags } from "./search-cli.mts";
 
@@ -70,14 +70,14 @@ export function surface(cards: Lemma[], directory = root): Surface {
     }
   }
   const show = createShow(cards);
-  const substitute = createSubstituteLookup(cards);
+  const resolve = createResolver(cards);
   observe(api.json, "find", searchOutput(release, {}, [], "No results"));
   for (const card of cards) {
     if (card.kind === "rattle-lemmas") api.lemmas[card.id] = card.statement;
-    const copy = substitute(card);
+    const copy = resolve(card);
     const row = result({ ...card, match: "exact" }, {}, copy);
     observe(api.json, "find.results[]", row);
-    observe(api.json, "kind", envelope(release, [listing(card, copy)]));
+    observe(api.json, "kind", envelope(release, [listing(copy)]));
     observe(api.json, "show", show(card.id));
   }
   for (const key of ["find.results[]", "show"]) observe(api.json, key, notice({ old: "", new: "", version: "" }));

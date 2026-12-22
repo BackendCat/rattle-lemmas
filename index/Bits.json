@@ -4921,16 +4921,7 @@
     "area": "Bits",
     "declaration": "native.Bits.two-pow-le-two-pow",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Bits",
-      "name": "two-pow-le-two-pow"
-    },
-    "imports": [
-      "from native.Bits use two-pow-le-two-pow"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from RattleGenerated.Prelude use ◌^◌, ◌≤◌\nfrom Prim.Native.Nat use ℕ\nfrom native.Bits use two-pow-le-two-pow\n\nprobe : (a b : ℕ) → a ≤ b → 2 ^ a ≤ 2 ^ b\nprobe a b = two-pow-le-two-pow a b"
   },
   {
     "id": "family.112",
@@ -4971,17 +4962,7 @@
     "checked": false,
     "area": "Bits",
     "declaration": "native.Bits.two-pow-pos",
-    "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Bits",
-      "name": "two-pow-pos"
-    },
-    "imports": [
-      "from native.Bits use two-pow-pos"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "kind": "rattle"
   },
   {
     "id": "family.118",
@@ -5120,20 +5101,10 @@
     "also_proved_by": 2,
     "name": "family.142",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "Bits",
     "declaration": "native.Bits.bit_xor-eq-zero_iff",
-    "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Bits",
-      "name": "bit_xor-eq-zero_iff"
-    },
-    "imports": [
-      "from native.Bits use bit_xor-eq-zero_iff"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "kind": "rattle"
   },
   {
     "id": "family.155",
@@ -5200,20 +5171,11 @@
     "also_proved_by": 2,
     "name": "family.167",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "Bits",
     "declaration": "native.Bits.bit_and-two-pow-sub-one",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Bits",
-      "name": "bit_and-two-pow-sub-one"
-    },
-    "imports": [
-      "from native.Bits use bit_and-two-pow-sub-one"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌%◌, bit_and, ℕ\nfrom std.Path use ◌≡◌\nfrom native.Bits use bit_and-two-pow-sub-one\n\nprobe : (x : ℕ) → bit_and x 15 ≡ x % 16\nprobe x = bit_and-two-pow-sub-one 4 x"
   },
   {
     "id": "family.175",
@@ -5286,16 +5248,7 @@
     "area": "Bits",
     "declaration": "native.Bits.bit_or-eq-zero_iff",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Bits",
-      "name": "bit_or-eq-zero_iff"
-    },
-    "imports": [
-      "from native.Bits use bit_or-eq-zero_iff"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use bit_or, ℕ\nfrom std.Path use ◌≡◌\nfrom native.Bits use bit_or-eq-zero_iff\n\nprobe : (a b : ℕ) → (bit_or a b ≡ 0) → (a ≡ 0) × (b ≡ 0)\nprobe a b = (bit_or-eq-zero_iff a b).0"
   },
   {
     "id": "family.203",
@@ -5365,17 +5318,7 @@
     "checked": false,
     "area": "Bits",
     "declaration": "native.Bits.bit_and-le_right",
-    "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Bits",
-      "name": "bit_and-le_right"
-    },
-    "imports": [
-      "from native.Bits use bit_and-le_right"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "kind": "rattle"
   },
   {
     "id": "harvest.b9c1f0165dbc02c4192dd9dbe75056c6304e57659f426f897a1231ab728ae699",

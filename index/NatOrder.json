@@ -426,15 +426,6 @@
     "area": "NatOrder",
     "declaration": "solver.NatOrder.div-le-div_right",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "solver.NatOrder",
-      "name": "div-le-div_right"
-    },
-    "imports": [
-      "from solver.NatOrder use div-le-div_right"
-    ],
-    "mount": {
-      "solver": "antt/lib/solver"
-    }
+    "demonstration": "from RattleGenerated.Prelude use ◌/◌, ◌<◌, ℕ, ◌≤◌\nfrom solver.NatOrder use div-le-div_right\n\nprobe : (a b d : ℕ) → 0 < d → a ≤ b → a / d ≤ b / d\nprobe a b d h = div-le-div_right a b d"
   }
 ]

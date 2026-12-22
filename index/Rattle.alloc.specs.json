@@ -820,16 +820,7 @@
     "area": "Rattle.alloc.specs",
     "declaration": "Rattle.alloc.specs.Lemmas.Rules.none_between",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.alloc.specs.Lemmas.Rules",
-      "name": "none_between"
-    },
-    "imports": [
-      "from Rattle.alloc.specs.Lemmas.Rules use none_between"
-    ],
-    "mount": {
-      "Rattle.alloc.specs": "rattle/library/alloc/specs"
-    }
+    "demonstration": "from RattleGenerated.Prelude use List, drop, take, ℕ, ◌≡◌\nfrom std.List use []\nfrom Rattle.alloc.specs.Lemmas.Rules use none_between\n\nprobe : (bytes : List ℕ) (i : ℕ) → drop i (take i bytes) ≡ []\nprobe bytes i = none_between bytes i"
   },
   {
     "id": "family.88",
@@ -874,15 +865,6 @@
     "area": "Rattle.alloc.specs",
     "declaration": "Rattle.alloc.specs.Lemmas.Rules.set_again",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.alloc.specs.Lemmas.Rules",
-      "name": "set_again"
-    },
-    "imports": [
-      "from Rattle.alloc.specs.Lemmas.Rules use set_again"
-    ],
-    "mount": {
-      "Rattle.alloc.specs": "rattle/library/alloc/specs"
-    }
+    "demonstration": "from RattleGenerated.Prelude use List, Some, ℕ, ◌≡◌\nfrom native.List use get_elem?, set\nfrom Rattle.alloc.specs.Lemmas.Rules use set_again\n\nprobe : (ws : List ℕ) (k w : ℕ) → get_elem? ws k ≡ Some w → set ws k w ≡ ws\nprobe ws k w = set_again ws k w"
   }
 ]

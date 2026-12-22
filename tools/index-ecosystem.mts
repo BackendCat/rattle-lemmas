@@ -47,8 +47,6 @@ export function indexEcosystem(cards: Upstream[], additions = promoted()): Famil
     if (target?.name !== expected.name) throw new Error("Missing reviewed target for " + row.id);
     addEvidence(target, row.sources);
     const matched = { ...family, area: target.area, declaration: target.id };
-    return target.kind === "rattle"
-      ? { ...matched, kind: "rattle", publicRoute: target.publicRoute, imports: target.imports, mount: target.mount }
-      : { ...matched, kind: "rattle-private" };
+    return { ...matched, kind: target.kind };
   });
 }

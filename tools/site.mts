@@ -4,7 +4,7 @@ import { sha256, type Lemma } from "./card.ts";
 import { createShow } from "./guide.mts";
 import { envelope, listing } from "./output.mts";
 import { readIndex, release } from "./query.mts";
-import { createSubstituteLookup } from "./rank.mts";
+import { createResolver } from "./rank.mts";
 import { renames } from "./renames.mts";
 
 export function slug(id: string) {
@@ -14,7 +14,7 @@ export function slug(id: string) {
 
 export function writeSite(directory: string, cards: Lemma[]) {
   const show = createShow(cards);
-  const substitute = createSubstituteLookup(cards);
+  const resolve = createResolver(cards);
   const kinds = new Map<string, ReturnType<typeof listing>[]>();
   const paths = new Set<string>();
   function write(path: string, value: unknown) {
@@ -24,9 +24,10 @@ export function writeSite(directory: string, cards: Lemma[]) {
     writeFileSync(join(directory, path), JSON.stringify(value) + "\n");
   }
   for (const card of cards) {
-    const rows = kinds.get(card.kind) ?? [];
-    rows.push(listing(card, substitute(card)));
-    kinds.set(card.kind, rows);
+    const row = listing(resolve(card));
+    const rows = kinds.get(row.kind) ?? [];
+    rows.push(row);
+    kinds.set(row.kind, rows);
     write("api/v1/lemma/" + slug(card.id) + ".json", show(card.id));
   }
   for (const [kind, results] of kinds) write("api/v1/kind/" + kind + ".json", envelope(release, results));

@@ -1,16 +1,16 @@
 import { notice, renamed } from "./renames.mts";
-import type { Answer, Lemma, Source, Upstream } from "./card.ts";
+import type { Answer, Lemma, Recipe, Source, Upstream } from "./card.ts";
 import { normalizeQuery } from "./spelling.mts";
-import type { Hit, Query } from "./rank.mts";
+import type { Hit, Query, Resolution } from "./rank.mts";
 
 export interface Release { version: string; rattle: string }
 
-export function example(card: Answer) {
+export function example(card: Recipe & { statement: string }) {
   const { statement, parameters, imports, unfold, proof } = card;
   const imported = new Set(imports.flatMap(line => line.split(/[, ]+/)));
   let name = card.name;
   while (imported.has(name)) name += "-example";
-  const type = statement.replace(/^(\{[^ :{}]+\}) \u2192 /, "$1 : ");
+  const type = statement.replace(/^(\{[^:{}]+\}) \u2192 /, "$1 : ");
   return [...imports, "", name + (type === statement ? " : " : " ") + type,
     ...(unfold ? ["unfolding " + unfold] : []), [name, ...parameters, "=", proof].join(" ")].join("\n");
 }
@@ -26,26 +26,36 @@ function sources(card: Lemma | Answer) {
   return list;
 }
 
-export function fields(card: Lemma, copy?: Lemma) {
+export function fields({ card, evidence, copy, related }: Resolution) {
   const { id, name, kind, statement } = card;
   const imports = card.imports ?? [];
+  const uses = "applications" in card ? card.applications : undefined;
+  const checked = evidence?.statement && uses?.find(a => a.statement === evidence.statement);
+  const application = evidence?.demonstration ?? (checked ? example(checked) : undefined);
+  const differs = evidence?.statement && !application && evidence.fingerprint !== card.fingerprint &&
+    evidence.statement !== statement;
   return {
-    id, kind, name, checked: card.checked,
-    statement, imports, ...(copy && { instead: { id: copy.id, imports: copy.imports ?? [] } }),
+    id, kind, name, checked: card.checked, statement, imports,
+    ...(copy && { instead: { id: copy.id, imports: copy.imports ?? [],
+      ...(statement !== copy.statement && { statement: copy.statement }) } }),
+    ...(related && { related }),
+    ...(evidence && { evidence: { id: evidence.id, statement: evidence.statement, sources: sources(evidence),
+      ...(application && { application }), ...(differs && { warning: "Premises or types differ." }) } }),
   };
 }
 
-export function result(hit: Hit, input: Query, copy?: Lemma) {
+export function result(hit: Hit, input: Query, resolved: Resolution) {
   const rename = input.name ? renamed(input.name) : undefined;
   const goal = hit.application ?? hit;
   const same = input.statement && goal.statement && normalizeQuery(input.statement) === normalizeQuery(goal.statement);
   const match = input.name ? "name" : same ? "same" : hit.match === "names" ? "uses" : "similar";
-  return { ...listing(hit, copy, hit.application), match, ...notice(rename) };
+  return { ...listing(resolved, hit.application), match, ...notice(rename) };
 }
 
-export function listing(card: Lemma, copy?: Lemma, use?: Answer) {
+export function listing(resolved: Resolution, use?: Answer) {
+  const { card } = resolved;
   const goal = use ?? card;
-  return { ...fields(card, copy), examples: "proof" in goal ? [example(goal)] : [],
+  return { ...fields(resolved), examples: "proof" in goal ? [example(goal)] : [],
     ...(card.statement === null && { sources: sources(card) }) };
 }
 
@@ -53,11 +63,12 @@ export function envelope({ version, rattle }: Release, results: ReturnType<typeo
   return { version, rattle, results };
 }
 
-export function detail({ version, rattle }: Release, card: Lemma, copy?: Lemma) {
-  const proofs = card.kind === "tactic" ? [card] : "applications" in card ? card.applications ?? [] : [];
+export function detail({ version, rattle }: Release, resolved: Resolution) {
+  const { card } = resolved;
+  const proofs = resolved.evidence ? [] : card.kind === "tactic" ? [card] : "applications" in card ? card.applications ?? [] : [];
   const exampleSources = proofs.map(proof => ({
     ...(proof.copiedFrom && { copiedFrom: proof.copiedFrom }), sources: sources(proof),
   }));
-  return { version, rattle, ...fields(card, copy), examples: proofs.map(example), exampleSources,
+  return { version, rattle, ...fields(resolved), examples: proofs.map(example), exampleSources,
     uses: card.names, sources: sources(card) };
 }

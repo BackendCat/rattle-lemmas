@@ -2140,16 +2140,7 @@
     "area": "Bool",
     "declaration": "native.Bool.eqb-eq-false_iff",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Bool",
-      "name": "eqb-eq-false_iff"
-    },
-    "imports": [
-      "from native.Bool use eqb-eq-false_iff"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from RattleGenerated.Prelude use eqb, false, ℕ, ◌≡◌\nfrom native.Bool use eqb-eq-false_iff\n\nprobe : (x c : ℕ) → (x ≡ c → ⊥) → eqb x c ≡ false\nprobe x c = (eqb-eq-false_iff x c).1"
   },
   {
     "id": "family.27",
@@ -2206,16 +2197,7 @@
     "area": "Bool",
     "declaration": "native.Bool.eqb-eq-true_iff",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Bool",
-      "name": "eqb-eq-true_iff"
-    },
-    "imports": [
-      "from native.Bool use eqb-eq-true_iff"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from RattleGenerated.Prelude use eqb, true, ℕ, ◌≡◌\nfrom native.Bool use eqb-eq-true_iff\n\nprobe : (a b : ℕ) → eqb a b ≡ true → a ≡ b\nprobe a b = (eqb-eq-true_iff a b).0"
   },
   {
     "id": "family.30",
@@ -2272,16 +2254,7 @@
     "area": "Bool",
     "declaration": "std.Bool.and-true",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "std.Bool",
-      "name": "and-true"
-    },
-    "imports": [
-      "from std.Bool use and-true"
-    ],
-    "mount": {
-      "std": "antt/lib"
-    }
+    "demonstration": "from std.Bool use ◌&&◌, Bool, true\nfrom std.Path use ◌≡◌\nfrom std.Bool use and-true\n\nprobe : (it : Bool) → (it && true) ≡ it\nprobe it = and-true it"
   },
   {
     "id": "family.41",
@@ -2330,17 +2303,7 @@
     "checked": false,
     "area": "Bool",
     "declaration": "std.Bool.and-false",
-    "kind": "rattle",
-    "publicRoute": {
-      "module": "std.Bool",
-      "name": "and-false"
-    },
-    "imports": [
-      "from std.Bool use and-false"
-    ],
-    "mount": {
-      "std": "antt/lib"
-    }
+    "kind": "rattle"
   },
   {
     "id": "family.43",
@@ -2390,16 +2353,7 @@
     "area": "Bool",
     "declaration": "std.Bool.and-eq-true_iff",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "std.Bool",
-      "name": "and-eq-true_iff"
-    },
-    "imports": [
-      "from std.Bool use and-eq-true_iff"
-    ],
-    "mount": {
-      "std": "antt/lib"
-    }
+    "demonstration": "from RattleGenerated.Prelude use ◌&&◌, Bool, true, ◌≡◌\nfrom std.Bool use and-eq-true_iff\n\nprobe : (a b : Bool) → a ≡ true → b ≡ true → (a && b) ≡ true\nprobe a b h k = (and-eq-true_iff a b).1 (h, k)"
   },
   {
     "id": "family.53",
@@ -2489,17 +2443,7 @@
     "checked": false,
     "area": "Bool",
     "declaration": "std.Bool.or-false",
-    "kind": "rattle",
-    "publicRoute": {
-      "module": "std.Bool",
-      "name": "or-false"
-    },
-    "imports": [
-      "from std.Bool use or-false"
-    ],
-    "mount": {
-      "std": "antt/lib"
-    }
+    "kind": "rattle"
   },
   {
     "id": "family.67",
@@ -2541,16 +2485,7 @@
     "area": "Bool",
     "declaration": "std.Bool.and_assoc",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "std.Bool",
-      "name": "and_assoc"
-    },
-    "imports": [
-      "from std.Bool use and_assoc"
-    ],
-    "mount": {
-      "std": "antt/lib"
-    }
+    "demonstration": "from RattleGenerated.Prelude use ◌&&◌, Bool, ◌≡◌\nfrom std.Bool use and_assoc\n\nprobe : (a b c : Bool) → ((a && b) && c) ≡ (a && (b && c))\nprobe a b c = and_assoc a b c"
   },
   {
     "id": "family.69",
@@ -2593,16 +2528,7 @@
     "area": "Bool",
     "declaration": "std.Bool.false≢true",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "std.Bool",
-      "name": "false≢true"
-    },
-    "imports": [
-      "from std.Bool use false≢true"
-    ],
-    "mount": {
-      "std": "antt/lib"
-    }
+    "demonstration": "from std.Bool use false, true\nfrom std.Path use ◌≡◌\nfrom std.Bool use false≢true\n\nprobe : false ≡ true → ⊥\nprobe = false≢true"
   },
   {
     "id": "family.75",
@@ -2646,16 +2572,7 @@
     "area": "Bool",
     "declaration": "native.Bool.ltb-eq-true_iff",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Bool",
-      "name": "ltb-eq-true_iff"
-    },
-    "imports": [
-      "from native.Bool use ltb-eq-true_iff"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌<◌, ℕ\nfrom native.Bool use ltb\nfrom std.Bool use true\nfrom std.Path use ◌≡◌\nfrom native.Bool use ltb-eq-true_iff\n\nprobe : {a b : ℕ} → ltb a b ≡ true → a < b\nprobe {a} {b} = (ltb-eq-true_iff a b).0"
   },
   {
     "id": "family.92",
@@ -2698,16 +2615,7 @@
     "area": "Bool",
     "declaration": "native.Bool.eqb-eq-true_iff",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Bool",
-      "name": "eqb-eq-true_iff"
-    },
-    "imports": [
-      "from native.Bool use eqb-eq-true_iff"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from RattleGenerated.Prelude use eqb, true, ℕ, ◌≡◌\nfrom native.Bool use eqb-eq-true_iff\n\nprobe : (x c : ℕ) → x ≡ c → eqb x c ≡ true\nprobe x c = (eqb-eq-true_iff x c).1"
   },
   {
     "id": "family.102",
@@ -2748,17 +2656,7 @@
     "checked": false,
     "area": "Bool",
     "declaration": "std.Bool.and_comm",
-    "kind": "rattle",
-    "publicRoute": {
-      "module": "std.Bool",
-      "name": "and_comm"
-    },
-    "imports": [
-      "from std.Bool use and_comm"
-    ],
-    "mount": {
-      "std": "antt/lib"
-    }
+    "kind": "rattle"
   },
   {
     "id": "family.113",
@@ -2793,17 +2691,7 @@
     "checked": false,
     "area": "Bool",
     "declaration": "std.Bool.or-true",
-    "kind": "rattle",
-    "publicRoute": {
-      "module": "std.Bool",
-      "name": "or-true"
-    },
-    "imports": [
-      "from std.Bool use or-true"
-    ],
-    "mount": {
-      "std": "antt/lib"
-    }
+    "kind": "rattle"
   },
   {
     "id": "family.120",
@@ -2840,16 +2728,7 @@
     "area": "Bool",
     "declaration": "native.Bool.eqb-eq-false_iff",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Bool",
-      "name": "eqb-eq-false_iff"
-    },
-    "imports": [
-      "from native.Bool use eqb-eq-false_iff"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from RattleGenerated.Prelude use eqb, false, ℕ, ◌≡◌, ◌≢◌\nfrom native.Bool use eqb-eq-false_iff\n\nprobe : (a b : ℕ) → eqb a b ≡ false → a ≢ b\nprobe a b = (eqb-eq-false_iff a b).0"
   },
   {
     "id": "family.122",
@@ -2953,16 +2832,7 @@
     "area": "Bool",
     "declaration": "native.Bool.ltb-eq-true_iff",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Bool",
-      "name": "ltb-eq-true_iff"
-    },
-    "imports": [
-      "from native.Bool use ltb-eq-true_iff"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌<◌, ℕ\nfrom native.Bool use ltb\nfrom std.Bool use true\nfrom std.Path use ◌≡◌\nfrom native.Bool use ltb-eq-true_iff\n\nprobe : {a b : ℕ} → a < b → ltb a b ≡ true\nprobe {a} {b} = (ltb-eq-true_iff a b).1"
   },
   {
     "id": "family.138",
@@ -2999,16 +2869,7 @@
     "area": "Bool",
     "declaration": "native.Bool.ltb-eq-false_iff",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Bool",
-      "name": "ltb-eq-false_iff"
-    },
-    "imports": [
-      "from native.Bool use ltb-eq-false_iff"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from std.Bool use false\nfrom native.Bool use ltb\nfrom Prim.Native.Nat use ℕ, ◌≤◌\nfrom std.Path use ◌≡◌\nfrom native.Bool use ltb-eq-false_iff\n\nprobe : {a b : ℕ} → b ≤ a → ltb a b ≡ false\nprobe {a} {b} = (ltb-eq-false_iff a b).1"
   },
   {
     "id": "family.147",
@@ -3045,16 +2906,7 @@
     "area": "Bool",
     "declaration": "native.Bool.leb-eq-true_iff",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Bool",
-      "name": "leb-eq-true_iff"
-    },
-    "imports": [
-      "from native.Bool use leb-eq-true_iff"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from RattleGenerated.Prelude use leb, true, ℕ, ◌≡◌, ◌≤◌\nfrom native.Bool use leb-eq-true_iff\n\nprobe : (x y : ℕ) → leb x y ≡ true → x ≤ y\nprobe x y = (leb-eq-true_iff x y).0"
   },
   {
     "id": "family.148",
@@ -3091,16 +2943,7 @@
     "area": "Bool",
     "declaration": "native.Bool.leb-eq-true_iff",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Bool",
-      "name": "leb-eq-true_iff"
-    },
-    "imports": [
-      "from native.Bool use leb-eq-true_iff"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from RattleGenerated.Prelude use leb, true, ℕ, ◌≡◌, ◌≤◌\nfrom native.Bool use leb-eq-true_iff\n\nprobe : (x y : ℕ) → x ≤ y → leb x y ≡ true\nprobe x y = (leb-eq-true_iff x y).1"
   },
   {
     "id": "tactic.either",

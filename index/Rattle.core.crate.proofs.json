@@ -82543,7 +82543,8 @@
     "area": "Rattle.core.crate.proofs",
     "declaration": "Rattle.core.crate.proofs.Traits.InBulk.front_of_front",
     "kind": "rattle-private",
-    "library": "rattle_lemmas.List.take-take_of_le"
+    "library": "rattle_lemmas.List.take-take_of_le",
+    "demonstration": "from std.List use List\nfrom native.List use take\nfrom Prim.Native.Nat use ℕ, ◌≤◌\nfrom std.Path use ◌≡◌\nfrom rattle_lemmas.List use take-take_of_le\n\nprobe : (m n : ℕ) (l : List ℕ) → m ≤ n → take m (take n l) ≡ take m l\nprobe m n l = take-take_of_le m n l"
   },
   {
     "id": "family.90",
@@ -82588,7 +82589,8 @@
     "area": "Rattle.core.crate.proofs",
     "declaration": "Rattle.core.crate.proofs.Numbers.Simd.Floats.at_map",
     "kind": "rattle-private",
-    "library": "rattle_lemmas.Elem.get_elem?-map"
+    "library": "rattle_lemmas.Elem.get_elem?-map",
+    "demonstration": "from std.List use List, map\nfrom native.List use get_elem?\nfrom std.Option use some\nfrom Prim.Native.Nat use ℕ\nfrom std.Path use ◌≡◌\nfrom rattle_lemmas.Elem use get_elem?-map\n\nprobe : {A B : Type 0} → (f : A → B) → (xs : List A) → (i : ℕ) → (a : A) → (get_elem? xs i ≡ some a) → get_elem? (map f xs) i ≡ some (f a)\nprobe f xs i a = get_elem?-map f xs i a"
   },
   {
     "id": "family.103",
@@ -82635,7 +82637,8 @@
     "area": "Rattle.core.crate.proofs",
     "declaration": "Rattle.core.crate.proofs.Numbers.Simd.Moves.in_second",
     "kind": "rattle-private",
-    "library": "rattle_lemmas.Elem.get_elem?-append_right"
+    "library": "rattle_lemmas.Elem.get_elem?-append_right",
+    "demonstration": "from std.List use ◌++◌, List\nfrom Prim.Native.Nat use ◌-◌, ℕ, ◌≤◌\nfrom native.List use get_elem?, length\nfrom std.Path use ◌≡◌\nfrom rattle_lemmas.Elem use get_elem?-append_right\n\nprobe : {A : Type 0} → (xs ys : List A) → (i : ℕ) → (length xs ≤ i) → get_elem? (xs ++ ys) i ≡ get_elem? ys (i - length xs)\nprobe xs ys i = get_elem?-append_right xs ys i"
   },
   {
     "id": "family.111",
@@ -82828,7 +82831,8 @@
     "area": "Rattle.core.crate.proofs",
     "declaration": "Rattle.core.crate.proofs.Values.Bits.fewer_zeros",
     "kind": "rattle-private",
-    "library": "rattle_lemmas.Bits.mod-two-pow_of_le"
+    "library": "rattle_lemmas.Bits.mod-two-pow_of_le",
+    "demonstration": "from Prim.Native.Nat use ◌%◌, ◌^◌, ℕ, ◌≤◌\nfrom RattleGenerated.Prelude use ◌≡◌\nfrom rattle_lemmas.Bits use mod-two-pow_of_le\n\nprobe : (x m n : ℕ) → m ≤ n → x % 2 ^ n ≡ 0 → x % 2 ^ m ≡ 0\nprobe x m n = mod-two-pow_of_le m n x"
   },
   {
     "id": "family.194",

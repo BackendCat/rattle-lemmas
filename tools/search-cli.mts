@@ -36,12 +36,18 @@ ${Object.entries(flags).map(([name, text]) => "  " + name + " " + text).join("\n
 Exit codes: ${exits.map((text, code) => code + " " + text).join(", ")}`;
 
 function format(item: ReturnType<typeof fields> & { examples: string[]; renamedFrom?: string }) {
-  const { id, kind, checked, statement, imports, examples, instead } = item;
+  const { id, kind, checked, statement, imports, examples, instead, evidence, related } = item;
   const note = checked ? ", checked" : kind === "rattle" ? ", import" : ", no public import";
   return [...(item.renamedFrom ? [item.renamedFrom + " was renamed to " + id + "."] : []),
-    id + "   " + kind + note, "  " + (statement ?? "See the source for the statement."),
-    ...(!examples.length ? imports.map(line => "  " + line) : examples.map(text => "\n" + text)),
-    ...(instead ? ["  Use " + instead.id + " instead.", ...(instead.id.startsWith("tactic.") ? [] : instead.imports).map(line => "  " + line)] : [])].join("\n");
+    id + "   " + kind + note,
+    ...(kind === "tactic" && examples.length ? [] : ["  " + (statement ?? "See the source for the statement.")]),
+    ...(evidence?.application ? [] : examples.length ? examples.map(text => "\n" + text) : imports.map(line => "  " + line)),
+    ...(instead ? ["  Use " + instead.id + " instead.", ...(instead.statement ? ["  " + instead.statement] : []),
+      ...(instead.id.startsWith("tactic.") ? [] : instead.imports.map(line => "  " + line))] : []),
+    ...(related ? ["  Related proof: " + related] : []),
+    ...(evidence ? ["  Evidence from " + evidence.id + (evidence.warning ? ". " + evidence.warning : ""),
+      ...(evidence.application ? ["  Checked application\n" + evidence.application] :
+        evidence.statement === statement ? [] : ["  " + (evidence.statement ?? "See the witness source.")])] : [])].join("\n");
 }
 
 function invalid(message: string, usage = false) {
@@ -93,6 +99,7 @@ export async function main([command, ...args]: string[]) {
     if (item.steps.length) console.log("\n" + item.steps.join("\n") + "\nMerge into antt-project.json\n" + JSON.stringify(item.project, null, 2));
     const link = (s: typeof item.sources[number]) => `https://github.com/${s.repo}/blob/${s.commit}/${s.path}#L${s.line}`;
     if (item.sources.length) console.log(link(item.sources[0]));
+    if (item.evidence?.sources.length) console.log("Witness " + link(item.evidence.sources[0]));
     for (const [i, credit] of item.exampleSources.entries()) {
       if (credit.copiedFrom && item.kind !== "tactic") {
         console.log("Example " + (i + 1) + " from " + credit.copiedFrom + " " + link(credit.sources[0]));
@@ -116,6 +123,6 @@ export async function main([command, ...args]: string[]) {
     if (absent.length) console.log("None of these statements contains " + absent.map(word => JSON.stringify(word)).join(" or ") + ".\n");
   }
   console.log(results.map(format).join("\n\n"));
-  console.log("\nProject settings: " + shell("rattle-lemmas", "show", "--", results[0].id));
+  console.log("\nProject settings: " + shell("rattle-lemmas", "show", "--", results[0].evidence?.id ?? results[0].id));
   console.log("Compare the premises with your goal, then run antt check.");
 }

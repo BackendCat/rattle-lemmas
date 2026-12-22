@@ -17460,16 +17460,7 @@
     "area": "Nat",
     "declaration": "native.Nat.mul-le-mul_right",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Nat",
-      "name": "mul-le-mul_right"
-    },
-    "imports": [
-      "from native.Nat use mul-le-mul_right"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌*◌, ℕ, ◌≤◌\nfrom native.Nat use mul-le-mul_right\n\nprobe : (a b k : ℕ) → a ≤ b → a * k ≤ b * k\nprobe a b k = mul-le-mul_right k"
   },
   {
     "id": "family.107",
@@ -17511,16 +17502,7 @@
     "area": "Nat",
     "declaration": "native.Nat.mul-le-mul_left",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Nat",
-      "name": "mul-le-mul_left"
-    },
-    "imports": [
-      "from native.Nat use mul-le-mul_left"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌*◌, ℕ, ◌≤◌\nfrom native.Nat use mul-le-mul_left\n\nprobe : (k a b : ℕ) → a ≤ b → k * a ≤ k * b\nprobe k a b = mul-le-mul_left k"
   },
   {
     "id": "family.115",
@@ -17555,16 +17537,7 @@
     "area": "Nat",
     "declaration": "native.Nat.mul-le-mul",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Nat",
-      "name": "mul-le-mul"
-    },
-    "imports": [
-      "from native.Nat use mul-le-mul"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌*◌, ℕ, ◌≤◌\nfrom native.Nat use mul-le-mul\n\nprobe : (a b c d : ℕ) → a ≤ c → b ≤ d → a * b ≤ c * d\nprobe a b c d = mul-le-mul"
   },
   {
     "id": "family.116",
@@ -17734,16 +17707,7 @@
     "area": "Nat",
     "declaration": "native.Nat.add-sub_of_le",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Nat",
-      "name": "add-sub_of_le"
-    },
-    "imports": [
-      "from native.Nat use add-sub_of_le"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌+◌, ◌-◌, ℕ, ◌≤◌\nfrom std.Path use ◌≡◌\nfrom native.Nat use add-sub_of_le\n\nprobe : (used limit : ℕ) → used ≤ limit → used + (limit - used) ≡ limit\nprobe used limit = add-sub_of_le"
   },
   {
     "id": "family.141",
@@ -17886,16 +17850,7 @@
     "area": "Nat",
     "declaration": "native.Nat.mod-eq_of_lt",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Nat",
-      "name": "mod-eq_of_lt"
-    },
-    "imports": [
-      "from native.Nat use mod-eq_of_lt"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌%◌, ◌<◌, ℕ\nfrom std.Path use ◌≡◌\nfrom native.Nat use mod-eq_of_lt\n\nprobe : (r m : ℕ) → r < m → r % m ≡ r\nprobe r m = mod-eq_of_lt"
   },
   {
     "id": "family.170",
@@ -18073,16 +18028,7 @@
     "area": "Nat",
     "declaration": "native.Nat.mul-mul-mul_comm",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Nat",
-      "name": "mul-mul-mul_comm"
-    },
-    "imports": [
-      "from native.Nat use mul-mul-mul_comm"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌*◌, ℕ\nfrom std.Path use ◌≡◌\nfrom native.Nat use mul-mul-mul_comm\n\nprobe : (c1 a c2 q : ℕ) → (c1 * a) * (c2 * q) ≡ (c1 * c2) * (a * q)\nprobe a b c d = mul-mul-mul_comm a b c d"
   },
   {
     "id": "family.201",
@@ -18151,16 +18097,7 @@
     "area": "Nat",
     "declaration": "native.Nat.mul_assoc",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Nat",
-      "name": "mul_assoc"
-    },
-    "imports": [
-      "from native.Nat use mul_assoc"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌*◌, ℕ\nfrom std.Path use ◌≡◌\nfrom native.Nat use mul_assoc\n\nprobe : (a b c : ℕ) → (a * b) * c ≡ a * (b * c)\nprobe a b c = mul_assoc a b c"
   },
   {
     "id": "harvest.08ba1ec55ecccc02c5e5c1e1f4543487ba230c17bc195c1f13fbf0dccef43e21",

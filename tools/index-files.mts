@@ -1,8 +1,9 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Answer, Family, Lemma, Registry, Upstream } from "./card.ts";
+import type { Answer, Family, Lemma, Recipe, Registry, Upstream } from "./card.ts";
 import type { indexUpstream } from "./index-upstream.mts";
-import { root, upstream } from "./paths.mts";
+import { example } from "./output.mts";
+import { readJson, root, upstream } from "./paths.mts";
 
 function code(value: string): string {
   return "\x60" + value.replaceAll("|", "\\|") + "\x60";
@@ -43,7 +44,8 @@ function markdown(areas: [string, Lemma[]][]): string {
       for (const item of [card, ...applications]) {
         const steps = "proof" in item ? [...item.imports, ...(item.unfold ? ["unfolding " + item.unfold] : []), item.proof]
           : item.imports ?? [];
-        const route = steps.map(code).join("<br>") || "-";
+        const target = "witness" in item && (item.library ?? ("declaration" in item && item.declaration));
+        const route = target ? "Evidence for " + code(target) : steps.map(code).join("<br>") || "-";
         const statement = item.statement ? code(item.statement) : "Link only";
         lines.push("| " + [sourceLink(item), item.kind, route, statement, item.also_proved_by].join(" | ") + " |");
       }
@@ -66,9 +68,19 @@ export function writeIndex(declarations: Upstream[], projects: ReturnType<typeof
     if (!target?.imports) throw new Error("Missing declaration " + answer.target);
     (target.applications ??= []).push(answer);
   }
+  // These specializations accompany evidence only. They are checked in the
+  // installed consumer project and do not enter the ranked goal corpus.
+  const recipes = readJson<Record<string, Recipe>>(join(root, "data/family-applications.json"));
+  for (const [id, recipe] of Object.entries(recipes)) {
+    const family = families.find(f => f.id === id);
+    const target = family && targets.get(family.library ?? ("declaration" in family ? family.declaration : ""));
+    if (!target?.imports || !family?.statement) throw new Error("Missing family application target " + id);
+    family.demonstration = example({ ...recipe, imports: [...recipe.imports, ...target.imports],
+      statement: family.statement, proof: recipe.proof.replace("@", target.publicRoute.name) });
+  }
   const exercised = new Set(answers.flatMap(answer =>
     answer.checked ? answer.imports : []));
-  for (const card of cards) {
+  for (const card of declarations) {
     if (card.kind === "rattle" && exercised.has(card.imports[0])) card.checked = true;
   }
   const areas = groupByArea(cards);

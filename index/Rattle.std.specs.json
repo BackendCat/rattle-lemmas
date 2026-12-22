@@ -7484,17 +7484,7 @@
     "checked": false,
     "area": "Rattle.std.specs",
     "declaration": "Rattle.std.specs.System.Lemmas.Net.true_or_false",
-    "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.std.specs.System.Lemmas.Net",
-      "name": "true_or_false"
-    },
-    "imports": [
-      "from Rattle.std.specs.System.Lemmas.Net use true_or_false"
-    ],
-    "mount": {
-      "Rattle.std.specs": "rattle/library/std/specs"
-    }
+    "kind": "rattle"
   },
   {
     "id": "family.37",
@@ -7554,16 +7544,7 @@
     "area": "Rattle.std.specs",
     "declaration": "Rattle.std.specs.Lemmas.Hashed.by_option",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.std.specs.Lemmas.Hashed",
-      "name": "by_option"
-    },
-    "imports": [
-      "from Rattle.std.specs.Lemmas.Hashed use by_option"
-    ],
-    "mount": {
-      "Rattle.std.specs": "rattle/library/std/specs"
-    }
+    "demonstration": "from RattleGenerated.Prelude use None, Option, Some, ℕ, ◌≡◌, ◌⊎◌\nfrom Rattle.std.specs.Lemmas.Hashed use by_option\n\nprobe : (o : Option ℕ) → (o ≡ None) ⊎ ((j : ℕ) × (o ≡ Some j))\nprobe o = by_option o"
   },
   {
     "id": "family.54",
@@ -7616,15 +7597,6 @@
     "area": "Rattle.std.specs",
     "declaration": "Rattle.std.specs.Lemmas.Streams.has_first",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.std.specs.Lemmas.Streams",
-      "name": "has_first"
-    },
-    "imports": [
-      "from Rattle.std.specs.Lemmas.Streams use has_first"
-    ],
-    "mount": {
-      "Rattle.std.specs": "rattle/library/std/specs"
-    }
+    "demonstration": "from std.List use List, ◌∷◌\nfrom native.List use drop, get_elem?\nfrom std.Option use some\nfrom Prim.Native.Nat use ℕ\nfrom std.Path use ◌≡◌\nfrom Rattle.std.specs.Lemmas.Streams use has_first\n\nprobe : (xs : List ℕ) → (v : ℕ) → get_elem? xs 0 ≡ some v → xs ≡ v ∷ drop 1 xs\nprobe xs v = has_first xs v"
   }
 ]

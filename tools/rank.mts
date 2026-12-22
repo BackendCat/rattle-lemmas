@@ -1,6 +1,6 @@
 import { shell } from "./shell.mts";
 import { renamed } from "./renames.mts";
-import type { Application, Lemma, Registry } from "./card.ts";
+import type { Application, Family, Lemma, Registry } from "./card.ts";
 import { fingerprintInput, tokens } from "./syntax.mts";
 import { result, type Release } from "./output.mts";
 import { lookupKeys } from "./input.mts";
@@ -170,6 +170,31 @@ export function createSubstituteLookup(cards: Lemma[]) {
   };
 }
 
+export interface Resolution {
+  card: Lemma;
+  evidence?: Family;
+  copy?: Lemma;
+  related?: string;
+}
+
+export function createResolver(cards: Lemma[]) {
+  const byId = new Map(cards.map(c => [c.id, c]));
+  const substitute = createSubstituteLookup(cards);
+  return (row: Lemma): Resolution => {
+    if ("witness" in row) {
+      const target = row.library ?? ("declaration" in row && row.declaration);
+      if (target) {
+        const card = byId.get(target);
+        if (!card) throw new Error("Missing declaration " + target);
+        const copy = card.kind === "rattle-private" ? substitute(row) : undefined;
+        const related = !copy ? substitute(card)?.id : undefined;
+        return { card, evidence: row, copy, related };
+      }
+    }
+    return { card: row, copy: substitute(row) };
+  };
+}
+
 // One insertion, deletion, replacement or adjacent transposition.
 function near(a: string, b: string) {
   if (Math.abs(a.length - b.length) > 1) return false;
@@ -283,10 +308,10 @@ export function createQuery(cards: Lemma[], sha256: Sha256) {
 
 export function createSearch(cards: Lemma[], sha256: Sha256, release: Release) {
   const search = ranker(cards, sha256);
-  const substitute = createSubstituteLookup(cards);
+  const resolve = createResolver(cards);
   return (input: Query) => {
     const { cards, message } = search(input);
-    const results = cards.map(hit => result(hit, input, substitute(hit)));
+    const results = cards.map(hit => result(hit, input, resolve(hit)));
     return searchOutput(release, input, results, message);
   };
 }

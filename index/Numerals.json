@@ -1142,15 +1142,6 @@
     "area": "Numerals",
     "declaration": "native.Numerals.add-one-le",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.Numerals",
-      "name": "add-one-le"
-    },
-    "imports": [
-      "from native.Numerals use add-one-le"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌+◌, ◌<◌, ℕ, ◌≤◌\nfrom native.Numerals use add-one-le\n\nprobe : (used cap : ℕ) → used < cap → used + 1 ≤ cap\nprobe used cap = add-one-le"
   }
 ]

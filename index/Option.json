@@ -961,16 +961,7 @@
     "area": "Option",
     "declaration": "std.Option.some-injective",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "std.Option",
-      "name": "some-injective"
-    },
-    "imports": [
-      "from std.Option use some-injective"
-    ],
-    "mount": {
-      "std": "antt/lib"
-    }
+    "demonstration": "from std.Option use some as Some\nfrom std.Path use ◌≡◌\nfrom std.Option use some-injective\n\nprobe : {A : Type 0} (a b : A) → Some a ≡ Some b → a ≡ b\nprobe a b = some-injective a b"
   },
   {
     "id": "family.20",
@@ -1034,15 +1025,6 @@
     "area": "Option",
     "declaration": "std.Option.none-ne-some",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "std.Option",
-      "name": "none-ne-some"
-    },
-    "imports": [
-      "from std.Option use none-ne-some"
-    ],
-    "mount": {
-      "std": "antt/lib"
-    }
+    "demonstration": "from std.Option use none as None, some as Some\nfrom std.Path use ◌≡◌\nfrom std.Option use none-ne-some\n\nprobe : {A : Type 0} {x : A} → None ≡ Some x → ⊥\nprobe = none-ne-some _"
   }
 ]

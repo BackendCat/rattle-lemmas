@@ -34260,7 +34260,8 @@
     "area": "Rattle.std.crate.proofs",
     "declaration": "Rattle.std.crate.proofs.Collections.Deque.Lists.at_dropped",
     "kind": "rattle-private",
-    "library": "rattle_lemmas.Elem.get_elem?-drop"
+    "library": "rattle_lemmas.Elem.get_elem?-drop",
+    "demonstration": "from Prim.Native.Nat use ◌+◌, ℕ\nfrom std.List use List\nfrom native.List use drop, get_elem?\nfrom std.Path use ◌≡◌\nfrom rattle_lemmas.Elem use get_elem?-drop\n\nprobe : {A : Type 0} → (n : ℕ) → (xs : List A) → (i : ℕ) → get_elem? (drop n xs) i ≡ get_elem? xs (n + i)\nprobe n xs i = get_elem?-drop xs n i"
   },
   {
     "id": "family.31",
@@ -34486,7 +34487,8 @@
     "area": "Rattle.std.crate.proofs",
     "declaration": "Rattle.std.crate.proofs.Collections.Linked.Nodes.same_lists",
     "kind": "rattle-private",
-    "library": "rattle_lemmas.Elem.ext_get_elem?_of_length"
+    "library": "rattle_lemmas.Elem.ext_get_elem?_of_length",
+    "demonstration": "from Prim.Native.Nat use ◌<◌, ℕ\nfrom std.List use List\nfrom native.List use get_elem?, length\nfrom std.Path use ◌≡◌\nfrom rattle_lemmas.Elem use ext_get_elem?_of_length\n\nprobe : {A : Type 0} → (xs ys : List A) → length xs ≡ length ys → ((i : ℕ) → i < length xs → get_elem? xs i ≡ get_elem? ys i) → xs ≡ ys\nprobe xs ys = ext_get_elem?_of_length"
   },
   {
     "id": "family.52",
@@ -34672,7 +34674,8 @@
     "area": "Rattle.std.crate.proofs",
     "declaration": "Rattle.std.crate.proofs.System.Net.Addresses.joined_again",
     "kind": "rattle-private",
-    "library": "rattle_lemmas.Endian.of_little_endian-little_endian"
+    "library": "rattle_lemmas.Endian.of_little_endian-little_endian",
+    "demonstration": "from Prim.Native.Nat use ◌<◌, ◌^◌, ℕ\nfrom Rattle.core.specs.Numbers.Bits use little_endian, of_little_endian\nfrom std.Path use ◌≡◌\nfrom rattle_lemmas.Endian use of_little_endian-little_endian\n\nprobe : (n : ℕ) → n < 2 ^ 64 → of_little_endian (little_endian 8 n) ≡ n\nprobe n = of_little_endian-little_endian 8 n"
   },
   {
     "id": "family.163",
@@ -34711,7 +34714,8 @@
     "area": "Rattle.std.crate.proofs",
     "declaration": "Rattle.std.crate.proofs.Collections.Deque.Editing.after_set",
     "kind": "rattle-private",
-    "library": "rattle_lemmas.Elem.drop-suc-set"
+    "library": "rattle_lemmas.Elem.drop-suc-set",
+    "demonstration": "from Prim.Native.Nat use ◌+◌, ℕ\nfrom RattleGenerated.Prelude use Bool, List, ◌≡◌\nfrom native.List use drop, set\nfrom rattle_lemmas.Elem use drop-suc-set\n\nprobe : (i : ℕ) (l : List Bool) (v : Bool) → drop (i + 1) (set l i v) ≡ drop (i + 1) l\nprobe i l v = drop-suc-set l i v"
   },
   {
     "id": "family.173",

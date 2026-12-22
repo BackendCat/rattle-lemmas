@@ -106,9 +106,9 @@ test("promotion redirects the original unresolved id and retains its sources", a
     return CallToolResultSchema.parse(await client.callTool({ name, arguments: { ...args } })).structuredContent!;
   }
   const guide = await call("show_lemma", { id: original.id });
-  assert.deepEqual(guide.instead, { id: promoted.id, imports: promoted.imports });
-  assert.equal(guide.id, original.id);
-  assert.deepEqual(guide.sources, sources);
+  assert.equal(guide.id, promoted.id);
+  assert.deepEqual(guide.imports, promoted.imports);
+  assert.deepEqual(guide.evidence, { id: original.id, statement: original.statement, sources });
   const hits = await call("find_lemma", { query: original.statement, as: "goal" });
   assert.ok(Array.isArray(hits.results));
   assert.deepEqual(hits.results.map(c => c.id), [promoted.id]);

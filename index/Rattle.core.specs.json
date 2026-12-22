@@ -36457,16 +36457,7 @@
     "area": "Rattle.core.specs",
     "declaration": "Rattle.core.specs.Lemmas.Unsafe.Elements.is_nil",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
-      "name": "is_nil"
-    },
-    "imports": [
-      "from Rattle.core.specs.Lemmas.Unsafe.Elements use is_nil"
-    ],
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌<◌\nfrom std.List use List, []\nfrom native.List use length\nfrom std.Path use ◌≡◌\nfrom Rattle.core.specs.Lemmas.Unsafe.Elements use is_nil\n\nprobe : {A : Type 0} → (xs : List A) → length xs < 1 → xs ≡ []\nprobe xs h = is_nil xs (omega)"
   },
   {
     "id": "family.8",
@@ -36551,17 +36542,7 @@
     "checked": false,
     "area": "Rattle.core.specs",
     "declaration": "Rattle.core.specs.Lemmas.Traits.Hash.both",
-    "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Traits.Hash",
-      "name": "both"
-    },
-    "imports": [
-      "from Rattle.core.specs.Lemmas.Traits.Hash use both"
-    ],
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    "kind": "rattle"
   },
   {
     "id": "family.9",
@@ -36645,20 +36626,11 @@
     "also_proved_by": 9,
     "name": "family.9",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "Rattle.core.specs",
     "declaration": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_bound",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
-      "name": "at_bound"
-    },
-    "imports": [
-      "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_bound"
-    ],
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    "demonstration": "from RattleGenerated.Prelude use ◌<◌, List, Some, length, ℕ, ◌≡◌\nfrom native.List use get_elem?\nfrom Rattle.core.specs.Lemmas.Unsafe.Elements use at_bound\n\nprobe : (bytes : List ℕ) (i x : ℕ) → get_elem? bytes i ≡ Some x → i < length bytes\nprobe bytes i x = at_bound bytes i"
   },
   {
     "id": "family.13",
@@ -36734,16 +36706,7 @@
     "area": "Rattle.core.specs",
     "declaration": "Rattle.core.specs.Lemmas.Unsafe.Elements.take_written",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
-      "name": "take_written"
-    },
-    "imports": [
-      "from Rattle.core.specs.Lemmas.Unsafe.Elements use take_written"
-    ],
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌+◌, ◌<◌, ℕ\nfrom std.List use ◌++◌, [], ◌∷◌\nfrom RattleGenerated.Prelude use List, ◌≡◌\nfrom native.List use length, set, take\nfrom native.Numerals use unary_clauses\nfrom Rattle.core.specs.Lemmas.Unsafe.Elements use take_written\n\nprobe : {A : Type 0} → (xs : List A) → (i : ℕ) → (v : A) → i < length xs → take (i + 1) (set xs i v) ≡ take i xs ++ [ v ]\nprobe xs i v = simp unary_clauses (take_written xs i v)"
   },
   {
     "id": "family.15",
@@ -36816,16 +36779,7 @@
     "area": "Rattle.core.specs",
     "declaration": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_set_other",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
-      "name": "at_set_other"
-    },
-    "imports": [
-      "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_set_other"
-    ],
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    "demonstration": "from std.List use List\nfrom native.List use get_elem?, set\nfrom Prim.Native.Nat use ℕ\nfrom std.Path use ◌≡◌, sym\nfrom Rattle.core.specs.Lemmas.Unsafe.Elements use at_set_other\n\nprobe : (xs : List ℕ) (i j v : ℕ) → (i ≡ j → ⊥) → get_elem? (set xs i v) j ≡ get_elem? xs j\nprobe xs i j v h = at_set_other xs i j v (λ eq. h (sym eq))"
   },
   {
     "id": "family.17",
@@ -36895,17 +36849,7 @@
     "checked": false,
     "area": "Rattle.core.specs",
     "declaration": "Rattle.core.specs.Derive.Drops.earlier",
-    "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Derive.Drops",
-      "name": "earlier"
-    },
-    "imports": [
-      "from Rattle.core.specs.Derive.Drops {𝓁} use earlier"
-    ],
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    "kind": "rattle"
   },
   {
     "id": "family.18",
@@ -36975,17 +36919,7 @@
     "checked": false,
     "area": "Rattle.core.specs",
     "declaration": "Rattle.core.specs.Derive.Drops.latest",
-    "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Derive.Drops",
-      "name": "latest"
-    },
-    "imports": [
-      "from Rattle.core.specs.Derive.Drops {𝓁} use latest"
-    ],
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    "kind": "rattle"
   },
   {
     "id": "family.21",
@@ -37050,20 +36984,11 @@
     "also_proved_by": 6,
     "name": "family.21",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "Rattle.core.specs",
     "declaration": "Rattle.core.specs.Lemmas.Unsafe.Elements.take_at",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
-      "name": "take_at"
-    },
-    "imports": [
-      "from Rattle.core.specs.Lemmas.Unsafe.Elements use take_at"
-    ],
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    "demonstration": "from std.List use ◌++◌, List, ◌∷◌, []\nfrom native.List use get_elem?, take\nfrom std.Option use some\nfrom Prim.Native.Nat use suc, ℕ\nfrom std.Path use ◌≡◌, sym\nfrom Rattle.core.specs.Lemmas.Unsafe.Elements use take_at\n\nprobe : (xs : List ℕ) (k : ℕ) (v : ℕ) → get_elem? xs k ≡ some v → take k xs ++ (v ∷ []) ≡ take (suc k) xs\nprobe xs k v h = sym (take_at xs k h)"
   },
   {
     "id": "family.24",
@@ -37131,16 +37056,7 @@
     "area": "Rattle.core.specs",
     "declaration": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_set_same",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
-      "name": "at_set_same"
-    },
-    "imports": [
-      "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_set_same"
-    ],
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌<◌, ℕ\nfrom std.List use List\nfrom native.List use get_elem?, length, set\nfrom std.Option use some\nfrom std.Path use ◌≡◌\nfrom Rattle.core.specs.Lemmas.Unsafe.Elements use at_set_same\n\nprobe : (xs : List ℕ) (i v : ℕ) → i < length xs → get_elem? (set xs i v) i ≡ some v\nprobe xs k v = at_set_same xs k v"
   },
   {
     "id": "family.26",
@@ -37208,16 +37124,7 @@
     "area": "Rattle.core.specs",
     "declaration": "Rattle.core.specs.Lemmas.Unsafe.Elements.drop_at",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
-      "name": "drop_at"
-    },
-    "imports": [
-      "from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_at"
-    ],
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌+◌, ℕ\nfrom std.List use List, ◌∷◌\nfrom native.List use drop, get_elem?\nfrom std.Option use some\nfrom std.Path use ◌≡◌\nfrom native.Numerals use unary_clauses\nfrom Rattle.core.specs.Lemmas.Unsafe.Elements use drop_at\n\nprobe : {A : Type 0} → (xs : List A) → (i : ℕ) → (v : A) → get_elem? xs i ≡ some v → drop i xs ≡ v ∷ drop (i + 1) xs\nprobe xs i v = simp unary_clauses (drop_at xs i)"
   },
   {
     "id": "family.28",
@@ -37278,16 +37185,7 @@
     "area": "Rattle.core.specs",
     "declaration": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_end",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
-      "name": "at_end"
-    },
-    "imports": [
-      "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_end"
-    ],
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    "demonstration": "from std.List use ◌++◌, List, ◌∷◌, []\nfrom native.List use get_elem?, length\nfrom std.Option use some\nfrom Prim.Native.Nat use ℕ\nfrom std.Path use ◌≡◌\nfrom Rattle.core.specs.Lemmas.Unsafe.Elements use at_end\n\nprobe : (xs : List ℕ) (v : ℕ) → get_elem? (xs ++ (v ∷ [])) (length xs) ≡ some v\nprobe xs v = at_end xs v"
   },
   {
     "id": "family.38",
@@ -37343,20 +37241,11 @@
     "also_proved_by": 5,
     "name": "family.38",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "Rattle.core.specs",
     "declaration": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_front",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
-      "name": "at_front"
-    },
-    "imports": [
-      "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_front"
-    ],
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    "demonstration": "from std.List use ◌++◌, List\nfrom Prim.Native.Nat use ◌<◌, ℕ\nfrom native.List use get_elem?, length\nfrom std.Path use ◌≡◌\nfrom Rattle.core.specs.Lemmas.Unsafe.Elements use at_front\n\nprobe : {A : Type 0} → (xs ys : List A) → (i : ℕ) → (i < length xs) → get_elem? (xs ++ ys) i ≡ get_elem? xs i\nprobe xs ys i = at_front xs ys i"
   },
   {
     "id": "family.40",
@@ -37413,20 +37302,11 @@
     "also_proved_by": 5,
     "name": "family.40",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "Rattle.core.specs",
     "declaration": "Rattle.core.specs.Lemmas.Unsafe.Elements.has_some",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
-      "name": "has_some"
-    },
-    "imports": [
-      "from Rattle.core.specs.Lemmas.Unsafe.Elements use has_some"
-    ],
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    "demonstration": "from RattleGenerated.Prelude use ◌<◌, List, Some, length, ℕ, ◌≡◌\nfrom native.List use get_elem?\nfrom Rattle.core.specs.Lemmas.Unsafe.Elements use has_some\n\nprobe : (l : List ℕ) (i : ℕ) → i < length l → (x : ℕ) × (get_elem? l i ≡ Some x)\nprobe xs i = has_some xs i"
   },
   {
     "id": "family.63",
@@ -37474,20 +37354,11 @@
     "also_proved_by": 4,
     "name": "family.63",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "Rattle.core.specs",
     "declaration": "Rattle.core.specs.Lemmas.Unsafe.Elements.at_take",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
-      "name": "at_take"
-    },
-    "imports": [
-      "from Rattle.core.specs.Lemmas.Unsafe.Elements use at_take"
-    ],
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌<◌, ℕ\nfrom std.List use List\nfrom native.List use get_elem?, take\nfrom std.Path use ◌≡◌\nfrom Rattle.core.specs.Lemmas.Unsafe.Elements use at_take\n\nprobe : {A : Type 0} → (n : ℕ) → (xs : List A) → (i : ℕ) → (i < n) → get_elem? (take n xs) i ≡ get_elem? xs i\nprobe n xs i = at_take xs n i"
   },
   {
     "id": "family.64",
@@ -37537,16 +37408,7 @@
     "area": "Rattle.core.specs",
     "declaration": "Rattle.core.specs.Lemmas.Unsafe.Elements.same_or_not",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Unsafe.Elements",
-      "name": "same_or_not"
-    },
-    "imports": [
-      "from Rattle.core.specs.Lemmas.Unsafe.Elements use same_or_not"
-    ],
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    "demonstration": "from Prim.Native.Nat use ℕ\nfrom std.Path use ◌≡◌\nfrom std.Logic use ◌⊎◌\nfrom Rattle.core.specs.Lemmas.Unsafe.Elements use same_or_not\n\nprobe : (a b : ℕ) → (a ≡ b) ⊎ (a ≡ b → ⊥)\nprobe a b = same_or_not a b"
   },
   {
     "id": "family.76",
@@ -37589,7 +37451,8 @@
     "area": "Rattle.core.specs",
     "declaration": "Rattle.core.specs.Lemmas.Numbers.Integers.Unsigned.mod-pow-mod",
     "kind": "rattle-private",
-    "library": "rattle_lemmas.Nat.mod-pow-mod"
+    "library": "rattle_lemmas.Nat.mod-pow-mod",
+    "demonstration": "from Prim.Native.Nat use ◌%◌, ◌^◌, ℕ\nfrom std.Path use ◌≡◌\nfrom rattle_lemmas.Nat use mod-pow-mod\n\nprobe : (base n modulus : ℕ) → (base % modulus) ^ n % modulus ≡ base ^ n % modulus\nprobe base n modulus = mod-pow-mod modulus base n"
   },
   {
     "id": "family.104",
@@ -37668,16 +37531,7 @@
     "area": "Rattle.core.specs",
     "declaration": "Rattle.core.specs.Lemmas.Traits.Clone.equal_appends",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Traits.Clone",
-      "name": "equal_appends"
-    },
-    "imports": [
-      "from Rattle.core.specs.Lemmas.Traits.Clone use equal_appends"
-    ],
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    "demonstration": "from std.List use ◌++◌, List\nfrom Rattle.core.specs.Traits.Clone use Appends, Equal\nfrom Prim.Native.Nat use ℕ\nfrom std.Path use ◌≡◌\nfrom Rattle.core.specs.Lemmas.Traits.Clone use equal_appends\n\nprobe : {old more new : List ℕ} → Appends Equal old more new → new ≡ old ++ more\nprobe = equal_appends"
   },
   {
     "id": "family.159",
@@ -37751,16 +37605,7 @@
     "area": "Rattle.core.specs",
     "declaration": "Rattle.core.specs.Lemmas.Lists.at_replicate",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "Rattle.core.specs.Lemmas.Lists",
-      "name": "at_replicate"
-    },
-    "imports": [
-      "from Rattle.core.specs.Lemmas.Lists use at_replicate"
-    ],
-    "mount": {
-      "Rattle.core.specs": "rattle/library/core/specs"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌<◌, ℕ\nfrom native.List use get_elem?, replicate\nfrom std.Option use some\nfrom std.Path use ◌≡◌\nfrom Rattle.core.specs.Lemmas.Lists use at_replicate\n\nprobe : {A : Type 0} → (n i : ℕ) → (x : A) → i < n → get_elem? (replicate n x) i ≡ some x\nprobe n i x = at_replicate n i x"
   },
   {
     "statement": "(a b : Bool) → (a ≡ true → b ≡ true) → (b ≡ true → a ≡ true) → a ≡ b",

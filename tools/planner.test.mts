@@ -10,7 +10,9 @@ const search = createSearch(cards);
 test("every visible id and lemma name is a first result", () => {
   for (const { id, name } of cards) {
     for (const text of [id, name]) assert.equal(searchError(text), undefined, text);
-    assert.equal(search(plan(id)).results[0]?.id, id, id);
+    const first = search(plan(id)).results[0];
+    assert.equal(first?.evidence?.id ?? first?.id, id, id);
+    if (first.evidence) continue;
     assert.equal(search(plan(name)).results[0]?.name, name, name);
   }
 });
@@ -45,9 +47,10 @@ test("hidden and family hits point to their checked registry import", () => {
   for (const card of cards) {
     if (card.kind !== "rattle-lemmas") continue;
     const expected = { id: card.id, imports: card.imports };
-    for (const name of [card.family, card.copiedFrom]) {
-      if (name) assert.deepEqual(search({ name }).results[0].instead, expected, name);
-    }
+    const row = search({ name: card.family }).results[0];
+    assert.equal(row.id, card.id);
+    assert.deepEqual(row.imports, card.imports);
+    if (card.copiedFrom) assert.deepEqual(search({ name: card.copiedFrom }).results[0].instead, expected);
   }
   const copy = cards.find(c => c.kind === "rattle-lemmas" && c.copiedFrom);
   assert.ok(copy && copy.kind === "rattle-lemmas");

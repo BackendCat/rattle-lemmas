@@ -105,9 +105,7 @@ export function auditConsumers({ named, projects }: Inventory, families: Family[
     if (family.kind !== "rattle") continue;
     const target = targets.get(family.declaration);
     if (!target) continue;
-    const { id, statement, publicRoute, imports, mount } = family;
-    if (!statement) throw new Error("Missing family signature for " + id);
-    probes.set({ ...target.card, kind: "rattle", id, statement, publicRoute, imports, mount }, target.params);
+    probes.set({ ...target.card, id: family.id }, target.params);
   }
   if (!probes.size) throw new Error("No parameterized imports found");
   const dir = mkdtempSync(join(tmpdir(), "lemma-consumers-"));
@@ -170,15 +168,14 @@ export async function auditInstalled(directory: string) {
   const show = createShow(cards);
   const params = new Map([...indexUpstream().named].map(([card, args]) => [card.id, { card, args }]));
   const groups = new Map<string, { id: string; text: string }[]>();
-  let imports = 0, examples = 0, parameterized = 0;
+  let imports = 0, examples = 0, parameterized = 0, applications = 0;
   for (const card of cards) {
     const item = show(card.id)!;
     const key = JSON.stringify({ ...item.project, name: "Audit" });
     if (!groups.has(key)) groups.set(key, []);
     const rows = groups.get(key)!;
     const id = card.id;
-    const target = "declaration" in card ? card.declaration : item.id;
-    const module = params.get(target);
+    const module = params.get(item.id);
     if (item.imports.length) {
       // Check just the import in its module context. The separate alias
       // audit also brings the definitions in the theorem type into scope.
@@ -190,6 +187,10 @@ export async function auditInstalled(directory: string) {
     if (item.instead?.imports.length) {
       rows.push({ id, text: item.instead.imports.join("\n") });
       imports++;
+    }
+    if (item.evidence?.application) {
+      rows.push({ id, text: item.evidence.application });
+      applications++;
     }
     for (const text of item.examples) {
       rows.push({ id, text });
@@ -223,5 +224,5 @@ export async function auditInstalled(directory: string) {
       if (!checked.has("Audit.C" + i)) throw new Error("Unchecked import or example " + id);
     });
   }
-  console.log("Installed consumers:", imports, "imports including", parameterized, "parameterized,", examples, "examples");
+  console.log("Installed consumers:", imports, "imports including", parameterized, "parameterized,", examples, "examples,", applications, "family applications");
 }

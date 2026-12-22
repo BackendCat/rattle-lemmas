@@ -29063,20 +29063,11 @@
     "also_proved_by": 11,
     "name": "family.4",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "native.List.drop_of_length-le",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "drop_of_length-le"
-    },
-    "imports": [
-      "from native.List use drop_of_length-le"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from std.List use List, []\nfrom native.List use drop, length\nfrom Prim.Native.Nat use ℕ, ◌≤◌\nfrom std.Path use ◌≡◌\nfrom native.List use drop_of_length-le\n\nprobe : {A : Type 0} → (xs : List A) → (n : ℕ) → length xs ≤ n → drop n xs ≡ []\nprobe xs n = drop_of_length-le xs"
   },
   {
     "id": "family.6",
@@ -29165,20 +29156,11 @@
     "also_proved_by": 10,
     "name": "family.6",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "native.List.drop_left",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "drop_left"
-    },
-    "imports": [
-      "from native.List use drop_left"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from std.List use ◌++◌, List\nfrom native.List use drop, length\nfrom std.Path use ◌≡◌\nfrom native.List use drop_left\n\nprobe : {A : Type 0} → (xs ys : List A) → drop (length xs) (xs ++ ys) ≡ ys\nprobe xs ys = drop_left xs ys"
   },
   {
     "id": "family.7",
@@ -29267,20 +29249,10 @@
     "also_proved_by": 10,
     "name": "family.7",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "native.List.take_left",
-    "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "take_left"
-    },
-    "imports": [
-      "from native.List use take_left"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "kind": "rattle"
   },
   {
     "id": "family.12",
@@ -29356,20 +29328,11 @@
     "also_proved_by": 8,
     "name": "family.12",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "native.List.take_of_length-le",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "take_of_length-le"
-    },
-    "imports": [
-      "from native.List use take_of_length-le"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from std.List use List\nfrom native.List use length, take\nfrom Prim.Native.Nat use ℕ, ◌≤◌\nfrom std.Path use ◌≡◌\nfrom native.List use take_of_length-le\n\nprobe : {A : Type 0} → (n : ℕ) → (xs : List A) → length xs ≤ n → take n xs ≡ xs\nprobe n xs = take_of_length-le xs"
   },
   {
     "id": "family.16",
@@ -29437,20 +29400,11 @@
     "also_proved_by": 7,
     "name": "family.16",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "native.List.length-append",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "length-append"
-    },
-    "imports": [
-      "from native.List use length-append"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌+◌\nfrom std.List use ◌++◌, List\nfrom native.List use length\nfrom std.Path use ◌≡◌\nfrom native.List use length-append\n\nprobe : {A : Type 0} → (xs ys : List A) → length (xs ++ ys) ≡ length xs + length ys\nprobe xs ys = length-append xs ys"
   },
   {
     "id": "family.19",
@@ -29518,20 +29472,11 @@
     "also_proved_by": 7,
     "name": "family.19",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "native.List.drop-drop",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "drop-drop"
-    },
-    "imports": [
-      "from native.List use drop-drop"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌+◌, ℕ\nfrom std.List use List\nfrom native.List use drop\nfrom std.Path use ◌≡◌\nfrom native.List use drop-drop\n\nprobe : {A : Type 0} → (b a : ℕ) → (xs : List A) → drop b (drop a xs) ≡ drop (a + b) xs\nprobe b a xs = drop-drop b a xs"
   },
   {
     "id": "family.25",
@@ -29592,20 +29537,10 @@
     "also_proved_by": 6,
     "name": "family.25",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "native.List.take-length",
-    "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "take-length"
-    },
-    "imports": [
-      "from native.List use take-length"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "kind": "rattle"
   },
   {
     "id": "family.29",
@@ -29657,20 +29592,11 @@
     "also_proved_by": 5,
     "name": "family.29",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "std.List.Basic.append-nil",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "std.List",
-      "name": "append-nil"
-    },
-    "imports": [
-      "from std.List use append-nil"
-    ],
-    "mount": {
-      "std": "antt/lib"
-    }
+    "demonstration": "from std.List use ◌++◌, List, []\nfrom std.Path use ◌≡◌\nfrom std.List use append-nil\n\nprobe : {A : Type 0} → (xs : List A) → xs ++ [] ≡ xs\nprobe xs = append-nil xs"
   },
   {
     "id": "family.33",
@@ -29725,20 +29651,11 @@
     "also_proved_by": 5,
     "name": "family.33",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "native.List.length-take_of_le",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "length-take_of_le"
-    },
-    "imports": [
-      "from native.List use length-take_of_le"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from std.List use List\nfrom native.List use length, take\nfrom Prim.Native.Nat use ℕ, ◌≤◌\nfrom std.Path use ◌≡◌\nfrom native.List use length-take_of_le\n\nprobe : {A : Type 0} → (n : ℕ) → (xs : List A) → (n ≤ length xs) → length (take n xs) ≡ n\nprobe n xs = length-take_of_le n xs"
   },
   {
     "id": "family.35",
@@ -29798,16 +29715,7 @@
     "area": "List",
     "declaration": "native.List.take-add",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "take-add"
-    },
-    "imports": [
-      "from native.List use take-add"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌+◌, ℕ\nfrom std.List use ◌++◌, List\nfrom native.List use drop, take\nfrom std.Path use ◌≡◌\nfrom native.List use take-add\n\nprobe : (xs : List ℕ) → (n m : ℕ) → take (n + m) xs ≡ take n xs ++ take m (drop n xs)\nprobe xs n m = take-add n m xs"
   },
   {
     "id": "family.39",
@@ -29864,20 +29772,11 @@
     "also_proved_by": 5,
     "name": "family.39",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "native.List.get_or-eq_default",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "get_or-eq_default"
-    },
-    "imports": [
-      "from native.List use get_or-eq_default"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from std.Bool use Bool, false\nfrom std.List use List\nfrom native.List use get_or, length\nfrom Prim.Native.Nat use ℕ, ◌≤◌\nfrom std.Path use ◌≡◌\nfrom native.List use get_or-eq_default\n\nprobe : (ms : List Bool) → (i : ℕ) → (length ms ≤ i) → get_or ms i false ≡ false\nprobe ms i = get_or-eq_default ms false"
   },
   {
     "id": "family.42",
@@ -29924,20 +29823,11 @@
     "also_proved_by": 4,
     "name": "family.42",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "native.List.replicate-append-replicate",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "replicate-append-replicate"
-    },
-    "imports": [
-      "from native.List use replicate-append-replicate"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌+◌, ℕ\nfrom std.List use ◌++◌, [], ◌∷◌\nfrom native.List use replicate\nfrom RattleGenerated.Prelude use ◌≡◌\nfrom std.Path use sym\nfrom native.List use replicate-append-replicate\n\nprobe : {A : Type 0} → (n : ℕ) → (v : A) → replicate (n + 1) v ≡ replicate n v ++ [ v ]\nunfolding replicate\nprobe n v = sym (replicate-append-replicate n 1 v)"
   },
   {
     "id": "family.45",
@@ -29990,16 +29880,7 @@
     "area": "List",
     "declaration": "native.List.drop-append_of_le",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "drop-append_of_le"
-    },
-    "imports": [
-      "from native.List use drop-append_of_le"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from std.List use ◌++◌, List\nfrom native.List use drop, length\nfrom Prim.Native.Nat use ℕ, ◌≤◌\nfrom std.Path use ◌≡◌\nfrom native.List use drop-append_of_le\n\nprobe : {A : Type 0} → (n : ℕ) (a b : List A) → n ≤ length a → drop n (a ++ b) ≡ drop n a ++ b\nprobe n a b = drop-append_of_le n a b"
   },
   {
     "id": "family.47",
@@ -30049,16 +29930,7 @@
     "area": "List",
     "declaration": "native.List.drop-length",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "drop-length"
-    },
-    "imports": [
-      "from native.List use drop-length"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from RattleGenerated.Prelude use List, length, ◌≡◌\nfrom native.List use drop\nfrom std.List use []\nfrom native.List use drop-length\n\nprobe : {A : Type 0} (xs : List A) → drop (length xs) xs ≡ []\nprobe xs = drop-length xs"
   },
   {
     "id": "family.48",
@@ -30259,20 +30131,11 @@
     "also_proved_by": 4,
     "name": "family.57",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "std.List.Basic.append_assoc",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "std.List",
-      "name": "append_assoc"
-    },
-    "imports": [
-      "from std.List use append_assoc"
-    ],
-    "mount": {
-      "std": "antt/lib"
-    }
+    "demonstration": "from std.List use ◌++◌, List\nfrom std.Path use ◌≡◌\nfrom std.List use append_assoc\n\nprobe : {A : Type 0} → (xs ys zs : List A) → (xs ++ ys) ++ zs ≡ xs ++ (ys ++ zs)\nprobe xs ys zs = append_assoc xs ys zs"
   },
   {
     "id": "family.59",
@@ -30320,20 +30183,11 @@
     "also_proved_by": 4,
     "name": "family.59",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "native.List.take-append-drop",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "take-append-drop"
-    },
-    "imports": [
-      "from native.List use take-append-drop"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from RattleGenerated.Prelude use ◌++◌, List, drop, take, ℕ, ◌≡◌\nfrom native.List use take-append-drop\n\nprobe : (k : ℕ) (l : List ℕ) → take k l ++ drop k l ≡ l\nprobe k l = take-append-drop k l"
   },
   {
     "id": "family.60",
@@ -30378,20 +30232,11 @@
     "also_proved_by": 4,
     "name": "family.60",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "std.List.append_cancel_left",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "std.List",
-      "name": "append_cancel_left"
-    },
-    "imports": [
-      "from std.List use append_cancel_left"
-    ],
-    "mount": {
-      "std": "antt/lib"
-    }
+    "demonstration": "from RattleGenerated.Prelude use ◌++◌, List, ◌≡◌\nfrom std.List use append_cancel_left\n\nprobe : {A : Type 0} (xs h g : List A) → xs ++ h ≡ xs ++ g → h ≡ g\nprobe xs h g = append_cancel_left xs h g"
   },
   {
     "id": "family.65",
@@ -30443,16 +30288,7 @@
     "area": "List",
     "declaration": "native.List.get_or-drop",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "get_or-drop"
-    },
-    "imports": [
-      "from native.List use get_or-drop"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌+◌, ℕ\nfrom RattleGenerated.Prelude use List, ◌≡◌\nfrom native.List use drop, get_or\nfrom native.List use get_or-drop\n\nprobe : {A : Type 0} → (k i : ℕ) → (xs : List A) → (d : A) → get_or (drop k xs) i d ≡ get_or xs (k + i) d\nprobe k i xs d = get_or-drop k xs i d"
   },
   {
     "id": "family.71",
@@ -30491,20 +30327,11 @@
     "also_proved_by": 3,
     "name": "family.71",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "native.List.length-replicate",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "length-replicate"
-    },
-    "imports": [
-      "from native.List use length-replicate"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from native.List use length, replicate\nfrom Prim.Native.Nat use ℕ\nfrom std.Path use ◌≡◌\nfrom native.List use length-replicate\n\nprobe : {A : Type 0} → (n : ℕ) → (x : A) → length (replicate n x) ≡ n\nprobe n x = length-replicate n x"
   },
   {
     "id": "family.73",
@@ -30546,20 +30373,11 @@
     "also_proved_by": 3,
     "name": "family.73",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "native.List.take-append_of_le",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "take-append_of_le"
-    },
-    "imports": [
-      "from native.List use take-append_of_le"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from std.List use ◌++◌, List\nfrom native.List use length, take\nfrom Prim.Native.Nat use ℕ, ◌≤◌\nfrom std.Path use ◌≡◌\nfrom native.List use take-append_of_le\n\nprobe : {A : Type 0} → (n : ℕ) (a b : List A) → n ≤ length a → take n (a ++ b) ≡ take n a\nprobe n a b = take-append_of_le n a b"
   },
   {
     "id": "family.77",
@@ -30598,20 +30416,11 @@
     "also_proved_by": 3,
     "name": "family.77",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "native.List.length-map",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "length-map"
-    },
-    "imports": [
-      "from native.List use length-map"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from std.List use List, map\nfrom native.List use length\nfrom std.Path use ◌≡◌\nfrom native.List use length-map\n\nprobe {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) (xs : List A) → length (map f xs) ≡ length xs\nprobe f xs = length-map xs f"
   },
   {
     "id": "family.78",
@@ -30656,7 +30465,8 @@
     "checked": false,
     "area": "List",
     "kind": "link-only",
-    "library": "rattle_lemmas.Slice.take-append-add"
+    "library": "rattle_lemmas.Slice.take-append-add",
+    "demonstration": "from Prim.Native.Nat use ◌+◌, ℕ\nfrom std.List use ◌++◌, List\nfrom native.List use length, take\nfrom std.Path use ◌≡◌\nfrom rattle_lemmas.Slice use take-append-add\n\nprobe : (xs ys : List ℕ) (n : ℕ) → take (length xs + n) (xs ++ ys) ≡ xs ++ take n ys\nprobe xs ys n = take-append-add xs ys n"
   },
   {
     "id": "family.79",
@@ -30699,16 +30509,7 @@
     "area": "List",
     "declaration": "std.List.Basic.head-eq_of_cons-eq",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "std.List",
-      "name": "head-eq_of_cons-eq"
-    },
-    "imports": [
-      "from std.List use head-eq_of_cons-eq"
-    ],
-    "mount": {
-      "std": "antt/lib"
-    }
+    "demonstration": "from std.List use List, ◌∷◌\nfrom Prim.Native.Nat use ℕ\nfrom std.Path use ◌≡◌\nfrom std.List use head-eq_of_cons-eq\n\nprobe : {a b : ℕ} {x y : List ℕ} → a ∷ x ≡ b ∷ y → a ≡ b\nprobe = head-eq_of_cons-eq"
   },
   {
     "id": "family.80",
@@ -30751,16 +30552,7 @@
     "area": "List",
     "declaration": "std.List.Basic.tail-eq_of_cons-eq",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "std.List",
-      "name": "tail-eq_of_cons-eq"
-    },
-    "imports": [
-      "from std.List use tail-eq_of_cons-eq"
-    ],
-    "mount": {
-      "std": "antt/lib"
-    }
+    "demonstration": "from std.List use List, ◌∷◌\nfrom Prim.Native.Nat use ℕ\nfrom std.Path use ◌≡◌\nfrom std.List use tail-eq_of_cons-eq\n\nprobe : {a b : ℕ} {x y : List ℕ} → a ∷ x ≡ b ∷ y → x ≡ y\nprobe = tail-eq_of_cons-eq"
   },
   {
     "id": "family.82",
@@ -30806,7 +30598,8 @@
     "checked": false,
     "area": "List",
     "kind": "link-only",
-    "library": "rattle_lemmas.Slice.take-append-take-drop"
+    "library": "rattle_lemmas.Slice.take-append-take-drop",
+    "demonstration": "from std.List use ◌++◌, List\nfrom Prim.Native.Nat use ◌-◌, ℕ, ◌≤◌\nfrom native.List use drop, take\nfrom std.Path use ◌≡◌, sym\nfrom rattle_lemmas.Slice use take-append-take-drop\n\nprobe : (n m : ℕ) (xs : List ℕ) → n ≤ m → take m xs ≡ take n xs ++ take (m - n) (drop n xs)\nprobe n m xs h = sym (take-append-take-drop n m xs h)"
   },
   {
     "id": "family.84",
@@ -30851,16 +30644,7 @@
     "area": "List",
     "declaration": "native.List.length-drop",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "length-drop"
-    },
-    "imports": [
-      "from native.List use length-drop"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌-◌, ℕ\nfrom std.List use List\nfrom native.List use drop, length\nfrom std.Path use ◌≡◌\nfrom native.List use length-drop\n\nprobe : {A : Type 0} → (n : ℕ) → (xs : List A) → length (drop n xs) ≡ length xs - n\nprobe n xs = length-drop n xs"
   },
   {
     "id": "family.85",
@@ -30903,7 +30687,8 @@
     "checked": false,
     "area": "List",
     "kind": "link-only",
-    "library": "rattle_lemmas.Lookup.take-le"
+    "library": "rattle_lemmas.Lookup.take-le",
+    "demonstration": "from RattleGenerated.Prelude use List, length, ℕ, ◌≤◌\nfrom native.List use take\nfrom rattle_lemmas.Lookup use take-le\n\nprobe : (m : ℕ) (xs : List ℕ) → length (take m xs) ≤ m\nprobe m xs = take-le m xs"
   },
   {
     "id": "family.86",
@@ -30988,7 +30773,8 @@
     "checked": false,
     "area": "List",
     "kind": "link-only",
-    "library": "rattle_lemmas.Lookup.set-mid"
+    "library": "rattle_lemmas.Lookup.set-mid",
+    "demonstration": "from std.List use ◌++◌, ◌∷◌\nfrom RattleGenerated.Prelude use List, ◌≡◌\nfrom native.List use length, set\nfrom rattle_lemmas.Lookup use set-mid\n\nprobe : {A : Type 0} → (xs : List A) → (h v : A) → (ys : List A) → set (xs ++ h ∷ ys) (length xs) v ≡ xs ++ v ∷ ys\nprobe xs h v ys = set-mid xs h v ys"
   },
   {
     "id": "family.89",
@@ -31030,20 +30816,11 @@
     "also_proved_by": 3,
     "name": "family.89",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "native.List.get_elem?-eq-none",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "get_elem?-eq-none"
-    },
-    "imports": [
-      "from native.List use get_elem?-eq-none"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from std.List use List\nfrom native.List use get_elem?, length\nfrom std.Option use none\nfrom Prim.Native.Nat use ℕ, ◌≤◌\nfrom std.Path use ◌≡◌\nfrom native.List use get_elem?-eq-none\n\nprobe : (xs : List ℕ) (i : ℕ) → length xs ≤ i → get_elem? xs i ≡ none\nprobe xs i = get_elem?-eq-none xs"
   },
   {
     "id": "family.91",
@@ -31088,16 +30865,7 @@
     "area": "List",
     "declaration": "native.List.take-set_of_le",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "take-set_of_le"
-    },
-    "imports": [
-      "from native.List use take-set_of_le"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from std.List use List\nfrom native.List use set, take\nfrom Prim.Native.Nat use ℕ, ◌≤◌\nfrom std.Path use ◌≡◌\nfrom native.List use take-set_of_le\n\nprobe : {A : Type 0} → (n i : ℕ) (xs : List A) (v : A) → n ≤ i → take n (set xs i v) ≡ take n xs\nprobe n i xs v = take-set_of_le n xs i v"
   },
   {
     "id": "family.93",
@@ -31224,20 +30992,11 @@
     "also_proved_by": 3,
     "name": "family.99",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "std.List.map-append",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "std.List",
-      "name": "map-append"
-    },
-    "imports": [
-      "from std.List use map-append"
-    ],
-    "mount": {
-      "std": "antt/lib"
-    }
+    "demonstration": "from std.List use ◌++◌, List, map\nfrom std.Path use ◌≡◌\nfrom std.List use map-append\n\nprobe : {A B : Type 0} → (f : A → B) → (xs ys : List A) → map f (xs ++ ys) ≡ map f xs ++ map f ys\nprobe f xs ys = map-append f xs ys"
   },
   {
     "id": "family.101",
@@ -31324,20 +31083,11 @@
     "also_proved_by": 3,
     "name": "family.108",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "native.List.length-set",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "length-set"
-    },
-    "imports": [
-      "from native.List use length-set"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from std.List use List\nfrom native.List use length, set\nfrom Prim.Native.Nat use ℕ\nfrom std.Path use ◌≡◌\nfrom native.List use length-set\n\nprobe : {A : Type 0} → (xs : List A) → (p : ℕ) → (v : A) → length (set xs p v) ≡ length xs\nprobe xs p v = length-set xs p v"
   },
   {
     "id": "family.109",
@@ -31418,17 +31168,7 @@
     "checked": false,
     "area": "List",
     "declaration": "std.List.Basic.cons-eq-cons",
-    "kind": "rattle",
-    "publicRoute": {
-      "module": "std.List",
-      "name": "cons-eq-cons"
-    },
-    "imports": [
-      "from std.List use cons-eq-cons"
-    ],
-    "mount": {
-      "std": "antt/lib"
-    }
+    "kind": "rattle"
   },
   {
     "id": "family.127",
@@ -31500,7 +31240,8 @@
     "checked": false,
     "area": "List",
     "kind": "link-only",
-    "library": "rattle_lemmas.Lookup.get-front"
+    "library": "rattle_lemmas.Lookup.get-front",
+    "demonstration": "from RattleGenerated.Prelude use ◌++◌, List, Some, ℕ, ◌≡◌\nfrom native.List use get_elem?\nfrom std.List use [], ◌∷◌\nfrom rattle_lemmas.Lookup use get-front\n\nprobe : {A : Type 0} (xs : List A) (y z : A) (k : ℕ) → get_elem? xs k ≡ Some z → get_elem? (xs ++ [ y ]) k ≡ Some z\nprobe xs y z k = get-front xs y z k"
   },
   {
     "id": "family.131",
@@ -31614,20 +31355,11 @@
     "also_proved_by": 2,
     "name": "family.134",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "native.List.get_elem?-eq-get_or",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "get_elem?-eq-get_or"
-    },
-    "imports": [
-      "from native.List use get_elem?-eq-get_or"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌<◌, ℕ\nfrom std.List use List\nfrom native.List use get_elem?, get_or, length\nfrom std.Option use some\nfrom std.Path use ◌≡◌\nfrom native.List use get_elem?-eq-get_or\n\nprobe : (xs : List ℕ) → (i : ℕ) → (i < length xs) → get_elem? xs i ≡ some (get_or xs i 0)\nprobe xs i = get_elem?-eq-get_or xs 0"
   },
   {
     "id": "family.140",
@@ -31742,7 +31474,8 @@
     "checked": false,
     "area": "List",
     "kind": "link-only",
-    "library": "rattle_lemmas.Slice.drop-split"
+    "library": "rattle_lemmas.Slice.drop-split",
+    "demonstration": "from Prim.Native.Nat use ◌+◌, ◌<◌, ℕ\nfrom std.List use List, ◌∷◌\nfrom native.List use drop, length\nfrom std.Path use ◌≡◌\nfrom native.Numerals use unary_clauses\nfrom rattle_lemmas.Slice use drop-split\n\nprobe : {A : Type 0} (xs : List A) (k : ℕ) → k < length xs → (v : A) × (drop k xs ≡ v ∷ drop (k + 1) xs)\nprobe xs k = simp unary_clauses (drop-split xs k)"
   },
   {
     "id": "family.145",
@@ -31850,16 +31583,7 @@
     "area": "List",
     "declaration": "std.List.append-eq-nil_iff",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "std.List",
-      "name": "append-eq-nil_iff"
-    },
-    "imports": [
-      "from std.List use append-eq-nil_iff"
-    ],
-    "mount": {
-      "std": "antt/lib"
-    }
+    "demonstration": "from std.List use ◌++◌, List, []\nfrom Prim.Native.Nat use ℕ\nfrom std.Path use ◌≡◌, sym\nfrom std.List use append-eq-nil_iff\n\nprobe : (a b : List ℕ) → [] ≡ a ++ b → (a ≡ []) × (b ≡ [])\nprobe a b h = (append-eq-nil_iff {p = a} {q = b}).0 (sym h)"
   },
   {
     "id": "family.154",
@@ -31963,20 +31687,11 @@
     "also_proved_by": 2,
     "name": "family.161",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "native.List.get_or-append",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "get_or-append"
-    },
-    "imports": [
-      "from native.List use get_or-append"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from RattleGenerated.Prelude use ◌++◌, ◌<◌, List, length, ℕ, ◌≡◌\nfrom native.List use get_or\nfrom native.List use get_or-append\n\nprobe : (ts us : List ℕ) (n : ℕ) → n < length ts → get_or (ts ++ us) n 0 ≡ get_or ts n 0\nprobe ts us n = get_or-append ts us 0 n"
   },
   {
     "id": "family.164",
@@ -32048,20 +31763,11 @@
     "also_proved_by": 2,
     "name": "family.165",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "std.List.reverse-append",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "std.List",
-      "name": "reverse-append"
-    },
-    "imports": [
-      "from std.List use reverse-append"
-    ],
-    "mount": {
-      "std": "antt/lib"
-    }
+    "demonstration": "from std.List use ◌++◌, List, reverse, ◌∷◌, []\nfrom std.Path use ◌≡◌\nfrom std.List use reverse-append\n\nprobe : {A : Type 0} → (xs : List A) (x : A) → reverse (xs ++ (x ∷ [])) ≡ x ∷ reverse xs\nprobe xs x = reverse-append xs (x ∷ [])"
   },
   {
     "id": "family.168",
@@ -32099,16 +31805,7 @@
     "area": "List",
     "declaration": "native.List.drop-set_of_lt",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "drop-set_of_lt"
-    },
-    "imports": [
-      "from native.List use drop-set_of_lt"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌<◌, ℕ\nfrom RattleGenerated.Prelude use List, ◌≡◌\nfrom native.List use drop, set\nfrom native.List use drop-set_of_lt\n\nprobe : {A : Type 0} → (xs : List A) → (i k : ℕ) → (v : A) → i < k → drop k (set xs i v) ≡ drop k xs\nprobe xs i k v = drop-set_of_lt k xs i v"
   },
   {
     "id": "family.176",
@@ -32145,7 +31842,8 @@
     "checked": false,
     "area": "List",
     "kind": "link-only",
-    "library": "rattle_lemmas.Lookup.same-elem"
+    "library": "rattle_lemmas.Lookup.same-elem",
+    "demonstration": "from std.List use List\nfrom native.List use get_elem?, set\nfrom std.Option use some\nfrom Prim.Native.Nat use ℕ\nfrom std.Path use ◌≡◌\nfrom rattle_lemmas.Lookup use same-elem\n\nprobe : (l : List ℕ) (i v w : ℕ) → get_elem? (set l i v) i ≡ some w → w ≡ v\nprobe l i v w = same-elem l i v w"
   },
   {
     "id": "family.177",
@@ -32292,16 +31990,7 @@
     "area": "List",
     "declaration": "native.List.map-take",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "map-take"
-    },
-    "imports": [
-      "from native.List use map-take"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from RattleGenerated.Prelude use List, ◌≡◌\nfrom std.List use map\nfrom native.List use take\nfrom Prim.Native.Nat use ℕ\nfrom native.List use map-take\n\nprobe : {A B : Type 0} → (f : A → B) → (n : ℕ) → (xs : List A) → map f (take n xs) ≡ take n (map f xs)\nprobe f n xs = map-take f n xs"
   },
   {
     "id": "family.185",
@@ -32375,16 +32064,7 @@
     "area": "List",
     "declaration": "native.List.get_or-take",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "get_or-take"
-    },
-    "imports": [
-      "from native.List use get_or-take"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌<◌, ℕ\nfrom std.List use List\nfrom native.List use get_or, take\nfrom std.Path use ◌≡◌\nfrom native.List use get_or-take\n\nprobe : (xs : List ℕ) (n i : ℕ) → i < n → get_or (take n xs) i 0 ≡ get_or xs i 0\nprobe xs n i = get_or-take n xs i 0"
   },
   {
     "id": "family.190",
@@ -32458,16 +32138,7 @@
     "area": "List",
     "declaration": "native.List.get_or-replicate",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "get_or-replicate"
-    },
-    "imports": [
-      "from native.List use get_or-replicate"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌<◌, ℕ\nfrom native.List use get_or, replicate\nfrom std.Path use ◌≡◌\nfrom native.List use get_or-replicate\n\nprobe : (n i v : ℕ) → i < n → get_or (replicate n v) i 0 ≡ v\nprobe n i v = get_or-replicate v 0 n"
   },
   {
     "id": "family.196",
@@ -32724,20 +32395,11 @@
     "also_proved_by": 2,
     "name": "family.210",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "checked": true,
+    "checked": false,
     "area": "List",
     "declaration": "native.List.replicate-append-replicate",
     "kind": "rattle",
-    "publicRoute": {
-      "module": "native.List",
-      "name": "replicate-append-replicate"
-    },
-    "imports": [
-      "from native.List use replicate-append-replicate"
-    ],
-    "mount": {
-      "native": "antt/lib/native"
-    }
+    "demonstration": "from Prim.Native.Nat use ◌+◌, ℕ\nfrom std.List use ◌++◌\nfrom native.List use replicate\nfrom std.Path use ◌≡◌, sym\nfrom native.List use replicate-append-replicate\n\nprobe : (a b v : ℕ) → replicate (a + b) v ≡ replicate a v ++ replicate b v\nprobe a b v = sym (replicate-append-replicate a b v)"
   },
   {
     "id": "harvest.e5790fe9a80faf7176eddafd948b80d6a65a460ba55916269531de1919f3fd87",

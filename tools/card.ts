@@ -58,9 +58,9 @@ export type Upstream = Located & (
   | ({ kind: "rattle-private" } & Unavailable)
 );
 
-export type Family = Card & { witness: number | null; library?: string } & (
+export type Family = Card & { witness: number | null; library?: string; demonstration?: string } & (
   | ({ kind: "link-only" } & Unavailable)
-  | ({ kind: "rattle"; declaration: string } & Importable)
+  | ({ kind: "rattle"; declaration: string } & Unavailable)
   | ({ kind: "rattle-private"; declaration: string } & Unavailable)
 );
 export interface Registry extends Card, Importable {

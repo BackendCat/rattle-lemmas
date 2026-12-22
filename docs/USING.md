@@ -41,6 +41,14 @@ has an empty array and a `message`. Each result gives its `id`, `name`,
 | `rattle-private` | There is no public import. If present, `instead` gives the replacement id and imports. Run `show` on that id for examples. |
 | `link-only` | Consult the sources. If the licence restricts reproduction, the statement is `null`. |
 
+A family id such as `family.167` resolves to the declaration, with its own
+id, statement and imports. The separate `evidence` field gives the family
+id, the hand-proved statement and sources. Where available, `application`
+checks that statement with the declaration. A `warning` flags different
+premises or types. A `related` id links to a proof of a different goal.
+Use the declaration id for all its examples. When `instead` uses a more
+general declaration, its `statement` gives the type of that import.
+
 Release checks exercise every import in a separate consumer. `checked`
 records additional evidence from a library proof or an example at this
 revision. Rattle proves its own public lemmas.
