@@ -18,3 +18,13 @@ test("show accepts a pasted id and -- ends option processing", () => {
     assert.equal(JSON.parse(miss.stdout).readAs, "name");
   }
 });
+
+test("a definition miss can still be a lemma name", () => {
+  for (const name of ["native.List.drop-drop", "drop_none"]) {
+    const miss = cli("find", "--as", "uses", name);
+    assert.equal(miss.status, 1);
+    assert.match(miss.stdout, /Read as definitions/);
+    assert.match(miss.stdout, /find --as name/);
+    assert.doesNotMatch(miss.stdout, /No lemma/);
+  }
+});

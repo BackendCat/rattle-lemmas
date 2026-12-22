@@ -100,8 +100,8 @@ export async function main([command, ...args]: string[]) {
   const { results, readAs, message } = result;
   if (!results.length) process.exitCode = 1;
   if (json) return console.log(JSON.stringify(result));
-  if (message) return console.log(message);
   const label = readAs === "goal" ? "a goal" : readAs === "name" ? "a lemma name" : "definitions";
+  if (message) return console.log(`Read as ${label}. ${message}`);
   console.log(`Read as ${label}. ${results.length} result${results.length === 1 ? "" : "s"}.\n`);
   if (input.names && input.names.length > 1 && results.every(r => r.statement)) {
     const absent = input.names.filter(word => !results.some(r => r.statement?.includes(word)));

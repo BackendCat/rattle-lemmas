@@ -192,6 +192,9 @@ function noMatch(input: Query, byName: ReadonlyMap<string, unknown>, byId: Reado
       "https://github.com/BackendCat/rattle-lemmas/issues/new/choose";
   }
   if (!term) return "Try fewer definition names or paste the AnTT goal.";
+  if (input.names && (byName.has(term) || byId.has(term) || renamed(term))) {
+    return "No match as a definition. Try find --as name with this lemma name.";
+  }
   const fold = (value: string) => value.toLowerCase().replaceAll("-", "_");
   const wanted = fold(term);
   const suggestions = new Set<string>();
@@ -204,6 +207,7 @@ function noMatch(input: Query, byName: ReadonlyMap<string, unknown>, byId: Reado
     if (byName.has(reversed)) suggestions.add(reversed);
   }
   const hint = suggestions.size ? "Closest names: " + [...suggestions].join(", ") + "." : "Check the spelling or paste the AnTT goal.";
+  if (input.names) return `No statement uses "${term}". ${hint}`;
   return `No lemma is called "${term}". ${hint}`;
 }
 
