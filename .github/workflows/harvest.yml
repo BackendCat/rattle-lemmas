@@ -85,11 +85,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          open_proposals() {
+            gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '
+              .[] | select(.head.repo.full_name == "BackendCat/rattle-lemmas" and
+              (.head.ref | test("^harvest/queue(-[0-9]+-[0-9]+)?$"))) |
+              [.html_url, .head.ref, .head.sha, .base.ref, .base.sha] | @tsv'
+          }
           check_base() {
             test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
-            open=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '
-              .[] | select(.head.repo.full_name == "BackendCat/rattle-lemmas" and
-              (.head.ref | test("^harvest/queue(-[0-9]+-[0-9]+)?$"))) | .number')
+            open=$(open_proposals)
             if [[ -n "$open" ]]; then
               echo "Leaving open harvest PR $open untouched."
               exit 0
@@ -103,5 +107,14 @@ jobs:
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "$title"
           git -c credential.helper='!gh auth git-credential' push --force-with-lease="refs/heads/$branch:" origin "HEAD:refs/heads/$branch"
           check_base
-          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$(git rev-parse HEAD)"
-          gh pr create --base main --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/proposal/harvest.md"
+          head=$(git rev-parse HEAD)
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$head"
+          printf '\n- [ ] Verify proposal head **%s** and checked base **%s** before merging.\n' \
+            "$head" "$GITHUB_SHA" >> "$RUNNER_TEMP/proposal/harvest.md"
+          created=$(gh pr create --base main --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/proposal/harvest.md")
+          echo "$created"
+          expected=$(printf '%s\t%s\t%s\tmain\t%s' "$created" "$branch" "$head" "$GITHUB_SHA")
+          if ! open=$(open_proposals) || [[ "$open" != "$expected" ]]; then
+            echo "::error::Reconcile open harvest PRs and verify the checked head and base before merging $created."
+            exit 1
+          fi

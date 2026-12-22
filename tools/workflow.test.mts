@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { root } from "./paths.mts";
@@ -9,7 +10,9 @@ const harvest = readFileSync(join(root, ".github/workflows/harvest.yml"), "utf8"
 const writer = harvest.split("\n  write:\n")[1].split("run: |\n").at(-1)!;
 
 function write(env: Record<string, string | undefined>) {
-  return spawnSync("/bin/bash", ["-eo", "pipefail", "-c", `
+  const dir = mkdtempSync(join(tmpdir(), "runner temp-"));
+  mkdirSync(join(dir, "proposal"));
+  const result = spawnSync("/bin/bash", ["-eo", "pipefail", "-c", `
     git() {
       echo "git $*" >&2
       case "$*" in
@@ -21,12 +24,27 @@ function write(env: Record<string, string | undefined>) {
     }
     cp() { echo "cp $*" >&2; }
     cut() { read -r sha && echo "$sha"; }
-    gh() { echo "gh $*" >&2; echo "$PR"; }
+    gh() {
+      echo "gh $*" >&2
+      if [[ "$1" = pr ]]; then echo "url/3"
+      elif [[ -n "$created" ]]; then printf '%s\\n' "$AFTER"
+      else echo "$PR"
+      fi
+    }
     ${writer}
   `], { encoding: "utf8", env: {
     PATH: "/dev/null", GITHUB_SHA: "base", MAIN: "base", GITHUB_REPOSITORY: "owner/project",
-    GITHUB_RUN_ID: "123", GITHUB_RUN_ATTEMPT: "1", HEAD_SHA: "proposal", LEASE: "ok", RUNNER_TEMP: "/runner temp", ...env,
+    GITHUB_RUN_ID: "123", GITHUB_RUN_ATTEMPT: "1", HEAD_SHA: "proposal", LEASE: "ok", RUNNER_TEMP: dir,
+    AFTER: "url/3\tharvest/queue-123-1\tproposal\tmain\tbase", ...env,
   } });
+  try {
+    if (result.status === 0 && result.stderr.includes("gh pr create")) {
+      assert.match(readFileSync(join(dir, "proposal/harvest.md"), "utf8"), /proposal.*base/);
+    }
+    return result;
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 test("no cache, no checkpoint and no proposal for an empty data delta", () => {
@@ -61,5 +79,17 @@ test("the writer leases a new branch and opens a PR only for its checked head", 
   const create = write({});
   assert.equal(create.status, 0, create.stderr);
   assert.match(create.stderr, /--force-with-lease=refs\/heads\/harvest\/queue-123-1: origin/);
-  assert.match(create.stderr, /gh pr create --base main --head harvest\/queue-123-1 .*--body-file \/runner temp\/proposal\/harvest.md/);
+  assert.match(create.stderr, /gh pr create --base main --head harvest\/queue-123-1 .*--body-file .*runner temp-.*\/proposal\/harvest.md/);
+});
+
+test("a concurrent reopen or changed PR head or base requires reconciliation after creation", () => {
+  const checked = "url/3\tharvest/queue-123-1\tproposal\tmain\tbase";
+  for (const AFTER of ["", checked + "\nurl/2", checked.replace("proposal", "moved"),
+    checked.replace("main", "other"), checked.replace("base", "advanced"), checked.replace("url/3", "url/4")]) {
+    const result = write({ AFTER });
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /gh pr create/);
+    assert.match(result.stdout, /Reconcile/);
+    assert.doesNotMatch(result.stderr, /PATCH|pr close/);
+  }
 });

@@ -232,13 +232,18 @@ records to disappear only with evidence and lists each revival for review. The c
 artifact with locations, SHA-256 proof digests and normalized block lengths
 for additions and returning witnesses. No backlog-only PR is created.
 
-There is one outstanding review at a time. The writer leaves an open
+Normally one harvest review is open at a time. The writer leaves an open
 `harvest/queue` or `harvest/queue-<run>-<attempt>` PR untouched, even when
 its content is already on main. Close a superseded PR after comparing the
 data. Closing without merging allows rediscovery. Each proposal gets a
 fresh branch. The writer checks main and open PRs before and after creating
-the branch and verifies the head before opening the PR. A race can leave
-an unused branch. Keep hand edits on a separate branch. A maintainer may
+the branch and verifies the head before opening the PR. It then reads back
+all open harvest PRs and checks the new URL, head branch and commit, and
+base branch and commit. A race can leave an unused branch, a changed
+head or a second PR if another review reopens. On a readback failure,
+compare the open proposals and reconcile them before merging. Always
+compare the head and base with the checklist again at review time.
+Keep hand edits on a separate branch. A maintainer may
 need to [approve the PR's CI run](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
 on open, update or reopen. The bot's push alone does not start push CI.
 
