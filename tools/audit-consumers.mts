@@ -1,14 +1,14 @@
 import { record } from "./results.mts";
 // One file per card. Each alias uses just the public name as its proof.
 // A few private type dependencies require the original lexical scope.
-import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { prepareSpecs } from "./setup.mts";
 import type { indexUpstream } from "./index-upstream.mts";
 import { tokens, type Family, type Upstream } from "./card.ts";
-import { levelBinder, stripComments } from "./harvest.mts";
+import { levelBinder, moduleArgs, stripComments } from "./harvest.mts";
 import { checkout } from "./paths.mts";
 
 // Universe parameters on declarations go before the colon in AnTT.
@@ -48,7 +48,7 @@ function consumer(card: Upstream, parameters: string, name: string, imports?: st
     if (!items.length) continue;
     let target = from;
     if (from.startsWith("std.List.")) target = "std.List";
-    if (!imports && from.startsWith("native.Int.")) target = "native.Int";
+    if (!imports && /^native\.(Int|Rat)\.(?!Frac$|Dec$)/.test(from)) target = from.split(".").slice(0, 2).join(".");
     if (!imports && from.startsWith("std.WellFounded.")) target = "std.WellFounded";
     if (from.startsWith("std.Quot.Defs")) target = from.replace("std.Quot.Defs", "std.Quot");
     if (from.startsWith("std.M.Indexed.")) target = local.slice(5);
@@ -58,11 +58,18 @@ function consumer(card: Upstream, parameters: string, name: string, imports?: st
     const prefix = (as ?? from.split(".").at(-1)) + ".";
     if (![...words].some(w => w.startsWith(prefix))) continue;
     const target = from.replace(/^std\.List\.(Defs|Base|Membership)$/, "std.List")
+      .replace(/^native\.Rat\.Defs$/, "native.Rat")
       .replace(/^std\.WellFounded\.Defs\./, "std.WellFounded.");
     const rename = as ?? (from === "std.List.Membership" ? "Membership" : undefined);
     (args ? after : before).push("use " + target + (args ?? "") + (rename ? " as " + rename : ""));
   }
-  const header = "mod " + name + " " + parameters + " where";
+  // These projections are opened on an explicit argument of an anonymous
+  // section. Quantify that argument on the consumer and apply it on the RHS.
+  const section = !imports && /^native\.(Int|Rat)\.Universal$/.test(card.module) &&
+    /^mod _ (.+(?:\n +.+)*) where\n  (open \S+ use .+)$/m.exec(source);
+  const binder = section && section[1].replace(/\s+/g, " ");
+  const scoped = section && binder && card.statement.startsWith(binder + " \u2192 ");
+  const header = "mod " + name + " " + (scoped ? binder : parameters) + " where";
   if (imports) return [...before, header, ...after].join("\n");
   const locals = new Set<string>();
   if (card.module === "std.Quot.Defs" && needed("mk")) locals.add("mk");
@@ -85,7 +92,9 @@ function consumer(card: Upstream, parameters: string, name: string, imports?: st
     .filter(f => f.length > 2).map(f => f.join(" "));
   return [
     ...before, header, ...after, ...fixity, ...opened,
-    alias(card.statement, "probe", card.publicRoute.name).replace(
+    ...(scoped ? [section[2]] : []),
+    alias(scoped ? card.statement.slice(binder.length + 3) : card.statement,
+      "probe", card.publicRoute.name + (scoped ? moduleArgs(binder) : "")).replace(
       /(: unfold (\S+) in .*\n)/, "$1unfolding $2\n"),
   ].join("\n");
 }
@@ -100,6 +109,12 @@ type Inventory = ReturnType<typeof indexUpstream>;
 // Check the alias outside all sections in a copy of the defining file.
 // auditInstalled still checks each public import separately.
 const privateSupport = new Map([
+  ["native.Rat.Floor.quotient-Same", "quotient"],
+  ["native.Rat.Universal.extend_respects", "value"],
+  ["Rattle.core.specs.Lemmas.Written.Clauses.asking_only", "Precondition"],
+  ["Rattle.core.specs.Lemmas.Written.Clauses.asking_no_more", "Precondition"],
+  ["Rattle.core.specs.Lemmas.Written.Clauses.asking_at_most", "Precondition"],
+  ["Rattle.core.specs.Lemmas.Written.Clauses.asking_fallibly", "Precondition"],
   ["solver.Numbers.Q.cast-of_int", "int"],
   ["std.Nat.mod_helper-le", "mod_helper"],
   ["std.Torus.windings_of_diagonal", "one"],
@@ -110,6 +125,53 @@ const privateSupport = new Map([
   ["Rattle.core.specs.Lemmas.Numbers.Integers.Signed.power_is", "IsOdd"],
   ["Rattle.core.specs.Traits.Iterator.Drained.drains_take_while", "items"],
 ]);
+
+// Keep private siblings, parameterized headers and relative references in
+// their original scope. Only write to independent copies in the audit tree.
+function localAliases(dir: string, projects: Inventory["projects"], local: Set<Upstream>) {
+  const sources = new Map<string, Upstream[]>();
+  const copied = new Set<string>();
+  for (const card of local) {
+    const project = projects.find(p => p.name === Object.keys(card.mount!)[0]);
+    let file: string;
+    if (project) {
+      const base = project.mounts![project.name];
+      const directory = join(dir, project.name);
+      if (!copied.has(base)) {
+        cpSync(join(checkout, base, "src"), join(directory, "src"), { recursive: true, dereference: true });
+        const mounts = Object.fromEntries(Object.entries(project.mounts!).filter(([name]) => name !== project.name)
+          .map(([name, path]) => [name, join(checkout, path)]));
+        writeFileSync(join(directory, "antt-project.json"), JSON.stringify({ ...project, mounts }));
+        copied.add(base);
+      }
+      file = join(directory, card.path.slice(base.length));
+    } else {
+      file = join(dir, "Rattle/src", card.path.slice("rattle/library/".length));
+    }
+    if (!sources.has(file)) sources.set(file, []);
+    sources.get(file)!.push(card);
+  }
+  for (const [file, cards] of sources) {
+    const source = readFileSync(file, "utf8");
+    const probes = cards.map((card, index) => {
+      const missing = privateSupport.get(card.id)!;
+      if (!tokens(card.statement).includes(missing) || !source.includes("abbrev " + missing + " :")) {
+        throw new Error("Review private support for " + card.id);
+      }
+      console.log(card.id, "`" + missing + "` is not in scope. Checking in a copy of " + card.module);
+      return alias(card.statement, "probe" + index, card.name);
+    });
+    writeFileSync(file, source + "\n" + probes.join("\n"));
+    const output = execFileSync(join(checkout, "antt/target/release/antt"), ["report", "--no-cache", file],
+      { encoding: "utf8", maxBuffer: 128 << 20 });
+    const report: { verdict: string; trust: { assumed: string[]; on_trust: string[] }; declarations: {
+      name: string; kernel_checked: boolean; status: string; assumed: boolean;
+    }[] } = JSON.parse(output);
+    if (report.verdict !== "accepted" || report.trust.assumed.length || report.trust.on_trust.length ||
+        cards.some((_, i) => !report.declarations.some(d => d.name === "probe" + i && d.kernel_checked &&
+          d.status === "admitted" && !d.assumed))) throw new Error("Unverified aliases in " + file);
+  }
+}
 
 function mountConsumers(dir: string, projects: Inventory["projects"]) {
   const specs = join(dir, "Rattle");
@@ -150,7 +212,7 @@ export function auditConsumers({ cards, named, projects }: Inventory, families?:
     probes.set({ ...target.card, id: family.id }, target.params);
   }
   // The pin maintenance command requests only the named section audit.
-  const local = new Set<Upstream>();
+  const local = new Set([...probes.keys()].filter(card => privateSupport.has(card.id)));
   if (families) {
     for (const card of cards) {
       if (card.kind !== "rattle") continue;
@@ -166,22 +228,11 @@ export function auditConsumers({ cards, named, projects }: Inventory, families?:
     mkdirSync(join(dir, "src"));
     const files = new Map<string, Upstream>();
     for (const [card, parameters] of probes) {
+      if (local.has(card)) continue;
       const name = "C" + files.size;
       files.set(name, card);
       const file = join(dir, "src", name + ".antt");
-      if (local.has(card)) {
-        const source = readFileSync(join(checkout, card.path), "utf8");
-        const missing = privateSupport.get(card.id)!;
-        if (!tokens(card.statement).includes(missing) || !source.includes("abbrev " + missing + " :")) {
-          throw new Error("Review private support for " + card.id);
-        }
-        console.log(card.id, "`" + missing + "` is not in scope. Checking in a copy of " + card.module);
-        // Child modules stay in the original project (e.g. std.Nat.Fin).
-        const body = source.replace(/^pub mod (\w+)$/gm, "");
-        writeFileSync(file, body + "\n" + alias(card.statement, "probe", card.name));
-      } else {
-        writeFileSync(file, consumer(card, parameters, name));
-      }
+      writeFileSync(file, consumer(card, parameters, name));
     }
     const root = [...files.keys()].map(name => "pub mod " + name + "\n").join("");
     writeFileSync(join(dir, "src/Lib.antt"), root);
@@ -208,7 +259,8 @@ export function auditConsumers({ cards, named, projects }: Inventory, families?:
       }
     } while (bad.size !== previous);
     const failed: Upstream[] = [];
-    const verified = new Set<Upstream>();
+    localAliases(dir, projects, local);
+    const verified = new Set(local);
     for (const [name, card] of files) {
       const key = "Audit." + name;
       const module = modules.get(key);
@@ -228,7 +280,7 @@ export function auditConsumers({ cards, named, projects }: Inventory, families?:
       record("statements", { total: declarations.length, passed: declarations.filter(c => verified.has(c)).length,
         note: local.size + " checked in defining scope" });
     }
-    console.log(files.size, "consumer aliases,", failed.length, "unavailable, assumptions:", report.trust.assumed);
+    console.log(files.size + local.size, "consumer aliases,", failed.length, "unavailable, assumptions:", report.trust.assumed);
     return failed;
   } finally {
     rmSync(dir, { recursive: true, force: true });

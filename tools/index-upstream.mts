@@ -82,12 +82,20 @@ function publicImports(files: Module[]) {
   const byName = new Map(files.map(file => [file.name, file]));
   const paths = new Map<string, string>();
   const exports = new Map<string, Route[]>();
+  const stars = new Map<string, string[]>();
   for (const file of files) {
     if (file.root && !file.path.includes("/proofs/")) paths.set(file.name, file.name);
     const reexport = /^(?:unfoldable |abbrev )?pub from (\S+)[^\n]*? use[ \t]*((?:[^\n]*)(?:\n[ \t]+[^\n]*)*)/gm;
-    for (const [, from, list] of file.source.matchAll(reexport)) {
+    for (const [, written, list] of file.source.matchAll(reexport)) {
+      const child = file.name + "." + written;
+      const from = byName.has(child) ? child : written;
       for (const item of list.split(",")) {
         const [name, alias = name] = item.trim().split(/\s+as\s+/);
+        if (name === "*") {
+          if (!stars.has(from)) stars.set(from, []);
+          stars.get(from)!.push(file.name);
+          continue;
+        }
         const key = from + "." + name;
         if (!exports.has(key)) exports.set(key, []);
         exports.get(key)!.push({ module: file.name, name: alias });
@@ -147,6 +155,7 @@ function publicImports(files: Module[]) {
         };
       }
       routes.push(...exports.get(key) ?? []);
+      for (const module of stars.get(route.module) ?? []) routes.push({ module, name: route.name });
     }
   }
   return { resolve, reexports };
