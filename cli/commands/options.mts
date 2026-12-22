@@ -115,6 +115,8 @@ export const EXIT_MEANINGS: Readonly<Record<ExitCode, string>> = {
   [ExitCode.CANNOT_RUN]: 'cannot run',
 };
 
+const EXIT_CODES = Object.entries(EXIT_MEANINGS).map(([code, meaning]) => `${code} ${meaning}`);
+
 /** The width of the first column of the help. */
 const COMMAND_WIDTH = 16;
 const FLAG_WIDTH = 22;
@@ -133,9 +135,7 @@ Examples
 Options
 ${FLAGS.map((entry) => `  ${helpLine(entry.spelling, entry, FLAG_WIDTH)}`).join('\n')}
 
-Exit codes: ${Object.entries(EXIT_MEANINGS)
-  .map(([code, meaning]) => `${code} ${meaning}`)
-  .join(', ')}`;
+Exit codes: ${EXIT_CODES.join(', ')}`;
 
 function helpLine(
   word: string,
