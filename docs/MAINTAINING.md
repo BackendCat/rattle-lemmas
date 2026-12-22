@@ -396,13 +396,19 @@ both tables. Review and commit the changes before running CI again.
 
 | Promise | Total | Passed | Command |
 | --- | ---: | ---: | --- |
-| Printed imports accepted by AnTT | 3958 | 3958 | `npm run pack-test` |
+| Printed imports accepted by AnTT | 4349 | 4349 | `npm run pack-test` |
 | Examples accepted by AnTT | 216 | 216 | `npm run pack-test` |
 | Family applications accepted by AnTT | 99 | 99 | `npm run pack-test` |
-| Public upstream statements match declarations (9 checked in defining scope) | 3611 | 3611 | `npx tsx tools/ci.mts` |
+| Public and private declarations agree with AnTT exports | 10941 | 10941 | `npx tsx tools/ci.mts` |
+| Public upstream statements match declarations (15 checked in defining scope) | 4002 | 4002 | `npx tsx tools/ci.mts` |
 | Library statements match checked declarations | 54 | 54 | `npx tsx tools/ci.mts` |
+| Public statements list exactly the definitions resolved by AnTT | 4056 | 4056 | `npx tsx tools/ci.mts` |
+| Qualified and short definition queries return genuine matches (335 non-words listed separately) | 11765 | 11765 | `npm test` |
+| Absence advice agrees with the definitions in shown hits (sample of pairs covering every searchable term) | 23530 | 23530 | `npm test` |
 | Visible ids and names rank first | 11294 | 11294 | `npm test` |
 | Pinned source lines declare the name with a reviewed licence | 10887 | 10887 | `npx tsx tools/ci.mts` |
+| Private statements match the types extracted from pinned sources | 6885 | 6885 | `npx tsx tools/ci.mts` |
+| Vendored files and SeekFrom constructors match pinned extractions | 16 | 16 | `npx tsx tools/ci.mts` |
 | CLI text, JSON and MCP agree for find and show by id | 11294 | 11294 | `npm run pack-test` |
 | Printed directions work for every answer kind | 36 | 36 | `npm run pack-test` |
 | Commands from README, USING and the skill (sample of 23) | 23 | 23 | `npm run pack-test` |
@@ -419,6 +425,29 @@ in copies of the defining modules and tests their public imports separately.
 A new failure blocks CI. Library cards must match the declarations in the
 checked library. Pinned links use the resolved Git blob and declaration
 line, with an Apache header or a reviewed third-party licence.
+
+The visibility check starts at the mounted project roots. It walks
+AnTT's exported bindings and public child modules, including relative,
+renamed and wildcard exports. Every printed route must lead to the
+original declaration. For a private helper there must be no public path
+to that declaration. A local helper with a public namesake must have a
+distinct definition site. Private types are compared with the extraction
+from pinned blobs. They have no public import for an alias check.
+
+For public declarations the reference check compares `show` with AnTT's
+resolved tokens and definition sites in the type and its enclosing
+anonymous parameters. It excludes proof bodies, locals and implicit
+elaborator choices. Setup checks the vendored tree against a fresh
+extraction and compares each generated SeekFrom constructor with the
+pinned enum, following the source symlink.
+
+The definition search test inverts all visible `uses` lists, including
+re-export spellings. It checks each distinct short and qualified query
+for a nonempty answer and validates every hit. Spellings with no letter
+in the final component are listed in the test log and checked for operator
+guidance. The advice sample pairs each searchable term with an unknown
+and with another term. It checks which terms are absent from the hits
+actually shown, even when the type uses a shorter spelling.
 
 Each visible id must rank first. A name must return that name first,
 including when several modules share it. A resolved family keeps its id
