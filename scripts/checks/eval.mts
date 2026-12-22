@@ -1,49 +1,107 @@
+/**
+ * Searches for goals from other repositories whose lemma is known, and counts how often the
+ * search finds it. The acceptance check compares the counts with the published ones.
+ *
+ * @example
+ * ```sh
+ * npx tsx scripts/checks/eval.mts
+ * ```
+ * @module
+ */
+
 import { join } from 'node:path';
 import {
   type Answer,
   applicationsOf,
   isUpstream,
   Kind,
+  type Lemma,
   type Registry,
 } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ROOT, readJson } from '../../cli/paths.mts';
 import { transliterate } from '../../cli/query/spelling.mts';
+import type { Hit } from '../../cli/search/rank.mts';
 import { createSubstituteLookup } from '../../cli/search/resolve.mts';
 import { createQuery } from '../../cli/search/search.mts';
 import { PERMISSIVE } from '../harvest/licence.mts';
 import { reviewedAnswers } from '../harvest/review.mts';
 import { promoted, readSnapshot, type Snapshot } from '../index/index-ecosystem.mts';
+import { countWithin, type Measurement, measure, rankOf } from './ranks.mts';
 
 const cards = readAllCards();
-const query = createQuery(cards);
+const searchPublic = createQuery(cards);
+const publicSubstitute = createSubstituteLookup(cards);
+
 // Keep each merged library statement distinct for the historical benchmark.
 // The public search groups these goals under one import. Report that rank too.
-const baseline = cards.flatMap((card): typeof cards => {
+const baseline = cards.flatMap(separateExample);
+const searchBaseline = createQuery(baseline);
+const baselineSubstitute = createSubstituteLookup(baseline);
+
+const families = readSnapshot().filter((family) => family.expected);
+if (families.length !== 123) throw new Error('Expected all 123 covered families');
+
+if (import.meta.main) evaluateAll();
+
+export function evaluateAll(): Measurement[] {
+  const holdout = secondOwners();
+  const statements = new Map(families.map(({ id, statement }) => [id, statement]));
+
+  const original = evaluate(
+    'Original statements, separate targets',
+    families.filter((family) => family.statement !== null),
+  );
+  listMisses(original);
+  const definitions = evaluate(
+    'Original definitions and fingerprint only',
+    families.filter((family) => family.statement === null),
+  );
+  listMisses(definitions);
+  const unicode = evaluate('Second owner, Unicode', holdout);
+  listMisses(unicode);
+  const ascii = evaluate(
+    'Second owner, ASCII',
+    holdout.map((family) => ({ ...family, statement: transliterate(family.statement) })),
+  );
+  const different = evaluate(
+    'Second owner with different text',
+    holdout.filter(({ id, statement }) => statement !== statements.get(id)),
+  );
+
+  const groupedRanks = original.scores.map((score) => score.groupedRank);
+  return [
+    measureTargets(original),
+    measure('Original statements, grouped imports', groupedRanks),
+    ...[definitions, unicode, ascii, different].map(measureTargets),
+    ...replay(),
+  ];
+}
+
+/** Splits a library lemma from the first upstream statement that it was merged with. */
+function separateExample(card: Lemma): Lemma[] {
   if (card.kind !== Kind.RATTLE_LEMMAS) return [card];
-  const use = card.applications?.find((a) => a.copiedFrom);
-  if (!use) return [card];
-  const { name, statement, names, fingerprint, copiedFrom } = use;
+
+  const applications = card.applications ?? [];
+  const example = applications.find((application) => application.copiedFrom);
+  if (!example?.copiedFrom) return [card];
+
+  const { id, name, statement, names, uses, fingerprint, copiedFrom } = example;
   return [
     { ...card, applications: [] },
     {
       ...card,
-      id: use.id,
+      id,
       name,
       statement,
       names,
-      uses: use.uses,
+      uses,
       fingerprint,
-      copiedFrom: copiedFrom!,
-      applications: card.applications!.filter((a) => a !== use),
+      copiedFrom,
+      applications: applications.filter((application) => application !== example),
     },
   ];
-});
-const goals = createQuery(baseline);
-const substitute = createSubstituteLookup(baseline);
-const current = createSubstituteLookup(cards);
-const rows = readSnapshot().filter((row) => row.expected);
-if (rows.length !== 123) throw new Error('Expected all 123 covered families');
+}
 
 interface Witness {
   id: string;
@@ -51,191 +109,176 @@ interface Witness {
   statement: string;
 }
 
-function secondOwners(): Snapshot[] {
-  const extra = readJson<Witness[]>(join(ROOT, 'data/holdout.json'));
-  if (new Set(extra.map((w) => w.id)).size !== 89 || extra.length !== 89) {
+type Restated = Snapshot & { statement: string };
+
+/** The covered families as another repository states them. */
+function secondOwners(): Restated[] {
+  const witnesses = readJson<Witness[]>(join(ROOT, 'data/holdout.json'));
+  if (new Set(witnesses.map(({ id }) => id)).size !== 89 || witnesses.length !== 89) {
     throw new Error('Expected 89 independent second-owner queries');
   }
-  return extra.map(({ id, witness, statement }) => {
-    const row = rows.find((r) => r.id === id);
-    const source = row?.sources[witness];
+  return witnesses.map(({ id, witness, statement }) => {
+    const family = families.find((candidate) => candidate.id === id);
+    const source = family?.sources[witness];
     if (
-      !row ||
-      row.witness === null ||
+      !family ||
+      family.witness === null ||
       !source ||
       !PERMISSIVE.has(source.licence ?? '') ||
-      source.repo.split('/')[0] === row.sources[row.witness].repo.split('/')[0]
+      ownerOf(source.repo) === ownerOf(family.sources[family.witness].repo)
     ) {
       throw new Error(`Invalid second witness for ${id}`);
     }
-    return { ...row, statement, witness };
+    return { ...family, statement, witness };
   });
 }
 
-function rate(n: number, total: number): string {
-  return `${n}/${total} (${((100 * n) / total).toFixed(1)}%)`;
+function ownerOf(repo: string): string {
+  return repo.split('/')[0];
 }
 
-function score(row: Snapshot) {
-  const expected = row.expected!;
-  const declaration = cards.find(
-    (c) =>
-      isUpstream(c) &&
-      c.path === expected.path &&
-      c.line === expected.line &&
-      c.name === expected.name,
-  );
-  if (!declaration) throw new Error(`Missing upstream target for ${row.id}`);
-  const hidden = declaration.kind === Kind.RATTLE_PRIVATE;
-  const target = hidden ? substitute(declaration) : declaration;
-  if (!target) throw new Error(`Missing checked copy for ${declaration.id}`);
-  const input = row.statement
-    ? { statement: row.statement }
-    : { names: row.names, fingerprint: row.fingerprint };
-  const answers = goals(input);
-  const rank = answers.findIndex((answer) => answer.id === target.id) + 1;
-  const result = hidden
-    ? query(input).findIndex((hit) => hit.id === current(declaration)?.id) + 1
-    : rank;
-  const equivalent = hidden
-    ? rank
-    : answers.findIndex((answer) => answer.imports?.[0] === target.imports?.[0]) + 1;
-  return {
-    id: row.id,
-    target,
-    hidden,
-    result,
-    rank,
-    equivalent,
-    first: answers[0]?.id ?? '(no result)',
-  };
+interface Evaluation {
+  label: string;
+  scores: Score[];
 }
 
-export const measurements: { label: string; first: number; five: number; total: number }[] = [];
+function evaluate(label: string, queries: Snapshot[]): Evaluation {
+  const scores = queries.map(score);
+  const targetRanks = scores.map(({ rank }) => rank);
+  const importRanks = scores.map(({ importRank }) => importRank);
+  const groupedRanks = scores.map(({ groupedRank }) => groupedRank);
+  const privateRanks = scores.filter(({ isPrivate }) => isPrivate).map(({ rank }) => rank);
 
-function measure(label: string, ranks: number[]) {
-  if (ranks.length === 0) throw new Error(`No queries for ${label}`);
-  measurements.push({
-    label,
-    first: ranks.filter((rank) => rank === 1).length,
-    five: ranks.filter((rank) => rank > 0 && rank <= 5).length,
-    total: ranks.length,
-  });
-}
-
-function evaluate(label: string, cases: Snapshot[], listMisses = true, grouped?: string) {
-  const results = cases.map(score);
-  measure(
-    label,
-    results.map((r) => r.rank),
-  );
-  if (grouped) {
-    measure(
-      grouped,
-      results.map((r) => r.result),
-    );
-  }
-  const misses = results.filter((r) => !r.target.imports?.[0] || r.rank !== 1);
   console.log(label);
-  const copies = results.filter((r) => r.hidden);
-  if (copies.length > 0) {
-    console.log(
-      'Hidden targets with a top-5 checked replacement',
-      rate(copies.filter((r) => r.rank).length, copies.length),
-    );
+  if (privateRanks.length > 0) {
+    console.log(`Hidden targets with a top-5 checked replacement ${rate(privateRanks, 5)}`);
   }
-  for (const k of [5, 1]) {
-    const hits = results.filter((r) => r.rank > 0 && r.rank <= k);
-    const imports = results.filter((r) => r.equivalent > 0 && r.equivalent <= k);
-    console.log(
-      `Top-${k}`,
-      'strict',
-      rate(hits.length, results.length),
-      '| import-equivalent',
-      rate(imports.length, results.length),
-    );
+  for (const top of [5, 1]) {
+    const strict = rate(targetRanks, top);
+    console.log(`Top-${top} strict ${strict} | import-equivalent ${rate(importRanks, top)}`);
   }
-  if (copies.length > 0) {
-    console.log(
-      'After grouping examples by import, top 1 and top 5',
-      rate(results.filter((r) => r.result === 1).length, results.length),
-      rate(results.filter((r) => r.result > 0 && r.result <= 5).length, results.length),
-    );
+  if (privateRanks.length > 0) {
+    const [first, five] = [rate(groupedRanks, 1), rate(groupedRanks, 5)];
+    console.log(`After grouping examples by import, top 1 and top 5 ${first} ${five}`);
   }
-  if (!listMisses) return;
+  return { label, scores };
+}
+
+interface Score {
+  id: string;
+  target: Lemma;
+
+  /** The expected lemma has no public import, so the target is its checked copy. */
+  isPrivate: boolean;
+
+  rank: number;
+
+  /** The rank in the public search, which shows one answer for each import. */
+  groupedRank: number;
+
+  /** The rank of the first answer with the same import. */
+  importRank: number;
+
+  firstAnswer: string;
+}
+
+function score(family: Snapshot): Score {
+  const declaration = expectedLemma(family);
+  const isPrivate = declaration.kind === Kind.RATTLE_PRIVATE;
+  const target = isPrivate ? baselineSubstitute(declaration) : declaration;
+  if (!target) throw new Error(`Missing checked copy for ${declaration.id}`);
+
+  const { id, statement, names, fingerprint } = family;
+  const query = statement ? { statement } : { names, fingerprint };
+  const answers = searchBaseline(query);
+  const rank = rankOf(answers, (answer) => answer.id === target.id);
+  const firstAnswer = answers[0]?.id ?? '(no result)';
+  if (isPrivate) {
+    const copy = publicSubstitute(declaration)?.id;
+    const groupedRank = rankOf(searchPublic(query), (hit) => hit.id === copy);
+    return { id, target, isPrivate, rank, groupedRank, importRank: rank, firstAnswer };
+  }
+
+  const importRank = rankOf(answers, (answer) => answer.imports?.[0] === target.imports?.[0]);
+  return { id, target, isPrivate, rank, groupedRank: rank, importRank, firstAnswer };
+}
+
+function expectedLemma({ id, expected }: Snapshot): Lemma {
+  const declaration = cards.find(
+    (card) =>
+      isUpstream(card) &&
+      card.path === expected?.path &&
+      card.line === expected.line &&
+      card.name === expected.name,
+  );
+  if (!declaration) throw new Error(`Missing upstream target for ${id}`);
+  return declaration;
+}
+
+function rate(ranks: number[], top: number): string {
+  const hits = countWithin(ranks, top);
+  return `${hits}/${ranks.length} (${((100 * hits) / ranks.length).toFixed(1)}%)`;
+}
+
+function listMisses({ scores }: Evaluation) {
+  const misses = scores.filter(({ target, rank }) => !target.imports?.[0] || rank !== 1);
   console.log(`All top-1 import misses (${misses.length}). A dash means outside the top five.`);
   console.log('Family | Target visibility | Target rank | Expected | First answer');
-  for (const { id, target, rank, first } of misses) {
-    console.log([id, target.kind, rank || '-', target.id, first].join(' | '));
+  for (const { id, target, rank, firstAnswer } of misses) {
+    console.log([id, target.kind, rank || '-', target.id, firstAnswer].join(' | '));
   }
   console.log();
 }
 
-const holdout = secondOwners();
-const different = holdout.filter((w) => w.statement !== rows.find((r) => r.id === w.id)!.statement);
-const original = rows.filter((r) => r.statement !== null);
-evaluate(
-  'Original statements, separate targets',
-  original,
-  true,
-  'Original statements, grouped imports',
-);
-evaluate(
-  'Original definitions and fingerprint only',
-  rows.filter((r) => r.statement === null),
-);
-evaluate('Second owner, Unicode', holdout);
-evaluate(
-  'Second owner, ASCII',
-  holdout.map((row) => ({ ...row, statement: transliterate(row.statement!) })),
-  false,
-);
-evaluate('Second owner with different text', different, false);
+function measureTargets({ label, scores }: Evaluation): Measurement {
+  return measure(
+    label,
+    scores.map(({ rank }) => rank),
+  );
+}
+
+interface IndexedGoal {
+  goal: Answer | Registry;
+  id: string;
+}
 
 // Applications share their declaration's search result. Report separately
 // whether the result selected that specific checked application.
-function replay() {
-  const targets = [...reviewedAnswers(), ...promoted()];
-  const indexed: { goal: Answer | Registry; id: string }[] = [];
-  for (const card of cards) {
-    if (card.kind === Kind.RATTLE_LEMMAS || card.kind === Kind.TACTIC) {
-      indexed.push({ goal: card, id: card.id });
-    }
-    for (const goal of applicationsOf(card)) indexed.push({ goal, id: card.id });
-  }
-  const ranks = targets.map(({ statement, fingerprint }) => {
-    const answers = indexed.filter(({ goal }) => goal.fingerprint === fingerprint);
-    if (!statement || answers.length !== 1) {
+function replay(): Measurement[] {
+  const indexed = cards.flatMap(goalsOf);
+  const cardRanks: number[] = [];
+  const goalRanks: number[] = [];
+  for (const { statement, fingerprint } of [...reviewedAnswers(), ...promoted()]) {
+    const matches = indexed.filter(({ goal }) => goal.fingerprint === fingerprint);
+    if (!statement || matches.length !== 1) {
       throw new Error(`Missing or ambiguous replay goal ${fingerprint}`);
     }
-    const [{ goal, id }] = answers;
+    const [{ goal, id }] = matches;
     if (!goal.checked) throw new Error(`Unchecked replay goal ${id}`);
-    const hits = query({ statement });
-    return {
-      rank: hits.findIndex((hit) => hit.id === id) + 1,
-      exact:
-        hits.findIndex(
-          (hit) => (hit.application ?? hit).fingerprint === fingerprint && hit.id === id,
-        ) + 1,
-    };
-  });
-  measure(
-    'Replay of reviewed examples and promotions, supplying lemma',
-    ranks.map((r) => r.rank),
-  );
-  measure(
-    'Replay, exact goal selected',
-    ranks.map((r) => r.exact),
-  );
-  console.log(`Replay of indexed goals (${ranks.length} reviewed answers and promotions combined)`);
-  for (const k of [5, 1]) {
+
+    const hits = searchPublic({ statement });
+    const selectsGoal = (hit: Hit) =>
+      hit.id === id && (hit.application ?? hit).fingerprint === fingerprint;
+    cardRanks.push(rankOf(hits, (hit) => hit.id === id));
+    goalRanks.push(rankOf(hits, selectsGoal));
+  }
+
+  const total = cardRanks.length;
+  console.log(`Replay of indexed goals (${total} reviewed answers and promotions combined)`);
+  for (const top of [5, 1]) {
     console.log(
-      `Top-${k}`,
-      'target card',
-      rate(ranks.filter((r) => r.rank && r.rank <= k).length, ranks.length),
-      '| exact goal',
-      rate(ranks.filter((r) => r.exact && r.exact <= k).length, ranks.length),
+      `Top-${top} target card ${rate(cardRanks, top)} | exact goal ${rate(goalRanks, top)}`,
     );
   }
+  return [
+    measure('Replay of reviewed examples and promotions, supplying lemma', cardRanks),
+    measure('Replay, exact goal selected', goalRanks),
+  ];
 }
-replay();
+
+function goalsOf(card: Lemma): IndexedGoal[] {
+  const { id } = card;
+  const applications = applicationsOf(card).map((goal) => ({ goal, id }));
+  const isGoal = card.kind === Kind.RATTLE_LEMMAS || card.kind === Kind.TACTIC;
+  return isGoal ? [{ goal: card, id }, ...applications] : applications;
+}

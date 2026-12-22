@@ -1,66 +1,102 @@
+/**
+ * Runs every check of a release, prints the table of promises with the search quality, and
+ * compares both with the ones published in `docs/MAINTAINING.md`. Exits with an error when a
+ * check fails, the quality drops or the published tables are out of date.
+ *
+ * `--write` puts the new tables into `docs/MAINTAINING.md`.
+ *
+ * @example
+ * ```sh
+ * npx tsx scripts/checks/acceptance.mts --write
+ * ```
+ * @module
+ */
+
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ROOT, readJson } from '../../cli/paths.mts';
-import type { Result } from './results.mts';
+import { pastedGoals } from './goals.mts';
+import type { Measurement } from './ranks.mts';
+import { Check, type Result } from './results.mts';
 
-const pack = 'npm run pack-test';
-const build = 'npx tsx scripts/checks/ci.mts';
-const tests = 'npm test';
-const criteria = [
-  ['imports', 'Named imports present and accepted by AnTT', pack],
-  ['examples', 'Named examples declared and accepted by AnTT', pack],
-  ['applications', 'Named family applications declared and accepted by AnTT', pack],
-  ['visibility', 'Public and private declarations agree with AnTT exports', build],
-  ['statements', 'Installed show statements and imports match public declarations', pack],
-  ['registry', 'Library statements match checked declarations', build],
-  ['references', 'Public statements list exactly the definitions resolved by AnTT', build],
-  [
-    'aliases',
+const PACK = 'npm run pack-test';
+const BUILD = 'npx tsx scripts/checks/ci.mts';
+const TESTS = 'npm test';
+
+type Criterion = [promise: string, command: string];
+
+const CRITERIA: Record<Check, Criterion> = {
+  [Check.IMPORTS]: ['Named imports present and accepted by AnTT', PACK],
+  [Check.EXAMPLES]: ['Named examples declared and accepted by AnTT', PACK],
+  [Check.APPLICATIONS]: ['Named family applications declared and accepted by AnTT', PACK],
+  [Check.VISIBILITY]: ['Public and private declarations agree with AnTT exports', BUILD],
+  [Check.STATEMENTS]: ['Installed show statements and imports match public declarations', PACK],
+  [Check.REGISTRY]: ['Library statements match checked declarations', BUILD],
+  [Check.REFERENCES]: ['Public statements list exactly the definitions resolved by AnTT', BUILD],
+  [Check.ALIASES]: [
     'Indexed public aliases agree with AnTT exports, including the generated Prelude',
-    build,
+    BUILD,
   ],
-  ['lookups', 'Qualified and short definition queries return genuine matches', tests],
-  ['complete', 'Complete definition matches rank before partial matches', tests],
-  ['absence', 'Absence advice agrees with definitions and visible statements and examples', tests],
-  ['planner', 'Visible ids and names rank first', tests],
-  ['diagnostics', 'Checker excerpts and holes return the intended id in five (sample)', tests],
-  ['sources', 'Pinned source lines declare the name with a reviewed licence', build],
-  ['helpers', 'Private statements match the types extracted from pinned sources', build],
-  ['setup', 'Vendored files and SeekFrom constructors match pinned extractions', build],
-  ['parity', 'CLI text, JSON and MCP agree for find and show by id', pack],
-  ['directions', 'Printed directions work for every answer kind', pack],
-  ['docs', 'Commands from README, USING and the skill', pack],
-  ['public', 'Ids, names, commands, flags, exits and fields are compatible', build],
-  ['archive', 'Installed archive matches the release candidate', pack],
-  ['release', 'Release commands pass only the tested archive to npm', tests],
-];
+  [Check.LOOKUPS]: ['Qualified and short definition queries return genuine matches', TESTS],
+  [Check.COMPLETE]: ['Complete definition matches rank before partial matches', TESTS],
+  [Check.ABSENCE]: [
+    'Absence advice agrees with definitions and visible statements and examples',
+    TESTS,
+  ],
+  [Check.PLANNER]: ['Visible ids and names rank first', TESTS],
+  [Check.DIAGNOSTICS]: [
+    'Checker excerpts and holes return the intended id in five (sample)',
+    TESTS,
+  ],
+  [Check.SOURCES]: ['Pinned source lines declare the name with a reviewed licence', BUILD],
+  [Check.HELPERS]: ['Private statements match the types extracted from pinned sources', BUILD],
+  [Check.SETUP]: ['Vendored files and SeekFrom constructors match pinned extractions', BUILD],
+  [Check.PARITY]: ['CLI text, JSON and MCP agree for find and show by id', PACK],
+  [Check.DIRECTIONS]: ['Printed directions work for every answer kind', PACK],
+  [Check.DOCS]: ['Commands from README, USING and the skill', PACK],
+  [Check.PUBLIC]: ['Ids, names, commands, flags, exits and fields are compatible', BUILD],
+  [Check.ARCHIVE]: ['Installed archive matches the release candidate', PACK],
+  [Check.RELEASE]: ['Release commands pass only the tested archive to npm', TESTS],
+};
 
-function table(directory: string) {
-  const lines = ['| Promise | Total | Passed | Command |', '| --- | ---: | ---: | --- |'];
-  for (const [key, promise, command] of criteria) {
-    const { total, passed, note } = readJson<Result>(join(directory, `${key}.json`));
-    assert.equal(passed, total, promise);
-    lines.push(
-      '| ' +
-        promise +
-        (note ? ` (${note})` : '') +
-        ' | ' +
-        total +
-        ' | ' +
-        passed +
-        ' | `' +
-        command +
-        '` |',
+const results = mkdtempSync(join(tmpdir(), 'lemma-results-'));
+try {
+  runSuites(results);
+  // Loading this module reads the whole index, which the suites have to check first.
+  const { evaluateAll } = await import('./eval.mts');
+  const measurements = [...evaluateAll(), ...pastedGoals()];
+
+  const promises = promiseTable(results);
+  const quality = qualityTable(measurements);
+  console.log(`\n${promises}\n\nSearch quality\n\n${quality}`);
+
+  const file = join(ROOT, 'docs/MAINTAINING.md');
+  const published = readFileSync(file, 'utf8');
+  const updated = published
+    .replace(/^\| Promise \|[^\n]*(?:\n\|.*)*/m, promises)
+    .replace(/^\| Queries \|[^\n]*(?:\n\|.*)*/m, quality);
+  assert.ok(
+    updated.includes(promises) && updated.includes(quality),
+    'Missing release criteria in MAINTAINING.md',
+  );
+  requireQuality(measurements, published);
+
+  if (process.argv[2] === '--write') {
+    writeFileSync(file, updated);
+  } else {
+    assert.ok(
+      published === updated,
+      'Refresh release criteria with npx tsx scripts/checks/acceptance.mts --write',
     );
   }
-  return lines.join('\n');
+} finally {
+  rmSync(results, { recursive: true, force: true });
 }
 
-const directory = mkdtempSync(join(tmpdir(), 'lemma-results-'));
-try {
+function runSuites(directory: string) {
   const env = { ...process.env, LEMMA_RESULTS: directory };
   for (const [command, ...args] of [
     ['npm', 'test'],
@@ -69,52 +105,40 @@ try {
   ]) {
     execFileSync(command, args, { cwd: ROOT, env, stdio: 'inherit' });
   }
-  const { measurements } = await import('./eval.mts');
-  const { pastedGoals } = await import('./goals.mts');
-  for (const { label, ranks } of pastedGoals()) {
-    measurements.push({
-      label,
-      first: ranks.filter((r) => r === 1).length,
-      five: ranks.filter(Boolean).length,
-      total: ranks.length,
-    });
+}
+
+/** Fails on a check that left no result, because its file is missing. */
+function promiseTable(directory: string): string {
+  const lines = ['| Promise | Total | Passed | Command |', '| --- | ---: | ---: | --- |'];
+  for (const [key, [promise, command]] of Object.entries(CRITERIA)) {
+    const { total, passed, note } = readJson<Result>(join(directory, `${key}.json`));
+    assert.equal(passed, total, promise);
+    const label = note ? `${promise} (${note})` : promise;
+    lines.push(`| ${label} | ${total} | ${passed} | \`${command}\` |`);
   }
-  const quality = [
-    '| Queries | First | Top five |',
-    '| --- | ---: | ---: |',
-    ...measurements.map(
-      ({ label, first, five, total }) => `| ${label} | ${first}/${total} | ${five}/${total} |`,
-    ),
-  ].join('\n');
-  const output = table(directory);
-  console.log(`\n${output}\n\nSearch quality\n\n${quality}`);
-  const file = join(ROOT, 'docs/MAINTAINING.md');
-  const guide = readFileSync(file, 'utf8');
-  const update = guide
-    .replace(/^\| Promise \|[^\n]*(?:\n\|.*)*/m, output)
-    .replace(/^\| Queries \|[^\n]*(?:\n\|.*)*/m, quality);
-  assert.ok(
-    update.includes(output) && update.includes(quality),
-    'Missing release criteria in MAINTAINING.md',
+  return lines.join('\n');
+}
+
+function qualityTable(measurements: Measurement[]): string {
+  const rows = measurements.map(
+    ({ label, first, five, total }) => `| ${label} | ${first}/${total} | ${five}/${total} |`,
   );
+  return ['| Queries | First | Top five |', '| --- | ---: | ---: |', ...rows].join('\n');
+}
+
+/** Compares shares, not counts, because the number of queries grows with the index. */
+function requireQuality(measurements: Measurement[], published: string) {
+  const lines = published.split('\n');
   for (const { label, first, five, total } of measurements) {
-    const previous = guide.split('\n').find((line) => line.startsWith(`| ${label} |`));
-    if (!previous) continue;
-    const rates = [...previous.matchAll(/(\d+)\/(\d+)/g)];
+    const row = lines.find((line) => line.startsWith(`| ${label} |`));
+    if (!row) continue;
+
+    const rates = [...row.matchAll(/(\d+)\/(\d+)/g)];
     assert.equal(rates.length, 2, label);
-    for (const [index, value] of [first, five].entries()) {
-      const [, old, size] = rates[index];
-      assert.ok(value * Number(size) >= Number(old) * total, `Search quality dropped for ${label}`);
+    for (const [index, hits] of [first, five].entries()) {
+      const [, oldHits, oldTotal] = rates[index].map(Number);
+      const isKept = hits * oldTotal >= oldHits * total;
+      assert.ok(isKept, `Search quality dropped for ${label}`);
     }
   }
-  if (process.argv[2] === '--write') {
-    writeFileSync(file, update);
-  } else {
-    assert.ok(
-      guide === update,
-      'Refresh release criteria with npx tsx scripts/checks/acceptance.mts --write',
-    );
-  }
-} finally {
-  rmSync(directory, { recursive: true, force: true });
 }
