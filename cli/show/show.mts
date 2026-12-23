@@ -6,7 +6,7 @@
 
 import { join } from 'node:path';
 import { Kind, type Lemma, RATTLE_URL } from '../catalog/card.mts';
-import { renamed, renameNotice } from '../catalog/renames.mts';
+import { findCard, renamed, renameNotice } from '../catalog/renames.mts';
 import { DEFAULT_LIBRARY, installedLibrary, RELEASE, ROOT, readJson } from '../paths.mts';
 import {
   GENERATED_EXTENSIONS,
@@ -59,8 +59,7 @@ export function createShow(
 
   return (text) => {
     const id = text.trim();
-    const rename = renamed(id);
-    const card = byId.get(rename?.new ?? id);
+    const card = findCard(byId, id);
     if (!card) return;
 
     const resolution = resolve(card);
@@ -69,7 +68,7 @@ export function createShow(
     return {
       ...lemma,
       ...setupFor(usable, lemma.evidence, projects, library),
-      ...renameNotice(rename),
+      ...renameNotice(renamed(id)),
     };
   };
 }

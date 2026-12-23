@@ -3,7 +3,7 @@
  * @module
  */
 
-import { renamed } from '../catalog/renames.mts';
+import { findCard } from '../catalog/renames.mts';
 import { lastComponent, tokens } from '../catalog/syntax.mts';
 import { QueryMode, searchError } from '../query/plan.mts';
 import type { Query } from '../query/query.mts';
@@ -59,7 +59,7 @@ export function exportNotice(index: SearchIndex, name: string): string | undefin
 }
 
 function isLemmaName({ byName, byId }: SearchIndex, word: string): boolean {
-  return byName.has(word) || byId.has(renamed(word)?.new ?? word);
+  return byName.has(word) || findCard(byId, word) !== undefined;
 }
 
 function spellingAdvice(index: SearchIndex, word: string): string {

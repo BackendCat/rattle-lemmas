@@ -6,7 +6,7 @@
  */
 
 import type { Application, Lemma } from '../catalog/card.mts';
-import { renamed } from '../catalog/renames.mts';
+import { findCard } from '../catalog/renames.mts';
 import type { Query } from '../query/query.mts';
 import { adviceForMiss, exportNotice } from './advice.mts';
 import { Closeness, closenessTo } from './closeness.mts';
@@ -95,8 +95,7 @@ function rank(index: SearchIndex, query: Query): Ranking {
   if (query.invalid) return { hits: [], message: 'Paste only the AnTT goal.' };
 
   // Evidence has ids too, although it never takes part in the ranking.
-  const id = query.name?.trim() ?? '';
-  const card = index.byId.get(renamed(id)?.new ?? id);
+  const card = findCard(index.byId, query.name?.trim() ?? '');
   if (card) return { hits: [{ ...card, match: Match.EXACT }] };
 
   const target = createTarget(index, query);
