@@ -563,6 +563,7 @@
     "find.results[].notice": "string?",
     "find.results[].examples": "array",
     "find.results[].match": "\"name\"|\"same\"|\"similar\"|\"uses\"",
+    "find.equalMatchesNotShown": "number?",
     "show.instead": "object?",
     "show.instead.id": "string",
     "show.instead.imports": "array",

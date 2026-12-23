@@ -18,6 +18,10 @@ export interface SearchReply extends Release {
   readonly readAs: QueryMode;
 
   readonly results: SearchResult[];
+
+  /** Absent when there are none. */
+  readonly equalMatchesNotShown?: number;
+
   readonly message?: string;
 }
 
@@ -34,17 +38,31 @@ export function createReplies(
   const resolve = createResolver(cards);
 
   return (query) => {
-    const { hits, message, absent = [] } = rank(query);
+    const { hits, equalMatchesNotShown, message, absent = [] } = rank(query);
     const results = hits.map((hit) => toSearchResult(hit, query, resolve(hit)));
-    return searchReply(release, query, results, message ?? absenceAdvice(absent, results));
+    return searchReply(release, query, {
+      results,
+      equalMatchesNotShown,
+      message: message ?? absenceAdvice(absent, results),
+    });
   };
 }
 
 export function searchReply(
   { version, rattleCommit }: Release,
   query: Query,
-  results: SearchResult[],
-  message?: string,
+  {
+    results,
+    equalMatchesNotShown,
+    message,
+  }: Pick<SearchReply, 'results' | 'equalMatchesNotShown' | 'message'>,
 ): SearchReply {
-  return { version, rattleCommit, readAs: query.mode, results, ...(message && { message }) };
+  return {
+    version,
+    rattleCommit,
+    readAs: query.mode,
+    results,
+    ...(equalMatchesNotShown && { equalMatchesNotShown }),
+    ...(message && { message }),
+  };
 }

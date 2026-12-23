@@ -47,6 +47,20 @@ test('Bash passes suggested ids as one literal argument after --', () => {
   }
 });
 
+test('find says after the results how many equal matches are not shown', () => {
+  const { equalMatchesNotShown } = JSON.parse(
+    cli(Command.FIND, '--json', 'neg (neg a) = a').stdout,
+  );
+  const { stdout } = cli(Command.FIND, 'neg (neg a) = a');
+
+  assert.ok(equalMatchesNotShown > 1);
+  assert.match(
+    stdout,
+    new RegExp(`\\n\\nNot shown: ${equalMatchesNotShown} more lemmas .*\\n\\n.*show --`),
+  );
+  assert.doesNotMatch(cli(Command.FIND, 'length (reverse xs) = length xs').stdout, /Not shown/);
+});
+
 test('find quotes a suggested id with shell characters', () => {
   const command = followUp(Command.SHOW, '--', 'native.Examples.a<b');
 

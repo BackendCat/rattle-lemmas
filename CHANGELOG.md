@@ -16,6 +16,8 @@ below that break it have no aliases for the old names.
   free variables, or a whole declaration.
 - `find` says how it read the query. `--as goal`, `--as name` and `--as uses`
   override that.
+- `find` says how many more lemmas match a goal or carry a name as well as the
+  last one shown, `equalMatchesNotShown` in the JSON.
 - A search without results says why and, where it can, suggests a command that
   has some.
 - Every public name of Rattle gets an answer. A name without a lemma in the index
@@ -42,6 +44,8 @@ below that break it have no aliases for the old names.
   `upstream`. The command line and the MCP server now return the same JSON.
 - The MCP tool `show_lemma` replaces `lemma` and `how_to_import`. `find_lemma`
   takes one `query` and an optional `as`.
+- An operator with a suffix, such as `<=±` or `\/₁`, is one word in an ASCII goal
+  too.
 - Library ids are the full AnTT names: `rattle_lemmas.Slice.drop_take_swap`
   instead of `slice.drop_take_swap`.
 - A search by definitions lists lemmas that use all of them first. A qualified

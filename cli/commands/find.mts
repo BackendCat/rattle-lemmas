@@ -38,17 +38,28 @@ export function find({ words, json, mode }: Options) {
   console.log(json ? JSON.stringify(reply) : replyText(reply));
 }
 
-function replyText({ results, readAs, message }: SearchReply): string {
+function replyText({ results, readAs, equalMatchesNotShown, message }: SearchReply): string {
   const reading = `Read as ${READINGS[readAs]}.`;
   if (results.length === 0) return `${reading} ${message}`;
 
   const count = results.length === 1 ? '1 result' : `${results.length} results`;
-  const paragraphs = [`${reading} ${count}.`, ...results.map(resultText), nextStep(results[0])];
-  if (message) {
-    paragraphs.splice(1, 0, message);
-  }
+  return [
+    `${reading} ${count}.`,
+    message,
+    ...results.map(resultText),
+    equalMatchesNotShown && leftOutText(equalMatchesNotShown, readAs),
+    nextStep(results[0]),
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+}
 
-  return paragraphs.join('\n\n');
+function leftOutText(count: number, readAs: QueryMode): string {
+  const more = count === 1 ? '1 more lemma' : `${count} more lemmas`;
+  return readAs === QueryMode.NAME
+    ? `Not shown: ${more} with this name. Paste the goal to bring the right one to the top.`
+    : `Not shown: ${more} matching as well as the last one above. ` +
+        'Add types and premises to the goal to bring the right one to the top.';
 }
 
 function nextStep({ id, related, instead, evidence, imports }: SearchResult): string {

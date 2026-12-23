@@ -46,6 +46,9 @@ export type Hit = Lemma & { application?: Application; match: Match };
 export interface Ranking {
   readonly hits: Hit[];
 
+  /** How many declarations match as well as the last hit but were left out. */
+  readonly equalMatchesNotShown?: number;
+
   /** Advice for a query without hits, or for a name that no hit has. */
   readonly message?: string;
 
@@ -127,8 +130,11 @@ function rankName(index: SearchIndex, query: NameQuery): Ranking {
   const best = keepBest(comparisons, createTarget(index, query));
   if (best.length === 0) return { hits: [], message: adviceForName(index, name) };
 
-  const notice = named ? undefined : exportNotice(index, name);
-  return { hits: best.map(toHit), ...(notice && { message: notice }) };
+  const hits = best.map(toHit);
+  if (named) return { hits, equalMatchesNotShown: countEqualMatches(comparisons, best) };
+
+  const notice = exportNotice(index, name);
+  return { hits, ...(notice && { message: notice }) };
 }
 
 function entriesWithPart(index: SearchIndex, name: string): Entry[] {
@@ -160,7 +166,7 @@ function rankGoal(index: SearchIndex, query: GoalQuery): Ranking {
     if (alternative) return alternative;
   }
   if (best.length === 0) return { hits: [], message: adviceForGoal(query.statement) };
-  return { hits: best.map(toHit) };
+  return { hits: best.map(toHit), equalMatchesNotShown: countEqualMatches(comparisons, best) };
 }
 
 /** A bare goal can skip the entries that share neither words nor length with it. */
@@ -224,6 +230,19 @@ function keepBest(comparisons: readonly Comparison[], target: SearchTarget): Com
     if (best.size === MAX_HITS) break;
   }
   return [...best.values()];
+}
+
+/** Matches by mere vocabulary do not count, because there is always one more of those. */
+function countEqualMatches(comparisons: readonly Comparison[], shown: readonly Comparison[]) {
+  const last = shown.at(-1);
+  if (!last || last.match === Match.NAMES) return 0;
+
+  const equal = comparisons.filter(
+    ({ match, closeness }) => match === last.match && closeness === last.closeness,
+  );
+  const shownIds = new Set(shown.map(({ entry }) => entry.declaration.id));
+  const equalIds = new Set(equal.map(({ entry }) => entry.declaration.id));
+  return [...equalIds].filter((id) => !shownIds.has(id)).length;
 }
 
 function rankAlternatives(index: SearchIndex, query: GoalQuery): Ranking | undefined {

@@ -220,7 +220,7 @@ function addRenames({ lemmas, definitions, aliases, modules }: Surface) {
 function outputs(): Fields {
   const empty: Query = { mode: QueryMode.USES, names: [] };
   const observed: Observed = { types: new Map(), counts: new Map() };
-  observe(observed, 'find', searchReply(RELEASE, empty, [], 'No results'));
+  observe(observed, 'find', searchReply(RELEASE, empty, { results: [], message: 'No results' }));
   observeLemmas(observed);
   observeSite(observed);
 
@@ -260,7 +260,8 @@ function observeLemmas(observed: Observed) {
     for (const query of queries) {
       const match = query.mode === QueryMode.USES ? Match.NAMES : Match.EXACT;
       const result = toSearchResult({ ...card, match }, query, resolve(card));
-      observe(observed, 'find', searchReply(RELEASE, query, [{ ...result, ...notice }]));
+      const results = [{ ...result, ...notice }];
+      observe(observed, 'find', searchReply(RELEASE, query, { results, equalMatchesNotShown: 1 }));
     }
   }
 }

@@ -28,6 +28,9 @@ const USES_QUERIES = [
   'native.List.take unknown.List.take',
 ];
 
+/** More lemmas match these as well as the last one shown. */
+const CROWDED_GOALS = ['neg (neg a) = a', 'a + b = b + a'];
+
 /** What `find` and `show` say about a lemma in the same words. */
 const SHARED_FIELDS = [
   'name',
@@ -57,6 +60,7 @@ export async function checkParity(directory: string, client: Client) {
   const cards = readIndex();
   const installed = { cli: await batchCli(dist), client };
   for (const query of USES_QUERIES) await checkUses(installed, query);
+  for (const goal of CROWDED_GOALS) await checkCrowded(installed, goal);
 
   const guides = new Map<string, Guide>();
   const kinds = new Map<string, string>();
@@ -131,6 +135,19 @@ async function checkUses(installed: Installed, query: string) {
   for (const result of reply.results) checkResultText(text, result);
 }
 
+async function checkCrowded(installed: Installed, goal: string) {
+  const { reply, text } = await agree<SearchReply>(installed, {
+    text: [Command.FIND, goal],
+    json: [Command.FIND, '--json', goal],
+    tool: ToolName.FIND,
+    input: { query: goal },
+  });
+
+  assert.ok(reply.equalMatchesNotShown, goal);
+  expectText(text, `Not shown: ${reply.equalMatchesNotShown} more`, goal);
+  for (const result of reply.results) checkResultText(text, result);
+}
+
 async function checkShow(installed: Installed, id: string): Promise<Guide> {
   const { reply: guide, text } = await agree<Guide>(installed, {
     text: [Command.SHOW, '--', id],
@@ -161,6 +178,7 @@ async function checkFind(installed: Installed, id: string, guide: Guide) {
   assert.equal(reply.readAs, QueryMode.NAME, id);
 
   assert.ok(text.startsWith('Read as a lemma name.'), id);
+  assert.equal(text.includes('Not shown: '), reply.equalMatchesNotShown !== undefined, id);
   for (const result of reply.results) checkResultText(text, result);
   const next = first.related ?? first.instead?.id ?? id;
   expectText(text, followUp(Command.SHOW, '--', next), id);

@@ -41,7 +41,10 @@ command list and `--version` for the package and Rattle revision.
 
 Both JSON commands include the package `version` and the `rattleCommit` that
 it was checked with. Search returns `readAs` and up to five `results` in order. A miss
-has an empty array and a `message`. Each result gives its `id`, `name`,
+has an empty array and a `message`. If other lemmas match as well as the fifth
+result, `equalMatchesNotShown` counts them, and the text output says so after
+the results. Add types and premises to the goal to bring the right one to the
+top. Each result gives its `id`, `name`,
 `kind`, `statement`, `match`, `checked`, `imports` and `examples`.
 
 | Kind | How to use it |

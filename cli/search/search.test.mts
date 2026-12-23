@@ -203,6 +203,34 @@ test('each way of asking labels its first result', () => {
   }
 });
 
+test('a reply counts the lemmas left out that match as well as the last one shown', () => {
+  const goal = { mode: QueryMode.GOAL, statement: 'neg (neg a) ≡ a' };
+  const name = { mode: QueryMode.NAME, name: 'neg-neg' };
+  const namesakes = cards.filter((card) => card.name === 'neg-neg');
+  const five = namesakes.slice(0, 5);
+  const worse = cards.find(({ id }) => id === 'native.Int.Ring.add_comm')!;
+  assert.equal(namesakes.length, 7);
+
+  for (const query of [goal, name]) {
+    assert.equal(createSearch(namesakes)(query).equalMatchesNotShown, 2);
+    assert.ok(!('equalMatchesNotShown' in createSearch(five)(query)));
+    assert.ok(!('equalMatchesNotShown' in createSearch([...five, worse])(query)));
+  }
+});
+
+test('lemmas that only share words with the query are not counted', () => {
+  for (const query of [
+    { mode: QueryMode.USES, names: ['length'] },
+    { mode: QueryMode.NAME, name: 'length-' },
+    { mode: QueryMode.GOAL, statement: 'frobnicate length ≡ quux' },
+  ]) {
+    const reply = search(query);
+
+    assert.equal(reply.results.length, 5);
+    assert.ok(!('equalMatchesNotShown' in reply));
+  }
+});
+
 test('a Rattle lemma is checked when a checked proof imports it', () => {
   const proofs = cards.flatMap((card): Answer[] =>
     card.kind === Kind.TACTIC ? [card] : applicationsOf(card),
