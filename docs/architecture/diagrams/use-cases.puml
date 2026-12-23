@@ -51,6 +51,6 @@ legend bottom
   The package works offline and runs no checker: AnTT accepted every import
   and example before the release. When a lemma needs setup, show prints
   the command among its steps. The weekly workflow opens a pull request
-  with what it found, and a maintainer reviews it.
+  with what it found, once ci has passed, and a maintainer reviews it.
 endlegend
 @enduml

@@ -71,6 +71,25 @@ skinparam legendBackgroundColor $canvas
 skinparam legendBorderColor $group
 skinparam legendFontColor $text
 
+skinparam class {
+  BackgroundColor $fill
+  BorderColor $border
+  FontColor $text
+  AttributeFontColor $text
+  StereotypeFontColor $muted
+  HeaderBackgroundColor $fill
+}
+hide circle
+
+skinparam state {
+  BackgroundColor $fill
+  BorderColor $border
+  FontColor $text
+  AttributeFontColor $text
+  StartColor $text
+  EndColor $text
+}
+
 skinparam package {
   BackgroundColor transparent
   BorderColor $group

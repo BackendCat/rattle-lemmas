@@ -9,7 +9,7 @@ package "scripts/: maintenance, never shipped" as Scripts {
     <#transparent,$group>| <b>index</b> | read Rattle and the library, build the index | shared, harvest |
     <#transparent,$group>| <b>library</b> | promote proofs, write cards | shared, harvest, index |
     <#transparent,$group>| <b>checks</b> | search quality, audits of the printed files | shared, harvest, index |
-    <#transparent,$group>| <b>release</b> | acceptance table, public contract, packed archive, site | shared, harvest, index, library, checks |
+    <#transparent,$group>| <b>release</b> | acceptance table, public contract, archive, site | shared, harvest, index, library, checks |
     <#transparent,$group>| <b>docs</b> | render these diagrams | |
   ]
 }
@@ -23,17 +23,17 @@ package "cli/: the shipped program, compiled to dist/" as Cli {
     rectangle "<b>search/</b>\nreply, rank, criteria, result ..." as Search
     rectangle "<b>show/</b>\nshow, output, resolve, shell" as Show
     rectangle "<b>query/</b>\nplan, paste, spelling, query" as Query
-    rectangle "<b>catalog/</b>\ncard, read-index, syntax ... $dim("(zod)")" as Catalog
+    rectangle "<b>catalog/</b>\ncard, read-index, fingerprint ... $dim("(zod)")" as Catalog
   }
 }
 
 rectangle "files" as Files #transparent {
   rectangle "<b>data/index/</b>\nand harvest/retirements.json" as Index <<shipped>>
   rectangle "<b>src/</b>\nthe AnTT library" as Library <<shipped>>
-  rectangle "<b>the rest of data/</b>\nqueue, answers, families, cards/ ..." as Data
+  rectangle "<b>the rest of data/</b>\nharvest/, review/, rattle/,\nsearch/ and cards/" as Data
 }
 
-Scripts --> Cli : imports every folder;\nnever the other way
+ScriptFolders --> Cli : imports every folder;\nnever the other way
 Entry ..> Commands : on demand
 Commands .> Mcp : on demand
 Commands ..> Setup : on demand
@@ -48,7 +48,7 @@ Query --> Catalog
 
 Core ..> Index : <<read>>
 Setup ..> Library : <<read>>
-Scripts ..> Files : <<read, write>>
+ScriptFolders ..> Files : <<read, write>>
 
 legend bottom left
   Arrows are imports, except <<read>> and <<write>>. All of them point one way: scripts/checks/layers.test.mts refuses

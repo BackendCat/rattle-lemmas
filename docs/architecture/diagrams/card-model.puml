@@ -1,0 +1,114 @@
+@startuml card-model
+!include _style.puml
+hide empty members
+skinparam groupInheritance 2
+skinparam ranksep 40
+skinparam nodesep 24
+
+package "stored in data/index/: cli/catalog/card.mts" as Stored {
+  interface "<b>Card</b>" as Card <<every kind>> {
+    id, name, checked
+    statement: string | null
+    names, uses?: string[]
+    sources: Source[]
+    moduleParameters?, importFile?
+    notice?
+    $dim("fingerprint, area, alsoProvedBy")
+  }
+  interface "<b>Source</b>" as Source {
+    repo, commit, path, line
+    licence: string | null
+  }
+  class "<b>Upstream</b>" as Upstream <<rattle, rattle-private>> {
+    path, sourcePath?, line
+    licence?, rattle
+    $dim("module")
+  }
+  class "<b>Registry</b>" as Registry <<rattle-lemmas>> {
+    $dim("module, line")
+    $dim("family, copiedFrom?")
+  }
+  class "<b>Family</b>" as Family <<link-only, rattle, rattle-private>> {
+    demonstration?
+    $dim("witness: number | null")
+    $dim("declaration?, library?")
+  }
+  interface "<b>CheckedGoal</b>" as CheckedGoal <<Recipe>> {
+    imports, mount
+    parameters, unfold?, proof
+    copiedFrom?
+  }
+  interface "<b>Importable</b>" as Importable <<not rattle-private>> {
+    imports, mount
+    $dim("publicRoute")
+  }
+  class "<b>Application</b>" as Application <<rattle, rattle-lemmas>> {
+    $dim("target, publicRoute")
+  }
+  class "<b>Tactic</b>" as Tactic <<tactic>>
+}
+
+interface "<b>Resolution</b>" as Resolution <<cli/show/resolve.mts>> {
+  card, copy?: Lemma
+  related?: id
+}
+
+package "printed: cli/show/, cli/search/result.mts" as Printed {
+  interface "<b>LemmaSummary</b>" as Summary <<find and show>> {
+    id, kind, name, checked
+    statement: string | null
+    imports: string[]
+    moduleParameters?, notice?
+    related?: id
+  }
+  interface "<b>SearchResult</b>" as Result <<find>> {
+    match, examples
+    sources?, renamedFrom?
+  }
+  interface "<b>Guide</b>" as Guide <<show>> {
+    examples, exampleSources
+    uses, sources, importFile?
+    project, steps, requires?
+    renamedFrom?
+    version, rattleCommit
+  }
+  interface "<b>Evidence</b>" as Evidence {
+    id, statement, sources
+    application?, warning?
+  }
+  interface "<b>Replacement</b>" as Replacement {
+    id, imports
+    statement?
+  }
+}
+
+Card -> Source : sources
+Card <|-- Family
+Card <|-- CheckedGoal
+Card <|-- Upstream
+Card <|-- Registry
+Importable <|.. Upstream
+Importable <|.. Registry
+Importable --> Application : applications?
+CheckedGoal <|-- Application
+CheckedGoal <|-- Tactic
+
+Summary <|-- Result
+Summary <|-- Guide
+Summary --> Evidence : evidence?
+Summary --> Replacement : instead?
+
+Family <--- Resolution : evidence?
+Tactic -[hidden]-> Resolution
+Application -[hidden]-> Resolution
+Resolution ..> Summary : output.mts copies\nthe fields by name
+
+legend bottom left
+  $dim("Grey: used inside, never printed as a field.") The rest reaches a reply: names as uses, mount as project, a proof in examples.
+  <b>Lemma</b>  Upstream, Family, Registry or Tactic: one line of an area file. An Application is stored inside its lemma.
+  <b>evidence</b>  a family with a lemma prints as that lemma, and the family becomes its evidence.
+  <b>instead (copy), related</b>  for a private lemma: a checked proof of the same statement, or one with other premises or types.
+  <b>retired</b>  readIndex hides a Tactic, an Application or a Family without library whose fingerprint is in retirements.json.
+  <b>renamed</b>  not on the card: cli/catalog/renames.mts maps an old id to the new one, and the reply says renamedFrom.
+endlegend
+@enduml

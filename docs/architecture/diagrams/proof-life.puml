@@ -1,0 +1,42 @@
+@startuml proof-life
+!include _style.puml
+hide empty description
+skinparam ranksep 45
+
+state "<b>candidate</b>" as Candidate : a finished proof over shared definitions\n$dim(".cache/harvest.json, on one machine")
+state "<b>extra witness</b>" as Witness : another copy, kept as evidence\n$by_harvest("harvest/witnesses.json")
+state "<b>queued</b>" as Queued : $by_harvest("harvest/queue.jsonl, status:")\n<b>new, known</b>  waits for a review\n<b>upstream, registry</b>  a lemma states it already\n<b>link-only</b>  no licence to copy, so it stays here
+state "<b>answered</b>" as Answered : a short proof of the same statement\n$by_person("review/answers.jsonl")
+state "<b>promoted</b>" as Promoted : the proof itself, copied with its licence\n$by_person("src/*.antt, review/promoted.json")\n$by_generator("cards/<id>.json")
+state "<b>first sample</b>" as First : reviewed before the queue existed\n$by_person("review/families.jsonl")
+state "<b>retired</b>" as Retired : hidden from search, nothing is deleted\n$by_harvest("harvest/retirements.json")
+
+!$gap = %chr(160) + %chr(160) + %chr(160) + %chr(160) + %chr(160)
+state "in search$gap$gap$gap$by_generator("index/<area>.jsonl")" as Index {
+  state "<b>library lemma</b>" as Lemma : a rattle-lemmas card, and a\nfamily card that leads to it
+  state "<b>example</b>" as Example : a tactic card, or one of the\napplications of a lemma
+  state "<b>family card</b>" as Family : link-only, or evidence\nfor a lemma
+}
+
+[*] --> Candidate : harvest reads\na repository
+[*] --> First : a person, once
+Candidate --> Queued : harvest [two owners,\ntwo different proofs]
+Candidate --> Witness : harvest\n[family is queued]
+Queued --> Answered : maintainer writes\na short proof
+Queued --> Promoted : maintainer runs promote\n[new or known, licensed]
+Answered --> Example : index build,\nAnTT accepts it
+Promoted --> Lemma : index build,\nAnTT accepts it
+First --> Family : index build
+Example --> Retired : maintainer, --review-retire\n[no proof left on GitHub]
+Retired -up-> Example : harvest\n[a proof is back]
+Lemma --> Lemma : maintainer renames
+
+legend bottom
+  $by_harvest("Amber: written by the harvest"), npm run harvest. $by_person("Blue: decided by a person.") $by_generator("Green: generated.") Files are in data/, but src/ and .cache/.
+  The weekly workflow does what harvest does, without .cache/, and proposes it in a pull request.
+  A row stays in queue.jsonl whatever happens to its family. An answer or a promotion counts instead of its status.
+  A queued family without an answer can retire too, a promoted one cannot. Retirement needs a complete scan,
+  and also hides a family card of the same statement, unless a library lemma proves it.
+  A rename goes into cli/catalog/renames.mts, and the old id and import keep working.
+endlegend
+@enduml

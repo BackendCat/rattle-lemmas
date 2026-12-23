@@ -24,7 +24,7 @@ note right of P : refuses an empty query, over 4096\ncharacters or over 64 neste
 group once: for each command, or when the MCP server starts
   F -> C : readIndex()
   C --> F : cards, without retired proofs
-  F -> P : createPlanner(cards)
+  F -> P : installedPlanner(cards)
   P --> F : plan
   F -> S : createSearch(cards)
   S -> R : createRanking(cards)
@@ -34,26 +34,27 @@ end
 
 F -> P : plan(text, mode)
 note right of P
-  without a mode it guesses:
-  goal: { statement, alternatives }
-  name: { name }
-  uses: { names }
+  a Query in one of three modes,
+  guessed unless the user chose:
+  goal { statement, alternatives }
+  name { name }
+  uses { names }
 end note
 P --> F : query
 
 F -> S : search(query)
 S -> R : rank(query)
-alt an id
-  R -> R : that card
-else definitions
-  R -> R : compareUses
-else goal or name
-  R -> R : poolFor,\ncompareEntry
+alt mode name
+  R -> R : rankName: a card by id,\nelse lemmas by name
+else mode uses
+  R -> R : rankUses:\ncompareUses
+else mode goal
+  R -> R : rankGoal: poolFor,\ncompareEntry
 end
 R -> R : keepBest: scoresOf,\ncompareScores, five hits
-R --> S : hits, message, absent
+R --> S : hits, message, absent,\nequalMatchesNotShown
 S -> S : resolve,\ntoSearchResult
-S --> F : SearchReply { readAs, results, message }
+S --> F : SearchReply { readAs, results,\nequalMatchesNotShown, message }
 
 alt command line
   F --> U : replyText, or JSON
@@ -62,8 +63,10 @@ else MCP
 end
 
 legend bottom left
-  createSearch is in search/search.mts, which adds the re-exports. scoresOf and compareScores are in search/criteria.mts.
-  When a pasted goal matches by names at best, rank tries its other readings: rankAlternatives.
+  installedPlanner and createSearch are in search/search.mts, which adds the re-exports and the names without a card.
+  scoresOf and compareScores are in search/criteria.mts. An id skips keepBest, because it is one card.
+  When a pasted goal matches by names at best, rankGoal tries its other readings: rankAlternatives.
+  equalMatchesNotShown, for a goal or a full name, counts the lemmas that match as well as the last hit.
   Exit codes: 0 found, 1 nothing found, 2 wrong input. The MCP server answers wrong input with isError.
 endlegend
 @enduml
