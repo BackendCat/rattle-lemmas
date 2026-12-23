@@ -31,6 +31,19 @@
   }
 }
 
+/* The name and the icons of a row light up together when the row is under the
+   pointer or its main link has the keyboard. */
+@custom-variant lit {
+  @media (hover: hover) {
+    .group\/row:hover & {
+      @slot;
+    }
+  }
+  .group\/row:has([data-row-link]:focus-visible) & {
+    @slot;
+  }
+}
+
 @theme inline {
   --font-sans: "Onest Variable", system-ui, sans-serif;
   --font-heading: var(--font-sans);
@@ -244,6 +257,21 @@
 @utility surface {
   border-radius: 1.25rem;
   background-color: var(--card);
+}
+
+/* A repository of a closed group. It stays in the page, and without a script,
+   which could open the group, it shows. */
+@utility folded-row {
+  @media (scripting: enabled) {
+    display: none;
+  }
+}
+
+/* What the keyboard reaches must not hide under a sticky header. */
+@utility below-sticky {
+  & :is(a, button) {
+    scroll-margin-top: 7rem;
+  }
 }
 
 /* The sections of the site: a row where they fit, a menu below that. Its links

@@ -1,0 +1,167 @@
+import type { ProjectList, ProjectSummary } from "@site/shared/lemma"
+import {
+  columnFilteringFeature,
+  columnGroupingFeature,
+  constructAggregationFn,
+  createColumnHelper,
+  createFilteredRowModel,
+  createGroupedRowModel,
+  createSortedRowModel,
+  rowAggregationFeature,
+  rowSortingFeature,
+  tableFeatures,
+  useTable,
+} from "@tanstack/react-table"
+import type { Row } from "@tanstack/react-table"
+import { useMemo } from "react"
+
+import { NO_LICENCE, ProjectColumn } from "../config/columns"
+import { filtersOf, isGrouped, readSort } from "./projects-search"
+import type { ProjectsSearch } from "./projects-search"
+
+const OWNER = "owner"
+const DAY_MS = 24 * 60 * 60 * 1000
+
+type Group = { rows: ReadonlyArray<{ original: ProjectSummary }> }
+
+const features = tableFeatures({
+  columnFilteringFeature,
+  columnGroupingFeature,
+  rowAggregationFeature,
+  rowSortingFeature,
+  filteredRowModel: createFilteredRowModel(),
+  groupedRowModel: createGroupedRowModel(),
+  sortedRowModel: createSortedRowModel(),
+  aggregationFns: {
+    owner: constructAggregationFn({
+      aggregate: ({ rows }: Group) => ownerOf(rows[0].original),
+    }),
+    total: constructAggregationFn({ aggregate: sumOfKnown }),
+    licences: constructAggregationFn({
+      aggregate: ({ rows }: Group) => {
+        const all = rows.flatMap(({ original }) => original.licences)
+        return licenceText([...new Set(all)])
+      },
+    }),
+    latest: constructAggregationFn({
+      aggregate: ({ rows }: Group) =>
+        rows
+          .flatMap(({ original: { github } }) => github?.pushedAt ?? [])
+          .sort()
+          .at(-1),
+    }),
+  },
+})
+type Features = typeof features
+export type ProjectRow = Row<Features, ProjectSummary>
+
+const helper = createColumnHelper<Features, ProjectSummary>()
+
+// A missing number is a repository GitHub does not have; it goes last and adds
+// nothing to a sum.
+const FIGURE = {
+  sortFn: byNumber,
+  sortUndefined: "last",
+  filterFn: hasAtLeast,
+  aggregationFn: "total",
+} as const
+
+// The projects as the address wants them. A group of an author has the sums,
+// the latest push and all licences of the rows that pass the filters.
+export function useProjectsTable(
+  { projects, githubReadOn }: ProjectList,
+  search: ProjectsSearch
+) {
+  const columns = useMemo(() => columnsOf(githubReadOn), [githubReadOn])
+  const state = useMemo(() => tableState(search), [search])
+  return useTable({ features, columns, data: projects, state })
+}
+
+function columnsOf(githubReadOn: string) {
+  return helper.columns([
+    helper.accessor(ownerOf, { id: OWNER }),
+    helper.accessor(({ repo }) => repo, {
+      id: ProjectColumn.REPOSITORY,
+      sortFn: byText,
+      filterFn: ({ original }, _, text: string) => mentions(original, text),
+      aggregationFn: "owner",
+    }),
+    helper.accessor("count", { id: ProjectColumn.LEMMAS, ...FIGURE }),
+    helper.accessor("importable", { id: ProjectColumn.IMPORTABLE, ...FIGURE }),
+    helper.accessor("linkOnly", { id: ProjectColumn.LINK_ONLY, ...FIGURE }),
+    helper.accessor(({ licences }) => licenceText(licences), {
+      id: ProjectColumn.LICENCE,
+      sortFn: byText,
+      sortUndefined: "last",
+      filterFn: ({ original: { licences } }, _, licence: string) =>
+        licence === NO_LICENCE ? !licences.length : licences.includes(licence),
+      aggregationFn: "licences",
+    }),
+    helper.accessor(({ github }) => github?.stars, {
+      id: ProjectColumn.STARS,
+      ...FIGURE,
+    }),
+    helper.accessor(({ github }) => github?.pushedAt, {
+      id: ProjectColumn.PUSHED,
+      sortFn: byText,
+      sortUndefined: "last",
+      filterFn: ({ original: { github } }, _, days: string) => {
+        const since = Date.parse(githubReadOn) - Number(days) * DAY_MS
+        return Boolean(github && Date.parse(github.pushedAt) >= since)
+      },
+      aggregationFn: "latest",
+    }),
+  ])
+}
+
+function tableState(search: ProjectsSearch) {
+  const { column, desc } = readSort(search)
+  return {
+    columnFilters: filtersOf(search),
+    grouping: isGrouped(search) ? [OWNER] : [],
+    sorting: [{ id: column, desc }],
+  }
+}
+
+export function ownerOf({ repo }: ProjectSummary) {
+  return repo.split("/")[0]
+}
+
+// Every licence in the list, for the choice of one.
+export function licencesOf(projects: ProjectSummary[]) {
+  return [...new Set(projects.flatMap(({ licences }) => licences))].sort()
+}
+
+function byNumber(one: ProjectRow, other: ProjectRow, column: string) {
+  return one.getValue<number>(column) - other.getValue<number>(column)
+}
+
+function byText(one: ProjectRow, other: ProjectRow, column: string) {
+  return one
+    .getValue<string>(column)
+    .localeCompare(other.getValue<string>(column), "en")
+}
+
+function hasAtLeast(row: ProjectRow, column: string, least: string) {
+  return (row.getValue<number | undefined>(column) ?? -1) >= Number(least)
+}
+
+function mentions({ repo, github }: ProjectSummary, text: string) {
+  const needle = text.trim().toLowerCase()
+  return `${repo} ${github?.description ?? ""}`.toLowerCase().includes(needle)
+}
+
+function sumOfKnown<TRow>({
+  rows,
+  getValue,
+}: {
+  rows: ReadonlyArray<TRow>
+  getValue: (row: TRow) => unknown
+}) {
+  const known = rows.map(getValue).filter((value) => typeof value === "number")
+  return known.length ? known.reduce((sum, value) => sum + value, 0) : undefined
+}
+
+function licenceText(licences: string[]) {
+  return licences.join(", ") || undefined
+}

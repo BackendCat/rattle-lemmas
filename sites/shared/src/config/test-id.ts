@@ -9,6 +9,7 @@ export const TEST_ID = {
   LEMMA_IMPORT: "lemma-import",
   LEMMA_SEQUENT: "lemma-sequent",
   TOP_ROW: "top-row",
+  AUTHOR_ROW: "author-row",
   PROJECT_ROW: "project-row",
   CATALOG_ROW: "catalog-row",
   BROWSE_MODULE: "browse-module",
