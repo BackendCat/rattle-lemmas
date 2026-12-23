@@ -66,11 +66,8 @@ interface PrintedModule {
 
 /** What one run of the compiler found. */
 interface Inspection {
-  /** The directory of its compiled files. */
-  cache: string;
-
-  /** The directory of each project. */
-  roots: Map<string, string>;
+  cacheDirectory: string;
+  projectDirectories: Map<string, string>;
   modules: Map<string, Module>;
 
   /** The module of each source file, by real path. */
@@ -114,26 +111,32 @@ export function resolveReferences(
 function inspect(directory: string, projects: Inventory['projects']): Inspection {
   const specs = join(directory, SPECS_ROOT);
   prepareSpecs(specs, CHECKOUT);
-  const roots = new Map(projects.map(({ name, mounts }) => [name, join(CHECKOUT, mounts[name])]));
-  roots.set(SPECS_ROOT, specs);
-  roots.set('RattleGenerated', join(CHECKOUT, 'rattle/logic/generated'));
-  roots.set('rattle_lemmas', ROOT);
+  const projectDirectories = new Map(
+    projects.map(({ name, mounts }) => [name, join(CHECKOUT, mounts[name])]),
+  );
+  projectDirectories.set(SPECS_ROOT, specs);
+  projectDirectories.set('RattleGenerated', join(CHECKOUT, 'rattle/logic/generated'));
+  projectDirectories.set('rattle_lemmas', ROOT);
 
-  const cache = join(directory, 'cache');
-  const { modules, owners } = reportModules(roots, cache);
-  return { cache, roots, modules, owners, bindings: readBindings(modules, cache) };
+  const cacheDirectory = join(directory, 'cache');
+  const { modules, owners } = reportModules(projectDirectories, cacheDirectory);
+  const bindings = readBindings(modules, cacheDirectory);
+  return { cacheDirectory, projectDirectories, modules, owners, bindings };
 }
 
-function processOptions(cache: string) {
-  const env = { ...process.env, ANTT_CACHE_DIR: cache };
+function processOptions(cacheDirectory: string) {
+  const env = { ...process.env, ANTT_CACHE_DIR: cacheDirectory };
   return { encoding: 'utf8' as const, maxBuffer: OUTPUT_LIMIT, env };
 }
 
-function reportModules(roots: Inspection['roots'], cache: string) {
+function reportModules(
+  projectDirectories: Inspection['projectDirectories'],
+  cacheDirectory: string,
+) {
   const owners = new Map<string, string>();
   const modules = new Map<string, Module>();
-  for (const [name, cwd] of roots) {
-    const reported = spawnSync(ANTT, ['report', 'src'], { ...processOptions(cache), cwd });
+  for (const [name, cwd] of projectDirectories) {
+    const reported = spawnSync(ANTT, ['report', 'src'], { ...processOptions(cacheDirectory), cwd });
     if (reported.error) throw reported.error;
 
     // The standalone specs mount lacks some generated crate types. A refused
@@ -157,14 +160,21 @@ function reportModules(roots: Inspection['roots'], cache: string) {
 
 // Read only artifacts produced by this run. The names table already
 // resolves wildcards, relative imports, renames and re-export chains.
-function readBindings(modules: Inspection['modules'], cache: string): Inspection['bindings'] {
+function readBindings(
+  modules: Inspection['modules'],
+  cacheDirectory: string,
+): Inspection['bindings'] {
   const bindings = new Map<string, Binding[]>();
-  const files = readdirSync(cache, { recursive: true, encoding: 'utf8' })
+  const files = readdirSync(cacheDirectory, { recursive: true, encoding: 'utf8' })
     .filter((file) => file.endsWith('.oantt') && !file.endsWith('.decls.oantt'))
-    .map((file) => join(cache, file));
+    .map((file) => join(cacheDirectory, file));
   for (let start = 0; start < files.length; start += FILES_PER_PRINT) {
     const batch = files.slice(start, start + FILES_PER_PRINT);
-    const output = execFileSync(ANTT, ['print', '--json', ...batch], processOptions(cache));
+    const output = execFileSync(
+      ANTT,
+      ['print', '--json', ...batch],
+      processOptions(cacheDirectory),
+    );
     for (const line of output.trim().split('\n')) {
       const { module, names }: PrintedModule = JSON.parse(line);
       if (!modules.has(module)) continue;
@@ -190,7 +200,7 @@ function sourceFile({ modules }: Inspection, module: string): string {
 function readTokens(compiler: Inspection, module: string): Token[] {
   const file = sourceFile(compiler, module);
   const output = execFileSync(ANTT, ['tokens', '--type-limit', TYPE_LIMIT, file], {
-    ...processOptions(compiler.cache),
+    ...processOptions(compiler.cacheDirectory),
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   const { tokens }: { tokens: Token[] } = JSON.parse(output);
@@ -201,12 +211,12 @@ function readTokens(compiler: Inspection, module: string): Token[] {
 // Walk outwards from projects (including the prepared specs mount), never
 // from declarations marked public by the index.
 function publicNames(compiler: Inspection): Map<string, string> {
-  const { roots, modules, bindings } = compiler;
+  const { projectDirectories, modules, bindings } = compiler;
   const parents = new Set(
     [...modules.keys()].map((module) => module.slice(0, module.lastIndexOf('.'))),
   );
   const children = new Map<string, string[]>();
-  const paths = new Map([...roots.keys()].map((name) => [name, name]));
+  const paths = new Map([...projectDirectories.keys()].map((name) => [name, name]));
   const names = new Map<string, string>();
 
   for (const [path, module] of paths) {
@@ -247,7 +257,7 @@ function recordUses(compiler: Inspection, cards: (Registry | Upstream)[]) {
     byModule.set(card.module, neighbours);
   }
 
-  const context = { owners: compiler.owners, sources: new Map(), sites: new Map() };
+  const context = { owners: compiler.owners, linesByFile: new Map(), sites: new Map() };
   const references = new Map<string, string[]>();
   for (const [module, listed] of byModule) {
     const file = sourceFile(compiler, module);

@@ -41,12 +41,8 @@ const FAMILY_NUMBERS = new Map([
 
 /** Where the proofs in the library come from. */
 interface Evidence {
-  /** Private declarations that the library copies. */
-  copied: Upstream[];
-
-  /** Families that a promotion brought in. */
-  additions: Family[];
-
+  copiedDeclarations: Upstream[];
+  promotedFamilies: Family[];
   families: Family[];
 }
 
@@ -60,12 +56,12 @@ interface LibraryFile {
 
 export function checkedCards(declarations: Upstream[], families: Family[], cwd = ROOT): Registry[] {
   const declared = checkLibrary(cwd);
-  const additions = families.filter((family) => family.id.startsWith(IdPrefix.HARVEST));
+  const promotedFamilies = families.filter((family) => family.id.startsWith(IdPrefix.HARVEST));
   const originals = declarations.filter(
     (card) => card.kind === Kind.RATTLE_PRIVATE && card.sources.length > 0,
   );
   const replacements = readJson<object>(join(ROOT, 'data/replacements.json'));
-  const copied = originals.filter((card) => !(card.id in replacements));
+  const copiedDeclarations = originals.filter((card) => !(card.id in replacements));
 
   const cards: Registry[] = [];
   const directory = join(cwd, 'src');
@@ -81,12 +77,12 @@ export function checkedCards(declarations: Upstream[], families: Family[], cwd =
       if (!declared[module]?.includes(head.name)) {
         throw new Error(`Missing declaration for ${module}.${head.name}`);
       }
-      cards.push(registryCard(file, head, { copied, additions, families }));
+      cards.push(registryCard(file, head, { copiedDeclarations, promotedFamilies, families }));
     }
   }
 
   const copies = originals.length - Object.keys(replacements).length;
-  if (cards.length !== copies + FAMILY_NUMBERS.size + additions.length) {
+  if (cards.length !== copies + FAMILY_NUMBERS.size + promotedFamilies.length) {
     throw new Error('Incomplete registry');
   }
   checkImports(
@@ -109,13 +105,13 @@ function registryCard(file: LibraryFile, head: Head, evidence: Evidence): Regist
     .join('\n')
     .replace(/^ {2}/gm, '');
   const fact = signature(statement, definitions(scope, module));
-  const original = evidence.copied.find(
+  const original = evidence.copiedDeclarations.find(
     (card) => card.fingerprint === fact.fingerprint && card.statement === statement,
   );
 
   // The Author line stands right above the declaration.
   const comment = lines[line - 2]?.trim();
-  const added = evidence.additions.find(
+  const added = evidence.promotedFamilies.find(
     (family) => family.id === `${IdPrefix.HARVEST}${fact.fingerprint}`,
   );
   if (added && !isUnchanged(added, statement, fact.fingerprint, comment)) {

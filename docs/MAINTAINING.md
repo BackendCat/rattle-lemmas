@@ -597,7 +597,7 @@ Review those separately when changing the pin or serializer.
    in Rattle, std, native and the library. Move the proof with its credits
    and keep the exact statement. Keep the old module exported in `src/Lib.antt`.
 2. In [cli/catalog/renames.mts](../cli/catalog/renames.mts), add an entry such as
-   `{ old: "rattle_lemmas.Old.first", new: "rattle_lemmas.New.second", version: "0.2.0" }`.
+   `{ old: "rattle_lemmas.Old.first", new: "rattle_lemmas.New.second", since: "0.2.0" }`.
    Point any earlier aliases directly at the new definition. Update the
    proof's reviewed mapping if it uses a name in `scripts/index/registry.mts`.
    Move `data/cards/<old>.json` to `data/cards/<new>.json` before regenerating.

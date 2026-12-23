@@ -57,8 +57,7 @@ interface Numbering {
   readonly words: readonly string[];
   readonly isSearch: boolean;
 
-  /** The number of the last variable. */
-  count: number;
+  lastVariableNumber: number;
 
   /** The variable for each name that is bound here. */
   scope: Scope;
@@ -84,7 +83,7 @@ export function normalize(statement: string, form: NormalForm = NormalForm.FINGE
   const numbering: Numbering = {
     words,
     isSearch: form === NormalForm.SEARCH,
-    count: 0,
+    lastVariableNumber: 0,
     scope: new Map(),
     outerScopes: [],
     bindingBraces: new Set(),
@@ -129,8 +128,8 @@ function bind(numbering: Numbering, names: readonly string[]) {
 }
 
 function nextVariable(numbering: Numbering): string {
-  numbering.count++;
-  return `$${numbering.count}`;
+  numbering.lastVariableNumber++;
+  return `$${numbering.lastVariableNumber}`;
 }
 
 /** Whether a normalized word is a variable or a projection from one. */

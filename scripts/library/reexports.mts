@@ -35,7 +35,7 @@ function reexportOf(rename: Rename, directory: string) {
   const qualifiedName = /^rattle_lemmas\.\w+\.[^.\s]+$/;
   assert.match(rename.old, qualifiedName);
   assert.match(rename.new, qualifiedName);
-  assert.match(rename.version, /^0\.\d+\.\d+$/);
+  assert.match(rename.since, /^0\.\d+\.\d+$/);
 
   const [, area, oldName] = rename.old.split('.');
   const [, target, name] = rename.new.split('.');

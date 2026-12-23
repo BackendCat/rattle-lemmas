@@ -99,7 +99,7 @@ test('only a usable Powers re-export preserves the external import', (t) => {
   RENAMES.push({
     old: 'rattle_lemmas.Powers.pow256',
     new: 'rattle_lemmas.Exponent.exp256',
-    version: '0.1.2',
+    since: '0.1.2',
   });
 
   const line = 'pub from rattle_lemmas.Exponent use exp256 as pow256';
@@ -145,7 +145,7 @@ function renameCard(directory: string, card: Registry) {
   write(directory, 'src/Former.antt', '');
   const before = surface([{ ...card, id: OLD_ID, name: 'earlier' }], directory);
 
-  RENAMES.push({ old: OLD_ID, new: card.id, version: VERSION });
+  RENAMES.push({ old: OLD_ID, new: card.id, since: VERSION });
   writeRenames(directory);
   return { before, after: surface([card], directory) };
 }

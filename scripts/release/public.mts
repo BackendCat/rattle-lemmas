@@ -211,7 +211,7 @@ function addRenames({ lemmas, definitions, aliases, modules }: Surface) {
     assert.ok(lemmas[rename.new] && !lemmas[rename.old], `Invalid rename ${rename.old}`);
     lemmas[rename.old] = lemmas[rename.new];
     definitions[rename.old] = definitions[rename.new];
-    aliases[rename.old] = rename.version;
+    aliases[rename.old] = rename.since;
   }
 }
 
@@ -244,7 +244,7 @@ function observeLemmas(observed: Observed) {
   const projects = { native: { mounts: { std: 'std' }, axioms: ['choice'] } };
   const show = createShow(SAMPLE_CARDS, projects);
   const resolve = createResolver(SAMPLE_CARDS);
-  const rename = { old: 'old', new: RENAMED_ID, version: '0.1.1' };
+  const rename = { old: 'old', new: RENAMED_ID, since: '0.1.1' };
   const queries = [{ name: 'a' }, { statement: 'Bool' }, { names: ['a'] }, { statement: 'Nat' }];
 
   for (const card of SAMPLE_CARDS) {

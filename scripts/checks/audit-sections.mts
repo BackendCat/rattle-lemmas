@@ -40,7 +40,7 @@ const PROBE = 'signatureProbe';
 
 const parameterized = new Set<Upstream>();
 const inventory = indexUpstream(parameterized);
-const { cards, named, projects, sections } = inventory;
+const { cards, moduleParameters, projects, sections } = inventory;
 const unavailable = auditConsumers(inventory);
 
 const scratch = mkdtempSync(join(tmpdir(), 'lemma-sections-'));
@@ -48,7 +48,7 @@ try {
   const directories = projects.map(sourceRoot);
   copySources(directories);
 
-  const probes = cards.filter((card) => parameterized.has(card) && !named.has(card));
+  const probes = cards.filter((card) => parameterized.has(card) && !moduleParameters.has(card));
   for (const card of probes) appendProbe(card);
 
   const admitted = new Set<string>();

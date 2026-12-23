@@ -141,12 +141,12 @@ export function auditConsumers(inventory: Inventory, families?: Family[]): Upstr
  * with the modules that its own dependencies miss.
  */
 export function auditImports(inventory: Inventory, cards: Upstream[]): Map<Upstream, string[]> {
-  const { named, projects } = inventory;
+  const { moduleParameters, projects } = inventory;
   const directory = mkdtempSync(join(tmpdir(), 'lemma-imports-'));
   try {
     mountConsumers(directory, projects);
     const files = writeModules(directory, cards, (card, name) => {
-      const parameters = named.get(card);
+      const parameters = moduleParameters.get(card);
       const text = parameters ? importFile(card, parameters) : (card.imports ?? []).join('\n');
       return text.replace(/^mod Consumer /m, `mod ${name} `);
     });
@@ -181,14 +181,14 @@ function missingModules({ modules }: Report, start: string): string[] {
 
 /** The lemmas to check with the parameters of their modules, reviewed families included. */
 function selectProbes(
-  { cards, named, sections }: Inventory,
+  { cards, moduleParameters, sections }: Inventory,
   families?: Family[],
 ): Map<Upstream, Surroundings> {
   const probes = new Map<Upstream, Surroundings>();
   const targets = new Map<string, Upstream>();
-  for (const [card, parameters] of named) {
+  for (const [card, parameters] of moduleParameters) {
     if (card.notice) continue;
-    probes.set(card, { parameters, sections: sections.get(card) ?? [] });
+    probes.set(card, { moduleParameters: parameters, sections: sections.get(card) ?? [] });
     targets.set(card.id, card);
   }
   for (const family of families ?? []) {
@@ -198,8 +198,8 @@ function selectProbes(
   }
   if (families) {
     for (const card of cards) {
-      if (card.kind !== Kind.RATTLE || card.notice || named.has(card)) continue;
-      probes.set(card, { parameters: '', sections: sections.get(card) ?? [] });
+      if (card.kind !== Kind.RATTLE || card.notice || moduleParameters.has(card)) continue;
+      probes.set(card, { moduleParameters: '', sections: sections.get(card) ?? [] });
     }
   }
 

@@ -9,9 +9,7 @@ import { lastComponent } from './syntax.mts';
 export interface Rename {
   old: string;
   new: string;
-
-  /** The version that introduced the new name. */
-  version: string;
+  since: string;
 }
 
 export const RENAMES: Rename[] = [];

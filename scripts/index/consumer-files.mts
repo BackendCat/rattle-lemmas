@@ -29,8 +29,7 @@ export const PROBE = 'probe';
 
 /** What the source has around a lemma, and a file that states it again needs too. */
 export interface Surroundings {
-  /** The parameters of the module. */
-  parameters: string;
+  moduleParameters: string;
 
   /** Empty for a statement that needs no notation of its sections. */
   sections: Section[];
@@ -57,7 +56,7 @@ export function importFile(card: Upstream, parameters: string): string {
 /** A module that states the printed type again and proves it with just the public name. */
 export function aliasFile(
   card: Upstream,
-  { parameters, sections }: Surroundings,
+  { moduleParameters, sections }: Surroundings,
   name: string,
 ): string {
   if (card.kind !== Kind.RATTLE) throw new Error(`Missing import for ${card.id}`);
@@ -71,7 +70,7 @@ export function aliasFile(
   // argument such as F.field) and only the support names we need.
   const opened = source.match(/^open .*(?:\n[ \t]+.+)*/gm) ?? [];
   const notation = [...opened, ...sections.flatMap((section) => section.notation)];
-  const words = withNamespaces(tokens([parameters, card.statement, ...notation].join(' ')));
+  const words = withNamespaces(tokens([moduleParameters, card.statement, ...notation].join(' ')));
   for (const word of card.statement.split(/[\s(){}:,]+/)) words.add(word);
 
   const isNeeded = (name: string) => isWritten(name, words) || isImplied(name, words);
@@ -81,7 +80,7 @@ export function aliasFile(
 
   return [
     ...context.filter((line) => !takesArguments(line)),
-    `mod ${name} ${parameters} where`,
+    `mod ${name} ${moduleParameters} where`,
     card.imports[0],
     ...context.filter(takesArguments),
     ...[...siblings].map((sibling) => `from ${siblingRoute(sibling, route)} use ${sibling}`),

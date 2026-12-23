@@ -30,8 +30,7 @@ export interface ReferenceContext {
   /** The module of each source file, by real path. */
   readonly owners: Map<string, string>;
 
-  /** The lines of the files that were read so far. */
-  readonly sources: Map<string, string[]>;
+  readonly linesByFile: Map<string, string[]>;
 
   /** Where each name was defined, to detect two definitions with one name. */
   readonly sites: Map<string, string>;
@@ -151,8 +150,8 @@ function recordAt(source: string[], line: number): string | undefined {
   return undefined;
 }
 
-function linesOf({ sources }: ReferenceContext, path: string): string[] {
-  const lines = sources.get(path) ?? readFileSync(path, 'utf8').split('\n');
-  sources.set(path, lines);
+function linesOf({ linesByFile }: ReferenceContext, path: string): string[] {
+  const lines = linesByFile.get(path) ?? readFileSync(path, 'utf8').split('\n');
+  linesByFile.set(path, lines);
   return lines;
 }

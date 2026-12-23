@@ -43,8 +43,8 @@ export function writeIndex(
   registry: Registry[],
   answers: Answer[],
 ): Map<string, string> {
-  const { cards: declarations, projects, named, reexports } = inventory;
-  for (const [card, parameters] of named) {
+  const { cards: declarations, projects, moduleParameters, reexports } = inventory;
+  for (const [card, parameters] of moduleParameters) {
     card.moduleParameters = parameters;
     card.importFile = importFile(card, parameters);
   }

@@ -29,8 +29,8 @@ export interface Inventory {
   cards: Upstream[];
   projects: Project[];
 
-  /** The parameters of the module, for each lemma that can only be imported with them. */
-  named: Map<Upstream, string>;
+  /** Only for the lemmas that cannot be imported without them. */
+  moduleParameters: Map<Upstream, string>;
 
   /** The sections around each lemma whose statement can use notation that they open. */
   sections: Map<Upstream, Section[]>;
@@ -90,7 +90,7 @@ export function indexUpstream(audit?: Set<Upstream>): Inventory {
   const { asWritten, refused } = audit ? NOTHING_UNPRINTABLE : readUnprintable();
   const { resolve, reexports } = publicImports(files);
   const cards: Upstream[] = [];
-  const named = new Map<Upstream, string>();
+  const moduleParameters = new Map<Upstream, string>();
   const sectioned = new Map<Upstream, Section[]>();
 
   for (const file of files) {
@@ -132,7 +132,7 @@ export function indexUpstream(audit?: Set<Upstream>): Inventory {
       const declaration: Upstream = { ...card, kind: Kind.RATTLE, ...resolved.route, ...notice };
       if (parameters || sections.length > 0) {
         audit?.add(declaration);
-        if (parameters) named.set(declaration, parameters);
+        if (parameters) moduleParameters.set(declaration, parameters);
         if (sections.some(({ notation }) => notation.length > 0)) {
           sectioned.set(declaration, sections);
         }
@@ -141,7 +141,7 @@ export function indexUpstream(audit?: Set<Upstream>): Inventory {
     }
   }
   disambiguate(cards);
-  return { cards, projects, named, sections: sectioned, reexports };
+  return { cards, projects, moduleParameters, sections: sectioned, reexports };
 }
 
 function readUnprintable(): Unprintable {

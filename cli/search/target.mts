@@ -11,11 +11,10 @@ import type { SearchIndex } from './rank.mts';
 import { describe, type Shape, shortName } from './shape.mts';
 
 export interface SearchTarget {
-  /** A lemma name, or a part of one when `named` is missing. */
+  /** A lemma name, or a part of one when `entriesWithName` is missing. */
   readonly name: string | undefined;
 
-  /** The entries that answer to exactly this name. */
-  readonly named: readonly Entry[] | undefined;
+  readonly entriesWithName: readonly Entry[] | undefined;
 
   /** The shape of a pasted goal. */
   readonly shape: Shape | undefined;
@@ -37,7 +36,7 @@ export interface SearchTarget {
 
 export function createTarget(index: SearchIndex, query: Query): SearchTarget {
   const name = query.name?.trim() ?? '';
-  const named = index.byName.get(name) ?? index.byName.get(index.origin(name));
+  const entriesWithName = index.byName.get(name) ?? index.byName.get(index.origin(name));
 
   const statement = normalizeQuery(query.statement ?? '');
   const shape = statement
@@ -52,8 +51,8 @@ export function createTarget(index: SearchIndex, query: Query): SearchTarget {
   const names = query.names?.map(spelling).filter(isDefinitionName).map(shortName);
 
   return {
-    name: named || isDefinitionName(name) ? name : undefined,
-    named,
+    name: entriesWithName || isDefinitionName(name) ? name : undefined,
+    entriesWithName,
     shape,
     fingerprint: query.fingerprint ?? (statementHash || undefined),
     hasNames: query.names !== undefined,

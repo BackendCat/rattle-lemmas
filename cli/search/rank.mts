@@ -111,7 +111,8 @@ function rank(index: SearchIndex, query: Query): Ranking {
   if (best.length === 0) return { hits: [], message: adviceForMiss(index, query) };
 
   const hits = best.map(toHit);
-  const notice = target.name && !target.named ? exportNotice(index, target.name) : undefined;
+  const notice =
+    target.name && !target.entriesWithName ? exportNotice(index, target.name) : undefined;
   if (notice) return { hits, message: notice };
 
   const shown = best.map(({ entry }) => entry);
@@ -132,8 +133,8 @@ function compareAll(index: SearchIndex, target: SearchTarget): Comparison[] {
 
 /** A bare goal can skip the entries that share neither words nor length with it. */
 function poolFor(index: SearchIndex, target: SearchTarget): readonly Entry[] {
-  const { shape, named, name } = target;
-  if (named) return named;
+  const { shape, entriesWithName, name } = target;
+  if (entriesWithName) return entriesWithName;
   if (name) return index.entries.filter((entry) => includesName(entry, name));
 
   const isBareGoal = !target.hasNames && target.definitions.size === 0;
@@ -155,7 +156,7 @@ function compareEntry(target: SearchTarget, entry: Entry): Comparison | undefine
   if (!isRelated && !target.name) return undefined;
 
   const looseMatch = closeness > 0 ? Match.SHAPE : Match.NAMES;
-  const match = isExact || target.named ? Match.EXACT : looseMatch;
+  const match = isExact || target.entriesWithName ? Match.EXACT : looseMatch;
   return { entry, match, closeness, similarity, usesAll: false };
 }
 

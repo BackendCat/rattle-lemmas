@@ -43,8 +43,6 @@ export interface HarvestSummary {
 /** What the counts are checked against. */
 interface Reviewed {
   cards: Lemma[];
-
-  /** Fingerprints reviewed before the queue existed. */
   baseline: string[];
 }
 

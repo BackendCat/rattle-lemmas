@@ -54,9 +54,7 @@ const WORKSPACE_IDS = [
 
 /** What every project of this check starts from. */
 interface Consumer {
-  /** A project with the package installed from the archive. */
-  installed: string;
-
+  installedProject: string;
   version: string;
   home: string;
   env: Record<string, string>;
@@ -65,13 +63,15 @@ interface Consumer {
 // Provide only the prerequisites and local mirrors of the two transports.
 // npm can install the unpublished version, and git clones the actual pin.
 export async function literalConsumers(
-  installed: string,
+  installedProject: string,
   archive: string,
   kinds: Map<string, string>,
 ) {
-  const manifest = readJson<Manifest>(join(installed, 'node_modules/rattle-lemmas/package.json'));
+  const manifest = readJson<Manifest>(
+    join(installedProject, 'node_modules/rattle-lemmas/package.json'),
+  );
   const home = mkdtempSync(join(tmpdir(), 'literal-'));
-  const server = createRegistry(manifest, archive, readFileSync(join(installed, archive)));
+  const server = createRegistry(manifest, archive, readFileSync(join(installedProject, archive)));
   try {
     server.listen(0, '127.0.0.1');
     await once(server, 'listening');
@@ -79,7 +79,7 @@ export async function literalConsumers(
     assert.ok(address && typeof address !== 'string');
     writeMirrors(home, address.port);
 
-    const consumer = { installed, version: manifest.version, home, env: consumerEnv(home) };
+    const consumer = { installedProject, version: manifest.version, home, env: consumerEnv(home) };
     const docs = await inProject(consumer, (cwd, run) => checkDocs(cwd, consumer.env, run));
     const directions = await followAll(consumer, kinds);
     return { docs, directions };
@@ -126,7 +126,7 @@ type ProjectCheck<T> = (cwd: string, run: Run) => Promise<T>;
 async function inProject<T>(consumer: Consumer, check: ProjectCheck<T>): Promise<T> {
   const cwd = mkdtempSync(join(consumer.home, 'project-'));
   try {
-    cpSync(consumer.installed, cwd, { recursive: true, verbatimSymlinks: true });
+    cpSync(consumer.installedProject, cwd, { recursive: true, verbatimSymlinks: true });
     const run = createRun(cwd, consumer.env);
     await run('! command -v rattle-lemmas');
     return await check(cwd, run);
@@ -137,7 +137,7 @@ async function inProject<T>(consumer: Consumer, check: ProjectCheck<T>): Promise
 
 /** Runs the check in a package of an npm workspace, where npm installs above the package. */
 async function inWorkspace<T>(consumer: Consumer, check: ProjectCheck<T>): Promise<T> {
-  const manifest = readJson<object>(join(consumer.installed, 'package.json'));
+  const manifest = readJson<object>(join(consumer.installedProject, 'package.json'));
   const workspace = { ...manifest, private: true, workspaces: ['app'] };
   return inProject(consumer, async (root) => {
     const app = join(root, 'app');
