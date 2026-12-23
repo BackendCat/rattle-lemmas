@@ -117,7 +117,7 @@ checks, declaration names and absence of holes and axioms. It tests each
 library import from another project and compares the generated cards
 against `data/cards/*.json`. The native `nat` extension is trusted.
 
-Each reviewed proof line in [data/answers.jsonl](../data/answers.jsonl)
+Each reviewed proof line in [data/review/answers.jsonl](../data/review/answers.jsonl)
 gets its own module with the recorded imports and parameters. The builder
 checks the statement and resolved definitions before running AnTT. These
 projects use the pinned specs and generated logic with `nat`, `char` and
@@ -131,20 +131,20 @@ library.
    and Prelude files. Review headers, paths, equations and NOTICE. Setup
    and CI compare the whole extracted tree with the pin.
 2. Run `npx tsx scripts/checks/audit-sections.mts` and review
-   [data/unprintable.json](../data/unprintable.json). The audit tries
+   [data/rattle/unprintable.json](../data/rattle/unprintable.json). The audit tries
    aliases outside anonymous sections and imports named parameterized
    modules from separate consumers. A failure in a dependency also
    fails the alias. Then it tries the import alone. `asWritten` lists the
    lemmas that can be imported, `refused` the others with the modules they
    miss. The index prints a notice on both. CI runs the same audit and fails
    when the committed file differs from its result.
-3. Review [data/families.jsonl](../data/families.jsonl) and
-   [data/promoted.json](../data/promoted.json). Verify each non-null
+3. Review [data/review/families.jsonl](../data/review/families.jsonl) and
+   [data/review/promoted.json](../data/review/promoted.json). Verify each non-null
    `expected` target by path, line and name. Check private helpers'
    upstream citations and signatures in `src/`. Update each snapshot's
    `upstream` field after verifying the evidence. Check real symlink targets
-   and [licences](../data/upstream-licences.json) against headers and notices.
-   Review [family applications](../data/family-applications.json) as well.
+   and [licences](../data/rattle/licences.json) against headers and notices.
+   Review [family applications](../data/review/family-applications.json) as well.
    The index substitutes the public name for `@`. The installed test checks
    these proofs against the witnessed statements.
 4. Regenerate and check as [above](#keeping-the-library-current). CI
@@ -164,8 +164,8 @@ Aliases and re-exports can give the same definition different names.
 Compare the actual premises, conclusion and imports before deciding a
 proof is new.
 
-The original [family snapshot](../data/families.jsonl) and the subsequent
-[harvest queue](../data/queue.jsonl) cover different samples. In the
+The original [family snapshot](../data/review/families.jsonl) and the subsequent
+[harvest queue](../data/harvest/queue.jsonl) cover different samples. In the
 snapshot, `witness` is a zero-based index into `sources`. A null value
 means only a link is available. The snapshot stores no proof bodies.
 A `library` link points to a separate checked declaration. On a library
@@ -187,10 +187,10 @@ Observations at the same commit, path and line must agree on family,
 digest and normalized length.
 
 New rows list SHA-256 digests in `proofs`, selected source first, then
-the other witnesses in order. [data/queue-proofs.jsonl](../data/queue-proofs.jsonl)
+the other witnesses in order. [data/harvest/queue-proofs.jsonl](../data/harvest/queue-proofs.jsonl)
 supplies these lists for the original rows. Each line has the former map
 key in `fingerprint` and its ordered digest array in `proofs`. Even a single new witness
-for an existing family goes to [data/harvest-witnesses.json](../data/harvest-witnesses.json).
+for an existing family goes to [data/harvest/witnesses.json](../data/harvest/witnesses.json).
 The queue's text, licence, owner count and sources stay unchanged.
 
 ### Local harvest and review
@@ -201,7 +201,7 @@ With the pinned checkout and an authenticated GitHub CLI, run
 GITHUB_TOKEN="$(gh auth token)" npm run harvest
 ```
 
-Local and weekly scans validate [data/harvest-baseline.json](../data/harvest-baseline.json)
+Local and weekly scans validate [data/harvest/baseline.json](../data/harvest/baseline.json)
 before discovery. It lists previously reviewed fingerprints, each with
 64 lowercase hexadecimal characters.
 
@@ -250,7 +250,7 @@ After review, [refresh the counts](#harvest-counts) before committing.
 
 ### Retirement and revival
 
-Review [data/review-retirements.json](../data/review-retirements.json)
+Review [data/harvest/retirements.json](../data/harvest/retirements.json)
 before committing. Each record needs the date, reason, scan time,
 repository count and a head for each witness repository (null for an
 empty repository). The scan must precede or coincide with retirement.
@@ -281,7 +281,7 @@ a family. Restart running MCP servers after the change.
 
 The [weekly workflow](../.github/workflows/harvest.yml) runs
 `npm run harvest -- --weekly` on main with a fresh search from 2026-12-17.
-It uses the [reviewed baseline](../data/harvest-baseline.json) and
+It uses the [reviewed baseline](../data/harvest/baseline.json) and
 no local checkpoint. If more than 300 repositories match, it takes the
 240 most recent pushes and samples 60 others by hashing the week and
 repository name. Search failure stops the job. Individual failed lookups
@@ -343,11 +343,11 @@ npm run regenerate
 The command verifies the source and licence at the recorded revision,
 then stages and checks the project. If AnTT refuses the proof, the
 original project stays intact. On success review the source, cards,
-[data/promoted.json](../data/promoted.json), index, notices, README,
+[data/review/promoted.json](../data/review/promoted.json), index, notices, README,
 public surface and [counts](#harvest-counts) before committing.
 
 Keep the source MIT licence text and applicable Apache notices. For
-Apache sources review [data/apache-notices.json](../data/apache-notices.json)
+Apache sources review [data/review/apache-notices.json](../data/review/apache-notices.json)
 and [NOTICE](../NOTICE). A null entry records a reviewed revision with
 no root notice. Inspect each repository's own tree for fork-specific
 additions and files with multiple licences. Tests check author lines and
@@ -356,9 +356,9 @@ the primary source on each library card offline.
 ### Queue checks
 
 Committed discoveries and proof digests are append-only. Each committed
-line of `data/queue.jsonl` and `data/queue-proofs.jsonl` must remain in
+line of `data/harvest/queue.jsonl` and `data/harvest/queue-proofs.jsonl` must remain in
 place byte for byte, and so must each committed entry of
-`data/harvest-witnesses.json`. CI rejects duplicate fingerprints, including those
+`data/harvest/witnesses.json`. CI rejects duplicate fingerprints, including those
 in the appended lines. Each queue row must have one lowercase SHA-256
 digest per source, in order. Only rows without inline `proofs` may have
 a digest record in `queue-proofs.jsonl`, and each needs exactly one.
@@ -379,13 +379,13 @@ revision.
 
 Run `npx tsx scripts/harvest/numbers.mts` to recompute the counts. After a harvest
 or review, run `npm run regenerate` to update
-[data/harvest-summary.json](../data/harvest-summary.json). It takes the
+[data/harvest/summary.json](../data/harvest/summary.json). It takes the
 scan details from `.cache/harvest-result.json` when present and otherwise
 keeps the recorded scan. Retired fingerprints appear separately and
 remain in the totals.
 
 A committed queue row describes discovery. To answer a `new` family, add
-a checked proof line with its fingerprint to [data/answers.jsonl](../data/answers.jsonl)
+a checked proof line with its fingerprint to [data/review/answers.jsonl](../data/review/answers.jsonl)
 or promote the proof. Leave the queue unchanged. The log and summary count
 the reviewed outcome in place of the original status. A promotion counts
 as `registry`. Each family can have only one review. Search uses the
@@ -398,7 +398,7 @@ lemmas eligible for goal search. The checked example count adds tactics
 to examples using imports. These totals describe the checked inventory,
 including examples temporarily hidden from search during review.
 The harvest summary counts historical review outcomes separately.
-Use [data/replacements.json](../data/replacements.json) for the checked
+Use [data/review/replacements.json](../data/review/replacements.json) for the checked
 alternatives to private declarations. Preserve historical targets in
 the ledger and translate them when building the examples.
 
@@ -532,7 +532,7 @@ Run `npx tsx scripts/checks/eval.mts`. The evaluator resolves the original
 targets by file, line and name. For comparable measurements it counts
 the checked specializations of merged lemmas separately, then also
 reports the actual ranking after grouping by import. The [second owner
-queries](../data/holdout.json) also run in ASCII. These are measurements.
+queries](../data/review/holdout.json) also run in ASCII. These are measurements.
 Both CI and the refresh command reject a lower first or top-five rate
 on any set of queries.
 

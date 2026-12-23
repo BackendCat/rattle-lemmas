@@ -74,7 +74,7 @@ thing to the folder it belongs to.
 
 The library takes proofs that at least two repository owners wrote, from a
 repository under MIT or Apache-2.0. The harvest collects them in
-`data/queue.jsonl`, and `npm run promote` copies one into `src/` with its credit
+`data/harvest/queue.jsonl`, and `npm run promote` copies one into `src/` with its credit
 and licence. A lemma typed into `src/` by hand does not pass the checks.
 
 The commands are in [scripts/library/README.md](scripts/library/README.md), the

@@ -174,7 +174,8 @@ function packageWith(t: TestContext, cards: (Family | Registry)[]): string {
 
   const index = join(directory, 'data/index');
   mkdirSync(index, { recursive: true });
-  writeFileSync(join(directory, 'data/review-retirements.json'), '[]');
+  mkdirSync(join(directory, 'data/harvest'));
+  writeFileSync(join(directory, 'data/harvest/retirements.json'), '[]');
   for (const file of ['names.json', 'projects.json', 'reexports.json']) {
     cpSync(join(ROOT, 'data/index', file), join(index, file));
   }

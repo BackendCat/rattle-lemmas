@@ -9,9 +9,9 @@ import { expectOk, tempDir } from '../../cli/testing.mts';
 import { writeJson } from '../shared/json.mts';
 import { commitStaged } from './test-support.mts';
 
-const queue = 'data/queue.jsonl';
-const proofs = 'data/queue-proofs.jsonl';
-const witnesses = 'data/harvest-witnesses.json';
+const queue = 'data/harvest/queue.jsonl';
+const proofs = 'data/harvest/queue-proofs.jsonl';
+const witnesses = 'data/harvest/witnesses.json';
 
 function repository(t: TestContext) {
   const directory = tempDir(t, 'queue-');
@@ -119,14 +119,14 @@ test('the proof digest prefix is protected in the working copy and across commit
   write(proofs, original.replace(first.proofs[0], '0'.repeat(64)));
   assert.match(
     check(base).stderr,
-    /Changed committed rows in data\/queue-proofs.jsonl relative to HEAD/,
+    /Changed committed rows in data\/harvest\/queue-proofs.jsonl relative to HEAD/,
   );
 
   commit(proofs);
   for (const revision of [base, undefined]) {
     assert.match(
       check(revision).stderr,
-      new RegExp(`Changed committed rows in data/queue-proofs.jsonl relative to ${base}`),
+      new RegExp(`Changed committed rows in data/harvest/queue-proofs.jsonl relative to ${base}`),
     );
   }
 });
@@ -153,7 +153,7 @@ test('the proof file can be introduced and extended without rewriting or shadowi
 
   for (const invalid of [original.replace('{', '{ '), '']) {
     write(proofs, invalid);
-    assert.match(check().stderr, /Changed committed rows in data\/queue-proofs.jsonl/);
+    assert.match(check().stderr, /Changed committed rows in data\/harvest\/queue-proofs.jsonl/);
   }
 });
 
@@ -167,15 +167,43 @@ test('committed extra witnesses stay as they are, and new ones may follow them',
   expectOk(check(base));
 
   write(witnesses, '[]\n');
-  assert.match(check(base).stderr, /Changed committed rows in data\/harvest-witnesses.json/);
+  assert.match(check(base).stderr, /Changed committed rows in data\/harvest\/witnesses.json/);
 
   writeJson(join(cwd, witnesses), [second, first]);
   commit(witnesses);
   for (const revision of [base, undefined]) {
     assert.match(
       check(revision).stderr,
-      new RegExp(`Changed committed rows in data/harvest-witnesses.json relative to ${base}`),
+      new RegExp(`Changed committed rows in data/harvest/witnesses.json relative to ${base}`),
     );
+  }
+});
+
+test('rows committed before the files moved are still protected', (t) => {
+  const { cwd, commit, check, read, write, git } = repository(t);
+  const moves = [
+    ['data/queue.jsonl', queue],
+    ['data/queue-proofs.jsonl', proofs],
+    ['data/harvest-witnesses.json', witnesses],
+  ];
+  writeJson(join(cwd, witnesses), [{ proof: 'a'.repeat(64) }, { proof: 'b'.repeat(64) }]);
+  for (const [old, path] of moves) write(old, read(path));
+  const base = commit(...moves.map(([old]) => old));
+  git('rm', '--quiet', ...moves.map(([old]) => old));
+  commit(queue, proofs, witnesses);
+  expectOk(check(base));
+
+  for (const [, path] of moves) {
+    const text = read(path);
+    const edited = text.replace(/[0-9a-f]{64}/, '0'.repeat(64));
+    const shortened = path === witnesses ? '[]\n' : text.slice(text.indexOf('\n') + 1);
+    for (const changed of [edited, shortened]) {
+      write(path, changed);
+      commit(path);
+      assert.match(check(base).stderr, new RegExp(`rows in ${path} relative to ${base}`));
+    }
+    write(path, text);
+    commit(path);
   }
 });
 

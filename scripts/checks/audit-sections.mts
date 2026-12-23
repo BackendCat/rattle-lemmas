@@ -1,7 +1,7 @@
 /**
  * Finds the public lemmas with section or module parameters whose printed statement AnTT does
  * not accept outside the section, and checks whether they can be imported all the same. Writes
- * both groups to `data/unprintable.json`, from which the index takes the notice on their cards.
+ * both groups to `data/rattle/unprintable.json`, from which the index takes the notice on their cards.
  * Run it after a change of `UPSTREAM`, before the index is rebuilt.
  *
  * Named modules are checked through public imports. Anonymous sections are checked by aliases
@@ -65,7 +65,7 @@ try {
     asWritten: unprintable.filter((card) => !refusals.has(card)).map(sourceName),
     refused: Object.fromEntries([...refusals].map(([card, needs]) => [sourceName(card), needs])),
   };
-  writeJson(join(ROOT, 'data/unprintable.json'), record);
+  writeJson(join(ROOT, 'data/rattle/unprintable.json'), record);
   console.log(
     `${parameterized.size} parameterized signatures, ${record.asWritten.length} shown as written,`,
     `${refusals.size} without a usable import`,

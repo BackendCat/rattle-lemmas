@@ -113,7 +113,7 @@ type Restated = Snapshot & { statement: string };
 
 /** The covered families as another repository states them. */
 function secondOwners(): Restated[] {
-  const witnesses = readJson<Witness[]>(join(ROOT, 'data/holdout.json'));
+  const witnesses = readJson<Witness[]>(join(ROOT, 'data/review/holdout.json'));
   if (new Set(witnesses.map(({ id }) => id)).size !== 89 || witnesses.length !== 89) {
     throw new Error('Expected 89 independent second-owner queries');
   }

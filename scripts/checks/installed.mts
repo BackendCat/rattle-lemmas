@@ -33,7 +33,9 @@ export interface Snippet {
   declaration?: string;
 }
 
-const RECIPES = readJson<Record<string, Recipe>>(join(ROOT, 'data/family-applications.json'));
+const RECIPES = readJson<Record<string, Recipe>>(
+  join(ROOT, 'data/review/family-applications.json'),
+);
 
 export function checkShown(card: Upstream, shown: Guide) {
   // A proof at any universe level also works at level zero. Require the

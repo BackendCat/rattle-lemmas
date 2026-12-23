@@ -10,10 +10,10 @@ one owner proved, and records them in `data/`. A statement with its proofs is a
   line of the queue or an extra witness changed.
 - `reviewed-families.mts` reads the families that a review has settled.
 - `numbers.mts` counts what became of every family. With `--refresh` it writes
-  `data/harvest-summary.json`.
+  `data/harvest/summary.json`.
 
 The queue is a ledger: a row stays after its family is answered. The answer
-goes to `data/answers.jsonl` or `data/promoted.json`.
+goes to `data/review/answers.jsonl` or `data/review/promoted.json`.
 
 The procedure is in
 [Local harvest and review](../../docs/MAINTAINING.md#local-harvest-and-review).

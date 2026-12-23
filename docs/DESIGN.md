@@ -14,7 +14,7 @@ See [usage](USING.md) and [maintenance](MAINTAINING.md).
   lines with which a section opens its notation. For named
   parameterized modules it uses a separate consumer for each public import
   and statement. It tests the imports of the failures alone and records them
-  in `data/unprintable.json`. The index keeps these lemmas with a `notice`.
+  in `data/rattle/unprintable.json`. The index keeps these lemmas with a `notice`.
   One that can be imported shows its statement as the source has it. One
   whose import AnTT refuses names the modules that are missing.
   Visibility follows public exports. Private helpers remain source references.
@@ -27,13 +27,13 @@ See [usage](USING.md) and [maintenance](MAINTAINING.md).
   references in `uses`. Module imports and renames are local to the file.
   Private helpers can lack a generated project, so their names come from
   the source scan. Neither path rewrites the reviewed fingerprints.
-* `data/families.jsonl` records observations, sources and expected upstream
+* `data/review/families.jsonl` records observations, sources and expected upstream
   targets. The queue records subsequent discovery. Owner handles and proof
   hashes help identify repeated work, but cannot establish independence.
   The licence gate retains links for unrecognized or conflicting terms.
-* Reviewed proofs live in `data/answers.jsonl` with their own witnesses.
+* Reviewed proofs live in `data/review/answers.jsonl` with their own witnesses.
   Changes in discovery order, coverage or preferred witness leave those
-  recipes intact. Promoted declarations keep evidence in `data/promoted.json`.
+  recipes intact. Promoted declarations keep evidence in `data/review/promoted.json`.
 
 ## Trust and distribution
 

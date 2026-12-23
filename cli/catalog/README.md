@@ -9,6 +9,6 @@ What a lemma looks like in the index, and how the index is read.
 - `syntax.mts` -- the words of an AnTT statement and their normal form, from
   which a card gets its fingerprint.
 - `read-index.mts` -- `readIndex` is what search uses. `readAllCards` also
-  returns the proofs hidden by `data/review-retirements.json`.
+  returns the proofs hidden by `data/harvest/retirements.json`.
 
 Nothing here writes the index. `scripts/index/build-index.mts` does.

@@ -26,14 +26,14 @@ jobs:
         id: queue
         shell: bash
         run: |
-          changed=$(git diff --name-only HEAD -- data/queue.jsonl data/harvest-witnesses.json data/review-retirements.json)
+          changed=$(git diff --name-only HEAD -- data/harvest/queue.jsonl data/harvest/witnesses.json data/harvest/retirements.json)
           if [[ -n "$changed" ]]; then
             npx tsx scripts/harvest/numbers.mts --refresh
             npm run ci
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Check the changed paths
-        run: git diff --exit-code --stat HEAD -- . ':!data/queue.jsonl' ':!data/harvest-witnesses.json' ':!data/harvest-summary.json' ':!data/review-retirements.json'
+        run: git diff --exit-code --stat HEAD -- . ':!data/harvest/queue.jsonl' ':!data/harvest/witnesses.json' ':!data/harvest/summary.json' ':!data/harvest/retirements.json'
       - name: Attach witness locations, proof digests and lengths
         id: evidence
         if: steps.queue.outputs.changed == 'true'
@@ -49,8 +49,8 @@ jobs:
           REVIEW_URL: ${{ steps.evidence.outputs.artifact-url }}
         if: steps.queue.outputs.changed == 'true'
         run: |
-          mkdir -p "$RUNNER_TEMP/proposal/data"
-          cp data/{queue.jsonl,harvest-witnesses.json,harvest-summary.json,review-retirements.json} "$RUNNER_TEMP/proposal/data/"
+          mkdir -p "$RUNNER_TEMP/proposal/data/harvest"
+          cp data/harvest/{queue.jsonl,witnesses.json,summary.json,retirements.json} "$RUNNER_TEMP/proposal/data/harvest/"
           npx tsx scripts/harvest/harvest-pr.mts > "$RUNNER_TEMP/proposal/harvest.md"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         id: proposal
@@ -58,10 +58,10 @@ jobs:
         with:
           name: proposal-${{ github.run_attempt }}
           path: |
-            ${{ runner.temp }}/proposal/data/queue.jsonl
-            ${{ runner.temp }}/proposal/data/harvest-witnesses.json
-            ${{ runner.temp }}/proposal/data/harvest-summary.json
-            ${{ runner.temp }}/proposal/data/review-retirements.json
+            ${{ runner.temp }}/proposal/data/harvest/queue.jsonl
+            ${{ runner.temp }}/proposal/data/harvest/witnesses.json
+            ${{ runner.temp }}/proposal/data/harvest/summary.json
+            ${{ runner.temp }}/proposal/data/harvest/retirements.json
             ${{ runner.temp }}/proposal/harvest.md
           if-no-files-found: error
   write:
@@ -103,8 +103,8 @@ jobs:
           check_base
           branch=harvest/queue-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT
           title="Update the harvest queue"
-          cp "$RUNNER_TEMP/proposal/data/"{queue.jsonl,harvest-witnesses.json,harvest-summary.json,review-retirements.json} data/
-          git add -- data/{queue.jsonl,harvest-witnesses.json,harvest-summary.json,review-retirements.json}
+          cp "$RUNNER_TEMP/proposal/data/harvest/"{queue.jsonl,witnesses.json,summary.json,retirements.json} data/harvest/
+          git add -- data/harvest/{queue.jsonl,witnesses.json,summary.json,retirements.json}
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "$title"
           git -c credential.helper='!gh auth git-credential' push --force-with-lease="refs/heads/$branch:" origin "HEAD:refs/heads/$branch"
           check_base

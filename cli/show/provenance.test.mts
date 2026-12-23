@@ -10,7 +10,7 @@ test('replacement examples credit the private declaration and its witnesses', ()
   const show = createShow(readIndex());
   assert.equal(show('tactic.eight')!.sources[0].repo, RATTLE_REPOSITORY);
 
-  for (const id of Object.keys(readJson<object>(join(ROOT, 'data/replacements.json')))) {
+  for (const id of Object.keys(readJson<object>(join(ROOT, 'data/review/replacements.json')))) {
     const original = show(id)!;
     const proof = show(original.instead!.id)!;
     const credit = proof.exampleSources.find((source) => source.copiedFrom === id);

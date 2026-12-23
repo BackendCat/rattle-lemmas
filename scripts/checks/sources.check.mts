@@ -71,7 +71,7 @@ test('private statements equal the types in the pinned files', () => {
 });
 
 test('a statement that only its section can state is shown as written, with a notice', () => {
-  const { asWritten } = readJson<Unprintable>(join(ROOT, 'data/unprintable.json'));
+  const { asWritten } = readJson<Unprintable>(join(ROOT, 'data/rattle/unprintable.json'));
   const shown = declarations.filter(
     ({ guide }) => guide.kind === Kind.RATTLE && guide.notice !== undefined,
   );
@@ -107,7 +107,7 @@ function readDeclarations(): Declaration[] {
 // necessarily what GitHub will show at the printed link.
 function readPinnedFiles(paths: string[]): PinnedFile[] {
   const review = readJson<{ upstream: string; files: Record<string, string> }>(
-    join(ROOT, 'data/upstream-licences.json'),
+    join(ROOT, 'data/rattle/licences.json'),
   );
   assert.equal(review.upstream, UPSTREAM);
   const bytes = execFileSync('git', ['cat-file', '--batch'], {

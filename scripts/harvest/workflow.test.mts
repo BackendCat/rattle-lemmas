@@ -66,9 +66,9 @@ function runWriter(t: TestContext, env: NodeJS.ProcessEnv, directory = tempDir(t
 
 test('the workflow proposes data changes only and keeps no cache or checkpoint', () => {
   assert.match(harvest, /npm run harvest -- --weekly/);
-  assert.match(harvest, /git diff --name-only HEAD .*data\/review-retirements.json/);
-  assert.match(harvest, /proposal\/data\/review-retirements.json/);
-  assert.match(writer, /git add .*review-retirements/);
+  assert.match(harvest, /git diff --name-only HEAD .*data\/harvest\/retirements.json/);
+  assert.match(harvest, /proposal\/data\/harvest\/retirements.json/);
+  assert.match(writer, /git add .*data\/harvest\/.*retirements/);
   assert.doesNotMatch(harvest, /checkpoint|actions\/cache|restore\.mts|harvest\.json/i);
   assert.match(harvest, /if: needs.scan.outputs.proposal != ''/);
 });
@@ -138,18 +138,13 @@ test('the scan, artifact and writer carry the same JSONL queue through Bash', (t
       encoding: 'utf8',
       env: { PATH: process.env.PATH, RUNNER_TEMP: cwd, GITHUB_OUTPUT: join(cwd, 'output') },
     });
-  const files = [
-    'harvest-summary.json',
-    'harvest-witnesses.json',
-    'queue.jsonl',
-    'review-retirements.json',
-  ];
+  const files = ['queue.jsonl', 'retirements.json', 'summary.json', 'witnesses.json'];
   git('init', '--quiet', '--initial-branch=fixture');
-  mkdirSync(join(cwd, 'data'));
-  for (const file of files) writeFileSync(join(cwd, 'data', file), '');
+  mkdirSync(join(cwd, 'data/harvest'), { recursive: true });
+  for (const file of files) writeFileSync(join(cwd, 'data/harvest', file), '');
   git('add', 'data');
   const tree = git('write-tree');
-  const queue = join(cwd, 'data/queue.jsonl');
+  const queue = join(cwd, 'data/harvest/queue.jsonl');
   writeRecords(queue, [{ fingerprint: 'new' }]);
   const filter = harvest.match(/run: (git diff --exit-code .*)/)![1];
 
@@ -159,15 +154,15 @@ test('the scan, artifact and writer carry the same JSONL queue through Bash', (t
   bash(filter.replace('HEAD', tree));
 
   bash(`npx() { echo review; }\n${stage}`);
-  const proposal = join(cwd, 'proposal/data');
+  const proposal = join(cwd, 'proposal/data/harvest');
   assert.deepEqual(readdirSync(proposal).sort(), files);
-  const uploads = [...harvest.matchAll(/runner.temp }}\/proposal\/data\/(\S+)/g)];
+  const uploads = [...harvest.matchAll(/runner.temp }}\/proposal\/data\/harvest\/(\S+)/g)];
   const uploaded = uploads.map((match) => match[1]);
   assert.deepEqual(uploaded.sort(), files);
 
   rmSync(join(cwd, 'data'), { recursive: true });
-  mkdirSync(join(cwd, 'data'));
+  mkdirSync(join(cwd, 'data/harvest'), { recursive: true });
   bash(writer.match(/^ +cp .*\n +git add .*/m)![0]);
   assert.deepEqual(readFileSync(queue), readFileSync(join(proposal, 'queue.jsonl')));
-  assert.equal(git('diff', '--cached', '--name-only', tree), 'data/queue.jsonl');
+  assert.equal(git('diff', '--cached', '--name-only', tree), 'data/harvest/queue.jsonl');
 });

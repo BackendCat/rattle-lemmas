@@ -1,6 +1,6 @@
 /**
  * Adds a proof from the review queue to this library, after AnTT has accepted the library with
- * it. Changes `src/`, `data/cards`, `data/promoted.json`, the index and the licence notices.
+ * it. Changes `src/`, `data/cards`, `data/review/promoted.json`, the index and the licence notices.
  * Run `npm run regenerate` afterwards.
  *
  * Takes the fingerprint of the family, or a unique prefix, then the names of private helpers
@@ -86,7 +86,7 @@ try {
   const moved = addedLines === 0 ? [] : others.filter((other) => other.area === area);
   for (const other of moved) writeJson(cardPath(other.id), other);
   for (const name of [file, LIBRARY_ROOT]) copyFileSync(join(stage, name), join(ROOT, name));
-  writeJson(join(ROOT, 'data/promoted.json'), additions);
+  writeJson(join(ROOT, 'data/review/promoted.json'), additions);
   writeIndex(inventory, families, registry, answers);
 
   console.log(card.imports.join('\n'));
@@ -123,7 +123,7 @@ function writeAttribution({ file, text, notices }: Attribution) {
   if (notices.length > 0) {
     // A fork can add to a shared notice. Keep its full text at its own pin,
     // including any additional notices on paths promoted from this revision.
-    const path = join(ROOT, 'data/apache-notices.json');
+    const path = join(ROOT, 'data/review/apache-notices.json');
     const reviewed = readJson<Record<string, string[] | null>>(path);
     const pin = `${row.source.repo}@${row.source.commit}`;
     reviewed[pin] = [...new Set([...(reviewed[pin] ?? []), ...notices])];

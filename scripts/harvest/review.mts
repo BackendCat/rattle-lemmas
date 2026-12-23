@@ -15,9 +15,9 @@ import { repoKey } from './github.mts';
 import { isComplete, type State } from './state.mts';
 
 /** Paths below the package root, as Git names the files. */
-export const QUEUE_FILE = 'data/queue.jsonl';
-export const PROOFS_FILE = 'data/queue-proofs.jsonl';
-export const WITNESSES_FILE = 'data/harvest-witnesses.json';
+export const QUEUE_FILE = 'data/harvest/queue.jsonl';
+export const PROOFS_FILE = 'data/harvest/queue-proofs.jsonl';
+export const WITNESSES_FILE = 'data/harvest/witnesses.json';
 
 export const QUEUE_PATH = join(ROOT, QUEUE_FILE);
 export const EVIDENCE_PATH = join(ROOT, '.cache/harvest-review.json');
@@ -67,7 +67,7 @@ export function readRetirements(): Retirement[] {
 
 /** Fingerprints reviewed before the queue existed. */
 export function readBaseline(): string[] {
-  return hashSchema.array().parse(readJson(join(ROOT, 'data/harvest-baseline.json')));
+  return hashSchema.array().parse(readJson(join(ROOT, 'data/harvest/baseline.json')));
 }
 
 export function readWitnesses(): Witness[] {
@@ -75,7 +75,7 @@ export function readWitnesses(): Witness[] {
 }
 
 export function reviewedAnswers(): Queued[] {
-  return records(join(ROOT, 'data/answers.jsonl'), { unique: 'fingerprint' });
+  return records(join(ROOT, 'data/review/answers.jsonl'), { unique: 'fingerprint' });
 }
 
 export function readQueue(): Queued[] {

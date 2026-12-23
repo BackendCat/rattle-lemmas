@@ -3,7 +3,7 @@
  * the reviews, the retirements and the index.
  *
  * Prints the summary. `--refresh` takes the scan from `.cache/harvest-result.json`, if there
- * is one, and writes `data/harvest-summary.json`. Exits with 1 when something does not
+ * is one, and writes `data/harvest/summary.json`. Exits with 1 when something does not
  * reconcile.
  *
  * @example
@@ -48,7 +48,7 @@ interface Reviewed {
 
 type Tally = Pick<HarvestSummary, 'upstream' | 'registry'>;
 
-const SUMMARY_PATH = join(ROOT, 'data/harvest-summary.json');
+const SUMMARY_PATH = join(ROOT, 'data/harvest/summary.json');
 
 if (import.meta.main) {
   const refresh = process.argv.includes('--refresh');

@@ -40,7 +40,7 @@ if (!binaries.every(existsSync)) throw new Error('Missing pinned checker binarie
 // The index prints a notice on the lemmas in this list and checks the statements of all others.
 run(process.execPath, ['--import', 'tsx', 'scripts/checks/audit-sections.mts']);
 requireCommitted('Review and commit the new list, then run npm run regenerate', [
-  'data/unprintable.json',
+  'data/rattle/unprintable.json',
 ]);
 
 // The build below rewrites these files, so the check has to load the committed ones first.
@@ -62,8 +62,8 @@ run(process.execPath, [
   'scripts/checks/sources.check.mts',
 ]);
 
-const published = readJson(join(ROOT, 'data/harvest-summary.json'));
-assert.deepEqual(harvestSummary(), published, `Stale data/harvest-summary.json. ${REGENERATE}`);
+const published = readJson(join(ROOT, 'data/harvest/summary.json'));
+assert.deepEqual(harvestSummary(), published, `Stale data/harvest/summary.json. ${REGENERATE}`);
 
 const areas = Object.keys(readJson<object>(join(ROOT, 'data/index/areas.json')));
 const expected = new Set([

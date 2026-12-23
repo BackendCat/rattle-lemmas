@@ -73,7 +73,7 @@ const legacySchema = stateSchema
 export function validateState(saved: unknown): State {
   const input = isLegacy(saved) ? upgradeLegacy(saved) : saved;
 
-  // Older checkpoints carry the baseline that data/harvest-baseline.json now owns.
+  // Older checkpoints carry the baseline that data/harvest/baseline.json now owns.
   const { baseline, ...state } = stateSchema.parse(input);
   // They also cannot establish that fixed-list discovery finished.
   if (!Object.hasOwn(input as object, 'lookups')) state.discovered = false;

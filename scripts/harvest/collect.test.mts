@@ -82,22 +82,25 @@ function fixture(t: TestContext, answer = eitherAnswer) {
     cpSync(join(ROOT, path), join(cwd, path), { recursive: true });
   }
   mkdirSync(join(cwd, '.cache'));
-  mkdirSync(join(cwd, 'data'));
+  mkdirSync(join(cwd, 'data/harvest'), { recursive: true });
+  mkdirSync(join(cwd, 'data/review'));
   for (const path of ['data/index', 'node_modules']) {
     symlinkSync(join(ROOT, path), join(cwd, path), 'dir');
   }
-  for (const file of ['families.jsonl', 'harvest-baseline.json']) {
+  for (const file of ['review/families.jsonl', 'harvest/baseline.json']) {
     cpSync(join(ROOT, 'data', file), join(cwd, 'data', file));
   }
 
   const proofs = queueWitnesses(answer).map((witness) => witness.proof);
-  writeRecords(join(cwd, 'data/queue-proofs.jsonl'), [{ fingerprint: answer.fingerprint, proofs }]);
-  writeRecords(join(cwd, 'data/answers.jsonl'), [answer]);
-  writeRecords(join(cwd, 'data/queue.jsonl'), [answer, promotedRow]);
-  writeJson(join(cwd, 'data/promoted.json'), [promotedCard]);
-  writeJson(join(cwd, 'data/harvest-witnesses.json'), []);
-  writeJson(join(cwd, 'data/review-retirements.json'), []);
-  writeJson(join(cwd, 'data/harvest-summary.json'), {
+  writeRecords(join(cwd, 'data/harvest/queue-proofs.jsonl'), [
+    { fingerprint: answer.fingerprint, proofs },
+  ]);
+  writeRecords(join(cwd, 'data/review/answers.jsonl'), [answer]);
+  writeRecords(join(cwd, 'data/harvest/queue.jsonl'), [answer, promotedRow]);
+  writeJson(join(cwd, 'data/review/promoted.json'), [promotedCard]);
+  writeJson(join(cwd, 'data/harvest/witnesses.json'), []);
+  writeJson(join(cwd, 'data/harvest/retirements.json'), []);
+  writeJson(join(cwd, 'data/harvest/summary.json'), {
     scan: { repositoriesSeen: 0, pending: 0, missed: 0 },
     families: 2,
     outcomes: {},
@@ -107,11 +110,9 @@ function fixture(t: TestContext, answer = eitherAnswer) {
   return cwd;
 }
 
-// The index and cards are directories below the harvest records.
 function copyRecords(from: string, to: string) {
-  const directory = join(from, 'data');
-  for (const entry of readdirSync(directory, { withFileTypes: true })) {
-    if (entry.isFile()) cpSync(join(directory, entry.name), join(to, 'data', entry.name));
+  for (const directory of ['data/harvest', 'data/review']) {
+    cpSync(join(from, directory), join(to, directory), { recursive: true });
   }
 }
 
@@ -203,8 +204,8 @@ for (const { name, status, count, kind, applications, proof } of [
   test(`a frozen new family can receive a checked answer for ${name}`, (t) => {
     const answer = answerNamed(name);
     const cwd = fixture(t, answer);
-    const queue = join(cwd, 'data/queue.jsonl');
-    const discovery = records<Queued>(join(ROOT, 'data/queue.jsonl')).find(
+    const queue = join(cwd, 'data/harvest/queue.jsonl');
+    const discovery = records<Queued>(join(ROOT, 'data/harvest/queue.jsonl')).find(
       (row) => row.fingerprint === answer.fingerprint,
     )!;
     writeRecords(queue, [{ ...discovery, status: FamilyStatus.NEW }, promotedRow]);
@@ -230,7 +231,7 @@ for (const { name, status, count, kind, applications, proof } of [
 test('weekly harvest logs the summary outcomes for a promotion of a frozen new family', (t) => {
   const cwd = fixture(t);
   copyRecords(ROOT, cwd);
-  const queue = join(cwd, 'data/queue.jsonl');
+  const queue = join(cwd, 'data/harvest/queue.jsonl');
   const rows = records<Queued>(queue);
   const [first] = readPromoted();
   rows.find((row) => row.fingerprint === first.fingerprint)!.status = FamilyStatus.NEW;
@@ -247,7 +248,7 @@ test('weekly harvest logs the summary outcomes for a promotion of a frozen new f
 
 test('a truncated reviewed baseline key stops local and weekly harvest before discovery', (t) => {
   const cwd = fixture(t);
-  const path = join(cwd, 'data/harvest-baseline.json');
+  const path = join(cwd, 'data/harvest/baseline.json');
   const keys = readJson<string[]>(path);
   keys[14] = keys[14].slice(0, -1);
   writeFileSync(path, JSON.stringify(keys));
@@ -283,7 +284,7 @@ test('failed HEAD bodies and fixed-list lookups are isolated, search errors are 
     return url.includes("repos/") ? ${oldRepository} : ${notFound};
   `,
   );
-  const files = ['queue.jsonl', 'harvest-witnesses.json', 'harvest-summary.json'];
+  const files = ['harvest/queue.jsonl', 'harvest/witnesses.json', 'harvest/summary.json'];
   const before = readData(cwd, files);
   const readResult = () => readJson<HarvestResult>(join(cwd, '.cache/harvest-result.json'));
 
@@ -352,9 +353,9 @@ test('revival requires every returning location to belong to the proposed family
     statement: null,
     status: FamilyStatus.LINK_ONLY,
   };
-  writeRecords(join(cwd, 'data/queue.jsonl'), [lettersAnswer, other]);
+  writeRecords(join(cwd, 'data/harvest/queue.jsonl'), [lettersAnswer, other]);
   prepareReviewBase(cwd);
-  writeJson(join(cwd, 'base/data/review-retirements.json'), [retirement(lettersAnswer)]);
+  writeJson(join(cwd, 'base/data/harvest/retirements.json'), [retirement(lettersAnswer)]);
   const { source } = lettersAnswer;
   const extra = { ...source, repo: 'new/repo' };
 
@@ -368,17 +369,17 @@ test('revival requires every returning location to belong to the proposed family
   }
 
   const recorded = { ...queueWitnesses(lettersAnswer)[0], source: extra };
-  writeFileSync(join(cwd, 'data/harvest-witnesses.json'), JSON.stringify([recorded]));
+  writeFileSync(join(cwd, 'data/harvest/witnesses.json'), JSON.stringify([recorded]));
   expectOk(renderRevival(cwd, [extra]));
 });
 
 test('review requires real additions and refuses a changed committed field', (t) => {
   const cwd = fixture(t);
   prepareReviewBase(cwd);
-  const queue = join(cwd, 'data/queue.jsonl');
-  const committedRetirements = join(cwd, 'base/data/review-retirements.json');
-  const retirements = join(cwd, 'data/review-retirements.json');
-  const witnesses = join(cwd, 'data/harvest-witnesses.json');
+  const queue = join(cwd, 'data/harvest/queue.jsonl');
+  const committedRetirements = join(cwd, 'base/data/harvest/retirements.json');
+  const retirements = join(cwd, 'data/harvest/retirements.json');
+  const witnesses = join(cwd, 'data/harvest/witnesses.json');
   const evidence = join(cwd, '.cache/harvest-review.json');
   const { fingerprint, source, proof } = queueWitnesses(eitherAnswer)[0];
   const returning = { fingerprint, source, proofSha256: proof, normalizedLength: 1 };
@@ -424,11 +425,11 @@ test('review requires real additions and refuses a changed committed field', (t)
 });
 
 const recordFiles = [
-  'queue.jsonl',
-  'answers.jsonl',
-  'harvest-witnesses.json',
-  'harvest-summary.json',
-  'promoted.json',
+  'harvest/queue.jsonl',
+  'harvest/witnesses.json',
+  'harvest/summary.json',
+  'review/answers.jsonl',
+  'review/promoted.json',
 ];
 
 // A complete scan in which every recorded repository has lost its proofs.
@@ -477,7 +478,7 @@ test('retirement keeps the evidence and hides the lemma', (t) => {
   expectOk(collect(cwd, ['--review-retire', fingerprint]));
 
   assert.deepEqual(readData(cwd, recordFiles), before);
-  const [entry] = readJson<Retirement[]>(join(cwd, 'data/review-retirements.json'));
+  const [entry] = readJson<Retirement[]>(join(cwd, 'data/harvest/retirements.json'));
   assert.equal(entry.fingerprint, fingerprint);
   assert.equal(entry.reason, 'no witnesses found in a complete scan');
   assert.match(entry.date, /^\d{4}-\d{2}-\d{2}/);
@@ -489,7 +490,7 @@ test('retirement keeps the evidence and hides the lemma', (t) => {
 test('a retired family returns only once a read confirms one witness', (t) => {
   const cwd = fixture(t);
   const { fingerprint, source } = eitherAnswer;
-  const retirements = join(cwd, 'data/review-retirements.json');
+  const retirements = join(cwd, 'data/harvest/retirements.json');
   const entry = retirement(eitherAnswer);
   writeJson(retirements, [entry]);
   writeFileSync(join(cwd, '.cache/harvest.json'), JSON.stringify(returnedState()));
@@ -544,9 +545,9 @@ test('weekly discovery revives an offline proof once and ignores a later push wi
   const cwd = fixture(t);
   const { fingerprint, source } = eitherAnswer;
   const repo = 'returning/proof';
-  const queue = readFileSync(join(cwd, 'data/queue.jsonl'));
-  const retirements = join(cwd, 'data/review-retirements.json');
-  const witnesses = join(cwd, 'data/harvest-witnesses.json');
+  const queue = readFileSync(join(cwd, 'data/harvest/queue.jsonl'));
+  const retirements = join(cwd, 'data/harvest/retirements.json');
+  const witnesses = join(cwd, 'data/harvest/witnesses.json');
   writeJson(retirements, [retirement(eitherAnswer)]);
   writeFileSync(join(cwd, 'proof.antt'), scratchModule(answerCard(eitherAnswer, new Map())));
   writeFileSync(join(cwd, 'revision'), source.commit);
@@ -604,14 +605,14 @@ esac
   assert.match(again.stdout, /cloned: 1/);
   assert.deepEqual(readJson(witnesses), saved);
   assert.deepEqual(readEvidence(cwd), []);
-  assert.deepEqual(readFileSync(join(cwd, 'data/queue.jsonl')), queue);
+  assert.deepEqual(readFileSync(join(cwd, 'data/harvest/queue.jsonl')), queue);
 });
 
 test('a multi-batch review keeps each witness once when the third owner becomes the selected source', (t) => {
   const cwd = fixture(t);
   copyRecords(ROOT, cwd);
-  const queue = join(cwd, 'data/queue.jsonl');
-  const extras = join(cwd, 'data/harvest-witnesses.json');
+  const queue = join(cwd, 'data/harvest/queue.jsonl');
+  const extras = join(cwd, 'data/harvest/witnesses.json');
   const committed = records<Queued>(queue);
   const unrelated = {
     ...queueWitnesses(eitherAnswer)[0],
@@ -682,8 +683,8 @@ test('a multi-batch review keeps each witness once when the third owner becomes 
 
 // Does what a harvest does with a scan, without reading any repository.
 function saveBatch(cwd: string, state: State, candidates: Candidate[]) {
-  const queue = join(cwd, 'data/queue.jsonl');
-  const extras = join(cwd, 'data/harvest-witnesses.json');
+  const queue = join(cwd, 'data/harvest/queue.jsonl');
+  const extras = join(cwd, 'data/harvest/witnesses.json');
   for (const candidate of candidates) {
     const { repo, commit } = candidate.source;
     const scan = { commit, files: 1, skipped: [], candidates: [candidate] };
@@ -706,7 +707,7 @@ function expectReviewable(cwd: string) {
 }
 
 function updateLastRow(cwd: string, committed: Queued[]) {
-  const queue = join(cwd, 'data/queue.jsonl');
+  const queue = join(cwd, 'data/harvest/queue.jsonl');
   const { fingerprint } = records<Queued>(queue).at(-1)!;
   expectOk(collect(cwd, ['--review-update', fingerprint]));
   expectReviewable(cwd);
@@ -720,7 +721,7 @@ function updateLastRow(cwd: string, committed: Queued[]) {
 
 function updateWithFullDisk(cwd: string, fingerprint: string) {
   // Allow the Git snapshot to fit. The appended row spans more than one extra KiB.
-  const limit = Math.ceil(statSync(join(cwd, 'base/data/queue.jsonl')).size / 1024);
+  const limit = Math.ceil(statSync(join(cwd, 'base/data/harvest/queue.jsonl')).size / 1024);
   const limited = `trap "" XFSZ; ulimit -f ${limit}; exec "$@"`;
   const update = ['--import', 'tsx', COLLECT, '--review-update', fingerprint];
   return spawnSync('bash', ['-ec', limited, 'bash', process.execPath, ...update], {
@@ -732,12 +733,12 @@ function updateWithFullDisk(cwd: string, fingerprint: string) {
 
 test('a complete local review can update a withheld row only before its first commit', (t) => {
   const cwd = fixture(t);
-  const queue = join(cwd, 'data/queue.jsonl');
+  const queue = join(cwd, 'data/harvest/queue.jsonl');
   writeGit(
     cwd,
     `case "$1 $2" in
-  "show HEAD:data/queue.jsonl") cat original ;;
-  "show HEAD:data/harvest-witnesses.json") echo "[]" ;;
+  "show HEAD:data/harvest/queue.jsonl") cat original ;;
+  "show HEAD:data/harvest/witnesses.json") echo "[]" ;;
   *) exec /usr/bin/git "$@" ;;
 esac
 `,
@@ -767,7 +768,7 @@ esac
     proofs: candidates.map((candidate) => candidate.proof),
   };
   writeRecords(queue, [withheld]);
-  writeRecords(join(cwd, 'data/queue-proofs.jsonl'), []);
+  writeRecords(join(cwd, 'data/harvest/queue-proofs.jsonl'), []);
   const state = initial();
   for (const candidate of candidates) {
     const { repo, commit } = candidate.source;
@@ -799,8 +800,8 @@ function queueOnly(cwd: string, repo: string) {
     proofs: ['a'.repeat(64)],
     source: { ...eitherAnswer.source, repo },
   };
-  writeRecords(join(cwd, 'data/queue.jsonl'), [row]);
-  writeRecords(join(cwd, 'data/queue-proofs.jsonl'), []);
+  writeRecords(join(cwd, 'data/harvest/queue.jsonl'), [row]);
+  writeRecords(join(cwd, 'data/harvest/queue-proofs.jsonl'), []);
 }
 
 test('fixed-list recovery reads a push before the new cursor and retains unresolved witnesses', (t) => {
@@ -871,7 +872,7 @@ test('invalid timestamps never replace a valid checkpoint or seed an unreadable 
 
 test('a slow clock blocks future retirement reviews but still loads the snapshot in CLI and MCP', async (t) => {
   const cwd = fixture(t, lettersAnswer);
-  const path = join(cwd, 'data/review-retirements.json');
+  const path = join(cwd, 'data/harvest/retirements.json');
   const entry = retirement(lettersAnswer);
   entry.date = '2026-12-22T10:16:28Z';
   entry.scan.through = '2026-12-21T18:25:37Z';
@@ -906,7 +907,7 @@ test('MCP hides retired ids and nested applications while keeping their declarat
   const application = reviewedAnswers().find((row) => row.answer?.target)!;
   const { target } = application.answer!;
   const retired = [eitherAnswer, application].map(retirement);
-  writeJson(join(cwd, 'data/review-retirements.json'), retired);
+  writeJson(join(cwd, 'data/harvest/retirements.json'), retired);
   const client = await connect(t, cwd);
 
   const hidden = await client.callTool({
@@ -1014,7 +1015,7 @@ test('a failed manual retry starts quarantine at the attempt time without advanc
 
 test('retirement at a witness revision requires a recorded extraction change', (t) => {
   const cwd = fixture(t, lettersAnswer);
-  const path = join(cwd, 'data/review-retirements.json');
+  const path = join(cwd, 'data/harvest/retirements.json');
   const entry = retirement(lettersAnswer);
   const { heads } = entry.scan;
   const { source, fingerprint } = lettersAnswer;
@@ -1024,7 +1025,7 @@ test('retirement at a witness revision requires a recorded extraction change', (
   expectWitnessRevisionRefused(cwd, entry, lettersAnswer.witnesses[0]);
 
   const extraWitness = { fingerprint, source: extra, proof: 'e'.repeat(64) };
-  writeJson(join(cwd, 'data/harvest-witnesses.json'), [extraWitness]);
+  writeJson(join(cwd, 'data/harvest/witnesses.json'), [extraWitness]);
   entry.scan.repositoriesSeen++;
   heads[extra.repo] = null;
   expectWitnessRevisionRefused(cwd, entry, extra);
@@ -1063,7 +1064,7 @@ function expectWitnessRevisionRefused(
 ) {
   const heads = { ...entry.scan.heads, [repo.toLowerCase()]: commit };
   const atWitness = { ...entry, scan: { ...entry.scan, heads } };
-  writeJson(join(cwd, 'data/review-retirements.json'), [atWitness]);
+  writeJson(join(cwd, 'data/harvest/retirements.json'), [atWitness]);
 
   const refused = refreshNumbers(cwd);
   assert.notEqual(refused.status, 0);
@@ -1072,7 +1073,7 @@ function expectWitnessRevisionRefused(
 
 test('count refresh rejects incomplete retirements and checks every recorded witness repo', (t) => {
   const cwd = fixture(t);
-  const path = join(cwd, 'data/review-retirements.json');
+  const path = join(cwd, 'data/harvest/retirements.json');
   const entry = retirement(eitherAnswer);
   const { scan } = entry;
 
@@ -1093,7 +1094,7 @@ test('count refresh rejects incomplete retirements and checks every recorded wit
 
   const [witness] = queueWitnesses(eitherAnswer);
   const extra = { ...witness, source: { ...witness.source, repo: 'extra/r' } };
-  writeJson(join(cwd, 'data/harvest-witnesses.json'), [extra]);
+  writeJson(join(cwd, 'data/harvest/witnesses.json'), [extra]);
   assert.notEqual(refreshNumbers(cwd).status, 0);
 
   scan.heads['extra/r'] = null;
@@ -1105,8 +1106,8 @@ test('count refresh rejects incomplete retirements and checks every recorded wit
 test('two weekly scans append new lines once and preserve all earlier queue and proof bytes', (t) => {
   const cwd = fixture(t);
   copyRecords(ROOT, cwd);
-  const queue = join(cwd, 'data/queue.jsonl');
-  const digests = join(cwd, 'data/queue-proofs.jsonl');
+  const queue = join(cwd, 'data/harvest/queue.jsonl');
+  const digests = join(cwd, 'data/harvest/queue-proofs.jsonl');
   // Valid existing JSONL may have whitespace that reserialization would discard.
   writeFileSync(queue, readFileSync(queue, 'utf8').replace('{', '{ '));
   const prefix = readFileSync(queue);

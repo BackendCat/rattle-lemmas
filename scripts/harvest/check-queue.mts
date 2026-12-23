@@ -17,6 +17,13 @@ import { ROOT } from '../../cli/paths.mts';
 import { addedItems, addedRecords, git, LEGACY_PROOFS, LEGACY_QUEUE } from './append-only.mts';
 import { PROOFS_FILE, QUEUE_FILE, readQueue, WITNESSES_FILE } from './review.mts';
 
+/** Every path that an append-only file has had, the present one first. */
+const APPEND_ONLY = [
+  { count: addedRecords, paths: [QUEUE_FILE, 'data/queue.jsonl', LEGACY_QUEUE] },
+  { count: addedRecords, paths: [PROOFS_FILE, 'data/queue-proofs.jsonl', LEGACY_PROOFS] },
+  { count: addedItems, paths: [WITNESSES_FILE, 'data/harvest-witnesses.json'] },
+];
+
 const remoteMain = 'refs/remotes/origin/main';
 const localMain = 'refs/heads/main';
 
@@ -47,24 +54,17 @@ function refuseObsoleteFiles() {
   ];
   for (const file of obsolete) {
     if (existsSync(join(ROOT, file))) {
-      throw new Error(`Remove obsolete ${file}. Use ${file}l instead.`);
+      throw new Error(`Remove obsolete ${file}. See data/README.md for the files in use.`);
     }
   }
 }
 
 function checkAppended(revision: string) {
-  // An absent file has no prefix. An unavailable revision must still fail.
-  const files = git('ls-tree', '--name-only', `${revision}^{commit}`, '--', 'data/').split('\n');
-  checkFile(files, QUEUE_FILE, LEGACY_QUEUE, revision);
-  checkFile(files, PROOFS_FILE, LEGACY_PROOFS, revision);
-  if (files.includes(WITNESSES_FILE)) addedItems(WITNESSES_FILE, revision);
-}
-
-function checkFile(committedFiles: string[], file: string, legacy: string, revision: string) {
-  if (committedFiles.includes(file)) {
-    addedRecords(file, revision);
-  } else if (committedFiles.includes(legacy)) {
-    addedRecords(file, revision, legacy);
+  for (const { count, paths } of APPEND_ONLY) {
+    // An absent file has no prefix. An unavailable revision must still fail.
+    const tree = git('ls-tree', '--name-only', `${revision}^{commit}`, '--', ...paths).split('\n');
+    const committedPath = paths.find((path) => tree.includes(path));
+    if (committedPath) count(paths[0], revision, committedPath);
   }
 }
 

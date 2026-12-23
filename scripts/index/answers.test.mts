@@ -78,7 +78,7 @@ test('lookup by statement and definitions returns one hit per declaration and th
 
 test('each replaced private statement finds its checked proof and names its substitute', () => {
   const search = createSearch(cards);
-  for (const id of Object.keys(readJson<object>(join(ROOT, 'data/replacements.json')))) {
+  for (const id of Object.keys(readJson<object>(join(ROOT, 'data/review/replacements.json')))) {
     const original = cards.find((card) => card.id === id)!;
     const target = search({ name: id }).results[0].instead;
     assert.ok(target, id);

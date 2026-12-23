@@ -2,9 +2,9 @@
  * Harvests repeated proofs from public Rattle repositories into the review queue.
  *
  * Without a mode it finds the repositories pushed to since the last run, reads up to 300 of
- * them and adds new families to `data/queue.jsonl` and new locations of known families to
- * `data/harvest-witnesses.json`. A returning proof lifts its entry in
- * `data/review-retirements.json`. The other modes work offline, on the last scan.
+ * them and adds new families to `data/harvest/queue.jsonl` and new locations of known families to
+ * `data/harvest/witnesses.json`. A returning proof lifts its entry in
+ * `data/harvest/retirements.json`. The other modes work offline, on the last scan.
  *
  * Flags:
  * - `--weekly` starts from nothing and leaves the local checkpoint alone.

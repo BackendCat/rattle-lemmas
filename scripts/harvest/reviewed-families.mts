@@ -22,7 +22,7 @@ export const MOVED = new Map([
   [SAME_PARTS, APPEND_INJ],
 ]);
 
-/** A family as `data/families.jsonl` stores it. */
+/** A family as `data/review/families.jsonl` stores it. */
 export interface Snapshot extends Signature {
   id: string;
   upstream: string;
@@ -35,12 +35,12 @@ export interface Snapshot extends Signature {
 }
 
 export function readSnapshot(): Snapshot[] {
-  return records(join(ROOT, 'data/families.jsonl'), { unique: 'id' });
+  return records(join(ROOT, 'data/review/families.jsonl'), { unique: 'id' });
 }
 
 /** The families whose proof was copied into the library. */
 export function readPromoted(): Snapshot[] {
-  return readJson(join(ROOT, 'data/promoted.json'));
+  return readJson(join(ROOT, 'data/review/promoted.json'));
 }
 
 /** The present id of a library lemma that a review recorded under an older one. */

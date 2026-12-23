@@ -52,7 +52,9 @@ export function checkedAnswers(
   library = ROOT,
 ): Answer[] {
   const targets = new Map([...declarations, ...registry].map((card) => [card.id, card]));
-  const replacements = readJson<Record<string, Recipe>>(join(ROOT, 'data/replacements.json'));
+  const replacements = readJson<Record<string, Recipe>>(
+    join(ROOT, 'data/review/replacements.json'),
+  );
   const cards = [
     ...reviewedAnswers().map((row) => answerCard(row, targets)),
     ...Object.entries(replacements).map(([id, recipe]) => replacementCard(id, recipe, targets)),

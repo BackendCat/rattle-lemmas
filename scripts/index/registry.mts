@@ -60,7 +60,7 @@ export function checkedCards(declarations: Upstream[], families: Family[], cwd =
   const originals = declarations.filter(
     (card) => card.kind === Kind.RATTLE_PRIVATE && card.sources.length > 0,
   );
-  const replacements = readJson<object>(join(ROOT, 'data/replacements.json'));
+  const replacements = readJson<object>(join(ROOT, 'data/review/replacements.json'));
   const copiedDeclarations = originals.filter((card) => !(card.id in replacements));
 
   const cards: Registry[] = [];

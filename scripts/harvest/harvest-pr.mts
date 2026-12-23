@@ -2,7 +2,7 @@
  * Prints the body of a harvest pull request, after checking that the harvest only added
  * evidence or revived families.
  *
- * Reads the refreshed `data/harvest-summary.json`, the other harvest files with their
+ * Reads the refreshed `data/harvest/summary.json`, the other harvest files with their
  * committed versions, and `.cache/harvest-review.json`. Needs `REVIEW_URL`, the address of
  * the uploaded evidence, and the `GITHUB_*` variables of the run. Writes only to standard
  * output. Exits with 1 on any other change.
@@ -31,7 +31,7 @@ import {
   witnessKey,
 } from './review.mts';
 
-const summaryFile = 'data/harvest-summary.json';
+const summaryFile = 'data/harvest/summary.json';
 const { scan, families, outcomes } = readJson<HarvestSummary>(join(ROOT, summaryFile));
 const previous: HarvestSummary = JSON.parse(committed(summaryFile));
 const newFamilies = addedRecords(QUEUE_FILE);
@@ -81,7 +81,9 @@ ${revivalItems.join('')}- [ ] Compare fingerprints, premises, conclusions and im
 - [ ] Leave promotion for a separate manual review of the proof, licence and notices.`);
 
 function revivedFamilies() {
-  const before = pastRetirementsSchema.parse(JSON.parse(committed('data/review-retirements.json')));
+  const before = pastRetirementsSchema.parse(
+    JSON.parse(committed('data/harvest/retirements.json')),
+  );
   const after = readRetirements();
   const active = new Set(after.map((entry) => entry.fingerprint));
 

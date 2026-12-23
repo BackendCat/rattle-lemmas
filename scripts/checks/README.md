@@ -5,7 +5,7 @@ the package, which are in [../release/](../release/README.md). `npm run ci` runs
 all of them.
 
 - `eval.mts` and `goals.mts` measure the search. `eval.mts` is also a command.
-- `audit-sections.mts` writes `data/unprintable.json`, the lemmas that AnTT
+- `audit-sections.mts` writes `data/rattle/unprintable.json`, the lemmas that AnTT
   accepts only inside their section.
 - `audit-consumers.mts` checks the printed statements, imports and examples with
   AnTT, as a project that uses them would.

@@ -53,7 +53,7 @@ test('every resolved family shows its declaration and says where the two differ'
 });
 
 test('a family links to the replacement of its declaration when their premises differ', () => {
-  const replaced = Object.keys(readJson<object>(join(ROOT, 'data/replacements.json')));
+  const replaced = Object.keys(readJson<object>(join(ROOT, 'data/review/replacements.json')));
   const answers = replaced.map((id) => {
     const family = families.find((candidate) => declarationOf(candidate) === id)!;
     return { family: show(family.id)!, replacement: show(id)!.instead! };

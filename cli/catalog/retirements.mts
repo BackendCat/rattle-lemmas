@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { z } from 'zod/v4';
 import { ROOT } from '../paths.mts';
 
-export const RETIREMENTS_PATH = join(ROOT, 'data/review-retirements.json');
+export const RETIREMENTS_PATH = join(ROOT, 'data/harvest/retirements.json');
 
 export const dateSchema = z.iso.datetime({ precision: 0 });
 export const hashSchema = z.string().regex(/^[a-f0-9]{64}$/);

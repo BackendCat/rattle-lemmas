@@ -87,7 +87,9 @@ function attachApplications(targets: Map<string, Upstream | Registry>, answers: 
 // These specializations accompany evidence only. They are checked in the
 // installed consumer project and do not enter the ranked goal corpus.
 function addDemonstrations(targets: Map<string, Upstream | Registry>, families: Family[]) {
-  const recipes = readJson<Record<string, Recipe>>(join(ROOT, 'data/family-applications.json'));
+  const recipes = readJson<Record<string, Recipe>>(
+    join(ROOT, 'data/review/family-applications.json'),
+  );
   for (const [id, recipe] of Object.entries(recipes)) {
     const family = families.find((candidate) => candidate.id === id);
     const target = family && targets.get(declarationOf(family) ?? '');

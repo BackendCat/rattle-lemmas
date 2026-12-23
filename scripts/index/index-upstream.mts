@@ -145,7 +145,7 @@ export function indexUpstream(audit?: Set<Upstream>): Inventory {
 }
 
 function readUnprintable(): Unprintable {
-  const unprintable = readJson<Unprintable>(join(ROOT, 'data/unprintable.json'));
+  const unprintable = readJson<Unprintable>(join(ROOT, 'data/rattle/unprintable.json'));
   if (unprintable.upstream !== UPSTREAM) {
     throw new Error('Run scripts/checks/audit-sections.mts for the current pin');
   }
@@ -165,7 +165,7 @@ function readModules() {
     encoding: 'utf8',
     maxBuffer: 8 << 20,
   });
-  const reviewed = readJson<ReviewedLicences>(join(ROOT, 'data/upstream-licences.json'));
+  const reviewed = readJson<ReviewedLicences>(join(ROOT, 'data/rattle/licences.json'));
   const checkoutPath = realpathSync(CHECKOUT);
   const projects = new Map<string, Project>();
   const files: Module[] = [];

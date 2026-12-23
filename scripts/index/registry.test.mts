@@ -109,7 +109,7 @@ test('the report gate checks assumptions, holes and kernel checks in dependencie
 
 test('every Apache author and copied upstream proof has its pinned repository NOTICE', () => {
   const reviewed = readJson<Record<string, string[] | null>>(
-    join(ROOT, 'data/apache-notices.json'),
+    join(ROOT, 'data/review/apache-notices.json'),
   );
   const notice = readFileSync(join(ROOT, 'NOTICE'), 'utf8');
 

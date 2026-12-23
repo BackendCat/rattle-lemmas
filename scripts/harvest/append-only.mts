@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { readRecords, writeRecords } from '../../cli/catalog/jsonl.mts';
 import { ROOT } from '../../cli/paths.mts';
 
-/** The array and the map that the JSONL queue files replaced. */
+/** The array and the map that the first JSONL queue files replaced. */
 export const LEGACY_QUEUE = 'data/queue.json';
 export const LEGACY_PROOFS = 'data/queue-proofs.json';
 
@@ -20,14 +20,14 @@ export const GIT_OUTPUT_LIMIT = 64 << 20;
 /**
  * Counts the records after the committed ones in a JSONL file.
  *
- * @param baseline - the committed file to compare with, if it had another name.
+ * @param committedPath - where the revision has the file, if it has moved since.
  */
-export function addedRecords(file: string, revision = 'HEAD', baseline = file): number {
+export function addedRecords(file: string, revision = 'HEAD', committedPath = file): number {
   const directory = mkdtempSync(join(tmpdir(), 'queue-base-'));
   const base = join(directory, 'base.jsonl');
   const current = readRecords(join(ROOT, file), { unique: 'fingerprint' });
   try {
-    snapshot(base, baseline, revision);
+    snapshot(base, committedPath, revision);
 
     let line = 0;
     for (const { text } of readRecords(base)) {
@@ -50,8 +50,8 @@ export function addedRecords(file: string, revision = 'HEAD', baseline = file): 
 }
 
 /** Reads a file that holds one JSON array, and counts the items after the committed ones. */
-export function addedItems<T>(file: string, revision = 'HEAD') {
-  const before = committed(file, revision).trimEnd();
+export function addedItems<T>(file: string, revision = 'HEAD', committedPath = file) {
+  const before = committed(committedPath, revision).trimEnd();
   const after = readFileSync(join(ROOT, file), 'utf8');
   const message = `Changed committed rows in ${file} relative to ${revision}`;
   if (!before.endsWith(']') || !after.startsWith(before.slice(0, -1).trimEnd())) {
