@@ -462,6 +462,8 @@ CI checks HEAD and, when available, an earlier revision:
 - A baseline that has the queue as a JSON array and the digests as a map is
   converted to temporary JSONL and checked for the same prefix.
 
+CI also names any obsolete JSON copy of these records that has to be removed.
+
 In a shallow clone the check fails. Use `git fetch --unshallow`, or
 `fetch-depth: 0` in Actions.
 
