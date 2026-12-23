@@ -69,18 +69,18 @@ export interface ParsedFile {
   source: string;
 }
 
-const OPENERS = '({[\u2983';
-const CLOSERS = ')}]\u2984';
+const OPENERS = '({[⦃'; // The last one is U+2983
+const CLOSERS = ')}]⦄'; // The last one is U+2984
 
 const shared = /^(?:Prim|std|native|RattleGenerated\.Prelude|Rattle\.core)\./;
 const builtins = new Set([
   '_',
-  '\u00d7',
-  '\u228e',
-  '\u22a5',
-  '\u22a4',
-  '\u2261',
-  '\u2115',
+  '×', // U+00D7
+  '⊎', // U+228E
+  '⊥', // U+22A5
+  '⊤', // U+22A4
+  '≡', // U+2261
+  'ℕ', // U+2115
   'List',
   'Bool',
   'Option',
@@ -243,8 +243,7 @@ export function parseFile(input: Buffer): ParsedFile | SkipReason {
   }
   if (body.includes('\0')) return SkipReason.BINARY;
 
-  const tokens =
-    /b?'(?:[^'\\\n]|\\.)'|"(?:[^"\\\n]|\\.)*"|--[^\n]*|\{-|-\}|[(){}[\]\u2983\u2984]/gu;
+  const tokens = /b?'(?:[^'\\\n]|\\.)'|"(?:[^"\\\n]|\\.)*"|--[^\n]*|\{-|-\}|[(){}[\]⦃⦄]/gu;
   const expectedClosers: string[] = [];
   let source = '';
   let copied = 0;

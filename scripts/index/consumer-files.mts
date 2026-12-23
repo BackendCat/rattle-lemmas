@@ -19,10 +19,10 @@ import {
 } from '../shared/declarations.mts';
 
 /** Marks the place of an operand in the name of an operator. */
-const OPERAND = '\u25cc';
-const LIST_NAMES = ['[]', `${OPERAND}\u2237${OPERAND}`];
-const NORM = '\u2225';
-const SQUARED = '\u2082';
+const OPERAND = '◌'; // U+25CC
+const LIST_NAMES = ['[]', `${OPERAND}∷${OPERAND}`]; // U+2237 is one symbol
+const NORM = '∥'; // U+2225
+const SQUARED = '₂'; // U+2082
 
 /** The name that the audit file gives to the statement it checks. */
 export const PROBE = 'probe';
@@ -54,7 +54,8 @@ export function aliasFile(card: Upstream, sections: Section[], name: string): st
   const { moduleParameters = '' } = card;
   if (card.kind !== Kind.RATTLE) throw new Error(`Missing import for ${card.id}`);
 
-  // In native.Nat a comma follows the subtraction name ending in "--".
+  // In native.Nat a comma follows the subtraction name ending in "--". A NUL character, which
+  // no source contains, stands in for the dashes while the comments are removed.
   const protectedSource = readSource(card).replaceAll('--,', '\u0000,');
   const source = stripComments(protectedSource).replaceAll('\u0000', '--');
   const route = routeOf(card.imports);
@@ -104,7 +105,7 @@ function isWritten(name: string, words: Set<string>): boolean {
 
 /** Notation and instances that a statement can rest on without spelling their names. */
 function isImplied(name: string, words: Set<string>): boolean {
-  if (name.startsWith('the_') || /^[\u211a\u211d]_(archimedean|complete|field)$/.test(name)) {
+  if (name.startsWith('the_') || /^[ℚℝ]_(archimedean|complete|field)$/.test(name)) {
     return true;
   }
   return name === `${NORM}${OPERAND}${NORM}${SQUARED}` && words.has(NORM + SQUARED);

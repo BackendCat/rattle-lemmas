@@ -1152,12 +1152,12 @@ esac
 
 function offsetProofs(proof: string) {
   const facts = [731, 732].flatMap((offset) => [
-    `pub offset${offset} : (n : \u2115) \u2192 n + ${offset} \u2261 n + ${offset}`,
+    `pub offset${offset} : (n : ℕ) → n + ${offset} ≡ n + ${offset}`,
     `offset${offset} n = ${proof}`,
   ]);
   return [
     '-- SPDX-License-Identifier: MIT',
-    'from RattleGenerated.Prelude use \u2115, \u25cc+\u25cc, \u25cc\u2261\u25cc, refl',
+    'from RattleGenerated.Prelude use ℕ, ◌+◌, ◌≡◌, refl',
     ...facts,
     '',
   ].join('\n');

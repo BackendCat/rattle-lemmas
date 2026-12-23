@@ -4,15 +4,15 @@ import { Closeness, compareShapes } from './closeness.mts';
 import { describe } from './shape.mts';
 
 test('a pair of statements gets its strongest likeness, and stronger ones rank higher', () => {
-  const goal = '(x y : A) \u2192 P x \u2192 Q y \u2192 f x \u2261 g y';
+  const goal = '(x y : A) → P x → Q y → f x ≡ g y';
   const candidates = [
     goal,
-    '(x : A) (y : A) \u2192 P x \u2192 Q y \u2192 f x \u2261 g y',
-    '(x y : A) \u2192 P x \u2192 Q y \u2192 g y \u2261 f x',
-    '(x y : A) \u2192 Q y \u2192 P x \u2192 f x \u2261 g y',
-    '(x y : A) \u2192 P x \u2192 (Q y) \u2194 (f x \u2261 g y)',
-    '(x y : A) \u2192 P x \u2192 Q y \u2192 (f x) \u2261 g (y)',
-    '(x y : A) \u2192 P x \u2192 g y \u2261 g y',
+    '(x : A) (y : A) → P x → Q y → f x ≡ g y',
+    '(x y : A) → P x → Q y → g y ≡ f x',
+    '(x y : A) → Q y → P x → f x ≡ g y',
+    '(x y : A) → P x → (Q y) ↔ (f x ≡ g y)',
+    '(x y : A) → P x → Q y → (f x) ≡ g (y)',
+    '(x y : A) → P x → g y ≡ g y',
   ];
 
   const found = candidates.map((candidate) => compareShapes(describe(goal), describe(candidate)));

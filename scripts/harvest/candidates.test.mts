@@ -27,9 +27,9 @@ function example(
   { binder = 'n' } = {},
 ): Candidate {
   const lines = [
-    'from Prim.Native.Nat use \u2115',
-    'from std.Path use \u25cc\u2261\u25cc',
-    `pub fact : (${binder} : \u2115) \u2192 ${binder} \u2261 ${binder}`,
+    'from Prim.Native.Nat use ℕ',
+    'from std.Path use ◌≡◌',
+    `pub fact : (${binder} : ℕ) → ${binder} ≡ ${binder}`,
     `fact ${binder} = ${proof}`,
   ];
   return extractFirst(owner, licence, lines);
@@ -139,9 +139,9 @@ test('skip malformed input and balance delimiters outside comments and byte lite
 });
 
 const factFile = [
-  'from Prim.Native.Nat use \u2115',
-  'from std.Path use \u25cc\u2261\u25cc, refl',
-  'fact : (n : \u2115) \u2192 n \u2261 n',
+  'from Prim.Native.Nat use ℕ',
+  'from std.Path use ◌≡◌, refl',
+  'fact : (n : ℕ) → n ≡ n',
   'fact n = refl',
   'unrelated : Bool',
   'unrelated = true',
@@ -175,7 +175,7 @@ test('a promoted proof carries its author and nothing unrelated', () => {
 });
 
 test('promotion copies a named earlier helper as a private one', () => {
-  const helper = 'pub help : Type 0 \u2261 Type 0\nhelp = refl\n';
+  const helper = 'pub help : Type 0 ≡ Type 0\nhelp = refl\n';
   const input = Buffer.from(factFile.replace('fact :', `${helper}fact :`));
   const row = factFamily(5);
 
@@ -206,7 +206,7 @@ test('promotion adds each missing import once, above the existing proofs', () =>
   const prepared = prepare(factFamily(), Buffer.from(factFile), Licence.MIT);
 
   const updated = appendDeclaration(
-    '-- Header\nfrom Prim.Native.Nat use \u2115\n\npub earlier : Type 1\nearlier = Type 0\n',
+    '-- Header\nfrom Prim.Native.Nat use ℕ\n\npub earlier : Type 1\nearlier = Type 0\n',
     prepared,
   );
 
@@ -452,8 +452,8 @@ test('identical forks preserve attribution but supply just one proof body', () =
 
 test('a Prelude witness requires a reviewed destination module', () => {
   const lines = (proof: string) => [
-    'from RattleGenerated.Prelude use \u2115, \u25cc+\u25cc, \u25cc\u2261\u25cc, refl',
-    'pub offset_test : (n : \u2115) \u2192 n + 731 \u2261 n + 731',
+    'from RattleGenerated.Prelude use ℕ, ◌+◌, ◌≡◌, refl',
+    'pub offset_test : (n : ℕ) → n + 731 ≡ n + 731',
     `offset_test n = ${proof}`,
     '',
   ];

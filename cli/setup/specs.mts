@@ -14,12 +14,12 @@ const LOGIC_PROJECTS = ['checker', 'floats', 'linux/descriptors', 'reordering'];
 
 /** The only enum that the specs take from Rattle code, and its translation. */
 const SEEK_FROM = 'Start(u64), End(i64), Current(i64),';
-const SEEK_FROM_TYPES = `from Prim.Native.Nat use \u2115
-from RattleIntegers.Integer use \u2124
+const SEEK_FROM_TYPES = `from Prim.Native.Nat use ℕ
+from RattleIntegers.Integer use ℤ
 pub data io-seek-SeekFrom : Type 0 where
-  Start : \u2115 \u2192 io-seek-SeekFrom
-  End : \u2124 \u2192 io-seek-SeekFrom
-  Current : \u2124 \u2192 io-seek-SeekFrom
+  Start : ℕ → io-seek-SeekFrom
+  End : ℤ → io-seek-SeekFrom
+  Current : ℤ → io-seek-SeekFrom
 `;
 
 /** A project that others mount under its name. */

@@ -81,7 +81,7 @@ export function pastedGoals(): Measurement[] {
       const lemmaQuery = { id, sharers, answers };
       if (isInTopFive(lemmaQuery)) return lemmaQuery;
 
-      const isVariable = /^\$\d+( \u2261 \$\d+)?$/.test(conclusion);
+      const isVariable = /^\$\d+( ≡ \$\d+)?$/.test(conclusion);
       const cause =
         [
           isTooLong && Cause.INPUT_LIMIT,
@@ -108,7 +108,7 @@ function pastedForms(statement: string): PastedForms {
 
   const normalized = normalize(statement, NormalForm.SEARCH).slice(-tokens(goal).length);
   let position = 0;
-  const fresh = goal.replace(/[^\s(){}\u2983\u2984,[\]:]+|[^\s]/gu, (word) => {
+  const fresh = goal.replace(/[^\s(){}⦃⦄,[\]:]+|[^\s]/gu, (word) => {
     const value = normalized[position++];
     return value.startsWith('$') ? `fresh${value.slice(1)}` : word;
   });
@@ -117,7 +117,8 @@ function pastedForms(statement: string): PastedForms {
     goal,
     fresh,
     ascii: transliterate(goal),
-    display: [...context, '\u2500'.repeat(12), `\u22a2 ${goal}`].join('\n'),
+    // U+2500 is the box-drawing line above a goal, which looks like a dash.
+    display: [...context, '\u2500'.repeat(12), `⊢ ${goal}`].join('\n'),
     declaration: `probe : ${statement}\nprobe = ?`,
   };
 }

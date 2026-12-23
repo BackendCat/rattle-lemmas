@@ -193,7 +193,7 @@ export function exampleFile(proof: Recipe & { statement: string }): string {
   const { statement, parameters, imports, unfold } = proof;
   const name = freeName(proof.name, imports);
   // Universe parameters of a declaration go before its colon.
-  const type = statement.replace(/^(\{[^:{}]+\}) \u2192 /, '$1 : ');
+  const type = statement.replace(/^(\{[^:{}]+\}) → /, '$1 : ');
   const signature = type === statement ? `${name} : ${type}` : `${name} ${type}`;
 
   return [

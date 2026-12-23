@@ -6,15 +6,15 @@ import { moduleArgs, moduleParameters, readHeads, stripComments } from './declar
 
 test('extracts multiline signatures and private helpers with source lines', () => {
   const text = [
-    '{- pub fake : x \u2261 y -}',
+    '{- pub fake : x ≡ y -}',
     'mod _ {A : Type 0} where',
     '  pub equal : (x : A)',
-    '    \u2192 x \u2261 x -- by reflexivity',
+    '    → x ≡ x -- by reflexivity',
     '  equal x = helper x',
     '    where',
-    '      helper : (y : A) \u2192 y \u2261 y',
+    '      helper : (y : A) → y ≡ y',
     '      helper y = refl',
-    '  pub count : A \u2192 Bool',
+    '  pub count : A → Bool',
     '  count _ = true',
   ].join('\n');
   const heads = readHeads(stripComments(text));
@@ -25,7 +25,7 @@ test('extracts multiline signatures and private helpers with source lines', () =
       [7, 'helper', false],
     ],
   );
-  assert.equal(heads[0].statement, '{A : Type 0} \u2192 (x : A) \u2192 x \u2261 x');
+  assert.equal(heads[0].statement, '{A : Type 0} → (x : A) → x ≡ x');
 });
 
 test('section-local references receive explicit arguments in consumer scope', () => {

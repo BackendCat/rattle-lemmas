@@ -4,22 +4,22 @@
  * @module
  */
 
-export const ARROW = '\u2192';
-export const EQUIVALENT = '\u2194';
-export const EQUALS = '\u2261';
-export const DIFFERS = '\u2262';
-export const NOT = '\u00ac';
-export const EMPTY_TYPE = '\u22a5';
-const LAMBDA = '\u03bb';
-const FORALL = '\u2200';
+export const ARROW = '→'; // U+2192
+export const EQUIVALENT = '↔'; // U+2194
+export const EQUALS = '≡'; // U+2261
+export const DIFFERS = '≢'; // U+2262
+export const NOT = '¬'; // U+00AC
+export const EMPTY_TYPE = '⊥'; // U+22A5
+const LAMBDA = 'λ'; // U+03BB
+const FORALL = '∀'; // U+2200
 
-const OPENING = '({[\u2983';
-const CLOSING = ')}]\u2984';
+const OPENING = '({[⦃'; // The last one is U+2983
+const CLOSING = ')}]⦄'; // The last one is U+2984
 const PUNCTUATION = `${OPENING}${CLOSING},:._=`;
 
 /** Splits a statement at spaces and brackets. Operators are words too. */
 export function tokens(text: string): string[] {
-  return text.match(/[(){}\u2983\u2984,[\]:]|[^\s(){}\u2983\u2984,[\]:]+/gu) ?? [];
+  return text.match(/[(){}⦃⦄,[\]:]|[^\s(){}⦃⦄,[\]:]+/gu) ?? [];
 }
 
 export function opens(word: string): boolean {

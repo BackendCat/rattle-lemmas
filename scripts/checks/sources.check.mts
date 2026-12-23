@@ -52,7 +52,7 @@ test('source lines point to the declaration in the pinned file', () => {
     assert.deepEqual(source, pinned, card.id);
 
     assert.equal(heads.get(source.line)?.name, guide.name, card.id);
-    const words = lines[source.line - 1].split(/[\s:({\u2983]/u);
+    const words = lines[source.line - 1].split(/[\s:({⦃]/u);
     assert.ok(words.includes(guide.name), card.id);
   }
 

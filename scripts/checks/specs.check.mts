@@ -19,7 +19,7 @@ test('vendored files and SeekFrom constructors match the pinned sources', (t) =>
   const specs = join(tempDir(t, 'std-consumer-'), 'specs');
   prepareSpecs(specs, CHECKOUT);
   const generated = readFileSync(join(specs, 'src/std/types.antt'), 'utf8');
-  const constructors = [...generated.matchAll(/^ {2}(\w+) : (\S+) \u2192 io-seek-SeekFrom$/gm)].map(
+  const constructors = [...generated.matchAll(/^ {2}(\w+) : (\S+) → io-seek-SeekFrom$/gm)].map(
     ([, name, type]) => [name, type],
   );
   const expected = pinnedConstructors();
@@ -62,5 +62,5 @@ function pinnedConstructors(): string[][] {
 
   const constructors = [...body.matchAll(/(\w+)\(([ui]64)\)/g)];
   assert.ok(constructors.length);
-  return constructors.map(([, name, type]) => [name, type === 'i64' ? '\u2124' : '\u2115']);
+  return constructors.map(([, name, type]) => [name, type === 'i64' ? 'ℤ' : 'ℕ']);
 }

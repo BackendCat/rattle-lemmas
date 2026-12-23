@@ -185,7 +185,7 @@ function attempt(...args: string[]) {
 }
 
 function checkFinds() {
-  const goal = '(t : Bool) \u2192 (t \u2261 true) \u228e (t \u2261 false)';
+  const goal = '(t : Bool) → (t ≡ true) ⊎ (t ≡ false)';
   assert.equal(find(goal).match, MatchLabel.SIMILAR);
   assert.equal(find('length', 'take').id, 'native.List.take-length');
   assert.equal(find('--as', 'uses', 'length,take').id, 'native.List.take-length');

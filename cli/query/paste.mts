@@ -10,9 +10,12 @@ import { type GoalQuery, QueryMode } from './query.mts';
 /** The checker appends this note, and an explanation, to a goal with other holes. */
 const UNFINISHED = '(normal form not shown:';
 
-/** The line drawn above the conclusion, the turnstile in front of it, or both. */
-const CONCLUSION_START = /^(?:[\u2500\u2501-]{3,}\s*)?(?:\u22a2|$)/;
-const RULE_AND_TURNSTILE = /^(?:[\u2500\u2501-]{3,}\s*)?\u22a2?/;
+/**
+ * The line drawn above the conclusion, the turnstile in front of it, or both. The escapes are
+ * the light and the heavy box-drawing line, which look like dashes.
+ */
+const CONCLUSION_START = /^(?:[\u2500\u2501-]{3,}\s*)?(?:⊢|$)/;
+const RULE_AND_TURNSTILE = /^(?:[\u2500\u2501-]{3,}\s*)?⊢?/;
 
 const PROSE_SIGNS = [
   /^\s*(?:error|warning|TypeMismatch):|\.antt:\d+|`/i,
@@ -112,7 +115,7 @@ function readHypothesis(line: string, later: string): Hypothesis {
   const laterWords = new Set(later.split(/[\s(){}[\],:.]+/));
   const isVariable =
     names.split(/\s+/).some((name) => laterWords.has(name)) ||
-    /^(?:Type|Level|Bool|Nat|List|\u2115)(?:\s|$)/.test(type);
+    /^(?:Type|Level|Bool|Nat|List|ℕ)(?:\s|$)/.test(type);
   const binder = `(${line})`;
   return { premise: isVariable ? binder : type, binder, isVariable };
 }
@@ -144,5 +147,5 @@ function readDeclaration(text: string): string {
 function startsProof(line: string, previous: string, name: string | undefined): boolean {
   const isEquation = /^\s*\S+.*?\s+=\s+/.test(line);
   if (name) return isEquation && line.trim().split(/\s/)[0] === name;
-  return isEquation && /=\s*[_?]/.test(line) && /\u2192|->/.test(previous);
+  return isEquation && /=\s*[_?]/.test(line) && /→|->/.test(previous);
 }

@@ -81,23 +81,28 @@ const anonymousModule = /^mod(?:ule)? _ /;
 const sectionBinder = /^mod(?:ule)? _ (.+) where$/;
 const recordOrData = /^(?:pub )?(?:record|data) (\S+)/;
 const declaration =
-  /^((?:(?:opaque|private|abbrev|unfoldable|instance|pub|partial|irreducible)\s+)*)([^\s():{}\u2983\u2984=,;]+)\s*(.*)$/u;
+  /^((?:(?:opaque|private|abbrev|unfoldable|instance|pub|partial|irreducible)\s+)*)([^\s():{}⦃⦄=,;]+)\s*(.*)$/u;
 const otherStatement = /^(?:let|in|from|use|data|record)$/;
 const openLine = /^open /;
 const fixityLine = /^(infix[lr]? \d+) (.+)$/;
 
 const generatedObligation = /(^|\s)(?:\S*-(?:goal|obligation)|\S*\bGoal[_.]\S*)\b/;
-const topLevelArrow = /\u2192(?![^()]*\))/;
+const topLevelArrow = /→(?![^()]*\))/;
 const dataType = /^(?:Type|List|Bool|Option|String|Vec|Array|Result|Pair)(?:\s|$)/;
-const comparison = /[\u2261\u2262\u2264\u2265<>\u2208\u2194\u2243]/;
+const comparison = /[≡≢≤≥<>∈↔≃]/;
 const proofPredicate =
   /^(?:IsProp|IsSet|IsUtf8|Pairwise|Sublist|Nodup|Disjoint|Same|Below|Converges|Deriv|HasDeriv|DerivAt|IsChain|Holds|IsSorted)\b/;
+
+/**
+ * A relation, a connective or a predicate that makes a type a proposition. The divides sign
+ * U+2223 and the tilde operator U+223C are escaped, because they look like `|` and `~`.
+ */
 const proposition =
-  /[\u2261\u2262\u2264\u2265<>\u2208\u2209\u2194\u22a5\u2243\u2245\u2286\u2223\u223c\u2248\u2260\u227a\u2291\u2227\u2228\u00ac]|\b(?:Path|Perm|IsPrefix|IsSuffix|Mem|All|Any|False|True|Decidable|isProp|isSet)\b/u;
+  /[≡≢≤≥<>∈∉↔⊥≃≅⊆\u2223\u223c≈≠≺⊑∧∨¬]|\b(?:Path|Perm|IsPrefix|IsSuffix|Mem|All|Any|False|True|Decidable|isProp|isSet)\b/u;
 
 // A re-export can bind a universe independently of the exporting module.
 // Keep both levels general, with distinct names in the printed statement.
-export const levelBinder = /(^|\u2192 )\{([^{}:=]+)\} (?:\u2192 )?/gu;
+export const levelBinder = /(^|→ )\{([^{}:=]+)\} (?:→ )?/gu;
 
 // Keep line numbers through comment removal and
 // track anonymous modules for their implicit parameters, even inside mutual.
@@ -200,7 +205,7 @@ function addSectionName(scopes: Scope[], name: string) {
 function readDeclaration(lines: Line[], index: number): Declaration | undefined {
   const { indent, text, line } = lines[index];
   const match = declaration.exec(text);
-  if (!match || !/^[:({\u2983]|^$/.test(match[3])) return undefined;
+  if (!match || !/^[:({⦃]|^$/.test(match[3])) return undefined;
   const [, modifiers, name, start] = match;
   if (otherStatement.test(name)) return undefined;
 
@@ -266,7 +271,7 @@ export function definitions(source: string, module?: string): Map<string, string
 
 // AnTT marks the argument positions of an operator with dotted circles. The index omits them.
 export function plainName(name: string): string {
-  return name.replaceAll('\u25cc', '');
+  return name.replaceAll('◌', '');
 }
 
 /** The name that an entry such as `name as alias` brings into scope. */
@@ -297,7 +302,7 @@ export function statementOf(context: string[], pre: string, type: string): strin
 // A file's own parameters can span several lines. Exclude child module
 // declarations and anonymous sections.
 export function moduleParameters(source: string): string {
-  const header = /^mod(?:ule)?[ \t]+(?!_\s)\S+\s+([({\u2983].*?(?:\n[ \t]+.*?)*?)\s+where[ \t]*$/mu;
+  const header = /^mod(?:ule)?[ \t]+(?!_\s)\S+\s+([({⦃].*?(?:\n[ \t]+.*?)*?)\s+where[ \t]*$/mu;
   return clean(header.exec(source)?.[1] ?? '');
 }
 
@@ -310,7 +315,7 @@ export function moduleArgs(parameters: string): string {
   return parameterGroups(parameters)
     .flatMap(({ open, names, typed }) => {
       if (!typed) return [` {${names.join(', ')}}`];
-      const close = open === '{' ? '}' : '\u2984';
+      const close = open === '{' ? '}' : '⦄';
       return names.map((name) => ` ${open}${name} = ${name}${close}`);
     })
     .join('');
@@ -330,7 +335,7 @@ export function avoidLevelCapture(statement: string, parameters: string): string
     }
   }
   return renames.size > 0
-    ? statement.replace(/[^\s(){}\u2983\u2984,[\]:]+/gu, (word) => renames.get(word) ?? word)
+    ? statement.replace(/[^\s(){}⦃⦄,[\]:]+/gu, (word) => renames.get(word) ?? word)
     : statement;
 }
 
@@ -360,7 +365,7 @@ function qualify(text: string, scopes: Scope[]) {
   if (!scopes.some((scope) => scope.locals.size)) return text;
 
   // Preserve precedence when a local is itself passed as an argument.
-  const reference = /([^\s(){}\u2983\u2984,[\]:]+)( \{[^{}:=]+\})?/gu;
+  const reference = /([^\s(){}⦃⦄,[\]:]+)( \{[^{}:=]+\})?/gu;
   return text.replace(reference, (raw, word, levels, offset) => {
     const [base, ...fields] = word.split('.');
     const owner = scopes.findLast((scope) => scope.locals.has(base));
@@ -370,8 +375,7 @@ function qualify(text: string, scopes: Scope[]) {
     if (fields.length > 0) return `(${applied}).${fields.join('.')}`;
 
     const before = text.slice(0, offset).trimEnd();
-    const standsAlone =
-      !before || /[(\u2983{,:\u2192\u2261\u2264\u2265\u2262\u2194<>]$/u.test(before);
+    const standsAlone = !before || /[(⦃{,:→≡≤≥≢↔<>]$/u.test(before);
     return standsAlone ? applied : `(${applied})`;
   });
 }

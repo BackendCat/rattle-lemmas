@@ -279,7 +279,7 @@ function importsFor(declaration: string, source: string, existing: string): stri
   const used = new Set(tokens(declaration));
   if (used.has('[')) {
     used.add('[]');
-    used.add('\u2237');
+    used.add('∷'); // U+2237, the list constructor
   }
 
   const lines: string[] = [];

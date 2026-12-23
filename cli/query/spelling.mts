@@ -7,27 +7,27 @@
 
 /** The symbol for each spelling. The first spelling of a symbol is the one that is printed. */
 const SYMBOLS: Readonly<Record<string, string>> = {
-  '->': '→',
-  '=': '≡',
-  '/=': '≢',
-  '<=': '≤',
-  '>=': '≥',
-  '::': '∷',
-  '<->': '↔',
-  Nat: 'ℕ',
-  forall: '∀',
-  '\\': 'λ',
-  '\\/': '∨',
-  '/\\': '∧',
-  '!=': '≢',
-  '==': '≡',
-  '=>': '→',
-  iff: '↔',
-  bot: '⊥',
-  '~': '¬',
-  times: '×',
-  uplus: '⊎',
-  ell: 'ℓ',
+  '->': '→', // U+2192
+  '=': '≡', // U+2261
+  '/=': '≢', // U+2262
+  '<=': '≤', // U+2264
+  '>=': '≥', // U+2265
+  '::': '∷', // U+2237
+  '<->': '↔', // U+2194
+  Nat: 'ℕ', // U+2115
+  forall: '∀', // U+2200
+  '\\': 'λ', // U+03BB
+  '\\/': '∨', // U+2228
+  '/\\': '∧', // U+2227
+  '!=': '≢', // U+2262
+  '==': '≡', // U+2261
+  '=>': '→', // U+2192
+  iff: '↔', // U+2194
+  bot: '⊥', // U+22A5
+  '~': '¬', // U+00AC
+  times: '×', // U+00D7
+  uplus: '⊎', // U+228E
+  ell: 'ℓ', // U+2113
 };
 
 const ASCII = new Map<string, string>();
@@ -51,7 +51,7 @@ const NAT_SUFFIX = /(?<=[_*+^/<=])Nat\b/g;
  * other AnTT operators stay intact.
  */
 const OPERATOR =
-  /<->|->|=>|==|!=|\/=|<=|>=|::|&&|\|\||\+\+(?![\p{Lm}\p{No}±])|\\\/|\/\\|\\|\u03bb|\u2200|=/gu;
+  /<->|->|=>|==|!=|\/=|<=|>=|::|&&|\|\||\+\+(?![\p{Lm}\p{No}±])|\\\/|\/\\|\\|λ|∀|=/gu;
 
 /** The parameters of a lambda with the body right after the dot. Module paths do not match. */
 const COMPACT_BINDER = /([λ∀][^.(){}⦃⦄,:→λ∀]*\.)(?=\S)/gu;

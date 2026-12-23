@@ -7,7 +7,7 @@ import { readRecords, records, writeRecords } from './jsonl.mts';
 
 test('a record can span several chunks, including a split UTF-8 character', (t) => {
   const file = rowsFile(t);
-  const text = `${'x'.repeat(65529)}\u2192\n${'x'.repeat(140000)}`;
+  const text = `${'x'.repeat(65529)}→\n${'x'.repeat(140000)}`;
   const rows = [
     { z: text, a: 1 },
     { z: 'last', a: 2 },

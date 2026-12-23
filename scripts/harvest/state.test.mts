@@ -65,7 +65,7 @@ test('honor the later of reset and Retry-After', () => {
 test('tree reads resolve abbreviated sample commits and preserve Unicode paths', (t) => {
   const cwd = tempDir(t, 'lemma-tree-');
   const git = (...args: string[]) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
-  const file = '\u03bb.antt';
+  const file = 'λ.antt';
   git('init', '--quiet', '--object-format=sha256');
   writeFileSync(join(cwd, file), 'bad : (');
   git('add', file);

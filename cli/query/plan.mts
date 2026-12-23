@@ -26,12 +26,12 @@ export const UNKNOWN_MODE = 'Choose goal, name or uses for --as.';
 export const INVALID_ID = 'Give an id returned by find.';
 
 const GOAL_SIGNS = [
-  /\u25cc/, // The operand of a mixfix name
+  /◌/, // The operand of a mixfix name
   /^[A-Z][\p{L}\p{N}_]*\s/u, // A predicate with arguments
-  /[\u2264\u2265<>][\p{L}\p{N}]/u, // A comparison without spaces
+  /[≤≥<>][\p{L}\p{N}]/u, // A comparison without spaces
   /\([^)]*\)/, // Parentheses
-  /[\u2192\u2194\u2261\u2243:=]|->/, // An arrow, an equation or a type
-  /(?:^|\s)(?:[\p{Sm}&|!*+-]+|\u2237|\u00ac|\/\\|\\\/)(?:\s|$)/u, // An operator between spaces
+  /[→↔≡≃:=]|->/, // An arrow, an equation or a type
+  /(?:^|\s)(?:[\p{Sm}&|!*+-]+|∷|¬|\/\\|\\\/)(?:\s|$)/u, // An operator between spaces
   /(?:^|\s)(?:_|\?\d*)(?:\s|$)/, // A hole
 ];
 

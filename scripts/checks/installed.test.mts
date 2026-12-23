@@ -15,7 +15,7 @@ test('a printed type must preserve universe polymorphism and conclusion', () => 
   assert.ok(isUpstream(card));
   checkShown(card, guide);
 
-  const narrow = guide.statement!.replace(/^\{\u2113\} /, '').replace('Type \u2113', 'Type 0');
+  const narrow = guide.statement!.replace(/^\{ℓ\} /, '').replace('Type ℓ', 'Type 0');
   for (const statement of [narrow, 'False']) {
     assert.throws(() => checkShown(card, { ...guide, statement }), /reverse-reverse/);
   }

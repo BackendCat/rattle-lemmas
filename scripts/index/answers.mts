@@ -41,19 +41,13 @@ const IDENTIFIER = /^[\p{L}_][\p{L}\p{N}_?'!-]*$/u;
 
 // append_inj measures length in the numbers of std, and the goals that it proves
 // measure it in the native ones. These two lemmas convert between them.
-const LENGTH_BRIDGE = [
-  'from native.List use from_\u2115-length',
-  'from native.Bridge use to_\u2115-from_\u2115',
-];
-const BRIDGED_LENGTH = 'hyp5 (grind (from_\u2115-length, to_\u2115-from_\u2115))';
+const LENGTH_BRIDGE = ['from native.List use from_ℕ-length', 'from native.Bridge use to_ℕ-from_ℕ'];
+const BRIDGED_LENGTH = 'hyp5 (grind (from_ℕ-length, to_ℕ-from_ℕ))';
 
 /** The answers recorded with SAME_PARTS, which has left the library. */
 const PROOFS_BY_APPEND_INJ = new Map([
   ['append-same', `append_inj ${BRIDGED_LENGTH}`],
-  [
-    'snoc-eq',
-    `grind (append_inj {s\u2081 = s} {s\u2082 = t} {t\u2081 = [ x ]} {t\u2082 = [ y ]} ${BRIDGED_LENGTH})`,
-  ],
+  ['snoc-eq', `grind (append_inj {s₁ = s} {s₂ = t} {t₁ = [ x ]} {t₂ = [ y ]} ${BRIDGED_LENGTH})`],
 ]);
 
 export function checkedAnswers(

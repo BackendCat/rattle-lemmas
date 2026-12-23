@@ -124,7 +124,7 @@ function addDefinitions(vocabulary: Set<string>, card: Lemma | Application) {
 }
 
 /**
- * Whether a name counts as shared vocabulary. Operators such as `std.Path.\u25cc\u2261\u25cc`
+ * Whether a name counts as shared vocabulary. Operators such as `std.Path.◌≡◌`
  * take part in shapes and fingerprints only.
  */
 export function isDefinitionName(name: string): boolean {

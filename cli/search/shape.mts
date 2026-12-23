@@ -193,9 +193,9 @@ function canonical(words: Words): Words {
     .map(shortName)
     .join(' ')
     .replace(/\( suc (\S+) \)/g, '( $1 + 1 )')
-    .replace(/\( (\S+) \u2237 \[ \] \)/g, '[ $1 ]')
-    .replace(/(\S+) \u2261 (\S+) \u2192 \u22a5/g, '$1 \u2262 $2')
-    .replace(/\u00ac \( (\S+) \u2261 (\S+) \)/g, '$1 \u2262 $2');
+    .replace(/\( (\S+) ∷ \[ \] \)/g, '[ $1 ]')
+    .replace(/(\S+) ≡ (\S+) → ⊥/g, '$1 ≢ $2')
+    .replace(/¬ \( (\S+) ≡ (\S+) \)/g, '$1 ≢ $2');
   return expandPath(text.split(' '));
 }
 

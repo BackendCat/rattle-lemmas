@@ -58,7 +58,7 @@ test('an operator finds nothing and gets advice', () => {
 });
 
 test('the advice names exactly the words that are missing from the shown results', () => {
-  const others = ['MissingModule.never_used', '0', '1', '[]', '+', '\u2261'];
+  const others = ['MissingModule.never_used', '0', '1', '[]', '+', '≡'];
   const terms = [...usersByTerm.keys()];
   const pairs = terms.flatMap((term, i) => {
     const neighbour = terms[(i + 1) % terms.length];
@@ -164,7 +164,7 @@ function isShown(term: string, results: readonly SearchResult[]): boolean {
       ...examples,
     ])
     .join('\n');
-  const words = text.split(/[\s(){}\u2983\u2984,[\]:]+/);
-  const components = text.split(/[\s(){}\u2983\u2984,[\]:.]+/);
+  const words = text.split(/[\s(){}⦃⦄,[\]:]+/);
+  const components = text.split(/[\s(){}⦃⦄,[\]:.]+/);
   return words.includes(term) || components.includes(term);
 }

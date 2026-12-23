@@ -15,8 +15,8 @@ import { checkLibrary, STANDARD_MOUNTS } from '../shared/antt.mts';
 import { compare, surface } from './public.mts';
 import { slug, writeSite } from './site.mts';
 
-const NAT = '\u2115';
-const EQUALS = '\u25cc\u2261\u25cc';
+const NAT = 'ℕ'; // U+2115
+const EQUALS = '◌≡◌'; // U+25CC around U+2261
 const VERSION = '0.2.0';
 const OLD_ID = 'rattle_lemmas.Former.earlier';
 
@@ -42,7 +42,7 @@ test('an old import, implicit argument, hint, ruleset, search and address surviv
   const proofs = ['earlier a b xs', 'grind earlier', 'grind hints'];
   const source = [
     'from rattle_lemmas.Former use earlier',
-    `from Prim.Native.Nat use ${NAT}, \u25cc+\u25cc`,
+    `from Prim.Native.Nat use ${NAT}, ◌+◌`,
     'from native.List use drop, take',
     'from std.List use List',
     `from std.Path use ${EQUALS}`,
@@ -91,7 +91,7 @@ test('only a usable Powers re-export preserves the external import', (t) => {
   const source = [
     `from Prim.Native.Nat use ${NAT}`,
     `from std.Path use ${EQUALS}, refl`,
-    `pub exp256 : (n : ${NAT}) \u2192 n \u2261 n`,
+    `pub exp256 : (n : ${NAT}) → n ≡ n`,
     'exp256 n = refl',
     '',
   ];
