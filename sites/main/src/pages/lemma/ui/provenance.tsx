@@ -8,6 +8,9 @@ import {
 } from "@site/shared/lemma"
 import type { Lemma, LemmaSource } from "@site/shared/lemma"
 import { Link } from "@tanstack/react-router"
+import { ScaleIcon, TriangleAlertIcon } from "lucide-react"
+
+import { cn } from "@/shared/lib/utils"
 
 type ProvenanceProps = {
   lemma: Lemma
@@ -101,9 +104,7 @@ function Projects({ sources }: { sources: LemmaSource[] }) {
             className="grid gap-x-6 gap-y-0.5 py-3 first:pt-0 sm:grid-cols-[minmax(0,1fr)_auto]"
           >
             <ProjectLink repo={source.repo} />
-            <span className="text-[14px] text-muted-foreground sm:text-right">
-              {source.licence ?? "no licence found"}
-            </span>
+            <Licence name={source.licence} />
             <span className="font-mono text-[14px] sm:col-span-2">
               <a className="prose-link" href={sourceUrl(source)}>
                 {source.path}:{source.line}
@@ -123,9 +124,35 @@ function ProjectLink({ repo }: Pick<LemmaSource, "repo">) {
     <Link
       to="/projects/$owner/$name/"
       params={{ owner, name }}
-      className="font-semibold text-foreground hover:text-brand-text"
+      className="font-semibold [overflow-wrap:anywhere] text-foreground hover:text-brand-text"
     >
       {repo}
     </Link>
+  )
+}
+
+type LicenceProps = {
+  name: LemmaSource["licence"]
+}
+
+// The scales mean a licence, as they do on GitHub. A missing one is the thing
+// to notice before copying.
+function Licence({ name }: LicenceProps) {
+  const Icon = name ? ScaleIcon : TriangleAlertIcon
+  return (
+    <span
+      title={
+        name
+          ? "Licence of the repository"
+          : "We found no licence here. Ask the author before copying."
+      }
+      className={cn(
+        "flex items-center gap-1.5 text-[14px] sm:justify-self-end",
+        name ? "text-muted-foreground" : "text-warn"
+      )}
+    >
+      <Icon aria-hidden className="size-3.5 shrink-0" />
+      {name ?? "no licence found"}
+    </span>
   )
 }

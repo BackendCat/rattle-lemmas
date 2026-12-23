@@ -7,6 +7,7 @@ import {
 } from "@tanstack/react-router"
 import type { ReactNode } from "react"
 
+import { THEME_SCRIPT } from "@/features/theme"
 import { NotFoundPage } from "@/pages/not-found"
 import { SiteFooter, SiteHeader } from "@/widgets/site-chrome"
 
@@ -18,11 +19,15 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#121615" },
+      { name: "theme-color", content: "#2f5bd3" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      // The .ico is for what does not read SVG, search results among them.
+      { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: "/site.webmanifest" },
     ],
   }),
   shellComponent: RootDocument,
@@ -32,8 +37,9 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <HeadContent />
       </head>
       <body className="min-h-svh">

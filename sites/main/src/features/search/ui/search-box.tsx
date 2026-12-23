@@ -2,24 +2,19 @@ import { TEST_ID } from "@site/shared/config"
 import { useSlashFocus } from "@site/shared/react"
 import type { QueryMode } from "@site/shared/search"
 import { SearchIcon, XIcon } from "lucide-react"
-import { useEffect, useRef } from "react"
+import { useRef } from "react"
 import type { KeyboardEvent } from "react"
 
 import { cn } from "@/shared/lib/utils"
 
 import { MODE_COPY } from "../config/mode-copy"
-
-export const SEARCH_INPUT_ID = "lemma-search"
+import { SEARCH_INPUT_ID } from "../lib/focus-search"
 
 export const SearchBoxSize = {
   LARGE: "large",
   COMPACT: "compact",
 } as const
 export type SearchBoxSize = (typeof SearchBoxSize)[keyof typeof SearchBoxSize]
-
-// Desktop pointers get the field focused on arrival; phones keep the
-// keyboard closed until the reader taps.
-const FINE_POINTER = "(pointer: fine)"
 
 type SearchBoxProps = {
   text: string
@@ -40,10 +35,6 @@ export function SearchBox({
   const large = size === SearchBoxSize.LARGE
 
   useSlashFocus(inputRef)
-
-  useEffect(() => {
-    if (window.matchMedia(FINE_POINTER).matches) inputRef.current?.focus()
-  }, [])
 
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key === "Escape") onTextChange("")
@@ -76,7 +67,7 @@ export function SearchBox({
         autoCapitalize="off"
         enterKeyHint="search"
         className={cn(
-          "h-full min-w-0 flex-1 bg-transparent text-[16px] text-ellipsis outline-none placeholder:font-sans placeholder:text-current/65 focus-visible:outline-none lg:text-[17px]",
+          "peer h-full min-w-0 flex-1 bg-transparent text-[16px] text-ellipsis outline-none placeholder:font-sans placeholder:text-current/65 focus-visible:outline-none lg:text-[17px]",
           text && "font-mono"
         )}
       />
@@ -89,7 +80,14 @@ export function SearchBox({
         >
           <XIcon aria-hidden className="size-4.5" />
         </button>
-      ) : null}
+      ) : (
+        <kbd
+          title="Press / to search"
+          className="mr-1 grid size-7.5 place-items-center rounded-lg bg-on-paper/8 font-mono text-[14px] text-on-paper/70 peer-focus:hidden pointer-coarse:hidden"
+        >
+          /
+        </kbd>
+      )}
     </div>
   )
 }

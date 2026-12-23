@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router"
 import { MenuIcon } from "lucide-react"
 
 import { SECTIONS } from "@/shared/config/sections"
+import { GithubMark } from "@/shared/ui/github-mark"
 
 const LIST_ID = "sections"
 
@@ -27,16 +28,19 @@ export function SiteNavigation() {
       >
         {Object.values(SECTIONS).map(({ to, label, icon: Icon }) => (
           <Link key={to} to={to}>
-            <Icon aria-hidden />
+            <Icon aria-hidden className="section-icon" />
             {label}
           </Link>
         ))}
-        <a href={REPOSITORY_URL}>GitHub</a>
+        <a href={REPOSITORY_URL}>
+          <GithubMark />
+          GitHub
+        </a>
       </nav>
       <button
         type="button"
         popoverTarget={LIST_ID}
-        className="flex h-11 items-center gap-2 rounded-full bg-card px-4 text-[14.5px] font-medium hover:bg-raised xl:hidden"
+        className="flex h-10 items-center gap-2 rounded-full px-3 text-[14.5px] font-medium text-soft-foreground hover:bg-card hover:text-foreground xl:hidden"
       >
         <MenuIcon aria-hidden className="size-4.5" />
         Menu

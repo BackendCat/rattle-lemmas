@@ -1,39 +1,35 @@
-import { USING_URL } from "@site/shared/config"
-import { LemmaKind, Topic } from "@site/shared/lemma"
-import type { Manifest, TopLemma } from "@site/shared/lemma"
-import { CatalogSort, QueryMode, useCatalog } from "@site/shared/search"
-import type { CatalogFilter } from "@site/shared/search"
+import { ANTT_URL } from "@site/shared/config"
+import { LemmaKind } from "@site/shared/lemma"
+import type { Manifest } from "@site/shared/lemma"
+import { QueryMode } from "@site/shared/search"
 import { Link } from "@tanstack/react-router"
-import type { MouseEvent, ReactNode } from "react"
+import type { MouseEvent } from "react"
 
-import { LemmaRow, TOPIC_COPY, TopicTile } from "@/entities/lemma"
-import { MarksLegend, SEARCH_INPUT_ID, SearchPanel } from "@/features/search"
+import { AnttCode } from "@/entities/lemma"
+import { SearchPanel, focusSearch } from "@/features/search"
 import type { SearchParts } from "@/features/search"
-import { BeadLine } from "@/shared/ui/brand/bead-line"
 import { Snake } from "@/shared/ui/brand/snake"
-import { Panel } from "@/shared/ui/panel"
-import { LINK_BUTTON } from "@/shared/ui/pill"
+import { CountUp } from "@/shared/ui/count-up"
+import { Catalog } from "@/widgets/catalog"
+import type { CatalogSearch } from "@/widgets/catalog"
 
-import { PICTURES } from "../config/pictures"
-import type { LemmaPicture } from "../config/pictures"
+import { WAYS } from "../config/ways"
 
-const EXAMPLES = ["a && b = true -> b = true", "length take", "drop_take_swap"]
 const USABLE_KINDS = [LemmaKind.TACTIC, LemmaKind.RATTLE, LemmaKind.LIBRARY]
-const WHOLE_CATALOG: CatalogFilter = { sort: CatalogSort.AUTHORS, page: 1 }
 
 type HomePageProps = {
   manifest: Manifest
-  top: TopLemma[]
   text: string
   mode: QueryMode
+  catalog: CatalogSearch
   onSearch: (text: string, mode: QueryMode) => void
 }
 
 export function HomePage({
   manifest,
-  top,
   text,
   mode,
+  catalog,
   onSearch,
 }: HomePageProps) {
   function handleExample(
@@ -42,7 +38,7 @@ export function HomePage({
   ) {
     event.preventDefault()
     onSearch(example, QueryMode.AUTO)
-    document.getElementById(SEARCH_INPUT_ID)?.focus()
+    focusSearch()
   }
 
   return (
@@ -52,14 +48,19 @@ export function HomePage({
       indexBytes={manifest.indexBytes}
       onChange={onSearch}
       frame={(parts, searching) => (
-        <Hero
-          parts={parts}
-          searching={searching}
-          manifest={manifest}
-          onExample={handleExample}
-        />
+        <Hero parts={parts} searching={searching} manifest={manifest} />
       )}
-      emptyState={<About manifest={manifest} top={top} />}
+      emptyState={
+        <>
+          <Ways onExample={handleExample} />
+          <section aria-labelledby="catalog" className="pt-12">
+            <h2 id="catalog" className="sr-only">
+              Catalog
+            </h2>
+            <Catalog manifest={manifest} search={catalog} />
+          </section>
+        </>
+      }
     />
   )
 }
@@ -68,12 +69,12 @@ type HeroProps = {
   parts: SearchParts
   searching: boolean
   manifest: Manifest
-  onExample: (event: MouseEvent<HTMLAnchorElement>, text: string) => void
 }
 
-// The box stays at one place in the tree while the field comes and goes, so it
-// keeps focus.
-function Hero({ parts, searching, manifest, onExample }: HeroProps) {
+// On narrow screens the figures and the snake stand side by side, and --inset
+// centres the pair. The box stays at one place in the tree while the field
+// comes and goes, so it keeps focus.
+function Hero({ parts, searching, manifest }: HeroProps) {
   const { box, modes } = parts
   return (
     <section
@@ -81,7 +82,7 @@ function Hero({ parts, searching, manifest, onExample }: HeroProps) {
       className={
         searching
           ? "pb-2"
-          : "relative overflow-hidden rounded-[1.75rem] bg-field text-on-field [--ring:var(--snake)] lg:grid lg:grid-cols-[minmax(0,1fr)_41%] lg:rounded-[2rem]"
+          : "@container relative overflow-hidden rounded-[1.75rem] bg-field text-on-field [--inset:max(1.375rem,calc((100cqw-var(--pair))/2))] [--pair:27.5rem] [--ring:var(--snake)] sm:[--pair:33rem] md:grid md:grid-cols-[minmax(0,1fr)_38%] lg:grid-cols-[minmax(0,1fr)_44%] lg:rounded-[2rem]"
       }
     >
       <div
@@ -94,7 +95,7 @@ function Hero({ parts, searching, manifest, onExample }: HeroProps) {
             <h1 className="max-w-[13ch] text-[36px] leading-[1.05] font-title sm:text-[46px] xl:text-[54px]">
               Has someone proved this already?
             </h1>
-            <p className="mt-4 max-w-[34rem] text-[16.5px] text-on-field/90 lg:text-[17.5px]">
+            <p className="mt-4 max-w-[34rem] text-[16.5px] lg:text-[17.5px]">
               Paste the goal you are stuck on. Get a lemma to import or a proof
               to paste into your Rattle project.
             </p>
@@ -110,30 +111,12 @@ function Hero({ parts, searching, manifest, onExample }: HeroProps) {
           </div>
         )}
         {box}
-        <div className={searching ? "pt-1" : "pt-1.5"}>{modes}</div>
-        {searching ? null : (
-          <>
-            <p className="flex flex-wrap items-center gap-2 pt-1 text-[14px]">
-              <span className="pr-1 text-on-field/85">Try</span>
-              {EXAMPLES.map((example) => (
-                <Link
-                  key={example}
-                  to="/"
-                  search={{ q: example }}
-                  onClick={(event) => onExample(event, example)}
-                  className="rounded-full bg-on-field/12 px-3 py-1.5 font-mono text-[13px] hover:bg-on-field/22"
-                >
-                  {example}
-                </Link>
-              ))}
-            </p>
-            <Figures manifest={manifest} />
-          </>
-        )}
+        {searching ? <div className="pt-1">{modes}</div> : null}
+        {searching ? null : <Figures manifest={manifest} />}
       </div>
       {searching ? null : (
-        <div className="relative max-lg:h-68 sm:max-lg:h-80">
-          <Snake className="absolute top-0 left-1/2 w-[min(88%,26rem)] -translate-x-1/2 lg:top-1/2 lg:left-0 lg:w-[93%] lg:translate-x-0 lg:-translate-y-1/2" />
+        <div className="max-md:absolute max-md:right-0 max-md:bottom-0 max-md:left-[calc(var(--inset)+9.5rem)] max-md:h-61 min-[480px]:max-md:left-[calc(var(--inset)+10.25rem)] md:relative">
+          <Snake className="absolute top-3.5 left-3.5 w-[16.25rem] max-w-none rotate-12 sm:-top-1 sm:w-[21.5rem] md:top-14 md:-left-2 md:w-[135%] md:rotate-0 lg:top-0 lg:left-0 lg:w-[112%]" />
         </div>
       )}
     </section>
@@ -144,19 +127,38 @@ function Figures({ manifest }: { manifest: Manifest }) {
   const { kinds, checked, scan } = manifest
   const usable = USABLE_KINDS.reduce((sum, kind) => sum + kinds[kind], 0)
   const figures = [
-    { value: usable, label: "to import or paste" },
-    { value: checked, label: "with a proof checked here" },
-    { value: scan.repositoriesSeen, label: "projects scanned" },
+    { id: "usable", value: usable, label: "ready to use" },
+    {
+      id: "checked",
+      value: checked,
+      label: (
+        <>
+          checked here by{" "}
+          <a
+            href={ANTT_URL}
+            title="AnTT, the proof assistant of Rattle, on GitHub"
+            className="underline decoration-on-field/60 underline-offset-3 hover:decoration-on-field hover:decoration-2"
+          >
+            AnTT
+          </a>
+        </>
+      ),
+    },
+    {
+      id: "scanned",
+      value: scan.repositoriesSeen,
+      label: "projects scanned",
+    },
   ]
   return (
-    <dl className="grid grid-cols-3 gap-x-4 pt-8 sm:flex sm:gap-x-9">
-      {figures.map(({ value, label }) => (
-        <div key={label} className="flex flex-col-reverse justify-end">
-          <dt className="text-[13px] leading-snug text-on-field/90 sm:text-[14px]">
+    <dl className="flex flex-col gap-y-3.5 pt-7 max-md:pl-[calc(var(--inset)-1.375rem)] md:flex-row md:gap-x-6 md:pt-8 lg:gap-x-9">
+      {figures.map(({ id, value, label }) => (
+        <div key={id} className="flex flex-col-reverse justify-end">
+          <dt className="text-[14px] leading-snug font-medium lg:text-[14.5px]">
             {label}
           </dt>
           <dd className="text-[26px] leading-tight font-title">
-            {value.toLocaleString("en")}
+            <CountUp value={value} />
           </dd>
         </div>
       ))}
@@ -164,141 +166,52 @@ function Figures({ manifest }: { manifest: Manifest }) {
   )
 }
 
-type AboutProps = Pick<HomePageProps, "manifest" | "top">
+type WaysProps = {
+  onExample: (event: MouseEvent<HTMLAnchorElement>, text: string) => void
+}
 
-function About({ manifest, top }: AboutProps) {
-  const { scan, families } = manifest
-  const { page } = useCatalog(WHOLE_CATALOG)
+// The search box reads three kinds of question; each card asks one of them.
+function Ways({ onExample }: WaysProps) {
   return (
-    <div className="flex flex-col gap-14 pt-14">
-      <section aria-labelledby="pictures">
-        <SectionHead id="pictures" title="A lemma is a small fact, proved once">
-          Four of them, drawn
-        </SectionHead>
-        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          {PICTURES.map((picture) => (
-            <li key={picture.slug}>
-              <PictureCard picture={picture} />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="topics">
-        <SectionHead id="topics" title="Look by topic" />
-        <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-          {Object.values(Topic).map((topic) => (
-            <li key={topic}>
-              <Link
-                to="/browse/"
-                search={{ topic }}
-                className="flex h-full items-center gap-3.5 surface p-3 hover:bg-raised"
-              >
-                <TopicTile topic={topic} />
-                <span className="min-w-0">
-                  <span className="block leading-tight font-semibold">
-                    {TOPIC_COPY[topic].label}
-                  </span>
-                  <span className="text-[13.5px] text-muted-foreground">
-                    {page?.topics[topic]?.toLocaleString("en") ??
-                      TOPIC_COPY[topic].about}
-                  </span>
+    <section aria-labelledby="ways" className="pt-12">
+      <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-1 pb-4">
+        <h2 id="ways" className="text-[24px] leading-tight font-title">
+          Three ways to ask
+        </h2>
+        <p className="text-[14.5px] text-muted-foreground">
+          One search box takes all three
+        </p>
+      </header>
+      <ul className="grid gap-3 lg:grid-cols-3">
+        {WAYS.map(({ mode, icon: Icon, title, example, gives }) => (
+          <li key={mode}>
+            <Link
+              to="/"
+              search={{ q: example }}
+              onClick={(event) => onExample(event, example)}
+              className="group flex h-full items-start gap-4 surface p-4.5 transition-colors hover:bg-raised"
+            >
+              <span className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-primary/20 text-brand-text ring-tile sm:size-12">
+                <Icon
+                  aria-hidden
+                  className="size-5.5 transition-transform duration-200 group-hover:scale-115 motion-reduce:transition-none"
+                />
+              </span>
+              <span className="flex min-w-0 flex-col items-start gap-2">
+                <span className="text-[16.5px] leading-snug font-semibold tracking-[-0.012em]">
+                  {title}
                 </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section
-        aria-labelledby="most-authors"
-        className="grid items-start gap-x-4 gap-y-10 lg:grid-cols-[minmax(0,1fr)_20rem]"
-      >
-        <div className="min-w-0">
-          <SectionHead id="most-authors" title="Proved again and again">
-            <Link to="/top/" className="prose-link">
-              All top lemmas
+                <code className="max-w-full rounded-[14px] bg-raised px-3 py-1 text-[13px] [overflow-wrap:anywhere] transition-colors group-hover:bg-raised-2">
+                  <AnttCode text={example} />
+                </code>
+                <span className="text-[14.5px] text-soft-foreground">
+                  {gives}
+                </span>
+              </span>
             </Link>
-          </SectionHead>
-          <ul className="flex flex-col gap-2.5">
-            {top.map((lemma) => (
-              <li key={lemma.id}>
-                <LemmaRow lemma={lemma} />
-              </li>
-            ))}
-          </ul>
-        </div>
-        <aside className="flex flex-col gap-4 lg:pt-12.5">
-          <Panel title="What the marks mean">
-            <MarksLegend />
-          </Panel>
-          <Panel title="Where the lemmas come from">
-            <p className="text-[14.5px] text-soft-foreground">
-              From Rattle itself, from this library, and from{" "}
-              <Link to="/projects/" className="prose-link">
-                public projects
-              </Link>
-              . We found {families} facts that people had proved by hand at
-              least twice. Last scan: {scan.through.slice(0, 10)}.
-            </p>
-            <a href={USING_URL} className={`${LINK_BUTTON} mt-4`}>
-              Set up your project
-            </a>
-          </Panel>
-        </aside>
-      </section>
-    </div>
-  )
-}
-
-type SectionHeadProps = {
-  id: string
-  title: string
-  children?: ReactNode
-}
-
-function SectionHead({ id, title, children }: SectionHeadProps) {
-  return (
-    <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-1 pb-4">
-      <h2 id={id} className="text-[24px] leading-tight font-title">
-        {title}
-      </h2>
-      {children ? (
-        <p className="text-[14.5px] text-muted-foreground">{children}</p>
-      ) : null}
-    </header>
-  )
-}
-
-function PictureCard({ picture }: { picture: LemmaPicture }) {
-  const { slug, name, title, about, relation, before, after } = picture
-  return (
-    <Link
-      to="/lemma/$slug/"
-      params={{ slug }}
-      className="flex h-full flex-col surface p-2.5 hover:bg-raised"
-    >
-      <span
-        aria-hidden
-        className="flex h-39 flex-col justify-center gap-1.5 rounded-[0.875rem] bg-field px-5 text-on-field"
-      >
-        <BeadLine items={before} />
-        <span className="text-center font-mono text-[17px] leading-6 font-semibold">
-          {relation}
-        </span>
-        <BeadLine items={after} />
-      </span>
-      <span className="flex flex-1 flex-col px-2.5 pt-4 pb-2">
-        <span className="text-[16.5px] leading-snug font-semibold tracking-[-0.012em]">
-          {title}
-        </span>
-        <span className="mt-1.5 mb-3 text-[14.5px] text-soft-foreground">
-          {about}
-        </span>
-        <code className="mt-auto text-[13px] text-muted-foreground">
-          {name}
-        </code>
-      </span>
-    </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }

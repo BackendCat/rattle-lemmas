@@ -30,7 +30,7 @@ export function ModulePage({ list }: ModulePageProps) {
         }
         crumbs={
           <>
-            <Link to="/browse/">Catalog</Link>
+            <Link to="/">Catalog</Link>
             <span aria-hidden>/</span>
             <Link to="/browse/$kind/" params={{ kind }}>
               {KIND_COPY[kind].meaning}

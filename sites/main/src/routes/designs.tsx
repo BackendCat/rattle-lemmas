@@ -8,7 +8,7 @@ export const Route = createFileRoute("/designs")({
     pageHead({
       title: "How the design changed - rattle-lemmas",
       description:
-        "Three earlier versions of this site, and the two that are live.",
+        "Four earlier versions of this site, and the two that are live.",
       path: "/designs/",
     }),
   component: DesignsPage,

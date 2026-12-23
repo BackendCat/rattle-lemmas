@@ -5,10 +5,11 @@ import { useNavigate } from "@tanstack/react-router"
 import { useEffect, useRef, useState } from "react"
 import type { KeyboardEvent, ReactNode } from "react"
 
+import { SEARCH_INPUT_ID } from "../lib/focus-search"
 import { IndexFailure } from "./index-failure"
 import { Results } from "./results"
 import { ModeTabs } from "./mode-tabs"
-import { SEARCH_INPUT_ID, SearchBox, SearchBoxSize } from "./search-box"
+import { SearchBox, SearchBoxSize } from "./search-box"
 
 export type SearchParts = {
   box: ReactNode

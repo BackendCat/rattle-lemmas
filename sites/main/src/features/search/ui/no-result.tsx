@@ -5,6 +5,7 @@ import { useState } from "react"
 import type { FormEvent, ReactNode } from "react"
 
 import { Button } from "@/shared/ui/shadcn/button"
+import { CodeLanguage } from "@/shared/lib/code-tokens"
 import { CopyField } from "@/shared/ui/copy-field"
 
 const ISSUE_URL = `${REPOSITORY_URL}/issues/new?template=missing.yml`
@@ -55,7 +56,12 @@ export function NoResult({ text, onTryUses }: NoResultProps) {
       >
         <div className="grid gap-2 md:grid-cols-2">
           <CopyField label="proof body" text="grind" />
-          <CopyField label="check command" prompt="$" text={CHECK_COMMAND} />
+          <CopyField
+            label="check command"
+            prompt="$"
+            language={CodeLanguage.SHELL}
+            text={CHECK_COMMAND}
+          />
         </div>
       </Option>
       <Option title="Prove it by induction">

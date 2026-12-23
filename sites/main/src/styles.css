@@ -3,7 +3,6 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/onest";
 
-/* The preview build has another root, so the sources are named here. */
 @source "./";
 
 /* JuliaMono cut to the symbols the index uses; built by shared/scripts/subset-symbol-fonts.py. */
@@ -20,8 +19,17 @@
   font-display: swap;
 }
 
-/* Dark is the default; the light palette follows the system setting. */
-@custom-variant dark (@media not (prefers-color-scheme: light));
+/* Dark is the default; light follows the system or the reader's choice. */
+@custom-variant dark {
+  @media not (prefers-color-scheme: light) {
+    &:not(:root[data-choice="light"] *) {
+      @slot;
+    }
+  }
+  &:is(:root[data-choice="dark"] *) {
+    @slot;
+  }
+}
 
 @theme inline {
   --font-sans: "Onest Variable", system-ui, sans-serif;
@@ -47,6 +55,11 @@
   --color-background: var(--background);
   --color-active: var(--active);
   --color-brand-text: var(--brand-text);
+  --color-code-definition: var(--code-definition);
+  --color-code-type: var(--code-type);
+  --color-code-constant: var(--code-constant);
+  --color-lifted: var(--lifted);
+  --color-match: var(--match);
   --color-raised: var(--raised);
   --color-raised-2: var(--raised-2);
   --color-soft-foreground: var(--soft-foreground);
@@ -57,19 +70,8 @@
   --color-snake: var(--snake);
   --color-snake-belly: var(--snake-belly);
   --color-snake-ink: var(--snake-ink);
-  --color-rattle: var(--rattle);
   --color-checked: var(--checked);
   --color-warn: var(--warn);
-  --color-topic-lists: var(--topic-lists);
-  --color-topic-numbers: var(--topic-numbers);
-  --color-topic-logic: var(--topic-logic);
-  --color-topic-bits: var(--topic-bits);
-  --color-topic-algebra: var(--topic-algebra);
-  --color-topic-reals: var(--topic-reals);
-  --color-topic-text: var(--topic-text);
-  --color-topic-types: var(--topic-types);
-  --color-topic-rattle: var(--topic-rattle);
-  --color-topic-other: var(--topic-other);
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
@@ -78,97 +80,88 @@
   --radius-3xl: 28px;
 }
 
+/* Each colour is light first, dark second; color-scheme picks one. In both the
+   page steps back and the cream belongs to the snake alone: dark is neutral,
+   light is a pale tint of the blue field. */
 :root {
   color-scheme: dark;
   --radius: 14px;
-  --background: #121615;
-  --card: #1c2221;
-  --active: #252e2c;
-  --raised: #272f2d;
-  --raised-2: #353f3d;
-  --popover: #272f2d;
-  --foreground: #f1f0e9;
-  --card-foreground: #f1f0e9;
-  --popover-foreground: #f1f0e9;
-  --soft-foreground: #c1c8c5;
-  --muted: #272f2d;
-  --muted-foreground: #a1aaa7;
-  --secondary: #272f2d;
-  --secondary-foreground: #f1f0e9;
-  --accent: #272f2d;
-  --accent-foreground: #f1f0e9;
-  --border: #2a3331;
-  --input: #545f5d;
-  --ring: #f2b441;
-  --primary: #f2b441;
-  --primary-foreground: #1d1605;
-  --brand-text: #f6c667;
-  --destructive: #f28b7d;
-  --warn: #f2b441;
-  --rattle: #fbefd5;
-  --checked: #74d39a;
+  --background: light-dark(#e3e9f9, #17181a);
+  --card: light-dark(#ffffff, #212326);
+  --active: light-dark(#f3f6fe, #282a2e);
+  --code-definition: light-dark(#2449b8, #8fb0ff);
+  --code-type: light-dark(#6a3fae, #c9b6f5);
+  --code-constant: light-dark(#855400, #f0cd8c);
+  /* A word of the query found in a statement: the snake's cream, stronger on
+     white. */
+  --match: light-dark(#ffe3a3, #fbefd5);
+  /* A chip that lies on the page itself, not on a card. */
+  --lifted: light-dark(#ffffff, #2b2d31);
+  --raised: light-dark(#eaeffb, #2b2d31);
+  --raised-2: light-dark(#d3dcf5, #383b40);
+  --popover: light-dark(#ffffff, #2b2d31);
+  --foreground: light-dark(#1a1c24, #f1f0e9);
+  --card-foreground: light-dark(#1a1c24, #f1f0e9);
+  --popover-foreground: light-dark(#1a1c24, #f1f0e9);
+  --soft-foreground: light-dark(#3f434e, #c2c3c4);
+  --muted: light-dark(#eaeffb, #2b2d31);
+  --muted-foreground: light-dark(#565b69, #a9acb1);
+  --secondary: light-dark(#eaeffb, #2b2d31);
+  --secondary-foreground: light-dark(#1a1c24, #f1f0e9);
+  --accent: light-dark(#eaeffb, #2b2d31);
+  --accent-foreground: light-dark(#1a1c24, #f1f0e9);
+  --border: light-dark(#d5ddf2, #303337);
+  --input: light-dark(#8f949f, #5b5f66);
+  --ring: light-dark(#2f5bd3, #8fb0ff);
+  --primary: #2f5bd3;
+  --primary-foreground: #fdf6e9;
+  --brand-text: light-dark(#2449b8, #8fb0ff);
+  --destructive: light-dark(#a8261c, #f28b7d);
+  --warn: light-dark(#855400, #e2b45a);
+  --checked: light-dark(#125630, #74d39a);
 
-  /* The snake and the field it lives on look the same in both themes. */
-  --field: #12574f;
-  --on-field: #f7f3e6;
+  /* The blue field and the snake on it look the same in both themes. */
+  --field: #2f5bd3;
+  --on-field: #fdf6e9;
   --paper: #fdf8ec;
-  --on-paper: #1a2422;
-  --snake: #f2b441;
+  --on-paper: #1b1c1f;
+  --snake: #b6c8ff;
   --snake-belly: #fbefd5;
-  --snake-ink: #152220;
-
-  --topic-lists: #f3bd62;
-  --topic-numbers: #86c3ee;
-  --topic-logic: #f39c94;
-  --topic-bits: #7ed6b4;
-  --topic-algebra: #d3cf72;
-  --topic-reals: #bfabf5;
-  --topic-text: #f0a779;
-  --topic-types: #ec9fcb;
-  --topic-rattle: #d9cfb6;
-  --topic-other: #a9b3b0;
+  --snake-ink: #16286e;
 }
-
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
-    --background: #f1f2ec;
-    --card: #fffffb;
-    --active: #fdf4dc;
-    --raised: #e9ebe3;
-    --raised-2: #dbdfd5;
-    --popover: #fffffb;
-    --foreground: #1a2422;
-    --card-foreground: #1a2422;
-    --popover-foreground: #1a2422;
-    --soft-foreground: #3f4b48;
-    --muted: #e9ebe3;
-    --muted-foreground: #5a6663;
-    --secondary: #e9ebe3;
-    --secondary-foreground: #1a2422;
-    --accent: #e9ebe3;
-    --accent-foreground: #1a2422;
-    --border: #dfe2d9;
-    --input: #98a39f;
-    --ring: #12574f;
-    --primary: #12574f;
-    --primary-foreground: #f7f3e6;
-    --brand-text: #0f5d54;
-    --destructive: #a8261c;
-    --warn: #855400;
-    --rattle: #1a2422;
-    --checked: #1a6b3c;
-    --topic-lists: #8a5700;
-    --topic-numbers: #17619a;
-    --topic-logic: #ab362c;
-    --topic-bits: #0b6a4c;
-    --topic-algebra: #666100;
-    --topic-reals: #6242b3;
-    --topic-text: #994613;
-    --topic-types: #a12a70;
-    --topic-rattle: #655a3c;
-    --topic-other: #53605c;
   }
+}
+/* The reader's own choice outranks the system. */
+:root[data-choice="light"] {
+  color-scheme: light;
+}
+:root[data-choice="dark"] {
+  color-scheme: dark;
+}
+
+/* The theme changes behind a snake; see features/theme/lib/snake-wipe.ts. The
+   strip between the two pages shows this background: its segments. */
+:root[data-wiping]::view-transition {
+  background: repeating-conic-gradient(
+    from 180deg at 100% 0,
+    var(--snake-belly) 0deg 3.4deg,
+    var(--field) 3.4deg 4deg,
+    var(--snake-ink) 4deg 7.4deg,
+    var(--field) 7.4deg 8deg
+  );
+}
+:root[data-wiping]::view-transition-group(root),
+:root[data-wiping]::view-transition-old(root),
+:root[data-wiping]::view-transition-new(root) {
+  animation-duration: 1150ms;
+}
+:root[data-wiping]::view-transition-old(root),
+:root[data-wiping]::view-transition-new(root) {
+  animation-name: none;
+  mix-blend-mode: normal;
 }
 
 @layer base {
@@ -205,11 +198,45 @@
   letter-spacing: -0.028em;
 }
 
+/* A ring around an icon tile when its card is under the pointer. Two shadows,
+   not an outline: they are measured from the tile as it is drawn, so the gap is
+   the same on every side at any screen scale. */
+@utility ring-tile {
+  --ring-gap: var(--raised);
+  box-shadow:
+    0 0 0 0 var(--ring-gap),
+    0 0 0 0 transparent;
+  transition: box-shadow 0.2s;
+  .group:is(:hover, :focus-visible) & {
+    box-shadow:
+      0 0 0 3px var(--ring-gap),
+      0 0 0 5px color-mix(in srgb, var(--brand-text) 70%, var(--raised));
+  }
+}
+
+/* Cuts something long off softly; goes with a max height. */
+@utility fade-end {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to bottom,
+    black calc(100% - 3.5rem),
+    transparent
+  );
+}
+
 @utility prose-link {
   color: var(--brand-text);
   text-underline-offset: 3px;
   &:hover {
     text-decoration: underline;
+  }
+  /* Inside a sentence colour alone does not say "link". */
+  p > &:not(.block) {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    &:hover {
+      text-decoration-color: currentColor;
+    }
   }
 }
 
@@ -219,8 +246,8 @@
   background-color: var(--card);
 }
 
-/* The sections of the site. Its links are styled here because they are in the
-   HTML of every page. */
+/* The sections of the site: a row where they fit, a menu below that. Its links
+   are styled here because they are in the HTML of every page. */
 @utility navigation {
   @apply fixed inset-auto top-17 right-4 m-0 w-60 rounded-[1.25rem] bg-raised p-2 text-foreground shadow-xl;
   & a {
@@ -234,18 +261,454 @@
     @apply size-5 text-brand-text;
   }
   @media (width >= 80rem) {
-    @apply static flex w-auto bg-transparent p-0 shadow-none;
+    @apply static flex w-auto gap-0.5 bg-transparent p-0 shadow-none;
     & a {
-      @apply h-10 gap-2 rounded-full px-3 text-[14.5px] text-soft-foreground;
+      @apply h-9.5 gap-2 rounded-full px-3 text-[14.5px] text-soft-foreground;
       &:hover {
         @apply bg-card text-foreground;
       }
       &[data-status="active"] {
-        @apply bg-raised text-foreground;
+        @apply bg-lifted text-foreground;
       }
     }
-    & svg {
-      @apply size-4 text-current;
+    /* In a row the names are enough; GitHub keeps its mark. */
+    & .section-icon {
+      @apply hidden;
     }
+    & svg {
+      @apply size-4.5 text-current;
+    }
+  }
+}
+
+/* The snake. At rest: a wave down the body, a look around, a flick of the
+   tongue, the tail following. It answers the pointer, and the search field
+   taking focus, with one wider move. The head
+   follows the pointer, a click makes it strike, and left alone it falls
+   asleep. The text never moves. */
+.snake-wave,
+.snake-flick {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.snake-flick {
+  transform-origin: right center;
+}
+.snake-lid,
+.snake-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.snake-gaze {
+  transform-box: view-box;
+  transform-origin: 262px 150px;
+  transform: rotate(var(--turn, 0deg));
+}
+.snake-eyes {
+  transform: translate(var(--eye-x, 0), var(--eye-y, 0));
+}
+.snake[data-asleep] .snake-lid {
+  transform: scale(0.3, 1.1);
+}
+.snake-z {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+/* Falling asleep, the tongue folds its crossbar and is drawn in under the
+   head; the bar is wider than the snout. Awake, it comes out and opens. */
+.snake-prong {
+  transform-box: view-box;
+  transform-origin: 5px 150px;
+}
+.snake[data-asleep] .snake-prong,
+.logo[data-asleep] .logo-prong {
+  transform: rotate(var(--fold));
+}
+.snake[data-asleep] .snake-tongue {
+  transform: translateX(140px);
+}
+.snake-head {
+  transform-box: view-box;
+  transform-origin: 262px 150px;
+}
+.snake-tail {
+  transform-box: view-box;
+  transform-origin: 225px 550px;
+}
+
+/* The small snake around the name: the same moves on a smaller scale. */
+.logo-gaze {
+  transform-box: view-box;
+  transform-origin: 38px 16px;
+  transform: rotate(var(--turn, 0deg));
+}
+.logo-eyes {
+  transform: translate(var(--eye-x, 0), var(--eye-y, 0));
+}
+.logo-lid,
+.logo-blink,
+.logo-z {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.logo-taste {
+  transform-box: fill-box;
+  transform-origin: right center;
+}
+.logo-z {
+  opacity: 0;
+}
+.logo[data-asleep] .logo-lid {
+  transform: scale(0.4, 1.25);
+}
+.logo-prong {
+  transform-box: view-box;
+  transform-origin: 3px 16px;
+}
+.logo[data-asleep] .logo-tongue {
+  transform: translateX(19px);
+}
+.logo-bead {
+  --lash: 5deg;
+  transform-box: view-box;
+  transform-origin: 6px 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .snake-gaze {
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  .snake-eyes {
+    transition: transform 0.25s ease-out;
+  }
+  .snake-lid,
+  .snake-tongue {
+    transition: transform 0.5s ease-in-out;
+  }
+  .snake-prong,
+  .logo-prong {
+    transition: transform 0.3s ease-in-out 0.3s;
+  }
+  :is(.snake, .logo)[data-asleep] :is(.snake-prong, .logo-prong) {
+    transition-delay: 0s;
+  }
+  :is(.snake, .logo)[data-asleep] :is(.snake-tongue, .logo-tongue) {
+    transition-delay: 0.24s;
+  }
+  .snake-blink {
+    animation: snake-blink 5.2s linear infinite;
+  }
+  .snake[data-asleep] :is(.snake-head, .snake-tail, .snake-flick) {
+    animation-play-state: paused;
+  }
+  .snake[data-asleep] .snake-z {
+    animation: snake-snore 4.2s linear calc(0.8s + var(--z) * 1.4s) infinite
+      backwards;
+  }
+  .snake[data-striking] .snake-lunge {
+    animation: snake-strike 0.6s cubic-bezier(0.3, 0, 0.2, 1) 1;
+  }
+  .bead-loading {
+    animation: bead-loading 1s ease-in-out infinite both;
+  }
+  .snake-wave {
+    animation: snake-wave 6s ease-in-out infinite both;
+  }
+  .snake-head {
+    animation: snake-look 6s ease-in-out infinite both;
+  }
+  .snake-flick {
+    animation: snake-flick 6s ease-in-out infinite both;
+  }
+  .snake-tail {
+    --swing: 1.1deg;
+    --lash: 3.2deg;
+    animation: tail-swing 6s ease-in-out calc(var(--bend) * 60ms) infinite both;
+  }
+  /* The answer is added on top of the resting move, which goes on under it, so
+     nothing jumps when it starts or ends. */
+  .snake[data-awake] :is(.snake-wave, .snake-head, .snake-flick, .snake-tail) {
+    animation-composition: replace, add;
+  }
+  .snake[data-awake] .snake-wave {
+    animation:
+      snake-wave 6s ease-in-out infinite both,
+      snake-pulse 0.5s ease-in-out 1 both;
+  }
+  .snake[data-awake] .snake-head {
+    animation:
+      snake-look 6s ease-in-out infinite both,
+      snake-sway 1.5s ease-in-out 1 both;
+  }
+  .snake[data-awake] .snake-flick {
+    animation:
+      snake-flick 6s ease-in-out infinite both,
+      snake-lick 0.7s ease-in-out 0.3s 1 both;
+  }
+  .snake[data-awake] .snake-tail {
+    animation:
+      tail-swing 6s ease-in-out calc(var(--bend) * 60ms) infinite both,
+      tail-lash 1.6s ease-in-out calc(0.25s + var(--bend) * 45ms) 1 both;
+  }
+  .logo-gaze {
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  .logo-eyes {
+    transition: transform 0.2s ease-out;
+  }
+  .logo-lid,
+  .logo-tongue {
+    transition: transform 0.4s ease-in-out;
+  }
+  .logo-blink {
+    animation: snake-blink 6.4s linear infinite;
+  }
+  .logo[data-near="head"] .logo-taste {
+    animation: snake-lick 0.9s ease-in-out infinite;
+  }
+  .logo[data-near="tail"]:not([data-asleep]) .logo-bead {
+    animation: tail-rattle 0.14s linear infinite alternate;
+  }
+  .logo[data-asleep] .logo-z {
+    animation: logo-snore 4.2s linear calc(0.8s + var(--z) * 1.4s) infinite
+      backwards;
+  }
+  .logo[data-awake] .logo-nod {
+    transform-origin: 90% 50%;
+    animation: snake-sway 0.9s ease-in-out 1;
+  }
+  .logo[data-awake] .logo-letter {
+    animation: letter-wave 0.42s ease-in-out calc(0.1s + var(--bend) * 28ms) 1;
+  }
+  /* The rattle takes over where the last letter is on its way back. */
+  .logo[data-awake] .logo-bead {
+    animation: tail-lash 0.8s ease-in-out calc(0.5s + var(--bend) * 40ms) 1 both;
+  }
+}
+@keyframes snake-blink {
+  0%,
+  91%,
+  94.5%,
+  96%,
+  99%,
+  100% {
+    transform: scaleX(1);
+  }
+  92.7%,
+  97.4% {
+    transform: scaleX(0.12);
+  }
+}
+/* A letter comes out small, sways up and away, and fades. */
+@keyframes snake-snore {
+  0% {
+    transform: translate(0, 0) rotate(-8deg) scale(0.4);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  35% {
+    transform: translate(-26px, -44px) rotate(8deg) scale(0.75);
+  }
+  65% {
+    transform: translate(-14px, -92px) rotate(-6deg) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-44px, -150px) rotate(10deg) scale(1.3);
+    opacity: 0;
+  }
+}
+@keyframes logo-snore {
+  0% {
+    transform: translate(0, 0) rotate(-8deg) scale(0.4);
+    opacity: 0;
+  }
+  15%,
+  65% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-9px, -20px) rotate(10deg) scale(1.2);
+    opacity: 0;
+  }
+}
+/* A warning: small, fast, stronger towards the tip. */
+@keyframes tail-rattle {
+  from {
+    transform: rotate(calc(var(--bend) * -1.8deg));
+  }
+  to {
+    transform: rotate(calc(var(--bend) * 1.8deg));
+  }
+}
+@keyframes snake-strike {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  28% {
+    transform: translateX(16px);
+  }
+  46% {
+    transform: translateX(-46px);
+  }
+  62% {
+    transform: translateX(-38px);
+  }
+}
+@keyframes bead-loading {
+  0%,
+  60%,
+  100% {
+    transform: scaleY(0.6);
+    opacity: 0.55;
+  }
+  30% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+@keyframes snake-wave {
+  0%,
+  22%,
+  100% {
+    transform: scale(1);
+  }
+  11% {
+    transform: scale(0.945);
+  }
+}
+@keyframes snake-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.92);
+  }
+}
+@keyframes snake-look {
+  0%,
+  38%,
+  100% {
+    transform: rotate(0);
+  }
+  52%,
+  72% {
+    transform: rotate(-5deg);
+  }
+  86% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes snake-sway {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  22% {
+    transform: rotate(-9deg);
+  }
+  52% {
+    transform: rotate(8deg);
+  }
+  78% {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes snake-flick {
+  0%,
+  56%,
+  70%,
+  100% {
+    transform: scaleX(1);
+  }
+  60% {
+    transform: scaleX(0.6);
+  }
+  64% {
+    transform: scaleX(1);
+  }
+  67% {
+    transform: scaleX(0.75);
+  }
+}
+@keyframes snake-lick {
+  0%,
+  50%,
+  100% {
+    transform: scaleX(1);
+  }
+  25% {
+    transform: scaleX(0.5);
+  }
+  75% {
+    transform: scaleX(0.65);
+  }
+}
+/* Every segment swings a little more than the one before, so the tail bends. */
+@keyframes tail-swing {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  70% {
+    transform: rotate(calc(var(--bend) * var(--swing) * -1));
+  }
+  84% {
+    transform: rotate(calc(var(--bend) * var(--swing)));
+  }
+}
+/* Two pixels at the size of the header. */
+@keyframes letter-wave {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-0.12em);
+  }
+  72% {
+    transform: translateY(0.07em);
+  }
+}
+@keyframes tail-lash {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  18% {
+    transform: rotate(calc(var(--bend) * var(--lash) * -1));
+  }
+  38% {
+    transform: rotate(calc(var(--bend) * var(--lash)));
+  }
+  58% {
+    transform: rotate(calc(var(--bend) * var(--lash) * -0.7));
+  }
+  78% {
+    transform: rotate(calc(var(--bend) * var(--lash) * 0.4));
+  }
+}
+
+/* Code inside a sentence sits on a small chip, so it reads as code. */
+@layer base {
+  :where(p, li) > code:not([class]) {
+    padding: 0.1em 0.4em;
+    border-radius: 0.4em;
+    background-color: var(--raised);
+    color: var(--foreground);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Hidden but still in place, and still read out, while its count runs. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .count-up {
+    opacity: 0;
   }
 }

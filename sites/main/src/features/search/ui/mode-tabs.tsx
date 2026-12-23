@@ -42,7 +42,7 @@ export function ModeTabs({ inked, mode, onChange }: ModeTabsProps) {
               "h-9 min-w-0 rounded-full bg-transparent px-2! text-[14px] font-medium hover:bg-transparent sm:px-3.5! sm:text-[14.5px]",
               inked
                 ? "text-on-field hover:text-on-field data-[state=on]:bg-on-field/16 data-[state=on]:text-on-field"
-                : "text-muted-foreground hover:text-foreground data-[state=on]:bg-raised data-[state=on]:text-foreground"
+                : "text-muted-foreground hover:text-foreground data-[state=on]:bg-lifted data-[state=on]:text-foreground"
             )}
           >
             {MODE_COPY[value].label}
@@ -52,7 +52,7 @@ export function ModeTabs({ inked, mode, onChange }: ModeTabsProps) {
       <p
         className={cn(
           "pr-2 text-[13.5px] max-xl:hidden",
-          inked ? "text-on-field/85" : "text-muted-foreground"
+          inked ? "text-on-field" : "text-muted-foreground"
         )}
       >
         Type <code>{"-> = <= Nat"}</code> for{" "}

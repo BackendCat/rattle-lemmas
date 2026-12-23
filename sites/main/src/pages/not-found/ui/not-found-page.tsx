@@ -1,9 +1,7 @@
 import { useHydrated } from "@site/shared/react"
 import { Link } from "@tanstack/react-router"
 
-import { NOT_FOUND_ICON } from "@/shared/config/sections"
 import { Snake } from "@/shared/ui/brand/snake"
-import { SectionTile } from "@/shared/ui/section-tile"
 
 type NotFoundPageProps = {
   requested?: string | undefined
@@ -17,7 +15,6 @@ export function NotFoundPage({ requested }: NotFoundPageProps) {
   return (
     <div className="relative min-h-110 overflow-hidden rounded-[1.75rem] bg-field text-on-field lg:rounded-[2rem]">
       <div className="relative z-1 max-w-[34rem] px-6 py-12 max-sm:pb-60 lg:px-14 lg:py-20">
-        <SectionTile icon={NOT_FOUND_ICON} className="mb-6 bg-on-field/12" />
         <h1 className="text-[38px] leading-[1.05] font-title lg:text-[52px]">
           No page here
         </h1>
@@ -32,19 +29,20 @@ export function NotFoundPage({ requested }: NotFoundPageProps) {
           <Link
             to="/"
             search={{}}
-            className={`${FIELD_BUTTON} bg-snake text-snake-ink hover:bg-snake-belly`}
+            className={`${FIELD_BUTTON} bg-snake-belly text-snake-ink hover:bg-paper`}
           >
             Search
           </Link>
           <Link
-            to="/browse/"
+            to="/"
+            hash="catalog"
             className={`${FIELD_BUTTON} bg-on-field/14 hover:bg-on-field/24`}
           >
             Open the catalog
           </Link>
         </div>
       </div>
-      <Snake className="absolute right-[-15rem] bottom-[-7rem] w-[28rem] -scale-x-100 lg:right-[-20rem] lg:bottom-[-4rem] lg:w-[42rem]" />
+      <Snake className="absolute right-[-7rem] bottom-[-9rem] w-[24rem] max-w-none lg:top-[-3rem] lg:right-[-2rem] lg:bottom-auto lg:w-[38rem]" />
     </div>
   )
 }

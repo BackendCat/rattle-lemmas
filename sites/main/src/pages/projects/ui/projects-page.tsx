@@ -6,7 +6,7 @@ import { useState } from "react"
 import { SECTIONS } from "@/shared/config/sections"
 import { FilterField } from "@/shared/ui/filter-field"
 import { PageHeading } from "@/shared/ui/page-heading"
-import { SectionTile } from "@/shared/ui/section-tile"
+import { PageTile } from "@/shared/ui/page-tile"
 
 import { lemmaCount, licenceText } from "../lib/project-text"
 
@@ -25,7 +25,7 @@ export function ProjectsPage({ projects }: ProjectsPageProps) {
     <>
       <PageHeading
         title="Projects"
-        tile={<SectionTile icon={SECTIONS.PROJECTS.icon} />}
+        tile={<PageTile icon={SECTIONS.PROJECTS.icon} />}
       >
         The public repositories where we found lemmas that several people had
         proved. Thank you for publishing them.

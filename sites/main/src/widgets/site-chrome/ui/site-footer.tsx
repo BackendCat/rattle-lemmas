@@ -7,7 +7,8 @@ import { shortCommit } from "@site/shared/lemma"
 import type { Manifest } from "@site/shared/lemma"
 import { Link } from "@tanstack/react-router"
 
-import { Logo } from "@/shared/ui/logo-mark"
+import { LogoLink } from "./logo-link"
+import { LogoMood } from "./use-logo-snake"
 
 const FOOTER_LINK = "text-soft-foreground hover:text-foreground hover:underline"
 
@@ -33,10 +34,16 @@ export function SiteFooter({ manifest }: SiteFooterProps) {
   return (
     <footer className="mx-auto mt-20 w-full max-w-[80rem] px-4 pb-8 text-[14px] text-muted-foreground lg:px-6">
       <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t pt-6">
-        <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <Logo />
-          Not an official Rattle or Anthropic site.
-        </p>
+        <div className="flex flex-col items-start gap-1.5">
+          <LogoLink
+            mood={LogoMood.SLEEPY}
+            label="rattle-lemmas, home"
+            className="gap-2 text-foreground"
+            markClassName="h-6"
+            nameClassName="text-[16px]"
+          />
+          <p>Not an official Rattle or Anthropic site.</p>
+        </div>
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
           {links.map(({ label, href }) => (
             <li key={label}>

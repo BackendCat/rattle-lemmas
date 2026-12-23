@@ -3,8 +3,12 @@ import { importsOf, lemmaSlug } from "@site/shared/lemma"
 import type { Lemma } from "@site/shared/lemma"
 import { Link } from "@tanstack/react-router"
 
-import { KIND_COPY, ModuleParametersNote } from "@/entities/lemma"
-import { CopyField } from "@/shared/ui/copy-field"
+import {
+  AnttCode,
+  AnttField,
+  KIND_COPY,
+  ModuleParametersNote,
+} from "@/entities/lemma"
 import { LINK_BUTTON } from "@/shared/ui/pill"
 
 type AnswerProps = {
@@ -16,7 +20,7 @@ export function Answer({ lemma }: AnswerProps) {
   const { kind, examples, instead, moduleParameters } = lemma
   const imports = importsOf(lemma)
   if (kind === "tactic")
-    return <CopyField label="complete example" text={examples[0]} />
+    return <AnttField loud label="complete example" text={examples[0]} />
   if (!imports.length) return <NoImport lemma={lemma} />
 
   return (
@@ -28,12 +32,13 @@ export function Answer({ lemma }: AnswerProps) {
           </p>
           {instead.statement ? (
             <code className="mt-2 block text-[14.5px] text-foreground">
-              {instead.statement}
+              <AnttCode text={instead.statement} />
             </code>
           ) : null}
         </div>
       ) : null}
-      <CopyField
+      <AnttField
+        loud
         testId={TEST_ID.LEMMA_IMPORT}
         label="import line"
         text={imports.join("\n")}

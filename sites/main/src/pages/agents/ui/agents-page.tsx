@@ -1,14 +1,22 @@
 import { SITE_ORIGIN, USING_URL } from "@site/shared/config"
 import { KIND_ORDER, followUp } from "@site/shared/lemma"
 import type { Manifest } from "@site/shared/lemma"
+import {
+  FileJsonIcon,
+  GlobeIcon,
+  ListChecksIcon,
+  TerminalIcon,
+} from "lucide-react"
 import type { ReactNode } from "react"
 
 import { KIND_COPY } from "@/entities/lemma"
+import { CodeLanguage } from "@/shared/lib/code-tokens"
 import { CopyField } from "@/shared/ui/copy-field"
 import { PageHeading } from "@/shared/ui/page-heading"
+import { PageTile } from "@/shared/ui/page-tile"
 import { SECTIONS } from "@/shared/config/sections"
-import { SectionTile } from "@/shared/ui/section-tile"
 import { Panel } from "@/shared/ui/panel"
+import { StickyColumn } from "@/shared/ui/sticky-column"
 
 const LIST_FIELDS = "id, kind, name, checked, statement, imports, examples"
 
@@ -47,14 +55,14 @@ export function AgentsPage({ manifest }: AgentsPageProps) {
     <>
       <PageHeading
         title="For agents"
-        tile={<SectionTile icon={SECTIONS.AGENTS.icon} />}
+        tile={<PageTile icon={SECTIONS.AGENTS.icon} />}
       >
         Ranked search runs in the command line tool and the MCP server. If your
         agent can only fetch URLs, the whole index is here as JSON.
       </PageHeading>
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="flex min-w-0 flex-col gap-4">
-          <Panel title="With Node 22 or later">
+          <Panel title="With Node 22 or later" icon={TerminalIcon}>
             <div className="flex flex-col gap-4">
               {COMMANDS.map(({ caption, text }) => (
                 <CopyField
@@ -62,6 +70,7 @@ export function AgentsPage({ manifest }: AgentsPageProps) {
                   caption={caption}
                   label={caption}
                   prompt="$"
+                  language={CodeLanguage.SHELL}
                   text={text}
                 />
               ))}
@@ -76,6 +85,7 @@ export function AgentsPage({ manifest }: AgentsPageProps) {
 
           <Panel
             title="With fetch only"
+            icon={GlobeIcon}
             note="Pick a lemma from a list, then fetch how to use it."
           >
             <div className="flex flex-col gap-4">
@@ -88,12 +98,17 @@ export function AgentsPage({ manifest }: AgentsPageProps) {
                 caption="A search by text and one lemma, with curl and jq"
                 label="fetch commands"
                 prompt="$"
+                language={CodeLanguage.SHELL}
                 text={FETCH_SEQUENCE}
               />
             </div>
           </Panel>
 
-          <Panel title="Files" note="Sizes before compression.">
+          <Panel
+            title="Files"
+            icon={FileJsonIcon}
+            note="Sizes before compression."
+          >
             <ul className="flex flex-col divide-y divide-border">
               <Endpoint
                 path="/api/v1/lemma/{slug}.json"
@@ -124,31 +139,33 @@ export function AgentsPage({ manifest }: AgentsPageProps) {
             </ul>
           </Panel>
         </div>
-        <Panel title="Rules of the JSON">
-          <ul className="flex max-w-[44rem] list-disc flex-col gap-3 pl-4 text-[14.5px] text-soft-foreground marker:text-muted-foreground">
-            <li>
-              A list row has {LIST_FIELDS}. Where they apply, it also has
-              moduleParameters, instead and sources.
-            </li>
-            <li>
-              A slug is the ID when it has only ASCII letters, digits, dot,
-              underscore and hyphen. Otherwise other characters become{" "}
-              <code>_</code>, then <code>~</code> and 10 hex digits of the
-              ID&apos;s SHA-256: <code>native.Bridge.__~915b696d36</code>.
-            </li>
-            <li>
-              A private lemma can name another in <code>instead</code>. Import
-              that one.
-            </li>
-            <li>
-              Rattle&apos;s own IDs can change with the Rattle revision. New
-              fields may appear.{" "}
-              <a className="prose-link" href={`${USING_URL}#results`}>
-                What each field means
-              </a>
-            </li>
-          </ul>
-        </Panel>
+        <StickyColumn>
+          <Panel title="Rules of the JSON" icon={ListChecksIcon}>
+            <ul className="flex max-w-[44rem] list-disc flex-col gap-3 pl-4 text-[14.5px] text-soft-foreground marker:text-muted-foreground">
+              <li>
+                A list row has {LIST_FIELDS}. Where they apply, it also has
+                moduleParameters, instead and sources.
+              </li>
+              <li>
+                A slug is the ID when it has only ASCII letters, digits, dot,
+                underscore and hyphen. Otherwise other characters become{" "}
+                <code>_</code>, then <code>~</code> and 10 hex digits of the
+                ID&apos;s SHA-256: <code>native.Bridge.__~915b696d36</code>.
+              </li>
+              <li>
+                A private lemma can name another in <code>instead</code>. Import
+                that one.
+              </li>
+              <li>
+                Rattle&apos;s own IDs can change with the Rattle revision. New
+                fields may appear.{" "}
+                <a className="prose-link" href={`${USING_URL}#results`}>
+                  What each field means
+                </a>
+              </li>
+            </ul>
+          </Panel>
+        </StickyColumn>
       </div>
     </>
   )
@@ -171,7 +188,7 @@ type EndpointProps = {
 function Endpoint({ path, size, what }: EndpointProps) {
   return (
     <li className="grid gap-x-6 gap-y-1 py-3 first:pt-0 sm:grid-cols-[minmax(0,1fr)_auto]">
-      <code>{path}</code>
+      <code className="text-[14px]">{path}</code>
       <span className="text-muted-foreground">{size}</span>
       <span className="text-muted-foreground sm:col-span-2">{what}</span>
     </li>

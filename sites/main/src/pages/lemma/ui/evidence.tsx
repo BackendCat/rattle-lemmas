@@ -1,5 +1,7 @@
 import type { Lemma } from "@site/shared/lemma"
 
+import { HandIcon } from "lucide-react"
+
 import { Statement } from "@/entities/lemma"
 import { Panel } from "@/shared/ui/panel"
 
@@ -13,6 +15,7 @@ export function Evidence({ evidence }: EvidenceProps) {
   return (
     <Panel
       title="What people proved by hand"
+      icon={HandIcon}
       note={
         <>
           {warning ? null : "This lemma answers it. "}

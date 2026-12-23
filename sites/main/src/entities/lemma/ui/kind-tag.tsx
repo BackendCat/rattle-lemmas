@@ -21,6 +21,16 @@ const KIND_ICON: Record<LemmaKind, LucideIcon> = {
   [LemmaKind.LINK_ONLY]: ExternalLinkIcon,
 }
 
+// A colour means the lemma can be taken into a project, one hue per way. What
+// can only be read stays grey, and green is kept for the checked mark.
+const KIND_COLOUR: Record<LemmaKind, string> = {
+  [LemmaKind.TACTIC]: "text-code-constant",
+  [LemmaKind.RATTLE]: "text-code-type",
+  [LemmaKind.LIBRARY]: "text-code-definition",
+  [LemmaKind.PRIVATE]: "text-muted-foreground",
+  [LemmaKind.LINK_ONLY]: "text-muted-foreground",
+}
+
 type KindMarkProps = {
   kind: LemmaKind
   className?: string
@@ -28,7 +38,12 @@ type KindMarkProps = {
 
 export function KindMark({ kind, className }: KindMarkProps) {
   const Icon = KIND_ICON[kind]
-  return <Icon aria-hidden className={cn("size-4 shrink-0", className)} />
+  return (
+    <Icon
+      aria-hidden
+      className={cn("size-4 shrink-0", KIND_COLOUR[kind], className)}
+    />
+  )
 }
 
 export function KindTag({ kind, className }: KindMarkProps) {

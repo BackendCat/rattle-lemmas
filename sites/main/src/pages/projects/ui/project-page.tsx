@@ -6,8 +6,8 @@ import { ExternalLinkIcon } from "lucide-react"
 import { LemmaRow } from "@/entities/lemma"
 import { SECTIONS } from "@/shared/config/sections"
 import { PageHeading } from "@/shared/ui/page-heading"
+import { PageTile } from "@/shared/ui/page-tile"
 import { LINK_BUTTON } from "@/shared/ui/pill"
-import { SectionTile } from "@/shared/ui/section-tile"
 
 import { lemmaCount, licenceText } from "../lib/project-text"
 
@@ -21,7 +21,7 @@ export function ProjectPage({ project }: ProjectPageProps) {
     <>
       <PageHeading
         title={repo}
-        tile={<SectionTile icon={SECTIONS.PROJECTS.icon} />}
+        tile={<PageTile icon={SECTIONS.PROJECTS.icon} />}
         crumbs={<Link to="/projects/">Projects</Link>}
       >
         <p>

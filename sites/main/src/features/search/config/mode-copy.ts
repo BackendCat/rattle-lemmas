@@ -6,7 +6,7 @@ export const MODE_COPY: Record<
 > = {
   [QueryMode.AUTO]: {
     label: "Auto",
-    placeholder: "Goal, definitions or lemma name",
+    placeholder: "Goal, definitions or name",
   },
   [QueryMode.GOAL]: {
     label: "Goal",

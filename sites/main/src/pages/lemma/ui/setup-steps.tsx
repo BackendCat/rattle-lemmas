@@ -6,8 +6,11 @@ import {
   filesOf,
 } from "@site/shared/lemma"
 import type { Lemma } from "@site/shared/lemma"
+import { WrenchIcon } from "lucide-react"
 import type { ReactNode } from "react"
 
+import { AnttField } from "@/entities/lemma"
+import { CodeLanguage } from "@/shared/lib/code-tokens"
 import { CopyField } from "@/shared/ui/copy-field"
 import { Panel } from "@/shared/ui/panel"
 
@@ -24,7 +27,11 @@ export function SetupSteps({ lemma }: SetupStepsProps) {
   if (!steps.length) return null
 
   return (
-    <Panel title="Set it up" note="The first two steps are once per project.">
+    <Panel
+      title="Set it up"
+      icon={WrenchIcon}
+      note="The first two steps are once per project."
+    >
       <ol className="flex flex-col gap-7 pt-1.5 [counter-reset:step]">
         <Step
           title="Get what it needs"
@@ -33,6 +40,7 @@ export function SetupSteps({ lemma }: SetupStepsProps) {
           <CopyField
             label="setup commands"
             prompt="$"
+            language={CodeLanguage.SHELL}
             text={steps.join("\n")}
           />
           {requires ? <p className="text-warn">{requires}</p> : null}
@@ -43,6 +51,7 @@ export function SetupSteps({ lemma }: SetupStepsProps) {
         >
           <CopyField
             label="project settings"
+            language={CodeLanguage.JSON}
             text={JSON.stringify(project, null, 2)}
           />
           {project.axioms ? <Axioms axioms={project.axioms} /> : null}
@@ -54,7 +63,7 @@ export function SetupSteps({ lemma }: SetupStepsProps) {
           note={`Save as ${LEMMA_FILE} in a project named Consumer, or adapt it to yours.`}
         >
           {files.map((file, index) => (
-            <CopyField
+            <AnttField
               key={file}
               label={
                 files.length > 1
@@ -77,7 +86,12 @@ export function SetupSteps({ lemma }: SetupStepsProps) {
             </>
           }
         >
-          <CopyField label="check command" prompt="$" text={CHECK_COMMAND} />
+          <CopyField
+            label="check command"
+            prompt="$"
+            language={CodeLanguage.SHELL}
+            text={CHECK_COMMAND}
+          />
         </Step>
       </ol>
     </Panel>

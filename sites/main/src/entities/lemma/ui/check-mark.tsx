@@ -5,6 +5,7 @@ import { cn } from "@/shared/lib/utils"
 import { PILL } from "@/shared/ui/pill"
 
 import { checkCopy } from "../config/check-copy"
+import type { CheckCopy } from "../config/check-copy"
 
 type CheckMarkProps = {
   kind: LemmaKind
@@ -13,11 +14,15 @@ type CheckMarkProps = {
 
 export function CheckMark({ kind, checked }: CheckMarkProps) {
   const copy = checkCopy(kind, checked)
-  if (!copy) return null
+  return copy ? <CheckLabel copy={copy} /> : null
+}
+
+export function CheckLabel({ copy }: { copy: CheckCopy }) {
+  const { checked, label, meaning } = copy
   const Icon = checked ? BadgeCheckIcon : CircleCheckIcon
   return (
     <span
-      title={copy.meaning}
+      title={meaning}
       className={cn(
         PILL,
         checked
@@ -26,7 +31,7 @@ export function CheckMark({ kind, checked }: CheckMarkProps) {
       )}
     >
       <Icon aria-hidden className="size-3.5" />
-      {copy.label}
+      {label}
     </span>
   )
 }

@@ -4,8 +4,12 @@ import type { SearchResult } from "@site/shared/lemma"
 import type { ResultNote } from "@site/shared/search"
 import { Link } from "@tanstack/react-router"
 
-import { KIND_COPY, LemmaRow, ModuleParametersNote } from "@/entities/lemma"
-import { CopyField } from "@/shared/ui/copy-field"
+import {
+  AnttField,
+  KIND_COPY,
+  LemmaRow,
+  ModuleParametersNote,
+} from "@/entities/lemma"
 
 type ResultRowProps = {
   id: string
@@ -33,6 +37,7 @@ export function ResultRow({
       className="scroll-my-24 pb-2.5"
     >
       <LemmaRow
+        exact
         highlighted={selected}
         slug={pageSlug(result)}
         lemma={{ ...result, ...note }}
@@ -75,7 +80,7 @@ function Paste({ result, explainParameters }: PasteProps) {
       {evidence?.warning ? (
         <p className="text-warn">{evidence.warning}</p>
       ) : null}
-      <CopyField
+      <AnttField
         label={paste.isExample ? "complete example" : "import line"}
         text={paste.text}
       />

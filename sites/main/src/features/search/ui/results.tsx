@@ -7,12 +7,15 @@ import {
   matchReason,
 } from "@site/shared/search"
 import type { IndexStatus, SearchOutcome } from "@site/shared/search"
+import { CircleHelpIcon, TargetIcon } from "lucide-react"
 import { Fragment } from "react"
 
-import { Statement } from "@/entities/lemma"
+import { MatchedWords, Statement } from "@/entities/lemma"
+import { CodeLanguage } from "@/shared/lib/code-tokens"
+import { BeadLoader } from "@/shared/ui/brand/bead-loader"
 import { CopyLine } from "@/shared/ui/copy-field"
-import { Disclosure } from "@/shared/ui/disclosure"
 import { Panel } from "@/shared/ui/panel"
+import { StickyColumn } from "@/shared/ui/sticky-column"
 
 import { IndexLoading } from "./index-loading"
 import { MarksLegend } from "./marks-legend"
@@ -23,6 +26,9 @@ import {
   ResultsSummary,
   resultsTitle,
 } from "./results-summary"
+
+// One or two letters are variables, not something to look for.
+const DEFINITION_WORD = /^\p{L}.{2,}/u
 
 type ResultsProps = {
   status: IndexStatus
@@ -50,8 +56,9 @@ export function Results({
       <p
         data-testid={TEST_ID.SEARCH_STATE}
         role="status"
-        className="px-1 py-6 text-[16.5px] text-soft-foreground"
+        className="flex items-center gap-4 px-1 py-6 text-[16.5px] text-soft-foreground"
       >
+        <BeadLoader />
         {status.state === IndexState.READY ? (
           "Searching..."
         ) : (
@@ -78,6 +85,9 @@ export function Results({
   const firstWithParameters = results.findIndex(
     ({ moduleParameters }) => moduleParameters
   )
+  const words = text
+    .split(/[\s()[\]{},]+/u)
+    .filter((word) => DEFINITION_WORD.test(word))
   const reasons = results.map((result) => matchReason(result, notes[result.id]))
 
   return (
@@ -94,44 +104,47 @@ export function Results({
             inert={stale}
             className={stale ? "min-w-0 opacity-50" : "min-w-0"}
           >
-            {results.map((result, index) => (
-              <Fragment key={result.id}>
-                {reasons[index] === reasons[index - 1] ? null : (
-                  <GroupHeading text={reasons[index]} />
-                )}
-                <ResultRow
-                  id={rowId(index)}
-                  result={result}
-                  note={notes[result.id]}
-                  selected={index === selected}
-                  explainParameters={index === firstWithParameters}
-                  onSelect={() => onSelect(index)}
-                />
-              </Fragment>
-            ))}
+            <MatchedWords value={new Set(words)}>
+              {results.map((result, index) => (
+                <Fragment key={result.id}>
+                  {reasons[index] === reasons[index - 1] ? null : (
+                    <GroupHeading text={reasons[index]} />
+                  )}
+                  <ResultRow
+                    id={rowId(index)}
+                    result={result}
+                    note={notes[result.id]}
+                    selected={index === selected}
+                    explainParameters={index === firstWithParameters}
+                    onSelect={() => onSelect(index)}
+                  />
+                </Fragment>
+              ))}
+            </MatchedWords>
           </ol>
         ) : (
           <NoResult key={text} text={text} onTryUses={onTryUses} />
         )}
-        <aside className="flex min-w-0 flex-col gap-4">
-          {readAs === QueryMode.GOAL ? (
-            <Panel title="Your goal">
-              <Statement statement={normalizeQuery(text)} />
+        <aside className="h-full min-w-0">
+          <StickyColumn className="flex flex-col gap-4">
+            {readAs === QueryMode.GOAL ? (
+              <Panel title="Your goal" icon={TargetIcon}>
+                <Statement statement={normalizeQuery(text)} />
+              </Panel>
+            ) : null}
+            <Panel>
+              <CopyLine
+                title="Same search in a terminal"
+                language={CodeLanguage.SHELL}
+                text={findCommand(text, mode)}
+              />
             </Panel>
-          ) : null}
-          <Panel>
-            <CopyLine
-              title="Same search in a terminal"
-              text={findCommand(text, mode)}
-            />
-          </Panel>
-          {count ? (
-            <Panel className="py-2.5! sm:py-3.5!">
-              <Disclosure summary="What the marks mean">
+            {count ? (
+              <Panel title="What the marks mean" icon={CircleHelpIcon}>
                 <MarksLegend />
-              </Disclosure>
-            </Panel>
-          ) : null}
+              </Panel>
+            ) : null}
+          </StickyColumn>
         </aside>
       </div>
       <p aria-live="polite" className="sr-only">

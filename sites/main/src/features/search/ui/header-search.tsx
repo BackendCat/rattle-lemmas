@@ -39,9 +39,14 @@ export function HeaderSearch() {
         placeholder="Search lemmas"
         spellCheck={false}
         autoComplete="off"
-        className="min-w-0 flex-1 bg-transparent font-mono text-[14px] outline-none placeholder:font-sans placeholder:text-muted-foreground focus-visible:outline-none"
+        className="peer min-w-0 flex-1 bg-transparent font-mono text-[14px] outline-none placeholder:font-sans placeholder:text-muted-foreground focus-visible:outline-none"
       />
-      <kbd className="font-mono text-[14px] text-muted-foreground">/</kbd>
+      <kbd
+        title="Press / to search"
+        className="grid size-6 place-items-center rounded-md bg-raised font-mono text-[13px] text-muted-foreground peer-focus:hidden peer-[:not(:placeholder-shown)]:hidden"
+      >
+        /
+      </kbd>
     </form>
   )
 }
