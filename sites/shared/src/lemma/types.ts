@@ -117,7 +117,6 @@ export interface Manifest extends Release {
   // Lemmas and the evidence records that point at them.
   records: number
   checked: number
-  families: number
   // Public repositories with a proof of a listed lemma.
   projects: number
   // Those that GitHub does not show any more.

@@ -184,7 +184,7 @@ type AboutProps = {
 }
 
 function About({ manifest, onExample }: AboutProps) {
-  const { scan, families } = manifest
+  const { scan, repeated } = manifest
   return (
     <div className="flex flex-col gap-14 pt-4">
       <section aria-label="Examples" className="panel-rows">
@@ -233,9 +233,9 @@ function About({ manifest, onExample }: AboutProps) {
       </Section>
       <Section title="Where the lemmas come from">
         <p className="max-w-[44rem] text-muted-foreground">
-          Rattle itself, the lemmas and proofs in this package, and {families}{" "}
-          statements that people proved by hand at least twice in public
-          repositories. Scanned through {scan.through.slice(0, 10)}:{" "}
+          Rattle itself, the lemmas and proofs in this package, and{" "}
+          {repeated.facts} facts that two or more people proved by hand in
+          public repositories. Scanned through {scan.through.slice(0, 10)}:{" "}
           {scan.repositoriesSeen.toLocaleString("en")} repositories seen,{" "}
           {scan.pending} pending.
         </p>
