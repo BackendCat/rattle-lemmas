@@ -16,6 +16,8 @@ below that break it have no aliases for the old names.
   free variables, or a whole declaration.
 - `find` says how it read the query. `--as goal`, `--as name` and `--as uses`
   override that.
+- Goals work without spaces around operators, as in `n+0=n`. `message` shows
+  how such a goal was read.
 - `find` says how many more lemmas match a goal or carry a name as well as the
   last one shown, `equalMatchesNotShown` in the JSON.
 - A search without results says why and, where it can, suggests a command that
