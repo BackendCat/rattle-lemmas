@@ -21,7 +21,8 @@ const MIN_SUGGESTION_LENGTH = 4;
 const OPERATOR_ADVICE =
   'Include the operands of the operator in a goal or search for a definition.';
 const GOAL_ADVICE =
-  'Nothing in the index matches this goal. Try fewer premises or search by definition. ' +
+  'Nothing in the index matches this goal. Put spaces around operators, ' +
+  'try fewer premises or search by definition. ' +
   'Report a missing lemma: https://github.com/BackendCat/rattle-lemmas/issues/new/choose';
 
 export function adviceForGoal(statement = ''): string {

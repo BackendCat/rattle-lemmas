@@ -36,7 +36,8 @@ which one it chose. `--as` overrides the choice.
 
 - Paste a goal as the AnTT checker prints it. Include the types and premises
   when you know them.
-- ASCII arrows and equality work.
+- ASCII arrows, equality and the comparisons `<=` and `>=` work, with or without
+  spaces. Put spaces around other operators, such as `+`, `*` and `<`.
 - Quote a goal, so that the shell leaves its operators alone.
 - A query can have 4096 characters and 64 nested brackets.
 
