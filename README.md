@@ -23,9 +23,22 @@ npx -y rattle-lemmas find length reverse
 npx -y rattle-lemmas show rattle_lemmas.Slice.drop_take_swap
 ```
 
-Compare the premises and definitions with your goal. The first command
-gives a complete example using `grind`. For an import, pass the id to
-`show` for project settings and sources. Run `antt check src` in your project.
+The first command answers with a proof to paste, the first of five results:
+
+```text
+Read as a goal. 5 results.
+
+tactic.and-right   tactic, checked
+
+from std.Bool use ◌&&◌, Bool, true
+from std.Path use ◌≡◌
+
+and-right : (a b : Bool) → a && b ≡ true → b ≡ true
+and-right a b hyp2 = grind
+```
+
+Compare the premises and definitions with your goal. For an import, pass the id
+to `show` for project settings and sources. Run `antt check src` in your project.
 
 [Copy one module or set up a project](docs/USING.md#standalone-antt) |
 [Use a Rattle crate](docs/USING.md#rattle-with-bazel) |
