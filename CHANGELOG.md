@@ -3,7 +3,7 @@
 Changes that users of the package can see. What a release may change is in
 [Compatibility](docs/USING.md#compatibility).
 
-## 0.1.1 -- unreleased
+## 0.1.1 -- 2026-12-23
 
 The first version for npm. 0.1.0 exists only as a tag on GitHub, so the changes
 below that break it have no aliases for the old names.
