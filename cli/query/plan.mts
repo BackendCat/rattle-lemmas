@@ -76,18 +76,19 @@ interface KnownNames {
   readonly exported: ReadonlySet<string>;
 }
 
-/** A declaration such as `a<b` reads like a goal, so known names go first. */
+/** Tries the readings in order. A known name goes first, because `a<b` reads like a goal too. */
 function guess(text: string, { lemmas, exported }: KnownNames): Query {
-  const isFlag = /^--?\w+$/.test(text);
-  if (lemmas.has(text) || renamed(text) || isFlag) return { name: text };
+  if (lemmas.has(text) || renamed(text)) return { name: text };
+
+  // No goal or definition looks like a flag.
+  if (/^--?\w+$/.test(text)) return { name: text };
 
   // A short one can also be a definition or, without letters, an operator.
   const isExported = exported.has(text);
   if (isExported && text.includes('.')) return { name: text };
 
   const goal = readGoal(text);
-  const isRewritten = goal.statement !== text;
-  if (isRewritten || GOAL_SIGNS.some((sign) => sign.test(text))) {
+  if (goal.statement !== text || GOAL_SIGNS.some((sign) => sign.test(text))) {
     return isExported && /\p{L}/u.test(text) ? { name: text } : goal;
   }
 
