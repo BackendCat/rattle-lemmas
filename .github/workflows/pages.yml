@@ -6,11 +6,14 @@ on:
       - ".github/workflows/pages.yml"
       - "sites/**"
       - "data/**"
-      - "index/**"
-      - "tools/**"
+      - "cli/**"
+      - "scripts/**"
       - "package.json"
       - "package-lock.json"
       - "UPSTREAM"
+  # The stars and last pushes of the projects grow old between deploys.
+  schedule:
+    - cron: "41 4 * * 4"
   workflow_dispatch:
 permissions:
   contents: read

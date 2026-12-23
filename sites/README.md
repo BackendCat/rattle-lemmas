@@ -52,7 +52,7 @@ leaves the screenshots in `shared/shots`.
 `shared/scripts/build-data.mts` runs the package's own code and writes
 `shared/data`.
 
-- `api/v1` and `redirects.json` come from `tools/site.mts` and are for
+- `api/v1` and `redirects.json` come from `scripts/release/site.mts` and are for
   everybody. Each lemma file is the output of `show --json`.
 - `data` is for the two applications and can change at any time. The search
   index is one compressed JSONL file. Its first line gives the number of
@@ -61,14 +61,15 @@ leaves the screenshots in `shared/shots`.
 `shared/snapshots/github-projects.json` has the stars, the last push and the
 description of every listed project, with the day they were read. It is
 committed and the build only reads it. The site workflow refreshes it before
-each deploy; when GitHub does not answer, the committed one is used. To refresh
-it by hand:
+each deploy; when GitHub does not answer, the committed one is used. A project
+that GitHub does not show any more stays in the list, without links to it. To
+refresh the snapshot by hand:
 
 ```sh
 GITHUB_TOKEN=$(gh auth token) pnpm snapshot
 ```
 
-The worker runs the package's ranking from `tools/rank.mts` unchanged. Only
+The worker runs the package's ranking from `cli/search/reply.mts` unchanged. Only
 `shared/src/package.ts` imports from the package.
 
 Two files of the main design are written from the index and committed. Their
@@ -88,7 +89,7 @@ The build warns when the site passes 800 MB, because GitHub Pages stops at
 ## Publish
 
 `.github/workflows/pages.yml` builds and deploys on a push to main that touches
-the sites or the data, and by hand.
+the sites, the package or its data, every Thursday for fresh stars, and by hand.
 
 ## Credits
 
