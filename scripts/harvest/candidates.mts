@@ -108,14 +108,11 @@ export function group(
     const copies = distinctCopies(members);
     const [{ source, statement }, ...others] = copies;
     const link = links.get(fingerprint);
-    const isKnown = link !== undefined || baseline.has(fingerprint);
-    const status =
-      [
-        registry.has(fingerprint) && FamilyStatus.REGISTRY,
-        upstream.has(fingerprint) && FamilyStatus.UPSTREAM,
-        isKnown && FamilyStatus.KNOWN,
-        statement !== null && FamilyStatus.NEW,
-      ].find(Boolean) || FamilyStatus.LINK_ONLY;
+    let status: FamilyStatus = FamilyStatus.LINK_ONLY;
+    if (registry.has(fingerprint)) status = FamilyStatus.REGISTRY;
+    else if (upstream.has(fingerprint)) status = FamilyStatus.UPSTREAM;
+    else if (link || baseline.has(fingerprint)) status = FamilyStatus.KNOWN;
+    else if (statement !== null) status = FamilyStatus.NEW;
 
     const witnesses = others.map((copy) => copy.source);
     const proofs = copies.map((copy) => copy.proof);
