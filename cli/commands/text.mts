@@ -23,15 +23,16 @@ export function resultText(result: SearchResult): string {
   } else if (!isTacticElsewhere) {
     lines.push(...importsOf(result).map((line) => `  ${line}`));
   }
-
   if (moduleParameters) {
     lines.push(`  Needs module parameters ${moduleParameters}`);
   }
+
   return lines.join('\n');
 }
 
 export function guideText(guide: Guide): string {
   const { related, evidence, statement } = guide;
+
   const lines = [...headline(guide), ...replacement(guide)];
   if (related) {
     lines.push(`  Related proof: ${followUp(Command.SHOW, '--', related)}`);
@@ -45,12 +46,14 @@ export function guideText(guide: Guide): string {
   for (const [i, file] of filesOf(guide).entries()) {
     lines.push(`\n${i === 0 ? 'Save' : 'Or save'} as src/Lib.antt in project Consumer`, file);
   }
+
   return lines.join('\n');
 }
 
 function headline(lemma: SearchResult | Guide): string[] {
   const { id, kind, statement, notice, examples, renamedFrom } = lemma;
   const lines = [`${id}   ${kind}, ${availability(lemma)}`];
+
   if (renamedFrom) {
     lines.unshift(`${renamedFrom} was renamed to ${id}.`);
   }
@@ -61,6 +64,7 @@ function headline(lemma: SearchResult | Guide): string[] {
   if (notice) {
     lines.push(`  ${notice}`);
   }
+
   return lines;
 }
 
@@ -86,8 +90,10 @@ function evidenceLines(evidence: Evidence | undefined): string[] {
 function filesOf(guide: Guide): string[] {
   const proofs = proofsOf(guide);
   const imports = importsOf(guide);
+
   if (guide.importFile) return [guide.importFile, ...proofs];
-  return proofs.length > 0 || imports.length === 0 ? proofs : [imports.join('\n')];
+  if (proofs.length > 0 || imports.length === 0) return proofs;
+  return [imports.join('\n')];
 }
 
 function proofsOf({ evidence, examples }: Listing | Guide): string[] {

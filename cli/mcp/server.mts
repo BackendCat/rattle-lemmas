@@ -93,6 +93,7 @@ export async function serve() {
   server.setRequestHandler(CallToolRequestSchema, async ({ params }) =>
     callTool(params.name, params.arguments ?? {}),
   );
+
   await server.connect(new StdioServerTransport());
 }
 
@@ -136,7 +137,6 @@ function createToolCalls(cards: Lemma[]) {
 function unknownArgument(name: string, args: Arguments): string | undefined {
   const tool = TOOLS.find((known) => known.name === name);
   if (!tool) return undefined;
-
   const accepted = tool.inputSchema.properties ?? {};
   return Object.keys(args).find((key) => !Object.hasOwn(accepted, key));
 }

@@ -105,7 +105,12 @@ export const FLAGS: readonly FlagEntry[] = [
   },
 ];
 
-export const ExitCode = { FOUND: 0, NOTHING_FOUND: 1, WRONG_INPUT: 2, CANNOT_RUN: 3 } as const;
+export const ExitCode = {
+  FOUND: 0,
+  NOTHING_FOUND: 1,
+  WRONG_INPUT: 2,
+  CANNOT_RUN: 3,
+} as const;
 export type ExitCode = (typeof ExitCode)[keyof typeof ExitCode];
 
 export const EXIT_MEANINGS: Readonly<Record<ExitCode, string>> = {
@@ -159,29 +164,36 @@ export interface Options {
 
 export function readOptions(command: Command, args: string[]): Options {
   const options: Options = { words: [], json: false, help: false };
+
   for (let i = 0; i < args.length; i++) {
     const argument = args[i];
+
     switch (findFlag(argument, command)) {
       case Flag.HELP:
         options.help = true;
         return options;
+
       case Flag.LITERAL:
         options.words.push(...args.slice(i + 1));
         return options;
+
       case Flag.JSON:
         options.json = true;
         break;
+
       case Flag.MODE:
         if (options.mode) throw unknownOption(argument);
         i++;
         options.mode = readMode(args[i]);
         break;
+
       case Flag.GENERATED:
         if (options.generated) throw unknownOption(argument);
         i++;
         options.generated = args[i];
         if (!options.generated) throw new UsageError('Give the generated core specs path.');
         break;
+
       case Flag.VERSION: // Accepted only without a command.
       case undefined:
         if (/^--|^-[a-z]/i.test(argument)) throw unknownOption(argument);

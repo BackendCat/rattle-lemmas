@@ -18,13 +18,16 @@ export function show({ words, json }: Options) {
 
   const cards = readIndex();
   const showGuide = installedShow(cards);
+
   const guide = showGuide(id);
   if (!guide) throw new UsageError(unknownId(id, createSearch(cards)));
+
   console.log(json ? JSON.stringify(guide) : [guideText(guide), ...directions(guide)].join('\n'));
 }
 
 function directions({ kind, requires, steps, project, sources, evidence, exampleSources }: Guide) {
   const lines: string[] = [];
+
   if (requires) {
     lines.push('', requires);
   }
@@ -33,19 +36,22 @@ function directions({ kind, requires, steps, project, sources, evidence, example
   }
 
   const [source] = sources;
-  const [witness] = evidence?.sources ?? [];
   if (source) {
     lines.push(sourceLink(source));
   }
+
+  const [witness] = evidence?.sources ?? [];
   if (witness) {
     lines.push(`Witness ${sourceLink(witness)}`);
   }
+
   for (const [i, { copiedFrom, sources }] of exampleSources.entries()) {
     // A tactic has a single example, and its source is the link above.
     if (copiedFrom && kind !== Kind.TACTIC) {
       lines.push(`Example ${i + 1} from ${copiedFrom} ${sourceLink(sources[0])}`);
     }
   }
+
   return lines;
 }
 

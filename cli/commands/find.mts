@@ -21,6 +21,7 @@ const READINGS: Record<QueryMode, string> = {
 export function find({ words, json, mode }: Options) {
   const text = words.join(' ');
   if (!text.trim()) throw new UsageError(MISSING_QUERY, true);
+
   const problem = searchError(text);
   if (problem) throw new UsageError(problem);
 
@@ -32,6 +33,7 @@ export function find({ words, json, mode }: Options) {
   if (reply.results.length === 0) {
     process.exitCode = ExitCode.NOTHING_FOUND;
   }
+
   console.log(json ? JSON.stringify(reply) : replyText(reply));
 }
 
@@ -44,11 +46,13 @@ function replyText({ results, readAs, message }: SearchReply): string {
   if (message) {
     paragraphs.splice(1, 0, message);
   }
+
   return paragraphs.join('\n\n');
 }
 
 function nextStep({ id, related, instead, evidence, imports }: SearchResult): string {
   const command = followUp(Command.SHOW, '--', related ?? instead?.id ?? evidence?.id ?? id);
+
   const isUsable = related || instead || imports.length > 0;
   if (!isUsable) return `Sources: ${command}`;
 
