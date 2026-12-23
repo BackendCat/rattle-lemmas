@@ -80,7 +80,7 @@ test('tree reads resolve abbreviated sample commits and preserve Unicode paths',
 });
 
 test('three consecutive failures quarantine a repo for four weeks and success clears retries', () => {
-  const state = initial();
+  const state = { ...initial(), discovered: true };
   const push = { repo: 'a/b', pushed: stamp(0) };
 
   for (let failure = 0; failure < 3; failure++) {

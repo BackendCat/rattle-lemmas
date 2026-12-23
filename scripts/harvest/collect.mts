@@ -326,6 +326,7 @@ async function nextBatch(): Promise<Push[]> {
   const until = stamp(Date.now());
   const { pushes, missed } = await discover(state.since, until, knownRepos(), state.lookups);
   state.lookups = missed;
+  state.discovered = missed.length === 0;
 
   // A checkout can acquire a retirement while retaining a pre-retirement scan.
   // Request confirmation even without a new push. Keep existing retry state.
@@ -335,7 +336,6 @@ async function nextBatch(): Promise<Push[]> {
   }
 
   const batch = schedule(state, pushes, until, weekly);
-  if (missed.length > 0) state.discovered = false;
   saveState();
   console.log(`Discovered ${pushes.length} repos through ${until} missed lookups ${missed.length}`);
   return batch;

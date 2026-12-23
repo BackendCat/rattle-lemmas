@@ -3,7 +3,7 @@ import test from 'node:test';
 import { Licence } from '../../cli/catalog/card.mts';
 import { FamilyStatus, type Queued, SkipReason } from './candidates.mts';
 import { propose, requireComplete } from './review.mts';
-import { initial, record, schedule } from './state.mts';
+import { initial, record } from './state.mts';
 
 const source = {
   repo: 'one/repo',
@@ -114,7 +114,7 @@ test('local review needs complete reads including additional witness paths', () 
 
   assert.throws(() => requireComplete(state, row, saved), /complete/);
 
-  schedule(state, [], state.since);
+  state.discovered = true;
   for (const { repo } of [row.source, ...row.witnesses]) {
     record(state, { repo, pushed: state.since }, emptyRead);
   }

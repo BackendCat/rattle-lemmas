@@ -96,9 +96,9 @@ function upgradeLegacy(saved: unknown): State {
   const { pending, lookups, seen, since } = legacySchema.parse(saved);
   const pushes = Object.entries(seen).map(([repo, { pushed }]) => ({ repo, pushed }));
 
-  const state = { ...initial(), pending, lookups };
+  const state = { ...initial(), discovered: false, pending, lookups };
   schedule(state, pushes, since);
-  return { ...state, discovered: false };
+  return state;
 }
 
 function checkPending(state: State, now: number) {

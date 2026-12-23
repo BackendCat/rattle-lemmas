@@ -70,12 +70,12 @@ export function initial(): State {
   };
 }
 
+/** Adds the pushes to the pending reads, moves the cursor, and returns the next batch. */
 export function schedule(state: State, pushes: Push[], until: string, weekly = false): Pending[] {
   const backlog = new Set(state.pending.map((read) => repoKey(read.repo)));
 
   state.pending = mergePending(state, pushes).sort(newestFirst);
   state.since = until;
-  state.discovered = true;
 
   const ready = state.pending.filter((read) => !read.retryAfter || read.retryAfter <= until);
   if (ready.length <= BATCH_LIMIT) return ready;
