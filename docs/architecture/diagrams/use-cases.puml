@@ -1,0 +1,56 @@
+@startuml use-cases
+!include _style.puml
+left to right direction
+
+actor "Proof author" as Author
+actor "AI agent" as Agent
+actor "Weekly workflow" as Weekly <<system>>
+actor "Maintainer" as Maintainer
+actor "GitHub" as GitHub <<system>>
+actor "AnTT checker" as AnTT <<system>>
+actor "npm" as Npm <<system>>
+
+rectangle "the repository: npm run ..." as Repository #transparent {
+  usecase "Release a version\n$dim("tag v*, release.yml")" as Release
+  usecase "Check everything\n$dim("ci")" as Check
+  usecase "Rebuild the generated files\n$dim("regenerate")" as Regenerate
+  usecase "Promote a proof to a lemma\n$dim("promote")" as Promote
+  usecase "Harvest repeated proofs\n$dim("harvest")" as Harvest
+}
+
+rectangle "the package: npx rattle-lemmas" as Package #transparent {
+  usecase "Connect a Rattle checkout\n$dim("setup <path>")\n$dim("--generated <path>")" as Setup
+  usecase "Get what it takes to use it\n$dim("show <id>")\n$dim("MCP tool show_lemma")" as Show
+  usecase "Find a proved lemma\n$dim("find <query>")\n$dim("MCP tool find_lemma")" as Find
+}
+
+Author --> Setup
+Author --> Show
+Author --> Find
+Agent --> Show
+Agent --> Find
+
+Maintainer --> Release
+Maintainer --> Check
+Maintainer --> Regenerate
+Maintainer --> Promote
+Maintainer --> Harvest
+Weekly --> Harvest
+
+Release .> Check : "                               <<include>>"
+
+Release --> Npm
+Check --> AnTT
+Regenerate --> AnTT
+Promote --> AnTT
+Promote --> GitHub
+Harvest --> GitHub
+
+legend bottom
+  An agent starts the server with rattle-lemmas mcp, or runs the same commands.
+  The package works offline and runs no checker: AnTT accepted every import
+  and example before the release. When a lemma needs setup, show prints
+  the command among its steps. The weekly workflow opens a pull request
+  with what it found, and a maintainer reviews it.
+endlegend
+@enduml

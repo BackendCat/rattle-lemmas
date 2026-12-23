@@ -1,0 +1,69 @@
+@startuml find
+!include _style.puml
+hide footbox
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+participant "<b>user</b>\nshell or MCP client" as U
+participant "<b>commands/find.mts</b>\nor mcp/server.mts" as F
+participant "<b>catalog/</b>\nread-index.mts" as C
+participant "<b>query/</b>\nplan.mts" as P
+participant "<b>search/</b>\nreply.mts" as S
+participant "<b>search/</b>\nrank.mts" as R
+
+alt command line
+  U -> F : find <query>
+  note right of F : main.mts reads\n~--as and ~--json
+else MCP
+  U -> F : find_lemma { query, as }
+end
+
+F -> P : searchError(text)
+note right of P : refuses an empty query, over 4096\ncharacters or over 64 nested brackets
+
+group once: for each command, or when the MCP server starts
+  F -> C : readIndex()
+  C --> F : cards, without retired proofs
+  F -> P : createPlanner(cards)
+  P --> F : plan
+  F -> S : createSearch(cards)
+  S -> R : createRanking(cards)
+  R --> S : rank
+  S --> F : search
+end
+
+F -> P : plan(text, mode)
+note right of P
+  without a mode it guesses:
+  goal: { statement, alternatives }
+  name: { name }
+  uses: { names }
+end note
+P --> F : query
+
+F -> S : search(query)
+S -> R : rank(query)
+alt an id
+  R -> R : that card
+else definitions
+  R -> R : compareUses
+else goal or name
+  R -> R : poolFor,\ncompareEntry
+end
+R -> R : keepBest: scoresOf,\ncompareScores, five hits
+R --> S : hits, message, absent
+S -> S : resolve,\ntoSearchResult
+S --> F : SearchReply { readAs, results, message }
+
+alt command line
+  F --> U : replyText, or JSON
+else MCP
+  F --> U : the same JSON
+end
+
+legend bottom left
+  createSearch is in search/search.mts, which adds the re-exports. scoresOf and compareScores are in search/criteria.mts.
+  When a pasted goal matches by names at best, rank tries its other readings: rankAlternatives.
+  Exit codes: 0 found, 1 nothing found, 2 wrong input. The MCP server answers wrong input with isError.
+endlegend
+@enduml

@@ -1,0 +1,56 @@
+@startuml data-path
+!include _style.puml
+skinparam ranksep 40
+
+rectangle "<b>public GitHub repositories</b>" as GitHub <<external>>
+rectangle "<b>Rattle at the commit in UPSTREAM</b>" as Rattle <<external>>
+actor "Maintainer" as Maintainer
+
+component "<b>harvest/collect.mts</b>\n$dim("npm run harvest, also weekly")" as Collect
+artifact "$by_harvest("<b>queue.jsonl</b>")\nfamilies of repeated proofs" as Queue <<append-only>>
+artifact "$by_harvest("<b>harvest-witnesses.json</b>")\nmore copies of queued proofs" as Witnesses <<append-only>>
+artifact "$by_harvest("<b>review-retirements.json</b>")\nfamilies found nowhere any more" as Retirements
+
+component "<b>library/promote.mts</b>\n$dim("npm run promote")" as Promote
+artifact "$by_person("<b>answers.jsonl</b>")\nshort proofs of queued goals" as Answers
+artifact "$by_person("<b>families.jsonl</b>")\nthe first sample of families" as Families
+artifact "$by_person("<b>src/*.antt, promoted.json</b>")\nthe library, and where it came from" as Library
+
+component "<b>library/write-cards.mts</b>\n$dim("npm run regenerate, first")" as WriteCards
+artifact "$by_generator("<b>cards/<id>.json</b>")\none per library lemma" as Cards
+component "<b>index/build-index.mts</b>\n$dim("npm run regenerate, second")" as Build
+artifact "$by_generator("<b>index/</b>")\n<area>.jsonl, areas.json,\nreexports.json, projects.json ..." as Index
+component "<b>cli/: find, show, mcp</b>\n$dim("catalog/read-index.mts")" as Read
+
+GitHub --> Collect
+Rattle --> Collect
+Collect --> Queue
+Collect --> Witnesses
+Collect --> Retirements
+Queue --> Maintainer : review
+Maintainer --> Answers
+Maintainer --> Families
+Maintainer --> Promote : run
+Queue --> Promote
+Promote --> Library
+Library --> WriteCards
+Families --> WriteCards
+Rattle --> WriteCards
+WriteCards --> Cards
+Cards --> Build : compared
+Library --> Build
+Answers --> Build
+Families --> Build
+Rattle --> Build
+Build --> Index
+Index --> Read
+Retirements --> Read
+
+legend bottom
+  $by_person("Blue: decided by a person"), by hand or by running promote.mts.  $by_harvest("Amber: written by the harvest.")
+  $by_generator("Green: generated"), and rebuilt from the rest by npm run regenerate.
+  Files are in data/, except src/. Append-only: a committed entry never changes. CI compares queue.jsonl
+  and queue-proofs.jsonl (digests of its first rows) with Git; harvest-pr.mts compares the witnesses.
+  promote.mts also writes the new card and index, which regenerate then rebuilds.
+endlegend
+@enduml

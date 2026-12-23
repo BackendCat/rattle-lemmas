@@ -19,3 +19,33 @@ jobs:
       - run: npm run ci
         env:
           QUEUE_BASE: ${{ github.event.pull_request.base.sha || (github.ref == 'refs/heads/main' && github.event.before) || '' }}
+
+  diagrams:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: 25
+      # The script holds the PlantUML version and the font hashes, so its hash keys the cache.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ runner.temp }}/plantuml
+          key: plantuml-${{ hashFiles('scripts/docs/diagrams.mts') }}
+      - run: npm ci
+      - run: npm run docs:diagrams
+        env:
+          RATTLE_LEMMAS_PLANTUML_CACHE: ${{ runner.temp }}/plantuml
+      # A changed or new SVG means a .puml was committed without its render.
+      - run: git status --short -- docs/architecture/diagrams/img && test -z "$(git status --porcelain -- docs/architecture/diagrams/img)"
+      # Catches an SVG whose .puml was deleted.
+      - run: npm run check:diagrams
+        env:
+          RATTLE_LEMMAS_PLANTUML_CACHE: ${{ runner.temp }}/plantuml

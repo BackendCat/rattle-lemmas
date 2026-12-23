@@ -1,0 +1,142 @@
+' Shared theme of every diagram. scripts/docs/diagrams.mts renders each view twice: as is (light)
+' and with -DTHEME=dark. Both canvases are opaque: the GitHub mobile app always picks the light
+' image, also on a dark screen, so a transparent light image would put dark text on black.
+
+!if %variable_exists("THEME")
+!$dark = %get_variable_value("THEME") == "dark"
+!else
+!$dark = %false()
+!endif
+
+!if $dark
+!$canvas = "#0D1117"
+!$text = "#E6EDF3"
+!$muted = "#9198A1"
+!$line = "#9198A1"
+!$border = "#656C76"
+!$fill = "#161B22"
+!$group = "#3D444D"
+!$person = "#4493F8"
+!$harvest = "#D29922"
+!$generated = "#3FB950"
+!else
+!$canvas = "#FFFFFF"
+!$text = "#1F2328"
+!$muted = "#59636E"
+!$line = "#59636E"
+!$border = "#818B98"
+!$fill = "#F6F8FA"
+!$group = "#D1D9E0"
+!$person = "#0969DA"
+!$harvest = "#9A6700"
+!$generated = "#1A7F37"
+!endif
+
+' Who writes a file: $by_person() for reviewed by hand, $by_harvest() for the harvest,
+' $by_generator() for a script that can rebuild it from the rest.
+!function $by_person($s)
+!return "<color:" + $person + ">" + $s + "</color>"
+!endfunction
+!function $by_harvest($s)
+!return "<color:" + $harvest + ">" + $s + "</color>"
+!endfunction
+!function $by_generator($s)
+!return "<color:" + $generated + ">" + $s + "</color>"
+!endfunction
+!function $dim($s)
+!return "<color:" + $muted + ">" + $s + "</color>"
+!endfunction
+
+!pragma layout smetana
+
+skinparam backgroundColor $canvas
+skinparam shadowing false
+skinparam roundCorner 6
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam defaultFontColor $text
+skinparam padding 2
+skinparam nodesep 40
+skinparam ranksep 50
+skinparam arrowColor $line
+skinparam arrowFontColor $text
+skinparam arrowFontSize 12
+skinparam arrowThickness 1
+skinparam titleFontColor $text
+skinparam titleFontSize 16
+skinparam titleFontStyle bold
+skinparam titleBorderThickness 0
+skinparam titleBackgroundColor transparent
+skinparam legendBackgroundColor $canvas
+skinparam legendBorderColor $group
+skinparam legendFontColor $text
+
+skinparam package {
+  BackgroundColor transparent
+  BorderColor $group
+  FontColor $muted
+}
+
+skinparam component {
+  BackgroundColor $fill
+  BorderColor $border
+  BorderThickness 1
+  FontColor $text
+  StereotypeFontColor $muted
+}
+
+skinparam artifact {
+  BackgroundColor $canvas
+  BorderColor $border
+  BorderThickness 1
+  FontColor $text
+  StereotypeFontColor $muted
+}
+
+skinparam note {
+  BackgroundColor $canvas
+  BorderColor $group
+  FontColor $text
+}
+
+skinparam sequence {
+  ParticipantBackgroundColor $fill
+  ParticipantBorderColor $border
+  ParticipantFontColor $text
+  ActorBackgroundColor $fill
+  ActorBorderColor $border
+  ActorFontColor $text
+  LifeLineBorderColor $group
+  LifeLineBackgroundColor $fill
+  BoxBackgroundColor transparent
+  BoxBorderColor $group
+  BoxFontColor $muted
+  GroupBorderColor $group
+  GroupBackgroundColor $fill
+  GroupHeaderFontColor $text
+  GroupFontColor $muted
+  DividerBackgroundColor $fill
+  DividerBorderColor $group
+  DividerFontColor $text
+  ReferenceBackgroundColor $fill
+  ReferenceBorderColor $group
+}
+
+skinparam rectangle {
+  BackgroundColor $fill
+  BorderColor $border
+  BorderThickness 1
+  FontColor $text
+  StereotypeFontColor $muted
+}
+
+skinparam usecaseBackgroundColor $fill
+skinparam usecaseBorderColor $border
+skinparam usecaseBorderThickness 1
+skinparam usecaseFontColor $text
+skinparam usecaseStereotypeFontColor $muted
+skinparam actorBackgroundColor $fill
+skinparam actorBorderColor $text
+skinparam actorBorderThickness 1
+skinparam actorFontColor $text
+skinparam actorStereotypeFontColor $muted

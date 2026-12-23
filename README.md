@@ -45,6 +45,7 @@ and [skill](skill/SKILL.md).
 
 [Report a missing lemma or a wrong result](https://github.com/BackendCat/rattle-lemmas/issues/new/choose).
 
+[Architecture](docs/architecture/overview.md) |
 [Maintenance and releases](docs/MAINTAINING.md) |
 [Search evaluation](docs/MAINTAINING.md#evaluation) |
 [Compatibility](docs/USING.md#compatibility)

@@ -1,0 +1,57 @@
+@startuml code-map
+!include _style.puml
+
+package "scripts/: maintenance, never shipped" as Scripts {
+  rectangle ScriptFolders [
+    One folder per job, and the other folders of scripts/ that it imports
+    <#transparent,$group>| <b>harvest</b> | find repeated proofs, keep the queue | index, library |
+    <#transparent,$group>| <b>library</b> | promote proofs, write cards, check answers | harvest, index, checks, release |
+    <#transparent,$group>| <b>index</b> | read Rattle, build the index and the site | library, checks |
+    <#transparent,$group>| <b>checks</b> | run AnTT, acceptance table, search quality | harvest, index, release |
+    <#transparent,$group>| <b>release</b> | public contract, test of the packed archive | harvest, library, index, checks |
+    <#transparent,$group>| <b>docs</b> | render these diagrams | |
+  ]
+}
+
+package "cli/: the shipped program, compiled to dist/" as Cli {
+  rectangle "<b>cli.mts</b>\nNode version check" as Entry
+  rectangle "<b>commands/</b>\nmain, options, find, show, text" as Commands
+  rectangle "<b>mcp/</b>\nserver $dim("with the MCP SDK")" as Mcp
+  rectangle "<b>setup/</b>\nsetup, core, specs, project" as Setup
+  rectangle "imported by both commands/ and mcp/" as Core #transparent {
+    rectangle "<b>search/</b>\nreply, rank, criteria, resolve ..." as Search
+    rectangle "<b>show/</b>\nshow, output, shell" as Show
+    rectangle "<b>query/</b>\nplan, paste, spelling, syntax" as Query
+    rectangle "<b>catalog/</b>\ncard, read-index, jsonl ... $dim("(zod)")" as Catalog
+  }
+}
+
+rectangle "files" as Files #transparent {
+  rectangle "<b>data/index/</b>\nand review-retirements.json" as Index <<shipped>>
+  rectangle "<b>src/</b>\nthe AnTT library" as Library <<shipped>>
+  rectangle "<b>the rest of data/</b>\nqueue, answers, families, cards/ ..." as Data
+}
+
+Scripts --> Cli : imports every folder;\nnever the other way
+Entry ..> Commands : on demand
+Commands .> Mcp : on demand
+Commands ..> Setup : on demand
+Commands --> Core
+Mcp --> Core
+Search <-> Show
+Search <--> Query
+Search --> Catalog
+Show --> Query
+Show --> Catalog
+Show --> Setup
+Query <-> Catalog
+
+Core ..> Index : <<read>>
+Setup ..> Library : <<read>>
+Scripts ..> Files : <<read, write>>
+
+legend bottom left
+  Arrows are imports, except <<read>> and <<write>>. Biome refuses an import of scripts/ in cli/, tests excepted.
+  cli/paths.mts is not drawn: every folder but query/ imports it. query/ takes only a type from search/.
+endlegend
+@enduml
