@@ -28,11 +28,11 @@ import { searchReply } from '../../cli/search/reply.mts';
 import { toSearchResult } from '../../cli/search/result.mts';
 import { createResolver } from '../../cli/show/resolve.mts';
 import { createShow } from '../../cli/show/show.mts';
-import { writeSite } from '../index/site.mts';
 import { checkImports } from '../shared/antt.mts';
 import { publicName, stripComments } from '../shared/declarations.mts';
 import { Check, record } from '../shared/results.mts';
 import { RENAMED_ID, SAMPLE_CARDS } from './contract-samples.mts';
+import { writeSite } from './site.mts';
 
 export const Section = {
   LEMMAS: 'lemmas',

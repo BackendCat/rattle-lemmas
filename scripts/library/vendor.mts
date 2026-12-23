@@ -3,7 +3,7 @@
  * result differs from what the package expects.
  *
  * @example
- * npx tsx scripts/index/vendor.mts
+ * npx tsx scripts/library/vendor.mts
  * @module
  */
 

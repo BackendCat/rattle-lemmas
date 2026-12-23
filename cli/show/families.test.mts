@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
-import { writeSite } from '../../scripts/index/site.mts';
+import { writeSite } from '../../scripts/release/site.mts';
 import { declarationOf, isFamily, Kind } from '../catalog/card.mts';
 import { records } from '../catalog/jsonl.mts';
 import { readIndex } from '../catalog/read-index.mts';

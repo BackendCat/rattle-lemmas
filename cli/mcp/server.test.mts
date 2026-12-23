@@ -5,7 +5,7 @@ import test, { type TestContext } from 'node:test';
 import type { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { type CallToolResult, CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js';
 import { writeAreas } from '../../scripts/index/index-files.mts';
-import { linkPromotions } from '../../scripts/library/registry.mts';
+import { linkPromotions } from '../../scripts/index/registry.mts';
 import { type Family, isFamily, Kind, type Registry } from '../catalog/card.mts';
 import { readAllCards } from '../catalog/read-index.mts';
 import { Command } from '../commands/options.mts';

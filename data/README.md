@@ -50,7 +50,7 @@ fresh build. What to check in each edit is in
 [public.json](../public.json) is in the root because it describes the whole
 package: every library id and import, tactic id, command, flag, exit code, MCP
 argument and JSON field that users can rely on. `scripts/release/public.mts`
-writes it as part of `npm run regenerate`. `scripts/checks/ci.mts` checks it, by
+writes it as part of `npm run regenerate`. `scripts/release/ci.mts` checks it, by
 calling `checkPublic` from the same file, against the code and against the last
 release. If a line disappears from it, somebody's import or script can break.
 

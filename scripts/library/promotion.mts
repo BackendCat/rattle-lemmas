@@ -20,8 +20,8 @@ import { FamilyStatus, parseFile, proofBlock, type Queued } from '../harvest/can
 import { github } from '../harvest/github.mts';
 import { classify, fileLicence, isLicenceFile, isPermissive } from '../harvest/licence.mts';
 import { areaOf, type Snapshot } from '../index/index-ecosystem.mts';
+import { authorLine } from '../index/registry.mts';
 import { definitions, type Head, harvest, plainName } from '../shared/declarations.mts';
-import { authorLine } from './registry.mts';
 
 const OBJECT_ID = /^[a-f0-9]{40}(?:[a-f0-9]{24})?$/;
 const TREE_MODE = '040000';

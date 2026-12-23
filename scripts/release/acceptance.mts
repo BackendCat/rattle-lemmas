@@ -7,7 +7,7 @@
  *
  * @example
  * ```sh
- * npx tsx scripts/checks/acceptance.mts --write
+ * npx tsx scripts/release/acceptance.mts --write
  * ```
  * @module
  */
@@ -18,12 +18,12 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ROOT, readJson } from '../../cli/paths.mts';
+import { pastedGoals } from '../checks/goals.mts';
+import type { Measurement } from '../checks/ranks.mts';
 import { Check, type Result } from '../shared/results.mts';
-import { pastedGoals } from './goals.mts';
-import type { Measurement } from './ranks.mts';
 
 const PACK = 'npm run pack-test';
-const BUILD = 'npx tsx scripts/checks/ci.mts';
+const BUILD = 'npx tsx scripts/release/ci.mts';
 const TESTS = 'npm test';
 
 type Criterion = [promise: string, command: string];
@@ -71,7 +71,7 @@ const results = mkdtempSync(join(tmpdir(), 'lemma-results-'));
 try {
   runSuites(results);
   // Loading this module reads the whole index, which the suites have to check first.
-  const { evaluateAll } = await import('./eval.mts');
+  const { evaluateAll } = await import('../checks/eval.mts');
   const measurements = [...evaluateAll(), ...pastedGoals()];
 
   const promises = promiseTable(results);
@@ -94,7 +94,7 @@ try {
   } else {
     assert.ok(
       published === updated,
-      'Refresh release criteria with npx tsx scripts/checks/acceptance.mts --write',
+      'Refresh release criteria with npx tsx scripts/release/acceptance.mts --write',
     );
   }
 } finally {
@@ -105,7 +105,7 @@ function runSuites(directory: string) {
   const env = { ...process.env, LEMMA_RESULTS: directory };
   for (const [command, ...args] of [
     ['npm', 'test'],
-    [process.execPath, '--import', 'tsx', 'scripts/checks/ci.mts'],
+    [process.execPath, '--import', 'tsx', 'scripts/release/ci.mts'],
     ['npm', 'run', 'pack-test'],
   ]) {
     execFileSync(command, args, { cwd: ROOT, env, stdio: 'inherit' });

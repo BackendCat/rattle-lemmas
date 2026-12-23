@@ -26,6 +26,13 @@ import { CHECKOUT } from '../../cli/paths.mts';
 import { prepareSpecs } from '../../cli/setup/specs.mts';
 import { createResolver } from '../../cli/show/resolve.mts';
 import type { Guide } from '../../cli/show/show.mts';
+import {
+  aliasFile,
+  importFile,
+  PROBE,
+  type Surroundings,
+  sectionAlias,
+} from '../index/consumer-files.mts';
 import { type Inventory, indexUpstream, type Project } from '../index/index-upstream.mts';
 import {
   ANTT,
@@ -38,13 +45,6 @@ import {
   Verdict,
 } from '../shared/antt.mts';
 import { Check, record } from '../shared/results.mts';
-import {
-  aliasFile,
-  importFile,
-  PROBE,
-  type Surroundings,
-  sectionAlias,
-} from './consumer-files.mts';
 import { checkDeclaration, checkShown, type Snippet, snippets } from './installed.mts';
 
 const Axiom = { EXCLUDED_MIDDLE: 'Prim.Axiom.lem', CHOICE: 'Prim.Axiom.ac' } as const;

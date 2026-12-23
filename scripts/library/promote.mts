@@ -31,13 +31,13 @@ import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ROOT, readJson } from '../../cli/paths.mts';
 import { setupLibrary } from '../../cli/setup/setup.mts';
 import { readQueue, readRetirements } from '../harvest/review.mts';
+import { checkedAnswers } from '../index/answers.mts';
 import { indexEcosystem, readPromoted } from '../index/index-ecosystem.mts';
 import { writeIndex } from '../index/index-files.mts';
 import { indexUpstream } from '../index/index-upstream.mts';
+import { checkedCards, verifyCard } from '../index/registry.mts';
 import { writeJson } from '../shared/json.mts';
-import { checkedAnswers } from './answers.mts';
 import { type Attribution, appendDeclaration, prepare, readWitness, select } from './promotion.mts';
-import { checkedCards, verifyCard } from './registry.mts';
 
 const LIBRARY_ROOT = 'src/Lib.antt';
 

@@ -24,9 +24,9 @@ import {
 import { writeRecords } from '../../cli/catalog/jsonl.mts';
 import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { exampleFile, upstreamSource } from '../../cli/show/output.mts';
-import { importFile } from '../checks/consumer-files.mts';
 import { writeJson } from '../shared/json.mts';
 import { namesWithoutCard, PRELUDE, resolveReferences } from './compiler.mts';
+import { importFile } from './consumer-files.mts';
 import type { Inventory } from './index-upstream.mts';
 
 /** One file of the index. */

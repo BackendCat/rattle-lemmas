@@ -127,7 +127,7 @@ library.
 ### Changing the Rattle revision
 
 1. Update `UPSTREAM` and the checkout together. Build both checkers from
-   the new revision. Run `npx tsx scripts/index/vendor.mts` to extract the core
+   the new revision. Run `npx tsx scripts/library/vendor.mts` to extract the core
    and Prelude files. Review headers, paths, equations and NOTICE. Setup
    and CI compare the whole extracted tree with the pin.
 2. Run `npx tsx scripts/checks/audit-sections.mts` and review
@@ -402,7 +402,7 @@ alternatives to private declarations. Preserve historical targets in
 the ledger and translate them when building the examples.
 
 Generate the site data in an empty staging directory with
-`npx tsx scripts/index/site.mts .cache/site`. Under `api/v1/`, `lemma/{slug}.json`
+`npx tsx scripts/release/site.mts .cache/site`. Under `api/v1/`, `lemma/{slug}.json`
 is the output of `show --json`. Each line of `kind/{kind}.jsonl` is one
 listing in the same order as the former `results` array. The manifest
 `kinds.json` holds `version`, `rattle` and a `counts` map. Pass
@@ -416,7 +416,7 @@ browse assets outside `api/`.
 `npm run ci` prints these results from a fresh run. Each check must report
 a positive total and pass every item. CI fails if a result is missing,
 reported twice or different from this table. After an intentional change,
-run `npx tsx scripts/checks/acceptance.mts --write` to run the checks and refresh
+run `npx tsx scripts/release/acceptance.mts --write` to run the checks and refresh
 both tables. Review and commit the changes before running CI again.
 
 | Promise | Total | Passed | Command |
@@ -424,25 +424,25 @@ both tables. Review and commit the changes before running CI again.
 | Named imports present and accepted by AnTT | 4509 | 4509 | `npm run pack-test` |
 | Named examples declared and accepted by AnTT | 216 | 216 | `npm run pack-test` |
 | Named family applications declared and accepted by AnTT | 99 | 99 | `npm run pack-test` |
-| Public and private declarations agree with AnTT exports | 11124 | 11124 | `npx tsx scripts/checks/ci.mts` |
+| Public and private declarations agree with AnTT exports | 11124 | 11124 | `npx tsx scripts/release/ci.mts` |
 | Installed show statements and imports match public declarations (33 checked in defining scope) | 4149 | 4149 | `npm run pack-test` |
-| Statements that only their section can state are shown as written, with a notice | 13 | 13 | `npx tsx scripts/checks/ci.mts` |
-| Library statements match checked declarations | 54 | 54 | `npx tsx scripts/checks/ci.mts` |
-| Public statements list exactly the definitions resolved by AnTT | 4216 | 4216 | `npx tsx scripts/checks/ci.mts` |
-| Indexed public aliases agree with AnTT exports, including the generated Prelude | 3095 | 3095 | `npx tsx scripts/checks/ci.mts` |
-| Every public declaration of the pinned Rattle is answered by name | 19914 | 19914 | `npx tsx scripts/checks/ci.mts` |
+| Statements that only their section can state are shown as written, with a notice | 13 | 13 | `npx tsx scripts/release/ci.mts` |
+| Library statements match checked declarations | 54 | 54 | `npx tsx scripts/release/ci.mts` |
+| Public statements list exactly the definitions resolved by AnTT | 4216 | 4216 | `npx tsx scripts/release/ci.mts` |
+| Indexed public aliases agree with AnTT exports, including the generated Prelude | 3095 | 3095 | `npx tsx scripts/release/ci.mts` |
+| Every public declaration of the pinned Rattle is answered by name | 19914 | 19914 | `npx tsx scripts/release/ci.mts` |
 | Qualified and short definition queries return genuine matches (344 non-words listed separately) | 11942 | 11942 | `npm test` |
 | Complete definition matches rank before partial matches (distinct pairs and triples from show) | 5780 | 5780 | `npm test` |
 | Absence advice agrees with definitions and visible statements and examples (sample of pairs covering every searchable term) | 83597 | 83597 | `npm test` |
 | Visible ids and names rank first | 11477 | 11477 | `npm test` |
 | Checker excerpts and holes return the intended id in five (sample) | 7 | 7 | `npm test` |
-| Pinned source lines declare the name with a reviewed licence | 11070 | 11070 | `npx tsx scripts/checks/ci.mts` |
-| Private statements match the types extracted from pinned sources | 6908 | 6908 | `npx tsx scripts/checks/ci.mts` |
-| Vendored files and SeekFrom constructors match pinned extractions | 16 | 16 | `npx tsx scripts/checks/ci.mts` |
+| Pinned source lines declare the name with a reviewed licence | 11070 | 11070 | `npx tsx scripts/release/ci.mts` |
+| Private statements match the types extracted from pinned sources | 6908 | 6908 | `npx tsx scripts/release/ci.mts` |
+| Vendored files and SeekFrom constructors match pinned extractions | 16 | 16 | `npx tsx scripts/release/ci.mts` |
 | CLI text, JSON and MCP agree for find and show by id | 11477 | 11477 | `npm run pack-test` |
 | Printed directions work for every answer kind | 38 | 38 | `npm run pack-test` |
 | Commands from README, USING and the skill (sample of 23) | 23 | 23 | `npm run pack-test` |
-| Ids, names, commands, flags, exits and fields are compatible (public.json, no published baseline) | 634 | 634 | `npx tsx scripts/checks/ci.mts` |
+| Ids, names, commands, flags, exits and fields are compatible (public.json, no published baseline) | 634 | 634 | `npx tsx scripts/release/ci.mts` |
 | Installed archive matches the release candidate | 1 | 1 | `npm run pack-test` |
 | Release commands pass only the tested archive to npm | 2 | 2 | `npm test` |
 
@@ -598,7 +598,7 @@ Review those separately when changing the pin or serializer.
 2. In [cli/catalog/renames.mts](../cli/catalog/renames.mts), add an entry such as
    `{ old: "rattle_lemmas.Old.first", new: "rattle_lemmas.New.second", version: "0.2.0" }`.
    Point any earlier aliases directly at the new definition. Update the
-   proof's reviewed mapping if it uses a name in `scripts/library/registry.mts`.
+   proof's reviewed mapping if it uses a name in `scripts/index/registry.mts`.
    Move `data/cards/<old>.json` to `data/cards/<new>.json` before regenerating.
    Update any earlier re-export lines to use the final destination.
 3. Run the [regeneration command](#keeping-the-library-current). The
@@ -612,7 +612,7 @@ Review those separately when changing the pin or serializer.
    CI compares with the last release. The first baseline is 0.1.1.
 5. To retire the name after a full minor release as an alias, remove both
    the entry and re-export in a minor release and repeat the checks.
-   Keep historical review targets resolvable in `scripts/library/answers.mts`
+   Keep historical review targets resolvable in `scripts/index/answers.mts`
    without editing the queue or its proofs. Follow the [compatibility policy](USING.md#compatibility).
 
 ### Prepare a version

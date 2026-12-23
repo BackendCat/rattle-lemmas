@@ -15,9 +15,9 @@ import { ROOT } from '../../cli/paths.mts';
 import { setupLibrary } from '../../cli/setup/setup.mts';
 import { indexEcosystem } from '../index/index-ecosystem.mts';
 import { indexUpstream } from '../index/index-upstream.mts';
+import { checkedCards } from '../index/registry.mts';
 import { writeRenames } from '../release/public.mts';
 import { writeJson } from '../shared/json.mts';
-import { checkedCards } from './registry.mts';
 
 setupLibrary();
 writeRenames(ROOT);

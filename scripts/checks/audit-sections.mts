@@ -29,11 +29,11 @@ import { join } from 'node:path';
 import type { Upstream } from '../../cli/catalog/card.mts';
 import { CHECKOUT, ROOT, UPSTREAM } from '../../cli/paths.mts';
 import { mountSpecs } from '../../cli/setup/specs.mts';
+import { sectionAlias } from '../index/consumer-files.mts';
 import { indexUpstream, type Unprintable } from '../index/index-upstream.mts';
 import { type Report, runReport } from '../shared/antt.mts';
 import { writeJson } from '../shared/json.mts';
 import { auditConsumers, auditImports, sourceRoot } from './audit-consumers.mts';
-import { sectionAlias } from './consumer-files.mts';
 
 const SPECS = 'Rattle';
 const PROBE = 'signatureProbe';

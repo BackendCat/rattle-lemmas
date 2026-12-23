@@ -4,7 +4,7 @@
  *
  * @example
  * ```sh
- * npx tsx scripts/checks/ci.mts
+ * npx tsx scripts/release/ci.mts
  * ```
  * @module
  */
@@ -51,7 +51,7 @@ const { bindings } = await import('../index/build-index.mts');
 checkAliases(bindings, aliases);
 checkNames(bindings, (name) => search(plan(name)));
 
-const { checkPublic } = await import('../release/public.mts');
+const { checkPublic } = await import('./public.mts');
 checkPublic();
 run(process.execPath, [
   '--import',

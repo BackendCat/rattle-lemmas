@@ -16,8 +16,8 @@ import { join } from 'node:path';
 import { declarationOf, isFamily, Kind } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ROOT, readJson } from '../../cli/paths.mts';
+import { reviewedId } from '../index/answers.mts';
 import { readPromoted, readSnapshot } from '../index/index-ecosystem.mts';
-import { reviewedId } from '../library/answers.mts';
 import { FamilyStatus, type Queued } from './candidates.mts';
 import { countOutcomes, type Outcomes, type ReviewedFamily, ReviewKind } from './outcomes.mts';
 import {

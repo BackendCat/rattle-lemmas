@@ -3,7 +3,7 @@
  * and the redirects of renamed lemmas. The directory must not contain an earlier site.
  *
  * @example
- * npx tsx scripts/index/site.mts .cache/site
+ * npx tsx scripts/release/site.mts .cache/site
  * @module
  */
 

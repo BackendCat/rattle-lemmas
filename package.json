@@ -60,7 +60,7 @@
     "harvest": "tsx scripts/harvest/collect.mts",
     "promote": "tsx scripts/library/promote.mts",
     "regenerate": "tsx scripts/library/write-cards.mts && tsx scripts/index/build-index.mts && tsx scripts/release/public.mts && tsx scripts/harvest/numbers.mts --refresh",
-    "ci": "tsx scripts/harvest/check-queue.mts && npm run lint && tsc --noEmit && tsx scripts/checks/acceptance.mts",
+    "ci": "tsx scripts/harvest/check-queue.mts && npm run lint && tsc --noEmit && tsx scripts/release/acceptance.mts",
     "pack-test": "tsx scripts/release/pack-test.mts",
     "docs:diagrams": "tsx scripts/docs/diagrams.mts",
     "check:diagrams": "tsx scripts/docs/diagrams.mts --check"
