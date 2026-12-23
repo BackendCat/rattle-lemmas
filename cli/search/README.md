@@ -15,4 +15,5 @@ What the user's text means is decided earlier, in `../query/plan.mts`.
 After a change, run `npm test` and `npx tsx scripts/checks/eval.mts`. The
 second counts how often known goals find their lemma. Compare its numbers with
 [the published table](../../docs/MAINTAINING.md#evaluation). `npm run ci` fails
-when a share drops, and also when a better one is not published yet.
+when a lemma that the search found before is lost, and when the published table
+is out of date.
