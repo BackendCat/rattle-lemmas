@@ -51,13 +51,33 @@ in [Release criteria](docs/MAINTAINING.md#release-criteria).
 behind a row.
 
 `lint/` holds two Biome plugins, written in GritQL and loaded by `biome.json`.
-One wants braces around a body on its own line. The other wants a named constant
-where a string literal decides something.
+One wants braces around the body of every `if`, `else` and loop, except a
+`return`, `throw`, `break` or `continue` on a line of about 80 characters or
+less. The other wants a named constant where a string literal decides something.
 
 An object with named fields is an `interface`: the compiler and the editor show
 it by its name, and it cannot turn into a computation. Everything else is a
 `type`: unions, function types, intersections, aliases and types derived from a
 constant.
+
+The linter cannot check these habits:
+
+- A blank line marks a change of role: read the inputs, check them, do the work,
+  answer. A small function stays in one piece.
+- Neighbouring checks look alike: if one of them needs braces, all have them.
+- `let` stands right above the loop or `try` that changes it.
+- A comment above anything with a name is a `/** */`, so the editor shows it
+  where the name is used. That includes the fields of an interface or a schema.
+  `//` is for the next line inside a body.
+- A field with a comment is a paragraph of its own, with a blank line above the
+  comment and below the field. Fields without one stand together.
+- Results come in the order of the signature: a function that returns
+  `string | undefined` ends in `condition ? problem : undefined`.
+- `for...of` when the body acts, `map` or `filter` when a list becomes a list,
+  `reduce` rarely. The linter refuses `forEach`.
+- Write an AnTT symbol as itself, with its code point beside the constant:
+  `'→'; // U+2192`. Escape only a range or a symbol that is invisible or looks
+  like another one, and name it in a comment.
 
 A folder of `cli/` or `scripts/` imports only from the folders above it in
 `scripts/checks/layers.test.mts`. If a file needs something from below, move that
