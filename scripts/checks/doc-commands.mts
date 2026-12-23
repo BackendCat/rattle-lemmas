@@ -11,6 +11,9 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import type { ExitCode } from '../../cli/commands/options.mts';
 import { ToolName } from '../../cli/mcp/server.mts';
+import { QueryMode } from '../../cli/query/plan.mts';
+import type { SearchReply } from '../../cli/search/reply.mts';
+import { MatchLabel } from '../../cli/show/output.mts';
 import { shell } from '../../cli/show/shell.mts';
 import { STANDARD_MOUNTS } from './antt.mts';
 
@@ -45,7 +48,10 @@ export async function checkDocs(cwd: string, env: Record<string, string>, run: R
       requested += await checkRequests(command, requests, cwd, env);
     } else {
       const output = await run(command);
-      if (command.includes(' rattle-lemmas find ')) id = firstId(output);
+      if (command.includes(' rattle-lemmas find ')) {
+        requireFit(JSON.parse(await run(`${command} --json`)), command);
+        id = firstId(output);
+      }
       if (command.endsWith(' setup rattle')) {
         const settings = JSON.parse(output.slice(output.indexOf('{')));
         // Keep the copied module declared alongside the package example.
@@ -113,6 +119,17 @@ function mcpRequests(markdown: string): McpRequest[] {
   return [...requests].map(([, tool, input]) => ({ tool, input: JSON.parse(input) }));
 }
 
+/**
+ * A documented query has to be spelled right. A misspelled one still finds something: a part
+ * of the name, or lemmas about the words that are left.
+ */
+export function requireFit({ readAs, results, message }: SearchReply, query: string) {
+  const [first] = results;
+  assert.ok(first && !message, `${query} ${message}`);
+  if (readAs === QueryMode.GOAL) assert.notEqual(first.match, MatchLabel.USES, query);
+  if (readAs === QueryMode.NAME) assert.ok(query.includes(` ${first.name}`), query);
+}
+
 function firstId(output: string): string {
   const id = output.match(/^([^\s]+) {3}[^,]+,/m)?.[1];
   assert.ok(id, output);
@@ -140,11 +157,10 @@ async function checkRequests(
       const label = JSON.stringify(input);
       const response = await client.callTool({ name: tool, arguments: input });
       assert.ok(!response.isError && response.structuredContent, label);
-      const reply = response.structuredContent as { results?: unknown[]; id?: string };
       if (tool === ToolName.FIND) {
-        assert.ok(reply.results?.length, label);
+        requireFit(response.structuredContent as unknown as SearchReply, label);
       } else {
-        assert.equal(reply.id, input.id);
+        assert.equal((response.structuredContent as { id?: string }).id, input.id);
       }
       answered++;
     }
