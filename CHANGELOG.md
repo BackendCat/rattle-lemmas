@@ -20,11 +20,12 @@ below that break it have no aliases for the old names.
   last one shown, `equalMatchesNotShown` in the JSON.
 - A search without results says why and, where it can, suggests a command that
   has some.
-- Every public name of Rattle gets an answer. A name without a lemma in the index
-  is said to be exported, with its module.
+- Every public name of Rattle gets an answer. A name without a lemma in the
+  index is said to be exported, with its module.
 - A `notice` on a lemma says when its statement is shown as written inside its
   section, or why Rattle exports it and a standalone project cannot import it.
-- A private Rattle lemma in the results names the import or proof to use instead.
+- A private Rattle lemma in the results names the import or proof to use
+  instead.
 - An import that needs module parameters is marked, and `show` prints a complete
   file for it.
 - `--version`, and separate exit codes for nothing found (1), wrong input (2)
@@ -34,26 +35,66 @@ below that break it have no aliases for the old names.
 
 ### Changed
 
-- `find` prints text. Use `--json` for JSON.
-- `find` takes the query as plain words. The options `--statement`, `--names` and
-  `--name` are gone.
+- `find` prints text. Use `--json` for JSON, which is now always an object with
+  the lemmas in `results`. 0.1.0 printed an array when it found something.
+- `find` takes the query as plain words. The options `--statement`, `--names`
+  and `--name` are gone.
 - `setup` takes the path of the Rattle checkout as an argument instead of
   `RATTLE_UPSTREAM`, and `--generated <path>` replaces `RATTLE_CORE`.
 - The JSON has new field names and values: `kind` instead of `home`, `checked`
   instead of `status`, `imports` instead of `import`, `rattleCommit` instead of
-  `upstream`. The command line and the MCP server now return the same JSON.
+  `upstream`. `match` is `same`, `similar`, `name` or `uses`. The fields
+  `score`, `mount` and `also_proved_by` are gone. The command line and the MCP
+  server now return the same JSON.
+- A search without results exits with 1 instead of 0, and wrong input with 2
+  instead of 1.
 - The MCP tool `show_lemma` replaces `lemma` and `how_to_import`. `find_lemma`
   takes one `query` and an optional `as`.
-- An operator with a suffix, such as `<=±` or `\/₁`, is one word in an ASCII goal
-  too.
+- An operator with a suffix, such as `<=±` or `\/₁`, is one word in an ASCII
+  goal too.
 - Library ids are the full AnTT names: `rattle_lemmas.Slice.drop_take_swap`
   instead of `slice.drop_take_swap`.
+- 25 library lemmas have a new name or module. See [New names](#new-names).
 - A search by definitions lists lemmas that use all of them first. A qualified
   name such as `std.Option.get` also matches its re-exports.
 
 ### Removed
 
-- 16 library lemmas that a Rattle import or a short tactic proof covers. Search
-  for the private Rattle name to get the replacement.
+- 16 library lemmas that a Rattle import, a short tactic proof or another
+  library lemma covers. Search for the private Rattle name to get the
+  replacement.
 - The library modules `Bool`, `Bytes`, `Compare` and `Prelude`. What remains of
   `Prelude` is in the other modules.
+
+### New names
+
+The names are below `rattle_lemmas`. The statements are the same. An import of
+an old name has to be changed.
+
+| 0.1.0 | 0.1.1 |
+| --- | --- |
+| `Bits.fewer_zeros` | `Bits.mod-two-pow_of_le` |
+| `Elem.after_set` | `Elem.drop-suc-set` |
+| `Elem.alike` | `Elem.ext_get_or_zero` |
+| `Elem.at_dropped` | `Elem.get_elem?-drop` |
+| `Elem.at_map` | `Elem.get_elem?-map` |
+| `Elem.in_second` | `Elem.get_elem?-append_right` |
+| `Elem.last_of` | `Elem.get_elem?-append-last` |
+| `Elem.same_lists` | `Elem.ext_get_elem?_of_length` |
+| `Endian.joined_again` | `Endian.of_little_endian-little_endian` |
+| `List.extend_prefix` | `List.take-append-drop-take` |
+| `List.four_more` | `List.append-four` |
+| `List.from_the_end` | `List.nil-or-snoc` |
+| `List.front_of_front` | `List.take-take_of_le` |
+| `List.get_or_at` | `List.get_or-of-get_elem?` |
+| `List.win-take` | `List.take-drop-take` |
+| `Nat.shifted-back` | `Nat.div-mod-unique-scaled` |
+| `Prelude.drop-at` | `List.drop-at` |
+| `Prelude.drop-off` | `List.drop-off` |
+| `Prelude.encode_all_append` | `List.encode_all_append` |
+| `Prelude.get_map` | `List.get_elem?-of-map` |
+| `Prelude.le_replicate0` | `Endian.of_little_endian-zeros` |
+| `Prelude.le_zeros` | `Endian.of_little_endian-append-zeros` |
+| `Prelude.little_endian-length` | `Endian.little_endian-length` |
+| `Prelude.pop_split` | `List.eq-take-append-last` |
+| `Slice.take_add` | `Slice.take-append-take-drop` |
