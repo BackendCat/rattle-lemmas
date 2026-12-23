@@ -1,3 +1,9 @@
+/**
+ * Checks on scratch copies of the library that a renamed lemma keeps working for its users,
+ * and that the contract refuses an alias removed too early. `npm run ci` runs it.
+ * @module
+ */
+
 import assert from 'node:assert/strict';
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

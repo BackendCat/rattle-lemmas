@@ -1,3 +1,9 @@
+/**
+ * Checks the setup for the specs of the Rust standard library: the vendored files match the
+ * pinned Rattle, and a consumer project with the prepared specs compiles. `npm run ci` runs it.
+ * @module
+ */
+
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, realpathSync, symlinkSync, writeFileSync } from 'node:fs';

@@ -1,3 +1,9 @@
+/**
+ * Checks every source link that `show` prints against the pinned Rattle: the file, the line,
+ * the licence and, for a private lemma, the statement. `npm run ci` runs it.
+ * @module
+ */
+
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { realpathSync } from 'node:fs';
