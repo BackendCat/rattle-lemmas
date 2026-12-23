@@ -391,6 +391,14 @@ async function projectsTable() {
   await visit(page, "/projects/")
   const author = page.locator(byTestId(TEST_ID.AUTHOR_ROW)).first()
   const closed = await rows.count()
+  const listed =
+    closed + (await page.locator(byTestId(TEST_ID.AUTHOR_ROW)).count())
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 900 })
+    checks[`main: a closed group hides its repositories at ${width}`] =
+      (await page.locator("tbody tr:visible").count()) === listed
+  }
+  await page.setViewportSize({ width: WIDTHS[0], height: 900 })
   await author.getByRole("button").click()
   await page.waitForURL("**/projects/?open=*", TIMEOUT)
   const opened = await rows.count()

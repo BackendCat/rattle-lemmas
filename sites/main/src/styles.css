@@ -260,10 +260,11 @@
 }
 
 /* A repository of a closed group. It stays in the page, and without a script,
-   which could open the group, it shows. */
+   which could open the group, it shows. The rows are flex boxes on a narrow
+   screen, and that must not bring it back. */
 @utility folded-row {
   @media (scripting: enabled) {
-    display: none;
+    display: none !important;
   }
 }
 
