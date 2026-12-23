@@ -34,7 +34,11 @@ import { type Guide, installedShow } from '../show/show.mts';
 export const ToolName = { FIND: 'find_lemma', SHOW: 'show_lemma' } as const;
 export type ToolName = (typeof ToolName)[keyof typeof ToolName];
 
-export const TOOLS: Tool[] = [
+interface LemmaTool extends Tool {
+  name: ToolName;
+}
+
+export const TOOLS: LemmaTool[] = [
   {
     name: ToolName.FIND,
     description:
@@ -119,26 +123,21 @@ function createToolCalls(cards: Lemma[]) {
     return guide ? answer(guide) : failure(unknownId(id, search));
   }
 
+  const handlers: Record<ToolName, (args: Arguments) => CallToolResult> = {
+    [ToolName.FIND]: findLemma,
+    [ToolName.SHOW]: showLemma,
+  };
+
   return (name: string, args: Arguments): CallToolResult => {
-    const extra = unknownArgument(name, args);
+    const tool = TOOLS.find((known) => known.name === name);
+    if (!tool) return failure(`Unknown tool ${name}.`);
+
+    const accepted = tool.inputSchema.properties ?? {};
+    const extra = Object.keys(args).find((key) => !Object.hasOwn(accepted, key));
     if (extra) return failure(`Unknown option --${extra}.`);
 
-    switch (name) {
-      case ToolName.FIND:
-        return findLemma(args);
-      case ToolName.SHOW:
-        return showLemma(args);
-      default:
-        return failure(`Unknown tool ${name}.`);
-    }
+    return handlers[tool.name](args);
   };
-}
-
-function unknownArgument(name: string, args: Arguments): string | undefined {
-  const tool = TOOLS.find((known) => known.name === name);
-  if (!tool) return undefined;
-  const accepted = tool.inputSchema.properties ?? {};
-  return Object.keys(args).find((key) => !Object.hasOwn(accepted, key));
 }
 
 function answer(reply: SearchReply | Guide): CallToolResult {
