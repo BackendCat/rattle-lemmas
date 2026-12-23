@@ -37,7 +37,9 @@ function familyCard(snapshot: Snapshot, byLocation: Map<string, Upstream>): Fami
   if (!expected) return { ...family, kind: Kind.LINK_ONLY };
 
   const target = byLocation.get(`${expected.path}:${expected.line}`);
-  if (target?.name !== expected.name) throw new Error(`Missing reviewed target for ${row.id}`);
+  if (target?.name !== expected.name) {
+    throw new Error(`Missing reviewed target for ${row.id}`);
+  }
   return { ...family, area: target.area, declaration: target.id, kind: target.kind };
 }
 
@@ -50,7 +52,9 @@ export function addEvidence(cards: Upstream[], families: Family[]) {
     const target = byId.get(family.declaration)!;
     for (const source of family.sources) {
       const isKnown = target.sources.some((known) => isSameLocation(known, source));
-      if (!isKnown) target.sources.push(source);
+      if (!isKnown) {
+        target.sources.push(source);
+      }
     }
     target.alsoProvedBy = ownerCount(target.sources);
   }
@@ -70,8 +74,14 @@ export function areaOf(names: string[]): string {
   if (names.some((name) => name.startsWith('native.List.') || name.startsWith('std.List.'))) {
     return 'List';
   }
-  if (names.some((name) => name.includes('.bit_') || name.endsWith('.test_bit'))) return 'Bits';
-  if (names.some((name) => name.startsWith('Prim.Native.Nat.'))) return 'Nat';
-  if (names.some((name) => name.startsWith('std.Bool.'))) return 'Bool';
+  if (names.some((name) => name.includes('.bit_') || name.endsWith('.test_bit'))) {
+    return 'Bits';
+  }
+  if (names.some((name) => name.startsWith('Prim.Native.Nat.'))) {
+    return 'Nat';
+  }
+  if (names.some((name) => name.startsWith('std.Bool.'))) {
+    return 'Bool';
+  }
   return 'Other';
 }

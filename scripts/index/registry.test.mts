@@ -26,11 +26,13 @@ test('private Rattle helpers cite the pinned declaration and its exact signature
     for (const name of names) {
       const local = heads.find((head) => head.name === name && !head.exported);
       assert.ok(local, name);
+
       const source = author(lines[local.line - 2]?.trim());
       assert.ok(source, `Missing attribution for ${name}`);
       assert.equal(source.repo, RATTLE_REPOSITORY);
       assert.equal(source.commit, UPSTREAM);
       assert.equal(source.licence, Licence.APACHE);
+
       const original = cards.find(
         (card) =>
           isUpstream(card) &&
@@ -97,6 +99,7 @@ test('the report gate checks assumptions, holes and kernel checks in dependencie
     modules: [dependency],
     declared: { dependency: ['fact'] },
   };
+
   assert.deepEqual(requireAccepted(report), report.declared);
   assert.throws(() => requireAccepted({ ...report, verdict: 'refused' }));
   assert.throws(() =>
@@ -124,7 +127,9 @@ test('every Apache author and copied upstream proof has its pinned repository NO
     // A reviewed repository may have no root NOTICE.
     if (texts === null) continue;
     assert.ok(texts.length > 0 && texts.every((text) => text.trim()), `Empty notice for ${pin}`);
-    if (!texts.every((text) => notice.includes(text))) missing.push(pin);
+    if (!texts.every((text) => notice.includes(text))) {
+      missing.push(pin);
+    }
   }
   assert.deepEqual(missing, [], `Missing source NOTICE for ${missing.join(', ')}`);
 });
@@ -139,14 +144,19 @@ function apachePins(): Set<string> {
       if (!/^\s*--\s*Author:/.test(line)) continue;
       const source = author(line.trim());
       assert.ok(source, `${file}: invalid author line ${line}`);
-      if (source.licence === Licence.APACHE) pins.add(`${source.repo}@${source.commit}`);
+      if (source.licence === Licence.APACHE) {
+        pins.add(`${source.repo}@${source.commit}`);
+      }
     }
   }
 
   // Some upstream copies are attributed in file headers and registry cards.
   for (const card of registry) {
     const [source] = card.sources;
-    if (source.licence === Licence.APACHE) pins.add(`${source.repo}@${source.commit}`);
+    if (source.licence === Licence.APACHE) {
+      pins.add(`${source.repo}@${source.commit}`);
+    }
   }
+
   return pins;
 }

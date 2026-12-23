@@ -120,12 +120,17 @@ function reportModules(
     const report: CompilerReport = JSON.parse(reported.stdout);
     assert.ok(!report.cache_write_failure, `Incomplete compiler cache for ${name}`);
     for (const module of report.modules) {
-      if (module.file) owners.set(realpathSync(module.file), module.name);
+      if (module.file) {
+        owners.set(realpathSync(module.file), module.name);
+      }
       const isOwn = module.name === name || module.name.startsWith(`${name}.`);
-      if (isOwn) modules.set(module.name, module);
+      if (isOwn) {
+        modules.set(module.name, module);
+      }
     }
     assert.ok(modules.has(name), name);
   }
+
   return { modules, owners };
 }
 
@@ -161,6 +166,7 @@ function readBindings(
       assert.equal(verdict, 'rejected:user', `Missing exports for ${name}`);
     }
   }
+
   return bindings;
 }
 
@@ -242,8 +248,11 @@ export function usedNames(
   for (const [module, listed] of byModule) {
     const file = sourceFile(compiler, module);
     const names = statementReferences(context, file, listed, readTokens(compiler, module));
-    for (const [id, uses] of names) references.set(id, uses);
+    for (const [id, uses] of names) {
+      references.set(id, uses);
+    }
   }
+
   return references;
 }
 
@@ -257,16 +266,20 @@ export function checkIndex(
   const cards = readIndex();
   const show = createShow(cards);
   const declarations = cards.filter((card) => isUpstream(card) || card.kind === Kind.RATTLE_LEMMAS);
+
   let passed = 0;
   let resolved = 0;
-
   for (const card of declarations) {
     const guide = show(card.id)!;
     const origin = `${card.module}.${card.name}`;
     const isExported = origins.has(origin);
     const isRefused = !card.imports && card.notice !== undefined;
-    if (isRefused) assert.ok(isExported, card.id);
-    if (isExported && !card.imports && !isRefused) requireShadowingSite(compiler, card);
+    if (isRefused) {
+      assert.ok(isExported, card.id);
+    }
+    if (isExported && !card.imports && !isRefused) {
+      requireShadowingSite(compiler, card);
+    }
 
     const isVisible = isExported && card.imports !== undefined;
     const publicKind = card.kind === Kind.RATTLE_LEMMAS ? card.kind : Kind.RATTLE;
@@ -359,7 +372,9 @@ function isRattleName(path: string): boolean {
  */
 export function checkAliases(bindings: Map<string, string>, aliases: Record<string, string>) {
   const origins = new Map<string, string>();
-  for (const [name, target] of bindings) origins.set(plainName(name), plainName(target));
+  for (const [name, target] of bindings) {
+    origins.set(plainName(name), plainName(target));
+  }
   assert.equal(origins.get(`${PRELUDE}length`), 'native.List.length');
 
   const cards = readIndex().flatMap((card) => [card, ...applicationsOf(card)]);

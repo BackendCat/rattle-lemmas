@@ -92,6 +92,7 @@ export function statementReferences(
     }
     expected.set(card.id, [...names].sort());
   }
+
   return expected;
 }
 
@@ -140,6 +141,7 @@ function referenceKey(context: ReferenceContext, module: string, site: Token): s
     assert.equal(known, definition, `Ambiguous definition ${key}`);
     context.sites.set(key, definition);
   }
+
   return key;
 }
 

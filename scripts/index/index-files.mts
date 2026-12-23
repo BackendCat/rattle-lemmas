@@ -91,7 +91,9 @@ export function writeIndex(
     const references = usedNames(compiler, lemmas);
     for (const card of lemmas) {
       const uses = references.get(card.id);
-      if (uses) card.uses = uses;
+      if (uses) {
+        card.uses = uses;
+      }
     }
     const reexports = { ...inventory.reexports, ...compilerAliases(bindings) };
 
@@ -146,7 +148,9 @@ function markChecked(declarations: Upstream[], answers: Answer[]) {
   const checked = answers.filter((answer) => answer.checked);
   const exercised = new Set(checked.flatMap((answer) => answer.imports));
   for (const card of declarations) {
-    if (card.kind === Kind.RATTLE && exercised.has(card.imports[0])) card.checked = true;
+    if (card.kind === Kind.RATTLE && exercised.has(card.imports[0])) {
+      card.checked = true;
+    }
   }
 }
 
@@ -171,7 +175,9 @@ export function writeAreas(directory: string, areas: Area[]) {
 
   const manifest = Object.fromEntries(areas.map(([area, cards]) => [area, cards.length]));
   for (const old of previous) {
-    if (Object.hasOwn(manifest, old)) continue;
+    if (Object.hasOwn(manifest, old)) {
+      continue;
+    }
     if (!/^[A-Za-z][\w.-]*$/.test(old) || ['areas', 'counts', 'names', 'projects'].includes(old)) {
       throw new Error(`Invalid old area ${old}`);
     }
@@ -244,6 +250,7 @@ function markdown(areas: Area[]): string {
     }
     lines.push('');
   }
+
   return lines.join('\n');
 }
 

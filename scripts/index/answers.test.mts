@@ -24,6 +24,7 @@ test('a tactic replays the goal with the recorded definitions and no library imp
   const text = scratchModule(card);
   assert.ok(text.endsWith(` = ${card.proof}\n`));
   assert.equal(card.target, undefined);
+
   const recipe = row.answer!;
   for (const change of [
     { imports: ['from rattle_lemmas.List use take_add', ...recipe.imports] },
@@ -46,6 +47,7 @@ test('one-step applications require the exact public target, import and proof', 
     assert.ok(declaration?.imports);
     const saved = applicationsOf(declaration).find((goal) => goal.fingerprint === row.fingerprint);
     assert.deepEqual(card, saved);
+
     const recipe = row.answer!;
     for (const change of [
       { target: 'missing' },

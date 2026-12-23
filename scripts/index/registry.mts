@@ -75,7 +75,9 @@ export function checkedCards(declarations: Upstream[], families: Family[], cwd =
     const source = stripComments(text);
     const file = { area, module, lines: text.split('\n'), code: source.split('\n') };
     for (const head of readHeads(source)) {
-      if (!head.exported) continue;
+      if (!head.exported) {
+        continue;
+      }
       if (!declared[module]?.includes(head.name)) {
         throw new Error(`Missing declaration for ${module}.${head.name}`);
       }
@@ -163,7 +165,9 @@ function familyOf(name: string, original: Upstream | undefined, families: Family
 function sourcesOf(family: Family, original: Upstream | undefined, comment: string): Source[] {
   const source = original ? upstreamSource(original) : author(comment);
   if (!source) {
-    if (family.witness !== null) throw new Error(`Missing attribution for ${family.id}`);
+    if (family.witness !== null) {
+      throw new Error(`Missing attribution for ${family.id}`);
+    }
     return family.sources;
   }
   return [source, ...family.sources.filter((other) => !isDeepStrictEqual(other, source))];
@@ -191,7 +195,9 @@ export function linkFamilies(families: Family[], cards: Registry[]) {
   const byFamily = new Map(cards.map((card) => [card.family, card]));
   for (const family of families) {
     const card = byFamily.get(family.id);
-    if (card) family.library = card.id;
+    if (card) {
+      family.library = card.id;
+    }
   }
   linkPromotions(families, cards);
 }
@@ -214,7 +220,9 @@ export function linkPromotions(families: Family[], cards: Registry[]) {
       continue;
     }
     const card = promoted.get(family.fingerprint);
-    if (!card) continue;
+    if (!card) {
+      continue;
+    }
     if (!isDeepStrictEqual(new Set(family.names), new Set(card.names))) {
       throw new Error(`Changed definitions for ${family.id}`);
     }
@@ -223,7 +231,9 @@ export function linkPromotions(families: Family[], cards: Registry[]) {
 }
 
 export function verifyCard(stored: Registry, actual: Registry) {
-  if (stored.checked !== true) throw new Error(`Registry card not accepted: ${actual.id}`);
+  if (stored.checked !== true) {
+    throw new Error(`Registry card not accepted: ${actual.id}`);
+  }
   if (!isDeepStrictEqual(stored, actual)) {
     throw new Error(`Stale registry card: ${actual.id}. Run npm run regenerate`);
   }

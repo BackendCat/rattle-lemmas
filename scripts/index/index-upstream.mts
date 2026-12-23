@@ -129,7 +129,9 @@ export function indexUpstream(unprintable = readUnprintable()): Inventory {
         declaration.moduleParameters = parameters;
         declaration.importFile = importFile(declaration, parameters);
       }
-      if (parameters || sections.length > 0) parameterized.add(declaration);
+      if (parameters || sections.length > 0) {
+        parameterized.add(declaration);
+      }
       if (sections.some(({ notation }) => notation.length > 0)) {
         sectioned.set(declaration, sections);
       }
@@ -187,6 +189,7 @@ function readModules() {
       isRoot,
     });
   }
+
   return { files, projects: [...projects.values()] };
 }
 
@@ -219,6 +222,7 @@ function readProject(directory: string): Project {
   for (const [name, path] of Object.entries(project.mounts ?? {})) {
     mounts[name] = posix.join(directory, path);
   }
+
   return { ...project, mounts };
 }
 
@@ -227,7 +231,9 @@ function licenceOf(sourcePath: string, text: string, reviewed: ReviewedLicences)
   if (!sourcePath.includes('/third_party/')) {
     return /^-- SPDX-License-Identifier: (.+)$/m.exec(text)?.[1] ?? null;
   }
-  if (reviewed.upstream !== UPSTREAM) return null;
+  if (reviewed.upstream !== UPSTREAM) {
+    return null;
+  }
   return reviewed.files[sourcePath] ?? null;
 }
 
@@ -249,13 +255,16 @@ function publicImports(files: Module[]) {
       seen.add(key);
 
       const path = paths.get(route.module);
-      if (path) return publicImport(byName.get(route.module)!, { module: path, name: route.name });
+      if (path) {
+        return publicImport(byName.get(route.module)!, { module: path, name: route.name });
+      }
 
       routes.push(...(exports.get(key) ?? []));
       for (const module of wildcards.get(route.module) ?? []) {
         routes.push({ module, name: route.name });
       }
     }
+
     return;
   }
 
@@ -295,6 +304,7 @@ function reexportsOf(files: Module[], byName: Map<string, Module>) {
       }
     }
   }
+
   return { exports, wildcards };
 }
 
@@ -302,7 +312,9 @@ function reexportsOf(files: Module[], byName: Map<string, Module>) {
 function publicPaths(files: Module[], byName: Map<string, Module>): Map<string, string> {
   const paths = new Map<string, string>();
   for (const file of files) {
-    if (file.isRoot && !file.path.includes('/proofs/')) paths.set(file.name, file.name);
+    if (file.isRoot && !file.path.includes('/proofs/')) {
+      paths.set(file.name, file.name);
+    }
   }
 
   // Prefer the defining module when it is public, even if a shorter alias
@@ -311,7 +323,9 @@ function publicPaths(files: Module[], byName: Map<string, Module>): Map<string, 
     const file = byName.get(name)!;
     for (const [, child] of file.source.matchAll(/^pub mod (\S+)/gm)) {
       const target = `${name}.${child}`;
-      if (byName.has(target)) paths.set(target, target);
+      if (byName.has(target)) {
+        paths.set(target, target);
+      }
     }
   }
 
@@ -321,9 +335,12 @@ function publicPaths(files: Module[], byName: Map<string, Module>): Map<string, 
     if (!file) continue;
     for (const [, keyword, target, alias] of file.source.matchAll(childOrAlias)) {
       const child = keyword === 'mod' ? `${name}.${target}` : target;
-      if (!paths.has(child)) paths.set(child, `${path}.${alias ?? target.split('.').at(-1)}`);
+      if (!paths.has(child)) {
+        paths.set(child, `${path}.${alias ?? target.split('.').at(-1)}`);
+      }
     }
   }
+
   return paths;
 }
 
@@ -338,7 +355,9 @@ function aliasTable(
       if (!name || /\s/.test(name)) continue;
       aliases[`${module}.${name}`] = origin;
       const path = paths.get(module);
-      if (path) aliases[`${path}.${name}`] = origin;
+      if (path) {
+        aliases[`${path}.${name}`] = origin;
+      }
     }
   }
 
@@ -346,9 +365,12 @@ function aliasTable(
     const file = byName.get(module);
     if (!file || module === path) continue;
     for (const name of definitions(file.source, module).values()) {
-      if (name.startsWith(`${module}.`)) aliases[path + name.slice(module.length)] = name;
+      if (name.startsWith(`${module}.`)) {
+        aliases[path + name.slice(module.length)] = name;
+      }
     }
   }
+
   return aliases;
 }
 

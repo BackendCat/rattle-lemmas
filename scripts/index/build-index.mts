@@ -18,7 +18,9 @@ import { addExamples, writeIndex } from './index-files.mts';
 import { indexUpstream } from './index-upstream.mts';
 import { indexRegistry, linkFamilies } from './registry.mts';
 
-if (import.meta.main) buildIndex();
+if (import.meta.main) {
+  buildIndex();
+}
 
 /**
  * Each step that returns something leaves its input alone, and each step that adds to the

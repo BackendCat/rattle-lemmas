@@ -32,9 +32,12 @@ export function writeCounts() {
   const imports = counts.rattleImports.toLocaleString('en');
   const lemmas = `${imports} lemmas to import from Rattle, ${counts.libraryLemmas} in this library`;
   const summary = `${lemmas} and ${counts.checkedExamples} checked example proofs.`;
+
   const path = join(ROOT, 'README.md');
   const text = readFileSync(path, 'utf8');
   const updated = text.replace(/^.* lemmas to import from Rattle, .*$/m, summary);
   if (!updated.includes(summary)) throw new Error('Missing README counts');
-  if (updated !== text) writeFileSync(path, updated);
+  if (updated !== text) {
+    writeFileSync(path, updated);
+  }
 }

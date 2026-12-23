@@ -65,7 +65,9 @@ export function aliasFile(card: Upstream, sections: Section[], name: string): st
   const opened = source.match(/^open .*(?:\n[ \t]+.+)*/gm) ?? [];
   const notation = [...opened, ...sections.flatMap((section) => section.notation)];
   const words = withNamespaces(tokens([moduleParameters, card.statement, ...notation].join(' ')));
-  for (const word of card.statement.split(/[\s(){}:,]+/)) words.add(word);
+  for (const word of card.statement.split(/[\s(){}:,]+/)) {
+    words.add(word);
+  }
 
   const isNeeded = (name: string) => isWritten(name, words) || isImplied(name, words);
   const toPublic = (module: string) => publicSupport(module, route);
@@ -121,7 +123,9 @@ function fromLines(
   for (const [, module, imported] of source.matchAll(imports)) {
     const entries = imported.split(',').map((entry) => entry.trim());
     const needed = entries.filter((entry) => isNeeded(publicName(entry)));
-    if (needed.length > 0) lines.push(`from ${toPublic(module)} use ${needed.join(', ')}`);
+    if (needed.length > 0) {
+      lines.push(`from ${toPublic(module)} use ${needed.join(', ')}`);
+    }
   }
   return lines;
 }
@@ -141,7 +145,9 @@ function publicSupport(module: string, route: string): string {
   if (/^native\.(Int|Rat)\.(?!Frac$|Dec$)/.test(module)) {
     return module.split('.').slice(0, 2).join('.');
   }
-  if (module.startsWith('std.WellFounded.')) return 'std.WellFounded';
+  if (module.startsWith('std.WellFounded.')) {
+    return 'std.WellFounded';
+  }
   return publicModule(module, route);
 }
 
@@ -160,6 +166,7 @@ function useLines(source: string, words: Set<string>): string[] {
     const rename = alias ?? (module === 'std.List.Membership' ? 'Membership' : undefined);
     lines.push(`use ${target}${args}${rename ? ` as ${rename}` : ''}`);
   }
+
   return lines;
 }
 
@@ -180,13 +187,16 @@ function siblingNames(card: Upstream, source: string): string[] {
   for (const [, name] of topLevel.matchAll(
     /^[ \t]*(?:(?:abbrev|unfoldable|opaque|instance) )*pub (?:data |record )?(\S+)\s*[:{(]/gm,
   )) {
-    if (name !== card.name) names.push(name);
+    if (name !== card.name) {
+      names.push(name);
+    }
   }
   for (const [data] of source.matchAll(/^pub data .*(?:\n[ \t]+.+)*/gm)) {
     for (const [, constructors] of data.matchAll(/^[ \t]+([^:\n]+) :/gm)) {
       names.push(...constructors.split(/\s+/));
     }
   }
+
   return names;
 }
 
@@ -201,7 +211,9 @@ function fixityLines(source: string, opened: string[]): string[] {
   for (const line of source.match(/^infix[lr]? .+/gm) ?? []) {
     const [keyword, precedence, ...operators] = line.split(' ');
     const used = operators.filter((operator) => opened.some((open) => open.includes(operator)));
-    if (used.length > 0) lines.push([keyword, precedence, ...used].join(' '));
+    if (used.length > 0) {
+      lines.push([keyword, precedence, ...used].join(' '));
+    }
   }
   return lines;
 }

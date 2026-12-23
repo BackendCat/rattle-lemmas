@@ -70,7 +70,9 @@ export function checkedAnswers(
   const local = new Map<string, string>();
   for (const card of cards) {
     const name = `Q${card.fingerprint}`;
-    if (standalone.has(name) || local.has(name)) throw new Error(`Duplicate answer ${card.name}`);
+    if (standalone.has(name) || local.has(name)) {
+      throw new Error(`Duplicate answer ${card.name}`);
+    }
     const modules = card.kind === Kind.RATTLE_LEMMAS ? local : standalone;
     modules.set(name, scratchModule(card));
   }
@@ -104,7 +106,9 @@ export function answerCard(row: Queued, targets: Map<string, Target>): Answer {
   const goal = target ? imports.slice(0, -1) : imports;
   const mount = upstreamMounts(goal);
   const fact = signature(statement, definitions(goal.join('\n')));
-  if (fingerprint !== fact.fingerprint) throw new Error(`Changed goal or definitions for ${name}`);
+  if (fingerprint !== fact.fingerprint) {
+    throw new Error(`Changed goal or definitions for ${name}`);
+  }
 
   const card = {
     id:
@@ -135,7 +139,9 @@ export function answerCard(row: Queued, targets: Map<string, Target>): Answer {
   // The two proofs by append_inj are written out above and use no library lemma.
   if (target !== SAME_PARTS) {
     const expectedKind = isLibrary ? Kind.RATTLE_LEMMAS : Kind.RATTLE;
-    if (lemma.kind !== expectedKind || !isApplication(current, lemma)) throw invalidAnswer(name);
+    if (lemma.kind !== expectedKind || !isApplication(current, lemma)) {
+      throw invalidAnswer(name);
+    }
   }
 
   return {
@@ -174,6 +180,7 @@ function upstreamMounts(imports: string[]): Record<string, string> {
       throw new Error(`Unexpected goal import: ${line}`);
     }
   }
+
   return mount;
 }
 
@@ -194,6 +201,7 @@ function currentRecipe(recipe: Recipe, lemma: PublicTarget): Recipe {
     if (!current) throw new Error(`Missing current proof for ${name}`);
     return { ...recipe, imports: [...goal, ...LENGTH_BRIDGE, ...lemma.imports], proof: current };
   }
+
   return {
     ...recipe,
     imports: [...goal, ...lemma.imports],
@@ -224,7 +232,9 @@ function replacementCard(id: string, recipe: Recipe, targets: Map<string, Target
   const { statement, alsoProvedBy, area, rattle } = original;
   const { name, proof, parameters, imports, target } = recipe;
   const fact = signature(statement, definitions(imports.join('\n')));
-  if (original.fingerprint !== fact.fingerprint) throw new Error(`Changed definitions for ${id}`);
+  if (original.fingerprint !== fact.fingerprint) {
+    throw new Error(`Changed definitions for ${id}`);
+  }
 
   const card = {
     ...fact,
