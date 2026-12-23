@@ -126,9 +126,14 @@ function promiseTable(directory: string): string {
 
 function qualityTable(measurements: Measurement[]): string {
   const rows = measurements.map(
-    ({ label, first, five, total }) => `| ${label} | ${first}/${total} | ${five}/${total} |`,
+    ({ label, first, five, total, sharing }) =>
+      `| ${label} | ${first}/${total} | ${five}/${total} | ${sharing || ''} |`,
   );
-  return ['| Queries | First | Top five |', '| --- | ---: | ---: |', ...rows].join('\n');
+  return [
+    '| Queries | First | Top five | Lemmas that share a query |',
+    '| --- | ---: | ---: | ---: |',
+    ...rows,
+  ].join('\n');
 }
 
 /** Compares shares, not counts, because the number of queries grows with the index. */

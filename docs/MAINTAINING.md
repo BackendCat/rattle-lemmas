@@ -538,29 +538,39 @@ on any set of queries.
 
 Acceptance also searches for each importable lemma and tactic by its
 conclusion, with fresh parameter names, with the supported ASCII spellings,
-as a context and goal, and as a declaration with a hole. A hit must return
-the target id. The run groups misses by input handling, lack of a match,
+as a context and goal, and as a declaration with a hole. In the last two
+forms a hit must return the target id.
+
+The first three forms leave out the premises, so several lemmas can ask the
+same query: `neg (neg a) ≡ a` holds for integers, reals and any ring.
+Conclusions that differ only in parameter names count as one query. The first
+result is right if it is any lemma with that query. The top five must
+contain the lemma itself or consist only of lemmas with its query, so
+this count can be lower than the first. The last column says how many lemmas
+share their query with another one.
+
+The run groups misses by input handling, lack of a match,
 variable goals and equalities between variables, other conclusions shared
 by more than five importable ids, and other ranking losses.
 The checker sample in cli/query/plan.test.mts uses four excerpts from the
 pinned checker (type mismatch, two unsolved terms and a displayed meta)
 and three arithmetic goals with _, ? and ?0.
 
-| Queries | First | Top five |
-| --- | ---: | ---: |
-| Original statements, separate targets | 88/122 | 117/122 |
-| Original statements, grouped imports | 89/122 | 117/122 |
-| Original definitions and fingerprint only | 0/1 | 0/1 |
-| Second owner, Unicode | 68/89 | 87/89 |
-| Second owner, ASCII | 68/89 | 87/89 |
-| Second owner with different text | 54/71 | 71/71 |
-| Replay of reviewed examples and promotions, supplying lemma | 219/229 | 229/229 |
-| Replay, exact goal selected | 212/229 | 222/229 |
-| Conclusion | 3039/4328 | 3911/4328 |
-| Fresh variables | 3068/4328 | 3923/4328 |
-| ASCII conclusion | 2935/4328 | 3810/4328 |
-| Goal display | 3905/4328 | 4325/4328 |
-| Declaration | 4015/4328 | 4328/4328 |
+| Queries | First | Top five | Lemmas that share a query |
+| --- | ---: | ---: | ---: |
+| Original statements, separate targets | 88/122 | 117/122 |  |
+| Original statements, grouped imports | 89/122 | 117/122 |  |
+| Original definitions and fingerprint only | 0/1 | 0/1 |  |
+| Second owner, Unicode | 68/89 | 87/89 |  |
+| Second owner, ASCII | 68/89 | 87/89 |  |
+| Second owner with different text | 54/71 | 71/71 |  |
+| Replay of reviewed examples and promotions, supplying lemma | 219/229 | 229/229 |  |
+| Replay, exact goal selected | 212/229 | 222/229 |  |
+| Conclusion | 4106/4328 | 4028/4328 | 1694 |
+| Fresh variables | 4148/4328 | 4049/4328 | 1694 |
+| ASCII conclusion | 3956/4328 | 3910/4328 | 1694 |
+| Goal display | 3905/4328 | 4325/4328 |  |
+| Declaration | 4015/4328 | 4328/4328 |  |
 
 ## Releasing rattle-lemmas
 

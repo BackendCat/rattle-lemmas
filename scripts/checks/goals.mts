@@ -1,6 +1,7 @@
 /**
  * Pastes the statement of every importable lemma into the search, in the forms in which users
- * copy a goal, and counts how often the lemma itself comes back.
+ * copy a goal, and counts how often the search answers with it. Bare conclusions that differ
+ * only in parameter names are one query, and the lemmas that share it answer for each other.
  * @module
  */
 
@@ -9,9 +10,9 @@ import { ARROW, depthChange, NormalForm, normalize, tokens } from '../../cli/cat
 import { searchError } from '../../cli/query/plan.mts';
 import { transliterate } from '../../cli/query/spelling.mts';
 import { createSearch, installedPlanner } from '../../cli/search/search.mts';
-import { type Measurement, measure, rankOf } from './ranks.mts';
+import { isInTopFive, type LemmaQuery, type Measurement, measureShared } from './ranks.mts';
 
-/** One statement in each form, by the keys of `FORMS`. */
+/** One statement in each form, by the `key` of `FORMS`. */
 interface PastedForms {
   goal: string;
   fresh: string;
@@ -20,13 +21,21 @@ interface PastedForms {
   declaration: string;
 }
 
-const FORMS = [
-  ['goal', 'Conclusion'],
-  ['fresh', 'Fresh variables'],
-  ['ascii', 'ASCII conclusion'],
-  ['display', 'Goal display'],
-  ['declaration', 'Declaration'],
-] as const;
+interface Form {
+  key: keyof PastedForms;
+  label: string;
+
+  /** Without the premises, lemmas about different types can look the same. */
+  isBareConclusion: boolean;
+}
+
+const FORMS: readonly Form[] = [
+  { key: 'goal', label: 'Conclusion', isBareConclusion: true },
+  { key: 'fresh', label: 'Fresh variables', isBareConclusion: true },
+  { key: 'ascii', label: 'ASCII conclusion', isBareConclusion: true },
+  { key: 'display', label: 'Goal display', isBareConclusion: false },
+  { key: 'declaration', label: 'Declaration', isBareConclusion: false },
+];
 
 /** Why a lemma did not come back. */
 const Cause = {
@@ -54,38 +63,40 @@ export function pastedGoals(): Measurement[] {
       const forms = pastedForms(statement);
       return { id, forms, conclusion: numberVariables(forms.fresh) };
     });
-  const owners = new Map<string, number>();
-  for (const { conclusion } of goals) {
-    owners.set(conclusion, (owners.get(conclusion) ?? 0) + 1);
+  const owners = new Map<string, Set<string>>();
+  for (const { id, conclusion } of goals) {
+    owners.set(conclusion, (owners.get(conclusion) ?? new Set()).add(id));
   }
 
-  return FORMS.map(([form, label]) => {
+  return FORMS.map(({ key, label, isBareConclusion }) => {
     const misses = new Map<Cause, number>();
-    const ranks = goals.map(({ id, forms, conclusion }) => {
-      const text = forms[form];
+    const queries = goals.map(({ id, forms, conclusion }): LemmaQuery => {
+      const text = forms[key];
       const query = plan(text);
       const isTooLong = Boolean(searchError(text));
-      const hits = isTooLong ? [] : search(query).results;
-      const rank = rankOf(hits, (hit) => hit.id === id);
-      if (rank > 0) return rank;
+      const answers = isTooLong ? [] : search(query).results.map((hit) => hit.id);
+      const conclusionOwners = owners.get(conclusion) ?? new Set([id]);
+      const sharers = isBareConclusion ? conclusionOwners : new Set([id]);
+      const lemmaQuery = { id, sharers, answers };
+      if (isInTopFive(lemmaQuery)) return lemmaQuery;
 
       const isVariable = /^\$\d+( \u2261 \$\d+)?$/.test(conclusion);
-      const isShared = (owners.get(conclusion) ?? 0) > MAX_SHARED;
       const cause =
         [
           isTooLong && Cause.INPUT_LIMIT,
           !query.statement && Cause.INTERPRETATION,
           isVariable && Cause.VARIABLE,
-          isShared && Cause.SHARED,
-          hits.length > 0 && Cause.RANKING,
+          conclusionOwners.size > MAX_SHARED && Cause.SHARED,
+          answers.length > 0 && Cause.RANKING,
         ].find((reached) => reached !== false) ?? Cause.NO_MATCH;
       misses.set(cause, (misses.get(cause) ?? 0) + 1);
-      return rank;
+      return lemmaQuery;
     });
 
-    const found = ranks.filter((rank) => rank > 0).length;
-    console.log(`${label} ${found} of ${goals.length} Misses`, Object.fromEntries(misses));
-    return measure(label, ranks);
+    const measurement = measureShared(label, queries);
+    const { five, total } = measurement;
+    console.log(`${label} ${five} of ${total} Misses`, Object.fromEntries(misses));
+    return measurement;
   });
 }
 

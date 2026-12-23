@@ -9,6 +9,20 @@ export interface Measurement {
   first: number;
   five: number;
   total: number;
+
+  /** How many lemmas share their query with another one. */
+  sharing?: number;
+}
+
+/** What the search returned for the query made from one lemma. */
+export interface LemmaQuery {
+  id: string;
+
+  /** The lemmas with the same query, this one included. */
+  sharers: ReadonlySet<string>;
+
+  /** The ids of the results, best first. */
+  answers: readonly string[];
 }
 
 export function measure(label: string, ranks: number[]): Measurement {
@@ -19,6 +33,26 @@ export function measure(label: string, ranks: number[]): Measurement {
     five: countWithin(ranks, 5),
     total: ranks.length,
   };
+}
+
+/**
+ * Lemmas with one query are one question, so any of them is a right first result. The top
+ * five has to contain the lemma itself, unless other sharers fill it.
+ */
+export function measureShared(label: string, queries: readonly LemmaQuery[]): Measurement {
+  if (queries.length === 0) throw new Error(`No queries for ${label}`);
+  return {
+    label,
+    first: queries.filter(({ sharers, answers }) => sharers.has(answers[0])).length,
+    five: queries.filter(isInTopFive).length,
+    total: queries.length,
+    sharing: queries.filter(({ sharers }) => sharers.size > 1).length,
+  };
+}
+
+export function isInTopFive({ id, sharers, answers }: LemmaQuery): boolean {
+  const isFilledBySharers = answers.length === 5 && answers.every((answer) => sharers.has(answer));
+  return answers.includes(id) || isFilledBySharers;
 }
 
 /** The position from 1, or 0 when the target is not among the answers. */
