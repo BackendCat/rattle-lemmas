@@ -18,13 +18,13 @@ library with it, and only then changes `src/`, `data/cards/`,
 `data/promoted.json`, the index and the notices.
 
 A lemma typed into `src/` by hand is refused with "Missing or duplicate family":
-`registryCard` in `registry.mts` wants the family that each lemma stands for.
+`registryCard` in `../index/registry.mts` wants the family that each lemma stands for.
 The whole procedure is in [Promotion](../../docs/MAINTAINING.md#promotion).
 
 ## The other files
 
 - `write-cards.mts` rewrites `data/cards/` from `src/`. It does not delete the
   card of a lemma that is gone.
-- `answers.mts` is not about `src/`. It checks the short proofs in
-  `data/answers.jsonl` and `data/replacements.json` that search offers as
-  examples.
+- `reexports.mts` keeps the old import of a renamed lemma working.
+- `vendor.mts` copies Rattle's core definitions to `src/Vendor`, after a change
+  of the pin.

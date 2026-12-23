@@ -1,29 +1,18 @@
 # scripts/checks
 
-Checks of what a release promises. The promises are the table in
-[Release criteria](../../docs/MAINTAINING.md#release-criteria).
+The checks behind the promises of a release, apart from the public contract and
+the package, which are in [../release/](../release/README.md). `npm run ci` runs
+all of them.
 
-```sh
-npm run ci
-```
-
-The last step of this command is `acceptance.mts`. It runs `npm test`, `ci.mts`
-and `npm run pack-test`, measures the search, and fails when a check failed or
-the result differs from the published tables. `--write` publishes a new result.
-
-To find the code behind a row of the table:
-
-1. Find the promise in `CRITERIA` in `acceptance.mts`. Its key is, for example,
-   `Check.PLANNER`.
-2. Search the repository for `record(Check.PLANNER`. The check that calls it
-   counts the row.
-
-To add a promise, add a key to `Check` in `results.mts` and a row to `CRITERIA`,
-and call `record` in the check.
-
-- `ci.mts` compares the committed index, library and `public.json` with the
-  pinned Rattle checkout. It clones and builds the checkout when there is none.
-- `eval.mts` and `goals.mts` measure the search.
-- `antt.mts` is not a check. It runs the AnTT checker for the other scripts.
+- `eval.mts` and `goals.mts` measure the search. `eval.mts` is also a command.
+- `audit-sections.mts` writes `data/unprintable.json`, the lemmas that AnTT
+  accepts only inside their section.
+- `audit-consumers.mts` checks the printed statements, imports and examples with
+  AnTT, as a project that uses them would.
+- `parity.mts`, `literal.mts` and `doc-commands.mts` compare what the installed
+  command and server print, and follow the printed and documented steps.
+  `../release/pack-test.mts` calls them.
 - `*.check.mts` files are tests that need the checkout. See
   [scripts/README.md](../README.md#testmts-and-checkmts).
+- `layers.test.mts` has the order of the folders in `cli/` and `scripts/`, and
+  refuses an import against it.

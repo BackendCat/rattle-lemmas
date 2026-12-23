@@ -47,12 +47,21 @@ files before you run it, because it compares them with `HEAD`.
 It ends with the acceptance table: one row for each promise of a release, with
 how many items were checked and how many passed. The result must equal the table
 in [Release criteria](docs/MAINTAINING.md#release-criteria).
-[scripts/checks/README.md](scripts/checks/README.md) says how to find the check
+[scripts/release/README.md](scripts/release/README.md) says how to find the check
 behind a row.
 
 `lint/` holds two Biome plugins, written in GritQL and loaded by `biome.json`.
 One wants braces around a body on its own line. The other wants a named constant
 where a string literal decides something.
+
+An object with named fields is an `interface`: the compiler and the editor show
+it by its name, and it cannot turn into a computation. Everything else is a
+`type`: unions, function types, intersections, aliases and types derived from a
+constant.
+
+A folder of `cli/` or `scripts/` imports only from the folders above it in
+`scripts/checks/layers.test.mts`. If a file needs something from below, move that
+thing to the folder it belongs to.
 
 ## Find your way
 

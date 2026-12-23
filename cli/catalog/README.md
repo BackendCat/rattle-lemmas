@@ -6,6 +6,8 @@ What a lemma looks like in the index, and how the index is read.
   Rattle lemma, a lemma of this library, a checked example or a link to
   somebody's proof. The files in `data/cards/` are only the cards of this
   library.
+- `syntax.mts` -- the words of an AnTT statement and their normal form, from
+  which a card gets its fingerprint.
 - `read-index.mts` -- `readIndex` is what search uses. `readAllCards` also
   returns the proofs hidden by `data/review-retirements.json`.
 
