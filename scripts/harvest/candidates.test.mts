@@ -390,7 +390,7 @@ test('known evidence needs a permissive source and no current answer to enter pr
     checked: false,
     rattle: 'b'.repeat(40),
     sources: [],
-    also_proved_by: 0,
+    alsoProvedBy: 0,
   };
   const catalog = [link];
 

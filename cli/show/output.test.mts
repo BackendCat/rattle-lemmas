@@ -20,7 +20,7 @@ test('adding a stored field cannot extend either public response', () => {
 
     assert.doesNotMatch(
       JSON.stringify([reply, shown]),
-      /secret|fingerprint|also_proved_by|parameters|score|closest/,
+      /secret|fingerprint|alsoProvedBy|parameters|score|closest/,
     );
     assert.match(shown.examples[0], /and-right a b hyp2 = grind$/);
     assert.deepEqual(reply.results[0].examples, shown.examples);

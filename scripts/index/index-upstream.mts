@@ -116,7 +116,7 @@ export function indexUpstream(audit?: Set<Upstream>): Inventory {
         rattle: UPSTREAM,
         checked: false,
         sources: [],
-        also_proved_by: 0,
+        alsoProvedBy: 0,
       };
 
       if (!resolved) {

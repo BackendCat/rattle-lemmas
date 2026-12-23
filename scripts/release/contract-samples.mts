@@ -32,7 +32,7 @@ const CARD = {
   area: 'A',
   checked: true,
   rattle: 'r',
-  also_proved_by: 1,
+  alsoProvedBy: 1,
   sources: [SOURCE, { ...SOURCE, licence: null }],
 };
 const RECIPE = { imports: [], parameters: [], proof: 'a', mount: {} };

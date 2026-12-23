@@ -84,7 +84,7 @@ interface Card extends Signature {
   sources: Source[];
 
   /** How many GitHub owners proved the same statement. */
-  also_proved_by: number;
+  alsoProvedBy: number;
 
   /** Binders of the module, which an importing module has to repeat. */
   moduleParameters?: string;

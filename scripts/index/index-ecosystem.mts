@@ -22,12 +22,19 @@ export function indexEcosystem(cards: Upstream[], additions = readPromoted()): F
 }
 
 function familyOf(snapshot: Snapshot, byLocation: Map<string, Upstream>): Family {
-  const { expected, upstream: rattle, ...row } = snapshot;
-  if (rattle !== UPSTREAM || row.also_proved_by !== ownerCount(row.sources)) {
+  const { expected, upstream: rattle, also_proved_by: alsoProvedBy, ...row } = snapshot;
+  if (rattle !== UPSTREAM || alsoProvedBy !== ownerCount(row.sources)) {
     throw new Error(`Stale snapshot or owner count for ${row.id}`);
   }
 
-  const family = { ...row, name: row.id, rattle, checked: false, area: areaOf(row.names) };
+  const family = {
+    ...row,
+    name: row.id,
+    rattle,
+    alsoProvedBy,
+    checked: false,
+    area: areaOf(row.names),
+  };
   if (!expected) return { ...family, kind: Kind.LINK_ONLY };
 
   const target = byLocation.get(`${expected.path}:${expected.line}`);
@@ -41,7 +48,7 @@ function addEvidence(target: Upstream, sources: Source[]) {
     const isKnown = target.sources.some((known) => isSameLocation(known, source));
     if (!isKnown) target.sources.push(source);
   }
-  target.also_proved_by = ownerCount(target.sources);
+  target.alsoProvedBy = ownerCount(target.sources);
 }
 
 function isSameLocation(left: Source, right: Source): boolean {

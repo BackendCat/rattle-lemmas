@@ -194,7 +194,7 @@ function markdown(areas: Area[]): string {
           ? `Evidence for ${code(target)}`
           : stepsOf(item).map(code).join('<br>') || '-';
         const statement = item.statement ? code(item.statement) : 'Link only';
-        const cells = [sourceLink(item), item.kind, route, statement, item.also_proved_by];
+        const cells = [sourceLink(item), item.kind, route, statement, item.alsoProvedBy];
         lines.push(`| ${cells.join(' | ')} |`);
       }
     }

@@ -137,7 +137,7 @@ function registryCard(file: LibraryFile, head: Head, evidence: Evidence): Regist
     mount: { rattle_lemmas: '.' },
     checked: true,
     sources: sourcesOf(family, original, comment),
-    also_proved_by: family.also_proved_by,
+    alsoProvedBy: family.alsoProvedBy,
   };
 }
 

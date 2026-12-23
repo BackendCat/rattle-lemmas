@@ -110,7 +110,7 @@ export function answerCard(row: Queued, targets: Map<string, Target>): Answer {
     ...fact,
     rattle: UPSTREAM,
     sources,
-    also_proved_by: owners,
+    alsoProvedBy: owners,
     checked: true,
     imports,
     parameters,
@@ -219,7 +219,7 @@ function replacementCard(id: string, recipe: Recipe, targets: Map<string, Target
     throw new Error(`Missing private declaration ${id}`);
   }
 
-  const { statement, also_proved_by, area, rattle } = original;
+  const { statement, alsoProvedBy, area, rattle } = original;
   const { name, proof, parameters, imports, target } = recipe;
   const fact = signature(statement, definitions(imports.join('\n')));
   if (original.fingerprint !== fact.fingerprint) throw new Error(`Changed definitions for ${id}`);
@@ -232,7 +232,7 @@ function replacementCard(id: string, recipe: Recipe, targets: Map<string, Target
     proof,
     parameters,
     sources: [upstreamSource(original), ...original.sources],
-    also_proved_by,
+    alsoProvedBy,
     rattle,
     checked: true,
   };
