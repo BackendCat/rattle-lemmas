@@ -67,11 +67,12 @@ export function harvestSummary(refresh = false): HarvestSummary {
   const { outcomes, families } = countOutcomes(queue, answers, promotions);
   const upstream = { applications: 0, public: 0, hidden: 0 };
   const registry = { applications: 0, promotions: 0, direct: 0 };
+  const tally = { upstream, registry };
   for (const family of families) {
     if (family.kind === ReviewKind.ANSWER) {
-      countAnswer({ upstream, registry }, family.status);
+      countAnswer(tally, family.status);
     } else {
-      countDeclaration({ upstream, registry }, family, reviewed);
+      countDeclaration(tally, family, reviewed);
     }
   }
   if (
