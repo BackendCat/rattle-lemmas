@@ -168,6 +168,7 @@ function numberForSearch(words: readonly string[]): string[] {
         bindingBraces.add(brace);
       }
     }
+
     return withVariable(word, scope);
   });
 }
@@ -242,7 +243,9 @@ export function mentioned(words: readonly string[]): string[] {
 }
 
 function isName(word: string): boolean {
-  if (PUNCTUATION.includes(word) || [ARROW, LAMBDA, 'Type'].includes(word)) return false;
+  if (PUNCTUATION.includes(word) || [ARROW, LAMBDA, 'Type'].includes(word)) {
+    return false;
+  }
   return !/^(?:\$\d+|\d+$)/.test(word);
 }
 

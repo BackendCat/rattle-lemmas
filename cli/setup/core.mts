@@ -61,6 +61,7 @@ export function extractCore(checkout = CHECKOUT): Map<string, string> {
   for (const extract of EXTRACTS) {
     files.set(`Rattle/core/specs/${extract.file}.antt`, extractSpecs(checkout, extract));
   }
+
   return files;
 }
 
@@ -113,5 +114,7 @@ export function verifyVendor(directory: string, expected: ReadonlyMap<string, st
     if (!isSame) throw new Error(`Unexpected or changed vendored file: ${name}`);
     missing.delete(name);
   }
-  if (missing.size > 0) throw new Error(`Missing vendored files: ${[...missing].join(', ')}`);
+  if (missing.size > 0) {
+    throw new Error(`Missing vendored files: ${[...missing].join(', ')}`);
+  }
 }

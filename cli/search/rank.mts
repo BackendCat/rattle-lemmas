@@ -131,7 +131,9 @@ function rankName(index: SearchIndex, query: NameQuery): Ranking {
   if (best.length === 0) return { hits: [], message: adviceForName(index, name) };
 
   const hits = best.map(toHit);
-  if (named) return { hits, equalMatchesNotShown: countEqualMatches(comparisons, best) };
+  if (named) {
+    return { hits, equalMatchesNotShown: countEqualMatches(comparisons, best) };
+  }
 
   const notice = exportNotice(index, name);
   return { hits, ...(notice && { message: notice }) };
@@ -146,7 +148,9 @@ function entriesWithPart(index: SearchIndex, name: string): Entry[] {
 function rankUses(index: SearchIndex, query: UsesQuery): Ranking {
   const words = [...new Set(query.names)];
   const best = keepBest(compareUses(words, index.usersOf), createTarget(index, query));
-  if (best.length === 0) return { hits: [], message: adviceForUses(index, query.names) };
+  if (best.length === 0) {
+    return { hits: [], message: adviceForUses(index, query.names) };
+  }
 
   const shown = best.map(({ entry }) => entry);
   return { hits: best.map(toHit), absent: unusedWords(words, shown, index.usersOf) };
@@ -165,7 +169,9 @@ function rankGoal(index: SearchIndex, query: GoalQuery): Ranking {
     const alternative = rankAlternatives(index, query);
     if (alternative) return alternative;
   }
-  if (best.length === 0) return { hits: [], message: adviceForGoal(query.statement) };
+  if (best.length === 0) {
+    return { hits: [], message: adviceForGoal(query.statement) };
+  }
   return { hits: best.map(toHit), equalMatchesNotShown: countEqualMatches(comparisons, best) };
 }
 
@@ -183,7 +189,9 @@ function compareEntry(target: SearchTarget, entry: Entry): Comparison | undefine
   if (similarity === undefined) return undefined;
 
   const closeness = target.shape ? closenessTo(target.shape, entry) : Closeness.NONE;
-  if (!isExact && similarity === 0 && closeness === Closeness.NONE) return undefined;
+  if (!isExact && similarity === 0 && closeness === Closeness.NONE) {
+    return undefined;
+  }
 
   const looseMatch = closeness > Closeness.NONE ? Match.SHAPE : Match.NAMES;
   return {
@@ -229,6 +237,7 @@ function keepBest(comparisons: readonly Comparison[], target: SearchTarget): Com
     }
     if (best.size === MAX_HITS) break;
   }
+
   return [...best.values()];
 }
 

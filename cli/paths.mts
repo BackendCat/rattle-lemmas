@@ -56,7 +56,9 @@ export function installedLibrary(): string {
 /** Says why a directory is not the clean checkout that this version was made for. */
 export function checkoutError(directory: string): string | undefined {
   const [top, revision] = readHead(directory);
-  if (!top || top !== realpathSync(directory)) return `${directory} is not a Rattle checkout.`;
+  if (!top || top !== realpathSync(directory)) {
+    return `${directory} is not a Rattle checkout.`;
+  }
   if (revision !== UPSTREAM) {
     return (
       `${directory} is at ${shortCommit(revision)}. ` +

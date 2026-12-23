@@ -192,7 +192,9 @@ export function readOptions(command: Command, args: string[]): Options {
         if (options.generated) throw unknownOption(argument);
         i++;
         options.generated = args[i];
-        if (!options.generated) throw new UsageError('Give the generated core specs path.');
+        if (!options.generated) {
+          throw new UsageError('Give the generated core specs path.');
+        }
         break;
 
       case Flag.VERSION: // Accepted only without a command.
@@ -201,6 +203,7 @@ export function readOptions(command: Command, args: string[]): Options {
         options.words.push(argument);
     }
   }
+
   return options;
 }
 

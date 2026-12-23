@@ -36,13 +36,17 @@ export function adviceForName(index: SearchIndex, name: string): string {
 }
 
 export function adviceForUses(index: SearchIndex, names: readonly string[]): string {
-  if (names.length !== 1) return 'Try fewer definition names or paste the AnTT goal.';
+  if (names.length !== 1) {
+    return 'Try fewer definition names or paste the AnTT goal.';
+  }
 
   const [word] = names;
   if (!isDefinitionName(word)) return OPERATOR_ADVICE;
 
   const notice = exportNotice(index, word);
-  if (notice) return notice;
+  if (notice) {
+    return notice;
+  }
   if (isLemmaName(index, word)) {
     return `No match as a definition. Try ${followUp('find', '--as', QueryMode.NAME, '--', word)}`;
   }

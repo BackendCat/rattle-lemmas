@@ -71,6 +71,7 @@ function withoutComments(text: string) {
       code += text[i];
     }
   }
+
   return code.trim();
 }
 

@@ -90,6 +90,7 @@ export function mountSpecs(
       dereference: true,
     });
   }
+
   return project;
 }
 

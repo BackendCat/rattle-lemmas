@@ -48,7 +48,9 @@ const VENDOR_LINE = /^(?:pub mod Vendor|use rattle_lemmas\.Vendor\.Rattle(?:Gene
  */
 export function setup(path: string, generated?: string): string | undefined {
   const problem = checkoutError(path);
-  if (problem) return problem;
+  if (problem) {
+    return problem;
+  }
   if (generated && !existsSync(join(generated, PROJECT_FILE))) {
     return `${generated} is not a core specs project.`;
   }

@@ -69,7 +69,9 @@ interface KnownNames {
 
 /** Tries the readings in order. A known name goes first, because `a<b` reads like a goal too. */
 function guess(text: string, { lemmas, exported }: KnownNames): Query {
-  if (lemmas.has(text) || renamed(text)) return { mode: QueryMode.NAME, name: text };
+  if (lemmas.has(text) || renamed(text)) {
+    return { mode: QueryMode.NAME, name: text };
+  }
 
   // No goal or definition looks like a flag.
   if (/^--?\w+$/.test(text)) return { mode: QueryMode.NAME, name: text };
@@ -108,7 +110,9 @@ export function lookupKeys(card: Lemma | Application): Set<string> {
 
 /** Says why a text cannot be searched for. */
 export function searchError(text: string): string | undefined {
-  if (!text.trim()) return MISSING_QUERY;
+  if (!text.trim()) {
+    return MISSING_QUERY;
+  }
   if (text.length > MAX_QUERY_LENGTH) {
     return `The query is ${text.length} characters long. The limit is ${MAX_QUERY_LENGTH}.`;
   }
@@ -116,8 +120,11 @@ export function searchError(text: string): string | undefined {
   let depth = 0;
   for (const character of text) {
     depth = Math.max(0, depth + depthChange(character));
-    if (depth > MAX_NESTING) return `The goal has more than ${MAX_NESTING} nested brackets.`;
+    if (depth > MAX_NESTING) {
+      return `The goal has more than ${MAX_NESTING} nested brackets.`;
+    }
   }
+
   return undefined;
 }
 

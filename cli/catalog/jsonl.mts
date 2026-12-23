@@ -51,8 +51,12 @@ export function* readRecords<T>(
   const problem = (message: string) => new RecordError(path, ` line ${line}: ${message}`);
 
   for (const bytes of readLines(path)) {
-    if (bytes.at(-1) !== LF) throw problem('Missing final LF');
-    if (!isUtf8(bytes) || bytes.includes(CR)) throw problem('Expected UTF-8 with LF endings');
+    if (bytes.at(-1) !== LF) {
+      throw problem('Missing final LF');
+    }
+    if (!isUtf8(bytes) || bytes.includes(CR)) {
+      throw problem('Expected UTF-8 with LF endings');
+    }
 
     const text = bytes.toString('utf8', 0, bytes.length - 1);
     const value = parse(text);
@@ -101,7 +105,6 @@ function* readLines(path: string): Generator<Buffer> {
     for (let size = readSync(file, buffer); size > 0; size = readSync(file, buffer)) {
       const chunk = buffer.subarray(0, size);
       let start = 0;
-
       for (let end = chunk.indexOf(LF); end !== -1; end = chunk.indexOf(LF, start)) {
         const line = chunk.subarray(start, end + 1);
         yield unfinished.length > 0 ? Buffer.concat([unfinished, line]) : line;
@@ -134,7 +137,9 @@ export function writeRecords(
   try {
     const file = openSync(temporary, 'wx');
     try {
-      if (keep > 0) copyRecords(path, file, keep);
+      if (keep > 0) {
+        copyRecords(path, file, keep);
+      }
       for (const row of rows) {
         writeFileSync(file, `${JSON.stringify(row)}\n`);
       }

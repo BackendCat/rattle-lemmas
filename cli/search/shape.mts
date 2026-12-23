@@ -140,7 +140,9 @@ function propositions(words: Words): Words[] {
     .map(canonical);
   const premise = parts.at(-2);
   const conclusion = parts.at(-1);
-  if (!premise || conclusion?.join(' ') !== EMPTY_TYPE || !isEquation(premise)) return parts;
+  if (!premise || conclusion?.join(' ') !== EMPTY_TYPE || !isEquation(premise)) {
+    return parts;
+  }
 
   // An equation that implies the empty type is an inequality.
   const inequality = premise.map((word) => (word === EQUALS ? DIFFERS : word));
@@ -152,7 +154,6 @@ function splitAt(words: Words, separator: string): Words[] {
   const parts: Words[] = [];
   let depth = 0;
   let start = 0;
-
   for (const [i, word] of words.entries()) {
     depth += depthChange(word);
     if (depth === 0 && word === separator) {
@@ -169,7 +170,6 @@ function splitAt(words: Words, separator: string): Words[] {
 function isBinder(words: Words): boolean {
   let depth = 0;
   let start = 0;
-
   for (const [i, word] of words.entries()) {
     if (depth === 0 && !opens(word)) return false;
     depth += depthChange(word);
@@ -214,7 +214,6 @@ function expandPath(words: Words): Words {
 function splitOperands(words: Words): Words[] {
   const operands: string[][] = [];
   let depth = 0;
-
   for (const word of words) {
     if (depth === 0) {
       operands.push([]);

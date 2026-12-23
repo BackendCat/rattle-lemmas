@@ -26,7 +26,6 @@ export function fits(goal: readonly string[], lemma: readonly string[], isPartia
   const parameters = new Map<string, string>();
   let isSpecific = hasHoles || new Set(goal).size < goal.length;
   let position = 0;
-
   for (const [i, word] of goal.entries()) {
     const target = lemma[position];
     if (!target) return false;

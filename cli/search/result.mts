@@ -37,7 +37,9 @@ function matchLabel(hit: Hit, query: Query): MatchLabel {
     case QueryMode.USES:
       return MatchLabel.USES;
     case QueryMode.GOAL:
-      if (isSameText(query.statement, (hit.application ?? hit).statement)) return MatchLabel.SAME;
+      if (isSameText(query.statement, (hit.application ?? hit).statement)) {
+        return MatchLabel.SAME;
+      }
       return hit.match === Match.NAMES ? MatchLabel.USES : MatchLabel.SIMILAR;
   }
 }

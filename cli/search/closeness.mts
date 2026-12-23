@@ -31,7 +31,9 @@ export function closenessTo(goal: Shape, { shape, application }: Entry): Closene
   if (!fits(goal.words, isPartial ? shape.conclusionWords : shape.words, isPartial)) {
     return Closeness.NONE;
   }
-  if (isPartial) return Closeness.CONCLUSION_ONLY;
+  if (isPartial) {
+    return Closeness.CONCLUSION_ONLY;
+  }
   return application ? Closeness.SAME_PATTERN_IN_EXAMPLE : Closeness.SAME_PATTERN;
 }
 

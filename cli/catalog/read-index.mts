@@ -92,10 +92,18 @@ function isValid(card: Lemma | Application): boolean {
     return hasStatement && (witness === null || Boolean(sources[witness]));
   }
 
-  if (typeof card.statement !== 'string') return false;
-  if (card.kind === Kind.RATTLE_PRIVATE) return true;
-  if (!isStrings(card.imports) || !isObject(card.mount)) return false;
-  if (isAnswer(card)) return typeof card.proof === 'string' && isStrings(card.parameters);
+  if (typeof card.statement !== 'string') {
+    return false;
+  }
+  if (card.kind === Kind.RATTLE_PRIVATE) {
+    return true;
+  }
+  if (!isStrings(card.imports) || !isObject(card.mount)) {
+    return false;
+  }
+  if (isAnswer(card)) {
+    return typeof card.proof === 'string' && isStrings(card.parameters);
+  }
 
   return Boolean(card.publicRoute) && areExamples(applicationsOf(card));
 }
