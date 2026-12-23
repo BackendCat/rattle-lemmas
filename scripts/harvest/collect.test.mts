@@ -174,13 +174,13 @@ function writeGit(cwd: string, script: string) {
   writeFileSync(join(cwd, 'git'), `#!/bin/sh\n${script}`, { mode: 0o755 });
 }
 
-for (const { name, status, count, kind, applications, proof } of [
+for (const { name, status, count, kind, applied, proof } of [
   {
     name: 'either',
     status: FamilyStatus.TACTIC,
     count: 1,
     kind: Kind.TACTIC,
-    applications: { upstream: 0, registry: 0 },
+    applied: { upstream: 0, registry: 0 },
     proof: 'grind',
   },
   {
@@ -188,7 +188,7 @@ for (const { name, status, count, kind, applications, proof } of [
     status: FamilyStatus.UPSTREAM,
     count: 1,
     kind: Kind.RATTLE,
-    applications: { upstream: 1, registry: 0 },
+    applied: { upstream: 1, registry: 0 },
     proof: 'grind (at_offset)',
   },
   {
@@ -197,7 +197,7 @@ for (const { name, status, count, kind, applications, proof } of [
     // The promoted row of the fixture counts here as well.
     count: 2,
     kind: Kind.RATTLE_LEMMAS,
-    applications: { upstream: 0, registry: 1 },
+    applied: { upstream: 0, registry: 1 },
     proof: 'grind (get_or-of-get_elem?)',
   },
 ]) {
@@ -214,8 +214,8 @@ for (const { name, status, count, kind, applications, proof } of [
     const { outcomes, upstream, registry } = JSON.parse(expectOk(refreshNumbers(cwd)).stdout);
     assert.equal(outcomes[FamilyStatus.NEW], 0);
     assert.equal(outcomes[status], count);
-    assert.equal(upstream.applications, applications.upstream);
-    assert.equal(registry.applications, applications.registry);
+    assert.equal(upstream.answers, applied.upstream);
+    assert.equal(registry.answers, applied.registry);
     assert.equal(registry.promotions, 1);
 
     const search = expectOk(runTool(cwd, ['cli/cli.mts', 'find', '--json', name]));

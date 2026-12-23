@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { ROOT, readJson } from '../paths.mts';
 import {
   type Application,
+  applicationsOf,
   IdPrefix,
   isAnswer,
   isFamily,
@@ -31,11 +32,12 @@ export function readIndex(area?: string): Lemma[] {
 
   return readAllCards(area)
     .filter((card) => !isHarvested(card) || isCurrent(card))
-    .map((card) =>
-      'applications' in card && card.applications
-        ? { ...card, applications: card.applications.filter(isCurrent) }
-        : card,
-    );
+    .map((card) => {
+      const applications = applicationsOf(card);
+      return applications.every(isCurrent)
+        ? card
+        : { ...card, applications: applications.filter(isCurrent) };
+    });
 }
 
 function isHarvested(card: Lemma): boolean {
@@ -92,7 +94,7 @@ function isValid(card: Lemma | Application): boolean {
   if (card.kind === Kind.RATTLE_PRIVATE) return true;
   if (!isStrings(card.imports) || !isObject(card.mount)) return false;
   if (isAnswer(card)) return typeof card.proof === 'string' && isStrings(card.parameters);
-  return Boolean(card.publicRoute) && (!card.applications || areExamples(card.applications));
+  return Boolean(card.publicRoute) && areExamples(applicationsOf(card));
 }
 
 function hasCommonFields(card: Lemma | Application): boolean {

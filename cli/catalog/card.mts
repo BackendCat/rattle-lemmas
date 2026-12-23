@@ -221,8 +221,9 @@ export function qualifiedName(card: Lemma | Application): string {
   return 'module' in card ? `${card.module}.${card.name}` : card.name;
 }
 
+/** Everything that reads the `applications` of a card goes through here. */
 export function applicationsOf(card: Lemma): Application[] {
-  return 'applications' in card ? (card.applications ?? []) : [];
+  return card.publicRoute ? (card.applications ?? []) : [];
 }
 
 /** The compiler's names when they are recorded, else the names as written. */

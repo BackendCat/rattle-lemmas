@@ -82,7 +82,7 @@ export function evaluateAll(): Measurement[] {
 function separateExample(card: Lemma): Lemma[] {
   if (card.kind !== Kind.RATTLE_LEMMAS) return [card];
 
-  const applications = card.applications ?? [];
+  const applications = applicationsOf(card);
   const example = applications.find((application) => application.copiedFrom);
   if (!example?.copiedFrom) return [card];
 

@@ -31,7 +31,7 @@ type Criterion = [promise: string, command: string];
 const CRITERIA: Record<Check, Criterion> = {
   [Check.IMPORTS]: ['Named imports present and accepted by AnTT', PACK],
   [Check.EXAMPLES]: ['Named examples declared and accepted by AnTT', PACK],
-  [Check.APPLICATIONS]: ['Named family applications declared and accepted by AnTT', PACK],
+  [Check.FAMILY_APPLICATIONS]: ['Named family applications declared and accepted by AnTT', PACK],
   [Check.VISIBILITY]: ['Public and private declarations agree with AnTT exports', BUILD],
   [Check.STATEMENTS]: ['Installed show statements and imports match public declarations', PACK],
   [Check.AS_WRITTEN]: [

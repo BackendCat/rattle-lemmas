@@ -10,7 +10,7 @@ import { join } from 'node:path';
 export const Check = {
   IMPORTS: 'imports',
   EXAMPLES: 'examples',
-  APPLICATIONS: 'applications',
+  FAMILY_APPLICATIONS: 'family-applications',
   VISIBILITY: 'visibility',
   STATEMENTS: 'statements',
   AS_WRITTEN: 'as-written',

@@ -36,8 +36,8 @@ export interface HarvestSummary {
   originalFamilies: number;
   families: number;
   outcomes: Outcomes;
-  upstream: { applications: number; public: number; hidden: number };
-  registry: { applications: number; promotions: number; direct: number };
+  upstream: { answers: number; public: number; hidden: number };
+  registry: { answers: number; promotions: number; direct: number };
 }
 
 /** What the counts are checked against. */
@@ -65,8 +65,8 @@ export function harvestSummary(refresh = false): HarvestSummary {
   const reviewed = { cards: readAllCards(), baseline: readBaseline() };
 
   const { outcomes, families } = countOutcomes(queue, answers, promotions);
-  const upstream = { applications: 0, public: 0, hidden: 0 };
-  const registry = { applications: 0, promotions: 0, direct: 0 };
+  const upstream = { answers: 0, public: 0, hidden: 0 };
+  const registry = { answers: 0, promotions: 0, direct: 0 };
   const tally = { upstream, registry };
   for (const family of families) {
     if (family.kind === ReviewKind.ANSWER) {
@@ -76,7 +76,7 @@ export function harvestSummary(refresh = false): HarvestSummary {
     }
   }
   if (
-    answers.length !== outcomes.tactic + upstream.applications + registry.applications ||
+    answers.length !== outcomes.tactic + upstream.answers + registry.answers ||
     registry.promotions !== promotions.length
   ) {
     throw new Error('Missing reviewed rows');
@@ -87,8 +87,8 @@ export function harvestSummary(refresh = false): HarvestSummary {
   const counted = Object.values(outcomes).reduce((total, count) => total + count);
   if (
     counted !== queue.length ||
-    outcomes.upstream !== upstream.applications + upstream.public + upstream.hidden ||
-    outcomes.registry !== registry.applications + registry.promotions + registry.direct
+    outcomes.upstream !== upstream.answers + upstream.public + upstream.hidden ||
+    outcomes.registry !== registry.answers + registry.promotions + registry.direct
   ) {
     throw new Error('Harvest counts do not reconcile');
   }
@@ -105,8 +105,8 @@ export function harvestSummary(refresh = false): HarvestSummary {
 }
 
 function countAnswer({ upstream, registry }: Tally, status: FamilyStatus) {
-  if (status === FamilyStatus.UPSTREAM) upstream.applications++;
-  if (status === FamilyStatus.REGISTRY) registry.applications++;
+  if (status === FamilyStatus.UPSTREAM) upstream.answers++;
+  if (status === FamilyStatus.REGISTRY) registry.answers++;
 }
 
 function countDeclaration(

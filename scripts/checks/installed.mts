@@ -22,7 +22,7 @@ import { Check } from '../shared/results.mts';
 export const SnippetKind = {
   IMPORTS: Check.IMPORTS,
   EXAMPLES: Check.EXAMPLES,
-  APPLICATIONS: Check.APPLICATIONS,
+  FAMILY_APPLICATIONS: Check.FAMILY_APPLICATIONS,
 } as const;
 export type SnippetKind = (typeof SnippetKind)[keyof typeof SnippetKind];
 
@@ -89,7 +89,7 @@ function applicationSnippet(
   assert.equal(Boolean(text), Boolean(recipe), id);
   if (!recipe || !text) return [];
 
-  return [{ id, text, kind: SnippetKind.APPLICATIONS, declaration: exampleName(recipe) }];
+  return [{ id, text, kind: SnippetKind.FAMILY_APPLICATIONS, declaration: exampleName(recipe) }];
 }
 
 function exampleName(recipe: Recipe): string {

@@ -43,7 +43,7 @@ test('one-step applications require the exact public target, import and proof', 
     assert.ok(card.target);
     const declaration = targets.get(card.target);
     assert.ok(declaration?.imports);
-    const saved = declaration.applications?.find((goal) => goal.fingerprint === row.fingerprint);
+    const saved = applicationsOf(declaration).find((goal) => goal.fingerprint === row.fingerprint);
     assert.deepEqual(card, saved);
     const recipe = row.answer!;
     for (const change of [

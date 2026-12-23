@@ -45,7 +45,7 @@ import {
   Verdict,
 } from '../shared/antt.mts';
 import { Check, record } from '../shared/results.mts';
-import { checkDeclaration, checkShown, type Snippet, snippets } from './installed.mts';
+import { checkDeclaration, checkShown, type Snippet, SnippetKind, snippets } from './installed.mts';
 
 const Axiom = { EXCLUDED_MIDDLE: 'Prim.Axiom.lem', CHOICE: 'Prim.Axiom.ac' } as const;
 const CLASSICAL: string[] = Object.values(Axiom);
@@ -404,7 +404,11 @@ export function auditInstalled(directory: string, guides: Map<string, Guide>) {
     throw new Error(`Unusable public imports: ${failed.map((card) => card.id).join(', ')}`);
   }
 
-  const passed = { imports: 0, examples: 0, applications: 0 };
+  const passed: Record<SnippetKind, number> = {
+    [SnippetKind.IMPORTS]: 0,
+    [SnippetKind.EXAMPLES]: 0,
+    [SnippetKind.FAMILY_APPLICATIONS]: 0,
+  };
   const totals = { ...passed };
   const resolve = createResolver(cards);
   // The settings as text, because lemmas with equal settings share one project.
@@ -421,15 +425,15 @@ export function auditInstalled(directory: string, guides: Map<string, Guide>) {
     for (const { kind } of group) passed[kind]++;
   }
 
-  const { imports, examples, applications } = totals;
-  record(Check.IMPORTS, { total: imports, passed: passed.imports });
-  record(Check.EXAMPLES, { total: examples, passed: passed.examples });
-  record(Check.APPLICATIONS, { total: applications, passed: passed.applications });
+  for (const kind of Object.values(SnippetKind)) {
+    record(kind, { total: totals[kind], passed: passed[kind] });
+  }
 
   const parameterized = cards.filter((card) => guideFor(card, guides).importFile).length;
   console.log(
-    `Installed consumers: ${imports} imports including ${parameterized} parameterized, ` +
-      `${examples} examples, ${applications} family applications`,
+    `Installed consumers: ${totals[SnippetKind.IMPORTS]} imports including ${parameterized} parameterized, ` +
+      `${totals[SnippetKind.EXAMPLES]} examples, ` +
+      `${totals[SnippetKind.FAMILY_APPLICATIONS]} family applications`,
   );
 }
 
