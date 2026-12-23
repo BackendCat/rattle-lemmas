@@ -37,14 +37,11 @@ export function closenessTo(goal: Shape, { shape, application }: Entry): Closene
 
 /** The strongest likeness comes first, and a pair can have several. */
 export function compareShapes(goal: Shape, candidate: Shape): Closeness {
-  const closeness = [
-    goal.text === candidate.text && Closeness.SAME_TEXT,
-    goal.pattern === candidate.pattern && Closeness.SAME_PATTERN,
-    goal.mirrored === candidate.mirrored && Closeness.MIRRORED_EQUATIONS,
-    goal.reordered === candidate.reordered && Closeness.REORDERED_PREMISES,
-    candidate.directions.includes(goal.mirrored) && Closeness.ONE_DIRECTION,
-    goal.flat === candidate.flat && Closeness.REGROUPED,
-  ].find(Boolean);
-
-  return closeness || Closeness.NONE;
+  if (goal.text === candidate.text) return Closeness.SAME_TEXT;
+  if (goal.pattern === candidate.pattern) return Closeness.SAME_PATTERN;
+  if (goal.mirrored === candidate.mirrored) return Closeness.MIRRORED_EQUATIONS;
+  if (goal.reordered === candidate.reordered) return Closeness.REORDERED_PREMISES;
+  if (candidate.directions.includes(goal.mirrored)) return Closeness.ONE_DIRECTION;
+  if (goal.flat === candidate.flat) return Closeness.REGROUPED;
+  return Closeness.NONE;
 }
