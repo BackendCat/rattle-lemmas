@@ -95,13 +95,15 @@ export function statementReferences(
   return expected;
 }
 
-// Tuple positions have a type, but no named definition.
+/** Tuple positions have a type, but no named definition. */
 function isTuplePosition({ token, definitions }: Token): boolean {
   return token.kind === 'projection' && definitions.length === 0 && /^\.\d+$/.test(token.text);
 }
 
-// Check AnTT's qualified hover against its go-to-definition location.
-// Columns count Unicode scalars, including in files reached via symlinks.
+/**
+ * Check AnTT's qualified hover against its go-to-definition location.
+ * Columns count Unicode scalars, including in files reached via symlinks.
+ */
 function referenceKey(context: ReferenceContext, module: string, site: Token): string {
   const declared = site.hover?.declared;
   assert.ok(declared, `${module}:${site.line}`);
@@ -141,7 +143,7 @@ function referenceKey(context: ReferenceContext, module: string, site: Token): s
   return key;
 }
 
-// The nearest record that starts at or above the line.
+/** The nearest record that starts at or above the line. */
 function recordAt(source: string[], line: number): string | undefined {
   for (let index = line - 1; index >= 0; index--) {
     const record = /^\s*(?:pub )?record (\S+)/.exec(source[index])?.[1];

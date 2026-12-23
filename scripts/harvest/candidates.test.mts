@@ -42,7 +42,7 @@ function extractFirst(owner: string, licence: string | null, lines: string[]): C
   return extract(parsed, { repo: `${owner}/r`, commit, path: 'Test.antt', licence })[0];
 }
 
-// The same proof seen in another place.
+/** The same proof seen in another place. */
 function movedTo<Seen extends Witness>(seen: Seen, place: Partial<Seen['source']>): Seen {
   return { ...seen, source: { ...seen.source, ...place } };
 }
@@ -238,7 +238,7 @@ const pinned = {
   nestedNotice: '1'.repeat(40),
 };
 
-// A pinned commit with Apache-2.0 in spec and an unread licence at the top.
+/** A pinned commit with Apache-2.0 in spec and an unread licence at the top. */
 function pinnedTrees() {
   const root: TreeItem[] = [
     { mode: '100644', path: 'LICENSE', sha: 'e'.repeat(40) },

@@ -129,7 +129,7 @@ function filesUnder(directory: string): string[] {
     .map((entry) => relative(ROOT, join(entry.parentPath, entry.name)));
 }
 
-// Mirror the public index. Only the root std and native mounts are rewritten.
+/** Mirror the public index. Only the root std and native mounts are rewritten. */
 function checkStandaloneSources() {
   const standalone = join(cwd, 'standalone');
   cpSync(join(installed, 'src'), join(standalone, 'src'), { recursive: true });

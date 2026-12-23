@@ -164,8 +164,10 @@ function hypotheses(part: string, index: number): string[] {
   return [`hyp${index} : ${part}`];
 }
 
-// Count only the pasted conclusion, even for a contradiction whose
-// last premise and bottom are represented as a disequality in search.
+/**
+ * Count only the pasted conclusion, even for a contradiction whose
+ * last premise and bottom are represented as a disequality in search.
+ */
 function numberVariables(fresh: string): string {
   const numbers = new Map<string, number>();
   return fresh.replace(/fresh\d+/g, (name) => {

@@ -190,7 +190,7 @@ function readModules() {
   return { files, projects: [...projects.values()] };
 }
 
-// Notes the project of the file, once for all its files.
+/** Notes the project of the file, once for all its files. */
 function libraryFile(path: string, projects: Map<string, Project>) {
   const match = /^(antt\/lib(?:\/[^/]+)*)\/src\/(.+)\.antt$/.exec(path);
   if (!match) return;
@@ -222,7 +222,7 @@ function readProject(directory: string): Project {
   return { ...project, mounts };
 }
 
-// Third-party files follow antt/NOTICE.md and rattle/NOTICE at the reviewed pin.
+/** Third-party files follow antt/NOTICE.md and rattle/NOTICE at the reviewed pin. */
 function licenceOf(sourcePath: string, text: string, reviewed: ReviewedLicences) {
   if (!sourcePath.includes('/third_party/')) {
     return /^-- SPDX-License-Identifier: (.+)$/m.exec(text)?.[1] ?? null;
@@ -231,8 +231,10 @@ function licenceOf(sourcePath: string, text: string, reviewed: ReviewedLicences)
   return reviewed.files[sourcePath] ?? null;
 }
 
-// Private files such as std.List.Basic export individual lemmas via std.List.
-// Follow both module aliases and named re-exports, retaining the original path.
+/**
+ * Private files such as std.List.Basic export individual lemmas via std.List.
+ * Follow both module aliases and named re-exports, retaining the original path.
+ */
 function publicImports(files: Module[]) {
   const byName = new Map(files.map((file) => [file.name, file]));
   const { exports, wildcards } = reexportsOf(files, byName);
@@ -266,7 +268,7 @@ function publicImport({ parameters, mount }: Module, publicRoute: Route) {
   return { parameters, route: { publicRoute, imports, mount } };
 }
 
-// Finds which modules export a name of another module, and which export all its names.
+/** Finds which modules export a name of another module, and which export all its names. */
 function reexportsOf(files: Module[], byName: Map<string, Module>) {
   const reexport =
     /^(?:unfoldable |abbrev )?pub from (\S+)[^\n]*? use[ \t]*((?:[^\n]*)(?:\n[ \t]+[^\n]*)*)/gm;
@@ -296,7 +298,7 @@ function reexportsOf(files: Module[], byName: Map<string, Module>) {
   return { exports, wildcards };
 }
 
-// Finds the path by which a consumer can import each public module.
+/** Finds the path by which a consumer can import each public module. */
 function publicPaths(files: Module[], byName: Map<string, Module>): Map<string, string> {
   const paths = new Map<string, string>();
   for (const file of files) {
@@ -350,8 +352,10 @@ function aliasTable(
   return aliases;
 }
 
-// Private source links include crate proofs without generated projects.
-// Expand file imports here as well, without changing reviewed identities.
+/**
+ * Private source links include crate proofs without generated projects.
+ * Expand file imports here as well, without changing reviewed identities.
+ */
 function importedModules(source: string): Map<string, string> {
   const modules = new Map<string, string>();
   const pattern = /^(?:pub[ \t]+)?use[ \t]+(\S+)(.*)$/gm;

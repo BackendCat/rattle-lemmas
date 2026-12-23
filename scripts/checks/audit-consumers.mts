@@ -45,9 +45,11 @@ import { checkDeclaration, checkShown, type Snippet, SnippetKind, snippets } fro
 const Axiom = { EXCLUDED_MIDDLE: 'Prim.Axiom.lem', CHOICE: 'Prim.Axiom.ac' } as const;
 const CLASSICAL: string[] = Object.values(Axiom);
 
-// AnTT reports "`name` is not in scope" for these private abbreviations.
-// Check the alias outside all sections in a copy of the defining file.
-// auditInstalled still checks each public import separately.
+/**
+ * AnTT reports "`name` is not in scope" for these private abbreviations.
+ * Check the alias outside all sections in a copy of the defining file.
+ * auditInstalled still checks each public import separately.
+ */
 const PRIVATE_SUPPORT = new Map([
   ['native.Rat.Floor.quotient-Same', 'quotient'],
   ['native.Rat.Universal.extend_respects', 'value'],
@@ -252,8 +254,10 @@ function requireClassical({ trust }: Report) {
   }
 }
 
-// Keep private siblings, parameterized headers and relative references in
-// their original scope. Only write to independent copies in the audit tree.
+/**
+ * Keep private siblings, parameterized headers and relative references in
+ * their original scope. Only write to independent copies in the audit tree.
+ */
 function checkInPlace(directory: string, { projects, sections }: Inventory, cards: Upstream[]) {
   const cardsByFile = new Map<string, Upstream[]>();
   for (const card of cards) {
@@ -344,8 +348,10 @@ function isAdmitted({ kernel_checked, status, assumed }: FileDeclaration): boole
   return kernel_checked && status === 'admitted' && !assumed;
 }
 
-// AnTT can admit a probe while a transitive dependency has errors.
-// Exclude the entire affected set, then CI rechecks the filtered project.
+/**
+ * AnTT can admit a probe while a transitive dependency has errors.
+ * Exclude the entire affected set, then CI rechecks the filtered project.
+ */
 function brokenModules({ modules }: Report): Set<string> {
   const known = new Set(modules.map((module) => module.name));
   const broken = new Set(modules.filter((module) => !isSound(module)).map(({ name }) => name));
@@ -433,7 +439,7 @@ function guideFor(card: Lemma, guides: Map<string, Guide>): Guide {
   return guide;
 }
 
-// A module per pasted snippet prevents accidental imports from a neighbour.
+/** A module per pasted snippet prevents accidental imports from a neighbour. */
 function auditProject(directory: string, settings: string, group: Snippet[]) {
   const cwd = mkdtempSync(join(directory, 'audit-'));
   for (const path of ['node_modules', 'rattle']) {

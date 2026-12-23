@@ -23,7 +23,7 @@ import { checkImports, checkLibrary } from '../shared/antt.mts';
 import { definitions, type Head, readHeads, stripComments } from '../shared/declarations.mts';
 import { Check, record } from '../shared/results.mts';
 
-// Reviewed family numbers for proofs with no upstream declaration.
+/** Reviewed family numbers for proofs with no upstream declaration. */
 const FAMILY_NUMBERS = new Map([
   ['drop_take_swap', 51],
   ['take-append-add', 78],
@@ -196,8 +196,10 @@ export function linkFamilies(families: Family[], cards: Registry[]) {
   linkPromotions(families, cards);
 }
 
-// An older unresolved family and the promotion each keep their provenance.
-// Redirect only when both identify the same goal over the same definitions.
+/**
+ * An older unresolved family and the promotion each keep their provenance.
+ * Redirect only when both identify the same goal over the same definitions.
+ */
 export function linkPromotions(families: Family[], cards: Registry[]) {
   const promotions = cards.filter(
     (card) => card.family === `${IdPrefix.HARVEST}${card.fingerprint}`,

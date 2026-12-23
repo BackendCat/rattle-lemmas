@@ -294,8 +294,10 @@ function witnessesBeside(rescanned: Queued, replaced: Queued, inputs: Inputs): W
   return [...saved.filter((witness) => !isIncluded(witness)), ...displaced];
 }
 
-// A failed queue write leaves exactly the displaced witnesses at the end of the extras.
-// Replay only that uncommitted suffix, including the original source locations.
+/**
+ * A failed queue write leaves exactly the displaced witnesses at the end of the extras.
+ * Replay only that uncommitted suffix, including the original source locations.
+ */
 function withoutReplay(savedWitnesses: Witness[], displaced: Witness[], uncommitted: number) {
   const count = displaced.length;
   if (count === 0 || count > uncommitted) return savedWitnesses;
@@ -314,7 +316,7 @@ function isPromoted(fingerprint: string, { promotions }: Inputs) {
   return promotions.some((promotion) => promotion.fingerprint === fingerprint);
 }
 
-// Import the previous sample from its local Git objects, without a GitHub request.
+/** Import the previous sample from its local Git objects, without a GitHub request. */
 function seedFrom(directory: string, inputs: Inputs) {
   const { state, pinnedBlobs } = inputs;
   prepareCache();

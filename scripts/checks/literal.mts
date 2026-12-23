@@ -27,7 +27,7 @@ import { shell } from '../../cli/show/shell.mts';
 import type { Guide } from '../../cli/show/show.mts';
 import { checkDocs, type Run } from './doc-commands.mts';
 
-// A status marks a reply that is not an answer but a hint, which leads to one.
+/** A status marks a reply that is not an answer but a hint, which leads to one. */
 const CASES = [
   ['find family.17', /Needs module parameters .*[\s\S]*Witness .*apenugon\/rattle-seeds.*#L326/],
   ['find solver_examples.Casts.nat-sub', /from solver.Field use CharZero/],
@@ -60,8 +60,10 @@ interface Consumer {
   env: Record<string, string>;
 }
 
-// Provide only the prerequisites and local mirrors of the two transports.
-// npm can install the unpublished version, and git clones the actual pin.
+/**
+ * Provide only the prerequisites and local mirrors of the two transports.
+ * npm can install the unpublished version, and git clones the actual pin.
+ */
 export async function literalConsumers(
   installedProject: string,
   archive: string,
@@ -217,8 +219,10 @@ async function followHoisted(cwd: string, run: Run, id: string) {
   assert.equal(await follow(cwd, checkedRun, shell('find', '--', id), hoisted), id);
 }
 
-// Only the two plain-text replies supply directions. No JSON CLI, index,
-// setup defaults, or additional AnTT input is available to this reader.
+/**
+ * Only the two plain-text replies supply directions. No JSON CLI, index,
+ * setup defaults, or additional AnTT input is available to this reader.
+ */
 async function follow(
   cwd: string,
   run: Run,
@@ -281,8 +285,10 @@ function capture(text: string, pattern: RegExp, group = 0): string {
   return match[group];
 }
 
-// Group by the decisions a reader must make. Keep the printed reader
-// independent of this inventory: it gets a query, never a guide or id map.
+/**
+ * Group by the decisions a reader must make. Keep the printed reader
+ * independent of this inventory: it gets a query, never a guide or id map.
+ */
 export function directionKind(guide: Guide): string {
   const { kind, statement, instead, related, evidence, examples, importFile, requires } = guide;
   return [

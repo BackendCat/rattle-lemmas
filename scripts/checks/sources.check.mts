@@ -103,8 +103,10 @@ function readDeclarations(): Declaration[] {
   });
 }
 
-// Read the blobs themselves. A worktree line or a symlink blob is not
-// necessarily what GitHub will show at the printed link.
+/**
+ * Read the blobs themselves. A worktree line or a symlink blob is not
+ * necessarily what GitHub will show at the printed link.
+ */
 function readPinnedFiles(paths: string[]): PinnedFile[] {
   const review = readJson<{ upstream: string; files: Record<string, string> }>(
     join(ROOT, 'data/rattle/licences.json'),

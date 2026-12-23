@@ -117,7 +117,7 @@ function checkRevivals(fingerprints: string[]) {
   }
 }
 
-// A later commit can move a proof to another line. Within the recorded commit it cannot.
+/** A later commit can move a proof to another line. Within the recorded commit it cannot. */
 function isRecordedAs(witness: Witness, { fingerprint, source, proofSha256 }: QueueEvidence) {
   if (witnessKey(witness) !== witnessKey({ fingerprint, source, proof: proofSha256 })) return false;
   return witness.source.commit !== source.commit || witness.source.line === source.line;

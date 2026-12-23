@@ -68,7 +68,7 @@ function checkAppended(revision: string) {
   }
 }
 
-// Actions supplies the PR base or the tip before a push to main (possibly several commits).
+/** Actions supplies the PR base or the tip before a push to main (possibly several commits). */
 function baseRevision(): string | undefined {
   const supplied = process.env.QUEUE_BASE;
   if (supplied) {

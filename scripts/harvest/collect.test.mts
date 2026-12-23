@@ -132,7 +132,7 @@ function readEvidence(cwd: string) {
   return readJson<QueueEvidence[]>(join(cwd, '.cache/harvest-review.json'));
 }
 
-// A git script in the fixture stands in for the real program.
+/** A git script in the fixture stands in for the real program. */
 function runTool(cwd: string, args: string[], env: NodeJS.ProcessEnv = {}) {
   return spawnSync(process.execPath, ['--import', 'tsx', ...args], {
     cwd,
@@ -164,7 +164,7 @@ function mockFetch(cwd: string, body: string) {
   writeFileSync(join(cwd, 'mock.mjs'), `globalThis.fetch = async url => {\n${body}\n};\n`);
 }
 
-// Returns the Node arguments that keep the time at one moment.
+/** Returns the Node arguments that keep the time at one moment. */
 function stopClock(cwd: string, now: string) {
   writeFileSync(join(cwd, 'clock.mjs'), `Date.now = () => Date.parse("${now}");\n`);
   return ['--import', './clock.mjs'];
@@ -310,7 +310,7 @@ test('failed HEAD bodies and fixed-list lookups are isolated, search errors are 
   }
 });
 
-// Commits the present records, as far as a review can tell.
+/** Commits the present records, as far as a review can tell. */
 function prepareReviewBase(cwd: string) {
   mkdirSync(join(cwd, 'base/data'), { recursive: true });
   copyRecords(cwd, join(cwd, 'base'));
@@ -432,7 +432,7 @@ const recordFiles = [
   'review/promoted.json',
 ];
 
-// A complete scan in which every recorded repository has lost its proofs.
+/** A complete scan in which every recorded repository has lost its proofs. */
 function emptiedState() {
   const state = initial();
   state.discovered = true;
@@ -681,7 +681,7 @@ test('a multi-batch review keeps each witness once when the third owner becomes 
   assert.match(collect(cwd, ['--review-update', fingerprint]).stderr, /Duplicate harvest witness/);
 });
 
-// Does what a harvest does with a scan, without reading any repository.
+/** Does what a harvest does with a scan, without reading any repository. */
 function saveBatch(cwd: string, state: State, candidates: Candidate[]) {
   const queue = join(cwd, 'data/harvest/queue.jsonl');
   const extras = join(cwd, 'data/harvest/witnesses.json');
@@ -792,7 +792,7 @@ esac
   assert.match(collect(cwd, update).stderr, /committed queue row/);
 });
 
-// Leaves one queued family whose only witness is in the given repository.
+/** Leaves one queued family whose only witness is in the given repository. */
 function queueOnly(cwd: string, repo: string) {
   const row = {
     ...eitherAnswer,
@@ -931,7 +931,7 @@ const trackedFork = 'wcygan/rattle';
 const oldPush = '2026-12-19T00:00:00Z';
 const recentPush = '2026-12-20T00:00:00Z';
 
-// Each search answers with the next push from PUSHES. Direct lookups fail.
+/** Each search answers with the next push from PUSHES. Direct lookups fail. */
 function overlappingSearches(t: TestContext, lookups: string[]) {
   const cwd = fixture(t);
   queueOnly(cwd, trackedFork);

@@ -3,7 +3,7 @@ import test, { type TestContext } from 'node:test';
 import timers from 'node:timers/promises';
 import { github } from './github.mts';
 
-// The request queue shares one resume time across calls.
+/** The request queue shares one resume time across calls. */
 let now = 1_800_000_000_000;
 
 function mockGitHub(t: TestContext, responses: Response[]) {

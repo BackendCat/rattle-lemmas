@@ -21,7 +21,7 @@ import { commitStaged, EMPTY_SCAN } from './test-support.mts';
 
 const day = 86400000;
 
-// One push per second, starting at the given second.
+/** One push per second, starting at the given second. */
 function pushes(prefix: string, count: number, firstSecond = 0) {
   return Array.from({ length: count }, (_, index) => ({
     repo: `${prefix}/${index}`,
@@ -159,7 +159,7 @@ for (const arrivals of [BATCH_LIMIT, BATCH_LIMIT + 20]) {
   });
 }
 
-// Every retry fails again, and every other read succeeds.
+/** Every retry fails again, and every other read succeeds. */
 function runWeek(state: State, arrivals: number, week: number) {
   const fresh = pushes(`new-${week}`, arrivals, week * 400);
   const batch = schedule(state, fresh, stamp((week + 1) * 400000));

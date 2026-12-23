@@ -37,7 +37,7 @@ const queries = [
   `"${RATTLE_REPOSITORY}" in:readme`,
   'topic:rattle',
 ];
-// The landscape also tracks selected forks omitted by default from search.
+/** The landscape also tracks selected forks omitted by default from search. */
 const trackedForks = [
   'ari92p/rattle-arm64',
   'bruce3401/rattle-arm64',
@@ -61,7 +61,7 @@ const trackedForks = [
 ];
 
 const PAGE_SIZE = 100;
-// GitHub serves no results past this many for one query.
+/** GitHub serves no results past this many for one query. */
 const SEARCH_LIMIT = 1000;
 
 const MAX_RETRIES = 4;
@@ -170,7 +170,7 @@ function keepNewest(
 
 let resumeAt = 0;
 
-// All API reads are serialized, including pages and rate limit retries.
+/** All API reads are serialized, including pages and rate limit retries. */
 let requests = Promise.resolve();
 export function github(path: string, accept = 'application/vnd.github+json') {
   const next = requests.then(() => request(path, accept));

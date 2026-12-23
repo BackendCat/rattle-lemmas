@@ -95,8 +95,10 @@ function writeProject(cwd: string, settings: object, text: string) {
   writeFileSync(join(cwd, 'src/Lib.antt'), text);
 }
 
-// Shell examples and inline invocations, in reading order. Bazel's bash
-// walkthrough needs a separate compiler. Never modify a client registration.
+/**
+ * Shell examples and inline invocations, in reading order. Bazel's bash
+ * walkthrough needs a separate compiler. Never modify a client registration.
+ */
 export function commands(markdown: string) {
   const lines: string[] = [];
   for (const [, language, block, inline] of markdown.matchAll(

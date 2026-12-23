@@ -21,7 +21,7 @@ import { repoKey } from './github.mts';
 import { fileLicence, isPermissive } from './licence.mts';
 import { checkLocations, sourceLocation, witnessKey } from './review.mts';
 
-// What became of a family, a statement proved by at least two owners.
+/** What became of a family, a statement proved by at least two owners. */
 export const FamilyStatus = {
   NEW: 'new',
   KNOWN: 'known',
@@ -164,7 +164,7 @@ function distinctCopies(members: Candidate[]) {
   return [...copies.values()];
 }
 
-// A copy whose text may be shown comes first, then the shortest. The location settles ties.
+/** A copy whose text may be shown comes first, then the shortest. The location settles ties. */
 function bestCopyFirst(a: Candidate, b: Candidate) {
   if (a.statement === null && b.statement !== null) return 1;
   if (a.statement !== null && b.statement === null) return -1;
@@ -208,7 +208,7 @@ export function extract({ body, source }: ParsedFile, location: Omit<Source, 'li
   return candidates;
 }
 
-// A statement compares across repositories only when every name in it means the same there.
+/** A statement compares across repositories only when every name in it means the same there. */
 function isShared(name: string) {
   return shared.test(name) || builtins.has(name) || placeholder.test(name);
 }
@@ -273,7 +273,7 @@ export function parseFile(input: Buffer): ParsedFile | SkipReason {
   return { body, source };
 }
 
-// Block comments nest.
+/** Block comments nest. */
 function blockCommentEnd(body: string, start: number): number | undefined {
   const delimiters = /\{-|-\}/g;
   delimiters.lastIndex = start;

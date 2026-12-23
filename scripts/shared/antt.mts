@@ -121,7 +121,7 @@ export function checkLibrary(cwd = ROOT) {
   return declarations;
 }
 
-// A successful project check alone does not establish public visibility.
+/** A successful project check alone does not establish public visibility. */
 export function checkImports(imports: string[], library = ROOT) {
   const directory = mkdtempSync(join(tmpdir(), 'rattle-lemmas-'));
   try {

@@ -118,8 +118,10 @@ function attachApplications(targets: Map<string, Upstream | Registry>, answers: 
   }
 }
 
-// These specializations accompany evidence only. They are checked in the
-// installed consumer project and do not enter the ranked goal corpus.
+/**
+ * These specializations accompany evidence only. They are checked in the
+ * installed consumer project and do not enter the ranked goal corpus.
+ */
 function addDemonstrations(targets: Map<string, Upstream | Registry>, families: Family[]) {
   const recipes = readJson<Record<string, Recipe>>(
     join(ROOT, 'data/review/family-applications.json'),
@@ -184,8 +186,10 @@ function compilerAliases(bindings: Map<string, string>): Record<string, string> 
   return Object.fromEntries(renamed.map(([path, origin]) => [plainName(path), plainName(origin)]));
 }
 
-// Follow chains once at build time. Keep only aliases of indexed lemmas and of definitions
-// that occur in an indexed statement, including checked applications.
+/**
+ * Follow chains once at build time. Keep only aliases of indexed lemmas and of definitions
+ * that occur in an indexed statement, including checked applications.
+ */
 function usedAliases(reexports: Record<string, string>, cards: (Lemma | Answer)[]) {
   const lemmas = cards.filter((card) => card.kind === Kind.RATTLE && 'publicRoute' in card);
   const used = new Set([

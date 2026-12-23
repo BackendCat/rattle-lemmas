@@ -91,7 +91,7 @@ function isLegacy(saved: unknown) {
   return typeof saved === 'object' && saved !== null && !('licenceVersion' in saved);
 }
 
-// Legacy scans contribute push times only. Never reuse their licence decisions.
+/** Legacy scans contribute push times only. Never reuse their licence decisions. */
 function upgradeLegacy(saved: unknown): State {
   const { pending, lookups, seen, since } = legacySchema.parse(saved);
   const pushes = Object.entries(seen).map(([repo, { pushed }]) => ({ repo, pushed }));

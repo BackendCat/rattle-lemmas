@@ -39,8 +39,10 @@ type PublicTarget = Exclude<Target, { kind: typeof Kind.RATTLE_PRIVATE }>;
 const TACTICS = new Set(['grind', 'grind_qf', 'omega', 'simp', 'first_of (omega, grind)']);
 const IDENTIFIER = /^[\p{L}_][\p{L}\p{N}_?'!-]*$/u;
 
-// append_inj measures length in the numbers of std, and the goals that it proves
-// measure it in the native ones. These two lemmas convert between them.
+/**
+ * append_inj measures length in the numbers of std, and the goals that it proves
+ * measure it in the native ones. These two lemmas convert between them.
+ */
 const LENGTH_BRIDGE = ['from native.List use from_ℕ-length', 'from native.Bridge use to_ℕ-from_ℕ'];
 const BRIDGED_LENGTH = 'hyp5 (grind (from_ℕ-length, to_ℕ-from_ℕ))';
 
@@ -276,8 +278,10 @@ export interface IssuedTactics {
   definitions: Record<string, string>;
 }
 
-// public.json doubles as the allocation record. A later review can appear
-// anywhere in the ledger, including before the owner of an unsuffixed id.
+/**
+ * public.json doubles as the allocation record. A later review can appear
+ * anywhere in the ledger, including before the owner of an unsuffixed id.
+ */
 export function assignTacticIds(cards: Answer[], issued: IssuedTactics) {
   const prior = new Map<string, string>();
   const used = new Set(Object.keys(issued.tactics));

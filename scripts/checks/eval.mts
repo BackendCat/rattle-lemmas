@@ -34,8 +34,10 @@ const cards = readAllCards();
 const searchPublic = createQuery(cards);
 const publicSubstitute = createSubstituteLookup(cards);
 
-// Keep each merged library statement distinct for the historical benchmark.
-// The public search groups these goals under one import. Report that rank too.
+/**
+ * Keep each merged library statement distinct for the historical benchmark.
+ * The public search groups these goals under one import. Report that rank too.
+ */
 const baseline = cards.flatMap(separateExample);
 const searchBaseline = createQuery(baseline);
 const baselineSubstitute = createSubstituteLookup(baseline);
@@ -248,8 +250,10 @@ interface IndexedGoal {
   id: string;
 }
 
-// Applications share their declaration's search result. Report separately
-// whether the result selected that specific checked application.
+/**
+ * Applications share their declaration's search result. Report separately
+ * whether the result selected that specific checked application.
+ */
 function replay(): Measurement[] {
   const indexed = cards.flatMap(goalsOf);
   const cardQueries: RankedQuery[] = [];

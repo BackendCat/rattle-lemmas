@@ -126,15 +126,17 @@ function fromLines(
   return lines;
 }
 
-// Private List, Quot and Indexed helpers have public re-exports.
+/** Private List, Quot and Indexed helpers have public re-exports. */
 function publicModule(module: string, route: string): string {
   if (module.startsWith('std.M.Indexed.')) return route;
   if (module.startsWith('std.List.')) return 'std.List';
   return module.replace(/^std\.Quot\.Defs/, 'std.Quot');
 }
 
-// The audit also needs support that importFile leaves as the source has it,
-// because a change there would change the printed files.
+/**
+ * The audit also needs support that importFile leaves as the source has it,
+ * because a change there would change the printed files.
+ */
 function publicSupport(module: string, route: string): string {
   if (/^native\.(Int|Rat)\.(?!Frac$|Dec$)/.test(module)) {
     return module.split('.').slice(0, 2).join('.');
@@ -228,7 +230,7 @@ export function sectionAlias(
   return `mod _ ${binder} where\n${[...notation, body].join('\n').replace(/^(?=.)/gm, '  ')}`;
 }
 
-// Universe parameters on declarations go before the colon in AnTT.
+/** Universe parameters on declarations go before the colon in AnTT. */
 function alias(statement: string, name: string, proof: string): string {
   const levels: string[] = [];
   const type = statement.replace(levelBinder, (_, prefix, level) => {

@@ -102,8 +102,10 @@ interface TreeEntry {
   sha: string;
 }
 
-// Recursive trees can be truncated. Walk only the directories containing
-// the proof and keep the closest licence, including ambiguous overrides.
+/**
+ * Recursive trees can be truncated. Walk only the directories containing
+ * the proof and keep the closest licence, including ambiguous overrides.
+ */
 async function findWitness(base: string, commit: string, path: string, request: typeof github) {
   const notices: TreeEntry[] = [];
   let licence: TreeEntry | undefined;

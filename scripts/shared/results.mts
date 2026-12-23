@@ -41,8 +41,10 @@ export interface Result {
   note?: string;
 }
 
-// Each check owns one file in a fresh CI directory. Standalone checks
-// enforce the same condition without leaving state for a later run.
+/**
+ * Each check owns one file in a fresh CI directory. Standalone checks
+ * enforce the same condition without leaving state for a later run.
+ */
 export function record(key: Check, { total, passed, note }: Result) {
   assert.ok(Number.isSafeInteger(total) && total > 0, `${key} has no coverage`);
   assert.equal(passed, total, `${key} passed ${passed}/${total}`);

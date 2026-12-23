@@ -22,7 +22,7 @@ export interface ReviewedFamily {
 
 export type Outcomes = Record<FamilyStatus, number>;
 
-// A review supersedes discovery by fingerprint. Never write it back to the queue.
+/** A review supersedes discovery by fingerprint. Never write it back to the queue. */
 export function countOutcomes(queue: Queued[], answers: Queued[], promotions: Snapshot[]) {
   const reviews = new Map<string, Review>();
   for (const { fingerprint, status } of answers) {

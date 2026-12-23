@@ -14,7 +14,7 @@ const [gate, stage] = harvest
   .slice(1, 3)
   .map((step) => step.split('\n      - ')[0]);
 
-// Runs the writer job with shell functions in place of git and gh.
+/** Runs the writer job with shell functions in place of git and gh. */
 function runWriter(t: TestContext, env: NodeJS.ProcessEnv, directory = tempDir(t, 'runner temp-')) {
   mkdirSync(join(directory, 'proposal'));
   return spawnSync(

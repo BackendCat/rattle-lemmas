@@ -75,8 +75,10 @@ export async function checkParity(directory: string, client: Client) {
   return { total: cards.length, passed: guides.size, kinds, guides };
 }
 
-// Run the installed CLI entry point repeatedly. Cache only its immutable
-// index and factories, as the stdio server does, never a query or reply.
+/**
+ * Run the installed CLI entry point repeatedly. Cache only its immutable
+ * index and factories, as the stdio server does, never a query or reply.
+ */
 async function batchCli(dist: string): Promise<Installed['cli']> {
   const commands = pathToFileURL(join(dist, 'commands/')).href;
   const cli = pathToFileURL(join(dist, 'commands/main.mjs')).href;
@@ -238,8 +240,10 @@ function checkGuideText(text: string, guide: Guide) {
   }
 }
 
-// Text deliberately omits machine metadata and secondary sources. Compare
-// the facts it does publish, including complete files and ordered setup.
+/**
+ * Text deliberately omits machine metadata and secondary sources. Compare
+ * the facts it does publish, including complete files and ordered setup.
+ */
 function checkSharedText(text: string, lemma: Guide | SearchResult) {
   const { id, kind, checked, statement, notice, examples, evidence, instead } = lemma;
   const visibility = kind === Kind.RATTLE ? 'import' : 'no public import';

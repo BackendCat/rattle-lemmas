@@ -129,8 +129,10 @@ function reportModules(
   return { modules, owners };
 }
 
-// Read only artifacts produced by this run. The names table already
-// resolves wildcards, relative imports, renames and re-export chains.
+/**
+ * Read only artifacts produced by this run. The names table already
+ * resolves wildcards, relative imports, renames and re-export chains.
+ */
 function readBindings(
   modules: Inspection['modules'],
   cacheDirectory: string,
@@ -288,8 +290,10 @@ export function checkIndex(
   record(Check.REFERENCES, { total: references.size, passed: resolved });
 }
 
-// A local helper may shadow a public definition of the same name.
-// Require a distinct public declaration site in the compiler tokens.
+/**
+ * A local helper may shadow a public definition of the same name.
+ * Require a distinct public declaration site in the compiler tokens.
+ */
 function requireShadowingSite(compiler: Inspection, card: Registry | Upstream) {
   const tokens = readTokens(compiler, card.module);
   const sites = tokens.filter(

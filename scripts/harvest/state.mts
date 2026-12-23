@@ -102,7 +102,7 @@ function newestFirst(a: Pending, b: Pending) {
   return a.repo < b.repo ? -1 : 1;
 }
 
-// Resample older pushes without storing a cursor or a retry queue.
+/** Resample older pushes without storing a cursor or a retry queue. */
 function weeklySample(ready: Pending[], until: string) {
   const week = Math.floor(Date.parse(until) / (7 * DAY));
   const newest = ready.slice(0, BATCH_LIMIT - WEEKLY_SAMPLE);
@@ -116,8 +116,10 @@ function weeklyRank(read: Pending, week: number) {
   return sha256(week + repoKey(read.repo));
 }
 
-// Give the least recently attempted retry a turn even at steady capacity.
-// Untried reads retain priority for the other reserved places.
+/**
+ * Give the least recently attempted retry a turn even at steady capacity.
+ * Untried reads retain priority for the other reserved places.
+ */
 function withBacklogTurns(ready: Pending[], backlog: Set<string>) {
   const waiting = ready.filter((read) => backlog.has(repoKey(read.repo))).reverse();
   const untried = waiting.filter((read) => !read.failures);

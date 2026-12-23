@@ -82,8 +82,10 @@ function snapshot(target: string, file: string, revision: string) {
   }
 }
 
-// Only the frozen pre-migration Git blobs are arrays or maps. Convert them
-// with the same writer so field order and every proof digest are protected.
+/**
+ * Only the frozen pre-migration Git blobs are arrays or maps. Convert them
+ * with the same writer so field order and every proof digest are protected.
+ */
 function legacyRecords(file: string, revision: string): object[] {
   const old = JSON.parse(committed(file, revision));
   if (file === LEGACY_QUEUE) {

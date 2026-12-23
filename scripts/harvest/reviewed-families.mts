@@ -13,7 +13,7 @@ import { ROOT, readJson } from '../../cli/paths.mts';
 export const SAME_PARTS = 'list.same_parts';
 export const APPEND_INJ = 'std.List.append_inj';
 
-// The review ledger preserves the exact import and proof recorded at discovery.
+/** The review ledger preserves the exact import and proof recorded at discovery. */
 export const MOVED = new Map([
   ['elem.is_found', 'rattle_lemmas.List.get_or-of-get_elem?'],
   ['elem.at_dropped', 'rattle_lemmas.Elem.get_elem?-drop'],

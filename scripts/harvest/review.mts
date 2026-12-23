@@ -119,8 +119,10 @@ export function sourceLocation(source: Source): string {
   return JSON.stringify([repoKey(source.repo), source.commit, source.path, source.line]);
 }
 
-// Commits and line numbers locate a particular observation. The same proof
-// can move in the file or survive a push without becoming a new witness.
+/**
+ * Commits and line numbers locate a particular observation. The same proof
+ * can move in the file or survive a push without becoming a new witness.
+ */
 export function witnessKey({ fingerprint, source, proof }: Witness): string {
   return JSON.stringify([fingerprint, repoKey(source.repo), source.path, proof]);
 }
@@ -139,15 +141,17 @@ export function queueWitnesses({ fingerprint, source, witnesses, proofs }: Queue
   }));
 }
 
-// Original queue rows are immutable and predate stored proof digests.
+/** Original queue rows are immutable and predate stored proof digests. */
 let externalProofs: Map<string, string[]> | undefined;
 function originalProofs() {
   externalProofs ??= readExternalProofs();
   return externalProofs;
 }
 
-// Queue rows are immutable snapshots. Additional locations never carry text
-// or change the owner count used to check a snapshot or reviewed answer.
+/**
+ * Queue rows are immutable snapshots. Additional locations never carry text
+ * or change the owner count used to check a snapshot or reviewed answer.
+ */
 export function propose(
   { queue, savedWitnesses, retirements = [] }: Recorded,
   { repeated, candidates, confirmed = new Set() }: Observed,
@@ -217,7 +221,7 @@ export function checkLocations(
   return recordedKeys;
 }
 
-// Forks can supply separate attribution, but the bytes at a Git location are fixed.
+/** Forks can supply separate attribution, but the bytes at a Git location are fixed. */
 function rememberLocation(
   locations: Map<string, Witness | Candidate>,
   observed: Witness | Candidate,

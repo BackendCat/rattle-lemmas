@@ -100,12 +100,16 @@ const proofPredicate =
 const proposition =
   /[≡≢≤≥<>∈∉↔⊥≃≅⊆\u2223\u223c≈≠≺⊑∧∨¬]|\b(?:Path|Perm|IsPrefix|IsSuffix|Mem|All|Any|False|True|Decidable|isProp|isSet)\b/u;
 
-// A re-export can bind a universe independently of the exporting module.
-// Keep both levels general, with distinct names in the printed statement.
+/**
+ * A re-export can bind a universe independently of the exporting module.
+ * Keep both levels general, with distinct names in the printed statement.
+ */
 export const levelBinder = /(^|→ )\{([^{}:=]+)\} (?:→ )?/gu;
 
-// Keep line numbers through comment removal and
-// track anonymous modules for their implicit parameters, even inside mutual.
+/**
+ * Keep line numbers through comment removal and
+ * track anonymous modules for their implicit parameters, even inside mutual.
+ */
 export function readHeads(source: string): Head[] {
   const lines = source
     .split('\n')
@@ -147,7 +151,7 @@ export function readHeads(source: string): Head[] {
   return heads;
 }
 
-// Returns the index of the last line of the header.
+/** Returns the index of the last line of the header. */
 function openScope(lines: Line[], start: number, scopes: Scope[]): number {
   const { indent, text, line } = lines[start];
   let header = text;
@@ -248,8 +252,10 @@ function headOf(found: Declaration, scopes: Scope[], isLocal: boolean): Head {
   };
 }
 
-// Use the module of each explicit import or local definition for identity.
-// In particular, std.List and native.List contain identical-looking types.
+/**
+ * Use the module of each explicit import or local definition for identity.
+ * In particular, std.List and native.List contain identical-looking types.
+ */
 export function definitions(source: string, module?: string): Map<string, string> {
   const names = new Map<string, string>();
   const imports = /\bfrom[ \t]+(\S+)[^\n]*? use[ \t]*([^\n]*(?:\n[ \t]+[^\n]*)*)/g;
@@ -269,7 +275,7 @@ export function definitions(source: string, module?: string): Map<string, string
   return names;
 }
 
-// AnTT marks the argument positions of an operator with dotted circles. The index omits them.
+/** AnTT marks the argument positions of an operator with dotted circles. The index omits them. */
 export function plainName(name: string): string {
   return name.replaceAll('◌', '');
 }
@@ -299,8 +305,10 @@ export function statementOf(context: string[], pre: string, type: string): strin
   return [...binders, pre, type].filter(Boolean).join(` ${ARROW} `);
 }
 
-// A file's own parameters can span several lines. Exclude child module
-// declarations and anonymous sections.
+/**
+ * A file's own parameters can span several lines. Exclude child module
+ * declarations and anonymous sections.
+ */
 export function moduleParameters(source: string): string {
   const header = /^mod(?:ule)?[ \t]+(?!_\s)\S+\s+([({⦃].*?(?:\n[ \t]+.*?)*?)\s+where[ \t]*$/mu;
   return clean(header.exec(source)?.[1] ?? '');
@@ -345,7 +353,7 @@ function explicitParameters(header: string): string[] {
     .flatMap((group) => group.names);
 }
 
-// Inspect only top-level binders. A parameter's type can itself bind names.
+/** Inspect only top-level binders. A parameter's type can itself bind names. */
 function parameterGroups(header: string): ParameterGroup[] {
   const words = tokens(header);
   const groups: ParameterGroup[] = [];
@@ -380,8 +388,10 @@ function qualify(text: string, scopes: Scope[]) {
   });
 }
 
-// AnTT uses the same syntax for definitions and proofs. Use the scan's
-// conclusion test and require an equation, excluding generated obligations.
+/**
+ * AnTT uses the same syntax for definitions and proofs. Use the scan's
+ * conclusion test and require an equation, excluding generated obligations.
+ */
 function isLemma(type: string): boolean {
   if (generatedObligation.test(type)) return false;
 

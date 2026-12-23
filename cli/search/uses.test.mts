@@ -17,7 +17,7 @@ const search = createSearch(cards);
 const plan = installedPlanner(cards);
 const reexports = readJson<Record<string, string>>(join(ROOT, 'data/index/reexports.json'));
 
-// What the search should find comes from `show`, independently of ranking and spelling.
+/** What the search should find comes from `show`, independently of ranking and spelling. */
 const usersByDefinition = groupByDefinition();
 const definitions = [...new Set([...usersByDefinition.keys(), ...Object.keys(reexports)])];
 const operators = definitions.filter(

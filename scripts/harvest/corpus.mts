@@ -49,7 +49,7 @@ const env = {
   GIT_CONFIG_GLOBAL: '/dev/null',
   GIT_LFS_SKIP_SMUDGE: '1',
 };
-// Only the network step needs proxies. Keep tokens and Git overrides out of child processes.
+/** Only the network step needs proxies. Keep tokens and Git overrides out of child processes. */
 const proxies = Object.fromEntries(
   Object.entries(process.env).filter(([key]) => /^(https?|all|no)_proxy$/i.test(key)),
 );

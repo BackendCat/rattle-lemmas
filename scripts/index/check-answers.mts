@@ -10,8 +10,10 @@ import { mountSpecs } from '../../cli/setup/specs.mts';
 import { checkLibrary } from '../shared/antt.mts';
 import { readHeads } from '../shared/declarations.mts';
 
-// One file per goal. No other answer is in scope, even in a batch.
-// Without a library, an answer that imports from this one is refused.
+/**
+ * One file per goal. No other answer is in scope, even in a batch.
+ * Without a library, an answer that imports from this one is refused.
+ */
 export function checkAnswers(modules: Map<string, string>, library?: string) {
   if (modules.size === 0) return;
 
