@@ -10,8 +10,9 @@ import { createPlanner } from '../../cli/query/plan.mts';
 import { createSearch } from '../../cli/search/search.mts';
 import { createShow } from '../../cli/show/show.mts';
 import { tempDir } from '../../cli/testing.mts';
+import { checkRenames, writeRenames } from '../library/reexports.mts';
 import { checkLibrary, STANDARD_MOUNTS } from '../shared/antt.mts';
-import { checkRenames, compare, surface, writeRenames } from './public.mts';
+import { compare, surface } from './public.mts';
 import { slug, writeSite } from './site.mts';
 
 const NAT = '\u2115';

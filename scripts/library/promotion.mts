@@ -19,7 +19,8 @@ import { UPSTREAM } from '../../cli/paths.mts';
 import { FamilyStatus, parseFile, proofBlock, type Queued } from '../harvest/candidates.mts';
 import { github } from '../harvest/github.mts';
 import { classify, fileLicence, isLicenceFile, isPermissive } from '../harvest/licence.mts';
-import { areaOf, type Snapshot } from '../index/index-ecosystem.mts';
+import type { Snapshot } from '../harvest/reviewed-families.mts';
+import { areaOf } from '../index/index-ecosystem.mts';
 import { authorLine } from '../index/registry.mts';
 import { definitions, type Head, harvest, plainName } from '../shared/declarations.mts';
 

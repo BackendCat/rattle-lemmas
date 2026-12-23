@@ -18,7 +18,7 @@ import { join } from 'node:path';
 import { isFamily, isUpstream, Kind, type Lemma } from '../../cli/catalog/card.mts';
 import { readRecords } from '../../cli/catalog/jsonl.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
-import { RENAMES, type Rename, renameNotice } from '../../cli/catalog/renames.mts';
+import { RENAMES, renameNotice } from '../../cli/catalog/renames.mts';
 import { COMMANDS, EXIT_MEANINGS, FLAGS, Scope } from '../../cli/commands/options.mts';
 import { TOOLS } from '../../cli/mcp/server.mts';
 import { RELEASE, ROOT, readJson } from '../../cli/paths.mts';
@@ -28,7 +28,7 @@ import { searchReply } from '../../cli/search/reply.mts';
 import { toSearchResult } from '../../cli/search/result.mts';
 import { createResolver } from '../../cli/show/resolve.mts';
 import { createShow } from '../../cli/show/show.mts';
-import { checkImports } from '../shared/antt.mts';
+import { checkRenames } from '../library/reexports.mts';
 import { publicName, stripComments } from '../shared/declarations.mts';
 import { Check, record } from '../shared/results.mts';
 import { RENAMED_ID, SAMPLE_CARDS } from './contract-samples.mts';
@@ -213,48 +213,6 @@ function addRenames({ lemmas, definitions, aliases, modules }: Surface) {
     definitions[rename.old] = definitions[rename.new];
     aliases[rename.old] = rename.version;
   }
-}
-
-/** Re-exports each renamed lemma from its old module, so that old imports keep working. */
-export function writeRenames(directory: string) {
-  for (const rename of RENAMES) {
-    const { file, line } = reexportOf(rename, directory);
-    const text = readFileSync(file, 'utf8');
-    if (hasLine(text, line)) continue;
-    // A function, because a name can contain "$", which has a meaning in a replacement.
-    const updated = text.replace(/^(?:--[^\n]*\n|\n)*/, (header) => `${header}${line}\n`);
-    writeFileSync(file, updated);
-  }
-  checkRenames(directory);
-}
-
-export function checkRenames(directory: string) {
-  for (const rename of RENAMES) {
-    const { file, line, oldImport } = reexportOf(rename, directory);
-    checkImports([oldImport], directory);
-    assert.ok(hasLine(readFileSync(file, 'utf8'), line), `Wrong alias target, expected ${line}`);
-  }
-}
-
-function reexportOf(rename: Rename, directory: string) {
-  const qualifiedName = /^rattle_lemmas\.\w+\.[^.\s]+$/;
-  assert.match(rename.old, qualifiedName);
-  assert.match(rename.new, qualifiedName);
-  assert.match(rename.version, /^0\.\d+\.\d+$/);
-
-  const [, area, oldName] = rename.old.split('.');
-  const [, target, name] = rename.new.split('.');
-  assert.notEqual(area, target, 'AnTT cannot re-export from the same module');
-  return {
-    file: join(directory, 'src', `${area}.antt`),
-    line: `pub from rattle_lemmas.${target} use ${name} as ${oldName}`,
-    oldImport: `from rattle_lemmas.${area} use ${oldName}`,
-  };
-}
-
-function hasLine(text: string, expected: string): boolean {
-  const lines = stripComments(text).split('\n');
-  return lines.some((line) => line.trim().replace(/\s+/g, ' ') === expected);
 }
 
 /** The JSON fields with their types, read from what the serializers make of the samples. */

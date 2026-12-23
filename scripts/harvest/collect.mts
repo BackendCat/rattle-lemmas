@@ -36,7 +36,6 @@ import {
   validateRepo,
 } from '../../cli/catalog/retirements.mts';
 import { CHECKOUT, ROOT, readJson, UPSTREAM, verifyCheckout } from '../../cli/paths.mts';
-import { readPromoted } from '../index/index-ecosystem.mts';
 import { addedItems, addedRecords, GIT_OUTPUT_LIMIT } from './append-only.mts';
 import { group } from './candidates.mts';
 import { validateState } from './checkpoint.mts';
@@ -62,6 +61,7 @@ import {
   type Witness,
   witnessKey,
 } from './review.mts';
+import { readPromoted } from './reviewed-families.mts';
 import {
   BATCH_LIMIT,
   failedRead,

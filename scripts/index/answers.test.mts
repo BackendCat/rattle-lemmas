@@ -8,13 +8,8 @@ import { ROOT, readJson } from '../../cli/paths.mts';
 import { createQuery, createSearch } from '../../cli/search/search.mts';
 import { FamilyStatus } from '../harvest/candidates.mts';
 import { reviewedAnswers } from '../harvest/review.mts';
-import {
-  answerCard,
-  assignTacticIds,
-  type IssuedTactics,
-  reviewedId,
-  scratchModule,
-} from './answers.mts';
+import { reviewedId } from '../harvest/reviewed-families.mts';
+import { answerCard, assignTacticIds, type IssuedTactics, scratchModule } from './answers.mts';
 
 const answers = reviewedAnswers();
 const cards = readAllCards();

@@ -22,6 +22,13 @@ import { exampleFile, upstreamSource } from '../../cli/show/output.mts';
 import { FamilyStatus, type Queued } from '../harvest/candidates.mts';
 import { isPermissive } from '../harvest/licence.mts';
 import { reviewedAnswers } from '../harvest/review.mts';
+import {
+  APPEND_INJ,
+  MOVED,
+  qualified,
+  reviewedId,
+  SAME_PARTS,
+} from '../harvest/reviewed-families.mts';
 import { definitions, harvest } from '../shared/declarations.mts';
 import { checkAnswers } from './check-answers.mts';
 import { areaOf } from './index-ecosystem.mts';
@@ -31,18 +38,6 @@ type PublicTarget = Exclude<Target, { kind: typeof Kind.RATTLE_PRIVATE }>;
 
 const TACTICS = new Set(['grind', 'grind_qf', 'omega', 'simp', 'first_of (omega, grind)']);
 const IDENTIFIER = /^[\p{L}_][\p{L}\p{N}_?'!-]*$/u;
-
-const SAME_PARTS = 'list.same_parts';
-const APPEND_INJ = 'std.List.append_inj';
-
-// The review ledger preserves the exact import and proof recorded at discovery.
-const MOVED = new Map([
-  ['elem.is_found', 'rattle_lemmas.List.get_or-of-get_elem?'],
-  ['elem.at_dropped', 'rattle_lemmas.Elem.get_elem?-drop'],
-  ['elem.at_map', 'rattle_lemmas.Elem.get_elem?-map'],
-  ['endian.joined_again', 'rattle_lemmas.Endian.of_little_endian-little_endian'],
-  [SAME_PARTS, APPEND_INJ],
-]);
 
 // append_inj measures length in the numbers of std, and the goals that it proves
 // measure it in the native ones. These two lemmas convert between them.
@@ -170,17 +165,6 @@ function upstreamMounts(imports: string[]): Record<string, string> {
     }
   }
   return mount;
-}
-
-export function reviewedId(id: string) {
-  const original = MOVED.get(id) ?? qualified(id);
-  return renamed(original)?.new ?? original;
-}
-
-function qualified(id: string) {
-  return id.startsWith('rattle_lemmas.')
-    ? id
-    : `rattle_lemmas.${id[0].toUpperCase()}${id.slice(1)}`;
 }
 
 /** The recorded proof, rewritten when its lemma has moved since. */

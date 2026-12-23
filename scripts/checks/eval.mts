@@ -26,7 +26,7 @@ import { createQuery } from '../../cli/search/search.mts';
 import { createSubstituteLookup } from '../../cli/show/resolve.mts';
 import { isPermissive } from '../harvest/licence.mts';
 import { reviewedAnswers } from '../harvest/review.mts';
-import { readPromoted, readSnapshot, type Snapshot } from '../index/index-ecosystem.mts';
+import { readPromoted, readSnapshot, type Snapshot } from '../harvest/reviewed-families.mts';
 import { countWithin, type Measurement, measure, rankOf } from './ranks.mts';
 
 const cards = readAllCards();

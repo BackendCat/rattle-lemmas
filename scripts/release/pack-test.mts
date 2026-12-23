@@ -42,7 +42,7 @@ import { auditInstalled } from '../checks/audit-consumers.mts';
 import { literalConsumers } from '../checks/literal.mts';
 import { checkParity } from '../checks/parity.mts';
 import { readRetirements } from '../harvest/review.mts';
-import { reviewedId } from '../index/answers.mts';
+import { reviewedId } from '../harvest/reviewed-families.mts';
 import { ANTT, STANDARD_MOUNTS } from '../shared/antt.mts';
 import { Check, record } from '../shared/results.mts';
 import { checkReleasePins } from './release-pins.mts';

@@ -3,8 +3,8 @@
  * @module
  */
 
-import type { Snapshot } from '../index/index-ecosystem.mts';
 import { FamilyStatus, type Queued } from './candidates.mts';
+import type { Snapshot } from './reviewed-families.mts';
 
 export const ReviewKind = { ANSWER: 'answer', PROMOTION: 'promotion' } as const;
 export type ReviewKind = (typeof ReviewKind)[keyof typeof ReviewKind];

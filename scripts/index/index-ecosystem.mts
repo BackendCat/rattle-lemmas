@@ -4,38 +4,15 @@
  * @module
  */
 
-import { join } from 'node:path';
 import {
   type Family,
   Kind,
   ownerCount,
-  type Signature,
   type Source,
   type Upstream,
 } from '../../cli/catalog/card.mts';
-import { records } from '../../cli/catalog/jsonl.mts';
-import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
-
-/** A family as `data/families.jsonl` stores it. */
-export interface Snapshot extends Signature {
-  id: string;
-  upstream: string;
-  sources: Source[];
-  witness: number | null;
-  also_proved_by: number;
-
-  /** The lemma of Rattle with the same statement, found in review. */
-  expected: Pick<Upstream, 'path' | 'line' | 'name'> | null;
-}
-
-export function readSnapshot(): Snapshot[] {
-  return records(join(ROOT, 'data/families.jsonl'), { unique: 'id' });
-}
-
-/** The families whose proof was copied into the library. */
-export function readPromoted(): Snapshot[] {
-  return readJson(join(ROOT, 'data/promoted.json'));
-}
+import { UPSTREAM } from '../../cli/paths.mts';
+import { readPromoted, readSnapshot, type Snapshot } from '../harvest/reviewed-families.mts';
 
 /** Returns the families, and adds their sources to the matching Rattle lemmas. */
 export function indexEcosystem(cards: Upstream[], additions = readPromoted()): Family[] {

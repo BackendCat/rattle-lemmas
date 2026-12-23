@@ -20,8 +20,7 @@ import type { Retirement } from '../../cli/catalog/retirements.mts';
 import { ToolName } from '../../cli/mcp/server.mts';
 import { ROOT, readJson } from '../../cli/paths.mts';
 import { connect, expectOk, tempDir } from '../../cli/testing.mts';
-import { answerCard, reviewedId, scratchModule } from '../index/answers.mts';
-import { readPromoted } from '../index/index-ecosystem.mts';
+import { answerCard, scratchModule } from '../index/answers.mts';
 import { writeJson } from '../shared/json.mts';
 import { type Candidate, FamilyStatus, group, type Queued } from './candidates.mts';
 import {
@@ -33,6 +32,7 @@ import {
   type Witness,
   witnessKey,
 } from './review.mts';
+import { readPromoted, reviewedId } from './reviewed-families.mts';
 import { type HarvestResult, initial, record, type State } from './state.mts';
 import { EMPTY_SCAN } from './test-support.mts';
 
