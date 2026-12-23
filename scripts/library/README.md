@@ -1,0 +1,30 @@
+# scripts/library
+
+The lemmas of this library: AnTT source in `src/`, one card each in
+`data/cards/`.
+
+## Add a lemma
+
+A lemma comes from a family in `data/queue.jsonl`. Take its fingerprint, or a
+unique prefix, and choose the file in `src/`, here `src/Nat.antt`:
+
+```sh
+GITHUB_TOKEN="$(gh auth token)" npm run promote -- "$fingerprint" --module Nat
+npm run regenerate
+```
+
+`promote.mts` reads the proof and its licence at the recorded commit, checks the
+library with it, and only then changes `src/`, `data/cards/`,
+`data/promoted.json`, the index and the notices.
+
+A lemma typed into `src/` by hand is refused with "Missing or duplicate family":
+`registryCard` in `registry.mts` wants the family that each lemma stands for.
+The whole procedure is in [Promotion](../../docs/MAINTAINING.md#promotion).
+
+## The other files
+
+- `write-cards.mts` rewrites `data/cards/` from `src/`. It does not delete the
+  card of a lemma that is gone.
+- `answers.mts` is not about `src/`. It checks the short proofs in
+  `data/answers.jsonl` and `data/replacements.json` that search offers as
+  examples.
