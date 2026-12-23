@@ -126,7 +126,7 @@ const EXIT_CODES = Object.entries(EXIT_MEANINGS).map(([code, meaning]) => `${cod
 const COMMAND_WIDTH = 16;
 const FLAG_WIDTH = 22;
 
-export const TITLE = `rattle-lemmas ${RELEASE.version} (Rattle ${shortCommit(RELEASE.rattle)})`;
+export const TITLE = `rattle-lemmas ${RELEASE.version} (Rattle ${shortCommit(RELEASE.rattleCommit)})`;
 export const HELP = `${TITLE}
 Find Rattle lemmas that are already proved and get the import or proof to paste.
 

@@ -38,8 +38,8 @@ below that break it have no aliases for the old names.
 - `setup` takes the path of the Rattle checkout as an argument instead of
   `RATTLE_UPSTREAM`, and `--generated <path>` replaces `RATTLE_CORE`.
 - The JSON has new field names and values: `kind` instead of `home`, `checked`
-  instead of `status`, `imports` instead of `import`. The command line and the MCP
-  server now return the same JSON.
+  instead of `status`, `imports` instead of `import`, `rattleCommit` instead of
+  `upstream`. The command line and the MCP server now return the same JSON.
 - The MCP tool `show_lemma` replaces `lemma` and `how_to_import`. `find_lemma`
   takes one `query` and an optional `as`.
 - Library ids are the full AnTT names: `rattle_lemmas.Slice.drop_take_swap`

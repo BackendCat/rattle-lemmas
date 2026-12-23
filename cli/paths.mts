@@ -23,14 +23,12 @@ export const DEFAULT_LIBRARY = 'node_modules/rattle-lemmas';
 
 export interface Release {
   readonly version: string;
-
-  /** The commit in `UPSTREAM`. */
-  readonly rattle: string;
+  readonly rattleCommit: string;
 }
 
 export const RELEASE: Release = {
   version: readJson<Release>(join(ROOT, 'package.json')).version,
-  rattle: UPSTREAM,
+  rattleCommit: UPSTREAM,
 };
 
 export function readJson<T>(path: string): T {

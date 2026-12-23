@@ -406,7 +406,7 @@ Generate the site data in an empty staging directory with
 `npx tsx scripts/release/site.mts .cache/site`. Under `api/v1/`, `lemma/{slug}.json`
 is the output of `show --json`. Each line of `kind/{kind}.jsonl` is one
 listing in the same order as the former `results` array. The manifest
-`kinds.json` holds `version`, `rattle` and a `counts` map. Pass
+`kinds.json` holds `version`, `rattleCommit` and a `counts` map. Pass
 `{ count: counts[kind] }` to the reader for each listing file.
 The site builder can read
 `redirects.json` beside `api/` for old and new slugs. Keep search and

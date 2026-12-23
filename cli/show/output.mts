@@ -113,13 +113,16 @@ export function toListing(resolution: Resolution, application?: Application): Li
   };
 }
 
-export function toLemmaDetail({ version, rattle }: Release, resolution: Resolution): LemmaDetail {
+export function toLemmaDetail(
+  { version, rattleCommit }: Release,
+  resolution: Resolution,
+): LemmaDetail {
   const { card, evidence } = resolution;
   const examples = shownExamples(card, evidence);
 
   return {
     version,
-    rattle,
+    rattleCommit,
     ...toSummary(resolution),
     ...(card.importFile && { importFile: card.importFile }),
     examples: examples.map(exampleFile),

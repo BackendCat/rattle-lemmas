@@ -39,8 +39,8 @@ command list and `--version` for the package and Rattle revision.
 
 ## Results
 
-Both JSON commands include the package `version` and the Rattle commit
-`rattle`. Search returns `readAs` and up to five `results` in order. A miss
+Both JSON commands include the package `version` and the `rattleCommit` that
+it was checked with. Search returns `readAs` and up to five `results` in order. A miss
 has an empty array and a `message`. Each result gives its `id`, `name`,
 `kind`, `statement`, `match`, `checked`, `imports` and `examples`.
 

@@ -107,7 +107,7 @@ test('the site contract covers manifest counts and bare listing records', () => 
     ['kinds', 'object'],
     ['kinds.counts.*', 'number'],
     ['kinds.version', 'string'],
-    ['kinds.rattle', 'string'],
+    ['kinds.rattleCommit', 'string'],
     ['kind.imports[]', 'string'],
     ['kind.results', undefined],
   ] as const) {

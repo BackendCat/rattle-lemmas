@@ -151,7 +151,7 @@ function projectFor(base: Project, needs: Needs, library: string): Project {
 }
 
 function setupSteps({ library, specs }: Needs): string[] {
-  const clone = `git clone --depth 1 --revision ${RELEASE.rattle} --no-tags ${RATTLE_URL} rattle`;
+  const clone = `git clone --depth 1 --revision ${RELEASE.rattleCommit} --no-tags ${RATTLE_URL} rattle`;
   if (!library && !specs) return [clone];
   return [`npm install rattle-lemmas@${RELEASE.version}`, clone, followUp('setup', 'rattle')];
 }

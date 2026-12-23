@@ -42,12 +42,12 @@ export function createReplies(
 }
 
 export function searchReply(
-  { version, rattle }: Release,
+  { version, rattleCommit }: Release,
   query: Query,
   results: SearchResult[],
   message?: string,
 ): SearchReply {
-  return { version, rattle, readAs: modeOf(query), results, ...(message && { message }) };
+  return { version, rattleCommit, readAs: modeOf(query), results, ...(message && { message }) };
 }
 
 function modeOf({ name, statement, invalid }: Query): QueryMode {
