@@ -1,22 +1,14 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import {
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  realpathSync,
-  rmSync,
-  symlinkSync,
-  writeFileSync,
-} from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, readFileSync, realpathSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import test, { type TestContext } from 'node:test';
+import test from 'node:test';
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { CHECKOUT, UPSTREAM } from '../../cli/paths.mts';
 import { extractCore, VENDOR_DIRECTORY, verifyVendor } from '../../cli/setup/core.mts';
 import { prepareSpecs } from '../../cli/setup/specs.mts';
 import { createShow } from '../../cli/show/show.mts';
+import { tempDir } from '../../cli/testing.mts';
 import { ANTT } from './antt.mts';
 import { Check, record } from './results.mts';
 
@@ -24,7 +16,7 @@ test('vendored files and SeekFrom constructors match the pinned sources', (t) =>
   const vendored = extractCore(CHECKOUT);
   verifyVendor(VENDOR_DIRECTORY, vendored);
 
-  const specs = join(scratch(t), 'specs');
+  const specs = join(tempDir(t, 'std-consumer-'), 'specs');
   prepareSpecs(specs, CHECKOUT);
   const generated = readFileSync(join(specs, 'src/std/types.antt'), 'utf8');
   const constructors = [...generated.matchAll(/^ {2}(\w+) : (\S+) \u2192 io-seek-SeekFrom$/gm)].map(
@@ -39,7 +31,7 @@ test('vendored files and SeekFrom constructors match the pinned sources', (t) =>
 });
 
 test('the printed std project supports file and stream imports', (t) => {
-  const cwd = scratch(t);
+  const cwd = tempDir(t, 'std-consumer-');
   symlinkSync(CHECKOUT, join(cwd, 'rattle'));
   const show = createShow(readIndex());
   const guides = ['Fs.did_open', 'InMemory.slice_copied', 'StreamsKnown.sent_keeps'].map(
@@ -56,12 +48,6 @@ test('the printed std project supports file and stream imports', (t) => {
 
   assert.equal(check.status, 0, check.stderr + check.stdout);
 });
-
-function scratch(t: TestContext): string {
-  const directory = mkdtempSync(join(tmpdir(), 'std-consumer-'));
-  t.after(() => rmSync(directory, { recursive: true, force: true }));
-  return directory;
-}
 
 /** The constructors of the Rattle enum, with the AnTT types of their fields. */
 function pinnedConstructors(): string[][] {

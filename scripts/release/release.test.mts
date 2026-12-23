@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import test, { type TestContext } from 'node:test';
+import test from 'node:test';
 import { ROOT } from '../../cli/paths.mts';
+import { tempDir } from '../../cli/testing.mts';
 import { Check, record } from '../checks/results.mts';
 import { checkReleasePins } from './release-pins.mts';
 
@@ -33,7 +33,7 @@ test('release pins external actions and builds checkers in a fresh target', () =
 });
 
 test('both release commands check the file digest before passing the same archive to npm', (t) => {
-  const cwd = scratch(t);
+  const cwd = tempDir(t, 'release-');
   const scripts = [workflow.split('run: |\n').at(-1)!, bootstrap];
   for (const script of scripts) {
     const published = publish(cwd, script, 'tested', digest);
@@ -60,7 +60,7 @@ test('manual bootstrap rejects an archive replaced during login', (t) => {
       echo "npm $1"
       if [[ "$1" == login ]]; then echo replaced > release.tgz; fi
     }`;
-  const refused = publish(scratch(t), bootstrap, 'tested', digest, npm);
+  const refused = publish(tempDir(t, 'release-'), bootstrap, 'tested', digest, npm);
 
   assert.match(refused.stdout, /npm login/);
   assert.notEqual(refused.status, 0);
@@ -70,7 +70,7 @@ test('manual bootstrap rejects an archive replaced during login', (t) => {
 test('release examples and links follow the manifest without changing historical snapshots', (t) => {
   checkReleasePins(ROOT);
 
-  const cwd = scratch(t);
+  const cwd = tempDir(t, 'release-');
   mkdirSync(join(cwd, 'skill'));
   mkdirSync(join(cwd, 'docs'));
   writeFileSync(join(cwd, 'package.json'), JSON.stringify({ version: '0.1.1' }));
@@ -98,12 +98,6 @@ test('release examples and links follow the manifest without changing historical
   writeFileSync(using, 'npm install rattle-lemmas@0.1.0');
   assert.throws(() => checkReleasePins(cwd), /must use/);
 });
-
-function scratch(t: TestContext): string {
-  const directory = mkdtempSync(join(tmpdir(), 'release-'));
-  t.after(() => rmSync(directory, { recursive: true, force: true }));
-  return directory;
-}
 
 /** Runs a release script on an archive, with a stand-in for npm that prints its arguments. */
 function publish(

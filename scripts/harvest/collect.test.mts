@@ -12,8 +12,6 @@ import {
 } from 'node:fs';
 import { join } from 'node:path';
 import test, { type TestContext } from 'node:test';
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js';
 import { Kind, Licence } from '../../cli/catalog/card.mts';
 import { records, writeRecords } from '../../cli/catalog/jsonl.mts';
@@ -21,6 +19,7 @@ import { readAllCards } from '../../cli/catalog/read-index.mts';
 import type { Retirement } from '../../cli/catalog/retirements.mts';
 import { ToolName } from '../../cli/mcp/server.mts';
 import { ROOT, readJson } from '../../cli/paths.mts';
+import { connect, expectOk, tempDir } from '../../cli/testing.mts';
 import { readPromoted } from '../index/index-ecosystem.mts';
 import { writeJson } from '../json.mts';
 import { answerCard, reviewedId, scratchModule } from '../library/answers.mts';
@@ -35,7 +34,7 @@ import {
   witnessKey,
 } from './review.mts';
 import { type HarvestResult, initial, record, type State } from './state.mts';
-import { EMPTY_SCAN, expectOk, tempDir } from './test-support.mts';
+import { EMPTY_SCAN } from './test-support.mts';
 
 const COLLECT = 'scripts/harvest/collect.mts';
 const NUMBERS = 'scripts/harvest/numbers.mts';
@@ -172,14 +171,6 @@ function stopClock(cwd: string, now: string) {
 
 function writeGit(cwd: string, script: string) {
   writeFileSync(join(cwd, 'git'), `#!/bin/sh\n${script}`, { mode: 0o755 });
-}
-
-async function connect(t: TestContext, cwd: string, imports: string[] = []) {
-  const client = new Client({ name: 'harvest-test', version: '1' });
-  t.after(() => client.close());
-  const args = ['--import', 'tsx', ...imports, 'cli/cli.mts', 'mcp'];
-  await client.connect(new StdioClientTransport({ command: process.execPath, args, cwd }));
-  return client;
 }
 
 for (const { name, status, count, kind, applications, proof } of [

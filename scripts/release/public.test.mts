@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { isFamily, Kind } from '../../cli/catalog/card.mts';
 import { readAllCards, readIndex } from '../../cli/catalog/read-index.mts';
 import { RENAMES } from '../../cli/catalog/renames.mts';
+import { tempDir } from '../../cli/testing.mts';
 import { writeAreas } from '../index/index-files.mts';
 import { compare, surface } from './public.mts';
 
@@ -33,8 +33,7 @@ test('an alias starts at the candidate version and spans a full minor series', (
 });
 
 test('moving the last Powers lemma removes just the obsolete area', (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'areas-'));
-  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const dir = tempDir(t, 'areas-');
   writeFileSync(join(dir, 'other.json'), '[]');
   writeAreas(dir, [['Powers', []]]);
   writeAreas(dir, [['Exponent', []]]);

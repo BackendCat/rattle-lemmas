@@ -1,31 +1,13 @@
 /**
- * Set-up and assertions that several harvest tests share.
+ * The fixtures that only the harvest tests share. Everything else is in `cli/testing.mts`.
  * @module
  */
 
-import assert from 'node:assert/strict';
-import { execFileSync, type SpawnSyncReturns } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import type { TestContext } from 'node:test';
+import { execFileSync } from 'node:child_process';
 import type { Scan } from './corpus.mts';
 
 /** The scan of a repository without AnTT files or commits. */
 export const EMPTY_SCAN: Readonly<Scan> = { commit: null, files: 0, skipped: [], candidates: [] };
-
-/** A directory that is removed when the test ends. */
-export function tempDir(t: TestContext, prefix: string): string {
-  const directory = mkdtempSync(join(tmpdir(), prefix));
-  t.after(() => rmSync(directory, { recursive: true, force: true }));
-  return directory;
-}
-
-/** Requires that a child process succeeded, and returns its output. */
-export function expectOk(run: SpawnSyncReturns<string>): SpawnSyncReturns<string> {
-  assert.equal(run.status, 0, run.stderr);
-  return run;
-}
 
 /** Commits what is staged, independently of the configuration of the user. */
 export function commitStaged(cwd: string): string {

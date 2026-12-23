@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import test, { type TestContext } from 'node:test';
 import { records, writeRecords } from '../../cli/catalog/jsonl.mts';
 import { ROOT } from '../../cli/paths.mts';
-import { commitStaged, expectOk, tempDir } from './test-support.mts';
+import { expectOk, tempDir } from '../../cli/testing.mts';
+import { commitStaged } from './test-support.mts';
 
 const queue = 'data/queue.jsonl';
 const proofs = 'data/queue-proofs.jsonl';

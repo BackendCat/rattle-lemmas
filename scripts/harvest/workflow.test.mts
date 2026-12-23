@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import test, { type TestContext } from 'node:test';
 import { writeRecords } from '../../cli/catalog/jsonl.mts';
 import { ROOT } from '../../cli/paths.mts';
-import { expectOk, tempDir } from './test-support.mts';
+import { expectOk, tempDir } from '../../cli/testing.mts';
 
 const harvest = readFileSync(join(ROOT, '.github/workflows/harvest.yml'), 'utf8');
 const writer = harvest.split('\n  write:\n')[1].split('run: |\n').at(-1)!;

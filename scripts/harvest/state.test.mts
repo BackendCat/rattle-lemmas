@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
+import { tempDir } from '../../cli/testing.mts';
 import { SkipReason } from './candidates.mts';
 import { scanTree } from './corpus.mts';
 import { retryTime, stamp } from './github.mts';
@@ -16,7 +17,7 @@ import {
   scanResult,
   schedule,
 } from './state.mts';
-import { commitStaged, EMPTY_SCAN, tempDir } from './test-support.mts';
+import { commitStaged, EMPTY_SCAN } from './test-support.mts';
 
 const day = 86400000;
 

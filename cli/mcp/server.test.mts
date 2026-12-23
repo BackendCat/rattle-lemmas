@@ -2,8 +2,7 @@ import assert from 'node:assert/strict';
 import { cpSync, mkdirSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test, { type TestContext } from 'node:test';
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import type { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { type CallToolResult, CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js';
 import { writeAreas } from '../../scripts/index/index-files.mts';
 import { linkPromotions } from '../../scripts/library/registry.mts';
@@ -14,7 +13,7 @@ import { ROOT } from '../paths.mts';
 import { QueryMode } from '../query/plan.mts';
 import type { SearchReply } from '../search/reply.mts';
 import type { Guide } from '../show/show.mts';
-import { cli, tempDir } from '../testing.mts';
+import { cli, connect, tempDir } from '../testing.mts';
 import { ToolName } from './server.mts';
 
 test('both tools are read-only and require their argument', async (t) => {
@@ -113,19 +112,6 @@ test('the id of promoted evidence leads to the lemma and keeps the sources', asy
     [promoted.id],
   );
 });
-
-async function connect(t: TestContext, directory = ROOT): Promise<Client> {
-  const client = new Client({ name: 'rattle-lemmas-test', version: '1.0.0' });
-  t.after(() => client.close());
-  await client.connect(
-    new StdioClientTransport({
-      command: process.execPath,
-      args: ['--import', 'tsx', 'cli/cli.mts', Command.MCP],
-      cwd: directory,
-    }),
-  );
-  return client;
-}
 
 async function request(client: Client, tool: ToolName, args: object): Promise<CallToolResult> {
   return CallToolResultSchema.parse(await client.callTool({ name: tool, arguments: { ...args } }));

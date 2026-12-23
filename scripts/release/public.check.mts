@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test, { type TestContext } from 'node:test';
 import { Kind, type Registry } from '../../cli/catalog/card.mts';
@@ -10,6 +9,7 @@ import { ROOT, readJson } from '../../cli/paths.mts';
 import { createPlanner } from '../../cli/query/plan.mts';
 import { createSearch } from '../../cli/search/search.mts';
 import { createShow } from '../../cli/show/show.mts';
+import { tempDir } from '../../cli/testing.mts';
 import { checkLibrary, STANDARD_MOUNTS } from '../checks/antt.mts';
 import { slug, writeSite } from '../index/site.mts';
 import { checkRenames, compare, surface, writeRenames } from './public.mts';
@@ -117,8 +117,7 @@ test('only a usable Powers re-export preserves the external import', (t) => {
 function scratchLibrary(t: TestContext, prefix: string): string {
   const saved = RENAMES.splice(0);
   t.after(() => RENAMES.splice(0, RENAMES.length, ...saved));
-  const directory = mkdtempSync(join(tmpdir(), prefix));
-  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const directory = tempDir(t, prefix);
 
   mkdirSync(join(directory, 'src'));
   write(directory, 'antt-project.json', JSON.stringify(PROJECT));
