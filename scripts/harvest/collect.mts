@@ -179,7 +179,7 @@ function retireFamily(fingerprint: string) {
     extractionChange,
   });
   checkRetirementHeads(entry, queue, savedWitnesses);
-  writeJson(RETIREMENTS_PATH, [...retirements, entry], 2);
+  replaceJson(RETIREMENTS_PATH, [...retirements, entry], 2);
 }
 
 function replaceQueueRow(fingerprint: string) {
@@ -298,7 +298,7 @@ async function harvestPushes() {
     missed: state.lookups.length,
     baselineFingerprints: baseline.length,
   };
-  writeJson(HARVEST_RESULT_PATH, harvest);
+  replaceJson(HARVEST_RESULT_PATH, harvest);
   console.log('Harvest', result.outcome, 'additional locations', proposal.evidence.length);
 }
 
@@ -443,19 +443,19 @@ function repeatedFamilies() {
 function writeMissingAnswers() {
   const live = new Set(seenCandidates().map((candidate) => candidate.fingerprint));
   const missing = reviewed.map((row) => row.fingerprint).filter((answer) => !live.has(answer));
-  writeJson(join(ROOT, '.cache/missing-answers.json'), missing, 2);
+  replaceJson(join(ROOT, '.cache/missing-answers.json'), missing, 2);
 }
 
 function writeProposal(proposal: Proposal) {
   if (proposal.revived.length > 0) {
-    writeJson(RETIREMENTS_PATH, proposal.retirements, 2);
+    replaceJson(RETIREMENTS_PATH, proposal.retirements, 2);
     console.log('Revived families for review:', proposal.revived.join(', '));
   }
   if (proposal.rows.length > queue.length) {
     writeRecords(QUEUE_PATH, proposal.rows.slice(queue.length), { keep: queue.length });
   }
   if (proposal.witnesses.length > savedWitnesses.length) writeWitnesses(proposal.witnesses);
-  writeJson(EVIDENCE_PATH, proposal.evidence, 2);
+  replaceJson(EVIDENCE_PATH, proposal.evidence, 2);
 }
 
 function printSkipped(scans: Scan[]) {
@@ -470,14 +470,15 @@ function prepareCache() {
 }
 
 function saveState() {
-  if (!weekly) writeJson(CHECKPOINT_PATH, validateState(state));
+  if (!weekly) replaceJson(CHECKPOINT_PATH, validateState(state));
 }
 
 function writeWitnesses(witnesses: Witness[]) {
-  writeJson(join(ROOT, WITNESSES_FILE), witnesses, 2);
+  replaceJson(join(ROOT, WITNESSES_FILE), witnesses, 2);
 }
 
-function writeJson(path: string, content: unknown, indent?: number) {
+/** Replaces a file in one step, so that an interrupted run leaves the old one. */
+function replaceJson(path: string, content: unknown, indent?: number) {
   const temporary = `${path}.${process.pid}`;
   writeFileSync(temporary, `${JSON.stringify(content, null, indent)}\n`);
   renameSync(temporary, path);

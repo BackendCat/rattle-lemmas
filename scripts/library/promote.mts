@@ -34,6 +34,7 @@ import { readQueue, readRetirements } from '../harvest/review.mts';
 import { indexEcosystem, promoted } from '../index/index-ecosystem.mts';
 import { writeIndex } from '../index/index-files.mts';
 import { indexUpstream } from '../index/index-upstream.mts';
+import { writeJson } from '../json.mts';
 import { checkedAnswers } from './answers.mts';
 import { type Attribution, appendDeclaration, prepare, readWitness, select } from './promotion.mts';
 import { checkedCards, verifyCard } from './registry.mts';
@@ -80,11 +81,11 @@ try {
   }
 
   writeAttribution(attribution);
-  writeFileSync(cardPath(id), json(card), { flag: 'wx' });
+  writeJson(cardPath(id), card, { flag: 'wx' });
   const moved = addedLines === 0 ? [] : others.filter((other) => other.area === area);
-  for (const other of moved) writeFileSync(cardPath(other.id), json(other));
+  for (const other of moved) writeJson(cardPath(other.id), other);
   for (const name of [file, LIBRARY_ROOT]) copyFileSync(join(stage, name), join(ROOT, name));
-  writeFileSync(join(ROOT, 'data/promoted.json'), json(additions));
+  writeJson(join(ROOT, 'data/promoted.json'), additions);
   writeIndex(inventory, families, registry, answers);
 
   console.log(card.imports.join('\n'));
@@ -125,7 +126,7 @@ function writeAttribution({ file, text, notices }: Attribution) {
     const reviewed = readJson<Record<string, string[] | null>>(path);
     const pin = `${row.source.repo}@${row.source.commit}`;
     reviewed[pin] = [...new Set([...(reviewed[pin] ?? []), ...notices])];
-    writeFileSync(path, json(reviewed));
+    writeJson(path, reviewed);
   }
 
   const credits = readFileSync(join(ROOT, file), 'utf8');
@@ -136,8 +137,4 @@ function writeAttribution({ file, text, notices }: Attribution) {
 
 function cardPath(card: string): string {
   return join(ROOT, 'data/cards', `${card}.json`);
-}
-
-function json(value: unknown): string {
-  return `${JSON.stringify(value, null, 2)}\n`;
 }

@@ -29,6 +29,7 @@ import type { Upstream } from '../../cli/catalog/card.mts';
 import { CHECKOUT, ROOT, UPSTREAM } from '../../cli/paths.mts';
 import { mountSpecs } from '../../cli/setup/specs.mts';
 import { indexUpstream } from '../index/index-upstream.mts';
+import { writeJson } from '../json.mts';
 import { type Report, runReport } from './antt.mts';
 import { auditConsumers, sourceRoot } from './audit-consumers.mts';
 import { alias } from './consumer-files.mts';
@@ -58,10 +59,7 @@ try {
   const missing = probes.filter((card) => !admitted.has(`${card.module}.${PROBE}${card.line}`));
   const hidden = [...missing, ...unavailable].map((card) => `${card.module}.${card.name}`).sort();
   console.log(`${parameterized.size} parameterized signatures, ${hidden.length} unavailable`);
-  writeFileSync(
-    join(ROOT, 'data/unprintable.json'),
-    `${JSON.stringify({ upstream: UPSTREAM, hidden }, null, 2)}\n`,
-  );
+  writeJson(join(ROOT, 'data/unprintable.json'), { upstream: UPSTREAM, hidden });
 } finally {
   rmSync(scratch, { recursive: true, force: true });
 }

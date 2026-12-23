@@ -23,6 +23,7 @@ import { writeRecords } from '../../cli/catalog/jsonl.mts';
 import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { exampleFile, upstreamSource } from '../../cli/show/output.mts';
 import { importContext } from '../checks/audit-consumers.mts';
+import { writeJson } from '../json.mts';
 import { PRELUDE, resolveReferences } from './compiler.mts';
 import type { Inventory } from './index-upstream.mts';
 
@@ -211,8 +212,4 @@ function sourceLink(card: Lemma | Answer): string {
 
 function code(text: string): string {
   return `\x60${text.replaceAll('|', '\\|')}\x60`;
-}
-
-export function writeJson(path: string, content: unknown) {
-  writeFileSync(path, `${JSON.stringify(content, null, 2)}\n`);
 }

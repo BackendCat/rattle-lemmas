@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { applicationsOf, Kind } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ROOT } from '../../cli/paths.mts';
-import { writeJson } from './index-files.mts';
+import { writeJson } from '../json.mts';
 
 /** Writes `data/index/counts.json` and the sentence in `README.md`. */
 export function writeCounts() {

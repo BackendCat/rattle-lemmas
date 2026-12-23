@@ -22,6 +22,7 @@ import type { Retirement } from '../../cli/catalog/retirements.mts';
 import { ToolName } from '../../cli/mcp/server.mts';
 import { ROOT, readJson } from '../../cli/paths.mts';
 import { promoted } from '../index/index-ecosystem.mts';
+import { writeJson } from '../json.mts';
 import { answerCard, reviewedId, scratchModule } from '../library/answers.mts';
 import { type Candidate, FamilyStatus, group, type Queued } from './candidates.mts';
 import {
@@ -113,10 +114,6 @@ function copyRecords(from: string, to: string) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     if (entry.isFile()) cpSync(join(directory, entry.name), join(to, 'data', entry.name));
   }
-}
-
-function writeJson(path: string, content: unknown) {
-  writeFileSync(path, `${JSON.stringify(content, null, 2)}\n`);
 }
 
 function readData(cwd: string, files: string[]) {
