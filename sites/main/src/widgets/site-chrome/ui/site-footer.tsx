@@ -1,5 +1,6 @@
 import {
   CLASSIC_BASE,
+  RATTLE_INDEX_URL,
   REPOSITORY_URL,
   UPSTREAM_REPOSITORY_URL,
 } from "@site/shared/config"
@@ -30,6 +31,7 @@ export function SiteFooter({ manifest }: SiteFooterProps) {
     { label: "Licence", href: `${REPOSITORY_URL}/blob/${commit}/LICENSE` },
     { label: "Notices", href: `${REPOSITORY_URL}/blob/${commit}/NOTICE` },
     { label: "GitHub", href: REPOSITORY_URL },
+    { label: "Rattle Index", href: RATTLE_INDEX_URL },
   ]
   return (
     <footer className="mx-auto mt-20 w-full max-w-[80rem] px-4 pb-8 text-[14px] text-muted-foreground lg:px-6">

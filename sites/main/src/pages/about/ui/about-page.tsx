@@ -1,4 +1,8 @@
-import { UPSTREAM_REPOSITORY_URL, USING_URL } from "@site/shared/config"
+import {
+  RATTLE_INDEX_URL,
+  UPSTREAM_REPOSITORY_URL,
+  USING_URL,
+} from "@site/shared/config"
 import { lemmaSlug } from "@site/shared/lemma"
 import type { Manifest } from "@site/shared/lemma"
 import { Link } from "@tanstack/react-router"
@@ -31,7 +35,7 @@ interface AboutPageProps {
 }
 
 export function AboutPage({ manifest, pictures }: AboutPageProps) {
-  const { kinds, families, scan } = manifest
+  const { kinds, repeated, scan } = manifest
   const lemmas = Object.values(kinds).reduce((sum, count) => sum + count, 0)
   return (
     <>
@@ -65,6 +69,13 @@ export function AboutPage({ manifest, pictures }: AboutPageProps) {
             <Link to="/" search={{}} className="mt-3 block prose-link">
               Search the lemmas
             </Link>
+            <p className="mt-4 text-[14.5px] text-muted-foreground">
+              The idea came from{" "}
+              <a href={RATTLE_INDEX_URL} className="prose-link">
+                Rattle Index
+              </a>
+              : it lists the projects, and we wanted the same for lemmas.
+            </p>
           </Panel>
         </div>
 
@@ -80,8 +91,8 @@ export function AboutPage({ manifest, pictures }: AboutPageProps) {
               <Link to="/projects/" className="prose-link">
                 public projects
               </Link>
-              . We found {families} facts that people had proved by hand at
-              least twice. Last scan: {scan.through.slice(0, 10)}.
+              . We found {repeated.facts} facts that two or more people had
+              proved by hand. Last scan: {scan.through.slice(0, 10)}.
             </Prose>
             <a href={USING_URL} className={`${LINK_BUTTON} mt-4`}>
               Set up your project
