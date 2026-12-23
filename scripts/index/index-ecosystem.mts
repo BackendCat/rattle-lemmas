@@ -14,14 +14,13 @@ import {
 import { UPSTREAM } from '../../cli/paths.mts';
 import { readPromoted, readSnapshot, type Snapshot } from '../harvest/reviewed-families.mts';
 
-/** Returns the families, and adds their sources to the matching Rattle lemmas. */
 export function indexEcosystem(cards: Upstream[], additions = readPromoted()): Family[] {
   const byLocation = new Map(cards.map((card) => [`${card.path}:${card.line}`, card]));
   const snapshots = [...readSnapshot(), ...additions];
-  return snapshots.map((snapshot) => familyOf(snapshot, byLocation));
+  return snapshots.map((snapshot) => familyCard(snapshot, byLocation));
 }
 
-function familyOf(snapshot: Snapshot, byLocation: Map<string, Upstream>): Family {
+function familyCard(snapshot: Snapshot, byLocation: Map<string, Upstream>): Family {
   const { expected, upstream: rattle, also_proved_by: alsoProvedBy, ...row } = snapshot;
   if (rattle !== UPSTREAM || alsoProvedBy !== ownerCount(row.sources)) {
     throw new Error(`Stale snapshot or owner count for ${row.id}`);
@@ -39,16 +38,22 @@ function familyOf(snapshot: Snapshot, byLocation: Map<string, Upstream>): Family
 
   const target = byLocation.get(`${expected.path}:${expected.line}`);
   if (target?.name !== expected.name) throw new Error(`Missing reviewed target for ${row.id}`);
-  addEvidence(target, row.sources);
   return { ...family, area: target.area, declaration: target.id, kind: target.kind };
 }
 
-function addEvidence(target: Upstream, sources: Source[]) {
-  for (const source of sources) {
-    const isKnown = target.sources.some((known) => isSameLocation(known, source));
-    if (!isKnown) target.sources.push(source);
+/** Adds the sources of each family to the lemma that it is evidence for. */
+export function addEvidence(cards: Upstream[], families: Family[]) {
+  const byId = new Map(cards.map((card) => [card.id, card]));
+  for (const family of families) {
+    if (family.kind === Kind.LINK_ONLY) continue;
+
+    const target = byId.get(family.declaration)!;
+    for (const source of family.sources) {
+      const isKnown = target.sources.some((known) => isSameLocation(known, source));
+      if (!isKnown) target.sources.push(source);
+    }
+    target.alsoProvedBy = ownerCount(target.sources);
   }
-  target.alsoProvedBy = ownerCount(target.sources);
 }
 
 function isSameLocation(left: Source, right: Source): boolean {

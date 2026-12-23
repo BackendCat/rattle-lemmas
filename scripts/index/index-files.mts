@@ -32,7 +32,23 @@ import type { Inventory } from './index-upstream.mts';
 export type Area = [name: string, cards: Lemma[]];
 
 /**
- * Completes the cards, writes the index and checks it against the compiler.
+ * Adds to the cards what the checked answers show: the goals that a lemma closes, the
+ * demonstration of a family and which lemmas were used in a proof.
+ */
+export function addExamples(
+  declarations: Upstream[],
+  families: Family[],
+  registry: Registry[],
+  answers: Answer[],
+) {
+  const targets = new Map([...declarations, ...registry].map((card) => [card.id, card]));
+  attachApplications(targets, answers);
+  addDemonstrations(targets, families);
+  markChecked(declarations, answers);
+}
+
+/**
+ * Writes the finished cards and checks the index against the compiler.
  *
  * @returns the definition behind each public name, from the compiler.
  */
@@ -43,11 +59,6 @@ export function writeIndex(
   answers: Answer[],
 ): Map<string, string> {
   const { cards: declarations, projects, reexports } = inventory;
-  const targets = new Map([...declarations, ...registry].map((card) => [card.id, card]));
-  attachApplications(targets, answers);
-  addDemonstrations(targets, families);
-  markChecked(declarations, answers);
-
   const tactics = answers.filter((answer) => answer.kind === Kind.TACTIC);
   const cards = [...declarations, ...families, ...registry, ...tactics];
   const areas = groupByArea(cards);

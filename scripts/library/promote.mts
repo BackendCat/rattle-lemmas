@@ -33,10 +33,10 @@ import { setupLibrary } from '../../cli/setup/setup.mts';
 import { readQueue, readRetirements } from '../harvest/review.mts';
 import { readPromoted } from '../harvest/reviewed-families.mts';
 import { checkedAnswers } from '../index/answers.mts';
-import { indexEcosystem } from '../index/index-ecosystem.mts';
-import { writeIndex } from '../index/index-files.mts';
+import { addEvidence, indexEcosystem } from '../index/index-ecosystem.mts';
+import { addExamples, writeIndex } from '../index/index-files.mts';
 import { indexUpstream } from '../index/index-upstream.mts';
-import { checkedCards, verifyCard } from '../index/registry.mts';
+import { checkedCards, linkFamilies, verifyCard } from '../index/registry.mts';
 import { writeJson } from '../shared/json.mts';
 import { type Attribution, appendDeclaration, prepare, readWitness, select } from './promotion.mts';
 
@@ -58,6 +58,7 @@ const { area, id, snapshot } = prepared;
 const inventory = indexUpstream();
 const additions = [...readPromoted(), snapshot];
 const families = indexEcosystem(inventory.cards, additions);
+addEvidence(inventory.cards, families);
 if (inventory.cards.some((card) => card.fingerprint === row.fingerprint)) {
   throw new Error('Already upstream');
 }
@@ -69,6 +70,7 @@ try {
   const addedLines = stageDeclaration(join(stage, file));
 
   const registry = checkedCards(inventory.cards, families, stage);
+  linkFamilies(families, registry);
   const answers = checkedAnswers(inventory.cards, registry, stage);
   const card = registry.find((entry) => entry.id === id && entry.family === snapshot.id);
   if (!card || card.fingerprint !== row.fingerprint) throw new Error(`No accepted card for ${id}`);
@@ -87,6 +89,7 @@ try {
   for (const other of moved) writeJson(cardPath(other.id), other);
   for (const name of [file, LIBRARY_ROOT]) copyFileSync(join(stage, name), join(ROOT, name));
   writeJson(join(ROOT, 'data/review/promoted.json'), additions);
+  addExamples(inventory.cards, families, registry, answers);
   writeIndex(inventory, families, registry, answers);
 
   console.log(card.imports.join('\n'));

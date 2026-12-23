@@ -40,7 +40,7 @@ const FAMILY_NUMBERS = new Map([
 ]);
 
 /** Where the proofs in the library come from. */
-interface Evidence {
+interface RegistryEvidence {
   copiedDeclarations: Upstream[];
   promotedFamilies: Family[];
   families: Family[];
@@ -62,8 +62,10 @@ export function checkedCards(declarations: Upstream[], families: Family[], cwd =
   );
   const replacements = readJson<object>(join(ROOT, 'data/review/replacements.json'));
   const copiedDeclarations = originals.filter((card) => !(card.id in replacements));
+  const evidence = { copiedDeclarations, promotedFamilies, families };
 
   const cards: Registry[] = [];
+  const answered = new Set<string>();
   const directory = join(cwd, 'src');
   const files = readdirSync(directory).filter((file) => file.endsWith('.antt'));
   for (const name of files.sort()) {
@@ -77,7 +79,10 @@ export function checkedCards(declarations: Upstream[], families: Family[], cwd =
       if (!declared[module]?.includes(head.name)) {
         throw new Error(`Missing declaration for ${module}.${head.name}`);
       }
-      cards.push(registryCard(file, head, { copiedDeclarations, promotedFamilies, families }));
+      const card = registryCard(file, head, evidence);
+      if (answered.has(card.family)) throw new Error(`Duplicate family for ${card.id}`);
+      answered.add(card.family);
+      cards.push(card);
     }
   }
 
@@ -89,12 +94,10 @@ export function checkedCards(declarations: Upstream[], families: Family[], cwd =
     cards.flatMap((card) => card.imports),
     cwd,
   );
-  linkPromotions(families, cards);
   return cards;
 }
 
-/** Makes the card of a declaration and marks its family as answered by it. */
-function registryCard(file: LibraryFile, head: Head, evidence: Evidence): Registry {
+function registryCard(file: LibraryFile, head: Head, evidence: RegistryEvidence): Registry {
   const { area, module, lines, code } = file;
   const { name, statement, line } = head;
   const id = `${module}.${name}`;
@@ -118,8 +121,7 @@ function registryCard(file: LibraryFile, head: Head, evidence: Evidence): Regist
     throw new Error(`Changed promotion for ${id}`);
   }
   const family = added ?? familyOf(name, original, evidence.families);
-  if (!family || family.library) throw new Error(`Missing or duplicate family for ${id}`);
-  family.library = id;
+  if (!family) throw new Error(`Missing family for ${id}`);
 
   return {
     id,
@@ -182,6 +184,16 @@ export function author(comment: string): Source | undefined {
 /** The comment that `author` reads. */
 export function authorLine({ repo, commit, path, line, licence }: Source): string {
   return `-- Author: ${repo} ${commit} ${path} (line ${line}, ${licence})`;
+}
+
+/** Names on each family the lemma of the library that proves it. */
+export function linkFamilies(families: Family[], cards: Registry[]) {
+  const byFamily = new Map(cards.map((card) => [card.family, card]));
+  for (const family of families) {
+    const card = byFamily.get(family.id);
+    if (card) family.library = card.id;
+  }
+  linkPromotions(families, cards);
 }
 
 // An older unresolved family and the promotion each keep their provenance.
