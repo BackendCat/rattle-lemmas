@@ -182,14 +182,22 @@ function readRun(): Run {
     throw new Error('--extraction-change requires retirement');
   }
   const given = Object.keys(flags).filter((flag) => flag !== 'extraction-change');
-  if (isWeekly && given.length > 1) throw new Error('Weekly discovery takes no local inputs');
+  if (isWeekly && given.length > 1) {
+    throw new Error('Weekly discovery takes no local inputs');
+  }
   if ((retire !== undefined || update !== undefined) && given.length > 1) {
     throw new Error('A review takes one fingerprint and no other mode');
   }
 
-  if (retire !== undefined) return { mode: Mode.RETIRE, fingerprint: retire, extractionChange };
-  if (update !== undefined) return { mode: Mode.UPDATE, fingerprint: update };
-  if (seed) return { mode: Mode.SEED, directory: seed };
+  if (retire !== undefined) {
+    return { mode: Mode.RETIRE, fingerprint: retire, extractionChange };
+  }
+  if (update !== undefined) {
+    return { mode: Mode.UPDATE, fingerprint: update };
+  }
+  if (seed) {
+    return { mode: Mode.SEED, directory: seed };
+  }
   return { mode: Mode.HARVEST, isWeekly, landscape, retry };
 }
 
@@ -232,7 +240,9 @@ function retireFamily({ fingerprint, extractionChange }: RetireRun, inputs: Inpu
   if (isPromoted(fingerprint, inputs)) {
     throw new Error('Retiring a checked declaration needs a separate review');
   }
-  if (retired.has(fingerprint)) throw new Error('Family already retired');
+  if (retired.has(fingerprint)) {
+    throw new Error('Family already retired');
+  }
 
   const candidates = seenCandidates(state);
   checkLocations(candidates, queue, savedWitnesses);
@@ -272,7 +282,9 @@ function replaceQueueRow(fingerprint: string, inputs: Inputs) {
   const rows = queue.with(rowIndex, rescanned);
   const witnesses = witnessesBeside(rescanned, row, inputs);
   checkLocations([], rows, witnesses);
-  if (!isDeepStrictEqual(witnesses, savedWitnesses)) writeWitnesses(witnesses);
+  if (!isDeepStrictEqual(witnesses, savedWitnesses)) {
+    writeWitnesses(witnesses);
+  }
   writeRecords(QUEUE_PATH, rows.slice(rowIndex), { keep: rowIndex });
 }
 
@@ -292,7 +304,9 @@ function witnessesBeside(rescanned: Queued, replaced: Queued, inputs: Inputs): W
 
   // Earlier batches may already have saved some of the full scan's witnesses.
   const committed = saved.slice(0, savedWitnesses.length - uncommitted);
-  if (committed.some(isIncluded)) throw new Error('Cannot replace a committed harvest witness');
+  if (committed.some(isIncluded)) {
+    throw new Error('Cannot replace a committed harvest witness');
+  }
   return [...saved.filter((witness) => !isIncluded(witness)), ...displaced];
 }
 
@@ -322,7 +336,9 @@ function isPromoted(fingerprint: string, { promotions }: Inputs) {
 function seedFrom(directory: string, inputs: Inputs) {
   const { state, pinnedBlobs } = inputs;
   prepareCache();
-  if (existsSync(CHECKPOINT_PATH)) throw new Error('Cannot seed an existing harvest');
+  if (existsSync(CHECKPOINT_PATH)) {
+    throw new Error('Cannot seed an existing harvest');
+  }
 
   const sample = readJson<SeedHead[]>(join(directory, 'sample.json'));
   for (const head of sample) {
@@ -346,7 +362,9 @@ async function harvestPushes(run: HarvestRun, inputs: Inputs) {
 
   const candidates = seenCandidates(state);
   const repeated = repeatedFamilies(inputs);
-  if (!run.isWeekly) writeMissingAnswers(inputs);
+  if (!run.isWeekly) {
+    writeMissingAnswers(inputs);
+  }
   const proposal = propose(inputs, { repeated, candidates, confirmed: reads.confirmed });
   const { outcomes } = countOutcomes(proposal.rows, reviewed, promotions);
   writeProposal(proposal, inputs);
@@ -363,7 +381,9 @@ async function harvestPushes(run: HarvestRun, inputs: Inputs) {
     candidates: reads.changed.reduce((total, scan) => total + scan.candidates.length, 0),
     families: proposal.rows.length,
   });
-  for (const [status, count] of Object.entries(outcomes)) console.log(status, count);
+  for (const [status, count] of Object.entries(outcomes)) {
+    console.log(status, count);
+  }
   printSkipped(reads.changed);
 
   const result = scanResult(state);
@@ -387,8 +407,11 @@ function readLandscape(directory: string) {
   const clones = new Map<string, LandscapeClone>();
   for (const [, repo, commit] of survey.matchAll(treeLink)) {
     const pushed = pushTimes.get(repo);
-    if (pushed) clones.set(repo, { directory: cloneDirectory(directory, repo), pushed, commit });
+    if (pushed) {
+      clones.set(repo, { directory: cloneDirectory(directory, repo), pushed, commit });
+    }
   }
+
   return clones;
 }
 
@@ -409,11 +432,15 @@ async function nextBatch(run: HarvestRun, inputs: Inputs): Promise<Push[]> {
   // Request confirmation even without a new push. Keep existing retry state.
   for (const scan of Object.values(state.seen)) {
     const returning = retiredCandidate(scan, retired);
-    if (returning) state.pending.push({ repo: returning.source.repo, pushed: scan.pushed });
+    if (returning) {
+      state.pending.push({ repo: returning.source.repo, pushed: scan.pushed });
+    }
   }
 
   const batch = schedule(state, pushes, until, run.isWeekly);
-  if (!run.isWeekly) saveState(state);
+  if (!run.isWeekly) {
+    saveState(state);
+  }
   console.log(`Discovered ${pushes.length} repos through ${until} missed lookups ${missed.length}`);
   return batch;
 }
@@ -462,11 +489,16 @@ async function readBatch(
         recordScan(pushes[index], outcome.value, reads, inputs);
       }
     }
-    if (!run.isWeekly) saveState(state);
+    if (!run.isWeekly) {
+      saveState(state);
+    }
 
     const done = start + pushes.length;
-    if (done % PROGRESS_EVERY === 0) console.log(done, 'of', batch.length);
+    if (done % PROGRESS_EVERY === 0) {
+      console.log(done, 'of', batch.length);
+    }
   }
+
   return reads;
 }
 
@@ -501,14 +533,18 @@ function keepPending(push: Push, reads: Reads, state: State) {
 }
 
 function recordScan(push: Push, scan: Scan, reads: Reads, { state, retired }: Inputs) {
-  if (retiredCandidate(scan, retired)) reads.confirmed.add(repoKey(push.repo));
+  if (retiredCandidate(scan, retired)) {
+    reads.confirmed.add(repoKey(push.repo));
+  }
 
   const moved = record(state, push, scan);
   if (!moved) {
     reads.unchanged++;
     return;
   }
-  if (!scan.commit) console.log('Empty repository:', push.repo);
+  if (!scan.commit) {
+    console.log('Empty repository:', push.repo);
+  }
   reads.changed.push(scan);
 }
 
@@ -538,7 +574,9 @@ function writeProposal(proposal: Proposal, { queue, savedWitnesses }: Inputs) {
   if (proposal.rows.length > queue.length) {
     writeRecords(QUEUE_PATH, proposal.rows.slice(queue.length), { keep: queue.length });
   }
-  if (proposal.witnesses.length > savedWitnesses.length) writeWitnesses(proposal.witnesses);
+  if (proposal.witnesses.length > savedWitnesses.length) {
+    writeWitnesses(proposal.witnesses);
+  }
   replaceJson(EVIDENCE_PATH, proposal.evidence, 2);
 }
 

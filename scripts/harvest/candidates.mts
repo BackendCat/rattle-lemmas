@@ -109,10 +109,15 @@ export function group(
     const [{ source, statement }, ...others] = copies;
     const link = links.get(fingerprint);
     let status: FamilyStatus = FamilyStatus.LINK_ONLY;
-    if (registry.has(fingerprint)) status = FamilyStatus.REGISTRY;
-    else if (upstream.has(fingerprint)) status = FamilyStatus.UPSTREAM;
-    else if (link || baseline.has(fingerprint)) status = FamilyStatus.KNOWN;
-    else if (statement !== null) status = FamilyStatus.NEW;
+    if (registry.has(fingerprint)) {
+      status = FamilyStatus.REGISTRY;
+    } else if (upstream.has(fingerprint)) {
+      status = FamilyStatus.UPSTREAM;
+    } else if (link || baseline.has(fingerprint)) {
+      status = FamilyStatus.KNOWN;
+    } else if (statement !== null) {
+      status = FamilyStatus.NEW;
+    }
 
     const witnesses = others.map((copy) => copy.source);
     const proofs = copies.map((copy) => copy.proof);
@@ -120,7 +125,9 @@ export function group(
     if (link && status === FamilyStatus.KNOWN) {
       row.family = link.id;
       const target = declarationOf(link);
-      if (target) row.target = target;
+      if (target) {
+        row.target = target;
+      }
     }
     queue.push(row);
   }
@@ -148,6 +155,7 @@ function byFingerprint(candidates: Candidate[]) {
     family.push(candidate);
     families.set(candidate.fingerprint, family);
   }
+
   return families;
 }
 
@@ -159,7 +167,9 @@ function distinctCopies(members: Candidate[]) {
   const copies = new Map<string, Candidate>();
   for (const member of members.toSorted(bestCopyFirst)) {
     const key = witnessKey(member);
-    if (!copies.has(key)) copies.set(key, member);
+    if (!copies.has(key)) {
+      copies.set(key, member);
+    }
   }
   return [...copies.values()];
 }
@@ -205,6 +215,7 @@ export function extract({ body, source }: ParsedFile, location: Omit<Source, 'li
       proof: sha256(block.slice(block.indexOf(' =') + 1)),
     });
   }
+
   return candidates;
 }
 
@@ -224,7 +235,9 @@ export function proofBlock(lines: string[], head: Head): string {
 
     // At the indent of the head only another part of the same proof continues it.
     const firstWord = line.trim().split(/\s/, 1)[0];
-    if (lineIndent < indent || ![head.name, '=', 'unfolding', ']'].includes(firstWord)) break;
+    if (lineIndent < indent || ![head.name, '=', 'unfolding', ']'].includes(firstWord)) {
+      break;
+    }
   }
 
   return lines
@@ -283,5 +296,6 @@ function blockCommentEnd(body: string, start: number): number | undefined {
     if (!delimiter) return undefined;
     depth += delimiter[0] === '{-' ? 1 : -1;
   }
+
   return delimiters.lastIndex;
 }

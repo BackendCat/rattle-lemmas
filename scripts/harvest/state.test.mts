@@ -37,7 +37,9 @@ test('a capped run keeps the backlog, ignores repeats and replaces moved heads',
   const batch = schedule(state, [...input, ...input], stamp(302000));
   assert.equal(batch.length, BATCH_LIMIT);
   assert.deepEqual(batch[0], input[301]);
-  for (const push of batch) assert.equal(record(state, push, scan), true);
+  for (const push of batch) {
+    assert.equal(record(state, push, scan), true);
+  }
 
   const resumed = JSON.parse(JSON.stringify(state));
   const push = { repo: 'Test/301', pushed: stamp(303000) };
@@ -119,7 +121,9 @@ test('old pending reads get capacity even when each window fills a new batch', (
     const batch = schedule(state, arrivals, stamp((round + 1) * 300000));
     assert.equal(batch.length, BATCH_LIMIT);
     assert.equal(batch.filter((push) => push.repo.startsWith('old/')).length, 30);
-    for (const push of batch) record(state, push, EMPTY_SCAN);
+    for (const push of batch) {
+      record(state, push, EMPTY_SCAN);
+    }
   }
 
   assert.ok(!state.pending.some((push) => push.repo.startsWith('old/')));
@@ -171,5 +175,6 @@ function runWeek(state: State, arrivals: number, week: number) {
       record(state, push, EMPTY_SCAN);
     }
   }
+
   return batch;
 }

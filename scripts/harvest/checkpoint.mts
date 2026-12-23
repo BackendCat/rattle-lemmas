@@ -76,12 +76,16 @@ export function validateState(saved: unknown): State {
   // Older checkpoints carry the baseline that data/harvest/baseline.json now owns.
   const { baseline, ...state } = stateSchema.parse(input);
   // They also cannot establish that fixed-list discovery finished.
-  if (!Object.hasOwn(input as object, 'lookups')) state.discovered = false;
+  if (!Object.hasOwn(input as object, 'lookups')) {
+    state.discovered = false;
+  }
 
   const now = Date.now();
   if (Date.parse(state.since) > now) throw new Error('Future harvest cursor');
   checkPending(state, now);
-  for (const [key, scan] of Object.entries(state.seen)) checkScan(key, scan, now);
+  for (const [key, scan] of Object.entries(state.seen)) {
+    checkScan(key, scan, now);
+  }
   checkLocations(Object.values(state.seen).flatMap((scan) => scan.candidates));
 
   return state;

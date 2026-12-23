@@ -17,6 +17,7 @@ function repository(t: TestContext) {
   const directory = tempDir(t, 'queue-');
   const cwd = join(directory, 'repo');
   mkdirSync(cwd);
+
   const git = (...args: string[]) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
   git('init', '--quiet', '--initial-branch=fixture', '--object-format=sha1');
   // Model a checkout at the tip of the remote default branch.
@@ -30,6 +31,7 @@ function repository(t: TestContext) {
     git('add', 'cli', 'scripts', 'package.json', 'UPSTREAM', ...files);
     return commitStaged(cwd);
   }
+
   function check(base?: string, checkout = cwd) {
     return spawnSync(process.execPath, ['--import', 'tsx', 'scripts/harvest/check-queue.mts'], {
       cwd: checkout,
@@ -37,6 +39,7 @@ function repository(t: TestContext) {
       env: { ...process.env, QUEUE_BASE: base },
     });
   }
+
   const read = (file: string) => readFileSync(join(cwd, file), 'utf8');
   const write = (file: string, text: string) => writeFileSync(join(cwd, file), text);
   return { cwd, directory, git, commit, check, read, write };
@@ -187,7 +190,10 @@ test('rows committed before the files moved are still protected', (t) => {
     ['data/harvest-witnesses.json', witnesses],
   ];
   writeJson(join(cwd, witnesses), [{ proof: 'a'.repeat(64) }, { proof: 'b'.repeat(64) }]);
-  for (const [old, path] of moves) write(old, read(path));
+  for (const [old, path] of moves) {
+    write(old, read(path));
+  }
+
   const base = commit(...moves.map(([old]) => old));
   git('rm', '--quiet', ...moves.map(([old]) => old));
   commit(queue, proofs, witnesses);
@@ -258,9 +264,11 @@ test('new proof records must correspond exactly to rows without inline digests',
   commit(queue, proofs);
   const originalProofs = read(proofs);
   const originalQueue = read(queue);
+
   const fingerprint = 'f'.repeat(64);
   const entry = { fingerprint, proofs: ['a'.repeat(64)] };
   const row = { fingerprint, witnesses: [] };
+
   function checkWithEntry(added: object) {
     write(proofs, `${originalProofs}${JSON.stringify(added)}\n`);
     return check();

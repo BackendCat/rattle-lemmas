@@ -53,7 +53,9 @@ const SUMMARY_PATH = join(ROOT, 'data/harvest/summary.json');
 if (import.meta.main) {
   const refresh = process.argv.includes('--refresh');
   const json = JSON.stringify(harvestSummary(refresh), null, 2);
-  if (refresh) writeFileSync(SUMMARY_PATH, `${json}\n`);
+  if (refresh) {
+    writeFileSync(SUMMARY_PATH, `${json}\n`);
+  }
   console.log(json);
 }
 
@@ -105,8 +107,12 @@ export function harvestSummary(refresh = false): HarvestSummary {
 }
 
 function countAnswer({ upstream, registry }: Tally, status: FamilyStatus) {
-  if (status === FamilyStatus.UPSTREAM) upstream.answers++;
-  if (status === FamilyStatus.REGISTRY) registry.answers++;
+  if (status === FamilyStatus.UPSTREAM) {
+    upstream.answers++;
+  }
+  if (status === FamilyStatus.REGISTRY) {
+    registry.answers++;
+  }
 }
 
 function countDeclaration(
@@ -166,7 +172,9 @@ function checkKnown({ fingerprint, family, target }: Queued, { cards, baseline }
 }
 
 function readScan(refresh: boolean): HarvestResult {
-  if (refresh && existsSync(HARVEST_RESULT_PATH)) return readJson(HARVEST_RESULT_PATH);
+  if (refresh && existsSync(HARVEST_RESULT_PATH)) {
+    return readJson(HARVEST_RESULT_PATH);
+  }
   return readJson<HarvestSummary>(SUMMARY_PATH).scan;
 }
 
@@ -175,7 +183,9 @@ function checkedRetirements(queue: Queued[], promotions: Snapshot[]) {
   checkLocations([], queue, savedWitnesses);
 
   const retirements = readRetirements();
-  for (const entry of retirements) checkRetirementHeads(entry, queue, savedWitnesses);
+  for (const entry of retirements) {
+    checkRetirementHeads(entry, queue, savedWitnesses);
+  }
 
   const fingerprints = retirements.map((entry) => entry.fingerprint);
   if (

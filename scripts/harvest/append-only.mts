@@ -41,7 +41,9 @@ export function addedRecords(file: string, revision = 'HEAD', committedPath = fi
     }
 
     let added = 0;
-    while (!current.next().done) added++;
+    while (!current.next().done) {
+      added++;
+    }
     return added;
   } finally {
     current.return();

@@ -36,7 +36,9 @@ if (git('rev-parse', '--is-shallow-repository').trim() === 'true') {
 
 checkAppended('HEAD');
 const base = baseRevision();
-if (base) checkAppended(base);
+if (base) {
+  checkAppended(base);
+}
 readQueue();
 
 function refuseObsoleteFiles() {
@@ -64,7 +66,9 @@ function checkAppended(revision: string) {
     // An absent file has no prefix. An unavailable revision must still fail.
     const tree = git('ls-tree', '--name-only', `${revision}^{commit}`, '--', ...paths).split('\n');
     const committedPath = paths.find((path) => tree.includes(path));
-    if (committedPath) count(paths[0], revision, committedPath);
+    if (committedPath) {
+      count(paths[0], revision, committedPath);
+    }
   }
 }
 
@@ -72,7 +76,9 @@ function checkAppended(revision: string) {
 function baseRevision(): string | undefined {
   const supplied = process.env.QUEUE_BASE;
   if (supplied) {
-    if (!/^[0-9a-f]{40}$/.test(supplied)) throw new Error('Invalid queue base revision');
+    if (!/^[0-9a-f]{40}$/.test(supplied)) {
+      throw new Error('Invalid queue base revision');
+    }
     // Actions sends zeros for a branch that did not exist before the push.
     return supplied !== '0'.repeat(40) ? supplied : undefined;
   }

@@ -48,6 +48,9 @@ export function countOutcomes(queue: Queued[], answers: Queued[], promotions: Sn
     [FamilyStatus.NEW]: 0,
     [FamilyStatus.KNOWN]: 0,
   };
-  for (const { status } of families) outcomes[status]++;
+  for (const { status } of families) {
+    outcomes[status]++;
+  }
+
   return { outcomes, families };
 }

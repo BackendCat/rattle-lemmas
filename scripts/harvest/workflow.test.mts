@@ -138,12 +138,16 @@ test('the scan, artifact and writer carry the same JSONL queue through Bash', (t
       encoding: 'utf8',
       env: { PATH: process.env.PATH, RUNNER_TEMP: cwd, GITHUB_OUTPUT: join(cwd, 'output') },
     });
+
   const files = ['queue.jsonl', 'retirements.json', 'summary.json', 'witnesses.json'];
   git('init', '--quiet', '--initial-branch=fixture');
   mkdirSync(join(cwd, 'data/harvest'), { recursive: true });
-  for (const file of files) writeFileSync(join(cwd, 'data/harvest', file), '');
+  for (const file of files) {
+    writeFileSync(join(cwd, 'data/harvest', file), '');
+  }
   git('add', 'data');
   const tree = git('write-tree');
+
   const queue = join(cwd, 'data/harvest/queue.jsonl');
   writeRecords(queue, [{ fingerprint: 'new' }]);
   const filter = harvest.match(/run: (git diff --exit-code .*)/)![1];

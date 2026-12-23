@@ -103,6 +103,7 @@ export function readQueue(): Queued[] {
       throw new Error(`Invalid queue proof digests for ${fingerprint}`);
     }
   }
+
   return queue;
 }
 
@@ -182,8 +183,12 @@ export function propose(
     if (!isRetired && isRecorded) continue;
 
     // A single witness, even at the original location, lifts retirement.
-    if (isRetired) revived.add(fingerprint);
-    if (isQueued && !isRecorded) witnesses.push({ fingerprint, source, proof });
+    if (isRetired) {
+      revived.add(fingerprint);
+    }
+    if (isQueued && !isRecorded) {
+      witnesses.push({ fingerprint, source, proof });
+    }
     evidence.push({ fingerprint, source, proofSha256: proof, normalizedLength: length });
   }
 
@@ -217,7 +222,10 @@ export function checkLocations(
     if (recordedKeys.has(key)) throw new Error('Duplicate harvest witness');
     recordedKeys.add(key);
   }
-  for (const candidate of candidates) rememberLocation(locations, candidate);
+  for (const candidate of candidates) {
+    rememberLocation(locations, candidate);
+  }
+
   return recordedKeys;
 }
 
@@ -260,7 +268,9 @@ export function checkRetirementHeads(
   if (!sources.every((source) => Object.hasOwn(scan.heads, repoKey(source.repo)))) {
     throw new Error(`Missing retirement witness heads for ${fingerprint}`);
   }
-  if (extractionChange) return;
+  if (extractionChange) {
+    return;
+  }
 
   // A fork at the same commit also contains the recorded files.
   const revisions = new Set(sources.map((source) => source.commit));

@@ -79,7 +79,9 @@ export async function discover(
   for (const query of queries) {
     const repositories = await searchRepositories(query, Date.parse(since), Date.parse(until));
     for (const repository of repositories) {
-      if (isPublic(repository)) keepNewest(newest, repository, since, until);
+      if (isPublic(repository)) {
+        keepNewest(newest, repository, since, until);
+      }
     }
   }
 
@@ -159,8 +161,12 @@ function keepNewest(
   since: string,
   until: string,
 ) {
-  if (stamp(Date.parse(pushed_at)) !== pushed_at) throw new Error('Invalid push timestamp');
-  if (pushed_at < since || pushed_at > until) return;
+  if (stamp(Date.parse(pushed_at)) !== pushed_at) {
+    throw new Error('Invalid push timestamp');
+  }
+  if (pushed_at < since || pushed_at > until) {
+    return;
+  }
 
   const key = repoKey(validateRepo(full_name));
   if (key !== RATTLE_REPOSITORY && pushed_at > (newest.get(key)?.pushed ?? '')) {
@@ -186,18 +192,26 @@ async function request(path: string, accept: string) {
   if (!token) throw new Error('GITHUB_TOKEN required');
 
   for (let attempt = 0; ; attempt++) {
-    if (resumeAt > Date.now()) await timers.setTimeout(resumeAt - Date.now());
+    if (resumeAt > Date.now()) {
+      await timers.setTimeout(resumeAt - Date.now());
+    }
     const response = await fetch(`https://api.github.com/${path}`, {
       headers: { Authorization: `Bearer ${token}`, Accept: accept, 'User-Agent': 'rattle-lemmas' },
       redirect: 'error',
       signal: AbortSignal.timeout(REQUEST_TIMEOUT),
     }).catch(() => undefined);
-    if (response) resumeAt = retryTime(response.headers, Date.now());
+    if (response) {
+      resumeAt = retryTime(response.headers, Date.now());
+    }
     if (response?.ok) return response;
 
     const throttled = response !== undefined && (await rateLimited(response));
-    if (response && !response.bodyUsed) await response.body?.cancel();
-    if (response && !throttled && response.status < 500) throw refusal(response.status);
+    if (response && !response.bodyUsed) {
+      await response.body?.cancel();
+    }
+    if (response && !throttled && response.status < 500) {
+      throw refusal(response.status);
+    }
 
     if (attempt >= MAX_RETRIES) {
       const cause = throttled ? 'GitHub rate limit retries' : 'GitHub retries';
@@ -219,8 +233,12 @@ export function retryTime(headers: Headers, now: number): number {
 }
 
 async function rateLimited(response: Response) {
-  if (response.status === 429) return true;
-  if (response.status !== 403) return false;
+  if (response.status === 429) {
+    return true;
+  }
+  if (response.status !== 403) {
+    return false;
+  }
   if (
     response.headers.get('x-ratelimit-remaining') === '0' ||
     response.headers.has('retry-after')

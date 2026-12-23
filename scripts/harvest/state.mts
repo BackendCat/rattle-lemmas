@@ -92,8 +92,11 @@ function mergePending(state: State, pushes: Push[]): Pending[] {
   for (const read of [...state.pending, ...newer]) {
     const key = repoKey(read.repo);
     const earlier = merged.get(key);
-    if (read.pushed > (earlier?.pushed ?? '')) merged.set(key, { ...earlier, ...read });
+    if (read.pushed > (earlier?.pushed ?? '')) {
+      merged.set(key, { ...earlier, ...read });
+    }
   }
+
   return [...merged.values()];
 }
 
@@ -139,7 +142,9 @@ export function failedRead(state: State, push: Push, attempted: string) {
 
   read.lastAttempt = attempted;
   read.failures = (read.failures ?? 0) + 1;
-  if (read.failures >= MAX_FAILURES) read.retryAfter = stamp(Date.parse(attempted) + QUARANTINE);
+  if (read.failures >= MAX_FAILURES) {
+    read.retryAfter = stamp(Date.parse(attempted) + QUARANTINE);
+  }
 }
 
 /** Stores a finished read and returns whether the head moved since the previous one. */

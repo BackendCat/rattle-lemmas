@@ -236,6 +236,7 @@ test('weekly harvest logs the summary outcomes for a promotion of a frozen new f
   const [first] = readPromoted();
   rows.find((row) => row.fingerprint === first.fingerprint)!.status = FamilyStatus.NEW;
   writeRecords(queue, rows);
+
   mockFetch(cwd, `return url.includes("search/") ? ${emptySearch} : ${oldRepository};`);
 
   const weekly = expectOk(collect(cwd, ['--weekly']));
@@ -274,6 +275,7 @@ test('failed HEAD bodies and fixed-list lookups are isolated, search errors are 
     pushed: '2026-12-18T00:00:00Z',
   };
   writeFileSync(cache, JSON.stringify(state));
+
   mockFetch(
     cwd,
     `
@@ -284,6 +286,7 @@ test('failed HEAD bodies and fixed-list lookups are isolated, search errors are 
     return url.includes("repos/") ? ${oldRepository} : ${notFound};
   `,
   );
+
   const files = ['harvest/queue.jsonl', 'harvest/witnesses.json', 'harvest/summary.json'];
   const before = readData(cwd, files);
   const readResult = () => readJson<HarvestResult>(join(cwd, '.cache/harvest-result.json'));
@@ -381,6 +384,7 @@ test('review requires real additions and refuses a changed committed field', (t)
   const retirements = join(cwd, 'data/harvest/retirements.json');
   const witnesses = join(cwd, 'data/harvest/witnesses.json');
   const evidence = join(cwd, '.cache/harvest-review.json');
+
   const { fingerprint, source, proof } = queueWitnesses(eitherAnswer)[0];
   const returning = { fingerprint, source, proofSha256: proof, normalizedLength: 1 };
 
@@ -494,6 +498,7 @@ test('a retired family returns only once a read confirms one witness', (t) => {
   const entry = retirement(eitherAnswer);
   writeJson(retirements, [entry]);
   writeFileSync(join(cwd, '.cache/harvest.json'), JSON.stringify(returnedState()));
+
   mockFetch(
     cwd,
     `
@@ -505,6 +510,7 @@ test('a retired family returns only once a read confirms one witness', (t) => {
     return ${notFound};
   `,
   );
+
   const before = readData(cwd, recordFiles);
   const retry = ['--retry', source.repo];
 
@@ -548,11 +554,13 @@ test('weekly discovery revives an offline proof once and ignores a later push wi
   const queue = readFileSync(join(cwd, 'data/harvest/queue.jsonl'));
   const retirements = join(cwd, 'data/harvest/retirements.json');
   const witnesses = join(cwd, 'data/harvest/witnesses.json');
+
   writeJson(retirements, [retirement(eitherAnswer)]);
   writeFileSync(join(cwd, 'proof.antt'), scratchModule(answerCard(eitherAnswer, new Map())));
   writeFileSync(join(cwd, 'revision'), source.commit);
   mkdirSync(join(cwd, 'clones/returning__proof'), { recursive: true });
   writeJson(join(cwd, 'sample.json'), [{ repo, pushed: initial().since, rev: source.commit }]);
+
   mockFetch(
     cwd,
     `
@@ -561,6 +569,7 @@ test('weekly discovery revives an offline proof once and ignores a later push wi
       Response.json({ items: [item], total_count: 1, incomplete_results: false }) : ${notFound};
   `,
   );
+
   // Supply one blob to the real tree scanner without cloning a remote repository.
   writeGit(
     cwd,
@@ -577,6 +586,7 @@ test('weekly discovery revives an offline proof once and ignores a later push wi
 esac
 `,
   );
+
   const env = {
     RATTLE_UPSTREAM: cwd,
     https_proxy: 'lower',
@@ -593,10 +603,12 @@ esac
   expectOk(collect(cwd, ['--weekly'], env));
   assert.equal(readFileSync(join(cwd, 'clone-env'), 'utf8'), 'lower upper local internal \n');
   assert.deepEqual(readJson(retirements), []);
+
   const [returning, ...others] = readEvidence(cwd);
   assert.equal(returning.fingerprint, fingerprint);
   assert.equal(returning.source.repo, repo);
   assert.deepEqual(others, []);
+
   const saved = readJson<Witness[]>(witnesses);
   assert.equal(saved.length, 1);
 
@@ -620,8 +632,10 @@ test('a multi-batch review keeps each witness once when the third owner becomes 
   };
   writeJson(extras, [unrelated]);
   prepareReviewBase(cwd);
+
   const state = initial();
   state.discovered = true;
+
   const fingerprint = 'f'.repeat(64);
   const owners = ['a', 'b', 'c'].map((owner, index) => ({
     fingerprint,
@@ -651,8 +665,10 @@ test('a multi-batch review keeps each witness once when the third owner becomes 
   }));
   latest[2].proof = 'd'.repeat(64);
   saveBatch(cwd, state, latest);
+
   latest[2].source = { ...latest[2].source, commit: '2'.repeat(40), line: 8 };
   assert.deepEqual(saveBatch(cwd, state, latest).evidence, []);
+
   const second = updateLastRow(cwd, committed);
   assert.deepEqual(second.map(witnessKey).sort(), latest.map(witnessKey).sort());
   const saved = readJson<Witness[]>(extras);
@@ -663,6 +679,7 @@ test('a multi-batch review keeps each witness once when the third owner becomes 
   latest[1].proof = 'e'.repeat(64);
   latest[1].source = { ...latest[1].source, commit: '3'.repeat(40) };
   saveBatch(cwd, state, latest);
+
   const before = readFileSync(queue);
   const interrupted = updateWithFullDisk(cwd, fingerprint);
   assert.equal(interrupted.status, 1, interrupted.stderr);
@@ -670,6 +687,7 @@ test('a multi-batch review keeps each witness once when the third owner becomes 
   assert.deepEqual(readFileSync(queue), before);
   const displaced = second.find((witness) => witness.source.repo === 'b/repo')!;
   assert.deepEqual(readJson(extras), [...saved, displaced]);
+
   const third = updateLastRow(cwd, committed);
   assert.deepEqual(third.map(witnessKey).sort(), latest.map(witnessKey).sort());
   assert.deepEqual(readJson(extras), [...saved, displaced]);
@@ -809,11 +827,13 @@ test('fixed-list recovery reads a push before the new cursor and retains unresol
   const repo = 'ari92p/rattle-arm64';
   queueOnly(cwd, repo);
   const cache = join(cwd, '.cache/harvest.json');
+
   const state = initial();
   state.since = '2026-12-19T00:00:00Z';
   const scan = { ...EMPTY_SCAN, commit: 'a'.repeat(40) };
   record(state, { repo, pushed: '2026-12-18T00:00:00Z' }, scan);
   writeFileSync(cache, JSON.stringify(state));
+
   mockFetch(
     cwd,
     `
@@ -847,6 +867,7 @@ test('invalid timestamps never replace a valid checkpoint or seed an unreadable 
   const pushed = '2026-12-18T00:00:00.000Z';
   const repo = 'a/test';
   const rev = readFileSync(join(cwd, 'UPSTREAM'), 'utf8').trim();
+
   mkdirSync(join(cwd, 'clones'));
   symlinkSync(ROOT, join(cwd, 'clones/a__test'));
   writeJson(join(cwd, 'sample.json'), [{ repo, pushed, rev }]);
@@ -877,6 +898,7 @@ test('a slow clock blocks future retirement reviews but still loads the snapshot
   entry.date = '2026-12-22T10:16:28Z';
   entry.scan.through = '2026-12-21T18:25:37Z';
   writeJson(path, [entry]);
+
   const slowClock = stopClock(cwd, '2026-12-22T10:16:27Z');
   const find = (query: string) =>
     runTool(cwd, [...slowClock, 'cli/cli.mts', 'find', '--json', query]);
@@ -941,6 +963,7 @@ function overlappingSearches(t: TestContext, lookups: string[]) {
   const scan = { ...EMPTY_SCAN, commit: 'a'.repeat(40) };
   record(state, { repo: trackedFork, pushed: oldPush }, scan);
   writeFileSync(join(cwd, '.cache/harvest.json'), JSON.stringify(state));
+
   mockFetch(
     cwd,
     `
@@ -992,6 +1015,7 @@ test('a failed manual retry starts quarantine at the attempt time without advanc
   const cache = join(cwd, '.cache/harvest.json');
   const since = '2026-12-19T00:00:00Z';
   const now = '2027-01-19T00:00:00Z';
+
   const state = initial();
   state.since = since;
   state.pending = [{ repo, pushed: since, failures: 2, lastAttempt: since }];
@@ -1046,6 +1070,7 @@ test('retirement at a witness revision requires a recorded extraction change', (
     record(state, { repo, pushed: state.since }, { ...EMPTY_SCAN, commit });
   }
   writeFileSync(join(cwd, '.cache/harvest.json'), JSON.stringify(state));
+
   const retire = ['--review-retire', fingerprint];
   assert.match(collect(cwd, retire).stderr, /witness revision/);
   assert.notEqual(collect(cwd, [...retire, '--extraction-change', '  ']).status, 0);
@@ -1113,6 +1138,7 @@ test('two weekly scans append new lines once and preserve all earlier queue and 
   const prefix = readFileSync(queue);
   const proofs = readFileSync(digests);
   const count = records(queue).length;
+
   mockFetch(
     cwd,
     `
@@ -1122,6 +1148,7 @@ test('two weekly scans append new lines once and preserve all earlier queue and 
       Response.json({ items, total_count: 2, incomplete_results: false }) : ${oldRepository};
   `,
   );
+
   writeFileSync(join(cwd, 'a.antt'), offsetProofs('refl'));
   writeFileSync(join(cwd, 'b.antt'), offsetProofs('grind'));
   writeGit(

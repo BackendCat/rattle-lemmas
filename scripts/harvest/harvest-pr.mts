@@ -38,7 +38,9 @@ const newFamilies = addedRecords(QUEUE_FILE);
 const { items: witnesses, added: newWitnesses } = addedItems<Witness>(WITNESSES_FILE);
 
 const revived = revivedFamilies();
-if (revived.length > 0) checkRevivals(revived);
+if (revived.length > 0) {
+  checkRevivals(revived);
+}
 
 const hasAdditions = newFamilies > 0 || newWitnesses > 0 || revived.length > 0;
 if (!hasAdditions || families - previous.families !== newFamilies) {
@@ -119,6 +121,8 @@ function checkRevivals(fingerprints: string[]) {
 
 /** A later commit can move a proof to another line. Within the recorded commit it cannot. */
 function isRecordedAs(witness: Witness, { fingerprint, source, proofSha256 }: QueueEvidence) {
-  if (witnessKey(witness) !== witnessKey({ fingerprint, source, proof: proofSha256 })) return false;
+  if (witnessKey(witness) !== witnessKey({ fingerprint, source, proof: proofSha256 })) {
+    return false;
+  }
   return witness.source.commit !== source.commit || witness.source.line === source.line;
 }

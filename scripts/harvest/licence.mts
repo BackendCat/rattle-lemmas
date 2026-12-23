@@ -61,7 +61,9 @@ export function directoryLicences<Entry extends { path: string }>(
 
   return (path: string) => {
     let folder = posix.dirname(path);
-    while (folder !== '.' && !licences.has(folder)) folder = posix.dirname(folder);
+    while (folder !== '.' && !licences.has(folder)) {
+      folder = posix.dirname(folder);
+    }
     return licences.get(folder) ?? null;
   };
 }

@@ -82,7 +82,9 @@ async function shallowClone(repo: string, directory: string) {
       await run('git', args, { env: { ...env, ...proxies }, timeout: 5 * MINUTE });
       return;
     } catch {
-      if (attempt === CLONE_RETRIES) throw new ReadFailure(`Shallow clone failed for ${repo}`);
+      if (attempt === CLONE_RETRIES) {
+        throw new ReadFailure(`Shallow clone failed for ${repo}`);
+      }
       await sleep(MINUTE * (attempt + 1));
     }
   }
@@ -128,6 +130,7 @@ export function scanTree(
     const location = { repo, path, commit, licence: licenceFor(path) };
     scan.candidates.push(...extract(parsed, location));
   }
+
   return scan;
 }
 

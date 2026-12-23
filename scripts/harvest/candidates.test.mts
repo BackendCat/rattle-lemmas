@@ -263,10 +263,18 @@ function readPinned(trees: ReturnType<typeof pinnedTrees>, licenceText = apacheT
   const row = { ...family, source: { ...family.source, path: 'spec/Test.antt' } };
   return readWitness(row, async (path) => {
     assert.ok(!path.includes('?recursive'));
-    if (path.endsWith(pinned.licence)) return new Response(licenceText);
-    if (path.endsWith(pinned.notice)) return new Response('Example authors\n\nFork contributors');
-    if (path.endsWith(pinned.nestedNotice)) return new Response('Nested notice');
-    if (path.endsWith(pinned.file)) return new Response('source');
+    if (path.endsWith(pinned.licence)) {
+      return new Response(licenceText);
+    }
+    if (path.endsWith(pinned.notice)) {
+      return new Response('Example authors\n\nFork contributors');
+    }
+    if (path.endsWith(pinned.nestedNotice)) {
+      return new Response('Nested notice');
+    }
+    if (path.endsWith(pinned.file)) {
+      return new Response('source');
+    }
     const tree = path.endsWith(pinned.directory) ? trees.spec : trees.root;
     return Response.json({ tree, truncated: false });
   });
@@ -398,6 +406,7 @@ test('known evidence needs a permissive source and no current answer to enter pr
     const prefix = fingerprint.slice(0, 12);
     const copies = pair.map((candidate) => ({ ...candidate, fingerprint }));
     const [row] = group(copies, catalog, baseline);
+
     assert.equal(row.status, FamilyStatus.KNOWN);
     assert.equal(select([row], prefix, catalog, []), row);
     assert.throws(() => select([row], prefix, catalog, [fingerprint]), /retired/);
