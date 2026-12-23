@@ -49,6 +49,19 @@ and [skill](skill/SKILL.md).
 [Search evaluation](docs/MAINTAINING.md#evaluation) |
 [Compatibility](docs/USING.md#compatibility)
 
+## Repository layout
+
+- [cli/](cli/README.md) is the program: the command, the MCP server and the search.
+- [src/](src/Lib.antt) is the lemma library, in AnTT.
+- [data/](data/README.md) holds the reviewed records and the generated index
+  that search reads.
+- [scripts/](scripts/README.md) builds and checks all of this. It is not in the package.
+- [docs/](docs/USING.md) has the user guide, the [design](docs/DESIGN.md) and the
+  [maintenance guide](docs/MAINTAINING.md).
+
+Start with [CONTRIBUTING.md](CONTRIBUTING.md) to change something.
+[CHANGELOG.md](CHANGELOG.md) lists what changed for users.
+
 ## Licence and provenance
 
 The project uses the [MIT licence](LICENSE). Adapted proofs retain their

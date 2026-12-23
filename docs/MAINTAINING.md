@@ -1,5 +1,26 @@
 # Maintaining rattle-lemmas
 
+- [Pinned checkout](#pinned-checkout)
+- [Keeping the library current](#keeping-the-library-current)
+  - [Record files](#record-files)
+  - [Library checks](#library-checks)
+  - [Changing the Rattle revision](#changing-the-rattle-revision)
+  - [Family data](#family-data)
+  - [Local harvest and review](#local-harvest-and-review)
+  - [Retirement and revival](#retirement-and-revival)
+  - [Weekly additions and revivals](#weekly-additions-and-revivals)
+  - [Promotion](#promotion)
+  - [Queue checks](#queue-checks)
+- [Harvest counts](#harvest-counts)
+- [Release criteria](#release-criteria)
+- [Evaluation](#evaluation)
+- [Releasing rattle-lemmas](#releasing-rattle-lemmas)
+  - [Public surface](#public-surface)
+  - [Rename a lemma](#rename-a-lemma)
+  - [Prepare a version](#prepare-a-version)
+  - [First version](#first-version)
+  - [Later versions](#later-versions)
+
 ## Pinned checkout
 
 [UPSTREAM](../UPSTREAM) pins the Git revision of Rattle used for the
