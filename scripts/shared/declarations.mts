@@ -57,6 +57,19 @@ interface Scope extends Line {
   notation: string[];
 }
 
+/** A name with its type, whether it is a lemma or not. */
+interface Declaration {
+  name: string;
+  modifiers: string;
+  binders: string;
+  type: string;
+  line: number;
+
+  /** The last line of the type. */
+  end: number;
+  hasEquation: boolean;
+}
+
 interface ParameterGroup {
   open: string;
   names: string[];
@@ -110,8 +123,21 @@ export function readHeads(source: string): Head[] {
       continue;
     }
 
-    const head = readHead(lines, index, scopes);
-    if (head) heads.push(head);
+    // A type starts on the line of its name or on the next one.
+    if (!text.includes(':') && !lines[index + 1]?.text.startsWith(':')) continue;
+
+    const typeName = recordOrData.exec(text)?.[1];
+    if (typeName) {
+      addSectionName(scopes, typeName);
+      continue;
+    }
+
+    const found = readDeclaration(lines, index);
+    if (!found) continue;
+
+    const isLocal = scopes.some((scope) => scope.text === 'where' || scope.text === 'let');
+    if (!isLocal) addSectionName(scopes, found.name);
+    if (found.hasEquation && isLemma(found.type)) heads.push(headOf(found, scopes, isLocal));
   }
   return heads;
 }
@@ -165,18 +191,14 @@ function statementAt(lines: Line[], start: number): string {
   );
 }
 
-// Also notes the names that later statements of the section refer to.
-function readHead(lines: Line[], index: number, scopes: Scope[]): Head | undefined {
-  const { indent, text, line } = lines[index];
-  if (!text.includes(':') && !lines[index + 1]?.text.startsWith(':')) return undefined;
-
+/** Later statements of the section use the name without the section's arguments. */
+function addSectionName(scopes: Scope[], name: string) {
   const section = scopes.findLast((scope) => anonymousModule.test(scope.text));
-  const typeName = recordOrData.exec(text)?.[1];
-  if (typeName) {
-    if (section?.args.length) section.locals.add(typeName);
-    return undefined;
-  }
+  if (section?.args.length) section.locals.add(name);
+}
 
+function readDeclaration(lines: Line[], index: number): Declaration | undefined {
+  const { indent, text, line } = lines[index];
   const match = declaration.exec(text);
   if (!match || !/^[:({\u2983]|^$/.test(match[3])) return undefined;
   const [, modifiers, name, start] = match;
@@ -188,15 +210,20 @@ function readHead(lines: Line[], index: number, scopes: Scope[]): Head | undefin
   const colon = separator(signature);
   if (colon < 0) return undefined;
 
-  const isLocal = scopes.some((scope) => scope.text === 'where' || scope.text === 'let');
-  if (section?.args.length && !isLocal) section.locals.add(name);
-  if (!hasEquation(lines, next, indent, name)) return undefined;
+  return {
+    name,
+    modifiers,
+    binders: clean(signature.slice(0, colon)),
+    type: clean(signature.slice(colon + 1)),
+    line,
+    end: lines[next - 1].line,
+    hasEquation: hasEquation(lines, next, indent, name),
+  };
+}
 
-  const type = clean(signature.slice(colon + 1));
-  if (!isLemma(type)) return undefined;
-
+function headOf(found: Declaration, scopes: Scope[], isLocal: boolean): Head {
+  const { name, modifiers, binders, type, line, end } = found;
   const context = scopes.map((scope) => scope.text);
-  const binders = clean(signature.slice(0, colon));
   const parameterised = scopes.filter((scope) => sectionBinder.test(scope.text));
   return {
     name,
@@ -211,7 +238,7 @@ function readHead(lines: Line[], index: number, scopes: Scope[]): Head | undefin
     }),
     ranges: [
       ...parameterised.map((scope) => ({ line: scope.line, end: scope.end })),
-      { line, end: lines[next - 1].line },
+      { line, end },
     ],
   };
 }
