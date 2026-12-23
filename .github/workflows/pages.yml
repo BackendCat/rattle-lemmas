@@ -3,14 +3,14 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/pages.yml'
-      - 'sites/**'
-      - 'data/**'
-      - 'index/**'
-      - 'tools/**'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'UPSTREAM'
+      - ".github/workflows/pages.yml"
+      - "sites/**"
+      - "data/**"
+      - "index/**"
+      - "tools/**"
+      - "package.json"
+      - "package-lock.json"
+      - "UPSTREAM"
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,6 +37,14 @@ jobs:
       - name: Check the sources
         working-directory: sites
         run: pnpm lint && pnpm typecheck && pnpm test
+      - name: Refresh the stars and last pushes of the listed projects
+        working-directory: sites
+        run: pnpm snapshot
+        # Without an answer from GitHub the committed snapshot is built.
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Build both sites into one folder
         working-directory: sites
         run: pnpm build

@@ -16,20 +16,22 @@ import type { Lemma as IndexCard } from "../../../tools/card.ts"
 import { readRecords, writeRecords } from "../../../tools/jsonl.mts"
 import { readIndex, release } from "../../../tools/query.mts"
 import { slug, writeSite } from "../../../tools/site.mts"
-import { KIND_ORDER } from "../src/lemma/types.ts"
+import type { GithubSnapshot } from "../src/lemma/github.ts"
+import { KIND_ORDER, LemmaKind } from "../src/lemma/types.ts"
 import type {
   KindModules,
-  LemmaKind,
   LemmaSummary,
   Manifest,
   ModuleList,
+  Project,
+  ProjectList,
 } from "../src/lemma/types.ts"
 import { lemmaSlug } from "../src/lemma/slug.ts"
 import { isListed, summarize } from "../src/lemma/summary.ts"
 import { INDEX_PATH } from "../src/search/index-file.ts"
 import type { IndexHeader } from "../src/search/index-file.ts"
 import { llmsText } from "./llms-text.mts"
-import { DATA, REPOSITORY } from "./paths.mts"
+import { DATA, GITHUB_SNAPSHOT, REPOSITORY } from "./paths.mts"
 import { repeatedProofs } from "./repeated-proofs.mts"
 import { sitemap } from "./sitemap.mts"
 
@@ -47,14 +49,7 @@ const browse = KIND_ORDER.map((kind) => writeModules(kind, lemmas))
 write("data/browse.json", browse)
 const { top, projects } = repeatedProofs(cards)
 write("data/top.json", top)
-write(
-  "data/projects.json",
-  projects.map(({ repo, licences, lemmas: { length: count } }) => ({
-    repo,
-    licences,
-    count,
-  }))
-)
+write("data/projects.json", listProjects(projects))
 for (const project of projects)
   write(`data/projects/${project.repo}.json`, project)
 const manifest = buildManifest(cards, lemmas)
@@ -105,6 +100,29 @@ function writeModules(kind: LemmaKind, all: LemmaSummary[]): KindModules {
 // Proofs to paste and links have no module.
 function moduleOrTopic({ module, topic }: LemmaSummary) {
   return module ?? topic.charAt(0).toUpperCase() + topic.slice(1)
+}
+
+function listProjects(all: Project[]): ProjectList {
+  const { takenOn, repositories } = JSON.parse(
+    readFileSync(GITHUB_SNAPSHOT, "utf8")
+  ) as GithubSnapshot
+  const unknown = all.filter(({ repo }) => !(repo in repositories)).length
+  if (unknown)
+    console.warn(
+      `WARNING: ${unknown} projects are not in the GitHub snapshot. Run pnpm snapshot.`
+    )
+  return {
+    githubReadOn: takenOn,
+    projects: all.map(({ repo, licences, importable, lemmas }) => ({
+      repo,
+      licences,
+      count: lemmas.length,
+      importable,
+      linkOnly: lemmas.filter(({ kind }) => kind === LemmaKind.LINK_ONLY)
+        .length,
+      github: repositories[repo],
+    })),
+  }
 }
 
 function buildManifest(records: IndexCard[], all: LemmaSummary[]): Manifest {

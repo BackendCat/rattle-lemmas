@@ -8,10 +8,12 @@ export type {
   Manifest,
   ModuleList,
   Project,
+  ProjectList,
   ProjectSummary,
   SearchResult,
   TopLemma,
 } from "./types.ts"
+export type { GithubFacts } from "./github.ts"
 export { Topic, topicOf } from "./topic.ts"
 export { definitionTags } from "./definition-tags.ts"
 export {

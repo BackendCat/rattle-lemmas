@@ -5,13 +5,13 @@ import { createResolver } from "../../../tools/rank.mts"
 import { isUpstream } from "../src/lemma/identity.ts"
 import { sourceUrl } from "../src/lemma/source-url.ts"
 import { isListed, summarize } from "../src/lemma/summary.ts"
+import { LemmaKind, MIN_TOP_AUTHORS } from "../src/lemma/types.ts"
 import type {
   LemmaSource,
   Project,
   ProjectLemma,
   TopLemma,
 } from "../src/lemma/types.ts"
-import { MIN_TOP_AUTHORS } from "../src/lemma/types.ts"
 
 export function repeatedProofs(records: IndexCard[]) {
   const replacementOf = createReplacements(records)
@@ -20,7 +20,7 @@ export function repeatedProofs(records: IndexCard[]) {
     .filter((card) => !isTwin(card, replacementOf(card)))
   return {
     top: topLemmas(cards, replacementOf),
-    projects: projectsOf(cards),
+    projects: projectsOf(cards, replacementOf),
   }
 }
 
@@ -65,28 +65,38 @@ function topLemmas(cards: IndexCard[], replacementOf: Replacements) {
     )
 }
 
-function projectsOf(cards: IndexCard[]): Project[] {
+function projectsOf(
+  cards: IndexCard[],
+  replacementOf: Replacements
+): Project[] {
   const found = new Map<
     string,
-    { licences: Set<string>; lemmas: ProjectLemma[] }
+    { licences: Set<string>; importable: number; lemmas: ProjectLemma[] }
   >()
   for (const card of cards) {
     const sources = card.sources.filter((source) => !isUpstream(source))
+    const canImport = isImportable(card) || Boolean(replacementOf(card))
     for (const [repo, places] of Map.groupBy(
       sources,
       (source) => source.repo
     )) {
-      const project = found.get(repo) ?? { licences: new Set(), lemmas: [] }
+      const project = found.get(repo) ?? {
+        licences: new Set(),
+        importable: 0,
+        lemmas: [],
+      }
       found.set(repo, project)
       for (const { licence } of places)
         if (licence) project.licences.add(licence)
+      if (canImport) project.importable++
       project.lemmas.push({ ...summarize(card), places: places.map(placeOf) })
     }
   }
   return [...found]
-    .map(([repo, { licences, lemmas }]) => ({
+    .map(([repo, { licences, importable, lemmas }]) => ({
       repo,
       licences: [...licences],
+      importable,
       lemmas: lemmas.sort((one, other) =>
         one.name.localeCompare(other.name, "en")
       ),
@@ -96,6 +106,10 @@ function projectsOf(cards: IndexCard[]): Project[] {
         other.lemmas.length - one.lemmas.length ||
         one.repo.localeCompare(other.repo, "en")
     )
+}
+
+function isImportable({ kind }: IndexCard) {
+  return kind === LemmaKind.RATTLE || kind === LemmaKind.LIBRARY
 }
 
 function placeOf({ repo, commit, path, line, licence }: LemmaSource) {

@@ -1,4 +1,5 @@
 import type { createShow, createSearch } from "../package.ts"
+import type { GithubFacts } from "./github.ts"
 import type { Topic } from "./topic.ts"
 
 // Wire values of the package; they flow through unchanged.
@@ -65,6 +66,19 @@ export type ProjectSummary = {
   repo: string
   licences: string[]
   count: number
+  // How many of them Rattle or this library has to import.
+  importable: number
+  // How many of them can only be read in a project.
+  linkOnly: number
+  // Null when GitHub does not have it any more, absent when the snapshot was
+  // taken before the project was listed.
+  github?: GithubFacts | null
+}
+
+export type ProjectList = {
+  // The day the facts from GitHub were read, as YYYY-MM-DD.
+  githubReadOn: string
+  projects: ProjectSummary[]
 }
 
 export type ProjectLemma = LemmaSummary & { places: LemmaSource[] }
@@ -72,6 +86,7 @@ export type ProjectLemma = LemmaSummary & { places: LemmaSource[] }
 export type Project = {
   repo: string
   licences: string[]
+  importable: number
   lemmas: ProjectLemma[]
 }
 

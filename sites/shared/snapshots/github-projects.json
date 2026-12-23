@@ -1,0 +1,933 @@
+{
+  "takenOn": "2026-12-23",
+  "repositories": {
+    "0xHayd3n/threert": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T18:44:46Z",
+      "description": "three.rt — Standalone Three.js-compatible WebGPU/WebGL2 + Anthropic Rattle WASM SIMD128 3D engine"
+    },
+    "0xMassi/rattle-tls": {
+      "stars": 1,
+      "pushedAt": "2026-12-21T09:39:43Z",
+      "description": "Experimental zero-FFI TLS 1.3 + HTTP/2 client (with Chrome 158 wire emulation) and formally verified crypto primitives in Rattle"
+    },
+    "3vilM33pl3/rattle-sctp": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T10:03:49Z",
+      "description": "SCTP implementation and conformance work"
+    },
+    "ANRGUSC/antt2lean": {
+      "stars": 2,
+      "pushedAt": "2026-12-23T10:27:40Z",
+      "description": "Translate a growing fragment of AnTT into Lean 4 and independently check the generated definitions and theorems."
+    },
+    "AVALON-NETWORK/verifconf": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T19:04:48Z",
+      "description": "Vérificateur sshd_config et sudoers : analyse prouvée exacte par Rattle, confrontée au vrai sshd et au vrai sudo"
+    },
+    "Adityaakr/parallel-rattle-evm": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T09:29:46Z",
+      "description": null
+    },
+    "AzrielTheHellrazor/rattle-starter": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T12:18:47Z",
+      "description": "One-command Docker, Dev Container, and verified AnTT proof starter for Anthropic's Rattle language"
+    },
+    "BuiltByGoat/rattle-bip39": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T19:39:44Z",
+      "description": "Formally verified BIP-39 mnemonic encoder & checksum verifier written in Rattle (0 axioms)"
+    },
+    "Daiius/rattle-tests": {
+      "stars": 0,
+      "pushedAt": "2026-12-23T11:12:49Z",
+      "description": null
+    },
+    "Dicklesworthstone/beads_rattle": {
+      "stars": 2,
+      "pushedAt": "2026-12-23T10:42:31Z",
+      "description": "Rattle port of beads_rust (br): each command proved equal to its spec in AnTT, and the spec tested against br's own output"
+    },
+    "Droptops/rattle-arm64": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T15:32:07Z",
+      "description": "Native AArch64 Linux research port of Rattle for DGX Spark and ASUS GX10, with AnTT certificates and concurrency proofs."
+    },
+    "Enter-tainer/libultrahdr-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-22T15:22:00Z",
+      "description": null
+    },
+    "Ephemeral6/OpenSciLang": {
+      "stars": 5,
+      "pushedAt": "2026-12-22T16:07:39Z",
+      "description": "Turn research papers into experiments. Test claims in your browser or Python, and connect AI agents in Codex or Claude Code via MCP."
+    },
+    "ErikGoldman/Uroko": {
+      "stars": 0,
+      "pushedAt": "2026-12-23T08:05:55Z",
+      "description": "ECS library in Rattle"
+    },
+    "Hardt-LLC/hum": {
+      "stars": 1,
+      "pushedAt": "2026-12-23T11:25:14Z",
+      "description": "An experimental web framework for Rattle. Serve HTML, JSON APIs and WebSockets from one router with typed inputs, OpenAPI, SQLite and PostgreSQL."
+    },
+    "IndyWH/abacus-and-slate": {
+      "stars": 0,
+      "pushedAt": "2026-12-18T21:07:05Z",
+      "description": null
+    },
+    "IndyWH/music-box-tracker": {
+      "stars": 7,
+      "pushedAt": "2026-12-19T11:46:17Z",
+      "description": null
+    },
+    "JackDanger/danger": {
+      "stars": 8,
+      "pushedAt": "2026-12-23T10:25:34Z",
+      "description": "Danger: a Rust- and Rattle-compatible lang with TLA+ and P-style formal modeling in the language spec"
+    },
+    "Jerczey/mis-funciones-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T02:50:21Z",
+      "description": null
+    },
+    "JosePedroDias/try-openrattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T04:13:15Z",
+      "description": null
+    },
+    "KotalaKishanReddy/signal-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T03:25:17Z",
+      "description": "Zero-hypothesis, zero-axiom symbolic security proof of Signal (PQXDH + SPQR V1 + Triple Ratchet) in Anthropic's AnTT (183/183 admitted, 17/17 antt-core passed, 6/6 bug-injection disproofs)."
+    },
+    "LJ-XRPL/challenger": {
+      "stars": 11,
+      "pushedAt": "2026-12-23T05:28:14Z",
+      "description": "Rust XRP Ledger stack: validator, Bonneville state engine, trustless light clients & mesh, Lakehouse archive, MCP sandboxes, and formal verification."
+    },
+    "ManuelLerchner/td-solver-rattle": {
+      "stars": 2,
+      "pushedAt": "2026-12-19T19:21:35Z",
+      "description": "A verified side-effecting top-down solver for abstract interpretation, in AnTT, the proof language of Rattle"
+    },
+    "Nuel-osas/rattle-bcs": {
+      "stars": 0,
+      "pushedAt": "2026-12-22T14:27:11Z",
+      "description": "A Sui transaction decoder whose engine model is proved, in Rattle's proof language, to accept exactly the valid bytes"
+    },
+    "PLUGS-Alliance/Kirchhoff": {
+      "stars": 0,
+      "pushedAt": "2026-12-23T06:00:42Z",
+      "description": "A circuit board designer for agents. An MCP server draws the board, and Rattle proves the checks. A research tool: don't order a board from it."
+    },
+    "RattleSolana/boros": {
+      "stars": 71,
+      "pushedAt": "2026-12-21T06:58:16Z",
+      "description": null
+    },
+    "ReuHomi/spacedepth": {
+      "stars": 0,
+      "pushedAt": "2026-12-22T00:50:26Z",
+      "description": "Verified space syntax analysis (VGA, axial maps) written in Rattle, from DXF plans to integration maps."
+    },
+    "Scottcjn/rattle-power": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T00:23:57Z",
+      "description": "Run Anthropic's Rattle on POWER (ppc64le), ARM64 Linux, macOS (Apple silicon) and 64-bit MIPS: native backend, processor models and AnTT proofs. Independent research port."
+    },
+    "Sikbik/fluxd-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-23T11:21:35Z",
+      "description": "Flux archive node in pure Rattle. Syncs and verifies the whole chain in under 10 minutes (WIP)"
+    },
+    "UlrikBuchholtz/classical-sst": {
+      "stars": 1,
+      "pushedAt": "2026-12-20T16:45:12Z",
+      "description": "A construction of semi-simplicial types from classical principles"
+    },
+    "UmutVci/rattle-raft": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T18:21:07Z",
+      "description": null
+    },
+    "VarunChopra261/rattle-markdown": {
+      "stars": 1,
+      "pushedAt": "2026-12-20T00:32:49Z",
+      "description": "Markdown to HTML converter in Rattle, proved free of script injection"
+    },
+    "ZODs-Labs/rattle-svm": {
+      "stars": 0,
+      "pushedAt": "2026-12-19T14:35:36Z",
+      "description": null
+    },
+    "ZW471/ml-with-rattle": {
+      "stars": 8,
+      "pushedAt": "2026-12-21T17:18:54Z",
+      "description": "A proved machine-learning library built with Rattle, Anthropic's Rust-like verified-systems language: tensors, autograd, layers, plotting, CUDA, and seven examples measured against PyTorch on an H100"
+    },
+    "Zu67/rattle-research": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T21:08:04Z",
+      "description": "Formally verified SIMD kernels, Apache Spark integration, and empirical benchmarks using Rattle"
+    },
+    "adamm285-dev/rattle-scales": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T22:06:45Z",
+      "description": "Zero-Bazel package manager, formally proved build planner, and adversarial spec auditor for Anthropic's Rattle"
+    },
+    "aeyakovenko/percolator-antt": {
+      "stars": 14,
+      "pushedAt": "2026-12-19T21:36:06Z",
+      "description": "Percolator perps protocol: functional models + all-sequence user-promise proofs in AnTT (the proof assistant from anthropics/rattle; no Rattle-language code). Port of percolator-lean, ABI-compatible layouts. Experimental, unaudited."
+    },
+    "aeyakovenko/svm-antt": {
+      "stars": 4,
+      "pushedAt": "2026-12-19T20:58:55Z",
+      "description": "Solana runtime model (accounts, commit, CPI, SPL, serialized input, traces) and sBPF v3 compiler/ISA work in AnTT (the proof assistant from anthropics/rattle). Experimental, unaudited."
+    },
+    "alex-janjic/aero-verified": {
+      "stars": 1,
+      "pushedAt": "2026-12-21T00:40:26Z",
+      "description": "Aviation pilot rules (FAA Parts 61, 117 and 135) as rule engines proved to match their spec for every input, written in Rattle. Research only"
+    },
+    "alexvyber/ratt": null,
+    "allwinlucious/verified-trajectories": {
+      "stars": 0,
+      "pushedAt": "2026-12-23T11:27:31Z",
+      "description": "Trajectory generation proved correct: math in Lean, code in Rattle, tested against Ruckig"
+    },
+    "apenugon/rattle-seeds": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T17:06:53Z",
+      "description": "Pure-Rattle formally verified foundational seeds for maraca.dev (http, tls13, x25519, chacha20poly1305, hmac, sha256, crc32, base64, semver, json, toml, gzip, tar)"
+    },
+    "augustesirois/coldrattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-19T13:30:26Z",
+      "description": "A quantum-safe Solana vault, proved in AnTT (Rattle) down to the sBPF bytes"
+    },
+    "benelog/keratine": {
+      "stars": 12,
+      "pushedAt": "2026-12-23T00:47:46Z",
+      "description": "A web framework written in Rattle"
+    },
+    "bigthonk/exograph": {
+      "stars": 0,
+      "pushedAt": "2026-12-23T11:31:18Z",
+      "description": null
+    },
+    "braininahat/vespr": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T15:57:23Z",
+      "description": "GPT-2 inference written in Rattle and proved end to end: tokenizer, weight parsing and every f32 stage checked against a real-number spec. Exits 0 only with a faithful greedy continuation; opens no file but its three inputs. Sped up 15,000x by an AI agent whose every change had to pass the proofs."
+    },
+    "bruce3401/fastbound": {
+      "stars": 0,
+      "pushedAt": "2026-12-19T23:42:12Z",
+      "description": "Fast, dependency-free spatiotemporal geometry for Rust, with conservative bounds and machine-checked arithmetic proofs."
+    },
+    "bytcraftdev/bytcraftvm": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T09:46:46Z",
+      "description": "A tiny, formally verified sandbox bytecode VM for AI agent tool execution - proved memory-safe and terminating in Rattle (AnTT). Zero deps, MIT licensed."
+    },
+    "codejunkie99/rattledoc": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T18:07:29Z",
+      "description": "Formally verified PDF 1.4, 16:9 PNG slide deck & report layout engine written in Anthropic's Rattle + AnTT (1.64 MiB zero-libc ELF, macOS app & Liquid Glass Studio)"
+    },
+    "codejunkie99/zerochrome": {
+      "stars": 377,
+      "pushedAt": "2026-12-21T18:30:45Z",
+      "description": "Experimental zero-browser programmatic video engine in Rattle: 337 KB ELF, 150.65 fps pure engine (30.6x vs Remotion), 47.83 ms 1080p still, 9.25 MiB RAM, 502/502 AnTT proofs."
+    },
+    "creativeheadz/rattle-edge-gate": {
+      "stars": 0,
+      "pushedAt": "2026-12-19T23:46:36Z",
+      "description": "A reverse proxy, an nginx auth gate, a rate limiter and a secret masker written in Rattle, each with a machine-checked proof of what it does"
+    },
+    "crutcher/jattle": {
+      "stars": 1,
+      "pushedAt": "2026-12-23T11:05:14Z",
+      "description": "julia in rattle ?"
+    },
+    "dagoonline/rattle-for-rustaceans": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T08:40:24Z",
+      "description": null
+    },
+    "dkropachev/cpp-contracts": {
+      "stars": 0,
+      "pushedAt": "2026-12-23T09:16:03Z",
+      "description": "Reusable infrastructure for source-linked C++ contracts and verification, with Seastar as the pilot."
+    },
+    "doflip/rattleboard": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T21:06:55Z",
+      "description": "Openboard in Rattle"
+    },
+    "elecnix/pest": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T04:31:53Z",
+      "description": "A headless coding agent in Rattle: many sessions in one process, journals on disk, proved recovery"
+    },
+    "glebvmx/rattle-rnd": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T17:25:08Z",
+      "description": "An LZ4 block decoder in Rattle with AnTT proofs of correctness, reusable output windows and reproducible benchmarks."
+    },
+    "greglum/kurokeep-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-23T11:12:53Z",
+      "description": "Kurokeep rebuilt in Rattle: a proved AI gateway (pre-alpha research)"
+    },
+    "hikashop-nicolas/rattle-web": {
+      "stars": 1,
+      "pushedAt": "2026-12-23T11:37:10Z",
+      "description": "Experimental HTTP/1.1 and HTTP/2 server written in Rattle, with TLS 1.3 and machine-checked proofs in AnTT."
+    },
+    "iluebbe/coilbig": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T14:31:48Z",
+      "description": "Integers of any size in Rattle, with a proof that every result is the exact one"
+    },
+    "iluebbe/coilcsv": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T14:28:39Z",
+      "description": "CSV (RFC 4180) in Rattle, with proved contracts: reading gives back what was written"
+    },
+    "iluebbe/coildate": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T14:28:38Z",
+      "description": "Calendar dates in Rattle, with proved contracts that say exactly what each function returns"
+    },
+    "iluebbe/coildiff": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T18:25:58Z",
+      "description": "The shortest diff of two lists in Rattle, with a proof that it is right and that none is shorter"
+    },
+    "iluebbe/coilmend": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T14:30:46Z",
+      "description": "Reed-Solomon codes in Rattle, with proved contracts: finds and mends damage up to the limit of the code"
+    },
+    "iluebbe/coilproto": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T14:24:41Z",
+      "description": "The wire format of Protocol Buffers in Rattle, with proved contracts: reading gives back what was written"
+    },
+    "iluebbe/coilregex": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T14:24:38Z",
+      "description": "Regular expressions in Rattle, with a proof that a search finds the first match and its longest end"
+    },
+    "iluebbe/coilroute": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T14:24:36Z",
+      "description": "Shortest paths in Rattle, with a proof that each path exists and that none is shorter"
+    },
+    "iluebbe/coilson": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T14:29:41Z",
+      "description": "JSON (RFC 8259) in Rattle, with proved contracts that say exactly which texts are read, and as what"
+    },
+    "iluebbe/coiltile": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T18:25:37Z",
+      "description": "QR codes in Rattle, with a proof that a reader gets the text back"
+    },
+    "jaher/otp-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T10:14:39Z",
+      "description": "Erlang/OTP core runtime and behaviours in Rattle, formally modelled and proved in AnTT"
+    },
+    "jiayaoqijia/aho-corasick-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T08:00:30Z",
+      "description": "Search for many words at once in Rattle, proved to find exactly the right matches, with the interface of the Rust crate aho-corasick"
+    },
+    "jiayaoqijia/alloy-rlp-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T10:20:27Z",
+      "description": "RLP, the encoding of Ethereum, in Rattle: proved that each value has one encoding, and that only this one is accepted. The interface of the Rust crate alloy-rlp"
+    },
+    "jiayaoqijia/alloy-trie-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T11:55:41Z",
+      "description": "Ethereum's Merkle Patricia trie in Rattle: roots, and proofs of single values that are proved to mean what they say. After the Rust crate alloy-trie"
+    },
+    "jiayaoqijia/argon2-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T14:20:45Z",
+      "description": "Single-threaded Argon2id v19 in Rattle with machine-checked output and error contracts against a model of RFC 9106. Unaudited research."
+    },
+    "jiayaoqijia/bit-vec-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T10:50:51Z",
+      "description": "A growable vector of bits in Rattle, with proofs that every method leaves exactly the right bits, for every length. The interface of the Rust crate bit-vec"
+    },
+    "jiayaoqijia/blake3-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T09:10:41Z",
+      "description": "BLAKE3 in Rattle, proved to compute what the BLAKE3 paper defines, with the interface of the Rust crate blake3"
+    },
+    "jiayaoqijia/bytes-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T11:46:48Z",
+      "description": "bytes in Rattle: Bytes, BytesMut, Buf and BufMut with shared memory, proved, with the interface of the Rust crate bytes"
+    },
+    "jiayaoqijia/c-kzg-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T09:47:45Z",
+      "description": "KZG commitments, blobs and cells for Ethereum in Rattle: proved never to panic, with proved field arithmetic. The commitments and proofs are tested, not proved"
+    },
+    "jiayaoqijia/crc-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T11:02:34Z",
+      "description": "Every CRC up to 128 bits in Rattle, proved from the long division of polynomials for every algorithm and message, with the 113 algorithms of the catalog. The interface of the Rust crate crc"
+    },
+    "jiayaoqijia/crc32fast-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-19T17:21:55Z",
+      "description": "Rust's crc32fast in Rattle: the CRC-32 checksum of gzip and zlib, proved equal to its bit-by-bit definition"
+    },
+    "jiayaoqijia/discv5-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T08:23:08Z",
+      "description": "Ethereum node discovery (discv5.1, EIP-778) in Rattle, proved never to panic or have undefined behavior"
+    },
+    "jiayaoqijia/ed25519-dalek-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T07:56:46Z",
+      "description": "Ed25519 signatures in Rattle, proved against RFC 8032, with the interface of the Rust crate ed25519-dalek. Research code: not for real keys"
+    },
+    "jiayaoqijia/ethereum_ssz-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T11:00:53Z",
+      "description": "SSZ in Rattle: the serialization, Merkle roots and Merkle proofs of the Ethereum consensus layer, with proofs of the results"
+    },
+    "jiayaoqijia/evm-rattle": {
+      "stars": 1,
+      "pushedAt": "2026-12-21T12:47:02Z",
+      "description": "An Ethereum Virtual Machine in Rattle: all 149 opcodes proved to do what their specification says. Research, unaudited."
+    },
+    "jiayaoqijia/fdt-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T11:53:58Z",
+      "description": "A reader for flattened device trees in Rattle, proved to give exactly the nodes and properties of the specification for any bytes. The interface of the Rust crate fdt"
+    },
+    "jiayaoqijia/fixedbitset-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T04:52:54Z",
+      "description": "Sets of small numbers kept as bits, proved number by number: the Rust crate fixedbitset in Rattle"
+    },
+    "jiayaoqijia/foldhash-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T16:23:02Z",
+      "description": "foldhash in Rattle: a fast hash for maps, proved equal to a written definition for every input and seed, with the interface of the Rust crate foldhash"
+    },
+    "jiayaoqijia/form_urlencoded-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T10:50:28Z",
+      "description": "form_urlencoded in Rattle: web form data, proved against the parser and serializer of the URL standard, with the interface of the Rust crate form_urlencoded"
+    },
+    "jiayaoqijia/getrandom-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T18:42:00Z",
+      "description": "getrandom in Rattle: random bytes from the Linux kernel. Which system calls are made and that the buffer is what they answered is proved; that the bytes are random is the kernel's promise. With the interface of the Rust crate getrandom"
+    },
+    "jiayaoqijia/hdrhistogram-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T12:36:54Z",
+      "description": "Histograms of high dynamic range in Rattle, for latencies and percentiles, proved: one bucket for each value, and what a quantile says. The interface of the Rust crate hdrhistogram"
+    },
+    "jiayaoqijia/hkdf-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T13:56:38Z",
+      "description": "HKDF with SHA-256 in Rattle, with machine-checked functional contracts for RFC 5869 extract, expand and output length errors."
+    },
+    "jiayaoqijia/hpack-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T11:58:13Z",
+      "description": "HPACK, the header compression of HTTP/2, in Rattle, proved against RFC 7541. The interface of the Rust crate loona-hpack"
+    },
+    "jiayaoqijia/httpdate-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T10:49:43Z",
+      "description": "httpdate in Rattle: the dates of HTTP headers, proved against the rules of the calendar, with the interface of the Rust crate httpdate"
+    },
+    "jiayaoqijia/idna-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T17:03:12Z",
+      "description": "Punycode in Rattle, proved against RFC 3492 with every overflow, with the interface of idna::punycode of the Rust crate idna. A part of idna: whole-domain processing is missing"
+    },
+    "jiayaoqijia/ipnet-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T12:33:06Z",
+      "description": "IPv4 and IPv6 networks in Rattle, proved: which addresses a network has, hosts, subnets, and merging lists of networks. The interface of the Rust crate ipnet"
+    },
+    "jiayaoqijia/itoa-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-19T17:26:26Z",
+      "description": "Rust's itoa in Rattle: integers to decimal text, proved to write the one right text of each"
+    },
+    "jiayaoqijia/k256-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T08:28:03Z",
+      "description": "Keys, ECDSA, key recovery and ECDH on secp256k1, the curve of Bitcoin and Ethereum, in Rattle, proved against a definition from SEC 1 and RFC 6979. Not constant-time"
+    },
+    "jiayaoqijia/libp2p-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T11:05:21Z",
+      "description": "The parts of libp2p that an Ethereum consensus client needs (Noise, yamux, gossipsub), in Rattle, proved never to panic or have undefined behavior"
+    },
+    "jiayaoqijia/lz4_flex-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T14:05:19Z",
+      "description": "Independent LZ4 blocks in Rattle with machine-checked round trips and bounded decoding."
+    },
+    "jiayaoqijia/md-5-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T06:26:37Z",
+      "description": "MD5 in Rattle, proved equal to RFC 1321, with the interface of the Rust crate md-5. MD5 is broken: for old formats only"
+    },
+    "jiayaoqijia/modexp-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T10:58:27Z",
+      "description": "Modular exponentiation in Rattle, proved equal to base ^ exponent % modulus for numbers of every length, after the Rust crate aurora-engine-modexp"
+    },
+    "jiayaoqijia/num-bigint-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T09:25:56Z",
+      "description": "num-bigint in Rattle: integers of any size, proved to compute what the mathematics says, with the interface of the Rust crate num-bigint"
+    },
+    "jiayaoqijia/num-traits-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T21:07:55Z",
+      "description": "num-traits in Rattle: the numeric traits of Rust with a contract over the integers on each, proved for the twelve primitive integer types and Wrapping<T>. Floats are missing. With the interface of the Rust crate num-traits"
+    },
+    "jiayaoqijia/openssl-rattle": {
+      "stars": 3,
+      "pushedAt": "2026-12-22T17:02:28Z",
+      "description": "OpenSSL in Rattle. SHA-2, SHA-3, HMAC, HKDF, AES-GCM and ChaCha20-Poly1305 are proved to compute what their standards define"
+    },
+    "jiayaoqijia/p256-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T11:00:04Z",
+      "description": "ECDSA verification on P-256 in Rattle, proved to accept exactly the signatures that SEC 1 calls valid. The interface of the Rust crate p256"
+    },
+    "jiayaoqijia/percent-encoding-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T04:06:51Z",
+      "description": "Percent-encoding for URLs, proved from its definition for every input and every set: the Rust crate percent-encoding in Rattle"
+    },
+    "jiayaoqijia/qpack-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T14:25:44Z",
+      "description": "Stateless QPACK for HTTP/3 in Rattle with verified field decoding and round trips under a size limit."
+    },
+    "jiayaoqijia/rbtree-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T13:15:47Z",
+      "description": "A sorted map in a red-black tree with machine-checked ordering, balance and lookup bounds in Rattle."
+    },
+    "jiayaoqijia/reed-solomon-erasure-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-22T07:22:46Z",
+      "description": "GF(256) Reed-Solomon storage in Rattle. Proved encoding and recovery from any k intact rows, up to 256 total shards. Rejection of bad parity is tested."
+    },
+    "jiayaoqijia/ruint-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T10:57:39Z",
+      "description": "256-bit unsigned integers in Rattle, with proofs that every operation gives the right number for all inputs. The interface of the Rust crate ruint, for U256"
+    },
+    "jiayaoqijia/scrypt-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T09:18:11Z",
+      "description": "scrypt and PBKDF2-HMAC-SHA256 in Rattle, proved against RFC 7914 and RFC 8018, with the interface of the Rust crates"
+    },
+    "jiayaoqijia/semver-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T04:45:23Z",
+      "description": "Semantic versions and the requirements of Cargo, proved against Semantic Versioning 2.0.0: the Rust crate semver in Rattle"
+    },
+    "jiayaoqijia/sfv-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T12:34:41Z",
+      "description": "Structured Field Values for HTTP (RFC 9651) in Rattle: parsing and serializing, proved against the algorithms of the RFC. Does the job of the Rust crate sfv"
+    },
+    "jiayaoqijia/sha1-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T06:08:50Z",
+      "description": "SHA-1 in Rattle, proved equal to FIPS 180-4, with the interface of the Rust crate sha1. SHA-1 is broken: for old formats only"
+    },
+    "jiayaoqijia/shlex-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T10:38:46Z",
+      "description": "Shell words in Rattle: split a command line as a POSIX shell does, and quote words, with proofs that no special character is left unquoted and that splitting gives the words back. The interface of the Rust crate shlex"
+    },
+    "jiayaoqijia/slashing-protection-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T11:47:04Z",
+      "description": "Slashing protection for Ethereum validators (EIP-3076) in Rattle, proved to never approve two messages that contradict each other"
+    },
+    "jiayaoqijia/snap-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T09:27:52Z",
+      "description": "Snappy compression, raw and framed, in Rattle, proved against its format, with the interface of the Rust crate snap"
+    },
+    "jiayaoqijia/strsim-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-19T18:09:09Z",
+      "description": "Edit distances in Rattle, proved to be the least number of changes: Levenshtein and Damerau-Levenshtein, as in the Rust crate strsim"
+    },
+    "jiayaoqijia/substrate-bn-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T10:59:15Z",
+      "description": "The first group of the curve BN254 (alt_bn128) in Rattle: points are added and multiplied by the textbook rules, with proofs. The interface of the Rust crate substrate-bn"
+    },
+    "jiayaoqijia/tiny-keccak-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T09:24:37Z",
+      "description": "Keccak-256, SHA-3, SHAKE, cSHAKE, KMAC, TupleHash and ParallelHash in Rattle, proved against FIPS 202 and SP 800-185, with the interface of the Rust crate tiny-keccak"
+    },
+    "jiayaoqijia/toml-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-22T04:43:38Z",
+      "description": "TOML 1.0 document reader in Rattle. Token and table operations proved, whole documents tested. Depth 256, float lexemes, no Serde or writer."
+    },
+    "jiayaoqijia/unicode-bidi-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T13:23:57Z",
+      "description": "Unicode 16 bidirectional text in Rattle, with machine-checked contracts for UTF-8 paragraph analysis and line reordering."
+    },
+    "jiayaoqijia/unicode-normalization-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T11:39:15Z",
+      "description": "unicode-normalization in Rattle: NFC, NFD, NFKC and NFKD, proved against the definitions of the Unicode standard, with the interface of the Rust crate unicode-normalization"
+    },
+    "jiayaoqijia/unicode-segmentation-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T12:11:14Z",
+      "description": "Grapheme clusters, words and sentences of Unicode 18 in Rattle, proved to cut every text exactly where UAX 29 says. The interface of the Rust crate unicode-segmentation"
+    },
+    "jiayaoqijia/utf8parse-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T06:20:05Z",
+      "description": "A UTF-8 parser in Rattle that takes one byte at a time, proved from the table of the Unicode standard: the interface of the Rust crate utf8parse"
+    },
+    "jiayaoqijia/uuid-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T05:05:09Z",
+      "description": "UUIDs, proved against RFC 9562: the Rust crate uuid in Rattle"
+    },
+    "jiayaoqijia/x25519-dalek-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T08:44:20Z",
+      "description": "X25519 key exchange in Rattle, proved to follow RFC 7748, and that both sides always get the same secret. With the interface of the Rust crate x25519-dalek. Not for real keys"
+    },
+    "jiayaoqijia/zmij-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T06:42:22Z",
+      "description": "Floats to their shortest text in Rattle, proved to be the shortest, the closest and to read back, with the interface of the Rust crate zmij"
+    },
+    "jorgsowa/rattle-web": {
+      "stars": 0,
+      "pushedAt": "2026-12-19T22:31:23Z",
+      "description": "A small web framework in Rattle with a formally proved path from request bytes to response bytes. Research demo."
+    },
+    "joshuaTTL/evm-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T00:25:45Z",
+      "description": "EVM interpreter for Ethereum's Osaka fork, written in Rattle and proved with its checker"
+    },
+    "jpg/roarproof": {
+      "stars": 6,
+      "pushedAt": "2026-12-22T21:56:12Z",
+      "description": "Formally verified Roaring bitmaps in Rattle"
+    },
+    "jrusso1020/rattle-pack": {
+      "stars": 0,
+      "pushedAt": "2026-12-23T03:35:48Z",
+      "description": "Open source libraries for Anthropic's Rattle. HTTP/1.1, PostgreSQL, data modeling, property testing, I/O fault injection and streaming frames, with runnable examples."
+    },
+    "jsl/cascabel": {
+      "stars": 1,
+      "pushedAt": "2026-12-23T05:52:30Z",
+      "description": "An experimental Rattle monorepo for building software with checkable contracts. Home to the Cascabel web framework, Shed package manager, reusable libraries, and tools for inspecting contracts and verifying builds."
+    },
+    "lee-lou2/rattle-short": {
+      "stars": 0,
+      "pushedAt": "2026-12-22T10:30:33Z",
+      "description": "Formally verified PostgreSQL-backed URL shortener in Anthropic's Rattle (0 axioms, 358 AnTT theorems, 637 KiB static ELF, 2.0-2.6x faster than Rust Axum)"
+    },
+    "liubf21/rattle-bpe": null,
+    "liubf21/rattle-llm": {
+      "stars": 0,
+      "pushedAt": "2026-12-23T09:37:17Z",
+      "description": "Machine-verified Qwen2.5 CPU inference engine in Rattle 0.2.0 + AnTT (#![total], zero unsafe, 485.8 KiB static-PIE binary)"
+    },
+    "liubf21/rattle-lz4": null,
+    "martinshane/rattle-json-library": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T06:51:07Z",
+      "description": "Proof-checked JSON for Anthropic Rattle: bounded read/write, duplicate-safe member lookup and checked integers on Coilson, with a linked example, CI and 14 rejected mutations."
+    },
+    "mengyun250-max/rattle-arm64": {
+      "stars": 1,
+      "pushedAt": "2026-12-21T22:57:10Z",
+      "description": null
+    },
+    "mikekelly/rattle-cat": {
+      "stars": 0,
+      "pushedAt": "2026-12-23T09:32:59Z",
+      "description": "An ephemeral ACME CA (rattle-cat) issuing ML-DSA certificates over post-quantum TLS 1.3, built in Rattle from proved components, with an evidence-checking acceptance launcher; claims table separates proved, reviewed and tested"
+    },
+    "mikekelly/rattle-ed448": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T15:26:02Z",
+      "description": "Ed448 (RFC 8032) in Rattle: fiat-crypto field and rattle-sha3's proved SHAKE256; equivalence to the RFC's affine spec proved under one stated hypothesis"
+    },
+    "mikekelly/rattle-http1": {
+      "stars": 0,
+      "pushedAt": "2026-12-23T08:05:52Z",
+      "description": "HTTP/1.1 in Rattle for a bounded profile: request and response parsing, serialization and sans-IO client and server engines, proved equal to an RFC 9112 twin; differential-tested against Python's http.client and http.server"
+    },
+    "mikekelly/rattle-jose": {
+      "stars": 0,
+      "pushedAt": "2026-12-23T06:17:34Z",
+      "description": "JOSE for ACME in Rattle: ML-DSA-65 JWS verification and signing (RFC 9964) over the original encoded bytes, AKP thumbprints, bounded JSON, base64url and PEM, proved against twins; OpenSSL-interoperable"
+    },
+    "mikekelly/rattle-mldsa": {
+      "stars": 0,
+      "pushedAt": "2026-12-23T09:10:14Z",
+      "description": "ML-DSA-65 and ML-DSA-87 (FIPS 204) in Rattle, ported from libcrux-ml-dsa: safety proved, arithmetic and encodings proved against a FIPS 204 twin, OpenSSL-interoperable"
+    },
+    "mikekelly/rattle-mlkem": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T15:25:46Z",
+      "description": "ML-KEM-768 and ML-KEM-1024 (FIPS 203) in Rattle, ported from SymCrypt's verified Rust, with functional proofs of the kernels against FIPS 203"
+    },
+    "mikekelly/rattle-p384": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T15:25:57Z",
+      "description": "P-384 (secp384r1) ECDH and ECDSA with SHA-384 in Rattle: fiat-crypto fields, RCB complete formulas, RFC 6979 nonces, strict DER; proved against a code-level spec, and against the affine spec under stated hypotheses"
+    },
+    "mikekelly/rattle-pki": {
+      "stars": 0,
+      "pushedAt": "2026-12-23T06:17:15Z",
+      "description": "Strict DER, X.509 path validation, PKCS#10 CSR checks and ML-DSA-87/65 certificate issuance in Rattle for a post-quantum test PKI: decoders, validator and issuer binding proved; chains interoperate with OpenSSL 3.5"
+    },
+    "mikekelly/rattle-secp384r1mlkem1024": {
+      "stars": 0,
+      "pushedAt": "2026-12-23T06:10:19Z",
+      "description": "The SecP384r1MLKEM1024 hybrid key exchange (RFC 10024) in Rattle: layout, outcomes and P-384 parts proved, on rattle-mlkem's ML-KEM-1024 and rattle-p384's ECDH"
+    },
+    "mikekelly/rattle-sha2": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T15:25:35Z",
+      "description": "SHA-256, SHA-384, SHA-512 and HMAC in Rattle, ported from HACL*: one-shot SHA-256 (up to 2^61-1 bytes) and one-shot, streaming and HMAC SHA-384/512, proved against HACL*'s F* specification"
+    },
+    "mikekelly/rattle-tls": {
+      "stars": 0,
+      "pushedAt": "2026-12-23T08:26:04Z",
+      "description": "TLS 1.3 client and server in Rattle for one post-quantum profile (X25519MLKEM768, ML-DSA certificates, AES-256-GCM): record layer, key schedule and acceptance matrix proved against twins; handshakes interoperate with OpenSSL 3.5"
+    },
+    "mikekelly/rattle-x25519": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T15:25:41Z",
+      "description": "X25519 (RFC 7748) in Rattle, ported from HACL*'s verified Curve25519, proved equal to RFC 7748 for every input"
+    },
+    "mikekelly/rattle-x25519mlkem768": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T15:26:09Z",
+      "description": "The X25519MLKEM768 hybrid key exchange (RFC 10024) in Rattle, on proved ML-KEM-768 and X25519 components"
+    },
+    "mikolalysenko/ratdis": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T18:28:07Z",
+      "description": "A minimal Redis-compatible cache in Rattle, with checked contracts and reproducible benchmarks."
+    },
+    "mikolalysenko/ratnes": {
+      "stars": 11,
+      "pushedAt": "2026-12-23T10:40:53Z",
+      "description": "A hardware-accurate NES emulator in Rattle that doubles as a formal semantics of the console. We have nintendo at home."
+    },
+    "mingyang91/rcore-rattle": {
+      "stars": 2,
+      "pushedAt": "2026-12-23T11:14:56Z",
+      "description": "Personal experiment: Rattle formal verification of rCore ch4 (page table), M0 probes"
+    },
+    "mmurshed/biginteger-rattle": {
+      "stars": 1,
+      "pushedAt": "2026-12-21T09:19:14Z",
+      "description": "Verified port of the BigMath multi-precision library to Rattle"
+    },
+    "mraad/rattle-geo": {
+      "stars": 1,
+      "pushedAt": "2026-12-21T12:46:30Z",
+      "description": "OGC spatial predicates and repair in Rattle, with GEOS parity"
+    },
+    "mysticriverx/maracas": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T20:41:29Z",
+      "description": null
+    },
+    "nazeeh111/WireWitness": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T02:16:57Z",
+      "description": "Compile FPGA failure detectors from RTL, explain hidden behavior and check evidence with Rattle and AnTT."
+    },
+    "ndokutovich/definitely-proved": {
+      "stars": 2,
+      "pushedAt": "2026-12-23T03:19:19Z",
+      "description": "Like DefinitelyTyped, but for machine-checked proofs. External contracts for Rust libraries, verified with Rattle."
+    },
+    "ngmisl/awesome-rattle": {
+      "stars": 2,
+      "pushedAt": "2026-12-22T08:19:28Z",
+      "description": null
+    },
+    "oddurs/curdle": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T18:54:47Z",
+      "description": "Formally verified HTTP/1.1 and TLS 1.3 transfer client in Rattle and AnTT"
+    },
+    "oddurs/sidewinder": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T06:57:04Z",
+      "description": "Formally verified AVX2 ChaCha20 (RFC 8439) in Rattle"
+    },
+    "openrattleorg/rattle": {
+      "stars": 88,
+      "pushedAt": "2026-12-23T11:37:43Z",
+      "description": "Open Rattle: the most actively maintained fork of Rattle, a Rust-like language for AI coding whose programs carry machine-checked proofs. Open to contributions from humans and AI agents. Not affiliated with Anthropic."
+    },
+    "opus-genesis/opus-client": {
+      "stars": 0,
+      "pushedAt": "2026-12-19T12:23:14Z",
+      "description": null
+    },
+    "papaonlegs/rattle-registry": {
+      "stars": 2,
+      "pushedAt": "2026-12-23T11:18:54Z",
+      "description": "A lightweight Bazel-compatible module registry for Rattle packages — static files, no server"
+    },
+    "pookey/fet-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-23T11:23:18Z",
+      "description": "A modern multi-user web app for school timetables, built on FET, with a faster engine."
+    },
+    "princedotrs/pmamm-antt": {
+      "stars": 1,
+      "pushedAt": "2026-12-20T23:34:37Z",
+      "description": null
+    },
+    "quinneydavid/exunique": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T13:21:56Z",
+      "description": "HTTP/1.1 request checker with a machine-checked proof that every request it accepts has exactly one reading. Written in Anthropic's Rattle. Research prototype."
+    },
+    "ratelix/ratelix": {
+      "stars": 0,
+      "pushedAt": "2026-12-19T16:42:57Z",
+      "description": "BNB Smart Chain contracts written in Rattle, with their promises proved. Proved, not promised."
+    },
+    "rattlevote/rattlevote": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T15:53:04Z",
+      "description": "A Solana voting core built to never vote against itself. Safety rules proved in AnTT. Research code."
+    },
+    "relationalproof/rattle-ledger": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T02:07:50Z",
+      "description": "Formally verified double-entry bookkeeping ledger kernel in Rattle and AnTT"
+    },
+    "robryanx/net": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T10:09:55Z",
+      "description": null
+    },
+    "ryogrid/JomoDB_rattle": {
+      "stars": 2,
+      "pushedAt": "2026-12-23T06:36:26Z",
+      "description": "An embedded key-value database having Transaction in Rattle, whose implementation are formally verificated in AnTT ( Rattle combinated )"
+    },
+    "safdafang/rattle-crypto": {
+      "stars": 2,
+      "pushedAt": "2026-12-20T13:47:14Z",
+      "description": "Formally verified classical and post-quantum cryptography for Rattle and AnTT: ML-KEM-768, SHA-3/SHAKE, BLAKE3/ChaCha20 SIMD, X25519, Ed25519, AEAD"
+    },
+    "safdafang/rattle-tls": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T13:32:37Z",
+      "description": "End-to-end verified, zero-allocation, sans-IO TLS 1.3 client and server with hybrid X25519MLKEM768 key exchange in Rattle + AnTT"
+    },
+    "saggl/rattle-wasm-runtime": {
+      "stars": 0,
+      "pushedAt": "2026-12-23T11:18:53Z",
+      "description": "A WebAssembly 1.0 decoder in Rattle with AnTT proofs. Research prototype."
+    },
+    "scadastrangelove/rattle-in-peace": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T14:40:42Z",
+      "description": "Rattle and the spec an agent writes: a pilot on real Rust bugs (article RU/EN, bench, real-Rattle runs)"
+    },
+    "sujayakar/popcorn": {
+      "stars": 1,
+      "pushedAt": "2026-12-23T10:41:39Z",
+      "description": null
+    },
+    "telotonet/rattle-cidr": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T08:46:01Z",
+      "description": "IPv4 CIDR and longest-prefix match for Rattle, proved against an arithmetic spec"
+    },
+    "tnakae/rattle-simple-tutorial": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T09:12:09Z",
+      "description": "A hands-on tutorial for Rattle and AnTT / 写経で学ぶ Rattle と AnTT のチュートリアル"
+    },
+    "umairhaider/rattle-api": {
+      "stars": 0,
+      "pushedAt": "2026-12-19T22:27:59Z",
+      "description": "HTTP API framework for Rattle with routing, extractors, middleware, OpenAPI docs, TLS, HTTP/2, and WebSockets"
+    },
+    "vpetreski/proofloop": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T21:38:04Z",
+      "description": "Claude writes the code and the proof. A proof kernel (AnTT, from Anthropic's Rattle) decides. You only read the spec."
+    },
+    "wcygan/rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T22:16:44Z",
+      "description": "Personal fork of Rattle for AArch64 Linux ELF backend exploration and experiments."
+    },
+    "yashjakhotiya/rattle-roundtrip": {
+      "stars": 0,
+      "pushedAt": "2026-12-20T07:47:05Z",
+      "description": "A round-trip law for Rattle's parser spec, proved in AnTT for types and tested for the rest"
+    },
+    "yazzang-homelab/gjc-rattle": {
+      "stars": 0,
+      "pushedAt": "2026-12-19T09:49:11Z",
+      "description": "Formally verified AVX2 SIMD hot paths for gajae-code (gjc) in Rattle, benchmarked against gjc (Bun/TS) and gjc-rust (Rust/memchr)"
+    },
+    "zerosize-dev/cap": {
+      "stars": 5,
+      "pushedAt": "2026-12-21T16:28:36Z",
+      "description": "JSON in Rattle"
+    },
+    "zifter/lang-bench": {
+      "stars": 0,
+      "pushedAt": "2026-12-21T06:30:54Z",
+      "description": "Rattle vs C++, Rust, Go and Python: the same algorithms, idiomatic code side by side, checked against references, timed on GCP x86, and written again by Claude Code"
+    }
+  }
+}

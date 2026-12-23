@@ -5,7 +5,7 @@ import type {
   Manifest,
   ModuleList,
   Project,
-  ProjectSummary,
+  ProjectList,
   TopLemma,
 } from "./types.ts"
 
@@ -26,7 +26,7 @@ export function readTop() {
 }
 
 export function readProjects() {
-  return readRequired<ProjectSummary[]>("data/projects.json")
+  return readRequired<ProjectList>("data/projects.json")
 }
 
 export function readProject(repo: string) {

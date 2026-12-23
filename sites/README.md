@@ -58,6 +58,16 @@ leaves the screenshots in `shared/shots`.
   index is one compressed JSONL file. Its first line gives the number of
   records, and the browser reads it as a stream in a worker.
 
+`shared/snapshots/github-projects.json` has the stars, the last push and the
+description of every listed project, with the day they were read. It is
+committed and the build only reads it. The site workflow refreshes it before
+each deploy; when GitHub does not answer, the committed one is used. To refresh
+it by hand:
+
+```sh
+GITHUB_TOKEN=$(gh auth token) pnpm snapshot
+```
+
 The worker runs the package's ranking from `tools/rank.mts` unchanged. Only
 `shared/src/package.ts` imports from the package.
 
