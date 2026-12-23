@@ -37,15 +37,21 @@ for (const [ascii, symbol] of Object.entries(SYMBOLS)) {
   }
 }
 
-/** An operator with a letter attached, such as `<=ᵇ` or `++ₗ`. It stays one word. */
-const LETTERED_OPERATOR = /(<=|>=|::|\+\+)([\u2090-\u209c\u1d2c-\u1d6a])/g;
+/**
+ * An operator with a suffix, such as `<=ᵇ`, `++ₗ`, `<=±` or `<=ℚ`. It stays one word. Only a
+ * comparison can have a number type as its suffix, because `T=ℕ` is an equation.
+ */
+const SUFFIXED_OPERATOR = /(?:<=|>=|::|\+\+|\\\/|\/\\|=)(?=[\p{Lm}\p{No}±])|(?:<=|>=)(?=[ℕℤℚℝ])/gu;
+
+/** `Nat` as the last part of an operator or a name, as in `*Nat` and `to_Nat`. */
+const NAT_SUFFIX = /(?<=[_*+^/<=])Nat\b/g;
 
 /**
  * Operators that separate words even without spaces. Hyphenated names, qualified names and
  * other AnTT operators stay intact.
  */
 const OPERATOR =
-  /<->|->|=>|==|!=|\/=|<=|>=|::|&&|\|\||\+\+(?![\u1d2c-\u1d6a])|\\\/|\/\\|\\|\u03bb|\u2200|=/g;
+  /<->|->|=>|==|!=|\/=|<=|>=|::|&&|\|\||\+\+(?![\p{Lm}\p{No}±])|\\\/|\/\\|\\|\u03bb|\u2200|=/gu;
 
 /** The parameters of a lambda with the body right after the dot. Module paths do not match. */
 const COMPACT_BINDER = /([λ∀][^.(){}⦃⦄,:→λ∀]*\.)(?=\S)/gu;
@@ -57,15 +63,15 @@ const NAMED_ARGUMENT = /[{⦃]\s*[^\s{}⦃⦄]+\s*$/u;
 
 /** Translates one word. Anything that is not an ASCII spelling is returned as it is. */
 export function spelling(word: string): string {
-  if (/^ell'+$/.test(word)) return word.replace('ell', 'ℓ');
+  if (/^ell['\p{No}]+$/u.test(word)) return word.replace('ell', 'ℓ');
   return Object.hasOwn(SYMBOLS, word) ? SYMBOLS[word] : word;
 }
 
 /** Translates a goal or a definition typed by a user into AnTT spelling. */
 export function normalizeQuery(input: string): string {
   const spaced = input
-    .replace(/_Nat\b/g, '_ℕ')
-    .replace(LETTERED_OPERATOR, (_, operator, letter) => spelling(operator) + letter)
+    .replace(NAT_SUFFIX, spelling)
+    .replace(SUFFIXED_OPERATOR, spelling)
     .replace(OPERATOR, ' $& ')
     .replace(COMPACT_BINDER, '$1 ');
 

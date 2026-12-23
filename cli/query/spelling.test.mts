@@ -14,7 +14,19 @@ test('qualified names and the = of named arguments stay as they are', () => {
 });
 
 test('a transliterated goal reads as the original', () => {
-  const goal = 'a ≤ b → ¬ p ⊎ ⊥';
+  for (const goal of [
+    'a ≤ b → ¬ p ⊎ ⊥',
+    'x ≤± y → x ≤±ℝ z',
+    'p ≤ℚ q → m ≤ℕ n *ℕ k ^ℕ 2',
+    'P ∨₁ Q → p ≡ᵖ q → x ≤ᶻ y → xs ++ₗ ys ≡ x ∷ᴸ xs',
+    "{ℓ₁ ℓ'} → to_ℕᵇ b ≡ 1",
+  ]) {
+    assert.equal(normalizeQuery(transliterate(goal)), goal);
+  }
+});
 
-  assert.equal(normalizeQuery(transliterate(goal)), goal);
+test('an operator without a suffix is still split from its operands', () => {
+  assert.equal(normalizeQuery('x<=π'), 'x ≤ π');
+  assert.equal(normalizeQuery('T=Nat'), 'T ≡ ℕ');
+  assert.equal(normalizeQuery('(n:Nat)->0<=n'), '(n:ℕ) → 0 ≤ n');
 });
