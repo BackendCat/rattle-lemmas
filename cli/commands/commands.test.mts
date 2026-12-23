@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
-import { QueryMode } from '../query/plan.mts';
+import { QueryMode } from '../query/query.mts';
 import { followUp } from '../show/shell.mts';
 import { cli } from '../testing.mts';
 import { Command, ExitCode } from './options.mts';

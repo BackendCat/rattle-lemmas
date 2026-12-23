@@ -5,7 +5,8 @@
  */
 
 import { RELEASE, shortCommit } from '../paths.mts';
-import { isMode, MODES, type QueryMode, UNKNOWN_MODE } from '../query/plan.mts';
+import { UNKNOWN_MODE } from '../query/plan.mts';
+import { isMode, MODES, type QueryMode } from '../query/query.mts';
 import { followUp } from '../show/shell.mts';
 
 export const Command = {

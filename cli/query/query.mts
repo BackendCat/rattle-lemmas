@@ -3,23 +3,47 @@
  * @module
  */
 
-/** One reading of the user's text. Usually a single field is set. */
-export interface Query {
-  /** The text reads as prose, not as a goal. */
-  readonly invalid?: boolean;
+/** How a query is read. The reply repeats the choice in `readAs`. */
+export const QueryMode = { GOAL: 'goal', NAME: 'name', USES: 'uses' } as const;
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode];
+export const MODES = Object.values(QueryMode);
 
-  /** A goal in AnTT or ASCII spelling. */
-  readonly statement?: string | undefined;
+export function isMode(value: unknown): value is QueryMode {
+  return MODES.some((mode) => mode === value);
+}
+
+/** One reading of the user's text. */
+export type Query = GoalQuery | NameQuery | UsesQuery;
+
+export interface GoalQuery {
+  readonly mode: typeof QueryMode.GOAL;
+
+  /** The text reads as prose, so there is no statement to search for. */
+  readonly isProse?: boolean;
+
+  /** The goal in AnTT or ASCII spelling. */
+  readonly statement?: string;
 
   /** Other readings of the same goal, where an unused hypothesis is an implicit parameter. */
-  readonly alternatives?: readonly string[] | undefined;
+  readonly alternatives?: readonly string[];
 
-  /** Definitions that the lemma has to mention. */
-  readonly names?: readonly string[] | undefined;
-
-  /** The name or id of a lemma. */
-  readonly name?: string | undefined;
+  /** The definitions in the goal, for callers that know them better than its text does. */
+  readonly names?: readonly string[];
 
   /** The normalized statement with its definitions, for callers that have only the hash. */
   readonly fingerprint?: string;
+}
+
+export interface NameQuery {
+  readonly mode: typeof QueryMode.NAME;
+
+  /** The name or id of a lemma, or a part of a name. */
+  readonly name: string;
+}
+
+export interface UsesQuery {
+  readonly mode: typeof QueryMode.USES;
+
+  /** Definitions that the lemma has to mention. */
+  readonly names: readonly string[];
 }

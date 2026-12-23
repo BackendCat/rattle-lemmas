@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readIndex } from '../catalog/read-index.mts';
+import { QueryMode } from '../query/query.mts';
 import { createSearch } from '../search/search.mts';
 import { createShow } from './show.mts';
 
@@ -15,7 +16,7 @@ test('adding a stored field cannot extend either public response', () => {
   };
 
   for (const card of [original, extended]) {
-    const reply = createSearch([card])({ name: card.id });
+    const reply = createSearch([card])({ mode: QueryMode.NAME, name: card.id });
     const shown = createShow([card])(card.id)!;
 
     assert.doesNotMatch(

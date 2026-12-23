@@ -8,6 +8,7 @@
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { ARROW, depthChange, NormalForm, normalize, tokens } from '../../cli/catalog/syntax.mts';
 import { searchError } from '../../cli/query/plan.mts';
+import { QueryMode } from '../../cli/query/query.mts';
 import { transliterate } from '../../cli/query/spelling.mts';
 import { createSearch, installedPlanner } from '../../cli/search/search.mts';
 import { isInTopFive, type LemmaQuery, type Measurement, measureShared } from './ranks.mts';
@@ -84,7 +85,7 @@ export function pastedGoals(): Measurement[] {
       const cause =
         [
           isTooLong && Cause.INPUT_LIMIT,
-          !query.statement && Cause.INTERPRETATION,
+          (query.mode !== QueryMode.GOAL || query.isProse) && Cause.INTERPRETATION,
           isVariable && Cause.VARIABLE,
           conclusionOwners.size > MAX_SHARED && Cause.SHARED,
           answers.length > 0 && Cause.RANKING,

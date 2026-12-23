@@ -12,7 +12,7 @@ import type { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { isTacticId, Kind, type Source } from '../../cli/catalog/card.mts';
 import { Command } from '../../cli/commands/options.mts';
 import { ToolName } from '../../cli/mcp/server.mts';
-import { QueryMode } from '../../cli/query/plan.mts';
+import { QueryMode } from '../../cli/query/query.mts';
 import type { SearchReply } from '../../cli/search/reply.mts';
 import type { SearchResult } from '../../cli/search/result.mts';
 import { followUp } from '../../cli/show/shell.mts';

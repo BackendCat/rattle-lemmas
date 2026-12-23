@@ -6,8 +6,7 @@
 
 import type { Lemma } from '../catalog/card.mts';
 import type { Release } from '../paths.mts';
-import { QueryMode } from '../query/plan.mts';
-import type { Query } from '../query/query.mts';
+import type { Query, QueryMode } from '../query/query.mts';
 import { createResolver } from '../show/resolve.mts';
 import { absenceAdvice } from './advice.mts';
 import { createRanking, type Sha256 } from './rank.mts';
@@ -47,10 +46,5 @@ export function searchReply(
   results: SearchResult[],
   message?: string,
 ): SearchReply {
-  return { version, rattleCommit, readAs: modeOf(query), results, ...(message && { message }) };
-}
-
-function modeOf({ name, statement, invalid }: Query): QueryMode {
-  if (name) return QueryMode.NAME;
-  return statement || invalid ? QueryMode.GOAL : QueryMode.USES;
+  return { version, rattleCommit, readAs: query.mode, results, ...(message && { message }) };
 }

@@ -5,7 +5,7 @@
  */
 
 import { ARROW } from '../catalog/syntax.mts';
-import type { Query } from './query.mts';
+import { type GoalQuery, QueryMode } from './query.mts';
 
 /** The checker appends this note, and an explanation, to a goal with other holes. */
 const UNFINISHED = '(normal form not shown:';
@@ -22,11 +22,11 @@ const PROSE_SIGNS = [
   /^(?:I (?:need|want|have|am)|this (?:is|does)|the (?:goal|type)) /i,
 ];
 
-export function readGoal(pasted: string): Query {
+export function readGoal(pasted: string): GoalQuery {
   const quoted = /(?:a term of type|expected type|(?:the )?goal(?: is)?):?\s+`([^`]+)`/i.exec(
     pasted,
   );
-  if (quoted) return { statement: quoted[1] };
+  if (quoted) return { mode: QueryMode.GOAL, statement: quoted[1] };
 
   const text = withoutComments(pasted);
   const lines = text
@@ -36,8 +36,8 @@ export function readGoal(pasted: string): Query {
   const start = lines.findIndex((line) => CONCLUSION_START.test(line));
   if (start >= 0) return readDisplay(lines, start);
 
-  if (!text || isProse(text)) return { invalid: true };
-  return { statement: readDeclaration(text) };
+  if (!text || isProse(text)) return { mode: QueryMode.GOAL, isProse: true };
+  return { mode: QueryMode.GOAL, statement: readDeclaration(text) };
 }
 
 /** AnTT comments run to the end of the line or nest between braces. */
@@ -72,7 +72,7 @@ function withoutComments(text: string) {
 }
 
 /** Reads one hypothesis from each line before `start` and the conclusion from the rest. */
-function readDisplay(lines: readonly string[], start: number): Query {
+function readDisplay(lines: readonly string[], start: number): GoalQuery {
   const conclusion = readConclusion(lines.slice(start).join(' '));
   const hypotheses = lines.slice(0, start).flatMap((line, i) => {
     const isTitle = /^(?:.*:\d+:\d+: )?goal \?\d* in `/.test(line);
@@ -90,7 +90,7 @@ function readDisplay(lines: readonly string[], start: number): Query {
   const mixed = signature([...binders.slice(0, variables), ...premises.slice(variables)]);
   const readings = new Set([mixed, signature(binders)]);
   readings.delete(statement);
-  return readings.size > 0 ? { statement, alternatives: [...readings] } : { statement };
+  return { mode: QueryMode.GOAL, statement, alternatives: [...readings] };
 }
 
 interface Hypothesis {

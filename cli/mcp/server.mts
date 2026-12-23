@@ -18,14 +18,13 @@ import { RELEASE } from '../paths.mts';
 import {
   INVALID_ID,
   isId,
-  isMode,
   MAX_ID_LENGTH,
   MAX_QUERY_LENGTH,
   MISSING_QUERY,
-  MODES,
   searchError,
   UNKNOWN_MODE,
 } from '../query/plan.mts';
+import { isMode, MODES } from '../query/query.mts';
 import { unknownId } from '../search/advice.mts';
 import type { SearchReply } from '../search/reply.mts';
 import { createSearch, installedPlanner } from '../search/search.mts';

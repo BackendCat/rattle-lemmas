@@ -5,8 +5,8 @@
 
 import { findCard } from '../catalog/renames.mts';
 import { lastComponent, tokens } from '../catalog/syntax.mts';
-import { QueryMode, searchError } from '../query/plan.mts';
-import type { Query } from '../query/query.mts';
+import { searchError } from '../query/plan.mts';
+import { QueryMode } from '../query/query.mts';
 import { followUp } from '../show/shell.mts';
 import { isDefinitionName } from './entries.mts';
 import type { SearchIndex } from './rank.mts';
@@ -24,25 +24,33 @@ const GOAL_ADVICE =
   'Nothing in the index matches this goal. Try fewer premises or search by definition. ' +
   'Report a missing lemma: https://github.com/BackendCat/rattle-lemmas/issues/new/choose';
 
-export function adviceForMiss(index: SearchIndex, query: Query): string {
-  const { names, statement } = query;
-  const onlyName = names?.length === 1 ? names[0] : undefined;
-  const word = query.name ?? onlyName;
-  const text = statement ?? word;
-  const isOperator = word && names && !isDefinitionName(word);
-  const isOnlySigns = text && !/[\p{L}\p{N}]/u.test(text);
-  if (isOperator || isOnlySigns) return OPERATOR_ADVICE;
+export function adviceForGoal(statement = ''): string {
+  return isOnlySigns(statement) ? OPERATOR_ADVICE : GOAL_ADVICE;
+}
 
-  const notice = word && exportNotice(index, word);
+export function adviceForName(index: SearchIndex, name: string): string {
+  if (isOnlySigns(name)) return OPERATOR_ADVICE;
+  return (
+    exportNotice(index, name) ?? `No lemma is called "${name}". ${spellingAdvice(index, name)}`
+  );
+}
+
+export function adviceForUses(index: SearchIndex, names: readonly string[]): string {
+  if (names.length !== 1) return 'Try fewer definition names or paste the AnTT goal.';
+
+  const [word] = names;
+  if (!isDefinitionName(word)) return OPERATOR_ADVICE;
+
+  const notice = exportNotice(index, word);
   if (notice) return notice;
-  if (statement) return GOAL_ADVICE;
-  if (!word) return 'Try fewer definition names or paste the AnTT goal.';
-  if (names && isLemmaName(index, word)) {
+  if (isLemmaName(index, word)) {
     return `No match as a definition. Try ${followUp('find', '--as', QueryMode.NAME, '--', word)}`;
   }
+  return `No statement uses "${word}". ${spellingAdvice(index, word)}`;
+}
 
-  const problem = names ? `No statement uses "${word}".` : `No lemma is called "${word}".`;
-  return `${problem} ${spellingAdvice(index, word)}`;
+function isOnlySigns(text: string): boolean {
+  return /^[^\p{L}\p{N}]+$/u.test(text);
 }
 
 /** What to say about a public name of Rattle that no lemma of the index has. */
@@ -132,7 +140,8 @@ export function unknownId(id: string, search: Search): string {
   const canChange = id.includes('.') ? ' Rattle ids can change with the Rattle revision.' : '';
   const problem = `No lemma has the id "${id}".${canChange}`;
 
-  const hasResults = (name: string) => !searchError(name) && search({ name }).results.length > 0;
+  const hasResults = (name: string) =>
+    !searchError(name) && search({ mode: QueryMode.NAME, name }).results.length > 0;
   const name = [full, short].find(hasResults);
   if (!name) return problem;
 

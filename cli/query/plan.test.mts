@@ -4,7 +4,8 @@ import { Check, record } from '../../scripts/shared/results.mts';
 import { Kind } from '../catalog/card.mts';
 import { readIndex } from '../catalog/read-index.mts';
 import { createSearch, installedPlanner } from '../search/search.mts';
-import { QueryMode, searchError } from './plan.mts';
+import { searchError } from './plan.mts';
+import { QueryMode } from './query.mts';
 
 const cards = readIndex();
 const plan = installedPlanner(cards);
@@ -33,23 +34,26 @@ test('a query with an operator is read as a goal', () => {
     'a+b=b+a',
     '(xs : List A) -> length (reverse xs) = length xs',
   ]) {
-    assert.deepEqual(plan(statement), { statement });
+    assert.deepEqual(plan(statement), { mode: QueryMode.GOAL, statement });
   }
 });
 
 test('other words are definitions, or a name when they are written like one', () => {
-  assert.deepEqual(plan('length'), { names: ['length'] });
-  assert.deepEqual(plan('length take'), { names: ['length', 'take'] });
-  assert.deepEqual(plan('std.List.append_assoc'), { name: 'std.List.append_assoc' });
-  assert.deepEqual(plan('replicate_next'), { name: 'replicate_next' });
+  assert.deepEqual(plan('length'), { mode: QueryMode.USES, names: ['length'] });
+  assert.deepEqual(plan('length take'), { mode: QueryMode.USES, names: ['length', 'take'] });
+  assert.deepEqual(plan('std.List.append_assoc'), {
+    mode: QueryMode.NAME,
+    name: 'std.List.append_assoc',
+  });
+  assert.deepEqual(plan('replicate_next'), { mode: QueryMode.NAME, name: 'replicate_next' });
 });
 
 test('an explicit mode overrides the guess', () => {
   const goal = 'Sublist l (insert dec a l)';
 
-  assert.deepEqual(plan('reverse', QueryMode.USES), { names: ['reverse'] });
-  assert.deepEqual(plan('reverse', QueryMode.NAME), { name: 'reverse' });
-  assert.deepEqual(plan(goal, QueryMode.GOAL), { statement: goal });
+  assert.deepEqual(plan('reverse', QueryMode.USES), { mode: QueryMode.USES, names: ['reverse'] });
+  assert.deepEqual(plan('reverse', QueryMode.NAME), { mode: QueryMode.NAME, name: 'reverse' });
+  assert.deepEqual(plan(goal, QueryMode.GOAL), { mode: QueryMode.GOAL, statement: goal });
 });
 
 test('a query without results gets advice that fits it', () => {
@@ -80,12 +84,12 @@ test('evidence and private originals lead to the lemma of this library', () => {
     if (card.kind !== Kind.RATTLE_LEMMAS) continue;
     const { id, imports, family, copiedFrom } = card;
 
-    const [hit] = search({ name: family }).results;
+    const [hit] = search({ mode: QueryMode.NAME, name: family }).results;
     assert.equal(hit.id, id);
     assert.deepEqual(hit.imports, imports);
 
     if (copiedFrom) {
-      const [original] = search({ name: copiedFrom }).results;
+      const [original] = search({ mode: QueryMode.NAME, name: copiedFrom }).results;
       assert.deepEqual(original.instead, { id, imports });
     }
   }
@@ -100,7 +104,10 @@ test('a copy that is unchecked or differs does not replace the original', () => 
     { ...copy, checked: false },
     { ...copy, fingerprint: 'different' },
   ]) {
-    const [hit] = createSearch([unusable, original])({ name: original.id }).results;
+    const [hit] = createSearch([unusable, original])({
+      mode: QueryMode.NAME,
+      name: original.id,
+    }).results;
     assert.equal(hit.id, original.id);
     assert.equal(hit.instead, undefined);
   }

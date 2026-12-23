@@ -4,7 +4,8 @@
  */
 
 import { readIndex } from '../catalog/read-index.mts';
-import { MISSING_QUERY, QueryMode, searchError } from '../query/plan.mts';
+import { MISSING_QUERY, searchError } from '../query/plan.mts';
+import { QueryMode } from '../query/query.mts';
 import type { SearchReply } from '../search/reply.mts';
 import type { SearchResult } from '../search/result.mts';
 import { createSearch, installedPlanner } from '../search/search.mts';

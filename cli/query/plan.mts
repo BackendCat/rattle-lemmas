@@ -14,16 +14,7 @@ import {
 import { renamed } from '../catalog/renames.mts';
 import { depthChange, lastComponent } from '../catalog/syntax.mts';
 import { readGoal } from './paste.mts';
-import type { Query } from './query.mts';
-
-/** How a query is read. The reply repeats the choice in `readAs`. */
-export const QueryMode = { GOAL: 'goal', NAME: 'name', USES: 'uses' } as const;
-export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode];
-export const MODES = Object.values(QueryMode);
-
-export function isMode(value: unknown): value is QueryMode {
-  return MODES.some((mode) => mode === value);
-}
+import { type Query, QueryMode, type UsesQuery } from './query.mts';
 
 /** Limits in characters and open brackets. They bound the time that one query can take. */
 export const MAX_QUERY_LENGTH = 4096;
@@ -60,7 +51,7 @@ export function createPlanner(cards: readonly Lemma[], exported: readonly string
       case QueryMode.GOAL:
         return readGoal(query);
       case QueryMode.NAME:
-        return { name: query };
+        return { mode, name: query };
       case QueryMode.USES:
         return listDefinitions(query);
       case undefined:
@@ -78,26 +69,26 @@ interface KnownNames {
 
 /** Tries the readings in order. A known name goes first, because `a<b` reads like a goal too. */
 function guess(text: string, { lemmas, exported }: KnownNames): Query {
-  if (lemmas.has(text) || renamed(text)) return { name: text };
+  if (lemmas.has(text) || renamed(text)) return { mode: QueryMode.NAME, name: text };
 
   // No goal or definition looks like a flag.
-  if (/^--?\w+$/.test(text)) return { name: text };
+  if (/^--?\w+$/.test(text)) return { mode: QueryMode.NAME, name: text };
 
   // A short one can also be a definition or, without letters, an operator.
   const isExported = exported.has(text);
-  if (isExported && text.includes('.')) return { name: text };
+  if (isExported && text.includes('.')) return { mode: QueryMode.NAME, name: text };
 
   const goal = readGoal(text);
   if (goal.statement !== text || GOAL_SIGNS.some((sign) => sign.test(text))) {
-    return isExported && /\p{L}/u.test(text) ? { name: text } : goal;
+    return isExported && /\p{L}/u.test(text) ? { mode: QueryMode.NAME, name: text } : goal;
   }
 
   const isCompoundName = /^[\p{L}\p{N}_.?-]+$/u.test(text) && /[_.-]/.test(text);
-  return isCompoundName ? { name: text } : listDefinitions(text);
+  return isCompoundName ? { mode: QueryMode.NAME, name: text } : listDefinitions(text);
 }
 
-function listDefinitions(text: string): Query {
-  return { names: text.split(/[,\s]+/).filter(Boolean) };
+function listDefinitions(text: string): UsesQuery {
+  return { mode: QueryMode.USES, names: text.split(/[,\s]+/).filter(Boolean) };
 }
 
 function allNamesOf(card: Lemma): string[] {

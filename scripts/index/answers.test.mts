@@ -5,6 +5,7 @@ import test from 'node:test';
 import { type Answer, applicationsOf, isUpstream, Kind } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ROOT, readJson } from '../../cli/paths.mts';
+import { QueryMode } from '../../cli/query/query.mts';
 import { createQuery, createSearch } from '../../cli/search/search.mts';
 import { FamilyStatus } from '../harvest/candidates.mts';
 import { reviewedAnswers } from '../harvest/review.mts';
@@ -68,7 +69,7 @@ test('lookup by statement and definitions returns one hit per declaration and th
   const query = createQuery(cards);
   for (const card of cards) {
     for (const goal of applicationsOf(card)) {
-      const hits = query({ statement: goal.statement, names: goal.names });
+      const hits = query({ mode: QueryMode.GOAL, statement: goal.statement, names: goal.names });
       assert.equal(new Set(hits.map((hit) => hit.id)).size, hits.length);
       assert.equal(hits[0].id, card.id);
       assert.equal(hits[0].application?.fingerprint, goal.fingerprint);
@@ -80,9 +81,9 @@ test('each replaced private statement finds its checked proof and names its subs
   const search = createSearch(cards);
   for (const id of Object.keys(readJson<object>(join(ROOT, 'data/review/replacements.json')))) {
     const original = cards.find((card) => card.id === id)!;
-    const target = search({ name: id }).results[0].instead;
+    const target = search({ mode: QueryMode.NAME, name: id }).results[0].instead;
     assert.ok(target, id);
-    const results = search({ statement: original.statement! }).results;
+    const results = search({ mode: QueryMode.GOAL, statement: original.statement! }).results;
     const replacement = results.find((result) => result.id === target.id);
     assert.ok(replacement?.checked && replacement.examples.length > 0, id);
 

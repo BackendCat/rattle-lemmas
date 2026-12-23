@@ -7,8 +7,14 @@
 
 import type { Application, Lemma } from '../catalog/card.mts';
 import { findCard } from '../catalog/renames.mts';
-import type { Query } from '../query/query.mts';
-import { adviceForMiss, exportNotice } from './advice.mts';
+import {
+  type GoalQuery,
+  type NameQuery,
+  type Query,
+  QueryMode,
+  type UsesQuery,
+} from '../query/query.mts';
+import { adviceForGoal, adviceForName, adviceForUses, exportNotice } from './advice.mts';
 import { Closeness, closenessTo } from './closeness.mts';
 import { type Comparison, compareScores, overlap, scoresOf } from './criteria.mts';
 import {
@@ -16,6 +22,7 @@ import {
   createVocabulary,
   declarationsOf,
   type Entry,
+  isDefinitionName,
   type Origin,
 } from './entries.mts';
 import {
@@ -92,71 +99,94 @@ export function createRanking(
 }
 
 function rank(index: SearchIndex, query: Query): Ranking {
-  if (query.invalid) return { hits: [], message: 'Paste only the AnTT goal.' };
+  switch (query.mode) {
+    case QueryMode.NAME:
+      return rankName(index, query);
+    case QueryMode.USES:
+      return rankUses(index, query);
+    case QueryMode.GOAL:
+      return rankGoal(index, query);
+  }
+}
+
+function rankName(index: SearchIndex, query: NameQuery): Ranking {
+  const name = query.name.trim();
 
   // Evidence has ids too, although it never takes part in the ranking.
-  const card = findCard(index.byId, query.name?.trim() ?? '');
+  const card = findCard(index.byId, name);
   if (card) return { hits: [{ ...card, match: Match.EXACT }] };
 
+  const named = index.byName.get(name) ?? index.byName.get(index.origin(name));
+  const comparisons = (named ?? entriesWithPart(index, name)).map((entry) => ({
+    entry,
+    match: named ? Match.EXACT : Match.NAMES,
+    closeness: Closeness.NONE,
+    similarity: 0,
+    usesAll: false,
+  }));
+  const best = keepBest(comparisons, createTarget(index, query));
+  if (best.length === 0) return { hits: [], message: adviceForName(index, name) };
+
+  const notice = named ? undefined : exportNotice(index, name);
+  return { hits: best.map(toHit), ...(notice && { message: notice }) };
+}
+
+function entriesWithPart(index: SearchIndex, name: string): Entry[] {
+  if (!isDefinitionName(name)) return [];
+  const part = name.toLowerCase();
+  return index.entries.filter((entry) => entry.qualifiedName.toLowerCase().includes(part));
+}
+
+function rankUses(index: SearchIndex, query: UsesQuery): Ranking {
+  const words = [...new Set(query.names)];
+  const best = keepBest(compareUses(words, index.usersOf), createTarget(index, query));
+  if (best.length === 0) return { hits: [], message: adviceForUses(index, query.names) };
+
+  const shown = best.map(({ entry }) => entry);
+  return { hits: best.map(toHit), absent: unusedWords(words, shown, index.usersOf) };
+}
+
+function rankGoal(index: SearchIndex, query: GoalQuery): Ranking {
+  if (query.isProse) return { hits: [], message: 'Paste only the AnTT goal.' };
+
   const target = createTarget(index, query);
-  const words = listedDefinitions(query);
-  const comparisons = words ? compareUses(words, index.usersOf) : compareAll(index, target);
+  const comparisons = poolFor(index, target)
+    .map((entry) => compareEntry(target, entry))
+    .filter((comparison) => comparison !== undefined);
   const best = keepBest(comparisons, target);
 
   if (best.every(({ match }) => match === Match.NAMES)) {
     const alternative = rankAlternatives(index, query);
     if (alternative) return alternative;
   }
-  if (best.length === 0) return { hits: [], message: adviceForMiss(index, query) };
-
-  const hits = best.map(toHit);
-  const notice =
-    target.name && !target.entriesWithName ? exportNotice(index, target.name) : undefined;
-  if (notice) return { hits, message: notice };
-
-  const shown = best.map(({ entry }) => entry);
-  return { hits, absent: unusedWords(words ?? [], shown, index.usersOf) };
-}
-
-/** The words of a query that lists definitions and nothing else. */
-function listedDefinitions({ names, statement, name, fingerprint }: Query) {
-  const isOnlyList = !statement?.trim() && !name?.trim() && !fingerprint;
-  return names && isOnlyList ? [...new Set(names)] : undefined;
-}
-
-function compareAll(index: SearchIndex, target: SearchTarget): Comparison[] {
-  return poolFor(index, target)
-    .map((entry) => compareEntry(target, entry))
-    .filter((comparison) => comparison !== undefined);
+  if (best.length === 0) return { hits: [], message: adviceForGoal(query.statement) };
+  return { hits: best.map(toHit) };
 }
 
 /** A bare goal can skip the entries that share neither words nor length with it. */
 function poolFor(index: SearchIndex, target: SearchTarget): readonly Entry[] {
-  const { shape, entriesWithName, name } = target;
-  if (entriesWithName) return entriesWithName;
-  if (name) return index.entries.filter((entry) => includesName(entry, name));
-
-  const isBareGoal = !target.hasNames && target.definitions.size === 0;
+  const { shape, hasNames, definitions } = target;
+  const isBareGoal = !hasNames && definitions.size === 0;
   return shape && isBareGoal ? index.candidatesFor(shape) : index.entries;
 }
 
-function includesName({ qualifiedName }: Entry, part: string): boolean {
-  return qualifiedName.toLowerCase().includes(part.toLowerCase());
-}
-
-/** Returns `undefined` for an entry that has nothing to do with the query. */
+/** Returns `undefined` for an entry that has nothing to do with the goal. */
 function compareEntry(target: SearchTarget, entry: Entry): Comparison | undefined {
   const isExact = target.fingerprint === entry.card.fingerprint;
   const similarity = isExact ? sharedNames(target, entry) : similarityTo(target, entry);
   if (similarity === undefined) return undefined;
 
   const closeness = target.shape ? closenessTo(target.shape, entry) : Closeness.NONE;
-  const isRelated = isExact || similarity > 0 || closeness > 0;
-  if (!isRelated && !target.name) return undefined;
+  if (!isExact && similarity === 0 && closeness === Closeness.NONE) return undefined;
 
-  const looseMatch = closeness > 0 ? Match.SHAPE : Match.NAMES;
-  const match = isExact || target.entriesWithName ? Match.EXACT : looseMatch;
-  return { entry, match, closeness, similarity, usesAll: false };
+  const looseMatch = closeness > Closeness.NONE ? Match.SHAPE : Match.NAMES;
+  return {
+    entry,
+    match: isExact ? Match.EXACT : looseMatch,
+    closeness,
+    similarity,
+    usesAll: false,
+  };
 }
 
 /** Returns `undefined` when the entry uses none of the definitions named with their module. */
@@ -196,9 +226,9 @@ function keepBest(comparisons: readonly Comparison[], target: SearchTarget): Com
   return [...best.values()];
 }
 
-function rankAlternatives(index: SearchIndex, { alternatives = [] }: Query): Ranking | undefined {
-  for (const statement of alternatives) {
-    const ranking = rank(index, { statement });
+function rankAlternatives(index: SearchIndex, query: GoalQuery): Ranking | undefined {
+  for (const statement of query.alternatives ?? []) {
+    const ranking = rankGoal(index, { mode: query.mode, statement });
     const [first] = ranking.hits;
     if (first && first.match !== Match.NAMES) return ranking;
   }

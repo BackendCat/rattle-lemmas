@@ -9,6 +9,7 @@ import {
   usesOf,
 } from '../catalog/card.mts';
 import { readAllCards } from '../catalog/read-index.mts';
+import { QueryMode } from '../query/query.mts';
 import { createShow } from '../show/show.mts';
 import { Match } from './match.mts';
 import { MatchLabel } from './result.mts';
@@ -29,18 +30,19 @@ test('an area has its cards in the order of the full index', () => {
 });
 
 test('a name finds the lemma under its public import', () => {
-  const [hit] = query({ name: 'append_assoc' });
+  const [hit] = query({ mode: QueryMode.NAME, name: 'append_assoc' });
   assert.deepEqual(hit.imports, ['from std.List use append_assoc']);
   assert.equal(hit.checked, true);
 
-  const [alias] = query({ name: 'std.List.Sublist.refl' });
+  const [alias] = query({ mode: QueryMode.NAME, name: 'std.List.Sublist.refl' });
   assert.equal(alias.id, 'std.List.Basic.Sublist-refl');
   assert.deepEqual(alias.publicRoute, { module: 'std.List.Sublist', name: 'refl' });
-  assert.equal(createQuery([alias])({ name: 'refl' })[0].id, alias.id);
+  assert.equal(createQuery([alias])({ mode: QueryMode.NAME, name: 'refl' })[0].id, alias.id);
 });
 
 test('a private helper is found without an import', () => {
   const [hit] = query({
+    mode: QueryMode.NAME,
     name: 'Rattle.core.crate.proofs.Numbers.Elementary.Proofs.Lanes.Lists.is_found',
   });
 
@@ -49,31 +51,34 @@ test('a private helper is found without an import', () => {
 });
 
 test('lemmas with the same text about different definitions stay distinct', () => {
-  const hits = query({ name: 'length-take' });
+  const hits = query({ mode: QueryMode.NAME, name: 'length-take' });
   const native = importedAs(hits, 'from native.List use length-take');
   const std = importedAs(hits, 'from std.List use length-take');
 
   assert.notEqual(native.fingerprint, std.fingerprint);
-  assert.equal(query({ statement: std.statement!, names: std.names })[0].id, std.id);
-  assert.equal(query({ fingerprint: native.fingerprint })[0].id, native.id);
+  assert.equal(
+    query({ mode: QueryMode.GOAL, statement: std.statement!, names: std.names })[0].id,
+    std.id,
+  );
+  assert.equal(query({ mode: QueryMode.GOAL, fingerprint: native.fingerprint })[0].id, native.id);
 });
 
 test('a definition search returns at most five declarations', () => {
-  const hits = query({ names: ['take', 'length'] });
+  const hits = query({ mode: QueryMode.USES, names: ['take', 'length'] });
 
   assert.equal(hits.length, 5);
   assert.ok(!hits.some(isFamily));
 });
 
 test('an empty or unknown query finds nothing', () => {
-  assert.deepEqual(query({}), []);
-  assert.deepEqual(query({ names: ['unmentioned_name'] }), []);
+  assert.deepEqual(query({ mode: QueryMode.USES, names: [] }), []);
+  assert.deepEqual(query({ mode: QueryMode.USES, names: ['unmentioned_name'] }), []);
 });
 
 test('a proof with a public import precedes private proofs of the same statement', () => {
   for (const name of ['add-zero', 'lt_irrefl', 'mod-le']) {
     const imported = importedAs(cards, `from native.Nat use ${name}`);
-    const hits = query({ fingerprint: imported.fingerprint });
+    const hits = query({ mode: QueryMode.GOAL, fingerprint: imported.fingerprint });
 
     assert.equal(hits[0].id, imported.id);
     assert.ok(hits.some(({ kind }) => kind === Kind.RATTLE_PRIVATE));
@@ -90,14 +95,14 @@ test('a tactic and an import of the same statement rank equally', () => {
     [tactic, imported],
     [imported, tactic],
   ]) {
-    const [first] = createQuery(pair)({ statement, names });
+    const [first] = createQuery(pair)({ mode: QueryMode.GOAL, statement, names });
     assert.equal(first.id, pair[0].id);
   }
 });
 
 test('the fingerprint of a tactic finds that tactic', () => {
   for (const { id, fingerprint } of cards.filter(({ kind }) => kind === Kind.TACTIC)) {
-    assert.equal(query({ fingerprint })[0].id, id);
+    assert.equal(query({ mode: QueryMode.GOAL, fingerprint })[0].id, id);
   }
 });
 
@@ -115,9 +120,9 @@ test('goals find the same proofs in ASCII and in AnTT spelling', () => {
       'native.List.length-reverse',
     ],
   ] as const) {
-    const hits = query({ statement: ascii });
+    const hits = query({ mode: QueryMode.GOAL, statement: ascii });
 
-    assert.deepEqual(hits, query({ statement: antt }));
+    assert.deepEqual(hits, query({ mode: QueryMode.GOAL, statement: antt }));
     if (id) {
       assert.equal(hits[0].id, id);
     }
@@ -146,7 +151,7 @@ test('a bound variable is not the definition of the same name', () => {
     'frobnicate (λ item. item.length) ≡ quux',
     'frobnicate unknown.length ≡ quux',
   ]) {
-    const { results, message } = search({ statement });
+    const { results, message } = search({ mode: QueryMode.GOAL, statement });
 
     assert.deepEqual(results, [], statement);
     assert.match(message!, /nothing in the index/i);
@@ -154,7 +159,7 @@ test('a bound variable is not the definition of the same name', () => {
 });
 
 test('a definition counts where it is free, also next to a variable of the same name', () => {
-  const { results } = search({ statement: 'frobnicate length ≡ quux' });
+  const { results } = search({ mode: QueryMode.GOAL, statement: 'frobnicate length ≡ quux' });
   assert.equal(results[0].match, MatchLabel.USES);
 
   for (const statement of [
@@ -162,27 +167,37 @@ test('a definition counts where it is free, also next to a variable of the same 
     'frobnicate (λ length. length) length ≡ quux',
     'let length = length in frobnicate length ≡ quux',
   ]) {
-    assert.deepEqual(search({ statement }).results, results);
+    assert.deepEqual(search({ mode: QueryMode.GOAL, statement }).results, results);
   }
 });
 
 test('operators alone find nothing', () => {
-  const { results, message } = search({ statement: '(f : Foo) → frobnicate f ≡ quux' });
+  const { results, message } = search({
+    mode: QueryMode.GOAL,
+    statement: '(f : Foo) → frobnicate f ≡ quux',
+  });
   assert.deepEqual(results, []);
   assert.match(message!, /nothing in the index/i);
 
-  assert.deepEqual(search({ names: ['≡', '→', '++', '&&', 'Type', ':', '(', '◌+◌'] }).results, []);
+  assert.deepEqual(
+    search({ mode: QueryMode.USES, names: ['≡', '→', '++', '&&', 'Type', ':', '(', '◌+◌'] })
+      .results,
+    [],
+  );
   for (const name of ['.', '-', '=', '≡', 'std.Path.◌≡◌']) {
-    assert.deepEqual(search({ name }).results, []);
+    assert.deepEqual(search({ mode: QueryMode.NAME, name }).results, []);
   }
 });
 
 test('each way of asking labels its first result', () => {
   for (const [asked, label] of [
-    [{ names: ['length', 'take'] }, MatchLabel.USES],
-    [{ name: 'length-take' }, MatchLabel.NAME],
-    [{ statement: '(a b : Bool) -> a && b = true -> b = true' }, MatchLabel.SAME],
-    [{ statement: 'frobnicate π ≡ quux' }, MatchLabel.USES],
+    [{ mode: QueryMode.USES, names: ['length', 'take'] }, MatchLabel.USES],
+    [{ mode: QueryMode.NAME, name: 'length-take' }, MatchLabel.NAME],
+    [
+      { mode: QueryMode.GOAL, statement: '(a b : Bool) -> a && b = true -> b = true' },
+      MatchLabel.SAME,
+    ],
+    [{ mode: QueryMode.GOAL, statement: 'frobnicate π ≡ quux' }, MatchLabel.USES],
   ] as const) {
     assert.equal(search(asked).results[0].match, label);
   }
@@ -204,30 +219,39 @@ test('a Rattle lemma is checked when a checked proof imports it', () => {
 test('a qualified definition finds only the statements that use that definition', () => {
   const ids = ['std.Option.some-get', 'std.List.get_elem-eq-get_elem?-get'];
 
-  assert.deepEqual(idsOf(query({ names: ['std.Option.get'] })), ids);
-  assert.deepEqual(idsOf(query({ statement: 'frobnicate std.Option.get = quux' })), ids);
-  assert.deepEqual(query({ names: ['unknown.Option.get'] }), []);
-  assert.ok(query({ names: ['get'] }).length > 1);
+  assert.deepEqual(idsOf(query({ mode: QueryMode.USES, names: ['std.Option.get'] })), ids);
+  assert.deepEqual(
+    idsOf(query({ mode: QueryMode.GOAL, statement: 'frobnicate std.Option.get = quux' })),
+    ids,
+  );
+  assert.deepEqual(query({ mode: QueryMode.USES, names: ['unknown.Option.get'] }), []);
+  assert.ok(query({ mode: QueryMode.USES, names: ['get'] }).length > 1);
 });
 
 test('a re-export finds the definition, the same name in another module does not', () => {
   const sample = cards.find((card) => usesOf(card).includes('std.List.Defs.length'))!;
   const querySample = createQuery([sample]);
 
-  assert.equal(querySample({ names: ['std.List.length'] })[0].id, sample.id);
-  assert.deepEqual(querySample({ names: ['native.List.length'] }), []);
-  assert.deepEqual(querySample({ names: ['native.List.length', 'unrelated'] }), []);
+  assert.equal(querySample({ mode: QueryMode.USES, names: ['std.List.length'] })[0].id, sample.id);
+  assert.deepEqual(querySample({ mode: QueryMode.USES, names: ['native.List.length'] }), []);
+  assert.deepEqual(
+    querySample({ mode: QueryMode.USES, names: ['native.List.length', 'unrelated'] }),
+    [],
+  );
 });
 
 test('a re-export can have another name than the definition', () => {
   const sample = { ...cards[0], uses: ['RattleOwnership.Formula.Binders.ftruth'] };
   const querySample = createQuery([sample]);
 
-  assert.equal(querySample({ names: ['Rattle.core.specs.fact'] })[0].id, sample.id);
+  assert.equal(
+    querySample({ mode: QueryMode.USES, names: ['Rattle.core.specs.fact'] })[0].id,
+    sample.id,
+  );
 });
 
 test('a goal with a qualified definition finds only statements that use it', () => {
-  const hits = query({ statement: 'frobnicate native.List.length = quux' });
+  const hits = query({ mode: QueryMode.GOAL, statement: 'frobnicate native.List.length = quux' });
 
   assert.equal(hits[0].match, Match.NAMES);
   for (const hit of hits) {
@@ -247,7 +271,7 @@ test('show and find resolve module imports in the declaring file', () => {
     assert.ok(card.names.includes(written));
     assert.ok(uses.includes(definition));
     assert.ok(!uses.includes(written));
-    assert.equal(createQuery([card])({ names: [definition] })[0].id, id);
+    assert.equal(createQuery([card])({ mode: QueryMode.USES, names: [definition] })[0].id, id);
   }
 });
 
@@ -259,8 +283,8 @@ test('zero is found as a definition, although goals write it as 0', () => {
     const card = cards.find((candidate) => candidate.id === id)!;
     const queryCard = createQuery([card]);
 
-    assert.equal(queryCard({ names: [definition] })[0].id, id);
-    assert.equal(queryCard({ names: ['zero'] })[0].id, id);
+    assert.equal(queryCard({ mode: QueryMode.USES, names: [definition] })[0].id, id);
+    assert.equal(queryCard({ mode: QueryMode.USES, names: ['zero'] })[0].id, id);
   }
 });
 
@@ -272,7 +296,7 @@ test('the reply names the requested definitions that no result uses', () => {
     [['native.List.length', 'leng'], 'leng'],
     [['std.List.length', 'std.List.take', 'unknown.List.take'], 'unknown.List.take'],
   ] as const) {
-    const { results, message } = search({ names });
+    const { results, message } = search({ mode: QueryMode.USES, names });
 
     assert.ok(results.length > 0);
     assert.equal(message, absent && `None of these statements contains "${absent}".`);
@@ -280,7 +304,7 @@ test('the reply names the requested definitions that no result uses', () => {
 });
 
 test('an operator with its module gets advice for operators', () => {
-  assert.match(search({ names: ['std.Path.≡'] }).message!, /operator/);
+  assert.match(search({ mode: QueryMode.USES, names: ['std.Path.≡'] }).message!, /operator/);
 });
 
 function idsOf(hits: readonly Lemma[]): string[] {

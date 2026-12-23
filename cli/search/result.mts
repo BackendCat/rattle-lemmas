@@ -4,7 +4,7 @@
  */
 
 import { renamed, renameNotice } from '../catalog/renames.mts';
-import type { Query } from '../query/query.mts';
+import { type Query, QueryMode } from '../query/query.mts';
 import { normalizeQuery } from '../query/spelling.mts';
 import { type Listing, toListing } from '../show/output.mts';
 import type { Resolution } from '../show/resolve.mts';
@@ -26,16 +26,20 @@ export function toSearchResult(hit: Hit, query: Query, resolution: Resolution): 
   return {
     ...toListing(resolution, hit.application),
     match: matchLabel(hit, query),
-    ...renameNotice(renamed(query.name ?? '')),
+    ...renameNotice(query.mode === QueryMode.NAME ? renamed(query.name) : undefined),
   };
 }
 
 function matchLabel(hit: Hit, query: Query): MatchLabel {
-  if (query.name) return MatchLabel.NAME;
-
-  const { statement } = hit.application ?? hit;
-  if (isSameText(query.statement, statement)) return MatchLabel.SAME;
-  return hit.match === Match.NAMES ? MatchLabel.USES : MatchLabel.SIMILAR;
+  switch (query.mode) {
+    case QueryMode.NAME:
+      return MatchLabel.NAME;
+    case QueryMode.USES:
+      return MatchLabel.USES;
+    case QueryMode.GOAL:
+      if (isSameText(query.statement, (hit.application ?? hit).statement)) return MatchLabel.SAME;
+      return hit.match === Match.NAMES ? MatchLabel.USES : MatchLabel.SIMILAR;
+  }
 }
 
 function isSameText(goal: string | undefined, statement: string | null): boolean {

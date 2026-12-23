@@ -20,6 +20,7 @@ import {
 } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ROOT, readJson } from '../../cli/paths.mts';
+import { type Query, QueryMode } from '../../cli/query/query.mts';
 import { transliterate } from '../../cli/query/spelling.mts';
 import type { Hit } from '../../cli/search/rank.mts';
 import { createQuery } from '../../cli/search/search.mts';
@@ -194,7 +195,10 @@ function score(family: Snapshot): Score {
   if (!target) throw new Error(`Missing checked copy for ${declaration.id}`);
 
   const { id, statement, names, fingerprint } = family;
-  const query = statement ? { statement } : { names, fingerprint };
+  const query: Query = {
+    mode: QueryMode.GOAL,
+    ...(statement ? { statement } : { names, fingerprint }),
+  };
   const answers = searchBaseline(query);
   const rank = rankOf(answers, (answer) => answer.id === target.id);
   const firstAnswer = answers[0]?.id ?? '(no result)';
@@ -258,7 +262,7 @@ function replay(): Measurement[] {
     const [{ goal, id }] = matches;
     if (!goal.checked) throw new Error(`Unchecked replay goal ${id}`);
 
-    const hits = searchPublic({ statement });
+    const hits = searchPublic({ mode: QueryMode.GOAL, statement });
     const selectsGoal = (hit: Hit) =>
       hit.id === id && (hit.application ?? hit).fingerprint === fingerprint;
     const query = `${id}, goal ${fingerprint.slice(0, 12)}`;

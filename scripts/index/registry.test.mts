@@ -5,6 +5,7 @@ import test from 'node:test';
 import { isUpstream, Kind, Licence, RATTLE_REPOSITORY } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
+import { QueryMode } from '../../cli/query/query.mts';
 import { createQuery } from '../../cli/search/search.mts';
 import { requireAccepted } from '../shared/antt.mts';
 import { readHeads, stripComments } from '../shared/declarations.mts';
@@ -51,7 +52,10 @@ test('each proof has one public card', () => {
   const query = createQuery(cards);
   for (const card of registry) {
     assert.equal(card.checked, true);
-    assert.equal(query({ name: `${card.module}.${card.name}` })[0].id, card.id);
+    assert.equal(
+      query({ mode: QueryMode.NAME, name: `${card.module}.${card.name}` })[0].id,
+      card.id,
+    );
     const family = cards.find((other) => other.id === card.family);
     assert.ok(family && 'library' in family && family.library === card.id);
   }

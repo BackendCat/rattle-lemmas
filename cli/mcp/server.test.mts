@@ -10,7 +10,7 @@ import { type Family, isFamily, Kind, type Registry } from '../catalog/card.mts'
 import { readAllCards } from '../catalog/read-index.mts';
 import { Command } from '../commands/options.mts';
 import { ROOT } from '../paths.mts';
-import { QueryMode } from '../query/plan.mts';
+import { QueryMode } from '../query/query.mts';
 import type { SearchReply } from '../search/reply.mts';
 import type { Guide } from '../show/show.mts';
 import { cli, connect, tempDir } from '../testing.mts';

@@ -4,7 +4,7 @@ import { FamilyStatus, SkipReason } from '../scripts/harvest/candidates.mts';
 import { Kind, Licence } from './catalog/card.mts';
 import { ExitCode } from './commands/options.mts';
 import { ToolName } from './mcp/server.mts';
-import { MODES } from './query/plan.mts';
+import { MODES } from './query/query.mts';
 import { MatchLabel } from './search/result.mts';
 
 test('public answers, arguments and stored records keep their spellings', () => {

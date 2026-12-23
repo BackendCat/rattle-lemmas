@@ -22,7 +22,8 @@ import { RENAMES, renameNotice } from '../../cli/catalog/renames.mts';
 import { COMMANDS, EXIT_MEANINGS, FLAGS, Scope } from '../../cli/commands/options.mts';
 import { TOOLS } from '../../cli/mcp/server.mts';
 import { RELEASE, ROOT, readJson } from '../../cli/paths.mts';
-import { MAX_ID_LENGTH, MAX_NESTING, MAX_QUERY_LENGTH, MODES } from '../../cli/query/plan.mts';
+import { MAX_ID_LENGTH, MAX_NESTING, MAX_QUERY_LENGTH } from '../../cli/query/plan.mts';
+import { MODES, type Query, QueryMode } from '../../cli/query/query.mts';
 import { Match } from '../../cli/search/match.mts';
 import { searchReply } from '../../cli/search/reply.mts';
 import { toSearchResult } from '../../cli/search/result.mts';
@@ -217,8 +218,9 @@ function addRenames({ lemmas, definitions, aliases, modules }: Surface) {
 
 /** The JSON fields with their types, read from what the serializers make of the samples. */
 function outputs(): Fields {
+  const empty: Query = { mode: QueryMode.USES, names: [] };
   const observed: Observed = { types: new Map(), counts: new Map() };
-  observe(observed, 'find', searchReply(RELEASE, {}, [], 'No results'));
+  observe(observed, 'find', searchReply(RELEASE, empty, [], 'No results'));
   observeLemmas(observed);
   observeSite(observed);
 
@@ -245,13 +247,18 @@ function observeLemmas(observed: Observed) {
   const show = createShow(SAMPLE_CARDS, projects);
   const resolve = createResolver(SAMPLE_CARDS);
   const rename = { old: 'old', new: RENAMED_ID, since: '0.1.1' };
-  const queries = [{ name: 'a' }, { statement: 'Bool' }, { names: ['a'] }, { statement: 'Nat' }];
+  const queries: Query[] = [
+    { mode: QueryMode.NAME, name: 'a' },
+    { mode: QueryMode.GOAL, statement: 'Bool' },
+    { mode: QueryMode.USES, names: ['a'] },
+    { mode: QueryMode.GOAL, statement: 'Nat' },
+  ];
 
   for (const card of SAMPLE_CARDS) {
     const notice = renameNotice(card.id === RENAMED_ID ? rename : undefined);
     observe(observed, 'show', { ...show(card.id), ...notice });
     for (const query of queries) {
-      const match = query.names ? Match.NAMES : Match.EXACT;
+      const match = query.mode === QueryMode.USES ? Match.NAMES : Match.EXACT;
       const result = toSearchResult({ ...card, match }, query, resolve(card));
       observe(observed, 'find', searchReply(RELEASE, query, [{ ...result, ...notice }]));
     }

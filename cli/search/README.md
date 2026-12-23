@@ -1,7 +1,8 @@
 # cli/search
 
-Ranks the lemmas for one query. Start at `rank` in `rank.mts`: it collects
-candidates, compares each with the query and keeps the five best.
+Ranks the lemmas for one query. Start at `rank` in `rank.mts`: a goal, a name
+and a list of definitions each have a function there, which collects candidates,
+compares each with the query and keeps the five best.
 
 - The order of results is the list in `scoresOf` in `criteria.mts`, most
   important first. A later score counts only when all earlier ones are equal.

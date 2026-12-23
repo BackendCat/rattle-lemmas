@@ -11,7 +11,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import type { ExitCode } from '../../cli/commands/options.mts';
 import { ToolName } from '../../cli/mcp/server.mts';
-import { QueryMode } from '../../cli/query/plan.mts';
+import { QueryMode } from '../../cli/query/query.mts';
 import type { SearchReply } from '../../cli/search/reply.mts';
 import { MatchLabel } from '../../cli/search/result.mts';
 import { shell } from '../../cli/show/shell.mts';
