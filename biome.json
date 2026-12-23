@@ -61,7 +61,8 @@
         "noUselessTernary": "error",
         "noUselessRename": "error",
         "noImplicitCoercions": "error",
-        "noUselessUndefined": "error"
+        "noUselessUndefined": "error",
+        "noForEach": "error"
       },
       "performance": {
         "noBarrelFile": "error",

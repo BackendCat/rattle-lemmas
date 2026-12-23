@@ -1,39 +1,36 @@
-// A control statement whose body sits on the next line must wrap it in braces, like ESLint
-// `curly: "multi-line"`; a one-line guard such as `if (done) return;` stays unbraced. Biome's
-// useBlockStatements has only the "always" form, hence this plugin. Known gap: a condition that
-// itself spans lines is not checked.
+// Braces around the body of a control statement. Only a short one-line exit goes without them:
+// `return`, `throw`, `break` or `continue` in a statement of at most 82 characters, `if` included
+// and indentation not. Biome's useBlockStatements has only the "always" form, hence this plugin.
+// Known gap: an exit without braces under a condition that itself spans lines is not reported.
 or {
   JsIfStatement(consequent=$body) as $stmt where {
     $body <: not JsBlockStatement(),
-    $stmt <: r"(?s)if\s*\([^\n]*\)[ \t]*\n.*",
-    register_diagnostic(span=$body, message="The body is on its own line: wrap it in braces. One-line guards may stay unbraced.")
+    or {
+      $body <: not or {
+        JsReturnStatement(),
+        JsThrowStatement(),
+        JsBreakStatement(),
+        JsContinueStatement()
+      },
+      $stmt <: r"(?s)if\s*\([^\n]*\)[ \t]*\n.*",
+      $stmt <: r"(?s)[^\n]{83,}.*"
+    },
+    register_diagnostic(span=$body, message="Wrap the body in braces. Only a return, throw, break or continue on a short line goes without them.")
   },
-  JsElseClause(alternate=$body) as $stmt where {
+  JsElseClause(alternate=$body) where {
     $body <: not or {
       JsBlockStatement(),
       JsIfStatement()
     },
-    $stmt <: r"(?s)else[ \t]*\n.*",
-    register_diagnostic(span=$body, message="The body is on its own line: wrap it in braces. One-line guards may stay unbraced.")
+    register_diagnostic(span=$body, message="Wrap the body of the else in braces.")
   },
-  JsForStatement(body=$body) as $stmt where {
+  or {
+    JsForStatement(body=$body),
+    JsForOfStatement(body=$body),
+    JsForInStatement(body=$body),
+    JsWhileStatement(body=$body)
+  } where {
     $body <: not JsBlockStatement(),
-    $stmt <: r"(?s)for\s*\([^\n]*\)[ \t]*\n.*",
-    register_diagnostic(span=$body, message="The body is on its own line: wrap it in braces. One-line guards may stay unbraced.")
-  },
-  JsForOfStatement(body=$body) as $stmt where {
-    $body <: not JsBlockStatement(),
-    $stmt <: r"(?s)for\s*\([^\n]*\)[ \t]*\n.*",
-    register_diagnostic(span=$body, message="The body is on its own line: wrap it in braces. One-line guards may stay unbraced.")
-  },
-  JsForInStatement(body=$body) as $stmt where {
-    $body <: not JsBlockStatement(),
-    $stmt <: r"(?s)for\s*\([^\n]*\)[ \t]*\n.*",
-    register_diagnostic(span=$body, message="The body is on its own line: wrap it in braces. One-line guards may stay unbraced.")
-  },
-  JsWhileStatement(body=$body) as $stmt where {
-    $body <: not JsBlockStatement(),
-    $stmt <: r"(?s)while\s*\([^\n]*\)[ \t]*\n.*",
-    register_diagnostic(span=$body, message="The body is on its own line: wrap it in braces. One-line guards may stay unbraced.")
+    register_diagnostic(span=$body, message="Wrap the body of the loop in braces.")
   }
 }
