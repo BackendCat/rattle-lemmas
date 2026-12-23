@@ -28,7 +28,7 @@ package "cli/: the shipped program, compiled to dist/" as Cli {
 }
 
 rectangle "files" as Files #transparent {
-  rectangle "<b>data/index/</b>\nand review-retirements.json" as Index <<shipped>>
+  rectangle "<b>data/index/</b>\nand harvest/retirements.json" as Index <<shipped>>
   rectangle "<b>src/</b>\nthe AnTT library" as Library <<shipped>>
   rectangle "<b>the rest of data/</b>\nqueue, answers, families, cards/ ..." as Data
 }

@@ -14626,7 +14626,7 @@
 													"top": 870,
 													"width": 301,
 													"height": 13,
-													"text": "data/index/, review-retirements.json, shipped",
+													"text": "data/index/, harvest/retirements.json, shipped",
 													"wordWrap": true
 												},
 												{
@@ -16919,7 +16919,7 @@
 									"_parent": {
 										"$ref": "AAAAAAAAAAAAAALy"
 									},
-									"name": "data/index/, review-retirements.json, shipped",
+									"name": "data/index/, harvest/retirements.json, shipped",
 									"documentation": "Area files, areas, counts, projects, reexports.",
 									"stereotype": "shipped"
 								}
@@ -17660,7 +17660,7 @@
 													"top": 250,
 													"width": 191,
 													"height": 13,
-													"text": "review-retirements.json",
+													"text": "retirements.json",
 													"wordWrap": true
 												},
 												{
@@ -17882,7 +17882,7 @@
 													"top": 250,
 													"width": 271,
 													"height": 13,
-													"text": "harvest-witnesses.json, append-only",
+													"text": "witnesses.json, append-only",
 													"wordWrap": true
 												},
 												{
@@ -23072,7 +23072,7 @@
 									"top": 1070,
 									"width": 950,
 									"height": 90,
-									"text": "Blue: decided by a person, by hand or by running promote.mts. Amber: written by the harvest.\nGreen: generated, and rebuilt from the rest by npm run regenerate.\nFiles are in data/, except src/. Append-only: a committed entry never changes. CI compares queue.jsonl,\nqueue-proofs.jsonl (digests of its first rows) and harvest-witnesses.json with Git.\npromote.mts also writes the new card and index, which regenerate then rebuilds."
+									"text": "Blue: decided by a person, by hand or by running promote.mts. Amber: written by the harvest.\nGreen: generated, and rebuilt from the rest by npm run regenerate.\nAmber files are in data/harvest/, blue ones in data/review/ and src/. Append-only: a committed entry never changes.\nCI compares queue.jsonl, queue-proofs.jsonl (digests of its first rows) and witnesses.json with Git.\npromote.mts also writes the new card and index, which regenerate then rebuilds."
 								}
 							]
 						},
@@ -23206,7 +23206,7 @@
 							"_parent": {
 								"$ref": "AAAAAAAAAAAAAAL2"
 							},
-							"name": "review-retirements.json",
+							"name": "retirements.json",
 							"ownedElements": [
 								{
 									"_type": "UMLDependency",
@@ -23230,7 +23230,7 @@
 							"_parent": {
 								"$ref": "AAAAAAAAAAAAAAL2"
 							},
-							"name": "harvest-witnesses.json, append-only",
+							"name": "witnesses.json, append-only",
 							"documentation": "More copies of queued proofs.",
 							"stereotype": "append-only"
 						},

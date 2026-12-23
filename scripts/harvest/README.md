@@ -1,7 +1,7 @@
 # scripts/harvest
 
 Looks through public Rattle repositories for statements that more than
-one owner proved, and records them in `data/`. A statement with its proofs is a
+one owner proved, and records them in `data/harvest/`. A statement with its proofs is a
 **family**. A new family reaches search only after a review.
 
 - `collect.mts` is `npm run harvest`. Its header lists the flags.
