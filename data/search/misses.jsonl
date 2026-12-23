@@ -91,12 +91,12 @@
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Horner.horner_size","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Horner.rat-horner","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Hyperbolic.asinh-neg","misses":[]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Hyperbolic.asinh_tiny","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Hyperbolic.asinh_tiny","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Hyperbolic.atanh-neg","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Hyperbolic.atanh_is_log","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Hyperbolic.atanh_tiny","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Hyperbolic.cosh-neg","misses":[]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Hyperbolic.cosh_tiny","misses":["ASCII conclusion, first"]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Hyperbolic.cosh_tiny","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Hyperbolic.exp-acosh","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Hyperbolic.exp-asinh","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Hyperbolic.exp_back","misses":[]}
@@ -105,7 +105,7 @@
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Hyperbolic.one-≤-cosh","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Hyperbolic.root_above","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Hyperbolic.root_below","misses":[]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Hyperbolic.root_large","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Hyperbolic.root_large","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Hyperbolic.root_near_one","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Hyperbolic.sinh-neg","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Hyperbolic.sinh-zero","misses":[]}
@@ -124,7 +124,7 @@
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.LnSizes.ln_below","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.LnSizes.ln_size","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.LnSizes.most_value","misses":[]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.LnSizes.sum_near","misses":["ASCII conclusion, first"]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.LnSizes.sum_near","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.LogConstants.exp-ln","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.LogConstants.inv_ln_10_near","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.LogConstants.inv_ln_2_near","misses":[]}
@@ -145,60 +145,60 @@
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.exp_below","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.exp_first","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.exp_large","misses":[]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.exp_moves","misses":["ASCII conclusion, first"]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.exp_moves","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.exp_neg_small","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.exp_reduced","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.exp_tiny","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.ln_2_bounds","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.log_bounds","misses":[]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.log_first","misses":["Conclusion, first","Fresh variables, first","ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.log_leading","misses":["Conclusion, first","Fresh variables, first","ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.log_moves","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.log_moves_relative","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.log_range","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.log_first","misses":["Conclusion, first","Fresh variables, first","ASCII conclusion, first"]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.log_leading","misses":["Conclusion, first","Fresh variables, first","ASCII conclusion, first"]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.log_moves","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.log_moves_relative","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.log_range","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.log_reduced","misses":[]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.sqrt_moves","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfAngles.atan_minus","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfAngles.atan_plus","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Moves.sqrt_moves","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfAngles.atan_minus","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfAngles.atan_plus","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfAngles.eighths-1","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfAngles.eighths-2","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfAngles.eighths-4","misses":[]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.cbrt_nonneg","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.exp2_le_one","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.exp2_plus","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.exp_le_one","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.exp_m1_nonneg","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.exp_m1_nonpos","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.exp_plus","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.hypot_plus","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.keeps_nonneg","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.keeps_nonpos","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.minus_one_le_exp_m1","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.one_le_cosh","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.one_le_exp","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.one_le_exp2","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.powf_of_pos","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.sinh_nonneg","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.sinh_nonpos","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.tanh_nonneg","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.tanh_nonpos","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.cbrt_nonneg","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.exp2_le_one","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.exp2_plus","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.exp_le_one","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.exp_m1_nonneg","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.exp_m1_nonpos","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.exp_plus","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.hypot_plus","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.keeps_nonneg","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.keeps_nonpos","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.minus_one_le_exp_m1","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.one_le_cosh","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.one_le_exp","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.one_le_exp2","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.powf_of_pos","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.sinh_nonneg","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.sinh_nonpos","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.tanh_nonneg","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.tanh_nonpos","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.val_nonneg","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfExponentials.val_nonpos","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfLogarithms.acosh_plus","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfLogarithms.asinh_nonneg","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfLogarithms.asinh_nonpos","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfLogarithms.ln_1p_nonneg","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfLogarithms.ln_nonneg","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfLogarithms.ln_nonpos","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfLogarithms.log10_nonneg","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfLogarithms.log10_nonpos","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfLogarithms.log2_nonneg","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfLogarithms.log2_nonpos","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfLogarithms.acosh_plus","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfLogarithms.asinh_nonneg","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfLogarithms.asinh_nonpos","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfLogarithms.ln_1p_nonneg","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfLogarithms.ln_nonneg","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfLogarithms.ln_nonpos","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfLogarithms.log10_nonneg","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfLogarithms.log10_nonpos","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfLogarithms.log2_nonneg","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfLogarithms.log2_nonpos","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfLogarithms.size_at_most_one","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfResults.at_least","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfResults.at_most","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfResults.nonneg","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfResults.nonpos","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfResults.at_least","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfResults.at_most","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfResults.nonneg","misses":[]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.OfResults.nonpos","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Opposites.round_zero","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.PiDigits.2/π_nonneg","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.PiDigits.three_parts","misses":[]}
@@ -208,7 +208,7 @@
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.PiDigits.π/2-pos","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Powers.cbrt_cubed","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Powers.exp_reduced_range","misses":[]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Powers.exp_shifted","misses":["ASCII conclusion, first"]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Powers.exp_shifted","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Powers.hypot_of_squares","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Powers.hypot_scaled","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Powers.hypot_squared","misses":[]}
@@ -221,7 +221,7 @@
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Powers.pow-neg","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Powers.pow-whole","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Powers.pow-zero","misses":[]}
-{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Powers.reduced_small","misses":["ASCII conclusion, first"]}
+{"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Powers.reduced_small","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.Symmetries.hypot_comm","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.TrigValues.cos_value","misses":[]}
 {"id":"Rattle.core.specs.Lemmas.Numbers.Elementary.TrigValues.over_whole","misses":[]}
@@ -1572,7 +1572,7 @@
 {"id":"native.Nat.add-mul-div_right","misses":[]}
 {"id":"native.Nat.add-mul-mod_self_left","misses":[]}
 {"id":"native.Nat.add-mul-mod_self_right","misses":[]}
-{"id":"native.Nat.add-pos_iff","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"native.Nat.add-pos_iff","misses":[]}
 {"id":"native.Nat.add-sub_assoc","misses":[]}
 {"id":"native.Nat.add-sub_cancel","misses":[]}
 {"id":"native.Nat.add-sub_cancel_left","misses":[]}
@@ -1654,7 +1654,7 @@
 {"id":"native.Nat.le_of_suc-le-suc","misses":["Conclusion, first","Conclusion, top five","Fresh variables, first","Fresh variables, top five","ASCII conclusion, first","ASCII conclusion, top five","Goal display, first","Declaration, first"]}
 {"id":"native.Nat.le_refl","misses":[]}
 {"id":"native.Nat.le_step","misses":["Goal display, first"]}
-{"id":"native.Nat.le_total","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"native.Nat.le_total","misses":[]}
 {"id":"native.Nat.le_trans","misses":["Conclusion, first","Conclusion, top five","Fresh variables, first","Fresh variables, top five","ASCII conclusion, first","ASCII conclusion, top five","Goal display, first"]}
 {"id":"native.Nat.lt-div-mul-add","misses":[]}
 {"id":"native.Nat.lt-mul-div-succ","misses":[]}
@@ -1715,7 +1715,7 @@
 {"id":"native.Nat.mul-dvd-mul","misses":[]}
 {"id":"native.Nat.mul-dvd-mul_left","misses":[]}
 {"id":"native.Nat.mul-dvd-mul_right","misses":[]}
-{"id":"native.Nat.mul-eq-zero","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"native.Nat.mul-eq-zero","misses":[]}
 {"id":"native.Nat.mul-le-mul","misses":[]}
 {"id":"native.Nat.mul-le-mul_left","misses":[]}
 {"id":"native.Nat.mul-le-mul_right","misses":[]}
@@ -1867,7 +1867,7 @@
 {"id":"native.Rat.FieldLaws.≤_trans","misses":["Conclusion, first","Conclusion, top five","Fresh variables, first","Fresh variables, top five","ASCII conclusion, first","ASCII conclusion, top five"]}
 {"id":"native.Rat.Floor.<-floor-add-one","misses":[]}
 {"id":"native.Rat.Floor.ceil-of_int","misses":[]}
-{"id":"native.Rat.Floor.ceil-≤","misses":["ASCII conclusion, first"]}
+{"id":"native.Rat.Floor.ceil-≤","misses":[]}
 {"id":"native.Rat.Floor.floor-<","misses":[]}
 {"id":"native.Rat.Floor.floor-add-of_int","misses":[]}
 {"id":"native.Rat.Floor.floor-eq-num-div-den","misses":[]}
@@ -1879,7 +1879,7 @@
 {"id":"native.Rat.Floor.quotient-Same","misses":[]}
 {"id":"native.Rat.Floor.up-floor","misses":[]}
 {"id":"native.Rat.Floor.≤-ceil","misses":[]}
-{"id":"native.Rat.Floor.≤-floor","misses":["ASCII conclusion, first"]}
+{"id":"native.Rat.Floor.≤-floor","misses":[]}
 {"id":"native.Rat.Frac.Below-trans","misses":[]}
 {"id":"native.Rat.Frac.Lowest-prop","misses":[]}
 {"id":"native.Rat.Frac.Lowest-unique","misses":["Conclusion, top five","Fresh variables, top five","ASCII conclusion, top five"]}
@@ -1921,7 +1921,7 @@
 {"id":"native.Rat.Num.fraction-of_nat","misses":[]}
 {"id":"native.Rat.Num.fraction-pow","misses":[]}
 {"id":"native.Rat.Num.fraction-zero","misses":[]}
-{"id":"native.Rat.Num.fraction-≤_iff","misses":["ASCII conclusion, first"]}
+{"id":"native.Rat.Num.fraction-≤_iff","misses":[]}
 {"id":"native.Rat.Num.inv-fraction","misses":[]}
 {"id":"native.Rat.Num.mul-den-eq-num","misses":[]}
 {"id":"native.Rat.Num.mul-fraction","misses":[]}
@@ -1942,11 +1942,11 @@
 {"id":"native.Rat.Num.of_int-of_nat","misses":[]}
 {"id":"native.Rat.Num.of_int-pow","misses":[]}
 {"id":"native.Rat.Num.of_int-sub","misses":[]}
-{"id":"native.Rat.Num.of_int-≤","misses":["ASCII conclusion, first"]}
+{"id":"native.Rat.Num.of_int-≤","misses":[]}
 {"id":"native.Rat.Num.of_int_inj","misses":["Conclusion, top five","Fresh variables, top five","ASCII conclusion, top five"]}
 {"id":"native.Rat.Num.up-num","misses":[]}
 {"id":"native.Rat.Num.zero-fraction","misses":[]}
-{"id":"native.Rat.Num.≤_iff_cross","misses":["ASCII conclusion, first"]}
+{"id":"native.Rat.Num.≤_iff_cross","misses":[]}
 {"id":"native.Rat.Order.<-add-one","misses":[]}
 {"id":"native.Rat.Order.<-middle","misses":[]}
 {"id":"native.Rat.Order.<_dec","misses":[]}
@@ -2080,7 +2080,7 @@
 {"id":"reals.Analysis.Atan.sin-asin","misses":[]}
 {"id":"reals.Analysis.Atan.sin-atan","misses":[]}
 {"id":"reals.Analysis.Atan.tan-atan","misses":[]}
-{"id":"reals.Analysis.Bisect.ivt_pointwise","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"reals.Analysis.Bisect.ivt_pointwise","misses":[]}
 {"id":"reals.Analysis.Connected.LocallyConstant-ends","misses":[]}
 {"id":"reals.Analysis.Continuous.HasDeriv-narrow","misses":[]}
 {"id":"reals.Analysis.Cover.pointwise_of_Covers","misses":[]}
@@ -2091,11 +2091,11 @@
 {"id":"reals.Analysis.Deriv.identity","misses":[]}
 {"id":"reals.Analysis.Deriv.minus","misses":[]}
 {"id":"reals.Analysis.Deriv.monotone","misses":[]}
-{"id":"reals.Analysis.Deriv.moves_at_most","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"reals.Analysis.Deriv.moves_at_most","misses":[]}
 {"id":"reals.Analysis.Deriv.narrow","misses":[]}
 {"id":"reals.Analysis.Deriv.plus","misses":[]}
 {"id":"reals.Analysis.Deriv.power","misses":[]}
-{"id":"reals.Analysis.Deriv.rest_by_second","misses":["Conclusion, first","ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"reals.Analysis.Deriv.rest_by_second","misses":["Conclusion, first","ASCII conclusion, first"]}
 {"id":"reals.Analysis.Deriv.rises","misses":[]}
 {"id":"reals.Analysis.Deriv.rises_at_most","misses":[]}
 {"id":"reals.Analysis.Deriv.same","misses":[]}
@@ -2179,15 +2179,15 @@
 {"id":"reals.Analysis.Limits.abs-∫","misses":[]}
 {"id":"reals.Analysis.Limits.∫-const","misses":[]}
 {"id":"reals.Analysis.Limits.∫-scale","misses":[]}
-{"id":"reals.Analysis.Limits.∫_near","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"reals.Analysis.Limits.≤±-∫","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"reals.Analysis.Limits.∫_near","misses":[]}
+{"id":"reals.Analysis.Limits.≤±-∫","misses":[]}
 {"id":"reals.Analysis.Log.exp-log","misses":[]}
 {"id":"reals.Analysis.Log.exp-lt-exp","misses":[]}
 {"id":"reals.Analysis.Log.log-exp","misses":[]}
-{"id":"reals.Analysis.Nets.ivt_approximate","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"reals.Analysis.Nets.ivt_approximate","misses":[]}
 {"id":"reals.Analysis.Nets.near_point","misses":[]}
-{"id":"reals.Analysis.Nets.net","misses":["ASCII conclusion, first"]}
-{"id":"reals.Analysis.Nets.some_bound_of_Uniform","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"reals.Analysis.Nets.net","misses":[]}
+{"id":"reals.Analysis.Nets.some_bound_of_Uniform","misses":[]}
 {"id":"reals.Analysis.Nets.steps","misses":[]}
 {"id":"reals.Analysis.Nets.totally_bounded","misses":[]}
 {"id":"reals.Analysis.Partial.DerivAt-add","misses":[]}
@@ -2241,7 +2241,7 @@
 {"id":"reals.Analysis.Rules.HasDeriv-mul","misses":[]}
 {"id":"reals.Analysis.Rules.HasDeriv-neg","misses":[]}
 {"id":"reals.Analysis.Rules.HasDeriv-same","misses":[]}
-{"id":"reals.Analysis.Rules.bound_of_Uniform","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"reals.Analysis.Rules.bound_of_Uniform","misses":[]}
 {"id":"reals.Analysis.Series.below_terms","misses":[]}
 {"id":"reals.Analysis.Series.divided-suc","misses":[]}
 {"id":"reals.Analysis.Series.divided-zero","misses":[]}
@@ -2263,14 +2263,14 @@
 {"id":"reals.Analysis.Series.series-neg","misses":[]}
 {"id":"reals.Analysis.Series.series-zero","misses":[]}
 {"id":"reals.Analysis.Series.series_size","misses":[]}
-{"id":"reals.Analysis.Series.≤±-divided","misses":["ASCII conclusion, first"]}
+{"id":"reals.Analysis.Series.≤±-divided","misses":[]}
 {"id":"reals.Analysis.Sqrt.inv_sqrt-mul-sqrt","misses":[]}
 {"id":"reals.Analysis.Sqrt.inv_sqrt_nonpos","misses":[]}
 {"id":"reals.Analysis.Sqrt.sqrt-mul-sqrt","misses":[]}
 {"id":"reals.Analysis.Sqrt.sqrt-mul-sqrt_of_nonneg","misses":[]}
 {"id":"reals.Analysis.Sqrt.sqrt-pos","misses":[]}
 {"id":"reals.Analysis.Sqrt.sqrt_mono","misses":[]}
-{"id":"reals.Analysis.Sqrt.sqrt_near","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"reals.Analysis.Sqrt.sqrt_near","misses":[]}
 {"id":"reals.Analysis.Sqrt.sqrt_nonneg","misses":[]}
 {"id":"reals.Analysis.Sqrt.sqrt_unique","misses":[]}
 {"id":"reals.Analysis.Sqrt.square-lt-square","misses":[]}
@@ -2286,10 +2286,10 @@
 {"id":"reals.Analysis.Trig.cos-two","misses":[]}
 {"id":"reals.Analysis.Trig.cos-zero","misses":[]}
 {"id":"reals.Analysis.Trig.cos_falls","misses":[]}
-{"id":"reals.Analysis.Trig.cos_lipschitz","misses":["ASCII conclusion, first"]}
+{"id":"reals.Analysis.Trig.cos_lipschitz","misses":[]}
 {"id":"reals.Analysis.Trig.cos_lower","misses":[]}
 {"id":"reals.Analysis.Trig.cos_remainder","misses":[]}
-{"id":"reals.Analysis.Trig.cos_size","misses":["ASCII conclusion, first"]}
+{"id":"reals.Analysis.Trig.cos_size","misses":[]}
 {"id":"reals.Analysis.Trig.cos_upper","misses":[]}
 {"id":"reals.Analysis.Trig.half-≤-cos","misses":[]}
 {"id":"reals.Analysis.Trig.half-≤-sin","misses":[]}
@@ -2298,10 +2298,10 @@
 {"id":"reals.Analysis.Trig.sin-neg","misses":[]}
 {"id":"reals.Analysis.Trig.sin-sub","misses":[]}
 {"id":"reals.Analysis.Trig.sin-zero","misses":[]}
-{"id":"reals.Analysis.Trig.sin_lipschitz","misses":["ASCII conclusion, first"]}
+{"id":"reals.Analysis.Trig.sin_lipschitz","misses":[]}
 {"id":"reals.Analysis.Trig.sin_lower","misses":[]}
 {"id":"reals.Analysis.Trig.sin_remainder","misses":[]}
-{"id":"reals.Analysis.Trig.sin_size","misses":["ASCII conclusion, first"]}
+{"id":"reals.Analysis.Trig.sin_size","misses":[]}
 {"id":"reals.Analysis.Trig.sin_upper","misses":[]}
 {"id":"reals.Analysis.Trig.tan-mul-cos","misses":[]}
 {"id":"reals.Analysis.Trig.third-≤-sin","misses":[]}
@@ -2467,7 +2467,7 @@
 {"id":"reals.Field.FieldLaws.rat-mul","misses":[]}
 {"id":"reals.Field.FieldLaws.rat-pos","misses":[]}
 {"id":"reals.Field.FieldLaws.rat_mono","misses":[]}
-{"id":"reals.Field.FieldLaws.rat_reflects","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"reals.Field.FieldLaws.rat_reflects","misses":[]}
 {"id":"reals.Field.FieldLaws.zero-add","misses":[]}
 {"id":"reals.Field.FieldLaws.zero-mul","misses":[]}
 {"id":"reals.Field.FieldLaws.≤_antisymm","misses":["Conclusion, top five","Fresh variables, top five","ASCII conclusion, top five"]}
@@ -2499,7 +2499,7 @@
 {"id":"reals.Field.RatField.rat-rat","misses":[]}
 {"id":"reals.Field.RatField.rat-sub","misses":[]}
 {"id":"reals.Field.RatField.rat-sum","misses":[]}
-{"id":"reals.Field.RatField.rat-≤±","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"reals.Field.RatField.rat-≤±","misses":[]}
 {"id":"reals.Field.RatField.rat_self","misses":[]}
 {"id":"reals.Field.Sequence.Complete_prop","misses":[]}
 {"id":"reals.Field.Sequence.Converges-^","misses":[]}
@@ -2515,7 +2515,7 @@
 {"id":"reals.Field.Sequence.Converges-sub","misses":[]}
 {"id":"reals.Field.Sequence.Converges-unique","misses":["Conclusion, top five","Fresh variables, top five","ASCII conclusion, top five"]}
 {"id":"reals.Field.Sequence.Converges-unit_fraction","misses":[]}
-{"id":"reals.Field.Sequence.Converges-within","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"reals.Field.Sequence.Converges-within","misses":[]}
 {"id":"reals.Field.Sequence.limit_prop","misses":[]}
 {"id":"reals.Field.Sequence.squeeze","misses":[]}
 {"id":"reals.Field.Size.^-add","misses":[]}
@@ -2555,24 +2555,24 @@
 {"id":"reals.Field.Size.≤_of_small","misses":[]}
 {"id":"reals.Field.Size.≤_of_sub_nonpos","misses":["Conclusion, first","Conclusion, top five","Fresh variables, first","Fresh variables, top five","ASCII conclusion, first","ASCII conclusion, top five"]}
 {"id":"reals.Field.Size.≤_of_≡","misses":["Conclusion, first","Conclusion, top five","Fresh variables, first","Fresh variables, top five","ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"reals.Field.Size.≤±-^","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"reals.Field.Size.≤±-abs","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"reals.Field.Size.≤±-add","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"reals.Field.Size.≤±-mul","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"reals.Field.Size.≤±-neg","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"reals.Field.Size.≤±-one_plus_square","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"reals.Field.Size.≤±-square","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"reals.Field.Size.≤±-sub_comm","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"reals.Field.Size.≤±-sub_self","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"reals.Field.Size.≤±-^","misses":[]}
+{"id":"reals.Field.Size.≤±-abs","misses":[]}
+{"id":"reals.Field.Size.≤±-add","misses":[]}
+{"id":"reals.Field.Size.≤±-mul","misses":[]}
+{"id":"reals.Field.Size.≤±-neg","misses":[]}
+{"id":"reals.Field.Size.≤±-one_plus_square","misses":[]}
+{"id":"reals.Field.Size.≤±-square","misses":[]}
+{"id":"reals.Field.Size.≤±-sub_comm","misses":[]}
+{"id":"reals.Field.Size.≤±-sub_self","misses":[]}
 {"id":"reals.Field.Size.≤±-zero","misses":[]}
-{"id":"reals.Field.Size.≤±_cancel","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"reals.Field.Size.≤±_more","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"reals.Field.Size.≤±_cancel","misses":[]}
+{"id":"reals.Field.Size.≤±_more","misses":[]}
 {"id":"reals.Field.Size.≤±_nonneg","misses":[]}
-{"id":"reals.Field.Size.≤±_of_abs-≤","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"reals.Field.Size.≤±_of_halves","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"reals.Field.Size.≤±_of_≤-add","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"reals.Field.Size.≤±_self","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"reals.Field.Size.≤±_stable","misses":["ASCII conclusion, first"]}
+{"id":"reals.Field.Size.≤±_of_abs-≤","misses":[]}
+{"id":"reals.Field.Size.≤±_of_halves","misses":[]}
+{"id":"reals.Field.Size.≤±_of_≤-add","misses":[]}
+{"id":"reals.Field.Size.≤±_self","misses":[]}
+{"id":"reals.Field.Size.≤±_stable","misses":[]}
 {"id":"reals.Field.Stable.¬_stable","misses":[]}
 {"id":"reals.Field.Strict.#_prop","misses":[]}
 {"id":"reals.Field.Strict.<-max","misses":[]}
@@ -2583,7 +2583,7 @@
 {"id":"reals.Field.Strict.add-lt-add_of_<_of_≤","misses":[]}
 {"id":"reals.Field.Strict.clamp-≤","misses":[]}
 {"id":"reals.Field.Strict.clamp_inside","misses":[]}
-{"id":"reals.Field.Strict.clamp_lipschitz","misses":["ASCII conclusion, first"]}
+{"id":"reals.Field.Strict.clamp_lipschitz","misses":[]}
 {"id":"reals.Field.Strict.clamp_mono","misses":[]}
 {"id":"reals.Field.Strict.extend_inside","misses":[]}
 {"id":"reals.Field.Strict.inv-lt-inv","misses":[]}
@@ -2591,8 +2591,8 @@
 {"id":"reals.Field.Strict.inv_anti","misses":[]}
 {"id":"reals.Field.Strict.inv_irrelevant","misses":[]}
 {"id":"reals.Field.Strict.inv_unique","misses":[]}
-{"id":"reals.Field.Strict.just_above","misses":["ASCII conclusion, first"]}
-{"id":"reals.Field.Strict.just_below","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"reals.Field.Strict.just_above","misses":[]}
+{"id":"reals.Field.Strict.just_below","misses":[]}
 {"id":"reals.Field.Strict.lt_of_mul-lt-mul","misses":[]}
 {"id":"reals.Field.Strict.max-<","misses":[]}
 {"id":"reals.Field.Strict.min-<","misses":[]}
@@ -2614,12 +2614,12 @@
 {"id":"reals.Field.Sum.sum_mono","misses":[]}
 {"id":"reals.Field.Sum.sum_nonneg","misses":[]}
 {"id":"reals.Field.Sum.sum_telescopes","misses":[]}
-{"id":"reals.Field.Sum.≤±-sum","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"reals.Field.Sum.≤±-sum-sub","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"reals.Field.Sum.≤±-sum","misses":[]}
+{"id":"reals.Field.Sum.≤±-sum-sub","misses":[]}
 {"id":"reals.Rational.RatFacts.share","misses":[]}
 {"id":"reals.Rational.RatFacts.small_step","misses":[]}
 {"id":"reals.Rational.RatFacts.steps_pass","misses":[]}
-{"id":"reals.Rational.RatFacts.unit_fraction_small","misses":["ASCII conclusion, first"]}
+{"id":"reals.Rational.RatFacts.unit_fraction_small","misses":[]}
 {"id":"reals.Rational.RatLaws.same","misses":[]}
 {"id":"reals.Solver.Linear.decide","misses":[]}
 {"id":"reals.Solver.Linear.fold-//","misses":[]}
@@ -2695,7 +2695,7 @@
 {"id":"reals.Theorems.Converges-of_absolute","misses":["Goal display, first"]}
 {"id":"reals.Theorems.Converges-rat","misses":["Goal display, first"]}
 {"id":"reals.Theorems.Converges-unique","misses":["Conclusion, top five","Fresh variables, top five","ASCII conclusion, top five","Goal display, first"]}
-{"id":"reals.Theorems.Converges-within","misses":["ASCII conclusion, first","ASCII conclusion, top five","Goal display, first"]}
+{"id":"reals.Theorems.Converges-within","misses":["Goal display, first"]}
 {"id":"reals.Theorems.Converges-∫","misses":["Goal display, first"]}
 {"id":"reals.Theorems.Converges-∫_of_ConvergesUniformly","misses":["Goal display, first"]}
 {"id":"reals.Theorems.DerivAt-after","misses":["Goal display, first"]}
@@ -2728,16 +2728,16 @@
 {"id":"reals.Theorems.geometric","misses":["Goal display, first"]}
 {"id":"reals.Theorems.inv_deriv","misses":["Goal display, first"]}
 {"id":"reals.Theorems.is_set","misses":["Goal display, first","Declaration, first"]}
-{"id":"reals.Theorems.ivt_approximate","misses":["ASCII conclusion, first","ASCII conclusion, top five","Goal display, first"]}
+{"id":"reals.Theorems.ivt_approximate","misses":["Goal display, first"]}
 {"id":"reals.Theorems.ivt_increasing","misses":[]}
-{"id":"reals.Theorems.ivt_uniform","misses":["ASCII conclusion, first","ASCII conclusion, top five","Goal display, first"]}
+{"id":"reals.Theorems.ivt_uniform","misses":["Goal display, first"]}
 {"id":"reals.Theorems.log-exp","misses":["Goal display, first","Declaration, first"]}
 {"id":"reals.Theorems.log-lt-log","misses":["Goal display, first","Declaration, first"]}
 {"id":"reals.Theorems.log-mul","misses":["Goal display, first","Declaration, first"]}
 {"id":"reals.Theorems.log_deriv","misses":["Goal display, first","Declaration, first"]}
 {"id":"reals.Theorems.mean_value_inequality","misses":["Goal display, first","Declaration, first"]}
 {"id":"reals.Theorems.mul-pow","misses":["Goal display, first","Declaration, first"]}
-{"id":"reals.Theorems.net","misses":["ASCII conclusion, first","Goal display, first"]}
+{"id":"reals.Theorems.net","misses":["Goal display, first"]}
 {"id":"reals.Theorems.periodic","misses":[]}
 {"id":"reals.Theorems.pointwise_of_Covers","misses":[]}
 {"id":"reals.Theorems.pow-add","misses":["Goal display, first","Declaration, first"]}
@@ -2749,7 +2749,7 @@
 {"id":"reals.Theorems.rat_embedding","misses":[]}
 {"id":"reals.Theorems.rat_self","misses":["Goal display, first","Declaration, first"]}
 {"id":"reals.Theorems.sin-add","misses":["Goal display, first","Declaration, first"]}
-{"id":"reals.Theorems.some_bound_of_Uniform","misses":["ASCII conclusion, first","ASCII conclusion, top five","Goal display, first"]}
+{"id":"reals.Theorems.some_bound_of_Uniform","misses":["Goal display, first"]}
 {"id":"reals.Theorems.sqrt_deriv","misses":[]}
 {"id":"reals.Theorems.sqrt_lem","misses":[]}
 {"id":"reals.Theorems.sqrt_unique","misses":["Goal display, first","Declaration, first"]}
@@ -2798,7 +2798,7 @@
 {"id":"reals_classical.Theorems.HasDeriv-of_DerivAt","misses":["Goal display, first","Declaration, first"]}
 {"id":"reals_classical.Theorems.bolzano_weierstrass","misses":["Goal display, first","Declaration, first"]}
 {"id":"reals_classical.Theorems.cauchy","misses":[]}
-{"id":"reals_classical.Theorems.continuous_at_of_sequential","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"reals_classical.Theorems.continuous_at_of_sequential","misses":[]}
 {"id":"reals_classical.Theorems.evt","misses":["Goal display, first","Declaration, first"]}
 {"id":"reals_classical.Theorems.fundamental","misses":["Goal display, first","Declaration, first"]}
 {"id":"reals_classical.Theorems.fundamental_partial","misses":["Goal display, first","Declaration, first"]}
@@ -3217,7 +3217,7 @@
 {"id":"std.Bool.not-or_self","misses":[]}
 {"id":"std.Bool.or-and_distrib_left","misses":[]}
 {"id":"std.Bool.or-and_distrib_right","misses":[]}
-{"id":"std.Bool.or-eq-true_iff","misses":["ASCII conclusion, first"]}
+{"id":"std.Bool.or-eq-true_iff","misses":[]}
 {"id":"std.Bool.or-false","misses":[]}
 {"id":"std.Bool.or-not_self","misses":[]}
 {"id":"std.Bool.or-true","misses":[]}
@@ -3279,7 +3279,7 @@
 {"id":"std.Fin.cast_succ-zero","misses":[]}
 {"id":"std.Fin.eq_of_val-eq","misses":["Conclusion, top five","Fresh variables, top five","ASCII conclusion, top five","Goal display, first","Declaration, first"]}
 {"id":"std.Fin.exists_Fin-one","misses":[]}
-{"id":"std.Fin.exists_Fin-two","misses":["ASCII conclusion, first"]}
+{"id":"std.Fin.exists_Fin-two","misses":[]}
 {"id":"std.Fin.ext","misses":["Conclusion, top five","Fresh variables, top five","ASCII conclusion, top five","Goal display, first"]}
 {"id":"std.Fin.ext_iff","misses":[]}
 {"id":"std.Fin.forall_Fin-one","misses":[]}
@@ -3431,7 +3431,7 @@
 {"id":"std.List.Base.filter-Sublistᴰ","misses":[]}
 {"id":"std.List.Base.filter-sublist","misses":[]}
 {"id":"std.List.Base.get_elem-mem","misses":[]}
-{"id":"std.List.Base.mem-append","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"std.List.Base.mem-append","misses":[]}
 {"id":"std.List.Base.mem-append_left","misses":[]}
 {"id":"std.List.Base.mem-cast","misses":[]}
 {"id":"std.List.Base.mem-filter_of_mem'","misses":[]}
@@ -3573,11 +3573,11 @@
 {"id":"std.List.Membership.Pairwise-prop","misses":[]}
 {"id":"std.List.Membership.append_of_mem","misses":[]}
 {"id":"std.List.Membership.dec_mem","misses":[]}
-{"id":"std.List.Membership.eq-or-mem_of_mem-cons","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"std.List.Membership.eq-or-mem_of_mem-cons","misses":[]}
 {"id":"std.List.Membership.insert_of_mem","misses":[]}
 {"id":"std.List.Membership.insert_of_not-mem","misses":[]}
 {"id":"std.List.Membership.mem-append_right","misses":[]}
-{"id":"std.List.Membership.mem-cons","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"std.List.Membership.mem-cons","misses":[]}
 {"id":"std.List.Membership.mem-cons_of_mem","misses":[]}
 {"id":"std.List.Membership.mem-cons_self","misses":[]}
 {"id":"std.List.Membership.not-mem-nil","misses":["Conclusion, first","Fresh variables, first","ASCII conclusion, first","ASCII conclusion, top five"]}
@@ -3670,7 +3670,7 @@
 {"id":"std.List.concat-eq-append","misses":[]}
 {"id":"std.List.concat-ne-nil","misses":[]}
 {"id":"std.List.concat-ne-nil'","misses":[]}
-{"id":"std.List.cons-Lex-cons_iff","misses":["ASCII conclusion, first"]}
+{"id":"std.List.cons-Lex-cons_iff","misses":[]}
 {"id":"std.List.cons-ne-nil","misses":["Conclusion, first","Conclusion, top five","Fresh variables, first","Fresh variables, top five","ASCII conclusion, first","ASCII conclusion, top five"]}
 {"id":"std.List.cons-perm_iff_perm-erase","misses":[]}
 {"id":"std.List.cons-sublist-cons","misses":[]}
@@ -3728,7 +3728,7 @@
 {"id":"std.List.erase-cons-tail","misses":[]}
 {"id":"std.List.erase_idx-sublist","misses":[]}
 {"id":"std.List.erase_of_not-mem","misses":[]}
-{"id":"std.List.exists_mem-cons","misses":["ASCII conclusion, first"]}
+{"id":"std.List.exists_mem-cons","misses":[]}
 {"id":"std.List.exists_mem_of_count_p_pos","misses":[]}
 {"id":"std.List.exists_of_mem-pmap","misses":[]}
 {"id":"std.List.ext_get","misses":["Conclusion, top five","Fresh variables, top five","ASCII conclusion, top five"]}
@@ -3844,7 +3844,7 @@
 {"id":"std.List.mem-inter_iff","misses":[]}
 {"id":"std.List.mem-map","misses":[]}
 {"id":"std.List.mem-of_fn","misses":[]}
-{"id":"std.List.mem-or-eq_of_mem-set","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"std.List.mem-or-eq_of_mem-set","misses":[]}
 {"id":"std.List.mem-pmap_of_mem","misses":[]}
 {"id":"std.List.mem-range","misses":[]}
 {"id":"std.List.mem-range'_1","misses":[]}
@@ -3919,7 +3919,7 @@
 {"id":"std.List.sublist-append_right","misses":[]}
 {"id":"std.List.sublist-insert","misses":[]}
 {"id":"std.List.sublist-nil","misses":[]}
-{"id":"std.List.sublist-or-mem_of_sublist","misses":["ASCII conclusion, first"]}
+{"id":"std.List.sublist-or-mem_of_sublist","misses":[]}
 {"id":"std.List.sublist_of_cons-sublist","misses":[]}
 {"id":"std.List.suffix-append","misses":[]}
 {"id":"std.List.suffix-cons","misses":[]}
@@ -3937,27 +3937,27 @@
 {"id":"std.List.take_d-zero","misses":[]}
 {"id":"std.List.val-Injective","misses":["Conclusion, top five","Fresh variables, top five","ASCII conclusion, top five"]}
 {"id":"std.Logic.Dec-prop","misses":[]}
-{"id":"std.Logic.Dec.em","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"std.Logic.Dec.em","misses":[]}
 {"id":"std.Logic.Dec.not","misses":[]}
 {"id":"std.Logic.Dec.not-not","misses":[]}
-{"id":"std.Logic.Dec.or","misses":["ASCII conclusion, first"]}
-{"id":"std.Logic.Dec.or_iff_not_imp_left","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"std.Logic.Dec.or_iff_not_imp_right","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"std.Logic.Dec.or","misses":[]}
+{"id":"std.Logic.Dec.or_iff_not_imp_left","misses":[]}
+{"id":"std.Logic.Dec.or_iff_not_imp_right","misses":[]}
 {"id":"std.Logic.Empty-prop","misses":[]}
 {"id":"std.Logic.Iff.and","misses":[]}
 {"id":"std.Logic.Iff.dec","misses":[]}
 {"id":"std.Logic.Iff.not","misses":[]}
-{"id":"std.Logic.Iff.or","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"std.Logic.Iff.or","misses":[]}
 {"id":"std.Logic.Iff.rfl","misses":[]}
 {"id":"std.Logic.Iff.symm","misses":[]}
 {"id":"std.Logic.Iff.trans","misses":[]}
 {"id":"std.Logic.Iff.trunc","misses":[]}
 {"id":"std.Logic.Lift-prop","misses":[]}
 {"id":"std.Logic.Ne-symm","misses":[]}
-{"id":"std.Logic.Or.imp","misses":["Fresh variables, first","Fresh variables, top five","ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"std.Logic.Or.inl","misses":["Fresh variables, first","Fresh variables, top five","ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"std.Logic.Or.inr","misses":["Fresh variables, first","Fresh variables, top five","ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"std.Logic.Or.symm","misses":["Fresh variables, first","Fresh variables, top five","ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"std.Logic.Or.imp","misses":["Fresh variables, first","Fresh variables, top five"]}
+{"id":"std.Logic.Or.inl","misses":["Fresh variables, first","Fresh variables, top five"]}
+{"id":"std.Logic.Or.inr","misses":["Fresh variables, first","Fresh variables, top five"]}
+{"id":"std.Logic.Or.symm","misses":["Fresh variables, first","Fresh variables, top five"]}
 {"id":"std.Logic.and-true","misses":[]}
 {"id":"std.Logic.apply_dite","misses":[]}
 {"id":"std.Logic.apply_ite","misses":[]}
@@ -3969,15 +3969,15 @@
 {"id":"std.Logic.if_pos","misses":[]}
 {"id":"std.Logic.implies_true","misses":[]}
 {"id":"std.Logic.ne_comm","misses":[]}
-{"id":"std.Logic.not-or","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"std.Logic.or_comm","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"std.Logic.or_iff_left_of_imp","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
-{"id":"std.Logic.or_iff_right_of_imp","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"std.Logic.not-or","misses":[]}
+{"id":"std.Logic.or_comm","misses":[]}
+{"id":"std.Logic.or_iff_left_of_imp","misses":[]}
+{"id":"std.Logic.or_iff_right_of_imp","misses":[]}
 {"id":"std.Logic.true-and","misses":[]}
 {"id":"std.Logic.true_implies","misses":[]}
 {"id":"std.Logic.↔_prop","misses":[]}
 {"id":"std.Logic.∥∥₁_prop","misses":[]}
-{"id":"std.Logic.∨₁_prop","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"std.Logic.∨₁_prop","misses":[]}
 {"id":"std.M.Indexed.M-prop","misses":[]}
 {"id":"std.M.Indexed.apo-hold","misses":[]}
 {"id":"std.M.Indexed.apo_unique","misses":[]}
@@ -4031,7 +4031,7 @@
 {"id":"std.Nat.add-mul-div_right","misses":["Goal display, first","Declaration, first"]}
 {"id":"std.Nat.add-mul-mod_self_left","misses":["Goal display, first","Declaration, first"]}
 {"id":"std.Nat.add-mul-mod_self_right","misses":["Goal display, first","Declaration, first"]}
-{"id":"std.Nat.add-pos_iff","misses":["ASCII conclusion, first","ASCII conclusion, top five","Goal display, first","Declaration, first"]}
+{"id":"std.Nat.add-pos_iff","misses":["Goal display, first","Declaration, first"]}
 {"id":"std.Nat.add-sub_assoc","misses":["Goal display, first","Declaration, first"]}
 {"id":"std.Nat.add-sub_cancel","misses":["Goal display, first","Declaration, first"]}
 {"id":"std.Nat.add-sub_cancel_left","misses":["Goal display, first","Declaration, first"]}
@@ -4116,7 +4116,7 @@
 {"id":"std.Nat.le_prop_refl","misses":["Goal display, first","Declaration, first"]}
 {"id":"std.Nat.le_refl","misses":["Goal display, first","Declaration, first"]}
 {"id":"std.Nat.le_step","misses":["Goal display, first","Declaration, first"]}
-{"id":"std.Nat.le_total","misses":["ASCII conclusion, first","ASCII conclusion, top five","Goal display, first","Declaration, first"]}
+{"id":"std.Nat.le_total","misses":["Goal display, first","Declaration, first"]}
 {"id":"std.Nat.le_trans","misses":["Conclusion, first","Conclusion, top five","Fresh variables, first","Fresh variables, top five","ASCII conclusion, first","ASCII conclusion, top five","Goal display, first","Declaration, first"]}
 {"id":"std.Nat.lt-div-mul-add","misses":["Goal display, first","Declaration, first"]}
 {"id":"std.Nat.lt-mul-div-succ","misses":["Goal display, first","Declaration, first"]}
@@ -4177,7 +4177,7 @@
 {"id":"std.Nat.mul-dvd-mul","misses":["Goal display, first"]}
 {"id":"std.Nat.mul-dvd-mul_left","misses":["Goal display, first"]}
 {"id":"std.Nat.mul-dvd-mul_right","misses":["Goal display, first"]}
-{"id":"std.Nat.mul-eq-zero","misses":["ASCII conclusion, first","ASCII conclusion, top five","Goal display, first","Declaration, first"]}
+{"id":"std.Nat.mul-eq-zero","misses":["Goal display, first","Declaration, first"]}
 {"id":"std.Nat.mul-le-mul","misses":["Goal display, first","Declaration, first"]}
 {"id":"std.Nat.mul-le-mul_left","misses":["Goal display, first","Declaration, first"]}
 {"id":"std.Nat.mul-le-mul_right","misses":["Goal display, first","Declaration, first"]}
@@ -4681,7 +4681,7 @@
 {"id":"tactic.true_ne_false","misses":["Conclusion, first","Conclusion, top five","Fresh variables, first","Fresh variables, top five","ASCII conclusion, first","ASCII conclusion, top five"]}
 {"id":"tactic.true_ne_false, goal 08e5d04f76a3","misses":[]}
 {"id":"tactic.was_equal","misses":["Conclusion, top five","Fresh variables, top five","ASCII conclusion, top five","Goal display, first","Declaration, first"]}
-{"id":"tactic.win_lt","misses":["ASCII conclusion, first","ASCII conclusion, top five"]}
+{"id":"tactic.win_lt","misses":[]}
 {"id":"tactic.win_lt, goal bc0738289491","misses":[]}
 {"id":"tactic.zero-mod","misses":["Conclusion, first","Fresh variables, first","ASCII conclusion, first"]}
 {"id":"tactic.zero-mod, goal 819986374ac7","misses":[]}

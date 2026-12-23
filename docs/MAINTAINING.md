@@ -443,7 +443,7 @@ both tables. Review and commit the changes before running CI again.
 | CLI text, JSON and MCP agree for find and show by id | 11477 | 11477 | `npm run pack-test` |
 | Printed directions work for every answer kind | 38 | 38 | `npm run pack-test` |
 | Commands from README, USING and the skill (sample of 23) | 23 | 23 | `npm run pack-test` |
-| Ids, names, commands, flags, exits and fields are compatible (public.json, no published baseline) | 634 | 634 | `npx tsx scripts/release/ci.mts` |
+| Ids, names, commands, flags, exits and fields are compatible (public.json, no published baseline) | 635 | 635 | `npx tsx scripts/release/ci.mts` |
 | Installed archive matches the release candidate | 1 | 1 | `npm run pack-test` |
 | Release commands pass only the tested archive to npm | 2 | 2 | `npm test` |
 
@@ -577,7 +577,7 @@ and three arithmetic goals with _, ? and ?0.
 | Replay, exact goal selected | 212/229 | 222/229 |  |
 | Conclusion | 4106/4328 | 4028/4328 | 1694 |
 | Fresh variables | 4148/4328 | 4049/4328 | 1694 |
-| ASCII conclusion | 3956/4328 | 3910/4328 | 1694 |
+| ASCII conclusion | 4082/4328 | 4012/4328 | 1694 |
 | Goal display | 3905/4328 | 4325/4328 |  |
 | Declaration | 4015/4328 | 4328/4328 |  |
 
