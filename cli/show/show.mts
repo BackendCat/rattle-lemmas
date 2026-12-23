@@ -151,9 +151,15 @@ function projectFor(base: Project, needs: Needs, library: string): Project {
 }
 
 function setupSteps({ library, specs }: Needs): string[] {
-  const clone = `git clone --depth 1 --revision ${RELEASE.rattleCommit} --no-tags ${RATTLE_URL} rattle`;
-  if (!library && !specs) return [clone];
-  return [`npm install rattle-lemmas@${RELEASE.version}`, clone, followUp('setup', 'rattle')];
+  // `git clone --revision` would be shorter, but needs Git 2.49.
+  const checkout = [
+    'git init -q rattle',
+    `git -C rattle fetch --depth 1 --no-tags ${RATTLE_URL} ${RELEASE.rattleCommit}`,
+    'git -C rattle checkout -q FETCH_HEAD',
+  ].join(' && ');
+
+  if (!library && !specs) return [checkout];
+  return [`npm install rattle-lemmas@${RELEASE.version}`, checkout, followUp('setup', 'rattle')];
 }
 
 function needsStdTypes({ imports = [] }: Lemma): boolean {

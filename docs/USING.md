@@ -155,7 +155,7 @@ Pass the exact id to `show`.
 To follow the answer:
 
 1. Run the steps from the directory that contains `antt-project.json`. Paths are
-   relative to it. Skip the clone if you already have that revision at
+   relative to it. Skip the `git` step if you already have that revision at
    `rattle/`. For another location, change the paths and the argument to
    `setup`.
 2. For a fresh project, use the printed name and save one of the files shown.
@@ -250,11 +250,11 @@ applicable [MIT notices](MIT-notices.txt).
 
 ### Use the package
 
-Start in the project root. With Git supporting `clone --revision`, run
+Start in the project root and run
 
 ```sh
 npm install rattle-lemmas@0.1.1
-git clone --depth 1 --revision "$(node -p "require('node:fs').readFileSync(require.resolve('rattle-lemmas/package.json').replace(/package.json$/, 'UPSTREAM'), 'utf8').trim()")" --no-tags https://github.com/anthropics/rattle.git rattle
+git init -q rattle && git -C rattle fetch --depth 1 --no-tags https://github.com/anthropics/rattle.git "$(node -p "require('node:fs').readFileSync(require.resolve('rattle-lemmas/package.json').replace(/package.json$/, 'UPSTREAM'), 'utf8').trim()")" && git -C rattle checkout -q FETCH_HEAD
 npx rattle-lemmas setup rattle
 ```
 

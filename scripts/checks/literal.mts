@@ -62,7 +62,7 @@ interface Consumer {
 
 /**
  * Provide only the prerequisites and local mirrors of the two transports.
- * npm can install the unpublished version, and git clones the actual pin.
+ * npm can install the unpublished version, and git fetches the actual pin.
  */
 export async function literalConsumers(
   installedProject: string,
@@ -261,7 +261,7 @@ async function follow(
 async function followGuide(cwd: string, run: Run, shown: string) {
   const steps = capture(
     shown,
-    /\n\n((?:npm install .*?\n)?git clone .+?(?:\nnpx .+)?)\nMerge into /,
+    /\n\n((?:npm install .*?\n)?git init .+?(?:\nnpx .+)?)\nMerge into /,
     1,
   );
   for (const command of steps.split('\n')) {
