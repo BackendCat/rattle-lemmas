@@ -172,12 +172,14 @@ async function followAll(consumer: Consumer, kinds: Map<string, string>) {
   const recoveries = CASES.filter(([, , status]) => status);
   const misses = 1;
   const total = pending.size + recoveries.length + misses + WORKSPACE_IDS.length;
-  let passed = 0;
 
+  let passed = 0;
   for (const [query, expected, status] of CASES) {
     const id = await inProject(consumer, (cwd, run) => follow(cwd, run, query, expected, status));
     // A recovery counts for itself, so the kind that it leads to stays pending.
-    if (status || pending.delete(kinds.get(id) ?? '')) passed++;
+    if (status || pending.delete(kinds.get(id) ?? '')) {
+      passed++;
+    }
     console.log('Followed printed directions:', query);
   }
   await inProject(consumer, (_, run) => followMiss(run));
@@ -213,7 +215,9 @@ async function followHoisted(cwd: string, run: Run, id: string) {
   const hoisted = /"\.\.\/node_modules\/rattle-lemmas[/"]/;
   const checkedRun: Run = async (command, status) => {
     const output = await run(command, status);
-    if (command.endsWith(' setup rattle')) assert.match(output, hoisted);
+    if (command.endsWith(' setup rattle')) {
+      assert.match(output, hoisted);
+    }
     return output;
   };
   assert.equal(await follow(cwd, checkedRun, shell('find', '--', id), hoisted), id);
@@ -245,7 +249,9 @@ async function follow(
     return id;
   }
 
-  if (found.includes('Needs module parameters')) assert.doesNotMatch(found, /^mod /m);
+  if (found.includes('Needs module parameters')) {
+    assert.doesNotMatch(found, /^mod /m);
+  }
   assert.equal(capture(found, /antt check.*$/m), 'antt check src');
   await followGuide(cwd, run, shown);
   return id;
@@ -258,7 +264,9 @@ async function followGuide(cwd: string, run: Run, shown: string) {
     /\n\n((?:npm install .*?\n)?git clone .+?(?:\nnpx .+)?)\nMerge into /,
     1,
   );
-  for (const command of steps.split('\n')) await run(command);
+  for (const command of steps.split('\n')) {
+    await run(command);
+  }
 
   const merge = shown.match(/^Merge into (\S+)\n(\{[\s\S]*?^\})/m);
   assert.ok(merge, shown);

@@ -76,6 +76,7 @@ export function pastedGoals(): Measurement[] {
       const query = plan(text);
       const isTooLong = Boolean(searchError(text));
       const answers = isTooLong ? [] : search(query).results.map((hit) => hit.id);
+
       const conclusionOwners = owners.get(conclusion) ?? new Set([id]);
       const sharers = isBareConclusion ? conclusionOwners : new Set([id]);
       const lemmaQuery = { id, sharers, answers };
@@ -135,6 +136,7 @@ function splitArrows(statement: string): string[] {
       start = i + 1;
     }
   }
+
   return [...parts, statement.slice(start).trim()];
 }
 
@@ -161,6 +163,7 @@ function hypotheses(part: string, index: number): string[] {
     groups.push(isTyped ? group : `${group} : Level`);
     if (i === part.length - 1) return groups;
   }
+
   return [`hyp${index} : ${part}`];
 }
 
@@ -171,7 +174,9 @@ function hypotheses(part: string, index: number): string[] {
 function numberVariables(fresh: string): string {
   const numbers = new Map<string, number>();
   return fresh.replace(/fresh\d+/g, (name) => {
-    if (!numbers.has(name)) numbers.set(name, numbers.size);
+    if (!numbers.has(name)) {
+      numbers.set(name, numbers.size);
+    }
     return `$${numbers.get(name)}`;
   });
 }

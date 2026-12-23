@@ -59,8 +59,12 @@ export async function checkParity(directory: string, client: Client) {
   );
   const cards = readIndex();
   const installed = { cli: await batchCli(dist), client };
-  for (const query of USES_QUERIES) await checkUses(installed, query);
-  for (const goal of CROWDED_GOALS) await checkCrowded(installed, goal);
+  for (const query of USES_QUERIES) {
+    await checkUses(installed, query);
+  }
+  for (const goal of CROWDED_GOALS) {
+    await checkCrowded(installed, goal);
+  }
 
   const guides = new Map<string, Guide>();
   const kinds = new Map<string, string>();
@@ -90,7 +94,9 @@ async function batchCli(dist: string): Promise<Installed['cli']> {
   const hooks = registerHooks({
     resolve(specifier, context, next) {
       const names = factories.get(specifier);
-      if (!context.parentURL?.startsWith(commands) || !names) return next(specifier, context);
+      if (!context.parentURL?.startsWith(commands) || !names) {
+        return next(specifier, context);
+      }
 
       const url = JSON.stringify(new URL(specifier, cli).href);
       const code = [
@@ -134,7 +140,9 @@ async function checkUses(installed: Installed, query: string) {
   assert.ok(reply.results.length, query);
   const notice = text.split('\n').find((line) => line.startsWith('None of these'));
   assert.equal(notice, reply.message, query);
-  for (const result of reply.results) checkResultText(text, result);
+  for (const result of reply.results) {
+    checkResultText(text, result);
+  }
 }
 
 async function checkCrowded(installed: Installed, goal: string) {
@@ -147,7 +155,9 @@ async function checkCrowded(installed: Installed, goal: string) {
 
   assert.ok(reply.equalMatchesNotShown, goal);
   expectText(text, `Not shown: ${reply.equalMatchesNotShown} more`, goal);
-  for (const result of reply.results) checkResultText(text, result);
+  for (const result of reply.results) {
+    checkResultText(text, result);
+  }
 }
 
 async function checkShow(installed: Installed, id: string): Promise<Guide> {
@@ -176,12 +186,16 @@ async function checkFind(installed: Installed, id: string, guide: Guide) {
 
   const [first] = reply.results;
   assert.equal(first.evidence?.id ?? first.id, id);
-  for (const field of SHARED_FIELDS) assert.deepEqual(first[field], guide[field], `${id} ${field}`);
+  for (const field of SHARED_FIELDS) {
+    assert.deepEqual(first[field], guide[field], `${id} ${field}`);
+  }
   assert.equal(reply.readAs, QueryMode.NAME, id);
 
   assert.ok(text.startsWith('Read as a lemma name.'), id);
   assert.equal(text.includes('Not shown: '), reply.equalMatchesNotShown !== undefined, id);
-  for (const result of reply.results) checkResultText(text, result);
+  for (const result of reply.results) {
+    checkResultText(text, result);
+  }
   const next = first.related ?? first.instead?.id ?? id;
   expectText(text, followUp(Command.SHOW, '--', next), id);
 }
@@ -209,16 +223,24 @@ function checkResultText(text: string, result: SearchResult) {
   const { id, instead, moduleParameters } = result;
   checkSharedText(text, result);
   // Find points to a replacement tactic. Only show prints its dependencies.
-  if (!(instead && isTacticId(instead.id))) checkImportText(text, result);
-  if (moduleParameters) expectText(text, `Needs module parameters ${moduleParameters}`, id);
+  if (!(instead && isTacticId(instead.id))) {
+    checkImportText(text, result);
+  }
+  if (moduleParameters) {
+    expectText(text, `Needs module parameters ${moduleParameters}`, id);
+  }
 }
 
 function checkGuideText(text: string, guide: Guide) {
   const { id, kind, statement, evidence, steps, sources } = guide;
   checkSharedText(text, guide);
   checkImportText(text, guide);
-  if (guide.importFile) expectText(text, guide.importFile, id);
-  if (guide.requires) expectText(text, guide.requires, id);
+  if (guide.importFile) {
+    expectText(text, guide.importFile, id);
+  }
+  if (guide.requires) {
+    expectText(text, guide.requires, id);
+  }
   if (steps.length > 0) {
     expectText(text, steps.join('\n'), id);
     const settings = text.match(/^Merge into antt-project.json\n(\{[\s\S]*?^\})/m);
@@ -226,11 +248,15 @@ function checkGuideText(text: string, guide: Guide) {
     assert.deepEqual(JSON.parse(settings[1]), guide.project, id);
   }
 
-  if (sources.length > 0) expectText(text, sourceLink(sources[0]), id);
+  if (sources.length > 0) {
+    expectText(text, sourceLink(sources[0]), id);
+  }
   if (evidence?.sources.length) {
     expectText(text, `Witness ${sourceLink(evidence.sources[0])}`, id);
   }
-  if (guide.related) expectText(text, followUp(Command.SHOW, '--', guide.related), id);
+  if (guide.related) {
+    expectText(text, followUp(Command.SHOW, '--', guide.related), id);
+  }
   if (evidence && !evidence.application && evidence.statement !== statement) {
     expectText(text, evidence.statement ?? 'See the witness source.', id);
   }
@@ -251,21 +277,33 @@ function checkSharedText(text: string, lemma: Guide | SearchResult) {
   if (kind !== Kind.TACTIC || examples.length === 0) {
     expectText(text, statement ?? 'See the source for the statement.', id);
   }
-  if (notice) expectText(text, notice, id);
+  if (notice) {
+    expectText(text, notice, id);
+  }
   if (instead) {
     expectText(text, `Use ${instead.id} instead.`, id);
-    if (instead.statement) expectText(text, instead.statement, id);
+    if (instead.statement) {
+      expectText(text, instead.statement, id);
+    }
   }
   if (evidence) {
     expectText(text, `Evidence from ${evidence.id}`, id);
-    if (evidence.warning) expectText(text, evidence.warning, id);
-    if (evidence.application) expectText(text, evidence.application, id);
+    if (evidence.warning) {
+      expectText(text, evidence.warning, id);
+    }
+    if (evidence.application) {
+      expectText(text, evidence.application, id);
+    }
   }
-  for (const example of examples) expectText(text, example, id);
+  for (const example of examples) {
+    expectText(text, example, id);
+  }
 }
 
 function checkImportText(text: string, { id, imports, instead }: Guide | SearchResult) {
-  for (const line of instead?.imports ?? imports) expectText(text, line, id);
+  for (const line of instead?.imports ?? imports) {
+    expectText(text, line, id);
+  }
 }
 
 function expectText(text: string, expected: string, id: string) {

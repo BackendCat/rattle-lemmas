@@ -108,7 +108,9 @@ export function auditPublished(inventory: Inventory, families: Family[]): Upstre
   for (const family of families) {
     if (family.kind !== Kind.RATTLE) continue;
     const target = targets.get(family.declaration);
-    if (target?.moduleParameters) probes.set({ ...target, id: family.id }, probes.get(target)!);
+    if (target?.moduleParameters) {
+      probes.set({ ...target, id: family.id }, probes.get(target)!);
+    }
   }
 
   const { checked, failed } = checkProbes(inventory, probes);
@@ -119,6 +121,7 @@ export function auditPublished(inventory: Inventory, families: Family[]): Upstre
       note: `${PRIVATE_SUPPORT.size} checked in defining scope`,
     });
   }
+
   return failed;
 }
 
@@ -193,10 +196,14 @@ function missingModules({ modules }: Report, start: string): string[] {
     const module = byName.get(name);
     for (const { errors } of module?.declaration_reports ?? []) {
       for (const { import_refused: refused } of errors) {
-        if (refused) missing.add(`${refused.module}.${refused.name}`);
+        if (refused) {
+          missing.add(`${refused.module}.${refused.name}`);
+        }
       }
     }
-    for (const next of module?.leads_to ?? []) reached.add(next);
+    for (const next of module?.leads_to ?? []) {
+      reached.add(next);
+    }
   }
   if (missing.size === 0) throw new Error(`Review the refused import in ${start}`);
   return [...missing].sort();
@@ -272,10 +279,15 @@ function checkInPlace(directory: string, { projects, sections }: Inventory, card
 /** The copy of the file that declares a card. Copies its whole project on first use. */
 function copiedFile(card: Upstream, directory: string, projects: Project[]): string {
   const project = projectOf(card, projects);
-  if (!project) return join(directory, 'Rattle/src', card.path.slice('rattle/library/'.length));
+  if (!project) {
+    return join(directory, 'Rattle/src', card.path.slice('rattle/library/'.length));
+  }
 
   const copy = join(directory, project.name);
-  if (!existsSync(copy)) copyProject(project, copy);
+  if (!existsSync(copy)) {
+    copyProject(project, copy);
+  }
+
   return join(copy, card.path.slice(sourceRoot(project).length));
 }
 
@@ -291,7 +303,9 @@ function copyProject(project: Project, copy: string) {
 
   const mounts: Record<string, string> = {};
   for (const [name, path] of Object.entries(project.mounts ?? {})) {
-    if (name !== project.name) mounts[name] = join(CHECKOUT, path);
+    if (name !== project.name) {
+      mounts[name] = join(CHECKOUT, path);
+    }
   }
   writeFileSync(join(copy, 'antt-project.json'), JSON.stringify({ ...project, mounts }));
 }
@@ -361,7 +375,9 @@ function brokenModules({ modules }: Report): Set<string> {
   while (true) {
     const affected = modules.filter(isAffected);
     if (affected.length === 0) return broken;
-    for (const { name } of affected) broken.add(name);
+    for (const { name } of affected) {
+      broken.add(name);
+    }
   }
 }
 
@@ -382,8 +398,11 @@ function failedCards(
     if (module.rests_on?.some((axiom) => !allowed.includes(axiom))) {
       throw new Error(`Unexpected assumption for ${card.id}: ${module.rests_on.join(', ')}`);
     }
-    if (broken.has(name) || !report.declared[name]?.includes(PROBE)) failed.push(card);
+    if (broken.has(name) || !report.declared[name]?.includes(PROBE)) {
+      failed.push(card);
+    }
   }
+
   return failed;
 }
 
@@ -391,7 +410,9 @@ function failedCards(
 export function auditInstalled(directory: string, guides: Map<string, Guide>) {
   const inventory = indexUpstream();
   for (const card of inventory.cards) {
-    if (card.kind === Kind.RATTLE) checkShown(card, guideFor(card, guides));
+    if (card.kind === Kind.RATTLE) {
+      checkShown(card, guideFor(card, guides));
+    }
   }
 
   const cards = readIndex();
@@ -413,12 +434,18 @@ export function auditInstalled(directory: string, guides: Map<string, Guide>) {
     const guide = guideFor(card, guides);
     const settings = JSON.stringify({ ...guide.project, name: 'Audit' });
     const printed = snippets(resolve(card), guide);
-    for (const { kind } of printed) totals[kind]++;
+    for (const { kind } of printed) {
+      totals[kind]++;
+    }
     snippetsBySettings.set(settings, [...(snippetsBySettings.get(settings) ?? []), ...printed]);
   }
   for (const [settings, group] of snippetsBySettings) {
-    if (group.length > 0) auditProject(directory, settings, group);
-    for (const { kind } of group) passed[kind]++;
+    if (group.length > 0) {
+      auditProject(directory, settings, group);
+    }
+    for (const { kind } of group) {
+      passed[kind]++;
+    }
   }
 
   for (const kind of Object.values(SnippetKind)) {
@@ -471,7 +498,9 @@ function auditProject(directory: string, settings: string, group: Snippet[]) {
 
   const checked = new Set(report.modules.map((module) => module.name));
   for (const [module, snippet] of snippetOf) {
-    if (!checked.has(module)) throw new Error(`Unchecked import or example ${snippet.id}`);
+    if (!checked.has(module)) {
+      throw new Error(`Unchecked import or example ${snippet.id}`);
+    }
     checkDeclaration(snippet, report.declared[module]);
   }
 }

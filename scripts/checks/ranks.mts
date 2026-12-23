@@ -93,8 +93,12 @@ export function recordMisses(measurements: readonly Measurement[]): MissRecord[]
   for (const { label, outcomes } of measurements) {
     for (const { id, isFirst, isInFive } of outcomes) {
       const misses = missesById.get(id) ?? [];
-      if (!isFirst) misses.push(`${label}, first`);
-      if (!isInFive) misses.push(`${label}, top five`);
+      if (!isFirst) {
+        misses.push(`${label}, first`);
+      }
+      if (!isInFive) {
+        misses.push(`${label}, top five`);
+      }
       missesById.set(id, misses);
     }
   }

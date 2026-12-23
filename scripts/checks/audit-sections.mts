@@ -49,12 +49,16 @@ try {
   copySources(directories);
 
   const probes = [...parameterized].filter((card) => !card.moduleParameters);
-  for (const card of probes) appendProbe(card);
+  for (const card of probes) {
+    appendProbe(card);
+  }
 
   const admitted = new Set<string>();
   for (const directory of [...directories, SPECS]) {
     const { report } = runReport(join(scratch, directory), '--declared');
-    for (const name of admittedProbes(report)) admitted.add(name);
+    for (const name of admittedProbes(report)) {
+      admitted.add(name);
+    }
   }
 
   const missing = probes.filter((card) => !admitted.has(`${card.module}.${PROBE}${card.line}`));

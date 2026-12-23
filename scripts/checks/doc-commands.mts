@@ -36,6 +36,7 @@ export async function checkDocs(cwd: string, env: Record<string, string>, run: R
 
   const examples = guides.flatMap(commands);
   const requests = guides.flatMap(mcpRequests);
+
   let requested = 0;
   let passed = 0;
   let id = '';
@@ -60,6 +61,7 @@ export async function checkDocs(cwd: string, env: Record<string, string>, run: R
     }
     passed++;
   }
+
   assert.ok(examples.length > 0 && passed === examples.length);
   assert.equal(requested, requests.length);
 
@@ -128,8 +130,12 @@ function mcpRequests(markdown: string): McpRequest[] {
 export function requireFit({ readAs, results, message }: SearchReply, query: string) {
   const [first] = results;
   assert.ok(first && !message, `${query} ${message}`);
-  if (readAs === QueryMode.GOAL) assert.notEqual(first.match, MatchLabel.USES, query);
-  if (readAs === QueryMode.NAME) assert.ok(query.includes(` ${first.name}`), query);
+  if (readAs === QueryMode.GOAL) {
+    assert.notEqual(first.match, MatchLabel.USES, query);
+  }
+  if (readAs === QueryMode.NAME) {
+    assert.ok(query.includes(` ${first.name}`), query);
+  }
 }
 
 function firstId(output: string): string {
@@ -169,5 +175,6 @@ async function checkRequests(
   } finally {
     await client.close();
   }
+
   return answered;
 }

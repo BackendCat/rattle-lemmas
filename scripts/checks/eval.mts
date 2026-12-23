@@ -45,7 +45,9 @@ const baselineSubstitute = createSubstituteLookup(baseline);
 const families = readSnapshot().filter((family) => family.expected);
 if (families.length !== 123) throw new Error('Expected all 123 covered families');
 
-if (import.meta.main) evaluateAll();
+if (import.meta.main) {
+  evaluateAll();
+}
 
 export function evaluateAll(): Measurement[] {
   const holdout = secondOwners();
@@ -61,6 +63,7 @@ export function evaluateAll(): Measurement[] {
     families.filter((family) => family.statement === null),
   );
   listMisses(definitions);
+
   const unicode = evaluate('Second owner, Unicode', holdout);
   listMisses(unicode);
   const ascii = evaluate(
@@ -169,6 +172,7 @@ function evaluate(label: string, queries: Snapshot[]): Evaluation {
     const [first, five] = [rate(groupedRanks, 1), rate(groupedRanks, 5)];
     console.log(`After grouping examples by import, top 1 and top 5 ${first} ${five}`);
   }
+
   return { label, scores };
 }
 
@@ -283,6 +287,7 @@ function replay(): Measurement[] {
       `Top-${top} target card ${rate(cardRanks, top)} | exact goal ${rate(goalRanks, top)}`,
     );
   }
+
   return [
     measure('Replay of reviewed examples and promotions, supplying lemma', cardQueries),
     measure('Replay, exact goal selected', goalQueries),

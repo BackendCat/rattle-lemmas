@@ -75,6 +75,7 @@ function importSnippet(id: string, expected: string[], shown: string[], file?: s
   for (const line of expected) {
     assert.ok(/^from .+ use .+/.test(line) && lines.includes(line), `${id} missing ${line}`);
   }
+
   return [{ id, text, kind: SnippetKind.IMPORTS }];
 }
 
@@ -95,7 +96,9 @@ function applicationSnippet(
 function exampleName(recipe: Recipe): string {
   const imports = recipe.imports.join(' ').split(/[,\s]+/);
   let name = recipe.name;
-  while (imports.includes(name)) name += '-example';
+  while (imports.includes(name)) {
+    name += '-example';
+  }
   return name;
 }
 
