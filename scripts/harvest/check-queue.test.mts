@@ -6,10 +6,12 @@ import test, { type TestContext } from 'node:test';
 import { records, writeRecords } from '../../cli/catalog/jsonl.mts';
 import { ROOT } from '../../cli/paths.mts';
 import { expectOk, tempDir } from '../../cli/testing.mts';
+import { writeJson } from '../shared/json.mts';
 import { commitStaged } from './test-support.mts';
 
 const queue = 'data/queue.jsonl';
 const proofs = 'data/queue-proofs.jsonl';
+const witnesses = 'data/harvest-witnesses.json';
 
 function repository(t: TestContext) {
   const directory = tempDir(t, 'queue-');
@@ -152,6 +154,28 @@ test('the proof file can be introduced and extended without rewriting or shadowi
   for (const invalid of [original.replace('{', '{ '), '']) {
     write(proofs, invalid);
     assert.match(check().stderr, /Changed committed rows in data\/queue-proofs.jsonl/);
+  }
+});
+
+test('committed extra witnesses stay as they are, and new ones may follow them', (t) => {
+  const { cwd, commit, check, write } = repository(t);
+  const [first, second] = ['a', 'b'].map((digit) => ({ proof: digit.repeat(64) }));
+  writeJson(join(cwd, witnesses), [first]);
+  const base = commit(queue, proofs, witnesses);
+
+  writeJson(join(cwd, witnesses), [first, second]);
+  expectOk(check(base));
+
+  write(witnesses, '[]\n');
+  assert.match(check(base).stderr, /Changed committed rows in data\/harvest-witnesses.json/);
+
+  writeJson(join(cwd, witnesses), [second, first]);
+  commit(witnesses);
+  for (const revision of [base, undefined]) {
+    assert.match(
+      check(revision).stderr,
+      new RegExp(`Changed committed rows in data/harvest-witnesses.json relative to ${base}`),
+    );
   }
 });
 

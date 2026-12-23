@@ -1,6 +1,6 @@
 /**
- * Checks that the working tree only appends to the committed queue files, compared with
- * `HEAD` and with the base of the pull request or push.
+ * Checks that the working tree only appends to the committed queue files and extra witnesses,
+ * compared with `HEAD` and with the base of the pull request or push.
  *
  * Reads the base from `QUEUE_BASE`, or finds the fork point from the main branch. Writes
  * nothing. Exits with 1 and names the file when a committed row changed, an obsolete file is
@@ -14,8 +14,8 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../cli/paths.mts';
-import { addedRecords, git, LEGACY_PROOFS, LEGACY_QUEUE } from './append-only.mts';
-import { PROOFS_FILE, QUEUE_FILE, readQueue } from './review.mts';
+import { addedItems, addedRecords, git, LEGACY_PROOFS, LEGACY_QUEUE } from './append-only.mts';
+import { PROOFS_FILE, QUEUE_FILE, readQueue, WITNESSES_FILE } from './review.mts';
 
 const remoteMain = 'refs/remotes/origin/main';
 const localMain = 'refs/heads/main';
@@ -57,6 +57,7 @@ function checkAppended(revision: string) {
   const files = git('ls-tree', '--name-only', `${revision}^{commit}`, '--', 'data/').split('\n');
   checkFile(files, QUEUE_FILE, LEGACY_QUEUE, revision);
   checkFile(files, PROOFS_FILE, LEGACY_PROOFS, revision);
+  if (files.includes(WITNESSES_FILE)) addedItems(WITNESSES_FILE, revision);
 }
 
 function checkFile(committedFiles: string[], file: string, legacy: string, revision: string) {

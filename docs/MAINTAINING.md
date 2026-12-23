@@ -357,7 +357,8 @@ the primary source on each library card offline.
 
 Committed discoveries and proof digests are append-only. Each committed
 line of `data/queue.jsonl` and `data/queue-proofs.jsonl` must remain in
-place byte for byte. CI rejects duplicate fingerprints, including those
+place byte for byte, and so must each committed entry of
+`data/harvest-witnesses.json`. CI rejects duplicate fingerprints, including those
 in the appended lines. Each queue row must have one lowercase SHA-256
 digest per source, in order. Only rows without inline `proofs` may have
 a digest record in `queue-proofs.jsonl`, and each needs exactly one.

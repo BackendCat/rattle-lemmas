@@ -26,7 +26,7 @@ Script names are below `scripts/`. "Pin" is the Rattle revision in `UPSTREAM`.
 | `cards/` | One file per library lemma: statement, module, import, sources | `library/write-cards.mts`, `library/promote.mts` | No, except to move or delete the card of a renamed or removed lemma | No | No |
 | `queue.jsonl` | Families found by the harvest, in order of discovery. A row stays after it is answered | `harvest/collect.mts` | No | Yes, checked by `harvest/check-queue.mts` | No |
 | `queue-proofs.jsonl` | Proof hashes for the oldest queue rows. Newer rows carry their own | Nothing any more | No | Yes, checked by `harvest/check-queue.mts` | No |
-| `harvest-witnesses.json` | Proofs found later for families already in the queue | `harvest/collect.mts` | No | Yes, checked by `harvest/harvest-pr.mts` for weekly proposals only | No |
+| `harvest-witnesses.json` | Proofs found later for families already in the queue | `harvest/collect.mts` | No | Yes, checked by `harvest/check-queue.mts` | No |
 | `harvest-baseline.json` | Fingerprints reviewed before the queue existed | A person | No reason to | No | No |
 | `harvest-summary.json` | Counts of the last scan and of what became of each family | `harvest/numbers.mts --refresh` | No | No | No |
 | `review-retirements.json` | Families hidden from search because a complete scan found no proof of them any more | `harvest/collect.mts` | No | No, a family that returns is removed | Yes |

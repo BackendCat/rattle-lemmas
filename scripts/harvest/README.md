@@ -7,7 +7,7 @@ one owner proved, and records them in `data/`. A statement with its proofs is a
 - `collect.mts` is `npm run harvest`. Its header lists the flags.
 - `candidates.mts` decides what counts as a proof and as a family.
 - `check-queue.mts` is the first step of `npm run ci`. It fails when a committed
-  line of the queue changed.
+  line of the queue or an extra witness changed.
 - `numbers.mts` counts what became of every family. With `--refresh` it writes
   `data/harvest-summary.json`.
 
