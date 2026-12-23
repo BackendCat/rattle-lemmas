@@ -50,26 +50,57 @@ export const NormalForm = {
 } as const;
 export type NormalForm = (typeof NormalForm)[keyof typeof NormalForm];
 
+/** Replaces bound names with `$1`, `$2` and so on, in the order in which they are bound. */
+export function normalize(statement: string, form: NormalForm = NormalForm.FINGERPRINT): string[] {
+  const words = tokens(statement);
+  return form === NormalForm.SEARCH ? numberForSearch(words) : numberForFingerprint(words);
+}
+
+/** The variable for each name that is bound at some place of a statement. */
 type Scope = ReadonlyMap<string, string>;
 
-/** A pass over the words of a statement that numbers its variables. */
-interface Numbering {
-  readonly words: readonly string[];
-  readonly isSearch: boolean;
+/** Shares no loop with the search form, so that an improvement there cannot change a hash. */
+function numberForFingerprint(words: readonly string[]): string[] {
+  let scope: Scope = new Map();
+  let lastNumber = 0;
 
-  lastVariableNumber: number;
+  // The scopes to return to at the next closing brackets.
+  const outerScopes: Scope[] = [];
 
-  /** The variable for each name that is bound here. */
-  scope: Scope;
+  function bind(names: readonly string[]) {
+    const inner = new Map(scope);
+    for (const name of names) {
+      if (name === '_') continue;
+      lastNumber++;
+      inner.set(name, `$${lastNumber}`);
+    }
+    scope = inner;
+  }
 
-  /** The scopes to return to at the next closing brackets. */
-  readonly outerScopes: Scope[];
+  return words.map((word, position) => {
+    if (opens(word)) {
+      const startsPremise = position === 0 || words[position - 1] === ARROW;
+      bind(words.slice(position + 1, binderEnd(words, position, startsPremise)));
+      // The names of a binder group stay bound after its closing bracket.
+      outerScopes.push(scope);
+    } else if (closes(word)) {
+      scope = outerScopes.pop() ?? scope;
+    } else if (word === LAMBDA) {
+      bind(lambdaNames(words, position));
+    }
+    return withVariable(word, scope);
+  });
+}
 
-  /** Positions of braces that bind bare names, as in `λ {x} y → ...`. */
-  readonly bindingBraces: Set<number>;
-
-  /** Names bound by `let` whose `in` is still to come. */
-  readonly pendingLets: PendingLet[];
+/** The names between a lambda and its dot, or none when there is a bracket among them. */
+function lambdaNames(words: readonly string[], lambda: number): string[] {
+  const names: string[] = [];
+  for (const word of words.slice(lambda + 1)) {
+    if (opens(word) || closes(word) || word === LAMBDA) return [];
+    if (word.endsWith('.')) return [...names, word.slice(0, -1)];
+    names.push(word);
+  }
+  return [];
 }
 
 interface PendingLet {
@@ -77,82 +108,104 @@ interface PendingLet {
   readonly variable: string;
 }
 
-/** Replaces bound names with `$1`, `$2` and so on, in the order in which they are bound. */
-export function normalize(statement: string, form: NormalForm = NormalForm.FINGERPRINT): string[] {
-  const words = tokens(statement);
-  const numbering: Numbering = {
-    words,
-    isSearch: form === NormalForm.SEARCH,
-    lastVariableNumber: 0,
-    scope: new Map(),
-    outerScopes: [],
-    bindingBraces: new Set(),
-    pendingLets: [],
-  };
-  return words.map((_, position) => normalizeWord(numbering, position));
-}
+function numberForSearch(words: readonly string[]): string[] {
+  let scope: Scope = new Map();
+  let lastNumber = 0;
 
-function normalizeWord(numbering: Numbering, position: number): string {
-  const { words, isSearch, outerScopes } = numbering;
-  const word = words[position];
+  // The scopes to return to at the next closing brackets.
+  const outerScopes: Scope[] = [];
 
-  if (opens(word)) {
-    enterGroup(numbering, position);
-  } else if (closes(word) && outerScopes.length > 0) {
-    numbering.scope = outerScopes.pop() ?? numbering.scope;
-  } else if (isSearch && words[position - 1] === 'let') {
-    return declareLet(numbering, word);
-  } else if (isSearch && word === 'in') {
-    finishLet(numbering);
-  } else if (word === LAMBDA || (isSearch && word === FORALL)) {
-    bind(numbering, bareParameters(numbering, position));
+  // Positions of braces that bind bare names, as in `λ {x} y → ...`.
+  const bindingBraces = new Set<number>();
+
+  // Names bound by `let` whose `in` is still to come.
+  const pendingLets: PendingLet[] = [];
+
+  function nextVariable(): string {
+    lastNumber++;
+    return `$${lastNumber}`;
   }
 
-  return withVariable(word, numbering.scope);
-}
-
-/** Replaces a bound name and keeps what is projected from it, as in `$1.length`. */
-function withVariable(word: string, scope: Scope): string {
-  const [name, ...projections] = word.split('.');
-  const variable = scope.get(name);
-  return variable ? [variable, ...projections].join('.') : word;
-}
-
-function bind(numbering: Numbering, names: readonly string[]) {
-  const scope = new Map(numbering.scope);
-  for (const name of names) {
-    if (name !== '_') {
-      scope.set(name, nextVariable(numbering));
+  function bind(names: readonly string[]) {
+    const inner = new Map(scope);
+    for (const name of names) {
+      if (name !== '_') {
+        inner.set(name, nextVariable());
+      }
     }
-  }
-  numbering.scope = scope;
-}
-
-function nextVariable(numbering: Numbering): string {
-  numbering.lastVariableNumber++;
-  return `$${numbering.lastVariableNumber}`;
-}
-
-/** Whether a normalized word is a variable or a projection from one. */
-export function isVariable(word: string): boolean {
-  return word.startsWith('$');
-}
-
-/** The names of a binder group stay bound after its closing bracket. */
-function enterGroup(numbering: Numbering, start: number) {
-  const { words, isSearch, bindingBraces, outerScopes } = numbering;
-
-  const startsPremise = start === 0 || words[start - 1] === ARROW;
-  const bindsBareNames = startsPremise || bindingBraces.has(start);
-  const end = binderEnd(words, start, bindsBareNames);
-
-  // In `{x} {y}` the second brace binds like the first.
-  if (isSearch && end > start && words[end] === '}') {
-    bindingBraces.add(end + 1);
+    scope = inner;
   }
 
-  bind(numbering, words.slice(start + 1, end));
-  outerScopes.push(numbering.scope);
+  return words.map((word, position) => {
+    const previous = words[position - 1];
+
+    if (opens(word)) {
+      const startsPremise = position === 0 || previous === ARROW;
+      const end = binderEnd(words, position, startsPremise || bindingBraces.has(position));
+      // In `{x} {y}` the second brace binds like the first.
+      if (end > position && words[end] === '}') {
+        bindingBraces.add(end + 1);
+      }
+      bind(words.slice(position + 1, end));
+      // The names of a binder group stay bound after its closing bracket.
+      outerScopes.push(scope);
+    } else if (closes(word)) {
+      scope = outerScopes.pop() ?? scope;
+    } else if (previous === 'let') {
+      // A `let` is not recursive, so its initializer still sees the outer name.
+      const variable = nextVariable();
+      pendingLets.push({ name: word, variable });
+      return variable;
+    } else if (word === 'in') {
+      const pending = pendingLets.pop();
+      if (pending) {
+        scope = new Map(scope).set(pending.name, pending.variable);
+      }
+    } else if (word === LAMBDA || word === FORALL) {
+      const { names, braces } = readParameters(words, position);
+      bind(names);
+      for (const brace of braces) {
+        bindingBraces.add(brace);
+      }
+    }
+    return withVariable(word, scope);
+  });
+}
+
+/** What stands between a lambda or quantifier and its body. */
+interface Parameters {
+  /** The parameters without brackets. */
+  readonly names: readonly string[];
+
+  /** Positions of the groups in braces, which are bound when the pass reaches them. */
+  readonly braces: readonly number[];
+}
+
+function readParameters(words: readonly string[], start: number): Parameters {
+  const bodyMarks = words[start] === FORALL ? ['.', ':', ARROW, ','] : ['.', ':', ARROW];
+  const names: string[] = [];
+  const braces: number[] = [];
+
+  let depth = 0;
+  for (let position = start + 1; position < words.length; position++) {
+    const word = words[position];
+
+    if (depth > 0 || opens(word)) {
+      if (depth === 0 && word === '{') {
+        braces.push(position);
+      }
+      depth += depthChange(word);
+      continue;
+    }
+
+    if (closes(word) || word === LAMBDA) break;
+    if (bodyMarks.includes(word)) return { names, braces };
+    if (word.endsWith('.')) return { names: [...names, word.slice(0, -1)], braces };
+    names.push(word);
+  }
+
+  // Without a body the words in between are not parameters.
+  return { names: [], braces };
 }
 
 /**
@@ -171,49 +224,16 @@ function binderEnd(words: readonly string[], start: number, bindsBareNames: bool
   return isBareGroup && bindsBareNames ? end : start;
 }
 
-/**
- * The parameters without brackets between a lambda or quantifier and its body. Groups among
- * them are bound when the pass reaches them.
- */
-function bareParameters(numbering: Numbering, start: number): string[] {
-  const { words, isSearch, bindingBraces } = numbering;
-
-  const bodyMarks = words[start] === FORALL ? ['.', ':', ARROW, ','] : ['.', ':', ARROW];
-  const parameters: string[] = [];
-
-  let depth = 0;
-  for (let position = start + 1; position < words.length; position++) {
-    const word = words[position];
-
-    if (isSearch && (depth > 0 || opens(word))) {
-      if (depth === 0 && word === '{') {
-        bindingBraces.add(position);
-      }
-      depth += depthChange(word);
-      continue;
-    }
-
-    if (opens(word) || closes(word) || word === LAMBDA) return [];
-    if (isSearch && bodyMarks.includes(word)) return parameters;
-    if (word.endsWith('.')) return [...parameters, word.slice(0, -1)];
-
-    parameters.push(word);
-  }
-  return [];
+/** Replaces a bound name and keeps what is projected from it, as in `$1.length`. */
+function withVariable(word: string, scope: Scope): string {
+  const [name, ...projections] = word.split('.');
+  const variable = scope.get(name);
+  return variable ? [variable, ...projections].join('.') : word;
 }
 
-/** A `let` is not recursive, so its initializer still sees the outer name. */
-function declareLet(numbering: Numbering, name: string): string {
-  const variable = nextVariable(numbering);
-  numbering.pendingLets.push({ name, variable });
-  return variable;
-}
-
-function finishLet(numbering: Numbering) {
-  const pending = numbering.pendingLets.pop();
-  if (pending) {
-    numbering.scope = new Map(numbering.scope).set(pending.name, pending.variable);
-  }
+/** Whether a normalized word is a variable or a projection from one. */
+export function isVariable(word: string): boolean {
+  return word.startsWith('$');
 }
 
 /** The names a normalized statement mentions, without its variables. */
