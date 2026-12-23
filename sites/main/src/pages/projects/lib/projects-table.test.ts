@@ -9,24 +9,30 @@ import { useProjectsTable } from "./projects-table"
 import type { ProjectRow } from "./projects-table"
 
 const PROJECTS: ProjectSummary[] = [
-  project("ann/lists", { count: 9, stars: 2, licences: ["MIT"] }),
+  project("ann/lists", { lemmas: numbers(0, 9), stars: 2, licences: ["MIT"] }),
   project("bob/bits", {
-    count: 7,
+    lemmas: numbers(0, 7),
     stars: 50,
     pushedAt: "2026-12-22T10:00:00Z",
   }),
-  project("ann/bytes", { count: 5, stars: 3, licences: ["MIT", "GPL-3.0"] }),
-  project("cat/gone", { count: 1 }),
+  project("ann/bytes", {
+    lemmas: numbers(7, 12),
+    stars: 3,
+    licences: ["MIT", "GPL-3.0"],
+  }),
+  project("cat/gone", { lemmas: [20] }),
 ]
 
-test("a group has the sums of its repositories and stands by them", () => {
+test("a group counts each lemma once, adds the stars and stands by its counts", () => {
   const [ann, bob, cat] = rowsOf("sort=-lemmas")
 
   assert.deepEqual(
     [ann, bob, cat].map((row) => row.getValue("repository")),
     ["ann", "bob", "cat"]
   )
-  assert.equal(ann.getValue("lemmas"), 14)
+  assert.equal(ann.getValue("lemmas"), 12)
+  assert.equal(ann.getValue("importable"), 2)
+  assert.equal(ann.getValue("link-only"), 1)
   assert.equal(ann.getValue("stars"), 5)
   assert.equal(ann.getValue("licence"), "MIT, GPL-3.0")
   assert.equal(ann.subRows.length, 2)
@@ -77,22 +83,26 @@ function rowsOf(query: string) {
 }
 
 interface Facts {
-  count: number
+  lemmas: number[]
   stars?: number
   licences?: string[]
   pushedAt?: string
 }
 
+function numbers(from: number, to: number) {
+  return Array.from({ length: to - from }, (_, index) => from + index)
+}
+
 function project(
   repo: string,
-  { count, stars, licences = [], pushedAt = "2026-12-20T10:00:00Z" }: Facts
+  { lemmas, stars, licences = [], pushedAt = "2026-12-20T10:00:00Z" }: Facts
 ): ProjectSummary {
   return {
     repo,
     licences,
-    count,
-    importable: 0,
-    linkOnly: 0,
+    lemmas,
+    importable: lemmas.filter((number) => number === 1 || number === 8),
+    linkOnly: lemmas.filter((number) => number === 7),
     github:
       stars === undefined
         ? null

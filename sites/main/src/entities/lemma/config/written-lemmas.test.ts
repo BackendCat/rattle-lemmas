@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 
-import { readIndex } from "../../../../../../tools/query.mts"
+import { readIndex } from "../../../../../../cli/catalog/read-index.mts"
 import { DRAWINGS } from "./drawings"
 import { PICTURES } from "./pictures"
 import { PLAIN_WORDS } from "./plain-words"

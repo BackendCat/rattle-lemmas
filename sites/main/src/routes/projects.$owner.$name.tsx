@@ -4,6 +4,8 @@ import { createFileRoute, notFound } from "@tanstack/react-router"
 import { ProjectPage } from "@/pages/projects"
 import { pageHead } from "@/shared/lib/page-head"
 
+import { Route as rootRoute } from "./__root"
+
 export const Route = createFileRoute("/projects/$owner/$name")({
   loader: async ({ params }) => {
     const project = await readProject(`${params.owner}/${params.name}`)
@@ -23,5 +25,9 @@ export const Route = createFileRoute("/projects/$owner/$name")({
 })
 
 function ProjectRoute() {
-  return <ProjectPage project={Route.useLoaderData()} />
+  const project = Route.useLoaderData()
+  const { goneProjects } = rootRoute.useLoaderData()
+  return (
+    <ProjectPage project={project} gone={goneProjects.includes(project.repo)} />
+  )
 }

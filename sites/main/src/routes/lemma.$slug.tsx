@@ -12,6 +12,8 @@ import { PLAIN_WORDS } from "@/entities/lemma"
 import { LemmaPage } from "@/pages/lemma"
 import { pageHead } from "@/shared/lib/page-head"
 
+import { Route as rootRoute } from "./__root"
+
 export const Route = createFileRoute("/lemma/$slug")({
   loader: async ({ params }) => {
     const lemma = await readLemma(params.slug)
@@ -41,5 +43,8 @@ export const Route = createFileRoute("/lemma/$slug")({
 })
 
 function LemmaRoute() {
-  return <LemmaPage lemma={Route.useLoaderData()} />
+  const { goneProjects } = rootRoute.useLoaderData()
+  return (
+    <LemmaPage lemma={Route.useLoaderData()} gone={new Set(goneProjects)} />
+  )
 }

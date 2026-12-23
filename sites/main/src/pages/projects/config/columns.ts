@@ -12,6 +12,10 @@ export type ProjectColumn = (typeof ProjectColumn)[keyof typeof ProjectColumn]
 // The order on the page.
 export const PROJECT_COLUMNS: ProjectColumn[] = Object.values(ProjectColumn)
 
+// Said of every column that counts lemmas.
+const ONCE =
+  "For an author each lemma counts once, so the repositories can add up to more."
+
 interface ColumnCopy {
   label: string
   meaning: string
@@ -27,17 +31,17 @@ export const COLUMN_COPY: Record<ProjectColumn, ColumnCopy> = {
   },
   [ProjectColumn.LEMMAS]: {
     label: "Lemmas",
-    meaning: "Lemmas of this index that have a proof there",
+    meaning: `Lemmas of this index that have a proof there. ${ONCE}`,
     isFigure: true,
   },
   [ProjectColumn.IMPORTABLE]: {
     label: "Importable",
-    meaning: "How many of them you can import from Rattle or this library",
+    meaning: `How many of them you can import from Rattle or this library. ${ONCE}`,
     isFigure: true,
   },
   [ProjectColumn.LINK_ONLY]: {
     label: "Link only",
-    meaning: "How many of them you can only read in a project",
+    meaning: `How many of them you can only read in a project. ${ONCE}`,
     isFigure: true,
   },
   [ProjectColumn.LICENCE]: {

@@ -1,4 +1,4 @@
-import { example } from "../package.ts"
+import { exampleFile } from "../package.ts"
 import type { IndexCard } from "../package.ts"
 import { definitionTags } from "./definition-tags.ts"
 import { authorsOf, moduleOf } from "./identity.ts"
@@ -21,7 +21,7 @@ export function summarize(card: IndexCard): LemmaSummary {
     tags: definitionTags(names),
     paste:
       card.kind === LemmaKind.TACTIC
-        ? example(card)
+        ? exampleFile(card)
         : (card.imports?.join("\n") ?? null),
   }
 }

@@ -1,5 +1,5 @@
 // Writes everything the two sites read, from the package's own code: the
-// public JSON of tools/site.mts, the search index and the module lists.
+// public JSON of scripts/release/site.mts, the search index and the module lists.
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
 import {
@@ -12,10 +12,11 @@ import {
 import { dirname, join } from "node:path"
 import { gzipSync } from "node:zlib"
 
-import type { Lemma as IndexCard } from "../../../tools/card.ts"
-import { readRecords, writeRecords } from "../../../tools/jsonl.mts"
-import { readIndex, release } from "../../../tools/query.mts"
-import { slug, writeSite } from "../../../tools/site.mts"
+import type { Lemma as IndexCard } from "../../../cli/catalog/card.mts"
+import { readRecords, writeRecords } from "../../../cli/catalog/jsonl.mts"
+import { readIndex } from "../../../cli/catalog/read-index.mts"
+import { RELEASE } from "../../../cli/paths.mts"
+import { slug, writeSite } from "../../../scripts/release/site.mts"
 import type { GithubSnapshot } from "../src/lemma/github.ts"
 import { KIND_ORDER, LemmaKind } from "../src/lemma/types.ts"
 import type {
@@ -48,6 +49,7 @@ const lemmas = cards.filter(isListed).map(summarize)
 const browse = KIND_ORDER.map((kind) => writeModules(kind, lemmas))
 write("data/browse.json", browse)
 const { top, projects } = repeatedProofs(cards)
+const github = readGithub(projects)
 write("data/top.json", top)
 write("data/projects.json", listProjects(projects))
 for (const project of projects)
@@ -68,9 +70,10 @@ if (manifest.indexBytes > INDEX_WARNING_BYTES)
 
 function writeIndex(records: IndexCard[]) {
   const header: IndexHeader = {
-    ...release,
+    ...RELEASE,
     count: records.length,
-    reexports: readJson("index/reexports.json"),
+    reexports: readJson("data/index/reexports.json"),
+    unlisted: readJson("data/index/names.json"),
   }
   const plain = join(DATA, "index.jsonl")
   writeRecords(plain, [header, ...records])
@@ -102,32 +105,43 @@ function moduleOrTopic({ module, topic }: LemmaSummary) {
   return module ?? topic.charAt(0).toUpperCase() + topic.slice(1)
 }
 
-function listProjects(all: Project[]): ProjectList {
-  const { takenOn, repositories } = JSON.parse(
+function readGithub(all: Project[]): GithubSnapshot {
+  const github = JSON.parse(
     readFileSync(GITHUB_SNAPSHOT, "utf8")
   ) as GithubSnapshot
-  const unknown = all.filter(({ repo }) => !(repo in repositories)).length
-  if (unknown)
+  const unknown = all.filter(({ repo }) => !(repo in github.repositories))
+  if (unknown.length)
     console.warn(
-      `WARNING: ${unknown} projects are not in the GitHub snapshot. Run pnpm snapshot.`
+      `WARNING: ${unknown.length} projects are not in the GitHub snapshot. Run pnpm snapshot.`
     )
+  return github
+}
+
+function listProjects(all: Project[]): ProjectList {
+  const numbers = new Map<string, number>()
+  const numberOf = ({ id }: LemmaSummary) => {
+    const number = numbers.get(id) ?? numbers.size
+    numbers.set(id, number)
+    return number
+  }
   return {
-    githubReadOn: takenOn,
-    projects: all.map(({ repo, licences, importable, lemmas }) => ({
+    githubReadOn: github.takenOn,
+    projects: all.map(({ repo, licences, lemmas: proved }) => ({
       repo,
       licences,
-      count: lemmas.length,
-      importable,
-      linkOnly: lemmas.filter(({ kind }) => kind === LemmaKind.LINK_ONLY)
-        .length,
-      github: repositories[repo],
+      lemmas: proved.map(numberOf),
+      importable: proved.filter(({ importable }) => importable).map(numberOf),
+      linkOnly: proved
+        .filter(({ kind }) => kind === LemmaKind.LINK_ONLY)
+        .map(numberOf),
+      github: github.repositories[repo],
     })),
   }
 }
 
 function buildManifest(records: IndexCard[], all: LemmaSummary[]): Manifest {
   const { scan, families } = readJson<Pick<Manifest, "scan" | "families">>(
-    "data/harvest-summary.json"
+    "data/harvest/summary.json"
   )
   const { counts: kinds } = JSON.parse(
     readFileSync(join(DATA, "api/v1/kinds.json"), "utf8")
@@ -137,7 +151,7 @@ function buildManifest(records: IndexCard[], all: LemmaSummary[]): Manifest {
     KIND_ORDER.reduce((sum, kind) => sum + kinds[kind], 0)
   )
   return {
-    ...release,
+    ...RELEASE,
     commit: execFileSync("git", ["rev-parse", "HEAD"], {
       cwd: REPOSITORY,
       encoding: "utf8",
@@ -147,6 +161,9 @@ function buildManifest(records: IndexCard[], all: LemmaSummary[]): Manifest {
     checked: all.filter(({ checked }) => checked).length,
     families,
     projects: projects.length,
+    goneProjects: projects
+      .filter(({ repo }) => github.repositories[repo] === null)
+      .map(({ repo }) => repo),
     scan: {
       through: scan.through,
       repositoriesSeen: scan.repositoriesSeen,

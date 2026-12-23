@@ -1,17 +1,16 @@
 import type { Topic } from "../lemma/topic.ts"
-import type { SearchAnswer } from "../lemma/types.ts"
+import { PackageMode } from "../package.ts"
+import type { SearchReply } from "../package.ts"
 import type { CatalogFilter, CatalogPage } from "./catalog.ts"
 
 // How to read the query: the values of `find --as`, and the package's own
 // guess.
 export const QueryMode = {
   AUTO: "auto",
-  GOAL: "goal",
-  USES: "uses",
-  NAME: "name",
+  ...PackageMode,
 } as const
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
-export type ReadAs = Exclude<QueryMode, typeof QueryMode.AUTO>
+export type ReadAs = PackageMode
 
 // What the site shows beside a result and `find --json` does not carry.
 export interface ResultNote {
@@ -23,8 +22,8 @@ export interface ResultNote {
 }
 
 export interface QueryAnswer {
-  // The same object as `find --json`; the package types readAs as a string.
-  answer: SearchAnswer & { readAs: ReadAs }
+  // The same object as `find --json`.
+  answer: SearchReply
   notes: Record<string, ResultNote>
 }
 

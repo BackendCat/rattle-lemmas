@@ -17,15 +17,15 @@ interface SiteFooterProps {
 }
 
 export function SiteFooter({ manifest }: SiteFooterProps) {
-  const { version, commit, rattle } = manifest
+  const { version, commit, rattleCommit } = manifest
   const links = [
     {
       label: `Version ${version}`,
       href: `${REPOSITORY_URL}/releases/tag/v${version}`,
     },
     {
-      label: `Checked with Rattle ${shortCommit(rattle)}`,
-      href: `${UPSTREAM_REPOSITORY_URL}/tree/${rattle}`,
+      label: `Checked with Rattle ${shortCommit(rattleCommit)}`,
+      href: `${UPSTREAM_REPOSITORY_URL}/tree/${rattleCommit}`,
     },
     { label: "Licence", href: `${REPOSITORY_URL}/blob/${commit}/LICENSE` },
     { label: "Notices", href: `${REPOSITORY_URL}/blob/${commit}/NOTICE` },

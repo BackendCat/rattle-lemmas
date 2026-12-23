@@ -109,7 +109,8 @@ export function ProjectsPage({ list, search, onSearch }: ProjectsPageProps) {
       <p className="px-1 pt-5 text-[14.5px] text-muted-foreground">
         Descriptions, stars and last pushes are from GitHub as of{" "}
         <time dateTime={list.githubReadOn}>{formatDay(list.githubReadOn)}</time>
-        .
+        . An author's count has each lemma once, however many of the
+        repositories prove it.
       </p>
     </>
   )

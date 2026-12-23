@@ -40,10 +40,12 @@ import { SetupSteps } from "./setup-steps"
 
 interface LemmaPageProps {
   lemma: Lemma
+  // Projects that GitHub does not show any more.
+  gone: ReadonlySet<string>
 }
 
-export function LemmaPage({ lemma }: LemmaPageProps) {
-  const { id, kind, checked, uses, sources, evidence, rattle } = lemma
+export function LemmaPage({ lemma, gone }: LemmaPageProps) {
+  const { id, kind, checked, uses, sources, evidence, rattleCommit } = lemma
   const module = moduleOf(lemma)
   const topic = topicOf({ module, uses })
   const authors = authorsOf([...sources, ...(evidence?.sources ?? [])])
@@ -98,7 +100,7 @@ export function LemmaPage({ lemma }: LemmaPageProps) {
               <Statement
                 statement={lemma.statement}
                 size={StatementSize.HERO}
-                source={sources.at(0)}
+                source={sources.find(({ repo }) => !gone.has(repo))}
               />
             </Fold>
             <div className="pt-5">
@@ -108,7 +110,7 @@ export function LemmaPage({ lemma }: LemmaPageProps) {
           {evidence ? <Evidence evidence={evidence} /> : null}
           <SetupSteps lemma={lemma} />
           <Panel title="Who proved it" icon={UsersIcon} id="sources">
-            <Provenance lemma={lemma} />
+            <Provenance lemma={lemma} gone={gone} />
           </Panel>
         </div>
 
@@ -127,10 +129,10 @@ export function LemmaPage({ lemma }: LemmaPageProps) {
                 <dt>Rattle</dt>
                 <dd className="font-mono text-[13.5px]">
                   <a
-                    href={`${UPSTREAM_REPOSITORY_URL}/tree/${rattle}`}
+                    href={`${UPSTREAM_REPOSITORY_URL}/tree/${rattleCommit}`}
                     className="prose-link"
                   >
-                    {shortCommit(rattle)}
+                    {shortCommit(rattleCommit)}
                   </a>
                 </dd>
               </dl>

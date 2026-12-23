@@ -18,7 +18,7 @@ const KIND_USE: Record<LemmaKind, string> = {
 
 export function llmsText({
   version,
-  rattle,
+  rattleCommit,
   kinds,
   kindBytes,
   projects,
@@ -27,7 +27,7 @@ export function llmsText({
   return `# rattle-lemmas
 
 > Has this Rattle or AnTT lemma been proved already, and how do I use it?
-> ${lemmas} lemmas. Package version ${version}, Rattle ${rattle}.
+> ${lemmas} lemmas. Package version ${version}, Rattle ${rattleCommit}.
 
 Ranked search needs Node 22 or newer:
 

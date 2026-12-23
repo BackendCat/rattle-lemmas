@@ -2,14 +2,14 @@
 import { authorsOf, moduleOf } from "../lemma/identity.ts"
 import { isListed, summarize } from "../lemma/summary.ts"
 import { topicOf } from "../lemma/topic.ts"
-import type { SearchResult } from "../lemma/types.ts"
 import {
+  PackageMode,
   createPlanner,
-  createSearch,
+  createReplies,
   normalizeQuery,
   searchError,
 } from "../package.ts"
-import type { IndexCard } from "../package.ts"
+import type { IndexCard, Query, SearchResult } from "../package.ts"
 import { sha256Hex } from "../sha256.ts"
 import { listCatalog } from "./catalog.ts"
 import type { CatalogLemma } from "./catalog.ts"
@@ -28,7 +28,7 @@ import type {
 // Queries that arrive earlier wait for the prepared search.
 interface Prepared {
   plan: ReturnType<typeof createPlanner>
-  search: ReturnType<typeof createSearch>
+  search: ReturnType<typeof createReplies>
   byId: Map<string, IndexCard>
 }
 let listed: Promise<CatalogLemma[]> | undefined
@@ -92,10 +92,10 @@ async function prepare({ header, cards }: LemmaIndex): Promise<Prepared> {
   // Lists that are already waiting go first: preparing blocks for seconds.
   await new Promise((resolve) => setTimeout(resolve))
   const started = performance.now()
-  const { version, rattle, reexports } = header
+  const { reexports, unlisted } = header
   const index = {
-    plan: createPlanner(cards),
-    search: createSearch(cards, sha256Hex, { version, rattle }, reexports),
+    plan: createPlanner(cards, exportedNames(header)),
+    search: createReplies(cards, sha256Hex, header, reexports, unlisted),
     byId: new Map(cards.map((card) => [card.id, card])),
   }
   post({
@@ -105,21 +105,39 @@ async function prepare({ header, cards }: LemmaIndex): Promise<Prepared> {
   return index
 }
 
+function exportedNames({ reexports, unlisted }: LemmaIndex["header"]) {
+  const names = Object.entries(unlisted).flatMap(([module, members]) =>
+    members.map((name) => `${module}.${name}`)
+  )
+  return [...names, ...Object.keys(reexports)]
+}
+
 function answerQuery(
   { plan, search, byId }: Prepared,
   text: string,
   mode: QueryMode
 ): QueryAnswer {
   const query = plan(text, mode === QueryMode.AUTO ? undefined : mode)
-  const answer = search(query) as QueryAnswer["answer"]
-  const wanted = new Set(
-    query.names ?? normalizeQuery(query.statement ?? "").split(/[\s()]+/)
-  )
+  const answer = search(query)
+  const wanted = new Set(definitionsIn(query))
   return {
     answer,
     notes: Object.fromEntries(
       answer.results.map((result) => [result.id, note(result, byId, wanted)])
     ),
+  }
+}
+
+function definitionsIn(query: Query): readonly string[] {
+  switch (query.mode) {
+    case PackageMode.NAME:
+      return []
+    case PackageMode.USES:
+      return query.names
+    case PackageMode.GOAL:
+      return (
+        query.names ?? normalizeQuery(query.statement ?? "").split(/[\s()]+/)
+      )
   }
 }
 

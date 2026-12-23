@@ -11,13 +11,15 @@ import type { Lemma, LemmaSource } from "@site/shared/lemma"
 import { Link } from "@tanstack/react-router"
 import { ScaleIcon, TriangleAlertIcon } from "lucide-react"
 
+import { SourceLink } from "@/entities/lemma"
 import { cn } from "@/shared/lib/utils"
 
 interface ProvenanceProps {
   lemma: Lemma
+  gone: ReadonlySet<string>
 }
 
-export function Provenance({ lemma }: ProvenanceProps) {
+export function Provenance({ lemma, gone }: ProvenanceProps) {
   const { kind, sources, evidence, version } = lemma
   const all = uniqueSources([...sources, ...(evidence?.sources ?? [])])
   const upstream = all.filter(isUpstream)
@@ -41,29 +43,29 @@ export function Provenance({ lemma }: ProvenanceProps) {
       {upstream.map((source) => (
         <p key={sourceUrl(source)}>
           In Rattle at{" "}
-          <a
-            className="font-mono text-[14px] prose-link"
-            href={sourceUrl(source)}
-          >
-            {source.path}:{source.line}
-          </a>
+          <SourceLink
+            source={source}
+            gone={false}
+            className="font-mono text-[14px]"
+          />
           .
         </p>
       ))}
       {exampleCredits(lemma).map(({ number, copiedFrom, source }) => (
         <p key={number}>
           Example {number} is adapted from{" "}
-          <a
-            className="font-mono text-[14px] prose-link"
-            href={sourceUrl(source)}
+          <SourceLink
+            source={source}
+            gone={gone.has(source.repo)}
+            className="font-mono text-[14px]"
           >
             {copiedFrom}
-          </a>
+          </SourceLink>
           .
         </p>
       ))}
       {projects.length ? (
-        <Projects sources={projects} />
+        <Projects sources={projects} gone={gone} />
       ) : (
         <p>We have not seen it proved in other projects.</p>
       )}
@@ -85,7 +87,12 @@ function uniqueSources(sources: LemmaSource[]) {
   ]
 }
 
-function Projects({ sources }: { sources: LemmaSource[] }) {
+interface ProjectsProps {
+  sources: LemmaSource[]
+  gone: ReadonlySet<string>
+}
+
+function Projects({ sources, gone }: ProjectsProps) {
   const authors = authorsOf(sources)
   const places = sources.length
   const repositories = new Set(sources.map(({ repo }) => repo.toLowerCase()))
@@ -109,10 +116,9 @@ function Projects({ sources }: { sources: LemmaSource[] }) {
             <ProjectLink repo={source.repo} />
             <Licence name={source.licence} />
             <span className="font-mono text-[14px] sm:col-span-2">
-              <a className="prose-link" href={sourceUrl(source)}>
-                {source.path}:{source.line}
-              </a>{" "}
-              at {shortCommit(source.commit)}
+              <SourceLink source={source} gone={gone.has(source.repo)} /> at{" "}
+              {shortCommit(source.commit)}
+              {gone.has(source.repo) ? ", no longer public" : null}
             </span>
           </li>
         ))}

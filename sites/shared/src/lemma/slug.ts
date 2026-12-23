@@ -4,7 +4,7 @@ import { sha256Hex } from "../sha256.ts"
 const UNSAFE = /[^A-Za-z0-9._-]/gu
 const HASH_LENGTH = 10
 
-// The browser twin of slug() in tools/site.mts, which needs Node. The data
+// The browser twin of slug() in scripts/release/site.mts, which needs Node. The data
 // build compares the two for every id.
 export function lemmaSlug(id: string) {
   const readable = id.replace(UNSAFE, "_")

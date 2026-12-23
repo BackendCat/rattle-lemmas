@@ -11,7 +11,7 @@ type SiteFooterProps = {
 }
 
 export function SiteFooter({ manifest }: SiteFooterProps) {
-  const { version, commit, rattle } = manifest
+  const { version, commit, rattleCommit } = manifest
   return (
     <footer className="axis-grid mx-auto mt-24 w-full max-w-[82.5rem] gap-y-2 px-4 pb-10 text-[14px] text-muted-foreground max-lg:block lg:px-5">
       <p className="axis-given">Not an official Rattle or Anthropic site.</p>
@@ -32,9 +32,9 @@ export function SiteFooter({ manifest }: SiteFooterProps) {
         · Rattle{" "}
         <a
           className="font-mono prose-link"
-          href={`${UPSTREAM_REPOSITORY_URL}/tree/${rattle}`}
+          href={`${UPSTREAM_REPOSITORY_URL}/tree/${rattleCommit}`}
         >
-          {shortCommit(rattle)}
+          {shortCommit(rattleCommit)}
         </a>{" "}
         ·{" "}
         <a

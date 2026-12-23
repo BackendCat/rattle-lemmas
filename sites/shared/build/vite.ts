@@ -7,6 +7,7 @@ import type { Plugin, UserConfig } from "vite"
 
 const REPOSITORY = resolve(import.meta.dirname, "../../..")
 const DATA = resolve(import.meta.dirname, "../data")
+const BROWSER_CRYPTO = resolve(import.meta.dirname, "node-crypto.ts")
 const CONCURRENCY = 6
 
 interface PrerenderedPage {
@@ -26,8 +27,9 @@ export function siteConfig({ base, pages }: SiteOptions): UserConfig {
     base,
     resolve: { tsconfigPaths: true },
     server: { fs: { allow: [REPOSITORY] } },
-    worker: { format: "es" },
+    worker: { format: "es", plugins: () => [browserCrypto()] },
     plugins: [
+      browserCrypto(),
       serveData(),
       tailwindcss(),
       tanstackStart({
@@ -41,6 +43,17 @@ export function siteConfig({ base, pages }: SiteOptions): UserConfig {
       }),
       viteReact(),
     ],
+  }
+}
+
+// The module of the package that hashes statements also describes the cards, so
+// the browser loads it. Node keeps its own implementation.
+function browserCrypto(): Plugin {
+  return {
+    name: "browser-crypto",
+    enforce: "pre",
+    applyToEnvironment: ({ config }) => config.consumer === "client",
+    resolveId: (id) => (id === "node:crypto" ? BROWSER_CRYPTO : undefined),
   }
 }
 

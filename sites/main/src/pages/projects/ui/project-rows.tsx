@@ -7,7 +7,7 @@ import { formatDay } from "@/shared/lib/format-day"
 import { cn } from "@/shared/lib/utils"
 
 import { ProjectColumn } from "../config/columns"
-import { ownerOf } from "../lib/projects-table"
+import { isGone, ownerOf } from "../lib/projects-table"
 import type { ProjectRow } from "../lib/projects-table"
 
 export const RowPlace = {
@@ -84,7 +84,7 @@ export function RepositoryRow({ row, place }: RepositoryRowProps) {
           </p>
         ) : null}
         {github === null ? (
-          <p className="text-[13.5px] text-warn">Not on GitHub any more</p>
+          <p className="text-[13.5px] text-warn">No longer public</p>
         ) : null}
       </td>
       <Figures row={row} />
@@ -131,10 +131,11 @@ export function AuthorRow({ row, total, open, onToggle }: AuthorRowProps) {
   )
 }
 
-// The same figures for a repository and, as sums, for an author.
+// The same figures for a repository and, taken together, for an author.
 function Figures({ row }: { row: ProjectRow }) {
   const licence = row.getValue<string | undefined>(ProjectColumn.LICENCE)
   const stars = row.getValue<number | undefined>(ProjectColumn.STARS)
+  const gone = isGone(row)
   const pushedAt = row.getValue<string | undefined>(ProjectColumn.PUSHED)
   return (
     <>
@@ -158,6 +159,7 @@ function Figures({ row }: { row: ProjectRow }) {
       </td>
       <Figure
         value={stars}
+        absent={gone ? null : "unknown"}
         icon={<StarIcon className="mr-1 inline size-3.5 align-[-0.1em]" />}
         unit={stars === 1 ? "star" : "stars"}
       />
@@ -175,7 +177,7 @@ function Figures({ row }: { row: ProjectRow }) {
             <time dateTime={pushedAt}>{formatDay(pushedAt)}</time>
           </>
         ) : (
-          <Absent>unknown</Absent>
+          <Absent>{gone ? null : "unknown"}</Absent>
         )}
       </td>
     </>
@@ -185,12 +187,14 @@ function Figures({ row }: { row: ProjectRow }) {
 interface FigureProps {
   value: number | undefined
   unit: string
+  // Stands in the place of a missing value.
+  absent?: string | null
   // Stands for the unit on a card.
   icon?: ReactNode
 }
 
 // On a card a figure names its unit, and a zero is not worth a place.
-function Figure({ value, unit, icon }: FigureProps) {
+function Figure({ value, unit, absent = null, icon }: FigureProps) {
   return (
     <td
       role="cell"
@@ -207,7 +211,7 @@ function Figure({ value, unit, icon }: FigureProps) {
           <span className={cn("lg:hidden", icon && "sr-only")}> {unit}</span>
         </>
       ) : (
-        <Absent>{value ?? "unknown"}</Absent>
+        <Absent>{value ?? absent}</Absent>
       )}
     </td>
   )

@@ -1,11 +1,12 @@
-import type { IndexCard } from "../package.ts"
+import type { IndexCard, Release } from "../package.ts"
 
 // The first line of the file. The count tells a whole file from a cut one.
-export interface IndexHeader {
-  version: string
-  rattle: string
+export interface IndexHeader extends Release {
   count: number
+  // Re-exported names with what they stand for.
   reexports: Record<string, string>
+  // The public names of Rattle that no lemma has, by module.
+  unlisted: Record<string, string[]>
 }
 
 export interface LemmaIndex {

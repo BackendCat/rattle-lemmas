@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 
-import { readIndex } from "../../../../tools/query.mts"
+import { readIndex } from "../../../../cli/catalog/read-index.mts"
 import { moduleOf } from "./identity.ts"
 import { splitStatement } from "./split-statement.ts"
 import { isListed } from "./summary.ts"

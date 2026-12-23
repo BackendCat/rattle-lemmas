@@ -1,7 +1,7 @@
 // The lemmas people proved again in their own projects, seen from the lemma and
 // from the project. Everything comes from the published sources of a card.
-import type { Lemma as IndexCard } from "../../../tools/card.ts"
-import { createResolver } from "../../../tools/rank.mts"
+import type { Lemma as IndexCard } from "../../../cli/catalog/card.mts"
+import { createResolver } from "../../../cli/show/resolve.mts"
 import { isUpstream } from "../src/lemma/identity.ts"
 import { sourceUrl } from "../src/lemma/source-url.ts"
 import { isListed, summarize } from "../src/lemma/summary.ts"
@@ -71,32 +71,33 @@ function projectsOf(
 ): Project[] {
   const found = new Map<
     string,
-    { licences: Set<string>; importable: number; lemmas: ProjectLemma[] }
+    { licences: Set<string>; lemmas: ProjectLemma[] }
   >()
   for (const card of cards) {
     const sources = card.sources.filter((source) => !isUpstream(source))
-    const canImport = isImportable(card) || Boolean(replacementOf(card))
+    const importable = isImportable(card) || Boolean(replacementOf(card))
     for (const [repo, places] of Map.groupBy(
       sources,
       (source) => source.repo
     )) {
       const project = found.get(repo) ?? {
         licences: new Set(),
-        importable: 0,
         lemmas: [],
       }
       found.set(repo, project)
       for (const { licence } of places)
         if (licence) project.licences.add(licence)
-      if (canImport) project.importable++
-      project.lemmas.push({ ...summarize(card), places: places.map(placeOf) })
+      project.lemmas.push({
+        ...summarize(card),
+        importable,
+        places: places.map(placeOf),
+      })
     }
   }
   return [...found]
-    .map(([repo, { licences, importable, lemmas }]) => ({
+    .map(([repo, { licences, lemmas }]) => ({
       repo,
       licences: [...licences],
-      importable,
       lemmas: lemmas.sort((one, other) =>
         one.name.localeCompare(other.name, "en")
       ),

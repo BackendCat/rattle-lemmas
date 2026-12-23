@@ -4,7 +4,13 @@ import { gzipSync } from "node:zlib"
 
 import { readIndexFile } from "./index-file.ts"
 
-const HEADER = { version: "0.1.1", rattle: "abc", count: 2, reexports: {} }
+const HEADER = {
+  version: "0.1.1",
+  rattleCommit: "abc",
+  count: 2,
+  reexports: {},
+  unlisted: {},
+}
 const CARDS = [{ id: "a.\u2261" }, { id: "b" }]
 
 test("reads the header and every record when characters straddle chunks", async () => {

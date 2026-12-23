@@ -39,6 +39,17 @@ const features = tableFeatures({
       aggregate: ({ rows }: Group) => ownerOf(rows[0].original),
     }),
     total: constructAggregationFn({ aggregate: sumOfKnown }),
+    // The measure is people: what an author proved in two repositories is one
+    // lemma.
+    distinctLemmas: constructAggregationFn({
+      aggregate: ({ rows }: Group) => distinct(rows, "lemmas"),
+    }),
+    distinctImportable: constructAggregationFn({
+      aggregate: ({ rows }: Group) => distinct(rows, "importable"),
+    }),
+    distinctLinkOnly: constructAggregationFn({
+      aggregate: ({ rows }: Group) => distinct(rows, "linkOnly"),
+    }),
     licences: constructAggregationFn({
       aggregate: ({ rows }: Group) => {
         const all = rows.flatMap(({ original }) => original.licences)
@@ -65,11 +76,11 @@ const FIGURE = {
   sortFn: byNumber,
   sortUndefined: "last",
   filterFn: hasAtLeast,
-  aggregationFn: "total",
 } as const
 
-// The projects as the address wants them. A group of an author has the sums,
-// the latest push and all licences of the rows that pass the filters.
+// The projects as the address wants them. A group of an author has the distinct
+// lemmas, all stars, the latest push and all licences of the rows that pass the
+// filters.
 export function useProjectsTable(
   { projects, githubReadOn }: ProjectList,
   search: ProjectsSearch
@@ -88,9 +99,21 @@ function columnsOf(githubReadOn: string) {
       filterFn: ({ original }, _, text: string) => mentions(original, text),
       aggregationFn: "owner",
     }),
-    helper.accessor("count", { id: ProjectColumn.LEMMAS, ...FIGURE }),
-    helper.accessor("importable", { id: ProjectColumn.IMPORTABLE, ...FIGURE }),
-    helper.accessor("linkOnly", { id: ProjectColumn.LINK_ONLY, ...FIGURE }),
+    helper.accessor(({ lemmas }) => lemmas.length, {
+      id: ProjectColumn.LEMMAS,
+      ...FIGURE,
+      aggregationFn: "distinctLemmas",
+    }),
+    helper.accessor(({ importable }) => importable.length, {
+      id: ProjectColumn.IMPORTABLE,
+      ...FIGURE,
+      aggregationFn: "distinctImportable",
+    }),
+    helper.accessor(({ linkOnly }) => linkOnly.length, {
+      id: ProjectColumn.LINK_ONLY,
+      ...FIGURE,
+      aggregationFn: "distinctLinkOnly",
+    }),
     helper.accessor(({ licences }) => licenceText(licences), {
       id: ProjectColumn.LICENCE,
       sortFn: byText,
@@ -102,6 +125,7 @@ function columnsOf(githubReadOn: string) {
     helper.accessor(({ github }) => github?.stars, {
       id: ProjectColumn.STARS,
       ...FIGURE,
+      aggregationFn: "total",
     }),
     helper.accessor(({ github }) => github?.pushedAt, {
       id: ProjectColumn.PUSHED,
@@ -151,6 +175,20 @@ function hasAtLeast(row: ProjectRow, column: string, least: string) {
 function mentions({ repo, github }: ProjectSummary, text: string) {
   const needle = text.trim().toLowerCase()
   return `${repo} ${github?.description ?? ""}`.toLowerCase().includes(needle)
+}
+
+function distinct(
+  rows: Group["rows"],
+  column: "lemmas" | "importable" | "linkOnly"
+) {
+  return new Set(rows.flatMap(({ original }) => original[column])).size
+}
+
+// No repository of the row, or of the author, is on GitHub any more.
+export function isGone(row: ProjectRow): boolean {
+  return row.subRows.length
+    ? row.subRows.every(isGone)
+    : row.original.github === null
 }
 
 function sumOfKnown<TRow>({

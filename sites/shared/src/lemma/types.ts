@@ -1,4 +1,4 @@
-import type { createShow, createSearch } from "../package.ts"
+import type { Guide, Release } from "../package.ts"
 import type { GithubFacts } from "./github.ts"
 import type { Topic } from "./topic.ts"
 
@@ -16,9 +16,8 @@ export type LemmaKind = (typeof LemmaKind)[keyof typeof LemmaKind]
 export const KIND_ORDER: LemmaKind[] = Object.values(LemmaKind)
 
 // What `show --json` and `find --json` print.
-export type Lemma = NonNullable<ReturnType<ReturnType<typeof createShow>>>
-export type SearchAnswer = ReturnType<ReturnType<typeof createSearch>>
-export type SearchResult = SearchAnswer["results"][number]
+export type Lemma = Guide
+export type { SearchReply, SearchResult } from "../package.ts"
 export type LemmaSource = Lemma["sources"][number]
 
 // One lemma in a list.
@@ -65,11 +64,13 @@ export interface ProjectSummary {
   // owner/name on GitHub.
   repo: string
   licences: string[]
-  count: number
-  // How many of them Rattle or this library has to import.
-  importable: number
-  // How many of them can only be read in a project.
-  linkOnly: number
+  // Lemmas with a proof there, by their number in the whole list, so that a
+  // group of projects can count each one once.
+  lemmas: number[]
+  // Those that Rattle or this library has to import.
+  importable: number[]
+  // Those that can only be read in a project.
+  linkOnly: number[]
   // Null when GitHub does not have it any more, absent when the snapshot was
   // taken before the project was listed.
   github?: GithubFacts | null
@@ -82,19 +83,18 @@ export interface ProjectList {
 }
 
 export interface ProjectLemma extends LemmaSummary {
+  // Rattle or this library has it, or another lemma in its place, to import.
+  importable: boolean
   places: LemmaSource[]
 }
 
 export interface Project {
   repo: string
   licences: string[]
-  importable: number
   lemmas: ProjectLemma[]
 }
 
-export interface Manifest {
-  version: string
-  rattle: string
+export interface Manifest extends Release {
   commit: string
   kinds: Record<LemmaKind, number>
   // Lemmas and the evidence records that point at them.
@@ -103,6 +103,8 @@ export interface Manifest {
   families: number
   // Public repositories with a proof of a listed lemma.
   projects: number
+  // Those that GitHub does not show any more.
+  goneProjects: string[]
   scan: { through: string; repositoriesSeen: number; pending: number }
   // Bytes as downloaded: the search index is compressed, the listings are not.
   indexBytes: number
