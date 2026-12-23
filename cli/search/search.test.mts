@@ -218,6 +218,12 @@ test('a reply counts the lemmas left out that match as well as the last one show
   }
 });
 
+test('a goal without spaces finds a lemma with a qualified name', () => {
+  const { results } = search({ mode: QueryMode.GOAL, statement: 'n<=Nat.suc n' });
+
+  assert.ok(results.some(({ id }) => id === 'native.Nat.le-suc'));
+});
+
 test('lemmas that only share words with the query are not counted', () => {
   for (const query of [
     { mode: QueryMode.USES, names: ['length'] },

@@ -39,12 +39,14 @@ for (const [ascii, symbol] of Object.entries(SYMBOLS)) {
 
 /**
  * An operator with a suffix, such as `<=ᵇ`, `++ₗ`, `<=±` or `<=ℚ`. It stays one word. Only a
- * comparison can have a number type as its suffix, because `T=ℕ` is an equation.
+ * comparison can have a number type as its suffix, because `T=ℕ` is an equation. In
+ * `a<=ℚ_set` the type begins a name.
  */
-const SUFFIXED_OPERATOR = /(?:<=|>=|::|\+\+|\\\/|\/\\|=)(?=[\p{Lm}\p{No}±])|(?:<=|>=)(?=[ℕℤℚℝ])/gu;
+const SUFFIXED_OPERATOR =
+  /(?:<=|>=|::|\+\+|\\\/|\/\\|=)(?=[\p{Lm}\p{No}±])|(?:<=|>=)(?=[ℕℤℚℝ](?![\p{L}_.'≃-]))/gu;
 
-/** `Nat` as the last part of an operator or a name, as in `*Nat` and `to_Nat`. */
-const NAT_SUFFIX = /(?<=[_*+^/<=])Nat\b/g;
+/** `Nat` that ends an operator or a name, as in `*Nat` and `to_Nat`, and is no module. */
+const NAT_SUFFIX = /(?<=[_*+^/<=])Nat\b(?!\.)/g;
 
 /**
  * Operators that separate words even without spaces. Hyphenated names, qualified names and

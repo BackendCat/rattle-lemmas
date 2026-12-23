@@ -25,6 +25,19 @@ test('a transliterated goal reads as the original', () => {
   }
 });
 
+test('a name after an operator without spaces stays a name', () => {
+  for (const [compact, spaced] of [
+    ['n<=Nat.suc n', 'n ≤ Nat.suc n'],
+    ['n=Nat.suc m', 'n ≡ Nat.suc m'],
+    ['n<=native.Nat.suc n', 'n ≤ native.Nat.suc n'],
+    ['a+Nat.suc b', 'a+Nat.suc b'],
+    ['a*Nat.suc b', 'a*Nat.suc b'],
+    ['p<=ℚ_set q', 'p ≤ ℚ_set q'],
+  ]) {
+    assert.equal(normalizeQuery(compact), spaced);
+  }
+});
+
 test('an operator without a suffix is still split from its operands', () => {
   assert.equal(normalizeQuery('x<=π'), 'x ≤ π');
   assert.equal(normalizeQuery('T=Nat'), 'T ≡ ℕ');
