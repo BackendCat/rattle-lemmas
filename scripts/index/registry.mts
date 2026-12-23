@@ -13,9 +13,9 @@ import {
   Kind,
   type Registry,
   type Source,
-  signature,
   type Upstream,
 } from '../../cli/catalog/card.mts';
+import { signature } from '../../cli/catalog/fingerprint.mts';
 import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { upstreamSource } from '../../cli/show/output.mts';
 import { isPermissive } from '../harvest/licence.mts';

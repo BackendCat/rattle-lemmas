@@ -13,9 +13,8 @@ import {
   type Lemma,
   type Recipe,
   type Source,
-  sha256,
-  signature,
 } from '../../cli/catalog/card.mts';
+import { sha256, signature } from '../../cli/catalog/fingerprint.mts';
 import { clean, definitions, type Head, readHeads } from '../shared/declarations.mts';
 import { repoKey } from './github.mts';
 import { fileLicence, isPermissive } from './licence.mts';

@@ -7,13 +7,8 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, realpathSync } from 'node:fs';
 import { join, posix, relative as relativePath } from 'node:path';
-import {
-  disambiguate,
-  Kind,
-  type Route,
-  signature,
-  type Upstream,
-} from '../../cli/catalog/card.mts';
+import { disambiguate, Kind, type Route, type Upstream } from '../../cli/catalog/card.mts';
+import { signature } from '../../cli/catalog/fingerprint.mts';
 import { CHECKOUT, ROOT, readJson, UPSTREAM, verifyCheckout } from '../../cli/paths.mts';
 import {
   avoidLevelCapture,

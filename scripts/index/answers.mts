@@ -7,15 +7,14 @@
 import { join } from 'node:path';
 import {
   type Answer,
-  fingerprint,
   IdPrefix,
   Kind,
   ownerCount,
   type Recipe,
   type Registry,
-  signature,
   type Upstream,
 } from '../../cli/catalog/card.mts';
+import { fingerprint, signature } from '../../cli/catalog/fingerprint.mts';
 import { renamed } from '../../cli/catalog/renames.mts';
 import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { exampleFile, upstreamSource } from '../../cli/show/output.mts';

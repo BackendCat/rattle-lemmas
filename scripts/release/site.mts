@@ -9,7 +9,8 @@
 
 import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { type Lemma, sha256 } from '../../cli/catalog/card.mts';
+import type { Lemma } from '../../cli/catalog/card.mts';
+import { sha256 } from '../../cli/catalog/fingerprint.mts';
 import { writeRecords } from '../../cli/catalog/jsonl.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { RENAMES } from '../../cli/catalog/renames.mts';

@@ -5,9 +5,6 @@
  * @module
  */
 
-import { createHash } from 'node:crypto';
-import { fingerprintInput, mentioned, normalize } from './syntax.mts';
-
 export const Kind = {
   /** Exported by Rattle, ready to import. */
   RATTLE: 'rattle',
@@ -238,27 +235,6 @@ export function usesOf(card: Signature): string[] {
 /** The declaration that a family is evidence for, if there is one. */
 export function declarationOf(family: Family): string | undefined {
   return family.library ?? ('declaration' in family ? family.declaration : undefined);
-}
-
-/**
- * Describes a statement for the index.
- *
- * @param definitions - The qualified name of each definition that the file imports.
- */
-export function signature(
-  statement: string,
-  definitions?: ReadonlyMap<string, string>,
-): Signature & { statement: string } {
-  const names = mentioned(normalize(statement)).map((name) => definitions?.get(name) ?? name);
-  return { statement, names, fingerprint: fingerprint(statement, names) };
-}
-
-export function fingerprint(statement: string, names?: string[]): string {
-  return sha256(fingerprintInput(statement, names));
-}
-
-export function sha256(input: string): string {
-  return createHash('sha256').update(input).digest('hex');
 }
 
 /** Several repositories of one owner count once. */

@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { type Family, Kind, Licence, signature } from '../../cli/catalog/card.mts';
+import { type Family, Kind, Licence } from '../../cli/catalog/card.mts';
+import { signature } from '../../cli/catalog/fingerprint.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { appendDeclaration, prepare, readWitness, select } from '../library/promotion.mts';
 import {

@@ -11,8 +11,8 @@ import {
   type Lemma,
   Licence,
   ownerCount,
-  signature,
 } from '../../cli/catalog/card.mts';
+import { signature } from '../../cli/catalog/fingerprint.mts';
 import { validateRepo } from '../../cli/catalog/retirements.mts';
 import { tokens } from '../../cli/catalog/syntax.mts';
 import { UPSTREAM } from '../../cli/paths.mts';

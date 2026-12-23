@@ -5,7 +5,8 @@
  */
 
 import { join } from 'node:path';
-import { type Lemma, sha256 } from '../catalog/card.mts';
+import type { Lemma } from '../catalog/card.mts';
+import { sha256 } from '../catalog/fingerprint.mts';
 import { RELEASE, ROOT, readJson } from '../paths.mts';
 import { createPlanner, type Planner } from '../query/plan.mts';
 import type { Query } from '../query/query.mts';

@@ -5,7 +5,7 @@
  */
 
 import { join } from 'node:path';
-import { sha256 } from '../../cli/catalog/card.mts';
+import { sha256 } from '../../cli/catalog/fingerprint.mts';
 import { ROOT } from '../../cli/paths.mts';
 import type { Scan } from './corpus.mts';
 import { FIRST_PUSH, type Push, repoKey, stamp } from './github.mts';

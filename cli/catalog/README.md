@@ -8,6 +8,8 @@ What a lemma looks like in the index, and how the index is read.
   library.
 - `syntax.mts` -- the words of an AnTT statement and their normal form, from
   which a card gets its fingerprint.
+- `fingerprint.mts` -- the hash of that normal form. It needs `node:crypto`, so
+  the search takes the hash as an argument and can run in a browser.
 - `read-index.mts` -- `readIndex` is what search uses. `readAllCards` also
   returns the proofs hidden by `data/harvest/retirements.json`.
 
