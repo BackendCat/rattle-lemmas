@@ -2,7 +2,7 @@ export interface ContextEntry {
   text: string
   binder: boolean
 }
-export interface Sequent {
+interface Sequent {
   context: ContextEntry[]
   conclusion: string
 }

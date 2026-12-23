@@ -1,4 +1,4 @@
-// Writes everything the two sites read, from the package's own code: the
+// Writes everything the site reads, from the package's own code: the
 // public JSON of scripts/release/site.mts, the search index and the module lists.
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"

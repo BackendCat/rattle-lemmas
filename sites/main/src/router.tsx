@@ -5,7 +5,6 @@ import { routeTree } from "./routeTree.gen"
 export function getRouter() {
   return createRouter({
     routeTree,
-    basepath: import.meta.env.BASE_URL,
     // Prerendered pages live at <path>/index.html; GitHub Pages redirects the
     // slashless form, so links carry the slash from the start.
     trailingSlash: "always",

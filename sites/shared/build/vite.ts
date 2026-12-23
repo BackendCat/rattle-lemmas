@@ -14,16 +14,10 @@ interface PrerenderedPage {
   prerender?: { enabled: boolean; outputPath: string }
 }
 
-interface SiteOptions {
-  base: string
-  pages: PrerenderedPage[]
-}
-
-// What the two applications build with. The package's own modules are bundled
+// What the application builds with. The package's own modules are bundled
 // from the repository above this workspace.
-export function siteConfig({ base, pages }: SiteOptions): UserConfig {
+export function siteConfig(pages: PrerenderedPage[]): UserConfig {
   return {
-    base,
     resolve: { tsconfigPaths: true },
     server: { fs: { allow: [REPOSITORY] } },
     worker: { format: "es" },

@@ -19,7 +19,7 @@ export function HeaderSearch() {
 
   return (
     <form
-      action={import.meta.env.BASE_URL}
+      action="/"
       method="get"
       role="search"
       onSubmit={handleSubmit}

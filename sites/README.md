@@ -1,15 +1,13 @@
 # rattle-lemmas.dev
 
-The search site for rattle-lemmas, in two designs. `main` is served at `/`,
-`classic` at `/classic/`. Both are React applications built with TanStack
-Start and prerendered, so the result is a folder of static files. There is no
-server, no database and no request to another host.
+The search site for rattle-lemmas. It is a React application built with
+TanStack Start and prerendered, so the result is a folder of static files. There
+is no server, no database and no request to another host.
 
-| Folder    | What is in it                                                |
-| --------- | ------------------------------------------------------------ |
-| `main`    | the blue design with the snake, a page for every lemma       |
-| `classic` | the amber design, whose lemma pages are drawn in the browser |
-| `shared`  | data, search, types and helpers of both, and the scripts     |
+| Folder   | What is in it                                |
+| -------- | -------------------------------------------- |
+| `main`   | the application, with a page for every lemma |
+| `shared` | data, search, types, helpers and the scripts |
 
 ## Build
 
@@ -24,10 +22,10 @@ pnpm build
 pnpm serve
 ```
 
-`pnpm build` writes the data, builds both applications and joins them in
+`pnpm build` writes the data, builds the application and joins them in
 `dist`. `pnpm serve` answers on http://localhost:4793/ the way GitHub Pages
-does. For work on one design run `pnpm data` once, then `pnpm dev` in its
-folder. `PRERENDER_LIMIT=100` in front of the build makes only 100 lemma pages.
+does. For work on the pages run `pnpm data` once, then `pnpm dev` in `main`.
+`PRERENDER_LIMIT=100` in front of the build makes only 100 lemma pages.
 
 If prerendering stops with ETIMEDOUT, set
 `NODE_OPTIONS=--network-family-autoselection-attempt-timeout=10000`.
@@ -42,10 +40,10 @@ pnpm check
 ```
 
 `pnpm check` needs `pnpm serve` in another terminal and a browser from
-`pnpm exec playwright install chromium`. It opens every main screen of both
-designs at 1440 and 390 px in both themes, compares the ranking with the
-package, compares what the copy buttons give with what `show` prints, and
-leaves the screenshots in `shared/shots`.
+`pnpm exec playwright install chromium`. It opens every main screen at
+1440 and 390 px in both themes, compares the ranking with the package, compares
+what the copy buttons give with what `show` prints, and leaves the screenshots
+in `shared/shots`.
 
 ## Data
 
@@ -54,7 +52,7 @@ leaves the screenshots in `shared/shots`.
 
 - `api/v1` and `redirects.json` come from `scripts/release/site.mts` and are for
   everybody. Each lemma file is the output of `show --json`.
-- `data` is for the two applications and can change at any time. The search
+- `data` is for the application and can change at any time. The search
   index is one compressed JSONL file. Its first line gives the number of
   records, and the browser reads it as a stream in a worker.
 
@@ -77,7 +75,7 @@ address of its page there. It is kept and refreshed the same way, by hand with
 The worker runs the package's ranking from `cli/search/reply.mts` unchanged. Only
 `shared/src/package.ts` imports from the package.
 
-Two files of the main design are written from the index and committed. Their
+Two files of the application are written from the index and committed. Their
 scripts need only Python 3 and the result of `pnpm data`.
 
 - `python3 main/scripts/plain-words.py` gives the plain sentences, which are
@@ -98,7 +96,7 @@ the sites, the package or its data, every Thursday for fresh stars, and by hand.
 
 ## Credits
 
-The anatomy of the main design's pages (tiles, rows, facets, panels) follows
+The anatomy of the pages (tiles, rows, facets, panels) follows
 [rattle-index](https://safdafang.github.io/rattle-index/) (MIT). No code, icons,
-drawings or typeface were copied. Fonts are Onest, Rubik and a subset of
+drawings or typeface were copied. Fonts are Onest and a subset of
 JuliaMono (all OFL-1.1). Icons are Lucide (ISC).

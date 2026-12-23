@@ -34,7 +34,7 @@ jobs:
           package_json_file: sites/package.json
       - name: Install the package, whose code writes the data
         run: npm ci
-      - name: Install the sites
+      - name: Install the site
         working-directory: sites
         run: pnpm install --frozen-lockfile
       - name: Check the sources
@@ -54,7 +54,7 @@ jobs:
         # Without an answer the committed categories are built.
         continue-on-error: true
         timeout-minutes: 3
-      - name: Build both sites into one folder
+      - name: Build the site into one folder
         working-directory: sites
         run: pnpm build
         env:

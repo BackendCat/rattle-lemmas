@@ -7,7 +7,5 @@ export const RATTLE_INDEX_URL = "https://safdafang.github.io/rattle-index/"
 export const ANTT_URL = `${UPSTREAM_REPOSITORY_URL}/tree/main/antt`
 export const USING_URL = `${REPOSITORY_URL}/blob/main/docs/USING.md`
 export const SITE_ORIGIN = "https://rattle-lemmas.dev"
-export const MAIN_BASE = "/"
-export const CLASSIC_BASE = "/classic/"
-// Relative to either application.
+// Relative to the application.
 export const DATA_DIRECTORY = "../shared/data"

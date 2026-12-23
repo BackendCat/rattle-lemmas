@@ -8,7 +8,6 @@ export const TEST_ID = {
   COPY_BUTTON: "copy-button",
   LEMMA_TITLE: "lemma-title",
   LEMMA_IMPORT: "lemma-import",
-  LEMMA_SEQUENT: "lemma-sequent",
   TOP_ROW: "top-row",
   AUTHOR_ROW: "author-row",
   PROJECT_ROW: "project-row",

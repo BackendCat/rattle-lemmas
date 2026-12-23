@@ -1,5 +1,5 @@
-// Opens the served site in a real browser: every main screen of both designs
-// at two widths and in both themes, then the behaviour a reader relies on.
+// Opens the served site in a real browser: every main screen at
+// two widths and in both themes, then the behaviour a reader relies on.
 // Needs `pnpm serve` running. Exits non-zero when a check fails.
 import { execFileSync } from "node:child_process"
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
@@ -27,6 +27,7 @@ const TITLE = byTestId(TEST_ID.LEMMA_TITLE)
 
 const query = (text: string, as?: string) =>
   `?q=${encodeURIComponent(text)}${as ? `&as=${as}` : ""}`
+const lemmaPath = (slug: string) => `/lemma/${slug}/`
 
 // One lemma of every kind, and the shapes that strain the page.
 const LEMMAS = {
@@ -55,67 +56,50 @@ const cards = readIndex()
 fillLemmas()
 const slugs = lemmaSlugs()
 
-const DESIGNS = [
+const SCREENS: Screen[] = [
+  { name: "home", path: "/" },
   {
-    name: "main",
-    base: "/",
-    lemma: (slug: string) => `/lemma/${slug}/`,
-    failure: "The lemma index did not load.",
-    screens: [
-      {
-        name: "home-filtered",
-        path: "/?topic=bits&checked=1",
-        wait: byTestId(TEST_ID.CATALOG_ROW),
-      },
-      { name: "about", path: "/about/" },
-      { name: "browse-kind", path: "/browse/rattle/" },
-      {
-        name: "browse-module",
-        path: "/browse/rattle-lemmas/rattle_lemmas.Slice/",
-      },
-      { name: "top", path: "/top/" },
-      { name: "projects", path: "/projects/" },
-      { name: "project", path: "/projects/jpg/roarproof/" },
-      { name: "not-found", path: "/lemma/not.a.lemma/" },
-    ] satisfies Screen[],
+    name: "home-filtered",
+    path: "/?topic=bits&checked=1",
+    wait: byTestId(TEST_ID.CATALOG_ROW),
+  },
+  { name: "results-uses", path: `/${query("length take")}`, wait: SETTLED },
+  {
+    name: "results-private",
+    path: `/${query("fewer_zeros", "name")}`,
+    wait: SETTLED,
   },
   {
-    name: "classic",
-    base: "/classic/",
-    lemma: (slug: string) => `/classic/lemma/?id=${slug}`,
-    failure: "The search index could not be loaded.",
-    screens: [
-      {
-        name: "browse-kind",
-        path: "/classic/browse/?kind=rattle",
-        wait: byTestId(TEST_ID.BROWSE_MODULE),
-      },
-      {
-        name: "browse-module",
-        path: "/classic/browse/?kind=rattle-lemmas&module=rattle_lemmas.Slice",
-        wait: "text=drop_take_swap",
-      },
-      {
-        name: "not-found",
-        path: "/classic/nothing/here/",
-        wait: "text=Page not found",
-      },
-      {
-        name: "lemma-not-found",
-        path: "/classic/lemma/?id=not.a.lemma",
-        wait: "text=Page not found",
-      },
-    ] satisfies Screen[],
+    name: "no-result",
+    path: `/${query("(xs : List A) -> foo (bar xs) = baz")}`,
+    wait: SETTLED,
   },
+  {
+    name: "invalid",
+    path: `/${query("(".repeat(70), "goal")}`,
+    wait: '[role="alert"]',
+  },
+  { name: "about", path: "/about/" },
+  { name: "browse", path: "/browse/" },
+  { name: "browse-kind", path: "/browse/rattle/" },
+  {
+    name: "browse-module",
+    path: "/browse/rattle-lemmas/rattle_lemmas.Slice/",
+  },
+  { name: "top", path: "/top/" },
+  { name: "projects", path: "/projects/" },
+  { name: "project", path: "/projects/jpg/roarproof/" },
+  { name: "agents", path: "/agents/" },
+  { name: "not-found", path: "/lemma/not.a.lemma/" },
 ]
-type Design = (typeof DESIGNS)[number]
 
+const GOAL = "(a b : Bool) -> a && b = true -> b = true"
 const PARITY: [text: string, as?: "goal" | "name" | "uses"][] = [
   // More lemmas fit it equally well than the list has places.
   ["a + b = b + a"],
   // Found only with spaces around the operators.
   ["n+0=n"],
-  ["(a b : Bool) -> a && b = true -> b = true"],
+  [GOAL],
   ["(xs : List A) -> length (reverse xs) = length xs"],
   [
     "(a b : Nat) (xs : List A) -> drop a (take (a + b) xs) = take b (drop a xs)",
@@ -143,14 +127,21 @@ const browser = await chromium.launch()
 const checks: Record<string, boolean | string> = {}
 const problems: string[] = []
 
-for (const design of DESIGNS) {
-  await screens(design)
-  await parity(design)
-  await copies(design)
-  await behaviour(design)
-  await indexFailure(design)
-}
-await mainOnly()
+await screens()
+await parity()
+await copies()
+await behaviour()
+await indexFailure()
+await navigation()
+await projectsTable()
+await goneProjects()
+await readyLemmas()
+await theme("reduce")
+await theme("no-preference")
+await oldCatalog()
+await withoutJavaScript()
+await renamedLemmas()
+await missingPages()
 checks["no page errors, no requests to other hosts"] =
   problems.length === 0 || problems.join("; ")
 await browser.close()
@@ -207,34 +198,15 @@ async function visit(page: Page, path: string, wait?: string) {
   if (wait) await page.waitForSelector(wait, TIMEOUT)
 }
 
-async function screens({ name: design, base, lemma, screens: own }: Design) {
+async function screens() {
   const list: Screen[] = [
-    { name: "home", path: base },
-    { name: "results-goal", path: base + query(PARITY[1][0]), wait: SETTLED },
-    { name: "results-uses", path: base + query("length take"), wait: SETTLED },
-    {
-      name: "results-private",
-      path: base + query("fewer_zeros", "name"),
-      wait: SETTLED,
-    },
-    {
-      name: "no-result",
-      path: base + query("(xs : List A) -> foo (bar xs) = baz"),
-      wait: SETTLED,
-    },
-    {
-      name: "invalid",
-      path: base + query("(".repeat(70), "goal"),
-      wait: '[role="alert"]',
-    },
-    { name: "browse", path: `${base}browse/` },
-    { name: "agents", path: `${base}agents/` },
+    ...SCREENS,
+    { name: "results-goal", path: `/${query(GOAL)}`, wait: SETTLED },
     ...slugs.map(([name, slug]) => ({
       name: `lemma-${name}`,
-      path: lemma(slug),
+      path: lemmaPath(slug),
       wait: TITLE,
     })),
-    ...own,
   ]
   for (const width of WIDTHS)
     for (const colorScheme of THEMES) {
@@ -252,17 +224,17 @@ async function screens({ name: design, base, lemma, screens: own }: Design) {
         )
           wide.push(name)
         await page.screenshot({
-          path: join(SHOTS, `${design}-${name}-${width}-${colorScheme}.png`),
+          path: join(SHOTS, `${name}-${width}-${colorScheme}.png`),
           fullPage: true,
         })
       }
-      checks[`${design}: no horizontal overflow at ${width}, ${colorScheme}`] =
+      checks[`no horizontal overflow at ${width}, ${colorScheme}`] =
         wide.length === 0 || wide.join(", ")
       await page.context().close()
     }
 }
 
-async function parity({ name, base }: Design) {
+async function parity() {
   const search = createSearch(cards)
   const plan = installedPlanner(cards)
   const page = await open()
@@ -271,27 +243,26 @@ async function parity({ name, base }: Design) {
       plan(text, as)
     )
     const wanted = results.map(({ id }) => id).join(" ")
-    await visit(page, base + query(text, as), SETTLED)
+    await visit(page, `/${query(text, as)}`, SETTLED)
     const found = await page.$$eval(byTestId(TEST_ID.RESULT_ROW), (rows) =>
       rows.map((row) => row.getAttribute("data-lemma-id")).join(" ")
     )
-    checks[`${name}: ranks as the package: ${text} (${readAs})`] =
+    checks[`ranks as the package: ${text} (${readAs})`] =
       found === wanted || `${found} instead of ${wanted}`
     if (results.length && message)
-      checks[`${name}: shows the message of the package: ${text}`] = (
+      checks[`shows the message of the package: ${text}`] = (
         (await page.textContent(byTestId(TEST_ID.SEARCH_STATE))) ?? ""
       ).includes(message)
-    if (name !== "main") continue
     const told = page.locator(byTestId(TEST_ID.EQUAL_MATCHES))
     const count = (await told.count()) ? await told.textContent() : undefined
-    checks[`main: tells the equal matches left out: ${text}`] =
+    checks[`tells the equal matches left out: ${text}`] =
       parseInt(count ?? "0", 10) === (equalMatchesNotShown ?? 0)
   }
   await page.context().close()
 }
 
 // Everything the page offers for a project is something `show` prints.
-async function copies({ name: design, lemma }: Design) {
+async function copies() {
   const page = await open()
   const offered =
     /^Copy: (import line|complete example|setup commands|project settings|complete file)/
@@ -301,7 +272,7 @@ async function copies({ name: design, lemma }: Design) {
       ["cli/cli.mts", "show", "--", id],
       { cwd: REPOSITORY, encoding: "utf8" }
     )
-    await visit(page, lemma(slug), TITLE)
+    await visit(page, lemmaPath(slug), TITLE)
     const buttons = await page.getByRole("button", { name: offered }).all()
     const wrong: string[] = []
     for (const button of buttons) {
@@ -311,50 +282,48 @@ async function copies({ name: design, lemma }: Design) {
       if (!text || !printed.includes(text)) wrong.push(label ?? "")
     }
     const missing = !buttons.length && printed.includes("Merge into")
-    checks[
-      `${design}: copies what show prints, ${name}, ${buttons.length} buttons`
-    ] = (!wrong.length && !missing) || wrong.join(", ") || "no buttons"
+    checks[`copies what show prints, ${name}, ${buttons.length} buttons`] =
+      (!wrong.length && !missing) || wrong.join(", ") || "no buttons"
   }
   await page.context().close()
 }
 
-async function behaviour({ name, base, lemma }: Design) {
+async function behaviour() {
   const page = await open()
   const input = byTestId(TEST_ID.SEARCH_INPUT)
   for (const text of ["true", "123", "null"]) {
-    await visit(page, base + query(text), SETTLED)
-    checks[`${name}: ?q=${text} stays text`] =
-      (await page.inputValue(input)) === text
+    await visit(page, `/${query(text)}`, SETTLED)
+    checks[`?q=${text} stays text`] = (await page.inputValue(input)) === text
   }
 
-  await visit(page, base + query("length take"), SETTLED)
+  await visit(page, `/${query("length take")}`, SETTLED)
   await page.fill(input, "drop_take_swap")
   await page.press(input, "Enter")
   await page.waitForSelector(TITLE, TIMEOUT)
-  checks[`${name}: Enter opens the answer for the new text`] =
-    page.url() === SITE + lemma(LEMMAS.library)
+  checks["Enter opens the answer for the new text"] =
+    page.url() === SITE + lemmaPath(LEMMAS.library)
 
   await page.goBack()
   await page.waitForSelector(SETTLED, TIMEOUT)
-  checks[`${name}: Back returns to the results`] =
+  checks["Back returns to the results"] =
     (await page.inputValue(input)) === "drop_take_swap"
   await page.context().close()
 }
 
-async function indexFailure({ name, base, failure }: Design) {
+async function indexFailure() {
   const context = await browser.newContext()
   const page = await context.newPage()
   await page.route("**/data/index.jsonl.gz", (route) => route.abort())
-  await page.goto(SITE + base + query("length take"))
-  await page.waitForSelector(`text=${failure}`, TIMEOUT)
+  await page.goto(`${SITE}/${query("length take")}`)
+  await page.waitForSelector("text=The lemma index did not load.", TIMEOUT)
   await page.screenshot({
-    path: join(SHOTS, `${name}-index-failure-1440-light.png`),
+    path: join(SHOTS, "index-failure-1440-light.png"),
     fullPage: true,
   })
   await page.unroute("**/data/index.jsonl.gz")
   await page.getByRole("button", { name: /again|Retry/ }).click()
   await page.waitForSelector(SETTLED, TIMEOUT)
-  checks[`${name}: a retry after a failed load searches again`] = true
+  checks["a retry after a failed load searches again"] = true
   await context.close()
 }
 
@@ -364,19 +333,19 @@ async function navigation() {
   await visit(page, "/agents/")
   const menu = page.getByRole("button", { name: "Menu" })
   const sections = page.getByRole("navigation", { name: "Main" })
-  checks["main: the header fits at 360"] = await page.evaluate(
+  checks["the header fits at 360"] = await page.evaluate(
     () => document.documentElement.scrollWidth <= window.innerWidth
   )
   await menu.press("Enter")
-  await page.screenshot({ path: join(SHOTS, "main-menu-360-dark.png") })
+  await page.screenshot({ path: join(SHOTS, "menu-360-dark.png") })
   await page.keyboard.press("Escape")
-  checks["main: Escape closes the menu"] = !(await sections.isVisible())
+  checks["Escape closes the menu"] = !(await sections.isVisible())
   await menu.press("Enter")
   await page.keyboard.press("Tab")
   await page.keyboard.press("Tab")
   await page.keyboard.press("Enter")
   await page.waitForURL(`${SITE}/top/`, TIMEOUT)
-  checks["main: the menu works by keyboard and closes on a new page"] =
+  checks["the menu works by keyboard and closes on a new page"] =
     !(await sections.isVisible())
 
   await visit(page, "/projects/")
@@ -385,11 +354,11 @@ async function navigation() {
     .filter({ visible: true })
     .fill("ROARPROOF")
   await page.waitForURL("**/projects/?repository=ROARPROOF", TIMEOUT)
-  checks["main: projects are filtered by name"] =
+  checks["projects are filtered by name"] =
     (await page.locator(byTestId(TEST_ID.PROJECT_ROW)).count()) === 1
   await page.getByRole("link", { name: "roarproof" }).click()
   await page.waitForURL(`${SITE}/projects/jpg/roarproof/`, TIMEOUT)
-  checks["main: a project opens from the list"] = true
+  checks["a project opens from the list"] = true
   await page.context().close()
 }
 
@@ -410,28 +379,27 @@ async function projectsTable() {
     closed + (await page.locator(byTestId(TEST_ID.AUTHOR_ROW)).count())
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 900 })
-    checks[`main: a closed group hides its repositories at ${width}`] =
+    checks[`a closed group hides its repositories at ${width}`] =
       (await page.locator("tbody tr:visible").count()) === listed
   }
   await page.setViewportSize({ width: WIDTHS[0], height: 900 })
   await author.getByRole("button").click()
   await page.waitForURL("**/projects/?open=*", TIMEOUT)
   const opened = await rows.count()
-  checks["main: a group of an author opens in place"] = opened > closed
+  checks["a group of an author opens in place"] = opened > closed
   await page.reload({ waitUntil: "networkidle" })
-  checks["main: an open group is in the address"] =
-    (await rows.count()) === opened
+  checks["an open group is in the address"] = (await rows.count()) === opened
 
   await visit(page, "/projects/?group=off")
   await page.getByRole("link", { name: "Stars" }).click()
   await page.waitForURL("**/projects/?*sort=-stars*", TIMEOUT)
   const found = await stars()
-  checks["main: projects are sorted by stars"] =
+  checks["projects are sorted by stars"] =
     found[0] > 0 && found.every((count, at) => !at || count <= found[at - 1])
 
   await page.mouse.wheel(0, 3000)
   await page.waitForFunction(() => window.scrollY > 1000)
-  checks["main: the header of the projects stays in sight"] =
+  checks["the header of the projects stays in sight"] =
     (await page.locator("thead").boundingBox())?.y === 0
   await page.context().close()
 }
@@ -450,7 +418,7 @@ async function goneProjects() {
     const lemma = page.locator("main li a[data-row-link]").first()
     await visit(page, (await lemma.getAttribute("href")) ?? "", TITLE)
     links += await dead.count()
-    checks[`main: ${repo} is told to be gone and not linked`] =
+    checks[`${repo} is told to be gone and not linked`] =
       told === 1 && links === 0
   }
   await page.context().close()
@@ -463,10 +431,10 @@ async function readyLemmas() {
   ) as Record<string, LemmaSummary>
   const page = await open()
   for (const [id, { id: use, paste }] of Object.entries(ready)) {
-    await visit(page, `/lemma/${lemmaSlug(id)}/`, TITLE)
+    await visit(page, lemmaPath(lemmaSlug(id)), TITLE)
     const links = page.locator(`main a[href="/lemma/${lemmaSlug(use)}/"]`)
     const [firstLine] = paste?.split("\n") ?? []
-    checks[`main: ${id} names ${use}`] =
+    checks[`${id} names ${use}`] =
       (await links.count()) === 1 &&
       ((await page.textContent("main")) ?? "").includes(firstLine)
   }
@@ -484,14 +452,14 @@ async function theme(reducedMotion: "reduce" | "no-preference") {
   })
   await visit(page, "/agents/")
   await toggle.click()
-  checks[`main: the snake crosses, motion ${reducedMotion}`] =
+  checks[`the snake crosses, motion ${reducedMotion}`] =
     "wiping" in (await root()) === (reducedMotion === "no-preference")
   await page.waitForFunction(() => {
     const { choice, wiping } = document.documentElement.dataset
     return choice === "light" && wiping === undefined
   })
   await page.reload({ waitUntil: "networkidle" })
-  checks[`main: a chosen theme is kept, motion ${reducedMotion}`] =
+  checks[`a chosen theme is kept, motion ${reducedMotion}`] =
     (await root()).choice === "light"
   await toggle.click()
   await page.waitForFunction(() => {
@@ -499,7 +467,7 @@ async function theme(reducedMotion: "reduce" | "no-preference") {
     return choice === undefined && wiping === undefined
   })
   await page.reload({ waitUntil: "networkidle" })
-  checks[`main: the system's theme needs no choice, motion ${reducedMotion}`] =
+  checks[`the system's theme needs no choice, motion ${reducedMotion}`] =
     (await root()).choice === undefined
   await page.context().close()
 }
@@ -510,47 +478,50 @@ async function oldCatalog() {
   await page.goto(`${SITE}/browse/?topic=bits&checked=1`)
   await page.waitForSelector(byTestId(TEST_ID.CATALOG_ROW), TIMEOUT)
   const { pathname, searchParams } = new URL(page.url())
-  checks["main: an old catalog link keeps its filters on the home page"] =
+  checks["an old catalog link keeps its filters on the home page"] =
     pathname === "/" &&
     searchParams.get("topic") === "bits" &&
     searchParams.has("checked")
   await page.context().close()
 }
 
-async function mainOnly() {
-  await navigation()
-  await projectsTable()
-  await goneProjects()
-  await readyLemmas()
-  await theme("reduce")
-  await theme("no-preference")
-  await oldCatalog()
+async function withoutJavaScript() {
   const context = await browser.newContext({ javaScriptEnabled: false })
   const page = await context.newPage()
   await page.goto(`${SITE}/lemma/${LEMMAS.library}/`)
   const text = (await page.textContent("main")) ?? ""
-  checks["main: a lemma page is complete without JavaScript"] =
+  checks["a lemma page is complete without JavaScript"] =
     text.includes("from rattle_lemmas.Slice use drop_take_swap") &&
     text.includes("take b (drop a xs)")
   await page.goto(`${SITE}/projects/`)
-  checks["main: every project is listed without JavaScript"] =
+  checks["every project is listed without JavaScript"] =
     (await page.locator("tbody tr a:visible").count()) ===
     (await page.locator("tbody tr a").count())
   await context.close()
+}
 
+async function renamedLemmas() {
   const redirects = JSON.parse(
     readFileSync(join(DATA, "redirects.json"), "utf8")
   ) as Record<string, string>
-  const visitor = await open()
+  const page = await open()
   for (const [old, current] of Object.entries(redirects)) {
-    await visitor.goto(`${SITE}/lemma/${old}/`)
-    await visitor.waitForURL(`${SITE}/lemma/${current}/`, TIMEOUT)
-    checks[`main: ${old} leads to ${current}`] = true
-    await visit(visitor, `/classic/lemma/?id=${old}`, TITLE)
-    checks[`classic: ${old} opens ${current}`] = true
+    await page.goto(SITE + lemmaPath(old))
+    await page.waitForURL(SITE + lemmaPath(current), TIMEOUT)
+    checks[`${old} leads to ${current}`] = true
   }
-  await visit(visitor, `/classic/lemma/${LEMMAS.library}/`, TITLE)
-  checks["classic: a lemma address of the main form opens"] =
-    visitor.url() === `${SITE}/classic/lemma/?id=${LEMMAS.library}`
-  await visitor.context().close()
+  await page.context().close()
+}
+
+// GitHub Pages answers every miss with the same page.
+async function missingPages() {
+  const page = await open()
+  for (const path of ["/nothing/here/", "/lemma/not.a.lemma/"]) {
+    const response = await page.goto(SITE + path, { waitUntil: "networkidle" })
+    checks[`${path} is not found and says so`] =
+      response?.status() === 404 &&
+      (await page.getByText("No page here").count()) === 1 &&
+      (await page.getByText(path).count()) === 1
+  }
+  await page.context().close()
 }

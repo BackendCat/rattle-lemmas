@@ -1,14 +1,14 @@
 import { readFileSync, readdirSync } from "node:fs"
 import { basename, resolve } from "node:path"
 import { defineConfig } from "vite"
-import { DATA_DIRECTORY, MAIN_BASE } from "@site/shared/config"
+import { DATA_DIRECTORY } from "@site/shared/config"
 import type { KindModules, ProjectList } from "@site/shared/lemma"
 import { siteConfig } from "@site/shared/vite"
 
 const DATA = resolve(import.meta.dirname, DATA_DIRECTORY)
 const LIMIT = Number(process.env.PRERENDER_LIMIT ?? Infinity)
 
-export default defineConfig(siteConfig({ base: MAIN_BASE, pages: pages() }))
+export default defineConfig(siteConfig(pages()))
 
 // Lemma and catalog pages have path parameters, so Start cannot discover them.
 function pages() {

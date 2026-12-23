@@ -11,10 +11,6 @@
     {
       "files": "main/**",
       "options": { "tailwindStylesheet": "./main/src/styles.css" }
-    },
-    {
-      "files": "classic/**",
-      "options": { "tailwindStylesheet": "./classic/src/styles.css" }
     }
   ]
 }
