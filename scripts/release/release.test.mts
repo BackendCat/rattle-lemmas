@@ -35,6 +35,9 @@ test('release pins external actions and builds checkers in a fresh target', () =
 test('both release commands check the file digest before passing the same archive to npm', (t) => {
   const cwd = tempDir(t, 'release-');
   const scripts = [workflow.split('run: |\n').at(-1)!, bootstrap];
+  const publishes = [workflow, bootstrap].flatMap(
+    (text) => text.match(/\bnpm\b.*\bpublish\b/g) ?? [],
+  );
   for (const script of scripts) {
     const published = publish(cwd, script, 'tested', digest);
     assert.equal(published.status, 0, published.stderr);
@@ -51,7 +54,8 @@ test('both release commands check the file digest before passing the same archiv
     }
   }
 
-  record(Check.RELEASE, { total: scripts.length, passed: scripts.length });
+  // Every other command that publishes would pass something that no script above has checked.
+  record(Check.RELEASE, { total: publishes.length, passed: scripts.length });
 });
 
 test('manual bootstrap rejects an archive replaced during login', (t) => {
