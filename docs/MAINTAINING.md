@@ -421,26 +421,28 @@ both tables. Review and commit the changes before running CI again.
 
 | Promise | Total | Passed | Command |
 | --- | ---: | ---: | --- |
-| Named imports present and accepted by AnTT | 4349 | 4349 | `npm run pack-test` |
+| Named imports present and accepted by AnTT | 4509 | 4509 | `npm run pack-test` |
 | Named examples declared and accepted by AnTT | 216 | 216 | `npm run pack-test` |
 | Named family applications declared and accepted by AnTT | 99 | 99 | `npm run pack-test` |
-| Public and private declarations agree with AnTT exports | 10941 | 10941 | `npx tsx scripts/checks/ci.mts` |
-| Installed show statements and imports match public declarations (15 checked in defining scope) | 4002 | 4002 | `npm run pack-test` |
+| Public and private declarations agree with AnTT exports | 11124 | 11124 | `npx tsx scripts/checks/ci.mts` |
+| Installed show statements and imports match public declarations (33 checked in defining scope) | 4149 | 4149 | `npm run pack-test` |
+| Statements that only their section can state are shown as written, with a notice | 13 | 13 | `npx tsx scripts/checks/ci.mts` |
 | Library statements match checked declarations | 54 | 54 | `npx tsx scripts/checks/ci.mts` |
-| Public statements list exactly the definitions resolved by AnTT | 4056 | 4056 | `npx tsx scripts/checks/ci.mts` |
-| Indexed public aliases agree with AnTT exports, including the generated Prelude | 2201 | 2201 | `npx tsx scripts/checks/ci.mts` |
-| Qualified and short definition queries return genuine matches (338 non-words listed separately) | 11793 | 11793 | `npm test` |
-| Complete definition matches rank before partial matches (distinct pairs and triples from show) | 5700 | 5700 | `npm test` |
-| Absence advice agrees with definitions and visible statements and examples (sample of pairs covering every searchable term) | 82554 | 82554 | `npm test` |
-| Visible ids and names rank first | 11294 | 11294 | `npm test` |
+| Public statements list exactly the definitions resolved by AnTT | 4216 | 4216 | `npx tsx scripts/checks/ci.mts` |
+| Indexed public aliases agree with AnTT exports, including the generated Prelude | 3095 | 3095 | `npx tsx scripts/checks/ci.mts` |
+| Every public declaration of the pinned Rattle is answered by name | 19914 | 19914 | `npx tsx scripts/checks/ci.mts` |
+| Qualified and short definition queries return genuine matches (344 non-words listed separately) | 11942 | 11942 | `npm test` |
+| Complete definition matches rank before partial matches (distinct pairs and triples from show) | 5780 | 5780 | `npm test` |
+| Absence advice agrees with definitions and visible statements and examples (sample of pairs covering every searchable term) | 83597 | 83597 | `npm test` |
+| Visible ids and names rank first | 11477 | 11477 | `npm test` |
 | Checker excerpts and holes return the intended id in five (sample) | 7 | 7 | `npm test` |
-| Pinned source lines declare the name with a reviewed licence | 10887 | 10887 | `npx tsx scripts/checks/ci.mts` |
-| Private statements match the types extracted from pinned sources | 6885 | 6885 | `npx tsx scripts/checks/ci.mts` |
+| Pinned source lines declare the name with a reviewed licence | 11070 | 11070 | `npx tsx scripts/checks/ci.mts` |
+| Private statements match the types extracted from pinned sources | 6908 | 6908 | `npx tsx scripts/checks/ci.mts` |
 | Vendored files and SeekFrom constructors match pinned extractions | 16 | 16 | `npx tsx scripts/checks/ci.mts` |
-| CLI text, JSON and MCP agree for find and show by id | 11294 | 11294 | `npm run pack-test` |
+| CLI text, JSON and MCP agree for find and show by id | 11477 | 11477 | `npm run pack-test` |
 | Printed directions work for every answer kind | 38 | 38 | `npm run pack-test` |
 | Commands from README, USING and the skill (sample of 23) | 23 | 23 | `npm run pack-test` |
-| Ids, names, commands, flags, exits and fields are compatible (public.json, no published baseline) | 631 | 631 | `npx tsx scripts/checks/ci.mts` |
+| Ids, names, commands, flags, exits and fields are compatible (public.json, no published baseline) | 634 | 634 | `npx tsx scripts/checks/ci.mts` |
 | Installed archive matches the release candidate | 1 | 1 | `npm run pack-test` |
 | Release commands pass only the tested archive to npm | 2 | 2 | `npm test` |
 
@@ -556,8 +558,8 @@ and three arithmetic goals with _, ? and ?0.
 | Conclusion | 3039/4328 | 3911/4328 |
 | Fresh variables | 3068/4328 | 3923/4328 |
 | ASCII conclusion | 2935/4328 | 3810/4328 |
-| Goal display | 3721/4168 | 4160/4168 |
-| Declaration | 3855/4168 | 4168/4168 |
+| Goal display | 3905/4328 | 4325/4328 |
+| Declaration | 4015/4328 | 4328/4328 |
 
 ## Releasing rattle-lemmas
 
