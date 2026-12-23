@@ -233,6 +233,18 @@ test('numbers and operators do not push back the lemmas that use every definitio
   }
 });
 
+test('an operator with a suffix is not taken for a misspelled definition', () => {
+  for (const operator of ['*ℕ', '*Nat', '∷ᴸ', '[]ᴸ']) {
+    const alone = search({ mode: QueryMode.USES, names: [operator] });
+    const listed = search({ mode: QueryMode.USES, names: ['length', operator] });
+
+    assert.match(alone.message!, /operands of the operator/);
+    assert.equal(listed.message, undefined);
+  }
+  assert.match(search({ mode: QueryMode.GOAL, statement: '≤ℕ' }).message!, /operands/);
+  assert.ok(search({ mode: QueryMode.USES, names: ['*ℤ'] }).results.length > 0);
+});
+
 test('lemmas that only share words with the query are not counted', () => {
   for (const query of [
     { mode: QueryMode.USES, names: ['length'] },

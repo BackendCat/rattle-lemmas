@@ -131,3 +131,11 @@ export function isDefinitionName(name: string): boolean {
   const last = lastComponent(name);
   return last !== 'Type' && !isVariable(last) && /\p{L}/u.test(last);
 }
+
+/**
+ * Whether a word is an operator with a letter or number type attached, such as `*ℕ` or `∷ᴸ`.
+ * Goals print it like that, and most of these have another name in the index.
+ */
+export function isSuffixedOperator(word: string): boolean {
+  return /^[^\p{L}\p{N}\s_.]+(?:Nat|[\p{Lm}\p{No}ℕℤℚℝ]+)$/u.test(word);
+}

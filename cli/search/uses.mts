@@ -6,14 +6,14 @@
 
 import { Closeness } from './closeness.mts';
 import type { Comparison } from './criteria.mts';
-import { type Entry, isDefinitionName } from './entries.mts';
+import { type Entry, isDefinitionName, isSuffixedOperator } from './entries.mts';
 import type { DefinitionLookup } from './lookups.mts';
 import { Match } from './match.mts';
 
 export function compareUses(words: readonly string[], usersOf: DefinitionLookup): Comparison[] {
   // Numbers and operators cannot select an entry, so they do not count against one either.
   const usersByWord = words
-    .filter(isDefinitionName)
+    .filter((word) => isDefinition(word, usersOf))
     .map((word) => usersOf(word) ?? new Set<Entry>());
   const users = new Set(usersByWord.flatMap((entries) => [...entries]));
 
@@ -37,6 +37,11 @@ export function unusedWords(
 ): string[] {
   if (words.length < 2) return [];
   return words.filter(
-    (word) => isDefinitionName(word) && !shown.some((entry) => usersOf(word)?.has(entry)),
+    (word) => isDefinition(word, usersOf) && !shown.some((entry) => usersOf(word)?.has(entry)),
   );
+}
+
+/** A few operators, such as `*ℤ`, are definitions of their own that statements use. */
+function isDefinition(word: string, usersOf: DefinitionLookup): boolean {
+  return isDefinitionName(word) && (!isSuffixedOperator(word) || usersOf(word) !== undefined);
 }

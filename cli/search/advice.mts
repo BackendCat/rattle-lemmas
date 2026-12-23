@@ -8,7 +8,7 @@ import { lastComponent, tokens } from '../catalog/syntax.mts';
 import { searchError } from '../query/plan.mts';
 import { QueryMode } from '../query/query.mts';
 import { followUp } from '../show/shell.mts';
-import { isDefinitionName } from './entries.mts';
+import { isDefinitionName, isSuffixedOperator } from './entries.mts';
 import type { SearchIndex } from './rank.mts';
 import type { Search } from './reply.mts';
 import type { SearchResult } from './result.mts';
@@ -25,7 +25,8 @@ const GOAL_ADVICE =
   'Report a missing lemma: https://github.com/BackendCat/rattle-lemmas/issues/new/choose';
 
 export function adviceForGoal(statement = ''): string {
-  return isOnlySigns(statement) ? OPERATOR_ADVICE : GOAL_ADVICE;
+  const isOperator = isOnlySigns(statement) || isSuffixedOperator(statement);
+  return isOperator ? OPERATOR_ADVICE : GOAL_ADVICE;
 }
 
 export function adviceForName(index: SearchIndex, name: string): string {
@@ -50,6 +51,7 @@ export function adviceForUses(index: SearchIndex, names: readonly string[]): str
   if (isLemmaName(index, word)) {
     return `No match as a definition. Try ${followUp('find', '--as', QueryMode.NAME, '--', word)}`;
   }
+  if (isSuffixedOperator(word)) return OPERATOR_ADVICE;
   return `No statement uses "${word}". ${spellingAdvice(index, word)}`;
 }
 
