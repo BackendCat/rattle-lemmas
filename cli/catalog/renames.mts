@@ -4,7 +4,7 @@
  * @module
  */
 
-import { lastComponent } from '../query/syntax.mts';
+import { lastComponent } from './syntax.mts';
 
 export interface Rename {
   old: string;

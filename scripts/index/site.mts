@@ -14,8 +14,8 @@ import { writeRecords } from '../../cli/catalog/jsonl.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { RENAMES } from '../../cli/catalog/renames.mts';
 import { RELEASE } from '../../cli/paths.mts';
-import { createResolver } from '../../cli/search/resolve.mts';
 import { type Listing, toListing } from '../../cli/show/output.mts';
+import { createResolver } from '../../cli/show/resolve.mts';
 import { createShow } from '../../cli/show/show.mts';
 
 /** Returns a file name for an id, with a digest when characters had to be replaced. */

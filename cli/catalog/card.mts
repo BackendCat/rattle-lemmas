@@ -6,7 +6,7 @@
  */
 
 import { createHash } from 'node:crypto';
-import { fingerprintInput, mentioned, normalize } from '../query/syntax.mts';
+import { fingerprintInput, mentioned, normalize } from './syntax.mts';
 
 export const Kind = {
   /** Exported by Rattle, ready to import. */

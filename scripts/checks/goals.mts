@@ -5,9 +5,9 @@
  */
 
 import { readIndex } from '../../cli/catalog/read-index.mts';
+import { ARROW, depthChange, NormalForm, normalize, tokens } from '../../cli/catalog/syntax.mts';
 import { searchError } from '../../cli/query/plan.mts';
 import { transliterate } from '../../cli/query/spelling.mts';
-import { ARROW, depthChange, NormalForm, normalize, tokens } from '../../cli/query/syntax.mts';
 import { createSearch, installedPlanner } from '../../cli/search/search.mts';
 import { type Measurement, measure, rankOf } from './ranks.mts';
 

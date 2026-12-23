@@ -7,11 +7,10 @@
 import { join } from 'node:path';
 import { applicationsOf, Kind, type Lemma, RATTLE_URL } from '../catalog/card.mts';
 import { renamed, renameNotice } from '../catalog/renames.mts';
+import { lastComponent } from '../catalog/syntax.mts';
 import { DEFAULT_LIBRARY, installedLibrary, RELEASE, ROOT, readJson } from '../paths.mts';
 import { QueryMode, searchError } from '../query/plan.mts';
-import { lastComponent } from '../query/syntax.mts';
 import type { Search } from '../search/reply.mts';
-import { createResolver } from '../search/resolve.mts';
 import {
   GENERATED_EXTENSIONS,
   GENERATED_PATH,
@@ -22,6 +21,7 @@ import {
   STD_PATH,
 } from '../setup/project.mts';
 import { type Evidence, type LemmaDetail, toLemmaDetail } from './output.mts';
+import { createResolver } from './resolve.mts';
 import { followUp } from './shell.mts';
 
 /** The project of every mounted library, by the name of its mount. */

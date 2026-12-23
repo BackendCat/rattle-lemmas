@@ -15,7 +15,7 @@ import {
   qualifiedName,
   usesOf,
 } from '../catalog/card.mts';
-import { isVariable, lastComponent, tokens } from '../query/syntax.mts';
+import { isVariable, lastComponent, tokens } from '../catalog/syntax.mts';
 import { describe, type Shape, shortName } from './shape.mts';
 
 /** Follows a re-export to the name of the original definition. */

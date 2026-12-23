@@ -14,7 +14,7 @@ import {
   type Upstream,
 } from '../../cli/catalog/card.mts';
 import { ROOT, readJson } from '../../cli/paths.mts';
-import type { Resolution } from '../../cli/search/resolve.mts';
+import type { Resolution } from '../../cli/show/resolve.mts';
 import type { Guide } from '../../cli/show/show.mts';
 import { stripComments } from '../index/declarations.mts';
 import { Check } from './results.mts';

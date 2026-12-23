@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { isUpstream } from '../../cli/catalog/card.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
-import { createResolver, type Resolution } from '../../cli/search/resolve.mts';
+import { createResolver, type Resolution } from '../../cli/show/resolve.mts';
 import { createShow, type Guide } from '../../cli/show/show.mts';
 import { checkDeclaration, checkShown, SnippetKind, snippets } from './installed.mts';
 

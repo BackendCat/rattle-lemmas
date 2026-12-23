@@ -7,8 +7,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Kind, type Upstream } from '../../cli/catalog/card.mts';
+import { ARROW, tokens } from '../../cli/catalog/syntax.mts';
 import { CHECKOUT } from '../../cli/paths.mts';
-import { ARROW, tokens } from '../../cli/query/syntax.mts';
 import {
   levelBinder,
   moduleArgs,

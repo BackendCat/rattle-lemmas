@@ -4,7 +4,7 @@
  * @module
  */
 
-import { ARROW, depthChange, tokens } from '../../cli/query/syntax.mts';
+import { ARROW, depthChange, tokens } from '../../cli/catalog/syntax.mts';
 
 /** A lemma with its complete statement, including the parameters of anonymous modules. */
 export interface Head {

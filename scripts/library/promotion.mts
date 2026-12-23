@@ -14,8 +14,8 @@ import {
   signature,
 } from '../../cli/catalog/card.mts';
 import { validateRepo } from '../../cli/catalog/retirements.mts';
+import { tokens } from '../../cli/catalog/syntax.mts';
 import { UPSTREAM } from '../../cli/paths.mts';
-import { tokens } from '../../cli/query/syntax.mts';
 import { FamilyStatus, parseFile, proofBlock, type Queued } from '../harvest/candidates.mts';
 import { github } from '../harvest/github.mts';
 import { classify, fileLicence, isLicenceFile, isPermissive } from '../harvest/licence.mts';

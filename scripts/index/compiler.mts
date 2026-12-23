@@ -18,9 +18,9 @@ import {
   usesOf,
 } from '../../cli/catalog/card.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
+import { lastComponent } from '../../cli/catalog/syntax.mts';
 import { CHECKOUT, ROOT } from '../../cli/paths.mts';
 import { QueryMode } from '../../cli/query/plan.mts';
-import { lastComponent } from '../../cli/query/syntax.mts';
 import type { SearchReply } from '../../cli/search/reply.mts';
 import { prepareSpecs } from '../../cli/setup/specs.mts';
 import { createShow } from '../../cli/show/show.mts';

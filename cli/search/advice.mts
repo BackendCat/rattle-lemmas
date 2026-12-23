@@ -4,8 +4,8 @@
  */
 
 import { renamed } from '../catalog/renames.mts';
+import { lastComponent, tokens } from '../catalog/syntax.mts';
 import { QueryMode } from '../query/plan.mts';
-import { lastComponent, tokens } from '../query/syntax.mts';
 import type { SearchResult } from '../show/output.mts';
 import { followUp } from '../show/shell.mts';
 import { isDefinitionName } from './entries.mts';

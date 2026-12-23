@@ -4,8 +4,8 @@
  * @module
  */
 
+import { ARROW } from '../catalog/syntax.mts';
 import type { Query } from '../search/rank.mts';
-import { ARROW } from './syntax.mts';
 
 /** The checker appends this note, and an explanation, to a goal with other holes. */
 const UNFINISHED = '(normal form not shown:';

@@ -12,9 +12,9 @@ import {
   qualifiedName,
 } from '../catalog/card.mts';
 import { renamed } from '../catalog/renames.mts';
+import { depthChange, lastComponent } from '../catalog/syntax.mts';
 import type { Query } from '../search/rank.mts';
 import { readGoal } from './paste.mts';
-import { depthChange, lastComponent } from './syntax.mts';
 
 /** How a query is read. The reply repeats the choice in `readAs`. */
 export const QueryMode = { GOAL: 'goal', NAME: 'name', USES: 'uses' } as const;

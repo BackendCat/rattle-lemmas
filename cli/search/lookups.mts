@@ -4,9 +4,9 @@
  * @module
  */
 
+import { lastComponent } from '../catalog/syntax.mts';
 import { lookupKeys } from '../query/plan.mts';
 import { spelling } from '../query/spelling.mts';
-import { lastComponent } from '../query/syntax.mts';
 import { type Entry, isDefinitionName } from './entries.mts';
 import { isHole } from './match.mts';
 import type { Shape } from './shape.mts';

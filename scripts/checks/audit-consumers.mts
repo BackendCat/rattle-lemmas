@@ -21,10 +21,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { type Family, isFamily, Kind, type Lemma, type Upstream } from '../../cli/catalog/card.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
+import { tokens } from '../../cli/catalog/syntax.mts';
 import { CHECKOUT } from '../../cli/paths.mts';
-import { tokens } from '../../cli/query/syntax.mts';
-import { createResolver } from '../../cli/search/resolve.mts';
 import { prepareSpecs } from '../../cli/setup/specs.mts';
+import { createResolver } from '../../cli/show/resolve.mts';
 import type { Guide } from '../../cli/show/show.mts';
 import { type Inventory, indexUpstream, type Project } from '../index/index-upstream.mts';
 import {

@@ -8,9 +8,9 @@ import type { Lemma } from '../catalog/card.mts';
 import type { Release } from '../paths.mts';
 import { QueryMode } from '../query/plan.mts';
 import { type SearchResult, toSearchResult } from '../show/output.mts';
+import { createResolver } from '../show/resolve.mts';
 import { absenceAdvice } from './advice.mts';
 import { createRanking, type Query, type Sha256 } from './rank.mts';
-import { createResolver } from './resolve.mts';
 
 /** The JSON of `find` and `find_lemma`. */
 export interface SearchReply extends Release {

@@ -4,7 +4,7 @@
  * @module
  */
 
-import { depthChange, EQUALS, isVariable } from '../query/syntax.mts';
+import { depthChange, EQUALS, isVariable } from '../catalog/syntax.mts';
 
 const HOLE = /^(?:_|\?\d*)$/;
 const NAME = /^(?:\$\d+|[\p{L}_][\p{L}\p{N}_'?-]*)$/u;

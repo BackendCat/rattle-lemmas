@@ -3,8 +3,8 @@
  * @module
  */
 
+import { fingerprintInput } from '../catalog/syntax.mts';
 import { normalizeQuery, spelling } from '../query/spelling.mts';
-import { fingerprintInput } from '../query/syntax.mts';
 import { type Entry, isDefinitionName } from './entries.mts';
 import type { Query, SearchIndex } from './rank.mts';
 import { describe, type Shape, shortName } from './shape.mts';

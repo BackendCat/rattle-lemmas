@@ -18,7 +18,7 @@ import {
   NormalForm,
   normalize,
   opens,
-} from '../query/syntax.mts';
+} from '../catalog/syntax.mts';
 
 /** Reorienting equations doubles the variants of a statement, so long chains stop here. */
 const MAX_ORIENTATIONS = 16;

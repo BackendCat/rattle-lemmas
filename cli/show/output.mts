@@ -25,7 +25,7 @@ import type { Release } from '../paths.mts';
 import { normalizeQuery } from '../query/spelling.mts';
 import { Match } from '../search/match.mts';
 import type { Hit, Query } from '../search/rank.mts';
-import type { Resolution } from '../search/resolve.mts';
+import type { Resolution } from './resolve.mts';
 
 /** A lemma as both commands describe it. */
 export interface LemmaSummary {
