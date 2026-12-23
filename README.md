@@ -3,14 +3,14 @@
 # rattle-lemmas
 
 [![CI](https://github.com/BackendCat/rattle-lemmas/actions/workflows/ci.yml/badge.svg)](https://github.com/BackendCat/rattle-lemmas/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MIT AND Apache-2.0](https://img.shields.io/badge/license-MIT%20AND%20Apache--2.0-blue.svg)](#licence-and-provenance)
 [![Node >= 22](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](package.json)
 [![MCP server](https://img.shields.io/badge/MCP-server-8A2BE2.svg)](#for-agents)
 
 Find Rattle lemmas that are already proved. Search by goal or name and get
 the import or proof to paste. The CLI and MCP server search the same local index.
 
-4,162 lemmas to import from Rattle, 54 in this library and 216 checked example proofs.
+4,162 lemmas to import from Rattle, 52 in this library and 216 checked example proofs.
 
 ## Try a search
 
@@ -65,9 +65,11 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md) to change something.
 
 ## Licence and provenance
 
-The project uses the [MIT licence](LICENSE). Adapted proofs retain their
-source credits in the module headers and author lines. See [NOTICE](NOTICE),
-[Apache-2.0](docs/Apache-2.0.txt) and the [MIT notices](docs/MIT-notices.txt).
+The project uses the [MIT licence](LICENSE). Code copied from Rattle and some
+of the copied proofs are under [Apache-2.0](docs/Apache-2.0.txt), so the package
+is `MIT AND Apache-2.0`. Adapted proofs retain their source credits in the
+module headers and author lines. See [NOTICE](NOTICE) and the
+[MIT notices](docs/MIT-notices.txt).
 When a source does not permit copying, the index links to it.
 
 ## How this was built

@@ -18,7 +18,7 @@
   },
   "homepage": "https://github.com/BackendCat/rattle-lemmas#readme",
   "bugs": "https://github.com/BackendCat/rattle-lemmas/issues",
-  "license": "MIT",
+  "license": "MIT AND Apache-2.0",
   "type": "module",
   "bin": {
     "rattle-lemmas": "dist/cli.mjs"
@@ -30,6 +30,7 @@
     "#manifest": "./package.json"
   },
   "files": [
+    "!data/README.md",
     "dist/",
     "data/index/*.jsonl",
     "data/index/areas.json",

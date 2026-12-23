@@ -108,6 +108,7 @@ function packAndInstall(): string[] {
 function checkShippedFiles() {
   checkReleasePins(installed);
   assert.ok(!existsSync(join(installed, 'docs/banner.png')));
+  assert.ok(!existsSync(join(installed, 'data/README.md')));
   assert.ok(!existsSync(join(installed, 'dist/stale.mjs')), 'stale build output in package');
 
   const shipped = [
