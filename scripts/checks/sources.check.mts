@@ -13,9 +13,9 @@ import {
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { CHECKOUT, ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { createShow, type Guide } from '../../cli/show/show.mts';
-import { type Head, harvest, stripComments } from '../index/declarations.mts';
 import type { Unprintable } from '../index/index-upstream.mts';
-import { Check, record } from './results.mts';
+import { type Head, harvest, stripComments } from '../shared/declarations.mts';
+import { Check, record } from '../shared/results.mts';
 
 interface PinnedFile {
   path: string;

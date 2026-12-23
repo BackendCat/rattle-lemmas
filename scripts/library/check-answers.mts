@@ -7,8 +7,8 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { mountSpecs } from '../../cli/setup/specs.mts';
-import { checkLibrary } from '../checks/antt.mts';
-import { harvest } from '../index/declarations.mts';
+import { checkLibrary } from '../shared/antt.mts';
+import { harvest } from '../shared/declarations.mts';
 
 // One file per goal. No other answer is in scope, even in a batch.
 // Without a library, an answer that imports from this one is refused.

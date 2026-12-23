@@ -6,8 +6,8 @@ import { isUpstream, Kind, Licence, RATTLE_REPOSITORY } from '../../cli/catalog/
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { createQuery } from '../../cli/search/search.mts';
-import { requireAccepted } from '../checks/antt.mts';
-import { harvest, stripComments } from '../index/declarations.mts';
+import { requireAccepted } from '../shared/antt.mts';
+import { harvest, stripComments } from '../shared/declarations.mts';
 import { author, verifyCard } from './registry.mts';
 
 const cards = readAllCards();

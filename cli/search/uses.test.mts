@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import test from 'node:test';
-import { Check, record } from '../../scripts/checks/results.mts';
+import { Check, record } from '../../scripts/shared/results.mts';
 import { readIndex } from '../catalog/read-index.mts';
 import { lastComponent } from '../catalog/syntax.mts';
 import { ROOT, readJson } from '../paths.mts';

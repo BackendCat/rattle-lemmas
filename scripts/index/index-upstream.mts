@@ -23,7 +23,7 @@ import {
   moduleParameters,
   type Section,
   stripComments,
-} from './declarations.mts';
+} from '../shared/declarations.mts';
 
 export interface Inventory {
   cards: Upstream[];

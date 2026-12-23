@@ -15,7 +15,7 @@ import { QueryMode } from '../../cli/query/plan.mts';
 import type { SearchReply } from '../../cli/search/reply.mts';
 import { MatchLabel } from '../../cli/search/result.mts';
 import { shell } from '../../cli/show/shell.mts';
-import { STANDARD_MOUNTS } from './antt.mts';
+import { STANDARD_MOUNTS } from '../shared/antt.mts';
 
 /** Runs a shell command, requires its exit code and returns what it printed for the user. */
 export type Run = (command: string, status?: ExitCode) => Promise<string>;

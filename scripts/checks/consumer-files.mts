@@ -16,7 +16,7 @@ import {
   publicName,
   type Section,
   stripComments,
-} from '../index/declarations.mts';
+} from '../shared/declarations.mts';
 
 /** Marks the place of an operand in the name of an operator. */
 const OPERAND = '\u25cc';

@@ -18,9 +18,9 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ROOT, readJson } from '../../cli/paths.mts';
+import { Check, type Result } from '../shared/results.mts';
 import { pastedGoals } from './goals.mts';
 import type { Measurement } from './ranks.mts';
-import { Check, type Result } from './results.mts';
 
 const PACK = 'npm run pack-test';
 const BUILD = 'npx tsx scripts/checks/ci.mts';

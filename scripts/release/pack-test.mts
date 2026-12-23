@@ -38,13 +38,13 @@ import { ToolName } from '../../cli/mcp/server.mts';
 import { CHECKOUT, ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { MatchLabel } from '../../cli/search/result.mts';
 import type { Guide } from '../../cli/show/show.mts';
-import { ANTT, STANDARD_MOUNTS } from '../checks/antt.mts';
 import { auditInstalled } from '../checks/audit-consumers.mts';
 import { literalConsumers } from '../checks/literal.mts';
 import { checkParity } from '../checks/parity.mts';
-import { Check, record } from '../checks/results.mts';
 import { readRetirements } from '../harvest/review.mts';
 import { reviewedId } from '../library/answers.mts';
+import { ANTT, STANDARD_MOUNTS } from '../shared/antt.mts';
+import { Check, record } from '../shared/results.mts';
 import { checkReleasePins } from './release-pins.mts';
 
 const SWAP_ID = reviewedId('slice.drop_take_swap');

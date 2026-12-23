@@ -22,8 +22,8 @@ import { exampleFile, upstreamSource } from '../../cli/show/output.mts';
 import { FamilyStatus, type Queued } from '../harvest/candidates.mts';
 import { isPermissive } from '../harvest/licence.mts';
 import { reviewedAnswers } from '../harvest/review.mts';
-import { definitions, harvest } from '../index/declarations.mts';
 import { areaOf } from '../index/index-ecosystem.mts';
+import { definitions, harvest } from '../shared/declarations.mts';
 import { checkAnswers } from './check-answers.mts';
 
 type Target = Registry | Upstream;

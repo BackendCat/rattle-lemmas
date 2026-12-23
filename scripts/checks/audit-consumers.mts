@@ -36,7 +36,8 @@ import {
   type ReportModule,
   runReport,
   Verdict,
-} from './antt.mts';
+} from '../shared/antt.mts';
+import { Check, record } from '../shared/results.mts';
 import {
   aliasFile,
   importFile,
@@ -45,7 +46,6 @@ import {
   sectionAlias,
 } from './consumer-files.mts';
 import { checkDeclaration, checkShown, type Snippet, snippets } from './installed.mts';
-import { Check, record } from './results.mts';
 
 const Axiom = { EXCLUDED_MIDDLE: 'Prim.Axiom.lem', CHOICE: 'Prim.Axiom.ac' } as const;
 const CLASSICAL: string[] = Object.values(Axiom);

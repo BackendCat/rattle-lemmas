@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { ROOT } from '../../cli/paths.mts';
 import { tempDir } from '../../cli/testing.mts';
-import { Check, record } from '../checks/results.mts';
+import { Check, record } from '../shared/results.mts';
 import { checkReleasePins } from './release-pins.mts';
 
 const workflow = readFileSync(join(ROOT, '.github/workflows/release.yml'), 'utf8');

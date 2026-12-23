@@ -19,8 +19,8 @@ import { UPSTREAM } from '../../cli/paths.mts';
 import { FamilyStatus, parseFile, proofBlock, type Queued } from '../harvest/candidates.mts';
 import { github } from '../harvest/github.mts';
 import { classify, fileLicence, isLicenceFile, isPermissive } from '../harvest/licence.mts';
-import { definitions, type Head, harvest, plainName } from '../index/declarations.mts';
 import { areaOf, type Snapshot } from '../index/index-ecosystem.mts';
+import { definitions, type Head, harvest, plainName } from '../shared/declarations.mts';
 import { authorLine } from './registry.mts';
 
 const OBJECT_ID = /^[a-f0-9]{40}(?:[a-f0-9]{24})?$/;

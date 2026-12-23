@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { Check, record } from '../../scripts/checks/results.mts';
+import { Check, record } from '../../scripts/shared/results.mts';
 import { Kind } from '../catalog/card.mts';
 import { readIndex } from '../catalog/read-index.mts';
 import { createSearch, installedPlanner } from '../search/search.mts';

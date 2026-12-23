@@ -9,8 +9,8 @@ import { extractCore, VENDOR_DIRECTORY, verifyVendor } from '../../cli/setup/cor
 import { prepareSpecs } from '../../cli/setup/specs.mts';
 import { createShow } from '../../cli/show/show.mts';
 import { tempDir } from '../../cli/testing.mts';
-import { ANTT } from './antt.mts';
-import { Check, record } from './results.mts';
+import { ANTT } from '../shared/antt.mts';
+import { Check, record } from '../shared/results.mts';
 
 test('vendored files and SeekFrom constructors match the pinned sources', (t) => {
   const vendored = extractCore(CHECKOUT);

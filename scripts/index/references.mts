@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, realpathSync } from 'node:fs';
 import type { Registry, Upstream } from '../../cli/catalog/card.mts';
-import { harvest, plainName, stripComments } from './declarations.mts';
+import { harvest, plainName, stripComments } from '../shared/declarations.mts';
 
 /** One item of the `antt tokens` output. */
 export interface Token {

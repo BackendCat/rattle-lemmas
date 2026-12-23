@@ -16,7 +16,7 @@ import {
   sha256,
   signature,
 } from '../../cli/catalog/card.mts';
-import { clean, definitions, type Head, harvest } from '../index/declarations.mts';
+import { clean, definitions, type Head, harvest } from '../shared/declarations.mts';
 import { repoKey } from './github.mts';
 import { fileLicence, isPermissive } from './licence.mts';
 import { checkLocations, sourceLocation, witnessKey } from './review.mts';

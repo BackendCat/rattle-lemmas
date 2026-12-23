@@ -18,10 +18,10 @@ import {
 } from '../../cli/catalog/card.mts';
 import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { upstreamSource } from '../../cli/show/output.mts';
-import { checkImports, checkLibrary } from '../checks/antt.mts';
-import { Check, record } from '../checks/results.mts';
 import { isPermissive } from '../harvest/licence.mts';
-import { definitions, type Head, harvest, stripComments } from '../index/declarations.mts';
+import { checkImports, checkLibrary } from '../shared/antt.mts';
+import { definitions, type Head, harvest, stripComments } from '../shared/declarations.mts';
+import { Check, record } from '../shared/results.mts';
 
 // Reviewed family numbers for proofs with no upstream declaration.
 const FAMILY_NUMBERS = new Map([

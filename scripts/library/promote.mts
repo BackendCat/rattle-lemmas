@@ -34,7 +34,7 @@ import { readQueue, readRetirements } from '../harvest/review.mts';
 import { indexEcosystem, readPromoted } from '../index/index-ecosystem.mts';
 import { writeIndex } from '../index/index-files.mts';
 import { indexUpstream } from '../index/index-upstream.mts';
-import { writeJson } from '../json.mts';
+import { writeJson } from '../shared/json.mts';
 import { checkedAnswers } from './answers.mts';
 import { type Attribution, appendDeclaration, prepare, readWitness, select } from './promotion.mts';
 import { checkedCards, verifyCard } from './registry.mts';

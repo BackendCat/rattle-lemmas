@@ -9,7 +9,7 @@ import { applicationsOf, Kind } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ROOT } from '../../cli/paths.mts';
 import { declarationsOf } from '../../cli/search/entries.mts';
-import { writeJson } from '../json.mts';
+import { writeJson } from '../shared/json.mts';
 
 /** Writes `data/index/counts.json` and the sentence in `README.md`. */
 export function writeCounts() {

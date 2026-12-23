@@ -24,9 +24,9 @@ import { QueryMode } from '../../cli/query/plan.mts';
 import type { SearchReply } from '../../cli/search/reply.mts';
 import { prepareSpecs } from '../../cli/setup/specs.mts';
 import { createShow } from '../../cli/show/show.mts';
-import { ANTT } from '../checks/antt.mts';
-import { Check, record } from '../checks/results.mts';
-import { plainName } from './declarations.mts';
+import { ANTT } from '../shared/antt.mts';
+import { plainName } from '../shared/declarations.mts';
+import { Check, record } from '../shared/results.mts';
 import type { Inventory } from './index-upstream.mts';
 import { statementReferences, type Token } from './references.mts';
 

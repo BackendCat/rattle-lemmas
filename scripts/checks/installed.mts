@@ -16,8 +16,8 @@ import {
 import { ROOT, readJson } from '../../cli/paths.mts';
 import type { Resolution } from '../../cli/show/resolve.mts';
 import type { Guide } from '../../cli/show/show.mts';
-import { stripComments } from '../index/declarations.mts';
-import { Check } from './results.mts';
+import { stripComments } from '../shared/declarations.mts';
+import { Check } from '../shared/results.mts';
 
 export const SnippetKind = {
   IMPORTS: Check.IMPORTS,
