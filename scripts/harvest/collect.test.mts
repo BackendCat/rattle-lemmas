@@ -24,8 +24,8 @@ import { answerCard, scratchModule } from '../index/answers.mts';
 import { writeJson } from '../shared/json.mts';
 import { type Candidate, FamilyStatus, group, type Queued } from './candidates.mts';
 import {
-  type Evidence,
   propose,
+  type QueueEvidence,
   queueWitnesses,
   readBaseline,
   reviewedAnswers,
@@ -129,7 +129,7 @@ function allFiles(cwd: string) {
 }
 
 function readEvidence(cwd: string) {
-  return readJson<Evidence[]>(join(cwd, '.cache/harvest-review.json'));
+  return readJson<QueueEvidence[]>(join(cwd, '.cache/harvest-review.json'));
 }
 
 // A git script in the fixture stands in for the real program.

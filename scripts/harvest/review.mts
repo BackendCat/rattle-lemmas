@@ -30,7 +30,7 @@ interface QueueProofs {
 }
 
 /** One location for a reviewer to check, written to `EVIDENCE_PATH`. */
-export interface Evidence {
+export interface QueueEvidence {
   fingerprint: string;
   source: Source;
   proofSha256: string;
@@ -56,7 +56,7 @@ export interface Observed {
 export interface Proposal {
   rows: Queued[];
   witnesses: Witness[];
-  evidence: Evidence[];
+  evidence: QueueEvidence[];
   retirements: Retirement[];
   revived: string[];
 }
@@ -163,7 +163,7 @@ export function propose(
 
   const revived = new Set<string>();
   const witnesses: Witness[] = [];
-  const evidence: Evidence[] = [];
+  const evidence: QueueEvidence[] = [];
   const handledKeys = new Set<string>();
   for (const { fingerprint, source, proof, length } of candidates) {
     const key = witnessKey({ fingerprint, source, proof });

@@ -12,6 +12,7 @@ import {
   applicationsOf,
   isUpstream,
   Kind,
+  qualifiedName,
   type Registry,
   type Upstream,
   usesOf,
@@ -23,7 +24,7 @@ import { QueryMode } from '../../cli/query/query.mts';
 import type { SearchReply } from '../../cli/search/reply.mts';
 import { prepareSpecs } from '../../cli/setup/specs.mts';
 import { createShow } from '../../cli/show/show.mts';
-import { ANTT } from '../shared/antt.mts';
+import { ANTT, type Report, type ReportModule } from '../shared/antt.mts';
 import { plainName } from '../shared/declarations.mts';
 import { Check, record } from '../shared/results.mts';
 import type { Inventory } from './index-upstream.mts';
@@ -37,11 +38,8 @@ const OUTPUT_LIMIT = 256 << 20;
 const TYPE_LIMIT = '4096';
 const FILES_PER_PRINT = 32;
 
-interface Module {
-  name: string;
+interface Module extends ReportModule {
   file: string;
-  verdict: string;
-  leads_to: string[];
 }
 
 interface Binding {
@@ -51,8 +49,8 @@ interface Binding {
   module: boolean;
 }
 
-/** The output of `antt report`. */
-interface Report {
+/** A report that also says whether the compiler kept the files that `antt print` reads. */
+interface CompilerReport extends Report {
   modules: Module[];
   cache_write_failure: unknown;
 }
@@ -119,7 +117,7 @@ function reportModules(
       throw new Error(`Cannot inspect ${name}: ${reported.stderr}`);
     }
 
-    const report: Report = JSON.parse(reported.stdout);
+    const report: CompilerReport = JSON.parse(reported.stdout);
     assert.ok(!report.cache_write_failure, `Incomplete compiler cache for ${name}`);
     for (const module of report.modules) {
       if (module.file) owners.set(realpathSync(module.file), module.name);
@@ -311,7 +309,7 @@ export function namesWithoutCard(
   bindings: Map<string, string>,
   cards: Upstream[],
 ): Record<string, string[]> {
-  const listed = new Set(cards.map(originOf));
+  const listed = new Set(cards.map(qualifiedName));
   const names: Record<string, string[]> = {};
   for (const [path, origin] of bindings) {
     if (!isRattleName(path) || listed.has(origin)) continue;
@@ -329,7 +327,7 @@ export function checkNames(bindings: Map<string, string>, answer: (name: string)
   const listed = new Set(
     readIndex()
       .filter((card) => isUpstream(card))
-      .map(originOf),
+      .map(qualifiedName),
   );
   const paths = [...bindings].filter(([path]) => isRattleName(path));
   const unanswered = paths.filter(([path, origin]) => {
@@ -340,10 +338,6 @@ export function checkNames(bindings: Map<string, string>, answer: (name: string)
   });
   assert.deepEqual(unanswered, []);
   record(Check.NAMES, { total: paths.length, passed: paths.length - unanswered.length });
-}
-
-function originOf({ module, name }: Upstream): string {
-  return `${module}.${name}`;
 }
 
 function moduleOf(path: string): string {
