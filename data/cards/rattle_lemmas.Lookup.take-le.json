@@ -3,7 +3,7 @@
   "name": "take-le",
   "area": "Lookup",
   "module": "rattle_lemmas.Lookup",
-  "line": 15,
+  "line": 14,
   "statement": "{A : Type 0} (m : ℕ) (xs : List A) → length (take m xs) ≤ m",
   "names": [
     "std.List.List",

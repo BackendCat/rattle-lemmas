@@ -17,9 +17,10 @@ npm run regenerate
 library with it, and only then changes `src/`, `data/cards/`,
 `data/review/promoted.json`, the index and the notices.
 
-A lemma typed into `src/` by hand is refused with "Missing family" or "Duplicate
-family": `registryCard` in `../index/registry.mts` wants the family that each
-lemma stands for. The whole procedure is in
+A lemma typed into `src/` by hand is refused with "No permissively licensed
+source", "Missing family" or "Duplicate family": `registryCard` in
+`../index/registry.mts` wants the credit of a copied proof and the family that
+the lemma stands for. The whole procedure is in
 [Promotion](../../docs/MAINTAINING.md#promotion).
 
 ## The other files

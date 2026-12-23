@@ -1207,12 +1207,6 @@ See [Using the library](../../docs/USING.md) for setup.
 | [`le_prop_refl`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/lib/native/src/Decide.antt#L115) | rattle | `from native.Decide use le_prop_refl` | `{n m : ℕ} (h : n ≤ m) → le_prop h h ≡ refl` | 0 |
 | [`go`](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/lib/native/src/Decide.antt#L122) | rattle-private | - | `Dec (x.val ≡ y.val) → Dec (x ≡ y)` | 0 |
 
-## Decimal
-
-| Name | Kind | Import or proof | Statement | Owners |
-|---|---|---|---|---:|
-| [`length-digits_within`](../../src/Decimal.antt#L9) | rattle-lemmas | `from rattle_lemmas.Decimal use length-digits_within` | `(fuel n : ℕ) → length (digits_within fuel n) ≤ suc fuel` | 2 |
-
 ## Dedekind
 
 | Name | Kind | Import or proof | Statement | Owners |
@@ -3449,7 +3443,7 @@ See [Using the library](../../docs/USING.md) for setup.
 | [`family.93`](https://github.com/mikekelly/rattle-p384/blob/86aa436ab98bb17e439175556b90ce2774a7024c/p384/proofs/Tables.antt#L15) | link-only | Evidence for `rattle_lemmas.Lookup.replicate-items` | `{A : Type 0} (n : ℕ) (x : A) (m : ℕ) (e : A) → get_elem? (replicate n x) m ≡ some e → e ≡ x` | 3 |
 | [`family.94`](https://github.com/0xMassi/rattle-tls/blob/736d2ce5f15235a6d05f3ab1db250fbfa080949b/proved/sha256/proofs/Facts.antt#L29) | link-only | - | `(xs : List ℕ) (i : ℕ) {a b c d : ℕ} → get_elem? xs i ≡ some a → get_elem? xs (i + 1) ≡ some b → get_elem? xs (i + 2) ≡ some c → get_elem? xs (i + 3) ≡ some d → take 4 (drop i xs) ≡ [ a, b, c, d ]` | 3 |
 | [`family.99`](https://github.com/apenugon/rattle-seeds/blob/93962b78623c50eece71e7803cc2682968bd0d36/radix_sort/proofs/Lib.antt#L145) | rattle | Evidence for `std.List.map-append` | `{A B : Type 0} → (f : A → B) → (xs ys : List A) → map f (xs ++ ys) ≡ map f xs ++ map f ys` | 3 |
-| [`family.101`](https://github.com/Dicklesworthstone/beads_rattle/blob/77f42f670f884931966de7f6cf0b6679d0ce909f/beads_rattle/proofs/Laws.antt#L466) | link-only | Evidence for `rattle_lemmas.Lookup.get_elem?-append-singleton` | Link only | 3 |
+| [`family.101`](https://github.com/Dicklesworthstone/beads_rattle/blob/77f42f670f884931966de7f6cf0b6679d0ce909f/beads_rattle/proofs/Laws.antt#L466) | link-only | - | Link only | 3 |
 | [`family.108`](https://github.com/apenugon/rattle-seeds/blob/93962b78623c50eece71e7803cc2682968bd0d36/base64/proofs/Lib.antt#L272) | rattle | Evidence for `native.List.length-set` | `{A : Type 0} → (xs : List A) → (p : ℕ) → (v : A) → length (set xs p v) ≡ length xs` | 3 |
 | [`family.109`](https://github.com/apenugon/rattle-seeds/blob/93962b78623c50eece71e7803cc2682968bd0d36/lz4/proofs/Lib.antt#L132) | link-only | - | `{A : Type 0} → (xs ys : List A) → (n : ℕ) → length xs ≤ n → drop n (xs ++ ys) ≡ drop (n - length xs) ys` | 3 |
 | [`family.125`](https://github.com/jiayaoqijia/alloy-trie-rattle/blob/599b9a83d3b66e89ceef1e29d6e64e36dfdb7fb5/proof/lemmas/Parsing.antt#L230) | rattle | Evidence for `std.List.Basic.cons-eq-cons` | Link only | 2 |
@@ -3475,7 +3469,7 @@ See [Using the library](../../docs/USING.md) for setup.
 | [`family.178`](https://github.com/mikekelly/rattle-sha2/blob/79d6c62c7bb79bcb635cfa16cf1bb851da54a7bf/sha2/proofs/Bytes.antt#L108) | link-only | - | `(c n : ℕ) → length (big_endian c n) ≡ c` | 2 |
 | [`family.180`](https://github.com/AVALON-NETWORK/verifconf/blob/ef92ec0794ff6ad366811b49ae799afcda4ff4ce/analyse/proofs/Lib.antt#L27) | link-only | - | `(t : List ℕ) (i fin c : ℕ) → i < fin → get_elem? t i ≡ Some c → take (fin - i) (drop i t) ≡ c ∷ take (fin - (i + 1)) (drop (i + 1) t)` | 2 |
 | [`family.181`](https://github.com/apenugon/rattle-seeds/blob/93962b78623c50eece71e7803cc2682968bd0d36/url/proofs/Lib.antt#L135) | rattle | Evidence for `native.List.map-take` | `{A B : Type 0} → (f : A → B) → (n : ℕ) → (xs : List A) → map f (take n xs) ≡ take n (map f xs)` | 2 |
-| [`family.185`](https://github.com/jiayaoqijia/sfv-rattle/blob/1e699c49c5fd8994903c507f70183e0fdb91d627/sfv/specs/Laws/BareItems.antt#L60) | link-only | Evidence for `rattle_lemmas.Decimal.length-digits_within` | Link only | 2 |
+| [`family.185`](https://github.com/jiayaoqijia/sfv-rattle/blob/1e699c49c5fd8994903c507f70183e0fdb91d627/sfv/specs/Laws/BareItems.antt#L60) | link-only | - | Link only | 2 |
 | [`family.187`](https://github.com/liubf21/rattle-lz4/blob/fb57570f54c17d80dd889d09ef2da71cabb0e51e/proofs/DecodeFast.antt#L188) | rattle | Evidence for `native.List.get_or-take` | `(xs : List ℕ) (n i : ℕ) → i < n → get_or (take n xs) i 0 ≡ get_or xs i 0` | 2 |
 | [`family.190`](https://github.com/benelog/keratine/blob/fbf75ebf15ba8be4b3591ba26fb4892d422ae2a5/keratine-mysql/proofs/Frame.antt#L51) | link-only | - | `(bytes : List ℕ) (middle to : ℕ) → middle ≤ to → take to bytes ≡ take middle bytes ++ drop middle (take to bytes)` | 2 |
 | [`family.193`](https://github.com/apenugon/rattle-seeds/blob/93962b78623c50eece71e7803cc2682968bd0d36/radix_sort/proofs/Lib.antt#L192) | rattle | Evidence for `native.List.get_or-replicate` | `(n i v : ℕ) → i < n → get_or (replicate n v) i 0 ≡ v` | 2 |
@@ -3590,13 +3584,12 @@ See [Using the library](../../docs/USING.md) for setup.
 
 | Name | Kind | Import or proof | Statement | Owners |
 |---|---|---|---|---:|
-| [`take-le`](../../src/Lookup.antt#L15) | rattle-lemmas | `from rattle_lemmas.Lookup use take-le` | `{A : Type 0} (m : ℕ) (xs : List A) → length (take m xs) ≤ m` | 3 |
-| [`set-mid`](../../src/Lookup.antt#L22) | rattle-lemmas | `from rattle_lemmas.Lookup use set-mid` | `{A : Type 0} (a : List A) (c v : A) (t : List A) → set (a ++ c ∷ t) (length a) v ≡ a ++ v ∷ t` | 3 |
-| [`replicate-items`](../../src/Lookup.antt#L28) | rattle-lemmas | `from rattle_lemmas.Lookup use replicate-items` | `{A : Type 0} (n : ℕ) (x : A) (m : ℕ) (e : A) → get_elem? (replicate n x) m ≡ some e → e ≡ x` | 3 |
+| [`take-le`](../../src/Lookup.antt#L14) | rattle-lemmas | `from rattle_lemmas.Lookup use take-le` | `{A : Type 0} (m : ℕ) (xs : List A) → length (take m xs) ≤ m` | 3 |
+| [`set-mid`](../../src/Lookup.antt#L21) | rattle-lemmas | `from rattle_lemmas.Lookup use set-mid` | `{A : Type 0} (a : List A) (c v : A) (t : List A) → set (a ++ c ∷ t) (length a) v ≡ a ++ v ∷ t` | 3 |
+| [`replicate-items`](../../src/Lookup.antt#L27) | rattle-lemmas | `from rattle_lemmas.Lookup use replicate-items` | `{A : Type 0} (n : ℕ) (x : A) (m : ℕ) (e : A) → get_elem? (replicate n x) m ≡ some e → e ≡ x` | 3 |
 | [`zero_slot`](https://github.com/UmutVci/rattle-raft/blob/096f3afb68edbdb527a3ec613694e32d92f1b673/raft-lab/proofs/NativeClients.antt#L41) | rattle-lemmas | `from native.List use get_elem?, replicate`<br>`from std.Option use some`<br>`from Prim.Native.Nat use ℕ`<br>`from std.Path use ◌≡◌`<br>`from rattle_lemmas.Lookup use replicate-items`<br>`grind (replicate-items)` | `(count read found : ℕ) → get_elem? (replicate count 0) read ≡ some found → found ≡ 0` | 2 |
-| [`get-front`](../../src/Lookup.antt#L36) | rattle-lemmas | `from rattle_lemmas.Lookup use get-front` | `{A : Type 0} (xs : List A) (y z : A) (k : ℕ) → get_elem? xs k ≡ some z → get_elem? (xs ++ [ y ]) k ≡ some z` | 2 |
-| [`same-elem`](../../src/Lookup.antt#L43) | rattle-lemmas | `from rattle_lemmas.Lookup use same-elem` | `{A : Type 0} (l : List A) (i : ℕ) (v w : A) → get_elem? (set l i v) i ≡ some w → w ≡ v` | 2 |
-| [`get_elem?-append-singleton`](../../src/Lookup.antt#L49) | rattle-lemmas | `from rattle_lemmas.Lookup use get_elem?-append-singleton` | `{A : Type 0} (xs : List A) (y : A) (i : ℕ) {x : A} → get_elem? (xs ++ [ y ]) i ≡ some x → (get_elem? xs i ≡ some x) ⊎ ((i ≡ length xs) × (x ≡ y))` | 3 |
+| [`get-front`](../../src/Lookup.antt#L35) | rattle-lemmas | `from rattle_lemmas.Lookup use get-front` | `{A : Type 0} (xs : List A) (y z : A) (k : ℕ) → get_elem? xs k ≡ some z → get_elem? (xs ++ [ y ]) k ≡ some z` | 2 |
+| [`same-elem`](../../src/Lookup.antt#L42) | rattle-lemmas | `from rattle_lemmas.Lookup use same-elem` | `{A : Type 0} (l : List A) (i : ℕ) (v w : A) → get_elem? (set l i v) i ≡ some w → w ≡ v` | 2 |
 
 ## M
 

@@ -6,7 +6,6 @@
 from Prim.Native.Nat use suc, zero, ℕ, ◌≤◌
 from native.List use get_elem?, length, replicate, set, take
 from std.List use List, [], ◌++◌, ◌∷◌
-from std.Logic use inl, inr, ◌⊎◌
 from std.Option use some
 from std.Path use ap, refl, sym, ◌≡◌
 
@@ -44,16 +43,3 @@ pub same-elem : {A : Type 0} (l : List A) (i : ℕ) (v w : A) → get_elem? (set
 same-elem [] i v w h = absurd (cc h)
 same-elem (x ∷ l) zero v w h = sym (cc h)
 same-elem (x ∷ l) (suc i) v w h = same-elem l i v w h
-
--- A successful read after appending one item either worked before or reads the new item at the old length.
-pub get_elem?-append-singleton : {A : Type 0} (xs : List A) (y : A) (i : ℕ) {x : A}
-    → get_elem? (xs ++ [ y ]) i ≡ some x
-    → (get_elem? xs i ≡ some x) ⊎ ((i ≡ length xs) × (x ≡ y))
-get_elem?-append-singleton [] _ zero found = inr (refl, grind only found)
-get_elem?-append-singleton [] _ (suc _) found = absurd (grind only found)
-get_elem?-append-singleton (_ ∷ _) _ zero found = inl found
-get_elem?-append-singleton (_ ∷ xs) y (suc i) found =
-    elim (get_elem?-append-singleton xs y i found) [
-      | inl earlier ↦ inl earlier
-      | inr last ↦ inr (ap suc last.0, last.1)
-    ]

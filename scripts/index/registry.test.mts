@@ -2,14 +2,15 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
-import { isUpstream, Kind, Licence, RATTLE_REPOSITORY } from '../../cli/catalog/card.mts';
+import { isFamily, isUpstream, Kind, Licence, RATTLE_REPOSITORY } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { QueryMode } from '../../cli/query/query.mts';
 import { createQuery } from '../../cli/search/search.mts';
+import { isPermissive } from '../harvest/licence.mts';
 import { requireAccepted } from '../shared/antt.mts';
 import { readHeads, stripComments } from '../shared/declarations.mts';
-import { author, verifyCard } from './registry.mts';
+import { author, registryCard, verifyCard } from './registry.mts';
 
 const cards = readAllCards();
 const registry = cards.filter((card) => 'family' in card);
@@ -46,9 +47,38 @@ test('private Rattle helpers cite the pinned declaration and its exact signature
   }
 });
 
+test('a lemma needs the credit of a permissively licensed proof', () => {
+  const text = readFileSync(join(ROOT, 'src/Lookup.antt'), 'utf8');
+  const code = stripComments(text).split('\n');
+  const head = readHeads(code.join('\n')).find(({ name }) => name === 'take-le')!;
+  const families = cards.filter(isFamily);
+  const evidence = { copiedDeclarations: [], promotedFamilies: [], families };
+
+  const cardWith = (credit: string) => {
+    const lines = text.split('\n').with(head.line - 2, credit);
+    return registryCard(
+      { area: 'Lookup', module: 'rattle_lemmas.Lookup', lines, code },
+      head,
+      evidence,
+    );
+  };
+
+  const credit = text.split('\n')[head.line - 2];
+  assert.deepEqual(cardWith(credit).sources[0], author(credit));
+  const refusal = /No permissively licensed source for rattle_lemmas\.Lookup\.take-le/;
+  for (const wrong of ['', '-- Typed by hand.', credit.replace('MIT', 'LGPL-2.1')]) {
+    assert.throws(() => cardWith(wrong), refusal);
+  }
+});
+
+test('every library lemma credits a permissively licensed proof first', () => {
+  const refused = registry.filter((card) => !isPermissive(card.sources[0].licence));
+  assert.deepEqual(refused, []);
+});
+
 test('each proof has one public card', () => {
   const promoted = cards.filter((card) => card.id.startsWith('harvest.'));
-  assert.equal(registry.length, 25 + promoted.length);
+  assert.equal(registry.length, 23 + promoted.length);
   assert.equal(new Set(registry.map((card) => card.family)).size, registry.length);
 
   const query = createQuery(cards);

@@ -63,6 +63,9 @@ below that break it have no aliases for the old names.
 - 16 library lemmas that a Rattle import, a short tactic proof or another
   library lemma covers. Search for the private Rattle name to get the
   replacement.
+- `Lookup.get_elem?-append-singleton` and `Decimal.length-digits_within`, with
+  the module `Decimal`. No source that permits copying has a proof of them, so
+  the index only links to the proofs.
 - The library modules `Bool`, `Bytes`, `Compare` and `Prelude`. What remains of
   `Prelude` is in the other modules.
 

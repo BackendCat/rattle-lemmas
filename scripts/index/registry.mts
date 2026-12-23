@@ -23,7 +23,7 @@ import { checkImports, checkLibrary } from '../shared/antt.mts';
 import { definitions, type Head, readHeads, stripComments } from '../shared/declarations.mts';
 import { Check, record } from '../shared/results.mts';
 
-/** Reviewed family numbers for proofs with no upstream declaration. */
+/** Reviewed family numbers for copied proofs with no upstream declaration. */
 const FAMILY_NUMBERS = new Map([
   ['drop_take_swap', 51],
   ['take-append-add', 78],
@@ -31,12 +31,10 @@ const FAMILY_NUMBERS = new Map([
   ['take-le', 85],
   ['set-mid', 87],
   ['replicate-items', 93],
-  ['get_elem?-append-singleton', 101],
   ['get-front', 129],
   ['drop-split', 144],
   ['pow256', 149],
   ['same-elem', 176],
-  ['length-digits_within', 185],
 ]);
 
 /** Where the proofs in the library come from. */
@@ -88,10 +86,7 @@ export function checkedCards(declarations: Upstream[], families: Family[], cwd =
     }
   }
 
-  const copies = originals.length - Object.keys(replacements).length;
-  if (cards.length !== copies + FAMILY_NUMBERS.size + promotedFamilies.length) {
-    throw new Error('Incomplete registry');
-  }
+  requireComplete(cards, evidence);
   checkImports(
     cards.flatMap((card) => card.imports),
     cwd,
@@ -99,7 +94,22 @@ export function checkedCards(declarations: Upstream[], families: Family[], cwd =
   return cards;
 }
 
-function registryCard(file: LibraryFile, head: Head, evidence: RegistryEvidence): Registry {
+/** Every proof that was chosen for the library has to be in it. */
+function requireComplete(cards: Registry[], evidence: RegistryEvidence) {
+  const answered = new Set(cards.flatMap((card) => [card.family, card.copiedFrom]));
+  const expected = [
+    ...evidence.copiedDeclarations.map((card) => card.id),
+    ...[...FAMILY_NUMBERS.values()].map((number) => `${IdPrefix.FAMILY}${number}`),
+    ...evidence.promotedFamilies.map((family) => family.id),
+  ];
+  const missing = expected.filter((id) => !answered.has(id));
+  if (missing.length > 0) {
+    throw new Error(`No library lemma for ${missing.join(', ')}`);
+  }
+}
+
+/** Exported for the tests. */
+export function registryCard(file: LibraryFile, head: Head, evidence: RegistryEvidence): Registry {
   const { area, module, lines, code } = file;
   const { name, statement, line } = head;
   const id = `${module}.${name}`;
@@ -116,6 +126,11 @@ function registryCard(file: LibraryFile, head: Head, evidence: RegistryEvidence)
 
   // The Author line stands right above the declaration.
   const comment = lines[line - 2]?.trim();
+  const source = original ? upstreamSource(original) : author(comment);
+  if (!source || !isPermissive(source.licence)) {
+    throw new Error(`No permissively licensed source for ${id}. Add lemmas with npm run promote`);
+  }
+
   const added = evidence.promotedFamilies.find(
     (family) => family.id === `${IdPrefix.HARVEST}${fact.fingerprint}`,
   );
@@ -140,7 +155,7 @@ function registryCard(file: LibraryFile, head: Head, evidence: RegistryEvidence)
     imports: [`from ${module} use ${name}`],
     mount: { rattle_lemmas: '.' },
     checked: true,
-    sources: sourcesOf(family, original, comment),
+    sources: [source, ...family.sources.filter((other) => !isDeepStrictEqual(other, source))],
     alsoProvedBy: family.alsoProvedBy,
   };
 }
@@ -162,17 +177,7 @@ function familyOf(name: string, original: Upstream | undefined, families: Family
   return families.find((family) => family.id === id && family.kind === Kind.LINK_ONLY);
 }
 
-function sourcesOf(family: Family, original: Upstream | undefined, comment: string): Source[] {
-  const source = original ? upstreamSource(original) : author(comment);
-  if (!source) {
-    if (family.witness !== null) {
-      throw new Error(`Missing attribution for ${family.id}`);
-    }
-    return family.sources;
-  }
-  return [source, ...family.sources.filter((other) => !isDeepStrictEqual(other, source))];
-}
-
+/** Reads the credit above a copied proof, if its licence permits copying. */
 export function author(comment: string): Source | undefined {
   const match =
     /^-- Author: (\S+) ([a-f0-9]{40}(?:[a-f0-9]{24})?) (.+) \(line (\d+), ([\w.+-]+)\)$/.exec(
