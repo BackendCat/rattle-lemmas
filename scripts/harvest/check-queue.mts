@@ -74,7 +74,7 @@ function baseRevision(): string | undefined {
   if (supplied) {
     if (!/^[0-9a-f]{40}$/.test(supplied)) throw new Error('Invalid queue base revision');
     // Actions sends zeros for a branch that did not exist before the push.
-    return supplied === '0'.repeat(40) ? undefined : supplied;
+    return supplied !== '0'.repeat(40) ? supplied : undefined;
   }
 
   const [head, parent] = git('rev-list', '--parents', '-1', 'HEAD').trim().split(' ');
