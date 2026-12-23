@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import test from 'node:test';
-import { record } from '../../scripts/checks/results.mts';
+import { Check, record } from '../../scripts/checks/results.mts';
 import { readIndex } from '../catalog/read-index.mts';
 import { ROOT, readJson } from '../paths.mts';
 import { createPlanner, QueryMode, searchError } from '../query/plan.mts';
@@ -34,7 +34,7 @@ test('a definition finds only statements that use it, by its qualified and short
       assert.ok(users.has(id), `${id} does not use ${term}`);
     }
   }
-  record('lookups', {
+  record(Check.LOOKUPS, {
     total: usersByTerm.size,
     passed: usersByTerm.size,
     note: `${operators.length} non-words listed separately`,
@@ -75,7 +75,7 @@ test('the advice names exactly the words that are missing from the shown results
     assert.ok(results.length > 0, query);
     assert.equal(message, advice, query);
   }
-  record('absence', {
+  record(Check.ABSENCE, {
     total: pairs.length,
     passed: pairs.length,
     note: 'sample of pairs covering every searchable term',
@@ -104,7 +104,7 @@ test('a statement using all requested definitions precedes every partial match',
       query,
     );
   }
-  record('complete', {
+  record(Check.COMPLETE, {
     total: queries.size,
     passed: queries.size,
     note: 'distinct pairs and triples from show',

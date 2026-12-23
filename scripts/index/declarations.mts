@@ -188,6 +188,16 @@ export function plainName(name: string): string {
   return name.replaceAll('\u25cc', '');
 }
 
+/** The name that an entry such as `name as alias` brings into scope. */
+export function publicName(entry: string): string {
+  return (
+    entry
+      .trim()
+      .split(/\s+as\s+/)
+      .at(-1) ?? entry
+  );
+}
+
 export function isParameterisedSection(header: string): boolean {
   return /^mod(?:ule)? _ .+ where$/.test(header);
 }

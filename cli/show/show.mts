@@ -5,7 +5,7 @@
  */
 
 import { join } from 'node:path';
-import { applicationsOf, Kind, type Lemma, RATTLE_REPOSITORY } from '../catalog/card.mts';
+import { applicationsOf, Kind, type Lemma, RATTLE_URL } from '../catalog/card.mts';
 import { renamed, renameNotice } from '../catalog/renames.mts';
 import { DEFAULT_LIBRARY, installedLibrary, RELEASE, ROOT, readJson } from '../paths.mts';
 import { QueryMode, searchError } from '../query/plan.mts';
@@ -153,8 +153,7 @@ function projectFor(base: Project, needs: Needs, library: string): Project {
 }
 
 function setupSteps({ library, specs }: Needs): string[] {
-  const repository = `https://github.com/${RATTLE_REPOSITORY}.git`;
-  const clone = `git clone --depth 1 --revision ${RELEASE.rattle} --no-tags ${repository} rattle`;
+  const clone = `git clone --depth 1 --revision ${RELEASE.rattle} --no-tags ${RATTLE_URL} rattle`;
   if (!library && !specs) return [clone];
   return [`npm install rattle-lemmas@${RELEASE.version}`, clone, followUp('setup', 'rattle')];
 }

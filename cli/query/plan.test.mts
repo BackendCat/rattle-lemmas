@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { record } from '../../scripts/checks/results.mts';
+import { Check, record } from '../../scripts/checks/results.mts';
 import { Kind } from '../catalog/card.mts';
 import { readIndex } from '../catalog/read-index.mts';
 import { createSearch } from '../search/search.mts';
@@ -20,7 +20,7 @@ test('every visible id and lemma name is a first result', () => {
     assert.equal(byId?.evidence?.id ?? byId?.id, id, id);
     assert.equal(byName?.evidence?.id ?? byName?.name, name, name);
   }
-  record('planner', { total: cards.length, passed: cards.length });
+  record(Check.PLANNER, { total: cards.length, passed: cards.length });
 });
 
 test('a query with an operator is read as a goal', () => {
@@ -166,7 +166,7 @@ test('a message of the checker finds the lemma for the goal that it quotes', () 
   for (const [message, id] of messages) {
     assertFinds(message, id);
   }
-  record('diagnostics', { total: messages.length, passed: messages.length });
+  record(Check.DIAGNOSTICS, { total: messages.length, passed: messages.length });
 });
 
 function assertFinds(text: string, id: string) {

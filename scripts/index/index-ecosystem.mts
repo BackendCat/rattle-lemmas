@@ -33,12 +33,12 @@ export function readSnapshot(): Snapshot[] {
 }
 
 /** The families whose proof was copied into the library. */
-export function promoted(): Snapshot[] {
+export function readPromoted(): Snapshot[] {
   return readJson(join(ROOT, 'data/promoted.json'));
 }
 
 /** Returns the families, and adds their sources to the matching Rattle lemmas. */
-export function indexEcosystem(cards: Upstream[], additions = promoted()): Family[] {
+export function indexEcosystem(cards: Upstream[], additions = readPromoted()): Family[] {
   const byLocation = new Map(cards.map((card) => [`${card.path}:${card.line}`, card]));
   const snapshots = [...readSnapshot(), ...additions];
   return snapshots.map((snapshot) => familyOf(snapshot, byLocation));

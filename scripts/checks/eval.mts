@@ -24,9 +24,9 @@ import { transliterate } from '../../cli/query/spelling.mts';
 import type { Hit } from '../../cli/search/rank.mts';
 import { createSubstituteLookup } from '../../cli/search/resolve.mts';
 import { createQuery } from '../../cli/search/search.mts';
-import { PERMISSIVE } from '../harvest/licence.mts';
+import { isPermissive } from '../harvest/licence.mts';
 import { reviewedAnswers } from '../harvest/review.mts';
-import { promoted, readSnapshot, type Snapshot } from '../index/index-ecosystem.mts';
+import { readPromoted, readSnapshot, type Snapshot } from '../index/index-ecosystem.mts';
 import { countWithin, type Measurement, measure, rankOf } from './ranks.mts';
 
 const cards = readAllCards();
@@ -124,7 +124,7 @@ function secondOwners(): Restated[] {
       !family ||
       family.witness === null ||
       !source ||
-      !PERMISSIVE.has(source.licence ?? '') ||
+      !isPermissive(source.licence) ||
       ownerOf(source.repo) === ownerOf(family.sources[family.witness].repo)
     ) {
       throw new Error(`Invalid second witness for ${id}`);
@@ -248,7 +248,7 @@ function replay(): Measurement[] {
   const indexed = cards.flatMap(goalsOf);
   const cardRanks: number[] = [];
   const goalRanks: number[] = [];
-  for (const { statement, fingerprint } of [...reviewedAnswers(), ...promoted()]) {
+  for (const { statement, fingerprint } of [...reviewedAnswers(), ...readPromoted()]) {
     const matches = indexed.filter(({ goal }) => goal.fingerprint === fingerprint);
     if (!statement || matches.length !== 1) {
       throw new Error(`Missing or ambiguous replay goal ${fingerprint}`);

@@ -6,6 +6,7 @@
 
 import {
   applicationsOf,
+  IdPrefix,
   Kind,
   type Lemma,
   Licence,
@@ -15,11 +16,10 @@ import {
 import { validateRepo } from '../../cli/catalog/retirements.mts';
 import { UPSTREAM } from '../../cli/paths.mts';
 import { tokens } from '../../cli/query/syntax.mts';
-import { OPERAND } from '../checks/consumer-files.mts';
 import { FamilyStatus, parseFile, proofBlock, type Queued } from '../harvest/candidates.mts';
 import { github } from '../harvest/github.mts';
-import { classify, fileLicence, licenceFile, PERMISSIVE } from '../harvest/licence.mts';
-import { definitions, type Head, harvest } from '../index/declarations.mts';
+import { classify, fileLicence, isLicenceFile, isPermissive } from '../harvest/licence.mts';
+import { definitions, type Head, harvest, plainName } from '../index/declarations.mts';
 import { areaOf, type Snapshot } from '../index/index-ecosystem.mts';
 import { authorLine } from './registry.mts';
 
@@ -40,7 +40,7 @@ export function select(queue: Queued[], key: string, cards: Lemma[], retired: st
   if (
     (status !== FamilyStatus.NEW && status !== FamilyStatus.KNOWN) ||
     !statement ||
-    !PERMISSIVE.has(source.licence ?? '')
+    !isPermissive(source.licence)
   ) {
     throw new Error('Expected an unpromoted family with a permissive source');
   }
@@ -115,7 +115,7 @@ async function findWitness(base: string, commit: string, path: string, request: 
     if (truncated) throw new Error('Incomplete source tree');
 
     notices.push(...tree.filter((entry) => /^notice(?:\.txt|\.md)?$/i.test(entry.path)));
-    const licences = tree.filter((entry) => licenceFile(entry.path));
+    const licences = tree.filter((entry) => isLicenceFile(entry.path));
     if (licences.length > 0) licence = licences.length === 1 ? licences[0] : undefined;
 
     file = tree.find((entry) => entry.path === part);
@@ -157,14 +157,14 @@ export function prepare(
   fallback: string | null,
   helpers: string[] = [],
   destination?: string,
-) {
+): Prepared {
   const { source, witnesses, owners } = row;
   const { line, licence } = source;
   const parsed = parseFile(input);
   if (
     typeof parsed === 'string' ||
     fallback !== licence ||
-    !PERMISSIVE.has(licence ?? '') ||
+    !isPermissive(licence) ||
     fileLicence(parsed.body, fallback) !== licence
   ) {
     throw new Error('Cannot verify source or licence');
@@ -183,7 +183,7 @@ export function prepare(
     throw new Error('Changed fingerprint or evidence');
   }
   const snapshot: Snapshot = {
-    id: `harvest.${row.fingerprint}`,
+    id: `${IdPrefix.HARVEST}${row.fingerprint}`,
     upstream: UPSTREAM,
     ...fact,
     sources,
@@ -209,7 +209,7 @@ export function prepare(
   ].join('\n\n');
 
   const id = `rattle_lemmas.${area}.${head.name}`;
-  const prepared: Prepared = {
+  return {
     area,
     id,
     snapshot,
@@ -217,8 +217,6 @@ export function prepare(
     source: parsed.source,
     licence,
   };
-  const append = (existing: string) => appendDeclaration(existing, prepared);
-  return { ...prepared, append };
 }
 
 function earlierHelper(name: string, heads: Head[], line: number): Head {
@@ -289,7 +287,7 @@ function importsFor(declaration: string, source: string, existing: string): stri
   for (const [, module, imported] of source.matchAll(pattern)) {
     const needed: string[] = [];
     for (const entry of imported.split(',')) {
-      const plain = entry.trim().replaceAll(OPERAND, '');
+      const plain = plainName(entry.trim());
       const [name, alias = name] = plain.split(/\s+as\s+/);
       if (!alias || !used.has(alias) || known.has(alias)) continue;
       needed.push(entry.trim());

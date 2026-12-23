@@ -31,6 +31,22 @@ export type Licence = (typeof Licence)[keyof typeof Licence];
 
 /** The GitHub repository of Rattle. */
 export const RATTLE_REPOSITORY = 'anthropics/rattle';
+export const RATTLE_URL = `https://github.com/${RATTLE_REPOSITORY}.git`;
+
+/** Ids say where a proof comes from, also where only the id is known. */
+export const IdPrefix = {
+  /** A checked example proof. */
+  TACTIC: 'tactic.',
+
+  /** An example that applies a public lemma. */
+  ANSWER: 'answer.',
+
+  /** Evidence from the first reviews. */
+  FAMILY: 'family.',
+
+  /** Evidence for a proof that was copied into this library. */
+  HARVEST: 'harvest.',
+} as const;
 
 /** A place on GitHub where the statement is proved. */
 export interface Source {
@@ -194,9 +210,8 @@ export function isAnswer(card: Lemma | Application): card is Answer {
   return 'proof' in card;
 }
 
-/** The ids of tactics start with this prefix, also where only the id is known. */
 export function isTacticId(id: string): boolean {
-  return id.startsWith('tactic.');
+  return id.startsWith(IdPrefix.TACTIC);
 }
 
 export function qualifiedName(card: Lemma | Application): string {

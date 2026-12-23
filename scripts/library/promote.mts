@@ -31,7 +31,7 @@ import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ROOT, readJson } from '../../cli/paths.mts';
 import { setupLibrary } from '../../cli/setup/setup.mts';
 import { readQueue, readRetirements } from '../harvest/review.mts';
-import { indexEcosystem, promoted } from '../index/index-ecosystem.mts';
+import { indexEcosystem, readPromoted } from '../index/index-ecosystem.mts';
 import { writeIndex } from '../index/index-files.mts';
 import { indexUpstream } from '../index/index-upstream.mts';
 import { writeJson } from '../json.mts';
@@ -55,7 +55,7 @@ const prepared = prepare(row, input, fallback, helpers, values.module);
 const { area, id, snapshot } = prepared;
 
 const inventory = indexUpstream();
-const additions = [...promoted(), snapshot];
+const additions = [...readPromoted(), snapshot];
 const families = indexEcosystem(inventory.cards, additions);
 if (inventory.cards.some((card) => card.fingerprint === row.fingerprint)) {
   throw new Error('Already upstream');

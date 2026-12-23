@@ -9,6 +9,7 @@ import { basename, join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import {
   type Family,
+  IdPrefix,
   Kind,
   type Registry,
   type Source,
@@ -19,7 +20,7 @@ import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { upstreamSource } from '../../cli/show/output.mts';
 import { checkImports, checkLibrary } from '../checks/antt.mts';
 import { Check, record } from '../checks/results.mts';
-import { PERMISSIVE } from '../harvest/licence.mts';
+import { isPermissive } from '../harvest/licence.mts';
 import { definitions, type Head, harvest, stripComments } from '../index/declarations.mts';
 
 // Reviewed family numbers for proofs with no upstream declaration.
@@ -59,7 +60,7 @@ interface LibraryFile {
 
 export function checkedCards(declarations: Upstream[], families: Family[], cwd = ROOT): Registry[] {
   const declared = checkLibrary(cwd);
-  const additions = families.filter((family) => family.id.startsWith('harvest.'));
+  const additions = families.filter((family) => family.id.startsWith(IdPrefix.HARVEST));
   const originals = declarations.filter(
     (card) => card.kind === Kind.RATTLE_PRIVATE && card.sources.length > 0,
   );
@@ -114,7 +115,9 @@ function registryCard(file: LibraryFile, head: Head, evidence: Evidence): Regist
 
   // The Author line stands right above the declaration.
   const comment = lines[line - 2]?.trim();
-  const added = evidence.additions.find((family) => family.id === `harvest.${fact.fingerprint}`);
+  const added = evidence.additions.find(
+    (family) => family.id === `${IdPrefix.HARVEST}${fact.fingerprint}`,
+  );
   if (added && !isUnchanged(added, statement, fact.fingerprint, comment)) {
     throw new Error(`Changed promotion for ${id}`);
   }
@@ -155,7 +158,7 @@ function familyOf(name: string, original: Upstream | undefined, families: Family
     return families.find((family) => 'declaration' in family && family.declaration === original.id);
   }
 
-  const id = `family.${FAMILY_NUMBERS.get(name)}`;
+  const id = `${IdPrefix.FAMILY}${FAMILY_NUMBERS.get(name)}`;
   return families.find((family) => family.id === id && family.kind === Kind.LINK_ONLY);
 }
 
@@ -176,7 +179,7 @@ export function author(comment: string): Source | undefined {
   if (!match) return;
 
   const [, repo, commit, path, line, licence] = match;
-  if (!PERMISSIVE.has(licence)) return;
+  if (!isPermissive(licence)) return;
   return { repo, commit, path, line: Number(line), licence };
 }
 
@@ -188,10 +191,16 @@ export function authorLine({ repo, commit, path, line, licence }: Source): strin
 // An older unresolved family and the promotion each keep their provenance.
 // Redirect only when both identify the same goal over the same definitions.
 export function linkPromotions(families: Family[], cards: Registry[]) {
-  const promotions = cards.filter((card) => card.family === `harvest.${card.fingerprint}`);
+  const promotions = cards.filter(
+    (card) => card.family === `${IdPrefix.HARVEST}${card.fingerprint}`,
+  );
   const promoted = new Map(promotions.map((card) => [card.fingerprint, card]));
   for (const family of families) {
-    if (family.kind !== Kind.LINK_ONLY || family.library || !family.id.startsWith('family.')) {
+    if (
+      family.kind !== Kind.LINK_ONLY ||
+      family.library ||
+      !family.id.startsWith(IdPrefix.FAMILY)
+    ) {
       continue;
     }
     const card = promoted.get(family.fingerprint);

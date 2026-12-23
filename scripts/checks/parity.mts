@@ -9,7 +9,7 @@ import { registerHooks } from 'node:module';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { Kind, type Source } from '../../cli/catalog/card.mts';
+import { isTacticId, Kind, type Source } from '../../cli/catalog/card.mts';
 import { Command } from '../../cli/commands/options.mts';
 import { ToolName } from '../../cli/mcp/server.mts';
 import { QueryMode } from '../../cli/query/plan.mts';
@@ -189,7 +189,7 @@ function checkResultText(text: string, result: SearchResult) {
   const { id, instead, moduleParameters } = result;
   checkSharedText(text, result);
   // Find points to a replacement tactic. Only show prints its dependencies.
-  if (!instead?.id.startsWith('tactic.')) checkImportText(text, result);
+  if (!(instead && isTacticId(instead.id))) checkImportText(text, result);
   if (moduleParameters) expectText(text, `Needs module parameters ${moduleParameters}`, id);
 }
 

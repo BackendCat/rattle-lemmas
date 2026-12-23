@@ -10,6 +10,7 @@ import {
   applicationsOf,
   declarationOf,
   type Family,
+  isAnswer,
   isFamily,
   isUpstream,
   Kind,
@@ -22,7 +23,7 @@ import {
 import { writeRecords } from '../../cli/catalog/jsonl.mts';
 import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { exampleFile, upstreamSource } from '../../cli/show/output.mts';
-import { importContext } from '../checks/audit-consumers.mts';
+import { importFile } from '../checks/consumer-files.mts';
 import { writeJson } from '../json.mts';
 import { PRELUDE, resolveReferences } from './compiler.mts';
 import type { Inventory } from './index-upstream.mts';
@@ -42,7 +43,10 @@ export function writeIndex(
   answers: Answer[],
 ): Map<string, string> {
   const { cards: declarations, projects, named, reexports } = inventory;
-  for (const [card, parameters] of named) Object.assign(card, importContext(card, parameters));
+  for (const [card, parameters] of named) {
+    card.moduleParameters = parameters;
+    card.importFile = importFile(card, parameters);
+  }
   const targets = new Map([...declarations, ...registry].map((card) => [card.id, card]));
   attachApplications(targets, answers);
   addDemonstrations(targets, families);
@@ -192,7 +196,7 @@ function markdown(areas: Area[]): string {
 }
 
 function stepsOf(item: Lemma | Answer): string[] {
-  if (!('proof' in item)) return item.imports ?? [];
+  if (!isAnswer(item)) return item.imports ?? [];
 
   const unfolding = item.unfold ? [`unfolding ${item.unfold}`] : [];
   return [...item.imports, ...unfolding, item.proof];

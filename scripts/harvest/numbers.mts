@@ -16,7 +16,7 @@ import { join } from 'node:path';
 import { declarationOf, isFamily, Kind } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ROOT, readJson } from '../../cli/paths.mts';
-import { promoted, readSnapshot } from '../index/index-ecosystem.mts';
+import { readPromoted, readSnapshot } from '../index/index-ecosystem.mts';
 import { reviewedId } from '../library/answers.mts';
 import { FamilyStatus, type Queued } from './candidates.mts';
 import { countOutcomes, type Outcomes, type ReviewedFamily, ReviewKind } from './outcomes.mts';
@@ -48,7 +48,7 @@ const baseline = readBaseline();
 const queue = readQueue();
 const cards = readAllCards();
 const answers = reviewedAnswers();
-const promotions = promoted();
+const promotions = readPromoted();
 
 const { outcomes, families } = countOutcomes(queue, answers, promotions);
 const upstream = { applications: 0, public: 0, hidden: 0 };

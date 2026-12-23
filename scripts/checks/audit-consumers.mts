@@ -26,7 +26,7 @@ import { tokens } from '../../cli/query/syntax.mts';
 import { createResolver } from '../../cli/search/resolve.mts';
 import { prepareSpecs } from '../../cli/setup/specs.mts';
 import type { Guide } from '../../cli/show/show.mts';
-import { indexUpstream } from '../index/index-upstream.mts';
+import { type Inventory, indexUpstream, type Project } from '../index/index-upstream.mts';
 import {
   ANTT,
   isAccepted,
@@ -37,12 +37,9 @@ import {
   runReport,
   Verdict,
 } from './antt.mts';
-import { alias, aliasFile, importFile, PROBE } from './consumer-files.mts';
+import { alias, aliasFile, PROBE } from './consumer-files.mts';
 import { checkDeclaration, checkShown, type Snippet, snippets } from './installed.mts';
 import { Check, record } from './results.mts';
-
-type Inventory = ReturnType<typeof indexUpstream>;
-type Project = Inventory['projects'][number];
 
 const Axiom = { EXCLUDED_MIDDLE: 'Prim.Axiom.lem', CHOICE: 'Prim.Axiom.ac' } as const;
 const CLASSICAL: string[] = Object.values(Axiom);
@@ -67,10 +64,6 @@ const PRIVATE_SUPPORT = new Map([
   ['Rattle.core.specs.Lemmas.Numbers.Integers.Signed.power_is', 'IsOdd'],
   ['Rattle.core.specs.Traits.Iterator.Drained.drains_take_while', 'items'],
 ]);
-
-export function importContext(card: Upstream, moduleParameters: string) {
-  return { moduleParameters, importFile: importFile(card, moduleParameters) };
-}
 
 /**
  * Checks the printed statement of each lemma against its public name, and returns the lemmas

@@ -3,7 +3,13 @@ import { execFileSync } from 'node:child_process';
 import { realpathSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import test from 'node:test';
-import { isUpstream, Kind, Licence, type Upstream } from '../../cli/catalog/card.mts';
+import {
+  isUpstream,
+  Kind,
+  Licence,
+  RATTLE_REPOSITORY,
+  type Upstream,
+} from '../../cli/catalog/card.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { CHECKOUT, ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { createShow, type Guide } from '../../cli/show/show.mts';
@@ -41,7 +47,7 @@ test('source lines point to the declaration in the pinned file', () => {
   for (const { card, guide, file } of declarations) {
     const { path, heads, lines, licence } = file;
     const [source] = guide.sources;
-    const pinned = { repo: 'anthropics/rattle', commit: UPSTREAM, path, line: card.line, licence };
+    const pinned = { repo: RATTLE_REPOSITORY, commit: UPSTREAM, path, line: card.line, licence };
     assert.deepEqual(source, pinned, card.id);
 
     assert.equal(heads.get(source.line)?.name, guide.name, card.id);

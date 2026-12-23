@@ -36,7 +36,7 @@ import {
   validateRepo,
 } from '../../cli/catalog/retirements.mts';
 import { CHECKOUT, ROOT, readJson, UPSTREAM, verifyCheckout } from '../../cli/paths.mts';
-import { promoted } from '../index/index-ecosystem.mts';
+import { readPromoted } from '../index/index-ecosystem.mts';
 import { addedItems, addedRecords, GIT_OUTPUT_LIMIT } from './append-only.mts';
 import { group } from './candidates.mts';
 import { validateState } from './checkpoint.mts';
@@ -134,7 +134,7 @@ const retirements = readRetirements();
 const retired = new Set(retirements.map((entry) => entry.fingerprint));
 const pinnedBlobs = readPinnedBlobs();
 const reviewed = reviewedAnswers();
-const promotions = promoted();
+const promotions = readPromoted();
 
 if (retire !== undefined) {
   retireFamily(retire);

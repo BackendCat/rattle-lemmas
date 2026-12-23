@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { type Family, Kind, Licence, signature } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
-import { prepare, readWitness, select } from '../library/promotion.mts';
+import { appendDeclaration, prepare, readWitness, select } from '../library/promotion.mts';
 import {
   type Candidate,
   extract,
@@ -166,11 +166,12 @@ test('promotion selects one permissive family by its prefix', () => {
 test('a promoted proof carries its author and nothing unrelated', () => {
   const row = factFamily();
 
-  const { append, snapshot } = prepare(row, Buffer.from(factFile), Licence.MIT);
+  const prepared = prepare(row, Buffer.from(factFile), Licence.MIT);
+  const added = appendDeclaration('', prepared);
 
-  assert.equal(snapshot.statement, row.statement);
-  assert.match(append(''), /-- Author: a\/r .*Test.antt \(line 3, MIT\)\npub fact /);
-  assert.doesNotMatch(append(''), /unrelated/);
+  assert.equal(prepared.snapshot.statement, row.statement);
+  assert.match(added, /-- Author: a\/r .*Test.antt \(line 3, MIT\)\npub fact /);
+  assert.doesNotMatch(added, /unrelated/);
 });
 
 test('promotion copies a named earlier helper as a private one', () => {
@@ -178,7 +179,7 @@ test('promotion copies a named earlier helper as a private one', () => {
   const input = Buffer.from(factFile.replace('fact :', `${helper}fact :`));
   const row = factFamily(5);
 
-  const proof = prepare(row, input, Licence.MIT, ['help']).append('');
+  const proof = appendDeclaration('', prepare(row, input, Licence.MIT, ['help']));
 
   assert.match(proof, /line 3, MIT\)\nhelp :/);
   assert.doesNotMatch(proof, /pub help/);
@@ -190,21 +191,23 @@ test('promotion imports core modules through one vendored alias', () => {
   const alias = 'use rattle_lemmas.Vendor.Rattle\n';
   const input = factFile.replace(', refl', `, refl\n${imported}`).replace('= refl', '= count_ones');
 
-  const { append } = prepare(factFamily(4), Buffer.from(input), Licence.MIT);
-  assert.ok(append('').includes(`${alias}from Prim.Native.Nat`));
+  const prepared = prepare(factFamily(4), Buffer.from(input), Licence.MIT);
+  assert.ok(appendDeclaration('', prepared).includes(`${alias}from Prim.Native.Nat`));
 
-  const reused = append(
+  const reused = appendDeclaration(
     `-- Header\nfrom std.Path use refl\n${alias}pub earlier : Type 1\nearlier = Type 0\n`,
+    prepared,
   );
   assert.equal(reused.split(alias).length, 2);
   assert.ok(reused.indexOf(imported) > reused.indexOf(alias));
 });
 
 test('promotion adds each missing import once, above the existing proofs', () => {
-  const { append } = prepare(factFamily(), Buffer.from(factFile), Licence.MIT);
+  const prepared = prepare(factFamily(), Buffer.from(factFile), Licence.MIT);
 
-  const updated = append(
+  const updated = appendDeclaration(
     '-- Header\nfrom Prim.Native.Nat use \u2115\n\npub earlier : Type 1\nearlier = Type 0\n',
+    prepared,
   );
 
   assert.ok(updated.indexOf('from std.Path') < updated.indexOf('pub earlier'));
@@ -467,5 +470,5 @@ test('a Prelude witness requires a reviewed destination module', () => {
 
   const prepared = prepare(row, input, Licence.MIT, [], 'Offsets');
   assert.equal(prepared.id, 'rattle_lemmas.Offsets.offset_test');
-  assert.match(prepared.append(''), /use rattle_lemmas.Vendor.RattleGenerated/);
+  assert.match(appendDeclaration('', prepared), /use rattle_lemmas.Vendor.RattleGenerated/);
 });

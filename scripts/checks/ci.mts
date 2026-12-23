@@ -13,21 +13,13 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { RATTLE_URL } from '../../cli/catalog/card.mts';
 import { CHECKOUT, ROOT, readJson, UPSTREAM, verifyCheckout } from '../../cli/paths.mts';
 import { checkAliases } from '../index/compiler.mts';
 
 if (!/^[a-f0-9]{40}$/.test(UPSTREAM)) throw new Error('Invalid UPSTREAM revision');
 if (!existsSync(CHECKOUT) && !process.env.RATTLE_UPSTREAM) {
-  run('git', [
-    'clone',
-    '--depth',
-    '1',
-    '--revision',
-    UPSTREAM,
-    '--no-tags',
-    'https://github.com/anthropics/rattle.git',
-    CHECKOUT,
-  ]);
+  run('git', ['clone', '--depth', '1', '--revision', UPSTREAM, '--no-tags', RATTLE_URL, CHECKOUT]);
 }
 verifyCheckout();
 

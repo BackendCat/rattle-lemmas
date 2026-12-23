@@ -37,7 +37,7 @@ export interface Inventory {
 }
 
 /** An `antt-project.json` with all its paths relative to the checkout. */
-interface Project {
+export interface Project {
   name: string;
   mounts: Record<string, string>;
   'native-extensions'?: string[];

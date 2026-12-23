@@ -8,12 +8,13 @@ import { join } from 'node:path';
 import { applicationsOf, Kind } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ROOT } from '../../cli/paths.mts';
+import { declarationsOf } from '../../cli/search/entries.mts';
 import { writeJson } from '../json.mts';
 
 /** Writes `data/index/counts.json` and the sentence in `README.md`. */
 export function writeCounts() {
   // A family with a declaration would count the same lemma twice.
-  const cards = readAllCards().filter((card) => !('declaration' in card || 'library' in card));
+  const cards = declarationsOf(readAllCards());
   const count = (kind: Kind) => cards.filter((card) => card.kind === kind).length;
   const tacticExamples = count(Kind.TACTIC);
   const importExamples = cards.flatMap(applicationsOf).length;

@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { posix } from 'node:path';
 import { Licence } from '../../cli/catalog/card.mts';
 
-export const PERMISSIVE = new Set<string>([Licence.MIT, Licence.APACHE]);
+const PERMISSIVE = new Set<string>([Licence.MIT, Licence.APACHE]);
 
 const GRANT_START = 'Permission is hereby granted';
 const mitHeader =
@@ -44,7 +44,7 @@ function normalize(text: string) {
   return text.trim().replace(/\s+/gu, ' ');
 }
 
-export function licenceFile(name: string): boolean {
+export function isLicenceFile(name: string): boolean {
   return /^(?:licen[cs]e|copying)(?:\.[\w.-]+)?$/i.test(name);
 }
 
@@ -54,7 +54,7 @@ export function directoryLicences<Entry extends { path: string }>(
 ) {
   const licences = new Map<string, Licence | null>();
   for (const entry of entries) {
-    if (!licenceFile(posix.basename(entry.path))) continue;
+    if (!isLicenceFile(posix.basename(entry.path))) continue;
     const folder = posix.dirname(entry.path);
     licences.set(folder, licences.has(folder) ? null : classify(read(entry)));
   }

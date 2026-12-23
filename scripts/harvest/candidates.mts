@@ -6,6 +6,7 @@
 
 import {
   declarationOf,
+  isAnswer,
   isFamily,
   isUpstream,
   Kind,
@@ -135,7 +136,7 @@ function fingerprintsOf(cards: Lemma[]) {
 }
 
 function isRegistryLemma(card: Lemma) {
-  return card.kind === Kind.RATTLE_LEMMAS && !('proof' in card);
+  return card.kind === Kind.RATTLE_LEMMAS && !isAnswer(card);
 }
 
 function byFingerprint(candidates: Candidate[]) {

@@ -21,7 +21,7 @@ import { readAllCards } from '../../cli/catalog/read-index.mts';
 import type { Retirement } from '../../cli/catalog/retirements.mts';
 import { ToolName } from '../../cli/mcp/server.mts';
 import { ROOT, readJson } from '../../cli/paths.mts';
-import { promoted } from '../index/index-ecosystem.mts';
+import { readPromoted } from '../index/index-ecosystem.mts';
 import { writeJson } from '../json.mts';
 import { answerCard, reviewedId, scratchModule } from '../library/answers.mts';
 import { type Candidate, FamilyStatus, group, type Queued } from './candidates.mts';
@@ -241,7 +241,7 @@ test('weekly harvest logs the summary outcomes for a promotion of a frozen new f
   copyRecords(ROOT, cwd);
   const queue = join(cwd, 'data/queue.jsonl');
   const rows = records<Queued>(queue);
-  const [first] = promoted();
+  const [first] = readPromoted();
   rows.find((row) => row.fingerprint === first.fingerprint)!.status = FamilyStatus.NEW;
   writeRecords(queue, rows);
   mockFetch(cwd, `return url.includes("search/") ? ${emptySearch} : ${oldRepository};`);

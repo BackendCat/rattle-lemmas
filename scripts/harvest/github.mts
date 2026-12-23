@@ -5,6 +5,7 @@
  */
 
 import timers from 'node:timers/promises';
+import { RATTLE_REPOSITORY } from '../../cli/catalog/card.mts';
 import { validateRepo } from '../../cli/catalog/retirements.mts';
 
 export class ReadFailure extends Error {}
@@ -30,9 +31,12 @@ interface SearchPage {
 /** No repository of interest is older than this. */
 export const FIRST_PUSH = '2026-12-17T00:00:00Z';
 
-const UPSTREAM_REPO = 'anthropics/rattle';
-
-const queries = ['rattle', 'Rattle AnTT in:readme', `"${UPSTREAM_REPO}" in:readme`, 'topic:rattle'];
+const queries = [
+  'rattle',
+  'Rattle AnTT in:readme',
+  `"${RATTLE_REPOSITORY}" in:readme`,
+  'topic:rattle',
+];
 // The landscape also tracks selected forks omitted by default from search.
 const trackedForks = [
   'ari92p/rattle-arm64',
@@ -159,7 +163,7 @@ function keepNewest(
   if (pushed_at < since || pushed_at > until) return;
 
   const key = repoKey(validateRepo(full_name));
-  if (key !== UPSTREAM_REPO && pushed_at > (newest.get(key)?.pushed ?? '')) {
+  if (key !== RATTLE_REPOSITORY && pushed_at > (newest.get(key)?.pushed ?? '')) {
     newest.set(key, { repo: full_name, pushed: pushed_at });
   }
 }

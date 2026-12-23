@@ -9,10 +9,16 @@ import { join } from 'node:path';
 import { Kind, type Upstream } from '../../cli/catalog/card.mts';
 import { CHECKOUT } from '../../cli/paths.mts';
 import { ARROW, tokens } from '../../cli/query/syntax.mts';
-import { levelBinder, moduleArgs, stripComments } from '../index/declarations.mts';
+import {
+  levelBinder,
+  moduleArgs,
+  plainName,
+  publicName,
+  stripComments,
+} from '../index/declarations.mts';
 
 /** Marks the place of an operand in the name of an operator. */
-export const OPERAND = '\u25cc';
+const OPERAND = '\u25cc';
 const LIST_NAMES = ['[]', `${OPERAND}\u2237${OPERAND}`];
 const NORM = '\u2225';
 const SQUARED = '\u2082';
@@ -87,7 +93,7 @@ function routeOf([first]: string[]): string {
 }
 
 function isWritten(name: string, words: Set<string>): boolean {
-  if (words.has(name) || words.has(name.replaceAll(OPERAND, ''))) return true;
+  if (words.has(name) || words.has(plainName(name))) return true;
   return LIST_NAMES.includes(name) && words.has('[');
 }
 
@@ -112,16 +118,6 @@ function fromLines(
     if (needed.length > 0) lines.push(`from ${toPublic(module)} use ${needed.join(', ')}`);
   }
   return lines;
-}
-
-/** The name that an entry such as `name as alias` brings into scope. */
-export function publicName(entry: string): string {
-  return (
-    entry
-      .trim()
-      .split(/\s+as\s+/)
-      .at(-1) ?? entry
-  );
 }
 
 // Private List, Quot and Indexed helpers have public re-exports.

@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import {
   type Answer,
   fingerprint,
+  IdPrefix,
   Kind,
   ownerCount,
   type Recipe,
@@ -19,7 +20,7 @@ import { renamed } from '../../cli/catalog/renames.mts';
 import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { exampleFile, upstreamSource } from '../../cli/show/output.mts';
 import { FamilyStatus, type Queued } from '../harvest/candidates.mts';
-import { PERMISSIVE } from '../harvest/licence.mts';
+import { isPermissive } from '../harvest/licence.mts';
 import { reviewedAnswers } from '../harvest/review.mts';
 import { definitions, harvest } from '../index/declarations.mts';
 import { areaOf } from '../index/index-ecosystem.mts';
@@ -84,7 +85,7 @@ export function answerCard(row: Queued, targets: Map<string, Target>): Answer {
     !answer ||
     !statement ||
     /[\r\n]/.test(statement) ||
-    !PERMISSIVE.has(source.licence ?? '') ||
+    !isPermissive(source.licence) ||
     owners < 2 ||
     owners !== ownerCount(sources)
   ) {
@@ -103,7 +104,10 @@ export function answerCard(row: Queued, targets: Map<string, Target>): Answer {
   if (fingerprint !== fact.fingerprint) throw new Error(`Changed goal or definitions for ${name}`);
 
   const card = {
-    id: status === FamilyStatus.TACTIC ? `tactic.${name}` : `answer.${fingerprint}`,
+    id:
+      status === FamilyStatus.TACTIC
+        ? `${IdPrefix.TACTIC}${name}`
+        : `${IdPrefix.ANSWER}${fingerprint}`,
     name,
     area: areaOf(fact.names),
     ...fact,
@@ -248,7 +252,7 @@ function replacementCard(id: string, recipe: Recipe, targets: Map<string, Target
   };
   if (!target) {
     const mount = upstreamMounts(imports);
-    return { ...card, id: `tactic.${name}`, kind: Kind.TACTIC, imports, mount };
+    return { ...card, id: `${IdPrefix.TACTIC}${name}`, kind: Kind.TACTIC, imports, mount };
   }
 
   const targetId = renamed(target)?.new ?? target;
@@ -261,7 +265,7 @@ function replacementCard(id: string, recipe: Recipe, targets: Map<string, Target
   const oldName = target.slice(target.lastIndexOf('.') + 1);
   return {
     ...card,
-    id: `answer.${fact.fingerprint}`,
+    id: `${IdPrefix.ANSWER}${fact.fingerprint}`,
     kind: lemma.kind,
     target: targetId,
     proof: proof.replace(oldName, lemma.name),
@@ -300,7 +304,7 @@ export function assignTacticIds(cards: Answer[], issued: IssuedTactics) {
 
   for (const card of cards) {
     if (card.kind !== Kind.TACTIC) continue;
-    const base = `tactic.${card.name}`;
+    const base = `${IdPrefix.TACTIC}${card.name}`;
     const existing = prior.get(`${base}:${card.fingerprint}`);
     if (existing) {
       card.id = existing;

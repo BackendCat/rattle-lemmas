@@ -20,13 +20,12 @@ import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { isTacticId, RATTLE_URL } from '../../cli/catalog/card.mts';
 import { ExitCode } from '../../cli/commands/options.mts';
 import { CHECKOUT, readJson } from '../../cli/paths.mts';
 import { shell } from '../../cli/show/shell.mts';
 import type { Guide } from '../../cli/show/show.mts';
 import { checkDocs, type Run } from './doc-commands.mts';
-
-const UPSTREAM_URL = 'https://github.com/anthropics/rattle.git';
 
 // A status marks a reply that is not an answer but a hint, which leads to one.
 const CASES = [
@@ -112,7 +111,7 @@ function writeMirrors(home: string, port: number) {
   const registry = `http://127.0.0.1:${port}/`;
   const checkout = pathToFileURL(realpathSync(CHECKOUT)).href;
   writeFileSync(join(home, '.npmrc'), `registry=${registry}\naudit=false\nfund=false\n`);
-  writeFileSync(join(home, '.gitconfig'), `[url "${checkout}"]\n  insteadOf = ${UPSTREAM_URL}\n`);
+  writeFileSync(join(home, '.gitconfig'), `[url "${checkout}"]\n  insteadOf = ${RATTLE_URL}\n`);
 }
 
 function consumerEnv(home: string): Record<string, string> {
@@ -289,7 +288,7 @@ export function directionKind(guide: Guide): string {
   return [
     kind,
     statement === null && 'withheld',
-    instead && (instead.id.startsWith('tactic.') ? 'tactic replacement' : 'import replacement'),
+    instead && (isTacticId(instead.id) ? 'tactic replacement' : 'import replacement'),
     related && 'related',
     importFile && 'module',
     requires && 'prerequisite',

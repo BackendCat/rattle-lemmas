@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
-import { isUpstream, Kind, Licence } from '../../cli/catalog/card.mts';
+import { isUpstream, Kind, Licence, RATTLE_REPOSITORY } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { createQuery } from '../../cli/search/search.mts';
@@ -27,7 +27,7 @@ test('private Rattle helpers cite the pinned declaration and its exact signature
       assert.ok(local, name);
       const source = author(lines[local.line - 2]?.trim());
       assert.ok(source, `Missing attribution for ${name}`);
-      assert.equal(source.repo, 'anthropics/rattle');
+      assert.equal(source.repo, RATTLE_REPOSITORY);
       assert.equal(source.commit, UPSTREAM);
       assert.equal(source.licence, Licence.APACHE);
       const original = cards.find(

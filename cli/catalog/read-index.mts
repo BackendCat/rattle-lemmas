@@ -6,7 +6,15 @@
 
 import { join } from 'node:path';
 import { ROOT, readJson } from '../paths.mts';
-import { type Application, isAnswer, isFamily, isUpstream, Kind, type Lemma } from './card.mts';
+import {
+  type Application,
+  IdPrefix,
+  isAnswer,
+  isFamily,
+  isUpstream,
+  Kind,
+  type Lemma,
+} from './card.mts';
 import { RecordError, readRecords } from './jsonl.mts';
 import { RETIREMENTS_PATH, retirementsSchema } from './retirements.mts';
 
@@ -131,5 +139,5 @@ function inScanOrder(left: Lemma, right: Lemma): number {
 
 function scanKey(card: Lemma): string {
   const isOwnAnswer = card.kind === Kind.TACTIC && !card.copiedFrom;
-  return isOwnAnswer ? `answer.${card.fingerprint}` : card.id;
+  return isOwnAnswer ? `${IdPrefix.ANSWER}${card.fingerprint}` : card.id;
 }

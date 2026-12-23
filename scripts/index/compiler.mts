@@ -21,7 +21,8 @@ import { readIndex } from '../../cli/catalog/read-index.mts';
 import { CHECKOUT, ROOT } from '../../cli/paths.mts';
 import { prepareSpecs } from '../../cli/setup/specs.mts';
 import { createShow } from '../../cli/show/show.mts';
-import { record } from '../checks/results.mts';
+import { ANTT } from '../checks/antt.mts';
+import { Check, record } from '../checks/results.mts';
 import { plainName } from './declarations.mts';
 import type { Inventory } from './index-upstream.mts';
 import { statementReferences, type Token } from './references.mts';
@@ -29,7 +30,6 @@ import { statementReferences, type Token } from './references.mts';
 /** Every definition of the generated Prelude stays an alias, used or not. */
 export const PRELUDE = 'RattleGenerated.Prelude.';
 
-const ANTT = join(CHECKOUT, 'antt/target/release/antt');
 const SPECS_ROOT = 'Rattle';
 const OUTPUT_LIMIT = 256 << 20;
 const TYPE_LIMIT = '4096';
@@ -294,8 +294,8 @@ function checkIndex(
     }
     passed++;
   }
-  record('visibility', { total: declarations.length, passed });
-  record('references', { total: references.size, passed: resolved });
+  record(Check.VISIBILITY, { total: declarations.length, passed });
+  record(Check.REFERENCES, { total: references.size, passed: resolved });
 }
 
 // A local helper may shadow a public definition of the same name.
@@ -333,5 +333,5 @@ export function checkAliases(bindings: Map<string, string>, aliases: Record<stri
     assert.equal(aliases[name], target, name);
     total++;
   }
-  record('aliases', { total, passed: total });
+  record(Check.ALIASES, { total, passed: total });
 }

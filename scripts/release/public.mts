@@ -29,9 +29,8 @@ import { createResolver } from '../../cli/search/resolve.mts';
 import { toSearchResult } from '../../cli/show/output.mts';
 import { createShow } from '../../cli/show/show.mts';
 import { checkImports } from '../checks/antt.mts';
-import { publicName } from '../checks/consumer-files.mts';
 import { Check, record } from '../checks/results.mts';
-import { stripComments } from '../index/declarations.mts';
+import { publicName, stripComments } from '../index/declarations.mts';
 import { writeSite } from '../index/site.mts';
 import { RENAMED_ID, SAMPLE_CARDS } from './contract-samples.mts';
 
