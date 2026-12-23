@@ -47,9 +47,9 @@ const SUFFIXED_OPERATOR =
 
 /**
  * `Nat` at the end of an operator or a name, as in `*Nat`, `to_Nat` and `to_Natᵇ`. Anywhere else
- * it is the start of a name, such as `Nat.suc` or `Nat-x`.
+ * it is the start of a name, such as `Nat.suc` or `Nat-x`. A word ends where `WORD` ends it.
  */
-const NAT_SUFFIX = /(?<=[_*+^/<=])Nat(?=\p{Lm}*(?:[\s,)}⦄\]]|$))/gu;
+const NAT_SUFFIX = /(?<=[_*+^/<=])Nat(?=\p{Lm}*(?:[\s(){}⦃⦄,:[\]]|$))/gu;
 
 /**
  * Operators that separate words even without spaces. Hyphenated names, qualified names and

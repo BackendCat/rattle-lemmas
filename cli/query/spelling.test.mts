@@ -53,6 +53,8 @@ test('Nat is translated where it ends an operator or a name', () => {
   assert.equal(normalizeQuery('m <=Nat (n *Nat k)'), 'm ≤ℕ (n *ℕ k)');
   assert.equal(normalizeQuery('f (to_Nat, *Nat)'), 'f (to_ℕ, *ℕ)');
   assert.equal(normalizeQuery('to_Natᵇ b = from_Nat'), 'to_ℕᵇ b ≡ from_ℕ');
+  assert.equal(normalizeQuery('to_Nat(from_Nat n) = n'), 'to_ℕ(from_ℕ n) ≡ n');
+  assert.equal(normalizeQuery('f {to_Nat} [*Nat] to_Nat:T'), 'f {to_ℕ} [*ℕ] to_ℕ:T');
 });
 
 test('an operator without a suffix is still split from its operands', () => {
