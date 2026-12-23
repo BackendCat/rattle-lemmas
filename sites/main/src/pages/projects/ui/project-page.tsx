@@ -11,7 +11,7 @@ import { LINK_BUTTON } from "@/shared/ui/pill"
 
 import { lemmaCount, licenceText } from "../lib/project-text"
 
-type ProjectPageProps = {
+interface ProjectPageProps {
   project: Project
 }
 

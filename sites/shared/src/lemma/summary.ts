@@ -3,6 +3,7 @@ import type { IndexCard } from "../package.ts"
 import { definitionTags } from "./definition-tags.ts"
 import { authorsOf, moduleOf } from "./identity.ts"
 import { topicOf } from "./topic.ts"
+import { LemmaKind } from "./types.ts"
 import type { LemmaSummary } from "./types.ts"
 
 export function summarize(card: IndexCard): LemmaSummary {
@@ -19,7 +20,7 @@ export function summarize(card: IndexCard): LemmaSummary {
     authors: authorsOf(sources),
     tags: definitionTags(names),
     paste:
-      card.kind === "tactic"
+      card.kind === LemmaKind.TACTIC
         ? example(card)
         : (card.imports?.join("\n") ?? null),
   }

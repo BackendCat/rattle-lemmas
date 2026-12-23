@@ -3,7 +3,7 @@ import type { BeadItem } from "@/shared/ui/brand/bead-line"
 
 import { DRAWINGS } from "../config/drawings"
 
-export type LemmaDrawing = {
+export interface LemmaDrawing {
   before: BeadItem[]
   // The sign between the two sides.
   relation: string

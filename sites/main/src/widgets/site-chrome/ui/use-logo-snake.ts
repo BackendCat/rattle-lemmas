@@ -4,9 +4,9 @@ import { gaze } from "@/shared/lib/gaze"
 
 export const LogoMood = {
   // Always watching.
-  ALERT: "alert",
+  ALERT: "ALERT",
   // Asleep until someone comes close.
-  SLEEPY: "sleepy",
+  SLEEPY: "SLEEPY",
 } as const
 export type LogoMood = (typeof LogoMood)[keyof typeof LogoMood]
 

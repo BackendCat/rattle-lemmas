@@ -76,7 +76,7 @@ function rowsOf(query: string) {
   return rows
 }
 
-type Facts = {
+interface Facts {
   count: number
   stars?: number
   licences?: string[]

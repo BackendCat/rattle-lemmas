@@ -13,7 +13,7 @@ import { KindTag } from "./kind-tag"
 import { Statement } from "./statement"
 import { TopicTile } from "./topic-tile"
 
-type LemmaRowProps = {
+interface LemmaRowProps {
   lemma: Omit<LemmaSummary, "paste" | "tags"> & {
     tags?: string[]
     twins?: LemmaTwin[]
@@ -128,7 +128,9 @@ const ALSO_IN: Record<LemmaKind, string> = {
   [LemmaKind.LINK_ONLY]: "in a project",
 }
 
-type TwinsProps = Pick<LemmaSummary, "name"> & { twins: LemmaTwin[] }
+interface TwinsProps extends Pick<LemmaSummary, "name"> {
+  twins: LemmaTwin[]
+}
 
 // Says that the same statement is kept elsewhere, and leads there.
 function Twins({ name, twins }: TwinsProps) {
@@ -175,7 +177,7 @@ function Tags({ tags }: Pick<LemmaSummary, "tags">) {
   )
 }
 
-type AuthorsProps = {
+interface AuthorsProps {
   count: number
   slug: string
 }

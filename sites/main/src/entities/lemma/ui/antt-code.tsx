@@ -5,7 +5,7 @@ import { CodeText } from "@/shared/ui/code-text"
 import { anttTokens } from "../lib/antt-tokens"
 import { MatchedWords } from "../lib/matched-words"
 
-type AnttCodeProps = {
+interface AnttCodeProps {
   text: string
   // The whole statement, when `text` is a part of it.
   context?: string

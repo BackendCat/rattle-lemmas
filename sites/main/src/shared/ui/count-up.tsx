@@ -6,7 +6,7 @@ const REDUCED_MOTION = "(prefers-reduced-motion: reduce)"
 // Once per visit, not every time the figures come back.
 let counted = false
 
-type CountUpProps = {
+interface CountUpProps {
   value: number
 }
 

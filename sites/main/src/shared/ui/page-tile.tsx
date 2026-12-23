@@ -1,6 +1,6 @@
 import type { ComponentType } from "react"
 
-type PageTileProps = {
+interface PageTileProps {
   icon: ComponentType<{ className?: string; "aria-hidden"?: boolean }>
 }
 

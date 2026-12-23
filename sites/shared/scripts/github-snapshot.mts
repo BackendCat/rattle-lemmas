@@ -15,13 +15,14 @@ const BATCH_SIZE = 50
 const TIMEOUT_MS = 30_000
 const REPOSITORY_NAME = /^[\w.-]+\/[\w.-]+$/
 
-type Reply = {
+interface Reply {
   data?: Record<string, Repository | null>
   errors?: { type?: string; message: string }[]
 }
-type Repository = {
+interface Repository {
   stargazerCount: number
-  pushedAt: string
+  // Null for a repository without a commit.
+  pushedAt: string | null
   description: string | null
 }
 
@@ -86,8 +87,12 @@ function alias(index: number) {
   return `r${index}`
 }
 
+// The answer comes from outside, so its shape is checked before it is written.
 function factsOf(repository: Repository | null): GithubFacts | null {
-  if (!repository) return null
+  if (!repository?.pushedAt) return null
   const { stargazerCount: stars, pushedAt, description } = repository
+  assert.ok(Number.isInteger(stars), "GitHub sent stars that are no number")
+  assert.ok(!Number.isNaN(Date.parse(pushedAt)), "GitHub sent no push time")
+  assert.ok(description === null || typeof description === "string")
   return { stars, pushedAt, description: description?.trim() || null }
 }

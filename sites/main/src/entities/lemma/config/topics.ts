@@ -1,6 +1,6 @@
 import { Topic } from "@site/shared/lemma"
 
-type TopicCopy = {
+interface TopicCopy {
   label: string
   about: string
 }

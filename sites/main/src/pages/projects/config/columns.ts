@@ -12,7 +12,7 @@ export type ProjectColumn = (typeof ProjectColumn)[keyof typeof ProjectColumn]
 // The order on the page.
 export const PROJECT_COLUMNS: ProjectColumn[] = Object.values(ProjectColumn)
 
-type ColumnCopy = {
+interface ColumnCopy {
   label: string
   meaning: string
   // Numbers and dates start from the largest and stand on the right.

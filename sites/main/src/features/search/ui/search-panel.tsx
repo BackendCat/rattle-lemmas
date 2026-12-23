@@ -11,12 +11,12 @@ import { Results } from "./results"
 import { ModeTabs } from "./mode-tabs"
 import { SearchBox, SearchBoxSize } from "./search-box"
 
-export type SearchParts = {
+export interface SearchParts {
   box: ReactNode
   modes: ReactNode
 }
 
-type SearchPanelProps = {
+interface SearchPanelProps {
   text: string
   mode: QueryMode
   indexBytes: number

@@ -1,4 +1,4 @@
-type GithubMarkProps = {
+interface GithubMarkProps {
   className?: string
 }
 

@@ -22,7 +22,7 @@ export type SearchResult = SearchAnswer["results"][number]
 export type LemmaSource = Lemma["sources"][number]
 
 // One lemma in a list.
-export type LemmaSummary = {
+export interface LemmaSummary {
   id: string
   name: string
   module: string | null
@@ -40,13 +40,13 @@ export type LemmaSummary = {
 // Another lemma with exactly the same statement.
 export type LemmaTwin = Pick<LemmaSummary, "id" | "name" | "kind">
 
-export type KindModules = {
+export interface KindModules {
   kind: LemmaKind
   count: number
   modules: { module: string; slug: string; count: number }[]
 }
 
-export type ModuleList = {
+export interface ModuleList {
   kind: LemmaKind
   module: string
   items: LemmaSummary[]
@@ -55,13 +55,13 @@ export type ModuleList = {
 // A list of what everybody proves again starts here.
 export const MIN_TOP_AUTHORS = 5
 
-export type TopLemma = LemmaSummary & {
+export interface TopLemma extends LemmaSummary {
   moduleParameters?: string
   // The lemma that `paste` belongs to, when this one cannot be imported.
   instead?: string
 }
 
-export type ProjectSummary = {
+export interface ProjectSummary {
   // owner/name on GitHub.
   repo: string
   licences: string[]
@@ -75,22 +75,24 @@ export type ProjectSummary = {
   github?: GithubFacts | null
 }
 
-export type ProjectList = {
+export interface ProjectList {
   // The day the facts from GitHub were read, as YYYY-MM-DD.
   githubReadOn: string
   projects: ProjectSummary[]
 }
 
-export type ProjectLemma = LemmaSummary & { places: LemmaSource[] }
+export interface ProjectLemma extends LemmaSummary {
+  places: LemmaSource[]
+}
 
-export type Project = {
+export interface Project {
   repo: string
   licences: string[]
   importable: number
   lemmas: ProjectLemma[]
 }
 
-export type Manifest = {
+export interface Manifest {
   version: string
   rattle: string
   commit: string

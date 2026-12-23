@@ -9,7 +9,7 @@ const DEBOUNCE_MS = 120
 
 // An outcome belongs to the text and mode it answered; the panel compares
 // them with the current input before offering any action.
-export type SearchOutcome = {
+export interface SearchOutcome {
   reply: SearchReply
   text: string
   mode: QueryMode

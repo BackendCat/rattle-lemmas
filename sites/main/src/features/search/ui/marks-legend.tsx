@@ -3,7 +3,7 @@ import { KIND_ORDER } from "@site/shared/lemma"
 import { CHECK_LEGEND, CheckLabel, KIND_COPY, KindTag } from "@/entities/lemma"
 import { cn } from "@/shared/lib/utils"
 
-type MarksLegendProps = {
+interface MarksLegendProps {
   // Two columns where the page has the width for them.
   wide?: boolean
 }

@@ -30,7 +30,7 @@ import {
 // One or two letters are variables, not something to look for.
 const DEFINITION_WORD = /^\p{L}.{2,}/u
 
-type ResultsProps = {
+interface ResultsProps {
   status: IndexStatus
   indexBytes: number
   outcome: SearchOutcome | undefined

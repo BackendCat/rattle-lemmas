@@ -8,7 +8,7 @@ export const CatalogSort = {
 } as const
 export type CatalogSort = (typeof CatalogSort)[keyof typeof CatalogSort]
 
-export type CatalogFilter = {
+export interface CatalogFilter {
   kind?: LemmaKind | undefined
   topic?: Topic | undefined
   checked?: boolean | undefined
@@ -18,10 +18,14 @@ export type CatalogFilter = {
 }
 
 // The fingerprint is the same for the same statement.
-export type CatalogLemma = LemmaSummary & { fingerprint: string }
-export type CatalogItem = LemmaSummary & { twins: LemmaTwin[] }
+export interface CatalogLemma extends LemmaSummary {
+  fingerprint: string
+}
+export interface CatalogItem extends LemmaSummary {
+  twins: LemmaTwin[]
+}
 
-export type CatalogPage = {
+export interface CatalogPage {
   items: CatalogItem[]
   total: number
   pages: number

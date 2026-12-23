@@ -10,7 +10,7 @@ const ROLE_CLASS: Record<CodeRole, string> = {
   [CodeRole.SYMBOL]: "text-soft-foreground",
 }
 
-type CodeTextProps = {
+interface CodeTextProps {
   tokens: CodeToken[]
   // Tokens the reader asked for.
   marked?: ReadonlySet<string>

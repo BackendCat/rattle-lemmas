@@ -1,6 +1,6 @@
 import { CLASSIC_BASE, MAIN_BASE } from "@site/shared/config"
 
-type Design = {
+interface Design {
   // Names the pictures in public/designs.
   key: string
   title: string

@@ -29,7 +29,7 @@ const WIDTH: Record<ProjectColumn, string> = {
   [ProjectColumn.PUSHED]: "w-38",
 }
 
-type ProjectsTableProps = {
+interface ProjectsTableProps {
   list: ProjectList
   rows: ProjectRow[]
   search: ProjectsSearch
@@ -127,7 +127,7 @@ export function ProjectsTable({
   )
 }
 
-type ColumnHeaderProps = {
+interface ColumnHeaderProps {
   column: ProjectColumn
   sort: ProjectSort
   search: ProjectsSearch

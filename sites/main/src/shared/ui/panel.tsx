@@ -3,7 +3,7 @@ import type { ReactNode } from "react"
 
 import { cn } from "@/shared/lib/utils"
 
-type PanelProps = {
+interface PanelProps {
   title?: string
   icon?: LucideIcon
   note?: ReactNode

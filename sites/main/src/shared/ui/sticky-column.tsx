@@ -5,7 +5,7 @@ import { cn } from "@/shared/lib/utils"
 
 const EDGE_PX = 16
 
-type StickyColumnProps = {
+interface StickyColumnProps {
   children: ReactNode
   className?: string
 }

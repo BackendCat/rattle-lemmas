@@ -1,7 +1,10 @@
 import { CodeRole } from "@/shared/lib/code-tokens"
 import type { CodeToken } from "@/shared/lib/code-tokens"
 
-type Scope = { types: Set<string>; values: Set<string> }
+interface Scope {
+  types: Set<string>
+  values: Set<string>
+}
 
 const TOKEN =
   /"[^"]*"|\s+|[(){}[\],;\u2983\u2984]|[^\s(){}[\],;\u2983\u2984]+/gu

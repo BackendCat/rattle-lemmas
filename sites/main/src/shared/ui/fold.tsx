@@ -4,7 +4,7 @@ import type { ReactNode } from "react"
 
 import { cn } from "@/shared/lib/utils"
 
-type FoldProps = {
+interface FoldProps {
   label: string
   children: ReactNode
 }

@@ -41,7 +41,7 @@ const SORT_LABEL: Record<CatalogSort, string> = {
 // Filters share one address, so only the whole search tells them apart.
 const EXACT = { exact: true }
 
-type CatalogProps = {
+interface CatalogProps {
   manifest: Manifest
   search: CatalogSearch
 }
@@ -267,7 +267,7 @@ function Facets({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
-type FacetProps = {
+interface FacetProps {
   search: CatalogSearch
   active: boolean
   mark: ReactNode
@@ -301,7 +301,7 @@ function Facet({ search, active, mark, label, count }: FacetProps) {
   )
 }
 
-type RowsProps = {
+interface RowsProps {
   list: CatalogPage | undefined
   manifest: Manifest
 }
@@ -363,7 +363,7 @@ function PasteButton({ item }: { item: CatalogItem }) {
   )
 }
 
-type PagerProps = {
+interface PagerProps {
   search: CatalogSearch
   page: number
   pages: number
@@ -396,7 +396,7 @@ function Pager({ search, page, pages }: PagerProps) {
   )
 }
 
-type TurnProps = PagerProps & {
+interface TurnProps extends PagerProps {
   label: string
   icon: LucideIcon
 }

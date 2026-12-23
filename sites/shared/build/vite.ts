@@ -9,12 +9,15 @@ const REPOSITORY = resolve(import.meta.dirname, "../../..")
 const DATA = resolve(import.meta.dirname, "../data")
 const CONCURRENCY = 6
 
-type PrerenderedPage = {
+interface PrerenderedPage {
   path: string
   prerender?: { enabled: boolean; outputPath: string }
 }
 
-type SiteOptions = { base: string; pages: PrerenderedPage[] }
+interface SiteOptions {
+  base: string
+  pages: PrerenderedPage[]
+}
 
 // What the two applications build with. The package's own modules are bundled
 // from the repository above this workspace.

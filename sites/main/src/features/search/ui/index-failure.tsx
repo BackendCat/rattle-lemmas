@@ -4,7 +4,7 @@ import { RotateCwIcon } from "lucide-react"
 
 import { LINK_BUTTON } from "@/shared/ui/pill"
 
-type IndexFailureProps = {
+interface IndexFailureProps {
   message: string | undefined
 }
 

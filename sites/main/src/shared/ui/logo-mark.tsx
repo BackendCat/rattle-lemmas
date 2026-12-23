@@ -22,11 +22,11 @@ const PRONGS = [
 const SNORE = "M14 -7H20L14 0H20"
 const SNORES = [0, 1, 2]
 
-type LogoMarkProps = {
+interface LogoMarkProps {
   className?: string
 }
 
-type LogoPartProps = LogoMarkProps & {
+interface LogoPartProps extends LogoMarkProps {
   ref?: Ref<SVGSVGElement>
 }
 

@@ -12,7 +12,7 @@ import { LogoMood } from "./use-logo-snake"
 
 const FOOTER_LINK = "text-soft-foreground hover:text-foreground hover:underline"
 
-type SiteFooterProps = {
+interface SiteFooterProps {
   manifest: Manifest
 }
 

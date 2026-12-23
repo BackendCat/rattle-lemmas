@@ -21,7 +21,7 @@ const BUTTON_TEXT: Record<CopyState, string> = {
   [CopyState.FAILED]: "Select and copy",
 }
 
-type CopyFieldProps = {
+interface CopyFieldProps {
   text: string
   language?: CodeLanguage
   // The same text already coloured, for a language this layer does not know.
@@ -73,7 +73,7 @@ export function CopyField({
   )
 }
 
-type CodeProps = {
+interface CodeProps {
   text: string
   language: CodeLanguage | undefined
 }
@@ -83,7 +83,7 @@ function Code({ text, language }: CodeProps) {
   return <CodeText tokens={CODE_TOKENS[language](text)} />
 }
 
-type CopyLineProps = {
+interface CopyLineProps {
   text: string
   language?: CodeLanguage
   code?: ReactNode
@@ -159,7 +159,7 @@ export function CopyLine({
   )
 }
 
-type CopyButtonProps = {
+interface CopyButtonProps {
   text: string
   label: string
   // The one main action of a page says its name; every other copy is an icon.

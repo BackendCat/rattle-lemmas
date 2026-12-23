@@ -14,7 +14,7 @@ export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 export type ReadAs = Exclude<QueryMode, typeof QueryMode.AUTO>
 
 // What the site shows beside a result and `find --json` does not carry.
-export type ResultNote = {
+export interface ResultNote {
   topic: Topic
   module: string | null
   authors: number
@@ -22,7 +22,7 @@ export type ResultNote = {
   shared: string[]
 }
 
-export type QueryAnswer = {
+export interface QueryAnswer {
   // The same object as `find --json`; the package types readAs as a string.
   answer: SearchAnswer & { readAs: ReadAs }
   notes: Record<string, ResultNote>

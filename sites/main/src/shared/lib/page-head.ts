@@ -1,6 +1,6 @@
 import { SITE_ORIGIN } from "@site/shared/config"
 
-type PageHead = {
+interface PageHead {
   title: string
   description: string
   // From the root of the site, with both slashes.

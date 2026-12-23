@@ -1,19 +1,22 @@
 export const CodeRole = {
-  KEYWORD: "keyword",
+  KEYWORD: "KEYWORD",
   // What is called: a command, a function, a JSON key.
-  DEFINITION: "definition",
+  DEFINITION: "DEFINITION",
   // What shapes the call: a type, a flag, a shell variable.
-  TYPE: "type",
+  TYPE: "TYPE",
   // Literal values.
-  CONSTANT: "constant",
-  VARIABLE: "variable",
-  SYMBOL: "symbol",
+  CONSTANT: "CONSTANT",
+  VARIABLE: "VARIABLE",
+  SYMBOL: "SYMBOL",
 } as const
 export type CodeRole = (typeof CodeRole)[keyof typeof CodeRole]
 
-export type CodeToken = { text: string; role?: CodeRole }
+export interface CodeToken {
+  text: string
+  role?: CodeRole
+}
 
-export const CodeLanguage = { SHELL: "shell", JSON: "json" } as const
+export const CodeLanguage = { SHELL: "SHELL", JSON: "JSON" } as const
 export type CodeLanguage = (typeof CodeLanguage)[keyof typeof CodeLanguage]
 
 const SHELL_TOKEN =

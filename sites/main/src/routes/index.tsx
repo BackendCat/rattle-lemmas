@@ -7,7 +7,10 @@ import { pageHead } from "@/shared/lib/page-head"
 import { readCatalogSearch } from "@/widgets/catalog"
 import type { CatalogSearch } from "@/widgets/catalog"
 
-type HomeSearch = CatalogSearch & { q?: string; as?: QueryMode }
+interface HomeSearch extends CatalogSearch {
+  q?: string
+  as?: QueryMode
+}
 
 const MODES = new Set<string>(Object.values(QueryMode))
 const rootRoute = getRouteApi("__root__")

@@ -1,7 +1,7 @@
 import { Bead } from "@/shared/ui/brand/bead-line"
 import type { BeadItem } from "@/shared/ui/brand/bead-line"
 
-export type LemmaPicture = {
+export interface LemmaPicture {
   id: string
   name: string
   // The sign between the two lines.

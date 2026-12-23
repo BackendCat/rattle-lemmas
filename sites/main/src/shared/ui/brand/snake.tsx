@@ -5,8 +5,8 @@ import { cn } from "@/shared/lib/utils"
 import { useSnake } from "./use-snake"
 
 const Tone = {
-  DARK: "dark",
-  LIGHT: "light",
+  DARK: "DARK",
+  LIGHT: "LIGHT",
 } as const
 type Tone = (typeof Tone)[keyof typeof Tone]
 
@@ -68,7 +68,7 @@ const SNORES = [0, 1, 2]
 // A wave runs from the neck to the rattle, one piece after another.
 const WAVE_STEP_MS = 150
 
-type SnakeProps = {
+interface SnakeProps {
   className?: string
 }
 

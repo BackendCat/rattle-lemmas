@@ -16,6 +16,13 @@ export default [
     },
   },
   {
+    files: ["main/**", "shared/**"],
+    rules: {
+      "@typescript-eslint/consistent-type-definitions": ["error", "interface"],
+      "no-nested-ternary": "error",
+    },
+  },
+  {
     ignores: [
       "eslint.config.js",
       "**/dist/**",

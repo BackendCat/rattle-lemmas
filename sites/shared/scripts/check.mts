@@ -44,7 +44,11 @@ const LEMMAS = {
   longest: "",
 }
 
-type Screen = { name: string; path: string; wait?: string }
+interface Screen {
+  name: string
+  path: string
+  wait?: string
+}
 
 const cards = readIndex()
 fillLemmas()

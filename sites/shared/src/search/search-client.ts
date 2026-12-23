@@ -16,12 +16,15 @@ export const IndexState = {
 } as const
 export type IndexState = (typeof IndexState)[keyof typeof IndexState]
 
-export type IndexStatus = { state: IndexState; message?: string }
+export interface IndexStatus {
+  state: IndexState
+  message?: string
+}
 
 export type SearchReply = { found: QueryAnswer } | { error: string }
 
 type Listener = (status: IndexStatus) => void
-type Pending = {
+interface Pending {
   resolve: (answer: never) => void
   reject: (error: Error) => void
 }

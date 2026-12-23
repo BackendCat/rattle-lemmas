@@ -1,6 +1,10 @@
 import { LemmaKind } from "@site/shared/lemma"
 
-export type CheckCopy = { checked: boolean; label: string; meaning: string }
+export interface CheckCopy {
+  checked: boolean
+  label: string
+  meaning: string
+}
 
 // `checked` in the package means more than a working import: AnTT accepted a
 // proof of ours that is this lemma or uses it.

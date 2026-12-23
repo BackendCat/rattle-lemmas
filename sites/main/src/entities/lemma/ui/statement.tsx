@@ -7,8 +7,8 @@ import { cn } from "@/shared/lib/utils"
 import { AnttCode } from "./antt-code"
 
 export const StatementSize = {
-  ROW: "row",
-  HERO: "hero",
+  ROW: "ROW",
+  HERO: "HERO",
 } as const
 export type StatementSize = (typeof StatementSize)[keyof typeof StatementSize]
 
@@ -16,7 +16,7 @@ export type StatementSize = (typeof StatementSize)[keyof typeof StatementSize]
 const MONO_ADVANCE = 0.6
 const CROWDED_CONTEXT = 6
 
-type StatementProps = {
+interface StatementProps {
   statement: string | null
   size?: StatementSize
   source?: LemmaSource | undefined

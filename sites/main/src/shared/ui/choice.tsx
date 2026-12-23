@@ -2,9 +2,12 @@ import { ChevronDownIcon } from "lucide-react"
 
 import { cn } from "@/shared/lib/utils"
 
-export type ChoiceOption = { value: string; label: string }
+export interface ChoiceOption {
+  value: string
+  label: string
+}
 
-type ChoiceProps = {
+interface ChoiceProps {
   label: string
   value: string
   options: ChoiceOption[]

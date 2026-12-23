@@ -12,7 +12,10 @@ export const Topic = {
 } as const
 export type Topic = (typeof Topic)[keyof typeof Topic]
 
-type Subject = { module: string | null; uses: string[] }
+interface Subject {
+  module: string | null
+  uses: string[]
+}
 
 // A lemma without a module is filed by the definitions it uses.
 export function topicOf({ module, uses }: Subject): Topic {

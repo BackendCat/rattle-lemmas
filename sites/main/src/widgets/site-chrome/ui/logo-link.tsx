@@ -14,7 +14,7 @@ const MOVE_MS = 1500
 // The two t share a crossbar, so they move as one.
 const LETTERS = PACKAGE_NAME.split(/(tt|.)/).filter(Boolean)
 
-type LogoLinkProps = {
+interface LogoLinkProps {
   label: string
   mood?: LogoMood
   className?: string

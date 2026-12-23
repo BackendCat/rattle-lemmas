@@ -13,7 +13,7 @@ import { ScaleIcon, TriangleAlertIcon } from "lucide-react"
 
 import { cn } from "@/shared/lib/utils"
 
-type ProvenanceProps = {
+interface ProvenanceProps {
   lemma: Lemma
 }
 
@@ -134,7 +134,7 @@ function ProjectLink({ repo }: Pick<LemmaSource, "repo">) {
   )
 }
 
-type LicenceProps = {
+interface LicenceProps {
   name: LemmaSource["licence"]
 }
 

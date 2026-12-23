@@ -1,7 +1,7 @@
 import { LemmaKind, Topic } from "@site/shared/lemma"
 import { CatalogSort } from "@site/shared/search"
 
-export type CatalogSearch = {
+export interface CatalogSearch {
   kind?: LemmaKind | undefined
   topic?: Topic | undefined
   checked?: string | undefined

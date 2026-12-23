@@ -2,7 +2,7 @@ import { QueryMode } from "@site/shared/search"
 import { BracesIcon, TagIcon, TargetIcon } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
-export type SearchWay = {
+export interface SearchWay {
   mode: QueryMode
   icon: LucideIcon
   title: string

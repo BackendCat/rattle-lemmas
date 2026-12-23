@@ -3,9 +3,9 @@ import { useEffect, useState } from "react"
 const SHOWN_FOR_MS = 1800
 
 export const CopyState = {
-  IDLE: "idle",
-  COPIED: "copied",
-  FAILED: "failed",
+  IDLE: "IDLE",
+  COPIED: "COPIED",
+  FAILED: "FAILED",
 } as const
 export type CopyState = (typeof CopyState)[keyof typeof CopyState]
 

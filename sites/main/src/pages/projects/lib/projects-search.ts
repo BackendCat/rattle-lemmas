@@ -9,12 +9,15 @@ import {
 const DESCENDING = "-"
 const UNGROUPED = "off"
 
-export type ProjectSort = { column: ProjectColumn; desc: boolean }
+export interface ProjectSort {
+  column: ProjectColumn
+  desc: boolean
+}
 
 // The view of the table as its address has it: a filter under the name of its
 // column, "-stars" for the most stars first, owners of the open groups with
 // commas between them.
-export type ProjectsSearch = Partial<Record<ProjectColumn, string>> & {
+export interface ProjectsSearch extends Partial<Record<ProjectColumn, string>> {
   sort?: string | undefined
   group?: typeof UNGROUPED | undefined
   open?: string | undefined

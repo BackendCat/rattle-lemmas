@@ -1,4 +1,4 @@
-type IndexLoadingProps = {
+interface IndexLoadingProps {
   bytes: number
 }
 

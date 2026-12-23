@@ -1,5 +1,5 @@
 import { TEST_ID } from "@site/shared/config"
-import { importsOf, lemmaSlug } from "@site/shared/lemma"
+import { LemmaKind, importsOf, lemmaSlug } from "@site/shared/lemma"
 import type { Lemma } from "@site/shared/lemma"
 import { Link } from "@tanstack/react-router"
 
@@ -11,7 +11,7 @@ import {
 } from "@/entities/lemma"
 import { LINK_BUTTON } from "@/shared/ui/pill"
 
-type AnswerProps = {
+interface AnswerProps {
   lemma: Lemma
 }
 
@@ -19,7 +19,7 @@ type AnswerProps = {
 export function Answer({ lemma }: AnswerProps) {
   const { kind, examples, instead, moduleParameters } = lemma
   const imports = importsOf(lemma)
-  if (kind === "tactic")
+  if (kind === LemmaKind.TACTIC)
     return <AnttField loud label="complete example" text={examples[0]} />
   if (!imports.length) return <NoImport lemma={lemma} />
 

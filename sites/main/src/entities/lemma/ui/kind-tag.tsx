@@ -31,7 +31,7 @@ const KIND_COLOUR: Record<LemmaKind, string> = {
   [LemmaKind.LINK_ONLY]: "text-muted-foreground",
 }
 
-type KindMarkProps = {
+interface KindMarkProps {
   kind: LemmaKind
   className?: string
 }

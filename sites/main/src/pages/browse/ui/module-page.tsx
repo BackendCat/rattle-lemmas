@@ -11,7 +11,7 @@ import {
 } from "@/entities/lemma"
 import { PageHeading } from "@/shared/ui/page-heading"
 
-type ModulePageProps = {
+interface ModulePageProps {
   list: ModuleList
 }
 

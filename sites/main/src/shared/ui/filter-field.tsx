@@ -1,7 +1,7 @@
 import { SearchIcon } from "lucide-react"
 import { useState } from "react"
 
-type FilterFieldProps = {
+interface FilterFieldProps {
   label: string
   value: string
   onChange: (value: string) => void

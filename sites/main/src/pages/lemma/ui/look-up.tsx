@@ -6,7 +6,7 @@ import { AnttCode } from "@/entities/lemma"
 import { CodeLanguage } from "@/shared/lib/code-tokens"
 import { CopyLine } from "@/shared/ui/copy-field"
 
-type LookUpProps = {
+interface LookUpProps {
   lemma: Lemma
 }
 

@@ -1,14 +1,17 @@
 import type { IndexCard } from "../package.ts"
 
 // The first line of the file. The count tells a whole file from a cut one.
-export type IndexHeader = {
+export interface IndexHeader {
   version: string
   rattle: string
   count: number
   reexports: Record<string, string>
 }
 
-export type LemmaIndex = { header: IndexHeader; cards: IndexCard[] }
+export interface LemmaIndex {
+  header: IndexHeader
+  cards: IndexCard[]
+}
 
 export const INDEX_PATH = "data/index.jsonl.gz"
 

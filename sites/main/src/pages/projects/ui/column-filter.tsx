@@ -16,7 +16,7 @@ import { licencesOf } from "../lib/projects-table"
 
 const ANY: ChoiceOption = { value: "", label: "Any" }
 
-type ColumnFilterProps = {
+interface ColumnFilterProps {
   column: ProjectColumn
   projects: ProjectSummary[]
   search: ProjectsSearch

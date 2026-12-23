@@ -1,5 +1,11 @@
-export type ContextEntry = { text: string; binder: boolean }
-export type Sequent = { context: ContextEntry[]; conclusion: string }
+export interface ContextEntry {
+  text: string
+  binder: boolean
+}
+export interface Sequent {
+  context: ContextEntry[]
+  conclusion: string
+}
 
 const OPENING = new Set(["(", "{", "\u2983"])
 const CLOSING = new Set([")", "}", "\u2984"])

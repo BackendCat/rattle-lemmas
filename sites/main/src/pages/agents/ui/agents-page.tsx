@@ -45,7 +45,7 @@ const FETCH_SEQUENCE = [
   `curl -fsS "$base/lemma/tactic.and-right.json" | jq '{id, examples, project, steps}'`,
 ].join("\n")
 
-type AgentsPageProps = {
+interface AgentsPageProps {
   manifest: Manifest
 }
 
@@ -179,7 +179,7 @@ function FileLink({ path }: { path: string }) {
   )
 }
 
-type EndpointProps = {
+interface EndpointProps {
   path: ReactNode
   size: string
   what: string

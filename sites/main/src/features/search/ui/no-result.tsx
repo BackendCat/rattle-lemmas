@@ -10,7 +10,7 @@ import { CopyField } from "@/shared/ui/copy-field"
 
 const ISSUE_URL = `${REPOSITORY_URL}/issues/new?template=missing.yml`
 
-type NoResultProps = {
+interface NoResultProps {
   text: string
   onTryUses: (names: string) => void
 }
@@ -96,7 +96,7 @@ export function NoResult({ text, onTryUses }: NoResultProps) {
   )
 }
 
-type OptionProps = {
+interface OptionProps {
   title: string
   note?: string
   children: ReactNode

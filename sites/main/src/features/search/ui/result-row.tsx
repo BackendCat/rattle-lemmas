@@ -11,7 +11,7 @@ import {
   ModuleParametersNote,
 } from "@/entities/lemma"
 
-type ResultRowProps = {
+interface ResultRowProps {
   id: string
   result: SearchResult
   note: ResultNote

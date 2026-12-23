@@ -38,7 +38,7 @@ import { LookUp } from "./look-up"
 import { Provenance } from "./provenance"
 import { SetupSteps } from "./setup-steps"
 
-type LemmaPageProps = {
+interface LemmaPageProps {
   lemma: Lemma
 }
 

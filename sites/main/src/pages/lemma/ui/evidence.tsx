@@ -5,7 +5,7 @@ import { HandIcon } from "lucide-react"
 import { Statement } from "@/entities/lemma"
 import { Panel } from "@/shared/ui/panel"
 
-type EvidenceProps = {
+interface EvidenceProps {
   evidence: NonNullable<Lemma["evidence"]>
 }
 

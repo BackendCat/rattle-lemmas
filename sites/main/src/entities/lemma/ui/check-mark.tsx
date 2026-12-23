@@ -7,7 +7,7 @@ import { PILL } from "@/shared/ui/pill"
 import { checkCopy } from "../config/check-copy"
 import type { CheckCopy } from "../config/check-copy"
 
-type CheckMarkProps = {
+interface CheckMarkProps {
   kind: LemmaKind
   checked: boolean
 }

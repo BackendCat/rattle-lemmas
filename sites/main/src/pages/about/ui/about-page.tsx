@@ -21,9 +21,11 @@ import { Panel } from "@/shared/ui/panel"
 import { LINK_BUTTON } from "@/shared/ui/pill"
 
 // `authors` is how many people proved it again.
-export type ProvedPicture = LemmaPicture & { authors: number }
+export interface ProvedPicture extends LemmaPicture {
+  authors: number
+}
 
-type AboutPageProps = {
+interface AboutPageProps {
   manifest: Manifest
   pictures: ProvedPicture[]
 }

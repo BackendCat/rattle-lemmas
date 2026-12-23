@@ -16,7 +16,7 @@ import { Panel } from "@/shared/ui/panel"
 
 const CHECKER_URL = `${REPOSITORY_URL}/blob/main/docs/MAINTAINING.md#pinned-checkout`
 
-type SetupStepsProps = {
+interface SetupStepsProps {
   lemma: Lemma
 }
 
@@ -107,7 +107,7 @@ function Axioms({ axioms }: { axioms: string[] }) {
   )
 }
 
-type StepProps = {
+interface StepProps {
   title: string
   note: ReactNode
   children: ReactNode

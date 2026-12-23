@@ -2,16 +2,16 @@ import { cn } from "@/shared/lib/utils"
 
 export const Bead = {
   // The elements the lemma is about.
-  PICKED: "picked",
-  PLAIN: "plain",
+  PICKED: "PICKED",
+  PLAIN: "PLAIN",
   // One element to follow with the eye.
-  MARKED: "marked",
+  MARKED: "MARKED",
   // Dropped by the operation.
-  GONE: "gone",
+  GONE: "GONE",
   // Came in from outside the list.
-  NEW: "new",
+  NEW: "NEW",
   // Keeps the place of an element that is not there.
-  NONE: "none",
+  NONE: "NONE",
 } as const
 export type Bead = (typeof Bead)[keyof typeof Bead]
 
@@ -34,9 +34,12 @@ const ON_FIELD_CLASS: Record<Bead, string> = {
   [Bead.GONE]: "border-2 border-dashed border-snake-belly/70 text-snake-belly",
 }
 
-export type BeadItem = { tone: Bead; label?: string }
+export interface BeadItem {
+  tone: Bead
+  label?: string
+}
 
-type BeadLineProps = {
+interface BeadLineProps {
   items: BeadItem[]
   onField?: boolean
 }

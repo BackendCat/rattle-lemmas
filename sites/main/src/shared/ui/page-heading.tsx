@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 
-type PageHeadingProps = {
+interface PageHeadingProps {
   title: ReactNode
   tile?: ReactNode
   crumbs?: ReactNode

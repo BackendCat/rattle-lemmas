@@ -1,6 +1,6 @@
 import { USING_URL } from "@site/shared/config"
 
-type ModuleParametersNoteProps = {
+interface ModuleParametersNoteProps {
   parameters: string
   // Without how to write them, where that was said just before.
   brief?: boolean

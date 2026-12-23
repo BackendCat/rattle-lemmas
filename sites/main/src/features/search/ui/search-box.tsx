@@ -11,12 +11,12 @@ import { MODE_COPY } from "../config/mode-copy"
 import { SEARCH_INPUT_ID } from "../lib/focus-search"
 
 export const SearchBoxSize = {
-  LARGE: "large",
-  COMPACT: "compact",
+  LARGE: "LARGE",
+  COMPACT: "COMPACT",
 } as const
 export type SearchBoxSize = (typeof SearchBoxSize)[keyof typeof SearchBoxSize]
 
-type SearchBoxProps = {
+interface SearchBoxProps {
   text: string
   mode: QueryMode
   size: SearchBoxSize

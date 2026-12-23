@@ -7,7 +7,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/shared/ui/shadcn/toggle-group"
 
 import { MODE_COPY } from "../config/mode-copy"
 
-type ModeTabsProps = {
+interface ModeTabsProps {
   // On the home field the tabs take its colours.
   inked: boolean
   mode: QueryMode

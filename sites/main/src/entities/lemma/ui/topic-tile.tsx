@@ -6,9 +6,9 @@ import { TOPIC_COPY } from "../config/topics"
 import { TOPIC_ICON } from "./topic-icon"
 
 export const TileSize = {
-  SMALL: "small",
-  ROW: "row",
-  LARGE: "large",
+  SMALL: "SMALL",
+  ROW: "ROW",
+  LARGE: "LARGE",
 } as const
 export type TileSize = (typeof TileSize)[keyof typeof TileSize]
 
@@ -26,7 +26,7 @@ const ICON_CLASS: Record<TileSize, string> = {
   [TileSize.LARGE]: "size-8 lg:size-9",
 }
 
-type TopicTileProps = {
+interface TopicTileProps {
   topic: Topic
   size?: TileSize
 }

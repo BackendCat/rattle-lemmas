@@ -10,7 +10,7 @@ const READ_AS: Record<ReadAs, string> = {
   [QueryMode.NAME]: "a lemma name",
 }
 
-type ResultsSummaryProps = {
+interface ResultsSummaryProps {
   answer: QueryAnswer["answer"]
   stale: boolean
 }

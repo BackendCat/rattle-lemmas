@@ -24,7 +24,7 @@ const FOLDED = PROJECT_COLUMNS.filter(
   (column) => column !== ProjectColumn.REPOSITORY
 )
 
-type NarrowControlsProps = {
+interface NarrowControlsProps {
   projects: ProjectSummary[]
   search: ProjectsSearch
   onChange: (search: ProjectsSearch) => void

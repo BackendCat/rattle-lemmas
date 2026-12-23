@@ -1,7 +1,11 @@
 import type { LemmaSource } from "./types.ts"
 import { LemmaKind } from "./types.ts"
 
-type Named = { id: string; name: string; kind: string }
+interface Named {
+  id: string
+  name: string
+  kind: string
+}
 
 // Records of a statement found in other people's projects have no name.
 const EVIDENCE_ID = /^(family|harvest)\./

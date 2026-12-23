@@ -12,12 +12,12 @@ import type { ProjectRow } from "../lib/projects-table"
 
 export const RowPlace = {
   // In a table without groups.
-  FLAT: "flat",
+  FLAT: "FLAT",
   // The only repository of its author, among the groups.
-  ALONE: "alone",
+  ALONE: "ALONE",
   // In an open group and in a closed one.
-  MEMBER: "member",
-  FOLDED: "folded",
+  MEMBER: "MEMBER",
+  FOLDED: "FOLDED",
 } as const
 export type RowPlace = (typeof RowPlace)[keyof typeof RowPlace]
 
@@ -30,7 +30,7 @@ const NAME_CELL = `${CELL} max-lg:w-full lg:pl-11`
 const ROW_LINK =
   "text-left font-medium text-foreground transition-colors after:absolute after:inset-0 lit:text-brand-text"
 
-type RepositoryRowProps = {
+interface RepositoryRowProps {
   row: ProjectRow
   place: RowPlace
 }
@@ -92,7 +92,7 @@ export function RepositoryRow({ row, place }: RepositoryRowProps) {
   )
 }
 
-type AuthorRowProps = {
+interface AuthorRowProps {
   // A group with the repositories that pass the filters.
   row: ProjectRow
   // All repositories of the author.
@@ -182,7 +182,7 @@ function Figures({ row }: { row: ProjectRow }) {
   )
 }
 
-type FigureProps = {
+interface FigureProps {
   value: number | undefined
   unit: string
   // Stands for the unit on a card.

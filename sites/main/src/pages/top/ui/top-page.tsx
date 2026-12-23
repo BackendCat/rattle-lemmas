@@ -13,7 +13,7 @@ import { SECTIONS } from "@/shared/config/sections"
 import { PageHeading } from "@/shared/ui/page-heading"
 import { PageTile } from "@/shared/ui/page-tile"
 
-type TopPageProps = {
+interface TopPageProps {
   lemmas: TopLemma[]
 }
 

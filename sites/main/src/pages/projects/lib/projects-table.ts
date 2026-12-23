@@ -22,7 +22,9 @@ import type { ProjectsSearch } from "./projects-search"
 const OWNER = "owner"
 const DAY_MS = 24 * 60 * 60 * 1000
 
-type Group = { rows: ReadonlyArray<{ original: ProjectSummary }> }
+interface Group {
+  rows: ReadonlyArray<{ original: ProjectSummary }>
+}
 
 const features = tableFeatures({
   columnFilteringFeature,

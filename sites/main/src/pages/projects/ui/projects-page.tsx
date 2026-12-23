@@ -20,7 +20,7 @@ import { ownerOf, useProjectsTable } from "../lib/projects-table"
 import { NarrowControls } from "./narrow-controls"
 import { ProjectsTable } from "./projects-table"
 
-type ProjectsPageProps = {
+interface ProjectsPageProps {
   list: ProjectList
   search: ProjectsSearch
   onSearch: (search: ProjectsSearch) => void

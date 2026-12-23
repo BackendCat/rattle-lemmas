@@ -26,7 +26,7 @@ import type {
 // The package's own ranking runs here unchanged. Preparing it describes every
 // statement once, which takes seconds, so it stays off the main thread.
 // Queries that arrive earlier wait for the prepared search.
-type Prepared = {
+interface Prepared {
   plan: ReturnType<typeof createPlanner>
   search: ReturnType<typeof createSearch>
   byId: Map<string, IndexCard>

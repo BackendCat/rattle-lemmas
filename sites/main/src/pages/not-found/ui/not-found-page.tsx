@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router"
 
 import { Snake } from "@/shared/ui/brand/snake"
 
-type NotFoundPageProps = {
+interface NotFoundPageProps {
   requested?: string | undefined
 }
 

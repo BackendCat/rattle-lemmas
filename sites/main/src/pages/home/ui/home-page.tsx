@@ -17,7 +17,7 @@ import { WAYS } from "../config/ways"
 
 const USABLE_KINDS = [LemmaKind.TACTIC, LemmaKind.RATTLE, LemmaKind.LIBRARY]
 
-type HomePageProps = {
+interface HomePageProps {
   manifest: Manifest
   text: string
   mode: QueryMode
@@ -65,7 +65,7 @@ export function HomePage({
   )
 }
 
-type HeroProps = {
+interface HeroProps {
   parts: SearchParts
   searching: boolean
   manifest: Manifest
@@ -166,7 +166,7 @@ function Figures({ manifest }: { manifest: Manifest }) {
   )
 }
 
-type WaysProps = {
+interface WaysProps {
   onExample: (event: MouseEvent<HTMLAnchorElement>, text: string) => void
 }
 
