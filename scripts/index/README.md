@@ -8,8 +8,9 @@ It takes, in this order:
 3. the lemmas of this library (`registry.mts`) and the short proofs that search
    offers as examples (`answers.mts`),
 
-and hands them to `writeIndex` in `index-files.mts`, which writes the files and
-has `compiler.mts` compare them with what the AnTT compiler reports.
+and hands them to `writeIndex` in `index-files.mts`. It asks the AnTT compiler
+for the definitions in each statement (`compiler.mts`), writes the files and
+compares them with what the compiler reports.
 
 ```sh
 npx tsx scripts/index/build-index.mts

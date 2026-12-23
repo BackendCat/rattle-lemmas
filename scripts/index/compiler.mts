@@ -6,8 +6,7 @@
 
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, realpathSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readdirSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   applicationsOf,
@@ -78,37 +77,11 @@ interface Inspection {
 }
 
 /**
- * Records the compiler's names on the cards and its re-exports in the inventory, then checks
- * the written index against both. Reviewed cards and the discovery ledger retain their
- * original signatures.
+ * Compiles the projects of the index and reads what they export.
  *
- * @param write - writes the index. The check that follows still needs the compiler's
- *   temporary files.
- * @returns the definition behind each public name.
+ * @param directory - receives the compiler's files, which the other functions still read.
  */
-export function resolveReferences(
-  inventory: Inventory,
-  registry: Registry[],
-  write: () => void,
-): Map<string, string> {
-  const directory = mkdtempSync(join(tmpdir(), 'lemma-compiler-'));
-  try {
-    const compiler = inspect(directory, inventory.projects);
-    const exports = publicNames(compiler);
-    const references = recordUses(compiler, [...inventory.cards, ...registry]);
-    for (const [path, origin] of exports) {
-      if (path !== origin) inventory.reexports[plainName(path)] = plainName(origin);
-    }
-
-    write();
-    checkIndex(compiler, exports, references);
-    return exports;
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
-  }
-}
-
-function inspect(directory: string, projects: Inventory['projects']): Inspection {
+export function inspect(directory: string, projects: Inventory['projects']): Inspection {
   const specs = join(directory, SPECS_ROOT);
   prepareSpecs(specs, CHECKOUT);
   const projectDirectories = new Map(
@@ -207,10 +180,14 @@ function readTokens(compiler: Inspection, module: string): Token[] {
   return tokens.filter(({ token }) => token.kind !== 'comment');
 }
 
-// A module's child declarations are separate from its exported bindings.
-// Walk outwards from projects (including the prepared specs mount), never
-// from declarations marked public by the index.
-function publicNames(compiler: Inspection): Map<string, string> {
+/**
+ * Returns the definition behind each public name.
+ *
+ * A module's child declarations are separate from its exported bindings. Walk outwards from
+ * projects (including the prepared specs mount), never from declarations marked public by the
+ * index.
+ */
+export function publicNames(compiler: Inspection): Map<string, string> {
   const { projectDirectories, modules, bindings } = compiler;
   const parents = new Set(
     [...modules.keys()].map((module) => module.slice(0, module.lastIndexOf('.'))),
@@ -247,8 +224,11 @@ function publicChildren(tokens: Token[]): string[] {
     .map(({ token }) => token.text);
 }
 
-// Returns the names in the statement of each card that has a public import.
-function recordUses(compiler: Inspection, cards: (Registry | Upstream)[]) {
+/** Returns the names in the statement of each card that has a public import, by card id. */
+export function usedNames(
+  compiler: Inspection,
+  cards: (Registry | Upstream)[],
+): Map<string, string[]> {
   const byModule = new Map<string, (Registry | Upstream)[]>();
   for (const card of cards) {
     if (!card.imports) continue;
@@ -262,16 +242,13 @@ function recordUses(compiler: Inspection, cards: (Registry | Upstream)[]) {
   for (const [module, listed] of byModule) {
     const file = sourceFile(compiler, module);
     const names = statementReferences(context, file, listed, readTokens(compiler, module));
-    for (const card of listed) {
-      const uses = names.get(card.id)!;
-      references.set(card.id, uses);
-      card.uses = [...uses];
-    }
+    for (const [id, uses] of names) references.set(id, uses);
   }
   return references;
 }
 
-function checkIndex(
+/** Checks the index on disk against the compiler's public names and references. */
+export function checkIndex(
   compiler: Inspection,
   exports: Map<string, string>,
   references: Map<string, string[]>,

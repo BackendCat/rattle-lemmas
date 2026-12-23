@@ -3,7 +3,8 @@
  * @module
  */
 
-import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
   type Answer,
@@ -24,8 +25,16 @@ import {
 import { writeRecords } from '../../cli/catalog/jsonl.mts';
 import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { exampleFile, upstreamSource } from '../../cli/show/output.mts';
+import { plainName } from '../shared/declarations.mts';
 import { writeJson } from '../shared/json.mts';
-import { namesWithoutCard, PRELUDE, resolveReferences } from './compiler.mts';
+import {
+  checkIndex,
+  inspect,
+  namesWithoutCard,
+  PRELUDE,
+  publicNames,
+  usedNames,
+} from './compiler.mts';
 import type { Inventory } from './index-upstream.mts';
 
 /** One file of the index. */
@@ -48,7 +57,8 @@ export function addExamples(
 }
 
 /**
- * Writes the finished cards and checks the index against the compiler.
+ * Records the compiler's names on the cards, writes the index and checks what it wrote. Reviewed
+ * cards and the discovery ledger retain their original signatures.
  *
  * @returns the definition behind each public name, from the compiler.
  */
@@ -58,17 +68,13 @@ export function writeIndex(
   registry: Registry[],
   answers: Answer[],
 ): Map<string, string> {
-  const { cards: declarations, projects, reexports } = inventory;
+  const { cards: declarations, projects } = inventory;
   const tactics = answers.filter((answer) => answer.kind === Kind.TACTIC);
   const cards = [...declarations, ...families, ...registry, ...tactics];
+  const lemmas = [...declarations, ...registry];
   const areas = groupByArea(cards);
   const directory = join(ROOT, 'data/index');
-  const bindings = resolveReferences(inventory, registry, () => writeAreas(directory, areas));
   const setup = Object.fromEntries(projects.map(({ name, ...config }) => [name, config]));
-  writeJson(join(directory, 'reexports.json'), usedAliases(reexports, [...cards, ...answers]));
-  writeJson(join(directory, 'names.json'), namesWithoutCard(bindings, declarations));
-  writeJson(join(directory, 'projects.json'), setup);
-  writeFileSync(join(directory, 'LEMMAS.md'), markdown(areas));
 
   const importable = declarations.filter((card) => card.kind === Kind.RATTLE).length;
   const hidden = declarations.length - importable;
@@ -77,7 +83,29 @@ export function writeIndex(
     `${families.length} ecosystem families, ${registry.length} checked registry lemmas,`,
     `${answers.length} checked proof lines`,
   );
-  return bindings;
+
+  const compilerFiles = mkdtempSync(join(tmpdir(), 'lemma-compiler-'));
+  try {
+    const compiler = inspect(compilerFiles, projects);
+    const bindings = publicNames(compiler);
+    const references = usedNames(compiler, lemmas);
+    for (const card of lemmas) {
+      const uses = references.get(card.id);
+      if (uses) card.uses = uses;
+    }
+    const reexports = { ...inventory.reexports, ...compilerAliases(bindings) };
+
+    writeAreas(directory, areas);
+    writeJson(join(directory, 'reexports.json'), usedAliases(reexports, [...cards, ...answers]));
+    writeJson(join(directory, 'names.json'), namesWithoutCard(bindings, declarations));
+    writeJson(join(directory, 'projects.json'), setup);
+    writeFileSync(join(directory, 'LEMMAS.md'), markdown(areas));
+
+    checkIndex(compiler, bindings, references);
+    return bindings;
+  } finally {
+    rmSync(compilerFiles, { recursive: true, force: true });
+  }
 }
 
 function attachApplications(targets: Map<string, Upstream | Registry>, answers: Answer[]) {
@@ -148,6 +176,12 @@ export function writeAreas(directory: string, areas: Area[]) {
     rmSync(join(directory, `${old}.jsonl`), { force: true });
   }
   writeJson(path, manifest);
+}
+
+/** The compiler's re-exports by the names that the index uses. */
+function compilerAliases(bindings: Map<string, string>): Record<string, string> {
+  const renamed = [...bindings].filter(([path, origin]) => path !== origin);
+  return Object.fromEntries(renamed.map(([path, origin]) => [plainName(path), plainName(origin)]));
 }
 
 // Follow chains once at build time. Keep only aliases of indexed lemmas and of definitions
