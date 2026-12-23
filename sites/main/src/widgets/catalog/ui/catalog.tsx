@@ -1,38 +1,32 @@
-import { TEST_ID } from "@site/shared/config"
 import { KIND_ORDER, Topic } from "@site/shared/lemma"
 import type { Manifest } from "@site/shared/lemma"
 import { CatalogSort, IndexState, useCatalog } from "@site/shared/search"
-import type { CatalogItem, CatalogPage } from "@site/shared/search"
 import { Link } from "@tanstack/react-router"
 import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
   ChevronDownIcon,
   LayoutGridIcon,
   RotateCcwIcon,
   SearchIcon,
 } from "lucide-react"
-import type { LucideIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import type { ReactNode } from "react"
 
 import {
   KIND_COPY,
   KindMark,
-  LemmaRow,
   TOPIC_COPY,
   TileSize,
   TopicTile,
 } from "@/entities/lemma"
-import { IndexFailure, IndexLoading, focusSearch } from "@/features/search"
+import { IndexFailure, focusSearch } from "@/features/search"
 import { useCountTo } from "@/shared/lib/use-count-to"
 import { cn } from "@/shared/lib/utils"
-import { CopyButton } from "@/shared/ui/copy-field"
 import { StickyColumn } from "@/shared/ui/sticky-column"
-import { BeadLoader } from "@/shared/ui/brand/bead-loader"
 import { ICON_BUTTON, LINK_BUTTON } from "@/shared/ui/pill"
 
 import type { CatalogSearch } from "../lib/catalog-search"
+import { CatalogRows } from "./catalog-rows"
+import { Pager } from "./pager"
 
 const SORT_LABEL: Record<CatalogSort, string> = {
   [CatalogSort.AUTHORS]: "Most re-proved",
@@ -235,7 +229,7 @@ export function Catalog({ manifest, search }: CatalogProps) {
                 ) : null}
               </div>
             </div>
-            <Rows list={list} manifest={manifest} />
+            <CatalogRows list={list} manifest={manifest} />
             {list && list.pages > 1 ? (
               <Pager
                 search={search}
@@ -298,133 +292,5 @@ function Facet({ search, active, mark, label, count }: FacetProps) {
         </span>
       </Link>
     </li>
-  )
-}
-
-interface RowsProps {
-  list: CatalogPage | undefined
-  manifest: Manifest
-}
-
-function Rows({ list, manifest }: RowsProps) {
-  if (!list)
-    return (
-      <>
-        <p
-          role="status"
-          className="flex items-center gap-4 surface p-6 text-soft-foreground"
-        >
-          <BeadLoader />
-          <IndexLoading bytes={manifest.indexBytes} />
-        </p>
-        <noscript>
-          <p className="px-1 pt-4">Without JavaScript, open a list by kind:</p>
-          <ul className="px-1 pt-2">
-            {KIND_ORDER.map((kind) => (
-              <li key={kind}>
-                <a className="prose-link" href={`/browse/${kind}/`}>
-                  {KIND_COPY[kind].meaning},{" "}
-                  {manifest.kinds[kind].toLocaleString("en")}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </noscript>
-      </>
-    )
-  if (!list.items.length)
-    return (
-      <div className="flex flex-col items-start gap-4 surface p-6">
-        <p className="text-soft-foreground">
-          No lemma fits all of these filters.
-        </p>
-        <Link to="/" search={{}} resetScroll={false} className={LINK_BUTTON}>
-          Clear filters
-        </Link>
-      </div>
-    )
-  return (
-    <ul className="flex below-sticky flex-col gap-2.5">
-      {list.items.map((item) => (
-        <li key={item.id} data-testid={TEST_ID.CATALOG_ROW}>
-          <LemmaRow lemma={item} action={<PasteButton item={item} />} />
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-function PasteButton({ item }: { item: CatalogItem }) {
-  if (!item.paste) return null
-  return (
-    <span className="-mr-2">
-      <CopyButton text={item.paste} label={`what to paste for ${item.name}`} />
-    </span>
-  )
-}
-
-interface PagerProps {
-  search: CatalogSearch
-  page: number
-  pages: number
-}
-
-function Pager({ search, page, pages }: PagerProps) {
-  return (
-    <nav
-      aria-label="Pages"
-      className="flex items-center justify-center gap-3 pt-7 text-[14.5px] text-soft-foreground"
-    >
-      <Turn
-        search={search}
-        page={page - 1}
-        pages={pages}
-        label="Previous page"
-        icon={ArrowLeftIcon}
-      />
-      <span className="min-w-32 text-center">
-        Page {page.toLocaleString("en")} of {pages.toLocaleString("en")}
-      </span>
-      <Turn
-        search={search}
-        page={page + 1}
-        pages={pages}
-        label="Next page"
-        icon={ArrowRightIcon}
-      />
-    </nav>
-  )
-}
-
-interface TurnProps extends PagerProps {
-  label: string
-  icon: LucideIcon
-}
-
-// At either end the arrow keeps its place but leads nowhere.
-function Turn({ search, page, pages, label, icon: Icon }: TurnProps) {
-  const arrow = <Icon aria-hidden className="size-4.5" />
-  if (page < 1 || page > pages)
-    return (
-      <span
-        role="link"
-        aria-disabled
-        aria-label={label}
-        className="grid size-10 place-items-center rounded-full opacity-35"
-      >
-        {arrow}
-      </span>
-    )
-  return (
-    <Link
-      to="/"
-      search={{ ...search, page: page > 1 ? String(page) : undefined }}
-      resetScroll={false}
-      title={label}
-      aria-label={label}
-      className={ICON_BUTTON}
-    >
-      {arrow}
-    </Link>
   )
 }
