@@ -52,6 +52,7 @@ Scripts ..> Files : <<read, write>>
 
 legend bottom left
   Arrows are imports, except <<read>> and <<write>>. Biome refuses an import of scripts/ in cli/, tests excepted.
-  cli/paths.mts is not drawn: every folder but query/ imports it. query/ takes only a type from search/.
+  Not drawn: scripts/json.mts, and cli/paths.mts, which every folder but query/ imports.
+  query/ takes only a type from search/.
 endlegend
 @enduml
