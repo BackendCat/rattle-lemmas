@@ -4,6 +4,7 @@ export const TEST_ID = {
   SEARCH_STATE: "search-state",
   RESULT_ROW: "result-row",
   NO_RESULT: "no-result",
+  EQUAL_MATCHES: "equal-matches",
   COPY_BUTTON: "copy-button",
   LEMMA_TITLE: "lemma-title",
   LEMMA_IMPORT: "lemma-import",

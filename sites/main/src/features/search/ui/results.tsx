@@ -17,6 +17,7 @@ import { CopyLine } from "@/shared/ui/copy-field"
 import { Panel } from "@/shared/ui/panel"
 import { StickyColumn } from "@/shared/ui/sticky-column"
 
+import { EqualMatches } from "./equal-matches"
 import { IndexLoading } from "./index-loading"
 import { MarksLegend } from "./marks-legend"
 import { NoResult } from "./no-result"
@@ -79,7 +80,7 @@ export function Results({
     )
 
   const { answer, notes } = reply.found
-  const { results, readAs } = answer
+  const { results, readAs, equalMatchesNotShown } = answer
   const count = results.length
   const selectedResult = results.at(selected)
   const firstWithParameters = results.findIndex(
@@ -99,29 +100,34 @@ export function Results({
       <ResultsSummary answer={answer} stale={stale} />
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
         {count ? (
-          <ol
-            aria-label="Results"
-            inert={stale}
-            className={stale ? "min-w-0 opacity-50" : "min-w-0"}
-          >
-            <MatchedWords value={new Set(words)}>
-              {results.map((result, index) => (
-                <Fragment key={result.id}>
-                  {reasons[index] === reasons[index - 1] ? null : (
-                    <GroupHeading text={reasons[index]} />
-                  )}
-                  <ResultRow
-                    id={rowId(index)}
-                    result={result}
-                    note={notes[result.id]}
-                    selected={index === selected}
-                    explainParameters={index === firstWithParameters}
-                    onSelect={() => onSelect(index)}
-                  />
-                </Fragment>
-              ))}
-            </MatchedWords>
-          </ol>
+          <div className="min-w-0">
+            <ol
+              aria-label="Results"
+              inert={stale}
+              className={stale ? "opacity-50" : undefined}
+            >
+              <MatchedWords value={new Set(words)}>
+                {results.map((result, index) => (
+                  <Fragment key={result.id}>
+                    {reasons[index] === reasons[index - 1] ? null : (
+                      <GroupHeading text={reasons[index]} />
+                    )}
+                    <ResultRow
+                      id={rowId(index)}
+                      result={result}
+                      note={notes[result.id]}
+                      selected={index === selected}
+                      explainParameters={index === firstWithParameters}
+                      onSelect={() => onSelect(index)}
+                    />
+                  </Fragment>
+                ))}
+              </MatchedWords>
+            </ol>
+            {equalMatchesNotShown ? (
+              <EqualMatches count={equalMatchesNotShown} readAs={readAs} />
+            ) : null}
+          </div>
         ) : (
           <NoResult key={text} text={text} onTryUses={onTryUses} />
         )}
