@@ -43,6 +43,10 @@
         "useTemplate": "error",
         "useImportType": "error",
         "useExportType": "error",
+        "useConsistentTypeDefinitions": {
+          "level": "error",
+          "options": { "style": "interface" }
+        },
         "useThrowNewError": "error",
         "useExplicitLengthCheck": "error",
         "noNonNullAssertion": "off"
