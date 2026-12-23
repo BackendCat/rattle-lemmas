@@ -5,7 +5,7 @@
  */
 
 import { join } from 'node:path';
-import { applicationsOf, Kind, type Lemma, RATTLE_URL } from '../catalog/card.mts';
+import { Kind, type Lemma, RATTLE_URL } from '../catalog/card.mts';
 import { renamed, renameNotice } from '../catalog/renames.mts';
 import { DEFAULT_LIBRARY, installedLibrary, RELEASE, ROOT, readJson } from '../paths.mts';
 import {
@@ -17,7 +17,7 @@ import {
   type Project,
   STD_PATH,
 } from '../setup/project.mts';
-import { type Evidence, type LemmaDetail, toLemmaDetail } from './output.mts';
+import { type Evidence, type LemmaDetail, shownExamples, toLemmaDetail } from './output.mts';
 import { createResolver } from './resolve.mts';
 import { followUp } from './shell.mts';
 
@@ -109,13 +109,15 @@ interface Needs {
 }
 
 function needsOf(card: Lemma, evidence: Evidence | undefined): Needs {
-  const file = evidence?.application ?? '';
-  const examples = evidence ? [] : applicationsOf(card);
+  const examples = shownExamples(card, evidence);
   const mounted = [card, ...examples].flatMap(({ mount }) => Object.keys(mount ?? {}));
 
+  // The application of a family is stored as a finished file. Its imports stand in for mounts.
+  const file = evidence?.application ?? '';
   const specs = mounted.some((name) => name.startsWith('Rattle.')) || file.includes('from Rattle.');
   const generated =
     specs || mounted.includes('RattleGenerated') || file.includes('from RattleGenerated.');
+
   const hasProof = file !== '' || examples.length > 0 || card.kind === Kind.TACTIC;
   return {
     library: card.kind === Kind.RATTLE_LEMMAS,

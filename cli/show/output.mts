@@ -115,8 +115,7 @@ export function toListing(resolution: Resolution, application?: Application): Li
 
 export function toLemmaDetail({ version, rattle }: Release, resolution: Resolution): LemmaDetail {
   const { card, evidence } = resolution;
-  const ownExamples = card.kind === Kind.TACTIC ? [card] : applicationsOf(card);
-  const examples = evidence ? [] : ownExamples;
+  const examples = shownExamples(card, evidence);
 
   return {
     version,
@@ -128,6 +127,12 @@ export function toLemmaDetail({ version, rattle }: Release, resolution: Resoluti
     uses: usesOf(card),
     sources: sourcesOf(card),
   };
+}
+
+/** The proofs that `show` prints as examples. Evidence comes with an application of its own. */
+export function shownExamples(card: Lemma, evidence: Family | Evidence | undefined): Answer[] {
+  if (evidence) return [];
+  return card.kind === Kind.TACTIC ? [card] : applicationsOf(card);
 }
 
 function toSummary({ card, evidence, copy, related }: Resolution): LemmaSummary {
