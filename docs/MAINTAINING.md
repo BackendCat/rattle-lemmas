@@ -113,7 +113,8 @@ library.
    [data/unprintable.json](../data/unprintable.json). The audit tries
    aliases outside anonymous sections and imports named parameterized
    modules from separate consumers. A failure in a dependency also
-   excludes the alias.
+   excludes the alias. CI runs the same audit and fails when the committed
+   file differs from its result.
 3. Review [data/families.jsonl](../data/families.jsonl) and
    [data/promoted.json](../data/promoted.json). Verify each non-null
    `expected` target by path, line and name. Check private helpers'
