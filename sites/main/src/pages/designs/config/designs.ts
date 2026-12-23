@@ -32,9 +32,15 @@ export const DESIGNS: Design[] = [
     live: { href: CLASSIC_BASE, label: "Open classic" },
   },
   {
+    key: "v5",
+    title: "Green",
+    about: "A snake, topics, a catalog with filters and drawn lemmas.",
+  },
+  {
     key: "main",
     title: "Main",
-    about: "A snake, topics, a catalog with filters and drawn lemmas.",
+    about:
+      "The snake moved to a blue field, the catalog to the home page, and the lemmas got plain words.",
     live: { href: MAIN_BASE, label: "Open main" },
   },
 ]

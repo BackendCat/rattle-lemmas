@@ -1,6 +1,6 @@
 import { PageHeading } from "@/shared/ui/page-heading"
+import { PageTile } from "@/shared/ui/page-tile"
 import { SECTIONS } from "@/shared/config/sections"
-import { SectionTile } from "@/shared/ui/section-tile"
 import { LINK_BUTTON } from "@/shared/ui/pill"
 
 import { DESIGNS } from "../config/designs"
@@ -15,10 +15,10 @@ export function DesignsPage() {
     <>
       <PageHeading
         title="How the design changed"
-        tile={<SectionTile icon={SECTIONS.DESIGNS.icon} />}
+        tile={<PageTile icon={SECTIONS.DESIGNS.icon} />}
       >
-        Five versions in order, each with its home page and the page of the same
-        lemma. The last two are live.
+        Six versions in order, each with its home page and the page of the same
+        lemma. Classic and main are live.
       </PageHeading>
       <ol className="flex flex-col gap-4">
         {DESIGNS.map(({ key, title, about, live }) => (
