@@ -12,7 +12,7 @@ import { createSearch, installedPlanner } from "../../../cli/search/search.mts"
 import { TEST_ID } from "../src/config/test-id.ts"
 import { lemmaSlug } from "../src/lemma/slug.ts"
 import { isListed } from "../src/lemma/summary.ts"
-import type { Manifest } from "../src/lemma/types.ts"
+import type { LemmaSummary, Manifest } from "../src/lemma/types.ts"
 import { DATA, REPOSITORY } from "./paths.mts"
 
 const SITE = process.env.SITE ?? "http://localhost:4793"
@@ -114,6 +114,8 @@ type Design = (typeof DESIGNS)[number]
 const PARITY: [text: string, as?: "goal" | "name" | "uses"][] = [
   // More lemmas fit it equally well than the list has places.
   ["a + b = b + a"],
+  // Found only with spaces around the operators.
+  ["n+0=n"],
   ["(a b : Bool) -> a && b = true -> b = true"],
   ["(xs : List A) -> length (reverse xs) = length xs"],
   [
@@ -266,7 +268,9 @@ async function parity({ name, base }: Design) {
   const plan = installedPlanner(cards)
   const page = await open()
   for (const [text, as] of PARITY) {
-    const { results, readAs, equalMatchesNotShown } = search(plan(text, as))
+    const { results, readAs, equalMatchesNotShown, message } = search(
+      plan(text, as)
+    )
     const wanted = results.map(({ id }) => id).join(" ")
     await visit(page, base + query(text, as), SETTLED)
     const found = await page.$$eval(byTestId(TEST_ID.RESULT_ROW), (rows) =>
@@ -274,6 +278,10 @@ async function parity({ name, base }: Design) {
     )
     checks[`${name}: ranks as the package: ${text} (${readAs})`] =
       found === wanted || `${found} instead of ${wanted}`
+    if (results.length && message)
+      checks[`${name}: shows the message of the package: ${text}`] = (
+        (await page.textContent(byTestId(TEST_ID.SEARCH_STATE))) ?? ""
+      ).includes(message)
     if (name !== "main") continue
     const told = page.locator(byTestId(TEST_ID.EQUAL_MATCHES))
     const count = (await told.count()) ? await told.textContent() : undefined
@@ -449,6 +457,23 @@ async function goneProjects() {
   await page.context().close()
 }
 
+// A lemma nobody can import leads to another one of the same fact.
+async function readyLemmas() {
+  const ready = JSON.parse(
+    readFileSync(join(DATA, "data/ready.json"), "utf8")
+  ) as Record<string, LemmaSummary>
+  const page = await open()
+  for (const [id, { id: use, paste }] of Object.entries(ready)) {
+    await visit(page, `/lemma/${lemmaSlug(id)}/`, TITLE)
+    const links = page.locator(`main a[href="/lemma/${lemmaSlug(use)}/"]`)
+    const [firstLine] = paste?.split("\n") ?? []
+    checks[`main: ${id} names ${use}`] =
+      (await links.count()) === 1 &&
+      ((await page.textContent("main")) ?? "").includes(firstLine)
+  }
+  await page.context().close()
+}
+
 // The choice of a theme outlives the page, and choosing the system's theme
 // again forgets it. The snake crosses only for readers who allow motion.
 async function theme(reducedMotion: "reduce" | "no-preference") {
@@ -497,6 +522,7 @@ async function mainOnly() {
   await navigation()
   await projectsTable()
   await goneProjects()
+  await readyLemmas()
   await theme("reduce")
   await theme("no-preference")
   await oldCatalog()

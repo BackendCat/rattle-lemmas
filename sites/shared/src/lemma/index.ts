@@ -44,6 +44,7 @@ export {
   readModule,
   readProject,
   readProjects,
+  readReadyLemma,
   readTop,
 } from "./read-data.ts"
 export { followUp, normalizeQuery } from "../package.ts"

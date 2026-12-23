@@ -5,6 +5,7 @@ import {
   moduleOf,
   pageSlug,
   readLemma,
+  readReadyLemma,
 } from "@site/shared/lemma"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 
@@ -18,10 +19,11 @@ export const Route = createFileRoute("/lemma/$slug")({
   loader: async ({ params }) => {
     const lemma = await readLemma(params.slug)
     if (!lemma) throw notFound()
-    return lemma
+    return { lemma, ready: await readReadyLemma(lemma) }
   },
-  head: ({ loaderData: lemma }) => {
-    if (!lemma) return {}
+  head: ({ loaderData }) => {
+    if (!loaderData) return {}
+    const { lemma } = loaderData
     const { id, statement } = lemma
     const module = moduleOf(lemma)
     const words = PLAIN_WORDS[id]
@@ -44,7 +46,6 @@ export const Route = createFileRoute("/lemma/$slug")({
 
 function LemmaRoute() {
   const { goneProjects } = rootRoute.useLoaderData()
-  return (
-    <LemmaPage lemma={Route.useLoaderData()} gone={new Set(goneProjects)} />
-  )
+  const { lemma, ready } = Route.useLoaderData()
+  return <LemmaPage lemma={lemma} ready={ready} gone={new Set(goneProjects)} />
 }

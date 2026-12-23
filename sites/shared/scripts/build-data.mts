@@ -55,12 +55,13 @@ writeIndex(cards)
 const lemmas = cards.filter(isListed).map(summarize)
 const browse = KIND_ORDER.map((kind) => writeModules(kind, lemmas))
 write("data/browse.json", browse)
-const { top, projects, repeated } = repeatedProofs(cards)
+const { top, projects, repeated, ready } = repeatedProofs(cards)
 const github = readGithub(projects)
 const rattleIndex = JSON.parse(
   readFileSync(RATTLE_INDEX_SNAPSHOT, "utf8")
 ) as RattleIndexSnapshot
 write("data/top.json", top)
+write("data/ready.json", ready)
 write("data/projects.json", listProjects(projects))
 for (const project of projects)
   write(`data/projects/${project.repo}.json`, {
@@ -152,9 +153,7 @@ function listProjects(all: Project[]): ProjectList {
 }
 
 function buildManifest(records: IndexCard[], all: LemmaSummary[]): Manifest {
-  const { scan, families } = readJson<Pick<Manifest, "scan" | "families">>(
-    "data/harvest/summary.json"
-  )
+  const { scan } = readJson<Pick<Manifest, "scan">>("data/harvest/summary.json")
   const { counts: kinds } = JSON.parse(
     readFileSync(join(DATA, "api/v1/kinds.json"), "utf8")
   ) as { counts: Manifest["kinds"] }
@@ -171,7 +170,6 @@ function buildManifest(records: IndexCard[], all: LemmaSummary[]): Manifest {
     kinds,
     records: records.length,
     checked: all.filter(({ checked }) => checked).length,
-    families,
     projects: projects.length,
     goneProjects: projects
       .filter(({ repo }) => github.repositories[repo] === null)

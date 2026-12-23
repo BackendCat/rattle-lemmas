@@ -1,7 +1,9 @@
 import { DATA_DIRECTORY } from "../config/index.ts"
+import { pasteOf } from "./files.ts"
 import type {
   KindModules,
   Lemma,
+  LemmaSummary,
   Manifest,
   ModuleList,
   Project,
@@ -44,6 +46,14 @@ export async function readLemma(slug: string) {
   if (lemma) return lemma
   const redirects = await readRequired<Record<string, string>>("redirects.json")
   return Object.hasOwn(redirects, slug) ? read(redirects[slug]) : undefined
+}
+
+// For a lemma without an import: another one that has the same fact ready.
+export async function readReadyLemma(lemma: Lemma) {
+  if (pasteOf(lemma)) return undefined
+  const ready =
+    await readRequired<Record<string, LemmaSummary>>("data/ready.json")
+  return Object.hasOwn(ready, lemma.id) ? ready[lemma.id] : undefined
 }
 
 async function readRequired<TData>(path: string) {

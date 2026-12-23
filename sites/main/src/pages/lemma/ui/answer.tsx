@@ -1,6 +1,6 @@
 import { TEST_ID } from "@site/shared/config"
 import { LemmaKind, importsOf, lemmaSlug } from "@site/shared/lemma"
-import type { Lemma } from "@site/shared/lemma"
+import type { Lemma, LemmaSummary } from "@site/shared/lemma"
 import { Link } from "@tanstack/react-router"
 
 import {
@@ -13,15 +13,16 @@ import { LINK_BUTTON } from "@/shared/ui/pill"
 
 interface AnswerProps {
   lemma: Lemma
+  ready?: LemmaSummary
 }
 
 // The line a returning reader came for, right under the statement.
-export function Answer({ lemma }: AnswerProps) {
+export function Answer({ lemma, ready }: AnswerProps) {
   const { kind, examples, instead, moduleParameters } = lemma
   const imports = importsOf(lemma)
   if (kind === LemmaKind.TACTIC)
     return <AnttField loud label="complete example" text={examples[0]} />
-  if (!imports.length) return <NoImport lemma={lemma} />
+  if (!imports.length) return <NoImport lemma={lemma} ready={ready} />
 
   return (
     <div className="flex flex-col gap-3">
@@ -62,8 +63,9 @@ function LemmaLink({ id }: { id: string }) {
   )
 }
 
-function NoImport({ lemma }: AnswerProps) {
+function NoImport({ lemma, ready }: AnswerProps) {
   const { kind, related, statement } = lemma
+  if (ready?.paste) return <ReadyLemma ready={ready} paste={ready.paste} />
   return (
     <div className="flex max-w-[44rem] flex-col gap-3 text-soft-foreground">
       <p>{KIND_COPY[kind].next}</p>
@@ -86,6 +88,36 @@ function NoImport({ lemma }: AnswerProps) {
           See who proved it
         </a>
       </p>
+    </div>
+  )
+}
+
+interface ReadyLemmaProps {
+  ready: LemmaSummary
+  paste: string
+}
+
+// The same fact under another name, so nobody has to prove it again.
+function ReadyLemma({ ready, paste }: ReadyLemmaProps) {
+  const isTactic = ready.kind === LemmaKind.TACTIC
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="text-soft-foreground">
+        <p>
+          {isTactic ? "Paste this proof instead:" : "Import this one instead:"}{" "}
+          <LemmaLink id={ready.id} />
+        </p>
+        {ready.statement ? (
+          <code className="mt-2 block text-[14.5px] text-foreground">
+            <AnttCode text={ready.statement} />
+          </code>
+        ) : null}
+      </div>
+      <AnttField
+        loud
+        label={isTactic ? "complete example" : "import line"}
+        text={paste}
+      />
     </div>
   )
 }

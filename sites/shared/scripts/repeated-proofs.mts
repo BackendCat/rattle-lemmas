@@ -12,17 +12,23 @@ import type {
   ProjectLemma,
   TopLemma,
 } from "../src/lemma/types.ts"
-import { repeatedFacts } from "./repeated-facts.mts"
+import { readyLemmas, repeatedFacts } from "./repeated-facts.mts"
 
 export function repeatedProofs(records: IndexCard[]) {
   const replacementOf = createReplacements(records)
   const cards = records
     .filter(isListed)
     .filter((card) => !isTwin(card, replacementOf(card)))
+  const ready = readyLemmas(records, replacementOf)
+  const readyFor = (card: IndexCard) =>
+    replacementOf(card) ?? ready.get(card.id)
   return {
-    top: topLemmas(cards, replacementOf),
-    projects: projectsOf(cards, replacementOf),
+    top: topLemmas(cards, readyFor),
+    projects: projectsOf(cards, readyFor),
     repeated: repeatedFacts(records, replacementOf),
+    ready: Object.fromEntries(
+      [...ready].map(([id, card]) => [id, summarize(card)])
+    ),
   }
 }
 
@@ -43,10 +49,10 @@ function isTwin(card: IndexCard, replacement: IndexCard | undefined) {
     .every((source) => places.has(sourceUrl(source)))
 }
 
-function topLemmas(cards: IndexCard[], replacementOf: Replacements) {
+function topLemmas(cards: IndexCard[], readyFor: Replacements) {
   return cards
     .map((card): TopLemma => {
-      const replacement = replacementOf(card)
+      const replacement = readyFor(card)
       const summary = summarize(card)
       return {
         ...summary,
@@ -67,17 +73,14 @@ function topLemmas(cards: IndexCard[], replacementOf: Replacements) {
     )
 }
 
-function projectsOf(
-  cards: IndexCard[],
-  replacementOf: Replacements
-): Project[] {
+function projectsOf(cards: IndexCard[], readyFor: Replacements): Project[] {
   const found = new Map<
     string,
     { licences: Set<string>; lemmas: ProjectLemma[] }
   >()
   for (const card of cards) {
     const sources = card.sources.filter((source) => !isUpstream(source))
-    const ready = Boolean(summarize(replacementOf(card) ?? card).paste)
+    const ready = Boolean(summarize(readyFor(card) ?? card).paste)
     for (const [repo, places] of Map.groupBy(
       sources,
       (source) => source.repo

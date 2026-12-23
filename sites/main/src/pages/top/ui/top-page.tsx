@@ -99,7 +99,9 @@ function Use({ lemma }: { lemma: TopLemma }) {
     <>
       {instead ? (
         <p className="text-soft-foreground">
-          Import this one instead:{" "}
+          {instead.startsWith("tactic.")
+            ? "Paste this proof instead:"
+            : "Import this one instead:"}{" "}
           <Link
             to="/lemma/$slug/"
             params={{ slug: lemmaSlug(instead) }}

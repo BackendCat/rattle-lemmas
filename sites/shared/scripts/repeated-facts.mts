@@ -31,6 +31,29 @@ export function repeatedFacts(
   }
 }
 
+// For each lemma that people proved and nobody can import: another lemma of the
+// same fact that is ready to use.
+export function readyLemmas(
+  records: IndexCard[],
+  replacementOf: ReplacementOf
+): Map<string, IndexCard> {
+  const readyFor = (card: IndexCard) =>
+    isReady(card) ? card : replacementOf(card)
+  return new Map(
+    factsIn(records.filter(isListed), replacementOf).flatMap((cards) => {
+      const ready = cards.flatMap((card) => readyFor(card) ?? [])
+      if (!ready.length) return []
+      return cards
+        .filter((card) => !readyFor(card) && communitySources(card).length)
+        .map((card): [string, IndexCard] => [
+          card.id,
+          ready.find(({ statement }) => statement === card.statement) ??
+            ready[0],
+        ])
+    })
+  )
+}
+
 // The index can keep one fact as several lemmas: private and public, for two
 // spellings, or for both directions of an equivalence. They are one fact when
 // the statement, the replacement or the very same proof is shared.

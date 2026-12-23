@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 
 import type { IndexCard } from "../src/package.ts"
-import { repeatedFacts } from "./repeated-facts.mts"
+import { readyLemmas, repeatedFacts } from "./repeated-facts.mts"
 
 test("every proof of a lemma of Rattle is a repeat, an author counts once", () => {
   const cards = [card("a", "rattle", ["ann/x", "ann/y", "bob/x"])]
@@ -66,6 +66,21 @@ test("evidence of a lemma and the proof in Rattle add nobody", () => {
     { ...card("family.1", "rattle", ["bob/x"]), declaration: "a" },
   ]
   assert.equal(count(cards).authors, 1)
+})
+
+test("a lemma without an import names the ready one of the same fact", () => {
+  const cards = [
+    card("a", "link-only", ["ann/x", "bob/x"]),
+    card("b", "tactic", ["bob/x"]),
+    card("c", "link-only", ["cat/x"]),
+    card("d", "rattle-private", ["anthropics/rattle"]),
+    card("e", "rattle", ["anthropics/rattle"]),
+  ]
+  const ready = readyLemmas(cards, () => undefined)
+  assert.deepEqual(
+    [...ready].map(([id, { id: use }]) => [id, use]),
+    [["a", "b"]]
+  )
 })
 
 function count(cards: IndexCard[], replacements: Record<string, string> = {}) {

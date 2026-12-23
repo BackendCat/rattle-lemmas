@@ -7,7 +7,7 @@ import {
   shortCommit,
   topicOf,
 } from "@site/shared/lemma"
-import type { Lemma } from "@site/shared/lemma"
+import type { Lemma, LemmaSummary } from "@site/shared/lemma"
 import { Link } from "@tanstack/react-router"
 import { BlocksIcon, InfoIcon, LinkIcon, UsersIcon } from "lucide-react"
 
@@ -40,11 +40,13 @@ import { SetupSteps } from "./setup-steps"
 
 interface LemmaPageProps {
   lemma: Lemma
+  // The lemma to use when this one has nothing to import.
+  ready?: LemmaSummary
   // Projects that GitHub does not show any more.
   gone: ReadonlySet<string>
 }
 
-export function LemmaPage({ lemma, gone }: LemmaPageProps) {
+export function LemmaPage({ lemma, ready, gone }: LemmaPageProps) {
   const { id, kind, checked, uses, sources, evidence, rattleCommit } = lemma
   const module = moduleOf(lemma)
   const topic = topicOf({ module, uses })
@@ -104,7 +106,7 @@ export function LemmaPage({ lemma, gone }: LemmaPageProps) {
               />
             </Fold>
             <div className="pt-5">
-              <Answer lemma={lemma} />
+              <Answer lemma={lemma} ready={ready} />
             </div>
           </Panel>
           {evidence ? <Evidence evidence={evidence} /> : null}
