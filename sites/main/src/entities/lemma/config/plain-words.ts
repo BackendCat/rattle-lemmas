@@ -283,8 +283,6 @@ export const PLAIN_WORDS: Partial<Record<string, string>> = {
     "Two numbers that agree on their low w bits have the same count of ones there.",
   "rattle_lemmas.Bits.mod-two-pow_of_le":
     "A number divisible by a bigger power of two is divisible by every smaller one.",
-  "rattle_lemmas.Decimal.length-digits_within":
-    "The digits produced with a given fuel are at most fuel + 1 long.",
   "rattle_lemmas.Elem.drop-suc-set":
     "Writing at index i does not change what comes after it.",
   "rattle_lemmas.Elem.ext_get_elem?_of_length":
@@ -349,8 +347,6 @@ export const PLAIN_WORDS: Partial<Record<string, string>> = {
     "Taking one more element adds the element at that index to the prefix.",
   "rattle_lemmas.Lookup.get-front":
     "Appending one element does not change what an existing index holds.",
-  "rattle_lemmas.Lookup.get_elem?-append-singleton":
-    "An element of a list with y appended comes from the list, or is y at the end.",
   "rattle_lemmas.Lookup.replicate-items":
     "Every element of a list of copies of x is x.",
   "rattle_lemmas.Lookup.same-elem":
