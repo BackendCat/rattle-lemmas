@@ -32,9 +32,10 @@ export function ResultsSummary({ outcome, stale }: ResultsSummaryProps) {
         Read as: {MODE_COPY[readAs].label}.{" "}
         {count ? (
           <span className="lg:block">Search ranks, the checker decides.</span>
-        ) : null}
-        {/* The advice for a goal is on the page already, with its actions. */}
-        {readAs === QueryMode.GOAL ? null : message}
+        ) : null}{" "}
+        {/* The advice for a goal without results is on the page already, with
+            its actions. */}
+        {count || readAs !== QueryMode.GOAL ? message : null}
       </p>
     </div>
   )

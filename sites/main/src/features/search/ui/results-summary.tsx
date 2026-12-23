@@ -34,9 +34,10 @@ export function ResultsSummary({ answer, stale }: ResultsSummaryProps) {
         Read as {READ_AS[readAs]}.{" "}
         {count && readAs !== QueryMode.NAME
           ? "These are the closest, so check that the premises fit your goal."
-          : null}
-        {/* The advice for a goal is on the page already, with its actions. */}
-        {readAs === QueryMode.GOAL ? null : message}
+          : null}{" "}
+        {/* The advice for a goal without results is on the page already, with
+            its actions. */}
+        {count || readAs !== QueryMode.GOAL ? message : null}
       </p>
     </div>
   )
