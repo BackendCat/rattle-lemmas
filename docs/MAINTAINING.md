@@ -613,7 +613,7 @@ Review those separately when changing the pin or serializer.
    CI compares with the last release. The first baseline is 0.1.1.
 5. To retire the name after a full minor release as an alias, remove both
    the entry and re-export in a minor release and repeat the checks.
-   Keep historical review targets resolvable in `scripts/index/answers.mts`
+   Keep historical review targets resolvable in `scripts/harvest/reviewed-families.mts`
    without editing the queue or its proofs. Follow the [compatibility policy](USING.md#compatibility).
 
 ### Prepare a version
