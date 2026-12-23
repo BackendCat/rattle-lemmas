@@ -168,19 +168,18 @@ export function propose(
   for (const { fingerprint, source, proof, length } of candidates) {
     const key = witnessKey({ fingerprint, source, proof });
     const isQueued = queuedFamilies.has(fingerprint);
+    const isRetired = retiredFamilies.has(fingerprint);
+    const isRecorded = recordedKeys.has(key);
+
     if (handledKeys.has(key)) continue;
     if (!isQueued && !newLocations.has(sourceLocation(source))) continue;
     handledKeys.add(key);
+    if (isRetired && !confirmed.has(repoKey(source.repo))) continue;
+    if (!isRetired && isRecorded) continue;
 
     // A single witness, even at the original location, lifts retirement.
-    if (retiredFamilies.has(fingerprint)) {
-      if (!confirmed.has(repoKey(source.repo))) continue;
-      revived.add(fingerprint);
-    } else if (recordedKeys.has(key)) {
-      continue;
-    }
-
-    if (isQueued && !recordedKeys.has(key)) witnesses.push({ fingerprint, source, proof });
+    if (isRetired) revived.add(fingerprint);
+    if (isQueued && !isRecorded) witnesses.push({ fingerprint, source, proof });
     evidence.push({ fingerprint, source, proofSha256: proof, normalizedLength: length });
   }
 
