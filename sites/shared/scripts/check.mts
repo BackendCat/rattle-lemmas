@@ -339,7 +339,7 @@ async function indexFailure({ name, base, failure }: Design) {
   await context.close()
 }
 
-// The menu of narrow screens by keyboard, and the filter of the projects.
+// The menu of narrow screens by keyboard, and the way to a project.
 async function navigation() {
   const page = await open({ viewport: { width: 360, height: 740 } })
   await visit(page, "/agents/")
@@ -361,12 +361,51 @@ async function navigation() {
     !(await sections.isVisible())
 
   await visit(page, "/projects/")
-  await page.getByRole("textbox", { name: "Filter" }).fill("ROARPROOF")
+  await page
+    .getByRole("textbox", { name: "Name or description" })
+    .filter({ visible: true })
+    .fill("ROARPROOF")
+  await page.waitForURL("**/projects/?repository=ROARPROOF", TIMEOUT)
   checks["main: projects are filtered by name"] =
     (await page.locator(byTestId(TEST_ID.PROJECT_ROW)).count()) === 1
   await page.getByRole("link", { name: "roarproof" }).click()
   await page.waitForURL(`${SITE}/projects/jpg/roarproof/`, TIMEOUT)
   checks["main: a project opens from the list"] = true
+  await page.context().close()
+}
+
+// The table of projects: its address has the whole view, groups open in place
+// and the header stays while the rows scroll.
+async function projectsTable() {
+  const page = await open()
+  const rows = page.locator(byTestId(TEST_ID.PROJECT_ROW))
+  const stars = () =>
+    rows.evaluateAll((all) =>
+      all.map((row) => Number(row.children[5].textContent) || 0)
+    )
+
+  await visit(page, "/projects/")
+  const author = page.locator(byTestId(TEST_ID.AUTHOR_ROW)).first()
+  const closed = await rows.count()
+  await author.getByRole("button").click()
+  await page.waitForURL("**/projects/?open=*", TIMEOUT)
+  const opened = await rows.count()
+  checks["main: a group of an author opens in place"] = opened > closed
+  await page.reload({ waitUntil: "networkidle" })
+  checks["main: an open group is in the address"] =
+    (await rows.count()) === opened
+
+  await visit(page, "/projects/?group=off")
+  await page.getByRole("link", { name: "Stars" }).click()
+  await page.waitForURL("**/projects/?*sort=-stars*", TIMEOUT)
+  const found = await stars()
+  checks["main: projects are sorted by stars"] =
+    found[0] > 0 && found.every((count, at) => !at || count <= found[at - 1])
+
+  await page.mouse.wheel(0, 3000)
+  await page.waitForFunction(() => window.scrollY > 1000)
+  checks["main: the header of the projects stays in sight"] =
+    (await page.locator("thead").boundingBox())?.y === 0
   await page.context().close()
 }
 
@@ -416,6 +455,7 @@ async function oldCatalog() {
 
 async function mainOnly() {
   await navigation()
+  await projectsTable()
   await theme("reduce")
   await theme("no-preference")
   await oldCatalog()
@@ -426,6 +466,10 @@ async function mainOnly() {
   checks["main: a lemma page is complete without JavaScript"] =
     text.includes("from rattle_lemmas.Slice use drop_take_swap") &&
     text.includes("take b (drop a xs)")
+  await page.goto(`${SITE}/projects/`)
+  checks["main: every project is listed without JavaScript"] =
+    (await page.locator("tbody tr a:visible").count()) ===
+    (await page.locator("tbody tr a").count())
   await context.close()
 
   const redirects = JSON.parse(
