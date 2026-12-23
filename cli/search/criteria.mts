@@ -13,7 +13,6 @@ import type { SearchTarget } from './target.mts';
 export interface Comparison {
   readonly entry: Entry;
   readonly match: Match;
-
   readonly closeness: Closeness;
 
   /** The share of common vocabulary, from 0 to 1. */

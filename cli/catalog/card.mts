@@ -81,6 +81,7 @@ interface Card extends Signature {
 
   /** Whether the proof was compiled here. */
   checked: boolean;
+
   sources: Source[];
 
   /** How many GitHub owners proved the same statement. */
@@ -105,6 +106,7 @@ export interface Route {
 interface Importable {
   /** Goals that this lemma closes, each with a checked proof. */
   applications?: Application[];
+
   publicRoute: Route;
   imports: string[];
 
@@ -125,6 +127,7 @@ interface Located extends Card {
 
   /** The real path when `path` goes through a symbolic link. */
   sourcePath?: string;
+
   licence?: string | null;
   line: number;
 }
@@ -164,6 +167,7 @@ export interface Registry extends Card, Importable {
 
   /** The id of the evidence that led to this lemma. */
   family: string;
+
   copiedFrom?: string;
 }
 

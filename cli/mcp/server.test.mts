@@ -136,6 +136,7 @@ interface Promotion {
 
   /** A lemma of this library for the statement of the evidence. */
   readonly promoted: Registry;
+
   readonly unrelated: Registry;
 }
 

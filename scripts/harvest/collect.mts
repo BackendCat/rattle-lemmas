@@ -105,6 +105,7 @@ interface Inputs extends Required<Recorded> {
 
   /** The fingerprints in `retirements`. */
   retired: Set<string>;
+
   reviewed: Queued[];
   promotions: Snapshot[];
 
@@ -132,6 +133,7 @@ interface Reads {
 
   /** Repositories, by key, that still hold a retired proof. */
   confirmed: Set<string>;
+
   failed: number;
   unchanged: number;
   reused: number;

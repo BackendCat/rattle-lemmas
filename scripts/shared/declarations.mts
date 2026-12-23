@@ -13,6 +13,7 @@ export interface Head {
 
   /** The same with the names of the section as the source has them, without their arguments. */
   written: string;
+
   line: number;
   exported: boolean;
 
@@ -51,6 +52,7 @@ interface Scope extends Line {
 
   /** What a local definition receives when it is used outside the scope. */
   args: string[];
+
   locals: Set<string>;
 
   /** The lines that open names and set precedences, as far as they were read. */
@@ -67,6 +69,7 @@ interface Declaration {
 
   /** The last line of the type. */
   end: number;
+
   hasEquation: boolean;
 }
 

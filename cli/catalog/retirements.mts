@@ -24,6 +24,7 @@ export const retirementSchema = z
     scan: z.strictObject({
       through: dateSchema,
       repositoriesSeen: z.int().positive(),
+
       /** The commit scanned in each repository that used to have the proof, if it still exists. */
       heads: z.record(repoSchema, commitSchema.nullable()),
     }),
