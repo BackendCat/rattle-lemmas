@@ -5,8 +5,8 @@ The lemmas of this library: AnTT source in `src/`, one card each in
 
 ## Add a lemma
 
-A lemma comes from a family in `data/harvest/queue.jsonl`. Take its fingerprint, or a
-unique prefix, and choose the file in `src/`, here `src/Nat.antt`:
+A lemma comes from a family in `data/harvest/queue.jsonl`. Take its fingerprint,
+or a unique prefix, and choose the file in `src/`, here `src/Nat.antt`:
 
 ```sh
 GITHUB_TOKEN="$(gh auth token)" npm run promote -- "$fingerprint" --module Nat
@@ -17,9 +17,10 @@ npm run regenerate
 library with it, and only then changes `src/`, `data/cards/`,
 `data/review/promoted.json`, the index and the notices.
 
-A lemma typed into `src/` by hand is refused with "Missing family" or "Duplicate family":
-`registryCard` in `../index/registry.mts` wants the family that each lemma stands for.
-The whole procedure is in [Promotion](../../docs/MAINTAINING.md#promotion).
+A lemma typed into `src/` by hand is refused with "Missing family" or "Duplicate
+family": `registryCard` in `../index/registry.mts` wants the family that each
+lemma stands for. The whole procedure is in
+[Promotion](../../docs/MAINTAINING.md#promotion).
 
 ## The other files
 

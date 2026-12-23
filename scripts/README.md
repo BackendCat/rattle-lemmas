@@ -1,7 +1,7 @@
 # scripts
 
-Maintenance: everything that produces or checks what `cli/` ships. None of it
-is in the npm package. The scripts import from `cli/`, and `cli/` never imports
+Maintenance: everything that produces or checks what `cli/` ships. None of it is
+in the npm package. The scripts import from `cli/`, and `cli/` never imports
 from here.
 
 | To do this | Start at |
@@ -34,4 +34,5 @@ Both are written with `node:test`. They differ in what they need.
   in `cli/`.
 - `*.check.mts` compares the repository with the pinned Rattle checkout or runs
   the AnTT checker. `npm test` skips these files. `release/ci.mts` lists them by
-  name and runs them as part of `npm run ci`, so a new one has to be added there.
+  name and runs them as part of `npm run ci`, so a new one has to be added
+  there.

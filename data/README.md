@@ -14,8 +14,8 @@ comes from:
 | [index/](#generated) | Generated: the search index, built from Rattle, the library and these records |
 
 Search reads `index/` and one more file, `harvest/retirements.json`, which hides
-proofs. Only these two are in the npm package. Everything else is input for the
-scripts.
+proofs. They are the only records in the npm package. Everything else is input
+for the scripts.
 
 Four words that the files use:
 
@@ -34,7 +34,7 @@ Script names below are relative to `scripts/`. "Pin" is the Rattle revision in
 | File | What it is | Written by | Append-only |
 | --- | --- | --- | --- |
 | `queue.jsonl` | Families found by the harvest, in order of discovery. A row stays after it is answered | `harvest/collect.mts` | Yes |
-| `queue-proofs.jsonl` | Proof hashes for the oldest queue rows. Newer rows carry their own | Nothing any more | Yes |
+| `queue-proofs.jsonl` | Proof hashes for the oldest queue rows. Newer rows carry their own | Nothing: the file is complete | Yes |
 | `witnesses.json` | Proofs found later for families already in the queue | `harvest/collect.mts` | Yes |
 | `retirements.json` | Families hidden from search because a complete scan found no proof of them any more. A family that returns is removed | `harvest/collect.mts` | No |
 | `summary.json` | Counts of the last scan and of what became of each family | `harvest/numbers.mts --refresh` | No |
@@ -81,19 +81,19 @@ removed lemma.
 
 ## After an edit
 
-Run `npm run regenerate`, review the diff and commit the
-edit with the generated files. `npm run ci` compares the generated files with a
-fresh build. What to check in each edit is in
-[docs/MAINTAINING.md](../docs/MAINTAINING.md).
+Run `npm run regenerate`, review the diff and commit the edit with the generated
+files. `npm run ci` compares the generated files with a fresh build. What to
+check in each edit is in [docs/MAINTAINING.md](../docs/MAINTAINING.md).
 
 ## public.json
 
 [public.json](../public.json) is in the root because it describes the whole
 package: every library id and import, tactic id, command, flag, exit code, MCP
 argument and JSON field that users can rely on. `scripts/release/public.mts`
-writes it as part of `npm run regenerate`. `scripts/release/ci.mts` checks it, by
-calling `checkPublic` from the same file, against the code and against the last
-release. If a line disappears from it, somebody's import or script can break.
+writes it as part of `npm run regenerate`. `scripts/release/ci.mts` checks it,
+by calling `checkPublic` from the same file, against the code and against the
+last release. If a line disappears from it, somebody's import or script can
+break.
 
-Do not edit or delete it. The index build reads it to keep the tactic ids
-that were already given out. It is not in the npm package.
+Do not edit or delete it. The index build reads it to keep the tactic ids that
+were already given out. It is not in the npm package.

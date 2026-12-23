@@ -12,8 +12,8 @@ compares each with the query and keeps the five best.
 
 What the user's text means is decided earlier, in `../query/plan.mts`.
 
-After a change, run `npm test` and `npx tsx scripts/checks/eval.mts`. The
-second counts how often known goals find their lemma. Compare its numbers with
+After a change, run `npm test` and `npx tsx scripts/checks/eval.mts`. The second
+counts how often known goals find their lemma. Compare its numbers with
 [the published table](../../docs/MAINTAINING.md#evaluation). `npm run ci` fails
 when a lemma that the search found before is lost, and when the published table
 is out of date.

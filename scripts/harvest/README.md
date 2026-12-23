@@ -1,7 +1,7 @@
 # scripts/harvest
 
-Looks through public Rattle repositories for statements that more than
-one owner proved, and records them in `data/harvest/`. A statement with its proofs is a
+Looks through public Rattle repositories for statements that more than one owner
+proved, and records them in `data/harvest/`. A statement with its proofs is a
 **family**. A new family reaches search only after a review.
 
 - `collect.mts` is `npm run harvest`. Its header lists the flags.
@@ -12,8 +12,8 @@ one owner proved, and records them in `data/harvest/`. A statement with its proo
 - `numbers.mts` counts what became of every family. With `--refresh` it writes
   `data/harvest/summary.json`.
 
-The queue is a ledger: a row stays after its family is answered. The answer
-goes to `data/review/answers.jsonl` or `data/review/promoted.json`.
+The queue is a ledger: a row stays after its family is answered. The answer goes
+to `data/review/answers.jsonl` or `data/review/promoted.json`.
 
 The procedure is in
 [Local harvest and review](../../docs/MAINTAINING.md#local-harvest-and-review).
