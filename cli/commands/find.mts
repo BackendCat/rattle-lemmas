@@ -51,11 +51,15 @@ function replyText({ results, readAs, message }: SearchReply): string {
 }
 
 function nextStep({ id, related, instead, evidence, imports }: SearchResult): string {
-  const command = followUp(Command.SHOW, '--', related ?? instead?.id ?? evidence?.id ?? id);
+  if (related) return usage('Related proof', related);
+  if (instead) return usage('Project settings', instead.id);
 
-  const isUsable = related || instead || imports.length > 0;
-  if (!isUsable) return `Sources: ${command}`;
+  const own = evidence?.id ?? id;
+  if (imports.length > 0) return usage('Project settings', own);
+  return `Sources: ${followUp(Command.SHOW, '--', own)}`;
+}
 
-  const label = related ? 'Related proof' : 'Project settings';
+function usage(label: string, id: string): string {
+  const command = followUp(Command.SHOW, '--', id);
   return `${label}: ${command}\nCompare the premises with your goal, then run antt check src`;
 }
