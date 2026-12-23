@@ -287,6 +287,7 @@ export function disambiguate(cards: readonly Identity[]) {
     for (let copy = 2; used.has(id); copy++) {
       id = `${base}-${copy}`;
     }
+
     card.id = id;
     used.add(id);
   }

@@ -24,7 +24,7 @@ export const retirementSchema = z
     scan: z.strictObject({
       through: dateSchema,
       repositoriesSeen: z.int().positive(),
-      // The commit scanned in each repository that used to have the proof, if it still exists.
+      /** The commit scanned in each repository that used to have the proof, if it still exists. */
       heads: z.record(repoSchema, commitSchema.nullable()),
     }),
   })
@@ -43,7 +43,9 @@ export type Retirement = z.infer<typeof retirementSchema>;
 export const retirementsSchema = z.array(retirementSchema);
 
 export function validateRepo(repo: string): string {
-  if (!/^[\w-]+\/(?!\.+$)[\w.-]+$/.test(repo)) throw new Error('Invalid GitHub repository');
+  if (!/^[\w-]+\/(?!\.+$)[\w.-]+$/.test(repo)) {
+    throw new Error('Invalid GitHub repository');
+  }
   return repo;
 }
 

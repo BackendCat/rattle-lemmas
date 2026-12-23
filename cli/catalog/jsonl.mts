@@ -95,18 +95,21 @@ function isObject(value: unknown): value is Record<string, unknown> {
 function* readLines(path: string): Generator<Buffer> {
   const buffer = Buffer.allocUnsafe(CHUNK_SIZE);
   const file = openSync(path, 'r');
-  let unfinished = Buffer.alloc(0);
 
+  let unfinished = Buffer.alloc(0);
   try {
     for (let size = readSync(file, buffer); size > 0; size = readSync(file, buffer)) {
       const chunk = buffer.subarray(0, size);
       let start = 0;
+
       for (let end = chunk.indexOf(LF); end !== -1; end = chunk.indexOf(LF, start)) {
         const line = chunk.subarray(start, end + 1);
         yield unfinished.length > 0 ? Buffer.concat([unfinished, line]) : line;
+
         unfinished = Buffer.alloc(0);
         start = end + 1;
       }
+
       unfinished = Buffer.concat([unfinished, chunk.subarray(start)]);
     }
     if (unfinished.length > 0) {
@@ -131,9 +134,7 @@ export function writeRecords(
   try {
     const file = openSync(temporary, 'wx');
     try {
-      if (keep > 0) {
-        copyRecords(path, file, keep);
-      }
+      if (keep > 0) copyRecords(path, file, keep);
       for (const row of rows) {
         writeFileSync(file, `${JSON.stringify(row)}\n`);
       }

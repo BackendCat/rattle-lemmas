@@ -107,6 +107,7 @@ function normalizeWord(numbering: Numbering, position: number): string {
   } else if (word === LAMBDA || (isSearch && word === FORALL)) {
     bind(numbering, bareParameters(numbering, position));
   }
+
   return withVariable(word, numbering.scope);
 }
 
@@ -140,6 +141,7 @@ export function isVariable(word: string): boolean {
 /** The names of a binder group stay bound after its closing bracket. */
 function enterGroup(numbering: Numbering, start: number) {
   const { words, isSearch, bindingBraces, outerScopes } = numbering;
+
   const startsPremise = start === 0 || words[start - 1] === ARROW;
   const bindsBareNames = startsPremise || bindingBraces.has(start);
   const end = binderEnd(words, start, bindsBareNames);
@@ -148,6 +150,7 @@ function enterGroup(numbering: Numbering, start: number) {
   if (isSearch && end > start && words[end] === '}') {
     bindingBraces.add(end + 1);
   }
+
   bind(numbering, words.slice(start + 1, end));
   outerScopes.push(numbering.scope);
 }
@@ -174,12 +177,14 @@ function binderEnd(words: readonly string[], start: number, bindsBareNames: bool
  */
 function bareParameters(numbering: Numbering, start: number): string[] {
   const { words, isSearch, bindingBraces } = numbering;
+
   const bodyMarks = words[start] === FORALL ? ['.', ':', ARROW, ','] : ['.', ':', ARROW];
   const parameters: string[] = [];
-  let depth = 0;
 
+  let depth = 0;
   for (let position = start + 1; position < words.length; position++) {
     const word = words[position];
+
     if (isSearch && (depth > 0 || opens(word))) {
       if (depth === 0 && word === '{') {
         bindingBraces.add(position);
@@ -191,6 +196,7 @@ function bareParameters(numbering: Numbering, start: number): string[] {
     if (opens(word) || closes(word) || word === LAMBDA) return [];
     if (isSearch && bodyMarks.includes(word)) return parameters;
     if (word.endsWith('.')) return [...parameters, word.slice(0, -1)];
+
     parameters.push(word);
   }
   return [];

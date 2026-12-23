@@ -50,7 +50,6 @@ export function readAllCards(area?: string): Lemma[] {
   if (area !== undefined && !Object.hasOwn(counts, area)) {
     throw new Error(`Unknown lemma area: ${area}`);
   }
-
   const areas = area === undefined ? Object.keys(counts) : [area];
   const ids = new Set<string>();
   return areas.flatMap((name) => readArea(name, counts[name], ids)).sort(inScanOrder);
@@ -60,10 +59,13 @@ export function readAllCards(area?: string): Lemma[] {
 function readArea(area: string, count: number, ids: Set<string>): Lemma[] {
   const path = join(DIRECTORY, `${area}.jsonl`);
   const cards: Lemma[] = [];
+
   try {
     for (const { value: card } of readRecords<Lemma>(path, { count })) {
       const problem = problemWith(card, area, ids);
-      if (problem) throw new RecordError(path, ` line ${cards.length + 1}: ${problem}`);
+      if (problem) {
+        throw new RecordError(path, ` line ${cards.length + 1}: ${problem}`);
+      }
       ids.add(card.id);
       cards.push(card);
     }
@@ -78,7 +80,7 @@ function problemWith(card: Lemma, area: string, ids: ReadonlySet<string>): strin
   if (typeof card.id !== 'string' || !card.id) return 'Missing id';
   if (ids.has(card.id)) return `Duplicate id ${card.id}`;
   if (!isValid(card)) return `Invalid card ${card.id}`;
-  return card.area === area ? undefined : `Wrong area for ${card.id}`;
+  return card.area !== area ? `Wrong area for ${card.id}` : undefined;
 }
 
 /** Checks the fields that search and output rely on. */
@@ -94,6 +96,7 @@ function isValid(card: Lemma | Application): boolean {
   if (card.kind === Kind.RATTLE_PRIVATE) return true;
   if (!isStrings(card.imports) || !isObject(card.mount)) return false;
   if (isAnswer(card)) return typeof card.proof === 'string' && isStrings(card.parameters);
+
   return Boolean(card.publicRoute) && areExamples(applicationsOf(card));
 }
 
