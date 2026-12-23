@@ -385,7 +385,7 @@ async function projectsTable() {
   const rows = page.locator(byTestId(TEST_ID.PROJECT_ROW))
   const stars = () =>
     rows.evaluateAll((all) =>
-      all.map((row) => Number(row.children[5].textContent) || 0)
+      all.map((row) => parseInt(row.children[5].textContent, 10) || 0)
     )
 
   await visit(page, "/projects/")
