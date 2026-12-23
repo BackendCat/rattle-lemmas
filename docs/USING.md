@@ -51,7 +51,8 @@ which one it chose. `--as` overrides the choice.
 ### Search by definitions
 
 Matches for all definitions come first. Partial matches can mention only one of
-them.
+them. For a single qualified name add `--as uses`, because `find` reads it as a
+lemma name.
 
 - A qualified term such as `std.Option.get` means that definition, including
   known re-exports. Use `get` to search across modules.
@@ -259,8 +260,8 @@ npx rattle-lemmas setup rattle
 
 Merge the printed mounts and extensions, preserving your project name and other
 settings. Repeat setup after reinstalling. To build the checker from the same
-revision, see the [toolchain
-instructions](https://github.com/BackendCat/rattle-lemmas/blob/HEAD/docs/MAINTAINING.md#pinned-checkout).
+revision, see the
+[toolchain instructions](https://github.com/BackendCat/rattle-lemmas/blob/HEAD/docs/MAINTAINING.md#pinned-checkout).
 
 For example, this consumer checks after setup.
 
@@ -349,14 +350,14 @@ You need
 - a Rattle checkout at the revision in [UPSTREAM](../UPSTREAM) with the compiler
   already built.
 
-If you don't have `rattle/build/rattle` yet, follow Rattle's [build
-instructions](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md#building-from-source).
+If you don't have `rattle/build/rattle` yet, follow Rattle's
+[build instructions](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md#building-from-source).
 Building the AnTT checker alone doesn't produce the compiler.
 
 Start in the rattle-lemmas checkout after `npm ci`. Set `UPSTREAM` to the
 absolute path of the Rattle checkout, one level above its `rattle/` directory.
-These commands assume the [default
-location](https://github.com/BackendCat/rattle-lemmas/blob/HEAD/docs/MAINTAINING.md#pinned-checkout).
+These commands assume the
+[default location](https://github.com/BackendCat/rattle-lemmas/blob/HEAD/docs/MAINTAINING.md#pinned-checkout).
 
 ```bash
 LEMMAS="$PWD"
