@@ -12,6 +12,7 @@ const TYPES: Record<string, string> = {
   ".css": "text/css",
   ".gz": "application/gzip",
   ".html": "text/html; charset=utf-8",
+  ".ico": "image/x-icon",
   ".js": "text/javascript",
   ".json": "application/json",
   ".jsonl": "application/octet-stream",
@@ -19,6 +20,7 @@ const TYPES: Record<string, string> = {
   ".svg": "image/svg+xml",
   ".txt": "text/plain; charset=utf-8",
   ".webp": "image/webp",
+  ".webmanifest": "application/manifest+json",
   ".woff2": "font/woff2",
   ".xml": "application/xml",
 }
