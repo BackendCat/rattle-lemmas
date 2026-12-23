@@ -216,15 +216,25 @@ function sectionOf(card: Upstream, source: string): Section | undefined {
 }
 
 function probe(statement: string, proof: string, section: Section | undefined): string {
-  const text = section
-    ? alias(
-        statement.slice(`${section.binder} ${ARROW} `.length),
-        PROBE,
-        proof + moduleArgs(section.binder),
-      )
-    : alias(statement, PROBE, proof);
+  const text = section ? aliasIn(section, statement, PROBE, proof) : alias(statement, PROBE, proof);
   // A type of the form "unfold f in T" is equal to T only where the body unfolds f too.
   return text.replace(/(: unfold (\S+) in .*\n)/, '$1unfolding $2\n');
+}
+
+/** An alias to append to the defining file, where the notation of a section has ended. */
+export function appendedAlias(card: Upstream, source: string, name: string): string {
+  const section = sectionOf(card, source);
+  if (!section) return alias(card.statement, name, card.name);
+
+  const { binder, open } = section;
+  const body = `${open}\n${aliasIn(section, card.statement, name, card.name)}`;
+  return `mod _ ${binder} where\n${body.replace(/^(?=.)/gm, '  ')}`;
+}
+
+/** An alias below the binder of a section, which its statement then does not repeat. */
+function aliasIn({ binder }: Section, statement: string, name: string, proof: string): string {
+  const type = statement.slice(`${binder} ${ARROW} `.length);
+  return alias(type, name, proof + moduleArgs(binder));
 }
 
 // Universe parameters on declarations go before the colon in AnTT.

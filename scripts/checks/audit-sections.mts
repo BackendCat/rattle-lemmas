@@ -28,11 +28,12 @@ import { join } from 'node:path';
 import type { Upstream } from '../../cli/catalog/card.mts';
 import { CHECKOUT, ROOT, UPSTREAM } from '../../cli/paths.mts';
 import { mountSpecs } from '../../cli/setup/specs.mts';
+import { stripComments } from '../index/declarations.mts';
 import { indexUpstream } from '../index/index-upstream.mts';
 import { writeJson } from '../json.mts';
 import { type Report, runReport } from './antt.mts';
 import { auditConsumers, sourceRoot } from './audit-consumers.mts';
-import { alias } from './consumer-files.mts';
+import { appendedAlias } from './consumer-files.mts';
 
 const SPECS = 'Rattle';
 const PROBE = 'signatureProbe';
@@ -80,9 +81,10 @@ function copySources(directories: string[]) {
 
 function appendProbe(card: Upstream) {
   const file = join(scratch, card.path.replace(/^rattle\/library\//, `${SPECS}/src/`));
-  const text = `\n${alias(card.statement, `${PROBE}${card.line}`, card.name)}`;
+  const source = readFileSync(file, 'utf8');
+  const text = appendedAlias(card, stripComments(source), `${PROBE}${card.line}`);
   // Some pinned sources are symlinks. Replace the scratch entry itself.
-  writeFileSync(`${file}.probe`, readFileSync(file, 'utf8') + text);
+  writeFileSync(`${file}.probe`, `${source}\n${text}`);
   renameSync(`${file}.probe`, file);
 }
 

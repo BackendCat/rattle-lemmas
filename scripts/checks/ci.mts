@@ -30,6 +30,10 @@ if (!binaries.every(existsSync)) {
 }
 if (!binaries.every(existsSync)) throw new Error('Missing pinned checker binaries');
 
+// The index leaves out the lemmas in this list, so a stale list would hide or admit them unseen.
+run(process.execPath, ['--import', 'tsx', 'scripts/checks/audit-sections.mts']);
+run('git', ['diff', '--exit-code', '--stat', 'HEAD', '--', 'data/unprintable.json']);
+
 const aliases = readJson<Record<string, string>>(join(ROOT, 'data/index/reexports.json'));
 // These modules read the checkout and rebuild the index when they load,
 // so they cannot be imported before the checkout is there.
