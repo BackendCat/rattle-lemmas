@@ -49,8 +49,8 @@ Retirements --> Read
 legend bottom
   $by_person("Blue: decided by a person"), by hand or by running promote.mts.  $by_harvest("Amber: written by the harvest.")
   $by_generator("Green: generated"), and rebuilt from the rest by npm run regenerate.
-  Files are in data/, except src/. Append-only: a committed entry never changes. CI compares queue.jsonl
-  and queue-proofs.jsonl (digests of its first rows) with Git; harvest-pr.mts compares the witnesses.
+  Files are in data/, except src/. Append-only: a committed entry never changes. CI compares queue.jsonl,
+  queue-proofs.jsonl (digests of its first rows) and harvest-witnesses.json with Git.
   promote.mts also writes the new card and index, which regenerate then rebuilds.
 endlegend
 @enduml

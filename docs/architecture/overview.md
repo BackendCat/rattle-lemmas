@@ -21,10 +21,10 @@ Where does each part live, and what depends on what?
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/img/dark/code-map.svg">
-  <img src="diagrams/img/light/code-map.svg" alt="Package diagram: scripts/ has the folders harvest, library, index, checks, release and docs, listed with the scripts/ folders each one imports, and imports every folder of cli/, never the other way. In cli/, cli.mts loads commands/, which loads mcp/ and setup/ on demand; commands/ and mcp/ both import show/, search/, query/ and catalog/. show/ and search/ import each other, as do search/ and query/, and query/ and catalog/; both show/ and search/ import catalog/, and show/ also imports query/ and setup/. cli/ reads the shipped files data/index/, review-retirements.json and src/; scripts/ reads and writes these and the rest of data/.">
+  <img src="diagrams/img/light/code-map.svg" alt="Package diagram: scripts/ has the folders shared, harvest, index, library, checks and release, where each one imports only from those before it, and docs, and scripts/ imports every folder of cli/, never the other way. In cli/, cli.mts loads commands/, which loads mcp/ and setup/ on demand; commands/ and mcp/ both import show/, search/, query/ and catalog/. search/ imports show/, query/ and catalog/; show/ imports catalog/ and setup/; query/ imports catalog/. cli/ reads the shipped files data/index/, review-retirements.json and src/; scripts/ reads and writes these and the rest of data/.">
 </picture>
 
-Start in `cli/commands/main.mts` for the program and in the `scripts` of `package.json` for maintenance. The library in `src/` is AnTT, not TypeScript: it imports `std` and `native` from a Rattle checkout, and the few core definitions it needs are copied to `src/Vendor/`.
+No two folders import each other, and `scripts/checks/layers.test.mts` keeps it that way. Start in `cli/commands/main.mts` for the program and in the `scripts` of `package.json` for maintenance. The library in `src/` is AnTT, not TypeScript: it imports `std` and `native` from a Rattle checkout, and the few core definitions it needs are copied to `src/Vendor/`.
 
 ## From a proof on GitHub to the index
 

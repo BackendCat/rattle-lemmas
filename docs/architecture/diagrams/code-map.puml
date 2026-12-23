@@ -4,11 +4,12 @@
 package "scripts/: maintenance, never shipped" as Scripts {
   rectangle ScriptFolders [
     One folder per job, and the other folders of scripts/ that it imports
-    <#transparent,$group>| <b>harvest</b> | find repeated proofs, keep the queue | index, library |
-    <#transparent,$group>| <b>library</b> | promote proofs, write cards, check answers | harvest, index, checks, release |
-    <#transparent,$group>| <b>index</b> | read Rattle, build the index and the site | library, checks |
-    <#transparent,$group>| <b>checks</b> | run AnTT, acceptance table, search quality | harvest, index, release |
-    <#transparent,$group>| <b>release</b> | public contract, test of the packed archive | harvest, library, index, checks |
+    <#transparent,$group>| <b>shared</b> | run AnTT, read AnTT source, write results | |
+    <#transparent,$group>| <b>harvest</b> | find repeated proofs, keep the queue | shared |
+    <#transparent,$group>| <b>index</b> | read Rattle and the library, build the index | shared, harvest |
+    <#transparent,$group>| <b>library</b> | promote proofs, write cards | shared, harvest, index |
+    <#transparent,$group>| <b>checks</b> | search quality, audits of the printed files | shared, harvest, index |
+    <#transparent,$group>| <b>release</b> | acceptance table, public contract, packed archive, site | shared, harvest, index, library, checks |
     <#transparent,$group>| <b>docs</b> | render these diagrams | |
   ]
 }
@@ -19,10 +20,10 @@ package "cli/: the shipped program, compiled to dist/" as Cli {
   rectangle "<b>mcp/</b>\nserver $dim("with the MCP SDK")" as Mcp
   rectangle "<b>setup/</b>\nsetup, core, specs, project" as Setup
   rectangle "imported by both commands/ and mcp/" as Core #transparent {
-    rectangle "<b>search/</b>\nreply, rank, criteria, resolve ..." as Search
-    rectangle "<b>show/</b>\nshow, output, shell" as Show
-    rectangle "<b>query/</b>\nplan, paste, spelling, syntax" as Query
-    rectangle "<b>catalog/</b>\ncard, read-index, jsonl ... $dim("(zod)")" as Catalog
+    rectangle "<b>search/</b>\nreply, rank, criteria, result ..." as Search
+    rectangle "<b>show/</b>\nshow, output, resolve, shell" as Show
+    rectangle "<b>query/</b>\nplan, paste, spelling, query" as Query
+    rectangle "<b>catalog/</b>\ncard, read-index, syntax ... $dim("(zod)")" as Catalog
   }
 }
 
@@ -38,21 +39,20 @@ Commands .> Mcp : on demand
 Commands ..> Setup : on demand
 Commands --> Core
 Mcp --> Core
-Search <-> Show
-Search <--> Query
+Search --> Show
+Search --> Query
 Search --> Catalog
-Show --> Query
 Show --> Catalog
 Show --> Setup
-Query <-> Catalog
+Query --> Catalog
 
 Core ..> Index : <<read>>
 Setup ..> Library : <<read>>
 Scripts ..> Files : <<read, write>>
 
 legend bottom left
-  Arrows are imports, except <<read>> and <<write>>. Biome refuses an import of scripts/ in cli/, tests excepted.
-  Not drawn: scripts/json.mts, and cli/paths.mts, which every folder but query/ imports.
-  query/ takes only a type from search/.
+  Arrows are imports, except <<read>> and <<write>>. All of them point one way: scripts/checks/layers.test.mts refuses
+  an import against the direction, and Biome one of scripts/ in cli/, tests excepted.
+  Not drawn: cli/paths.mts, which every folder but query/ imports.
 endlegend
 @enduml
