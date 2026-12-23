@@ -73,4 +73,6 @@ When a source does not permit copying, the index links to it.
 ## How this was built
 
 Designed and written by Claude Opus 5.5 and GPT-6.3 Astra, directed by
-[@BackendCat](https://github.com/BackendCat).
+[@BackendCat](https://github.com/BackendCat). The idea came from
+[Rattle Index](https://safdafang.github.io/rattle-index/), a catalogue of Rattle
+and AnTT projects: it lists the projects, this lists the lemmas.
