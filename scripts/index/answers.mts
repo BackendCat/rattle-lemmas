@@ -45,6 +45,16 @@ const LENGTH_BRIDGE = [
   'from native.List use from_\u2115-length',
   'from native.Bridge use to_\u2115-from_\u2115',
 ];
+const BRIDGED_LENGTH = 'hyp5 (grind (from_\u2115-length, to_\u2115-from_\u2115))';
+
+/** The answers recorded with SAME_PARTS, which has left the library. */
+const PROOFS_BY_APPEND_INJ = new Map([
+  ['append-same', `append_inj ${BRIDGED_LENGTH}`],
+  [
+    'snoc-eq',
+    `grind (append_inj {s\u2081 = s} {s\u2082 = t} {t\u2081 = [ x ]} {t\u2082 = [ y ]} ${BRIDGED_LENGTH})`,
+  ],
+]);
 
 export function checkedAnswers(
   declarations: Upstream[],
@@ -126,9 +136,11 @@ export function answerCard(row: Queued, targets: Map<string, Target>): Answer {
   if (!lemma || lemma.kind === Kind.RATTLE_PRIVATE) throw invalidAnswer(name);
 
   const current = currentRecipe(answer, lemma);
-  const isExpectedKind = lemma.kind === (isLibrary ? Kind.RATTLE_LEMMAS : Kind.RATTLE);
-  const isValid = target === SAME_PARTS || (isExpectedKind && isApplication(current, lemma));
-  if (!isValid) throw invalidAnswer(name);
+  // The two proofs by append_inj are written out above and use no library lemma.
+  if (target !== SAME_PARTS) {
+    const expectedKind = isLibrary ? Kind.RATTLE_LEMMAS : Kind.RATTLE;
+    if (lemma.kind !== expectedKind || !isApplication(current, lemma)) throw invalidAnswer(name);
+  }
 
   return {
     ...card,
@@ -181,21 +193,15 @@ function currentRecipe(recipe: Recipe, lemma: PublicTarget): Recipe {
   }
 
   const goal = imports.slice(0, -1);
-  if (target !== SAME_PARTS) {
-    return {
-      ...recipe,
-      imports: [...goal, ...lemma.imports],
-      proof: `grind (${lemma.publicRoute.name})`,
-    };
+  if (target === SAME_PARTS) {
+    const current = PROOFS_BY_APPEND_INJ.get(name);
+    if (!current) throw new Error(`Missing current proof for ${name}`);
+    return { ...recipe, imports: [...goal, ...LENGTH_BRIDGE, ...lemma.imports], proof: current };
   }
-
-  const isSnoc = name === 'snoc-eq';
-  const args = isSnoc ? ' {s\u2081 = s} {s\u2082 = t} {t\u2081 = [ x ]} {t\u2082 = [ y ]}' : '';
-  const parts = `append_inj${args} hyp5 (grind (from_\u2115-length, to_\u2115-from_\u2115))`;
   return {
     ...recipe,
-    imports: [...goal, ...LENGTH_BRIDGE, ...lemma.imports],
-    proof: isSnoc ? `grind (${parts})` : parts,
+    imports: [...goal, ...lemma.imports],
+    proof: `grind (${lemma.publicRoute.name})`,
   };
 }
 
