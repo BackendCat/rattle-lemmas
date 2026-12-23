@@ -7,10 +7,7 @@
 import { join } from 'node:path';
 import { applicationsOf, Kind, type Lemma, RATTLE_URL } from '../catalog/card.mts';
 import { renamed, renameNotice } from '../catalog/renames.mts';
-import { lastComponent } from '../catalog/syntax.mts';
 import { DEFAULT_LIBRARY, installedLibrary, RELEASE, ROOT, readJson } from '../paths.mts';
-import { QueryMode, searchError } from '../query/plan.mts';
-import type { Search } from '../search/reply.mts';
 import {
   GENERATED_EXTENSIONS,
   GENERATED_PATH,
@@ -161,19 +158,4 @@ function setupSteps({ library, specs }: Needs): string[] {
 function needsStdTypes({ imports = [] }: Lemma): boolean {
   const usesTypes = /^from Rattle\.std\.specs\.Lemmas\.(Fs|InMemory|StreamsKnown) /;
   return imports.some((line) => usesTypes.test(line));
-}
-
-/** The error for an id without a lemma, with a search that finds something. */
-export function unknownId(id: string, search: Search): string {
-  const full = id.trim();
-  const short = lastComponent(full);
-  const canChange = id.includes('.') ? ' Rattle ids can change with the Rattle revision.' : '';
-  const problem = `No lemma has the id "${id}".${canChange}`;
-
-  const hasResults = (name: string) => !searchError(name) && search({ name }).results.length > 0;
-  const name = [full, short].find(hasResults);
-  if (!name) return problem;
-
-  const advice = name === full ? 'Search for it' : 'Search by short name';
-  return `${problem} ${advice}: ${followUp('find', '--as', QueryMode.NAME, '--', name)}`;
 }

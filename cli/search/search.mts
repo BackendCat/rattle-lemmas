@@ -8,7 +8,8 @@ import { join } from 'node:path';
 import { type Lemma, sha256 } from '../catalog/card.mts';
 import { RELEASE, ROOT, readJson } from '../paths.mts';
 import { createPlanner, type Planner } from '../query/plan.mts';
-import { createRanking, type Hit, type Query } from './rank.mts';
+import type { Query } from '../query/query.mts';
+import { createRanking, type Hit } from './rank.mts';
 import { createReplies, type Search } from './reply.mts';
 
 /** Reads the user's text, with the public names of Rattle at hand. */

@@ -1,6 +1,6 @@
 /**
- * The public JSON of `find`, `show` and the site. Every field is listed here by name, so a
- * new field of a stored card cannot reach users by accident.
+ * The public JSON of a lemma, which `find`, `show` and the site share. Every field is listed
+ * here by name, so a new field of a stored card cannot reach users by accident.
  * @module
  */
 
@@ -20,11 +20,7 @@ import {
   type Upstream,
   usesOf,
 } from '../catalog/card.mts';
-import { renamed, renameNotice } from '../catalog/renames.mts';
 import type { Release } from '../paths.mts';
-import { normalizeQuery } from '../query/spelling.mts';
-import { Match } from '../search/match.mts';
-import type { Hit, Query } from '../search/rank.mts';
 import type { Resolution } from './resolve.mts';
 
 /** A lemma as both commands describe it. */
@@ -84,13 +80,6 @@ export interface Listing extends LemmaSummary {
   readonly sources?: Source[];
 }
 
-export interface SearchResult extends Listing {
-  readonly match: MatchLabel;
-
-  /** The old name in the query, for a lemma that has a new one. */
-  readonly renamedFrom?: string;
-}
-
 /** Everything about one lemma, except the project that it needs. */
 export interface LemmaDetail extends LemmaSummary, Release {
   /** A file header for modules with parameters. */
@@ -112,31 +101,6 @@ export interface ExampleCredit {
   readonly copiedFrom?: string;
 
   readonly sources: Source[];
-}
-
-/** What a result has in common with the query. */
-export const MatchLabel = { NAME: 'name', SAME: 'same', SIMILAR: 'similar', USES: 'uses' } as const;
-export type MatchLabel = (typeof MatchLabel)[keyof typeof MatchLabel];
-
-export function toSearchResult(hit: Hit, query: Query, resolution: Resolution): SearchResult {
-  return {
-    ...toListing(resolution, hit.application),
-    match: matchLabel(hit, query),
-    ...renameNotice(renamed(query.name ?? '')),
-  };
-}
-
-function matchLabel(hit: Hit, query: Query): MatchLabel {
-  if (query.name) return MatchLabel.NAME;
-
-  const { statement } = hit.application ?? hit;
-  if (isSameText(query.statement, statement)) return MatchLabel.SAME;
-  return hit.match === Match.NAMES ? MatchLabel.USES : MatchLabel.SIMILAR;
-}
-
-function isSameText(goal: string | undefined, statement: string | null): boolean {
-  if (!goal || !statement) return false;
-  return normalizeQuery(goal) === normalizeQuery(statement);
 }
 
 export function toListing(resolution: Resolution, application?: Application): Listing {

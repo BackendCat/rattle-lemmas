@@ -4,9 +4,10 @@
  */
 
 import { fingerprintInput } from '../catalog/syntax.mts';
+import type { Query } from '../query/query.mts';
 import { normalizeQuery, spelling } from '../query/spelling.mts';
 import { type Entry, isDefinitionName } from './entries.mts';
-import type { Query, SearchIndex } from './rank.mts';
+import type { SearchIndex } from './rank.mts';
 import { describe, type Shape, shortName } from './shape.mts';
 
 export interface SearchTarget {

@@ -26,9 +26,10 @@ import {
   searchError,
   UNKNOWN_MODE,
 } from '../query/plan.mts';
+import { unknownId } from '../search/advice.mts';
 import type { SearchReply } from '../search/reply.mts';
 import { createSearch, installedPlanner } from '../search/search.mts';
-import { type Guide, installedShow, unknownId } from '../show/show.mts';
+import { type Guide, installedShow } from '../show/show.mts';
 
 export const ToolName = { FIND: 'find_lemma', SHOW: 'show_lemma' } as const;
 export type ToolName = (typeof ToolName)[keyof typeof ToolName];

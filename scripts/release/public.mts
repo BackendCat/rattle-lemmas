@@ -25,7 +25,7 @@ import { RELEASE, ROOT, readJson } from '../../cli/paths.mts';
 import { MAX_ID_LENGTH, MAX_NESTING, MAX_QUERY_LENGTH, MODES } from '../../cli/query/plan.mts';
 import { Match } from '../../cli/search/match.mts';
 import { searchReply } from '../../cli/search/reply.mts';
-import { toSearchResult } from '../../cli/show/output.mts';
+import { toSearchResult } from '../../cli/search/result.mts';
 import { createResolver } from '../../cli/show/resolve.mts';
 import { createShow } from '../../cli/show/show.mts';
 import { checkImports } from '../checks/antt.mts';

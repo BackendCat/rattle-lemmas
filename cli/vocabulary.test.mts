@@ -5,7 +5,7 @@ import { Kind, Licence } from './catalog/card.mts';
 import { ExitCode } from './commands/options.mts';
 import { ToolName } from './mcp/server.mts';
 import { MODES } from './query/plan.mts';
-import { MatchLabel } from './show/output.mts';
+import { MatchLabel } from './search/result.mts';
 
 test('public answers, arguments and stored records keep their spellings', () => {
   assert.deepEqual(Object.values(Kind), [

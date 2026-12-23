@@ -6,8 +6,9 @@
 import { Kind, type Source } from '../catalog/card.mts';
 import { readIndex } from '../catalog/read-index.mts';
 import { INVALID_ID, isId } from '../query/plan.mts';
+import { unknownId } from '../search/advice.mts';
 import { createSearch } from '../search/search.mts';
-import { type Guide, installedShow, unknownId } from '../show/show.mts';
+import { type Guide, installedShow } from '../show/show.mts';
 import { type Options, UsageError } from './options.mts';
 import { guideText } from './text.mts';
 

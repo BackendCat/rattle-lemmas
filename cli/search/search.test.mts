@@ -9,9 +9,9 @@ import {
   usesOf,
 } from '../catalog/card.mts';
 import { readAllCards } from '../catalog/read-index.mts';
-import { MatchLabel } from '../show/output.mts';
 import { createShow } from '../show/show.mts';
 import { Match } from './match.mts';
+import { MatchLabel } from './result.mts';
 import { createQuery, createSearch } from './search.mts';
 
 const cards = readAllCards();

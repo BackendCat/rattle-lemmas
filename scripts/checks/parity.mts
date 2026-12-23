@@ -14,7 +14,7 @@ import { Command } from '../../cli/commands/options.mts';
 import { ToolName } from '../../cli/mcp/server.mts';
 import { QueryMode } from '../../cli/query/plan.mts';
 import type { SearchReply } from '../../cli/search/reply.mts';
-import type { SearchResult } from '../../cli/show/output.mts';
+import type { SearchResult } from '../../cli/search/result.mts';
 import { followUp } from '../../cli/show/shell.mts';
 import type { Guide } from '../../cli/show/show.mts';
 import { directionKind } from './literal.mts';

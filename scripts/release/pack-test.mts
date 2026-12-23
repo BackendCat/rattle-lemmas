@@ -36,7 +36,7 @@ import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ExitCode } from '../../cli/commands/options.mts';
 import { ToolName } from '../../cli/mcp/server.mts';
 import { CHECKOUT, ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
-import { MatchLabel } from '../../cli/show/output.mts';
+import { MatchLabel } from '../../cli/search/result.mts';
 import type { Guide } from '../../cli/show/show.mts';
 import { ANTT, STANDARD_MOUNTS } from '../checks/antt.mts';
 import { auditInstalled } from '../checks/audit-consumers.mts';

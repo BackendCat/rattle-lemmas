@@ -1,15 +1,17 @@
 /**
- * What to tell users whose query found nothing, or only a part of what they asked for.
+ * What to tell users whose query or id found nothing, or only a part of what they asked for.
  * @module
  */
 
 import { renamed } from '../catalog/renames.mts';
 import { lastComponent, tokens } from '../catalog/syntax.mts';
-import { QueryMode } from '../query/plan.mts';
-import type { SearchResult } from '../show/output.mts';
+import { QueryMode, searchError } from '../query/plan.mts';
+import type { Query } from '../query/query.mts';
 import { followUp } from '../show/shell.mts';
 import { isDefinitionName } from './entries.mts';
-import type { Query, SearchIndex } from './rank.mts';
+import type { SearchIndex } from './rank.mts';
+import type { Search } from './reply.mts';
+import type { SearchResult } from './result.mts';
 
 const MAX_SUGGESTIONS = 3;
 
@@ -121,4 +123,19 @@ export function absenceAdvice(
 function wordsOf({ statement, instead, evidence, examples }: SearchResult): string[] {
   const text = [statement, instead?.statement, evidence?.statement, ...examples].join('\n');
   return tokens(text).flatMap((word) => [word, ...word.split('.')]);
+}
+
+/** The error for an id without a lemma, with a search that finds something. */
+export function unknownId(id: string, search: Search): string {
+  const full = id.trim();
+  const short = lastComponent(full);
+  const canChange = id.includes('.') ? ' Rattle ids can change with the Rattle revision.' : '';
+  const problem = `No lemma has the id "${id}".${canChange}`;
+
+  const hasResults = (name: string) => !searchError(name) && search({ name }).results.length > 0;
+  const name = [full, short].find(hasResults);
+  if (!name) return problem;
+
+  const advice = name === full ? 'Search for it' : 'Search by short name';
+  return `${problem} ${advice}: ${followUp('find', '--as', QueryMode.NAME, '--', name)}`;
 }

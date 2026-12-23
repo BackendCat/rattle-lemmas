@@ -6,8 +6,8 @@
 import { readIndex } from '../catalog/read-index.mts';
 import { MISSING_QUERY, QueryMode, searchError } from '../query/plan.mts';
 import type { SearchReply } from '../search/reply.mts';
+import type { SearchResult } from '../search/result.mts';
 import { createSearch, installedPlanner } from '../search/search.mts';
-import type { SearchResult } from '../show/output.mts';
 import { followUp } from '../show/shell.mts';
 import { Command, ExitCode, type Options, UsageError } from './options.mts';
 import { resultText } from './text.mts';

@@ -1,6 +1,6 @@
 /**
  * Decides what the user's text is: a goal, the name of a lemma, or a list of definitions.
- * `search/rank.mts` takes the query from here.
+ * `search/rank.mts` ranks the lemmas for that query.
  * @module
  */
 
@@ -13,8 +13,8 @@ import {
 } from '../catalog/card.mts';
 import { renamed } from '../catalog/renames.mts';
 import { depthChange, lastComponent } from '../catalog/syntax.mts';
-import type { Query } from '../search/rank.mts';
 import { readGoal } from './paste.mts';
+import type { Query } from './query.mts';
 
 /** How a query is read. The reply repeats the choice in `readAs`. */
 export const QueryMode = { GOAL: 'goal', NAME: 'name', USES: 'uses' } as const;

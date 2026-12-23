@@ -5,7 +5,8 @@
  */
 
 import { isTacticId, Kind } from '../catalog/card.mts';
-import type { Evidence, LemmaSummary, Listing, SearchResult } from '../show/output.mts';
+import type { SearchResult } from '../search/result.mts';
+import type { Evidence, LemmaSummary, Listing } from '../show/output.mts';
 import { followUp } from '../show/shell.mts';
 import type { Guide } from '../show/show.mts';
 import { Command } from './options.mts';

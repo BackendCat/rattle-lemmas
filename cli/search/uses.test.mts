@@ -6,8 +6,8 @@ import { readIndex } from '../catalog/read-index.mts';
 import { lastComponent } from '../catalog/syntax.mts';
 import { ROOT, readJson } from '../paths.mts';
 import { QueryMode, searchError } from '../query/plan.mts';
-import type { SearchResult } from '../show/output.mts';
 import { createShow } from '../show/show.mts';
+import type { SearchResult } from './result.mts';
 import { createSearch, installedPlanner } from './search.mts';
 
 const cards = readIndex();
