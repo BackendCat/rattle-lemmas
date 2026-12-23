@@ -561,7 +561,7 @@ npx tsx scripts/release/acceptance.mts --write
 | CLI text, JSON and MCP agree for find and show by id | 11475 | 11475 | `npm run pack-test` |
 | Printed directions work for every answer kind | 38 | 38 | `npm run pack-test` |
 | Commands from README, USING and the skill (sample of 23) | 23 | 23 | `npm run pack-test` |
-| Ids, names, commands, flags, exits and fields are compatible (public.json, no published baseline) | 628 | 628 | `npx tsx scripts/release/ci.mts` |
+| Ids, names, commands, flags, exits and fields are compatible (public.json and the last release) | 628 | 628 | `npx tsx scripts/release/ci.mts` |
 | Installed archive matches the release candidate | 1 | 1 | `npm run pack-test` |
 | Release commands pass only the tested archive to npm | 2 | 2 | `npm test` |
 

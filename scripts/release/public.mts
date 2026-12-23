@@ -87,7 +87,8 @@ export function checkPublic() {
   record(Check.PUBLIC, {
     total: fieldCount(snapshot),
     passed: fieldCount(current),
-    note: last ? `public.json and ${last}` : 'public.json, no published baseline',
+    // The note is printed in a table that CI compares with the docs, so it cannot name the tag.
+    note: 'public.json and the last release',
   });
 }
 
