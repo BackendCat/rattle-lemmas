@@ -123,7 +123,9 @@ export function readHeads(source: string): Head[] {
 
   for (let index = 0; index < lines.length; index++) {
     const { indent, text } = lines[index];
-    while (scopes.length > 0 && scopes.at(-1)!.indent >= indent) scopes.pop();
+    while (scopes.length > 0 && scopes.at(-1)!.indent >= indent) {
+      scopes.pop();
+    }
 
     if (scopeHeader.test(text)) {
       index = openScope(lines, index, scopes);
@@ -148,9 +150,14 @@ export function readHeads(source: string): Head[] {
     if (!found) continue;
 
     const isLocal = scopes.some((scope) => scope.text === 'where' || scope.text === 'let');
-    if (!isLocal) addSectionName(scopes, found.name);
-    if (found.hasEquation && isLemma(found.type)) heads.push(headOf(found, scopes, isLocal));
+    if (!isLocal) {
+      addSectionName(scopes, found.name);
+    }
+    if (found.hasEquation && isLemma(found.type)) {
+      heads.push(headOf(found, scopes, isLocal));
+    }
   }
+
   return heads;
 }
 
@@ -194,7 +201,9 @@ function notationOf({ notation }: Scope, binder: string): string[] {
 
 function statementAt(lines: Line[], start: number): string {
   let end = start + 1;
-  while (lines[end]?.indent > lines[start].indent) end++;
+  while (lines[end]?.indent > lines[start].indent) {
+    end++;
+  }
   return clean(
     lines
       .slice(start, end)
@@ -206,7 +215,9 @@ function statementAt(lines: Line[], start: number): string {
 /** Later statements of the section use the name without the section's arguments. */
 function addSectionName(scopes: Scope[], name: string) {
   const section = scopes.findLast((scope) => anonymousModule.test(scope.text));
-  if (section?.args.length) section.locals.add(name);
+  if (section?.args.length) {
+    section.locals.add(name);
+  }
 }
 
 function readDeclaration(lines: Line[], index: number): Declaration | undefined {
@@ -217,7 +228,9 @@ function readDeclaration(lines: Line[], index: number): Declaration | undefined 
   if (otherStatement.test(name)) return undefined;
 
   let next = index + 1;
-  while (next < lines.length && (lines[next].indent > indent || lines[next].text === ']')) next++;
+  while (next < lines.length && (lines[next].indent > indent || lines[next].text === ']')) {
+    next++;
+  }
   const signature = [start, ...lines.slice(index + 1, next).map((row) => row.text)].join(' ');
   const colon = separator(signature);
   if (colon < 0) return undefined;
@@ -265,7 +278,9 @@ export function definitions(source: string, module?: string): Map<string, string
   for (const [, from, list] of source.matchAll(imports)) {
     for (const item of list.split(',')) {
       const [name, alias = name] = plainName(item.trim()).split(/\s+as\s+/);
-      if (alias && !/\s/.test(alias)) names.set(alias, `${from}.${name}`);
+      if (alias && !/\s/.test(alias)) {
+        names.set(alias, `${from}.${name}`);
+      }
     }
   }
   if (module) {
@@ -275,6 +290,7 @@ export function definitions(source: string, module?: string): Map<string, string
       names.set(name, `${module}.${name}`);
     }
   }
+
   return names;
 }
 
@@ -340,11 +356,14 @@ export function avoidLevelCapture(statement: string, parameters: string): string
     for (const level of tokens(group)) {
       if (!bound.has(level)) continue;
       let fresh = `${level}'`;
-      while (used.has(fresh)) fresh += "'";
+      while (used.has(fresh)) {
+        fresh += "'";
+      }
       used.add(fresh);
       renames.set(level, fresh);
     }
   }
+
   return renames.size > 0
     ? statement.replace(/[^\s(){}⦃⦄,[\]:]+/gu, (word) => renames.get(word) ?? word)
     : statement;
@@ -364,11 +383,14 @@ function parameterGroups(header: string): ParameterGroup[] {
   for (const [index, word] of words.entries()) {
     if (!depth && depthChange(word) === 1) {
       let end = index + 1;
-      while (end < words.length && words[end] !== ':' && !depthChange(words[end])) end++;
+      while (end < words.length && words[end] !== ':' && !depthChange(words[end])) {
+        end++;
+      }
       groups.push({ open: word, names: words.slice(index + 1, end), typed: words[end] === ':' });
     }
     depth += depthChange(word);
   }
+
   return groups;
 }
 
@@ -415,7 +437,9 @@ function separator(start: string): number {
 
 function hasEquation(lines: Line[], start: number, indent: number, name: string): boolean {
   for (const row of lines.slice(start)) {
-    if (row.indent < indent) return false;
+    if (row.indent < indent) {
+      return false;
+    }
     if (
       row.indent === indent &&
       !row.text.startsWith('=') &&
@@ -424,7 +448,10 @@ function hasEquation(lines: Line[], start: number, indent: number, name: string)
     ) {
       return false;
     }
-    if (/=|\babsurd\b/.test(row.text)) return true;
+    if (/=|\babsurd\b/.test(row.text)) {
+      return true;
+    }
   }
+
   return false;
 }

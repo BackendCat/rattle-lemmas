@@ -28,7 +28,9 @@ export function writeSite(directory: string, cards: Lemma[]) {
   const listings = join(directory, 'api/v1/kind');
   mkdirSync(listings, { recursive: true });
   const old = readdirSync(listings).find((name) => name.endsWith('.json'));
-  if (old) throw new Error(`Old site listing ${join(listings, old)}. Build in a clean directory.`);
+  if (old) {
+    throw new Error(`Old site listing ${join(listings, old)}. Build in a clean directory.`);
+  }
 
   const show = createShow(cards);
   const resolve = createResolver(cards);
@@ -64,4 +66,6 @@ export function writeSite(directory: string, cards: Lemma[]) {
   );
 }
 
-if (import.meta.main) writeSite(process.argv[2] ?? '.cache/site', readIndex());
+if (import.meta.main) {
+  writeSite(process.argv[2] ?? '.cache/site', readIndex());
+}

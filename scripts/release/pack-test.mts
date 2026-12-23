@@ -76,7 +76,9 @@ try {
   const archive = checkArchive(tarball);
   const tested = archives.filter((name) => name === tarball);
   record(Check.ARCHIVE, { total: archives.length, passed: tested.length });
-  if (process.env.PACK_TEST_OUTPUT) writeFileSync(process.env.PACK_TEST_OUTPUT, archive);
+  if (process.env.PACK_TEST_OUTPUT) {
+    writeFileSync(process.env.PACK_TEST_OUTPUT, archive);
+  }
   console.log('Installed CLI and MCP tools passed');
 } finally {
   await client.close();
@@ -259,6 +261,7 @@ async function checkInstallSteps(guides: Map<string, Guide>): Promise<Guide> {
   assert.equal(install, `npm install rattle-lemmas@${version}`);
   assert.ok(clone.includes(UPSTREAM));
   assert.equal(setup, 'npx -y rattle-lemmas setup rattle');
+
   // Stands in for the clone step, which would download the checkout again.
   symlinkSync(CHECKOUT, join(cwd, 'rattle'), 'dir');
   execFileSync('sh', ['-c', setup], { cwd });

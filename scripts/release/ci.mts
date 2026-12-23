@@ -24,7 +24,9 @@ import { checkPublic } from './public.mts';
 
 const REGENERATE = 'Run npm run regenerate';
 
-if (!/^[a-f0-9]{40}$/.test(UPSTREAM)) throw new Error('Invalid UPSTREAM revision');
+if (!/^[a-f0-9]{40}$/.test(UPSTREAM)) {
+  throw new Error('Invalid UPSTREAM revision');
+}
 if (!existsSync(CHECKOUT) && !process.env.RATTLE_UPSTREAM) {
   run('git', ['clone', '--depth', '1', '--revision', UPSTREAM, '--no-tags', RATTLE_URL, CHECKOUT]);
 }
@@ -35,7 +37,9 @@ const binaries = ['antt', 'antt-core'].map((name) => join(directory, 'target/rel
 if (!binaries.every(existsSync)) {
   run('cargo', ['build', '--locked', '--release', '-p', 'antt', '-p', 'antt-core'], directory);
 }
-if (!binaries.every(existsSync)) throw new Error('Missing pinned checker binaries');
+if (!binaries.every(existsSync)) {
+  throw new Error('Missing pinned checker binaries');
+}
 
 // The index prints a notice on the lemmas in this list and checks the statements of all others.
 run(process.execPath, ['--import', 'tsx', 'scripts/checks/audit-sections.mts']);

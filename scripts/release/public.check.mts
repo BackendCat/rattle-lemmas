@@ -45,6 +45,7 @@ test('an old import, implicit argument, hint, ruleset, search and address surviv
   mkdirSync(join(consumer, 'src'), { recursive: true });
   const mounts = { ...STANDARD_MOUNTS, rattle_lemmas: directory };
   write(consumer, 'antt-project.json', JSON.stringify({ ...PROJECT, name: 'Consumer', mounts }));
+
   const proofs = ['earlier a b xs', 'grind earlier', 'grind hints'];
   const source = [
     'from rattle_lemmas.Former use earlier',

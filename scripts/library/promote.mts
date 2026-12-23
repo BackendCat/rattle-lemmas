@@ -73,21 +73,30 @@ try {
   linkFamilies(families, registry);
   const answers = checkedAnswers(inventory.cards, registry, stage);
   const card = registry.find((entry) => entry.id === id && entry.family === snapshot.id);
-  if (!card || card.fingerprint !== row.fingerprint) throw new Error(`No accepted card for ${id}`);
+  if (!card || card.fingerprint !== row.fingerprint) {
+    throw new Error(`No accepted card for ${id}`);
+  }
 
   // New imports push the other declarations of the file down.
   const others = registry.filter((entry) => entry !== card);
   for (const other of others) {
     const stored = readJson<Registry>(cardPath(other.id));
-    if (other.area === area) stored.line += addedLines;
+    if (other.area === area) {
+      stored.line += addedLines;
+    }
     verifyCard(stored, other);
   }
 
   writeAttribution(attribution);
   writeJson(cardPath(id), card, { flag: 'wx' });
   const moved = addedLines === 0 ? [] : others.filter((other) => other.area === area);
-  for (const other of moved) writeJson(cardPath(other.id), other);
-  for (const name of [file, LIBRARY_ROOT]) copyFileSync(join(stage, name), join(ROOT, name));
+  for (const other of moved) {
+    writeJson(cardPath(other.id), other);
+  }
+  for (const name of [file, LIBRARY_ROOT]) {
+    copyFileSync(join(stage, name), join(ROOT, name));
+  }
+
   writeJson(join(ROOT, 'data/review/promoted.json'), additions);
   addExamples(inventory.cards, families, registry, answers);
   writeIndex(inventory, families, registry, answers);

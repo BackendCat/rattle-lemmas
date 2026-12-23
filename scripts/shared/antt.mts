@@ -76,6 +76,7 @@ export function requireAccepted(report: Report) {
       throw new Error(`Unchecked module, axiom or hole in ${name}`);
     }
   }
+
   return report.declared;
 }
 

@@ -14,7 +14,9 @@ export function checkReleasePins(directory: string) {
   const { version } = readJson<{ version: string }>(join(directory, 'package.json'));
   const install = `npm install rattle-lemmas@${version}`;
   const guide = readFileSync(join(directory, INSTALL_GUIDE), 'utf8');
-  if (!guide.split('\n').includes(install)) throw new Error(`${INSTALL_GUIDE} must use ${install}`);
+  if (!guide.split('\n').includes(install)) {
+    throw new Error(`${INSTALL_GUIDE} must use ${install}`);
+  }
 
   for (const file of ['README.md', 'skill/SKILL.md', INSTALL_GUIDE]) {
     const text = readFileSync(join(directory, file), 'utf8');

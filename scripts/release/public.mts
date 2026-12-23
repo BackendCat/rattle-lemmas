@@ -97,7 +97,9 @@ function git(...args: string[]): string {
 
 /** A release that this version follows, not the one being built. */
 function isBaseline(tag: string): boolean {
-  if (tag === FIRST_RELEASE || `refs/tags/${tag}` === process.env.GITHUB_REF) return false;
+  if (tag === FIRST_RELEASE || `refs/tags/${tag}` === process.env.GITHUB_REF) {
+    return false;
+  }
   return /^v\d+\.\d+\.\d+$/.test(tag);
 }
 
@@ -153,7 +155,9 @@ function addExports(contract: Surface, path: string, prefix: string) {
     names.push(name);
   }
   for (const [, body] of text.matchAll(/^pub data .*where((?:\n[ \t]+.*)+)/gm)) {
-    for (const [, name] of body.matchAll(/^\s+(\S+) :/gm)) names.push(name);
+    for (const [, name] of body.matchAll(/^\s+(\S+) :/gm)) {
+      names.push(name);
+    }
   }
   for (const [, entries] of text.matchAll(/^pub from \S+ use\s+((?:[^,\n]+,\s*)*[^,\n]+)/gm)) {
     names.push(...entries.split(',').map(publicName));
@@ -183,8 +187,12 @@ function addTools(contract: Surface) {
     for (const [field, input] of Object.entries(properties as Record<string, InputSchema>)) {
       const key = `${name}.${field}`;
       contract.mcp[key] = input.type + (required.includes(field) ? '' : '?');
-      if (input.maxLength !== undefined) contract.limits[key] = String(input.maxLength);
-      if (input.enum) contract.choices[key] = input.enum.join('|');
+      if (input.maxLength !== undefined) {
+        contract.limits[key] = String(input.maxLength);
+      }
+      if (input.enum) {
+        contract.choices[key] = input.enum.join('|');
+      }
     }
   }
 }
@@ -232,6 +240,7 @@ function outputs(): Fields {
     const isOptional = key.includes('.') && !isItem && count < (observed.counts.get(parent) ?? 0);
     fields[key] = [...types].sort().join('|') + (isOptional ? '?' : '');
   }
+
   return fields;
 }
 
@@ -290,7 +299,9 @@ function observe(observed: Observed, key: string, value: unknown) {
   types.set(key, (types.get(key) ?? new Set()).add(typeName(key, value)));
 
   if (Array.isArray(value)) {
-    for (const item of value) observe(observed, `${key}[]`, item);
+    for (const item of value) {
+      observe(observed, `${key}[]`, item);
+    }
   } else if (value && typeof value === 'object') {
     // The keys of these records are data, not fields.
     const isOpen = key.endsWith('.mounts') || key === 'kinds.counts';
@@ -310,7 +321,9 @@ function typeName(key: string, value: unknown): string {
 /** Fails when users of `before` could break with `after`. */
 export function compare(before: Surface, after: Surface, version: string) {
   for (const [id, since] of Object.entries(after.aliases)) {
-    if (!before.aliases[id]) assert.equal(since, version, `${id} must be introduced in ${version}`);
+    if (!before.aliases[id]) {
+      assert.equal(since, version, `${id} must be introduced in ${version}`);
+    }
   }
   for (const [key, type] of Object.entries(after.mcp)) {
     const [tool] = key.split('.');
@@ -334,7 +347,9 @@ export function compare(before: Surface, after: Surface, version: string) {
       const next = after[section][key];
       if (next === value || mayChange(section, value, next)) continue;
       const isIssuedName = ISSUED_NAMES.includes(section);
-      if (isIssuedName && !after.lemmas[key] && isRetired(before.aliases[key], version)) continue;
+      if (isIssuedName && !after.lemmas[key] && isRetired(before.aliases[key], version)) {
+        continue;
+      }
       assert.equal(next, value, `Removed or changed ${section} ${key}`);
     }
   }

@@ -80,6 +80,7 @@ test('release examples and links follow the manifest without changing historical
   writeFileSync(join(cwd, 'package.json'), JSON.stringify({ version: '0.1.1' }));
   const using = join(cwd, 'docs/USING.md');
   writeFileSync(using, 'npm install rattle-lemmas@0.1.1');
+
   const link = 'https://github.com/BackendCat/rattle-lemmas/blob/';
   const text = `npx -y rattle-lemmas find length take\n${link}${'a'.repeat(40)}/data/harvest/queue.jsonl`;
   const files = ['README.md', 'skill/SKILL.md'].map((file) => join(cwd, file));

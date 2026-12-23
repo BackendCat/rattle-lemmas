@@ -195,11 +195,13 @@ async function downloadToolchain(): Promise<void> {
       .map(async ({ url, sha256, path }) => {
         const response = await fetch(url, { signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS) });
         if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+
         const bytes = new Uint8Array(await response.arrayBuffer());
         const actual = sha256Of(bytes);
         if (actual !== sha256) {
           throw new Error(`${url}: SHA-256 is ${actual}, the pin says ${sha256}`);
         }
+
         mkdirSync(dirname(path), { recursive: true });
         writeFileSync(`${path}.part`, bytes);
         renameSync(`${path}.part`, path);

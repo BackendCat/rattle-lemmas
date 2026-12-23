@@ -14,6 +14,7 @@ const CANDIDATE = '0.1.2';
 test('an alias starts at the candidate version and spans a full minor series', (t) => {
   const saved = RENAMES.splice(0);
   t.after(() => RENAMES.push(...saved));
+
   const old = 'rattle_lemmas.Powers.pow256';
   const next = 'rattle_lemmas.Exponent.exp256';
   const before = surface([]);
@@ -23,9 +24,11 @@ test('an alias starts at the candidate version and spans a full minor series', (
     lemmas: { ...before.lemmas, [next]: 'type' },
     aliases: { [old]: '0.0.0' },
   };
+
   assert.throws(() => compare(before, moved, CANDIDATE), /introduced/);
   moved.aliases[old] = CANDIDATE;
   compare(before, moved, CANDIDATE);
+
   const retired = { ...before, lemmas: { [next]: 'type' } };
   assert.throws(() => compare(moved, retired, '0.2.0'));
   assert.throws(() => compare(moved, { ...moved, aliases: { [old]: '0.1.0' } }, '0.2.0'));
@@ -93,6 +96,7 @@ test('flags can gain contexts and optional output can become guaranteed', () => 
   const api = surface(readIndex());
   const flags = (value: string) => ({ ...api, flags: { ...api.flags, '--json': value } });
   const requires = (type: string) => ({ ...api, json: { ...api.json, 'show.requires': type } });
+
   compare(api, flags('json setup show find'), CANDIDATE);
   compare(api, requires('string'), CANDIDATE);
   assert.throws(() => compare(api, flags('json setup show'), CANDIDATE));

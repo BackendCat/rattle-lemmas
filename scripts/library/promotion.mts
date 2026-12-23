@@ -33,11 +33,15 @@ const RESERVED_AREAS = ['Prelude', 'Lib', 'Vendor'];
 
 export function select(queue: Queued[], key: string, cards: Lemma[], retired: string[]): Queued {
   const rows = key ? queue.filter((row) => row.fingerprint.startsWith(key)) : [];
-  if (rows.length !== 1) throw new Error('Expected one family fingerprint or unique prefix');
+  if (rows.length !== 1) {
+    throw new Error('Expected one family fingerprint or unique prefix');
+  }
 
   const [row] = rows;
   const { fingerprint, status, statement, source, target } = row;
-  if (retired.includes(fingerprint)) throw new Error('Family is retired');
+  if (retired.includes(fingerprint)) {
+    throw new Error('Family is retired');
+  }
   if (
     (status !== FamilyStatus.NEW && status !== FamilyStatus.KNOWN) ||
     !statement ||
@@ -52,7 +56,9 @@ export function select(queue: Queued[], key: string, cards: Lemma[], retired: st
   const isApplied = cards
     .flatMap(applicationsOf)
     .some((application) => application.fingerprint === fingerprint);
-  if (target || isIndexed || isApplied) throw new Error('Family already has an indexed answer');
+  if (target || isIndexed || isApplied) {
+    throw new Error('Family already has an indexed answer');
+  }
   return row;
 }
 
@@ -119,7 +125,9 @@ async function findWitness(base: string, commit: string, path: string, request: 
 
     notices.push(...tree.filter((entry) => /^notice(?:\.txt|\.md)?$/i.test(entry.path)));
     const licences = tree.filter((entry) => isLicenceFile(entry.path));
-    if (licences.length > 0) licence = licences.length === 1 ? licences[0] : undefined;
+    if (licences.length > 0) {
+      licence = licences.length === 1 ? licences[0] : undefined;
+    }
 
     file = tree.find((entry) => entry.path === part);
     if (!file || !OBJECT_ID.test(file.sha)) throw new Error('Missing source path');
@@ -130,7 +138,9 @@ async function findWitness(base: string, commit: string, path: string, request: 
 }
 
 async function readBlob(base: string, { mode, sha }: TreeEntry, request: typeof github) {
-  if (!mode.startsWith(FILE_MODE) || !OBJECT_ID.test(sha)) throw new Error('Missing blob');
+  if (!mode.startsWith(FILE_MODE) || !OBJECT_ID.test(sha)) {
+    throw new Error('Missing blob');
+  }
   const response = await request(`${base}blobs/${sha}`, 'application/vnd.github.raw+json');
   return Buffer.from(await response.arrayBuffer());
 }
@@ -296,14 +306,19 @@ function importsFor(declaration: string, source: string, existing: string): stri
       needed.push(entry.trim());
       known.set(alias, `${module}.${name}`);
     }
-    if (needed.length > 0) lines.push(`from ${module} use ${needed.join(', ')}`);
+    if (needed.length > 0) {
+      lines.push(`from ${module} use ${needed.join(', ')}`);
+    }
   }
 
   const present = new Set(existing.split('\n'));
   for (const namespace of ['Rattle', 'RattleGenerated']) {
     const alias = `use rattle_lemmas.Vendor.${namespace}`;
     const isUsed = lines.some((line) => line.startsWith(`from ${namespace}.`));
-    if (isUsed && !present.has(alias)) lines.unshift(alias);
+    if (isUsed && !present.has(alias)) {
+      lines.unshift(alias);
+    }
   }
+
   return lines.join('\n');
 }
