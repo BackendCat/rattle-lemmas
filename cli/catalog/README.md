@@ -12,5 +12,8 @@ What a lemma looks like in the index, and how the index is read.
   the search takes the hash as an argument and can run in a browser.
 - `read-index.mts` -- `readIndex` is what search uses. `readAllCards` also
   returns the proofs hidden by `data/harvest/retirements.json`.
+- `retirements.mts` -- the format of that file.
+- `renames.mts` -- the lemmas of this library that have a new name.
+- `jsonl.mts` -- reads and writes files with one JSON object per line.
 
 Nothing here writes the index. `scripts/index/build-index.mts` does.
