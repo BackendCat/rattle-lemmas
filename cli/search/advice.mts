@@ -8,7 +8,7 @@ import { lastComponent, tokens } from '../catalog/syntax.mts';
 import { searchError } from '../query/plan.mts';
 import { QueryMode } from '../query/query.mts';
 import { followUp } from '../show/shell.mts';
-import { isDefinitionName, isSuffixedOperator } from './entries.mts';
+import { isDefinitionName, isHexLiteral, isSuffixedOperator } from './entries.mts';
 import type { SearchIndex } from './rank.mts';
 import type { Search } from './reply.mts';
 import type { SearchResult } from './result.mts';
@@ -42,7 +42,7 @@ export function adviceForUses(index: SearchIndex, names: readonly string[]): str
   }
 
   const [word] = names;
-  if (!isDefinitionName(word)) return OPERATOR_ADVICE;
+  if (!isDefinitionName(word) || isHexLiteral(word)) return OPERATOR_ADVICE;
 
   const notice = exportNotice(index, word);
   if (notice) {

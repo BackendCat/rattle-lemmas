@@ -227,9 +227,16 @@ test('a goal without spaces finds a lemma with a qualified name', () => {
 test('numbers and operators do not push back the lemmas that use every definition', () => {
   const expected = idsOf(query({ mode: QueryMode.USES, names: ['map', 'nth'] }));
 
-  for (const extra of ['0', '+']) {
+  for (const extra of ['0', '+', '0x80', '0x1_0101']) {
     const names = ['map', 'nth', extra];
     assert.deepEqual(idsOf(query({ mode: QueryMode.USES, names })), expected);
+  }
+});
+
+test('a number alone is not taken for a misspelled definition', () => {
+  for (const number of ['0', '0xdfff', '0x1_0101']) {
+    const { message } = search({ mode: QueryMode.USES, names: [number] });
+    assert.match(message!, /search for a definition/);
   }
 });
 

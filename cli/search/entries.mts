@@ -132,6 +132,11 @@ export function isDefinitionName(name: string): boolean {
   return last !== 'Type' && !isVariable(last) && /\p{L}/u.test(last);
 }
 
+/** Whether a word is a hexadecimal literal, whose `x` and digits look like letters of a name. */
+export function isHexLiteral(word: string): boolean {
+  return /^0x[\da-f_]+$/i.test(word);
+}
+
 /**
  * Whether a word is an operator with a letter or number type attached, such as `*ℕ` or `∷ᴸ`.
  * Goals print it like that, and most of these have another name in the index.

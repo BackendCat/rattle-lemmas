@@ -6,15 +6,22 @@
 
 import { Closeness } from './closeness.mts';
 import type { Comparison } from './criteria.mts';
-import { type Entry, isDefinitionName, isSuffixedOperator } from './entries.mts';
+import { type Entry, isDefinitionName, isHexLiteral, isSuffixedOperator } from './entries.mts';
 import type { DefinitionLookup } from './lookups.mts';
 import { Match } from './match.mts';
 
+/**
+ * Numbers and operators do not count, neither for an entry nor against it. Only when no
+ * definition is used anywhere can a hexadecimal literal select entries.
+ */
 export function compareUses(words: readonly string[], usersOf: DefinitionLookup): Comparison[] {
-  // Numbers and operators cannot select an entry, so they do not count against one either.
-  const usersByWord = words
-    .filter((word) => isDefinition(word, usersOf))
-    .map((word) => usersOf(word) ?? new Set<Entry>());
+  const definitions = words.filter((word) => isDefinition(word, usersOf));
+  const comparisons = compareWords(definitions, usersOf);
+  return comparisons.length > 0 ? comparisons : compareWords(words.filter(isHexLiteral), usersOf);
+}
+
+function compareWords(words: readonly string[], usersOf: DefinitionLookup): Comparison[] {
+  const usersByWord = words.map((word) => usersOf(word) ?? new Set<Entry>());
   const users = new Set(usersByWord.flatMap((entries) => [...entries]));
 
   return [...users].map((entry) => {
@@ -24,8 +31,8 @@ export function compareUses(words: readonly string[], usersOf: DefinitionLookup)
       entry,
       match: Match.NAMES,
       closeness: Closeness.NONE,
-      similarity: usedWords / (usersByWord.length + otherNames),
-      usesAll: usedWords === usersByWord.length,
+      similarity: usedWords / (words.length + otherNames),
+      usesAll: usedWords === words.length,
     };
   });
 }
@@ -43,5 +50,6 @@ export function unusedWords(
 
 /** A few operators, such as `*ℤ`, are definitions of their own that statements use. */
 function isDefinition(word: string, usersOf: DefinitionLookup): boolean {
-  return isDefinitionName(word) && (!isSuffixedOperator(word) || usersOf(word) !== undefined);
+  if (!isDefinitionName(word) || isHexLiteral(word)) return false;
+  return !isSuffixedOperator(word) || usersOf(word) !== undefined;
 }

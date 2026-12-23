@@ -8,6 +8,7 @@ import { ROOT, readJson } from '../paths.mts';
 import { searchError } from '../query/plan.mts';
 import { QueryMode } from '../query/query.mts';
 import { createShow } from '../show/show.mts';
+import { isHexLiteral } from './entries.mts';
 import type { SearchResult } from './result.mts';
 import { createSearch, installedPlanner } from './search.mts';
 
@@ -69,7 +70,9 @@ test('the advice names exactly the words that are missing from the shown results
   for (const pair of pairs) {
     const query = pair.join(' ');
     const { results, message } = findUses(query);
-    const missing = pair.filter((term) => isWord(term) && !isShown(term, results));
+    const missing = pair.filter(
+      (term) => isWord(term) && !isHexLiteral(term) && !isShown(term, results),
+    );
     const quoted = missing.map((term) => JSON.stringify(term)).join(' or ');
     const advice = quoted ? `None of these statements contains ${quoted}.` : undefined;
 
@@ -93,7 +96,9 @@ test('a statement using all requested definitions precedes every partial match',
   }
 
   for (const query of queries) {
-    const terms = query.split(' ');
+    const words = query.split(' ');
+    const names = words.filter((word) => !isHexLiteral(word));
+    const terms = names.length > 0 ? names : words;
     const usesAll = findUses(query).results.map(({ id }) =>
       terms.every((term) => usersByTerm.get(term)?.has(id)),
     );
