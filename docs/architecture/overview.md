@@ -35,7 +35,7 @@ Which file comes from where, and who may change it?
   <img src="diagrams/img/light/data-path.svg" alt="Component diagram: harvest/collect.mts reads public GitHub repositories and the pinned Rattle and writes the append-only queue.jsonl and harvest-witnesses.json, and review-retirements.json. The maintainer reviews the queue, writes answers.jsonl and families.jsonl, and runs library/promote.mts, which adds to src and promoted.json. library/write-cards.mts turns the library into cards. index/build-index.mts compares the cards with the library and combines it with the answers, the families and the pinned Rattle into data/index, which find, show and mcp read together with the retirements.">
 </picture>
 
-A harvest only proposes: a queued family reaches search after a person answers or promotes it. The builder also reads smaller reviewed files, such as `data/replacements.json` and `data/upstream-licences.json`, and `data/unprintable.json`, which `scripts/checks/audit-sections.mts` rewrites for a new revision of Rattle. [Maintaining](../MAINTAINING.md#keeping-the-library-current) has the commands and the review rules.
+A harvest only proposes: a queued family reaches search after a person answers or promotes it. The builder also reads smaller reviewed files, such as `data/replacements.json` and `data/upstream-licences.json`, and `data/unprintable.json`, the lemmas that need a notice, which `scripts/checks/audit-sections.mts` rewrites for a new revision of Rattle. [Maintaining](../MAINTAINING.md#keeping-the-library-current) has the commands and the review rules.
 
 ## One search
 

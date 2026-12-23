@@ -34,12 +34,17 @@ const CRITERIA: Record<Check, Criterion> = {
   [Check.APPLICATIONS]: ['Named family applications declared and accepted by AnTT', PACK],
   [Check.VISIBILITY]: ['Public and private declarations agree with AnTT exports', BUILD],
   [Check.STATEMENTS]: ['Installed show statements and imports match public declarations', PACK],
+  [Check.AS_WRITTEN]: [
+    'Statements that only their section can state are shown as written, with a notice',
+    BUILD,
+  ],
   [Check.REGISTRY]: ['Library statements match checked declarations', BUILD],
   [Check.REFERENCES]: ['Public statements list exactly the definitions resolved by AnTT', BUILD],
   [Check.ALIASES]: [
     'Indexed public aliases agree with AnTT exports, including the generated Prelude',
     BUILD,
   ],
+  [Check.NAMES]: ['Every public declaration of the pinned Rattle is answered by name', BUILD],
   [Check.LOOKUPS]: ['Qualified and short definition queries return genuine matches', TESTS],
   [Check.COMPLETE]: ['Complete definition matches rank before partial matches', TESTS],
   [Check.ABSENCE]: [

@@ -44,6 +44,9 @@ export interface LemmaSummary {
   /** Binders of the module, which an importing module has to repeat. */
   readonly moduleParameters?: string;
 
+  /** What to know about the statement or the import before using them. */
+  readonly notice?: string;
+
   /** A proof to use in place of a declaration that cannot be imported. */
   readonly instead?: Replacement;
 
@@ -164,7 +167,7 @@ export function toLemmaDetail({ version, rattle }: Release, resolution: Resoluti
 }
 
 function toSummary({ card, evidence, copy, related }: Resolution): LemmaSummary {
-  const { id, kind, name, checked, statement, moduleParameters } = card;
+  const { id, kind, name, checked, statement, moduleParameters, notice } = card;
   return {
     id,
     kind,
@@ -173,6 +176,7 @@ function toSummary({ card, evidence, copy, related }: Resolution): LemmaSummary 
     statement,
     imports: card.imports ?? [],
     ...(moduleParameters && { moduleParameters }),
+    ...(notice && { notice }),
     ...(copy && { instead: toReplacement(card, copy) }),
     ...(related && { related }),
     ...(evidence && { evidence: toEvidence(card, evidence) }),

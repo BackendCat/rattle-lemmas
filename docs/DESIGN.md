@@ -10,9 +10,13 @@ See [usage](USING.md) and [maintenance](MAINTAINING.md).
 * The pin in `UPSTREAM` selects the Rattle source, definitions and checker.
   The scanner reads signatures, section binders, use lists and exports. It
   expands calls to section-local declarations with their implicit context.
-  The signature audit tries aliases outside anonymous sections. For named
+  The signature audit tries aliases outside anonymous sections, below the
+  lines with which a section opens its notation. For named
   parameterized modules it uses a separate consumer for each public import
-  and statement. It records failures in `data/unprintable.json` for exclusion.
+  and statement. It tests the imports of the failures alone and records them
+  in `data/unprintable.json`. The index keeps these lemmas with a `notice`.
+  One that can be imported shows its statement as the source has it. One
+  whose import AnTT refuses names the modules that are missing.
   Visibility follows public exports. Private helpers remain source references.
 * Discovery fingerprints preserve the normalized statement and the definition
   spellings recorded at review. The syntactic scan can miss unfamiliar
@@ -39,10 +43,12 @@ A successful check covers the recorded goal, definitions and pin. A public
 route inferred from source can still require a generated project, extensions
 or module arguments. Mount and assumption metadata travel with the index.
 
-Area files, the project catalogue and `reexports.json` under `data/index/` are
-committed together. The builder follows named and module re-exports to
-their original definitions. A qualified search term can match another
-spelling only through that mapping.
+Area files, the project catalogue, `reexports.json` and `names.json` under
+`data/index/` are committed together. The builder follows named and module
+re-exports to their original definitions. A qualified search term can match
+another spelling only through that mapping. `names.json` lists the other public
+names of Rattle by module, so a search for one says where it is exported
+instead of calling it unknown.
 The CLI and MCP server read those files offline. They share normalization,
 ranking and summaries. Exact fingerprints precede structural matches and
 lexical overlap. Operators contribute to structure. Only identifiers

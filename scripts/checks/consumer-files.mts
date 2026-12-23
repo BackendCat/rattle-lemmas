@@ -14,6 +14,7 @@ import {
   moduleArgs,
   plainName,
   publicName,
+  type Section,
   stripComments,
 } from '../index/declarations.mts';
 
@@ -25,6 +26,15 @@ const SQUARED = '\u2082';
 
 /** The name that the audit file gives to the statement it checks. */
 export const PROBE = 'probe';
+
+/** What the source has around a lemma, and a file that states it again needs too. */
+export interface Surroundings {
+  /** The parameters of the module. */
+  parameters: string;
+
+  /** Empty for a statement that needs no notation of its sections. */
+  sections: Section[];
+}
 
 /** The imports of a lemma under a header that repeats the parameters of its module. */
 export function importFile(card: Upstream, parameters: string): string {
@@ -45,7 +55,11 @@ export function importFile(card: Upstream, parameters: string): string {
 }
 
 /** A module that states the printed type again and proves it with just the public name. */
-export function aliasFile(card: Upstream, parameters: string, name: string): string {
+export function aliasFile(
+  card: Upstream,
+  { parameters, sections }: Surroundings,
+  name: string,
+): string {
   if (card.kind !== Kind.RATTLE) throw new Error(`Missing import for ${card.id}`);
 
   // In native.Nat a comma follows the subtraction name ending in "--".
@@ -56,25 +70,24 @@ export function aliasFile(card: Upstream, parameters: string, name: string): str
   // Restore public notation (including projections opened on a module
   // argument such as F.field) and only the support names we need.
   const opened = source.match(/^open .*(?:\n[ \t]+.+)*/gm) ?? [];
-  const words = withNamespaces(tokens([parameters, card.statement, ...opened].join(' ')));
+  const notation = [...opened, ...sections.flatMap((section) => section.notation)];
+  const words = withNamespaces(tokens([parameters, card.statement, ...notation].join(' ')));
   for (const word of card.statement.split(/[\s(){}:,]+/)) words.add(word);
 
   const isNeeded = (name: string) => isWritten(name, words) || isImplied(name, words);
   const toPublic = (module: string) => publicSupport(module, route);
   const context = [...fromLines(source, isNeeded, toPublic), ...useLines(source, words)];
   const siblings = new Set(siblingNames(card, source).filter(isNeeded));
-  const section = sectionOf(card, source);
 
   return [
     ...context.filter((line) => !takesArguments(line)),
-    `mod ${name} ${section?.binder ?? parameters} where`,
+    `mod ${name} ${parameters} where`,
     card.imports[0],
     ...context.filter(takesArguments),
     ...[...siblings].map((sibling) => `from ${siblingRoute(sibling, route)} use ${sibling}`),
     ...fixityLines(source, opened),
     ...opened,
-    ...(section ? [section.open] : []),
-    probe(card.statement, card.publicRoute.name, section),
+    probe(card.statement, card.publicRoute.name, sections),
   ].join('\n');
 }
 
@@ -198,47 +211,32 @@ function fixityLines(source: string, opened: string[]): string[] {
   return lines;
 }
 
-interface Section {
-  binder: string;
-  open: string;
-}
-
-// These projections are opened on an explicit argument of an anonymous
-// section. Quantify that argument on the consumer and apply it on the RHS.
-function sectionOf(card: Upstream, source: string): Section | undefined {
-  if (!/^native\.(Int|Rat)\.Universal$/.test(card.module)) return;
-
-  const header = /^mod _ (.+(?:\n +.+)*) where\n {2}(open \S+ use .+)$/m.exec(source);
-  if (!header) return;
-
-  const binder = header[1].replace(/\s+/g, ' ');
-  return card.statement.startsWith(`${binder} ${ARROW} `) ? { binder, open: header[2] } : undefined;
-}
-
-function probe(statement: string, proof: string, section: Section | undefined): string {
-  const text = section ? aliasIn(section, statement, PROBE, proof) : alias(statement, PROBE, proof);
+function probe(statement: string, proof: string, sections: Section[]): string {
   // A type of the form "unfold f in T" is equal to T only where the body unfolds f too.
-  return text.replace(/(: unfold (\S+) in .*\n)/, '$1unfolding $2\n');
+  return sectionAlias(statement, PROBE, proof, sections).replace(
+    /(: unfold (\S+) in .*\n)/,
+    '$1unfolding $2\n',
+  );
 }
 
-/** An alias to append to the defining file, where the notation of a section has ended. */
-export function appendedAlias(card: Upstream, source: string, name: string): string {
-  const section = sectionOf(card, source);
-  if (!section) return alias(card.statement, name, card.name);
+/** An alias below the binders of its sections, whose notation the statement can then use. */
+export function sectionAlias(
+  statement: string,
+  name: string,
+  proof: string,
+  sections: Section[],
+): string {
+  const [section, ...inner] = sections;
+  if (!section) return alias(statement, name, proof);
 
-  const { binder, open } = section;
-  const body = `${open}\n${aliasIn(section, card.statement, name, card.name)}`;
-  return `mod _ ${binder} where\n${body.replace(/^(?=.)/gm, '  ')}`;
-}
-
-/** An alias below the binder of a section, which its statement then does not repeat. */
-function aliasIn({ binder }: Section, statement: string, name: string, proof: string): string {
+  const { binder, notation } = section;
   const type = statement.slice(`${binder} ${ARROW} `.length);
-  return alias(type, name, proof + moduleArgs(binder));
+  const body = sectionAlias(type, name, proof + moduleArgs(binder), inner);
+  return `mod _ ${binder} where\n${[...notation, body].join('\n').replace(/^(?=.)/gm, '  ')}`;
 }
 
 // Universe parameters on declarations go before the colon in AnTT.
-export function alias(statement: string, name: string, proof: string): string {
+function alias(statement: string, name: string, proof: string): string {
   const levels: string[] = [];
   const type = statement.replace(levelBinder, (_, prefix, level) => {
     levels.push(level);

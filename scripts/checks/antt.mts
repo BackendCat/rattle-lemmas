@@ -43,6 +43,12 @@ export interface ReportModule {
 interface ReportDeclaration {
   name: string;
   status: string;
+  errors: ReportError[];
+}
+
+interface ReportError {
+  /** Set for an import that names something its module does not have. */
+  import_refused?: { module: string; name: string };
 }
 
 export function requireAccepted(report: Report) {

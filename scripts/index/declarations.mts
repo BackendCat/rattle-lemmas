@@ -10,14 +10,28 @@ import { ARROW, depthChange, tokens } from '../../cli/query/syntax.mts';
 export interface Head {
   name: string;
   statement: string;
+
+  /** The same with the names of the section as the source has them, without their arguments. */
+  written: string;
   line: number;
   exported: boolean;
 
   /** The headers around the declaration, outermost first. */
   context: string[];
 
+  /** Those of the headers whose parameters the statement repeats. */
+  sections: Section[];
+
   /** The declaration, and the headers whose parameters it receives. */
   ranges: LineRange[];
+}
+
+/** An anonymous module with parameters. */
+export interface Section {
+  binder: string;
+
+  /** The lines that open names of a parameter or set the precedence of its operators. */
+  notation: string[];
 }
 
 /** Both ends belong to the range. */
@@ -38,6 +52,9 @@ interface Scope extends Line {
   /** What a local definition receives when it is used outside the scope. */
   args: string[];
   locals: Set<string>;
+
+  /** The lines that open names and set precedences, as far as they were read. */
+  notation: string[];
 }
 
 interface ParameterGroup {
@@ -48,10 +65,13 @@ interface ParameterGroup {
 
 const scopeHeader = /^(?:mutual|where|let)$|^(?:pub )?mod(?:ule)? /;
 const anonymousModule = /^mod(?:ule)? _ /;
+const sectionBinder = /^mod(?:ule)? _ (.+) where$/;
 const recordOrData = /^(?:pub )?(?:record|data) (\S+)/;
 const declaration =
   /^((?:(?:opaque|private|abbrev|unfoldable|instance|pub|partial|irreducible)\s+)*)([^\s():{}\u2983\u2984=,;]+)\s*(.*)$/u;
 const otherStatement = /^(?:let|in|from|use|data|record)$/;
+const openLine = /^open /;
+const fixityLine = /^(infix[lr]? \d+) (.+)$/;
 
 const generatedObligation = /(^|\s)(?:\S*-(?:goal|obligation)|\S*\bGoal[_.]\S*)\b/;
 const topLevelArrow = /\u2192(?![^()]*\))/;
@@ -85,6 +105,11 @@ export function harvest(source: string): Head[] {
       continue;
     }
 
+    if (openLine.test(text) || fixityLine.test(text)) {
+      scopes.at(-1)?.notation.push(statementAt(lines, index));
+      continue;
+    }
+
     const head = readHead(lines, index, scopes);
     if (head) heads.push(head);
   }
@@ -112,8 +137,32 @@ function openScope(lines: Line[], start: number, scopes: Scope[]): number {
     text: qualify(header, scopes),
     args: [...inherited, ...own],
     locals: new Set(),
+    notation: [],
   });
   return last;
+}
+
+/** An operator that the section itself declares brings its precedence along. */
+function notationOf({ notation }: Scope, binder: string): string[] {
+  const opened = notation.filter((line) => openLine.test(line));
+  const given = [binder, ...opened].join(' ');
+  const fixities = notation.flatMap((line) => {
+    const [, precedence, operators] = fixityLine.exec(line) ?? [];
+    const used = operators?.split(' ').filter((name) => given.includes(name)) ?? [];
+    return used.length > 0 ? [[precedence, ...used].join(' ')] : [];
+  });
+  return [...fixities, ...opened];
+}
+
+function statementAt(lines: Line[], start: number): string {
+  let end = start + 1;
+  while (lines[end]?.indent > lines[start].indent) end++;
+  return clean(
+    lines
+      .slice(start, end)
+      .map((row) => row.text)
+      .join(' '),
+  );
 }
 
 // Also notes the names that later statements of the section refer to.
@@ -147,14 +196,19 @@ function readHead(lines: Line[], index: number, scopes: Scope[]): Head | undefin
   if (!isLemma(type)) return undefined;
 
   const context = scopes.map((scope) => scope.text);
-  const binders = qualify(clean(signature.slice(0, colon)), scopes);
-  const parameterised = scopes.filter((scope) => isParameterisedSection(scope.text));
+  const binders = clean(signature.slice(0, colon));
+  const parameterised = scopes.filter((scope) => sectionBinder.test(scope.text));
   return {
     name,
-    statement: statementOf(context, binders, qualify(type, scopes)),
+    statement: statementOf(context, qualify(binders, scopes), qualify(type, scopes)),
+    written: statementOf(context, binders, type),
     line,
     exported: modifiers.includes('pub') && !isLocal,
     context,
+    sections: scopes.flatMap((scope) => {
+      const binder = sectionBinder.exec(scope.text)?.[1];
+      return binder ? [{ binder, notation: notationOf(scope, binder) }] : [];
+    }),
     ranges: [
       ...parameterised.map((scope) => ({ line: scope.line, end: scope.end })),
       { line, end: lines[next - 1].line },
@@ -198,10 +252,6 @@ export function publicName(entry: string): string {
   );
 }
 
-export function isParameterisedSection(header: string): boolean {
-  return /^mod(?:ule)? _ .+ where$/.test(header);
-}
-
 export function clean(text: string): string {
   return text.trim().replace(/\s+/g, ' ');
 }
@@ -213,7 +263,7 @@ export function stripComments(body: string): string {
 }
 
 export function statementOf(context: string[], pre: string, type: string): string {
-  const binders = context.map((mod) => mod.match(/^mod(?:ule)? _ (.*) where$/)?.[1]);
+  const binders = context.map((header) => sectionBinder.exec(header)?.[1]);
   return [...binders, pre, type].filter(Boolean).join(` ${ARROW} `);
 }
 

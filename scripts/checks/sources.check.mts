@@ -14,6 +14,7 @@ import { readIndex } from '../../cli/catalog/read-index.mts';
 import { CHECKOUT, ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { createShow, type Guide } from '../../cli/show/show.mts';
 import { type Head, harvest, stripComments } from '../index/declarations.mts';
+import type { Unprintable } from '../index/index-upstream.mts';
 import { Check, record } from './results.mts';
 
 interface PinnedFile {
@@ -67,6 +68,21 @@ test('private statements equal the types in the pinned files', () => {
   }
 
   record(Check.HELPERS, { total: expected.length, passed: shown.length });
+});
+
+test('a statement that only its section can state is shown as written, with a notice', () => {
+  const { asWritten } = readJson<Unprintable>(join(ROOT, 'data/unprintable.json'));
+  const shown = declarations.filter(
+    ({ guide }) => guide.kind === Kind.RATTLE && guide.notice !== undefined,
+  );
+  assert.deepEqual(shown.map(({ card }) => card.id).sort(), asWritten);
+  for (const { card, guide, file } of shown) {
+    assert.equal(guide.statement, file.heads.get(card.line)?.written, card.id);
+    assert.match(guide.notice!, /as written inside its section/);
+    assert.equal(guide.imports.length, 1, card.id);
+  }
+
+  record(Check.AS_WRITTEN, { total: asWritten.length, passed: shown.length });
 });
 
 function readDeclarations(): Declaration[] {

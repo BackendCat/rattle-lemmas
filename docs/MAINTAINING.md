@@ -130,12 +130,14 @@ library.
    the new revision. Run `npx tsx scripts/index/vendor.mts` to extract the core
    and Prelude files. Review headers, paths, equations and NOTICE. Setup
    and CI compare the whole extracted tree with the pin.
-2. Run `npx tsx scripts/checks/audit-sections.mts` and review the exclusions in
+2. Run `npx tsx scripts/checks/audit-sections.mts` and review
    [data/unprintable.json](../data/unprintable.json). The audit tries
    aliases outside anonymous sections and imports named parameterized
    modules from separate consumers. A failure in a dependency also
-   excludes the alias. CI runs the same audit and fails when the committed
-   file differs from its result.
+   fails the alias. Then it tries the import alone. `asWritten` lists the
+   lemmas that can be imported, `refused` the others with the modules they
+   miss. The index prints a notice on both. CI runs the same audit and fails
+   when the committed file differs from its result.
 3. Review [data/families.jsonl](../data/families.jsonl) and
    [data/promoted.json](../data/promoted.json). Verify each non-null
    `expected` target by path, line and name. Check private helpers'
@@ -451,7 +453,7 @@ pinned declaration and route exactly, including universe parameters.
 AnTT then checks a definition with that displayed type and the public
 name as its body. Some types mention private abbreviations
 that AnTT reports as out of scope. [The audit](../scripts/checks/audit-consumers.mts)
-lists each id and missing name in `privateSupport`. It checks those aliases
+lists each id and missing name in `PRIVATE_SUPPORT`. It checks those aliases
 in copies of the defining modules and tests their public imports separately.
 A new failure blocks CI. Library cards must match the declarations in the
 checked library. Pinned links use the resolved Git blob and declaration
@@ -461,9 +463,16 @@ The visibility check starts at the mounted project roots. It walks
 AnTT's exported bindings and public child modules, including relative,
 renamed and wildcard exports. Every printed route must lead to the
 original declaration. For a private helper there must be no public path
-to that declaration. A local helper with a public namesake must have a
+to that declaration, except when its notice says that Rattle exports it and
+AnTT refuses the import. A local helper with a public namesake must have a
 distinct definition site. Private types are compared with the extraction
 from pinned blobs. They have no public import for an alias check.
+A statement shown as written is compared with its pinned blob in the same way.
+
+The name check searches the committed index for every public name that AnTT
+exports from the pinned Rattle, re-exports included, before the index is
+rebuilt. An indexed declaration must come first. For any other name the
+answer has to be statements that use it, or a message with its module.
 
 For public declarations the reference check compares `show` with AnTT's
 resolved tokens and definition sites in the type and its enclosing
@@ -504,12 +513,15 @@ order from all three installed guides. It fills `<id>` from a search,
 starts the MCP server and checks AnTT consumers. It excludes Claude client
 registration and the Bazel walkthrough including its `npm ci` prerequisite.
 Those need a client configuration or a separately built Rattle compiler.
+A documented search must also fit: the first result has the name asked for or
+matches the goal, and no message reports an unknown word.
 
 The surface count covers entries compared with [public.json](../public.json).
 CI also checks compatibility against the last eligible release when present.
 The archive check compares the tested bytes to the npm install lockfile.
 The release tests exercise the workflow and manual commands with a stand-in
-for npm, including tampered archives.
+for npm, including tampered archives. They count every `npm publish` in both,
+so a second one fails the check until a test covers it.
 
 ## Evaluation
 

@@ -18,6 +18,10 @@ below that break it have no aliases for the old names.
   override that.
 - A search without results says why and, where it can, suggests a command that
   has some.
+- Every public name of Rattle gets an answer. A name without a lemma in the index
+  is said to be exported, with its module.
+- A `notice` on a lemma says when its statement is shown as written inside its
+  section, or why Rattle exports it and a standalone project cannot import it.
 - A private Rattle lemma in the results names the import or proof to use instead.
 - An import that needs module parameters is marked, and `show` prints a complete
   file for it.

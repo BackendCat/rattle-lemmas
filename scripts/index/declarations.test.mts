@@ -60,17 +60,49 @@ test('nested sections apply only the parameters of the defining section', () => 
   assert.equal(heads[0].statement, '(x y : A) → (z : A) → f x y z ≡ g x y z x');
 });
 
-test('the public index prints decision procedures and omits failed section types', () => {
-  const cards = readIndex('List');
-  const card = cards.find(
+test('a section keeps the lines that give notation to its parameters', () => {
+  const [head] = harvest(
+    [
+      'mod _ {ℓ} (m : Monoid {ℓ}) (◌⊕◌ : A → A → A) where',
+      '  infixl 65 ◌+◌ ◌⊕◌',
+      '  infix 50 ◌<◌',
+      '  open m use',
+      '    zero,',
+      '    add as ◌+◌',
+      '  pub shifts : (x : A) → x + zero ≡ x ⊕ zero',
+      '  shifts x = refl',
+    ].join('\n'),
+  );
+  assert.deepEqual(head.sections, [
+    {
+      binder: '{ℓ} (m : Monoid {ℓ}) (◌⊕◌ : A → A → A)',
+      notation: ['infixl 65 ◌+◌ ◌⊕◌', 'open m use zero, add as ◌+◌'],
+    },
+  ]);
+});
+
+test('the public index prints decision procedures with their argument', () => {
+  const card = readIndex('List').find(
     (shown) => shown.name === 'idx_of-le-length' && shown.kind === Kind.RATTLE,
   );
   assert.match(card?.statement ?? '', /idx_of dec a l ≤ length l$/);
-  assert.ok(
-    !cards.some(
-      (shown) => 'module' in shown && shown.module === 'std.List' && shown.name === 'sum-append',
-    ),
+});
+
+test('a lemma keeps its import when only its section can state it', () => {
+  const card = readIndex('Solver').find((shown) => shown.id === 'reals.Solver.Order.mul_cancel');
+
+  assert.deepEqual(card?.imports, ['from reals.Solver.Order use mul_cancel']);
+  assert.match(card.statement ?? '', /→ 𝟘 < c → a \* c ≤ b \* c → a ≤ b$/);
+  assert.match('notice' in card ? `${card.notice}` : '', /as written inside its section/);
+});
+
+test('a lemma that no consumer can import says which modules are missing', () => {
+  const card = readIndex('Rattle.core.specs').find(
+    (shown) => shown.id === 'Rattle.core.specs.Lemmas.Unsafe.Memory.Slots.blanks_length',
   );
+
+  assert.equal(card?.kind, Kind.RATTLE_PRIVATE);
+  assert.match('notice' in card ? `${card.notice}` : '', /the module needs Rattle\.core\.types/);
 });
 
 test('public imports instantiate the parameters of a multiline module header', () => {

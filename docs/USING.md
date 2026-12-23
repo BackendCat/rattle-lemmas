@@ -19,7 +19,8 @@ Paste a goal as the AnTT checker prints it.
 Include the types and premises when you know them. Quote shell operators.
 ASCII arrows and equality work. The first line of output tells you how
 `find` read the query. Use `--as goal`, `--as name` or `--as uses` to
-override that choice. On a miss, a suggested command searches only your terms and has a result.
+override that choice. The name of a public declaration that is not in the index
+gets a `message` with the module that exports it. On a miss, a suggested command searches only your terms and has a result.
 For a goal with no result, try the definitions it
 uses. Matches for all definitions come first. Partial matches can mention
 only one of them. A qualified term
@@ -209,6 +210,13 @@ probe = out-hold
 For `solver_examples.Casts`, supply the level, carrier and instance as in
 `from solver_examples.Casts {ℓ} {R = R} ⦃F = F⦄ use nat-sub`. The statement
 uses operations opened from `F.field` as in the source module.
+
+A lemma from an anonymous section takes the parameters of the section first.
+Its statement can use notation that the section opens from them, such as `*`
+from a ring. When AnTT accepts the statement only inside the section, `find`
+and `show` print it as written there with a `notice`. The import works
+as for any other lemma. A `notice` on a private lemma says that Rattle exports
+it, and which modules a standalone project lacks for the import.
 
 ## Rattle with Bazel
 

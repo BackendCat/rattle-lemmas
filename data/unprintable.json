@@ -1,188 +1,107 @@
 {
   "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-  "hidden": [
-    "Rattle.access.specs.Shape.with_operands",
-    "Rattle.alloc.specs.Lemmas.Allocators.only_allocates",
-    "Rattle.alloc.specs.Lemmas.Blocks.allocation_of_one",
-    "Rattle.alloc.specs.Lemmas.Buffers.buffered_bounds",
-    "Rattle.alloc.specs.Lemmas.Collecting.from_range",
-    "Rattle.alloc.specs.Lemmas.Collecting.from_text",
-    "Rattle.alloc.specs.Lemmas.Global.never_panics",
-    "Rattle.alloc.specs.Lemmas.Vectors.global_elements",
-    "Rattle.alloc.specs.Lemmas.Vectors.global_life",
-    "Rattle.core.specs.Lemmas.Objects.Tails.Cells.like_its_field",
-    "Rattle.core.specs.Lemmas.Objects.Tails.Cells.unit_is_empty",
-    "Rattle.core.specs.Lemmas.Steps.ByHand.asking_only",
-    "Rattle.core.specs.Lemmas.Threads.AtomicSharing.after_loading",
-    "Rattle.core.specs.Lemmas.Threads.AtomicSharing.after_storing",
-    "Rattle.core.specs.Lemmas.Threads.AtomicSharing.struct_value",
-    "Rattle.core.specs.Lemmas.Threads.Cells.no_cause",
-    "Rattle.core.specs.Lemmas.Threads.FirstValues.is_below_a_second",
+  "asWritten": [
     "Rattle.core.specs.Lemmas.Traits.Listing.Results.locates",
     "Rattle.core.specs.Lemmas.Traits.Listing.Results.places",
-    "Rattle.core.specs.Lemmas.Unsafe.Allocator.Numbers.all_ones",
-    "Rattle.core.specs.Lemmas.Unsafe.Allocator.Numbers.half_of_all_ones",
-    "Rattle.core.specs.Lemmas.Unsafe.Memory.Rooms.same_outer",
-    "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots.blanks_length",
-    "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots.decoded_full",
-    "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots.decoded_vacant",
-    "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots.decoded_values",
-    "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots.full_by_clause",
     "Rattle.core.specs.Text.Lemmas.Drained.drains_decoding",
     "Rattle.core.specs.Traits.Iterator.Drained.drains_chain",
     "Rattle.core.specs.Traits.Iterator.Drained.drains_skip",
     "Rattle.core.specs.Traits.Iterator.Drained.drains_take",
-    "Rattle.os.specs.Lemmas.Lock.Sharing.mutex_is",
     "reals.Analysis.Exp.exp-zero",
     "reals.Analysis.Trig.cos-two",
     "reals.Analysis.Trig.cos-zero",
     "reals.Analysis.Trig.sin-zero",
-    "reals.Solver.Linear.decide",
-    "reals.Solver.Linear.fold-//",
-    "reals.Solver.Linear.fold-add",
-    "reals.Solver.Linear.fold-mul",
-    "reals.Solver.Linear.fold-neg",
-    "reals.Solver.Linear.fold-rat",
-    "reals.Solver.Linear.fold-≤",
-    "reals.Solver.Linear.lin",
-    "reals.Solver.Linear.multiple",
-    "reals.Solver.Linear.of_<",
-    "reals.Solver.Linear.of_≡",
-    "reals.Solver.Linear.refute",
-    "reals.Solver.Linear.square",
-    "reals.Solver.Linear.square_nonneg",
-    "reals.Solver.Linear.to_≡",
-    "reals.Solver.Linear.≤_of_≡",
-    "reals.Solver.Linear.≤_refl",
-    "reals.Solver.Linear.◌✕◌",
-    "reals.Solver.Order.abs-add",
-    "reals.Solver.Order.abs-mul",
-    "reals.Solver.Order.abs-neg",
-    "reals.Solver.Order.abs-square",
-    "reals.Solver.Order.abs-≤",
-    "reals.Solver.Order.abs_nonneg",
-    "reals.Solver.Order.abs_of_nonneg",
-    "reals.Solver.Order.abs_of_nonpos",
-    "reals.Solver.Order.add-le-add",
-    "reals.Solver.Order.by_cases",
-    "reals.Solver.Order.max-≤",
-    "reals.Solver.Order.min-≤_left",
-    "reals.Solver.Order.min-≤_right",
     "reals.Solver.Order.mul_cancel",
-    "reals.Solver.Order.mul_mono",
-    "reals.Solver.Order.mul_mono₂",
-    "reals.Solver.Order.mul_sizes",
-    "reals.Solver.Order.neg-neg",
-    "reals.Solver.Order.neg-≤-abs",
-    "reals.Solver.Order.neg_anti",
-    "reals.Solver.Order.≤-abs",
-    "reals.Solver.Order.≤-max_left",
-    "reals.Solver.Order.≤-max_right",
-    "reals.Solver.Order.≤-min",
-    "reals.Solver.Order.≤_cases",
-    "reals.Solver.Order.≤_of_squares",
-    "reals.Solver.Ring.add-mul",
-    "reals.Solver.Ring.add_left_comm",
-    "reals.Solver.Ring.add_right_cancel",
-    "reals.Solver.Ring.mul-zero",
-    "reals.Solver.Ring.mul_left_comm",
-    "reals.Solver.Ring.one-mul",
-    "reals.Solver.Ring.rat-neg",
-    "reals.Solver.Ring.ring",
-    "reals.Solver.Ring.value-add",
-    "reals.Solver.Ring.value-constant",
-    "reals.Solver.Ring.value-norm",
-    "reals.Solver.Ring.value-scale",
-    "reals.Solver.Ring.value-times-nil",
-    "reals.Solver.Ring.zero-add",
-    "reals.Solver.Ring.zero-mul",
-    "solver.Field.field_in",
-    "solver.Field.is-cleared",
-    "solver.Field.recip-unit",
-    "solver.Field.unit-ne-zero",
-    "solver.FieldSimp.cast_pos",
-    "solver.FieldSimp.le-scales",
-    "solver.FieldSimp.lt-scales",
-    "solver.Ideal.of_checks",
-    "solver.Ideal.of_sums",
-    "solver.Inverse.value-integer_inverse",
-    "solver.Inverse.value-inverse",
-    "solver.Inverse.value-natural_inverse",
-    "solver.NormNum.Numerals.fold-add",
-    "solver.NormNum.Numerals.fold-div",
-    "solver.NormNum.Numerals.fold-mul",
-    "solver.NormNum.Numerals.fold-neg",
-    "solver.NormNum.Numerals.fold-pow",
-    "solver.NormNum.Numerals.fold-recip",
-    "solver.NormNum.Numerals.fold-sub",
-    "solver.NormNum.Numerals.number-shown",
-    "solver.NormNum.Numerals.of_nat",
-    "solver.NormNum.Numerals.of_one",
-    "solver.NormNum.Numerals.of_zero",
-    "solver.Numbers.F.cast-add",
-    "solver.Numbers.F.cast-inv",
-    "solver.Numbers.F.cast-mul",
-    "solver.Numbers.F.cast-nat",
-    "solver.Numbers.F.cast-ne-zero",
-    "solver.Numbers.F.of_is_zero",
-    "solver.Numbers.Q.cast-add",
-    "solver.Numbers.Q.cast-inv",
-    "solver.Numbers.Q.cast-lowest",
-    "solver.Numbers.Q.cast-minus_one",
-    "solver.Numbers.Q.cast-mul",
-    "solver.Numbers.Q.cast-ne-zero",
-    "solver.Numbers.Q.cast-neg",
-    "solver.Numbers.Q.of_is_zero",
-    "solver.Numbers.Z.cast-add",
-    "solver.Numbers.Z.cast-div_nat",
-    "solver.Numbers.Z.cast-minus_one",
-    "solver.Numbers.Z.cast-mul",
-    "solver.Numbers.Z.cast-ne-zero",
-    "solver.Numbers.Z.cast-neg",
-    "solver.Numbers.Z.cast-neg_nat",
-    "solver.Numbers.Z.cast_injective",
-    "solver.Ordered.char_zero",
-    "solver.Ordered.le_of_eq",
-    "solver.Ordered.le_refl",
-    "solver.Ordered.lt_irrefl",
-    "solver.Ordered.nat_mono",
-    "solver.Ordered.nat_nonneg",
-    "solver.Ordered.nat_pos",
-    "solver.Ordered.pow_nonneg",
-    "solver.Ordered.square_nonneg",
-    "solver.Ordered.sub_nonneg",
-    "solver.Ordered.sub_pos",
-    "solver.Records.recip-mul",
-    "solver.Records.recip-recip",
-    "solver.Value.mono-mul",
-    "solver.Value.mono-to",
-    "solver.Value.poly-to",
-    "solver.Value.value-add",
-    "solver.Value.value-base",
-    "solver.Value.value-keep",
-    "solver.Value.value-mul",
-    "solver.Value.value-pow",
-    "solver.Value.value-times",
-    "solver_examples.Modules.add-nsmul",
-    "solver_examples.Modules.add-zsmul",
-    "solver_examples.Modules.mul-nsmul",
-    "solver_examples.Modules.mul-zsmul",
-    "solver_examples.Modules.neg-one-smul",
-    "solver_examples.Modules.neg-one-zsmul",
-    "solver_examples.Modules.neg_unique",
-    "solver_examples.Modules.nsmul-add",
-    "solver_examples.Modules.nsmul-zero",
-    "solver_examples.Modules.one-nsmul",
-    "solver_examples.Modules.one-zsmul",
-    "solver_examples.Modules.regroup",
-    "solver_examples.Modules.zsmul-add",
-    "solver_examples.Modules.zsmul-zero",
-    "std.Algebra.Ring.IsUnit-cancel",
     "std.HProp.collapse-const",
-    "std.List.Permutation.nil",
-    "std.List.prod-append",
-    "std.List.prod-reverse",
-    "std.List.sum-append",
-    "std.List.sum-reverse"
-  ]
+    "std.List.Permutation.nil"
+  ],
+  "refused": {
+    "Rattle.access.specs.Shape.with_operands": [
+      "Rattle.core.contracts",
+      "Rattle.core.types",
+      "Rattle.os.contracts",
+      "Rattle.os.types"
+    ],
+    "Rattle.alloc.specs.Lemmas.Allocators.only_allocates": [
+      "Rattle.core.contracts",
+      "Rattle.core.types",
+      "Rattle.global.contracts",
+      "Rattle.global.types"
+    ],
+    "Rattle.alloc.specs.Lemmas.Blocks.allocation_of_one": [
+      "Rattle.alloc.types",
+      "Rattle.core.types",
+      "Rattle.global.types"
+    ],
+    "Rattle.alloc.specs.Lemmas.Buffers.buffered_bounds": [
+      "Rattle.alloc.types",
+      "Rattle.core.types",
+      "Rattle.global.types"
+    ],
+    "Rattle.alloc.specs.Lemmas.Collecting.from_range": [
+      "Rattle.core.contracts"
+    ],
+    "Rattle.alloc.specs.Lemmas.Collecting.from_text": [
+      "Rattle.core.contracts"
+    ],
+    "Rattle.alloc.specs.Lemmas.Global.never_panics": [
+      "Rattle.alloc.types",
+      "Rattle.global.types"
+    ],
+    "Rattle.alloc.specs.Lemmas.Vectors.global_elements": [
+      "Rattle.alloc.types",
+      "Rattle.core.contracts",
+      "Rattle.core.types",
+      "Rattle.global.types"
+    ],
+    "Rattle.alloc.specs.Lemmas.Vectors.global_life": [
+      "Rattle.alloc.types",
+      "Rattle.core.contracts",
+      "Rattle.core.types",
+      "Rattle.global.types"
+    ],
+    "Rattle.core.specs.Lemmas.Objects.Tails.Cells.like_its_field": [
+      "Rattle.core.types"
+    ],
+    "Rattle.core.specs.Lemmas.Objects.Tails.Cells.unit_is_empty": [
+      "Rattle.core.types"
+    ],
+    "Rattle.core.specs.Lemmas.Threads.AtomicSharing.after_loading": [
+      "Rattle.core.types"
+    ],
+    "Rattle.core.specs.Lemmas.Threads.AtomicSharing.after_storing": [
+      "Rattle.core.types"
+    ],
+    "Rattle.core.specs.Lemmas.Threads.AtomicSharing.struct_value": [
+      "Rattle.core.types"
+    ],
+    "Rattle.core.specs.Lemmas.Threads.Cells.no_cause": [
+      "Rattle.core.types"
+    ],
+    "Rattle.core.specs.Lemmas.Threads.FirstValues.is_below_a_second": [
+      "Rattle.core.types"
+    ],
+    "Rattle.core.specs.Lemmas.Unsafe.Memory.Rooms.same_outer": [
+      "Rattle.core.types"
+    ],
+    "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots.blanks_length": [
+      "Rattle.core.types"
+    ],
+    "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots.decoded_full": [
+      "Rattle.core.types"
+    ],
+    "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots.decoded_vacant": [
+      "Rattle.core.types"
+    ],
+    "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots.decoded_values": [
+      "Rattle.core.types"
+    ],
+    "Rattle.core.specs.Lemmas.Unsafe.Memory.Slots.full_by_clause": [
+      "Rattle.core.types"
+    ],
+    "Rattle.os.specs.Lemmas.Lock.Sharing.mutex_is": [
+      "Rattle.core.types",
+      "Rattle.os.types"
+    ]
+  }
 }

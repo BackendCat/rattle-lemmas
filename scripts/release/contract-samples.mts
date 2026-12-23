@@ -22,6 +22,7 @@ const ROUTE = {
 const CONTEXT = {
   moduleParameters: '{l}',
   importFile: 'mod Consumer {l} where\nfrom A {l} use a',
+  notice: 'As written',
 };
 const CARD = {
   name: 'a',

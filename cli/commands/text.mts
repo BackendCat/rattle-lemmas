@@ -48,7 +48,7 @@ export function guideText(guide: Guide): string {
 }
 
 function headline(lemma: SearchResult | Guide): string[] {
-  const { id, kind, statement, examples, renamedFrom } = lemma;
+  const { id, kind, statement, notice, examples, renamedFrom } = lemma;
   const lines = [`${id}   ${kind}, ${availability(lemma)}`];
   if (renamedFrom) {
     lines.unshift(`${renamedFrom} was renamed to ${id}.`);
@@ -56,6 +56,9 @@ function headline(lemma: SearchResult | Guide): string[] {
   // The example of a tactic already contains the statement.
   if (kind !== Kind.TACTIC || examples.length === 0) {
     lines.push(`  ${statement ?? 'See the source for the statement.'}`);
+  }
+  if (notice) {
+    lines.push(`  ${notice}`);
   }
   return lines;
 }

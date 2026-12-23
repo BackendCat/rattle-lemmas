@@ -1,7 +1,8 @@
 /**
  * Finds the public lemmas with section or module parameters whose printed statement AnTT does
- * not accept, and writes them to `data/unprintable.json`. Run it after a change of `UPSTREAM`,
- * before the index is rebuilt.
+ * not accept outside the section, and checks whether they can be imported all the same. Writes
+ * both groups to `data/unprintable.json`, from which the index takes the notice on their cards.
+ * Run it after a change of `UPSTREAM`, before the index is rebuilt.
  *
  * Named modules are checked through public imports. Anonymous sections are checked by aliases
  * appended outside the section in a disposable copy.
@@ -28,19 +29,18 @@ import { join } from 'node:path';
 import type { Upstream } from '../../cli/catalog/card.mts';
 import { CHECKOUT, ROOT, UPSTREAM } from '../../cli/paths.mts';
 import { mountSpecs } from '../../cli/setup/specs.mts';
-import { stripComments } from '../index/declarations.mts';
-import { indexUpstream } from '../index/index-upstream.mts';
+import { indexUpstream, type Unprintable } from '../index/index-upstream.mts';
 import { writeJson } from '../json.mts';
 import { type Report, runReport } from './antt.mts';
-import { auditConsumers, sourceRoot } from './audit-consumers.mts';
-import { appendedAlias } from './consumer-files.mts';
+import { auditConsumers, auditImports, sourceRoot } from './audit-consumers.mts';
+import { sectionAlias } from './consumer-files.mts';
 
 const SPECS = 'Rattle';
 const PROBE = 'signatureProbe';
 
 const parameterized = new Set<Upstream>();
 const inventory = indexUpstream(parameterized);
-const { cards, named, projects } = inventory;
+const { cards, named, projects, sections } = inventory;
 const unavailable = auditConsumers(inventory);
 
 const scratch = mkdtempSync(join(tmpdir(), 'lemma-sections-'));
@@ -58,11 +58,29 @@ try {
   }
 
   const missing = probes.filter((card) => !admitted.has(`${card.module}.${PROBE}${card.line}`));
-  const hidden = [...missing, ...unavailable].map((card) => `${card.module}.${card.name}`).sort();
-  console.log(`${parameterized.size} parameterized signatures, ${hidden.length} unavailable`);
-  writeJson(join(ROOT, 'data/unprintable.json'), { upstream: UPSTREAM, hidden });
+  const unprintable = [...missing, ...unavailable].sort(byName);
+  const refusals = auditImports(inventory, unprintable);
+  const record: Unprintable = {
+    upstream: UPSTREAM,
+    asWritten: unprintable.filter((card) => !refusals.has(card)).map(sourceName),
+    refused: Object.fromEntries([...refusals].map(([card, needs]) => [sourceName(card), needs])),
+  };
+  writeJson(join(ROOT, 'data/unprintable.json'), record);
+  console.log(
+    `${parameterized.size} parameterized signatures, ${record.asWritten.length} shown as written,`,
+    `${refusals.size} without a usable import`,
+  );
 } finally {
   rmSync(scratch, { recursive: true, force: true });
+}
+
+function byName(left: Upstream, right: Upstream): number {
+  return sourceName(left) < sourceName(right) ? -1 : 1;
+}
+
+/** The id of a card before equal ones are told apart. */
+function sourceName({ module, name }: Upstream): string {
+  return `${module}.${name}`;
 }
 
 function copySources(directories: string[]) {
@@ -82,7 +100,8 @@ function copySources(directories: string[]) {
 function appendProbe(card: Upstream) {
   const file = join(scratch, card.path.replace(/^rattle\/library\//, `${SPECS}/src/`));
   const source = readFileSync(file, 'utf8');
-  const text = appendedAlias(card, stripComments(source), `${PROBE}${card.line}`);
+  const name = `${PROBE}${card.line}`;
+  const text = sectionAlias(card.statement, name, card.name, sections.get(card) ?? []);
   // Some pinned sources are symlinks. Replace the scratch entry itself.
   writeFileSync(`${file}.probe`, `${source}\n${text}`);
   renameSync(`${file}.probe`, file);

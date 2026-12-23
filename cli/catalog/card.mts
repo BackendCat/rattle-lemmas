@@ -91,6 +91,9 @@ interface Card extends Signature {
 
   /** The start of a file that imports the lemma from such a module. */
   importFile?: string;
+
+  /** What a reader has to know about the statement or the import. */
+  notice?: string;
 }
 
 /** Where a public declaration can be imported from. */

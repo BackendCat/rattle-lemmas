@@ -19,9 +19,9 @@ import {
   avoidLevelCapture,
   definitions,
   harvest,
-  isParameterisedSection,
   moduleArgs,
   moduleParameters,
+  type Section,
   stripComments,
 } from './declarations.mts';
 
@@ -31,6 +31,9 @@ export interface Inventory {
 
   /** The parameters of the module, for each lemma that can only be imported with them. */
   named: Map<Upstream, string>;
+
+  /** The sections around each lemma whose statement can use notation that they open. */
+  sections: Map<Upstream, Section[]>;
 
   /** The definition behind each public name that differs from it. */
   reexports: Record<string, string>;
@@ -62,32 +65,46 @@ interface ReviewedLicences {
   files: Record<string, string>;
 }
 
-/** Ids of the lemmas that a consumer cannot state, at one revision of Rattle. */
-interface Unprintable {
+/** The public lemmas whose statement a consumer cannot repeat, at one revision of Rattle. */
+export interface Unprintable {
   upstream: string;
-  hidden: string[];
+
+  /** Ids of those that can be imported. */
+  asWritten: string[];
+
+  /** The modules that are missing for the import, by the id of the lemma. */
+  refused: Record<string, string[]>;
 }
 
+const NOTHING_UNPRINTABLE: Unprintable = { upstream: UPSTREAM, asWritten: [], refused: {} };
+
+const AS_WRITTEN =
+  'The statement is shown as written inside its section and may rely on what the section opens.';
+
 /**
- * @param audit - receives every importable lemma with parameters. The lemmas that an earlier
- *   audit found unprintable are then kept as well.
+ * @param audit - receives every importable lemma with parameters. What an earlier audit found
+ *   unprintable is then ignored.
  */
 export function indexUpstream(audit?: Set<Upstream>): Inventory {
   const { files, projects } = readModules();
-  const hidden = audit ? new Set<string>() : readUnprintable();
+  const { asWritten, refused } = audit ? NOTHING_UNPRINTABLE : readUnprintable();
   const { resolve, reexports } = publicImports(files);
   const cards: Upstream[] = [];
   const named = new Map<Upstream, string>();
+  const sectioned = new Map<Upstream, Section[]>();
 
   for (const file of files) {
     const names = definitions(file.source, file.name);
     const modules = importedModules(file.source);
-    for (const { name, statement, line, exported, context } of harvest(file.source)) {
-      const resolved = exported ? resolve(file, name) : undefined;
+    for (const { name, statement, written, line, exported, sections } of harvest(file.source)) {
+      const sourceName = `${file.name}.${name}`;
+      const missing = refused[sourceName];
+      const resolved = exported && !missing ? resolve(file, name) : undefined;
       const parameters = resolved && (file.parameters || resolved.parameters);
+      const isAsWritten = asWritten.includes(sourceName);
       const type = parameters ? avoidLevelCapture(statement, parameters) : statement;
       const card = {
-        id: `${file.name}.${name}`,
+        id: sourceName,
         name,
         area: file.area,
         module: file.name,
@@ -95,7 +112,7 @@ export function indexUpstream(audit?: Set<Upstream>): Inventory {
         ...(file.sourcePath !== file.path && { sourcePath: file.sourcePath }),
         line,
         licence: file.licence,
-        ...signature(type, names),
+        ...signature(isAsWritten ? written : type, names),
         rattle: UPSTREAM,
         checked: false,
         sources: [],
@@ -106,29 +123,40 @@ export function indexUpstream(audit?: Set<Upstream>): Inventory {
         const uses = card.names.map((used) => expandName(used, modules));
         const isExpanded = uses.some((used, index) => used !== card.names[index]);
         const expanded = isExpanded && { uses: [...new Set(uses)].sort() };
-        cards.push({ ...card, kind: Kind.RATTLE_PRIVATE, ...expanded });
+        const notice = missing && { notice: refusal(file.name, missing) };
+        cards.push({ ...card, kind: Kind.RATTLE_PRIVATE, ...expanded, ...notice });
         continue;
       }
 
-      const declaration: Upstream = { ...card, kind: Kind.RATTLE, ...resolved.route };
-      if (parameters || context.some(isParameterisedSection)) {
+      const notice = isAsWritten && { notice: AS_WRITTEN };
+      const declaration: Upstream = { ...card, kind: Kind.RATTLE, ...resolved.route, ...notice };
+      if (parameters || sections.length > 0) {
         audit?.add(declaration);
-        if (hidden.has(card.id)) continue;
         if (parameters) named.set(declaration, parameters);
+        if (sections.some(({ notation }) => notation.length > 0)) {
+          sectioned.set(declaration, sections);
+        }
       }
       cards.push(declaration);
     }
   }
   disambiguate(cards);
-  return { cards, projects, named, reexports };
+  return { cards, projects, named, sections: sectioned, reexports };
 }
 
-function readUnprintable(): Set<string> {
-  const { upstream, hidden } = readJson<Unprintable>(join(ROOT, 'data/unprintable.json'));
-  if (upstream !== UPSTREAM) {
+function readUnprintable(): Unprintable {
+  const unprintable = readJson<Unprintable>(join(ROOT, 'data/unprintable.json'));
+  if (unprintable.upstream !== UPSTREAM) {
     throw new Error('Run scripts/checks/audit-sections.mts for the current pin');
   }
-  return new Set(hidden);
+  return unprintable;
+}
+
+function refusal(module: string, missing: string[]): string {
+  return (
+    `Rattle exports it from ${module}, but a standalone AnTT project cannot import it: ` +
+    `the module needs ${missing.join(', ')}, which a Rattle crate supplies.`
+  );
 }
 
 function readModules() {

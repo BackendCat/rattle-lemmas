@@ -22,7 +22,7 @@ Script names are below `scripts/`. "Pin" is the Rattle revision in `UPSTREAM`.
 
 | Path | What it is | Written by | Edit by hand | Append-only | In the npm package |
 | --- | --- | --- | --- | --- | --- |
-| `index/` | The search index: one `.jsonl` file per area, plus `areas.json`, `counts.json`, `projects.json`, `reexports.json` and `LEMMAS.md` for reading | `index/build-index.mts` | No | No | Yes, without `LEMMAS.md` |
+| `index/` | The search index: one `.jsonl` file per area, plus `areas.json`, `counts.json`, `names.json`, `projects.json`, `reexports.json` and `LEMMAS.md` for reading | `index/build-index.mts` | No | No | Yes, without `LEMMAS.md` |
 | `cards/` | One file per library lemma: statement, module, import, sources | `library/write-cards.mts`, `library/promote.mts` | No, except to move or delete the card of a renamed or removed lemma | No | No |
 | `queue.jsonl` | Families found by the harvest, in order of discovery. A row stays after it is answered | `harvest/collect.mts` | No | Yes, checked by `harvest/check-queue.mts` | No |
 | `queue-proofs.jsonl` | Proof hashes for the oldest queue rows. Newer rows carry their own | Nothing any more | No | Yes, checked by `harvest/check-queue.mts` | No |
@@ -36,7 +36,7 @@ Script names are below `scripts/`. "Pin" is the Rattle revision in `UPSTREAM`.
 | `family-applications.json` | For a family, how to prove its exact statement with the lemma that search offers | A person | Yes | No | No |
 | `replacements.json` | For a private Rattle lemma, a short proof to use instead | A person | Yes | No | No |
 | `holdout.json` | Goals as a second repository states them, to measure the search | A person | Only together with the count in `checks/eval.mts` | No | No |
-| `unprintable.json` | Public Rattle lemmas left out because AnTT rejects their printed statement | `checks/audit-sections.mts` | No | No | No |
+| `unprintable.json` | Public Rattle lemmas whose statement AnTT accepts only inside their section, and those that a standalone project cannot import, with the missing modules. Search prints a notice with both | `checks/audit-sections.mts` | No | No | No |
 | `upstream-licences.json` | Reviewed licences of third-party files in Rattle | A person | Yes, after a change of the pin | No | No |
 | `apache-notices.json` | NOTICE texts of the repositories that proofs were copied from | `library/promote.mts` | Only to add `null` for a revision without a NOTICE | No | No |
 

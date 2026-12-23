@@ -37,7 +37,13 @@ import {
   runReport,
   Verdict,
 } from './antt.mts';
-import { alias, aliasFile, PROBE } from './consumer-files.mts';
+import {
+  aliasFile,
+  importFile,
+  PROBE,
+  type Surroundings,
+  sectionAlias,
+} from './consumer-files.mts';
 import { checkDeclaration, checkShown, type Snippet, snippets } from './installed.mts';
 import { Check, record } from './results.mts';
 
@@ -63,6 +69,24 @@ const PRIVATE_SUPPORT = new Map([
   ['Rattle.core.specs.Lemmas.Numbers.Integers.Bits.highest_place', 'IsHighest'],
   ['Rattle.core.specs.Lemmas.Numbers.Integers.Signed.power_is', 'IsOdd'],
   ['Rattle.core.specs.Traits.Iterator.Drained.drains_take_while', 'items'],
+  ['Rattle.core.specs.Lemmas.Steps.ByHand.asking_only', 'never_panicking'],
+  ['Rattle.core.specs.Lemmas.Unsafe.Allocator.Numbers.all_ones', 'word_of'],
+  ['Rattle.core.specs.Lemmas.Unsafe.Allocator.Numbers.half_of_all_ones', 'word_of'],
+  ['reals.Solver.Order.mul_mono', '𝟘'],
+  ['reals.Solver.Order.mul_mono₂', '𝟘'],
+  ['reals.Solver.Order.≤_of_squares', '𝟘'],
+  ['reals.Solver.Order.abs_nonneg', '𝟘'],
+  ['reals.Solver.Order.abs_of_nonneg', '𝟘'],
+  ['reals.Solver.Order.abs_of_nonpos', '𝟘'],
+  ['reals.Solver.Order.≤-abs', 'abs'],
+  ['reals.Solver.Order.neg-≤-abs', 'abs'],
+  ['reals.Solver.Order.abs-≤', 'abs'],
+  ['reals.Solver.Order.abs-neg', 'abs'],
+  ['reals.Solver.Order.abs-add', 'abs'],
+  ['reals.Solver.Order.abs-square', 'abs'],
+  ['reals.Solver.Order.abs-mul', 'abs'],
+  ['solver.Inverse.value-integer_inverse', 'φ'],
+  ['solver.Inverse.value-natural_inverse', 'ψ'],
 ]);
 
 /**
@@ -84,7 +108,7 @@ export function auditConsumers(inventory: Inventory, families?: Family[]): Upstr
     const files = writeConsumers(directory, probes);
     const { report, status, stderr } = runReport(directory, '--declared', '--no-cache');
     requireClassical(report);
-    checkInPlace(directory, projects, inPlace);
+    checkInPlace(directory, inventory, inPlace);
 
     const broken = brokenModules(report);
     const unavailable = unavailableCards(files, report, broken, projects);
@@ -94,7 +118,7 @@ export function auditConsumers(inventory: Inventory, families?: Family[]): Upstr
     }
 
     if (families && unavailable.length === 0) {
-      const declarations = cards.filter((card) => card.kind === Kind.RATTLE);
+      const declarations = cards.filter((card) => card.kind === Kind.RATTLE && !card.notice);
       const verified = new Set([...inPlace, ...files.values()]);
       record(Check.STATEMENTS, {
         total: declarations.length,
@@ -112,18 +136,70 @@ export function auditConsumers(inventory: Inventory, families?: Family[]): Upstr
   }
 }
 
+/**
+ * Checks the import of each lemma alone. Returns those that a consumer cannot import, each
+ * with the modules that its own dependencies miss.
+ */
+export function auditImports(inventory: Inventory, cards: Upstream[]): Map<Upstream, string[]> {
+  const { named, projects } = inventory;
+  const directory = mkdtempSync(join(tmpdir(), 'lemma-imports-'));
+  try {
+    mountConsumers(directory, projects);
+    const files = writeModules(directory, cards, (card, name) => {
+      const parameters = named.get(card);
+      const text = parameters ? importFile(card, parameters) : (card.imports ?? []).join('\n');
+      return text.replace(/^mod Consumer /m, `mod ${name} `);
+    });
+    const { report } = runReport(directory, '--no-cache');
+    requireClassical(report);
+
+    const broken = brokenModules(report);
+    const refused = [...files].filter(([name]) => broken.has(`Audit.${name}`));
+    return new Map(refused.map(([name, card]) => [card, missingModules(report, `Audit.${name}`)]));
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+}
+
+/** The modules that a module or one of its dependencies imports in vain. */
+function missingModules({ modules }: Report, start: string): string[] {
+  const byName = new Map(modules.map((module) => [module.name, module]));
+  const missing = new Set<string>();
+  const reached = new Set([start]);
+  for (const name of reached) {
+    const module = byName.get(name);
+    for (const { errors } of module?.declaration_reports ?? []) {
+      for (const { import_refused: refused } of errors) {
+        if (refused) missing.add(`${refused.module}.${refused.name}`);
+      }
+    }
+    for (const next of module?.leads_to ?? []) reached.add(next);
+  }
+  if (missing.size === 0) throw new Error(`Review the refused import in ${start}`);
+  return [...missing].sort();
+}
+
 /** The lemmas to check with the parameters of their modules, reviewed families included. */
-function selectProbes({ cards, named }: Inventory, families?: Family[]): Map<Upstream, string> {
-  const probes = new Map(named);
-  const targets = new Map([...named].map(([card, parameters]) => [card.id, { card, parameters }]));
+function selectProbes(
+  { cards, named, sections }: Inventory,
+  families?: Family[],
+): Map<Upstream, Surroundings> {
+  const probes = new Map<Upstream, Surroundings>();
+  const targets = new Map<string, Upstream>();
+  for (const [card, parameters] of named) {
+    if (card.notice) continue;
+    probes.set(card, { parameters, sections: sections.get(card) ?? [] });
+    targets.set(card.id, card);
+  }
   for (const family of families ?? []) {
     if (family.kind !== Kind.RATTLE) continue;
     const target = targets.get(family.declaration);
-    if (target) probes.set({ ...target.card, id: family.id }, target.parameters);
+    if (target) probes.set({ ...target, id: family.id }, probes.get(target)!);
   }
   if (families) {
     for (const card of cards) {
-      if (card.kind === Kind.RATTLE && !named.has(card)) probes.set(card, '');
+      if (card.kind !== Kind.RATTLE || card.notice || named.has(card)) continue;
+      probes.set(card, { parameters: '', sections: sections.get(card) ?? [] });
     }
   }
 
@@ -153,13 +229,24 @@ export function sourceRoot({ name, mounts }: Project): string {
 }
 
 /** Writes one module per lemma, except for those checked in place, and returns them by name. */
-function writeConsumers(directory: string, probes: Map<Upstream, string>): Map<string, Upstream> {
+function writeConsumers(
+  directory: string,
+  probes: Map<Upstream, Surroundings>,
+): Map<string, Upstream> {
+  const cards = [...probes.keys()].filter((card) => !PRIVATE_SUPPORT.has(card.id));
+  return writeModules(directory, cards, (card, name) => aliasFile(card, probes.get(card)!, name));
+}
+
+function writeModules(
+  directory: string,
+  cards: Upstream[],
+  fileOf: (card: Upstream, name: string) => string,
+): Map<string, Upstream> {
   const files = new Map<string, Upstream>();
   mkdirSync(join(directory, 'src'));
-  for (const [card, parameters] of probes) {
-    if (PRIVATE_SUPPORT.has(card.id)) continue;
+  for (const card of cards) {
     const name = `C${files.size}`;
-    writeFileSync(join(directory, 'src', `${name}.antt`), aliasFile(card, parameters, name));
+    writeFileSync(join(directory, 'src', `${name}.antt`), `${fileOf(card, name)}\n`);
     files.set(name, card);
   }
 
@@ -177,14 +264,14 @@ function requireClassical({ trust }: Report) {
 
 // Keep private siblings, parameterized headers and relative references in
 // their original scope. Only write to independent copies in the audit tree.
-function checkInPlace(directory: string, projects: Project[], cards: Upstream[]) {
+function checkInPlace(directory: string, { projects, sections }: Inventory, cards: Upstream[]) {
   const cardsByFile = new Map<string, Upstream[]>();
   for (const card of cards) {
     const file = copiedFile(card, directory, projects);
     cardsByFile.set(file, [...(cardsByFile.get(file) ?? []), card]);
   }
   for (const [file, group] of cardsByFile) {
-    requireAdmitted(file, appendAliases(file, group));
+    requireAdmitted(file, appendAliases(file, group, sections));
   }
 }
 
@@ -216,7 +303,7 @@ function copyProject(project: Project, copy: string) {
 }
 
 /** Returns the names of the aliases. */
-function appendAliases(file: string, cards: Upstream[]): string[] {
+function appendAliases(file: string, cards: Upstream[], sections: Inventory['sections']): string[] {
   const source = readFileSync(file, 'utf8');
   const aliases = cards.map((card, index) => {
     const missing = PRIVATE_SUPPORT.get(card.id);
@@ -225,7 +312,7 @@ function appendAliases(file: string, cards: Upstream[]): string[] {
     if (!isCurrent) throw new Error(`Review private support for ${card.id}`);
 
     console.log(card.id, `\`${missing}\` is not in scope. Checking in a copy of ${card.module}`);
-    return alias(card.statement, `${PROBE}${index}`, card.name);
+    return sectionAlias(card.statement, `${PROBE}${index}`, card.name, sections.get(card) ?? []);
   });
 
   // Replace the entry itself even if a recursive project copy preserved
