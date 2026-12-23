@@ -16,7 +16,7 @@ import {
   sha256,
   signature,
 } from '../../cli/catalog/card.mts';
-import { clean, definitions, type Head, harvest } from '../shared/declarations.mts';
+import { clean, definitions, type Head, readHeads } from '../shared/declarations.mts';
 import { repoKey } from './github.mts';
 import { fileLicence, isPermissive } from './licence.mts';
 import { checkLocations, sourceLocation, witnessKey } from './review.mts';
@@ -193,7 +193,7 @@ export function extract({ body, source }: ParsedFile, location: Omit<Source, 'li
 
   const lines = source.split('\n');
   const candidates: Candidate[] = [];
-  for (const head of harvest(source)) {
+  for (const head of readHeads(source)) {
     const { fingerprint, statement, names: used } = signature(head.statement, names);
     if (!used.every(isShared)) continue;
 

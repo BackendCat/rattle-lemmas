@@ -22,7 +22,7 @@ import { classify, fileLicence, isLicenceFile, isPermissive } from '../harvest/l
 import type { Snapshot } from '../harvest/reviewed-families.mts';
 import { areaOf } from '../index/index-ecosystem.mts';
 import { authorLine } from '../index/registry.mts';
-import { definitions, type Head, harvest, plainName } from '../shared/declarations.mts';
+import { definitions, type Head, plainName, readHeads } from '../shared/declarations.mts';
 
 const OBJECT_ID = /^[a-f0-9]{40}(?:[a-f0-9]{24})?$/;
 const TREE_MODE = '040000';
@@ -171,7 +171,7 @@ export function prepare(
     throw new Error('Cannot verify source or licence');
   }
 
-  const heads = harvest(parsed.source);
+  const heads = readHeads(parsed.source);
   const head = heads.find((candidate) => candidate.line === line);
   // The name goes into an id and an import, so it cannot be an operator.
   if (!head || head.statement !== row.statement || !/^[\p{L}\p{N}_?'!-]+$/u.test(head.name)) {

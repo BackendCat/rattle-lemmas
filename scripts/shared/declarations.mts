@@ -88,7 +88,7 @@ export const levelBinder = /(^|\u2192 )\{([^{}:=]+)\} (?:\u2192 )?/gu;
 
 // Keep line numbers through comment removal and
 // track anonymous modules for their implicit parameters, even inside mutual.
-export function harvest(source: string): Head[] {
+export function readHeads(source: string): Head[] {
   const lines = source
     .split('\n')
     .map((text, index) => ({ line: index + 1, text: text.trim(), indent: text.search(/\S/) }))

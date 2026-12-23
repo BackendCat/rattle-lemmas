@@ -29,7 +29,7 @@ import {
   reviewedId,
   SAME_PARTS,
 } from '../harvest/reviewed-families.mts';
-import { definitions, harvest } from '../shared/declarations.mts';
+import { definitions, readHeads } from '../shared/declarations.mts';
 import { checkAnswers } from './check-answers.mts';
 import { areaOf } from './index-ecosystem.mts';
 
@@ -261,7 +261,7 @@ function replacementCard(id: string, recipe: Recipe, targets: Map<string, Target
 
 export function scratchModule(card: Answer) {
   const text = `${exampleFile(card)}\n`;
-  const heads = harvest(text);
+  const heads = readHeads(text);
   if (heads.length !== 1 || heads[0].statement !== card.statement) {
     throw new Error(`Changed probe for ${card.name}`);
   }

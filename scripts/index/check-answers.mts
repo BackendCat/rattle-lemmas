@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { mountSpecs } from '../../cli/setup/specs.mts';
 import { checkLibrary } from '../shared/antt.mts';
-import { harvest } from '../shared/declarations.mts';
+import { readHeads } from '../shared/declarations.mts';
 
 // One file per goal. No other answer is in scope, even in a batch.
 // Without a library, an answer that imports from this one is refused.
@@ -36,7 +36,7 @@ export function checkAnswers(modules: Map<string, string>, library?: string) {
 
     const declared = checkLibrary(directory);
     for (const [name, text] of modules) {
-      if (!declared[`Scratch.${name}`]?.includes(harvest(text)[0].name)) {
+      if (!declared[`Scratch.${name}`]?.includes(readHeads(text)[0].name)) {
         throw new Error(`Missing checked goal ${name}`);
       }
     }

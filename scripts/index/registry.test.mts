@@ -7,7 +7,7 @@ import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { createQuery } from '../../cli/search/search.mts';
 import { requireAccepted } from '../shared/antt.mts';
-import { harvest, stripComments } from '../shared/declarations.mts';
+import { readHeads, stripComments } from '../shared/declarations.mts';
 import { author, verifyCard } from './registry.mts';
 
 const cards = readAllCards();
@@ -21,7 +21,7 @@ test('private Rattle helpers cite the pinned declaration and its exact signature
   for (const [area, names] of Object.entries(helpers)) {
     const text = readFileSync(join(ROOT, 'src', `${area}.antt`), 'utf8');
     const lines = text.split('\n');
-    const heads = harvest(stripComments(text));
+    const heads = readHeads(stripComments(text));
     for (const name of names) {
       const local = heads.find((head) => head.name === name && !head.exported);
       assert.ok(local, name);

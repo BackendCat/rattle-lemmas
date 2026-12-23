@@ -14,7 +14,7 @@ import { readIndex } from '../../cli/catalog/read-index.mts';
 import { CHECKOUT, ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { createShow, type Guide } from '../../cli/show/show.mts';
 import type { Unprintable } from '../index/index-upstream.mts';
-import { type Head, harvest, stripComments } from '../shared/declarations.mts';
+import { type Head, readHeads, stripComments } from '../shared/declarations.mts';
 import { Check, record } from '../shared/results.mts';
 
 interface PinnedFile {
@@ -130,7 +130,7 @@ function readPinnedFiles(paths: string[]): PinnedFile[] {
       ? review.files[path]
       : /^-- SPDX-License-Identifier: (Apache-2\.0)$/m.exec(text)?.[1];
     assert.ok(licence, `Review licence for ${path}`);
-    const heads = new Map(harvest(stripComments(text)).map((head) => [head.line, head]));
+    const heads = new Map(readHeads(stripComments(text)).map((head) => [head.line, head]));
     return { path, heads, lines: text.split('\n'), licence };
   });
   assert.equal(offset, bytes.length);

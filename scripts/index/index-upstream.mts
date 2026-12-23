@@ -18,9 +18,9 @@ import { CHECKOUT, ROOT, readJson, UPSTREAM, verifyCheckout } from '../../cli/pa
 import {
   avoidLevelCapture,
   definitions,
-  harvest,
   moduleArgs,
   moduleParameters,
+  readHeads,
   type Section,
   stripComments,
 } from '../shared/declarations.mts';
@@ -96,7 +96,7 @@ export function indexUpstream(audit?: Set<Upstream>): Inventory {
   for (const file of files) {
     const names = definitions(file.source, file.name);
     const modules = importedModules(file.source);
-    for (const { name, statement, written, line, exported, sections } of harvest(file.source)) {
+    for (const { name, statement, written, line, exported, sections } of readHeads(file.source)) {
       const sourceName = `${file.name}.${name}`;
       const missing = refused[sourceName];
       const resolved = exported && !missing ? resolve(file, name) : undefined;

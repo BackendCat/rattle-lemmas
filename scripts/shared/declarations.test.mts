@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Kind } from '../../cli/catalog/card.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
-import { harvest, moduleArgs, moduleParameters, stripComments } from './declarations.mts';
+import { moduleArgs, moduleParameters, readHeads, stripComments } from './declarations.mts';
 
 test('extracts multiline signatures and private helpers with source lines', () => {
   const text = [
@@ -17,7 +17,7 @@ test('extracts multiline signatures and private helpers with source lines', () =
     '  pub count : A \u2192 Bool',
     '  count _ = true',
   ].join('\n');
-  const heads = harvest(stripComments(text));
+  const heads = readHeads(stripComments(text));
   assert.deepEqual(
     heads.map((head) => [head.line, head.name, head.exported]),
     [
@@ -29,7 +29,7 @@ test('extracts multiline signatures and private helpers with source lines', () =
 });
 
 test('section-local references receive explicit arguments in consumer scope', () => {
-  const heads = harvest(
+  const heads = readHeads(
     [
       'mod _ {ℓ} {A : Type ℓ} (dec : (x y : A) → Dec (x ≡ y)) where',
       '  abbrev pub idx_of : A → List A → ℕ',
@@ -45,7 +45,7 @@ test('section-local references receive explicit arguments in consumer scope', ()
 });
 
 test('nested sections apply only the parameters of the defining section', () => {
-  const heads = harvest(
+  const heads = readHeads(
     [
       'mod _ (x y : A) where',
       '  pub f : A → A',
@@ -61,7 +61,7 @@ test('nested sections apply only the parameters of the defining section', () => 
 });
 
 test('a section keeps the lines that give notation to its parameters', () => {
-  const [head] = harvest(
+  const [head] = readHeads(
     [
       'mod _ {ℓ} (m : Monoid {ℓ}) (◌⊕◌ : A → A → A) where',
       '  infixl 65 ◌+◌ ◌⊕◌',
@@ -153,7 +153,7 @@ test('module imports distinguish top-level groups from binders in their types', 
 });
 
 test('section records and projected values take arguments before projection', () => {
-  const [head] = harvest(
+  const [head] = readHeads(
     [
       'mod _ (t : T) where',
       '  pub record R (x : A) : Type 0 where',

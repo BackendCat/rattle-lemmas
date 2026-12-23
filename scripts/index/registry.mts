@@ -20,7 +20,7 @@ import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { upstreamSource } from '../../cli/show/output.mts';
 import { isPermissive } from '../harvest/licence.mts';
 import { checkImports, checkLibrary } from '../shared/antt.mts';
-import { definitions, type Head, harvest, stripComments } from '../shared/declarations.mts';
+import { definitions, type Head, readHeads, stripComments } from '../shared/declarations.mts';
 import { Check, record } from '../shared/results.mts';
 
 // Reviewed family numbers for proofs with no upstream declaration.
@@ -76,7 +76,7 @@ export function checkedCards(declarations: Upstream[], families: Family[], cwd =
     const text = readFileSync(join(directory, name), 'utf8');
     const source = stripComments(text);
     const file = { area, module, lines: text.split('\n'), code: source.split('\n') };
-    for (const head of harvest(source)) {
+    for (const head of readHeads(source)) {
       if (!head.exported) continue;
       if (!declared[module]?.includes(head.name)) {
         throw new Error(`Missing declaration for ${module}.${head.name}`);
