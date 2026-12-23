@@ -29,10 +29,12 @@ const UPSTREAM_REPOSITORY = "anthropics/rattle"
 // People who proved the statement by hand in their own projects. Rattle's own
 // declaration is among the sources and does not count.
 export function authorsOf(sources: LemmaSource[]) {
-  const owners = sources
-    .filter(({ repo }) => repo !== UPSTREAM_REPOSITORY)
-    .map(({ repo }) => repo.split("/")[0])
-  return new Set(owners).size
+  const others = sources.filter((source) => !isUpstream(source))
+  return new Set(others.map(ownerOf)).size
+}
+
+export function ownerOf({ repo }: Pick<LemmaSource, "repo">) {
+  return repo.split("/")[0]
 }
 
 export function isUpstream({ repo }: LemmaSource) {

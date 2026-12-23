@@ -9,14 +9,21 @@ import { useProjectsTable } from "./projects-table"
 import type { ProjectRow } from "./projects-table"
 
 const PROJECTS: ProjectSummary[] = [
-  project("ann/lists", { lemmas: numbers(0, 9), stars: 2, licences: ["MIT"] }),
+  project("ann/lists", {
+    lemmas: numbers(0, 9),
+    category: "Databases",
+    stars: 2,
+    licences: ["MIT"],
+  }),
   project("bob/bits", {
     lemmas: numbers(0, 7),
+    category: "Networking",
     stars: 50,
     pushedAt: "2026-12-22T10:00:00Z",
   }),
   project("ann/bytes", {
     lemmas: numbers(7, 12),
+    category: "Networking",
     stars: 3,
     licences: ["MIT", "GPL-3.0"],
   }),
@@ -31,8 +38,9 @@ test("a group counts each lemma once, adds the stars and stands by its counts", 
     ["ann", "bob", "cat"]
   )
   assert.equal(ann.getValue("lemmas"), 12)
-  assert.equal(ann.getValue("importable"), 2)
-  assert.equal(ann.getValue("link-only"), 1)
+  assert.equal(ann.getValue("ready"), 11)
+  assert.equal(ann.getValue("category"), "2 categories")
+  assert.equal(bob.getValue("category"), "Networking")
   assert.equal(ann.getValue("stars"), 5)
   assert.equal(ann.getValue("licence"), "MIT, GPL-3.0")
   assert.equal(ann.subRows.length, 2)
@@ -56,6 +64,9 @@ for (const [query, expected] of [
   ["group=off&sort=repository&lemmas=5", "ann/bytes ann/lists bob/bits"],
   ["group=off&licence=GPL-3.0", "ann/bytes"],
   ["group=off&licence=none", "bob/bits cat/gone"],
+  ["group=off&category=Networking", "bob/bits ann/bytes"],
+  ["group=off&category=none", "cat/gone"],
+  ["group=off&sort=category", "ann/lists bob/bits ann/bytes cat/gone"],
   ["group=off&pushed=1", "bob/bits"],
   ["group=off&repository=ABOUT+BI", "bob/bits"],
 ])
@@ -71,7 +82,11 @@ function rowsOf(query: string) {
   const search = readProjectsSearch(
     Object.fromEntries(new URLSearchParams(query))
   )
-  const list = { projects: PROJECTS, githubReadOn: "2026-12-23" }
+  const list = {
+    projects: PROJECTS,
+    githubReadOn: "2026-12-23",
+    categoriesMadeOn: "2026-12-23",
+  }
   let rows: ProjectRow[] = []
 
   function Table() {
@@ -84,6 +99,7 @@ function rowsOf(query: string) {
 
 interface Facts {
   lemmas: number[]
+  category?: string
   stars?: number
   licences?: string[]
   pushedAt?: string
@@ -95,14 +111,20 @@ function numbers(from: number, to: number) {
 
 function project(
   repo: string,
-  { lemmas, stars, licences = [], pushedAt = "2026-12-20T10:00:00Z" }: Facts
+  {
+    lemmas,
+    category,
+    stars,
+    licences = [],
+    pushedAt = "2026-12-20T10:00:00Z",
+  }: Facts
 ): ProjectSummary {
   return {
     repo,
     licences,
     lemmas,
-    importable: lemmas.filter((number) => number === 1 || number === 8),
-    linkOnly: lemmas.filter((number) => number === 7),
+    ready: lemmas.filter((number) => number !== 7),
+    category,
     github:
       stars === undefined
         ? null

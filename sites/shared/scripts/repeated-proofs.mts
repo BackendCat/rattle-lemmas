@@ -5,13 +5,14 @@ import { createResolver } from "../../../cli/show/resolve.mts"
 import { isUpstream } from "../src/lemma/identity.ts"
 import { sourceUrl } from "../src/lemma/source-url.ts"
 import { isListed, summarize } from "../src/lemma/summary.ts"
-import { LemmaKind, MIN_TOP_AUTHORS } from "../src/lemma/types.ts"
+import { MIN_TOP_AUTHORS } from "../src/lemma/types.ts"
 import type {
   LemmaSource,
   Project,
   ProjectLemma,
   TopLemma,
 } from "../src/lemma/types.ts"
+import { repeatedFacts } from "./repeated-facts.mts"
 
 export function repeatedProofs(records: IndexCard[]) {
   const replacementOf = createReplacements(records)
@@ -21,6 +22,7 @@ export function repeatedProofs(records: IndexCard[]) {
   return {
     top: topLemmas(cards, replacementOf),
     projects: projectsOf(cards, replacementOf),
+    repeated: repeatedFacts(records, replacementOf),
   }
 }
 
@@ -75,7 +77,7 @@ function projectsOf(
   >()
   for (const card of cards) {
     const sources = card.sources.filter((source) => !isUpstream(source))
-    const importable = isImportable(card) || Boolean(replacementOf(card))
+    const ready = Boolean(summarize(replacementOf(card) ?? card).paste)
     for (const [repo, places] of Map.groupBy(
       sources,
       (source) => source.repo
@@ -89,7 +91,7 @@ function projectsOf(
         if (licence) project.licences.add(licence)
       project.lemmas.push({
         ...summarize(card),
-        importable,
+        ready,
         places: places.map(placeOf),
       })
     }
@@ -107,10 +109,6 @@ function projectsOf(
         other.lemmas.length - one.lemmas.length ||
         one.repo.localeCompare(other.repo, "en")
     )
-}
-
-function isImportable({ kind }: IndexCard) {
-  return kind === LemmaKind.RATTLE || kind === LemmaKind.LIBRARY
 }
 
 function placeOf({ repo, commit, path, line, licence }: LemmaSource) {

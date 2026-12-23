@@ -10,6 +10,7 @@ export type {
   Project,
   ProjectList,
   ProjectSummary,
+  RepeatedFacts,
   SearchResult,
   TopLemma,
 } from "./types.ts"

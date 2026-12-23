@@ -21,9 +21,9 @@ import { ColumnFilter } from "./column-filter"
 
 const WIDTH: Record<ProjectColumn, string> = {
   [ProjectColumn.REPOSITORY]: "",
+  [ProjectColumn.CATEGORY]: "w-56",
   [ProjectColumn.LEMMAS]: "w-24",
-  [ProjectColumn.IMPORTABLE]: "w-30",
-  [ProjectColumn.LINK_ONLY]: "w-26",
+  [ProjectColumn.READY]: "w-24",
   [ProjectColumn.LICENCE]: "w-42",
   [ProjectColumn.STARS]: "w-24",
   [ProjectColumn.PUSHED]: "w-38",

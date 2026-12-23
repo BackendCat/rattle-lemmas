@@ -7,12 +7,12 @@ import { FilterField } from "@/shared/ui/filter-field"
 import {
   AT_LEAST,
   COLUMN_COPY,
-  NO_LICENCE,
+  NONE,
   PUSHED_WITHIN_DAYS,
   ProjectColumn,
 } from "../config/columns"
 import type { ProjectsSearch } from "../lib/projects-search"
-import { licencesOf } from "../lib/projects-table"
+import { categoriesOf, licencesOf } from "../lib/projects-table"
 
 const ANY: ChoiceOption = { value: "", label: "Any" }
 
@@ -59,10 +59,15 @@ function optionsOf(
   projects: ProjectSummary[]
 ): ChoiceOption[] {
   switch (column) {
+    case ProjectColumn.CATEGORY:
+      return [
+        ...categoriesOf(projects).map((name) => ({ value: name, label: name })),
+        { value: NONE, label: "Not listed" },
+      ]
     case ProjectColumn.LICENCE:
       return [
         ...licencesOf(projects).map((name) => ({ value: name, label: name })),
-        { value: NO_LICENCE, label: "None found" },
+        { value: NONE, label: "None found" },
       ]
     case ProjectColumn.PUSHED:
       return PUSHED_WITHIN_DAYS.map((days) => ({

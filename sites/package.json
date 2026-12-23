@@ -9,6 +9,7 @@
   "scripts": {
     "data": "tsx shared/scripts/build-data.mts",
     "snapshot": "pnpm data && tsx shared/scripts/github-snapshot.mts",
+    "snapshot:categories": "pnpm data && tsx shared/scripts/rattle-index-snapshot.mts",
     "build:main": "pnpm --filter ./main build",
     "build:classic": "pnpm --filter ./classic build",
     "join": "tsx shared/scripts/join.mts",

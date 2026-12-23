@@ -1,5 +1,6 @@
 import type { Guide, Release } from "../package.ts"
 import type { GithubFacts } from "./github.ts"
+import type { RattleIndexEntry } from "./rattle-index.ts"
 import type { Topic } from "./topic.ts"
 
 // Wire values of the package; they flow through unchanged.
@@ -67,10 +68,10 @@ export interface ProjectSummary {
   // Lemmas with a proof there, by their number in the whole list, so that a
   // group of projects can count each one once.
   lemmas: number[]
-  // Those that Rattle or this library has to import.
-  importable: number[]
-  // Those that can only be read in a project.
-  linkOnly: number[]
+  // Those to import from Rattle or this library, or to paste.
+  ready: number[]
+  // Absent when Rattle Index does not list it.
+  category?: string
   // Null when GitHub does not have it any more, absent when the snapshot was
   // taken before the project was listed.
   github?: GithubFacts | null
@@ -79,12 +80,14 @@ export interface ProjectSummary {
 export interface ProjectList {
   // The day the facts from GitHub were read, as YYYY-MM-DD.
   githubReadOn: string
+  // The day Rattle Index made its data.
+  categoriesMadeOn: string
   projects: ProjectSummary[]
 }
 
 export interface ProjectLemma extends LemmaSummary {
-  // Rattle or this library has it, or another lemma in its place, to import.
-  importable: boolean
+  // It, or another lemma in its place, can be imported or pasted.
+  ready: boolean
   places: LemmaSource[]
 }
 
@@ -92,6 +95,20 @@ export interface Project {
   repo: string
   licences: string[]
   lemmas: ProjectLemma[]
+  rattleIndex?: RattleIndexEntry
+}
+
+// What people proved although it was proved already.
+export interface RepeatedFacts {
+  // Proofs of a fact that Rattle or another author has too: an author counts
+  // once for a fact, and the first author of a fact that Rattle lacks does not.
+  proofs: number
+  // Facts that two or more authors proved.
+  facts: number
+  // Those that can be imported or pasted now.
+  answered: number
+  // Authors with a proof of any of the facts.
+  authors: number
 }
 
 export interface Manifest extends Release {
@@ -105,6 +122,7 @@ export interface Manifest extends Release {
   projects: number
   // Those that GitHub does not show any more.
   goneProjects: string[]
+  repeated: RepeatedFacts
   scan: { through: string; repositoriesSeen: number; pending: number }
   // Bytes as downloaded: the search index is compressed, the listings are not.
   indexBytes: number

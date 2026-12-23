@@ -1,8 +1,8 @@
 export const ProjectColumn = {
   REPOSITORY: "repository",
+  CATEGORY: "category",
   LEMMAS: "lemmas",
-  IMPORTABLE: "importable",
-  LINK_ONLY: "link-only",
+  READY: "ready",
   LICENCE: "licence",
   STARS: "stars",
   PUSHED: "pushed",
@@ -29,19 +29,19 @@ export const COLUMN_COPY: Record<ProjectColumn, ColumnCopy> = {
     meaning: "Owner, name and description on GitHub",
     isFigure: false,
   },
+  [ProjectColumn.CATEGORY]: {
+    label: "Category",
+    meaning: "What it is for, as Rattle Index sorts it",
+    isFigure: false,
+  },
   [ProjectColumn.LEMMAS]: {
     label: "Lemmas",
     meaning: `Lemmas of this index that have a proof there. ${ONCE}`,
     isFigure: true,
   },
-  [ProjectColumn.IMPORTABLE]: {
-    label: "Importable",
-    meaning: `How many of them you can import from Rattle or this library. ${ONCE}`,
-    isFigure: true,
-  },
-  [ProjectColumn.LINK_ONLY]: {
-    label: "Link only",
-    meaning: `How many of them you can only read in a project. ${ONCE}`,
+  [ProjectColumn.READY]: {
+    label: "Ready",
+    meaning: `How many of them you can import from Rattle or this library, or paste. The rest you can only read in a project. ${ONCE}`,
     isFigure: true,
   },
   [ProjectColumn.LICENCE]: {
@@ -64,12 +64,12 @@ export const COLUMN_COPY: Record<ProjectColumn, ColumnCopy> = {
 // Filters by the least number to show.
 export const AT_LEAST: Partial<Record<ProjectColumn, number[]>> = {
   [ProjectColumn.LEMMAS]: [2, 5, 10, 20],
-  [ProjectColumn.IMPORTABLE]: [1, 5, 10],
-  [ProjectColumn.LINK_ONLY]: [1, 3, 5],
+  [ProjectColumn.READY]: [1, 5, 10],
   [ProjectColumn.STARS]: [1, 10, 50],
 }
 
 // Filters by the age of the last push, counted from the day GitHub was read.
 export const PUSHED_WITHIN_DAYS = [1, 3, 7, 30]
 
-export const NO_LICENCE = "none"
+// Stands in a filter for a missing value.
+export const NONE = "none"

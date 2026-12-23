@@ -1,3 +1,4 @@
+import { RATTLE_INDEX_URL } from "@site/shared/config"
 import type { ProjectList } from "@site/shared/lemma"
 import { Link } from "@tanstack/react-router"
 import { RotateCcwIcon, UsersIcon } from "lucide-react"
@@ -111,6 +112,17 @@ export function ProjectsPage({ list, search, onSearch }: ProjectsPageProps) {
         <time dateTime={list.githubReadOn}>{formatDay(list.githubReadOn)}</time>
         . An author's count has each lemma once, however many of the
         repositories prove it.
+      </p>
+      <p className="px-1 pt-1.5 text-[14.5px] text-muted-foreground">
+        Categories from{" "}
+        <a href={RATTLE_INDEX_URL} className="prose-link">
+          Rattle Index
+        </a>
+        , CC0, as of{" "}
+        <time dateTime={list.categoriesMadeOn}>
+          {formatDay(list.categoriesMadeOn)}
+        </time>
+        .
       </p>
     </>
   )

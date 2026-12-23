@@ -133,21 +133,21 @@ export function AuthorRow({ row, total, open, onToggle }: AuthorRowProps) {
 
 // The same figures for a repository and, taken together, for an author.
 function Figures({ row }: { row: ProjectRow }) {
+  const category = row.getValue<string | undefined>(ProjectColumn.CATEGORY)
   const licence = row.getValue<string | undefined>(ProjectColumn.LICENCE)
   const stars = row.getValue<number | undefined>(ProjectColumn.STARS)
   const gone = isGone(row)
   const pushedAt = row.getValue<string | undefined>(ProjectColumn.PUSHED)
   return (
     <>
+      <td role="cell" className={cn(CELL, !category && "max-lg:hidden")}>
+        {category}
+      </td>
       <Figure
         value={row.getValue(ProjectColumn.LEMMAS)}
         unit={row.getValue(ProjectColumn.LEMMAS) === 1 ? "lemma" : "lemmas"}
       />
-      <Figure
-        value={row.getValue(ProjectColumn.IMPORTABLE)}
-        unit="importable"
-      />
-      <Figure value={row.getValue(ProjectColumn.LINK_ONLY)} unit="link only" />
+      <Figure value={row.getValue(ProjectColumn.READY)} unit="ready" />
       <td role="cell" className={CELL}>
         {licence ? (
           <span className="lg:whitespace-pre-line">

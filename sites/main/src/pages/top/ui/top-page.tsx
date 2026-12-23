@@ -1,6 +1,6 @@
 import { TEST_ID } from "@site/shared/config"
 import { MIN_TOP_AUTHORS, lemmaSlug } from "@site/shared/lemma"
-import type { TopLemma } from "@site/shared/lemma"
+import type { RepeatedFacts, TopLemma } from "@site/shared/lemma"
 import { Link } from "@tanstack/react-router"
 
 import {
@@ -13,11 +13,15 @@ import { SECTIONS } from "@/shared/config/sections"
 import { PageHeading } from "@/shared/ui/page-heading"
 import { PageTile } from "@/shared/ui/page-tile"
 
+import { answerOf } from "../lib/answer-of"
+import { RepeatedStrip } from "./repeated-strip"
+
 interface TopPageProps {
   lemmas: TopLemma[]
+  repeated: RepeatedFacts
 }
 
-export function TopPage({ lemmas }: TopPageProps) {
+export function TopPage({ lemmas, repeated }: TopPageProps) {
   return (
     <>
       <PageHeading
@@ -28,11 +32,15 @@ export function TopPage({ lemmas }: TopPageProps) {
         how many GitHub accounts have a proof of their own: an account counts
         once, and some may have copied from each other.
       </PageHeading>
+      <RepeatedStrip repeated={repeated} />
       <ol className="flex flex-col gap-2.5">
         {lemmas.map((lemma) => (
           <li key={lemma.id} data-testid={TEST_ID.TOP_ROW}>
-            <LemmaRow lemma={lemma} lead={<Count lemma={lemma} />}>
+            <LemmaRow lemma={lemma} lead={<Lead lemma={lemma} />}>
               <div className="flex flex-col gap-2 pt-2">
+                <p className="text-[14.5px] font-semibold first-letter:uppercase sm:hidden">
+                  {answerOf(lemma)}
+                </p>
                 <Use lemma={lemma} />
               </div>
             </LemmaRow>
@@ -47,6 +55,19 @@ export function TopPage({ lemmas }: TopPageProps) {
         , in the same order.
       </p>
     </>
+  )
+}
+
+// The narrow column of a phone has no room for the words, so there they stand
+// above the answer.
+function Lead({ lemma }: { lemma: TopLemma }) {
+  return (
+    <div className="flex flex-col items-center gap-2.5 sm:w-28">
+      <Count lemma={lemma} />
+      <p className="text-center text-[13px] leading-tight text-balance text-soft-foreground max-sm:hidden">
+        {answerOf(lemma)}
+      </p>
+    </div>
   )
 }
 

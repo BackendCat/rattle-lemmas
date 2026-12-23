@@ -48,6 +48,12 @@ jobs:
         timeout-minutes: 3
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - name: Refresh the categories of the projects from Rattle Index
+        working-directory: sites
+        run: pnpm snapshot:categories
+        # Without an answer the committed categories are built.
+        continue-on-error: true
+        timeout-minutes: 3
       - name: Build both sites into one folder
         working-directory: sites
         run: pnpm build

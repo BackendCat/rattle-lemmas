@@ -69,6 +69,11 @@ refresh the snapshot by hand:
 GITHUB_TOKEN=$(gh auth token) pnpm snapshot
 ```
 
+`shared/snapshots/rattle-index.json` has the category of each project in
+[Rattle Index](https://safdafang.github.io/rattle-index/) (data CC0) and the
+address of its page there. It is kept and refreshed the same way, by hand with
+`pnpm snapshot:categories`, which needs no token.
+
 The worker runs the package's ranking from `cli/search/reply.mts` unchanged. Only
 `shared/src/package.ts` imports from the package.
 

@@ -18,9 +18,11 @@ import { readIndex } from "../../../cli/catalog/read-index.mts"
 import { RELEASE } from "../../../cli/paths.mts"
 import { slug, writeSite } from "../../../scripts/release/site.mts"
 import type { GithubSnapshot } from "../src/lemma/github.ts"
-import { KIND_ORDER, LemmaKind } from "../src/lemma/types.ts"
+import type { RattleIndexSnapshot } from "../src/lemma/rattle-index.ts"
+import { KIND_ORDER } from "../src/lemma/types.ts"
 import type {
   KindModules,
+  LemmaKind,
   LemmaSummary,
   Manifest,
   ModuleList,
@@ -32,7 +34,12 @@ import { isListed, summarize } from "../src/lemma/summary.ts"
 import { INDEX_PATH } from "../src/search/index-file.ts"
 import type { IndexHeader } from "../src/search/index-file.ts"
 import { llmsText } from "./llms-text.mts"
-import { DATA, GITHUB_SNAPSHOT, REPOSITORY } from "./paths.mts"
+import {
+  DATA,
+  GITHUB_SNAPSHOT,
+  RATTLE_INDEX_SNAPSHOT,
+  REPOSITORY,
+} from "./paths.mts"
 import { repeatedProofs } from "./repeated-proofs.mts"
 import { sitemap } from "./sitemap.mts"
 
@@ -48,12 +55,18 @@ writeIndex(cards)
 const lemmas = cards.filter(isListed).map(summarize)
 const browse = KIND_ORDER.map((kind) => writeModules(kind, lemmas))
 write("data/browse.json", browse)
-const { top, projects } = repeatedProofs(cards)
+const { top, projects, repeated } = repeatedProofs(cards)
 const github = readGithub(projects)
+const rattleIndex = JSON.parse(
+  readFileSync(RATTLE_INDEX_SNAPSHOT, "utf8")
+) as RattleIndexSnapshot
 write("data/top.json", top)
 write("data/projects.json", listProjects(projects))
 for (const project of projects)
-  write(`data/projects/${project.repo}.json`, project)
+  write(`data/projects/${project.repo}.json`, {
+    ...project,
+    rattleIndex: rattleIndex.repositories[project.repo],
+  } satisfies Project)
 const manifest = buildManifest(cards, lemmas)
 write("data/manifest.json", manifest)
 writeFileSync(join(DATA, "llms.txt"), llmsText(manifest))
@@ -126,14 +139,13 @@ function listProjects(all: Project[]): ProjectList {
   }
   return {
     githubReadOn: github.takenOn,
+    categoriesMadeOn: rattleIndex.madeOn,
     projects: all.map(({ repo, licences, lemmas: proved }) => ({
       repo,
       licences,
       lemmas: proved.map(numberOf),
-      importable: proved.filter(({ importable }) => importable).map(numberOf),
-      linkOnly: proved
-        .filter(({ kind }) => kind === LemmaKind.LINK_ONLY)
-        .map(numberOf),
+      ready: proved.filter(({ ready }) => ready).map(numberOf),
+      category: rattleIndex.repositories[repo]?.category,
       github: github.repositories[repo],
     })),
   }
@@ -164,6 +176,7 @@ function buildManifest(records: IndexCard[], all: LemmaSummary[]): Manifest {
     goneProjects: projects
       .filter(({ repo }) => github.repositories[repo] === null)
       .map(({ repo }) => repo),
+    repeated,
     scan: {
       through: scan.through,
       repositoriesSeen: scan.repositoriesSeen,

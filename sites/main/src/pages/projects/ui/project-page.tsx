@@ -18,7 +18,7 @@ interface ProjectPageProps {
 }
 
 export function ProjectPage({ project, gone }: ProjectPageProps) {
-  const { repo, licences, lemmas } = project
+  const { repo, licences, lemmas, rattleIndex } = project
   return (
     <>
       <PageHeading
@@ -43,6 +43,14 @@ export function ProjectPage({ project, gone }: ProjectPageProps) {
             Open on GitHub
           </a>
         )}
+        {rattleIndex ? (
+          <p className="pt-3 text-[14.5px] text-muted-foreground">
+            <a href={rattleIndex.page} className="prose-link">
+              On Rattle Index
+            </a>{" "}
+            under {rattleIndex.category}
+          </p>
+        ) : null}
       </PageHeading>
       <ul className="flex flex-col gap-2.5">
         {lemmas.map(({ places, ...lemma }) => (

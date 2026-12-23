@@ -15,7 +15,7 @@ import {
 import type { Row } from "@tanstack/react-table"
 import { useMemo } from "react"
 
-import { NO_LICENCE, ProjectColumn } from "../config/columns"
+import { NONE, ProjectColumn } from "../config/columns"
 import { filtersOf, isGrouped, readSort } from "./projects-search"
 import type { ProjectsSearch } from "./projects-search"
 
@@ -44,11 +44,14 @@ const features = tableFeatures({
     distinctLemmas: constructAggregationFn({
       aggregate: ({ rows }: Group) => distinct(rows, "lemmas"),
     }),
-    distinctImportable: constructAggregationFn({
-      aggregate: ({ rows }: Group) => distinct(rows, "importable"),
+    distinctReady: constructAggregationFn({
+      aggregate: ({ rows }: Group) => distinct(rows, "ready"),
     }),
-    distinctLinkOnly: constructAggregationFn({
-      aggregate: ({ rows }: Group) => distinct(rows, "linkOnly"),
+    categories: constructAggregationFn({
+      aggregate: ({ rows }: Group) => {
+        const all = categoriesOf(rows.map(({ original }) => original))
+        return all.length > 1 ? `${all.length} categories` : all.at(0)
+      },
     }),
     licences: constructAggregationFn({
       aggregate: ({ rows }: Group) => {
@@ -99,27 +102,30 @@ function columnsOf(githubReadOn: string) {
       filterFn: ({ original }, _, text: string) => mentions(original, text),
       aggregationFn: "owner",
     }),
+    helper.accessor("category", {
+      id: ProjectColumn.CATEGORY,
+      sortFn: byText,
+      sortUndefined: "last",
+      filterFn: ({ original }, _, category: string) =>
+        (original.category ?? NONE) === category,
+      aggregationFn: "categories",
+    }),
     helper.accessor(({ lemmas }) => lemmas.length, {
       id: ProjectColumn.LEMMAS,
       ...FIGURE,
       aggregationFn: "distinctLemmas",
     }),
-    helper.accessor(({ importable }) => importable.length, {
-      id: ProjectColumn.IMPORTABLE,
+    helper.accessor(({ ready }) => ready.length, {
+      id: ProjectColumn.READY,
       ...FIGURE,
-      aggregationFn: "distinctImportable",
-    }),
-    helper.accessor(({ linkOnly }) => linkOnly.length, {
-      id: ProjectColumn.LINK_ONLY,
-      ...FIGURE,
-      aggregationFn: "distinctLinkOnly",
+      aggregationFn: "distinctReady",
     }),
     helper.accessor(({ licences }) => licenceText(licences), {
       id: ProjectColumn.LICENCE,
       sortFn: byText,
       sortUndefined: "last",
       filterFn: ({ original: { licences } }, _, licence: string) =>
-        licence === NO_LICENCE ? !licences.length : licences.includes(licence),
+        licence === NONE ? !licences.length : licences.includes(licence),
       aggregationFn: "licences",
     }),
     helper.accessor(({ github }) => github?.stars, {
@@ -158,6 +164,11 @@ export function licencesOf(projects: ProjectSummary[]) {
   return [...new Set(projects.flatMap(({ licences }) => licences))].sort()
 }
 
+// Every category in the list, for the choice of one.
+export function categoriesOf(projects: ProjectSummary[]) {
+  return [...new Set(projects.flatMap(({ category }) => category ?? []))].sort()
+}
+
 function byNumber(one: ProjectRow, other: ProjectRow, column: string) {
   return one.getValue<number>(column) - other.getValue<number>(column)
 }
@@ -177,10 +188,7 @@ function mentions({ repo, github }: ProjectSummary, text: string) {
   return `${repo} ${github?.description ?? ""}`.toLowerCase().includes(needle)
 }
 
-function distinct(
-  rows: Group["rows"],
-  column: "lemmas" | "importable" | "linkOnly"
-) {
+function distinct(rows: Group["rows"], column: "lemmas" | "ready") {
   return new Set(rows.flatMap(({ original }) => original[column])).size
 }
 
