@@ -243,8 +243,8 @@ from app.Slice use drop_take_swap
 Run `antt check src`.
 
 The same approach works for `Elem`, `Lookup` and `Powers`. These modules need no
-package mount or setup. For `Bits`, `Decimal`, `Endian`, `List` and `Nat` use
-the full library with its bundled core definitions.
+package mount or setup. For `Bits`, `Endian`, `List` and `Nat` use the
+full library with its bundled core definitions.
 
 Keep the credits, [notice](../NOTICE), [Apache licence](Apache-2.0.txt) and
 applicable [MIT notices](MIT-notices.txt).

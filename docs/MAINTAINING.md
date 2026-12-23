@@ -26,11 +26,10 @@ and defines the words used here.
 proof checks. Use a clean checkout with symlinks intact.
 
 If you have one already, set `RATTLE_UPSTREAM` to its absolute path in your
-shell. Otherwise, with Git supporting `clone --revision`, run
+shell. Otherwise run
 
 ```sh
-mkdir -p .cache
-git clone --depth 1 --revision "$(cat UPSTREAM)" --no-tags https://github.com/anthropics/rattle.git .cache/rattle
+git init -q .cache/rattle && git -C .cache/rattle fetch --depth 1 --no-tags https://github.com/anthropics/rattle.git "$(cat UPSTREAM)" && git -C .cache/rattle checkout -q FETCH_HEAD
 ```
 
 To build the checker on x86-64 Linux, install rustup and a C toolchain. Run
