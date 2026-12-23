@@ -17,7 +17,10 @@ import { RATTLE_URL } from '../../cli/catalog/card.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { CHECKOUT, ROOT, readJson, UPSTREAM, verifyCheckout } from '../../cli/paths.mts';
 import { createSearch, installedPlanner } from '../../cli/search/search.mts';
+import { harvestSummary } from '../harvest/numbers.mts';
+import { buildIndex } from '../index/build-index.mts';
 import { checkAliases, checkNames } from '../index/compiler.mts';
+import { checkPublic } from './public.mts';
 
 const REGENERATE = 'Run npm run regenerate';
 
@@ -45,13 +48,10 @@ const cards = readIndex();
 const plan = installedPlanner(cards);
 const search = createSearch(cards);
 const aliases = readJson<Record<string, string>>(join(ROOT, 'data/index/reexports.json'));
-// These modules read the checkout and rebuild the index when they load,
-// so they cannot be imported before the checkout is there.
-const { bindings } = await import('../index/build-index.mts');
+const bindings = buildIndex();
 checkAliases(bindings, aliases);
 checkNames(bindings, (name) => search(plan(name)));
 
-const { checkPublic } = await import('./public.mts');
 checkPublic();
 run(process.execPath, [
   '--import',
@@ -62,9 +62,8 @@ run(process.execPath, [
   'scripts/checks/sources.check.mts',
 ]);
 
-const { summary } = await import('../harvest/numbers.mts');
 const published = readJson(join(ROOT, 'data/harvest-summary.json'));
-assert.deepEqual(summary, published, `Stale data/harvest-summary.json. ${REGENERATE}`);
+assert.deepEqual(harvestSummary(), published, `Stale data/harvest-summary.json. ${REGENERATE}`);
 
 const areas = Object.keys(readJson<object>(join(ROOT, 'data/index/areas.json')));
 const expected = new Set([

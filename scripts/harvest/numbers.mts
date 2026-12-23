@@ -4,7 +4,7 @@
  *
  * Prints the summary. `--refresh` takes the scan from `.cache/harvest-result.json`, if there
  * is one, and writes `data/harvest-summary.json`. Exits with 1 when something does not
- * reconcile. Importing this file runs the same checks and gives the summary to CI.
+ * reconcile.
  *
  * @example
  * npx tsx scripts/harvest/numbers.mts --refresh
@@ -13,7 +13,7 @@
 
 import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { declarationOf, isFamily, Kind } from '../../cli/catalog/card.mts';
+import { declarationOf, isFamily, Kind, type Lemma } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ROOT, readJson } from '../../cli/paths.mts';
 import { FamilyStatus, type Queued } from './candidates.mts';
@@ -27,7 +27,7 @@ import {
   readWitnesses,
   reviewedAnswers,
 } from './review.mts';
-import { readPromoted, readSnapshot, reviewedId } from './reviewed-families.mts';
+import { readPromoted, readSnapshot, reviewedId, type Snapshot } from './reviewed-families.mts';
 import { HARVEST_RESULT_PATH, type HarvestResult } from './state.mts';
 
 export interface HarvestSummary {
@@ -40,67 +40,88 @@ export interface HarvestSummary {
   registry: { applications: number; promotions: number; direct: number };
 }
 
-const summaryPath = join(ROOT, 'data/harvest-summary.json');
-const refresh = process.argv.includes('--refresh');
+/** What the counts are checked against. */
+interface Reviewed {
+  cards: Lemma[];
 
-const baseline = readBaseline();
-const queue = readQueue();
-const cards = readAllCards();
-const answers = reviewedAnswers();
-const promotions = readPromoted();
+  /** Fingerprints reviewed before the queue existed. */
+  baseline: string[];
+}
 
-const { outcomes, families } = countOutcomes(queue, answers, promotions);
-const upstream = { applications: 0, public: 0, hidden: 0 };
-const registry = { applications: 0, promotions: 0, direct: 0 };
-for (const family of families) {
-  if (family.kind === ReviewKind.ANSWER) {
-    countAnswer(family.status);
-  } else {
-    countDeclaration(family);
+type Tally = Pick<HarvestSummary, 'upstream' | 'registry'>;
+
+const SUMMARY_PATH = join(ROOT, 'data/harvest-summary.json');
+
+if (import.meta.main) {
+  const refresh = process.argv.includes('--refresh');
+  const json = JSON.stringify(harvestSummary(refresh), null, 2);
+  if (refresh) writeFileSync(SUMMARY_PATH, `${json}\n`);
+  console.log(json);
+}
+
+/** @param refresh - takes the scan of the last harvest instead of the recorded one. */
+export function harvestSummary(refresh = false): HarvestSummary {
+  const queue = readQueue();
+  const answers = reviewedAnswers();
+  const promotions = readPromoted();
+  const reviewed = { cards: readAllCards(), baseline: readBaseline() };
+
+  const { outcomes, families } = countOutcomes(queue, answers, promotions);
+  const upstream = { applications: 0, public: 0, hidden: 0 };
+  const registry = { applications: 0, promotions: 0, direct: 0 };
+  for (const family of families) {
+    if (family.kind === ReviewKind.ANSWER) {
+      countAnswer({ upstream, registry }, family.status);
+    } else {
+      countDeclaration({ upstream, registry }, family, reviewed);
+    }
   }
-}
-if (
-  answers.length !== outcomes.tactic + upstream.applications + registry.applications ||
-  registry.promotions !== promotions.length
-) {
-  throw new Error('Missing reviewed rows');
+  if (
+    answers.length !== outcomes.tactic + upstream.applications + registry.applications ||
+    registry.promotions !== promotions.length
+  ) {
+    throw new Error('Missing reviewed rows');
+  }
+
+  const scan = readScan(refresh);
+  const retired = checkedRetirements(queue, promotions);
+  const counted = Object.values(outcomes).reduce((total, count) => total + count);
+  if (
+    counted !== queue.length ||
+    outcomes.upstream !== upstream.applications + upstream.public + upstream.hidden ||
+    outcomes.registry !== registry.applications + registry.promotions + registry.direct
+  ) {
+    throw new Error('Harvest counts do not reconcile');
+  }
+
+  return {
+    scan,
+    retired,
+    originalFamilies: readSnapshot().length,
+    families: queue.length,
+    outcomes,
+    upstream,
+    registry,
+  };
 }
 
-const scan = readScan();
-const retired = checkedRetirements();
-const counted = Object.values(outcomes).reduce((total, count) => total + count);
-if (
-  counted !== queue.length ||
-  outcomes.upstream !== upstream.applications + upstream.public + upstream.hidden ||
-  outcomes.registry !== registry.applications + registry.promotions + registry.direct
-) {
-  throw new Error('Harvest counts do not reconcile');
-}
-
-export const summary: HarvestSummary = {
-  scan,
-  retired,
-  originalFamilies: readSnapshot().length,
-  families: queue.length,
-  outcomes,
-  upstream,
-  registry,
-};
-const json = JSON.stringify(summary, null, 2);
-if (refresh) writeFileSync(summaryPath, `${json}\n`);
-console.log(json);
-
-function countAnswer(status: FamilyStatus) {
+function countAnswer({ upstream, registry }: Tally, status: FamilyStatus) {
   if (status === FamilyStatus.UPSTREAM) upstream.applications++;
   if (status === FamilyStatus.REGISTRY) registry.applications++;
 }
 
-function countDeclaration({ row, status, kind }: ReviewedFamily) {
+function countDeclaration(
+  { upstream, registry }: Tally,
+  { row, status, kind }: ReviewedFamily,
+  reviewed: Reviewed,
+) {
   const { fingerprint } = row;
-  const declared = cards.filter((card) => card.fingerprint === fingerprint && !isFamily(card));
+  const declared = reviewed.cards.filter(
+    (card) => card.fingerprint === fingerprint && !isFamily(card),
+  );
   switch (status) {
     case FamilyStatus.KNOWN:
-      checkKnown(row);
+      checkKnown(row, reviewed);
       return;
     case FamilyStatus.UPSTREAM:
       if (declared.some((card) => card.kind === Kind.RATTLE)) {
@@ -132,7 +153,7 @@ function countDeclaration({ row, status, kind }: ReviewedFamily) {
   }
 }
 
-function checkKnown({ fingerprint, family, target }: Queued) {
+function checkKnown({ fingerprint, family, target }: Queued, { cards, baseline }: Reviewed) {
   const link = cards.filter(isFamily).find((card) => card.fingerprint === fingerprint);
   const declaration = link && declarationOf(link);
   const recordedTarget = target && link?.library ? reviewedId(target) : target;
@@ -145,12 +166,12 @@ function checkKnown({ fingerprint, family, target }: Queued) {
   }
 }
 
-function readScan(): HarvestResult {
+function readScan(refresh: boolean): HarvestResult {
   if (refresh && existsSync(HARVEST_RESULT_PATH)) return readJson(HARVEST_RESULT_PATH);
-  return readJson<HarvestSummary>(summaryPath).scan;
+  return readJson<HarvestSummary>(SUMMARY_PATH).scan;
 }
 
-function checkedRetirements() {
+function checkedRetirements(queue: Queued[], promotions: Snapshot[]) {
   const savedWitnesses = readWitnesses();
   checkLocations([], queue, savedWitnesses);
 
