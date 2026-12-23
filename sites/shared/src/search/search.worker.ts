@@ -2,7 +2,7 @@
 import { authorsOf, moduleOf } from "../lemma/identity.ts"
 import { isListed, summarize } from "../lemma/summary.ts"
 import { topicOf } from "../lemma/topic.ts"
-import type { LemmaSummary, SearchResult } from "../lemma/types.ts"
+import type { SearchResult } from "../lemma/types.ts"
 import {
   createPlanner,
   createSearch,
@@ -12,6 +12,7 @@ import {
 import type { IndexCard } from "../package.ts"
 import { sha256Hex } from "../sha256.ts"
 import { listCatalog } from "./catalog.ts"
+import type { CatalogLemma } from "./catalog.ts"
 import { readIndexFile } from "./index-file.ts"
 import type { LemmaIndex } from "./index-file.ts"
 import { QueryMode, WorkerMessage } from "./protocol.ts"
@@ -30,7 +31,7 @@ type Prepared = {
   search: ReturnType<typeof createSearch>
   byId: Map<string, IndexCard>
 }
-let listed: Promise<LemmaSummary[]> | undefined
+let listed: Promise<CatalogLemma[]> | undefined
 let prepared: Promise<Prepared> | undefined
 
 self.onmessage = (event: MessageEvent<WorkerRequest>) => {
@@ -38,7 +39,7 @@ self.onmessage = (event: MessageEvent<WorkerRequest>) => {
   switch (request.type) {
     case WorkerMessage.INIT: {
       const loaded = load(request.url)
-      listed = loaded.then(({ cards }) => cards.filter(isListed).map(summarize))
+      listed = loaded.then(catalogLemmas)
       prepared = loaded.then(prepare)
       listed.catch(ignoreFailure)
       prepared.catch((error: unknown) => {
@@ -69,6 +70,12 @@ self.onmessage = (event: MessageEvent<WorkerRequest>) => {
       }, ignoreFailure)
     }
   }
+}
+
+function catalogLemmas({ cards }: LemmaIndex): CatalogLemma[] {
+  return cards
+    .filter(isListed)
+    .map((card) => ({ ...summarize(card), fingerprint: card.fingerprint }))
 }
 
 // The failed load is reported once, where it started.

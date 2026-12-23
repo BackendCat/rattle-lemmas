@@ -30,9 +30,14 @@ export type LemmaSummary = {
   checked: boolean
   statement: string | null
   authors: number
+  // Short names of the main definitions it uses.
+  tags: string[]
   // An import line or a complete example.
   paste: string | null
 }
+
+// Another lemma with exactly the same statement.
+export type LemmaTwin = Pick<LemmaSummary, "id" | "name" | "kind">
 
 export type KindModules = {
   kind: LemmaKind

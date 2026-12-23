@@ -5,7 +5,7 @@ import type { RefObject } from "react"
 export function useSlashFocus(inputRef: RefObject<HTMLInputElement | null>) {
   useEffect(() => {
     function handleSlash(event: KeyboardEvent) {
-      if (event.key !== "/" || isEditing(event.target)) return
+      if (!isSlash(event) || isEditing(event.target)) return
       event.preventDefault()
       inputRef.current?.focus()
       inputRef.current?.select()
@@ -13,6 +13,12 @@ export function useSlashFocus(inputRef: RefObject<HTMLInputElement | null>) {
     document.addEventListener("keydown", handleSlash)
     return () => document.removeEventListener("keydown", handleSlash)
   }, [inputRef])
+}
+
+// The Russian layout types "." with the key that carries "/".
+function isSlash({ key, code, ctrlKey, metaKey, altKey }: KeyboardEvent) {
+  if (ctrlKey || metaKey || altKey) return false
+  return key === "/" || (code === "Slash" && key === ".")
 }
 
 function isEditing(target: EventTarget | null) {

@@ -1,5 +1,5 @@
 import { isEvidence } from "../lemma/identity.ts"
-import type { LemmaKind, LemmaSummary } from "../lemma/types.ts"
+import type { LemmaKind, LemmaSummary, LemmaTwin } from "../lemma/types.ts"
 import type { Topic } from "../lemma/topic.ts"
 
 export const CatalogSort = {
@@ -17,21 +17,30 @@ export type CatalogFilter = {
   page: number
 }
 
+// The fingerprint is the same for the same statement.
+export type CatalogLemma = LemmaSummary & { fingerprint: string }
+export type CatalogItem = LemmaSummary & { twins: LemmaTwin[] }
+
 export type CatalogPage = {
-  items: LemmaSummary[]
+  items: CatalogItem[]
   total: number
   pages: number
   kinds: Partial<Record<LemmaKind, number>>
   topics: Partial<Record<Topic, number>>
+  // What is left with that filter off. A repeated statement can be of two
+  // kinds, so this is less than the sum.
+  anyKind: number
+  anyTopic: number
   checked: number
 }
 
 const PAGE_SIZE = 20
 
-// Each facet counts what the other filters leave, so a number says how many
-// lemmas a click will show.
+// A statement kept in several places is one lemma: the list shows the copy that
+// is easiest to use and names the others. Each facet counts what the other
+// filters leave, so a number says how many lemmas a click will show.
 export function listCatalog(
-  lemmas: LemmaSummary[],
+  lemmas: CatalogLemma[],
   { kind, topic, checked, find, sort, page }: CatalogFilter
 ): CatalogPage {
   const needle = find?.trim().toLowerCase()
@@ -42,32 +51,78 @@ export function listCatalog(
           statement?.toLowerCase().includes(needle)
       )
     : lemmas
-  const kinds: CatalogPage["kinds"] = {}
-  const topics: CatalogPage["topics"] = {}
-  let checkedCount = 0
-  const matching: LemmaSummary[] = []
-  for (const lemma of found) {
-    const kindFits = !kind || lemma.kind === kind
-    const topicFits = !topic || lemma.topic === topic
-    const checkedFits = !checked || lemma.checked
-    if (topicFits && checkedFits)
-      kinds[lemma.kind] = (kinds[lemma.kind] ?? 0) + 1
-    if (kindFits && checkedFits)
-      topics[lemma.topic] = (topics[lemma.topic] ?? 0) + 1
-    if (kindFits && topicFits && lemma.checked) checkedCount += 1
-    if (kindFits && topicFits && checkedFits) matching.push(lemma)
-  }
-  matching.sort(sort === CatalogSort.NAME ? byName : byAuthors)
-  const pages = Math.max(1, Math.ceil(matching.length / PAGE_SIZE))
+  const kindFits = (lemma: LemmaSummary) => !kind || lemma.kind === kind
+  const topicFits = (lemma: LemmaSummary) => !topic || lemma.topic === topic
+  const checkedFits = (lemma: LemmaSummary) => !checked || lemma.checked
+
+  const ofAnyKind = found.filter(
+    (lemma) => topicFits(lemma) && checkedFits(lemma)
+  )
+  const ofAnyTopic = found.filter(
+    (lemma) => kindFits(lemma) && checkedFits(lemma)
+  )
+  const checkedOnes = found.filter(
+    (lemma) => kindFits(lemma) && topicFits(lemma) && lemma.checked
+  )
+  const matching = Map.groupBy(ofAnyKind.filter(kindFits), fingerprintOf)
+
+  const items = [...matching.values()]
+    .map(together)
+    .sort(sort === CatalogSort.NAME ? byName : byAuthors)
+  const pages = Math.max(1, Math.ceil(items.length / PAGE_SIZE))
   const start = (Math.min(page, pages) - 1) * PAGE_SIZE
   return {
-    items: matching.slice(start, start + PAGE_SIZE),
-    total: matching.length,
+    items: items.slice(start, start + PAGE_SIZE),
+    total: items.length,
     pages,
-    kinds,
-    topics,
-    checked: checkedCount,
+    kinds: countBy(ofAnyKind, (lemma) => lemma.kind),
+    topics: countBy(ofAnyTopic, (lemma) => lemma.topic),
+    anyKind: countStatements(ofAnyKind),
+    anyTopic: countStatements(ofAnyTopic),
+    checked: countStatements(checkedOnes),
   }
+}
+
+function fingerprintOf({ fingerprint }: CatalogLemma) {
+  return fingerprint
+}
+
+function countStatements(lemmas: CatalogLemma[]) {
+  return new Set(lemmas.map(fingerprintOf)).size
+}
+
+function countBy<TGroup extends string>(
+  lemmas: CatalogLemma[],
+  groupOf: (lemma: CatalogLemma) => TGroup
+) {
+  return Object.fromEntries(
+    [...Map.groupBy(lemmas, groupOf)].map(([group, members]) => [
+      group,
+      countStatements(members),
+    ])
+  ) as Partial<Record<TGroup, number>>
+}
+
+// One item for all copies of a statement, with the most authors any of them
+// has.
+function together(copies: CatalogLemma[]): CatalogItem {
+  const [{ fingerprint: _, ...lemma }, ...others] = copies.toSorted(byUse)
+  return {
+    ...lemma,
+    authors: Math.max(...copies.map(({ authors }) => authors)),
+    twins: others
+      .filter(({ id }) => !isEvidence(id))
+      .map(({ id, name, kind }) => ({ id, name, kind })),
+  }
+}
+
+// Which copy stands for the rest: a named one, checked here, open to import.
+function byUse(one: LemmaSummary, other: LemmaSummary) {
+  return (
+    unnamedLast(one, other) ||
+    Number(other.checked) - Number(one.checked) ||
+    usableFirst(one, other)
+  )
 }
 
 function byName(one: LemmaSummary, other: LemmaSummary) {

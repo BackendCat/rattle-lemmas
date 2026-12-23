@@ -1,4 +1,5 @@
 export {
+  ANTT_URL,
   CLASSIC_BASE,
   DATA_DIRECTORY,
   MAIN_BASE,

@@ -4,6 +4,7 @@ export type {
   Lemma,
   LemmaSource,
   LemmaSummary,
+  LemmaTwin,
   Manifest,
   ModuleList,
   Project,
@@ -12,6 +13,7 @@ export type {
   TopLemma,
 } from "./types.ts"
 export { Topic, topicOf } from "./topic.ts"
+export { definitionTags } from "./definition-tags.ts"
 export {
   authorsOf,
   isEvidence,

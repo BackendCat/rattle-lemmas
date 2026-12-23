@@ -1,7 +1,7 @@
 export { QueryMode } from "./protocol.ts"
 export type { QueryAnswer, ReadAs, ResultNote } from "./protocol.ts"
 export { CatalogSort } from "./catalog.ts"
-export type { CatalogFilter, CatalogPage } from "./catalog.ts"
+export type { CatalogFilter, CatalogItem, CatalogPage } from "./catalog.ts"
 export { IndexState, retryIndex } from "./search-client.ts"
 export type { IndexStatus } from "./search-client.ts"
 export { useCatalog } from "./use-catalog.ts"
