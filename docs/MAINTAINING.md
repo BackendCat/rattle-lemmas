@@ -533,8 +533,17 @@ targets by file, line and name. For comparable measurements it counts
 the checked specializations of merged lemmas separately, then also
 reports the actual ranking after grouping by import. The [second owner
 queries](../data/review/holdout.json) also run in ASCII. These are measurements.
-Both CI and the refresh command reject a lower first or top-five rate
-on any set of queries.
+The rates below are information. CI rejects an index in which a lemma that
+search found before is no longer found.
+
+[data/search/misses.jsonl](../data/search/misses.jsonl) has one line for each
+measured lemma or reviewed goal, with the rows in which search did not put it
+first or in the top five. A query without a line is new and may fail. One that
+has left the index is not checked. When CI rejects a change, it names what
+was lost. If you changed the ranking on purpose and accept the losses, run
+`npx tsx scripts/release/acceptance.mts --write`, which records any result of
+the search. The diff of the file shows exactly which lemmas were lost and gained.
+Review it and commit it with the change.
 
 Acceptance also searches for each importable lemma and tactic by its
 conclusion, with fresh parameter names, with the supported ASCII spellings,

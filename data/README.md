@@ -9,6 +9,7 @@ comes from:
 | [harvest/](#harvest) | What the scan of GitHub found, and which proofs are gone |
 | [review/](#review) | What a person decided about the found proofs |
 | [rattle/](#rattle) | Facts about the pinned Rattle that its sources do not state |
+| [search/](#search) | What the search did not find when it was last measured |
 | [cards/](#generated) | Generated: one file for each lemma of this library, the one in `src/` |
 | [index/](#generated) | Generated: the search index, built from Rattle, the library and these records |
 
@@ -59,6 +60,14 @@ Do not edit these by hand.
 | --- | --- | --- | --- |
 | `unprintable.json` | Public Rattle lemmas whose statement AnTT accepts only inside their section, and those that a standalone project cannot import, with the missing modules. Search prints a notice with both | `checks/audit-sections.mts` | No |
 | `licences.json` | Reviewed licences of third-party files in Rattle | A person | Yes, after a change of the pin |
+
+## search/
+
+| File | What it is | Written by | Edit by hand |
+| --- | --- | --- | --- |
+| `misses.jsonl` | One line for each measured lemma or reviewed goal, with the rows of the search table that miss it. CI fails when a new miss appears on a line | `release/acceptance.mts --write` | No |
+
+`npm run regenerate` does not write it, because recording a miss is a decision.
 
 ## Generated
 

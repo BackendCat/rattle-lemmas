@@ -9,8 +9,10 @@ npm run ci
 ```
 
 The last step of this command is `acceptance.mts`. It runs `npm test`, `ci.mts`
-and `npm run pack-test`, measures the search, and fails when a check failed or
-the result differs from the published tables. `--write` publishes a new result.
+and `npm run pack-test`, measures the search, and fails when a check failed,
+the search lost a lemma that it found before, or the result differs from the
+published tables. `--write` publishes a new result and records what the search
+misses in `data/search/misses.jsonl`.
 
 To find the code behind a row of the table:
 

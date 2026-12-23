@@ -27,7 +27,7 @@ import { createSubstituteLookup } from '../../cli/show/resolve.mts';
 import { isPermissive } from '../harvest/licence.mts';
 import { reviewedAnswers } from '../harvest/review.mts';
 import { readPromoted, readSnapshot, type Snapshot } from '../harvest/reviewed-families.mts';
-import { countWithin, type Measurement, measure, rankOf } from './ranks.mts';
+import { countWithin, type Measurement, measure, type RankedQuery, rankOf } from './ranks.mts';
 
 const cards = readAllCards();
 const searchPublic = createQuery(cards);
@@ -69,11 +69,16 @@ export function evaluateAll(): Measurement[] {
     holdout.filter(({ id, statement }) => statement !== statements.get(id)),
   );
 
-  const groupedRanks = original.scores.map((score) => score.groupedRank);
+  const grouped = original.scores.map(({ id, groupedRank }) => ({ id, rank: groupedRank }));
+  const restated = [unicode, ascii, different].map(({ label, scores }) => ({
+    label,
+    // The original statement of the family is a query of its own.
+    scores: scores.map((score) => ({ ...score, id: `${score.id}, second owner` })),
+  }));
   return [
     measureTargets(original),
-    measure('Original statements, grouped imports', groupedRanks),
-    ...[definitions, unicode, ascii, different].map(measureTargets),
+    measure('Original statements, grouped imports', grouped),
+    ...[definitions, ...restated].map(measureTargets),
     ...replay(),
   ];
 }
@@ -231,10 +236,7 @@ function listMisses({ scores }: Evaluation) {
 }
 
 function measureTargets({ label, scores }: Evaluation): Measurement {
-  return measure(
-    label,
-    scores.map(({ rank }) => rank),
-  );
+  return measure(label, scores);
 }
 
 interface IndexedGoal {
@@ -246,8 +248,8 @@ interface IndexedGoal {
 // whether the result selected that specific checked application.
 function replay(): Measurement[] {
   const indexed = cards.flatMap(goalsOf);
-  const cardRanks: number[] = [];
-  const goalRanks: number[] = [];
+  const cardQueries: RankedQuery[] = [];
+  const goalQueries: RankedQuery[] = [];
   for (const { statement, fingerprint } of [...reviewedAnswers(), ...readPromoted()]) {
     const matches = indexed.filter(({ goal }) => goal.fingerprint === fingerprint);
     if (!statement || matches.length !== 1) {
@@ -259,11 +261,14 @@ function replay(): Measurement[] {
     const hits = searchPublic({ statement });
     const selectsGoal = (hit: Hit) =>
       hit.id === id && (hit.application ?? hit).fingerprint === fingerprint;
-    cardRanks.push(rankOf(hits, (hit) => hit.id === id));
-    goalRanks.push(rankOf(hits, selectsGoal));
+    const query = `${id}, goal ${fingerprint.slice(0, 12)}`;
+    cardQueries.push({ id: query, rank: rankOf(hits, (hit) => hit.id === id) });
+    goalQueries.push({ id: query, rank: rankOf(hits, selectsGoal) });
   }
 
-  const total = cardRanks.length;
+  const cardRanks = cardQueries.map(({ rank }) => rank);
+  const goalRanks = goalQueries.map(({ rank }) => rank);
+  const total = cardQueries.length;
   console.log(`Replay of indexed goals (${total} reviewed answers and promotions combined)`);
   for (const top of [5, 1]) {
     console.log(
@@ -271,8 +276,8 @@ function replay(): Measurement[] {
     );
   }
   return [
-    measure('Replay of reviewed examples and promotions, supplying lemma', cardRanks),
-    measure('Replay, exact goal selected', goalRanks),
+    measure('Replay of reviewed examples and promotions, supplying lemma', cardQueries),
+    measure('Replay, exact goal selected', goalQueries),
   ];
 }
 

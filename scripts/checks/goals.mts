@@ -94,8 +94,8 @@ export function pastedGoals(): Measurement[] {
     });
 
     const measurement = measureShared(label, queries);
-    const { five, total } = measurement;
-    console.log(`${label} ${five} of ${total} Misses`, Object.fromEntries(misses));
+    const found = measurement.outcomes.filter(({ isInFive }) => isInFive).length;
+    console.log(`${label} ${found} of ${goals.length} Misses`, Object.fromEntries(misses));
     return measurement;
   });
 }

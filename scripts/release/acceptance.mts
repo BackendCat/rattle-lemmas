@@ -1,9 +1,10 @@
 /**
  * Runs every check of a release, prints the table of promises with the search quality, and
  * compares both with the ones published in `docs/MAINTAINING.md`. Exits with an error when a
- * check fails, the quality drops or the published tables are out of date.
+ * check fails, a lemma that search found before is lost or the published tables are out of date.
  *
- * `--write` puts the new tables into `docs/MAINTAINING.md`.
+ * `--write` puts the new tables into `docs/MAINTAINING.md` and records in
+ * `data/search/misses.jsonl` what search does not find.
  *
  * @example
  * ```sh
@@ -17,14 +18,20 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
+import { records, writeRecords } from '../../cli/catalog/jsonl.mts';
 import { ROOT, readJson } from '../../cli/paths.mts';
 import { pastedGoals } from '../checks/goals.mts';
-import type { Measurement } from '../checks/ranks.mts';
+import { lostSince, type Measurement, type MissRecord, recordMisses } from '../checks/ranks.mts';
 import { Check, type Result } from '../shared/results.mts';
 
 const PACK = 'npm run pack-test';
 const BUILD = 'npx tsx scripts/release/ci.mts';
 const TESTS = 'npm test';
+
+const WRITE = 'npx tsx scripts/release/acceptance.mts --write';
+const MISSES_FILE = join(ROOT, 'data/search/misses.jsonl');
+const MAX_LISTED = 20;
 
 type Criterion = [promise: string, command: string];
 
@@ -80,6 +87,7 @@ try {
 
   const file = join(ROOT, 'docs/MAINTAINING.md');
   const published = readFileSync(file, 'utf8');
+  const misses = recordMisses(measurements);
   const updated = published
     .replace(/^\| Promise \|[^\n]*(?:\n\|.*)*/m, promises)
     .replace(/^\| Queries \|[^\n]*(?:\n\|.*)*/m, quality);
@@ -87,15 +95,15 @@ try {
     updated.includes(promises) && updated.includes(quality),
     'Missing release criteria in MAINTAINING.md',
   );
-  requireQuality(measurements, published);
 
   if (process.argv[2] === '--write') {
     writeFileSync(file, updated);
+    writeRecords(MISSES_FILE, misses);
   } else {
-    assert.ok(
-      published === updated,
-      'Refresh release criteria with npx tsx scripts/release/acceptance.mts --write',
-    );
+    const recorded = records<MissRecord>(MISSES_FILE, { unique: 'id' });
+    requireNothingLost(recorded, misses);
+    const isCurrent = published === updated && isDeepStrictEqual(recorded, misses);
+    assert.ok(isCurrent, `Refresh release criteria with ${WRITE}`);
   }
 } finally {
   rmSync(results, { recursive: true, force: true });
@@ -125,10 +133,12 @@ function promiseTable(directory: string): string {
 }
 
 function qualityTable(measurements: Measurement[]): string {
-  const rows = measurements.map(
-    ({ label, first, five, total, sharing }) =>
-      `| ${label} | ${first}/${total} | ${five}/${total} | ${sharing || ''} |`,
-  );
+  const rows = measurements.map(({ label, outcomes, sharing }) => {
+    const total = outcomes.length;
+    const first = outcomes.filter(({ isFirst }) => isFirst).length;
+    const five = outcomes.filter(({ isInFive }) => isInFive).length;
+    return `| ${label} | ${first}/${total} | ${five}/${total} | ${sharing || ''} |`;
+  });
   return [
     '| Queries | First | Top five | Lemmas that share a query |',
     '| --- | ---: | ---: | ---: |',
@@ -136,19 +146,24 @@ function qualityTable(measurements: Measurement[]): string {
   ].join('\n');
 }
 
-/** Compares shares, not counts, because the number of queries grows with the index. */
-function requireQuality(measurements: Measurement[], published: string) {
-  const lines = published.split('\n');
-  for (const { label, first, five, total } of measurements) {
-    const row = lines.find((line) => line.startsWith(`| ${label} |`));
-    if (!row) continue;
+/** Fails when a query that found its lemma at the last record no longer does. */
+function requireNothingLost(recorded: MissRecord[], current: MissRecord[]) {
+  const recordedIds = new Set(recorded.map(({ id }) => id));
+  const added = current.filter(({ id }) => !recordedIds.has(id));
+  const missed = added.filter(({ misses }) => misses.length > 0);
+  console.log(
+    `\n${added.length} queries are new since the last record, ${missed.length} with a miss`,
+  );
 
-    const rates = [...row.matchAll(/(\d+)\/(\d+)/g)];
-    assert.equal(rates.length, 2, label);
-    for (const [index, hits] of [first, five].entries()) {
-      const [, oldHits, oldTotal] = rates[index].map(Number);
-      const isKept = hits * oldTotal >= oldHits * total;
-      assert.ok(isKept, `Search quality dropped for ${label}`);
-    }
+  const lost = lostSince(recorded, current);
+  if (lost.length === 0) return;
+
+  const lines = lost.slice(0, MAX_LISTED).map(({ id, misses }) => `  ${id}: ${misses.join('; ')}`);
+  if (lost.length > MAX_LISTED) {
+    lines.push(`  and ${lost.length - MAX_LISTED} more`);
   }
+  throw new Error(
+    `Search no longer finds ${lost.length} that it found before:\n${lines.join('\n')}\n` +
+      `If that is intended, record the new state with ${WRITE}`,
+  );
 }
