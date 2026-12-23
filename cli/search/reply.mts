@@ -1,6 +1,7 @@
 /**
  * The search as the command line, the MCP server and the site use it: rank the lemmas, then
- * write the reply that `find --json` prints. Nothing here needs Node.
+ * write the reply that `find --json` prints. Nothing here calls Node, because the site runs
+ * it in a browser worker with a `sha256` of its own.
  * @module
  */
 
