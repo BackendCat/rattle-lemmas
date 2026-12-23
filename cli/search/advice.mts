@@ -56,6 +56,12 @@ export function adviceForUses(index: SearchIndex, names: readonly string[]): str
   return `No statement uses "${word}". ${spellingAdvice(index, word)}`;
 }
 
+/** Says which definitions were searched for without their module. */
+export function aliasNotice(names: readonly string[]): string {
+  const searched = names.map((name) => `"${lastComponent(name)}" in place of "${name}"`);
+  return `Searched for ${searched.join(' and ')}, whose module is not in the index.`;
+}
+
 function isOnlySigns(text: string): boolean {
   return /^[^\p{L}\p{N}]+$/u.test(text);
 }

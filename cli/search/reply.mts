@@ -39,12 +39,12 @@ export function createReplies(
   const resolve = createResolver(cards);
 
   return (query) => {
-    const { hits, equalMatchesNotShown, message, absent = [] } = rank(query);
-    const results = hits.map((hit) => toSearchResult(hit, query, resolve(hit)));
+    const { hits, equalMatchesNotShown, message, reading = query, absent = [] } = rank(query);
+    const results = hits.map((hit) => toSearchResult(hit, reading, resolve(hit)));
     return searchReply(release, query, {
       results,
       equalMatchesNotShown,
-      message: message ?? absenceAdvice(absent, results),
+      message: [message, absenceAdvice(absent, results)].filter(Boolean).join(' '),
     });
   };
 }

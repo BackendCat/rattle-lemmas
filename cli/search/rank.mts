@@ -7,6 +7,7 @@
 
 import type { Application, Lemma } from '../catalog/card.mts';
 import { findCard } from '../catalog/renames.mts';
+import { lastComponent } from '../catalog/syntax.mts';
 import {
   type GoalQuery,
   type NameQuery,
@@ -14,7 +15,13 @@ import {
   QueryMode,
   type UsesQuery,
 } from '../query/query.mts';
-import { adviceForGoal, adviceForName, adviceForUses, exportNotice } from './advice.mts';
+import {
+  adviceForGoal,
+  adviceForName,
+  adviceForUses,
+  aliasNotice,
+  exportNotice,
+} from './advice.mts';
 import { Closeness, closenessTo } from './closeness.mts';
 import { type Comparison, compareScores, overlap, scoresOf } from './criteria.mts';
 import {
@@ -35,6 +42,7 @@ import {
   type GoalLookup,
 } from './lookups.mts';
 import { Match } from './match.mts';
+import { createSpacing, type Spacing } from './spacing.mts';
 import { createTarget, type SearchTarget } from './target.mts';
 import { compareUses, unusedWords } from './uses.mts';
 
@@ -52,6 +60,9 @@ export interface Ranking {
   /** Advice for a query without hits, or for a name that no hit has. */
   readonly message?: string;
 
+  /** What the hits match, when the query as written has none. */
+  readonly reading?: Query;
+
   /** Requested definitions that none of the hits uses. */
   readonly absent?: readonly string[];
 }
@@ -67,6 +78,7 @@ export interface SearchIndex {
   readonly usersOf: DefinitionLookup;
   readonly modulesOf: ExportLookup;
   readonly candidatesFor: GoalLookup;
+  readonly withSpaces: Spacing;
   readonly vocabulary: ReadonlySet<string>;
   readonly origin: Origin;
   readonly sha256: Sha256;
@@ -94,6 +106,7 @@ export function createRanking(
     usersOf: createDefinitionLookup(entries, reexports),
     modulesOf: createExportLookup(unlisted),
     candidatesFor: createGoalLookup(entries),
+    withSpaces: createSpacing(entries, vocabulary),
     vocabulary,
     origin,
     sha256,
@@ -146,6 +159,21 @@ function entriesWithPart(index: SearchIndex, name: string): Entry[] {
 }
 
 function rankUses(index: SearchIndex, query: UsesQuery): Ranking {
+  const asWritten = rankDefinitions(index, query);
+  if (asWritten.hits.length > 0) return asWritten;
+
+  // Goals print local aliases of modules, as in `M.*ℤ`. A module of the index has a longer path.
+  const aliased = query.names.filter((name) => name.split('.').length === 2);
+  const reading: UsesQuery = {
+    ...query,
+    names: query.names.map((name) => (aliased.includes(name) ? lastComponent(name) : name)),
+  };
+  const ranking = rankDefinitions(index, reading);
+  if (ranking.hits.length === 0) return asWritten;
+  return { ...ranking, reading, message: aliasNotice(aliased) };
+}
+
+function rankDefinitions(index: SearchIndex, query: UsesQuery): Ranking {
   const words = [...new Set(query.names)];
   const best = keepBest(compareUses(words, index.usersOf), createTarget(index, query));
   if (best.length === 0) {
@@ -159,6 +187,25 @@ function rankUses(index: SearchIndex, query: UsesQuery): Ranking {
 function rankGoal(index: SearchIndex, query: GoalQuery): Ranking {
   if (query.isProse) return { hits: [], message: 'Paste only the AnTT goal.' };
 
+  const asWritten = rankStatement(index, query);
+  if (asWritten.hits.length > 0) return asWritten;
+
+  const reading = readWithSpaces(index, query);
+  const ranking = reading ? rankStatement(index, reading) : asWritten;
+  if (!reading || ranking.hits.length === 0) {
+    return { hits: [], message: adviceForGoal(query.statement) };
+  }
+  return { ...ranking, reading, message: `Read with spaces added: ${reading.statement}` };
+}
+
+function readWithSpaces({ withSpaces }: SearchIndex, query: GoalQuery): GoalQuery | undefined {
+  const statement = withSpaces(query.statement ?? '');
+  if (!statement) return undefined;
+  const alternatives = query.alternatives?.map((text) => withSpaces(text) ?? text);
+  return { ...query, statement, ...(alternatives && { alternatives }) };
+}
+
+function rankStatement(index: SearchIndex, query: GoalQuery): Ranking {
   const target = createTarget(index, query);
   const comparisons = poolFor(index, target)
     .map((entry) => compareEntry(target, entry))
@@ -168,9 +215,6 @@ function rankGoal(index: SearchIndex, query: GoalQuery): Ranking {
   if (best.every(({ match }) => match === Match.NAMES)) {
     const alternative = rankAlternatives(index, query);
     if (alternative) return alternative;
-  }
-  if (best.length === 0) {
-    return { hits: [], message: adviceForGoal(query.statement) };
   }
   return { hits: best.map(toHit), equalMatchesNotShown: countEqualMatches(comparisons, best) };
 }
@@ -256,7 +300,7 @@ function countEqualMatches(comparisons: readonly Comparison[], shown: readonly C
 
 function rankAlternatives(index: SearchIndex, query: GoalQuery): Ranking | undefined {
   for (const statement of query.alternatives ?? []) {
-    const ranking = rankGoal(index, { mode: query.mode, statement });
+    const ranking = rankStatement(index, { mode: query.mode, statement });
     const [first] = ranking.hits;
     if (first && first.match !== Match.NAMES) return ranking;
   }

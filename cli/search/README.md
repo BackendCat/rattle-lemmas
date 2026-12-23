@@ -8,6 +8,8 @@ compares each with the query and keeps the five best.
   important first. A later score counts only when all earlier ones are equal.
 - How close two goals are is decided in `closeness.mts`, on the shapes that
   `shape.mts` computes.
+- A goal that finds nothing is searched once more with the spaces that
+  `spacing.mts` adds.
 - `reply.mts` turns the ranking into the JSON of `find`.
 
 What the user's text means is decided earlier, in `../query/plan.mts`.

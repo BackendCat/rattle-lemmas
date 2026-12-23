@@ -37,7 +37,9 @@ which one it chose. `--as` overrides the choice.
 - Paste a goal as the AnTT checker prints it. Include the types and premises
   when you know them.
 - ASCII arrows, equality and the comparisons `<=` and `>=` work, with or without
-  spaces. Put spaces around other operators, such as `+`, `*` and `<`.
+  spaces. Put spaces around other operators, such as `+`, `*` and `<`. If a goal
+  without them has no result, `find` adds them, searches again and says so in
+  `message`.
 - Quote a goal, so that the shell leaves its operators alone.
 - A query can have 4096 characters and 64 nested brackets.
 
@@ -57,6 +59,8 @@ lemma name.
 
 - A qualified term such as `std.Option.get` means that definition, including
   known re-exports. Use `get` to search across modules.
+- A local alias of a module, as in `M.map`, is left out when nothing matches with
+  it. `message` says so.
 - The search checks the statement shown by `show`, including names like
   `std.Nat.zero`. Use goal search for specialized examples or for operators with
   their operands.
