@@ -5,11 +5,14 @@ import { CatalogSort, IndexState, useCatalog } from "@site/shared/search"
 import type { CatalogItem, CatalogPage } from "@site/shared/search"
 import { Link } from "@tanstack/react-router"
 import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
   ChevronDownIcon,
   LayoutGridIcon,
   RotateCcwIcon,
   SearchIcon,
 } from "lucide-react"
+import type { LucideIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import type { ReactNode } from "react"
 
@@ -27,7 +30,7 @@ import { cn } from "@/shared/lib/utils"
 import { CopyButton } from "@/shared/ui/copy-field"
 import { StickyColumn } from "@/shared/ui/sticky-column"
 import { BeadLoader } from "@/shared/ui/brand/bead-loader"
-import { LINK_BUTTON } from "@/shared/ui/pill"
+import { ICON_BUTTON, LINK_BUTTON } from "@/shared/ui/pill"
 
 import type { CatalogSearch } from "../lib/catalog-search"
 
@@ -154,10 +157,13 @@ export function Catalog({ manifest, search }: CatalogProps) {
           <IndexFailure message={status.message} />
         ) : (
           <>
-            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-1 pb-3">
+            <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 bg-background px-1 py-3">
               <p
                 aria-live="polite"
-                className={cn("text-soft-foreground", !list && "invisible")}
+                className={cn(
+                  "text-soft-foreground max-sm:flex-1",
+                  !list && "invisible"
+                )}
               >
                 <span className="sr-only">{total.toLocaleString("en")}</span>
                 <strong
@@ -174,9 +180,9 @@ export function Catalog({ manifest, search }: CatalogProps) {
                   </>
                 ) : null}
               </p>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                <p className="flex gap-4 text-[14.5px] text-muted-foreground">
-                  Sort by
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 max-sm:contents">
+                <p className="flex gap-4 text-[14.5px] whitespace-nowrap text-muted-foreground max-sm:order-2 max-sm:flex-1 max-sm:gap-3">
+                  <span className="max-sm:sr-only">Sort by</span>
                   {Object.values(CatalogSort).map((value) => (
                     <Link
                       key={value}
@@ -201,7 +207,7 @@ export function Catalog({ manifest, search }: CatalogProps) {
                   aria-current={checked ? "true" : undefined}
                   className={cn(
                     LINK_BUTTON,
-                    "bg-card hover:bg-raised",
+                    "bg-card hover:bg-raised max-sm:order-2 max-sm:px-3.5",
                     checked && "bg-checked/16 text-checked hover:bg-checked/24"
                   )}
                 >
@@ -210,6 +216,8 @@ export function Catalog({ manifest, search }: CatalogProps) {
                     {list?.checked.toLocaleString("en")}
                   </span>
                 </Link>
+                {/* On a phone the count and the reset are the first line. */}
+                <span aria-hidden className="order-1 w-full sm:hidden" />
                 {filtered ? (
                   <Link
                     to="/"
@@ -217,7 +225,7 @@ export function Catalog({ manifest, search }: CatalogProps) {
                     resetScroll={false}
                     title="Reset filters"
                     aria-label="Reset filters"
-                    className="group grid size-10 place-items-center rounded-full bg-card text-soft-foreground hover:bg-raised hover:text-foreground"
+                    className={ICON_BUTTON}
                   >
                     <RotateCcwIcon
                       aria-hidden
@@ -336,7 +344,7 @@ function Rows({ list, manifest }: RowsProps) {
       </div>
     )
   return (
-    <ul className="flex flex-col gap-2.5">
+    <ul className="flex below-sticky flex-col gap-2.5">
       {list.items.map((item) => (
         <li key={item.id} data-testid={TEST_ID.CATALOG_ROW}>
           <LemmaRow lemma={item} action={<PasteButton item={item} />} />
@@ -365,31 +373,58 @@ function Pager({ search, page, pages }: PagerProps) {
   return (
     <nav
       aria-label="Pages"
-      className="flex items-center justify-center gap-4 pt-7 text-[14.5px] text-soft-foreground"
+      className="flex items-center justify-center gap-3 pt-7 text-[14.5px] text-soft-foreground"
     >
-      {page > 1 ? (
-        <Link
-          to="/"
-          search={{ ...search, page: String(page - 1) }}
-          resetScroll={false}
-          className={LINK_BUTTON}
-        >
-          Previous
-        </Link>
-      ) : null}
-      <span>
-        Page {page} of {pages.toLocaleString("en")}
+      <Turn
+        search={search}
+        page={page - 1}
+        pages={pages}
+        label="Previous page"
+        icon={ArrowLeftIcon}
+      />
+      <span className="min-w-32 text-center">
+        Page {page.toLocaleString("en")} of {pages.toLocaleString("en")}
       </span>
-      {page < pages ? (
-        <Link
-          to="/"
-          search={{ ...search, page: String(page + 1) }}
-          resetScroll={false}
-          className={LINK_BUTTON}
-        >
-          Next
-        </Link>
-      ) : null}
+      <Turn
+        search={search}
+        page={page + 1}
+        pages={pages}
+        label="Next page"
+        icon={ArrowRightIcon}
+      />
     </nav>
+  )
+}
+
+type TurnProps = PagerProps & {
+  label: string
+  icon: LucideIcon
+}
+
+// At either end the arrow keeps its place but leads nowhere.
+function Turn({ search, page, pages, label, icon: Icon }: TurnProps) {
+  const arrow = <Icon aria-hidden className="size-4.5" />
+  if (page < 1 || page > pages)
+    return (
+      <span
+        role="link"
+        aria-disabled
+        aria-label={label}
+        className="grid size-10 place-items-center rounded-full opacity-35"
+      >
+        {arrow}
+      </span>
+    )
+  return (
+    <Link
+      to="/"
+      search={{ ...search, page: page > 1 ? String(page) : undefined }}
+      resetScroll={false}
+      title={label}
+      aria-label={label}
+      className={ICON_BUTTON}
+    >
+      {arrow}
+    </Link>
   )
 }
