@@ -224,6 +224,15 @@ test('a goal without spaces finds a lemma with a qualified name', () => {
   assert.ok(results.some(({ id }) => id === 'native.Nat.le-suc'));
 });
 
+test('numbers and operators do not push back the lemmas that use every definition', () => {
+  const expected = idsOf(query({ mode: QueryMode.USES, names: ['map', 'nth'] }));
+
+  for (const extra of ['0', '+']) {
+    const names = ['map', 'nth', extra];
+    assert.deepEqual(idsOf(query({ mode: QueryMode.USES, names })), expected);
+  }
+});
+
 test('lemmas that only share words with the query are not counted', () => {
   for (const query of [
     { mode: QueryMode.USES, names: ['length'] },

@@ -11,7 +11,7 @@ import type { DefinitionLookup } from './lookups.mts';
 import { Match } from './match.mts';
 
 export function compareUses(words: readonly string[], usersOf: DefinitionLookup): Comparison[] {
-  // Operators cannot select an entry on their own.
+  // Numbers and operators cannot select an entry, so they do not count against one either.
   const usersByWord = words
     .filter(isDefinitionName)
     .map((word) => usersOf(word) ?? new Set<Entry>());
@@ -24,8 +24,8 @@ export function compareUses(words: readonly string[], usersOf: DefinitionLookup)
       entry,
       match: Match.NAMES,
       closeness: Closeness.NONE,
-      similarity: usedWords / (words.length + otherNames),
-      usesAll: usedWords === words.length,
+      similarity: usedWords / (usersByWord.length + otherNames),
+      usesAll: usedWords === usersByWord.length,
     };
   });
 }
