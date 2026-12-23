@@ -33,9 +33,16 @@ test('a name after an operator without spaces stays a name', () => {
     ['a+Nat.suc b', 'a+Nat.suc b'],
     ['a*Nat.suc b', 'a*Nat.suc b'],
     ['p<=ℚ_set q', 'p ≤ ℚ_set q'],
+    ['x<=½', 'x ≤ ½'],
   ]) {
     assert.equal(normalizeQuery(compact), spaced);
   }
+});
+
+test('an operator with a suffix is split from the operand before it', () => {
+  assert.equal(normalizeQuery('one<=ᶠ r'), 'one ≤ᶠ r');
+  assert.equal(normalizeQuery('(f x)<=± y'), '(f x) ≤± y');
+  assert.equal(normalizeQuery('N.◌<=ᶠ◌ a b'), 'N.◌≤ᶠ◌ a b');
 });
 
 test('an operator without a suffix is still split from its operands', () => {

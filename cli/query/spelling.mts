@@ -40,10 +40,10 @@ for (const [ascii, symbol] of Object.entries(SYMBOLS)) {
 /**
  * An operator with a suffix, such as `<=ᵇ`, `++ₗ`, `<=±` or `<=ℚ`. It stays one word. Only a
  * comparison can have a number type as its suffix, because `T=ℕ` is an equation. In
- * `a<=ℚ_set` the type begins a name.
+ * `a<=ℚ_set` the type begins a name, and `½` is a number.
  */
 const SUFFIXED_OPERATOR =
-  /(?:<=|>=|::|\+\+|\\\/|\/\\|=)(?=[\p{Lm}\p{No}±])|(?:<=|>=)(?=[ℕℤℚℝ](?![\p{L}_.'≃-]))/gu;
+  /(?:<=|>=|::|\+\+|\\\/|\/\\|=)(?=(?!½)[\p{Lm}\p{No}±])|(?:<=|>=)(?=[ℕℤℚℝ](?![\p{L}_.'≃-]))/gu;
 
 /** `Nat` that ends an operator or a name, as in `*Nat` and `to_Nat`, and is no module. */
 const NAT_SUFFIX = /(?<=[_*+^/<=])Nat\b(?!\.)/g;
@@ -53,7 +53,7 @@ const NAT_SUFFIX = /(?<=[_*+^/<=])Nat\b(?!\.)/g;
  * other AnTT operators stay intact.
  */
 const OPERATOR =
-  /<->|->|=>|==|!=|\/=|<=|>=|::|&&|\|\||\+\+(?![\p{Lm}\p{No}±])|\\\/|\/\\|\\|λ|∀|=/gu;
+  /<->|->|=>|==|!=|\/=|<=|>=|::|&&|\|\||\+\+(?!(?!½)[\p{Lm}\p{No}±])|\\\/|\/\\|\\|λ|∀|=/gu;
 
 /** The parameters of a lambda with the body right after the dot. Module paths do not match. */
 const COMPACT_BINDER = /([λ∀][^.(){}⦃⦄,:→λ∀]*\.)(?=\S)/gu;
@@ -73,7 +73,10 @@ export function spelling(word: string): string {
 export function normalizeQuery(input: string): string {
   const spaced = input
     .replace(NAT_SUFFIX, spelling)
-    .replace(SUFFIXED_OPERATOR, spelling)
+    .replace(SUFFIXED_OPERATOR, (operator, position, text) => {
+      const followsOperand = /[\p{L}\p{N})}'\]]$/u.test(text.slice(0, position));
+      return followsOperand ? ` ${spelling(operator)}` : spelling(operator);
+    })
     .replace(OPERATOR, ' $& ')
     .replace(COMPACT_BINDER, '$1 ');
 
