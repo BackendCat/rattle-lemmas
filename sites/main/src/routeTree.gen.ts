@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AgentsRouteImport } from './routes/agents'
-import { Route as DesignsRouteImport } from './routes/designs'
 import { Route as NotFoundRouteImport } from './routes/not-found'
 import { Route as TopRouteImport } from './routes/top'
 import { Route as BrowseIndexRouteImport } from './routes/browse.index'
@@ -35,11 +34,6 @@ const AboutRoute = AboutRouteImport.update({
 const AgentsRoute = AgentsRouteImport.update({
   id: '/agents',
   path: '/agents',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DesignsRoute = DesignsRouteImport.update({
-  id: '/designs',
-  path: '/designs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NotFoundRoute = NotFoundRouteImport.update({
@@ -87,7 +81,6 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/agents': typeof AgentsRoute
-  '/designs': typeof DesignsRoute
   '/not-found': typeof NotFoundRoute
   '/top': typeof TopRoute
   '/lemma/$slug': typeof LemmaSlugRoute
@@ -101,7 +94,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/agents': typeof AgentsRoute
-  '/designs': typeof DesignsRoute
   '/not-found': typeof NotFoundRoute
   '/top': typeof TopRoute
   '/lemma/$slug': typeof LemmaSlugRoute
@@ -116,7 +108,6 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/agents': typeof AgentsRoute
-  '/designs': typeof DesignsRoute
   '/not-found': typeof NotFoundRoute
   '/top': typeof TopRoute
   '/lemma/$slug': typeof LemmaSlugRoute
@@ -132,7 +123,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/agents'
-    | '/designs'
     | '/not-found'
     | '/top'
     | '/lemma/$slug'
@@ -146,7 +136,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/agents'
-    | '/designs'
     | '/not-found'
     | '/top'
     | '/lemma/$slug'
@@ -160,7 +149,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/agents'
-    | '/designs'
     | '/not-found'
     | '/top'
     | '/lemma/$slug'
@@ -175,7 +163,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AgentsRoute: typeof AgentsRoute
-  DesignsRoute: typeof DesignsRoute
   NotFoundRoute: typeof NotFoundRoute
   TopRoute: typeof TopRoute
   LemmaSlugRoute: typeof LemmaSlugRoute
@@ -207,13 +194,6 @@ declare module '@tanstack/react-router' {
       path: '/agents'
       fullPath: '/agents'
       preLoaderRoute: typeof AgentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/designs': {
-      id: '/designs'
-      path: '/designs'
-      fullPath: '/designs'
-      preLoaderRoute: typeof DesignsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/not-found': {
@@ -279,7 +259,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AgentsRoute: AgentsRoute,
-  DesignsRoute: DesignsRoute,
   NotFoundRoute: NotFoundRoute,
   TopRoute: TopRoute,
   LemmaSlugRoute: LemmaSlugRoute,

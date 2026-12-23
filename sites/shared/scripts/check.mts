@@ -76,7 +76,6 @@ const DESIGNS = [
       { name: "top", path: "/top/" },
       { name: "projects", path: "/projects/" },
       { name: "project", path: "/projects/jpg/roarproof/" },
-      { name: "designs", path: "/designs/" },
       { name: "not-found", path: "/lemma/not.a.lemma/" },
     ] satisfies Screen[],
   },

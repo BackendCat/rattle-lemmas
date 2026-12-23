@@ -1,12 +1,10 @@
 import {
-  CLASSIC_BASE,
   RATTLE_INDEX_URL,
   REPOSITORY_URL,
   UPSTREAM_REPOSITORY_URL,
 } from "@site/shared/config"
 import { shortCommit } from "@site/shared/lemma"
 import type { Manifest } from "@site/shared/lemma"
-import { Link } from "@tanstack/react-router"
 
 import { LogoLink } from "./logo-link"
 import { LogoMood } from "./use-logo-snake"
@@ -55,17 +53,6 @@ export function SiteFooter({ manifest }: SiteFooterProps) {
             </li>
           ))}
         </ul>
-        <p className="w-full">
-          This site has a second design:{" "}
-          <a href={CLASSIC_BASE} className={FOOTER_LINK}>
-            open classic
-          </a>{" "}
-          or{" "}
-          <Link to="/designs/" className={FOOTER_LINK}>
-            see how the design changed
-          </Link>
-          .
-        </p>
       </div>
     </footer>
   )
