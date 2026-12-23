@@ -36,14 +36,17 @@ export function KindPage({ list }: KindPageProps) {
             <li
               key={slug}
               data-testid={TEST_ID.BROWSE_MODULE}
-              className="break-inside-avoid"
+              className="group/row break-inside-avoid"
             >
               <Link
+                data-row-link
                 to="/browse/$kind/$module/"
                 params={{ kind, module: slug }}
                 className="flex items-baseline justify-between gap-4 rounded-lg px-2.5 py-1.5 hover:bg-raised"
               >
-                <code className="min-w-0 text-[13.5px]">{module}</code>
+                <code className="min-w-0 text-[13.5px] transition-colors lit:text-brand-text">
+                  {module}
+                </code>
                 <span className="shrink-0 text-[14px] text-muted-foreground">
                   {members}
                 </span>

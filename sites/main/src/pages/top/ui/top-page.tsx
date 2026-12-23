@@ -31,7 +31,7 @@ export function TopPage({ lemmas }: TopPageProps) {
       <ol className="flex flex-col gap-2.5">
         {lemmas.map((lemma) => (
           <li key={lemma.id} data-testid={TEST_ID.TOP_ROW}>
-            <LemmaRow lemma={lemma} lead={<Count authors={lemma.authors} />}>
+            <LemmaRow lemma={lemma} lead={<Count lemma={lemma} />}>
               <div className="flex flex-col gap-2 pt-2">
                 <Use lemma={lemma} />
               </div>
@@ -50,16 +50,23 @@ export function TopPage({ lemmas }: TopPageProps) {
   )
 }
 
-function Count({ authors }: { authors: number }) {
+// Leads to the list of the proofs.
+function Count({ lemma }: { lemma: TopLemma }) {
   return (
-    <p className="min-w-11 text-center sm:min-w-16">
+    <Link
+      to="/lemma/$slug/"
+      params={{ slug: lemmaSlug(lemma.id) }}
+      hash="sources"
+      title="See who proved it and where"
+      className="group min-w-11 text-center sm:min-w-16"
+    >
       <span className="block text-[30px] leading-none font-title text-brand-text sm:text-[40px]">
-        {authors}
+        {lemma.authors}
       </span>
-      <span className="text-[12.5px] text-muted-foreground sm:text-[13.5px]">
+      <span className="text-[12.5px] text-muted-foreground underline decoration-muted-foreground/45 underline-offset-3 group-hover:text-foreground group-hover:decoration-current sm:text-[13.5px]">
         authors
       </span>
-    </p>
+    </Link>
   )
 }
 

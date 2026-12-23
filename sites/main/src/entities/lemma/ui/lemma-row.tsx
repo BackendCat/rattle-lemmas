@@ -81,9 +81,10 @@ export function LemmaRow({
         <h3 className="flex flex-wrap items-baseline gap-x-2.5 text-[17.5px] leading-snug font-semibold tracking-[-0.012em]">
           <Link
             ref={link}
+            data-row-link
             to="/lemma/$slug/"
             params={{ slug }}
-            className="decoration-2 underline-offset-4 group-hover/row:text-brand-text group-hover/row:underline"
+            className="decoration-2 underline-offset-4 transition-colors lit:text-brand-text lit:underline"
           >
             {lemmaTitle(lemma)}
           </Link>
@@ -112,7 +113,7 @@ export function LemmaRow({
         ) : null}
       </div>
       <div className="flex items-center gap-4 max-sm:col-start-2 sm:min-w-22 sm:flex-col sm:items-end sm:justify-between">
-        {authors && !lead ? <Authors count={authors} /> : <span />}
+        {authors && !lead ? <Authors count={authors} slug={slug} /> : <span />}
         {action}
       </div>
     </article>
@@ -174,16 +175,24 @@ function Tags({ tags }: Pick<LemmaSummary, "tags">) {
   )
 }
 
-function Authors({ count }: { count: number }) {
+type AuthorsProps = {
+  count: number
+  slug: string
+}
+
+function Authors({ count, slug }: AuthorsProps) {
   return (
-    <p
-      title="GitHub accounts with their own proof of this statement. Rattle's proof is not counted."
-      className="text-[13.5px] text-muted-foreground sm:text-right"
+    <Link
+      to="/lemma/$slug/"
+      params={{ slug }}
+      hash="sources"
+      title="GitHub accounts with their own proof of this statement. Rattle's proof is not counted. Opens the list of proofs."
+      className="text-[13.5px] text-muted-foreground hover:text-foreground hover:underline sm:text-right"
     >
       <span className="text-[17px] font-semibold text-foreground sm:block sm:leading-tight">
         {count}
       </span>{" "}
       re-proved it
-    </p>
+    </Link>
   )
 }

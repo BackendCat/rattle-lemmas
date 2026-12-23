@@ -3,6 +3,7 @@ import {
   LemmaKind,
   isUpstream,
   moduleOf,
+  authorsOf,
   shortCommit,
   sourceUrl,
 } from "@site/shared/lemma"
@@ -85,6 +86,7 @@ function uniqueSources(sources: LemmaSource[]) {
 }
 
 function Projects({ sources }: { sources: LemmaSource[] }) {
+  const authors = authorsOf(sources)
   const places = sources.length
   const repositories = new Set(sources.map(({ repo }) => repo.toLowerCase()))
     .size
@@ -92,8 +94,9 @@ function Projects({ sources }: { sources: LemmaSource[] }) {
     <>
       <p>
         <span className="font-semibold text-foreground">
-          Proved at {places} {places === 1 ? "place" : "places"} in{" "}
-          {repositories} {repositories === 1 ? "repository" : "repositories"}.
+          Proved by {authors} {authors === 1 ? "author" : "authors"}: {places}{" "}
+          {places === 1 ? "place" : "places"} in {repositories}{" "}
+          {repositories === 1 ? "repository" : "repositories"}.
         </span>{" "}
         {places > 1 ? "Some of these may be copies of each other." : null}
       </p>

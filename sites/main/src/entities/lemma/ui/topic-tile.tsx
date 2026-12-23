@@ -39,7 +39,13 @@ export function TopicTile({ topic, size = TileSize.ROW }: TopicTileProps) {
       title={label}
       className={cn("grid shrink-0 place-items-center", TILE_CLASS[size])}
     >
-      <Icon aria-hidden className={ICON_CLASS[size]} />
+      <Icon
+        aria-hidden
+        className={cn(
+          "transition-colors lit:text-brand-text",
+          ICON_CLASS[size]
+        )}
+      />
       <span className="sr-only">{label}</span>
     </span>
   )

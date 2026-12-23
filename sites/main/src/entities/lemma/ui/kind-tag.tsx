@@ -41,7 +41,11 @@ export function KindMark({ kind, className }: KindMarkProps) {
   return (
     <Icon
       aria-hidden
-      className={cn("size-4 shrink-0", KIND_COLOUR[kind], className)}
+      className={cn(
+        "size-4 shrink-0 transition-colors lit:text-brand-text",
+        KIND_COLOUR[kind],
+        className
+      )}
     />
   )
 }
