@@ -38,7 +38,7 @@ Script names below are relative to `scripts/`. "Pin" is the Rattle revision in
 | `witnesses.json` | Proofs found later for families already in the queue | `harvest/collect.mts` | Yes |
 | `retirements.json` | Families hidden from search because a complete scan found no proof of them any more. A family that returns is removed | `harvest/collect.mts` | No |
 | `summary.json` | Counts of the last scan and of what became of each family | `harvest/numbers.mts --refresh` | No |
-| `baseline.json` | Fingerprints reviewed before the queue existed, which the scan does not propose again | A person, once | No |
+| `baseline.json` | Fingerprints reviewed before the queue existed. The scan queues such a family as `known` instead of `new`, unless Rattle or the library already has the lemma | A person, once | No |
 
 Do not edit these by hand.
 
