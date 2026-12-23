@@ -240,6 +240,19 @@ test('a number alone is not taken for a misspelled definition', () => {
   }
 });
 
+test('variables may begin with Nat in a goal without spaces', () => {
+  for (const [statement, id] of [
+    ['(m Nat-x : Nat)->m=Nat-x->Nat-x=m', 'std.Path.sym'],
+    ['(Nat₁ : Nat)->Nat₁ + 0=Nat₁', 'native.Nat.add-zero'],
+  ]) {
+    const { results } = search({ mode: QueryMode.GOAL, statement });
+    assert.ok(
+      results.some((result) => result.id === id),
+      id,
+    );
+  }
+});
+
 test('an operator with a suffix is not taken for a misspelled definition', () => {
   for (const operator of ['*ℕ', '*Nat', '∷ᴸ', '[]ᴸ']) {
     const alone = search({ mode: QueryMode.USES, names: [operator] });

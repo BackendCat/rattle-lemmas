@@ -45,8 +45,11 @@ for (const [ascii, symbol] of Object.entries(SYMBOLS)) {
 const SUFFIXED_OPERATOR =
   /(?:<=|>=|::|\+\+|\\\/|\/\\|=)(?=(?!½)[\p{Lm}\p{No}±])|(?:<=|>=)(?=[ℕℤℚℝ](?![\p{L}_.'≃-]))/gu;
 
-/** `Nat` that ends an operator or a name, as in `*Nat` and `to_Nat`, and is no module. */
-const NAT_SUFFIX = /(?<=[_*+^/<=])Nat\b(?!\.)/g;
+/**
+ * `Nat` at the end of an operator or a name, as in `*Nat`, `to_Nat` and `to_Natᵇ`. Anywhere else
+ * it is the start of a name, such as `Nat.suc` or `Nat-x`.
+ */
+const NAT_SUFFIX = /(?<=[_*+^/<=])Nat(?=\p{Lm}*(?:[\s,)}⦄\]]|$))/gu;
 
 /**
  * Operators that separate words even without spaces. Hyphenated names, qualified names and
