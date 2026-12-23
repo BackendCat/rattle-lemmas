@@ -553,9 +553,9 @@ and three arithmetic goals with _, ? and ?0.
 | Second owner with different text | 54/71 | 71/71 |
 | Replay of reviewed examples and promotions, supplying lemma | 219/229 | 229/229 |
 | Replay, exact goal selected | 212/229 | 222/229 |
-| Conclusion | 2931/4168 | 3771/4168 |
-| Fresh variables | 2958/4168 | 3781/4168 |
-| ASCII conclusion | 2829/4168 | 3672/4168 |
+| Conclusion | 3039/4328 | 3911/4328 |
+| Fresh variables | 3068/4328 | 3923/4328 |
+| ASCII conclusion | 2935/4328 | 3810/4328 |
 | Goal display | 3721/4168 | 4160/4168 |
 | Declaration | 3855/4168 | 4168/4168 |
 
