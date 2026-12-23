@@ -27,14 +27,6 @@ const SQUARED = '\u2082';
 /** The name that the audit file gives to the statement it checks. */
 export const PROBE = 'probe';
 
-/** What the source has around a lemma, and a file that states it again needs too. */
-export interface Surroundings {
-  moduleParameters: string;
-
-  /** Empty for a statement that needs no notation of its sections. */
-  sections: Section[];
-}
-
 /** The imports of a lemma under a header that repeats the parameters of its module. */
 export function importFile(card: Upstream, parameters: string): string {
   if (card.kind !== Kind.RATTLE) throw new Error(`Missing import for ${card.id}`);
@@ -53,12 +45,13 @@ export function importFile(card: Upstream, parameters: string): string {
   ].join('\n');
 }
 
-/** A module that states the printed type again and proves it with just the public name. */
-export function aliasFile(
-  card: Upstream,
-  { moduleParameters, sections }: Surroundings,
-  name: string,
-): string {
+/**
+ * A module that states the printed type again and proves it with just the public name.
+ *
+ * @param sections - those around the lemma, if its statement needs their notation.
+ */
+export function aliasFile(card: Upstream, sections: Section[], name: string): string {
+  const { moduleParameters = '' } = card;
   if (card.kind !== Kind.RATTLE) throw new Error(`Missing import for ${card.id}`);
 
   // In native.Nat a comma follows the subtraction name ending in "--".

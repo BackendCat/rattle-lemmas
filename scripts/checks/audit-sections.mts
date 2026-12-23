@@ -33,22 +33,22 @@ import { sectionAlias } from '../index/consumer-files.mts';
 import { indexUpstream, type Unprintable } from '../index/index-upstream.mts';
 import { type Report, runReport } from '../shared/antt.mts';
 import { writeJson } from '../shared/json.mts';
-import { auditConsumers, auditImports, sourceRoot } from './audit-consumers.mts';
+import { auditImports, auditParameterized, sourceRoot } from './audit-consumers.mts';
 
 const SPECS = 'Rattle';
 const PROBE = 'signatureProbe';
 
-const parameterized = new Set<Upstream>();
-const inventory = indexUpstream(parameterized);
-const { cards, moduleParameters, projects, sections } = inventory;
-const unavailable = auditConsumers(inventory);
+// The list of an earlier audit would hide lemmas from this one.
+const inventory = indexUpstream({ upstream: UPSTREAM, asWritten: [], refused: {} });
+const { parameterized, projects, sections } = inventory;
+const unavailable = auditParameterized(inventory);
 
 const scratch = mkdtempSync(join(tmpdir(), 'lemma-sections-'));
 try {
   const directories = projects.map(sourceRoot);
   copySources(directories);
 
-  const probes = cards.filter((card) => parameterized.has(card) && !moduleParameters.has(card));
+  const probes = [...parameterized].filter((card) => !card.moduleParameters);
   for (const card of probes) appendProbe(card);
 
   const admitted = new Set<string>();

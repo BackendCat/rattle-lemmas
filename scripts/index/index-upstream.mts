@@ -24,13 +24,14 @@ import {
   type Section,
   stripComments,
 } from '../shared/declarations.mts';
+import { importFile } from './consumer-files.mts';
 
 export interface Inventory {
   cards: Upstream[];
   projects: Project[];
 
-  /** Only for the lemmas that cannot be imported without them. */
-  moduleParameters: Map<Upstream, string>;
+  /** The importable lemmas whose statement repeats parameters of a module or of a section. */
+  parameterized: Set<Upstream>;
 
   /** The sections around each lemma whose statement can use notation that they open. */
   sections: Map<Upstream, Section[]>;
@@ -76,21 +77,15 @@ export interface Unprintable {
   refused: Record<string, string[]>;
 }
 
-const NOTHING_UNPRINTABLE: Unprintable = { upstream: UPSTREAM, asWritten: [], refused: {} };
-
 const AS_WRITTEN =
   'The statement is shown as written inside its section and may rely on what the section opens.';
 
-/**
- * @param audit - receives every importable lemma with parameters. What an earlier audit found
- *   unprintable is then ignored.
- */
-export function indexUpstream(audit?: Set<Upstream>): Inventory {
+export function indexUpstream(unprintable = readUnprintable()): Inventory {
   const { files, projects } = readModules();
-  const { asWritten, refused } = audit ? NOTHING_UNPRINTABLE : readUnprintable();
+  const { asWritten, refused } = unprintable;
   const { resolve, reexports } = publicImports(files);
   const cards: Upstream[] = [];
-  const moduleParameters = new Map<Upstream, string>();
+  const parameterized = new Set<Upstream>();
   const sectioned = new Map<Upstream, Section[]>();
 
   for (const file of files) {
@@ -130,18 +125,19 @@ export function indexUpstream(audit?: Set<Upstream>): Inventory {
 
       const notice = isAsWritten && { notice: AS_WRITTEN };
       const declaration: Upstream = { ...card, kind: Kind.RATTLE, ...resolved.route, ...notice };
-      if (parameters || sections.length > 0) {
-        audit?.add(declaration);
-        if (parameters) moduleParameters.set(declaration, parameters);
-        if (sections.some(({ notation }) => notation.length > 0)) {
-          sectioned.set(declaration, sections);
-        }
+      if (parameters) {
+        declaration.moduleParameters = parameters;
+        declaration.importFile = importFile(declaration, parameters);
+      }
+      if (parameters || sections.length > 0) parameterized.add(declaration);
+      if (sections.some(({ notation }) => notation.length > 0)) {
+        sectioned.set(declaration, sections);
       }
       cards.push(declaration);
     }
   }
   disambiguate(cards);
-  return { cards, projects, moduleParameters, sections: sectioned, reexports };
+  return { cards, projects, parameterized, sections: sectioned, reexports };
 }
 
 function readUnprintable(): Unprintable {

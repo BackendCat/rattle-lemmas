@@ -26,13 +26,7 @@ import { CHECKOUT } from '../../cli/paths.mts';
 import { prepareSpecs } from '../../cli/setup/specs.mts';
 import { createResolver } from '../../cli/show/resolve.mts';
 import type { Guide } from '../../cli/show/show.mts';
-import {
-  aliasFile,
-  importFile,
-  PROBE,
-  type Surroundings,
-  sectionAlias,
-} from '../index/consumer-files.mts';
+import { aliasFile, PROBE, sectionAlias } from '../index/consumer-files.mts';
 import { type Inventory, indexUpstream, type Project } from '../index/index-upstream.mts';
 import {
   ANTT,
@@ -44,6 +38,7 @@ import {
   runReport,
   Verdict,
 } from '../shared/antt.mts';
+import type { Section } from '../shared/declarations.mts';
 import { Check, record } from '../shared/results.mts';
 import { checkDeclaration, checkShown, type Snippet, SnippetKind, snippets } from './installed.mts';
 
@@ -89,19 +84,56 @@ const PRIVATE_SUPPORT = new Map([
   ['solver.Inverse.value-natural_inverse', 'ψ'],
 ]);
 
-/**
- * Checks the printed statement of each lemma against its public name, and returns the lemmas
- * that fail. The pin maintenance command passes no families and requests only the lemmas with
- * module parameters.
- */
-export function auditConsumers(inventory: Inventory, families?: Family[]): Upstream[] {
-  const { cards, projects } = inventory;
-  const probes = selectProbes(inventory, families);
-  const inPlace = [...probes.keys()].filter((card) => PRIVATE_SUPPORT.has(card.id));
-  if (families && inPlace.length !== PRIVATE_SUPPORT.size) {
+/** The statements to check, each with the sections whose notation it needs. */
+type Probes = Map<Upstream, Section[]>;
+
+/** Checks the lemmas with module parameters, and returns those that fail. */
+export function auditParameterized(inventory: Inventory): Upstream[] {
+  const cards = inventory.cards.filter((card) => card.moduleParameters);
+  return checkProbes(inventory, probesOf(inventory, cards)).failed;
+}
+
+/** Checks every importable lemma and the reviewed families, and returns those that fail. */
+export function auditPublished(inventory: Inventory, families: Family[]): Upstream[] {
+  const declarations = inventory.cards.filter((card) => card.kind === Kind.RATTLE && !card.notice);
+  const probes = probesOf(inventory, declarations);
+  if (declarations.filter(needsPrivateSupport).length !== PRIVATE_SUPPORT.size) {
     throw new Error('Stale private statement support');
   }
 
+  // A family whose lemma has module parameters is checked under its own id as well.
+  const targets = new Map(declarations.map((card) => [card.id, card]));
+  for (const family of families) {
+    if (family.kind !== Kind.RATTLE) continue;
+    const target = targets.get(family.declaration);
+    if (target?.moduleParameters) probes.set({ ...target, id: family.id }, probes.get(target)!);
+  }
+
+  const { checked, failed } = checkProbes(inventory, probes);
+  if (failed.length === 0) {
+    record(Check.STATEMENTS, {
+      total: declarations.length,
+      passed: declarations.filter((card) => checked.has(card)).length,
+      note: `${PRIVATE_SUPPORT.size} checked in defining scope`,
+    });
+  }
+  return failed;
+}
+
+function probesOf({ sections }: Inventory, cards: Upstream[]): Probes {
+  return new Map(cards.map((card) => [card, sections.get(card) ?? []]));
+}
+
+function needsPrivateSupport(card: Upstream): boolean {
+  return PRIVATE_SUPPORT.has(card.id);
+}
+
+/** Checks each printed statement against its public name. */
+function checkProbes(inventory: Inventory, probes: Probes) {
+  if (probes.size === 0) throw new Error('No public imports found');
+
+  const { projects } = inventory;
+  const inPlace = [...probes.keys()].filter(needsPrivateSupport);
   const directory = mkdtempSync(join(tmpdir(), 'lemma-consumers-'));
   try {
     mountConsumers(directory, projects);
@@ -111,26 +143,17 @@ export function auditConsumers(inventory: Inventory, families?: Family[]): Upstr
     checkInPlace(directory, inventory, inPlace);
 
     const broken = brokenModules(report);
-    const unavailable = unavailableCards(files, report, broken, projects);
+    const failed = failedCards(files, report, broken, projects);
     const isClean = status === 0 && isAccepted(report.verdict) && broken.size === 0;
-    if (unavailable.length === 0 && !isClean) {
+    if (failed.length === 0 && !isClean) {
       throw new Error(`Consumer project failed: ${report.verdict} ${stderr}`);
     }
 
-    if (families && unavailable.length === 0) {
-      const declarations = cards.filter((card) => card.kind === Kind.RATTLE && !card.notice);
-      const verified = new Set([...inPlace, ...files.values()]);
-      record(Check.STATEMENTS, {
-        total: declarations.length,
-        passed: declarations.filter((card) => verified.has(card)).length,
-        note: `${inPlace.length} checked in defining scope`,
-      });
-    }
     console.log(
-      `${files.size + inPlace.length} consumer aliases, ${unavailable.length} unavailable, assumptions:`,
+      `${files.size + inPlace.length} consumer aliases, ${failed.length} unavailable, assumptions:`,
       report.trust.assumed,
     );
-    return unavailable;
+    return { checked: new Set([...inPlace, ...files.values()]), failed };
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
@@ -140,14 +163,12 @@ export function auditConsumers(inventory: Inventory, families?: Family[]): Upstr
  * Checks the import of each lemma alone. Returns those that a consumer cannot import, each
  * with the modules that its own dependencies miss.
  */
-export function auditImports(inventory: Inventory, cards: Upstream[]): Map<Upstream, string[]> {
-  const { moduleParameters, projects } = inventory;
+export function auditImports({ projects }: Inventory, cards: Upstream[]): Map<Upstream, string[]> {
   const directory = mkdtempSync(join(tmpdir(), 'lemma-imports-'));
   try {
     mountConsumers(directory, projects);
     const files = writeModules(directory, cards, (card, name) => {
-      const parameters = moduleParameters.get(card);
-      const text = parameters ? importFile(card, parameters) : (card.imports ?? []).join('\n');
+      const text = card.importFile ?? (card.imports ?? []).join('\n');
       return text.replace(/^mod Consumer /m, `mod ${name} `);
     });
     const { report } = runReport(directory, '--no-cache');
@@ -179,34 +200,6 @@ function missingModules({ modules }: Report, start: string): string[] {
   return [...missing].sort();
 }
 
-/** The lemmas to check with the parameters of their modules, reviewed families included. */
-function selectProbes(
-  { cards, moduleParameters, sections }: Inventory,
-  families?: Family[],
-): Map<Upstream, Surroundings> {
-  const probes = new Map<Upstream, Surroundings>();
-  const targets = new Map<string, Upstream>();
-  for (const [card, parameters] of moduleParameters) {
-    if (card.notice) continue;
-    probes.set(card, { moduleParameters: parameters, sections: sections.get(card) ?? [] });
-    targets.set(card.id, card);
-  }
-  for (const family of families ?? []) {
-    if (family.kind !== Kind.RATTLE) continue;
-    const target = targets.get(family.declaration);
-    if (target) probes.set({ ...target, id: family.id }, probes.get(target)!);
-  }
-  if (families) {
-    for (const card of cards) {
-      if (card.kind !== Kind.RATTLE || card.notice || moduleParameters.has(card)) continue;
-      probes.set(card, { moduleParameters: '', sections: sections.get(card) ?? [] });
-    }
-  }
-
-  if (probes.size === 0) throw new Error('No public imports found');
-  return probes;
-}
-
 function mountConsumers(directory: string, projects: Project[]) {
   const specs = join(directory, 'Rattle');
   const project = prepareSpecs(specs, CHECKOUT);
@@ -229,11 +222,8 @@ export function sourceRoot({ name, mounts }: Project): string {
 }
 
 /** Writes one module per lemma, except for those checked in place, and returns them by name. */
-function writeConsumers(
-  directory: string,
-  probes: Map<Upstream, Surroundings>,
-): Map<string, Upstream> {
-  const cards = [...probes.keys()].filter((card) => !PRIVATE_SUPPORT.has(card.id));
+function writeConsumers(directory: string, probes: Probes): Map<string, Upstream> {
+  const cards = [...probes.keys()].filter((card) => !needsPrivateSupport(card));
   return writeModules(directory, cards, (card, name) => aliasFile(card, probes.get(card)!, name));
 }
 
@@ -369,14 +359,14 @@ function brokenModules({ modules }: Report): Set<string> {
   }
 }
 
-function unavailableCards(
+function failedCards(
   files: Map<string, Upstream>,
   report: Report,
   broken: Set<string>,
   projects: Project[],
 ): Upstream[] {
   const modules = new Map(report.modules.map((module) => [module.name, module]));
-  const unavailable: Upstream[] = [];
+  const failed: Upstream[] = [];
   for (const [file, card] of files) {
     const name = `Audit.${file}`;
     const module = modules.get(name);
@@ -386,9 +376,9 @@ function unavailableCards(
     if (module.rests_on?.some((axiom) => !allowed.includes(axiom))) {
       throw new Error(`Unexpected assumption for ${card.id}: ${module.rests_on.join(', ')}`);
     }
-    if (broken.has(name) || !report.declared[name]?.includes(PROBE)) unavailable.push(card);
+    if (broken.has(name) || !report.declared[name]?.includes(PROBE)) failed.push(card);
   }
-  return unavailable;
+  return failed;
 }
 
 /** Checks the output of the installed `show` in the very projects that it suggests. */
@@ -399,7 +389,7 @@ export function auditInstalled(directory: string, guides: Map<string, Guide>) {
   }
 
   const cards = readIndex();
-  const failed = auditConsumers(inventory, cards.filter(isFamily));
+  const failed = auditPublished(inventory, cards.filter(isFamily));
   if (failed.length > 0) {
     throw new Error(`Unusable public imports: ${failed.map((card) => card.id).join(', ')}`);
   }
