@@ -7,7 +7,7 @@
 
 import type { Application, Lemma } from '../catalog/card.mts';
 import { renamed } from '../catalog/renames.mts';
-import { adviceForMiss } from './advice.mts';
+import { adviceForMiss, exportNotice } from './advice.mts';
 import { Closeness, closenessTo } from './closeness.mts';
 import { type Comparison, compareScores, overlap, scoresOf } from './criteria.mts';
 import {
@@ -19,9 +19,11 @@ import {
 } from './entries.mts';
 import {
   createDefinitionLookup,
+  createExportLookup,
   createGoalLookup,
   createNameLookup,
   type DefinitionLookup,
+  type ExportLookup,
   type GoalLookup,
 } from './lookups.mts';
 import { Match } from './match.mts';
@@ -57,7 +59,7 @@ export type Hit = Lemma & { application?: Application; match: Match };
 export interface Ranking {
   readonly hits: Hit[];
 
-  /** Advice for a query without hits. */
+  /** Advice for a query without hits, or for a name that no hit has. */
   readonly message?: string;
 
   /** Requested definitions that none of the hits uses. */
@@ -73,17 +75,22 @@ export interface SearchIndex {
   readonly byId: ReadonlyMap<string, Lemma>;
   readonly byName: ReadonlyMap<string, readonly Entry[]>;
   readonly usersOf: DefinitionLookup;
+  readonly modulesOf: ExportLookup;
   readonly candidatesFor: GoalLookup;
   readonly vocabulary: ReadonlySet<string>;
   readonly origin: Origin;
   readonly sha256: Sha256;
 }
 
-/** @param reexports - The original name of each definition that has a second one. */
+/**
+ * @param reexports - The original name of each definition and lemma that has a second one.
+ * @param unlisted - The other public names of Rattle, by module.
+ */
 export function createRanking(
   cards: Lemma[],
   sha256: Sha256,
   reexports: Readonly<Record<string, string>> = {},
+  unlisted: Readonly<Record<string, readonly string[]>> = {},
 ): (query: Query) => Ranking {
   const origin: Origin = (name) => (Object.hasOwn(reexports, name) ? reexports[name] : name);
   const declarations = declarationsOf(cards);
@@ -95,6 +102,7 @@ export function createRanking(
     byId: new Map(cards.map((card) => [card.id, card])),
     byName: createNameLookup(entries),
     usersOf: createDefinitionLookup(entries, reexports),
+    modulesOf: createExportLookup(unlisted),
     candidatesFor: createGoalLookup(entries),
     vocabulary,
     origin,
@@ -122,8 +130,12 @@ function rank(index: SearchIndex, query: Query): Ranking {
   }
   if (best.length === 0) return { hits: [], message: adviceForMiss(index, query) };
 
+  const hits = best.map(toHit);
+  const notice = target.name && !target.named ? exportNotice(index, target.name) : undefined;
+  if (notice) return { hits, message: notice };
+
   const shown = best.map(({ entry }) => entry);
-  return { hits: best.map(toHit), absent: unusedWords(words ?? [], shown, index.usersOf) };
+  return { hits, absent: unusedWords(words ?? [], shown, index.usersOf) };
 }
 
 /** The words of a query that lists definitions and nothing else. */

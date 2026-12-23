@@ -28,8 +28,9 @@ export function createReplies(
   sha256: Sha256,
   release: Release,
   reexports?: Readonly<Record<string, string>>,
+  unlisted?: Readonly<Record<string, readonly string[]>>,
 ): Search {
-  const rank = createRanking(cards, sha256, reexports);
+  const rank = createRanking(cards, sha256, reexports, unlisted);
   const resolve = createResolver(cards);
 
   return (query) => {

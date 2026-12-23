@@ -36,7 +36,7 @@ export interface SearchTarget {
 
 export function createTarget(index: SearchIndex, query: Query): SearchTarget {
   const name = query.name?.trim() ?? '';
-  const named = index.byName.get(name);
+  const named = index.byName.get(name) ?? index.byName.get(index.origin(name));
 
   const statement = normalizeQuery(query.statement ?? '');
   const shape = statement

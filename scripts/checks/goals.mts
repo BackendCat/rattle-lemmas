@@ -5,10 +5,10 @@
  */
 
 import { readIndex } from '../../cli/catalog/read-index.mts';
-import { createPlanner, searchError } from '../../cli/query/plan.mts';
+import { searchError } from '../../cli/query/plan.mts';
 import { transliterate } from '../../cli/query/spelling.mts';
 import { ARROW, depthChange, NormalForm, normalize, tokens } from '../../cli/query/syntax.mts';
-import { createSearch } from '../../cli/search/search.mts';
+import { createSearch, installedPlanner } from '../../cli/search/search.mts';
 import { type Measurement, measure, rankOf } from './ranks.mts';
 
 /** One statement in each form, by the keys of `FORMS`. */
@@ -44,7 +44,7 @@ const MAX_SHARED = 5;
 
 export function pastedGoals(): Measurement[] {
   const cards = readIndex();
-  const plan = createPlanner(cards);
+  const plan = installedPlanner(cards);
   const search = createSearch(cards);
 
   const goals = cards

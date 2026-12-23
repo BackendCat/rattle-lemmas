@@ -175,7 +175,7 @@ function packageWith(t: TestContext, cards: (Family | Registry)[]): string {
   const index = join(directory, 'data/index');
   mkdirSync(index, { recursive: true });
   writeFileSync(join(directory, 'data/review-retirements.json'), '[]');
-  for (const file of ['projects.json', 'reexports.json']) {
+  for (const file of ['names.json', 'projects.json', 'reexports.json']) {
     cpSync(join(ROOT, 'data/index', file), join(index, file));
   }
   writeAreas(index, [['Prelude', cards.map((card) => ({ ...card, area: 'Prelude' }))]]);

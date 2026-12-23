@@ -214,7 +214,9 @@ export function linkPromotions(families: Family[], cards: Registry[]) {
 
 export function verifyCard(stored: Registry, actual: Registry) {
   if (stored.checked !== true) throw new Error(`Registry card not accepted: ${actual.id}`);
-  if (!isDeepStrictEqual(stored, actual)) throw new Error(`Stale registry card: ${actual.id}`);
+  if (!isDeepStrictEqual(stored, actual)) {
+    throw new Error(`Stale registry card: ${actual.id}. Run npm run regenerate`);
+  }
 }
 
 export function indexRegistry(declarations: Upstream[], families: Family[]) {

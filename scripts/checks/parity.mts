@@ -40,6 +40,7 @@ const SHARED_FIELDS = [
   'related',
   'evidence',
   'moduleParameters',
+  'notice',
 ] as const;
 
 /** Both ways to reach one installation. */
@@ -77,9 +78,8 @@ async function batchCli(dist: string): Promise<Installed['cli']> {
   const cli = pathToFileURL(join(dist, 'commands/main.mjs')).href;
   const factories = new Map([
     ['../catalog/read-index.mjs', ['readIndex']],
-    ['../search/search.mjs', ['createSearch']],
+    ['../search/search.mjs', ['createSearch', 'installedPlanner']],
     ['../show/show.mjs', ['installedShow']],
-    ['../query/plan.mjs', ['createPlanner']],
   ]);
   const hooks = registerHooks({
     resolve(specifier, context, next) {
@@ -223,12 +223,13 @@ function checkGuideText(text: string, guide: Guide) {
 // Text deliberately omits machine metadata and secondary sources. Compare
 // the facts it does publish, including complete files and ordered setup.
 function checkSharedText(text: string, lemma: Guide | SearchResult) {
-  const { id, kind, checked, statement, examples, evidence, instead } = lemma;
+  const { id, kind, checked, statement, notice, examples, evidence, instead } = lemma;
   const visibility = kind === Kind.RATTLE ? 'import' : 'no public import';
   expectText(text, `${id}   ${kind}, ${checked ? 'checked' : visibility}`, id);
   if (kind !== Kind.TACTIC || examples.length === 0) {
     expectText(text, statement ?? 'See the source for the statement.', id);
   }
+  if (notice) expectText(text, notice, id);
   if (instead) {
     expectText(text, `Use ${instead.id} instead.`, id);
     if (instead.statement) expectText(text, instead.statement, id);

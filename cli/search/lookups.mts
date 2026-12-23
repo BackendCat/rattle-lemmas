@@ -63,6 +63,26 @@ function addUser(users: Map<string, Set<Entry>>, name: string, entry: Entry) {
   users.set(name, known.add(entry));
 }
 
+/** Finds the modules that export a name, given with its module or without, and no lemma for it. */
+export type ExportLookup = (name: string) => readonly string[];
+
+export function createExportLookup(
+  unlisted: Readonly<Record<string, readonly string[]>>,
+): ExportLookup {
+  const modules = new Map<string, string[]>();
+  for (const [module, names] of Object.entries(unlisted)) {
+    for (const name of names) {
+      pushTo(modules, name, module);
+    }
+  }
+
+  return (name) => {
+    const short = lastComponent(name);
+    const exporting = modules.get(short) ?? [];
+    return name === short ? exporting : exporting.filter((module) => name === `${module}.${short}`);
+  };
+}
+
 /** Finds the entries worth comparing with a goal. */
 export type GoalLookup = (goal: Shape) => readonly Entry[];
 

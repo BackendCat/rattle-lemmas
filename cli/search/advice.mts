@@ -5,7 +5,7 @@
 
 import { renamed } from '../catalog/renames.mts';
 import { QueryMode } from '../query/plan.mts';
-import { tokens } from '../query/syntax.mts';
+import { lastComponent, tokens } from '../query/syntax.mts';
 import type { SearchResult } from '../show/output.mts';
 import { followUp } from '../show/shell.mts';
 import { isDefinitionName } from './entries.mts';
@@ -31,6 +31,8 @@ export function adviceForMiss(index: SearchIndex, query: Query): string {
   const isOnlySigns = text && !/[\p{L}\p{N}]/u.test(text);
   if (isOperator || isOnlySigns) return OPERATOR_ADVICE;
 
+  const notice = word && exportNotice(index, word);
+  if (notice) return notice;
   if (statement) return GOAL_ADVICE;
   if (!word) return 'Try fewer definition names or paste the AnTT goal.';
   if (names && isLemmaName(index, word)) {
@@ -41,13 +43,28 @@ export function adviceForMiss(index: SearchIndex, query: Query): string {
   return `${problem} ${spellingAdvice(index, word)}`;
 }
 
+/** What to say about a public name of Rattle that no lemma of the index has. */
+export function exportNotice(index: SearchIndex, name: string): string | undefined {
+  const [module, ...others] = index.modulesOf(name);
+  if (!module) return undefined;
+
+  const more = others.length > 0 ? ` and ${others.length} more` : '';
+  const notice =
+    `Rattle exports "${lastComponent(name)}" from ${module}${more}, ` +
+    'but the index has no lemma under that name.';
+  if (!isDefinitionName(name) || !index.usersOf(name)?.size) return notice;
+  return `${notice} Search by definition: ${followUp('find', '--as', QueryMode.USES, '--', name)}`;
+}
+
 function isLemmaName({ byName, byId }: SearchIndex, word: string): boolean {
   return byName.has(word) || byId.has(renamed(word)?.new ?? word);
 }
 
 function spellingAdvice(index: SearchIndex, word: string): string {
-  const names = closestNames(index, word);
-  if (names.length === 0) return 'Check the spelling or paste the AnTT goal.';
+  const names = [word, lastComponent(word)]
+    .map((spelling) => closestNames(index, spelling))
+    .find((closest) => closest.length > 0);
+  if (!names) return 'Check the spelling or paste the AnTT goal.';
   return `Closest names: ${names.join(', ')}.`;
 }
 

@@ -14,7 +14,7 @@ import {
 import { renamed } from '../catalog/renames.mts';
 import type { Query } from '../search/rank.mts';
 import { readGoal } from './paste.mts';
-import { depthChange } from './syntax.mts';
+import { depthChange, lastComponent } from './syntax.mts';
 
 /** How a query is read. The reply repeats the choice in `readAs`. */
 export const QueryMode = { GOAL: 'goal', NAME: 'name', USES: 'uses' } as const;
@@ -47,8 +47,12 @@ const GOAL_SIGNS = [
 /** Without a mode the planner guesses. */
 export type Planner = (text: string, mode?: QueryMode) => Query;
 
-export function createPlanner(cards: readonly Lemma[]): Planner {
-  const names = new Set(cards.flatMap(allNamesOf));
+/** @param exported - The other public names of Rattle, each with its module. */
+export function createPlanner(cards: readonly Lemma[], exported: readonly string[] = []): Planner {
+  const known: KnownNames = {
+    lemmas: new Set(cards.flatMap(allNamesOf)),
+    exported: new Set(exported.flatMap((name) => [name, lastComponent(name)])),
+  };
 
   return (text, mode) => {
     const query = text.trim();
@@ -60,19 +64,32 @@ export function createPlanner(cards: readonly Lemma[]): Planner {
       case QueryMode.USES:
         return listDefinitions(query);
       case undefined:
-        return guess(query, names);
+        return guess(query, known);
     }
   };
 }
 
-/** A declaration such as `a<b` reads like a goal, so names of the index go first. */
-function guess(text: string, names: ReadonlySet<string>): Query {
+interface KnownNames {
+  readonly lemmas: ReadonlySet<string>;
+
+  /** With their module and without. */
+  readonly exported: ReadonlySet<string>;
+}
+
+/** A declaration such as `a<b` reads like a goal, so known names go first. */
+function guess(text: string, { lemmas, exported }: KnownNames): Query {
   const isFlag = /^--?\w+$/.test(text);
-  if (names.has(text) || renamed(text) || isFlag) return { name: text };
+  if (lemmas.has(text) || renamed(text) || isFlag) return { name: text };
+
+  // A short one can also be a definition or, without letters, an operator.
+  const isExported = exported.has(text);
+  if (isExported && text.includes('.')) return { name: text };
 
   const goal = readGoal(text);
   const isRewritten = goal.statement !== text;
-  if (isRewritten || GOAL_SIGNS.some((sign) => sign.test(text))) return goal;
+  if (isRewritten || GOAL_SIGNS.some((sign) => sign.test(text))) {
+    return isExported && /\p{L}/u.test(text) ? { name: text } : goal;
+  }
 
   const isCompoundName = /^[\p{L}\p{N}_.?-]+$/u.test(text) && /[_.-]/.test(text);
   return isCompoundName ? { name: text } : listDefinitions(text);

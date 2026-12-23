@@ -15,6 +15,7 @@ import {
   isUpstream,
   Kind,
   type Lemma,
+  qualifiedName,
   type Recipe,
   type Registry,
   type Upstream,
@@ -25,7 +26,7 @@ import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { exampleFile, upstreamSource } from '../../cli/show/output.mts';
 import { importFile } from '../checks/consumer-files.mts';
 import { writeJson } from '../json.mts';
-import { PRELUDE, resolveReferences } from './compiler.mts';
+import { namesWithoutCard, PRELUDE, resolveReferences } from './compiler.mts';
 import type { Inventory } from './index-upstream.mts';
 
 /** One file of the index. */
@@ -59,6 +60,7 @@ export function writeIndex(
   const bindings = resolveReferences(inventory, registry, () => writeAreas(directory, areas));
   const setup = Object.fromEntries(projects.map(({ name, ...config }) => [name, config]));
   writeJson(join(directory, 'reexports.json'), usedAliases(reexports, [...cards, ...answers]));
+  writeJson(join(directory, 'names.json'), namesWithoutCard(bindings, declarations));
   writeJson(join(directory, 'projects.json'), setup);
   writeFileSync(join(directory, 'LEMMAS.md'), markdown(areas));
 
@@ -132,7 +134,7 @@ export function writeAreas(directory: string, areas: Area[]) {
   const manifest = Object.fromEntries(areas.map(([area, cards]) => [area, cards.length]));
   for (const old of previous) {
     if (Object.hasOwn(manifest, old)) continue;
-    if (!/^[A-Za-z][\w.-]*$/.test(old) || ['areas', 'counts', 'projects'].includes(old)) {
+    if (!/^[A-Za-z][\w.-]*$/.test(old) || ['areas', 'counts', 'names', 'projects'].includes(old)) {
       throw new Error(`Invalid old area ${old}`);
     }
     rmSync(join(directory, `${old}.jsonl`), { force: true });
@@ -140,10 +142,14 @@ export function writeAreas(directory: string, areas: Area[]) {
   writeJson(path, manifest);
 }
 
-// Follow chains once at build time. Keep only aliases of definitions
+// Follow chains once at build time. Keep only aliases of indexed lemmas and of definitions
 // that occur in an indexed statement, including checked applications.
 function usedAliases(reexports: Record<string, string>, cards: (Lemma | Answer)[]) {
-  const used = new Set(cards.flatMap(usesOf).map((name) => originOf(name, reexports)));
+  const lemmas = cards.filter((card) => card.kind === Kind.RATTLE && 'publicRoute' in card);
+  const used = new Set([
+    ...cards.flatMap(usesOf).map((name) => originOf(name, reexports)),
+    ...lemmas.map((card) => qualifiedName(card)),
+  ]);
   const aliases = Object.keys(reexports)
     .map((alias) => [alias, originOf(alias, reexports)])
     .filter(([alias, origin]) => alias !== origin)

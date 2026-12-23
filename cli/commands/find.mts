@@ -4,9 +4,9 @@
  */
 
 import { readIndex } from '../catalog/read-index.mts';
-import { createPlanner, MISSING_QUERY, QueryMode, searchError } from '../query/plan.mts';
+import { MISSING_QUERY, QueryMode, searchError } from '../query/plan.mts';
 import type { SearchReply } from '../search/reply.mts';
-import { createSearch } from '../search/search.mts';
+import { createSearch, installedPlanner } from '../search/search.mts';
 import type { SearchResult } from '../show/output.mts';
 import { followUp } from '../show/shell.mts';
 import { Command, ExitCode, type Options, UsageError } from './options.mts';
@@ -25,7 +25,7 @@ export function find({ words, json, mode }: Options) {
   if (problem) throw new UsageError(problem);
 
   const cards = readIndex();
-  const plan = createPlanner(cards);
+  const plan = installedPlanner(cards);
   const search = createSearch(cards);
 
   const reply = search(plan(text, mode));

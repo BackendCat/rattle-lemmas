@@ -3,11 +3,11 @@ import test from 'node:test';
 import { Check, record } from '../../scripts/checks/results.mts';
 import { Kind } from '../catalog/card.mts';
 import { readIndex } from '../catalog/read-index.mts';
-import { createSearch } from '../search/search.mts';
-import { createPlanner, QueryMode, searchError } from './plan.mts';
+import { createSearch, installedPlanner } from '../search/search.mts';
+import { QueryMode, searchError } from './plan.mts';
 
 const cards = readIndex();
-const plan = createPlanner(cards);
+const plan = installedPlanner(cards);
 const search = createSearch(cards);
 
 test('every visible id and lemma name is a first result', () => {
@@ -108,7 +108,6 @@ test('a copy that is unchecked or differs does not replace the original', () => 
 
 test('a goal is found with its hypotheses, its declaration or comments around it', () => {
   for (const [pasted, id] of [
-    ['length (reverse xs)', 'native.List.length-reverse'],
     ['xs ++ [] == xs', 'std.List.Basic.append-nil'],
     ['x + 0 = x', 'native.Nat.add-zero'],
     ['0 + n \u2261 n', 'native.Nat.zero-add'],
@@ -120,6 +119,32 @@ test('a goal is found with its hypotheses, its declaration or comments around it
   ]) {
     assertFinds(pasted, id);
   }
+});
+
+test('a term finds the lemma that rewrites it before the lemmas that contain it', () => {
+  const [hit] = search(plan('length (reverse xs)')).results;
+  assert.equal(hit.id, 'native.List.length-reverse');
+});
+
+test('a public name without a lemma is said to be exported, not missing', () => {
+  const { message } = search(plan('std.List.attach_with'));
+  assert.match(
+    message!,
+    /^Rattle exports "attach_with" from std\.List, but the index has no lemma/,
+  );
+
+  const operator = search(plan('std.List.\u25cc++\u25cc'));
+  assert.match(operator.message!, /from std\.List, but the index has no lemma/);
+});
+
+test('the name under which another module exports a lemma leads to it', () => {
+  const [hit] = search(plan('solver.FieldLaws.div-one')).results;
+  assert.equal(hit.id, 'solver.SemifieldLaws.div-one');
+});
+
+test('a name with the underscores of another prover leads to the hyphens of this one', () => {
+  const { message } = search(plan('List.length_reverse'));
+  assert.match(message!, /Closest names: .*length-reverse/);
 });
 
 test('prose gets the advice to paste only the goal', () => {

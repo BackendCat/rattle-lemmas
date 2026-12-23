@@ -16,7 +16,6 @@ import type { Lemma } from '../catalog/card.mts';
 import { readIndex } from '../catalog/read-index.mts';
 import { RELEASE } from '../paths.mts';
 import {
-  createPlanner,
   INVALID_ID,
   isId,
   isMode,
@@ -28,7 +27,7 @@ import {
   UNKNOWN_MODE,
 } from '../query/plan.mts';
 import type { SearchReply } from '../search/reply.mts';
-import { createSearch } from '../search/search.mts';
+import { createSearch, installedPlanner } from '../search/search.mts';
 import { type Guide, installedShow, unknownId } from '../show/show.mts';
 
 export const ToolName = { FIND: 'find_lemma', SHOW: 'show_lemma' } as const;
@@ -100,7 +99,7 @@ export async function serve() {
 type Arguments = Record<string, unknown>;
 
 function createToolCalls(cards: Lemma[]) {
-  const plan = createPlanner(cards);
+  const plan = installedPlanner(cards);
   const search = createSearch(cards);
   const show = installedShow(cards);
 

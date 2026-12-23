@@ -4,16 +4,16 @@ import test from 'node:test';
 import { Check, record } from '../../scripts/checks/results.mts';
 import { readIndex } from '../catalog/read-index.mts';
 import { ROOT, readJson } from '../paths.mts';
-import { createPlanner, QueryMode, searchError } from '../query/plan.mts';
+import { QueryMode, searchError } from '../query/plan.mts';
 import { lastComponent } from '../query/syntax.mts';
 import type { SearchResult } from '../show/output.mts';
 import { createShow } from '../show/show.mts';
-import { createSearch } from './search.mts';
+import { createSearch, installedPlanner } from './search.mts';
 
 const cards = readIndex();
 const show = createShow(cards);
 const search = createSearch(cards);
-const plan = createPlanner(cards);
+const plan = installedPlanner(cards);
 const reexports = readJson<Record<string, string>>(join(ROOT, 'data/index/reexports.json'));
 
 // What the search should find comes from `show`, independently of ranking and spelling.

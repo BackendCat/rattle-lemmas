@@ -34,7 +34,7 @@ readQueue();
 
 function refuseObsoleteFiles() {
   const index = join(ROOT, 'data/index');
-  const metadata = ['areas.json', 'counts.json', 'projects.json', 'reexports.json'];
+  const metadata = ['areas.json', 'counts.json', 'names.json', 'projects.json', 'reexports.json'];
   const indexFiles = existsSync(index) ? readdirSync(index) : [];
   const oldAreas = indexFiles.filter((name) => name.endsWith('.json') && !metadata.includes(name));
 

@@ -19,6 +19,9 @@ import {
 } from '../../cli/catalog/card.mts';
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { CHECKOUT, ROOT } from '../../cli/paths.mts';
+import { QueryMode } from '../../cli/query/plan.mts';
+import { lastComponent } from '../../cli/query/syntax.mts';
+import type { SearchReply } from '../../cli/search/reply.mts';
 import { prepareSpecs } from '../../cli/setup/specs.mts';
 import { createShow } from '../../cli/show/show.mts';
 import { ANTT } from '../checks/antt.mts';
@@ -274,7 +277,9 @@ function checkIndex(
     const guide = show(card.id)!;
     const origin = `${card.module}.${card.name}`;
     const isExported = origins.has(origin);
-    if (isExported && !card.imports) requireShadowingSite(compiler, card);
+    const isRefused = !card.imports && card.notice !== undefined;
+    if (isRefused) assert.ok(isExported, card.id);
+    if (isExported && !card.imports && !isRefused) requireShadowingSite(compiler, card);
 
     const isVisible = isExported && card.imports !== undefined;
     const publicKind = card.kind === Kind.RATTLE_LEMMAS ? card.kind : Kind.RATTLE;
@@ -312,6 +317,55 @@ function requireShadowingSite(compiler: Inspection, card: Registry | Upstream) {
     sites.length > 0 && sites.every((site) => site.line !== card.line),
     `Missing public route for ${card.id}`,
   );
+}
+
+/** The public names of Rattle that stand for none of the cards, by module. */
+export function namesWithoutCard(
+  bindings: Map<string, string>,
+  cards: Upstream[],
+): Record<string, string[]> {
+  const listed = new Set(cards.map(originOf));
+  const names: Record<string, string[]> = {};
+  for (const [path, origin] of bindings) {
+    if (!isRattleName(path) || listed.has(origin)) continue;
+    const module = moduleOf(path);
+    names[module] = [...(names[module] ?? []), lastComponent(path)];
+  }
+  return names;
+}
+
+/**
+ * Asks the search for every public name of Rattle that AnTT reports. The answer is the lemma,
+ * a statement that uses the definition, or a message that names the module.
+ */
+export function checkNames(bindings: Map<string, string>, answer: (name: string) => SearchReply) {
+  const listed = new Set(
+    readIndex()
+      .filter((card) => isUpstream(card))
+      .map(originOf),
+  );
+  const paths = [...bindings].filter(([path]) => isRattleName(path));
+  const unanswered = paths.filter(([path, origin]) => {
+    const { results, readAs, message = '' } = answer(path);
+    if (listed.has(origin)) return results[0]?.id !== origin;
+    const hasUsers = readAs === QueryMode.USES && results.length > 0;
+    return !hasUsers && !message.includes(` from ${moduleOf(path)}, `);
+  });
+  assert.deepEqual(unanswered, []);
+  record(Check.NAMES, { total: paths.length, passed: paths.length - unanswered.length });
+}
+
+function originOf({ module, name }: Upstream): string {
+  return `${module}.${name}`;
+}
+
+function moduleOf(path: string): string {
+  return path.slice(0, -lastComponent(path).length - 1);
+}
+
+/** Leaves out this library and the entry that AnTT adds to a module for its generated code. */
+function isRattleName(path: string): boolean {
+  return !path.startsWith('rattle_lemmas.') && !path.endsWith('.module.@generated');
 }
 
 /**
