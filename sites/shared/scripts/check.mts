@@ -7,11 +7,12 @@ import { join, resolve } from "node:path"
 import { chromium } from "playwright"
 import type { BrowserContextOptions, Page } from "playwright"
 
-import { createPlanner } from "../../../tools/input.mts"
-import { createSearch, readIndex } from "../../../tools/query.mts"
+import { readIndex } from "../../../cli/catalog/read-index.mts"
+import { createSearch, installedPlanner } from "../../../cli/search/search.mts"
 import { TEST_ID } from "../src/config/test-id.ts"
 import { lemmaSlug } from "../src/lemma/slug.ts"
 import { isListed } from "../src/lemma/summary.ts"
+import type { Manifest } from "../src/lemma/types.ts"
 import { DATA, REPOSITORY } from "./paths.mts"
 
 const SITE = process.env.SITE ?? "http://localhost:4793"
@@ -111,6 +112,8 @@ const DESIGNS = [
 type Design = (typeof DESIGNS)[number]
 
 const PARITY: [text: string, as?: "goal" | "name" | "uses"][] = [
+  // More lemmas fit it equally well than the list has places.
+  ["a + b = b + a"],
   ["(a b : Bool) -> a && b = true -> b = true"],
   ["(xs : List A) -> length (reverse xs) = length xs"],
   [
@@ -206,7 +209,7 @@ async function visit(page: Page, path: string, wait?: string) {
 async function screens({ name: design, base, lemma, screens: own }: Design) {
   const list: Screen[] = [
     { name: "home", path: base },
-    { name: "results-goal", path: base + query(PARITY[0][0]), wait: SETTLED },
+    { name: "results-goal", path: base + query(PARITY[1][0]), wait: SETTLED },
     { name: "results-uses", path: base + query("length take"), wait: SETTLED },
     {
       name: "results-private",
@@ -260,10 +263,10 @@ async function screens({ name: design, base, lemma, screens: own }: Design) {
 
 async function parity({ name, base }: Design) {
   const search = createSearch(cards)
-  const plan = createPlanner(cards)
+  const plan = installedPlanner(cards)
   const page = await open()
   for (const [text, as] of PARITY) {
-    const { results, readAs } = search(plan(text, as))
+    const { results, readAs, equalMatchesNotShown } = search(plan(text, as))
     const wanted = results.map(({ id }) => id).join(" ")
     await visit(page, base + query(text, as), SETTLED)
     const found = await page.$$eval(byTestId(TEST_ID.RESULT_ROW), (rows) =>
@@ -271,6 +274,11 @@ async function parity({ name, base }: Design) {
     )
     checks[`${name}: ranks as the package: ${text} (${readAs})`] =
       found === wanted || `${found} instead of ${wanted}`
+    if (name !== "main") continue
+    const told = page.locator(byTestId(TEST_ID.EQUAL_MATCHES))
+    const count = (await told.count()) ? await told.textContent() : undefined
+    checks[`main: tells the equal matches left out: ${text}`] =
+      parseInt(count ?? "0", 10) === (equalMatchesNotShown ?? 0)
   }
   await page.context().close()
 }
@@ -283,7 +291,7 @@ async function copies({ name: design, lemma }: Design) {
   for (const [name, slug, id] of slugs) {
     const printed = execFileSync(
       join(REPOSITORY, "node_modules/.bin/tsx"),
-      ["tools/cli.mts", "show", "--", id],
+      ["cli/cli.mts", "show", "--", id],
       { cwd: REPOSITORY, encoding: "utf8" }
     )
     await visit(page, lemma(slug), TITLE)
@@ -421,6 +429,26 @@ async function projectsTable() {
   await page.context().close()
 }
 
+// A project that left GitHub stays listed, but nothing leads to its address.
+async function goneProjects() {
+  const { goneProjects: gone } = JSON.parse(
+    readFileSync(join(DATA, "data/manifest.json"), "utf8")
+  ) as Manifest
+  const page = await open()
+  for (const repo of gone) {
+    const dead = page.locator(`a[href^="https://github.com/${repo}"]`)
+    await visit(page, `/projects/${repo}/`)
+    const told = await page.getByText("no longer public").count()
+    let links = await dead.count()
+    const lemma = page.locator("main li a[data-row-link]").first()
+    await visit(page, (await lemma.getAttribute("href")) ?? "", TITLE)
+    links += await dead.count()
+    checks[`main: ${repo} is told to be gone and not linked`] =
+      told === 1 && links === 0
+  }
+  await page.context().close()
+}
+
 // The choice of a theme outlives the page, and choosing the system's theme
 // again forgets it. The snake crosses only for readers who allow motion.
 async function theme(reducedMotion: "reduce" | "no-preference") {
@@ -468,6 +496,7 @@ async function oldCatalog() {
 async function mainOnly() {
   await navigation()
   await projectsTable()
+  await goneProjects()
   await theme("reduce")
   await theme("no-preference")
   await oldCatalog()
