@@ -2,7 +2,7 @@ import { SITE_ORIGIN } from "../src/config/constants.ts"
 import { lemmaSlug } from "../src/lemma/slug.ts"
 import type { KindModules, LemmaSummary, Project } from "../src/lemma/types.ts"
 
-const PAGES = ["", "browse/", "top/", "projects/", "agents/", "designs/"]
+const PAGES = ["", "about/", "top/", "projects/", "agents/", "designs/"]
 
 export function sitemap(
   lemmas: LemmaSummary[],

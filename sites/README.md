@@ -7,7 +7,7 @@ server, no database and no request to another host.
 
 | Folder    | What is in it                                                |
 | --------- | ------------------------------------------------------------ |
-| `main`    | the green design with the snake, a page for every lemma      |
+| `main`    | the blue design with the snake, a page for every lemma       |
 | `classic` | the amber design, whose lemma pages are drawn in the browser |
 | `shared`  | data, search, types and helpers of both, and the scripts     |
 
@@ -60,6 +60,17 @@ leaves the screenshots in `shared/shots`.
 
 The worker runs the package's ranking from `tools/rank.mts` unchanged. Only
 `shared/src/package.ts` imports from the package.
+
+Two files of the main design are written from the index and committed. Their
+scripts need only Python 3 and the result of `pnpm data`.
+
+- `python3 main/scripts/plain-words.py` gives the plain sentences, which are
+  kept in the script, to the lemmas they describe.
+- `python3 main/scripts/drawings.py` works out an example for each statement it
+  can read and draws it as beads.
+
+`pnpm test` fails when one of them names a lemma that is not in the index. Run
+both again after the index changes.
 
 The build warns when the site passes 800 MB, because GitHub Pages stops at
 1 GB, or when the compressed index passes 4 MB.

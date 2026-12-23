@@ -58,10 +58,11 @@ const DESIGNS = [
     failure: "The lemma index did not load.",
     screens: [
       {
-        name: "browse-filtered",
-        path: "/browse/?topic=bits&checked=1",
+        name: "home-filtered",
+        path: "/?topic=bits&checked=1",
         wait: byTestId(TEST_ID.CATALOG_ROW),
       },
+      { name: "about", path: "/about/" },
       { name: "browse-kind", path: "/browse/rattle/" },
       {
         name: "browse-module",
@@ -341,7 +342,7 @@ async function indexFailure({ name, base, failure }: Design) {
 // The menu of narrow screens by keyboard, and the filter of the projects.
 async function navigation() {
   const page = await open({ viewport: { width: 360, height: 740 } })
-  await visit(page, "/browse/")
+  await visit(page, "/agents/")
   const menu = page.getByRole("button", { name: "Menu" })
   const sections = page.getByRole("navigation", { name: "Main" })
   checks["main: the header fits at 360"] = await page.evaluate(
@@ -369,8 +370,55 @@ async function navigation() {
   await page.context().close()
 }
 
+// The choice of a theme outlives the page, and choosing the system's theme
+// again forgets it. The snake crosses only for readers who allow motion.
+async function theme(reducedMotion: "reduce" | "no-preference") {
+  const page = await open({ reducedMotion })
+  const root = () =>
+    page.evaluate(() => ({ ...document.documentElement.dataset }))
+  const toggle = page.getByRole("button", {
+    name: "Switch between light and dark",
+  })
+  await visit(page, "/agents/")
+  await toggle.click()
+  checks[`main: the snake crosses, motion ${reducedMotion}`] =
+    "wiping" in (await root()) === (reducedMotion === "no-preference")
+  await page.waitForFunction(() => {
+    const { choice, wiping } = document.documentElement.dataset
+    return choice === "light" && wiping === undefined
+  })
+  await page.reload({ waitUntil: "networkidle" })
+  checks[`main: a chosen theme is kept, motion ${reducedMotion}`] =
+    (await root()).choice === "light"
+  await toggle.click()
+  await page.waitForFunction(() => {
+    const { choice, wiping } = document.documentElement.dataset
+    return choice === undefined && wiping === undefined
+  })
+  await page.reload({ waitUntil: "networkidle" })
+  checks[`main: the system's theme needs no choice, motion ${reducedMotion}`] =
+    (await root()).choice === undefined
+  await page.context().close()
+}
+
+// Addresses of the time when the catalog had a page of its own.
+async function oldCatalog() {
+  const page = await open()
+  await page.goto(`${SITE}/browse/?topic=bits&checked=1`)
+  await page.waitForSelector(byTestId(TEST_ID.CATALOG_ROW), TIMEOUT)
+  const { pathname, searchParams } = new URL(page.url())
+  checks["main: an old catalog link keeps its filters on the home page"] =
+    pathname === "/" &&
+    searchParams.get("topic") === "bits" &&
+    searchParams.has("checked")
+  await page.context().close()
+}
+
 async function mainOnly() {
   await navigation()
+  await theme("reduce")
+  await theme("no-preference")
+  await oldCatalog()
   const context = await browser.newContext({ javaScriptEnabled: false })
   const page = await context.newPage()
   await page.goto(`${SITE}/lemma/${LEMMAS.library}/`)
