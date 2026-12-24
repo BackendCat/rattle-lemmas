@@ -626,6 +626,14 @@ esac
   const saved = readJson<Witness[]>(witnesses);
   assert.equal(saved.length, 1);
 
+  // The write to main was skipped. The data files are as main has them, the checkpoint is not.
+  writeJson(retirements, [retirement(eitherAnswer)]);
+  writeJson(witnesses, []);
+  expectOk(collect(cwd, [], env));
+  assert.deepEqual(readJson(retirements), []);
+  assert.deepEqual(readJson(witnesses), saved);
+  assert.equal(readEvidence(cwd)[0].source.repo, repo);
+
   writeFileSync(join(cwd, 'revision'), '9'.repeat(40));
   const again = expectOk(collect(cwd, [], { ...env, PUSHED: stamp(Date.now()) }));
   assert.match(again.stdout, /cloned: 1/);
@@ -1153,6 +1161,61 @@ test('two harvests append new lines once, preserve all earlier bytes and read no
   const proofs = readFileSync(digests);
   const count = records(queue).length;
 
+  twoOwners(cwd);
+
+  const first = expectOk(collect(cwd));
+  assert.match(first.stdout, /cloned: 2/);
+  const appended = readFileSync(queue);
+  assert.match(first.stdout, /Harvest complete additional locations 4/);
+  assert.equal(records(queue).length, count + 2);
+  assert.deepEqual(appended.subarray(0, prefix.length), prefix);
+  assert.deepEqual(readFileSync(digests), proofs);
+
+  const second = expectOk(collect(cwd));
+  assert.match(second.stdout, /seen: 0,/);
+  assert.match(second.stdout, /cloned: 0,/);
+  assert.match(second.stdout, /Harvest complete additional locations 0/);
+  assert.deepEqual(readFileSync(queue), appended);
+  assert.deepEqual(readFileSync(digests), proofs);
+});
+
+test('a skipped write loses nothing, the next run proposes the same families from the checkpoint', (t) => {
+  const cwd = fixture(t);
+  copyRecords(ROOT, cwd);
+  const committed = tempDir(t, 'main-');
+  copyRecords(cwd, committed);
+  const files = ['harvest/queue.jsonl', 'harvest/witnesses.json', 'harvest/retirements.json'];
+  const mainFiles = readData(committed, files);
+  twoOwners(cwd);
+
+  const first = expectOk(collect(cwd));
+  const proposedMeaning = parseData(cwd, files);
+  assert.match(first.stdout, /cloned: 2,/);
+  assert.notDeepEqual(readData(cwd, files), mainFiles);
+  const evidence = readEvidence(cwd);
+
+  // Main kept its files, because the writer found that main had moved. The checkpoint stays.
+  copyRecords(committed, cwd);
+  assert.deepEqual(readData(cwd, files), mainFiles);
+
+  const second = expectOk(collect(cwd));
+  assert.match(second.stdout, /seen: 0,/);
+  assert.match(second.stdout, /cloned: 0,/);
+  // The checkpoint stores the fields of a location in the order of its schema, the scan in its own.
+  assert.deepEqual(parseData(cwd, files), proposedMeaning);
+  assert.deepEqual(readEvidence(cwd), evidence);
+});
+
+/** The meaning of data files, which a different order of the keys leaves unchanged. */
+function parseData(cwd: string, files: string[]) {
+  return readData(cwd, files).map((text, index) => {
+    const lines = files[index].endsWith('.jsonl') ? text.split('\n').filter(Boolean) : [text];
+    return lines.map((line) => JSON.parse(line));
+  });
+}
+
+/** Two repositories that prove the same two statements, one with `refl` and one with `grind`. */
+function twoOwners(cwd: string) {
   mockFetch(
     cwd,
     `
@@ -1177,22 +1240,7 @@ test('two harvests append new lines once, preserve all earlier bytes and read no
 esac
 `,
   );
-
-  const first = expectOk(collect(cwd));
-  assert.match(first.stdout, /cloned: 2/);
-  const appended = readFileSync(queue);
-  assert.match(first.stdout, /Harvest complete additional locations 4/);
-  assert.equal(records(queue).length, count + 2);
-  assert.deepEqual(appended.subarray(0, prefix.length), prefix);
-  assert.deepEqual(readFileSync(digests), proofs);
-
-  const second = expectOk(collect(cwd));
-  assert.match(second.stdout, /seen: 0,/);
-  assert.match(second.stdout, /cloned: 0,/);
-  assert.match(second.stdout, /Harvest complete additional locations 0/);
-  assert.deepEqual(readFileSync(queue), appended);
-  assert.deepEqual(readFileSync(digests), proofs);
-});
+}
 
 function offsetProofs(proof: string) {
   const facts = [731, 732].flatMap((offset) => [
