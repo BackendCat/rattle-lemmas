@@ -2536,7 +2536,7 @@
 													"top": 440,
 													"width": 57.33544921875,
 													"height": 26,
-													"text": "Weekly workflow",
+													"text": "Scheduled workflow",
 													"wordWrap": true
 												},
 												{
@@ -9530,7 +9530,7 @@
 									"top": 770,
 									"width": 720,
 									"height": 74,
-									"text": "An agent starts the server with rattle-lemmas mcp, or runs the same commands.\nThe package works offline and runs no checker: AnTT accepted every import and example before the release.\nWhen a lemma needs setup, show prints the command among its steps.\nThe weekly workflow opens a pull request with what it found, once ci has passed, and a maintainer reviews it."
+									"text": "An agent starts the server with rattle-lemmas mcp, or runs the same commands.\nThe package works offline and runs no checker: AnTT accepted every import and example before the release.\nWhen a lemma needs setup, show prints the command among its steps.\nThe scheduled workflow commits what it found to the harvest files on main, once ci has passed."
 								}
 							]
 						},
@@ -9770,7 +9770,7 @@
 									}
 								}
 							],
-							"documentation": "npm run harvest, with --weekly in the workflow."
+							"documentation": "npm run harvest, also in the scheduled workflow."
 						},
 						{
 							"_type": "UMLUseCaseSubject",
@@ -9958,7 +9958,7 @@
 							"_parent": {
 								"$ref": "AAAAAAAAAAAAAAAD"
 							},
-							"name": "Weekly workflow",
+							"name": "Scheduled workflow",
 							"ownedElements": [
 								{
 									"_type": "UMLAssociation",
@@ -23198,7 +23198,7 @@
 									}
 								}
 							],
-							"documentation": "npm run harvest, also weekly."
+							"documentation": "npm run harvest, also every four hours."
 						},
 						{
 							"_type": "UMLArtifact",
@@ -27372,7 +27372,7 @@
 											"top": 1030,
 											"width": 980,
 											"height": 106,
-											"text": "Amber: written by the harvest, npm run harvest. Blue: decided by a person. Green: generated, as cards/<id>.json is. Files are in data/, but src/ and .cache/.\nThe weekly workflow does what harvest does, without .cache/, and proposes it in a pull request.\nA row stays in queue.jsonl whatever happens to its family. An answer or a promotion counts instead of its status.\nA queued family without an answer can retire too, a promoted one cannot. Retirement needs a complete scan,\nand also hides a family card of the same statement, unless a library lemma proves it.\nA rename goes into cli/catalog/renames.mts, and the old id and import keep working."
+											"text": "Amber: written by the harvest, npm run harvest. Blue: decided by a person. Green: generated, as cards/<id>.json is. Files are in data/, but src/ and .cache/.\nThe scheduled workflow does what harvest does, with .cache/ in a cache, and commits it.\nA row stays in queue.jsonl whatever happens to its family. An answer or a promotion counts instead of its status.\nA queued family without an answer can retire too, a promoted one cannot. Retirement needs a complete scan,\nand also hides a family card of the same statement, unless a library lemma proves it.\nA rename goes into cli/catalog/renames.mts, and the old id and import keep working."
 										}
 									]
 								}

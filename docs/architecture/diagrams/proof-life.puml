@@ -33,7 +33,7 @@ Lemma --> Lemma : maintainer renames
 
 legend bottom
   $by_harvest("Amber: written by the harvest"), npm run harvest. $by_person("Blue: decided by a person.") $by_generator("Green: generated.") Files are in data/, but src/ and .cache/.
-  The weekly workflow does what harvest does, without .cache/, and proposes it in a pull request.
+  The scheduled workflow does what harvest does, with .cache/ in a cache, and commits it.
   A row stays in queue.jsonl whatever happens to its family. An answer or a promotion counts instead of its status.
   A queued family without an answer can retire too, a promoted one cannot. Retirement needs a complete scan,
   and also hides a family card of the same statement, unless a library lemma proves it.

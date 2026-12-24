@@ -6,7 +6,7 @@
 | Rebuild the generated files after an edit | [Keeping the library current](#keeping-the-library-current) |
 | Move to another Rattle revision | [Changing the Rattle revision](#changing-the-rattle-revision) |
 | Scan public projects for new proofs | [Local harvest and review](#local-harvest-and-review) |
-| Review the weekly pull request | [Weekly additions and revivals](#weekly-additions-and-revivals) |
+| Check what the scheduled harvest committed | [Scheduled harvest](#scheduled-harvest) |
 | Hide a family that nobody has any more | [Retirement and revival](#retirement-and-revival) |
 | Copy a proof into the library | [Promotion](#promotion) |
 | Understand a failed queue check | [Queue checks](#queue-checks) |
@@ -233,7 +233,7 @@ finish the scan first.
 
 #### What a run reads
 
-- Local and weekly scans validate
+- Local and scheduled scans validate
   [data/harvest/baseline.json](../data/harvest/baseline.json) before discovery.
   It lists previously reviewed fingerprints, each with 64 lowercase hexadecimal
   characters.
@@ -336,57 +336,65 @@ matches even without a push. A matching current HEAD suffices. An offline seed,
 failed read or skipped retry cannot restore a family. Restart running MCP
 servers after the change.
 
-### Weekly additions and revivals
+### Scheduled harvest
 
-The [weekly workflow](../.github/workflows/harvest.yml) runs
-`npm run harvest -- --weekly` on main with a fresh search from 2026-12-17. It
-uses the [reviewed baseline](../data/harvest/baseline.json) and no local
-checkpoint.
+The [harvest workflow](../.github/workflows/harvest.yml) runs
+`npm run harvest` on main every four hours, at 23 minutes past, and on request.
+It scans like a local run and keeps the checkpoint `.cache/harvest.json` in the
+Actions cache. Each run reads the repositories pushed to since the previous one,
+up to 300, and leaves the rest pending for the next.
 
-- If more than 300 repositories match, it takes the 240 most recent pushes and
-  samples 60 others by hashing the week and repository name.
-- Search failure stops the job. Individual failed lookups and reads are skipped.
-- A missed repository may appear in a later sample but only a local scan keeps a
-  backlog.
+- The restored cache is the newest one whose key starts with the hash of the
+  scanner code (`scripts/harvest/` and `cli/catalog/`). A change to that code
+  starts afresh, so no scan made under old rules is reused.
+- A lost, expired or unreadable checkpoint also starts afresh, from 2026-12-17,
+  and the run says so. It never stops the harvest.
+- Search failure stops the job. Individual failed lookups and reads are skipped
+  and stay pending.
 
 Additions or revivals trigger a count refresh and `npm run ci`. The read-only
-job compares the queue and extra witnesses with the original main revision. It
-passes the queue, extra witnesses, retirements, summary and pull request (PR)
-body to a separate job that opens the proposal.
+job then checks that nothing but the queue, extra witnesses, retirements and
+summary changed, and that the queue and extra witnesses only grew. It uploads
+the evidence, writes the counts to the job summary, and passes the four files to
+a separate job. That job commits them to main as `github-actions[bot]` with the
+message "Update the harvest queue". It never forces a push. If main moved
+during the scan, it ends and the next run proposes the same changes again, as
+the checkpoint already counts those repositories as read but main does not have
+their families. A run without additions commits nothing.
 
-#### Review a proposal
+The site shows the number of repositories seen and the date of the last scan,
+which come from the summary. A push made with the workflow token starts no
+workflow, so after a commit the writer asks the
+[Pages workflow](../.github/workflows/pages.yml) to run.
 
-1. Compare the head and base commits with the checklist. Check the source
-   locations, proof hashes and normalized lengths in the linked artifact,
-   retained for 90 days. CI checks format and consistency without downloading
-   those sources.
+#### Check a harvest commit
+
+Queue rows are append-only, and a new row has status `new`. It stays out of
+search until a person answers or promotes it, so the commit needs no merge. Look
+at it afterwards.
+
+1. Open the commit's run and read the job summary. Check the source locations,
+   proof hashes and normalized lengths in the linked artifact, retained for 90
+   days. CI checks format and consistency without downloading those sources.
 2. Check each new family's owners, distinct proofs and shortest permitted copy.
    Review additional witnesses separately.
 3. Inspect every revival. A retirement can disappear only with a confirmed
-   returning witness. Its digest and source must match the proposed evidence,
-   including the line number at the same revision.
+   returning witness. Its digest and source must match the evidence, including
+   the line number at the same revision.
 
-Keep manual edits on a separate branch. Closing without merging allows
-rediscovery.
+A row cannot be changed once committed. Answer a wrong family like any other,
+or retire it when no witness is left.
 
-#### If there are several proposals
+#### If the harvest does not run or does not commit
 
-The writer leaves an open `harvest/queue` or `harvest/queue-<run>-<attempt>` PR
-untouched. Each proposal gets a fresh branch. The job checks main and existing
-PRs before and after creating the branch, then verifies the new PR's URL, head
-and base.
-
-Concurrent updates can leave an unused branch or competing proposals. If
-verification fails, compare open PRs and close superseded ones before merging.
-
-#### If CI or the schedule does not start
-
-- The bot's push alone doesn't start push CI. A maintainer may need to [approve
-  the PR
-  run](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow).
 - If the [schedule is disabled after
   inactivity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule),
-  open Weekly harvest in Actions, enable it and run it on main to catch up.
+  open Harvest in Actions, enable it and run it on main to catch up.
+- If main refuses the push of the bot, the writer fails and the next run tries
+  again from the same checkpoint. Allow the push or commit the files by hand
+  from the artifact `proposal-<attempt>`.
+- The bot's commit starts no push CI. The scan job ran `npm run ci` on the same
+  files.
 
 ### Promotion
 

@@ -6,7 +6,7 @@ rectangle "<b>public GitHub repositories</b>" as GitHub <<external>>
 rectangle "<b>Rattle at the commit in UPSTREAM</b>" as Rattle <<external>>
 actor "Maintainer" as Maintainer
 
-component "<b>harvest/collect.mts</b>\n$dim("npm run harvest, also weekly")" as Collect
+component "<b>harvest/collect.mts</b>\n$dim("npm run harvest, also every four hours")" as Collect
 artifact "$by_harvest("<b>harvest/queue.jsonl</b>")\nfamilies of repeated proofs" as Queue <<append-only>>
 artifact "$by_harvest("<b>harvest/witnesses.json</b>")\nmore copies of queued proofs" as Witnesses <<append-only>>
 artifact "$by_harvest("<b>harvest/retirements.json</b>")\nfamilies found nowhere any more" as Retirements

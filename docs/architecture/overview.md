@@ -18,7 +18,7 @@ Who uses rattle-lemmas for what, and through which command?
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/img/dark/use-cases.svg">
-  <img src="diagrams/img/light/use-cases.svg" alt="UML use case diagram: with the package, a proof author finds a proved lemma (find), gets what it takes to use it (show) and connects a Rattle checkout (setup); an AI agent finds and shows through the MCP tools find_lemma and show_lemma. In the repository, a maintainer harvests repeated proofs, promotes a proof to a lemma, rebuilds the generated files, checks everything and releases a version, which includes the check; a weekly workflow harvests too. Harvest and promote read GitHub, promote, regenerate and ci run the AnTT checker, and a release goes to npm.">
+  <img src="diagrams/img/light/use-cases.svg" alt="UML use case diagram: with the package, a proof author finds a proved lemma (find), gets what it takes to use it (show) and connects a Rattle checkout (setup); an AI agent finds and shows through the MCP tools find_lemma and show_lemma. In the repository, a maintainer harvests repeated proofs, promotes a proof to a lemma, rebuilds the generated files, checks everything and releases a version, which includes the check; a scheduled workflow harvests too. Harvest and promote read GitHub, promote, regenerate and ci run the AnTT checker, and a release goes to npm.">
 </picture>
 
 A search and its follow-up need nothing but the package. Some lemmas need

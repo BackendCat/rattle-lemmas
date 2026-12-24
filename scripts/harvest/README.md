@@ -9,6 +9,8 @@ proved, and records them in `data/harvest/`. A statement with its proofs is a
 - `check-queue.mts` is the first step of `npm run ci`. It fails when a committed
   line of the queue or an extra witness changed.
 - `reviewed-families.mts` reads the families that a review has settled.
+- `harvest-summary.mts` refuses a scheduled run that did more than add or revive,
+  and prints its counts for the job summary.
 - `numbers.mts` counts what became of every family. With `--refresh` it writes
   `data/harvest/summary.json`.
 
@@ -17,4 +19,5 @@ to `data/review/answers.jsonl` or `data/review/promoted.json`.
 
 The procedure is in
 [Local harvest and review](../../docs/MAINTAINING.md#local-harvest-and-review).
-The weekly run is `.github/workflows/harvest.yml`.
+`.github/workflows/harvest.yml` runs the same harvest every four hours. See
+[Scheduled harvest](../../docs/MAINTAINING.md#scheduled-harvest).
