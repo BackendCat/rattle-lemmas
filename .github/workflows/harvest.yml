@@ -1,7 +1,7 @@
-name: Weekly harvest
+name: Harvest
 on:
   schedule:
-    - cron: '23 3 * * 3'
+    - cron: '23 */4 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,9 +19,26 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - run: npm run harvest -- --weekly
+      # A change of the scanner or of the evidence rules makes every earlier scan stale,
+      # so the key of the cache holds the hash of that code.
+      - name: Restore the checkpoint
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: .cache/harvest.json
+          key: harvest-${{ hashFiles('scripts/harvest/*.mts', '!scripts/harvest/*.test.mts', 'cli/catalog/*.mts', '!cli/catalog/*.test.mts') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            harvest-${{ hashFiles('scripts/harvest/*.mts', '!scripts/harvest/*.test.mts', 'cli/catalog/*.mts', '!cli/catalog/*.test.mts') }}-
+      - id: harvest
+        run: npm run harvest -- --discard-invalid-checkpoint
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      # Saved before the checks below. A proposal that is not written leaves the families
+      # unqueued on main, and the next run proposes them from this checkpoint again.
+      - name: Save the checkpoint
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: .cache/harvest.json
+          key: harvest-${{ hashFiles('scripts/harvest/*.mts', '!scripts/harvest/*.test.mts', 'cli/catalog/*.mts', '!cli/catalog/*.test.mts') }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Propose additions and revivals
         id: queue
         shell: bash
@@ -31,9 +48,12 @@ jobs:
             npx tsx scripts/harvest/numbers.mts --refresh
             npm run ci
             echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No additions or revivals in this run." >> "$GITHUB_STEP_SUMMARY"
           fi
+      # Untracked files count too, which a plain diff would miss.
       - name: Check the changed paths
-        run: git diff --exit-code --stat HEAD -- . ':!data/harvest/queue.jsonl' ':!data/harvest/witnesses.json' ':!data/harvest/summary.json' ':!data/harvest/retirements.json'
+        run: test -z "$(git status --porcelain --untracked-files=all -- . ':!data/harvest/queue.jsonl' ':!data/harvest/witnesses.json' ':!data/harvest/summary.json' ':!data/harvest/retirements.json')"
       - name: Attach witness locations, proof digests and lengths
         id: evidence
         if: steps.queue.outputs.changed == 'true'
@@ -44,14 +64,17 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
-      - name: Stage the checked proposal
+      # Refuses anything but additions and revivals, so it runs before the proposal is uploaded.
+      - name: Check that the run only added, and summarize it
         env:
           REVIEW_URL: ${{ steps.evidence.outputs.artifact-url }}
+        if: steps.queue.outputs.changed == 'true'
+        run: npx tsx scripts/harvest/harvest-summary.mts >> "$GITHUB_STEP_SUMMARY"
+      - name: Stage the checked proposal
         if: steps.queue.outputs.changed == 'true'
         run: |
           mkdir -p "$RUNNER_TEMP/proposal/data/harvest"
           cp data/harvest/{queue.jsonl,witnesses.json,summary.json,retirements.json} "$RUNNER_TEMP/proposal/data/harvest/"
-          npx tsx scripts/harvest/harvest-pr.mts > "$RUNNER_TEMP/proposal/harvest.md"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         id: proposal
         if: steps.queue.outputs.changed == 'true'
@@ -62,15 +85,15 @@ jobs:
             ${{ runner.temp }}/proposal/data/harvest/witnesses.json
             ${{ runner.temp }}/proposal/data/harvest/summary.json
             ${{ runner.temp }}/proposal/data/harvest/retirements.json
-            ${{ runner.temp }}/proposal/harvest.md
           if-no-files-found: error
   write:
     needs: scan
     if: needs.scan.outputs.proposal != ''
+    outputs:
+      pushed: ${{ steps.commit.outputs.pushed }}
     runs-on: ubuntu-24.04
     permissions:
       contents: write
-      pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -81,41 +104,39 @@ jobs:
           artifact-ids: ${{ needs.scan.outputs.proposal }}
           merge-multiple: true
           path: ${{ runner.temp }}/proposal
-      - name: Open one proposal without replacing an existing branch
+      - name: Commit the four files to main, unless main has moved
+        id: commit
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          open_proposals() {
-            gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '
-              .[] | select(.head.repo.full_name == "BackendCat/rattle-lemmas" and
-              (.head.ref | test("^harvest/queue(-[0-9]+-[0-9]+)?$"))) |
-              [.html_url, .head.ref, .head.sha, .base.ref, .base.sha] | @tsv'
+          main_head() { git ls-remote origin refs/heads/main | cut -f1; }
+          moved() {
+            [[ "$(main_head)" != "$GITHUB_SHA" ]] || return 1
+            echo "Main moved during the scan. The next run proposes again."
+            echo "Main moved during the scan. The next run proposes again." >> "$GITHUB_STEP_SUMMARY"
           }
-          check_base() {
-            test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
-            open=$(open_proposals)
-            if [[ -n "$open" ]]; then
-              echo "Leaving open harvest PR $open untouched."
-              exit 0
-            fi
-          }
-          check_base
-          branch=harvest/queue-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT
-          title="Update the harvest queue"
+          moved && exit 0
           cp "$RUNNER_TEMP/proposal/data/harvest/"{queue.jsonl,witnesses.json,summary.json,retirements.json} data/harvest/
           git add -- data/harvest/{queue.jsonl,witnesses.json,summary.json,retirements.json}
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "$title"
-          git -c credential.helper='!gh auth git-credential' push --force-with-lease="refs/heads/$branch:" origin "HEAD:refs/heads/$branch"
-          check_base
-          head=$(git rev-parse HEAD)
-          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$head"
-          printf '\n- [ ] Verify proposal head **%s** and checked base **%s** before merging.\n' \
-            "$head" "$GITHUB_SHA" >> "$RUNNER_TEMP/proposal/harvest.md"
-          created=$(gh pr create --base main --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/proposal/harvest.md")
-          echo "$created"
-          expected=$(printf '%s\t%s\t%s\tmain\t%s' "$created" "$branch" "$head" "$GITHUB_SHA")
-          if ! open=$(open_proposals) || [[ "$open" != "$expected" ]]; then
-            echo "::error::Reconcile open harvest PRs and verify the checked head and base before merging $created."
-            exit 1
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Update the harvest queue"
+          if git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/main; then
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          # A push that lost the race to another commit is no failure. Any other refusal is.
+          moved && exit 0
+          echo "::error::The push to main was refused although main has not moved."
+          exit 1
+  # The site shows the counts of these files, and a push made with the workflow token starts no workflow.
+  pages:
+    needs: write
+    if: needs.write.outputs.pushed == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run pages.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
