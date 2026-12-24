@@ -171,9 +171,9 @@ test('the scan, artifact and writer carry the same JSONL queue through Bash', (t
   rmSync(join(cwd, 'stray.txt'));
 
   bash(stage);
-  const proposal = join(cwd, 'proposal/data/harvest');
+  const proposal = join(cwd, 'proposal');
   assert.deepEqual(readdirSync(proposal).sort(), FILES);
-  const uploads = [...harvest.matchAll(/runner.temp }}\/proposal\/data\/harvest\/(\S+)/g)];
+  const uploads = [...harvest.matchAll(/runner.temp }}\/proposal\/(\S+)/g)];
   assert.deepEqual(uploads.map((match) => match[1]).sort(), FILES);
 
   rmSync(join(cwd, 'data'), { recursive: true });

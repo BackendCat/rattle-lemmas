@@ -70,21 +70,22 @@ jobs:
           REVIEW_URL: ${{ steps.evidence.outputs.artifact-url }}
         if: steps.queue.outputs.changed == 'true'
         run: npx tsx scripts/harvest/harvest-summary.mts >> "$GITHUB_STEP_SUMMARY"
+      # Bare files in one folder: the upload drops the path that its files have in common.
       - name: Stage the checked proposal
         if: steps.queue.outputs.changed == 'true'
         run: |
-          mkdir -p "$RUNNER_TEMP/proposal/data/harvest"
-          cp data/harvest/{queue.jsonl,witnesses.json,summary.json,retirements.json} "$RUNNER_TEMP/proposal/data/harvest/"
+          mkdir -p "$RUNNER_TEMP/proposal"
+          cp data/harvest/{queue.jsonl,witnesses.json,summary.json,retirements.json} "$RUNNER_TEMP/proposal/"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         id: proposal
         if: steps.queue.outputs.changed == 'true'
         with:
           name: proposal-${{ github.run_attempt }}
           path: |
-            ${{ runner.temp }}/proposal/data/harvest/queue.jsonl
-            ${{ runner.temp }}/proposal/data/harvest/witnesses.json
-            ${{ runner.temp }}/proposal/data/harvest/summary.json
-            ${{ runner.temp }}/proposal/data/harvest/retirements.json
+            ${{ runner.temp }}/proposal/queue.jsonl
+            ${{ runner.temp }}/proposal/witnesses.json
+            ${{ runner.temp }}/proposal/summary.json
+            ${{ runner.temp }}/proposal/retirements.json
           if-no-files-found: error
   write:
     needs: scan
@@ -117,7 +118,7 @@ jobs:
             echo "Main moved during the scan. The next run proposes again." >> "$GITHUB_STEP_SUMMARY"
           }
           moved && exit 0
-          cp "$RUNNER_TEMP/proposal/data/harvest/"{queue.jsonl,witnesses.json,summary.json,retirements.json} data/harvest/
+          cp "$RUNNER_TEMP/proposal/"{queue.jsonl,witnesses.json,summary.json,retirements.json} data/harvest/
           git add -- data/harvest/{queue.jsonl,witnesses.json,summary.json,retirements.json}
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Update the harvest queue"
           if git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/main; then
