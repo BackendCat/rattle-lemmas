@@ -334,9 +334,9 @@ function prepareReviewBase(cwd: string) {
   writeGit(cwd, show);
 }
 
-function renderReview(cwd: string) {
+function renderSummary(cwd: string) {
   const env = { REVIEW_URL: 'https://example.org/evidence' };
-  return runTool(cwd, ['scripts/harvest/harvest-pr.mts'], env);
+  return runTool(cwd, ['scripts/harvest/harvest-summary.mts'], env);
 }
 
 function renderRevival(cwd: string, sources: Queued['source'][]) {
@@ -348,7 +348,7 @@ function renderRevival(cwd: string, sources: Queued['source'][]) {
     normalizedLength: 69,
   }));
   writeJson(join(cwd, '.cache/harvest-review.json'), returning);
-  return renderReview(cwd);
+  return renderSummary(cwd);
 }
 
 test('revival requires every returning location to belong to the proposed family', (t) => {
@@ -400,10 +400,10 @@ test('review requires real additions and refuses a changed committed field', (t)
   const { fingerprint, source, proof } = queueWitnesses(eitherAnswer)[0];
   const returning = { fingerprint, source, proofSha256: proof, normalizedLength: 1 };
 
-  assert.match(renderReview(cwd).stderr, /Expected only additions/);
+  assert.match(renderSummary(cwd).stderr, /Expected only additions/);
 
   writeJson(committedRetirements, [retirement(eitherAnswer)]);
-  assert.match(renderReview(cwd).stderr, /Missing revival evidence/);
+  assert.match(renderSummary(cwd).stderr, /Missing revival evidence/);
 
   for (const invalid of [
     { fingerprint },
@@ -413,31 +413,31 @@ test('review requires real additions and refuses a changed committed field', (t)
     { ...returning, source: { ...source, path: '../Test.antt' } },
   ]) {
     writeJson(evidence, [invalid]);
-    assert.notEqual(renderReview(cwd).status, 0);
+    assert.notEqual(renderSummary(cwd).status, 0);
   }
 
   writeJson(evidence, [returning]);
-  const revival = expectOk(renderReview(cwd));
-  assert.match(revival.stdout, new RegExp(`Review revived family .*${fingerprint}`));
+  const revival = expectOk(renderSummary(cwd));
+  assert.match(revival.stdout, new RegExp(`Revived family .*${fingerprint}`));
 
   writeJson(committedRetirements, []);
   writeJson(retirements, [retirement(eitherAnswer)]);
-  assert.match(renderReview(cwd).stderr, /Changed retirements/);
+  assert.match(renderSummary(cwd).stderr, /Changed retirements/);
 
   writeJson(retirements, []);
   writeJson(witnesses, [{ fingerprint, proof, source: { ...source, repo: 'new/repo' } }]);
-  const addition = expectOk(renderReview(cwd));
+  const addition = expectOk(renderSummary(cwd));
   assert.match(addition.stdout, /Net families added relative to main \| 0/);
   assert.match(addition.stdout, /Additional locations for existing families \| 1/);
   assert.match(addition.stdout, /normalized lengths\]\(https:\/\/example.org\/evidence\)/);
 
   const rows = records<Queued>(queue);
   writeFileSync(queue, readFileSync(queue, 'utf8').replace('{', '{ '));
-  assert.match(renderReview(cwd).stderr, /Changed committed rows/);
+  assert.match(renderSummary(cwd).stderr, /Changed committed rows/);
 
   rows[0].owners++;
   writeRecords(queue, rows);
-  assert.match(renderReview(cwd).stderr, /Changed committed rows/);
+  assert.match(renderSummary(cwd).stderr, /Changed committed rows/);
 });
 
 const recordFiles = [
@@ -735,7 +735,7 @@ function saveBatch(cwd: string, state: State, candidates: Candidate[]) {
 
 function expectReviewable(cwd: string) {
   expectOk(refreshNumbers(cwd));
-  expectOk(renderReview(cwd));
+  expectOk(renderSummary(cwd));
 }
 
 function updateLastRow(cwd: string, committed: Queued[]) {

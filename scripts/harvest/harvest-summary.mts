@@ -1,6 +1,6 @@
 /**
- * Prints the body of a harvest pull request, after checking that the harvest only added
- * evidence or revived families.
+ * Refuses a harvest that did more than add evidence or revive families, and prints what the
+ * run did for the job summary.
  *
  * Reads the refreshed `data/harvest/summary.json`, the other harvest files with their
  * committed versions, and `.cache/harvest-review.json`. Needs `REVIEW_URL`, the address of
@@ -8,7 +8,7 @@
  * output. Exits with 1 on any other change.
  *
  * @example
- * npx tsx scripts/harvest/harvest-pr.mts > harvest.md
+ * npx tsx scripts/harvest/harvest-summary.mts >> "$GITHUB_STEP_SUMMARY"
  * @module
  */
 
@@ -53,13 +53,14 @@ if (!REVIEW_URL) throw new Error('Missing review artifact URL');
 const repoUrl = `${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}`;
 const runUrl = `${repoUrl}/actions/runs/${GITHUB_RUN_ID}/attempts/${GITHUB_RUN_ATTEMPT}`;
 
+console.log('### Harvest\n');
 if (scan.pending || scan.missed) {
   console.log(
     `**Partial scan.** Unread repositories ${scan.pending}, missed lookups ${scan.missed}.\n`,
   );
 }
 const revivalItems = revived.map(
-  (family) => `- [ ] Review revived family \`${family}\` against the returning witness.\n`,
+  (family) => `- Revived family \`${family}\`, restored by a returning witness.\n`,
 );
 console.log(`| Harvest | Count |
 | --- | ---: |
@@ -71,16 +72,10 @@ console.log(`| Harvest | Count |
 | Baseline or family matches | ${outcomes.known} |
 | Families with status \`new\` | ${outcomes.new} |
 
-[The harvest run](${runUrl}) passed \`npm run ci\` on these changes, including the installed package test.
-A maintainer may need to approve the separate PR workflow.
+[The run](${runUrl}) passed \`npm run ci\` on these changes, including the installed package test.
+The [witness locations, proof hashes and normalized lengths](${REVIEW_URL}) stay as evidence for 90 days.
 
-Review against [the maintenance guide](${repoUrl}/blob/HEAD/docs/MAINTAINING.md#keeping-the-library-current).
-
-${revivalItems.join('')}- [ ] Compare fingerprints, premises, conclusions and imports with existing hits.
-- [ ] Check [witness locations, proof hashes and normalized lengths](${REVIEW_URL}).
-- [ ] For new families verify two owners, distinct proofs and the shortest permitted copy in this scan.
-- [ ] Review additional locations separately. Keep existing rows and withheld text unchanged.
-- [ ] Leave promotion for a separate manual review of the proof, licence and notices.`);
+${revivalItems.join('')}`);
 
 function revivedFamilies() {
   const before = pastRetirementsSchema.parse(
