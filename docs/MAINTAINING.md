@@ -357,10 +357,12 @@ job then checks that nothing but the queue, extra witnesses, retirements and
 summary changed, and that the queue and extra witnesses only grew. It uploads
 the evidence, writes the counts to the job summary, and passes the four files to
 a separate job. That job commits them to main as `github-actions[bot]` with the
-message "Update the harvest queue". It never forces a push. If main moved
-during the scan, it ends and the next run proposes the same changes again, as
-the checkpoint already counts those repositories as read but main does not have
-their families. A run without additions commits nothing.
+message "Update the harvest queue". It never forces a push.
+
+If main moved during the scan, the job ends and the next run proposes the same
+changes again. The checkpoint already counts those repositories as read, but
+main does not have their families, and a proposal comes from the checkpoint. A
+run without additions commits nothing.
 
 The site shows the number of repositories seen and the date of the last scan,
 which come from the summary. A push made with the workflow token starts no
