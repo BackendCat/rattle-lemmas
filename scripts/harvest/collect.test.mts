@@ -23,6 +23,8 @@ import { connect, expectOk, tempDir } from '../../cli/testing.mts';
 import { answerCard, scratchModule } from '../index/answers.mts';
 import { writeJson } from '../shared/json.mts';
 import { type Candidate, FamilyStatus, group, type Queued } from './candidates.mts';
+import { validateState } from './checkpoint.mts';
+import { stamp } from './github.mts';
 import {
   propose,
   type QueueEvidence,
@@ -228,7 +230,7 @@ for (const { name, status, count, kind, applied, proof } of [
   });
 }
 
-test('weekly harvest logs the summary outcomes for a promotion of a frozen new family', (t) => {
+test('a harvest logs the summary outcomes for a promotion of a frozen new family', (t) => {
   const cwd = fixture(t);
   copyRecords(ROOT, cwd);
   const queue = join(cwd, 'data/harvest/queue.jsonl');
@@ -239,15 +241,15 @@ test('weekly harvest logs the summary outcomes for a promotion of a frozen new f
 
   mockFetch(cwd, `return url.includes("search/") ? ${emptySearch} : ${oldRepository};`);
 
-  const weekly = expectOk(collect(cwd, ['--weekly']));
+  const harvested = expectOk(collect(cwd));
   const summary = expectOk(refreshNumbers(cwd));
 
   for (const [status, count] of Object.entries(JSON.parse(summary.stdout).outcomes)) {
-    assert.match(weekly.stdout, new RegExp(`^${status} ${count}$`, 'm'));
+    assert.match(harvested.stdout, new RegExp(`^${status} ${count}$`, 'm'));
   }
 });
 
-test('a truncated reviewed baseline key stops local and weekly harvest before discovery', (t) => {
+test('a truncated reviewed baseline key stops a harvest before discovery', (t) => {
   const cwd = fixture(t);
   const path = join(cwd, 'data/harvest/baseline.json');
   const keys = readJson<string[]>(path);
@@ -255,7 +257,7 @@ test('a truncated reviewed baseline key stops local and weekly harvest before di
   writeFileSync(path, JSON.stringify(keys));
   mockFetch(cwd, `console.log("fetch", url);\nreturn ${emptySearch};`);
 
-  for (const args of [[], ['--weekly']]) {
+  for (const args of [[], ['--discard-invalid-checkpoint']]) {
     const refused = collect(cwd, args);
     assert.notEqual(refused.status, 0);
     assert.match(refused.stderr, /ZodError/);
@@ -287,8 +289,6 @@ test('failed HEAD bodies and fixed-list lookups are isolated, search errors are 
   `,
   );
 
-  const files = ['harvest/queue.jsonl', 'harvest/witnesses.json', 'harvest/summary.json'];
-  const before = readData(cwd, files);
   const readResult = () => readJson<HarvestResult>(join(cwd, '.cache/harvest-result.json'));
 
   const isolated = expectOk(collect(cwd));
@@ -299,16 +299,28 @@ test('failed HEAD bodies and fixed-list lookups are isolated, search errors are 
   const fatal = collect(cwd, [], { DENY: 'yes' });
   assert.notEqual(fatal.status, 0);
   assert.match(fatal.stderr, /GitHub HTTP 404/);
+});
 
-  for (const stale of ['{', JSON.stringify({ ...state, baseline: ['1'.repeat(64)] })]) {
+test('an unreadable checkpoint stops a run unless the run may start afresh', (t) => {
+  const cwd = fixture(t);
+  const cache = join(cwd, '.cache/harvest.json');
+  const files = ['harvest/queue.jsonl', 'harvest/witnesses.json', 'harvest/summary.json'];
+  const before = readData(cwd, files);
+  mockFetch(cwd, `return url.includes("search/") ? ${emptySearch} : ${oldRepository};`);
+
+  const future = { ...initial(), since: '2999-01-01T00:00:00Z' };
+  for (const stale of ['{', JSON.stringify(future), JSON.stringify({ ...initial(), seen: 1 })]) {
     writeFileSync(cache, stale);
-    expectOk(collect(cwd, ['--weekly']));
-
+    const refused = collect(cwd);
+    assert.notEqual(refused.status, 0);
     assert.equal(readFileSync(cache, 'utf8'), stale);
-    assert.equal(readResult().pending, 0);
-    assert.equal(readResult().missed, 2);
-    assert.equal(readResult().baselineFingerprints, readBaseline().length);
-    assert.deepEqual(readEvidence(cwd), []);
+
+    const fresh = expectOk(collect(cwd, ['--discard-invalid-checkpoint']));
+    assert.match(fresh.stderr, /Starting afresh/);
+    assert.deepEqual(validateState(readJson(cache)).pending, []);
+    const result = readJson<HarvestResult>(join(cwd, '.cache/harvest-result.json'));
+    assert.equal(result.missed, 0);
+    assert.equal(result.baselineFingerprints, readBaseline().length);
     assert.deepEqual(readData(cwd, files), before);
   }
 });
@@ -547,7 +559,7 @@ test('a live family cannot retire, and the refusal writes nothing', (t) => {
   assert.deepEqual(allFiles(cwd), before);
 });
 
-test('weekly discovery revives an offline proof once and ignores a later push with the same proof', (t) => {
+test('a harvest revives an offline proof once and ignores a later push with the same proof', (t) => {
   const cwd = fixture(t);
   const { fingerprint, source } = eitherAnswer;
   const repo = 'returning/proof';
@@ -564,9 +576,11 @@ test('weekly discovery revives an offline proof once and ignores a later push wi
   mockFetch(
     cwd,
     `
-    const item = { full_name: "${repo}", private: false, pushed_at: "2026-12-20T00:00:00Z" };
-    return url.includes("search/") ?
-      Response.json({ items: [item], total_count: 1, incomplete_results: false }) : ${notFound};
+    const pushed_at = process.env.PUSHED ?? "2026-12-20T00:00:00Z";
+    const item = { full_name: "${repo}", private: false, pushed_at };
+    if (url.includes("search/"))
+      return Response.json({ items: [item], total_count: 1, incomplete_results: false });
+    return url.includes("/commits/HEAD") ? new Response("c".repeat(40)) : ${notFound};
   `,
   );
 
@@ -600,7 +614,7 @@ esac
   assert.equal(seen[repo].candidates.length, 1);
   assert.equal(readJson<Retirement[]>(retirements).length, 1);
 
-  expectOk(collect(cwd, ['--weekly'], env));
+  expectOk(collect(cwd, [], env));
   assert.equal(readFileSync(join(cwd, 'clone-env'), 'utf8'), 'lower upper local internal \n');
   assert.deepEqual(readJson(retirements), []);
 
@@ -613,7 +627,7 @@ esac
   assert.equal(saved.length, 1);
 
   writeFileSync(join(cwd, 'revision'), '9'.repeat(40));
-  const again = expectOk(collect(cwd, ['--weekly'], env));
+  const again = expectOk(collect(cwd, [], { ...env, PUSHED: stamp(Date.now()) }));
   assert.match(again.stdout, /cloned: 1/);
   assert.deepEqual(readJson(witnesses), saved);
   assert.deepEqual(readEvidence(cwd), []);
@@ -800,7 +814,7 @@ esac
 
   state.discovered = true;
   writeFileSync(join(cwd, '.cache/harvest.json'), JSON.stringify(state));
-  assert.notEqual(collect(cwd, ['--weekly', ...update]).status, 0);
+  assert.notEqual(collect(cwd, ['--discard-invalid-checkpoint', ...update]).status, 0);
   assert.deepEqual(records<Queued>(queue), [withheld]);
 
   expectOk(collect(cwd, update));
@@ -1128,7 +1142,7 @@ test('count refresh rejects incomplete retirements and checks every recorded wit
   expectOk(refreshNumbers(cwd));
 });
 
-test('two weekly scans append new lines once and preserve all earlier queue and proof bytes', (t) => {
+test('two harvests append new lines once, preserve all earlier bytes and read nothing twice', (t) => {
   const cwd = fixture(t);
   copyRecords(ROOT, cwd);
   const queue = join(cwd, 'data/harvest/queue.jsonl');
@@ -1164,14 +1178,17 @@ esac
 `,
   );
 
-  const first = expectOk(collect(cwd, ['--weekly']));
+  const first = expectOk(collect(cwd));
+  assert.match(first.stdout, /cloned: 2/);
   const appended = readFileSync(queue);
   assert.match(first.stdout, /Harvest complete additional locations 4/);
   assert.equal(records(queue).length, count + 2);
   assert.deepEqual(appended.subarray(0, prefix.length), prefix);
   assert.deepEqual(readFileSync(digests), proofs);
 
-  const second = expectOk(collect(cwd, ['--weekly']));
+  const second = expectOk(collect(cwd));
+  assert.match(second.stdout, /seen: 0,/);
+  assert.match(second.stdout, /cloned: 0,/);
   assert.match(second.stdout, /Harvest complete additional locations 0/);
   assert.deepEqual(readFileSync(queue), appended);
   assert.deepEqual(readFileSync(digests), proofs);

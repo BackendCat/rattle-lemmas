@@ -7,7 +7,8 @@
  * `data/harvest/retirements.json`. The other modes work offline, on the last scan.
  *
  * Flags:
- * - `--weekly` starts from nothing and leaves the local checkpoint alone.
+ * - `--discard-invalid-checkpoint` starts afresh when the checkpoint cannot be read. A run
+ *   that restores the checkpoint from a cache needs it, a person at the keyboard does not.
  * - `--retry <owner/repo>` reads only this pending repository. It can be repeated.
  * - `--landscape <directory>` reuses the clones of an earlier landscape survey.
  * - `--seed <directory>` starts the checkpoint from the clones of an earlier sample.
@@ -20,7 +21,7 @@
  * pending. Exits with 1 on a failed search, an invalid input or inconsistent evidence.
  *
  * @example
- * npm run harvest -- --weekly
+ * npm run harvest
  * @module
  */
 
@@ -86,9 +87,9 @@ type Run =
 
 interface HarvestRun {
   mode: typeof Mode.HARVEST;
-  isWeekly: boolean;
   retry?: string[];
   landscape?: string;
+  discardInvalidCheckpoint: boolean;
 }
 
 interface RetireRun {
@@ -164,16 +165,16 @@ async function main() {
 function readRun(): Run {
   const { values: flags } = parseArgs({
     options: {
-      weekly: { type: 'boolean' },
       'review-update': { type: 'string' },
       'review-retire': { type: 'string' },
       'extraction-change': { type: 'string' },
+      'discard-invalid-checkpoint': { type: 'boolean' },
       seed: { type: 'string' },
       landscape: { type: 'string' },
       retry: { type: 'string', multiple: true },
     },
   });
-  const { weekly: isWeekly = false, seed, landscape, retry } = flags;
+  const { seed, landscape, retry } = flags;
   const retire = flags['review-retire'];
   const update = flags['review-update'];
   const extractionChange = flags['extraction-change'];
@@ -182,9 +183,6 @@ function readRun(): Run {
     throw new Error('--extraction-change requires retirement');
   }
   const given = Object.keys(flags).filter((flag) => flag !== 'extraction-change');
-  if (isWeekly && given.length > 1) {
-    throw new Error('Weekly discovery takes no local inputs');
-  }
   if ((retire !== undefined || update !== undefined) && given.length > 1) {
     throw new Error('A review takes one fingerprint and no other mode');
   }
@@ -198,15 +196,15 @@ function readRun(): Run {
   if (seed) {
     return { mode: Mode.SEED, directory: seed };
   }
-  return { mode: Mode.HARVEST, isWeekly, landscape, retry };
+  const discardInvalidCheckpoint = flags['discard-invalid-checkpoint'] ?? false;
+  return { mode: Mode.HARVEST, landscape, retry, discardInvalidCheckpoint };
 }
 
 function readInputs(run: Run): Inputs {
-  const startsAfresh = run.mode === Mode.HARVEST && run.isWeekly;
   const retirements = readRetirements();
   return {
     baseline: readBaseline(),
-    state: startsAfresh ? initial() : readCheckpoint(),
+    state: readCheckpoint(run.mode === Mode.HARVEST && run.discardInvalidCheckpoint),
     cards: readAllCards(),
     queue: readQueue(),
     savedWitnesses: readWitnesses(),
@@ -218,8 +216,15 @@ function readInputs(run: Run): Inputs {
   };
 }
 
-function readCheckpoint(): State {
-  return existsSync(CHECKPOINT_PATH) ? validateState(readJson(CHECKPOINT_PATH)) : initial();
+function readCheckpoint(discardInvalid: boolean): State {
+  if (!existsSync(CHECKPOINT_PATH)) return initial();
+  try {
+    return validateState(readJson(CHECKPOINT_PATH));
+  } catch (error) {
+    if (!discardInvalid) throw error;
+    console.warn('Starting afresh, the checkpoint is unusable:', String(error).slice(0, 200));
+    return initial();
+  }
 }
 
 function readPinnedBlobs() {
@@ -358,13 +363,11 @@ async function harvestPushes(run: HarvestRun, inputs: Inputs) {
     ? readLandscape(run.landscape)
     : new Map<string, LandscapeClone>();
   const batch = await nextBatch(run, inputs);
-  const reads = await readBatch(batch, landscape, run, inputs);
+  const reads = await readBatch(batch, landscape, inputs);
 
   const candidates = seenCandidates(state);
   const repeated = repeatedFamilies(inputs);
-  if (!run.isWeekly) {
-    writeMissingAnswers(inputs);
-  }
+  writeMissingAnswers(inputs);
   const proposal = propose(inputs, { repeated, candidates, confirmed: reads.confirmed });
   const { outcomes } = countOutcomes(proposal.rows, reviewed, promotions);
   writeProposal(proposal, inputs);
@@ -437,10 +440,8 @@ async function nextBatch(run: HarvestRun, inputs: Inputs): Promise<Push[]> {
     }
   }
 
-  const batch = schedule(state, pushes, until, run.isWeekly);
-  if (!run.isWeekly) {
-    saveState(state);
-  }
+  const batch = schedule(state, pushes, until);
+  saveState(state);
   console.log(`Discovered ${pushes.length} repos through ${until} missed lookups ${missed.length}`);
   return batch;
 }
@@ -465,7 +466,6 @@ function knownRepos({ state, queue, savedWitnesses }: Inputs) {
 async function readBatch(
   batch: Push[],
   landscape: Map<string, LandscapeClone>,
-  run: HarvestRun,
   inputs: Inputs,
 ): Promise<Reads> {
   const { state } = inputs;
@@ -489,9 +489,7 @@ async function readBatch(
         recordScan(pushes[index], outcome.value, reads, inputs);
       }
     }
-    if (!run.isWeekly) {
-      saveState(state);
-    }
+    saveState(state);
 
     const done = start + pushes.length;
     if (done % PROGRESS_EVERY === 0) {

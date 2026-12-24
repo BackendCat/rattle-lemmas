@@ -5,7 +5,6 @@
  */
 
 import { join } from 'node:path';
-import { sha256 } from '../../cli/catalog/fingerprint.mts';
 import { ROOT } from '../../cli/paths.mts';
 import type { Scan } from './corpus.mts';
 import { FIRST_PUSH, type Push, repoKey, stamp } from './github.mts';
@@ -15,7 +14,6 @@ export const LICENCE_VERSION = 1;
 
 /** The most repositories that one run reads. */
 export const BATCH_LIMIT = 300;
-const WEEKLY_SAMPLE = 60;
 const BACKLOG_RESERVE = 30;
 
 const DAY = 86400000;
@@ -71,7 +69,7 @@ export function initial(): State {
 }
 
 /** Adds the pushes to the pending reads, moves the cursor, and returns the next batch. */
-export function schedule(state: State, pushes: Push[], until: string, weekly = false): Pending[] {
+export function schedule(state: State, pushes: Push[], until: string): Pending[] {
   const backlog = new Set(state.pending.map((read) => repoKey(read.repo)));
 
   state.pending = mergePending(state, pushes).sort(newestFirst);
@@ -79,7 +77,7 @@ export function schedule(state: State, pushes: Push[], until: string, weekly = f
 
   const ready = state.pending.filter((read) => !read.retryAfter || read.retryAfter <= until);
   if (ready.length <= BATCH_LIMIT) return ready;
-  return weekly ? weeklySample(ready, until) : withBacklogTurns(ready, backlog);
+  return withBacklogTurns(ready, backlog);
 }
 
 function mergePending(state: State, pushes: Push[]): Pending[] {
@@ -103,20 +101,6 @@ function mergePending(state: State, pushes: Push[]): Pending[] {
 function newestFirst(a: Pending, b: Pending) {
   if (a.pushed !== b.pushed) return a.pushed > b.pushed ? -1 : 1;
   return a.repo < b.repo ? -1 : 1;
-}
-
-/** Resample older pushes without storing a cursor or a retry queue. */
-function weeklySample(ready: Pending[], until: string) {
-  const week = Math.floor(Date.parse(until) / (7 * DAY));
-  const newest = ready.slice(0, BATCH_LIMIT - WEEKLY_SAMPLE);
-  const older = ready.slice(BATCH_LIMIT - WEEKLY_SAMPLE);
-
-  older.sort((a, b) => weeklyRank(a, week).localeCompare(weeklyRank(b, week)));
-  return [...newest, ...older.slice(0, WEEKLY_SAMPLE)];
-}
-
-function weeklyRank(read: Pending, week: number) {
-  return sha256(week + repoKey(read.repo));
 }
 
 /**

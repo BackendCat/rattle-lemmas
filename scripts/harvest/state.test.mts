@@ -129,23 +129,15 @@ test('old pending reads get capacity even when each window fills a new batch', (
   assert.ok(!state.pending.some((push) => push.repo.startsWith('old/')));
 });
 
-test('four cohorts of old failures cannot occupy the local reserve or persist across weekly samples', () => {
+test('four cohorts of old failures cannot occupy the reserve', () => {
   const old = pushes('old', 120).map((push) => ({ ...push, failures: 3 }));
   const healthy = { repo: 'old/healthy', pushed: stamp(121000) };
   const fresh = pushes('fresh', BATCH_LIMIT, 200);
 
-  const local = initial();
-  local.pending = [...old, healthy];
-  const localBatch = schedule(local, fresh, stamp(500000));
-  assert.ok(localBatch.some((push) => push.repo === healthy.repo));
-
-  const weeks = Array.from({ length: 52 }, (_, index) => stamp((index + 1) * 7 * day));
-  const batches = weeks.map((until) =>
-    schedule(initial(), [...old, healthy, ...fresh], until, true),
-  );
-  assert.ok(batches.every((batch) => batch.length === BATCH_LIMIT));
-  const selected = batches.filter((batch) => batch.some((push) => push.repo === healthy.repo));
-  assert.ok(selected.length > 0 && selected.length < weeks.length);
+  const state = initial();
+  state.pending = [...old, healthy];
+  const batch = schedule(state, fresh, stamp(500000));
+  assert.ok(batch.some((push) => push.repo === healthy.repo));
 });
 
 for (const arrivals of [BATCH_LIMIT, BATCH_LIMIT + 20]) {
