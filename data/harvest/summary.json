@@ -1,32 +1,32 @@
 {
   "scan": {
-    "through": "2026-12-24T18:51:10Z",
-    "repositoriesSeen": 718,
+    "through": "2026-12-25T00:19:44Z",
+    "repositoriesSeen": 894,
     "outcome": "partial",
-    "pending": 1424,
+    "pending": 1272,
     "quarantined": 0,
-    "missed": 1,
+    "missed": 2,
     "baselineFingerprints": 180
   },
   "retired": [],
   "originalFamilies": 212,
-  "families": 906,
+  "families": 1019,
   "outcomes": {
     "tactic": 99,
-    "upstream": 171,
-    "registry": 58,
-    "link-only": 131,
-    "new": 333,
-    "known": 114
+    "upstream": 180,
+    "registry": 59,
+    "link-only": 162,
+    "new": 402,
+    "known": 117
   },
   "upstream": {
     "answers": 86,
-    "public": 39,
-    "hidden": 46
+    "public": 41,
+    "hidden": 53
   },
   "registry": {
     "answers": 15,
     "promotions": 29,
-    "direct": 14
+    "direct": 15
   }
 }
