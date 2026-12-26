@@ -75,12 +75,31 @@ function withoutComments(text: string) {
   return code.trim();
 }
 
+/** Use the original type when AnTT prints it after a computed goal. */
+function displayType(text: string): string {
+  const pattern =
+    / \((?:computed(?: from)?: |unfolded: |`[^`]+` (?:computes no further|is stuck on))/;
+  const note = pattern.exec(text);
+  if (!note) return text;
+  const original = ' (computed from: ';
+  if (text.startsWith(original, note.index)) {
+    const start = note.index + original.length;
+    let depth = 1;
+    for (let i = start; i < text.length; i++) {
+      if (text[i] === '(') depth++;
+      if (text[i] === ')') depth--;
+      if (depth === 0) return text.slice(start, i);
+    }
+  }
+  return text.slice(0, note.index).trimEnd();
+}
+
 /** Reads one hypothesis from each line before `start` and the conclusion from the rest. */
 function readDisplay(lines: readonly string[], start: number): GoalQuery {
   const conclusion = readConclusion(lines.slice(start).join(' '));
   const hypotheses = lines.slice(0, start).flatMap((line, i) => {
     const isTitle = /^(?:.*:\d+:\d+: )?goal \?\d* in `/.test(line);
-    return isTitle ? [] : [readHypothesis(line, lines.slice(i + 1).join(' '))];
+    return isTitle ? [] : [readHypothesis(displayType(line), lines.slice(i + 1).join(' '))];
   });
 
   const premises = hypotheses.map(({ premise }) => premise);
@@ -122,7 +141,7 @@ function readHypothesis(line: string, later: string): Hypothesis {
 }
 
 function readConclusion(text: string): string {
-  const conclusion = text.replace(RULE_AND_TURNSTILE, '');
+  const conclusion = displayType(text.replace(RULE_AND_TURNSTILE, ''));
   if (!conclusion.includes(UNFINISHED)) return conclusion.trim();
 
   // Such a goal shows a hole applied to its whole context, as in `?0 x y`.

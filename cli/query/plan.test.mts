@@ -208,3 +208,13 @@ function assertFinds(text: string, id: string) {
     text,
   );
 }
+
+test('AnTT computation notes are separate from hypotheses and goals', () => {
+  const display = 'xs : List ℕ\nh : length xs < 2 ^ 8\n⊢ length (take 1 xs) ≤ 1';
+  const expected = plan(display);
+  const context = display.replace('2 ^ 8', '2 ^ 8  (computed: 256)');
+  assert.deepEqual(plan(context + '  (`take 1 xs` is stuck on `xs`)'), expected);
+  assert.deepEqual(plan(context + '  (unfolded: other term)'), expected);
+  const computed = context.replace('⊢ ', '⊢ expanded goal\n  (computed from: ');
+  assert.deepEqual(plan(computed + ')  (`xs` computes no further: variable)'), expected);
+});

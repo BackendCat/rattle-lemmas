@@ -9,6 +9,7 @@ Changes that users of the package can see. What a release may change is in
   loops, tables, parser offsets, sorted keys and point updates to maps.
 - Added exact phrase lookup in automatic mode for those imports. See
   [the list of phrases](docs/PHRASES.md).
+- Read the original goal when AnTT displays both it and its computed form.
 - Added source notes and pinned evidence under `adapted.*`. The search
   index still distinguishes checked imports from source links.
 - Exported Frames and SharedWrites from the Git checkout for Bazel users.
