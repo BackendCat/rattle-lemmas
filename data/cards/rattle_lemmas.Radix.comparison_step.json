@@ -1,0 +1,49 @@
+{
+  "id": "rattle_lemmas.Radix.comparison_step",
+  "name": "comparison_step",
+  "area": "Radix",
+  "module": "rattle_lemmas.Radix",
+  "line": 131,
+  "statement": "(left right : List ℕ) (i x y difference : ℕ) → get_elem? left i ≡ some x → get_elem? right i ≡ some y → (difference ≡ 0) ↔ (take i left ≡ take i right) → (bit_or difference (bit_xor x y) ≡ 0) ↔ (take (suc i) left ≡ take (suc i) right)",
+  "names": [
+    "std.List.List",
+    "Prim.Native.Nat.bit_or",
+    "Prim.Native.Nat.bit_xor",
+    "native.List.get_elem?",
+    "std.Option.some",
+    "Prim.Native.Nat.suc",
+    "native.List.take",
+    "Prim.Native.Nat.ℕ",
+    "std.Logic.↔",
+    "std.Path.≡"
+  ],
+  "fingerprint": "9e617df7261e57f90c32a278679ba067988d5b3a045a0649a6cadba0f2029c73",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.9e617df7261e57f90c32a278679ba067988d5b3a045a0649a6cadba0f2029c73",
+  "phrases": [
+    "accumulate xor differences",
+    "compare buffers one byte at a time"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Radix",
+    "name": "comparison_step"
+  },
+  "imports": [
+    "from rattle_lemmas.Radix use comparison_step"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Radix.antt",
+      "line": 121,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

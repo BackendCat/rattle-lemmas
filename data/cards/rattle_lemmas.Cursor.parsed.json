@@ -1,0 +1,45 @@
+{
+  "id": "rattle_lemmas.Cursor.parsed",
+  "name": "parsed",
+  "area": "Cursor",
+  "module": "rattle_lemmas.Cursor",
+  "line": 75,
+  "statement": "{A : Type 0} (xs before rest : List A) → xs ≡ before ++ rest → take (length xs - length rest) xs ≡ before",
+  "names": [
+    "std.List.++",
+    "Prim.Native.Nat.-",
+    "std.List.List",
+    "native.List.length",
+    "native.List.take",
+    "std.Path.≡"
+  ],
+  "fingerprint": "2e0e120531ea7c014260e7cf63fa9bd38473e5ec81f065f0d07a61f9991df673",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.2e0e120531ea7c014260e7cf63fa9bd38473e5ec81f065f0d07a61f9991df673",
+  "phrases": [
+    "recover consumed prefix",
+    "take everything except remainder"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Cursor",
+    "name": "parsed"
+  },
+  "imports": [
+    "from rattle_lemmas.Cursor use parsed"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Cursor.antt",
+      "line": 67,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

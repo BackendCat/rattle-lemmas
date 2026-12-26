@@ -1,0 +1,44 @@
+{
+  "id": "rattle_lemmas.Maps.lookup_put",
+  "name": "lookup_put",
+  "area": "Maps",
+  "module": "rattle_lemmas.Maps",
+  "line": 15,
+  "statement": "{A : Type 0} (old : ℕ → Option A) (k : ℕ) (v : Option A) → cond (eqb k k) v (old k) ≡ v",
+  "names": [
+    "std.Option.Option",
+    "std.Bool.cond",
+    "native.Bool.eqb",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "d88aa49a3b004cb8e367268905283d4f5f3a34a49e51f7c0bc62277dc0ad7632",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.d88aa49a3b004cb8e367268905283d4f5f3a34a49e51f7c0bc62277dc0ad7632",
+  "phrases": [
+    "map lookup after insert",
+    "read updated key"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Maps",
+    "name": "lookup_put"
+  },
+  "imports": [
+    "from rattle_lemmas.Maps use lookup_put"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Maps.antt",
+      "line": 14,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

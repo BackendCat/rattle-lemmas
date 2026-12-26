@@ -1,0 +1,43 @@
+{
+  "id": "rattle_lemmas.Loops.map-pushed",
+  "name": "map-pushed",
+  "area": "Loops",
+  "module": "rattle_lemmas.Loops",
+  "line": 122,
+  "statement": "{A B : Type 0} (part : A → B) (xs : List A) (x : A) → map part (xs ++ [ x ]) ≡ map part xs ++ [ part x ]",
+  "names": [
+    "std.List.++",
+    "std.List.List",
+    "std.List.map",
+    "std.Path.≡"
+  ],
+  "fingerprint": "d5d20f7e8aac59e8683b3ba1fb265e266fccf9021f9c3721c30356eacaca1e01",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.d5d20f7e8aac59e8683b3ba1fb265e266fccf9021f9c3721c30356eacaca1e01",
+  "phrases": [
+    "map after push",
+    "map snoc"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Loops",
+    "name": "map-pushed"
+  },
+  "imports": [
+    "from rattle_lemmas.Loops use map-pushed"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Loops.antt",
+      "line": 115,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

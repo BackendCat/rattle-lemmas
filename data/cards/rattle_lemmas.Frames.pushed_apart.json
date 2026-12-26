@@ -1,0 +1,43 @@
+{
+  "id": "rattle_lemmas.Frames.pushed_apart",
+  "name": "pushed_apart",
+  "area": "Frames",
+  "module": "rattle_lemmas.Frames",
+  "line": 64,
+  "statement": "{A : Type 0} (front back : List A) (x y : A) → front ++ [ x ] ≡ back ++ [ y ] → (front ≡ back) × (x ≡ y)",
+  "names": [
+    "std.List.++",
+    "std.List.List",
+    "×",
+    "std.Path.≡"
+  ],
+  "fingerprint": "5bb6d33080908602a948132929d9169d938dc29f8fbd402c4b8c146615752a59",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.5bb6d33080908602a948132929d9169d938dc29f8fbd402c4b8c146615752a59",
+  "phrases": [
+    "cancel last element",
+    "snoc injective"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Frames",
+    "name": "pushed_apart"
+  },
+  "imports": [
+    "from rattle_lemmas.Frames use pushed_apart"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Frames.antt",
+      "line": 59,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

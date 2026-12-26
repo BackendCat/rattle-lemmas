@@ -1,0 +1,44 @@
+{
+  "id": "rattle_lemmas.Radix.double-add",
+  "name": "double-add",
+  "area": "Radix",
+  "module": "rattle_lemmas.Radix",
+  "line": 57,
+  "statement": "(x high chosen m : ℕ) → ((x * high % m + x * high % m) % m + chosen * x % m) % m ≡ x * (2 * high + chosen) % m",
+  "names": [
+    "Prim.Native.Nat.%",
+    "Prim.Native.Nat.*",
+    "Prim.Native.Nat.+",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "0b62e58889344500461ca85ef216728b2d08388a47716256efdc71308a15491c",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.0b62e58889344500461ca85ef216728b2d08388a47716256efdc71308a15491c",
+  "phrases": [
+    "double and add modulo",
+    "binary multiply step"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Radix",
+    "name": "double-add"
+  },
+  "imports": [
+    "from rattle_lemmas.Radix use double-add"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Radix.antt",
+      "line": 54,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

@@ -1,0 +1,46 @@
+{
+  "id": "rattle_lemmas.Tables.filled-map",
+  "name": "filled-map",
+  "area": "Tables",
+  "module": "rattle_lemmas.Tables",
+  "line": 45,
+  "statement": "{A B : Type 0} (f : A → B) (xs : List A) (ys : List B) (d : A) (e : B) → length xs ≡ length ys → ((q : ℕ) → q < length ys → get_or ys q e ≡ f (get_or xs q d)) → ys ≡ map f xs",
+  "names": [
+    "Prim.Native.Nat.<",
+    "std.List.List",
+    "native.List.get_or",
+    "native.List.length",
+    "std.List.map",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "5b7b500d2fb7c9065e0aa5793fc6e5ea09d6f29319c2655ee74534db24db03c0",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.5b7b500d2fb7c9065e0aa5793fc6e5ea09d6f29319c2655ee74534db24db03c0",
+  "phrases": [
+    "finish map loop",
+    "table equals mapped input"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Tables",
+    "name": "filled-map"
+  },
+  "imports": [
+    "from rattle_lemmas.Tables use filled-map"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Tables.antt",
+      "line": 42,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

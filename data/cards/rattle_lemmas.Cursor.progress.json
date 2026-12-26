@@ -1,0 +1,44 @@
+{
+  "id": "rattle_lemmas.Cursor.progress",
+  "name": "progress",
+  "area": "Cursor",
+  "module": "rattle_lemmas.Cursor",
+  "line": 47,
+  "statement": "{A : Type 0} (xs : List A) (n : ℕ) → 0 < n → 0 < length xs → length (drop n xs) < length xs",
+  "names": [
+    "Prim.Native.Nat.<",
+    "std.List.List",
+    "native.List.drop",
+    "native.List.length",
+    "Prim.Native.Nat.ℕ"
+  ],
+  "fingerprint": "8517dd22c73ade8f1f89763bc9ae85b730037ffd530613cb870898faa84794e9",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.8517dd22c73ade8f1f89763bc9ae85b730037ffd530613cb870898faa84794e9",
+  "phrases": [
+    "parser makes progress",
+    "positive consumption shortens input"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Cursor",
+    "name": "progress"
+  },
+  "imports": [
+    "from rattle_lemmas.Cursor use progress"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Cursor.antt",
+      "line": 43,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

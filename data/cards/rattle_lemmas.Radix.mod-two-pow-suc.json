@@ -1,0 +1,47 @@
+{
+  "id": "rattle_lemmas.Radix.mod-two-pow-suc",
+  "name": "mod-two-pow-suc",
+  "area": "Radix",
+  "module": "rattle_lemmas.Radix",
+  "line": 108,
+  "statement": "(a n : ℕ) → a % 2 + 2 * ((a / 2) % 2 ^ n) ≡ a % 2 ^ (suc n)",
+  "names": [
+    "Prim.Native.Nat.%",
+    "Prim.Native.Nat.*",
+    "Prim.Native.Nat.+",
+    "Prim.Native.Nat./",
+    "Prim.Native.Nat.^",
+    "Prim.Native.Nat.suc",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "8df59347c35c230e428781ebc4063e7bfc06577da4ee97c7cf875e4b97760b9a",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.8df59347c35c230e428781ebc4063e7bfc06577da4ee97c7cf875e4b97760b9a",
+  "phrases": [
+    "split low bits",
+    "remainder modulo next power of two"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Radix",
+    "name": "mod-two-pow-suc"
+  },
+  "imports": [
+    "from rattle_lemmas.Radix use mod-two-pow-suc"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Radix.antt",
+      "line": 100,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

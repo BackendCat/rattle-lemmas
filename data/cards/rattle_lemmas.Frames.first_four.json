@@ -1,0 +1,45 @@
+{
+  "id": "rattle_lemmas.Frames.first_four",
+  "name": "first_four",
+  "area": "Frames",
+  "module": "rattle_lemmas.Frames",
+  "line": 49,
+  "statement": "{A : Type 0} (rest : List A) (w x y z : A) → get_elem? rest 0 ≡ some w → get_elem? rest 1 ≡ some x → get_elem? rest 2 ≡ some y → get_elem? rest 3 ≡ some z → rest ≡ [ w, x, y, z ] ++ drop 4 rest",
+  "names": [
+    "std.List.++",
+    "std.List.List",
+    "native.List.drop",
+    "native.List.get_elem?",
+    "std.Option.some",
+    "std.Path.≡"
+  ],
+  "fingerprint": "e0d421bff4aba68cab440e560bfa842f56ccfbaf87023d41239010d8f1c6f131",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.e0d421bff4aba68cab440e560bfa842f56ccfbaf87023d41239010d8f1c6f131",
+  "phrases": [
+    "read four items",
+    "split four byte prefix"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Frames",
+    "name": "first_four"
+  },
+  "imports": [
+    "from rattle_lemmas.Frames use first_four"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Frames.antt",
+      "line": 45,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

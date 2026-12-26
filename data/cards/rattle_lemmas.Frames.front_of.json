@@ -1,0 +1,45 @@
+{
+  "id": "rattle_lemmas.Frames.front_of",
+  "name": "front_of",
+  "area": "Frames",
+  "module": "rattle_lemmas.Frames",
+  "line": 96,
+  "statement": "{A : Type 0} (a b c d : List A) → a ++ b ≡ c ++ d → length c ≤ length a → (rest : List A) × (a ≡ c ++ rest)",
+  "names": [
+    "std.List.++",
+    "std.List.List",
+    "native.List.length",
+    "×",
+    "std.Path.≡",
+    "Prim.Native.Nat.≤"
+  ],
+  "fingerprint": "939b4a6c1d31ef9d1e8359894a02dec6b0604d1c57313a16b6f0d4c3ee08686e",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.939b4a6c1d31ef9d1e8359894a02dec6b0604d1c57313a16b6f0d4c3ee08686e",
+  "phrases": [
+    "compare prefixes",
+    "shorter prefix of equal concatenations"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Frames",
+    "name": "front_of"
+  },
+  "imports": [
+    "from rattle_lemmas.Frames use front_of"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Frames.antt",
+      "line": 88,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

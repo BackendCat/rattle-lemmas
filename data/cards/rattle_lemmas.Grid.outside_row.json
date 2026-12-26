@@ -1,0 +1,47 @@
+{
+  "id": "rattle_lemmas.Grid.outside_row",
+  "name": "outside_row",
+  "area": "Grid",
+  "module": "rattle_lemmas.Grid",
+  "line": 71,
+  "statement": "{A : Type 0} (cells : List A) (columns rows x y : ℕ) (d : A) → length cells ≤ columns * rows → rows ≤ y → get_or cells (y * columns + x) d ≡ d",
+  "names": [
+    "Prim.Native.Nat.*",
+    "Prim.Native.Nat.+",
+    "std.List.List",
+    "native.List.get_or",
+    "native.List.length",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡",
+    "Prim.Native.Nat.≤"
+  ],
+  "fingerprint": "868103694492b325bd29979aff314d059061affc15a3343da9a1696c312fb721",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.868103694492b325bd29979aff314d059061affc15a3343da9a1696c312fb721",
+  "phrases": [
+    "row outside grid",
+    "table lookup past end"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Grid",
+    "name": "outside_row"
+  },
+  "imports": [
+    "from rattle_lemmas.Grid use outside_row"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Grid.antt",
+      "line": 67,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

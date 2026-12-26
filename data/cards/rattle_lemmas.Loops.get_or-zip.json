@@ -1,0 +1,46 @@
+{
+  "id": "rattle_lemmas.Loops.get_or-zip",
+  "name": "get_or-zip",
+  "area": "Loops",
+  "module": "rattle_lemmas.Loops",
+  "line": 33,
+  "statement": "{A : Type 0} (f : A → A → A) (left right : List A) (i : ℕ) (d : A) → i < length left → i < length right → get_or (zip_with f left right) i d ≡ f (get_or left i d) (get_or right i d)",
+  "names": [
+    "Prim.Native.Nat.<",
+    "std.List.List",
+    "native.List.get_or",
+    "native.List.length",
+    "std.List.zip_with",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "94ccf91b49cc92643290e5839fb51cff6f1a5cc387f128e69825b9482f2dcd97",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.94ccf91b49cc92643290e5839fb51cff6f1a5cc387f128e69825b9482f2dcd97",
+  "phrases": [
+    "read zipped list",
+    "lookup pairwise result"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Loops",
+    "name": "get_or-zip"
+  },
+  "imports": [
+    "from rattle_lemmas.Loops use get_or-zip"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Loops.antt",
+      "line": 31,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

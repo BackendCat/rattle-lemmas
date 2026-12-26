@@ -1,0 +1,45 @@
+{
+  "id": "rattle_lemmas.Radix.bit0",
+  "name": "bit0",
+  "area": "Radix",
+  "module": "rattle_lemmas.Radix",
+  "line": 123,
+  "statement": "(a : ℕ) → not (eqb (a % 2) 0) ≡ test_bit a 0",
+  "names": [
+    "Prim.Native.Nat.%",
+    "native.Bool.eqb",
+    "std.Bool.not",
+    "native.Bits.test_bit",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "b34e2d4e3a313400cdf8d1be69f52c9969170a96a5114d62f4ae97b4062ea91e",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.b34e2d4e3a313400cdf8d1be69f52c9969170a96a5114d62f4ae97b4062ea91e",
+  "phrases": [
+    "low bit test",
+    "parity as boolean"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Radix",
+    "name": "bit0"
+  },
+  "imports": [
+    "from rattle_lemmas.Radix use bit0"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Radix.antt",
+      "line": 114,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

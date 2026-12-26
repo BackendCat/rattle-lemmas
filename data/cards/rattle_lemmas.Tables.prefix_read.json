@@ -1,0 +1,45 @@
+{
+  "id": "rattle_lemmas.Tables.prefix_read",
+  "name": "prefix_read",
+  "area": "Tables",
+  "module": "rattle_lemmas.Tables",
+  "line": 68,
+  "statement": "{A : Type 0} (xs ys : List A) (i n : ℕ) (d : A) → take n xs ≡ take n ys → i < n → get_or xs i d ≡ get_or ys i d",
+  "names": [
+    "Prim.Native.Nat.<",
+    "std.List.List",
+    "native.List.get_or",
+    "native.List.take",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "d3426fd8961ce68baf33538d7fac6541b980ae727d4ef0bac05e87e19dcc8192",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.d3426fd8961ce68baf33538d7fac6541b980ae727d4ef0bac05e87e19dcc8192",
+  "phrases": [
+    "prefix invariant implies read",
+    "compare partial tables"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Tables",
+    "name": "prefix_read"
+  },
+  "imports": [
+    "from rattle_lemmas.Tables use prefix_read"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Tables.antt",
+      "line": 63,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

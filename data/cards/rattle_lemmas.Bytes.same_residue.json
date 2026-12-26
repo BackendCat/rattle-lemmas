@@ -1,0 +1,44 @@
+{
+  "id": "rattle_lemmas.Bytes.same_residue",
+  "name": "same_residue",
+  "area": "Bytes",
+  "module": "rattle_lemmas.Bytes",
+  "line": 121,
+  "statement": "(width a b : ℕ) → little_endian width a ≡ little_endian width b → a % 256 ^ width ≡ b % 256 ^ width",
+  "names": [
+    "Prim.Native.Nat.%",
+    "Prim.Native.Nat.^",
+    "Rattle.core.specs.Numbers.Bits.little_endian",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "34344c73a32086e335bab71e3b2c33087c4f44191df2c6d634fcc3b6064ab0d6",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.34344c73a32086e335bab71e3b2c33087c4f44191df2c6d634fcc3b6064ab0d6",
+  "phrases": [
+    "equal little endian implies congruent",
+    "recover low part"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Bytes",
+    "name": "same_residue"
+  },
+  "imports": [
+    "from rattle_lemmas.Bytes use same_residue"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Bytes.antt",
+      "line": 112,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

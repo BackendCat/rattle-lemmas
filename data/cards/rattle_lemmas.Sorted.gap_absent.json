@@ -1,0 +1,43 @@
+{
+  "id": "rattle_lemmas.Sorted.gap_absent",
+  "name": "gap_absent",
+  "area": "Sorted",
+  "module": "rattle_lemmas.Sorted",
+  "line": 51,
+  "statement": "(key : ℕ → ℕ) (n i target : ℕ) → ((a b : ℕ) → a < b → b < n → key a < key b) → i < n → key i < target → target < key (suc i) → (j : ℕ) → j < n → key j ≢ target",
+  "names": [
+    "Prim.Native.Nat.<",
+    "Prim.Native.Nat.suc",
+    "Prim.Native.Nat.ℕ",
+    "std.Logic.≢"
+  ],
+  "fingerprint": "a51963538370f9f94e046fe43d6d00a03da4e1acaac572cc35e7fa960f5a4a46",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.a51963538370f9f94e046fe43d6d00a03da4e1acaac572cc35e7fa960f5a4a46",
+  "phrases": [
+    "binary search insertion gap",
+    "absent between neighbors"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Sorted",
+    "name": "gap_absent"
+  },
+  "imports": [
+    "from rattle_lemmas.Sorted use gap_absent"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Sorted.antt",
+      "line": 47,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

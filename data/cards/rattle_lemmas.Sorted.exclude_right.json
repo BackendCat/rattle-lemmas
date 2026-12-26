@@ -1,0 +1,43 @@
+{
+  "id": "rattle_lemmas.Sorted.exclude_right",
+  "name": "exclude_right",
+  "area": "Sorted",
+  "module": "rattle_lemmas.Sorted",
+  "line": 41,
+  "statement": "(key : ℕ → ℕ) (n pivot target : ℕ) → ((a b : ℕ) → a < b → b < n → key a < key b) → target < key pivot → (i : ℕ) → pivot ≤ i → i < n → key i ≢ target",
+  "names": [
+    "Prim.Native.Nat.<",
+    "Prim.Native.Nat.ℕ",
+    "std.Logic.≢",
+    "Prim.Native.Nat.≤"
+  ],
+  "fingerprint": "795b549572b0585a3596e223f375fdc8680d30f26886e9f7c0e206260ed09385",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.795b549572b0585a3596e223f375fdc8680d30f26886e9f7c0e206260ed09385",
+  "phrases": [
+    "sorted search discard right",
+    "larger pivot excludes suffix"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Sorted",
+    "name": "exclude_right"
+  },
+  "imports": [
+    "from rattle_lemmas.Sorted use exclude_right"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Sorted.antt",
+      "line": 38,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

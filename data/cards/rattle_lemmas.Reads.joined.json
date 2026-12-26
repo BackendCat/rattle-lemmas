@@ -1,0 +1,49 @@
+{
+  "id": "rattle_lemmas.Reads.joined",
+  "name": "joined",
+  "area": "Reads",
+  "module": "rattle_lemmas.Reads",
+  "line": 16,
+  "statement": "{A : Type 0} (all : List A) (first : A) (a b : ℕ) → get_elem? all 0 ≡ some first → 1 ≤ a → a ≤ b → all ≡ first ∷ (drop 1 (take a all) ++ drop a (take b all) ++ drop b all)",
+  "names": [
+    "std.List.++",
+    "std.List.List",
+    "native.List.drop",
+    "native.List.get_elem?",
+    "std.Option.some",
+    "native.List.take",
+    "Prim.Native.Nat.ℕ",
+    "std.List.∷",
+    "std.Path.≡",
+    "Prim.Native.Nat.≤"
+  ],
+  "fingerprint": "96c3e96f2323889de704280e4033ac64e8ac21fcd50576bd033b81130f10e06b",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.96c3e96f2323889de704280e4033ac64e8ac21fcd50576bd033b81130f10e06b",
+  "phrases": [
+    "reassemble parsed sections",
+    "head and two cuts"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Reads",
+    "name": "joined"
+  },
+  "imports": [
+    "from rattle_lemmas.Reads use joined"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Reads.antt",
+      "line": 15,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

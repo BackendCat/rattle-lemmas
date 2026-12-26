@@ -1,0 +1,44 @@
+{
+  "id": "rattle_lemmas.Bytes.big_endian-injective",
+  "name": "big_endian-injective",
+  "area": "Bytes",
+  "module": "rattle_lemmas.Bytes",
+  "line": 97,
+  "statement": "(width a b : ℕ) → a < 256 ^ width → b < 256 ^ width → big_endian width a ≡ big_endian width b → a ≡ b",
+  "names": [
+    "Prim.Native.Nat.<",
+    "Prim.Native.Nat.^",
+    "Rattle.core.specs.Numbers.Bits.big_endian",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "d918c4b8ff3c5e2af2fd9b84b1f22f3f5aa9d48c1120afa9f44423161086c5a0",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.d918c4b8ff3c5e2af2fd9b84b1f22f3f5aa9d48c1120afa9f44423161086c5a0",
+  "phrases": [
+    "big endian injective",
+    "recover bounded number from equal bytes"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Bytes",
+    "name": "big_endian-injective"
+  },
+  "imports": [
+    "from rattle_lemmas.Bytes use big_endian-injective"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Bytes.antt",
+      "line": 91,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

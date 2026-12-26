@@ -1,0 +1,45 @@
+{
+  "id": "rattle_lemmas.Frames.first_two",
+  "name": "first_two",
+  "area": "Frames",
+  "module": "rattle_lemmas.Frames",
+  "line": 149,
+  "statement": "{A : Type 0} (xs : List A) (x y : A) → get_elem? xs 0 ≡ some x → get_elem? xs 1 ≡ some y → xs ≡ x ∷ y ∷ drop 2 xs",
+  "names": [
+    "std.List.List",
+    "native.List.drop",
+    "native.List.get_elem?",
+    "std.Option.some",
+    "std.List.∷",
+    "std.Path.≡"
+  ],
+  "fingerprint": "c9936376a618962f5d95cfe9e18343a3c0d80a2f6bfdd5947bcd67de6f520b2b",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.c9936376a618962f5d95cfe9e18343a3c0d80a2f6bfdd5947bcd67de6f520b2b",
+  "phrases": [
+    "parse first pair",
+    "split two byte prefix"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Frames",
+    "name": "first_two"
+  },
+  "imports": [
+    "from rattle_lemmas.Frames use first_two"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Frames.antt",
+      "line": 136,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

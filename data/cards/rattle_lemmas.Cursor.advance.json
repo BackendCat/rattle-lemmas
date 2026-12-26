@@ -1,0 +1,44 @@
+{
+  "id": "rattle_lemmas.Cursor.advance",
+  "name": "advance",
+  "area": "Cursor",
+  "module": "rattle_lemmas.Cursor",
+  "line": 89,
+  "statement": "{A : Type 0} (xs ys zs : List A) (i j : ℕ) → drop i xs ≡ ys → drop j ys ≡ zs → drop (i + j) xs ≡ zs",
+  "names": [
+    "Prim.Native.Nat.+",
+    "std.List.List",
+    "native.List.drop",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "5dd65aacd4a33145e6bbc0b70009d83d8be56529c915c9f44ce0381b8bbcf02e",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.5dd65aacd4a33145e6bbc0b70009d83d8be56529c915c9f44ce0381b8bbcf02e",
+  "phrases": [
+    "parser suffix transitive",
+    "sequential cursor advance"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Cursor",
+    "name": "advance"
+  },
+  "imports": [
+    "from rattle_lemmas.Cursor use advance"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Cursor.antt",
+      "line": 79,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

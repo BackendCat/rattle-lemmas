@@ -1,0 +1,45 @@
+{
+  "id": "rattle_lemmas.Radix.carry_step",
+  "name": "carry_step",
+  "area": "Radix",
+  "module": "rattle_lemmas.Radix",
+  "line": 42,
+  "statement": "(from to power first carry behind before digit sum : ℕ) → sum ≡ first * from + carry → behind + carry * power ≡ before * from + digit → sum % to * power + behind + sum / to * (power * to) ≡ (first * power + before) * from + digit",
+  "names": [
+    "Prim.Native.Nat.%",
+    "Prim.Native.Nat.*",
+    "Prim.Native.Nat.+",
+    "Prim.Native.Nat./",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "96964b0c392f664a56db916e1b99917ec2f1d2f30ecbf92b3ae847df98ddf99e",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.96964b0c392f664a56db916e1b99917ec2f1d2f30ecbf92b3ae847df98ddf99e",
+  "phrases": [
+    "advance base conversion",
+    "preserve carry invariant"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Radix",
+    "name": "carry_step"
+  },
+  "imports": [
+    "from rattle_lemmas.Radix use carry_step"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Radix.antt",
+      "line": 40,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

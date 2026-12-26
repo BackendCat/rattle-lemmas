@@ -1,0 +1,44 @@
+{
+  "id": "rattle_lemmas.Bytes.same_low_bytes",
+  "name": "same_low_bytes",
+  "area": "Bytes",
+  "module": "rattle_lemmas.Bytes",
+  "line": 113,
+  "statement": "(width a b : ℕ) → a % 256 ^ width ≡ b % 256 ^ width → little_endian width a ≡ little_endian width b",
+  "names": [
+    "Prim.Native.Nat.%",
+    "Prim.Native.Nat.^",
+    "Rattle.core.specs.Numbers.Bits.little_endian",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "83d3b69de4a47b3286f5f1fc6942ffe91adf8c905ee4856805ec6f942fe168c8",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.83d3b69de4a47b3286f5f1fc6942ffe91adf8c905ee4856805ec6f942fe168c8",
+  "phrases": [
+    "little endian residues agree",
+    "equal low bytes modulo"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Bytes",
+    "name": "same_low_bytes"
+  },
+  "imports": [
+    "from rattle_lemmas.Bytes use same_low_bytes"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Bytes.antt",
+      "line": 105,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

@@ -10,7 +10,7 @@
 Find Rattle lemmas that are already proved. Search by goal or name and get
 the import or proof to paste. The CLI and MCP server search the same local index.
 
-4,162 lemmas to import from Rattle, 52 in this library and 216 checked example proofs.
+4,162 lemmas to import from Rattle, 154 in this library and 216 checked example proofs.
 
 ## Try a search
 

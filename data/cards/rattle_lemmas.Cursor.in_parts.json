@@ -1,0 +1,45 @@
+{
+  "id": "rattle_lemmas.Cursor.in_parts",
+  "name": "in_parts",
+  "area": "Cursor",
+  "module": "rattle_lemmas.Cursor",
+  "line": 21,
+  "statement": "{A : Type 0} (sealed nonce rest encrypted tag : List A) (header middle : ℕ) → nonce ≡ take header sealed → rest ≡ drop header sealed → encrypted ≡ take middle rest → tag ≡ drop middle rest → sealed ≡ nonce ++ (encrypted ++ tag)",
+  "names": [
+    "std.List.++",
+    "std.List.List",
+    "native.List.drop",
+    "native.List.take",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "1a4113e86231482506ed4a49f73bbfe42f9758b34755069813f80999127e3b9f",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.1a4113e86231482506ed4a49f73bbfe42f9758b34755069813f80999127e3b9f",
+  "phrases": [
+    "reassemble two parsed fields",
+    "header body trailer"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Cursor",
+    "name": "in_parts"
+  },
+  "imports": [
+    "from rattle_lemmas.Cursor use in_parts"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Cursor.antt",
+      "line": 19,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

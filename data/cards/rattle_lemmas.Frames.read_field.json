@@ -1,0 +1,48 @@
+{
+  "id": "rattle_lemmas.Frames.read_field",
+  "name": "read_field",
+  "area": "Frames",
+  "module": "rattle_lemmas.Frames",
+  "line": 180,
+  "statement": "{A : Type 0} (bytes h rest : List A) (at i : ℕ) (d : A) → drop at bytes ≡ h ++ rest → i < length h → get_elem? bytes (at + i) ≡ get_elem? h i",
+  "names": [
+    "Prim.Native.Nat.+",
+    "std.List.++",
+    "Prim.Native.Nat.<",
+    "std.List.List",
+    "native.List.drop",
+    "native.List.get_elem?",
+    "native.List.length",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "057d1c9ae650ede868b71fd17e74254d81cdb651e55828601281febf0e365be9",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.057d1c9ae650ede868b71fd17e74254d81cdb651e55828601281febf0e365be9",
+  "phrases": [
+    "read within parsed field",
+    "lookup in known slice"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Frames",
+    "name": "read_field"
+  },
+  "imports": [
+    "from rattle_lemmas.Frames use read_field"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Frames.antt",
+      "line": 164,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

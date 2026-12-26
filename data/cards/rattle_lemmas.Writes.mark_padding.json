@@ -1,0 +1,48 @@
+{
+  "id": "rattle_lemmas.Writes.mark_padding",
+  "name": "mark_padding",
+  "area": "Writes",
+  "module": "rattle_lemmas.Writes",
+  "line": 103,
+  "statement": "{A : Type 0} (rest : List A) (more : ℕ) (pad mark : A) → set (rest ++ replicate (suc more) pad) (length rest) mark ≡ rest ++ mark ∷ replicate more pad",
+  "names": [
+    "std.List.++",
+    "std.List.List",
+    "native.List.length",
+    "native.List.replicate",
+    "native.List.set",
+    "Prim.Native.Nat.suc",
+    "Prim.Native.Nat.ℕ",
+    "std.List.∷",
+    "std.Path.≡"
+  ],
+  "fingerprint": "2bdd3b187b779bff745faf64d856dbb8bfcdcd460c8fa118eb3b66ac079b8332",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.2bdd3b187b779bff745faf64d856dbb8bfcdcd460c8fa118eb3b66ac079b8332",
+  "phrases": [
+    "set first padding byte",
+    "mark replicated suffix"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Writes",
+    "name": "mark_padding"
+  },
+  "imports": [
+    "from rattle_lemmas.Writes use mark_padding"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Writes.antt",
+      "line": 97,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

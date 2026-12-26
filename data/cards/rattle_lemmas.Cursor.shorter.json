@@ -1,0 +1,45 @@
+{
+  "id": "rattle_lemmas.Cursor.shorter",
+  "name": "shorter",
+  "area": "Cursor",
+  "module": "rattle_lemmas.Cursor",
+  "line": 13,
+  "statement": "{A : Type 0} (text rest front : List A) (first : A) → text ≡ first ∷ (front ++ rest) → length rest < length text",
+  "names": [
+    "std.List.++",
+    "Prim.Native.Nat.<",
+    "std.List.List",
+    "native.List.length",
+    "std.List.∷",
+    "std.Path.≡"
+  ],
+  "fingerprint": "f87c17848ddfbfd38e9797d478aac24642a195fcb33f7963680074f234b22f91",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.f87c17848ddfbfd38e9797d478aac24642a195fcb33f7963680074f234b22f91",
+  "phrases": [
+    "parser consumes at least one",
+    "tail shorter after delimiter"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Cursor",
+    "name": "shorter"
+  },
+  "imports": [
+    "from rattle_lemmas.Cursor use shorter"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Cursor.antt",
+      "line": 12,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

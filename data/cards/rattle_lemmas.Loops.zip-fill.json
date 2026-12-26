@@ -1,0 +1,50 @@
+{
+  "id": "rattle_lemmas.Loops.zip-fill",
+  "name": "zip-fill",
+  "area": "Loops",
+  "module": "rattle_lemmas.Loops",
+  "line": 58,
+  "statement": "{A : Type 0} (f : A → A → A) (left right filled : List A) (i : ℕ) (x y : A) → get_elem? left i ≡ some x → get_elem? right i ≡ some y → i < length filled → take i filled ≡ zip_with f (take i left) (take i right) → take (i + 1) (set filled i (f x y)) ≡ zip_with f (take (i + 1) left) (take (i + 1) right)",
+  "names": [
+    "Prim.Native.Nat.+",
+    "Prim.Native.Nat.<",
+    "std.List.List",
+    "native.List.get_elem?",
+    "native.List.length",
+    "native.List.set",
+    "std.Option.some",
+    "native.List.take",
+    "std.List.zip_with",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "49a77588e2eae1dbbb03af598fd5cb7284574be4f7971dcd661c1f8c282ba0be",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.49a77588e2eae1dbbb03af598fd5cb7284574be4f7971dcd661c1f8c282ba0be",
+  "phrases": [
+    "zip fill loop invariant",
+    "write next pairwise result"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Loops",
+    "name": "zip-fill"
+  },
+  "imports": [
+    "from rattle_lemmas.Loops use zip-fill"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Loops.antt",
+      "line": 54,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

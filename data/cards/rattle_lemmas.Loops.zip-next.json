@@ -1,0 +1,49 @@
+{
+  "id": "rattle_lemmas.Loops.zip-next",
+  "name": "zip-next",
+  "area": "Loops",
+  "module": "rattle_lemmas.Loops",
+  "line": 16,
+  "statement": "{A : Type 0} (f : A → A → A) (left right : List A) (i : ℕ) (d : A) → i < length left → i < length right → zip_with f (take (i + 1) left) (take (i + 1) right) ≡ zip_with f (take i left) (take i right) ++ [ f (get_or left i d) (get_or right i d) ]",
+  "names": [
+    "Prim.Native.Nat.+",
+    "std.List.++",
+    "Prim.Native.Nat.<",
+    "std.List.List",
+    "native.List.get_or",
+    "native.List.length",
+    "native.List.take",
+    "std.List.zip_with",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "d21aa4f95e2f60f75ababde570d53824a54a0dc704b034295b3ce0cf73afb574",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.d21aa4f95e2f60f75ababde570d53824a54a0dc704b034295b3ce0cf73afb574",
+  "phrases": [
+    "advance zipped prefix",
+    "zip two buffers one step"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Loops",
+    "name": "zip-next"
+  },
+  "imports": [
+    "from rattle_lemmas.Loops use zip-next"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Loops.antt",
+      "line": 15,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

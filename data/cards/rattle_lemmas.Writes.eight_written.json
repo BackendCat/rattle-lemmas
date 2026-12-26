@@ -1,0 +1,48 @@
+{
+  "id": "rattle_lemmas.Writes.eight_written",
+  "name": "eight_written",
+  "area": "Writes",
+  "module": "rattle_lemmas.Writes",
+  "line": 65,
+  "statement": "{A : Type 0} (list : List A) (i : ℕ) (a b c d e f g h : A) → i + 8 ≤ length list → take (i + 8) (set (set (set (set (set (set (set (set list i a) (i + 1) b) (i + 2) c) (i + 3) d) (i + 4) e) (i + 5) f) (i + 6) g) (i + 7) h) ≡ take i list ++ [ a, b, c, d, e, f, g, h ]",
+  "names": [
+    "Prim.Native.Nat.+",
+    "std.List.++",
+    "std.List.List",
+    "native.List.length",
+    "native.List.set",
+    "native.List.take",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡",
+    "Prim.Native.Nat.≤"
+  ],
+  "fingerprint": "eec6a93a021c752821b6c0bdfb7c4d7b71409e626eca253e0be05dec9abdd317",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.eec6a93a021c752821b6c0bdfb7c4d7b71409e626eca253e0be05dec9abdd317",
+  "phrases": [
+    "write eight adjacent bytes",
+    "prefix after eight writes"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Writes",
+    "name": "eight_written"
+  },
+  "imports": [
+    "from rattle_lemmas.Writes use eight_written"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Writes.antt",
+      "line": 61,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

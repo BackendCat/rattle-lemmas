@@ -1,0 +1,47 @@
+{
+  "id": "rattle_lemmas.Windows.window_length",
+  "name": "window_length",
+  "area": "Windows",
+  "module": "rattle_lemmas.Windows",
+  "line": 22,
+  "statement": "{A : Type 0} (xs : List A) (i n : ℕ) → i + n ≤ length xs → length (take n (drop i xs)) ≡ n",
+  "names": [
+    "Prim.Native.Nat.+",
+    "std.List.List",
+    "native.List.drop",
+    "native.List.length",
+    "native.List.take",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡",
+    "Prim.Native.Nat.≤"
+  ],
+  "fingerprint": "b4a98970cd6abd2d095cd97a3a839e8d80df892ac779925055411aa1db3c0f98",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.b4a98970cd6abd2d095cd97a3a839e8d80df892ac779925055411aa1db3c0f98",
+  "phrases": [
+    "slice length in bounds",
+    "exact window size"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Windows",
+    "name": "window_length"
+  },
+  "imports": [
+    "from rattle_lemmas.Windows use window_length"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Windows.antt",
+      "line": 20,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

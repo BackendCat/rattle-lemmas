@@ -1,0 +1,45 @@
+{
+  "id": "rattle_lemmas.Cursor.remaining",
+  "name": "remaining",
+  "area": "Cursor",
+  "module": "rattle_lemmas.Cursor",
+  "line": 68,
+  "statement": "{A : Type 0} (xs before rest : List A) → xs ≡ before ++ rest → drop (length xs - length rest) xs ≡ rest",
+  "names": [
+    "std.List.++",
+    "Prim.Native.Nat.-",
+    "std.List.List",
+    "native.List.drop",
+    "native.List.length",
+    "std.Path.≡"
+  ],
+  "fingerprint": "dceb5f14051805b6132e9760f8ec2b38a136cac5343b757fed115c7e30780ad0",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.dceb5f14051805b6132e9760f8ec2b38a136cac5343b757fed115c7e30780ad0",
+  "phrases": [
+    "cursor from split",
+    "recover unparsed suffix"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Cursor",
+    "name": "remaining"
+  },
+  "imports": [
+    "from rattle_lemmas.Cursor use remaining"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Cursor.antt",
+      "line": 61,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

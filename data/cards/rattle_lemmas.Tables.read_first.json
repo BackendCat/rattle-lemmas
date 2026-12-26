@@ -1,0 +1,47 @@
+{
+  "id": "rattle_lemmas.Tables.read_first",
+  "name": "read_first",
+  "area": "Tables",
+  "module": "rattle_lemmas.Tables",
+  "line": 91,
+  "statement": "{A : Type 0} (xs : List A) (i j : ℕ) (x y d : A) → i < length xs → j ≢ i → get_or (set (set xs i x) j y) i d ≡ x",
+  "names": [
+    "Prim.Native.Nat.<",
+    "std.List.List",
+    "native.List.get_or",
+    "native.List.length",
+    "native.List.set",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡",
+    "std.Logic.≢"
+  ],
+  "fingerprint": "f3096c3879137fc879b3435b3eff5ee09518d855ea25f02540e044f0e96f2c06",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.f3096c3879137fc879b3435b3eff5ee09518d855ea25f02540e044f0e96f2c06",
+  "phrases": [
+    "two writes preserve first",
+    "read previous table update"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Tables",
+    "name": "read_first"
+  },
+  "imports": [
+    "from rattle_lemmas.Tables use read_first"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Tables.antt",
+      "line": 84,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

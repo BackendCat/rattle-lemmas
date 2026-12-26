@@ -1,0 +1,47 @@
+{
+  "id": "rattle_lemmas.Tables.filled-next",
+  "name": "filled-next",
+  "area": "Tables",
+  "module": "rattle_lemmas.Tables",
+  "line": 16,
+  "statement": "{A : Type 0} (count next : ℕ) (item : ℕ → A) (items : List A) (value d : A) → next ≡ count + 1 → count < length items → value ≡ item count → ((q : ℕ) → q < count → get_or items q d ≡ item q) → (q : ℕ) → q < next → get_or (set items count value) q d ≡ item q",
+  "names": [
+    "Prim.Native.Nat.+",
+    "Prim.Native.Nat.<",
+    "std.List.List",
+    "native.List.get_or",
+    "native.List.length",
+    "native.List.set",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "34b5e3611d02dd5f94504b187065376cd6b2e4c8b58ba9400247646168c3e796",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.34b5e3611d02dd5f94504b187065376cd6b2e4c8b58ba9400247646168c3e796",
+  "phrases": [
+    "extend lookup table",
+    "maintain filled prefix"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Tables",
+    "name": "filled-next"
+  },
+  "imports": [
+    "from rattle_lemmas.Tables use filled-next"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Tables.antt",
+      "line": 15,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

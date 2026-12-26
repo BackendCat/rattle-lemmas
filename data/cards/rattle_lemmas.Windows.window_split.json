@@ -1,0 +1,46 @@
+{
+  "id": "rattle_lemmas.Windows.window_split",
+  "name": "window_split",
+  "area": "Windows",
+  "module": "rattle_lemmas.Windows",
+  "line": 46,
+  "statement": "{A : Type 0} (xs : List A) (i n : ℕ) → xs ≡ take i xs ++ (take n (drop i xs) ++ drop (i + n) xs)",
+  "names": [
+    "Prim.Native.Nat.+",
+    "std.List.++",
+    "std.List.List",
+    "native.List.drop",
+    "native.List.take",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "ad0c47144c5c2160c856c6324ff69d890b3b9d90b80c22487ee2471edd22a39a",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.ad0c47144c5c2160c856c6324ff69d890b3b9d90b80c22487ee2471edd22a39a",
+  "phrases": [
+    "split buffer around window",
+    "prefix field suffix"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Windows",
+    "name": "window_split"
+  },
+  "imports": [
+    "from rattle_lemmas.Windows use window_split"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Windows.antt",
+      "line": 41,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

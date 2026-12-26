@@ -1,0 +1,45 @@
+{
+  "id": "rattle_lemmas.Bytes.of_little_endian-mod",
+  "name": "of_little_endian-mod",
+  "area": "Bytes",
+  "module": "rattle_lemmas.Bytes",
+  "line": 88,
+  "statement": "(width n : ℕ) → of_little_endian (little_endian width n) ≡ n % 256 ^ width",
+  "names": [
+    "Prim.Native.Nat.%",
+    "Prim.Native.Nat.^",
+    "Rattle.core.specs.Numbers.Bits.little_endian",
+    "Rattle.core.specs.Numbers.Bits.of_little_endian",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "6893d6e9018b6dbea574afc55e19a728c618cc10dfdabc187442423d757d9952",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.6893d6e9018b6dbea574afc55e19a728c618cc10dfdabc187442423d757d9952",
+  "phrases": [
+    "decode truncated little endian",
+    "little endian round trip modulo"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Bytes",
+    "name": "of_little_endian-mod"
+  },
+  "imports": [
+    "from rattle_lemmas.Bytes use of_little_endian-mod"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Bytes.antt",
+      "line": 83,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

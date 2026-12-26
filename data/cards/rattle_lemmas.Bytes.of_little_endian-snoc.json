@@ -1,0 +1,48 @@
+{
+  "id": "rattle_lemmas.Bytes.of_little_endian-snoc",
+  "name": "of_little_endian-snoc",
+  "area": "Bytes",
+  "module": "rattle_lemmas.Bytes",
+  "line": 106,
+  "statement": "(xs : List ℕ) (b : ℕ) → of_little_endian (xs ++ [ b ]) ≡ of_little_endian xs + 256 ^ length xs * b",
+  "names": [
+    "Prim.Native.Nat.*",
+    "Prim.Native.Nat.+",
+    "std.List.++",
+    "std.List.List",
+    "Prim.Native.Nat.^",
+    "native.List.length",
+    "Rattle.core.specs.Numbers.Bits.of_little_endian",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "1b48e0e2c88be0fef8c6e23d9f51e554ca43be0e8b3cda292d425204d7a73dbf",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.1b48e0e2c88be0fef8c6e23d9f51e554ca43be0e8b3cda292d425204d7a73dbf",
+  "phrases": [
+    "little endian append byte",
+    "decode pushed high byte"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Bytes",
+    "name": "of_little_endian-snoc"
+  },
+  "imports": [
+    "from rattle_lemmas.Bytes use of_little_endian-snoc"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Bytes.antt",
+      "line": 99,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

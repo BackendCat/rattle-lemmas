@@ -1,0 +1,42 @@
+{
+  "id": "rattle_lemmas.Sorted.unique_index",
+  "name": "unique_index",
+  "area": "Sorted",
+  "module": "rattle_lemmas.Sorted",
+  "line": 14,
+  "statement": "(key : ℕ → ℕ) (n i j : ℕ) → ((a b : ℕ) → a < b → b < n → key a < key b) → i < n → j < n → key i ≡ key j → i ≡ j",
+  "names": [
+    "Prim.Native.Nat.<",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "12c6c274cf46f97495585fe308d3cb9745eaaee59dd5e134d9a377ae2a7ad9ae",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.12c6c274cf46f97495585fe308d3cb9745eaaee59dd5e134d9a377ae2a7ad9ae",
+  "phrases": [
+    "sorted keys unique",
+    "equal keys imply same index"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Sorted",
+    "name": "unique_index"
+  },
+  "imports": [
+    "from rattle_lemmas.Sorted use unique_index"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Sorted.antt",
+      "line": 13,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

@@ -1,0 +1,44 @@
+{
+  "id": "rattle_lemmas.Frames.just_three",
+  "name": "just_three",
+  "area": "Frames",
+  "module": "rattle_lemmas.Frames",
+  "line": 158,
+  "statement": "{A : Type 0} (xs : List A) (x y z : A) → length xs ≡ 3 → get_elem? xs 0 ≡ some x → get_elem? xs 1 ≡ some y → get_elem? xs 2 ≡ some z → xs ≡ [ x, y, z ]",
+  "names": [
+    "std.List.List",
+    "native.List.get_elem?",
+    "native.List.length",
+    "std.Option.some",
+    "std.Path.≡"
+  ],
+  "fingerprint": "992c3cbbdd745aa6f700172b85e2d9137529b12ab11d993a077dcee3faf731f2",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.992c3cbbdd745aa6f700172b85e2d9137529b12ab11d993a077dcee3faf731f2",
+  "phrases": [
+    "parse triple exactly",
+    "three element list from reads"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Frames",
+    "name": "just_three"
+  },
+  "imports": [
+    "from rattle_lemmas.Frames use just_three"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Frames.antt",
+      "line": 144,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

@@ -1,0 +1,42 @@
+{
+  "id": "rattle_lemmas.Cursor.sequence",
+  "name": "sequence",
+  "area": "Cursor",
+  "module": "rattle_lemmas.Cursor",
+  "line": 82,
+  "statement": "{A : Type 0} (xs a ys b zs : List A) → xs ≡ a ++ ys → ys ≡ b ++ zs → xs ≡ (a ++ b) ++ zs",
+  "names": [
+    "std.List.++",
+    "std.List.List",
+    "std.Path.≡"
+  ],
+  "fingerprint": "7e2bb24623c927764d676b8bbe8bbf0b1df0c9e35fdcb6cd5a23a357f7efc183",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.7e2bb24623c927764d676b8bbe8bbf0b1df0c9e35fdcb6cd5a23a357f7efc183",
+  "phrases": [
+    "compose parser steps",
+    "join two consumed prefixes"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Cursor",
+    "name": "sequence"
+  },
+  "imports": [
+    "from rattle_lemmas.Cursor use sequence"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Cursor.antt",
+      "line": 73,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

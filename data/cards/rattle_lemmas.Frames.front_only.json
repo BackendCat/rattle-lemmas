@@ -1,0 +1,45 @@
+{
+  "id": "rattle_lemmas.Frames.front_only",
+  "name": "front_only",
+  "area": "Frames",
+  "module": "rattle_lemmas.Frames",
+  "line": 87,
+  "statement": "{A : Type 0} (n : ℕ) (l : List A) (i : ℕ) (x : A) → get_elem? (take n l) i ≡ some x → get_elem? l i ≡ some x",
+  "names": [
+    "std.List.List",
+    "native.List.get_elem?",
+    "std.Option.some",
+    "native.List.take",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "ca88ce631a27785c3f69a83459a11362878cb957dd4667eb6669dfafaf9015ec",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.ca88ce631a27785c3f69a83459a11362878cb957dd4667eb6669dfafaf9015ec",
+  "phrases": [
+    "read in prefix implies original",
+    "lift successful take lookup"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Frames",
+    "name": "front_only"
+  },
+  "imports": [
+    "from rattle_lemmas.Frames use front_only"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Frames.antt",
+      "line": 80,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

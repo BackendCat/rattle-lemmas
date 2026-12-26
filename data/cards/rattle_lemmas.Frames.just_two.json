@@ -1,0 +1,44 @@
+{
+  "id": "rattle_lemmas.Frames.just_two",
+  "name": "just_two",
+  "area": "Frames",
+  "module": "rattle_lemmas.Frames",
+  "line": 23,
+  "statement": "{A : Type 0} (rest : List A) (a b : A) → length rest ≡ 2 → get_elem? rest 0 ≡ some a → get_elem? rest 1 ≡ some b → rest ≡ [ a, b ]",
+  "names": [
+    "std.List.List",
+    "native.List.get_elem?",
+    "native.List.length",
+    "std.Option.some",
+    "std.Path.≡"
+  ],
+  "fingerprint": "df9c31975fe604e77d0cdb5914363ca11371b13e0d228570ef127e0cfc8b91bd",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.df9c31975fe604e77d0cdb5914363ca11371b13e0d228570ef127e0cfc8b91bd",
+  "phrases": [
+    "pair from reads",
+    "parse two items exactly"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Frames",
+    "name": "just_two"
+  },
+  "imports": [
+    "from rattle_lemmas.Frames use just_two"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Frames.antt",
+      "line": 21,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

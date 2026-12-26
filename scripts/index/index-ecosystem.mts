@@ -12,7 +12,7 @@ import {
   type Source,
   type Upstream,
 } from '../../cli/catalog/card.mts';
-import { readJson, ROOT, UPSTREAM } from '../../cli/paths.mts';
+import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
 import { readPromoted, readSnapshot, type Snapshot } from '../harvest/reviewed-families.mts';
 
 export function indexEcosystem(cards: Upstream[], additions = readPromoted()): Family[] {

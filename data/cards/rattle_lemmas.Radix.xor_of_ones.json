@@ -1,0 +1,45 @@
+{
+  "id": "rattle_lemmas.Radix.xor_of_ones",
+  "name": "xor_of_ones",
+  "area": "Radix",
+  "module": "rattle_lemmas.Radix",
+  "line": 93,
+  "statement": "(n a b : ℕ) → a / 2 ^ n ≡ 1 → b / 2 ^ n ≡ 1 → bit_xor a b < 2 ^ n",
+  "names": [
+    "Prim.Native.Nat./",
+    "Prim.Native.Nat.<",
+    "Prim.Native.Nat.^",
+    "Prim.Native.Nat.bit_xor",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "0f0ac55498a9ffe3983bdb8e540fb5be9155c8460d655f4d38307a35bb675d56",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.0f0ac55498a9ffe3983bdb8e540fb5be9155c8460d655f4d38307a35bb675d56",
+  "phrases": [
+    "xor cancels top bit",
+    "equal leading ones"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Radix",
+    "name": "xor_of_ones"
+  },
+  "imports": [
+    "from rattle_lemmas.Radix use xor_of_ones"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Radix.antt",
+      "line": 87,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

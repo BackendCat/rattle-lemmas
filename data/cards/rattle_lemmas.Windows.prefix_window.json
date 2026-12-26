@@ -1,0 +1,45 @@
+{
+  "id": "rattle_lemmas.Windows.prefix_window",
+  "name": "prefix_window",
+  "area": "Windows",
+  "module": "rattle_lemmas.Windows",
+  "line": 73,
+  "statement": "{A : Type 0} (xs ys : List A) (i n : ℕ) → take (i + n) xs ≡ take (i + n) ys → take n (drop i xs) ≡ take n (drop i ys)",
+  "names": [
+    "Prim.Native.Nat.+",
+    "std.List.List",
+    "native.List.drop",
+    "native.List.take",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "2996f18ffc3ce1fc9850432da823f764006236852a7c151d6f13c095f1ceb4fc",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.2996f18ffc3ce1fc9850432da823f764006236852a7c151d6f13c095f1ceb4fc",
+  "phrases": [
+    "equal prefixes imply equal slice",
+    "window determined by prefix"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Windows",
+    "name": "prefix_window"
+  },
+  "imports": [
+    "from rattle_lemmas.Windows use prefix_window"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Windows.antt",
+      "line": 65,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

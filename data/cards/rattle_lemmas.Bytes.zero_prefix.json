@@ -1,0 +1,47 @@
+{
+  "id": "rattle_lemmas.Bytes.zero_prefix",
+  "name": "zero_prefix",
+  "area": "Bytes",
+  "module": "rattle_lemmas.Bytes",
+  "line": 129,
+  "statement": "(n : ℕ) (xs : List ℕ) → of_little_endian (replicate n 0 ++ xs) ≡ 256 ^ n * of_little_endian xs",
+  "names": [
+    "Prim.Native.Nat.*",
+    "std.List.++",
+    "std.List.List",
+    "Prim.Native.Nat.^",
+    "Rattle.core.specs.Numbers.Bits.of_little_endian",
+    "native.List.replicate",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "ebe57bbc417289a8f7b406d61d3fb6dfe8a978fb8f983d388b0ce26cc1aa8ae8",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.ebe57bbc417289a8f7b406d61d3fb6dfe8a978fb8f983d388b0ce26cc1aa8ae8",
+  "phrases": [
+    "skip low zero bytes",
+    "little endian shift by whole bytes"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Bytes",
+    "name": "zero_prefix"
+  },
+  "imports": [
+    "from rattle_lemmas.Bytes use zero_prefix"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Bytes.antt",
+      "line": 119,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

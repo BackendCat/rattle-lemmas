@@ -1,0 +1,45 @@
+{
+  "id": "rattle_lemmas.Sorted.sorted_append",
+  "name": "sorted_append",
+  "area": "Sorted",
+  "module": "rattle_lemmas.Sorted",
+  "line": 88,
+  "statement": "{A : Type 0} (xs ys : List A) (key : A → ℕ) (d : A) → ((i j : ℕ) → i < j → j < length xs → key (get_or xs i d) < key (get_or xs j d)) → ((i j : ℕ) → i < j → j < length ys → key (get_or ys i d) < key (get_or ys j d)) → ((i j : ℕ) → i < length xs → j < length ys → key (get_or xs i d) < key (get_or ys j d)) → (i j : ℕ) → i < j → j < length (xs ++ ys) → key (get_or (xs ++ ys) i d) < key (get_or (xs ++ ys) j d)",
+  "names": [
+    "std.List.++",
+    "Prim.Native.Nat.<",
+    "std.List.List",
+    "native.List.get_or",
+    "native.List.length",
+    "Prim.Native.Nat.ℕ"
+  ],
+  "fingerprint": "ab63ec4a960b9b587c37bd8bf790c3525f8b42877cd54749ae06f699fe2d85ca",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.ab63ec4a960b9b587c37bd8bf790c3525f8b42877cd54749ae06f699fe2d85ca",
+  "phrases": [
+    "join sorted lists",
+    "ordered concatenation with separated keys"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Sorted",
+    "name": "sorted_append"
+  },
+  "imports": [
+    "from rattle_lemmas.Sorted use sorted_append"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Sorted.antt",
+      "line": 81,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

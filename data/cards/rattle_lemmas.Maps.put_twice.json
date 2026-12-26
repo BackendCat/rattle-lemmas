@@ -1,0 +1,43 @@
+{
+  "id": "rattle_lemmas.Maps.put_twice",
+  "name": "put_twice",
+  "area": "Maps",
+  "module": "rattle_lemmas.Maps",
+  "line": 29,
+  "statement": "{A : Type 0} (test : Bool) (old first last : Option A) → cond test last (cond test first old) ≡ cond test last old",
+  "names": [
+    "std.Bool.Bool",
+    "std.Option.Option",
+    "std.Bool.cond",
+    "std.Path.≡"
+  ],
+  "fingerprint": "b0dc2a4162632fd973f977d1f2fdbca4e3983918be832bfe0ce84a2756f4c844",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.b0dc2a4162632fd973f977d1f2fdbca4e3983918be832bfe0ce84a2756f4c844",
+  "phrases": [
+    "last write wins",
+    "second map update shadows first"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Maps",
+    "name": "put_twice"
+  },
+  "imports": [
+    "from rattle_lemmas.Maps use put_twice"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Maps.antt",
+      "line": 26,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

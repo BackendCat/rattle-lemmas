@@ -1,0 +1,48 @@
+{
+  "id": "rattle_lemmas.Maps.delete_source",
+  "name": "delete_source",
+  "area": "Maps",
+  "module": "rattle_lemmas.Maps",
+  "line": 74,
+  "statement": "{A : Type 0} (q k : ℕ) (old : Option A) (v : A) → cond (eqb q k) none old ≡ some v → (q ≢ k) × (old ≡ some v)",
+  "names": [
+    "std.Option.Option",
+    "std.Bool.cond",
+    "native.Bool.eqb",
+    "std.Option.none",
+    "std.Option.some",
+    "×",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡",
+    "std.Logic.≢"
+  ],
+  "fingerprint": "ca0ca27405ea9609588a0e3b6ae2008b26e16d4267ea0e5e161f564a22a9cb04",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.ca0ca27405ea9609588a0e3b6ae2008b26e16d4267ea0e5e161f564a22a9cb04",
+  "phrases": [
+    "delete cannot add key",
+    "successful lookup after remove"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Maps",
+    "name": "delete_source"
+  },
+  "imports": [
+    "from rattle_lemmas.Maps use delete_source"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Maps.antt",
+      "line": 67,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

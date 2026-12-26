@@ -1,0 +1,47 @@
+{
+  "id": "rattle_lemmas.Windows.window_read",
+  "name": "window_read",
+  "area": "Windows",
+  "module": "rattle_lemmas.Windows",
+  "line": 29,
+  "statement": "{A : Type 0} (xs : List A) (i n j : ℕ) (d : A) → j < n → get_or (take n (drop i xs)) j d ≡ get_or xs (i + j) d",
+  "names": [
+    "Prim.Native.Nat.+",
+    "Prim.Native.Nat.<",
+    "std.List.List",
+    "native.List.drop",
+    "native.List.get_or",
+    "native.List.take",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "76ea91808bc01ba66f26c9ebc1721f6827f2e5be9fc3b221bda1db485d487b67",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.76ea91808bc01ba66f26c9ebc1721f6827f2e5be9fc3b221bda1db485d487b67",
+  "phrases": [
+    "read relative offset",
+    "index within slice"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Windows",
+    "name": "window_read"
+  },
+  "imports": [
+    "from rattle_lemmas.Windows use window_read"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Windows.antt",
+      "line": 26,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

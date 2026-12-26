@@ -1,0 +1,45 @@
+{
+  "id": "rattle_lemmas.Cursor.fits_after",
+  "name": "fits_after",
+  "area": "Cursor",
+  "module": "rattle_lemmas.Cursor",
+  "line": 96,
+  "statement": "{A : Type 0} (xs : List A) (i n : ℕ) → i + n ≤ length xs → n ≤ length (drop i xs)",
+  "names": [
+    "Prim.Native.Nat.+",
+    "std.List.List",
+    "native.List.drop",
+    "native.List.length",
+    "Prim.Native.Nat.ℕ",
+    "Prim.Native.Nat.≤"
+  ],
+  "fingerprint": "295a38d89719927296c5334a97dc96e6b747a5e4d21eb0a0c3dcc095df5f7bc9",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.295a38d89719927296c5334a97dc96e6b747a5e4d21eb0a0c3dcc095df5f7bc9",
+  "phrases": [
+    "second field fits",
+    "bounds after parsing header"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Cursor",
+    "name": "fits_after"
+  },
+  "imports": [
+    "from rattle_lemmas.Cursor use fits_after"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Cursor.antt",
+      "line": 85,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

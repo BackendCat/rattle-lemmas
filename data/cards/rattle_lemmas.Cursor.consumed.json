@@ -1,0 +1,44 @@
+{
+  "id": "rattle_lemmas.Cursor.consumed",
+  "name": "consumed",
+  "area": "Cursor",
+  "module": "rattle_lemmas.Cursor",
+  "line": 61,
+  "statement": "{A : Type 0} (xs before rest : List A) → xs ≡ before ++ rest → length xs - length rest ≡ length before",
+  "names": [
+    "std.List.++",
+    "Prim.Native.Nat.-",
+    "std.List.List",
+    "native.List.length",
+    "std.Path.≡"
+  ],
+  "fingerprint": "b716a7266b897a51770bee0a1d327ad63cdcc5dc0b7c6f92ad30ebd154c26b48",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.b716a7266b897a51770bee0a1d327ad63cdcc5dc0b7c6f92ad30ebd154c26b48",
+  "phrases": [
+    "measure parser consumption",
+    "recover cursor from suffix length"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Cursor",
+    "name": "consumed"
+  },
+  "imports": [
+    "from rattle_lemmas.Cursor use consumed"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Cursor.antt",
+      "line": 55,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

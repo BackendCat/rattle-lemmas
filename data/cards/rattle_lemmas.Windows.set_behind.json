@@ -1,0 +1,44 @@
+{
+  "id": "rattle_lemmas.Windows.set_behind",
+  "name": "set_behind",
+  "area": "Windows",
+  "module": "rattle_lemmas.Windows",
+  "line": 15,
+  "statement": "{A : Type 0} (front back : List A) (x : A) → set (front ++ back) (length front) x ≡ front ++ set back 0 x",
+  "names": [
+    "std.List.++",
+    "std.List.List",
+    "native.List.length",
+    "native.List.set",
+    "std.Path.≡"
+  ],
+  "fingerprint": "a916d70d2c6cfa2613c393561848dbd21b9a7b31ea13772646baaacedaf8a166",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.a916d70d2c6cfa2613c393561848dbd21b9a7b31ea13772646baaacedaf8a166",
+  "phrases": [
+    "write at start of suffix",
+    "update at join"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Windows",
+    "name": "set_behind"
+  },
+  "imports": [
+    "from rattle_lemmas.Windows use set_behind"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Windows.antt",
+      "line": 14,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

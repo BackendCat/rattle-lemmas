@@ -1,0 +1,45 @@
+{
+  "id": "rattle_lemmas.Tables.read_other",
+  "name": "read_other",
+  "area": "Tables",
+  "module": "rattle_lemmas.Tables",
+  "line": 99,
+  "statement": "{A : Type 0} (xs : List A) (i j k : ℕ) (x y d : A) → i ≢ k → j ≢ k → get_or (set (set xs i x) j y) k d ≡ get_or xs k d",
+  "names": [
+    "std.List.List",
+    "native.List.get_or",
+    "native.List.set",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡",
+    "std.Logic.≢"
+  ],
+  "fingerprint": "fe663e4bfe693cc3dec152b8b06b53c28e75fc62d2078d0e12ba7882a5c0dba5",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.fe663e4bfe693cc3dec152b8b06b53c28e75fc62d2078d0e12ba7882a5c0dba5",
+  "phrases": [
+    "two writes preserve unrelated entry",
+    "table frame condition"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Tables",
+    "name": "read_other"
+  },
+  "imports": [
+    "from rattle_lemmas.Tables use read_other"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Tables.antt",
+      "line": 91,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

@@ -1,0 +1,46 @@
+{
+  "id": "rattle_lemmas.Cursor.drop-too-few",
+  "name": "drop-too-few",
+  "area": "Cursor",
+  "module": "rattle_lemmas.Cursor",
+  "line": 36,
+  "statement": "{A : Type 0} (skip : ℕ) (items : List A) (item : A) → length items < skip → drop skip (items ++ [ item ]) ≡ drop skip items",
+  "names": [
+    "std.List.++",
+    "Prim.Native.Nat.<",
+    "std.List.List",
+    "native.List.drop",
+    "native.List.length",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡"
+  ],
+  "fingerprint": "db2794dca70c400616918a1ee0be6b0d776fb2c0571448513d21765957656e4e",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.db2794dca70c400616918a1ee0be6b0d776fb2c0571448513d21765957656e4e",
+  "phrases": [
+    "skip beyond pushed item",
+    "dropped suffix still empty"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Cursor",
+    "name": "drop-too-few"
+  },
+  "imports": [
+    "from rattle_lemmas.Cursor use drop-too-few"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Cursor.antt",
+      "line": 33,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

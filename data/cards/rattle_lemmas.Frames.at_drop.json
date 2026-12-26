@@ -1,0 +1,46 @@
+{
+  "id": "rattle_lemmas.Frames.at_drop",
+  "name": "at_drop",
+  "area": "Frames",
+  "module": "rattle_lemmas.Frames",
+  "line": 167,
+  "statement": "{A : Type 0} (k i : ℕ) (entries : List A) → k ≤ i → get_elem? (drop k entries) (i - k) ≡ get_elem? entries i",
+  "names": [
+    "Prim.Native.Nat.-",
+    "std.List.List",
+    "native.List.drop",
+    "native.List.get_elem?",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡",
+    "Prim.Native.Nat.≤"
+  ],
+  "fingerprint": "08deb1c8160bf8dddd9511ef96aca7727b1bd4260e90c5e0be73ea7888cc63e1",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.08deb1c8160bf8dddd9511ef96aca7727b1bd4260e90c5e0be73ea7888cc63e1",
+  "phrases": [
+    "read after advancing cursor",
+    "lookup shifted index"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Frames",
+    "name": "at_drop"
+  },
+  "imports": [
+    "from rattle_lemmas.Frames use at_drop"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Frames.antt",
+      "line": 152,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

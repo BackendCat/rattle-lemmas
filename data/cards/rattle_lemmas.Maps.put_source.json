@@ -1,0 +1,48 @@
+{
+  "id": "rattle_lemmas.Maps.put_source",
+  "name": "put_source",
+  "area": "Maps",
+  "module": "rattle_lemmas.Maps",
+  "line": 61,
+  "statement": "{A : Type 0} (q k : ℕ) (old new : Option A) (v : A) → cond (eqb q k) new old ≡ some v → ((q ≡ k) × (new ≡ some v)) ⊎ ((q ≢ k) × (old ≡ some v))",
+  "names": [
+    "std.Option.Option",
+    "std.Bool.cond",
+    "native.Bool.eqb",
+    "std.Option.some",
+    "×",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡",
+    "std.Logic.≢",
+    "std.Logic.⊎"
+  ],
+  "fingerprint": "bf047ae6cc6384247f9a1d6f56b4029a7cf851a3cc54ac9f17a798965300d731",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.bf047ae6cc6384247f9a1d6f56b4029a7cf851a3cc54ac9f17a798965300d731",
+  "phrases": [
+    "invert lookup after insert",
+    "trace successful map read"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Maps",
+    "name": "put_source"
+  },
+  "imports": [
+    "from rattle_lemmas.Maps use put_source"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Maps.antt",
+      "line": 55,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}

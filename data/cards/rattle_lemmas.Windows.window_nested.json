@@ -1,0 +1,46 @@
+{
+  "id": "rattle_lemmas.Windows.window_nested",
+  "name": "window_nested",
+  "area": "Windows",
+  "module": "rattle_lemmas.Windows",
+  "line": 36,
+  "statement": "{A : Type 0} (xs : List A) (i n j k : ℕ) → j + k ≤ n → take k (drop j (take n (drop i xs))) ≡ take k (drop (i + j) xs)",
+  "names": [
+    "Prim.Native.Nat.+",
+    "std.List.List",
+    "native.List.drop",
+    "native.List.take",
+    "Prim.Native.Nat.ℕ",
+    "std.Path.≡",
+    "Prim.Native.Nat.≤"
+  ],
+  "fingerprint": "b41e4e21232c0d99abbcde1afbf45abf6bdca49a4c6ce19d1f2b793dccd0527d",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "kind": "rattle-lemmas",
+  "family": "adapted.b41e4e21232c0d99abbcde1afbf45abf6bdca49a4c6ce19d1f2b793dccd0527d",
+  "phrases": [
+    "slice of slice",
+    "nested window fits"
+  ],
+  "publicRoute": {
+    "module": "rattle_lemmas.Windows",
+    "name": "window_nested"
+  },
+  "imports": [
+    "from rattle_lemmas.Windows use window_nested"
+  ],
+  "mount": {
+    "rattle_lemmas": "."
+  },
+  "checked": true,
+  "sources": [
+    {
+      "repo": "BackendCat/rattle-lemmas",
+      "commit": "bd6b42305366545379978f51839493cc096ea32a",
+      "path": "src/Windows.antt",
+      "line": 32,
+      "licence": "MIT"
+    }
+  ],
+  "alsoProvedBy": 1
+}
