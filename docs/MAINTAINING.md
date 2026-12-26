@@ -550,7 +550,7 @@ npx tsx scripts/release/acceptance.mts --write
 
 | Promise | Total | Passed | Command |
 | --- | ---: | ---: | --- |
-| Named imports present and accepted by AnTT | 4708 | 4708 | `npm run pack-test` |
+| Named imports present and accepted by AnTT | 4705 | 4705 | `npm run pack-test` |
 | Named examples declared and accepted by AnTT | 216 | 216 | `npm run pack-test` |
 | Named family applications declared and accepted by AnTT | 99 | 99 | `npm run pack-test` |
 | Public and private declarations agree with AnTT exports | 11222 | 11222 | `npx tsx scripts/release/ci.mts` |
