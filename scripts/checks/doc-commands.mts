@@ -137,7 +137,10 @@ export function requireFit({ readAs, results, message }: SearchReply, query: str
   if (readAs === QueryMode.NAME && !query.includes(` ${first.name}`)) {
     const card = readIndex().find(({ id }) => id === first.id);
     assert.ok(card && 'phrases' in card, query);
-    assert.ok(card.phrases?.some((phrase) => query.endsWith(shell(phrase))), query);
+    assert.ok(
+      card.phrases?.some((phrase) => query.endsWith(shell(phrase))),
+      query,
+    );
   }
 }
 

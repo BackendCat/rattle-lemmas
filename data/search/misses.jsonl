@@ -767,7 +767,7 @@
 {"id":"family.108, second owner","misses":[]}
 {"id":"family.11","misses":["Original statements, separate targets, first","Original statements, grouped imports, first"]}
 {"id":"family.11, second owner","misses":[]}
-{"id":"family.110","misses":[]}
+{"id":"family.110","misses":["Original statements, separate targets, first","Original statements, grouped imports, first"]}
 {"id":"family.111","misses":["Original statements, separate targets, first"]}
 {"id":"family.112","misses":[]}
 {"id":"family.112, second owner","misses":[]}
@@ -1979,6 +1979,31 @@
 {"id":"rattle_lemmas.Bits.count_ones-same","misses":[]}
 {"id":"rattle_lemmas.Bits.count_ones-same, goal 80e39e2a5240","misses":[]}
 {"id":"rattle_lemmas.Bits.mod-two-pow_of_le","misses":[]}
+{"id":"rattle_lemmas.Bytes.big_endian-injective","misses":["Conclusion, top five","Fresh variables, top five","ASCII conclusion, top five"]}
+{"id":"rattle_lemmas.Bytes.length_bytes","misses":[]}
+{"id":"rattle_lemmas.Bytes.low_bytes","misses":[]}
+{"id":"rattle_lemmas.Bytes.of_bytes-append","misses":[]}
+{"id":"rattle_lemmas.Bytes.of_little_endian-mod","misses":[]}
+{"id":"rattle_lemmas.Bytes.of_little_endian-snoc","misses":[]}
+{"id":"rattle_lemmas.Bytes.one-number","misses":["Conclusion, top five","Fresh variables, top five","ASCII conclusion, top five"]}
+{"id":"rattle_lemmas.Bytes.padded","misses":[]}
+{"id":"rattle_lemmas.Bytes.same_low_bytes","misses":[]}
+{"id":"rattle_lemmas.Bytes.same_residue","misses":[]}
+{"id":"rattle_lemmas.Bytes.zero_prefix","misses":[]}
+{"id":"rattle_lemmas.Cursor.accounted","misses":[]}
+{"id":"rattle_lemmas.Cursor.advance","misses":[]}
+{"id":"rattle_lemmas.Cursor.consumed","misses":[]}
+{"id":"rattle_lemmas.Cursor.drop-too-few","misses":[]}
+{"id":"rattle_lemmas.Cursor.exhausted","misses":[]}
+{"id":"rattle_lemmas.Cursor.fits_after","misses":[]}
+{"id":"rattle_lemmas.Cursor.in_parts","misses":[]}
+{"id":"rattle_lemmas.Cursor.parsed","misses":[]}
+{"id":"rattle_lemmas.Cursor.progress","misses":[]}
+{"id":"rattle_lemmas.Cursor.remaining","misses":[]}
+{"id":"rattle_lemmas.Cursor.sequence","misses":[]}
+{"id":"rattle_lemmas.Cursor.shorter","misses":[]}
+{"id":"rattle_lemmas.Cursor.total_fits","misses":[]}
+{"id":"rattle_lemmas.Cursor.unique_offset","misses":["Conclusion, top five","Fresh variables, top five","ASCII conclusion, top five"]}
 {"id":"rattle_lemmas.Elem.drop-suc-set","misses":[]}
 {"id":"rattle_lemmas.Elem.ext_get_elem?_of_length","misses":["Conclusion, top five","Fresh variables, top five","ASCII conclusion, top five"]}
 {"id":"rattle_lemmas.Elem.ext_get_or_zero","misses":["Conclusion, top five","Fresh variables, top five","ASCII conclusion, top five"]}
@@ -1997,6 +2022,26 @@
 {"id":"rattle_lemmas.Endian.of_little_endian-little_endian, goal e435a5bb23bd","misses":["Replay, exact goal selected, first","Replay, exact goal selected, top five"]}
 {"id":"rattle_lemmas.Endian.of_little_endian-zeros","misses":[]}
 {"id":"rattle_lemmas.Endian.of_little_endian-zeros, goal a019d76dba1e","misses":[]}
+{"id":"rattle_lemmas.Frames.around_one","misses":["Conclusion, first","Fresh variables, first","ASCII conclusion, first"]}
+{"id":"rattle_lemmas.Frames.at_drop","misses":[]}
+{"id":"rattle_lemmas.Frames.between","misses":[]}
+{"id":"rattle_lemmas.Frames.cut-front","misses":[]}
+{"id":"rattle_lemmas.Frames.cut-last","misses":[]}
+{"id":"rattle_lemmas.Frames.first_four","misses":[]}
+{"id":"rattle_lemmas.Frames.first_three","misses":[]}
+{"id":"rattle_lemmas.Frames.first_two","misses":[]}
+{"id":"rattle_lemmas.Frames.front_of","misses":[]}
+{"id":"rattle_lemmas.Frames.front_only","misses":[]}
+{"id":"rattle_lemmas.Frames.just_one","misses":[]}
+{"id":"rattle_lemmas.Frames.just_three","misses":[]}
+{"id":"rattle_lemmas.Frames.just_two","misses":[]}
+{"id":"rattle_lemmas.Frames.middle","misses":[]}
+{"id":"rattle_lemmas.Frames.pushed_apart","misses":[]}
+{"id":"rattle_lemmas.Frames.read_field","misses":[]}
+{"id":"rattle_lemmas.Grid.in_list","misses":[]}
+{"id":"rattle_lemmas.Grid.outside_row","misses":[]}
+{"id":"rattle_lemmas.Grid.read_back","misses":[]}
+{"id":"rattle_lemmas.Grid.same_place","misses":[]}
 {"id":"rattle_lemmas.List.append-four","misses":[]}
 {"id":"rattle_lemmas.List.drop-at","misses":[]}
 {"id":"rattle_lemmas.List.drop-at, goal de89401e7c55","misses":[]}
@@ -2046,6 +2091,21 @@
 {"id":"rattle_lemmas.Lookup.same-elem","misses":["Conclusion, top five","Fresh variables, top five","ASCII conclusion, top five"]}
 {"id":"rattle_lemmas.Lookup.set-mid","misses":[]}
 {"id":"rattle_lemmas.Lookup.take-le","misses":["Goal display, first"]}
+{"id":"rattle_lemmas.Loops.get_or-zip","misses":[]}
+{"id":"rattle_lemmas.Loops.map-fill","misses":[]}
+{"id":"rattle_lemmas.Loops.map-next","misses":[]}
+{"id":"rattle_lemmas.Loops.map-pushed","misses":[]}
+{"id":"rattle_lemmas.Loops.zip-fill","misses":[]}
+{"id":"rattle_lemmas.Loops.zip-next","misses":[]}
+{"id":"rattle_lemmas.Loops.zip-update","misses":[]}
+{"id":"rattle_lemmas.Maps.delete_source","misses":[]}
+{"id":"rattle_lemmas.Maps.lookup_other","misses":[]}
+{"id":"rattle_lemmas.Maps.lookup_put","misses":[]}
+{"id":"rattle_lemmas.Maps.merge_put","misses":[]}
+{"id":"rattle_lemmas.Maps.put_commute","misses":[]}
+{"id":"rattle_lemmas.Maps.put_same","misses":[]}
+{"id":"rattle_lemmas.Maps.put_source","misses":[]}
+{"id":"rattle_lemmas.Maps.put_twice","misses":[]}
 {"id":"rattle_lemmas.Nat.count_ones-le-width","misses":[]}
 {"id":"rattle_lemmas.Nat.count_ones-le-width, goal 55489060f989","misses":[]}
 {"id":"rattle_lemmas.Nat.div-mod-unique-scaled","misses":[]}
@@ -2064,10 +2124,53 @@
 {"id":"rattle_lemmas.Nat.pow-rem, goal 4dbb3d8143df","misses":[]}
 {"id":"rattle_lemmas.Powers.pow256","misses":[]}
 {"id":"rattle_lemmas.Powers.pow256, goal 969e8c4a6681","misses":[]}
+{"id":"rattle_lemmas.Radix.below_or_one","misses":[]}
+{"id":"rattle_lemmas.Radix.bit0","misses":[]}
+{"id":"rattle_lemmas.Radix.carry_step","misses":[]}
+{"id":"rattle_lemmas.Radix.comparison_step","misses":[]}
+{"id":"rattle_lemmas.Radix.cong-lin","misses":[]}
+{"id":"rattle_lemmas.Radix.double-add","misses":[]}
+{"id":"rattle_lemmas.Radix.mod-two-pow-suc","misses":[]}
+{"id":"rattle_lemmas.Radix.sub_mod","misses":[]}
+{"id":"rattle_lemmas.Radix.xor_of_one","misses":[]}
+{"id":"rattle_lemmas.Radix.xor_of_ones","misses":[]}
+{"id":"rattle_lemmas.Reads.eight-read","misses":[]}
+{"id":"rattle_lemmas.Reads.joined","misses":[]}
 {"id":"rattle_lemmas.Slice.drop-split","misses":[]}
 {"id":"rattle_lemmas.Slice.drop_take_swap","misses":["Goal display, first"]}
 {"id":"rattle_lemmas.Slice.take-append-add","misses":[]}
 {"id":"rattle_lemmas.Slice.take-append-take-drop","misses":[]}
+{"id":"rattle_lemmas.Sorted.exclude_left","misses":[]}
+{"id":"rattle_lemmas.Sorted.exclude_right","misses":[]}
+{"id":"rattle_lemmas.Sorted.gap_absent","misses":[]}
+{"id":"rattle_lemmas.Sorted.sorted_append","misses":[]}
+{"id":"rattle_lemmas.Sorted.sorted_drop","misses":[]}
+{"id":"rattle_lemmas.Sorted.sorted_take","misses":[]}
+{"id":"rattle_lemmas.Sorted.unique_index","misses":["Conclusion, top five","Fresh variables, top five","ASCII conclusion, top five"]}
+{"id":"rattle_lemmas.Tables.copy_step","misses":[]}
+{"id":"rattle_lemmas.Tables.filled-map","misses":[]}
+{"id":"rattle_lemmas.Tables.filled-next","misses":[]}
+{"id":"rattle_lemmas.Tables.filled-zip","misses":["Conclusion, first","Fresh variables, first","ASCII conclusion, first"]}
+{"id":"rattle_lemmas.Tables.prefix_ext","misses":[]}
+{"id":"rattle_lemmas.Tables.prefix_read","misses":[]}
+{"id":"rattle_lemmas.Tables.read_first","misses":[]}
+{"id":"rattle_lemmas.Tables.read_other","misses":[]}
+{"id":"rattle_lemmas.Windows.append_after","misses":[]}
+{"id":"rattle_lemmas.Windows.prefix_window","misses":[]}
+{"id":"rattle_lemmas.Windows.set_behind","misses":[]}
+{"id":"rattle_lemmas.Windows.split_equal","misses":[]}
+{"id":"rattle_lemmas.Windows.window_length","misses":[]}
+{"id":"rattle_lemmas.Windows.window_nested","misses":[]}
+{"id":"rattle_lemmas.Windows.window_read","misses":[]}
+{"id":"rattle_lemmas.Windows.window_split","misses":[]}
+{"id":"rattle_lemmas.Windows.write_after","misses":[]}
+{"id":"rattle_lemmas.Windows.write_before","misses":[]}
+{"id":"rattle_lemmas.Writes.eight_written","misses":[]}
+{"id":"rattle_lemmas.Writes.four_written","misses":[]}
+{"id":"rattle_lemmas.Writes.mark_padding","misses":[]}
+{"id":"rattle_lemmas.Writes.placed","misses":[]}
+{"id":"rattle_lemmas.Writes.two_written","misses":[]}
+{"id":"rattle_lemmas.Writes.write_extend","misses":[]}
 {"id":"reals.Analysis.Atan.atan2_polar","misses":[]}
 {"id":"reals.Analysis.Atan.atan2_within","misses":[]}
 {"id":"reals.Analysis.Atan.atan_above","misses":[]}
