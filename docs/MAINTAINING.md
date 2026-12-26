@@ -392,6 +392,8 @@ or retire it when no witness is left.
 - If the [schedule is disabled after
   inactivity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule),
   open Harvest in Actions, enable it and run it on main to catch up.
+  Check Pages too. After 60 days without repository activity both schedules
+  can stop. The published npm index stays at the version you installed.
 - If main refuses the push of the bot, the writer fails and the next run tries
   again from the same checkpoint. Allow the push or commit the files by hand
   from the artifact `proposal-<attempt>`.

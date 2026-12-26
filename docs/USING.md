@@ -41,7 +41,7 @@ which one it chose. `--as` overrides the choice.
   without them has no result, `find` adds them, searches again and says so in
   `message`.
 - Quote a goal, so that the shell leaves its operators alone.
-- A query can have 4096 characters and 64 nested brackets.
+- A query can have 4096 UTF-16 code units and 64 nested brackets. A letter such as `a` takes one unit. Some mathematical symbols take two.
 
 An exact [search phrase](PHRASES.md) counts as a name in automatic mode.
 Use `--as uses` to search for its words as definitions instead.
@@ -260,11 +260,13 @@ applicable [MIT notices](MIT-notices.txt).
 
 ### Use the package
 
-Start in the project root and run
+Start in the project root. The commands need a new `rattle` directory.
+If you already have a clean checkout at the revision in [UPSTREAM](../UPSTREAM),
+skip the middle line and pass its path to `setup`. Stop on any error.
 
 ```sh
 npm install rattle-lemmas@0.2.0
-git init -q rattle && git -C rattle fetch --depth 1 --no-tags https://github.com/anthropics/rattle.git "$(node -p "require('node:fs').readFileSync(require.resolve('rattle-lemmas/package.json').replace(/package.json$/, 'UPSTREAM'), 'utf8').trim()")" && git -C rattle checkout -q FETCH_HEAD
+mkdir rattle && git init -q rattle && git -C rattle fetch --depth 1 --no-tags https://github.com/anthropics/rattle.git "$(node -p "require('node:fs').readFileSync(require.resolve('rattle-lemmas/package.json').replace(/package.json$/, 'UPSTREAM'), 'utf8').trim()")" && git -C rattle checkout -q FETCH_HEAD
 npx rattle-lemmas setup rattle
 ```
 

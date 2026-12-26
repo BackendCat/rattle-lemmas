@@ -8,7 +8,9 @@
 [![MCP server](https://img.shields.io/badge/MCP-server-8A2BE2.svg)](#for-agents)
 
 Find Rattle lemmas that are already proved. Search by goal or name and get
-the import or proof to paste. The CLI and MCP server search the same local index.
+an import or proof to try. A match is a candidate. It can need assumptions
+that your goal lacks. The command line and MCP server search the same
+local index and do not check your project.
 
 4,162 lemmas to import from Rattle, 152 in this library and 216 checked example proofs.
 
@@ -21,7 +23,7 @@ Your proof is stuck on a goal. Ask for it as you would write it, with Node 22 or
 npx -y rattle-lemmas find '(a b : Bool) -> a && b = true -> b = true'
 ```
 
-The first of five results is a proof to paste:
+The first of five results is a proof to try:
 
 <!-- output -->
 ```text
@@ -47,7 +49,7 @@ npx -y rattle-lemmas show rattle_lemmas.Slice.drop_take_swap
 ```
 
 To search from `antt check --goals src`, copy one message from the goal
-header through the line with the turnstile. Keep the hypotheses. Save it
+header through the line marked `⊢`. Keep the hypotheses. Save it
 as `goal.txt`. In Bash, run the following command.
 
 ```bash
@@ -56,6 +58,13 @@ npx -y rattle-lemmas find "$(cat goal.txt)"
 
 A successful search means there are candidates. If none fits, try two
 names from the goal, such as `length take`.
+
+The installed version determines the results. For repeatable searches,
+[install the package](docs/USING.md#use-the-package) and keep the lockfile.
+Use a fresh directory for the checkout commands from `show`. They can
+switch an existing `rattle` checkout to a different commit.
+If you save output, check the file before using it. Version 0.2.0 can
+exit successfully even when the disk is full.
 
 Compare the premises and definitions with your goal. For an import, pass the id
 to `show` for project settings and sources. Run `antt check src` in your project.
@@ -73,7 +82,7 @@ The hint is off with `--json`.
 Try `npx -y rattle-lemmas find 'parse one item exactly'` or
 `npx -y rattle-lemmas find 'little endian injective'`. An exact phrase
 selects the lemma by name. Capital letters and repeated spaces do not
-matter. Explicit `--as` modes always take precedence.
+matter. Use `--as uses` to search by definitions even when the words match a phrase.
 
 Browse the [phrases by module](docs/PHRASES.md). They are also in the
 `-- Search` comments beside the proofs. For other wording, paste your
@@ -86,7 +95,7 @@ claude mcp add rattle-lemmas -- npx -y rattle-lemmas mcp
 ```
 
 Call `find_lemma` with `{"query":"length reverse"}`, then `show_lemma`
-with an id from the results. See the [client configuration](docs/USING.md#mcp)
+with the `id` of a result. MCP lets an agent run these searches locally. See the [client configuration](docs/USING.md#mcp)
 and [skill](skill/SKILL.md).
 
 ## Help improve the library
