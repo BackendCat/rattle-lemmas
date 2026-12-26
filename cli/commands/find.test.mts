@@ -37,3 +37,17 @@ test('a JSON reply without results has advice and its own exit code', () => {
   assert.equal(status, ExitCode.NOTHING_FOUND);
   assert.match(JSON.parse(stdout).message, /take-length, length-take/);
 });
+
+test('explain a pasted zero-width space only on a text miss', () => {
+  const query = 'append\u200b';
+  const miss = find(query);
+  assert.equal(miss.status, ExitCode.NOTHING_FOUND);
+  assert.match(miss.stderr, /U\+200B/);
+  assert.doesNotMatch(miss.stdout, /U\+200B/);
+  const json = find('--json', query);
+  assert.equal(json.status, ExitCode.NOTHING_FOUND);
+  assert.equal(json.stderr, '');
+  assert.deepEqual(JSON.parse(json.stdout).results, []);
+  assert.equal(find('take-lenth').stderr, '');
+  assert.equal(find('append').status, ExitCode.FOUND);
+});

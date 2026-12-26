@@ -33,6 +33,9 @@ export function find({ words, json, mode }: Options) {
   const reply = search(plan(text, mode));
   if (reply.results.length === 0) {
     process.exitCode = ExitCode.NOTHING_FOUND;
+    if (!json && text.includes('\u200b')) {
+      console.error('The query contains a zero-width space (U+200B). Try removing it.');
+    }
   }
 
   console.log(json ? JSON.stringify(reply) : replyText(reply));
