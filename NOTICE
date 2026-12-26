@@ -1,79 +1,13 @@
-rattle-lemmas
-Copyright 2026 BackendCat
+The Based on lines in src give the immediate motivation or source of an
+adaptation. In addition, credit for these MIT sources goes to Mike Kelly
+(Copyright (c) 2026 Mike Kelly, full terms in docs/MIT-notices.txt).
 
-Parts of src/ adapt proofs and definitions from Rattle (https://github.com/anthropics/rattle),
-Copyright 2026 Anthropic PBC, licensed under Apache-2.0 (docs/Apache-2.0.txt).
-
-src/Vendor contains extracted core specs and generated Prelude re-exports
-from the Rattle revision below. Each extract names its upstream source.
-The module layout and imports are adapted for standalone AnTT.
-
-Proofs copied from community repositories keep an author line naming the repository,
-revision and path. Notices for MIT-licensed copies are in docs/MIT-notices.txt.
-
-Paths in the following notices refer to the original repositories.
-The Rattle notice is shared by all three sources below. The Open Rattle
-paragraph applies to from_the_end.
-extend_prefix is shipped as rattle_lemmas.List.take-append-drop-take.
-from_the_end is shipped as rattle_lemmas.List.nil-or-snoc.
-
-Rattle adaptations (anthropics/rattle at 3237c1496bb7566637d2bacf51c67d8c984d4e56)
-extend_prefix (3vilM33pl3/rattle-sctp at 9cae3a569b7ade15b8910ea41f4deba12737a8b3)
-from_the_end (openrattleorg/rattle at e1df765de96c3e2d42bfffa58b7c9e45b7ac2528)
-
-Rattle
-Copyright 2026 Anthropic PBC
-
-This product includes software developed at Anthropic PBC.
-
-Third-party notices are in rattle/NOTICE, antt/NOTICE.md, antt/mathlib/NOTICE.md,
-x86-model/x86/NOTICE (Intel XED, Lean 4, Cephes), x86-model/x86-user/NOTICE (Linux) and
-x86-model/x86-run/NOTICE (SplitMix64), and in the files that those name. Code that is ported from
-other projects lies in the folders named third_party, with its licenses.
-
-Open Rattle
-This is a modified version of Rattle, maintained by the Open Rattle contributors
-(https://github.com/openrattleorg/rattle). It is not affiliated with or endorsed
-by Anthropic PBC. The original files it changes are listed, with the reasons, in
-FORK-CHANGES.yaml; the details are in this repository's Git history.
-
-gcd_step (ndokutovich/definitely-proved at 130ecf79951e754cdb097b771a75b377f41b0a09)
-
-Definitely Proved
-Copyright 2026 Definitely Proved contributors
-
-This product is licensed under the Apache License, Version 2.0 (see LICENSE).
-
-Third-party notices
--------------------
-
-clamp v0.1.0
-Copyright Ty Overby
-Licensed under MIT/Apache-2.0 (at your option).
-Vendored, unmodified source: contracts/clamp/upstream/clamp-0.1.0/
-Repository: https://github.com/TyOverby/clamp
-
-rounded-div v0.1.4
-Copyright Hoàng Văn Khải
-Licensed under MIT.
-Vendored, unmodified upstream archive, manifest and source: contracts/rounded-div/upstream/
-Repository: https://github.com/KSXGitHub/rounded-div
-
-use-arithmetic v0.0.6
-Copyright RustUse Contributors
-Licensed under MIT OR Apache-2.0 (at your option).
-Ported source: ports/use-arithmetic/src/
-Repository: https://github.com/RustUse/use-math
-
-Rattle Agent Skills (rattle, antt)
-Copyright Anthropic PBC
-Licensed under the Apache License, Version 2.0.
-Source: https://github.com/anthropics/rattle (commit 3237c1496bb7566637d2bacf51c67d8c984d4e56)
-Vendored unchanged: .claude/skills/rattle/, .claude/skills/antt/
-
-drop-split (iluebbe/coilmend at 359ba97071dc0195124dbdb5684c42af012b323c)
-
-coilmend
-Copyright 2026 the coilmend authors
-
-Licensed under the Apache License, Version 2.0, which is in LICENSE.
+Radix.sub_mod and cong-lin via ratchet curve/laws/lemmas/Ring.antt
+  mikekelly/rattle-ed448 b54961643988ccb9aed80e916afd2c6ebfd58cb1
+  ed448spec/lemmas/Ring.antt
+Radix.mod-two-pow-suc and bit0 via vintage hybrid/lemmas/Generated.antt
+  mikekelly/rattle-x25519mlkem768 c8c8d2d246a15495bbecc78ee3558d9aa4800c10
+  x25519mlkem768/lemmas/Mlkem.antt
+Reads.eight-read via ratchet curve/ed25519/lemmas/Words.antt
+  mikekelly/rattle-x25519 ea26aec2742b2e7912277d69ffac4de0197cc6a7
+  x25519/proofs/{Load,Store,Bytes}.antt

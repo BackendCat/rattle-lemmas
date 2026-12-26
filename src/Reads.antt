@@ -1,0 +1,55 @@
+-- Copyright (c) 2026 BackendCat
+-- MIT. Based on lines locate the motivating proofs, including for generalizations.
+-- Includes adaptations from Mike Kelly (MIT). See NOTICE and docs/MIT-notices.txt.
+
+from Prim.Native.Nat use suc, ℕ, ◌+◌, ◌≤◌
+from std.List use List, [], append_assoc, ◌++◌, ◌∷◌
+from std.Option use some
+from std.Path use ap, sym, ◌∙◌, ◌≡◌
+from native.List use drop, get_elem?, take, take-append-drop, take-take
+from native.Nat use min-eq_left
+from rattle_lemmas.List use take_at_suc, drop_at_suc
+
+-- Search: reassemble parsed sections | head and two cuts
+-- Based on: BackendCat/ratchet e320c70d620b98b5526a4dc93f07e94832b7fdd8 megolm/lemmas/Lists.antt (line 36, MIT)
+pub joined : {A : Type 0} (all : List A) (first : A) (a b : ℕ) → get_elem? all 0 ≡ some first → 1 ≤ a → a ≤ b
+    → all ≡ first ∷ (drop 1 (take a all) ++ drop a (take b all) ++ drop b all)
+joined all first a b is_first from order =
+    let one : take 1 all ≡ [ first ] = take_at_suc all 0 first is_first in
+    let step : (s e : ℕ) → s ≤ e → take e all ≡ take s all ++ drop s (take e all) =
+      λ s e low.
+        sym (take-append-drop s (take e all))
+        ∙ ap (λ l. l ++ drop s (take e all)) (take-take s e all ∙ ap (λ n. take n all) (min-eq_left low)) in
+    let x = drop 1 (take a all) in
+    let y = drop a (take b all) in
+    let z = drop b all in
+    let whole : all ≡ (([ first ] ++ x) ++ y) ++ z =
+      sym (take-append-drop b all)
+      ∙ ap (λ l. l ++ z) (step a b order ∙ ap (λ l. l ++ y) (step 1 a from ∙ ap (λ l. l ++ x) one)) in
+    whole ∙ ap (λ l. l ++ z) (append_assoc [ first ] x y) ∙ append_assoc [ first ] (x ++ y) z
+
+drop_next : {A : Type 0} (l : List A) (i : ℕ) {v : A} → get_elem? l i ≡ some v → drop i l ≡ v ∷ drop (i + 1) l
+drop_next l i {v} h = drop_at_suc l i v h ∙ ap (λ n. v ∷ drop n l) {x = suc i} omega
+
+-- Search: read eight adjacent bytes | assemble eight element slice
+-- Based on: BackendCat/ratchet e320c70d620b98b5526a4dc93f07e94832b7fdd8 curve/ed25519/lemmas/Words.antt (line 123, MIT)
+pub eight-read : {A : Type 0} (bytes : List A) (start : ℕ) {a b c d e f g h : A}
+    → get_elem? bytes start ≡ some a → get_elem? bytes (start + 1) ≡ some b → get_elem? bytes (start + 2) ≡ some c
+    → get_elem? bytes (start + 3) ≡ some d → get_elem? bytes (start + 4) ≡ some e
+    → get_elem? bytes (start + 5) ≡ some f → get_elem? bytes (start + 6) ≡ some g
+    → get_elem? bytes (start + 7) ≡ some h
+    → take 8 (drop start bytes) ≡ a ∷ (b ∷ (c ∷ (d ∷ (e ∷ (f ∷ (g ∷ (h ∷ [])))))))
+eight-read {A} bytes start {a} {b} {c} {d} {e} {f} {g} {h} at0 at1 at2 at3 at4 at5 at6 at7 =
+    let s7 : take 1 (drop (start + 7) bytes) ≡ h ∷ [] = ap (take 1) (drop_next bytes (start + 7) at7) in
+    let s6 : take 2 (drop (start + 6) bytes) ≡ g ∷ (h ∷ []) = ap (take 2) (drop_next bytes (start + 6) at6) ∙ after 1 6 s7 in
+    let s5 : take 3 (drop (start + 5) bytes) ≡ f ∷ (g ∷ (h ∷ [])) = ap (take 3) (drop_next bytes (start + 5) at5) ∙ after 2 5 s6 in
+    let s4 : take 4 (drop (start + 4) bytes) ≡ e ∷ (f ∷ (g ∷ (h ∷ []))) = ap (take 4) (drop_next bytes (start + 4) at4) ∙ after 3 4 s5 in
+    let s3 : take 5 (drop (start + 3) bytes) ≡ d ∷ (e ∷ (f ∷ (g ∷ (h ∷ [])))) = ap (take 5) (drop_next bytes (start + 3) at3) ∙ after 4 3 s4 in
+    let s2 : take 6 (drop (start + 2) bytes) ≡ c ∷ (d ∷ (e ∷ (f ∷ (g ∷ (h ∷ []))))) = ap (take 6) (drop_next bytes (start + 2) at2) ∙ after 5 2 s3 in
+    let s1 : take 7 (drop (start + 1) bytes) ≡ b ∷ (c ∷ (d ∷ (e ∷ (f ∷ (g ∷ (h ∷ [])))))) = ap (take 7) (drop_next bytes (start + 1) at1) ∙ after 6 1 s2 in
+    ap (take 8) (drop_next bytes start at0) ∙ ap (λ l. a ∷ l) s1
+  where
+    after : (count i : ℕ) {x : A} {l : List A} → take count (drop (start + (i + 1)) bytes) ≡ l
+        → x ∷ take count (drop (start + i + 1) bytes) ≡ x ∷ l
+    after count i {x} {l} rest = let next : start + i + 1 ≡ start + (i + 1) = omega in
+        ap (λ n. x ∷ take count (drop n bytes)) next ∙ ap (λ l. x ∷ l) rest

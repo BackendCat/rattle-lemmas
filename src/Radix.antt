@@ -1,0 +1,136 @@
+-- Copyright (c) 2026 BackendCat
+-- MIT. Based on lines locate the motivating proofs, including for generalizations.
+-- Includes adaptations from Mike Kelly (MIT). See NOTICE and docs/MIT-notices.txt.
+
+from Prim.Native.Nat use suc, zero, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌^◌, ◌≤◌
+from std.List use List
+from std.Option use some
+from std.Path use ap, ap₂, refl, sym, ◌∙◌, ◌≡◌
+from Prim.Native.Nat use bit_or, bit_xor
+from native.Bits use bit_or-eq-zero_iff, bit_xor-eq-zero_iff, bit_xor-div-two-pow, two-pow-pos, test_bit,
+    test_bit-zero
+from native.Bool use eqb
+from native.List use get_elem?, take
+from native.Nat use add-mod, add-mod_right, add-mul, add-mul-mod_self_left, add-mul-mod_self_right, div-add-mod,
+    div-add-mod', mod-add-div, mod-eq_of_lt, mod-lt, mul-add, mul-mod-mod, mul_assoc, mul_comm, pow-suc
+from std.Bool use not
+from std.Logic use inl, inr, ◌↔◌, ◌⊎◌
+from rattle_lemmas.Frames use pushed_apart
+from rattle_lemmas.List use take_at_suc
+
+-- Search: modular subtraction without underflow | replace subtraction by addition modulo
+-- Based on: BackendCat/ratchet e320c70d620b98b5526a4dc93f07e94832b7fdd8 curve/laws/lemmas/Ring.antt (line 210, MIT)
+pub sub_mod : (m A B : ℕ) → 0 < m → (A + m - B % m) % m ≡ (A + (m - 1) * B) % m
+sub_mod zero A B h = absurd (omega only (h))
+sub_mod (suc k) A B h =
+    let m = suc k in
+    let q = B / m in
+    let r = B % m in
+    let K = k * q + r in
+    let e1 : m * q + r ≡ B = div-add-mod B m in
+    let rl : r < m = mod-lt B (omega) in
+    let em : m - 1 ≡ k = omega in
+    let e2 : k * B + r ≡ m * K = ap (λ z. k * z + r) (sym e1) ∙ omega in
+    let e3 : A + k * B + m ≡ A + m - r + m * K = omega only (e2, rl) in
+    sym (add-mul-mod_self_left (A + m - r) m K) ∙ ap (λ t. t % m) (sym e3) ∙ add-mod_right (A + k * B) m
+      ∙ ap (λ j. (A + j * B) % m) (sym em)
+
+-- Search: advance base conversion | preserve carry invariant
+-- Based on: BackendCat/ratchet e320c70d620b98b5526a4dc93f07e94832b7fdd8 secret_storage/lemmas/Digits.antt (line 26, MIT)
+pub carry_step : (from to power first carry behind before digit sum : ℕ)
+    → sum ≡ first * from + carry
+    → behind + carry * power ≡ before * from + digit
+    → sum % to * power + behind + sum / to * (power * to) ≡ (first * power + before) * from + digit
+carry_step from to power first carry behind before digit sum is so_far =
+    let split : sum * power ≡ sum % to * power + sum / to * (power * to) =
+      ap (λ n. n * power) (sym (div-add-mod' sum to)) ∙ grind (add-mul, mul_assoc, mul_comm) in
+    let whole : sum * power ≡ first * power * from + carry * power =
+      ap (λ n. n * power) is ∙ grind (add-mul, mul_assoc, mul_comm) in
+    let right : (first * power + before) * from ≡ first * power * from + before * from = add-mul (first * power) before from in
+    omega only (split, whole, right, so_far)
+
+-- Search: double and add modulo | binary multiply step
+-- Based on: BackendCat/ratchet e320c70d620b98b5526a4dc93f07e94832b7fdd8 curve/ed25519/lemmas/Numbers.antt (line 62, MIT)
+pub double-add : (x high chosen m : ℕ)
+    → ((x * high % m + x * high % m) % m + chosen * x % m) % m ≡ x * (2 * high + chosen) % m
+double-add x high chosen m =
+    let sum : (x * high % m + x * high % m) % m ≡ (x * high + x * high) % m = sym (add-mod (x * high) (x * high) m) in
+    ap (λ s. (s + chosen * x % m) % m) sum
+    ∙ sym (add-mod (x * high + x * high) (chosen * x) m)
+    ∙ ap (λ n. n % m) (grind only (mul-add x (2 * high) chosen))
+
+-- Search: linear combination modulo | substitute congruent operands
+-- Based on: BackendCat/ratchet e320c70d620b98b5526a4dc93f07e94832b7fdd8 curve/laws/lemmas/Ring.antt (line 226, MIT)
+pub cong-lin : (m A A' B B' c : ℕ) → A' % m ≡ A % m → B' % m ≡ B % m → (A' + c * B') % m ≡ (A + c * B) % m
+cong-lin m A A' B B' c ha hb =
+    add-mod A' (c * B') m ∙ ap (λ u. (A' % m + u) % m) (sym (mul-mod-mod c B' m))
+      ∙ ap (λ u. (u + c * (B' % m) % m) % m) ha ∙ ap (λ u. (A % m + c * u % m) % m) hb
+      ∙ ap (λ u. (A % m + u) % m) (mul-mod-mod c B m) ∙ sym (add-mod A (c * B) m)
+
+-- Search: quotient at most one | single reduction suffices
+-- Based on: BackendCat/rattlic 623c6307b49a67c1203c344e8dc8ddeb2b7ba0f6 chunking/lemmas/Fingerprint.antt (line 22, MIT)
+pub below_or_one : (m a : ℕ) → a < 2 * m → (a < m) ⊎ (a / m ≡ 1)
+below_or_one m a below =
+    let cases : (a < m) ⊎ (m ≤ a) = omega in
+    elim cases [ inl less ↦ inl less | inr more ↦ inr grind ]
+
+-- Based on: BackendCat/rattlic 623c6307b49a67c1203c344e8dc8ddeb2b7ba0f6 chunking/lemmas/Fingerprint.antt (line 27, MIT)
+below_of_quotient : (m a : ℕ) → 0 < m → a / m ≡ 0 → a < m
+below_of_quotient m a positive is = grind
+
+-- Based on: BackendCat/rattlic 623c6307b49a67c1203c344e8dc8ddeb2b7ba0f6 chunking/lemmas/Fingerprint.antt (line 30, MIT)
+quotient_of_below : (m a : ℕ) → a < m → a / m ≡ 0
+quotient_of_below m a below = grind
+
+-- Search: xor cancels top bit | equal leading ones
+-- Based on: BackendCat/rattlic 623c6307b49a67c1203c344e8dc8ddeb2b7ba0f6 chunking/lemmas/Fingerprint.antt (line 42, MIT)
+pub xor_of_ones : (n a b : ℕ) → a / 2 ^ n ≡ 1 → b / 2 ^ n ≡ 1 → bit_xor a b < 2 ^ n
+xor_of_ones n a b one_a one_b =
+    below_of_quotient (2 ^ n) (bit_xor a b) (two-pow-pos n)
+      (bit_xor-div-two-pow n a b ∙ ap₂ bit_xor one_a one_b)
+
+-- Search: xor preserves top bit | xor smaller operand
+-- Based on: BackendCat/rattlic 623c6307b49a67c1203c344e8dc8ddeb2b7ba0f6 chunking/lemmas/Fingerprint.antt (line 47, MIT)
+pub xor_of_one : (n a b : ℕ) → a / 2 ^ n ≡ 1 → b < 2 ^ n → bit_xor a b / 2 ^ n ≡ 1
+xor_of_one n a b one_a below =
+    bit_xor-div-two-pow n a b ∙ ap₂ bit_xor one_a (quotient_of_below (2 ^ n) b below)
+
+-- Search: split low bits | remainder modulo next power of two
+-- Based on: BackendCat/vintage 430310ac8c111d1a1fd5c53bfc7520b9a3cf0c70 hybrid/lemmas/Generated.antt (line 80, MIT)
+pub mod-two-pow-suc : (a n : ℕ) → a % 2 + 2 * ((a / 2) % 2 ^ n) ≡ a % 2 ^ (suc n)
+mod-two-pow-suc a n =
+  let p = 2 ^ n in
+  let pos : 0 < p = two-pow-pos n in
+  let s_lt : (a / 2) % p < p = mod-lt (a / 2) pos in
+  let one : a % 2 + 2 * (a / 2) ≡ a = mod-add-div a 2 in
+  let two : (a / 2) % p + p * ((a / 2) / p) ≡ a / 2 = mod-add-div (a / 2) p in
+  let whole : a ≡ (a % 2 + 2 * ((a / 2) % p)) + (a / 2) / p * (2 * p) = grind (one, two) in
+  let small : a % 2 + 2 * ((a / 2) % p) < 2 * p = omega s_lt in
+  let pw : 2 ^ (suc n) ≡ 2 * p = pow-suc 2 n ∙ grind in
+  sym (rw (pw) (ap (λ v. v % (2 * p)) whole ∙ add-mul-mod_self_right _ _ _ ∙ mod-eq_of_lt small))
+
+-- Search: low bit test | parity as boolean
+-- Based on: BackendCat/vintage 430310ac8c111d1a1fd5c53bfc7520b9a3cf0c70 hybrid/lemmas/Generated.antt (line 42, MIT)
+pub bit0 : (a : ℕ) → not (eqb (a % 2) 0) ≡ test_bit a 0
+bit0 a =
+  let cases : (a % 2 ≡ 0) ⊎ (a % 2 ≡ 1) = omega in
+  sym (elim cases [ inl z ↦ rw (test_bit-zero a, z) refl | inr o ↦ rw (test_bit-zero a, o) refl ])
+
+-- Search: accumulate xor differences | compare buffers one byte at a time
+-- Based on: BackendCat/passhash 6b1ea952a0d8c188460449b521560f891eab5dfa hashing/kdf/lemmas/Comparison.antt (line 24, MIT)
+pub comparison_step : (left right : List ℕ) (i x y difference : ℕ)
+    → get_elem? left i ≡ some x
+    → get_elem? right i ≡ some y
+    → (difference ≡ 0) ↔ (take i left ≡ take i right)
+    → (bit_or difference (bit_xor x y) ≡ 0) ↔ (take (suc i) left ≡ take (suc i) right)
+comparison_step left right i x y difference is_x is_y so_far =
+    let grown_left = take_at_suc left i x is_x in
+    let grown_right = take_at_suc right i y is_y in
+    (λ none.
+        let parts = (bit_or-eq-zero_iff difference (bit_xor x y)).0 none in
+        let same : x ≡ y = (bit_xor-eq-zero_iff x y).0 parts.1 in
+        grown_left ∙ rw (so_far.0 parts.0, same) (sym grown_right),
+      λ same.
+        let parts = pushed_apart _ _ x y (sym grown_left ∙ same ∙ grown_right) in
+        (bit_or-eq-zero_iff difference (bit_xor x y)).1
+          (so_far.1 parts.0, (bit_xor-eq-zero_iff x y).1 parts.1))

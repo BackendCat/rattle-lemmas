@@ -1,0 +1,101 @@
+-- Copyright (c) 2026 BackendCat
+-- MIT. Based on lines locate the motivating proofs, including for generalizations.
+
+from Prim.Native.Nat use suc, zero, ℕ, ◌+◌, ◌<◌, ◌≤◌
+from std.List use List, [], append_assoc, ◌++◌, ◌∷◌
+from std.Path use ap, refl, ◌∙◌, ◌≡◌
+from native.List use drop, length, length-append, length-set, replicate, set, take, take-take, take_left
+
+-- Based on: BackendCat/git-verify-range d882841e416e660a31b930b150ddfc84c94ba53e sha1/lemmas/Writes.antt (line 14, MIT)
+written_next : {A : Type 0} (list : List A) (i : ℕ) (x : A)
+    → i < length list → take (i + 1) (set list i x) ≡ take i list ++ [ x ]
+written_next [] i x small = absurd omega
+written_next (a ∷ xs) zero x _ = refl
+written_next (a ∷ xs) (suc i) x small =
+    let next : suc i + 1 ≡ suc (i + 1) = omega in
+    ap (λ n. take n (set (a ∷ xs) (suc i) x)) next ∙ ap (λ tl. a ∷ tl) (written_next xs i x omega)
+
+-- Search: write extends known prefix | append item by updating buffer
+-- Based on: BackendCat/git-verify-range d882841e416e660a31b930b150ddfc84c94ba53e sha1/lemmas/Writes.antt (line 14, MIT)
+pub write_extend : {A : Type 0} (list front : List A) (i : ℕ) (x : A)
+    → i < length list → take i list ≡ front → take (i + 1) (set list i x) ≡ front ++ [ x ]
+write_extend list front i x fits known =
+    written_next list i x fits ∙ ap (λ p. p ++ [ x ]) known
+
+-- Search: write two consecutive bytes | prefix after adjacent stores
+-- Based on: BackendCat/git-verify-range d882841e416e660a31b930b150ddfc84c94ba53e sha1/lemmas/Writes.antt (line 14, MIT)
+pub two_written : {A : Type 0} (list : List A) (i : ℕ) (x y : A)
+    → i + 2 ≤ length list
+    → take (i + 2) (set (set list i x) (i + 1) y) ≡ take i list ++ [ x, y ]
+two_written list i x y fits =
+    let at_two : i + 2 ≡ i + 1 + 1 = omega in
+    ap (λ n. take n (set (set list i x) (i + 1) y)) at_two
+    ∙ write_extend (set list i x) (take i list ++ [ x ]) (i + 1) y
+        (omega (length-set list i x)) (written_next list i x omega)
+    ∙ append_assoc (take i list) [ x ] [ y ]
+
+-- Search: write four adjacent bytes | prefix after four writes
+-- Based on: BackendCat/git-verify-range d882841e416e660a31b930b150ddfc84c94ba53e sha1/lemmas/Writes.antt (line 14, MIT)
+pub four_written : {A : Type 0} (list : List A) (i : ℕ) (a b c d : A)
+    → i + 4 ≤ length list
+    → take (i + 4) (set (set (set (set list i a) (i + 1) b) (i + 2) c) (i + 3) d) ≡ take i list ++ [ a, b, c, d ]
+four_written list i a b c d within =
+    let one = set list i a in
+    let two = set one (i + 1) b in
+    let three = set two (i + 2) c in
+    let length_one : length one ≡ length list = length-set list i a in
+    let length_two : length two ≡ length list = length-set one (i + 1) b ∙ length_one in
+    let length_three : length three ≡ length list = length-set two (i + 2) c ∙ length_two in
+    let front_step : take (i + 1) one ≡ take i list ++ [ a ] = written_next list i a omega in
+    let second : take (i + 1 + 1) two ≡ take (i + 1) one ++ [ b ] = written_next one (i + 1) b omega in
+    let third : take (i + 2 + 1) three ≡ take (i + 2) two ++ [ c ] = written_next two (i + 2) c omega in
+    let fourth : take (i + 3 + 1) (set three (i + 3) d) ≡ take (i + 3) three ++ [ d ] =
+      written_next three (i + 3) d omega in
+    let at_two : i + 1 + 1 ≡ i + 2 = omega in
+    let at_three : i + 2 + 1 ≡ i + 3 = omega in
+    let at_four : i + 3 + 1 ≡ i + 4 = omega in
+    grind (front_step, second, third, fourth, at_two, at_three, at_four, append_assoc)
+
+-- Search: write eight adjacent bytes | prefix after eight writes
+-- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 hashing/sha512/lemmas/Writes.antt (line 33, MIT)
+pub eight_written : {A : Type 0} (list : List A) (i : ℕ) (a b c d e f g h : A)
+    → i + 8 ≤ length list
+    → take (i + 8) (set (set (set (set (set (set (set (set list i a) (i + 1) b) (i + 2) c) (i + 3) d) (i + 4) e) (i + 5) f) (i + 6) g) (i + 7) h)
+      ≡ take i list ++ [ a, b, c, d, e, f, g, h ]
+eight_written list i a b c d e f g h within =
+    let four = set (set (set (set list i a) (i + 1) b) (i + 2) c) (i + 3) d in
+    let kept : length four ≡ length list =
+      length-set _ (i + 3) d ∙ length-set _ (i + 2) c ∙ length-set _ (i + 1) b ∙ length-set list i a in
+    let first : take (i + 4) four ≡ take i list ++ [ a, b, c, d ] = four_written list i a b c d omega in
+    let second : take (i + 4 + 4) (set (set (set (set four (i + 4) e) (i + 4 + 1) f) (i + 4 + 2) g) (i + 4 + 3) h)
+        ≡ take (i + 4) four ++ [ e, f, g, h ] =
+      four_written four (i + 4) e f g h omega in
+    let at_five : i + 4 + 1 ≡ i + 5 = omega in
+    let at_six : i + 4 + 2 ≡ i + 6 = omega in
+    let at_seven : i + 4 + 3 ≡ i + 7 = omega in
+    let at_eight : i + 4 + 4 ≡ i + 8 = omega in
+    grind only (first, second, at_five, at_six, at_seven, at_eight, append_assoc)
+
+-- Search: replace middle of buffer | prefix after block overwrite
+-- Based on: BackendCat/git-verify-range d882841e416e660a31b930b150ddfc84c94ba53e sha1/lemmas/Writes.antt (line 55, MIT)
+pub placed : {A : Type 0} (front back bytes : List A) (count : ℕ)
+    → length front + length bytes ≡ count
+    → take count ((take (length front) (take count (front ++ back)) ++ bytes) ++ drop count (front ++ back))
+      ≡ front ++ bytes
+placed front back bytes count fits =
+    let kept : take (length front) (take count (front ++ back)) ≡ front =
+      take-take (length front) count (front ++ back)
+      ∙ ap (λ n. take n (front ++ back)) omega
+      ∙ take_left front back in
+    let whole : count ≡ length (front ++ bytes) = omega (length-append front bytes) in
+    ap (λ it. take count ((it ++ bytes) ++ drop count (front ++ back))) kept
+    ∙ ap (λ n. take n ((front ++ bytes) ++ drop count (front ++ back))) whole
+    ∙ take_left (front ++ bytes) (drop count (front ++ back))
+
+-- Search: set first padding byte | mark replicated suffix
+-- Based on: BackendCat/git-verify-range d882841e416e660a31b930b150ddfc84c94ba53e sha1/lemmas/Writes.antt (line 48, MIT)
+pub mark_padding : {A : Type 0} (rest : List A) (more : ℕ) (pad mark : A)
+    → set (rest ++ replicate (suc more) pad) (length rest) mark ≡ rest ++ mark ∷ replicate more pad
+unfolding replicate
+mark_padding [] more pad mark = refl
+mark_padding (x ∷ rest) more pad mark = ap (λ list. x ∷ list) (mark_padding rest more pad mark)

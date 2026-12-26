@@ -1,0 +1,71 @@
+-- Copyright (c) 2026 BackendCat
+-- MIT. Based on lines locate the motivating proofs, including for generalizations.
+
+from Prim.Native.Nat use suc, ℕ, ◌*◌, ◌+◌, ◌<◌, ◌≤◌
+from std.List use List
+from std.Path use ap, refl, sym, ◌≡◌
+from native.Bool use eqb
+from native.List use get_or, get_or-set-ne, get_or-set_same, get_or-eq_default, length, set
+from native.Nat use mul-le-mul_right
+from std.Bool use cond, false, true, ◌&&◌
+from std.Logic use inl, inr, ◌≢◌, ◌⊎◌
+from std.Path use subst
+
+-- Search: flat index injective | same row and column
+-- Based on: BackendCat/raisedot b4da91d110a39659f8328effd9578244abc9f1bc proofs/Rows.antt (line 31, MIT)
+pub same_place :
+    (x y i j width : ℕ) → x < width → i < width → y * width + x ≡ j * width + i → (x ≡ i) × (y ≡ j)
+same_place x y i j width left inside same =
+    let rows : (y ≡ j) ⊎ ((suc y ≤ j) ⊎ (suc j ≤ y)) = grind in
+    elim rows [
+      | inl is ↦ (omega only (same, ap (λ row. row * width) is), is)
+      | inr apart ↦ elim apart [
+        | inl above ↦ absurd (grind only (left, same, mul-le-mul_right width above))
+        | inr below ↦ absurd (grind only (inside, same, mul-le-mul_right width below))
+      ]
+    ]
+
+-- Search: row major index in bounds | grid fits flat array
+-- Based on: BackendCat/raisedot b4da91d110a39659f8328effd9578244abc9f1bc proofs/Rows.antt (line 26, MIT)
+pub in_list : (x y width height : ℕ) → x < width → y < height → y * width + x < width * height
+in_list x y width height left above =
+    let rows : suc y * width ≤ height * width = mul-le-mul_right width above in
+    grind only (rows, left)
+
+-- Search: read after grid update | matrix write preserves other cells
+-- Based on: BackendCat/raisedot b4da91d110a39659f8328effd9578244abc9f1bc proofs/Rows.antt (line 44, MIT)
+pub read_back : {A : Type 0} (items : List A) (width height x y i j : ℕ) (new other : A)
+    → length items ≡ width * height
+    → x < width
+    → y < height
+    → i < width
+    → get_or (set items (y * width + x) new) (j * width + i) other
+      ≡ cond (eqb i x && eqb j y) new (get_or items (j * width + i) other)
+read_back items width height x y i j new other sized left above inside =
+    elim (split (y * width + x) (j * width + i)) [
+      | inl same ↦
+          let place : (x ≡ i) × (y ≡ j) = same_place x y i j width left inside same in
+          let test : (eqb i x && eqb j y) ≡ true = grind only (place.0, place.1) in
+          rw test (
+            subst (λ at. get_or (set items (y * width + x) new) at other ≡ new) same
+              (get_or-set_same items (y * width + x) new other (
+                subst (λ size. y * width + x < size) (sym sized)
+                  (in_list x y width height left above))))
+      | inr apart ↦
+          let test : (eqb i x && eqb j y) ≡ false = differ λ one two. apart (rw (one, two) refl) in
+          rw test (get_or-set-ne items (y * width + x) (j * width + i) new other apart)
+    ]
+  where
+    split : (one two : ℕ) → (one ≡ two) ⊎ (one ≢ two)
+    split one two = grind
+
+    differ : (i ≡ x → j ≡ y → ⊥) → (eqb i x && eqb j y) ≡ false
+    differ apart = grind
+
+-- Search: row outside grid | table lookup past end
+-- Based on: BackendCat/raisedot b4da91d110a39659f8328effd9578244abc9f1bc proofs/Cells.antt (line 191, MIT)
+pub outside_row : {A : Type 0} (cells : List A) (columns rows x y : ℕ) (d : A)
+    → length cells ≤ columns * rows → rows ≤ y → get_or cells (y * columns + x) d ≡ d
+outside_row cells columns rows x y d full under =
+    let past = mul-le-mul_right columns under in
+    get_or-eq_default cells d (grind only (past, full))
