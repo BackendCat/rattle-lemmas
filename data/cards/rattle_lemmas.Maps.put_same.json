@@ -3,7 +3,7 @@
   "name": "put_same",
   "area": "Maps",
   "module": "rattle_lemmas.Maps",
-  "line": 49,
+  "line": 41,
   "statement": "{A : Type 0} (old : ℕ → Option A) (k q : ℕ) → cond (eqb q k) (old k) (old q) ≡ old q",
   "names": [
     "std.Option.Option",

@@ -8,7 +8,7 @@ from native.List use drop, drop-drop, drop_left, drop_of_length-le, length, leng
     take-append-drop, take_left
 
 -- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 xml/proofs/Text.antt (line 24, MIT)
--- Search: parser consumes at least one | tail shorter after delimiter
+-- Search: nonempty prefix leaves shorter tail | tail shorter after delimiter
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Cursor.antt (line 12, MIT)
 pub shorter : {A : Type 0} (text rest front : List A) (first : A)
     → text ≡ first ∷ (front ++ rest)
@@ -42,7 +42,7 @@ drop-too-few skip items item outside =
     drop_of_length-le (items ++ [ item ]) first ∙ sym (drop_of_length-le items second)
 
 -- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 xml/proofs/Text.antt (line 24, MIT)
--- Search: parser makes progress | positive consumption shortens input
+-- Search: drop shortens nonempty input | positive consumption shortens input
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Cursor.antt (line 43, MIT)
 pub progress : {A : Type 0} (xs : List A) (n : ℕ)
     → 0 < n → 0 < length xs → length (drop n xs) < length xs
@@ -105,14 +105,14 @@ pub total_fits : {A : Type 0} (xs : List A) (i n : ℕ)
 total_fits xs i n first second = omega (length-drop i xs)
 
 -- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 xml/proofs/Text.antt (line 24, MIT)
--- Search: parse up to end | exact consumption leaves nothing
+-- Search: parse up to end | two drops reach or pass end
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Cursor.antt (line 97, MIT)
 pub exhausted : {A : Type 0} (xs : List A) (i j : ℕ)
     → length xs ≤ i + j → drop j (drop i xs) ≡ []
 exhausted xs i j done = drop-drop j i xs ∙ drop_of_length-le xs done
 
 -- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 xml/proofs/Text.antt (line 24, MIT)
--- Search: unique parser offset | equal remainders determine cursor
+-- Search: unique in bounds parser offset | equal suffixes determine bounded offsets
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Cursor.antt (line 103, MIT)
 pub unique_offset : {A : Type 0} (xs : List A) (i j : ℕ)
     → i ≤ length xs → j ≤ length xs → drop i xs ≡ drop j xs → i ≡ j

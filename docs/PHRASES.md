@@ -6,8 +6,8 @@ Use either phrase with `find`. The import is shown in the result.
 
 | Lemma | Phrase | Alternative |
 | --- | --- | --- |
-| `low_bytes` | truncate little endian | low bytes unchanged by modulus |
-| `one-number` | little endian injective | equal encodings imply same number |
+| `low_bytes` | truncate little endian | low bytes unchanged by width modulus |
+| `one-number` | little endian injective | equal encodings of bounded numbers |
 | `of_bytes-append` | decode concatenated little endian | join low and high bytes |
 | `length_bytes` | encode bit length | big endian byte count times eight |
 | `of_little_endian-mod` | decode truncated little endian | little endian round trip modulo |
@@ -22,10 +22,10 @@ Use either phrase with `find`. The import is shown in the result.
 
 | Lemma | Phrase | Alternative |
 | --- | --- | --- |
-| `shorter` | parser consumes at least one | tail shorter after delimiter |
+| `shorter` | nonempty prefix leaves shorter tail | tail shorter after delimiter |
 | `in_parts` | reassemble two parsed fields | header body trailer |
 | `drop-too-few` | skip beyond pushed item | dropped suffix still empty |
-| `progress` | parser makes progress | positive consumption shortens input |
+| `progress` | drop shortens nonempty input | positive consumption shortens input |
 | `accounted` | parse remaining length | consumed plus remaining |
 | `consumed` | measure parser consumption | recover cursor from suffix length |
 | `remaining` | cursor from split | recover unparsed suffix |
@@ -34,8 +34,8 @@ Use either phrase with `find`. The import is shown in the result.
 | `advance` | parser suffix transitive | sequential cursor advance |
 | `fits_after` | second field fits | bounds after parsing header |
 | `total_fits` | combine parser bounds | total consumed within input |
-| `exhausted` | parse up to end | exact consumption leaves nothing |
-| `unique_offset` | unique parser offset | equal remainders determine cursor |
+| `exhausted` | parse up to end | two drops reach or pass end |
+| `unique_offset` | unique in bounds parser offset | equal suffixes determine bounded offsets |
 
 ## Frames
 
@@ -63,7 +63,7 @@ Use either phrase with `find`. The import is shown in the result.
 | Lemma | Phrase | Alternative |
 | --- | --- | --- |
 | `same_place` | flat index injective | same row and column |
-| `in_list` | row major index in bounds | grid fits flat array |
+| `in_list` | row major index in bounds | row major offset below area |
 | `read_back` | read after grid update | matrix write preserves other cells |
 | `outside_row` | row outside grid | table lookup past end |
 
@@ -77,26 +77,23 @@ Use either phrase with `find`. The import is shown in the result.
 | `zip-fill` | zip fill loop invariant | write next pairwise result |
 | `zip-update` | in place zip invariant | update prefix preserve tail |
 | `map-fill` | map fill loop invariant | write next mapped item |
-| `map-pushed` | map after push | map snoc |
 
 ## Maps
 
 | Lemma | Phrase | Alternative |
 | --- | --- | --- |
 | `lookup_put` | map lookup after insert | read updated key |
-| `lookup_other` | map update preserves other keys | lookup after unrelated delete |
-| `put_twice` | last write wins | second map update shadows first |
+| `lookup_other` | map update preserves other keys | lookup at distinct key after update |
 | `put_commute` | map updates commute | swap distinct key writes |
 | `put_same` | map update no change | put existing value |
 | `put_source` | invert lookup after insert | trace successful map read |
 | `delete_source` | delete cannot add key | successful lookup after remove |
-| `merge_put` | merge map updates | distribute pointwise join over shared key |
 
 ## Radix
 
 | Lemma | Phrase | Alternative |
 | --- | --- | --- |
-| `sub_mod` | modular subtraction without underflow | replace subtraction by addition modulo |
+| `sub_mod` | subtract reduced operand after adding modulus | replace subtraction by addition modulo |
 | `carry_step` | advance base conversion | preserve carry invariant |
 | `double-add` | double and add modulo | binary multiply step |
 | `cong-lin` | linear combination modulo | substitute congruent operands |
@@ -118,10 +115,10 @@ Use either phrase with `find`. The import is shown in the result.
 
 | Lemma | Phrase | Alternative |
 | --- | --- | --- |
-| `unique_index` | sorted keys unique | equal keys imply same index |
+| `unique_index` | strictly increasing keys are unique | equal keys in strictly sorted range |
 | `exclude_left` | sorted search discard left | smaller pivot excludes prefix |
 | `exclude_right` | sorted search discard right | larger pivot excludes suffix |
-| `gap_absent` | binary search insertion gap | absent between neighbors |
+| `gap_absent` | binary search insertion gap | missing strictly between increasing keys |
 | `sorted_take` | strictly sorted prefix | take preserves key order |
 | `sorted_drop` | strictly sorted suffix | drop preserves key order |
 | `sorted_append` | join sorted lists | ordered concatenation with separated keys |
@@ -150,17 +147,17 @@ Use either phrase with `find`. The import is shown in the result.
 | `window_split` | split buffer around window | prefix field suffix |
 | `write_before` | slice unaffected by earlier write | store before range |
 | `write_after` | slice unaffected by later write | store after range |
-| `prefix_window` | equal prefixes imply equal slice | window determined by prefix |
+| `prefix_window` | equal prefixes imply equal slice | slice within equal prefixes |
 | `append_after` | extend buffer without changing slice | append outside window |
-| `split_equal` | cancel equal length prefixes | split equal appends with native length |
+| `split_equal` | split equal joins at equal lengths | split equal appends with native length |
 
 ## Writes
 
 | Lemma | Phrase | Alternative |
 | --- | --- | --- |
-| `write_extend` | write extends known prefix | append item by updating buffer |
+| `write_extend` | write extends known prefix | extend prefix at in bounds index |
 | `two_written` | write two consecutive bytes | prefix after adjacent stores |
 | `four_written` | write four adjacent bytes | prefix after four writes |
 | `eight_written` | write eight adjacent bytes | prefix after eight writes |
-| `placed` | replace middle of buffer | prefix after block overwrite |
+| `placed` | prefix after splicing bytes | prefix after block overwrite |
 | `mark_padding` | set first padding byte | mark replicated suffix |

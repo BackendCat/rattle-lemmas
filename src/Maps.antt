@@ -5,7 +5,7 @@ from Prim.Native.Nat use ℕ
 from std.Option use none, some
 from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
 from native.Bool use eqb, eqb-eq-true_iff, eqb-eq-false_iff
-from std.Bool use Bool, true, false, cond
+from std.Bool use cond
 from std.Logic use inl, inr, ◌≢◌, ◌⊎◌
 from std.Option use Option
 
@@ -17,19 +17,11 @@ pub lookup_put : {A : Type 0} (old : ℕ → Option A) (k : ℕ) (v : Option A)
 lookup_put old k v = rw ((eqb-eq-true_iff k k).1 refl) refl
 
 -- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Shown.antt (line 211, MIT)
--- Search: map update preserves other keys | lookup after unrelated delete
+-- Search: map update preserves other keys | lookup at distinct key after update
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Maps.antt (line 20, MIT)
 pub lookup_other : {A : Type 0} (old : ℕ → Option A) (k q : ℕ) (v : Option A)
     → q ≢ k → cond (eqb q k) v (old q) ≡ old q
 lookup_other old k q v apart = rw ((eqb-eq-false_iff q k).1 apart) refl
-
--- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Shown.antt (line 211, MIT)
--- Search: last write wins | second map update shadows first
--- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Maps.antt (line 26, MIT)
-pub put_twice : {A : Type 0} (test : Bool) (old first last : Option A)
-    → cond test last (cond test first old) ≡ cond test last old
-put_twice true old first last = refl
-put_twice false old first last = refl
 
 -- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Shown.antt (line 211, MIT)
 -- Search: map updates commute | swap distinct key writes
@@ -78,11 +70,3 @@ delete_source q k old v seen =
       | inl pair ↦ absurd (grind only pair.1)
       | inr kept ↦ kept
     ]
-
--- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Shown.antt (line 211, MIT)
--- Search: merge map updates | distribute pointwise join over shared key
--- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Maps.antt (line 77, MIT)
-pub merge_put : {A : Type 0} (join : Option A → Option A → Option A) (test : Bool) (a b x y : Option A)
-    → join (cond test x a) (cond test y b) ≡ cond test (join x y) (join a b)
-merge_put join true a b x y = refl
-merge_put join false a b x y = refl

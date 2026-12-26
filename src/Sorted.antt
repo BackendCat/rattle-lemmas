@@ -9,7 +9,7 @@ from native.List use drop, get_or, get_or-append, get_or-append_right, get_or-dr
 from std.Logic use inl, inr, ◌≢◌, ◌⊎◌
 
 -- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Shown.antt (line 157, MIT)
--- Search: sorted keys unique | equal keys imply same index
+-- Search: strictly increasing keys are unique | equal keys in strictly sorted range
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Sorted.antt (line 13, MIT)
 pub unique_index : (key : ℕ → ℕ) (n i j : ℕ)
     → ((a b : ℕ) → a < b → b < n → key a < key b)
@@ -46,7 +46,7 @@ exclude_right key n pivot target rises large i after inside same =
     omega (rises pivot i less inside)
 
 -- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Shown.antt (line 157, MIT)
--- Search: binary search insertion gap | absent between neighbors
+-- Search: binary search insertion gap | missing strictly between increasing keys
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Sorted.antt (line 47, MIT)
 pub gap_absent : (key : ℕ → ℕ) (n i target : ℕ)
     → ((a b : ℕ) → a < b → b < n → key a < key b)

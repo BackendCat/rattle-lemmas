@@ -16,7 +16,7 @@ written_next (a ∷ xs) (suc i) x small =
     ap (λ n. take n (set (a ∷ xs) (suc i) x)) next ∙ ap (λ tl. a ∷ tl) (written_next xs i x omega)
 
 -- Based on: BackendCat/git-verify-range d882841e416e660a31b930b150ddfc84c94ba53e sha1/lemmas/Writes.antt (line 14, MIT)
--- Search: write extends known prefix | append item by updating buffer
+-- Search: write extends known prefix | extend prefix at in bounds index
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Writes.antt (line 20, MIT)
 pub write_extend : {A : Type 0} (list front : List A) (i : ℕ) (x : A)
     → i < length list → take i list ≡ front → take (i + 1) (set list i x) ≡ front ++ [ x ]
@@ -81,7 +81,7 @@ eight_written list i a b c d e f g h within =
     grind only (first, second, at_five, at_six, at_seven, at_eight, append_assoc)
 
 -- Based on: BackendCat/git-verify-range d882841e416e660a31b930b150ddfc84c94ba53e sha1/lemmas/Writes.antt (line 55, MIT)
--- Search: replace middle of buffer | prefix after block overwrite
+-- Search: prefix after splicing bytes | prefix after block overwrite
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Writes.antt (line 81, MIT)
 pub placed : {A : Type 0} (front back bytes : List A) (count : ℕ)
     → length front + length bytes ≡ count

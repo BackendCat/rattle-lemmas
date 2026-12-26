@@ -27,7 +27,7 @@ same_place x y i j width left inside same =
     ]
 
 -- Based on: BackendCat/raisedot b4da91d110a39659f8328effd9578244abc9f1bc proofs/Rows.antt (line 26, MIT)
--- Search: row major index in bounds | grid fits flat array
+-- Search: row major index in bounds | row major offset below area
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Grid.antt (line 30, MIT)
 pub in_list : (x y width height : ℕ) → x < width → y < height → y * width + x < width * height
 in_list x y width height left above =

@@ -15,8 +15,8 @@
   "kind": "rattle-lemmas",
   "family": "adapted.12c6c274cf46f97495585fe308d3cb9745eaaee59dd5e134d9a377ae2a7ad9ae",
   "phrases": [
-    "sorted keys unique",
-    "equal keys imply same index"
+    "strictly increasing keys are unique",
+    "equal keys in strictly sorted range"
   ],
   "publicRoute": {
     "module": "rattle_lemmas.Sorted",

@@ -3,7 +3,7 @@
   "name": "delete_source",
   "area": "Maps",
   "module": "rattle_lemmas.Maps",
-  "line": 74,
+  "line": 66,
   "statement": "{A : Type 0} (q k : ℕ) (old : Option A) (v : A) → cond (eqb q k) none old ≡ some v → (q ≢ k) × (old ≡ some v)",
   "names": [
     "std.Option.Option",

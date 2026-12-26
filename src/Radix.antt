@@ -19,7 +19,7 @@ from rattle_lemmas.Frames use pushed_apart
 from rattle_lemmas.List use take_at_suc
 
 -- Based on: BackendCat/ratchet e320c70d620b98b5526a4dc93f07e94832b7fdd8 curve/laws/lemmas/Ring.antt (line 210, MIT)
--- Search: modular subtraction without underflow | replace subtraction by addition modulo
+-- Search: subtract reduced operand after adding modulus | replace subtraction by addition modulo
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Radix.antt (line 23, MIT)
 pub sub_mod : (m A B : ℕ) → 0 < m → (A + m - B % m) % m ≡ (A + (m - 1) * B) % m
 sub_mod zero A B h = absurd (omega only (h))

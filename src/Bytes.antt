@@ -20,7 +20,7 @@ power_is_positive zero = omega
 power_is_positive (suc count) = omega (power_is_positive count, pow-suc 256 count)
 
 -- Based on: BackendCat/vintage 430310ac8c111d1a1fd5c53bfc7520b9a3cf0c70 sealing/poly1305/lemmas/Reading.antt (line 115, MIT)
--- Search: truncate little endian | low bytes unchanged by modulus
+-- Search: truncate little endian | low bytes unchanged by width modulus
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Bytes.antt (line 24, MIT)
 pub low_bytes : (count n : ℕ) → little_endian count (n % 256 ^ count) ≡ little_endian count n
 low_bytes zero n = refl
@@ -43,7 +43,7 @@ low_bytes (suc count) n =
     λ i. first i ∷ (ap (little_endian count) next ∙ low_bytes count (n / 256)) i
 
 -- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 container/specs/Lemmas/Prefixes.antt (line 16, MIT)
--- Search: little endian injective | equal encodings imply same number
+-- Search: little endian injective | equal encodings of bounded numbers
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Bytes.antt (line 46, MIT)
 pub one-number : (width a b : ℕ)
     → a < 256 ^ width → b < 256 ^ width → little_endian width a ≡ little_endian width b → a ≡ b

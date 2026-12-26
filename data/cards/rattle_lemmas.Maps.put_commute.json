@@ -3,7 +3,7 @@
   "name": "put_commute",
   "area": "Maps",
   "module": "rattle_lemmas.Maps",
-  "line": 37,
+  "line": 29,
   "statement": "{A : Type 0} (q i j : ℕ) (x y old : Option A) → i ≢ j → cond (eqb q i) x (cond (eqb q j) y old) ≡ cond (eqb q j) y (cond (eqb q i) x old)",
   "names": [
     "std.Option.Option",
