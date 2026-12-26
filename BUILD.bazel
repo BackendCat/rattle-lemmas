@@ -1,0 +1,5 @@
+# Rattle mounts these standalone modules under its own specs/Lemmas.
+exports_files([
+    "lemmas/Frames.antt",
+    "lemmas/SharedWrites.antt",
+])
