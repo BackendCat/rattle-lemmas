@@ -53,6 +53,17 @@ to `show` for project settings and sources. Run `antt check src` in your project
 [Use a Rattle crate](docs/USING.md#rattle-with-bazel) |
 [Read the JSON](docs/USING.md#results)
 
+### Search by phrase
+
+Try `npx -y rattle-lemmas find 'parse one item exactly'` or
+`npx -y rattle-lemmas find 'little endian injective'`. An exact phrase
+selects the lemma by name. Capital letters and repeated spaces do not
+matter. Explicit `--as` modes always take precedence.
+
+Browse the [phrases by module](docs/PHRASES.md). They are also in the
+`-- Search` comments beside the proofs. For other wording, paste your
+goal or try the names of the functions in it.
+
 ## For agents
 
 ```sh

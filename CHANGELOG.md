@@ -3,6 +3,16 @@
 Changes that users of the package can see. What a release may change is in
 [Compatibility](docs/USING.md#compatibility).
 
+## 0.2.0 -- Unreleased
+
+- Added 102 checked imports for byte conversions, arithmetic, lists, writes,
+  loops, tables, parser offsets, sorted keys and point updates to maps.
+- Added exact phrase lookup in automatic mode for those imports. See
+  [the list of phrases](docs/PHRASES.md).
+- Added source notes and pinned evidence under `adapted.*`. The search
+  index still distinguishes checked imports from source links.
+- Exported Frames and SharedWrites from the Git checkout for Bazel users.
+
 ## 0.1.1 -- 2026-12-23
 
 The first version for npm. 0.1.0 exists only as a tag on GitHub, so the changes
