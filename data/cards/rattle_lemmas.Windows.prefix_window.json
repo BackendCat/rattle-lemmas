@@ -3,7 +3,7 @@
   "name": "prefix_window",
   "area": "Windows",
   "module": "rattle_lemmas.Windows",
-  "line": 73,
+  "line": 74,
   "statement": "{A : Type 0} (xs ys : List A) (i n : ℕ) → take (i + n) xs ≡ take (i + n) ys → take n (drop i xs) ≡ take n (drop i ys)",
   "names": [
     "Prim.Native.Nat.+",

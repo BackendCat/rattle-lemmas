@@ -100,10 +100,10 @@ test('all adaptation phrases select their import, and explicit modes still win',
   const query = createQuery(cards);
   const adapted = registry.filter((card) => card.family.startsWith('adapted.'));
   assert.ok(adapted.length > 0);
-  const guide = readFileSync(join(ROOT, "docs/PHRASES.md"), "utf8");
+  const guide = readFileSync(join(ROOT, 'docs/PHRASES.md'), 'utf8');
   for (const card of adapted) {
     assert.ok(card.phrases?.length, card.id);
-    assert.ok(guide.includes(`| \`${card.name}\` | ${card.phrases.join(" | ")} |`), card.id);
+    assert.ok(guide.includes(`| \`${card.name}\` | ${card.phrases.join(' | ')} |`), card.id);
     for (const phrase of card.phrases) {
       assert.equal(query(plan(phrase.toUpperCase().replaceAll(' ', '   ')))[0].id, card.id);
       assert.equal(plan(phrase, QueryMode.USES).mode, QueryMode.USES);

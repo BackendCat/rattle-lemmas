@@ -3,7 +3,7 @@
   "name": "set_behind",
   "area": "Windows",
   "module": "rattle_lemmas.Windows",
-  "line": 15,
+  "line": 16,
   "statement": "{A : Type 0} (front back : List A) (x : A) → set (front ++ back) (length front) x ≡ front ++ set back 0 x",
   "names": [
     "std.List.++",

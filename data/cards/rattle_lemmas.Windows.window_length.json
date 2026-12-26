@@ -3,7 +3,7 @@
   "name": "window_length",
   "area": "Windows",
   "module": "rattle_lemmas.Windows",
-  "line": 22,
+  "line": 23,
   "statement": "{A : Type 0} (xs : List A) (i n : ℕ) → i + n ≤ length xs → length (take n (drop i xs)) ≡ n",
   "names": [
     "Prim.Native.Nat.+",

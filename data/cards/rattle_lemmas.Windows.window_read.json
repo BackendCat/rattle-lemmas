@@ -3,7 +3,7 @@
   "name": "window_read",
   "area": "Windows",
   "module": "rattle_lemmas.Windows",
-  "line": 29,
+  "line": 30,
   "statement": "{A : Type 0} (xs : List A) (i n j : ℕ) (d : A) → j < n → get_or (take n (drop i xs)) j d ≡ get_or xs (i + j) d",
   "names": [
     "Prim.Native.Nat.+",

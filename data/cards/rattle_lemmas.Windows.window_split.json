@@ -3,7 +3,7 @@
   "name": "window_split",
   "area": "Windows",
   "module": "rattle_lemmas.Windows",
-  "line": 46,
+  "line": 47,
   "statement": "{A : Type 0} (xs : List A) (i n : ℕ) → xs ≡ take i xs ++ (take n (drop i xs) ++ drop (i + n) xs)",
   "names": [
     "Prim.Native.Nat.+",

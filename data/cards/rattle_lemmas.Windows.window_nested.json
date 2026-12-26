@@ -3,7 +3,7 @@
   "name": "window_nested",
   "area": "Windows",
   "module": "rattle_lemmas.Windows",
-  "line": 36,
+  "line": 37,
   "statement": "{A : Type 0} (xs : List A) (i n j k : ℕ) → j + k ≤ n → take k (drop j (take n (drop i xs))) ≡ take k (drop (i + j) xs)",
   "names": [
     "Prim.Native.Nat.+",

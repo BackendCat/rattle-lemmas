@@ -3,7 +3,7 @@
   "name": "write_before",
   "area": "Windows",
   "module": "rattle_lemmas.Windows",
-  "line": 56,
+  "line": 57,
   "statement": "{A : Type 0} (xs : List A) (i n j : ℕ) (x : A) → j < i → take n (drop i (set xs j x)) ≡ take n (drop i xs)",
   "names": [
     "Prim.Native.Nat.<",
