@@ -86,8 +86,12 @@ function displayType(text: string): string {
     const start = note.index + original.length;
     let depth = 1;
     for (let i = start; i < text.length; i++) {
-      if (text[i] === '(') depth++;
-      if (text[i] === ')') depth--;
+      if (text[i] === '(') {
+        depth++;
+      }
+      if (text[i] === ')') {
+        depth--;
+      }
       if (depth === 0) return text.slice(start, i);
     }
   }
