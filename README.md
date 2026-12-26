@@ -10,7 +10,7 @@
 Find Rattle lemmas that are already proved. Search by goal or name and get
 the import or proof to paste. The CLI and MCP server search the same local index.
 
-4,162 lemmas to import from Rattle, 155 in this library and 216 checked example proofs.
+4,162 lemmas to import from Rattle, 152 in this library and 216 checked example proofs.
 
 ## Try a search
 
@@ -45,6 +45,12 @@ npx -y rattle-lemmas find drop_take_swap
 npx -y rattle-lemmas find length reverse
 npx -y rattle-lemmas show rattle_lemmas.Slice.drop_take_swap
 ```
+
+To search from `antt check --goals src`, copy one message from the goal
+header through the line with the turnstile. Pass the whole block to `find`
+as one quoted argument. Keep the hypotheses. A successful search means
+there are candidates. If none fits, try two names from the goal, such as
+`length take`.
 
 Compare the premises and definitions with your goal. For an import, pass the id
 to `show` for project settings and sources. Run `antt check src` in your project.
@@ -82,23 +88,23 @@ and [skill](skill/SKILL.md).
 
 [Report a missing lemma or a wrong result](https://github.com/BackendCat/rattle-lemmas/issues/new/choose).
 
-[Architecture](docs/architecture/overview.md) |
-[Maintenance and releases](docs/MAINTAINING.md) |
-[Search evaluation](docs/MAINTAINING.md#evaluation) |
+[Architecture](https://github.com/BackendCat/rattle-lemmas/blob/HEAD/docs/architecture/overview.md) |
+[Maintenance and releases](https://github.com/BackendCat/rattle-lemmas/blob/HEAD/docs/MAINTAINING.md) |
+[Search evaluation](https://github.com/BackendCat/rattle-lemmas/blob/HEAD/docs/MAINTAINING.md#evaluation) |
 [Compatibility](docs/USING.md#compatibility)
 
 ## Repository layout
 
-- [cli/](cli/README.md) is the program: the command, the MCP server and the search.
+- [cli/](https://github.com/BackendCat/rattle-lemmas/blob/HEAD/cli/README.md) is the program: the command, the MCP server and the search.
 - [src/](src/Lib.antt) is the lemma library, in AnTT.
-- [data/](data/README.md) holds the reviewed records and the generated index
+- [data/](https://github.com/BackendCat/rattle-lemmas/blob/HEAD/data/README.md) holds the reviewed records and the generated index
   that search reads.
-- [scripts/](scripts/README.md) builds and checks all of this. It is not in the package.
-- [docs/](docs/USING.md) has the user guide, the [design](docs/DESIGN.md) and the
-  [maintenance guide](docs/MAINTAINING.md).
+- [scripts/](https://github.com/BackendCat/rattle-lemmas/blob/HEAD/scripts/README.md) builds and checks all of this. It is not in the package.
+- [docs/](docs/USING.md) has the user guide, the [design](https://github.com/BackendCat/rattle-lemmas/blob/HEAD/docs/DESIGN.md) and the
+  [maintenance guide](https://github.com/BackendCat/rattle-lemmas/blob/HEAD/docs/MAINTAINING.md).
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md) to change something.
-[CHANGELOG.md](CHANGELOG.md) lists what changed for users.
+Start with [CONTRIBUTING.md](https://github.com/BackendCat/rattle-lemmas/blob/HEAD/CONTRIBUTING.md) to change something.
+[CHANGELOG.md](https://github.com/BackendCat/rattle-lemmas/blob/HEAD/CHANGELOG.md) lists what changed for users.
 
 ## Licence and provenance
 
@@ -109,9 +115,11 @@ module headers and author lines. See [NOTICE](NOTICE) and the
 [MIT notices](docs/MIT-notices.txt).
 When a source does not permit copying, the index links to it.
 
-## How this was built
+## Related tools
 
-Designed and written by Claude Opus 5.5 and GPT-6.3 Astra, directed by
-[@BackendCat](https://github.com/BackendCat). The idea came from
-[Rattle Index](https://safdafang.github.io/rattle-index/), a catalogue of Rattle
-and AnTT projects: it lists the projects, this lists the lemmas.
+[Rattle Index](https://safdafang.github.io/rattle-index/) lists projects
+and inspired this catalogue. [AnTT-lemma-search](https://github.com/ozayyyy/AnTT-lemma-search)
+searches local sources. [rattle-doc](https://github.com/by77er/rattle-doc)
+documents functions. Here you search a fixed index of proof statements.
+
+AI agents (Claude and Codex) wrote the code, the proofs and the texts. [docs/guarantees.md](docs/guarantees.md) says what is proved, what is tested and what is trusted.

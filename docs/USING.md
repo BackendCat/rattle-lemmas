@@ -43,6 +43,9 @@ which one it chose. `--as` overrides the choice.
 - Quote a goal, so that the shell leaves its operators alone.
 - A query can have 4096 characters and 64 nested brackets.
 
+An exact [search phrase](PHRASES.md) counts as a name in automatic mode.
+Use `--as uses` to search for its words as definitions instead.
+
 ### If nothing fits
 
 - On a miss, `message` says why. A command that it suggests searches only your
@@ -230,7 +233,7 @@ Three ways to use a lemma in a project that `antt` checks:
 | Lemma | Way |
 | --- | --- |
 | A public Rattle import or a tactic | The project and steps that `show` prints |
-| `Slice`, `Elem`, `Lookup` or `Powers` of this library | [Copy one module](#copy-one-module) |
+| `Slice`, `Elem`, `Lookup`, `Powers`, `Cursor`, `Frames`, `Grid`, `Maps`, `Sorted` or `Writes` | [Copy one module](#copy-one-module) |
 | Any other module of this library | [Use the package](#use-the-package) |
 
 ### Copy one module
@@ -246,9 +249,9 @@ from app.Slice use drop_take_swap
 
 Run `antt check src`.
 
-The same approach works for `Elem`, `Lookup` and `Powers`. These modules need no
-package mount or setup. For `Bits`, `Endian`, `List` and `Nat` use the
-full library with its bundled core definitions.
+The same approach works for `Elem`, `Lookup`, `Powers`, `Cursor`, `Frames`,
+`Grid`, `Maps`, `Sorted` and `Writes`. For the other modules use the full
+library with its bundled core definitions.
 
 Keep the credits, [notice](../NOTICE), [Apache licence](Apache-2.0.txt) and
 applicable [MIT notices](MIT-notices.txt).

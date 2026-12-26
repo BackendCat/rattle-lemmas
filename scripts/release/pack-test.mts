@@ -117,6 +117,7 @@ function checkShippedFiles() {
     'docs/Apache-2.0.txt',
     'docs/USING.md',
     'docs/PHRASES.md',
+    'docs/guarantees.md',
     'docs/MIT-notices.txt',
     'LICENSE',
     'NOTICE',

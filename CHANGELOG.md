@@ -3,12 +3,15 @@
 Changes that users of the package can see. What a release may change is in
 [Compatibility](docs/USING.md#compatibility).
 
-## 0.2.0 -- Unreleased
+## 0.2.0 -- 2026-12-26
 
-- Added 103 checked imports for byte conversions, arithmetic, lists, writes,
+- Added 100 checked imports for byte conversions, arithmetic, lists, writes,
   loops, tables, parser offsets, sorted keys and point updates to maps.
 - Added exact phrase lookup in automatic mode for those imports. See
-  [the list of phrases](docs/PHRASES.md).
+  [the list of phrases](docs/PHRASES.md). An exact match now reads as a
+  name. Use `--as uses` for the old search by definitions.
+- Kept the 0.1.1 imports and module paths. Results and ranks can change.
+- Kept function types together when reading a pasted hypothesis.
 - Read the original goal when AnTT displays both it and its computed form.
 - Point out a pasted zero-width space (U+200B) on standard error after
   a failed text search. This leaves JSON and exit codes unchanged.
