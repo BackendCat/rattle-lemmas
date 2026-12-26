@@ -14,17 +14,16 @@ the import or proof to paste. The CLI and MCP server search the same local index
 
 ## Try a search
 
-With Node 22 or newer, run
+Your proof is stuck on a goal. Ask for it as you would write it, with Node 22 or newer:
 
+<!-- script -->
 ```sh
 npx -y rattle-lemmas find '(a b : Bool) -> a && b = true -> b = true'
-npx -y rattle-lemmas find drop_take_swap
-npx -y rattle-lemmas find length reverse
-npx -y rattle-lemmas show rattle_lemmas.Slice.drop_take_swap
 ```
 
-The first command answers with a proof to paste, the first of five results:
+The first of five results is a proof to paste:
 
+<!-- output -->
 ```text
 Read as a goal. 5 results.
 
@@ -35,6 +34,16 @@ from std.Path use ◌≡◌
 
 and-right : (a b : Bool) → a && b ≡ true → b ≡ true
 and-right a b hyp2 = grind
+
+...
+```
+
+You can also search by a name, by words, or look at one lemma:
+
+```sh
+npx -y rattle-lemmas find drop_take_swap
+npx -y rattle-lemmas find length reverse
+npx -y rattle-lemmas show rattle_lemmas.Slice.drop_take_swap
 ```
 
 Compare the premises and definitions with your goal. For an import, pass the id

@@ -268,6 +268,9 @@ function sourceLink(card: Lemma | Answer): string {
 
   const witness = isFamily(card) ? (card.witness ?? 0) : 0;
   const source = isUpstream(card) ? upstreamSource(card) : card.sources[witness];
+  if (source.repo === 'liubf21/rattle-lz4' || source.repo === 'liubf21/rattle-bpe') {
+    return `${code(card.name)} (${source.repo}, no longer public)`;
+  }
   const path = source.path.split('/').map(encodeURIComponent).join('/');
   const url = `https://github.com/${source.repo}/blob/${source.commit}/${path}`;
   return `[${code(card.name)}](${url}#L${source.line})`;
