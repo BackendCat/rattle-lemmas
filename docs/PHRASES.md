@@ -152,6 +152,7 @@ Use either phrase with `find`. The import is shown in the result.
 | `write_after` | slice unaffected by later write | store after range |
 | `prefix_window` | equal prefixes imply equal slice | window determined by prefix |
 | `append_after` | extend buffer without changing slice | append outside window |
+| `split_equal` | cancel equal length prefixes | split equal appends with native length |
 
 ## Writes
 

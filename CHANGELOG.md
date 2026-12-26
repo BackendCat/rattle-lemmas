@@ -5,7 +5,7 @@ Changes that users of the package can see. What a release may change is in
 
 ## 0.2.0 -- Unreleased
 
-- Added 102 checked imports for byte conversions, arithmetic, lists, writes,
+- Added 103 checked imports for byte conversions, arithmetic, lists, writes,
   loops, tables, parser offsets, sorted keys and point updates to maps.
 - Added exact phrase lookup in automatic mode for those imports. See
   [the list of phrases](docs/PHRASES.md).

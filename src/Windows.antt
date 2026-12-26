@@ -88,6 +88,7 @@ append_after xs ys i n fits = prefix_window (xs ++ ys) xs i n (take-append_of_le
 -- The lengths here are native Nat, unlike the argument of std.List.append_inj.
 -- Based on: BackendCat/vintage 430310ac8c111d1a1fd5c53bfc7520b9a3cf0c70 payload/lemmas/Pieces.antt (line 71, MIT)
 -- Search: cancel equal length prefixes | split equal appends with native length
+-- Author: BackendCat/rattle-lemmas aa478f34098a56cb6d490cfe159d3399f239f87f src/Windows.antt (line 91, MIT)
 pub split_equal : {A : Type 0} (a b c d : List A) → length a ≡ length c → a ++ b ≡ c ++ d → (a ≡ c) × (b ≡ d)
 split_equal a b c d size eq =
     let left = cut-front (a ++ b) a b (length a) refl refl in
