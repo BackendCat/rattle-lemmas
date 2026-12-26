@@ -10,6 +10,8 @@ Changes that users of the package can see. What a release may change is in
 - Added exact phrase lookup in automatic mode for those imports. See
   [the list of phrases](docs/PHRASES.md).
 - Read the original goal when AnTT displays both it and its computed form.
+- Point out a pasted zero-width space (U+200B) on standard error after
+  a failed text search. This leaves JSON and exit codes unchanged.
 - Added source notes and pinned evidence under `adapted.*`. The search
   index still distinguishes checked imports from source links.
 - Exported Frames and SharedWrites from the Git checkout for Bazel users.
