@@ -141,7 +141,9 @@ function readHypothesis(line: string, later: string): Hypothesis {
     names.split(/\s+/).some((name) => laterWords.has(name)) ||
     /^(?:Type|Level|Bool|Nat|List|ℕ)(?:\s|$)/.test(type);
   const binder = `(${line})`;
-  return { premise: isVariable ? binder : type, binder, isVariable };
+  // An arrow inside a hypothesis belongs to its type, not to the outer goal.
+  const premise = type.includes(ARROW) || type.includes('->') ? `(${type})` : type;
+  return { premise: isVariable ? binder : premise, binder, isVariable };
 }
 
 function readConclusion(text: string): string {

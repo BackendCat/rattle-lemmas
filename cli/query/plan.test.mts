@@ -218,3 +218,17 @@ test('AnTT computation notes are separate from hypotheses and goals', () => {
   const computed = context.replace('⊢ ', '⊢ expanded goal\n  (computed from: ');
   assert.deepEqual(plan(`${computed})  (\`xs\` computes no further: variable)`), expected);
 });
+
+test('a function hypothesis stays a single premise in a pasted goal', () => {
+  const goal = [
+    'A : Type 0',
+    'B : Type 0',
+    'p : A → B',
+    'q : A → B',
+    'every : (x : A) → p x ≡ q x',
+    '⊢ p ≡ q',
+  ].join('\n');
+  for (const input of [goal, goal.replaceAll('→', '->')]) {
+    assert.equal(search(plan(input)).results[0]?.id, 'std.Path.fun_ext');
+  }
+});
