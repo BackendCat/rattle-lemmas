@@ -53,6 +53,8 @@ to `show` for project settings and sources. Run `antt check src` in your project
 [Use a Rattle crate](docs/USING.md#rattle-with-bazel) |
 [Read the JSON](docs/USING.md#results)
 
+If a pasted search finds nothing, check standard error. `find` points out a zero-width space (U+200B) in the query. It leaves the query as typed. The hint is off with `--json`.
+
 ## For agents
 
 ```sh

@@ -3,6 +3,10 @@
 Changes that users of the package can see. What a release may change is in
 [Compatibility](docs/USING.md#compatibility).
 
+## 0.1.2 -- 2026-12-26
+
+When a text search has no results, `find` reports a pasted zero-width space on standard error. Search, JSON and exit codes stay the same.
+
 ## 0.1.1 -- 2026-12-23
 
 The first version for npm. 0.1.0 exists only as a tag on GitHub, so the changes
