@@ -80,7 +80,7 @@ Add `--json` to `find` or `show`. Output is the same in a pipe and a terminal.
 | 0 | Success |
 | 1 | `find` found nothing |
 | 2 | Wrong input, which includes an unknown id for `show` |
-| 3 | The command could not run |
+| 3 | The command could not run or could not write its output |
 
 `--help` lists the commands, and `--version` prints the package version and the
 Rattle revision.

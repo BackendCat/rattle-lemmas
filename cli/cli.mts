@@ -10,6 +10,8 @@ const OLDEST_NODE = 22;
 /** `ExitCode.CANNOT_RUN` of `commands/options.mts`, which must not be loaded yet. */
 const CANNOT_RUN = 3;
 
+process.stdout.on('error', (error) => fail(`Cannot write output. ${error.message}`));
+
 if (Number(process.versions.node.split('.')[0]) < OLDEST_NODE) {
   fail(`rattle-lemmas needs Node ${OLDEST_NODE} or newer. This is ${process.versions.node}.`);
 } else {

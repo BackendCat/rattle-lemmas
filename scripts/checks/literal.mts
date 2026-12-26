@@ -261,7 +261,7 @@ async function follow(
 async function followGuide(cwd: string, run: Run, shown: string) {
   const steps = capture(
     shown,
-    /\n\n((?:npm install .*?\n)?git init .+?(?:\nnpx .+)?)\nMerge into /,
+    /\n\n((?:npm install .*?\n)?mkdir rattle && git init .+?(?:\nnpx .+)?)\nMerge into /,
     1,
   );
   for (const command of steps.split('\n')) {
@@ -273,7 +273,7 @@ async function followGuide(cwd: string, run: Run, shown: string) {
   const [, settingsPath, settings] = merge;
   const files = [
     ...shown.matchAll(
-      /^(?:Save|Or save) as (\S+) in project (\S+)\n([\s\S]*?)\n\n(?=Needs |Or save |npm |git )/gm,
+      /^(?:Save|Or save) as (\S+) in project (\S+)\n([\s\S]*?)\n\n(?=Needs |Or save |npm |mkdir )/gm,
     ),
   ];
   assert.ok(files.length, shown);

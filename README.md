@@ -61,7 +61,7 @@ names from the goal, such as `length take`.
 
 The installed version determines the results. For repeatable searches,
 [install the package](docs/USING.md#use-the-package) and keep the lockfile.
-Use a fresh directory for the checkout commands from `show`. They can
+Use a fresh directory for the checkout commands from `show`. Version 0.2.0 can
 switch an existing `rattle` checkout to a different commit.
 If you save output, check the file before using it. Version 0.2.0 can
 exit successfully even when the disk is full.
