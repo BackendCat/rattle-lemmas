@@ -9,7 +9,7 @@ from native.List use drop, drop_of_length-le, drop-take, drop_left, get_elem?, g
     get_or-append, get_or-drop, length, length-append, length-drop, take, take-append_of_le,
     take-length, take_left
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 encoding/lemmas/Groups.antt (line 245, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a encoding/lemmas/Groups.antt (line 245, MIT)
 -- Search: singleton from read | parse one item exactly
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Frames.antt (line 14, MIT)
 pub just_one : {A : Type 0} (rest : List A) (a : A) → length rest ≡ 1 → get_elem? rest 0 ≡ some a → rest ≡ [ a ]
@@ -17,7 +17,7 @@ just_one [] a one is_a = absurd cc
 just_one [ x ] a one is_a = cc
 just_one (x ∷ y ∷ rest) a one is_a = absurd (grind only one)
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 encoding/lemmas/Groups.antt (line 235, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a encoding/lemmas/Groups.antt (line 235, MIT)
 -- Search: pair from reads | parse two items exactly
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Frames.antt (line 21, MIT)
 pub just_two : {A : Type 0} (rest : List A) (a b : A)
@@ -30,7 +30,7 @@ just_two [ x ] a b two is_a is_b = absurd cc
 just_two [ x, y ] a b two is_a is_b = cc
 just_two (x ∷ y ∷ z ∷ rest) a b two is_a is_b = absurd (grind only two)
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 encoding/lemmas/Groups.antt (line 225, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a encoding/lemmas/Groups.antt (line 225, MIT)
 -- Search: read three items | split three byte prefix
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Frames.antt (line 33, MIT)
 pub first_three : {A : Type 0} (rest : List A) (a b c : A)
@@ -43,7 +43,7 @@ first_three [ x ] a b c is_a is_b is_c = absurd cc
 first_three [ x, y ] a b c is_a is_b is_c = absurd cc
 first_three (x ∷ y ∷ z ∷ rest) a b c is_a is_b is_c = cc
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 encoding/lemmas/Groups.antt (line 207, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a encoding/lemmas/Groups.antt (line 207, MIT)
 -- Search: read four items | split four byte prefix
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Frames.antt (line 45, MIT)
 pub first_four : {A : Type 0} (rest : List A) (w x y z : A)
@@ -72,7 +72,7 @@ pushed_apart (a ∷ front) (b ∷ back) x y same =
     let head : a ≡ b = cc only same in
     (cc only (head, rest.0), rest.1)
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 proofs/Steps.antt (line 33, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a proofs/Steps.antt (line 31, MIT)
 -- Search: split around index | decompose successful lookup
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Frames.antt (line 72, MIT)
 pub around_one : {A : Type 0} (items : List A) (at : ℕ) (item : A)
@@ -81,7 +81,7 @@ around_one [] at item there = absurd (grind only there)
 around_one (first ∷ rest) zero item there = ap (λ it. it ∷ rest) (grind only there)
 around_one (first ∷ rest) (suc at) item there = ap (λ it. first ∷ it) (around_one rest at item there)
 
--- Based on: BackendCat/vintage 430310ac8c111d1a1fd5c53bfc7520b9a3cf0c70 lemmas/RoundTrip.antt (line 51, MIT)
+-- Based on: BackendCat/vintage 1c0fdc64e13ea1d134c9b2ef840867f2cb2fa9d8 lemmas/RoundTrip.antt (line 51, MIT)
 -- Search: read in prefix implies original | lift successful take lookup
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Frames.antt (line 80, MIT)
 pub front_only : {A : Type 0} (n : ℕ) (l : List A) (i : ℕ) (x : A) → get_elem? (take n l) i ≡ some x → get_elem? l i ≡ some x
@@ -90,7 +90,7 @@ front_only (suc n) [] i x found = found
 front_only (suc n) (y ∷ l) zero x found = found
 front_only (suc n) (y ∷ l) (suc i) x found = front_only n l i x found
 
--- Based on: BackendCat/vintage 430310ac8c111d1a1fd5c53bfc7520b9a3cf0c70 lemmas/Reading.antt (line 22, MIT)
+-- Based on: BackendCat/vintage 1c0fdc64e13ea1d134c9b2ef840867f2cb2fa9d8 lemmas/Reading.antt (line 22, MIT)
 -- Search: compare prefixes | shorter prefix of equal concatenations
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Frames.antt (line 88, MIT)
 pub front_of : {A : Type 0} (a b c d : List A) → a ++ b ≡ c ++ d → length c ≤ length a → (rest : List A) × (a ≡ c ++ rest)
@@ -143,7 +143,7 @@ cut-last all front back count is size =
       let whole = ap length is ∙ length-append front back in omega only (whole, size) in
     (ap₂ take place is ∙ take_left front back, ap₂ drop place is ∙ drop_left front back)
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 encoding/lemmas/Groups.antt (line 207, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a encoding/lemmas/Groups.antt (line 207, MIT)
 -- Search: parse first pair | split two byte prefix
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Frames.antt (line 136, MIT)
 pub first_two : {A : Type 0} (xs : List A) (x y : A)
@@ -152,7 +152,7 @@ first_two [] x y first second = absurd cc
 first_two [ a ] x y first second = absurd cc
 first_two (a ∷ b ∷ rest) x y first second = cc
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 encoding/lemmas/Groups.antt (line 207, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a encoding/lemmas/Groups.antt (line 207, MIT)
 -- Search: parse triple exactly | three element list from reads
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Frames.antt (line 144, MIT)
 pub just_three : {A : Type 0} (xs : List A) (x y z : A)
@@ -174,7 +174,7 @@ at_drop {A} (suc k) (suc i) [] le = nothing (suc i - suc k)
 at_drop (suc k) (suc i) (e ∷ rest) le =
     ap (λ n. get_elem? (drop k rest) n) omega ∙ at_drop k i rest (omega le)
 
--- Based on: BackendCat/layertrail 7f9ca82b8964e526597bdff4b120c32b75493e6d proofs/Stream.antt (line 20, MIT)
+-- Based on: BackendCat/layertrail c90103f520315cf46d482bc65ec0b597e1f1ba57 proofs/Stream.antt (line 20, MIT)
 -- Search: read within parsed field | lookup in known slice
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Frames.antt (line 164, MIT)
 pub read_field : {A : Type 0} (bytes h rest : List A) (at i : ℕ) (d : A) → drop at bytes ≡ h ++ rest → i < length h →

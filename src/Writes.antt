@@ -59,7 +59,7 @@ four_written list i a b c d within =
     let at_four : i + 3 + 1 ≡ i + 4 = omega in
     grind (front_step, second, third, fourth, at_two, at_three, at_four, append_assoc)
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 hashing/sha512/lemmas/Writes.antt (line 33, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a hashing/sha512/lemmas/Writes.antt (line 33, MIT)
 -- Search: write eight adjacent bytes | prefix after eight writes
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Writes.antt (line 61, MIT)
 pub eight_written : {A : Type 0} (list : List A) (i : ℕ) (a b c d e f g h : A)

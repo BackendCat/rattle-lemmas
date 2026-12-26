@@ -102,7 +102,7 @@ pub xor_of_one : (n a b : ℕ) → a / 2 ^ n ≡ 1 → b < 2 ^ n → bit_xor a b
 xor_of_one n a b one_a below =
     bit_xor-div-two-pow n a b ∙ ap₂ bit_xor one_a (quotient_of_below (2 ^ n) b below)
 
--- Based on: BackendCat/vintage 430310ac8c111d1a1fd5c53bfc7520b9a3cf0c70 hybrid/lemmas/Generated.antt (line 80, MIT)
+-- Based on: BackendCat/vintage 1c0fdc64e13ea1d134c9b2ef840867f2cb2fa9d8 hybrid/lemmas/Generated.antt (line 80, MIT)
 -- Search: split low bits | remainder modulo next power of two
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Radix.antt (line 100, MIT)
 pub mod-two-pow-suc : (a n : ℕ) → a % 2 + 2 * ((a / 2) % 2 ^ n) ≡ a % 2 ^ (suc n)
@@ -117,7 +117,7 @@ mod-two-pow-suc a n =
   let pw : 2 ^ (suc n) ≡ 2 * p = pow-suc 2 n ∙ grind in
   sym (rw (pw) (ap (λ v. v % (2 * p)) whole ∙ add-mul-mod_self_right _ _ _ ∙ mod-eq_of_lt small))
 
--- Based on: BackendCat/vintage 430310ac8c111d1a1fd5c53bfc7520b9a3cf0c70 hybrid/lemmas/Generated.antt (line 42, MIT)
+-- Based on: BackendCat/vintage 1c0fdc64e13ea1d134c9b2ef840867f2cb2fa9d8 hybrid/lemmas/Generated.antt (line 42, MIT)
 -- Search: low bit test | parity as boolean
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Radix.antt (line 114, MIT)
 pub bit0 : (a : ℕ) → not (eqb (a % 2) 0) ≡ test_bit a 0

@@ -7,7 +7,7 @@ from std.Path use ap, ap₂, refl, sym, ◌∙◌, ◌≡◌
 from native.List use drop, drop-drop, drop_left, drop_of_length-le, length, length-append, length-drop, take,
     take-append-drop, take_left
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 xml/proofs/Text.antt (line 24, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a xml/proofs/Text.antt (line 24, MIT)
 -- Search: nonempty prefix leaves shorter tail | tail shorter after delimiter
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Cursor.antt (line 12, MIT)
 pub shorter : {A : Type 0} (text rest front : List A) (first : A)
@@ -41,77 +41,77 @@ drop-too-few skip items item outside =
     let second : length items ≤ skip = omega only outside in
     drop_of_length-le (items ++ [ item ]) first ∙ sym (drop_of_length-le items second)
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 xml/proofs/Text.antt (line 24, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a xml/proofs/Text.antt (line 24, MIT)
 -- Search: drop shortens nonempty input | positive consumption shortens input
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Cursor.antt (line 43, MIT)
 pub progress : {A : Type 0} (xs : List A) (n : ℕ)
     → 0 < n → 0 < length xs → length (drop n xs) < length xs
 progress xs n moves nonempty = omega (length-drop n xs)
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 xml/proofs/Text.antt (line 24, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a xml/proofs/Text.antt (line 24, MIT)
 -- Search: parse remaining length | consumed plus remaining
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Cursor.antt (line 49, MIT)
 pub accounted : {A : Type 0} (xs : List A) (n : ℕ)
     → n ≤ length xs → n + length (drop n xs) ≡ length xs
 accounted xs n fits = omega (length-drop n xs)
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 xml/proofs/Text.antt (line 24, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a xml/proofs/Text.antt (line 24, MIT)
 -- Search: measure parser consumption | recover cursor from suffix length
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Cursor.antt (line 55, MIT)
 pub consumed : {A : Type 0} (xs before rest : List A) → xs ≡ before ++ rest
     → length xs - length rest ≡ length before
 consumed xs before rest same = omega (ap length same, length-append before rest)
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 xml/proofs/Text.antt (line 24, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a xml/proofs/Text.antt (line 24, MIT)
 -- Search: cursor from split | recover unparsed suffix
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Cursor.antt (line 61, MIT)
 pub remaining : {A : Type 0} (xs before rest : List A) → xs ≡ before ++ rest
     → drop (length xs - length rest) xs ≡ rest
 remaining xs before rest same = ap₂ drop (consumed xs before rest same) same ∙ drop_left before rest
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 xml/proofs/Text.antt (line 24, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a xml/proofs/Text.antt (line 24, MIT)
 -- Search: recover consumed prefix | take everything except remainder
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Cursor.antt (line 67, MIT)
 pub parsed : {A : Type 0} (xs before rest : List A) → xs ≡ before ++ rest
     → take (length xs - length rest) xs ≡ before
 parsed xs before rest same = ap₂ take (consumed xs before rest same) same ∙ take_left before rest
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 xml/proofs/Text.antt (line 24, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a xml/proofs/Text.antt (line 24, MIT)
 -- Search: compose parser steps | join two consumed prefixes
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Cursor.antt (line 73, MIT)
 pub sequence : {A : Type 0} (xs a ys b zs : List A)
     → xs ≡ a ++ ys → ys ≡ b ++ zs → xs ≡ (a ++ b) ++ zs
 sequence xs a ys b zs one two = one ∙ ap (λ tail. a ++ tail) two ∙ sym (append_assoc a b zs)
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 xml/proofs/Text.antt (line 24, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a xml/proofs/Text.antt (line 24, MIT)
 -- Search: parser suffix transitive | sequential cursor advance
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Cursor.antt (line 79, MIT)
 pub advance : {A : Type 0} (xs ys zs : List A) (i j : ℕ)
     → drop i xs ≡ ys → drop j ys ≡ zs → drop (i + j) xs ≡ zs
 advance xs ys zs i j one two = sym (drop-drop j i xs) ∙ ap (drop j) one ∙ two
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 xml/proofs/Text.antt (line 24, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a xml/proofs/Text.antt (line 24, MIT)
 -- Search: second field fits | bounds after parsing header
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Cursor.antt (line 85, MIT)
 pub fits_after : {A : Type 0} (xs : List A) (i n : ℕ)
     → i + n ≤ length xs → n ≤ length (drop i xs)
 fits_after xs i n fits = omega (length-drop i xs)
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 xml/proofs/Text.antt (line 24, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a xml/proofs/Text.antt (line 24, MIT)
 -- Search: combine parser bounds | total consumed within input
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Cursor.antt (line 91, MIT)
 pub total_fits : {A : Type 0} (xs : List A) (i n : ℕ)
     → i ≤ length xs → n ≤ length (drop i xs) → i + n ≤ length xs
 total_fits xs i n first second = omega (length-drop i xs)
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 xml/proofs/Text.antt (line 24, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a xml/proofs/Text.antt (line 24, MIT)
 -- Search: parse up to end | two drops reach or pass end
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Cursor.antt (line 97, MIT)
 pub exhausted : {A : Type 0} (xs : List A) (i j : ℕ)
     → length xs ≤ i + j → drop j (drop i xs) ≡ []
 exhausted xs i j done = drop-drop j i xs ∙ drop_of_length-le xs done
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 xml/proofs/Text.antt (line 24, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a xml/proofs/Text.antt (line 24, MIT)
 -- Search: unique in bounds parser offset | equal suffixes determine bounded offsets
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Cursor.antt (line 103, MIT)
 pub unique_offset : {A : Type 0} (xs : List A) (i j : ℕ)

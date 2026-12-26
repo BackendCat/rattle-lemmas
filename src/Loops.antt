@@ -10,7 +10,7 @@ from std.List use map, zip_with
 from rattle_lemmas.List use get_or-of-get_elem?
 from rattle_lemmas.Writes use write_extend
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 sealing/chacha20/lemmas/Steps.antt (line 66, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a sealing/chacha20/lemmas/Steps.antt (line 66, MIT)
 -- Search: advance zipped prefix | zip two buffers one step
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Loops.antt (line 15, MIT)
 pub zip-next : {A : Type 0} (f : A → A → A) (left right : List A) (i : ℕ) (d : A)
@@ -27,7 +27,7 @@ zip-next f (x ∷ left) (y ∷ right) (suc i) d in_left in_right =
     ap (λ n. zip_with f (take n (x ∷ left)) (take n (y ∷ right))) next
     ∙ ap (λ rest. f x y ∷ rest) (zip-next f left right i d omega omega)
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 sealing/aes/lemmas/Filled.antt (line 31, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a sealing/aes/lemmas/Filled.antt (line 31, MIT)
 -- Search: read zipped list | lookup pairwise result
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Loops.antt (line 31, MIT)
 pub get_or-zip : {A : Type 0} (f : A → A → A) (left right : List A) (i : ℕ) (d : A)
@@ -52,7 +52,7 @@ map-next f (x ∷ items) (suc i) d within =
     let next : suc i + 1 ≡ suc (i + 1) = omega in
     ap (λ n. map f (take n (x ∷ items))) next ∙ ap (λ rest. f x ∷ rest) (map-next f items i d omega)
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 sealing/chacha20/lemmas/Steps.antt (line 91, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a sealing/chacha20/lemmas/Steps.antt (line 91, MIT)
 -- Search: zip fill loop invariant | write next pairwise result
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Loops.antt (line 54, MIT)
 pub zip-fill : {A : Type 0} (f : A → A → A) (left right filled : List A) (i : ℕ) (x y : A)
@@ -77,7 +77,7 @@ at_drop l zero = refl
 at_drop [] (suc i) = refl
 at_drop (x ∷ xs) (suc i) = at_drop xs i
 
--- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 sealing/chacha20/lemmas/Steps.antt (line 109, MIT)
+-- Based on: BackendCat/kdbx fd68bdcd53d3a43f98305ac458f887229782e09a sealing/chacha20/lemmas/Steps.antt (line 109, MIT)
 -- Search: in place zip invariant | update prefix preserve tail
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Loops.antt (line 78, MIT)
 pub zip-update : {A : Type 0} (f : A → A → A) (start other items : List A) (i : ℕ) (x y : A)

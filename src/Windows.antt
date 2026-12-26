@@ -10,7 +10,7 @@ from rattle_lemmas.Cursor use fits_after
 from rattle_lemmas.Frames use cut-front
 from rattle_lemmas.List use take-take_of_le
 
--- Based on: BackendCat/vintage 430310ac8c111d1a1fd5c53bfc7520b9a3cf0c70 sealing/poly1305/lemmas/Reading.antt (line 49, MIT)
+-- Based on: BackendCat/vintage 1c0fdc64e13ea1d134c9b2ef840867f2cb2fa9d8 sealing/poly1305/lemmas/Reading.antt (line 49, MIT)
 -- Search: write at start of suffix | update at join
 -- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Windows.antt (line 14, MIT)
 pub set_behind : {A : Type 0} (front back : List A) (x : A) → set (front ++ back) (length front) x ≡ front ++ set back 0 x
@@ -86,7 +86,7 @@ pub append_after : {A : Type 0} (xs ys : List A) (i n : ℕ)
 append_after xs ys i n fits = prefix_window (xs ++ ys) xs i n (take-append_of_le (i + n) xs ys fits)
 
 -- The lengths here are native Nat, unlike the argument of std.List.append_inj.
--- Based on: BackendCat/vintage 430310ac8c111d1a1fd5c53bfc7520b9a3cf0c70 payload/lemmas/Pieces.antt (line 71, MIT)
+-- Based on: BackendCat/vintage 1c0fdc64e13ea1d134c9b2ef840867f2cb2fa9d8 payload/lemmas/Pieces.antt (line 71, MIT)
 -- Search: split equal joins at equal lengths | split equal appends with native length
 -- Author: BackendCat/rattle-lemmas aa478f34098a56cb6d490cfe159d3399f239f87f src/Windows.antt (line 91, MIT)
 pub split_equal : {A : Type 0} (a b c d : List A) → length a ≡ length c → a ++ b ≡ c ++ d → (a ≡ c) × (b ≡ d)
