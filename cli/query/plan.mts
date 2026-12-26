@@ -8,6 +8,7 @@ import {
   type Application,
   applicationsOf,
   isAnswer,
+  Kind,
   type Lemma,
   qualifiedName,
 } from '../catalog/card.mts';
@@ -47,7 +48,7 @@ export function createPlanner(cards: readonly Lemma[], exported: readonly string
 
   const phrases = new Map<string, string>();
   for (const card of cards) {
-    if (!('phrases' in card)) continue;
+    if (card.kind !== Kind.RATTLE_LEMMAS) continue;
     for (const phrase of card.phrases ?? []) {
       const key = phraseKey(phrase);
       if (!key.includes(' ') || phrases.has(key)) {

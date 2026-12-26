@@ -111,6 +111,11 @@ test('all adaptation phrases select their import, and explicit modes still win',
   }
   const [first, second] = adapted;
   const phrases = first.phrases;
+  const source = cards.find(isUpstream);
+  assert.ok(source);
+  const foreign = { ...source, phrases };
+  assert.doesNotThrow(() => createPlanner([first, foreign]));
+  assert.throws(() => createPlanner([{ ...first, phrases: [' '] }]), /Invalid/);
   assert.throws(() => createPlanner([first, { ...second, phrases }]), /duplicate search phrase/);
 });
 
