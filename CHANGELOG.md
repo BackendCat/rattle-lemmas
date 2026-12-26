@@ -3,6 +3,13 @@
 Changes that users of the package can see. What a release may change is in
 [Compatibility](docs/USING.md#compatibility).
 
+## 0.2.1 -- 2026-12-26
+
+- A command that cannot write its output now says so and ends with status 3.
+  0.2.0 could end with 0 and leave an empty or cut file.
+- The checkout lines that `show` prints stop if `rattle` already exists.
+  Those of 0.2.0 could switch a checkout of your own to another commit.
+
 ## 0.2.0 -- 2026-12-26
 
 - Added 100 checked imports for byte conversions, arithmetic, lists, writes,

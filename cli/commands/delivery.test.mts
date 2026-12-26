@@ -25,6 +25,15 @@ test('a full output device fails the command', { skip: !existsSync('/dev/full') 
   assert.match(run.stderr, /ENOSPC/);
 });
 
+test('a reader that closes the pipe early is no error', () => {
+  const script = `"$1" --import tsx cli/cli.mts show --json rattle_lemmas.Slice.drop_take_swap; echo "status $?" >&2`;
+  const run = spawnSync('sh', ['-c', `{ ${script}; } | true`, 'sh', process.execPath], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  });
+  assert.equal(run.stderr, 'status 0\n');
+});
+
 test('the printed checkout stops before git can change an existing directory', (t) => {
   const cwd = tempDir(t, 'existing-');
   mkdirSync(join(cwd, 'rattle'));

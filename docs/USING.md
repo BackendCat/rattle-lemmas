@@ -265,7 +265,7 @@ If you already have a clean checkout at the revision in [UPSTREAM](../UPSTREAM),
 skip the middle line and pass its path to `setup`. Stop on any error.
 
 ```sh
-npm install rattle-lemmas@0.2.0
+npm install rattle-lemmas@0.2.1
 mkdir rattle && git init -q rattle && git -C rattle fetch --depth 1 --no-tags https://github.com/anthropics/rattle.git "$(node -p "require('node:fs').readFileSync(require.resolve('rattle-lemmas/package.json').replace(/package.json$/, 'UPSTREAM'), 'utf8').trim()")" && git -C rattle checkout -q FETCH_HEAD
 npx rattle-lemmas setup rattle
 ```
