@@ -31,6 +31,11 @@ The [list](PHRASES.md) gives the conditions for the new imports. Use
 
 ## What we rely on
 
+The bundled library checks without holes or axioms. The index also
+describes other projects. Upstream `reals_classical` allows excluded
+middle and choice, and `solver_examples` allows excluded middle. Read
+`project` in `show --json` before using a result from another project.
+
 - The [pinned Rattle revision](../UPSTREAM) supplies AnTT, its kernel,
   native arithmetic and the standard library. A bug there can invalidate
   a result. A different revision can change a name or a definition.

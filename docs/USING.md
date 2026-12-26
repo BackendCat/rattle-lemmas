@@ -148,7 +148,9 @@ the type of that import.
 
 ### What `show` adds
 
-Pass the exact id to `show`.
+Pass the exact id to `show`. Inspect `project` before copying its settings.
+The bundled lemmas require no axioms. Some upstream projects allow axioms.
+Check the `axioms` field against the assumptions your own project permits.
 
 | Field | Meaning |
 | --- | --- |
