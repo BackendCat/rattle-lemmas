@@ -232,3 +232,16 @@ test('a function hypothesis stays a single premise in a pasted goal', () => {
     assert.equal(search(plan(input)).results[0]?.id, 'std.Path.fun_ext');
   }
 });
+
+test('a function parameter before another variable can keep its name', () => {
+  const goal = [
+    'l : Level',
+    'R : Type l',
+    'D : Semifield R',
+    'char_zero : (n : ℕ) → nat (suc n) ≢ 𝟘',
+    'c : F',
+    'hyp : ¬ Holds (is_zero c)',
+    '⊢ cast D c ≢ 𝟘',
+  ].join('\n');
+  assert.equal(search(plan(goal)).results[0]?.id, 'solver.Numbers.F.cast-ne-zero');
+});

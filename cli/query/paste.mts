@@ -4,7 +4,7 @@
  * @module
  */
 
-import { ARROW } from '../catalog/syntax.mts';
+import { ARROW, depthChange } from '../catalog/syntax.mts';
 import { type GoalQuery, QueryMode } from './query.mts';
 
 /** The checker appends this note, and an explanation, to a goal with other holes. */
@@ -109,13 +109,19 @@ function readDisplay(lines: readonly string[], start: number): GoalQuery {
   const premises = hypotheses.map(({ premise }) => premise);
   const binders = hypotheses.map(({ binder }) => binder);
   const signature = (parts: readonly string[]) => [...parts, conclusion].join(` ${ARROW} `);
-  const statement = signature(premises);
 
   // An unnamed instance often precedes the variables it constrains, so everything up to the
   // last variable can be a parameter. The premises after it stay as they are.
   const variables = hypotheses.findLastIndex(({ isVariable }) => isVariable) + 1;
   const mixed = signature([...binders.slice(0, variables), ...premises.slice(variables)]);
-  const readings = new Set([mixed, signature(binders)]);
+  // A function before a later parameter can itself be a named parameter.
+  // Keep that reading first, and still try the anonymous function type.
+  const statement = hypotheses
+    .slice(0, variables)
+    .some(({ isVariable, functionType }) => !isVariable && functionType)
+    ? mixed
+    : signature(premises);
+  const readings = new Set([signature(premises), mixed, signature(binders)]);
   readings.delete(statement);
   return { mode: QueryMode.GOAL, statement, alternatives: [...readings] };
 }
@@ -128,6 +134,7 @@ interface Hypothesis {
   readonly binder: string;
 
   readonly isVariable: boolean;
+  readonly functionType?: boolean;
 }
 
 /** A name that occurs again later is a variable. Otherwise only the type matters. */
@@ -142,8 +149,13 @@ function readHypothesis(line: string, later: string): Hypothesis {
     /^(?:Type|Level|Bool|Nat|List|ℕ)(?:\s|$)/.test(type);
   const binder = `(${line})`;
   // An arrow inside a hypothesis belongs to its type, not to the outer goal.
-  const premise = type.includes(ARROW) || type.includes('->') ? `(${type})` : type;
-  return { premise: isVariable ? binder : premise, binder, isVariable };
+  let depth = 0;
+  const functionType = [...type.replaceAll('->', ARROW)].some((char) => {
+    depth += depthChange(char);
+    return depth === 0 && char === ARROW;
+  });
+  const premise = functionType ? `(${type})` : type;
+  return { premise: isVariable ? binder : premise, binder, isVariable, functionType };
 }
 
 function readConclusion(text: string): string {
