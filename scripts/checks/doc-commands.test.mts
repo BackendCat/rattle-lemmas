@@ -21,3 +21,9 @@ test('a misspelled query in the guides is refused although it finds something', 
     assert.throws(() => requireFit(reply, `find ${misspelled}`), misspelled);
   }
 });
+
+test('a documented phrase must belong to the first result', () => {
+  const reply = search(plan('parse one item exactly'));
+  requireFit(reply, "find 'parse one item exactly'");
+  assert.throws(() => requireFit(reply, "find 'parse two items exactly'"));
+});

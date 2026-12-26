@@ -116,6 +116,7 @@ function checkShippedFiles() {
     ...filesUnder('skill'),
     'docs/Apache-2.0.txt',
     'docs/USING.md',
+    'docs/PHRASES.md',
     'docs/MIT-notices.txt',
     'LICENSE',
     'NOTICE',

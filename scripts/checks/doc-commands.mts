@@ -9,6 +9,7 @@ import { copyFileSync, cpSync, mkdirSync, readFileSync, renameSync, writeFileSyn
 import { join } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { readIndex } from '../../cli/catalog/read-index.mts';
 import type { ExitCode } from '../../cli/commands/options.mts';
 import { ToolName } from '../../cli/mcp/server.mts';
 import { QueryMode } from '../../cli/query/query.mts';
@@ -133,8 +134,10 @@ export function requireFit({ readAs, results, message }: SearchReply, query: str
   if (readAs === QueryMode.GOAL) {
     assert.notEqual(first.match, MatchLabel.USES, query);
   }
-  if (readAs === QueryMode.NAME) {
-    assert.ok(query.includes(` ${first.name}`), query);
+  if (readAs === QueryMode.NAME && !query.includes(` ${first.name}`)) {
+    const card = readIndex().find(({ id }) => id === first.id);
+    assert.ok(card && 'phrases' in card, query);
+    assert.ok(card.phrases?.some((phrase) => query.endsWith(shell(phrase))), query);
   }
 }
 
