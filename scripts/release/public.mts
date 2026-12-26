@@ -121,6 +121,7 @@ export function surface(cards: Lemma[], directory = ROOT): Surface {
       'Rattle declarations': 'upstream revision',
       'family.*': 'snapshot',
       'harvest.*': 'harvest',
+      'adapted.*': 'adapted',
     },
     commands: {},
     flags: {},

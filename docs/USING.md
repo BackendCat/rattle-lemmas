@@ -506,7 +506,7 @@ What a release can change, as long as the version is 0.x:
 Not covered by the promise:
 
 - Rattle's own declaration ids, which can change with the Rattle revision;
-- evidence ids (`family.*` and `harvest.*`), which refer to snapshots;
+- evidence ids (`family.*`, `harvest.*` and `adapted.*`), which refer to snapshots;
 - the files under `data/index/`, which are internal.
 
 A module you copied stays unchanged. npm installs the version you choose. Use an
