@@ -45,6 +45,18 @@ export function createPlanner(cards: readonly Lemma[], exported: readonly string
     exported: new Set(exported.flatMap((name) => [name, lastComponent(name)])),
   };
 
+  const phrases = new Map<string, string>();
+  for (const card of cards) {
+    if (!('phrases' in card)) continue;
+    for (const phrase of card.phrases ?? []) {
+      const key = phraseKey(phrase);
+      if (!key.includes(' ') || phrases.has(key)) {
+        throw new Error(`Invalid or duplicate search phrase for ${card.id}`);
+      }
+      phrases.set(key, card.id);
+    }
+  }
+
   return (text, mode) => {
     const query = text.trim();
     switch (mode) {
@@ -54,10 +66,16 @@ export function createPlanner(cards: readonly Lemma[], exported: readonly string
         return { mode, name: query };
       case QueryMode.USES:
         return listDefinitions(query);
-      case undefined:
-        return guess(query, known);
+      case undefined: {
+        const id = phrases.get(phraseKey(query));
+        return id ? { mode: QueryMode.NAME, name: id } : guess(query, known);
+      }
     }
   };
+}
+
+function phraseKey(text: string) {
+  return text.trim().toLowerCase().replace(/\s+/gu, ' ');
 }
 
 interface KnownNames {

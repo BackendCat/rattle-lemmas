@@ -43,6 +43,9 @@ export const IdPrefix = {
 
   /** Evidence for a proof that was copied into this library. */
   HARVEST: 'harvest.',
+
+  /** A reviewed generalization with its own proof. */
+  ADAPTED: 'adapted.',
 } as const;
 
 /** A place on GitHub where the statement is proved. */
@@ -164,6 +167,9 @@ export interface Registry extends Card, Importable {
 
   /** The id of the evidence that led to this lemma. */
   family: string;
+
+  /** Exact, case-insensitive search phrases for this declaration. */
+  phrases?: string[];
 
   copiedFrom?: string;
 }

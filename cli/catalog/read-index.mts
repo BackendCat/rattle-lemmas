@@ -105,6 +105,9 @@ function isValid(card: Lemma | Application): boolean {
     return typeof card.proof === 'string' && isStrings(card.parameters);
   }
 
+  if (card.kind === Kind.RATTLE_LEMMAS && card.phrases !== undefined && !isStrings(card.phrases)) {
+    return false;
+  }
   return Boolean(card.publicRoute) && areExamples(applicationsOf(card));
 }
 

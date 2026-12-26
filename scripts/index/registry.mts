@@ -54,7 +54,9 @@ interface LibraryFile {
 
 export function checkedCards(declarations: Upstream[], families: Family[], cwd = ROOT): Registry[] {
   const declared = checkLibrary(cwd);
-  const promotedFamilies = families.filter((family) => family.id.startsWith(IdPrefix.HARVEST));
+  const promotedFamilies = families.filter(
+    (family) => family.id.startsWith(IdPrefix.HARVEST) || family.id.startsWith(IdPrefix.ADAPTED),
+  );
   const originals = declarations.filter(
     (card) => card.kind === Kind.RATTLE_PRIVATE && card.sources.length > 0,
   );
@@ -132,11 +134,15 @@ export function registryCard(file: LibraryFile, head: Head, evidence: RegistryEv
   }
 
   const added = evidence.promotedFamilies.find(
-    (family) => family.id === `${IdPrefix.HARVEST}${fact.fingerprint}`,
+    (family) =>
+      family.id === `${IdPrefix.HARVEST}${fact.fingerprint}` ||
+      family.id === `${IdPrefix.ADAPTED}${fact.fingerprint}`,
   );
   if (added && !isUnchanged(added, statement, fact.fingerprint, comment)) {
     throw new Error(`Changed promotion for ${id}`);
   }
+  const adapted = added?.id.startsWith(IdPrefix.ADAPTED);
+  const phrases = adapted ? searchPhrases(lines[line - 3], id) : undefined;
   const family = added ?? familyOf(name, original, evidence.families);
   if (!family) throw new Error(`Missing family for ${id}`);
 
@@ -150,6 +156,7 @@ export function registryCard(file: LibraryFile, head: Head, evidence: RegistryEv
     rattle: UPSTREAM,
     kind: Kind.RATTLE_LEMMAS,
     family: family.id,
+    ...(phrases && { phrases }),
     ...(original && { copiedFrom: original.id }),
     publicRoute: { module, name },
     imports: [`from ${module} use ${name}`],
@@ -158,6 +165,14 @@ export function registryCard(file: LibraryFile, head: Head, evidence: RegistryEv
     sources: [source, ...family.sources.filter((other) => !isDeepStrictEqual(other, source))],
     alsoProvedBy: family.alsoProvedBy,
   };
+}
+
+function searchPhrases(comment: string, id: string): string[] {
+  const phrases = comment?.match(/^-- Search: (.+)$/u)?.[1].split(' | ');
+  if (!phrases?.length || phrases.some((phrase) => !phrase.trim().includes(' '))) {
+    throw new Error(`Missing search phrases for ${id}`);
+  }
+  return phrases;
 }
 
 function isUnchanged(added: Family, statement: string, fingerprint: string, comment: string) {

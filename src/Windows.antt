@@ -9,26 +9,30 @@ from native.List use drop, drop-drop, drop-set_of_lt, drop-take, get_or, get_or-
 from rattle_lemmas.Cursor use fits_after
 from rattle_lemmas.List use take-take_of_le
 
--- Search: write at start of suffix | update at join
 -- Based on: BackendCat/vintage 430310ac8c111d1a1fd5c53bfc7520b9a3cf0c70 sealing/poly1305/lemmas/Reading.antt (line 49, MIT)
+-- Search: write at start of suffix | update at join
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Windows.antt (line 14, MIT)
 pub set_behind : {A : Type 0} (front back : List A) (x : A) → set (front ++ back) (length front) x ≡ front ++ set back 0 x
 set_behind [] back x = refl
 set_behind (y ∷ front) back x = ap (λ it. y ∷ it) (set_behind front back x)
 
--- Search: slice length in bounds | exact window size
 -- Based on: BackendCat/raisedot b4da91d110a39659f8328effd9578244abc9f1bc lemmas/Text.antt (line 162, MIT)
+-- Search: slice length in bounds | exact window size
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Windows.antt (line 20, MIT)
 pub window_length : {A : Type 0} (xs : List A) (i n : ℕ)
     → i + n ≤ length xs → length (take n (drop i xs)) ≡ n
 window_length xs i n fits = length-take_of_le n _ (fits_after xs i n fits)
 
--- Search: read relative offset | index within slice
 -- Based on: BackendCat/raisedot b4da91d110a39659f8328effd9578244abc9f1bc lemmas/Text.antt (line 162, MIT)
+-- Search: read relative offset | index within slice
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Windows.antt (line 26, MIT)
 pub window_read : {A : Type 0} (xs : List A) (i n j : ℕ) (d : A)
     → j < n → get_or (take n (drop i xs)) j d ≡ get_or xs (i + j) d
 window_read xs i n j d inside = get_or-take n (drop i xs) j d inside ∙ get_or-drop i xs j d
 
--- Search: slice of slice | nested window fits
 -- Based on: BackendCat/raisedot b4da91d110a39659f8328effd9578244abc9f1bc lemmas/Text.antt (line 162, MIT)
+-- Search: slice of slice | nested window fits
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Windows.antt (line 32, MIT)
 pub window_nested : {A : Type 0} (xs : List A) (i n j k : ℕ)
     → j + k ≤ n → take k (drop j (take n (drop i xs))) ≡ take k (drop (i + j) xs)
 window_nested xs i n j k fits =
@@ -36,8 +40,9 @@ window_nested xs i n j k fits =
     ∙ take-take_of_le k (n - j) (drop j (drop i xs)) omega
     ∙ ap (take k) (drop-drop j i xs)
 
--- Search: split buffer around window | prefix field suffix
 -- Based on: BackendCat/raisedot b4da91d110a39659f8328effd9578244abc9f1bc lemmas/Text.antt (line 162, MIT)
+-- Search: split buffer around window | prefix field suffix
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Windows.antt (line 41, MIT)
 pub window_split : {A : Type 0} (xs : List A) (i n : ℕ)
     → xs ≡ take i xs ++ (take n (drop i xs) ++ drop (i + n) xs)
 window_split xs i n =
@@ -45,14 +50,16 @@ window_split xs i n =
     ∙ ap (λ tail. take i xs ++ tail) (sym (take-append-drop n (drop i xs))
       ∙ ap (λ tail. take n (drop i xs) ++ tail) (drop-drop n i xs))
 
--- Search: slice unaffected by earlier write | store before range
 -- Based on: BackendCat/raisedot b4da91d110a39659f8328effd9578244abc9f1bc lemmas/Text.antt (line 162, MIT)
+-- Search: slice unaffected by earlier write | store before range
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Windows.antt (line 50, MIT)
 pub write_before : {A : Type 0} (xs : List A) (i n j : ℕ) (x : A)
     → j < i → take n (drop i (set xs j x)) ≡ take n (drop i xs)
 write_before xs i n j x before = ap (take n) (drop-set_of_lt i xs j x before)
 
--- Search: slice unaffected by later write | store after range
 -- Based on: BackendCat/raisedot b4da91d110a39659f8328effd9578244abc9f1bc lemmas/Text.antt (line 162, MIT)
+-- Search: slice unaffected by later write | store after range
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Windows.antt (line 56, MIT)
 pub write_after : {A : Type 0} (xs : List A) (i n j : ℕ) (x : A)
     → i + n ≤ j → take n (drop i (set xs j x)) ≡ take n (drop i xs)
 write_after {A} xs i n j x after =
@@ -60,8 +67,9 @@ write_after {A} xs i n j x after =
       λ ys. drop-take i (i + n) ys ∙ ap (λ k. take k (drop i ys)) omega in
     sym (swap (set xs j x)) ∙ ap (drop i) (take-set_of_le (i + n) xs j x after) ∙ swap xs
 
--- Search: equal prefixes imply equal slice | window determined by prefix
 -- Based on: BackendCat/raisedot b4da91d110a39659f8328effd9578244abc9f1bc lemmas/Text.antt (line 162, MIT)
+-- Search: equal prefixes imply equal slice | window determined by prefix
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Windows.antt (line 65, MIT)
 pub prefix_window : {A : Type 0} (xs ys : List A) (i n : ℕ)
     → take (i + n) xs ≡ take (i + n) ys → take n (drop i xs) ≡ take n (drop i ys)
 prefix_window {A} xs ys i n same =
@@ -69,8 +77,9 @@ prefix_window {A} xs ys i n same =
       λ zs. drop-take i (i + n) zs ∙ ap (λ k. take k (drop i zs)) omega in
     sym (swap xs) ∙ ap (drop i) same ∙ swap ys
 
--- Search: extend buffer without changing slice | append outside window
 -- Based on: BackendCat/raisedot b4da91d110a39659f8328effd9578244abc9f1bc lemmas/Text.antt (line 162, MIT)
+-- Search: extend buffer without changing slice | append outside window
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Windows.antt (line 74, MIT)
 pub append_after : {A : Type 0} (xs ys : List A) (i n : ℕ)
     → i + n ≤ length xs → take n (drop i (xs ++ ys)) ≡ take n (drop i xs)
 append_after xs ys i n fits = prefix_window (xs ++ ys) xs i n (take-append_of_le (i + n) xs ys fits)

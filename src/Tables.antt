@@ -10,8 +10,9 @@ from std.List use map, zip_with
 from std.Logic use inl, inr, ◌≢◌, ◌⊎◌
 from rattle_lemmas.Loops use get_or-zip
 
--- Search: extend lookup table | maintain filled prefix
 -- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 sealing/aes/lemmas/Filled.antt (line 14, MIT)
+-- Search: extend lookup table | maintain filled prefix
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Tables.antt (line 15, MIT)
 pub filled-next : {A : Type 0} (count next : ℕ) (item : ℕ → A) (items : List A) (value d : A)
     → next ≡ count + 1 → count < length items → value ≡ item count
     → ((q : ℕ) → q < count → get_or items q d ≡ item q)
@@ -25,8 +26,9 @@ filled-next count next item items value d is_next inside is_item so_far q below 
           ∙ get_or-set_same items count value d inside ∙ is_item ∙ ap item (sym same)
     ]
 
--- Search: filled zip equals result | finish pairwise loop
 -- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 sealing/aes/lemmas/Filled.antt (line 14, MIT)
+-- Search: filled zip equals result | finish pairwise loop
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Tables.antt (line 30, MIT)
 pub filled-zip : {A : Type 0} (f : A → A → A) (left right items : List A) (d : A)
     → length left ≡ length items → length right ≡ length items
     → ((q : ℕ) → q < length items → get_or items q d ≡ f (get_or left q d) (get_or right q d))
@@ -37,8 +39,9 @@ filled-zip f left right items d same_left same_right filled =
     ext_get_or d items (zip_with f left right) same λ i inside.
       filled i inside ∙ sym (get_or-zip f left right i d (omega same_left) (omega same_right))
 
--- Search: finish map loop | table equals mapped input
 -- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 sealing/aes/lemmas/Filled.antt (line 14, MIT)
+-- Search: finish map loop | table equals mapped input
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Tables.antt (line 42, MIT)
 pub filled-map : {A B : Type 0} (f : A → B) (xs : List A) (ys : List B) (d : A) (e : B)
     → length xs ≡ length ys
     → ((q : ℕ) → q < length ys → get_or ys q e ≡ f (get_or xs q d))
@@ -47,8 +50,9 @@ filled-map f xs ys d e same filled =
     ext_get_or e ys (map f xs) (sym (length-map xs f ∙ same)) λ i inside.
       filled i inside ∙ sym (get_or-map_of_lt xs d e i f omega)
 
--- Search: table equality through index | same reads give equal prefixes
 -- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 sealing/aes/lemmas/Filled.antt (line 14, MIT)
+-- Search: table equality through index | same reads give equal prefixes
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Tables.antt (line 52, MIT)
 pub prefix_ext : {A : Type 0} (xs ys : List A) (n : ℕ) (d : A)
     → n ≤ length xs → n ≤ length ys
     → ((i : ℕ) → i < n → get_or xs i d ≡ get_or ys i d)
@@ -58,15 +62,17 @@ prefix_ext xs ys n d left right same =
     ext_get_or d (take n xs) (take n ys) (size ∙ sym (length-take_of_le n ys right)) λ i inside.
       get_or-take n xs i d omega ∙ same i omega ∙ sym (get_or-take n ys i d omega)
 
--- Search: prefix invariant implies read | compare partial tables
 -- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 sealing/aes/lemmas/Filled.antt (line 14, MIT)
+-- Search: prefix invariant implies read | compare partial tables
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Tables.antt (line 63, MIT)
 pub prefix_read : {A : Type 0} (xs ys : List A) (i n : ℕ) (d : A)
     → take n xs ≡ take n ys → i < n → get_or xs i d ≡ get_or ys i d
 prefix_read xs ys i n d same inside =
     sym (get_or-take n xs i d inside) ∙ ap (λ t. get_or t i d) same ∙ get_or-take n ys i d inside
 
--- Search: copy loop step | extend matching buffer prefix
 -- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 sealing/aes/lemmas/Filled.antt (line 14, MIT)
+-- Search: copy loop step | extend matching buffer prefix
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Tables.antt (line 70, MIT)
 pub copy_step : {A : Type 0} (xs ys : List A) (i : ℕ) (d : A)
     → i < length xs → i < length ys → take i xs ≡ take i ys
     → take (suc i) (set xs i (get_or ys i d)) ≡ take (suc i) ys
@@ -79,15 +85,17 @@ copy_step xs ys i d left right known =
         | inr same ↦ rw same (get_or-set_same xs i value d left)
       ]
 
--- Search: two writes preserve first | read previous table update
 -- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 sealing/aes/lemmas/Filled.antt (line 14, MIT)
+-- Search: two writes preserve first | read previous table update
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Tables.antt (line 84, MIT)
 pub read_first : {A : Type 0} (xs : List A) (i j : ℕ) (x y d : A)
     → i < length xs → j ≢ i → get_or (set (set xs i x) j y) i d ≡ x
 read_first xs i j x y d inside apart =
     get_or-set-ne (set xs i x) j i y d apart ∙ get_or-set_same xs i x d inside
 
--- Search: two writes preserve unrelated entry | table frame condition
 -- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 sealing/aes/lemmas/Filled.antt (line 14, MIT)
+-- Search: two writes preserve unrelated entry | table frame condition
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Tables.antt (line 91, MIT)
 pub read_other : {A : Type 0} (xs : List A) (i j k : ℕ) (x y d : A)
     → i ≢ k → j ≢ k → get_or (set (set xs i x) j y) k d ≡ get_or xs k d
 read_other xs i j k x y d left right =

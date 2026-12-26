@@ -15,15 +15,17 @@ written_next (a ∷ xs) (suc i) x small =
     let next : suc i + 1 ≡ suc (i + 1) = omega in
     ap (λ n. take n (set (a ∷ xs) (suc i) x)) next ∙ ap (λ tl. a ∷ tl) (written_next xs i x omega)
 
--- Search: write extends known prefix | append item by updating buffer
 -- Based on: BackendCat/git-verify-range d882841e416e660a31b930b150ddfc84c94ba53e sha1/lemmas/Writes.antt (line 14, MIT)
+-- Search: write extends known prefix | append item by updating buffer
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Writes.antt (line 20, MIT)
 pub write_extend : {A : Type 0} (list front : List A) (i : ℕ) (x : A)
     → i < length list → take i list ≡ front → take (i + 1) (set list i x) ≡ front ++ [ x ]
 write_extend list front i x fits known =
     written_next list i x fits ∙ ap (λ p. p ++ [ x ]) known
 
--- Search: write two consecutive bytes | prefix after adjacent stores
 -- Based on: BackendCat/git-verify-range d882841e416e660a31b930b150ddfc84c94ba53e sha1/lemmas/Writes.antt (line 14, MIT)
+-- Search: write two consecutive bytes | prefix after adjacent stores
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Writes.antt (line 27, MIT)
 pub two_written : {A : Type 0} (list : List A) (i : ℕ) (x y : A)
     → i + 2 ≤ length list
     → take (i + 2) (set (set list i x) (i + 1) y) ≡ take i list ++ [ x, y ]
@@ -34,8 +36,9 @@ two_written list i x y fits =
         (omega (length-set list i x)) (written_next list i x omega)
     ∙ append_assoc (take i list) [ x ] [ y ]
 
--- Search: write four adjacent bytes | prefix after four writes
 -- Based on: BackendCat/git-verify-range d882841e416e660a31b930b150ddfc84c94ba53e sha1/lemmas/Writes.antt (line 14, MIT)
+-- Search: write four adjacent bytes | prefix after four writes
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Writes.antt (line 39, MIT)
 pub four_written : {A : Type 0} (list : List A) (i : ℕ) (a b c d : A)
     → i + 4 ≤ length list
     → take (i + 4) (set (set (set (set list i a) (i + 1) b) (i + 2) c) (i + 3) d) ≡ take i list ++ [ a, b, c, d ]
@@ -56,8 +59,9 @@ four_written list i a b c d within =
     let at_four : i + 3 + 1 ≡ i + 4 = omega in
     grind (front_step, second, third, fourth, at_two, at_three, at_four, append_assoc)
 
--- Search: write eight adjacent bytes | prefix after eight writes
 -- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 hashing/sha512/lemmas/Writes.antt (line 33, MIT)
+-- Search: write eight adjacent bytes | prefix after eight writes
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Writes.antt (line 61, MIT)
 pub eight_written : {A : Type 0} (list : List A) (i : ℕ) (a b c d e f g h : A)
     → i + 8 ≤ length list
     → take (i + 8) (set (set (set (set (set (set (set (set list i a) (i + 1) b) (i + 2) c) (i + 3) d) (i + 4) e) (i + 5) f) (i + 6) g) (i + 7) h)
@@ -76,8 +80,9 @@ eight_written list i a b c d e f g h within =
     let at_eight : i + 4 + 4 ≡ i + 8 = omega in
     grind only (first, second, at_five, at_six, at_seven, at_eight, append_assoc)
 
--- Search: replace middle of buffer | prefix after block overwrite
 -- Based on: BackendCat/git-verify-range d882841e416e660a31b930b150ddfc84c94ba53e sha1/lemmas/Writes.antt (line 55, MIT)
+-- Search: replace middle of buffer | prefix after block overwrite
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Writes.antt (line 81, MIT)
 pub placed : {A : Type 0} (front back bytes : List A) (count : ℕ)
     → length front + length bytes ≡ count
     → take count ((take (length front) (take count (front ++ back)) ++ bytes) ++ drop count (front ++ back))
@@ -92,8 +97,9 @@ placed front back bytes count fits =
     ∙ ap (λ n. take n ((front ++ bytes) ++ drop count (front ++ back))) whole
     ∙ take_left (front ++ bytes) (drop count (front ++ back))
 
--- Search: set first padding byte | mark replicated suffix
 -- Based on: BackendCat/git-verify-range d882841e416e660a31b930b150ddfc84c94ba53e sha1/lemmas/Writes.antt (line 48, MIT)
+-- Search: set first padding byte | mark replicated suffix
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Writes.antt (line 97, MIT)
 pub mark_padding : {A : Type 0} (rest : List A) (more : ℕ) (pad mark : A)
     → set (rest ++ replicate (suc more) pad) (length rest) mark ≡ rest ++ mark ∷ replicate more pad
 unfolding replicate

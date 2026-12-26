@@ -8,8 +8,9 @@ from native.List use drop, get_or, get_or-append, get_or-append_right, get_or-dr
     length-append, length-drop, length-take, take
 from std.Logic use inl, inr, ◌≢◌, ◌⊎◌
 
--- Search: sorted keys unique | equal keys imply same index
 -- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Shown.antt (line 157, MIT)
+-- Search: sorted keys unique | equal keys imply same index
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Sorted.antt (line 13, MIT)
 pub unique_index : (key : ℕ → ℕ) (n i j : ℕ)
     → ((a b : ℕ) → a < b → b < n → key a < key b)
     → i < n → j < n → key i ≡ key j → i ≡ j
@@ -23,8 +24,9 @@ unique_index key n i j rises left right same =
       ]
     ]
 
--- Search: sorted search discard left | smaller pivot excludes prefix
 -- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Shown.antt (line 157, MIT)
+-- Search: sorted search discard left | smaller pivot excludes prefix
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Sorted.antt (line 28, MIT)
 pub exclude_left : (key : ℕ → ℕ) (n pivot target : ℕ)
     → ((a b : ℕ) → a < b → b < n → key a < key b)
     → pivot < n → key pivot < target
@@ -33,8 +35,9 @@ exclude_left key n pivot target rises inside small i before same =
     let less : i < pivot = grind only (before, small, same) in
     omega (rises i pivot less inside)
 
--- Search: sorted search discard right | larger pivot excludes suffix
 -- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Shown.antt (line 157, MIT)
+-- Search: sorted search discard right | larger pivot excludes suffix
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Sorted.antt (line 38, MIT)
 pub exclude_right : (key : ℕ → ℕ) (n pivot target : ℕ)
     → ((a b : ℕ) → a < b → b < n → key a < key b)
     → target < key pivot → (i : ℕ) → pivot ≤ i → i < n → key i ≢ target
@@ -42,8 +45,9 @@ exclude_right key n pivot target rises large i after inside same =
     let less : pivot < i = grind only (after, large, same) in
     omega (rises pivot i less inside)
 
--- Search: binary search insertion gap | absent between neighbors
 -- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Shown.antt (line 157, MIT)
+-- Search: binary search insertion gap | absent between neighbors
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Sorted.antt (line 47, MIT)
 pub gap_absent : (key : ℕ → ℕ) (n i target : ℕ)
     → ((a b : ℕ) → a < b → b < n → key a < key b)
     → i < n → key i < target → target < key (suc i)
@@ -55,8 +59,9 @@ gap_absent key n i target rises inside left right j valid =
       | inr after ↦ exclude_right key n (suc i) target rises right j after valid
     ]
 
--- Search: strictly sorted prefix | take preserves key order
 -- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Shown.antt (line 157, MIT)
+-- Search: strictly sorted prefix | take preserves key order
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Sorted.antt (line 60, MIT)
 pub sorted_take : {A : Type 0} (xs : List A) (key : A → ℕ) (d : A) (n : ℕ)
     → ((i j : ℕ) → i < j → j < length xs → key (get_or xs i d) < key (get_or xs j d))
     → (i j : ℕ) → i < j → j < length (take n xs)
@@ -66,8 +71,9 @@ sorted_take xs key d n rises i j before inside =
     rw (get_or-take n xs i d (omega size), get_or-take n xs j d (omega size))
       (rises i j before (omega size))
 
--- Search: strictly sorted suffix | drop preserves key order
 -- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Shown.antt (line 157, MIT)
+-- Search: strictly sorted suffix | drop preserves key order
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Sorted.antt (line 71, MIT)
 pub sorted_drop : {A : Type 0} (xs : List A) (key : A → ℕ) (d : A) (n : ℕ)
     → ((i j : ℕ) → i < j → j < length xs → key (get_or xs i d) < key (get_or xs j d))
     → (i j : ℕ) → i < j → j < length (drop n xs)
@@ -76,8 +82,9 @@ sorted_drop xs key d n rises i j before inside =
     rw (get_or-drop n xs i d, get_or-drop n xs j d)
       (rises (n + i) (n + j) omega (omega (length-drop n xs)))
 
--- Search: join sorted lists | ordered concatenation with separated keys
 -- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Shown.antt (line 157, MIT)
+-- Search: join sorted lists | ordered concatenation with separated keys
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Sorted.antt (line 81, MIT)
 pub sorted_append : {A : Type 0} (xs ys : List A) (key : A → ℕ) (d : A)
     → ((i j : ℕ) → i < j → j < length xs → key (get_or xs i d) < key (get_or xs j d))
     → ((i j : ℕ) → i < j → j < length ys → key (get_or ys i d) < key (get_or ys j d))

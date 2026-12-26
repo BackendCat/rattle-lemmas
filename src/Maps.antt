@@ -9,27 +9,31 @@ from std.Bool use Bool, true, false, cond
 from std.Logic use inl, inr, ◌≢◌, ◌⊎◌
 from std.Option use Option
 
--- Search: map lookup after insert | read updated key
 -- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Shown.antt (line 211, MIT)
+-- Search: map lookup after insert | read updated key
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Maps.antt (line 14, MIT)
 pub lookup_put : {A : Type 0} (old : ℕ → Option A) (k : ℕ) (v : Option A)
     → cond (eqb k k) v (old k) ≡ v
 lookup_put old k v = rw ((eqb-eq-true_iff k k).1 refl) refl
 
--- Search: map update preserves other keys | lookup after unrelated delete
 -- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Shown.antt (line 211, MIT)
+-- Search: map update preserves other keys | lookup after unrelated delete
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Maps.antt (line 20, MIT)
 pub lookup_other : {A : Type 0} (old : ℕ → Option A) (k q : ℕ) (v : Option A)
     → q ≢ k → cond (eqb q k) v (old q) ≡ old q
 lookup_other old k q v apart = rw ((eqb-eq-false_iff q k).1 apart) refl
 
--- Search: last write wins | second map update shadows first
 -- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Shown.antt (line 211, MIT)
+-- Search: last write wins | second map update shadows first
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Maps.antt (line 26, MIT)
 pub put_twice : {A : Type 0} (test : Bool) (old first last : Option A)
     → cond test last (cond test first old) ≡ cond test last old
 put_twice true old first last = refl
 put_twice false old first last = refl
 
--- Search: map updates commute | swap distinct key writes
 -- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Shown.antt (line 211, MIT)
+-- Search: map updates commute | swap distinct key writes
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Maps.antt (line 33, MIT)
 pub put_commute : {A : Type 0} (q i j : ℕ) (x y old : Option A)
     → i ≢ j → cond (eqb q i) x (cond (eqb q j) y old) ≡ cond (eqb q j) y (cond (eqb q i) x old)
 put_commute q i j x y old apart =
@@ -39,8 +43,9 @@ put_commute q i j x y old apart =
       | inr other ↦ rw ((eqb-eq-false_iff q i).1 other) refl
     ]
 
--- Search: map update no change | put existing value
 -- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Shown.antt (line 211, MIT)
+-- Search: map update no change | put existing value
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Maps.antt (line 44, MIT)
 pub put_same : {A : Type 0} (old : ℕ → Option A) (k q : ℕ)
     → cond (eqb q k) (old k) (old q) ≡ old q
 put_same old k q =
@@ -50,8 +55,9 @@ put_same old k q =
       | inr other ↦ lookup_other old k q (old k) other
     ]
 
--- Search: invert lookup after insert | trace successful map read
 -- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Shown.antt (line 211, MIT)
+-- Search: invert lookup after insert | trace successful map read
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Maps.antt (line 55, MIT)
 pub put_source : {A : Type 0} (q k : ℕ) (old new : Option A) (v : A)
     → cond (eqb q k) new old ≡ some v
     → ((q ≡ k) × (new ≡ some v)) ⊎ ((q ≢ k) × (old ≡ some v))
@@ -62,8 +68,9 @@ put_source q k old new v seen =
       | inr other ↦ inr (other, sym (ap (λ b. cond b new old) ((eqb-eq-false_iff q k).1 other)) ∙ seen)
     ]
 
--- Search: delete cannot add key | successful lookup after remove
 -- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Shown.antt (line 211, MIT)
+-- Search: delete cannot add key | successful lookup after remove
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Maps.antt (line 67, MIT)
 pub delete_source : {A : Type 0} (q k : ℕ) (old : Option A) (v : A)
     → cond (eqb q k) none old ≡ some v → (q ≢ k) × (old ≡ some v)
 delete_source q k old v seen =
@@ -72,8 +79,9 @@ delete_source q k old v seen =
       | inr kept ↦ kept
     ]
 
--- Search: merge map updates | distribute pointwise join over shared key
 -- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Shown.antt (line 211, MIT)
+-- Search: merge map updates | distribute pointwise join over shared key
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Maps.antt (line 77, MIT)
 pub merge_put : {A : Type 0} (join : Option A → Option A → Option A) (test : Bool) (a b x y : Option A)
     → join (cond test x a) (cond test y b) ≡ cond test (join x y) (join a b)
 merge_put join true a b x y = refl

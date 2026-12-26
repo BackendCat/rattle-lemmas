@@ -5,6 +5,7 @@ import test from 'node:test';
 import { isFamily, isUpstream, Kind, Licence, RATTLE_REPOSITORY } from '../../cli/catalog/card.mts';
 import { readAllCards } from '../../cli/catalog/read-index.mts';
 import { ROOT, readJson, UPSTREAM } from '../../cli/paths.mts';
+import { createPlanner } from '../../cli/query/plan.mts';
 import { QueryMode } from '../../cli/query/query.mts';
 import { createQuery } from '../../cli/search/search.mts';
 import { isPermissive } from '../harvest/licence.mts';
@@ -78,7 +79,8 @@ test('every library lemma credits a permissively licensed proof first', () => {
 
 test('each proof has one public card', () => {
   const promoted = cards.filter((card) => card.id.startsWith('harvest.'));
-  assert.equal(registry.length, 23 + promoted.length);
+  const adapted = cards.filter((card) => card.id.startsWith('adapted.'));
+  assert.equal(registry.length, 23 + promoted.length + adapted.length);
   assert.equal(new Set(registry.map((card) => card.family)).size, registry.length);
 
   const query = createQuery(cards);
@@ -91,6 +93,23 @@ test('each proof has one public card', () => {
     const family = cards.find((other) => other.id === card.family);
     assert.ok(family && 'library' in family && family.library === card.id);
   }
+});
+
+test('all adaptation phrases select their import, and explicit modes still win', () => {
+  const plan = createPlanner(cards);
+  const query = createQuery(cards);
+  const adapted = registry.filter((card) => card.family.startsWith('adapted.'));
+  assert.ok(adapted.length > 0);
+  for (const card of adapted) {
+    assert.ok(card.phrases?.length, card.id);
+    for (const phrase of card.phrases) {
+      assert.equal(query(plan(phrase.toUpperCase().replaceAll(' ', '   ')))[0].id, card.id);
+      assert.equal(plan(phrase, QueryMode.USES).mode, QueryMode.USES);
+    }
+  }
+  const [first, second] = adapted;
+  const phrases = first.phrases;
+  assert.throws(() => createPlanner([first, { ...second, phrases }]), /duplicate search phrase/);
 });
 
 test('copies preserve the statement and fingerprint of the private declaration', () => {

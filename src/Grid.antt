@@ -11,8 +11,9 @@ from std.Bool use cond, false, true, ◌&&◌
 from std.Logic use inl, inr, ◌≢◌, ◌⊎◌
 from std.Path use subst
 
--- Search: flat index injective | same row and column
 -- Based on: BackendCat/raisedot b4da91d110a39659f8328effd9578244abc9f1bc proofs/Rows.antt (line 31, MIT)
+-- Search: flat index injective | same row and column
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Grid.antt (line 16, MIT)
 pub same_place :
     (x y i j width : ℕ) → x < width → i < width → y * width + x ≡ j * width + i → (x ≡ i) × (y ≡ j)
 same_place x y i j width left inside same =
@@ -25,15 +26,17 @@ same_place x y i j width left inside same =
       ]
     ]
 
--- Search: row major index in bounds | grid fits flat array
 -- Based on: BackendCat/raisedot b4da91d110a39659f8328effd9578244abc9f1bc proofs/Rows.antt (line 26, MIT)
+-- Search: row major index in bounds | grid fits flat array
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Grid.antt (line 30, MIT)
 pub in_list : (x y width height : ℕ) → x < width → y < height → y * width + x < width * height
 in_list x y width height left above =
     let rows : suc y * width ≤ height * width = mul-le-mul_right width above in
     grind only (rows, left)
 
--- Search: read after grid update | matrix write preserves other cells
 -- Based on: BackendCat/raisedot b4da91d110a39659f8328effd9578244abc9f1bc proofs/Rows.antt (line 44, MIT)
+-- Search: read after grid update | matrix write preserves other cells
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Grid.antt (line 37, MIT)
 pub read_back : {A : Type 0} (items : List A) (width height x y i j : ℕ) (new other : A)
     → length items ≡ width * height
     → x < width
@@ -62,8 +65,9 @@ read_back items width height x y i j new other sized left above inside =
     differ : (i ≡ x → j ≡ y → ⊥) → (eqb i x && eqb j y) ≡ false
     differ apart = grind
 
--- Search: row outside grid | table lookup past end
 -- Based on: BackendCat/raisedot b4da91d110a39659f8328effd9578244abc9f1bc proofs/Cells.antt (line 191, MIT)
+-- Search: row outside grid | table lookup past end
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Grid.antt (line 67, MIT)
 pub outside_row : {A : Type 0} (cells : List A) (columns rows x y : ℕ) (d : A)
     → length cells ≤ columns * rows → rows ≤ y → get_or cells (y * columns + x) d ≡ d
 outside_row cells columns rows x y d full under =

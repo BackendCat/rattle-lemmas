@@ -4,6 +4,7 @@
  * @module
  */
 
+import { join } from 'node:path';
 import {
   type Family,
   Kind,
@@ -11,12 +12,14 @@ import {
   type Source,
   type Upstream,
 } from '../../cli/catalog/card.mts';
-import { UPSTREAM } from '../../cli/paths.mts';
+import { readJson, ROOT, UPSTREAM } from '../../cli/paths.mts';
 import { readPromoted, readSnapshot, type Snapshot } from '../harvest/reviewed-families.mts';
 
 export function indexEcosystem(cards: Upstream[], additions = readPromoted()): Family[] {
   const byLocation = new Map(cards.map((card) => [`${card.path}:${card.line}`, card]));
-  const snapshots = [...readSnapshot(), ...additions];
+  // Adaptations have a checked proof in this repository. Keep them separate from queue reviews.
+  const adapted = readJson<Snapshot[]>(join(ROOT, 'data/review/adapted.json'));
+  const snapshots = [...readSnapshot(), ...additions, ...adapted];
   return snapshots.map((snapshot) => familyCard(snapshot, byLocation));
 }
 

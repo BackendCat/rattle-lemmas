@@ -10,8 +10,9 @@ from std.List use map, zip_with
 from rattle_lemmas.List use get_or-of-get_elem?
 from rattle_lemmas.Writes use write_extend
 
--- Search: advance zipped prefix | zip two buffers one step
 -- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 sealing/chacha20/lemmas/Steps.antt (line 66, MIT)
+-- Search: advance zipped prefix | zip two buffers one step
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Loops.antt (line 15, MIT)
 pub zip-next : {A : Type 0} (f : A → A → A) (left right : List A) (i : ℕ) (d : A)
     → i < length left
     → i < length right
@@ -26,8 +27,9 @@ zip-next f (x ∷ left) (y ∷ right) (suc i) d in_left in_right =
     ap (λ n. zip_with f (take n (x ∷ left)) (take n (y ∷ right))) next
     ∙ ap (λ rest. f x y ∷ rest) (zip-next f left right i d omega omega)
 
--- Search: read zipped list | lookup pairwise result
 -- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 sealing/aes/lemmas/Filled.antt (line 31, MIT)
+-- Search: read zipped list | lookup pairwise result
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Loops.antt (line 31, MIT)
 pub get_or-zip : {A : Type 0} (f : A → A → A) (left right : List A) (i : ℕ) (d : A)
     → i < length left
     → i < length right
@@ -38,8 +40,9 @@ get_or-zip f (x ∷ left) [] i d in_left in_right = absurd omega
 get_or-zip f (x ∷ left) (y ∷ right) zero d in_left in_right = refl
 get_or-zip f (x ∷ left) (y ∷ right) (suc i) d in_left in_right = get_or-zip f left right i d omega omega
 
--- Search: extend mapped prefix | map one more item
 -- Based on: BackendCat/passhash 6b1ea952a0d8c188460449b521560f891eab5dfa hashing/kdf/lemmas/Steps.antt (line 121, MIT)
+-- Search: extend mapped prefix | map one more item
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Loops.antt (line 43, MIT)
 pub map-next : {A : Type 0} (f : A → A) (items : List A) (i : ℕ) (d : A)
     → i < length items
     → map f (take (i + 1) items) ≡ map f (take i items) ++ [ f (get_or items i d) ]
@@ -49,8 +52,9 @@ map-next f (x ∷ items) (suc i) d within =
     let next : suc i + 1 ≡ suc (i + 1) = omega in
     ap (λ n. map f (take n (x ∷ items))) next ∙ ap (λ rest. f x ∷ rest) (map-next f items i d omega)
 
--- Search: zip fill loop invariant | write next pairwise result
 -- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 sealing/chacha20/lemmas/Steps.antt (line 91, MIT)
+-- Search: zip fill loop invariant | write next pairwise result
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Loops.antt (line 54, MIT)
 pub zip-fill : {A : Type 0} (f : A → A → A) (left right filled : List A) (i : ℕ) (x y : A)
     → get_elem? left i ≡ some x
     → get_elem? right i ≡ some y
@@ -73,8 +77,9 @@ at_drop l zero = refl
 at_drop [] (suc i) = refl
 at_drop (x ∷ xs) (suc i) = at_drop xs i
 
--- Search: in place zip invariant | update prefix preserve tail
 -- Based on: BackendCat/kdbx db3d977ac930d006fe990e12183a5f5e760b7166 sealing/chacha20/lemmas/Steps.antt (line 109, MIT)
+-- Search: in place zip invariant | update prefix preserve tail
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Loops.antt (line 78, MIT)
 pub zip-update : {A : Type 0} (f : A → A → A) (start other items : List A) (i : ℕ) (x y : A)
     → get_elem? items i ≡ some x
     → get_elem? other i ≡ some y
@@ -93,8 +98,9 @@ zip-update f start other items i x y is_x is_y (so_far, untouched) =
     (zip-fill f start other items i x y is_start is_y within so_far,
       drop-set_of_lt (i + 1) items i (f x y) omega ∙ behind)
 
--- Search: map fill loop invariant | write next mapped item
 -- Based on: BackendCat/passhash 6b1ea952a0d8c188460449b521560f891eab5dfa hashing/kdf/lemmas/Steps.antt (line 153, MIT)
+-- Search: map fill loop invariant | write next mapped item
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Loops.antt (line 98, MIT)
 pub map-fill : {A : Type 0} (f : A → A) (items filled : List A) (i : ℕ) (item : A)
     → get_elem? items i ≡ some item
     → i < length filled
@@ -110,8 +116,9 @@ map-fill f items filled i item is_item within so_far =
     ∙ ap (λ x. map f (take i items) ++ [ f x ]) (sym same)
     ∙ sym (map-next f items i item in_items)
 
--- Search: map after push | map snoc
 -- Based on: BackendCat/rejoin 77568b04a37cae385c5c98b34a091b8d9fe9007f specs/Lemmas/Entries.antt (line 246, MIT)
+-- Search: map after push | map snoc
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Loops.antt (line 115, MIT)
 pub map-pushed : {A B : Type 0} (part : A → B) (xs : List A) (x : A) → map part (xs ++ [ x ]) ≡ map part xs ++ [ part x ]
 map-pushed _ [] _ = refl
 map-pushed part (first ∷ rest) x = ap (λ it. part first ∷ it) (map-pushed part rest x)

@@ -1,0 +1,2739 @@
+[
+  {
+    "id": "adapted.4867fa28da5dacc845237d733c146cab6d2ccd3b499221825db234b4dd9560b6",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(count n : ℕ) → little_endian count (n % 256 ^ count) ≡ little_endian count n",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.^",
+      "Rattle.core.specs.Numbers.Bits.little_endian",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "4867fa28da5dacc845237d733c146cab6d2ccd3b499221825db234b4dd9560b6",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Bytes.antt",
+        "line": 24,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.adfc03544484818b5790638b3d13af005a13227832dab86c5aa966050477c00f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(width a b : ℕ) → a < 256 ^ width → b < 256 ^ width → little_endian width a ≡ little_endian width b → a ≡ b",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "Rattle.core.specs.Numbers.Bits.little_endian",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "adfc03544484818b5790638b3d13af005a13227832dab86c5aa966050477c00f",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Bytes.antt",
+        "line": 46,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.41e75b8faf67c17ccacb934ff1f470fac2b77151ca610f171901593e44b00d3b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(front back : List ℕ) → of_little_endian (front ++ back) ≡ of_little_endian front + 256 ^ length front * of_little_endian back",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "std.List.++",
+      "std.List.List",
+      "Prim.Native.Nat.^",
+      "native.List.length",
+      "Rattle.core.specs.Numbers.Bits.of_little_endian",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "41e75b8faf67c17ccacb934ff1f470fac2b77151ca610f171901593e44b00d3b",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Bytes.antt",
+        "line": 57,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.cf30f1fdd39ae9d75f346818a331027aba55b0409e44b79878550ef579547a18",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(count : ℕ) → big_endian 8 (count * 8 % 2 ^ 64) ≡ big_endian 8 (8 * count)",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.^",
+      "Rattle.core.specs.Numbers.Bits.big_endian",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "cf30f1fdd39ae9d75f346818a331027aba55b0409e44b79878550ef579547a18",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Bytes.antt",
+        "line": 69,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.6893d6e9018b6dbea574afc55e19a728c618cc10dfdabc187442423d757d9952",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(width n : ℕ) → of_little_endian (little_endian width n) ≡ n % 256 ^ width",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.^",
+      "Rattle.core.specs.Numbers.Bits.little_endian",
+      "Rattle.core.specs.Numbers.Bits.of_little_endian",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "6893d6e9018b6dbea574afc55e19a728c618cc10dfdabc187442423d757d9952",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Bytes.antt",
+        "line": 83,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.d918c4b8ff3c5e2af2fd9b84b1f22f3f5aa9d48c1120afa9f44423161086c5a0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(width a b : ℕ) → a < 256 ^ width → b < 256 ^ width → big_endian width a ≡ big_endian width b → a ≡ b",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "Rattle.core.specs.Numbers.Bits.big_endian",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d918c4b8ff3c5e2af2fd9b84b1f22f3f5aa9d48c1120afa9f44423161086c5a0",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Bytes.antt",
+        "line": 91,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.1b48e0e2c88be0fef8c6e23d9f51e554ca43be0e8b3cda292d425204d7a73dbf",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(xs : List ℕ) (b : ℕ) → of_little_endian (xs ++ [ b ]) ≡ of_little_endian xs + 256 ^ length xs * b",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "std.List.++",
+      "std.List.List",
+      "Prim.Native.Nat.^",
+      "native.List.length",
+      "Rattle.core.specs.Numbers.Bits.of_little_endian",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "1b48e0e2c88be0fef8c6e23d9f51e554ca43be0e8b3cda292d425204d7a73dbf",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Bytes.antt",
+        "line": 99,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.83d3b69de4a47b3286f5f1fc6942ffe91adf8c905ee4856805ec6f942fe168c8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(width a b : ℕ) → a % 256 ^ width ≡ b % 256 ^ width → little_endian width a ≡ little_endian width b",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.^",
+      "Rattle.core.specs.Numbers.Bits.little_endian",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "83d3b69de4a47b3286f5f1fc6942ffe91adf8c905ee4856805ec6f942fe168c8",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Bytes.antt",
+        "line": 105,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.34344c73a32086e335bab71e3b2c33087c4f44191df2c6d634fcc3b6064ab0d6",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(width a b : ℕ) → little_endian width a ≡ little_endian width b → a % 256 ^ width ≡ b % 256 ^ width",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.^",
+      "Rattle.core.specs.Numbers.Bits.little_endian",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "34344c73a32086e335bab71e3b2c33087c4f44191df2c6d634fcc3b6064ab0d6",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Bytes.antt",
+        "line": 112,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.ebe57bbc417289a8f7b406d61d3fb6dfe8a978fb8f983d388b0ce26cc1aa8ae8",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(n : ℕ) (xs : List ℕ) → of_little_endian (replicate n 0 ++ xs) ≡ 256 ^ n * of_little_endian xs",
+    "names": [
+      "Prim.Native.Nat.*",
+      "std.List.++",
+      "std.List.List",
+      "Prim.Native.Nat.^",
+      "Rattle.core.specs.Numbers.Bits.of_little_endian",
+      "native.List.replicate",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "ebe57bbc417289a8f7b406d61d3fb6dfe8a978fb8f983d388b0ce26cc1aa8ae8",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Bytes.antt",
+        "line": 119,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.f7fce09738671b43ada3fd96be8326a0a17d3e557f65101ae35f6aea1bc2b42b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(rest : List ℕ) (width marker : ℕ) → length rest < width → of_little_endian (set (rest ++ drop (length rest) (replicate width 0)) (length rest) marker) ≡ of_little_endian (rest ++ [ marker ])",
+    "names": [
+      "std.List.++",
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.length",
+      "Rattle.core.specs.Numbers.Bits.of_little_endian",
+      "native.List.replicate",
+      "native.List.set",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "f7fce09738671b43ada3fd96be8326a0a17d3e557f65101ae35f6aea1bc2b42b",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Bytes.antt",
+        "line": 127,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.f87c17848ddfbfd38e9797d478aac24642a195fcb33f7963680074f234b22f91",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (text rest front : List A) (first : A) → text ≡ first ∷ (front ++ rest) → length rest < length text",
+    "names": [
+      "std.List.++",
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.length",
+      "std.List.∷",
+      "std.Path.≡"
+    ],
+    "fingerprint": "f87c17848ddfbfd38e9797d478aac24642a195fcb33f7963680074f234b22f91",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Cursor.antt",
+        "line": 12,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.1a4113e86231482506ed4a49f73bbfe42f9758b34755069813f80999127e3b9f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (sealed nonce rest encrypted tag : List A) (header middle : ℕ) → nonce ≡ take header sealed → rest ≡ drop header sealed → encrypted ≡ take middle rest → tag ≡ drop middle rest → sealed ≡ nonce ++ (encrypted ++ tag)",
+    "names": [
+      "std.List.++",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "1a4113e86231482506ed4a49f73bbfe42f9758b34755069813f80999127e3b9f",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Cursor.antt",
+        "line": 19,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.db2794dca70c400616918a1ee0be6b0d776fb2c0571448513d21765957656e4e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (skip : ℕ) (items : List A) (item : A) → length items < skip → drop skip (items ++ [ item ]) ≡ drop skip items",
+    "names": [
+      "std.List.++",
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.length",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "db2794dca70c400616918a1ee0be6b0d776fb2c0571448513d21765957656e4e",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Cursor.antt",
+        "line": 33,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.8517dd22c73ade8f1f89763bc9ae85b730037ffd530613cb870898faa84794e9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs : List A) (n : ℕ) → 0 < n → 0 < length xs → length (drop n xs) < length xs",
+    "names": [
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.length",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "8517dd22c73ade8f1f89763bc9ae85b730037ffd530613cb870898faa84794e9",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Cursor.antt",
+        "line": 43,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.1c2c10f3e37b5e8f54184a9eb3d6f1049d8bf13cadf883c2082d50c11015a67f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs : List A) (n : ℕ) → n ≤ length xs → n + length (drop n xs) ≡ length xs",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.length",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "1c2c10f3e37b5e8f54184a9eb3d6f1049d8bf13cadf883c2082d50c11015a67f",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Cursor.antt",
+        "line": 49,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.b716a7266b897a51770bee0a1d327ad63cdcc5dc0b7c6f92ad30ebd154c26b48",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs before rest : List A) → xs ≡ before ++ rest → length xs - length rest ≡ length before",
+    "names": [
+      "std.List.++",
+      "Prim.Native.Nat.-",
+      "std.List.List",
+      "native.List.length",
+      "std.Path.≡"
+    ],
+    "fingerprint": "b716a7266b897a51770bee0a1d327ad63cdcc5dc0b7c6f92ad30ebd154c26b48",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Cursor.antt",
+        "line": 55,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.dceb5f14051805b6132e9760f8ec2b38a136cac5343b757fed115c7e30780ad0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs before rest : List A) → xs ≡ before ++ rest → drop (length xs - length rest) xs ≡ rest",
+    "names": [
+      "std.List.++",
+      "Prim.Native.Nat.-",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.length",
+      "std.Path.≡"
+    ],
+    "fingerprint": "dceb5f14051805b6132e9760f8ec2b38a136cac5343b757fed115c7e30780ad0",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Cursor.antt",
+        "line": 61,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.2e0e120531ea7c014260e7cf63fa9bd38473e5ec81f065f0d07a61f9991df673",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs before rest : List A) → xs ≡ before ++ rest → take (length xs - length rest) xs ≡ before",
+    "names": [
+      "std.List.++",
+      "Prim.Native.Nat.-",
+      "std.List.List",
+      "native.List.length",
+      "native.List.take",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2e0e120531ea7c014260e7cf63fa9bd38473e5ec81f065f0d07a61f9991df673",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Cursor.antt",
+        "line": 67,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.7e2bb24623c927764d676b8bbe8bbf0b1df0c9e35fdcb6cd5a23a357f7efc183",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs a ys b zs : List A) → xs ≡ a ++ ys → ys ≡ b ++ zs → xs ≡ (a ++ b) ++ zs",
+    "names": [
+      "std.List.++",
+      "std.List.List",
+      "std.Path.≡"
+    ],
+    "fingerprint": "7e2bb24623c927764d676b8bbe8bbf0b1df0c9e35fdcb6cd5a23a357f7efc183",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Cursor.antt",
+        "line": 73,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.5dd65aacd4a33145e6bbc0b70009d83d8be56529c915c9f44ce0381b8bbcf02e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs ys zs : List A) (i j : ℕ) → drop i xs ≡ ys → drop j ys ≡ zs → drop (i + j) xs ≡ zs",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.List",
+      "native.List.drop",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "5dd65aacd4a33145e6bbc0b70009d83d8be56529c915c9f44ce0381b8bbcf02e",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Cursor.antt",
+        "line": 79,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.295a38d89719927296c5334a97dc96e6b747a5e4d21eb0a0c3dcc095df5f7bc9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs : List A) (i n : ℕ) → i + n ≤ length xs → n ≤ length (drop i xs)",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.length",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "295a38d89719927296c5334a97dc96e6b747a5e4d21eb0a0c3dcc095df5f7bc9",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Cursor.antt",
+        "line": 85,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.8c0be1da22e925ff652751832b41737f35e13291eb358e22664e3468f06baa35",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs : List A) (i n : ℕ) → i ≤ length xs → n ≤ length (drop i xs) → i + n ≤ length xs",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.length",
+      "Prim.Native.Nat.ℕ",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "8c0be1da22e925ff652751832b41737f35e13291eb358e22664e3468f06baa35",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Cursor.antt",
+        "line": 91,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.4b09bc40858401de9ee857a0760364c2d831dc019d950d2b43768db51ed12f13",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs : List A) (i j : ℕ) → length xs ≤ i + j → drop j (drop i xs) ≡ []",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.length",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "4b09bc40858401de9ee857a0760364c2d831dc019d950d2b43768db51ed12f13",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Cursor.antt",
+        "line": 97,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.68489798bfa7cde6c50ae5cb51ff9f0885fad69c3586ca786058e79cc2960b97",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs : List A) (i j : ℕ) → i ≤ length xs → j ≤ length xs → drop i xs ≡ drop j xs → i ≡ j",
+    "names": [
+      "std.List.List",
+      "native.List.drop",
+      "native.List.length",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "68489798bfa7cde6c50ae5cb51ff9f0885fad69c3586ca786058e79cc2960b97",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Cursor.antt",
+        "line": 103,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.0830f367b06d06132b71ca076609fef04df7a9cd5e284fa0382d3f8d98ac091c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (rest : List A) (a : A) → length rest ≡ 1 → get_elem? rest 0 ≡ some a → rest ≡ [ a ]",
+    "names": [
+      "std.List.List",
+      "native.List.get_elem?",
+      "native.List.length",
+      "std.Option.some",
+      "std.Path.≡"
+    ],
+    "fingerprint": "0830f367b06d06132b71ca076609fef04df7a9cd5e284fa0382d3f8d98ac091c",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Frames.antt",
+        "line": 14,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.df9c31975fe604e77d0cdb5914363ca11371b13e0d228570ef127e0cfc8b91bd",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (rest : List A) (a b : A) → length rest ≡ 2 → get_elem? rest 0 ≡ some a → get_elem? rest 1 ≡ some b → rest ≡ [ a, b ]",
+    "names": [
+      "std.List.List",
+      "native.List.get_elem?",
+      "native.List.length",
+      "std.Option.some",
+      "std.Path.≡"
+    ],
+    "fingerprint": "df9c31975fe604e77d0cdb5914363ca11371b13e0d228570ef127e0cfc8b91bd",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Frames.antt",
+        "line": 21,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.6b6e5b37218ef6306d2a9be0b4b77592276c98b874df47d473e745100f8be9bf",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (rest : List A) (a b c : A) → get_elem? rest 0 ≡ some a → get_elem? rest 1 ≡ some b → get_elem? rest 2 ≡ some c → rest ≡ a ∷ b ∷ c ∷ drop 3 rest",
+    "names": [
+      "std.List.List",
+      "native.List.drop",
+      "native.List.get_elem?",
+      "std.Option.some",
+      "std.List.∷",
+      "std.Path.≡"
+    ],
+    "fingerprint": "6b6e5b37218ef6306d2a9be0b4b77592276c98b874df47d473e745100f8be9bf",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Frames.antt",
+        "line": 33,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.e0d421bff4aba68cab440e560bfa842f56ccfbaf87023d41239010d8f1c6f131",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (rest : List A) (w x y z : A) → get_elem? rest 0 ≡ some w → get_elem? rest 1 ≡ some x → get_elem? rest 2 ≡ some y → get_elem? rest 3 ≡ some z → rest ≡ [ w, x, y, z ] ++ drop 4 rest",
+    "names": [
+      "std.List.++",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.get_elem?",
+      "std.Option.some",
+      "std.Path.≡"
+    ],
+    "fingerprint": "e0d421bff4aba68cab440e560bfa842f56ccfbaf87023d41239010d8f1c6f131",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Frames.antt",
+        "line": 45,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.5bb6d33080908602a948132929d9169d938dc29f8fbd402c4b8c146615752a59",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (front back : List A) (x y : A) → front ++ [ x ] ≡ back ++ [ y ] → (front ≡ back) × (x ≡ y)",
+    "names": [
+      "std.List.++",
+      "std.List.List",
+      "×",
+      "std.Path.≡"
+    ],
+    "fingerprint": "5bb6d33080908602a948132929d9169d938dc29f8fbd402c4b8c146615752a59",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Frames.antt",
+        "line": 59,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.218df0fb5fab2d63c6bdd8d09097f3dd6b83d5974f12f794d01f672c1946e9ec",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (items : List A) (at : ℕ) (item : A) → get_elem? items at ≡ some item → items ≡ take at items ++ item ∷ drop (suc at) items",
+    "names": [
+      "std.List.++",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.get_elem?",
+      "std.Option.some",
+      "Prim.Native.Nat.suc",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.List.∷",
+      "std.Path.≡"
+    ],
+    "fingerprint": "218df0fb5fab2d63c6bdd8d09097f3dd6b83d5974f12f794d01f672c1946e9ec",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Frames.antt",
+        "line": 72,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.ca88ce631a27785c3f69a83459a11362878cb957dd4667eb6669dfafaf9015ec",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (n : ℕ) (l : List A) (i : ℕ) (x : A) → get_elem? (take n l) i ≡ some x → get_elem? l i ≡ some x",
+    "names": [
+      "std.List.List",
+      "native.List.get_elem?",
+      "std.Option.some",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "ca88ce631a27785c3f69a83459a11362878cb957dd4667eb6669dfafaf9015ec",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Frames.antt",
+        "line": 80,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.939b4a6c1d31ef9d1e8359894a02dec6b0604d1c57313a16b6f0d4c3ee08686e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (a b c d : List A) → a ++ b ≡ c ++ d → length c ≤ length a → (rest : List A) × (a ≡ c ++ rest)",
+    "names": [
+      "std.List.++",
+      "std.List.List",
+      "native.List.length",
+      "×",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "939b4a6c1d31ef9d1e8359894a02dec6b0604d1c57313a16b6f0d4c3ee08686e",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Frames.antt",
+        "line": 88,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.2f4bef9d7bee717ae10c340e530b8192932cdab14bec7336649af54ab2972e32",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (front middle back : List A) (before size : ℕ) → before ≡ length front → size ≡ length middle → take size (drop before (front ++ (middle ++ back))) ≡ middle",
+    "names": [
+      "std.List.++",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.length",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2f4bef9d7bee717ae10c340e530b8192932cdab14bec7336649af54ab2972e32",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Frames.antt",
+        "line": 98,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.de14d0e4fb9bb3e085330e06dfd876203eeff3c06d66a05d89dd1dc6f53e866f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (all front back : List A) (count : ℕ) → all ≡ front ++ back → length front ≡ count → (take count all ≡ front) × (drop count all ≡ back)",
+    "names": [
+      "std.List.++",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.length",
+      "native.List.take",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "de14d0e4fb9bb3e085330e06dfd876203eeff3c06d66a05d89dd1dc6f53e866f",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Frames.antt",
+        "line": 110,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.395c9d5d2cfc8b3d630aeb86f95f354e41e5a6a06171f45747a2c04199e7d440",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (all front part back : List A) (start end : ℕ) → all ≡ front ++ (part ++ back) → length front ≡ start → start + length part ≡ end → drop start (take end all) ≡ part",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.++",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.length",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "395c9d5d2cfc8b3d630aeb86f95f354e41e5a6a06171f45747a2c04199e7d440",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Frames.antt",
+        "line": 117,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.d29240837a3000ca566b992082317427758b2f4caae03bd2fc248561ebd92902",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (all front back : List A) (count : ℕ) → all ≡ front ++ back → length back ≡ count → (take (length all - count) all ≡ front) × (drop (length all - count) all ≡ back)",
+    "names": [
+      "std.List.++",
+      "Prim.Native.Nat.-",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.length",
+      "native.List.take",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d29240837a3000ca566b992082317427758b2f4caae03bd2fc248561ebd92902",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Frames.antt",
+        "line": 127,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.c9936376a618962f5d95cfe9e18343a3c0d80a2f6bfdd5947bcd67de6f520b2b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs : List A) (x y : A) → get_elem? xs 0 ≡ some x → get_elem? xs 1 ≡ some y → xs ≡ x ∷ y ∷ drop 2 xs",
+    "names": [
+      "std.List.List",
+      "native.List.drop",
+      "native.List.get_elem?",
+      "std.Option.some",
+      "std.List.∷",
+      "std.Path.≡"
+    ],
+    "fingerprint": "c9936376a618962f5d95cfe9e18343a3c0d80a2f6bfdd5947bcd67de6f520b2b",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Frames.antt",
+        "line": 136,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.992c3cbbdd745aa6f700172b85e2d9137529b12ab11d993a077dcee3faf731f2",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs : List A) (x y z : A) → length xs ≡ 3 → get_elem? xs 0 ≡ some x → get_elem? xs 1 ≡ some y → get_elem? xs 2 ≡ some z → xs ≡ [ x, y, z ]",
+    "names": [
+      "std.List.List",
+      "native.List.get_elem?",
+      "native.List.length",
+      "std.Option.some",
+      "std.Path.≡"
+    ],
+    "fingerprint": "992c3cbbdd745aa6f700172b85e2d9137529b12ab11d993a077dcee3faf731f2",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Frames.antt",
+        "line": 144,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.08deb1c8160bf8dddd9511ef96aca7727b1bd4260e90c5e0be73ea7888cc63e1",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (k i : ℕ) (entries : List A) → k ≤ i → get_elem? (drop k entries) (i - k) ≡ get_elem? entries i",
+    "names": [
+      "Prim.Native.Nat.-",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.get_elem?",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "08deb1c8160bf8dddd9511ef96aca7727b1bd4260e90c5e0be73ea7888cc63e1",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Frames.antt",
+        "line": 152,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.057d1c9ae650ede868b71fd17e74254d81cdb651e55828601281febf0e365be9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (bytes h rest : List A) (at i : ℕ) (d : A) → drop at bytes ≡ h ++ rest → i < length h → get_elem? bytes (at + i) ≡ get_elem? h i",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.++",
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.get_elem?",
+      "native.List.length",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "057d1c9ae650ede868b71fd17e74254d81cdb651e55828601281febf0e365be9",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Frames.antt",
+        "line": 164,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.b7c256e530f38b381a4912e74a28981b57e7c11720e58a62d6914d0399b8dee0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(x y i j width : ℕ) → x < width → i < width → y * width + x ≡ j * width + i → (x ≡ i) × (y ≡ j)",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.<",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "b7c256e530f38b381a4912e74a28981b57e7c11720e58a62d6914d0399b8dee0",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Grid.antt",
+        "line": 16,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.f036804a9f93822cf80c1aa086c4c82b2b6c5732b64a08bd5b8a7b1fae029cc2",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(x y width height : ℕ) → x < width → y < height → y * width + x < width * height",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "f036804a9f93822cf80c1aa086c4c82b2b6c5732b64a08bd5b8a7b1fae029cc2",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Grid.antt",
+        "line": 30,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.d83605cb075ad0808ae6bcd797aff25362cedc22bf535aeacda0c26b80c2d4ef",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (items : List A) (width height x y i j : ℕ) (new other : A) → length items ≡ width * height → x < width → y < height → i < width → get_or (set items (y * width + x) new) (j * width + i) other ≡ cond (eqb i x && eqb j y) new (get_or items (j * width + i) other)",
+    "names": [
+      "std.Bool.&&",
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "std.Bool.cond",
+      "native.Bool.eqb",
+      "native.List.get_or",
+      "native.List.length",
+      "native.List.set",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d83605cb075ad0808ae6bcd797aff25362cedc22bf535aeacda0c26b80c2d4ef",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Grid.antt",
+        "line": 37,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.868103694492b325bd29979aff314d059061affc15a3343da9a1696c312fb721",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (cells : List A) (columns rows x y : ℕ) (d : A) → length cells ≤ columns * rows → rows ≤ y → get_or cells (y * columns + x) d ≡ d",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "std.List.List",
+      "native.List.get_or",
+      "native.List.length",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "868103694492b325bd29979aff314d059061affc15a3343da9a1696c312fb721",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Grid.antt",
+        "line": 67,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.d21aa4f95e2f60f75ababde570d53824a54a0dc704b034295b3ce0cf73afb574",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (f : A → A → A) (left right : List A) (i : ℕ) (d : A) → i < length left → i < length right → zip_with f (take (i + 1) left) (take (i + 1) right) ≡ zip_with f (take i left) (take i right) ++ [ f (get_or left i d) (get_or right i d) ]",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.++",
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.get_or",
+      "native.List.length",
+      "native.List.take",
+      "std.List.zip_with",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d21aa4f95e2f60f75ababde570d53824a54a0dc704b034295b3ce0cf73afb574",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Loops.antt",
+        "line": 15,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.94ccf91b49cc92643290e5839fb51cff6f1a5cc387f128e69825b9482f2dcd97",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (f : A → A → A) (left right : List A) (i : ℕ) (d : A) → i < length left → i < length right → get_or (zip_with f left right) i d ≡ f (get_or left i d) (get_or right i d)",
+    "names": [
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.get_or",
+      "native.List.length",
+      "std.List.zip_with",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "94ccf91b49cc92643290e5839fb51cff6f1a5cc387f128e69825b9482f2dcd97",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Loops.antt",
+        "line": 31,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.32946f54b0e595f64acdb7ba80f92b48e4434eeb94530df3d107ebf7b15cd766",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (f : A → A) (items : List A) (i : ℕ) (d : A) → i < length items → map f (take (i + 1) items) ≡ map f (take i items) ++ [ f (get_or items i d) ]",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.++",
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.get_or",
+      "native.List.length",
+      "std.List.map",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "32946f54b0e595f64acdb7ba80f92b48e4434eeb94530df3d107ebf7b15cd766",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Loops.antt",
+        "line": 43,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.49a77588e2eae1dbbb03af598fd5cb7284574be4f7971dcd661c1f8c282ba0be",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (f : A → A → A) (left right filled : List A) (i : ℕ) (x y : A) → get_elem? left i ≡ some x → get_elem? right i ≡ some y → i < length filled → take i filled ≡ zip_with f (take i left) (take i right) → take (i + 1) (set filled i (f x y)) ≡ zip_with f (take (i + 1) left) (take (i + 1) right)",
+    "names": [
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.get_elem?",
+      "native.List.length",
+      "native.List.set",
+      "std.Option.some",
+      "native.List.take",
+      "std.List.zip_with",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "49a77588e2eae1dbbb03af598fd5cb7284574be4f7971dcd661c1f8c282ba0be",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Loops.antt",
+        "line": 54,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.b9a7fb237fc95e33cd1dd4b70065557c824dbbbee3edb25b1305f3e81a73afc1",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (f : A → A → A) (start other items : List A) (i : ℕ) (x y : A) → get_elem? items i ≡ some x → get_elem? other i ≡ some y → (take i items ≡ zip_with f (take i start) (take i other)) × (drop i items ≡ drop i start) → (take (i + 1) (set items i (f x y)) ≡ zip_with f (take (i + 1) start) (take (i + 1) other)) × (drop (i + 1) (set items i (f x y)) ≡ drop (i + 1) start)",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.get_elem?",
+      "native.List.set",
+      "std.Option.some",
+      "native.List.take",
+      "std.List.zip_with",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "b9a7fb237fc95e33cd1dd4b70065557c824dbbbee3edb25b1305f3e81a73afc1",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Loops.antt",
+        "line": 78,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.c828c52b6a1a5e6d5bb93134633e38f9f6f0773054990801f12194a396c69da0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (f : A → A) (items filled : List A) (i : ℕ) (item : A) → get_elem? items i ≡ some item → i < length filled → take i filled ≡ map f (take i items) → take (i + 1) (set filled i (f item)) ≡ map f (take (i + 1) items)",
+    "names": [
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.get_elem?",
+      "native.List.length",
+      "std.List.map",
+      "native.List.set",
+      "std.Option.some",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "c828c52b6a1a5e6d5bb93134633e38f9f6f0773054990801f12194a396c69da0",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Loops.antt",
+        "line": 98,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.d5d20f7e8aac59e8683b3ba1fb265e266fccf9021f9c3721c30356eacaca1e01",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A B : Type 0} (part : A → B) (xs : List A) (x : A) → map part (xs ++ [ x ]) ≡ map part xs ++ [ part x ]",
+    "names": [
+      "std.List.++",
+      "std.List.List",
+      "std.List.map",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d5d20f7e8aac59e8683b3ba1fb265e266fccf9021f9c3721c30356eacaca1e01",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Loops.antt",
+        "line": 115,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.d88aa49a3b004cb8e367268905283d4f5f3a34a49e51f7c0bc62277dc0ad7632",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (old : ℕ → Option A) (k : ℕ) (v : Option A) → cond (eqb k k) v (old k) ≡ v",
+    "names": [
+      "std.Option.Option",
+      "std.Bool.cond",
+      "native.Bool.eqb",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d88aa49a3b004cb8e367268905283d4f5f3a34a49e51f7c0bc62277dc0ad7632",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Maps.antt",
+        "line": 14,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.22f83acb4e6af6de8118b6cfc7d02c74f8a044f501e931ec9d1d2f24846763cd",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (old : ℕ → Option A) (k q : ℕ) (v : Option A) → q ≢ k → cond (eqb q k) v (old q) ≡ old q",
+    "names": [
+      "std.Option.Option",
+      "std.Bool.cond",
+      "native.Bool.eqb",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "std.Logic.≢"
+    ],
+    "fingerprint": "22f83acb4e6af6de8118b6cfc7d02c74f8a044f501e931ec9d1d2f24846763cd",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Maps.antt",
+        "line": 20,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.b0dc2a4162632fd973f977d1f2fdbca4e3983918be832bfe0ce84a2756f4c844",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (test : Bool) (old first last : Option A) → cond test last (cond test first old) ≡ cond test last old",
+    "names": [
+      "std.Bool.Bool",
+      "std.Option.Option",
+      "std.Bool.cond",
+      "std.Path.≡"
+    ],
+    "fingerprint": "b0dc2a4162632fd973f977d1f2fdbca4e3983918be832bfe0ce84a2756f4c844",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Maps.antt",
+        "line": 26,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.e80911576a89e54abde980d0c83c5408ff6863d2acb67f5d4a7a4577bf602447",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (q i j : ℕ) (x y old : Option A) → i ≢ j → cond (eqb q i) x (cond (eqb q j) y old) ≡ cond (eqb q j) y (cond (eqb q i) x old)",
+    "names": [
+      "std.Option.Option",
+      "std.Bool.cond",
+      "native.Bool.eqb",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "std.Logic.≢"
+    ],
+    "fingerprint": "e80911576a89e54abde980d0c83c5408ff6863d2acb67f5d4a7a4577bf602447",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Maps.antt",
+        "line": 33,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.9586ce67486a0130fe4148d7b3070132f7fab18432181c109c71fb570fe88a66",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (old : ℕ → Option A) (k q : ℕ) → cond (eqb q k) (old k) (old q) ≡ old q",
+    "names": [
+      "std.Option.Option",
+      "std.Bool.cond",
+      "native.Bool.eqb",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "9586ce67486a0130fe4148d7b3070132f7fab18432181c109c71fb570fe88a66",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Maps.antt",
+        "line": 44,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.bf047ae6cc6384247f9a1d6f56b4029a7cf851a3cc54ac9f17a798965300d731",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (q k : ℕ) (old new : Option A) (v : A) → cond (eqb q k) new old ≡ some v → ((q ≡ k) × (new ≡ some v)) ⊎ ((q ≢ k) × (old ≡ some v))",
+    "names": [
+      "std.Option.Option",
+      "std.Bool.cond",
+      "native.Bool.eqb",
+      "std.Option.some",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "std.Logic.≢",
+      "std.Logic.⊎"
+    ],
+    "fingerprint": "bf047ae6cc6384247f9a1d6f56b4029a7cf851a3cc54ac9f17a798965300d731",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Maps.antt",
+        "line": 55,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.ca0ca27405ea9609588a0e3b6ae2008b26e16d4267ea0e5e161f564a22a9cb04",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (q k : ℕ) (old : Option A) (v : A) → cond (eqb q k) none old ≡ some v → (q ≢ k) × (old ≡ some v)",
+    "names": [
+      "std.Option.Option",
+      "std.Bool.cond",
+      "native.Bool.eqb",
+      "std.Option.none",
+      "std.Option.some",
+      "×",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "std.Logic.≢"
+    ],
+    "fingerprint": "ca0ca27405ea9609588a0e3b6ae2008b26e16d4267ea0e5e161f564a22a9cb04",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Maps.antt",
+        "line": 67,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.d38b9dea4db5ddf69076ba9837ada8ab1968e1e5e9c62d0f507836c1507ed8a0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (join : Option A → Option A → Option A) (test : Bool) (a b x y : Option A) → join (cond test x a) (cond test y b) ≡ cond test (join x y) (join a b)",
+    "names": [
+      "std.Bool.Bool",
+      "std.Option.Option",
+      "std.Bool.cond",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d38b9dea4db5ddf69076ba9837ada8ab1968e1e5e9c62d0f507836c1507ed8a0",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Maps.antt",
+        "line": 77,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.7037c8a926f148f234fe7b7cb0747d01e5879a51a5fb6e7e724612ba4fa3550f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(m A B : ℕ) → 0 < m → (A + m - B % m) % m ≡ (A + (m - 1) * B) % m",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.-",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "7037c8a926f148f234fe7b7cb0747d01e5879a51a5fb6e7e724612ba4fa3550f",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Radix.antt",
+        "line": 23,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.96964b0c392f664a56db916e1b99917ec2f1d2f30ecbf92b3ae847df98ddf99e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(from to power first carry behind before digit sum : ℕ) → sum ≡ first * from + carry → behind + carry * power ≡ before * from + digit → sum % to * power + behind + sum / to * (power * to) ≡ (first * power + before) * from + digit",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "96964b0c392f664a56db916e1b99917ec2f1d2f30ecbf92b3ae847df98ddf99e",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Radix.antt",
+        "line": 40,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.0b62e58889344500461ca85ef216728b2d08388a47716256efdc71308a15491c",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(x high chosen m : ℕ) → ((x * high % m + x * high % m) % m + chosen * x % m) % m ≡ x * (2 * high + chosen) % m",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "0b62e58889344500461ca85ef216728b2d08388a47716256efdc71308a15491c",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Radix.antt",
+        "line": 54,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.3856ce9ef3de9259653e0750641277dfc9a1228554ec5d77acc0e1e0380ed88f",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(m A A' B B' c : ℕ) → A' % m ≡ A % m → B' % m ≡ B % m → (A' + c * B') % m ≡ (A + c * B) % m",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "3856ce9ef3de9259653e0750641277dfc9a1228554ec5d77acc0e1e0380ed88f",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Radix.antt",
+        "line": 64,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.b76161e132fb334052bbe0cebac5e7f08adc70af2fdd7537c75966aeb59a5431",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(m a : ℕ) → a < 2 * m → (a < m) ⊎ (a / m ≡ 1)",
+    "names": [
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "std.Logic.⊎"
+    ],
+    "fingerprint": "b76161e132fb334052bbe0cebac5e7f08adc70af2fdd7537c75966aeb59a5431",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Radix.antt",
+        "line": 72,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.0f0ac55498a9ffe3983bdb8e540fb5be9155c8460d655f4d38307a35bb675d56",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(n a b : ℕ) → a / 2 ^ n ≡ 1 → b / 2 ^ n ≡ 1 → bit_xor a b < 2 ^ n",
+    "names": [
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "0f0ac55498a9ffe3983bdb8e540fb5be9155c8460d655f4d38307a35bb675d56",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Radix.antt",
+        "line": 87,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.0b22f639e08a0caa89dba79524d532f92aaeefb5656e8b2cbb2a6a505ee808be",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(n a b : ℕ) → a / 2 ^ n ≡ 1 → b < 2 ^ n → bit_xor a b / 2 ^ n ≡ 1",
+    "names": [
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.bit_xor",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "0b22f639e08a0caa89dba79524d532f92aaeefb5656e8b2cbb2a6a505ee808be",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Radix.antt",
+        "line": 94,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.8df59347c35c230e428781ebc4063e7bfc06577da4ee97c7cf875e4b97760b9a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(a n : ℕ) → a % 2 + 2 * ((a / 2) % 2 ^ n) ≡ a % 2 ^ (suc n)",
+    "names": [
+      "Prim.Native.Nat.%",
+      "Prim.Native.Nat.*",
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat./",
+      "Prim.Native.Nat.^",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "8df59347c35c230e428781ebc4063e7bfc06577da4ee97c7cf875e4b97760b9a",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Radix.antt",
+        "line": 100,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.b34e2d4e3a313400cdf8d1be69f52c9969170a96a5114d62f4ae97b4062ea91e",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(a : ℕ) → not (eqb (a % 2) 0) ≡ test_bit a 0",
+    "names": [
+      "Prim.Native.Nat.%",
+      "native.Bool.eqb",
+      "std.Bool.not",
+      "native.Bits.test_bit",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "b34e2d4e3a313400cdf8d1be69f52c9969170a96a5114d62f4ae97b4062ea91e",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Radix.antt",
+        "line": 114,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.9e617df7261e57f90c32a278679ba067988d5b3a045a0649a6cadba0f2029c73",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(left right : List ℕ) (i x y difference : ℕ) → get_elem? left i ≡ some x → get_elem? right i ≡ some y → (difference ≡ 0) ↔ (take i left ≡ take i right) → (bit_or difference (bit_xor x y) ≡ 0) ↔ (take (suc i) left ≡ take (suc i) right)",
+    "names": [
+      "std.List.List",
+      "Prim.Native.Nat.bit_or",
+      "Prim.Native.Nat.bit_xor",
+      "native.List.get_elem?",
+      "std.Option.some",
+      "Prim.Native.Nat.suc",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Logic.↔",
+      "std.Path.≡"
+    ],
+    "fingerprint": "9e617df7261e57f90c32a278679ba067988d5b3a045a0649a6cadba0f2029c73",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Radix.antt",
+        "line": 121,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.96c3e96f2323889de704280e4033ac64e8ac21fcd50576bd033b81130f10e06b",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (all : List A) (first : A) (a b : ℕ) → get_elem? all 0 ≡ some first → 1 ≤ a → a ≤ b → all ≡ first ∷ (drop 1 (take a all) ++ drop a (take b all) ++ drop b all)",
+    "names": [
+      "std.List.++",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.get_elem?",
+      "std.Option.some",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.List.∷",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "96c3e96f2323889de704280e4033ac64e8ac21fcd50576bd033b81130f10e06b",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Reads.antt",
+        "line": 15,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.030ccbeab09d4417f1902980c10c1ab3b3e31577caf6f6c198febf1c41d4e0e5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (bytes : List A) (start : ℕ) {a b c d e f g h : A} → get_elem? bytes start ≡ some a → get_elem? bytes (start + 1) ≡ some b → get_elem? bytes (start + 2) ≡ some c → get_elem? bytes (start + 3) ≡ some d → get_elem? bytes (start + 4) ≡ some e → get_elem? bytes (start + 5) ≡ some f → get_elem? bytes (start + 6) ≡ some g → get_elem? bytes (start + 7) ≡ some h → take 8 (drop start bytes) ≡ a ∷ (b ∷ (c ∷ (d ∷ (e ∷ (f ∷ (g ∷ (h ∷ [])))))))",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.get_elem?",
+      "std.Option.some",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.List.∷",
+      "std.Path.≡"
+    ],
+    "fingerprint": "030ccbeab09d4417f1902980c10c1ab3b3e31577caf6f6c198febf1c41d4e0e5",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Reads.antt",
+        "line": 36,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.12c6c274cf46f97495585fe308d3cb9745eaaee59dd5e134d9a377ae2a7ad9ae",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(key : ℕ → ℕ) (n i j : ℕ) → ((a b : ℕ) → a < b → b < n → key a < key b) → i < n → j < n → key i ≡ key j → i ≡ j",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "12c6c274cf46f97495585fe308d3cb9745eaaee59dd5e134d9a377ae2a7ad9ae",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Sorted.antt",
+        "line": 13,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.4a7c1f6c9ef218a8b580295ca8a9bfafe40d3c84b1ecc41817c589dc4c9c02e1",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(key : ℕ → ℕ) (n pivot target : ℕ) → ((a b : ℕ) → a < b → b < n → key a < key b) → pivot < n → key pivot < target → (i : ℕ) → i ≤ pivot → key i ≢ target",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.ℕ",
+      "std.Logic.≢",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "4a7c1f6c9ef218a8b580295ca8a9bfafe40d3c84b1ecc41817c589dc4c9c02e1",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Sorted.antt",
+        "line": 28,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.795b549572b0585a3596e223f375fdc8680d30f26886e9f7c0e206260ed09385",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(key : ℕ → ℕ) (n pivot target : ℕ) → ((a b : ℕ) → a < b → b < n → key a < key b) → target < key pivot → (i : ℕ) → pivot ≤ i → i < n → key i ≢ target",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.ℕ",
+      "std.Logic.≢",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "795b549572b0585a3596e223f375fdc8680d30f26886e9f7c0e206260ed09385",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Sorted.antt",
+        "line": 38,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.a51963538370f9f94e046fe43d6d00a03da4e1acaac572cc35e7fa960f5a4a46",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "(key : ℕ → ℕ) (n i target : ℕ) → ((a b : ℕ) → a < b → b < n → key a < key b) → i < n → key i < target → target < key (suc i) → (j : ℕ) → j < n → key j ≢ target",
+    "names": [
+      "Prim.Native.Nat.<",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.Logic.≢"
+    ],
+    "fingerprint": "a51963538370f9f94e046fe43d6d00a03da4e1acaac572cc35e7fa960f5a4a46",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Sorted.antt",
+        "line": 47,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.78088ce667c0957f5f40bc8da76dbc215232cd685097e0114711991dcd2785be",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs : List A) (key : A → ℕ) (d : A) (n : ℕ) → ((i j : ℕ) → i < j → j < length xs → key (get_or xs i d) < key (get_or xs j d)) → (i j : ℕ) → i < j → j < length (take n xs) → key (get_or (take n xs) i d) < key (get_or (take n xs) j d)",
+    "names": [
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.get_or",
+      "native.List.length",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "78088ce667c0957f5f40bc8da76dbc215232cd685097e0114711991dcd2785be",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Sorted.antt",
+        "line": 60,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.4f84902e751937ecbf957e80d3585d9eac0aade785f9c788bec619eee52343f9",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs : List A) (key : A → ℕ) (d : A) (n : ℕ) → ((i j : ℕ) → i < j → j < length xs → key (get_or xs i d) < key (get_or xs j d)) → (i j : ℕ) → i < j → j < length (drop n xs) → key (get_or (drop n xs) i d) < key (get_or (drop n xs) j d)",
+    "names": [
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.get_or",
+      "native.List.length",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "4f84902e751937ecbf957e80d3585d9eac0aade785f9c788bec619eee52343f9",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Sorted.antt",
+        "line": 71,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.ab63ec4a960b9b587c37bd8bf790c3525f8b42877cd54749ae06f699fe2d85ca",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs ys : List A) (key : A → ℕ) (d : A) → ((i j : ℕ) → i < j → j < length xs → key (get_or xs i d) < key (get_or xs j d)) → ((i j : ℕ) → i < j → j < length ys → key (get_or ys i d) < key (get_or ys j d)) → ((i j : ℕ) → i < length xs → j < length ys → key (get_or xs i d) < key (get_or ys j d)) → (i j : ℕ) → i < j → j < length (xs ++ ys) → key (get_or (xs ++ ys) i d) < key (get_or (xs ++ ys) j d)",
+    "names": [
+      "std.List.++",
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.get_or",
+      "native.List.length",
+      "Prim.Native.Nat.ℕ"
+    ],
+    "fingerprint": "ab63ec4a960b9b587c37bd8bf790c3525f8b42877cd54749ae06f699fe2d85ca",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Sorted.antt",
+        "line": 81,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.34b5e3611d02dd5f94504b187065376cd6b2e4c8b58ba9400247646168c3e796",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (count next : ℕ) (item : ℕ → A) (items : List A) (value d : A) → next ≡ count + 1 → count < length items → value ≡ item count → ((q : ℕ) → q < count → get_or items q d ≡ item q) → (q : ℕ) → q < next → get_or (set items count value) q d ≡ item q",
+    "names": [
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.get_or",
+      "native.List.length",
+      "native.List.set",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "34b5e3611d02dd5f94504b187065376cd6b2e4c8b58ba9400247646168c3e796",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Tables.antt",
+        "line": 15,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.d7af537283dbf3df2bcf4fa6375b47ca2075b37bbc0beb5339460b3bae265e41",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (f : A → A → A) (left right items : List A) (d : A) → length left ≡ length items → length right ≡ length items → ((q : ℕ) → q < length items → get_or items q d ≡ f (get_or left q d) (get_or right q d)) → items ≡ zip_with f left right",
+    "names": [
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.get_or",
+      "native.List.length",
+      "std.List.zip_with",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d7af537283dbf3df2bcf4fa6375b47ca2075b37bbc0beb5339460b3bae265e41",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Tables.antt",
+        "line": 30,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.5b7b500d2fb7c9065e0aa5793fc6e5ea09d6f29319c2655ee74534db24db03c0",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A B : Type 0} (f : A → B) (xs : List A) (ys : List B) (d : A) (e : B) → length xs ≡ length ys → ((q : ℕ) → q < length ys → get_or ys q e ≡ f (get_or xs q d)) → ys ≡ map f xs",
+    "names": [
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.get_or",
+      "native.List.length",
+      "std.List.map",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "5b7b500d2fb7c9065e0aa5793fc6e5ea09d6f29319c2655ee74534db24db03c0",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Tables.antt",
+        "line": 42,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.3d009d5d5dafa1ef0f78fc921495b86c2754f890b1ed73f0ea86d022cfa3a70a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs ys : List A) (n : ℕ) (d : A) → n ≤ length xs → n ≤ length ys → ((i : ℕ) → i < n → get_or xs i d ≡ get_or ys i d) → take n xs ≡ take n ys",
+    "names": [
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.get_or",
+      "native.List.length",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "3d009d5d5dafa1ef0f78fc921495b86c2754f890b1ed73f0ea86d022cfa3a70a",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Tables.antt",
+        "line": 52,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.d3426fd8961ce68baf33538d7fac6541b980ae727d4ef0bac05e87e19dcc8192",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs ys : List A) (i n : ℕ) (d : A) → take n xs ≡ take n ys → i < n → get_or xs i d ≡ get_or ys i d",
+    "names": [
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.get_or",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d3426fd8961ce68baf33538d7fac6541b980ae727d4ef0bac05e87e19dcc8192",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Tables.antt",
+        "line": 63,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.c72bd66fa7f69ad736948c88bf5d140847101b787a84b3b7a6e6b5066d701c82",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs ys : List A) (i : ℕ) (d : A) → i < length xs → i < length ys → take i xs ≡ take i ys → take (suc i) (set xs i (get_or ys i d)) ≡ take (suc i) ys",
+    "names": [
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.get_or",
+      "native.List.length",
+      "native.List.set",
+      "Prim.Native.Nat.suc",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "c72bd66fa7f69ad736948c88bf5d140847101b787a84b3b7a6e6b5066d701c82",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Tables.antt",
+        "line": 70,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.f3096c3879137fc879b3435b3eff5ee09518d855ea25f02540e044f0e96f2c06",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs : List A) (i j : ℕ) (x y d : A) → i < length xs → j ≢ i → get_or (set (set xs i x) j y) i d ≡ x",
+    "names": [
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.get_or",
+      "native.List.length",
+      "native.List.set",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "std.Logic.≢"
+    ],
+    "fingerprint": "f3096c3879137fc879b3435b3eff5ee09518d855ea25f02540e044f0e96f2c06",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Tables.antt",
+        "line": 84,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.fe663e4bfe693cc3dec152b8b06b53c28e75fc62d2078d0e12ba7882a5c0dba5",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs : List A) (i j k : ℕ) (x y d : A) → i ≢ k → j ≢ k → get_or (set (set xs i x) j y) k d ≡ get_or xs k d",
+    "names": [
+      "std.List.List",
+      "native.List.get_or",
+      "native.List.set",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "std.Logic.≢"
+    ],
+    "fingerprint": "fe663e4bfe693cc3dec152b8b06b53c28e75fc62d2078d0e12ba7882a5c0dba5",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Tables.antt",
+        "line": 91,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.a916d70d2c6cfa2613c393561848dbd21b9a7b31ea13772646baaacedaf8a166",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (front back : List A) (x : A) → set (front ++ back) (length front) x ≡ front ++ set back 0 x",
+    "names": [
+      "std.List.++",
+      "std.List.List",
+      "native.List.length",
+      "native.List.set",
+      "std.Path.≡"
+    ],
+    "fingerprint": "a916d70d2c6cfa2613c393561848dbd21b9a7b31ea13772646baaacedaf8a166",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Windows.antt",
+        "line": 14,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.b4a98970cd6abd2d095cd97a3a839e8d80df892ac779925055411aa1db3c0f98",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs : List A) (i n : ℕ) → i + n ≤ length xs → length (take n (drop i xs)) ≡ n",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.length",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "b4a98970cd6abd2d095cd97a3a839e8d80df892ac779925055411aa1db3c0f98",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Windows.antt",
+        "line": 20,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.76ea91808bc01ba66f26c9ebc1721f6827f2e5be9fc3b221bda1db485d487b67",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs : List A) (i n j : ℕ) (d : A) → j < n → get_or (take n (drop i xs)) j d ≡ get_or xs (i + j) d",
+    "names": [
+      "Prim.Native.Nat.+",
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.get_or",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "76ea91808bc01ba66f26c9ebc1721f6827f2e5be9fc3b221bda1db485d487b67",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Windows.antt",
+        "line": 26,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.b41e4e21232c0d99abbcde1afbf45abf6bdca49a4c6ce19d1f2b793dccd0527d",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs : List A) (i n j k : ℕ) → j + k ≤ n → take k (drop j (take n (drop i xs))) ≡ take k (drop (i + j) xs)",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "b41e4e21232c0d99abbcde1afbf45abf6bdca49a4c6ce19d1f2b793dccd0527d",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Windows.antt",
+        "line": 32,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.ad0c47144c5c2160c856c6324ff69d890b3b9d90b80c22487ee2471edd22a39a",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs : List A) (i n : ℕ) → xs ≡ take i xs ++ (take n (drop i xs) ++ drop (i + n) xs)",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.++",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "ad0c47144c5c2160c856c6324ff69d890b3b9d90b80c22487ee2471edd22a39a",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Windows.antt",
+        "line": 41,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.4abc9914b89a3d4d4a7f2024d4eb6bab2934ebcb5c66873a39a147a6977decae",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs : List A) (i n j : ℕ) (x : A) → j < i → take n (drop i (set xs j x)) ≡ take n (drop i xs)",
+    "names": [
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.set",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "4abc9914b89a3d4d4a7f2024d4eb6bab2934ebcb5c66873a39a147a6977decae",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Windows.antt",
+        "line": 50,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.0d687c54afe7465d6c63a5faf7c7fb70779f2721842aa77e43ee918b1fb7e3ab",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs : List A) (i n j : ℕ) (x : A) → i + n ≤ j → take n (drop i (set xs j x)) ≡ take n (drop i xs)",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.set",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "0d687c54afe7465d6c63a5faf7c7fb70779f2721842aa77e43ee918b1fb7e3ab",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Windows.antt",
+        "line": 56,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.2996f18ffc3ce1fc9850432da823f764006236852a7c151d6f13c095f1ceb4fc",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs ys : List A) (i n : ℕ) → take (i + n) xs ≡ take (i + n) ys → take n (drop i xs) ≡ take n (drop i ys)",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2996f18ffc3ce1fc9850432da823f764006236852a7c151d6f13c095f1ceb4fc",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Windows.antt",
+        "line": 65,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.8de2e56180313a59ae77aa9f8c2c431b31195ec50f75061f821efd1c8f9c4cee",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (xs ys : List A) (i n : ℕ) → i + n ≤ length xs → take n (drop i (xs ++ ys)) ≡ take n (drop i xs)",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.++",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.length",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "8de2e56180313a59ae77aa9f8c2c431b31195ec50f75061f821efd1c8f9c4cee",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Windows.antt",
+        "line": 74,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.d7e883c47bdbbff5fc4f73bcabcfa74d60937b57f38e4099f3b7c63ba2dec4da",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (list front : List A) (i : ℕ) (x : A) → i < length list → take i list ≡ front → take (i + 1) (set list i x) ≡ front ++ [ x ]",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.++",
+      "Prim.Native.Nat.<",
+      "std.List.List",
+      "native.List.length",
+      "native.List.set",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "d7e883c47bdbbff5fc4f73bcabcfa74d60937b57f38e4099f3b7c63ba2dec4da",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Writes.antt",
+        "line": 20,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.a8dca371b3e80f2ee12a031dbd62c069f11e206c1b732e0898e0f0b80504d565",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (list : List A) (i : ℕ) (x y : A) → i + 2 ≤ length list → take (i + 2) (set (set list i x) (i + 1) y) ≡ take i list ++ [ x, y ]",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.++",
+      "std.List.List",
+      "native.List.length",
+      "native.List.set",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "a8dca371b3e80f2ee12a031dbd62c069f11e206c1b732e0898e0f0b80504d565",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Writes.antt",
+        "line": 27,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.641ee8e179e76b5967c627469fc10f4af5ef882d11832a8aa6de9a5ce5340982",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (list : List A) (i : ℕ) (a b c d : A) → i + 4 ≤ length list → take (i + 4) (set (set (set (set list i a) (i + 1) b) (i + 2) c) (i + 3) d) ≡ take i list ++ [ a, b, c, d ]",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.++",
+      "std.List.List",
+      "native.List.length",
+      "native.List.set",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "641ee8e179e76b5967c627469fc10f4af5ef882d11832a8aa6de9a5ce5340982",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Writes.antt",
+        "line": 39,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.eec6a93a021c752821b6c0bdfb7c4d7b71409e626eca253e0be05dec9abdd317",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (list : List A) (i : ℕ) (a b c d e f g h : A) → i + 8 ≤ length list → take (i + 8) (set (set (set (set (set (set (set (set list i a) (i + 1) b) (i + 2) c) (i + 3) d) (i + 4) e) (i + 5) f) (i + 6) g) (i + 7) h) ≡ take i list ++ [ a, b, c, d, e, f, g, h ]",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.++",
+      "std.List.List",
+      "native.List.length",
+      "native.List.set",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡",
+      "Prim.Native.Nat.≤"
+    ],
+    "fingerprint": "eec6a93a021c752821b6c0bdfb7c4d7b71409e626eca253e0be05dec9abdd317",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Writes.antt",
+        "line": 61,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.011ddc981a42ade4fd3648d577c6e39120672cc27969af27eb04c81ce93012db",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (front back bytes : List A) (count : ℕ) → length front + length bytes ≡ count → take count ((take (length front) (take count (front ++ back)) ++ bytes) ++ drop count (front ++ back)) ≡ front ++ bytes",
+    "names": [
+      "Prim.Native.Nat.+",
+      "std.List.++",
+      "std.List.List",
+      "native.List.drop",
+      "native.List.length",
+      "native.List.take",
+      "Prim.Native.Nat.ℕ",
+      "std.Path.≡"
+    ],
+    "fingerprint": "011ddc981a42ade4fd3648d577c6e39120672cc27969af27eb04c81ce93012db",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Writes.antt",
+        "line": 81,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  },
+  {
+    "id": "adapted.2bdd3b187b779bff745faf64d856dbb8bfcdcd460c8fa118eb3b66ac079b8332",
+    "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "statement": "{A : Type 0} (rest : List A) (more : ℕ) (pad mark : A) → set (rest ++ replicate (suc more) pad) (length rest) mark ≡ rest ++ mark ∷ replicate more pad",
+    "names": [
+      "std.List.++",
+      "std.List.List",
+      "native.List.length",
+      "native.List.replicate",
+      "native.List.set",
+      "Prim.Native.Nat.suc",
+      "Prim.Native.Nat.ℕ",
+      "std.List.∷",
+      "std.Path.≡"
+    ],
+    "fingerprint": "2bdd3b187b779bff745faf64d856dbb8bfcdcd460c8fa118eb3b66ac079b8332",
+    "sources": [
+      {
+        "repo": "BackendCat/rattle-lemmas",
+        "commit": "bd6b42305366545379978f51839493cc096ea32a",
+        "path": "src/Writes.antt",
+        "line": 97,
+        "licence": "MIT"
+      }
+    ],
+    "witness": null,
+    "also_proved_by": 1,
+    "expected": null
+  }
+]

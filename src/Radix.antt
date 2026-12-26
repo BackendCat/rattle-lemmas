@@ -18,8 +18,9 @@ from std.Logic use inl, inr, ◌↔◌, ◌⊎◌
 from rattle_lemmas.Frames use pushed_apart
 from rattle_lemmas.List use take_at_suc
 
--- Search: modular subtraction without underflow | replace subtraction by addition modulo
 -- Based on: BackendCat/ratchet e320c70d620b98b5526a4dc93f07e94832b7fdd8 curve/laws/lemmas/Ring.antt (line 210, MIT)
+-- Search: modular subtraction without underflow | replace subtraction by addition modulo
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Radix.antt (line 23, MIT)
 pub sub_mod : (m A B : ℕ) → 0 < m → (A + m - B % m) % m ≡ (A + (m - 1) * B) % m
 sub_mod zero A B h = absurd (omega only (h))
 sub_mod (suc k) A B h =
@@ -35,8 +36,9 @@ sub_mod (suc k) A B h =
     sym (add-mul-mod_self_left (A + m - r) m K) ∙ ap (λ t. t % m) (sym e3) ∙ add-mod_right (A + k * B) m
       ∙ ap (λ j. (A + j * B) % m) (sym em)
 
--- Search: advance base conversion | preserve carry invariant
 -- Based on: BackendCat/ratchet e320c70d620b98b5526a4dc93f07e94832b7fdd8 secret_storage/lemmas/Digits.antt (line 26, MIT)
+-- Search: advance base conversion | preserve carry invariant
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Radix.antt (line 40, MIT)
 pub carry_step : (from to power first carry behind before digit sum : ℕ)
     → sum ≡ first * from + carry
     → behind + carry * power ≡ before * from + digit
@@ -49,8 +51,9 @@ carry_step from to power first carry behind before digit sum is so_far =
     let right : (first * power + before) * from ≡ first * power * from + before * from = add-mul (first * power) before from in
     omega only (split, whole, right, so_far)
 
--- Search: double and add modulo | binary multiply step
 -- Based on: BackendCat/ratchet e320c70d620b98b5526a4dc93f07e94832b7fdd8 curve/ed25519/lemmas/Numbers.antt (line 62, MIT)
+-- Search: double and add modulo | binary multiply step
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Radix.antt (line 54, MIT)
 pub double-add : (x high chosen m : ℕ)
     → ((x * high % m + x * high % m) % m + chosen * x % m) % m ≡ x * (2 * high + chosen) % m
 double-add x high chosen m =
@@ -59,16 +62,18 @@ double-add x high chosen m =
     ∙ sym (add-mod (x * high + x * high) (chosen * x) m)
     ∙ ap (λ n. n % m) (grind only (mul-add x (2 * high) chosen))
 
--- Search: linear combination modulo | substitute congruent operands
 -- Based on: BackendCat/ratchet e320c70d620b98b5526a4dc93f07e94832b7fdd8 curve/laws/lemmas/Ring.antt (line 226, MIT)
+-- Search: linear combination modulo | substitute congruent operands
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Radix.antt (line 64, MIT)
 pub cong-lin : (m A A' B B' c : ℕ) → A' % m ≡ A % m → B' % m ≡ B % m → (A' + c * B') % m ≡ (A + c * B) % m
 cong-lin m A A' B B' c ha hb =
     add-mod A' (c * B') m ∙ ap (λ u. (A' % m + u) % m) (sym (mul-mod-mod c B' m))
       ∙ ap (λ u. (u + c * (B' % m) % m) % m) ha ∙ ap (λ u. (A % m + c * u % m) % m) hb
       ∙ ap (λ u. (A % m + u) % m) (mul-mod-mod c B m) ∙ sym (add-mod A (c * B) m)
 
--- Search: quotient at most one | single reduction suffices
 -- Based on: BackendCat/rattlic 623c6307b49a67c1203c344e8dc8ddeb2b7ba0f6 chunking/lemmas/Fingerprint.antt (line 22, MIT)
+-- Search: quotient at most one | single reduction suffices
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Radix.antt (line 72, MIT)
 pub below_or_one : (m a : ℕ) → a < 2 * m → (a < m) ⊎ (a / m ≡ 1)
 below_or_one m a below =
     let cases : (a < m) ⊎ (m ≤ a) = omega in
@@ -82,21 +87,24 @@ below_of_quotient m a positive is = grind
 quotient_of_below : (m a : ℕ) → a < m → a / m ≡ 0
 quotient_of_below m a below = grind
 
--- Search: xor cancels top bit | equal leading ones
 -- Based on: BackendCat/rattlic 623c6307b49a67c1203c344e8dc8ddeb2b7ba0f6 chunking/lemmas/Fingerprint.antt (line 42, MIT)
+-- Search: xor cancels top bit | equal leading ones
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Radix.antt (line 87, MIT)
 pub xor_of_ones : (n a b : ℕ) → a / 2 ^ n ≡ 1 → b / 2 ^ n ≡ 1 → bit_xor a b < 2 ^ n
 xor_of_ones n a b one_a one_b =
     below_of_quotient (2 ^ n) (bit_xor a b) (two-pow-pos n)
       (bit_xor-div-two-pow n a b ∙ ap₂ bit_xor one_a one_b)
 
--- Search: xor preserves top bit | xor smaller operand
 -- Based on: BackendCat/rattlic 623c6307b49a67c1203c344e8dc8ddeb2b7ba0f6 chunking/lemmas/Fingerprint.antt (line 47, MIT)
+-- Search: xor preserves top bit | xor smaller operand
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Radix.antt (line 94, MIT)
 pub xor_of_one : (n a b : ℕ) → a / 2 ^ n ≡ 1 → b < 2 ^ n → bit_xor a b / 2 ^ n ≡ 1
 xor_of_one n a b one_a below =
     bit_xor-div-two-pow n a b ∙ ap₂ bit_xor one_a (quotient_of_below (2 ^ n) b below)
 
--- Search: split low bits | remainder modulo next power of two
 -- Based on: BackendCat/vintage 430310ac8c111d1a1fd5c53bfc7520b9a3cf0c70 hybrid/lemmas/Generated.antt (line 80, MIT)
+-- Search: split low bits | remainder modulo next power of two
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Radix.antt (line 100, MIT)
 pub mod-two-pow-suc : (a n : ℕ) → a % 2 + 2 * ((a / 2) % 2 ^ n) ≡ a % 2 ^ (suc n)
 mod-two-pow-suc a n =
   let p = 2 ^ n in
@@ -109,15 +117,17 @@ mod-two-pow-suc a n =
   let pw : 2 ^ (suc n) ≡ 2 * p = pow-suc 2 n ∙ grind in
   sym (rw (pw) (ap (λ v. v % (2 * p)) whole ∙ add-mul-mod_self_right _ _ _ ∙ mod-eq_of_lt small))
 
--- Search: low bit test | parity as boolean
 -- Based on: BackendCat/vintage 430310ac8c111d1a1fd5c53bfc7520b9a3cf0c70 hybrid/lemmas/Generated.antt (line 42, MIT)
+-- Search: low bit test | parity as boolean
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Radix.antt (line 114, MIT)
 pub bit0 : (a : ℕ) → not (eqb (a % 2) 0) ≡ test_bit a 0
 bit0 a =
   let cases : (a % 2 ≡ 0) ⊎ (a % 2 ≡ 1) = omega in
   sym (elim cases [ inl z ↦ rw (test_bit-zero a, z) refl | inr o ↦ rw (test_bit-zero a, o) refl ])
 
--- Search: accumulate xor differences | compare buffers one byte at a time
 -- Based on: BackendCat/passhash 6b1ea952a0d8c188460449b521560f891eab5dfa hashing/kdf/lemmas/Comparison.antt (line 24, MIT)
+-- Search: accumulate xor differences | compare buffers one byte at a time
+-- Author: BackendCat/rattle-lemmas bd6b42305366545379978f51839493cc096ea32a src/Radix.antt (line 121, MIT)
 pub comparison_step : (left right : List ℕ) (i x y difference : ℕ)
     → get_elem? left i ≡ some x
     → get_elem? right i ≡ some y
