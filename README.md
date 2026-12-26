@@ -47,10 +47,15 @@ npx -y rattle-lemmas show rattle_lemmas.Slice.drop_take_swap
 ```
 
 To search from `antt check --goals src`, copy one message from the goal
-header through the line with the turnstile. Pass the whole block to `find`
-as one quoted argument. Keep the hypotheses. A successful search means
-there are candidates. If none fits, try two names from the goal, such as
-`length take`.
+header through the line with the turnstile. Keep the hypotheses. Save it
+as `goal.txt`. In Bash, run the following command.
+
+```bash
+npx -y rattle-lemmas find "$(cat goal.txt)"
+```
+
+A successful search means there are candidates. If none fits, try two
+names from the goal, such as `length take`.
 
 Compare the premises and definitions with your goal. For an import, pass the id
 to `show` for project settings and sources. Run `antt check src` in your project.
