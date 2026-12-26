@@ -258,7 +258,7 @@ applicable [MIT notices](MIT-notices.txt).
 Start in the project root and run
 
 ```sh
-npm install rattle-lemmas@0.1.1
+npm install rattle-lemmas@0.1.2
 git init -q rattle && git -C rattle fetch --depth 1 --no-tags https://github.com/anthropics/rattle.git "$(node -p "require('node:fs').readFileSync(require.resolve('rattle-lemmas/package.json').replace(/package.json$/, 'UPSTREAM'), 'utf8').trim()")" && git -C rattle checkout -q FETCH_HEAD
 npx rattle-lemmas setup rattle
 ```
