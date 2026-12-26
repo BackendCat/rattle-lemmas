@@ -61,7 +61,9 @@ test('one-step applications require the exact public target, import and proof', 
 
 test('Markdown lists declarations and every checked statement', () => {
   const markdown = readFileSync(join(ROOT, 'data/index/LEMMAS.md'), 'utf8');
-  const rows = markdown.split('\n').filter((line) => line.startsWith('| [') || line.startsWith('| `'));
+  const rows = markdown
+    .split('\n')
+    .filter((line) => line.startsWith('| [') || line.startsWith('| `'));
   const goals = cards.flatMap(applicationsOf);
   assert.equal(rows.length, cards.length + goals.length);
   assert.doesNotMatch(markdown, /github\.com\/liubf21\/rattle-(lz4|bpe)\//);
