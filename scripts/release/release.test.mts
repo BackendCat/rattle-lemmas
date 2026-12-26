@@ -29,6 +29,7 @@ test('release pins external actions and builds checkers in a fresh target', () =
   );
   assert.match(workflow, /artifact-ids: \$\{\{ needs.check.outputs.artifact \}\}/);
   assert.match(workflow, /EXPECTED: \$\{\{ needs.check.outputs.sha256 \}\}/);
+  assert.match(workflow, /\n  publish:\n    if: github\.ref != 'refs\/tags\/v0\.2\.0'\n/);
   assert.doesNotMatch(guide, /npm pack\b/);
 });
 

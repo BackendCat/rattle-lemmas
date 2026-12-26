@@ -47,6 +47,7 @@ jobs:
           path: ${{ runner.temp }}/release.tgz
           if-no-files-found: error
   publish:
+    if: github.ref != 'refs/tags/v0.2.0'
     needs: check
     environment: npm-release
     runs-on: ubuntu-24.04

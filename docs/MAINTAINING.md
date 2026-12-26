@@ -888,6 +888,13 @@ SHA-256 and uploads it as `release-<attempt>`.
 
 Do not rerun publish for this version.
 
+### Version 0.2.0
+
+The owner publishes this version by hand. First fast-forward main with the
+full history. Tag the checked commit. The Release workflow tests the archive
+and records its digest. It skips the deployment for this tag. Use the manual
+digest check above. Stop if the local archive differs from the checked one.
+
 ### Later versions
 
 Set up trusted publishing when the next version is ready, because the first
