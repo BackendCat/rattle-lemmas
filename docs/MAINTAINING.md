@@ -550,28 +550,28 @@ npx tsx scripts/release/acceptance.mts --write
 
 | Promise | Total | Passed | Command |
 | --- | ---: | ---: | --- |
-| Named imports present and accepted by AnTT | 4711 | 4711 | `npm run pack-test` |
+| Named imports present and accepted by AnTT | 4708 | 4708 | `npm run pack-test` |
 | Named examples declared and accepted by AnTT | 216 | 216 | `npm run pack-test` |
 | Named family applications declared and accepted by AnTT | 99 | 99 | `npm run pack-test` |
-| Public and private declarations agree with AnTT exports | 11225 | 11225 | `npx tsx scripts/release/ci.mts` |
+| Public and private declarations agree with AnTT exports | 11222 | 11222 | `npx tsx scripts/release/ci.mts` |
 | Installed show statements and imports match public declarations (33 checked in defining scope) | 4149 | 4149 | `npm run pack-test` |
 | Statements that only their section can state are shown as written, with a notice | 13 | 13 | `npx tsx scripts/release/ci.mts` |
-| Library statements match checked declarations | 155 | 155 | `npx tsx scripts/release/ci.mts` |
-| Public statements list exactly the definitions resolved by AnTT | 4317 | 4317 | `npx tsx scripts/release/ci.mts` |
+| Library statements match checked declarations | 152 | 152 | `npx tsx scripts/release/ci.mts` |
+| Public statements list exactly the definitions resolved by AnTT | 4314 | 4314 | `npx tsx scripts/release/ci.mts` |
 | Indexed public aliases agree with AnTT exports, including the generated Prelude | 3095 | 3095 | `npx tsx scripts/release/ci.mts` |
 | Every public declaration of the pinned Rattle is answered by name | 19914 | 19914 | `npx tsx scripts/release/ci.mts` |
 | Qualified and short definition queries return genuine matches (344 non-words listed separately) | 11941 | 11941 | `npm test` |
-| Complete definition matches rank before partial matches (distinct pairs and triples from show) | 5789 | 5789 | `npm test` |
+| Complete definition matches rank before partial matches (distinct pairs and triples from show) | 5788 | 5788 | `npm test` |
 | Absence advice agrees with definitions and visible statements and examples (sample of pairs covering every searchable term) | 83590 | 83590 | `npm test` |
-| Visible ids and names rank first | 11681 | 11681 | `npm test` |
+| Visible ids and names rank first | 11675 | 11675 | `npm test` |
 | Checker excerpts and holes return the intended id in five (sample) | 7 | 7 | `npm test` |
 | Pinned source lines declare the name with a reviewed licence | 11070 | 11070 | `npx tsx scripts/release/ci.mts` |
 | Private statements match the types extracted from pinned sources | 6908 | 6908 | `npx tsx scripts/release/ci.mts` |
 | Vendored files and SeekFrom constructors match pinned extractions | 16 | 16 | `npx tsx scripts/release/ci.mts` |
-| CLI text, JSON and MCP agree for find and show by id | 11681 | 11681 | `npm run pack-test` |
+| CLI text, JSON and MCP agree for find and show by id | 11675 | 11675 | `npm run pack-test` |
 | Printed directions work for every answer kind | 38 | 38 | `npm run pack-test` |
-| Commands from README, USING and the skill (sample of 25) | 25 | 25 | `npm run pack-test` |
-| Ids, names, commands, flags, exits and fields are compatible (public.json and the last release) | 950 | 950 | `npx tsx scripts/release/ci.mts` |
+| Commands from README, USING and the skill (sample of 26) | 26 | 26 | `npm run pack-test` |
+| Ids, names, commands, flags, exits and fields are compatible (public.json and the last release) | 941 | 941 | `npx tsx scripts/release/ci.mts` |
 | Installed archive matches the release candidate | 1 | 1 | `npm run pack-test` |
 | Release commands pass only the tested archive to npm | 2 | 2 | `npm test` |
 
@@ -717,11 +717,11 @@ longer found.
 | Second owner with different text | 54/71 | 71/71 |  |
 | Replay of reviewed examples and promotions, supplying lemma | 219/229 | 229/229 |  |
 | Replay, exact goal selected | 212/229 | 222/229 |  |
-| Conclusion | 4205/4429 | 4125/4429 | 1710 |
-| Fresh variables | 4247/4429 | 4146/4429 | 1710 |
-| ASCII conclusion | 4181/4429 | 4109/4429 | 1710 |
-| Goal display | 4006/4429 | 4426/4429 |  |
-| Declaration | 4116/4429 | 4429/4429 |  |
+| Conclusion | 4202/4426 | 4122/4426 | 1708 |
+| Fresh variables | 4244/4426 | 4143/4426 | 1708 |
+| ASCII conclusion | 4178/4426 | 4106/4426 | 1708 |
+| Goal display | 4003/4426 | 4423/4426 |  |
+| Declaration | 4113/4426 | 4426/4426 |  |
 
 ### When CI reports a lost lemma
 
