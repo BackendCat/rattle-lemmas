@@ -40,7 +40,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { ROOT } from '../../cli/paths.mts';
 
@@ -247,7 +247,21 @@ async function renderTheme(theme: Theme, outputDirectory: string): Promise<void>
   const environment = Object.fromEntries(
     Object.entries(process.env).filter(([name]) => !JAVA_OPTION_VARIABLES.includes(name)),
   );
+  // On Linux Java can reuse a cached system face even with a pinned font path.
+  // Give each process a fresh font cache and expose only the four checked faces.
+  if (process.platform === 'linux') {
+    mkdirSync(outputDirectory);
+    environment.FONTCONFIG_FILE = join(outputDirectory, 'fonts.conf');
+    const escapePath = (path: string) =>
+      resolve(path).replaceAll('&', '&amp;').replaceAll('<', '&lt;');
+    writeFileSync(
+      environment.FONTCONFIG_FILE,
+      `<fontconfig><dir>${escapePath(toolchain.fontDirectory)}</dir>` +
+        `<cachedir>${escapePath(outputDirectory)}</cachedir></fontconfig>`,
+    );
+  }
   const javaArgs = [
+    `-Duser.home=${outputDirectory}`,
     '-Djava.awt.headless=true',
     '-Dfile.encoding=UTF-8',
     `-Dsun.java2d.fontpath=${toolchain.fontDirectory}`,
