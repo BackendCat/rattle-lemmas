@@ -27,7 +27,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, relative } from 'node:path';
+import { join } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js';
@@ -46,6 +46,7 @@ import { reviewedId } from '../harvest/reviewed-families.mts';
 import { ANTT, STANDARD_MOUNTS } from '../shared/antt.mts';
 import { Check, record } from '../shared/results.mts';
 import { checkReleasePins } from './release-pins.mts';
+import { checkSourceTree } from './shipped.mts';
 
 const SWAP_ID = reviewedId('slice.drop_take_swap');
 const DROP_ID = reviewedId('elem.at_dropped');
@@ -111,9 +112,9 @@ function checkShippedFiles() {
   assert.ok(!existsSync(join(installed, 'data/README.md')));
   assert.ok(!existsSync(join(installed, 'dist/stale.mjs')), 'stale build output in package');
 
+  checkSourceTree(ROOT, installed, 'src');
+  checkSourceTree(ROOT, installed, 'skill');
   const shipped = [
-    ...filesUnder('src'),
-    ...filesUnder('skill'),
     'docs/Apache-2.0.txt',
     'docs/USING.md',
     'docs/PHRASES.md',
@@ -126,12 +127,6 @@ function checkShippedFiles() {
   for (const file of shipped) {
     assert.deepEqual(readFileSync(join(installed, file)), readFileSync(join(ROOT, file)));
   }
-}
-
-function filesUnder(directory: string): string[] {
-  return readdirSync(join(ROOT, directory), { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile())
-    .map((entry) => relative(ROOT, join(entry.parentPath, entry.name)));
 }
 
 /** Mirror the public index. Only the root std and native mounts are rewritten. */
