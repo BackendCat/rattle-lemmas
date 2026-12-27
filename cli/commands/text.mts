@@ -43,6 +43,11 @@ export function guideText(guide: Guide): string {
     lines.push(`  ${evidence.statement ?? 'See the witness source.'}`);
   }
 
+  if (guide.instead && isTacticId(guide.instead.id)) {
+    lines.push(`  Example: ${followUp(Command.SHOW, '--', guide.instead.id)}`);
+    return lines.join('\n');
+  }
+
   for (const [i, file] of filesOf(guide).entries()) {
     lines.push(`\n${i === 0 ? 'Save' : 'Or save'} as src/Lib.antt in project Consumer`, file);
   }

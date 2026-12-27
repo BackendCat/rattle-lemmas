@@ -118,3 +118,12 @@ test('a missing command shows help but an empty argument is invalid', () => {
   assert.equal(cli().status, ExitCode.FOUND);
   assert.equal(cli('').status, ExitCode.WRONG_INPUT);
 });
+
+test('a private proof points to the complete tactic example', () => {
+  const id = 'Rattle.core.crate.proofs.Numbers.Elementary.Nearest.Powers.order';
+  const { status, stdout } = cli(Command.SHOW, id);
+  assert.equal(status, ExitCode.FOUND);
+  assert.ok(stdout.includes(followUp(Command.SHOW, '--', 'tactic.order')));
+  assert.doesNotMatch(stdout, /Save as src\/Lib.antt/);
+  assert.match(cli(Command.SHOW, 'tactic.order').stdout, /Save as src\/Lib.antt/);
+});
