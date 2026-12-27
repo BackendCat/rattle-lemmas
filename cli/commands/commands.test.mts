@@ -1,10 +1,26 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { closeSync, existsSync, openSync } from 'node:fs';
+import { join } from 'node:path';
 import test from 'node:test';
+import { ROOT } from '../paths.mts';
 import { QueryMode } from '../query/query.mts';
 import { followUp } from '../show/shell.mts';
 import { cli } from '../testing.mts';
 import { Command, ExitCode } from './options.mts';
+
+test('a failed output write makes the command fail', { skip: !existsSync('/dev/full') }, (t) => {
+  const full = openSync('/dev/full', 'w');
+  t.after(() => closeSync(full));
+  const run = spawnSync(
+    process.execPath,
+    ['--import', 'tsx', join(ROOT, 'cli/cli.mts'), 'show', '--json', 'native.List.drop-drop'],
+    { encoding: 'utf8', stdio: ['ignore', full, 'pipe'] },
+  );
+
+  assert.equal(run.status, ExitCode.CANNOT_RUN);
+  assert.match(run.stderr, /ENOSPC/);
+});
 
 test('show accepts an id pasted with spaces', () => {
   const id = 'native.List.drop-drop';

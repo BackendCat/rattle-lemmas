@@ -14,6 +14,8 @@ if (Number(process.versions.node.split('.')[0]) < OLDEST_NODE) {
   fail(`rattle-lemmas needs Node ${OLDEST_NODE} or newer. This is ${process.versions.node}.`);
 } else {
   try {
+    // Redirected output can fail after console.log returns.
+    process.stdout.on('error', (error) => fail(error.message));
     const { main } = await import('./commands/main.mts');
     await main(process.argv.slice(2));
   } catch (error) {
