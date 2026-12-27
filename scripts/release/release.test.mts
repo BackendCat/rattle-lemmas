@@ -11,7 +11,10 @@ import { checkReleasePins } from './release-pins.mts';
 
 const workflow = readFileSync(join(ROOT, '.github/workflows/release.yml'), 'utf8');
 const guide = readFileSync(join(ROOT, 'docs/MAINTAINING.md'), 'utf8');
-const bootstrap = guide.split('### First version')[1].split('```bash\n')[1].split('```')[0];
+const blocks = [...guide.matchAll(/^```bash\n([\s\S]*?)^```$/gm)].map(([, text]) => text);
+const manual = blocks.filter((text) => /^\s*npm publish\b/m.test(text));
+assert.equal(manual.length, 1, 'Expected one Bash block with npm publish in docs/MAINTAINING.md');
+const [bootstrap] = manual;
 const digest = createHash('sha256').update('tested').digest('hex');
 
 test('release pins external actions and builds checkers in a fresh target', () => {
