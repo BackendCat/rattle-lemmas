@@ -18,3 +18,17 @@ test("every sentence, drawing and picture belongs to a lemma of the index", () =
     []
   )
 })
+
+test("the short explanation keeps the condition on a list write", () => {
+  for (const id of [
+    "Rattle.core.specs.Lemmas.Unsafe.Elements.at_set_same",
+    "Rattle.std.crate.proofs.Integer.drop_set",
+    "rattle_lemmas.List.drop_set",
+  ]) {
+    assert.match(PLAIN_WORDS[id] ?? "", /valid index/, id)
+  }
+  assert.match(
+    PLAIN_WORDS["rattle_lemmas.Lookup.same-elem"] ?? "",
+    /If .*returns a value/
+  )
+})

@@ -58,7 +58,7 @@ export const PLAIN_WORDS: Partial<Record<string, string>> = {
   "Rattle.core.specs.Lemmas.Unsafe.Elements.at_set_other":
     "Writing at one index does not change another index.",
   "Rattle.core.specs.Lemmas.Unsafe.Elements.at_set_same":
-    "Reading the index you just wrote gives the value you wrote.",
+    "Reading a valid index after writing to it gives the value you wrote.",
   "Rattle.core.specs.Lemmas.Unsafe.Elements.at_take":
     "An index inside a prefix reads the same as in the whole list.",
   "Rattle.core.specs.Lemmas.Unsafe.Elements.drop_at":
@@ -92,7 +92,7 @@ export const PLAIN_WORDS: Partial<Record<string, string>> = {
   "Rattle.std.crate.proofs.Concurrency.Sync.Mutex.never_true":
     "A boolean that can never be true is false.",
   "Rattle.std.crate.proofs.Integer.drop_set":
-    "After writing at an index, dropping up to it gives the new element, then the old rest.",
+    "After writing at a valid index, dropping the earlier elements leaves the new value and the old tail.",
   "Rattle.std.crate.proofs.System.Net.Addresses.joined_again":
     "Little-endian bytes of a number that fits read back as the same number.",
   "Rattle.std.crate.proofs.System.Net.Words.drop_none":
@@ -314,7 +314,7 @@ export const PLAIN_WORDS: Partial<Record<string, string>> = {
   "rattle_lemmas.List.drop_at_suc":
     "Dropping up to index i leaves the element at i, then the rest.",
   "rattle_lemmas.List.drop_set":
-    "After writing at an index, dropping up to it gives the new element, then the old rest.",
+    "After writing at a valid index, dropping the earlier elements leaves the new value and the old tail.",
   "rattle_lemmas.List.encode_all_append":
     "Encoding two joined lists is joining their encodings.",
   "rattle_lemmas.List.eq-take-append-last":
@@ -350,7 +350,7 @@ export const PLAIN_WORDS: Partial<Record<string, string>> = {
   "rattle_lemmas.Lookup.replicate-items":
     "Every element of a list of copies of x is x.",
   "rattle_lemmas.Lookup.same-elem":
-    "Reading the index you just wrote gives the value you wrote.",
+    "If reading the index you just wrote returns a value, it is the value you wrote.",
   "rattle_lemmas.Lookup.set-mid":
     "Writing just past the front part replaces the first element of the rest.",
   "rattle_lemmas.Lookup.take-le":
