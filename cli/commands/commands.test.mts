@@ -113,3 +113,8 @@ test('an unknown id suggests a search by its short name that works', () => {
   const suggested = cli(Command.FIND, '--as', QueryMode.NAME, '--', 'fewer_zeros');
   assert.equal(suggested.status, ExitCode.FOUND);
 });
+
+test('a missing command shows help but an empty argument is invalid', () => {
+  assert.equal(cli().status, ExitCode.FOUND);
+  assert.equal(cli('').status, ExitCode.WRONG_INPUT);
+});

@@ -160,6 +160,7 @@ function checkCommandLine() {
   assert.equal(attempt('find', '--as', 'name', '--', '--help').status, ExitCode.NOTHING_FOUND);
 
   for (const args of [
+    [''],
     ['unknown'],
     ['setup'],
     ['setup', 'missing'],
