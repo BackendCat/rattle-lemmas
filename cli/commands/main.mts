@@ -53,6 +53,7 @@ async function run(word: string | undefined, args: string[]) {
 /** No words at all and `--help` in place of a command mean the command `help`. */
 function readCommand(word: string | undefined): Command {
   if (word === undefined || findFlag(word) === Flag.HELP) return Command.HELP;
+  if (word === '') throw new UsageError('Empty command. Omit it for help.', true);
 
   const command = Object.values(Command).find((known) => known === word);
   if (!command) throw new UsageError(`Unknown command ${word}.`, true);

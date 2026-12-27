@@ -116,7 +116,9 @@ test('an unknown id suggests a search by its short name that works', () => {
 
 test('a missing command shows help but an empty argument is invalid', () => {
   assert.equal(cli().status, ExitCode.FOUND);
-  assert.equal(cli('').status, ExitCode.WRONG_INPUT);
+  const { status, stderr } = cli('');
+  assert.equal(status, ExitCode.WRONG_INPUT);
+  assert.match(stderr, /empty command/i);
 });
 
 test('a private proof points to the complete tactic example', () => {
