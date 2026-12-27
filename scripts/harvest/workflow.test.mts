@@ -96,6 +96,9 @@ test('the checkpoint travels in a pinned cache with a new key per run and a pref
   assert.equal(restorePath, '.cache/harvest.json');
   assert.equal(save[2], '.cache/harvest.json');
   assert.equal(save[3], key);
+  for (const input of ['UPSTREAM', 'scripts/shared/*.mts', 'docs/Apache-2.0.txt', 'LICENSE']) {
+    assert.ok(key.includes(input), input);
+  }
   assert.match(key, /-\$\{\{ github.run_id }}-\$\{\{ github.run_attempt }}$/);
   assert.equal(key, `${prefix}\${{ github.run_id }}-\${{ github.run_attempt }}`);
 

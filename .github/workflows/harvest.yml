@@ -25,9 +25,9 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: .cache/harvest.json
-          key: harvest-${{ hashFiles('scripts/harvest/*.mts', '!scripts/harvest/*.test.mts', 'cli/catalog/*.mts', '!cli/catalog/*.test.mts') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: harvest-${{ hashFiles('UPSTREAM', 'LICENSE', 'docs/Apache-2.0.txt', 'scripts/shared/*.mts', '!scripts/shared/*.test.mts', 'scripts/harvest/*.mts', '!scripts/harvest/*.test.mts', 'cli/catalog/*.mts', '!cli/catalog/*.test.mts') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            harvest-${{ hashFiles('scripts/harvest/*.mts', '!scripts/harvest/*.test.mts', 'cli/catalog/*.mts', '!cli/catalog/*.test.mts') }}-
+            harvest-${{ hashFiles('UPSTREAM', 'LICENSE', 'docs/Apache-2.0.txt', 'scripts/shared/*.mts', '!scripts/shared/*.test.mts', 'scripts/harvest/*.mts', '!scripts/harvest/*.test.mts', 'cli/catalog/*.mts', '!cli/catalog/*.test.mts') }}-
       - id: harvest
         run: npm run harvest -- --discard-invalid-checkpoint
         env:
@@ -38,7 +38,7 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: .cache/harvest.json
-          key: harvest-${{ hashFiles('scripts/harvest/*.mts', '!scripts/harvest/*.test.mts', 'cli/catalog/*.mts', '!cli/catalog/*.test.mts') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: harvest-${{ hashFiles('UPSTREAM', 'LICENSE', 'docs/Apache-2.0.txt', 'scripts/shared/*.mts', '!scripts/shared/*.test.mts', 'scripts/harvest/*.mts', '!scripts/harvest/*.test.mts', 'cli/catalog/*.mts', '!cli/catalog/*.test.mts') }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Propose additions and revivals
         id: queue
         shell: bash
