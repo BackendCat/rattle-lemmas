@@ -65,16 +65,20 @@ async function readRequired<TData>(path: string) {
 // Prerendering reads the generated files from disk, the browser fetches the
 // same files from the root of the site. Returns undefined for a missing one.
 async function readJson<TData>(path: string): Promise<TData | undefined> {
-  if (import.meta.env.SSR) {
-    const { readFile } = await import("node:fs/promises")
-    const text = await readFile(`${DATA_DIRECTORY}/${path}`, "utf8").catch(
-      () => undefined
-    )
-    return text === undefined ? undefined : (JSON.parse(text) as TData)
-  }
+  if (import.meta.env.SSR) return readLocalJson<TData>(`${DATA_DIRECTORY}/${path}`)
   const response = await fetch(`/${path}`)
   if (response.status === 404) return undefined
   if (!response.ok)
     throw new Error(`Failed to load ${path}: ${response.status}`)
   return (await response.json()) as TData
+}
+
+export async function readLocalJson<TData>(path: string) {
+  const { readFile } = await import("node:fs/promises")
+  const text = await readFile(path, "utf8").catch((error: unknown) => {
+    if (error instanceof Error && "code" in error && error.code === "ENOENT")
+      return undefined
+    throw error
+  })
+  return text === undefined ? undefined : (JSON.parse(text) as TData)
 }
