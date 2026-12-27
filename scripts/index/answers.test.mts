@@ -43,6 +43,8 @@ test('one-step applications require the exact public target, import and proof', 
   for (const row of answers.filter((answer) => answer.answer?.target)) {
     const card = answerCard(row, targets);
     assert.ok(card.target);
+    assert.throws(() => answerCard({ ...row, status: FamilyStatus.TACTIC }, targets));
+    assert.throws(() => answerCard({ ...row, status: FamilyStatus.NEW }, targets));
     const declaration = targets.get(card.target);
     assert.ok(declaration?.imports);
     const saved = applicationsOf(declaration).find((goal) => goal.fingerprint === row.fingerprint);

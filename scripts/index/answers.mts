@@ -125,8 +125,14 @@ export function answerCard(row: Queued, targets: Map<string, Target>): Answer {
     parameters,
     proof,
   };
-  if (status === FamilyStatus.TACTIC && !target && !unfold && TACTICS.has(proof)) {
+  if (status === FamilyStatus.TACTIC) {
+    if (target !== undefined || unfold !== undefined || !TACTICS.has(proof)) {
+      throw invalidAnswer(name);
+    }
     return { ...card, kind: Kind.TACTIC, mount };
+  }
+  if (status !== FamilyStatus.UPSTREAM && status !== FamilyStatus.REGISTRY) {
+    throw invalidAnswer(name);
   }
 
   const isLibrary = status === FamilyStatus.REGISTRY;
