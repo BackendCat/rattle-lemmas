@@ -43,6 +43,12 @@ export function ResultRow({
         lemma={{ ...result, ...note }}
       >
         <div className="flex flex-col gap-2 pt-2">
+          {result.evidence?.warning ? (
+            <p className="text-warn">{result.evidence.warning}</p>
+          ) : null}
+          {result.notice ? (
+            <p className="text-soft-foreground">{result.notice}</p>
+          ) : null}
           <Paste result={result} explainParameters={explainParameters} />
         </div>
       </LemmaRow>
@@ -54,10 +60,12 @@ type PasteProps = Pick<ResultRowProps, "result" | "explainParameters">
 
 // The one thing to take away.
 function Paste({ result, explainParameters }: PasteProps) {
-  const { id, kind, renamedFrom, instead, moduleParameters, evidence } = result
+  const { id, kind, renamedFrom, instead, moduleParameters } = result
   const paste = pasteOf(result)
   if (!paste)
-    return <p className="text-muted-foreground">{KIND_COPY[kind].next}</p>
+    return result.notice ? null : (
+      <p className="text-muted-foreground">{KIND_COPY[kind].next}</p>
+    )
   return (
     <>
       {renamedFrom ? (
@@ -76,9 +84,6 @@ function Paste({ result, explainParameters }: PasteProps) {
             {instead.id}
           </Link>
         </p>
-      ) : null}
-      {evidence?.warning ? (
-        <p className="text-warn">{evidence.warning}</p>
       ) : null}
       <AnttField
         label={paste.isExample ? "complete example" : "import line"}

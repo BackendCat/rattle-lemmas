@@ -121,7 +121,7 @@ export function LemmaPage({ lemma, ready, gone }: LemmaPageProps) {
             <Panel title="In short" icon={InfoIcon}>
               <dl className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-y-3 text-[14.5px] [&_dt]:text-muted-foreground">
                 <dt>How to use</dt>
-                <dd>{KIND_COPY[kind].next}</dd>
+                <dd>{lemma.notice ?? KIND_COPY[kind].next}</dd>
                 <dt>Checked</dt>
                 <dd>{checkCopy(kind, checked)?.meaning ?? NOT_CHECKED}</dd>
                 <dt>Re-proved by</dt>

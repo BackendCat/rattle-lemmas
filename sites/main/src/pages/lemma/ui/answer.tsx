@@ -26,6 +26,7 @@ export function Answer({ lemma, ready }: AnswerProps) {
 
   return (
     <div className="flex flex-col gap-3">
+      {lemma.notice ? <p>{lemma.notice}</p> : null}
       {instead ? (
         <div className="text-soft-foreground">
           <p>
@@ -65,10 +66,16 @@ function LemmaLink({ id }: { id: string }) {
 
 function NoImport({ lemma, ready }: AnswerProps) {
   const { kind, related, statement } = lemma
-  if (ready?.paste) return <ReadyLemma ready={ready} paste={ready.paste} />
+  if (ready?.paste)
+    return (
+      <>
+        {lemma.notice ? <p>{lemma.notice}</p> : null}
+        <ReadyLemma ready={ready} paste={ready.paste} />
+      </>
+    )
   return (
     <div className="flex max-w-[44rem] flex-col gap-3 text-soft-foreground">
-      <p>{KIND_COPY[kind].next}</p>
+      <p>{lemma.notice ?? KIND_COPY[kind].next}</p>
       {related ? (
         <p>
           A related lemma you can import: <LemmaLink id={related} />
