@@ -14,15 +14,19 @@ export interface CatalogSearch {
 export function readCatalogSearch(
   search: Record<string, unknown>
 ): CatalogSearch {
+  const page =
+    typeof search.page === "number" || typeof search.page === "string"
+      ? Number(search.page)
+      : NaN
   return {
     ...only("kind", search.kind, Object.values(LemmaKind)),
     ...only("topic", search.topic, Object.values(Topic)),
     ...only("sort", search.sort, Object.values(CatalogSort)),
-    ...(search.checked ? { checked: "1" } : {}),
+    ...(search.checked === "1" || search.checked === 1 ? { checked: "1" } : {}),
     ...(typeof search.find === "string" && search.find
       ? { find: search.find }
       : {}),
-    ...(Number(search.page) > 1 ? { page: String(search.page) } : {}),
+    ...(Number.isSafeInteger(page) && page > 1 ? { page: String(page) } : {}),
   }
 }
 
