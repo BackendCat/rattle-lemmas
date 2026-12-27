@@ -133,7 +133,7 @@ function createToolCalls(cards: Lemma[]) {
 
     const accepted = tool.inputSchema.properties ?? {};
     const extra = Object.keys(args).find((key) => !Object.hasOwn(accepted, key));
-    if (extra) return failure(`Unknown option --${extra}.`);
+    if (extra !== undefined) return failure(`Unknown option --${extra}.`);
 
     return handlers[tool.name](args);
   };

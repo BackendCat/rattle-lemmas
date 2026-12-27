@@ -56,7 +56,8 @@ test('invalid arguments are errors of the tool, not of the protocol', async (t) 
   for (const [tool, args] of [
     [ToolName.FIND, {}],
     [ToolName.FIND, { query: ' ' }],
-    [ToolName.FIND, { names: [] }],
+    [ToolName.FIND, { query: 'length', names: [] }],
+    [ToolName.SHOW, { id: 'native.List.drop-drop', '': true }],
     [ToolName.FIND, { query: 'x', as: 'bad' }],
     [ToolName.FIND, { query: 'x'.repeat(4097) }],
     [ToolName.FIND, { query: '('.repeat(65) }],
