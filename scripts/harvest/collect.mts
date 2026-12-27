@@ -452,7 +452,8 @@ async function nextBatch(run: HarvestRun, inputs: Inputs): Promise<Push[]> {
 }
 
 function pendingReads(repos: string[], state: State) {
-  const pending = state.pending.filter((read) => repos.includes(read.repo));
+  const requested = new Set(repos.map(repoKey));
+  const pending = state.pending.filter((read) => requested.has(repoKey(read.repo)));
   if (pending.length !== repos.length || pending.length > BATCH_LIMIT) {
     throw new Error('Expected pending repos');
   }

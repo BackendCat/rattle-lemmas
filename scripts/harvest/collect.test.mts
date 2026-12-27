@@ -1061,7 +1061,7 @@ test('a failed manual retry starts quarantine at the attempt time without advanc
   mockFetch(cwd, `return url.includes("search/") ? ${emptySearch} : ${notFound};`);
   const later = [...stopClock(cwd, now), '--import', './mock.mjs', COLLECT];
 
-  expectOk(runTool(cwd, [...later, '--retry', repo]));
+  expectOk(runTool(cwd, [...later, '--retry', repo.toUpperCase()]));
   const failed = readJson<State>(cache);
   assert.equal(failed.since, since);
   assert.equal(failed.pending[0].lastAttempt, now);
