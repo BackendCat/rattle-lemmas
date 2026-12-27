@@ -27,10 +27,14 @@ export function slug(id: string) {
 
 export function writeSite(directory: string, cards: Lemma[]) {
   const listings = join(directory, 'api/v1/kind');
-  mkdirSync(listings, { recursive: true });
-  const old = readdirSync(listings).find((name) => name.endsWith('.json'));
-  if (old) {
-    throw new Error(`Old site listing ${join(listings, old)}. Build in a clean directory.`);
+  for (const folder of [listings, join(directory, 'api/v1/lemma')]) {
+    mkdirSync(folder, { recursive: true });
+    const old = readdirSync(folder).find(
+      (name) => name.endsWith('.json') || name.endsWith('.jsonl'),
+    );
+    if (old) {
+      throw new Error(`Old site listing ${join(folder, old)}. Build in a clean directory.`);
+    }
   }
 
   const show = createShow(cards);

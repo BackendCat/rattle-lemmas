@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { writeFileSync } from 'node:fs';
+import { unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { writeSite } from '../../scripts/release/site.mts';
@@ -99,6 +99,14 @@ test('old JSON site listings require a clean output directory', (t) => {
   writeFileSync(join(directory, 'api/v1/kind/tactic.json'), '{}');
 
   assert.throws(() => writeSite(directory, cards), /Old site listing .*tactic.json/);
+});
+
+test('a site build refuses left-over cards and current JSONL listings', (t) => {
+  const directory = tempDir(t, 'site-');
+  writeSite(directory, [cards.find(({ id }) => id === 'native.List.drop-drop')!]);
+  assert.throws(() => writeSite(directory, []), /Old site listing .*jsonl/);
+  unlinkSync(join(directory, 'api/v1/kind/rattle.jsonl'));
+  assert.throws(() => writeSite(directory, []), /Old site .*drop-drop.json/);
 });
 
 test('the witness that reviewers selected comes first', () => {
