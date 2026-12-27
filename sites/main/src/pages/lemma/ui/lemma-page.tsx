@@ -184,7 +184,7 @@ function Definition({ name }: { name: string }) {
   return (
     <Link
       to="/"
-      search={{ q: tag }}
+      search={{ q: name, as: "uses" }}
       title={`Lemmas that use ${tag}`}
       className={`${DEFINITION} hover:bg-raised-2`}
     >

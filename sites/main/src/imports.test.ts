@@ -117,3 +117,10 @@ test("a tactic replacement needs the example, not its dependencies", async () =>
   const direct = show("native.List.length-reverse")!
   assert.deepEqual(filesOf(direct), [direct.imports.join("\n")])
 })
+
+test("links to definitions keep their module and search by use", async () => {
+  const lemma = show("text.TextBytes.first_of_two")!
+  const page = createElement(LemmaPage, { lemma, gone: new Set<string>() })
+  const html = await render(page)
+  assert.ok(html.includes("q=text.TextBytes.two_bytes&amp;as=uses"))
+})
