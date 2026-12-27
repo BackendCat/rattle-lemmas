@@ -139,7 +139,12 @@ export function shownExamples(card: Lemma, evidence: Family | Evidence | undefin
 }
 
 function toSummary({ card, evidence, copy, related }: Resolution): LemmaSummary {
-  const { id, kind, name, checked, statement, moduleParameters, notice } = card;
+  const { id, kind, name, checked, statement, moduleParameters } = card;
+  const notice =
+    card.notice ??
+    (kind === Kind.RATTLE_PRIVATE && isUpstream(card)
+      ? 'This excerpt may depend on assumptions in the surrounding proof. Check the linked source.'
+      : undefined);
   return {
     id,
     kind,

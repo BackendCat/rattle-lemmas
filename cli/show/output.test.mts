@@ -52,3 +52,14 @@ test('a pasted example may use a lemma whose name matches the original goal', ()
     ),
   );
 });
+
+test('private helpers may depend on premises of an enclosing proof', () => {
+  const id = 'Rattle.core.specs.Derive.Paths.by_order';
+  const detail = createShow(cards)(id)!;
+  const result = createSearch(cards)({ mode: QueryMode.NAME, name: id }).results[0];
+  assert.equal(result.id, id);
+  assert.match(detail.notice ?? '', /surrounding proof/);
+  assert.equal(result.notice, detail.notice);
+  const specific = cards.find((card) => card.kind === 'rattle-private' && card.notice)!;
+  assert.equal(createShow(cards)(specific.id)!.notice, specific.notice);
+});
