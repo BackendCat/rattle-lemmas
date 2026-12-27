@@ -432,6 +432,9 @@ def logic(statement):
     variables, premises = binders(statement)
     if not variables or any(kind != "Bool" for _, kind in variables):
         raise NoPicture("not logic")
+    # A logic drawing requires the whole truth table.
+    if len(variables) >= MAX_CASES.bit_length():
+        raise NoPicture("too many truth assignments")
     names = [name for name, _ in variables]
     given = [parse(p) for p in premises]
     wanted = parse(split(statement)[-1])
