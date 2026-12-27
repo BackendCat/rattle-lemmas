@@ -1058,33 +1058,40 @@ test('a search hit cannot clear a failed lookup', (t) => {
   assert.match(retire.stderr, /complete scan/);
 });
 
-test('a failed manual retry starts quarantine at the attempt time without advancing discovery', (t) => {
-  const cwd = fixture(t);
-  const repo = 'old/repo';
-  const cache = join(cwd, '.cache/harvest.json');
-  const since = '2026-12-19T00:00:00Z';
-  const now = '2027-01-19T00:00:00Z';
+for (const spelling of ['old/repo', 'OLD/REPO']) {
+  test(
+    'a failed manual retry for ' +
+      spelling +
+      ' starts quarantine at the attempt time without advancing discovery',
+    (t) => {
+      const cwd = fixture(t);
+      const repo = 'old/repo';
+      const cache = join(cwd, '.cache/harvest.json');
+      const since = '2026-12-19T00:00:00Z';
+      const now = '2027-01-19T00:00:00Z';
 
-  const state = initial();
-  state.since = since;
-  state.pending = [{ repo, pushed: since, failures: 2, lastAttempt: since }];
-  state.seen[repo] = { ...EMPTY_SCAN, commit: 'a'.repeat(40), pushed: initial().since };
-  writeFileSync(cache, JSON.stringify(state));
-  mockFetch(cwd, `return url.includes("search/") ? ${emptySearch} : ${notFound};`);
-  const later = [...stopClock(cwd, now), '--import', './mock.mjs', COLLECT];
+      const state = initial();
+      state.since = since;
+      state.pending = [{ repo, pushed: since, failures: 2, lastAttempt: since }];
+      state.seen[repo] = { ...EMPTY_SCAN, commit: 'a'.repeat(40), pushed: initial().since };
+      writeFileSync(cache, JSON.stringify(state));
+      mockFetch(cwd, `return url.includes("search/") ? ${emptySearch} : ${notFound};`);
+      const later = [...stopClock(cwd, now), '--import', './mock.mjs', COLLECT];
 
-  expectOk(runTool(cwd, [...later, '--retry', repo.toUpperCase()]));
-  const failed = readJson<State>(cache);
-  assert.equal(failed.since, since);
-  assert.equal(failed.pending[0].lastAttempt, now);
-  assert.equal(failed.pending[0].retryAfter, '2027-02-16T00:00:00Z');
+      expectOk(runTool(cwd, [...later, '--retry', spelling]));
+      const failed = readJson<State>(cache);
+      assert.equal(failed.since, since);
+      assert.equal(failed.pending[0].lastAttempt, now);
+      assert.equal(failed.pending[0].retryAfter, '2027-02-16T00:00:00Z');
 
-  expectOk(runTool(cwd, later));
-  const next = readJson<State>(cache);
-  assert.equal(next.since, now);
-  assert.ok(!('baseline' in next));
-  assert.deepEqual(next.pending, failed.pending);
-});
+      expectOk(runTool(cwd, later));
+      const next = readJson<State>(cache);
+      assert.equal(next.since, now);
+      assert.ok(!('baseline' in next));
+      assert.deepEqual(next.pending, failed.pending);
+    },
+  );
+}
 
 test('retirement at a witness revision requires a recorded extraction change', (t) => {
   const cwd = fixture(t, lettersAnswer);
