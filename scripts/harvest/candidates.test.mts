@@ -139,6 +139,15 @@ test('skip malformed input and balance delimiters outside comments and byte lite
   assert.equal(parsed.source.trim(), body);
 });
 
+test('discard empty proofs and holes next to punctuation', () => {
+  for (const proof of ['', '-- later', '(?)', 'rw (?step, h)', 'refl\nfact (suc n) =']) {
+    assert.equal(example('a', Licence.MIT, proof), undefined, proof);
+  }
+  for (const proof of ['\n  refl', 'get_elem? xs n', 'absurd h', 'f "?"']) {
+    assert.ok(example('a', Licence.MIT, proof), proof);
+  }
+});
+
 const factFile = [
   'from Prim.Native.Nat use ℕ',
   'from std.Path use ◌≡◌, refl',

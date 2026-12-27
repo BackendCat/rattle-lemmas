@@ -85,7 +85,7 @@ const builtins = new Set([
   'Option',
 ]);
 const placeholder = /^\$\d+\.\d*$/;
-const unfinished = /(?:^|\s)\?\w*|\b(?:sorry|admit|axiom|unproved)\b/;
+const unfinished = /(?:^|\s)=$|(?:^|[\s({[⦃,])\?|\b(?:sorry|admit|axiom|unproved)\b/u;
 
 export function group(
   candidates: Candidate[],
@@ -204,7 +204,8 @@ export function extract({ body, source }: ParsedFile, location: Omit<Source, 'li
     if (!used.every(isShared)) continue;
 
     const block = clean(proofBlock(lines, head));
-    if (unfinished.test(block)) continue;
+    const code = block.replace(/b?'(?:[^'\\]|\\.)'|"(?:[^"\\]|\\.)*"/gu, '_');
+    if (unfinished.test(code)) continue;
 
     candidates.push({
       fingerprint,
