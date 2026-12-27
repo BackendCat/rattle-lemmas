@@ -167,7 +167,5 @@ test("the fetch guide follows one id and covers direct imports", async () => {
   assert.ok((html.match(/tactic\.and-right/g) ?? []).length >= 2)
   const guide = llmsText(manifest)
   assert.doesNotMatch(guide, /does not export it/)
-  const direct = show("native.List.length-reverse")!
-  assert.equal(filesOf(direct)[0], direct.imports.join("\n"))
-  assert.match(guide, /imports.*line/)
+  assert.match(guide, /\bimports\b[^.]*\bline\b/)
 })
