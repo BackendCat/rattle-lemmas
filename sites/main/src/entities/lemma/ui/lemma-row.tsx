@@ -174,7 +174,7 @@ function Tags({ tags }: Pick<LemmaSummary, "tags">) {
         <Link
           key={tag}
           to="/"
-          search={{ q: tag }}
+          search={{ q: tag, as: "uses" }}
           title={`Lemmas that use ${tag}`}
           className="hover:text-foreground hover:underline"
         >

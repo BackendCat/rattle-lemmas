@@ -15,6 +15,8 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { repeatedProofs } from "../../shared/scripts/repeated-proofs.mts"
 import { readIndex } from "../../../cli/catalog/read-index.mts"
 import { installedShow } from "../../../cli/show/show.mts"
+import { summarize } from "../../shared/src/lemma/summary.ts"
+import { LemmaRow } from "./entities/lemma"
 import { ResultRow } from "./features/search/ui/result-row"
 import { Results } from "./features/search/ui/results"
 import { LemmaPage } from "./pages/lemma/ui/lemma-page"
@@ -123,4 +125,12 @@ test("links to definitions keep their module and search by use", async () => {
   const page = createElement(LemmaPage, { lemma, gone: new Set<string>() })
   const html = await render(page)
   assert.ok(html.includes("q=text.TextBytes.two_bytes&amp;as=uses"))
+})
+
+test("a short catalog tag also searches uses instead of lemma names", async () => {
+  const card = cards.find(({ id }) => id === "text.TextBytes.first_of_two")!
+  const lemma = summarize(card)
+  assert.ok(lemma.tags.includes("two_bytes"))
+  const html = await render(createElement(LemmaRow, { lemma }))
+  assert.ok(html.includes("q=two_bytes&amp;as=uses"))
 })
