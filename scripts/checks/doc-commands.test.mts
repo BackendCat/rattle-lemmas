@@ -33,3 +33,15 @@ test('extract the Bash search with its multiline input, leaving the compiler wal
   const guide = ['```bash', search, '```', '', '```bash', 'bazel test //...', '```'];
   assert.deepEqual(commands(guide.join('\n')), [search]);
 });
+
+test('a guide can quote a name, use a full id or send a structured query', () => {
+  const reply = search(plan('length-reverse'));
+  for (const request of [
+    "find 'length-reverse'",
+    'find native.List.length-reverse',
+    JSON.stringify({ query: 'length-reverse' }),
+  ]) {
+    requireFit(reply, request);
+  }
+  assert.throws(() => requireFit(reply, 'find length-reverse-bad'));
+});

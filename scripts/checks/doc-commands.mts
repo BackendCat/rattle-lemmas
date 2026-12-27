@@ -141,13 +141,15 @@ export function requireFit({ readAs, results, message }: SearchReply, query: str
   if (readAs === QueryMode.GOAL) {
     assert.notEqual(first.match, MatchLabel.USES, query);
   }
-  if (readAs === QueryMode.NAME && !query.includes(` ${first.name}`)) {
+  if (readAs === QueryMode.NAME) {
+    const request = query.startsWith('{')
+      ? JSON.parse(query).query
+      : query.replace(/^.*?\bfind /, '');
+    const matches = (text: string) =>
+      [text, shell(text), `'${text}'`, `"${text}"`].includes(request);
+    if (matches(first.name) || matches(first.id)) return;
     const card = readIndex().find(({ id }) => id === first.id);
-    assert.ok(card && 'phrases' in card, query);
-    assert.ok(
-      card.phrases?.some((phrase) => query.endsWith(shell(phrase))),
-      query,
-    );
+    assert.ok(card && 'phrases' in card && card.phrases?.some(matches), query);
   }
 }
 
