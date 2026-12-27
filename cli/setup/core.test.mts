@@ -27,4 +27,10 @@ test('the vendored tree must match the extracted bytes and paths', (t) => {
   unlinkSync(libFile);
   symlinkSync('absent', libFile);
   assert.throws(() => verifyVendor(directory, extracted), /Unexpected.*Lib.antt/);
+
+  unlinkSync(libFile);
+  const copy = join(tempDir(t, 'copy-'), 'Lib.antt');
+  writeFileSync(copy, 'pub mod Numbers\n');
+  symlinkSync(copy, libFile);
+  assert.throws(() => verifyVendor(directory, extracted), /Unexpected.*Lib.antt/);
 });
