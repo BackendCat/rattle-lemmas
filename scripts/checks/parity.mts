@@ -272,7 +272,8 @@ function checkGuideText(text: string, guide: Guide) {
  */
 function checkSharedText(text: string, lemma: Guide | SearchResult) {
   const { id, kind, checked, statement, notice, examples, evidence, instead } = lemma;
-  const visibility = kind === Kind.RATTLE ? 'import' : 'no public import';
+  let visibility = kind === Kind.RATTLE ? 'import' : 'no public import';
+  if (kind === Kind.RATTLE_PRIVATE && notice) visibility = 'no standalone import';
   expectText(text, `${id}   ${kind}, ${checked ? 'checked' : visibility}`, id);
   if (kind !== Kind.TACTIC || examples.length === 0) {
     expectText(text, statement ?? 'See the source for the statement.', id);

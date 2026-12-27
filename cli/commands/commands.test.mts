@@ -132,3 +132,13 @@ test('a private proof points to the complete tactic example', () => {
   for (const line of guide.instead.imports) assert.ok(stdout.includes(line));
   assert.match(cli(Command.SHOW, 'tactic.order').stdout, /Save as src\/Lib.antt/);
 });
+
+test('a crate export is unavailable only to a standalone project', () => {
+  const id = 'Rattle.access.specs.Shape.with_operands';
+  for (const command of [Command.FIND, Command.SHOW]) {
+    const { status, stdout } = cli(command, id);
+    assert.equal(status, ExitCode.FOUND);
+    assert.match(stdout, /rattle-private, no standalone import/);
+    assert.match(stdout, /Rattle exports it/);
+  }
+});

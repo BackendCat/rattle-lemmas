@@ -79,8 +79,9 @@ function headline(lemma: SearchResult | Guide): string[] {
   return lines;
 }
 
-function availability({ checked, kind }: LemmaSummary): string {
+function availability({ checked, kind, notice }: LemmaSummary): string {
   if (checked) return 'checked';
+  if (kind === Kind.RATTLE_PRIVATE && notice) return 'no standalone import';
   return kind === Kind.RATTLE ? 'import' : 'no public import';
 }
 
