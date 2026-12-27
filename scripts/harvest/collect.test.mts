@@ -5,11 +5,11 @@ import {
   existsSync,
   mkdirSync,
   readdirSync,
-  rmdirSync,
   readFileSync,
+  rmdirSync,
   statSync,
-  unlinkSync,
   symlinkSync,
+  unlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { join } from 'node:path';
@@ -633,7 +633,9 @@ esac
 
   // A failed evidence write must leave the family eligible for a retry.
   const evidence = join(cwd, '.cache/harvest-review.json');
-  if (existsSync(evidence)) unlinkSync(evidence);
+  if (existsSync(evidence)) {
+    unlinkSync(evidence);
+  }
   mkdirSync(evidence);
   assert.notEqual(collect(cwd, [], env).status, 0);
   assert.equal(readJson<Retirement[]>(retirements).length, 1);

@@ -231,7 +231,10 @@ test('a function hypothesis stays a single premise in a pasted goal', () => {
   for (const input of [goal, goal.replaceAll('→', '->')]) {
     const query = plan(input);
     assert.equal(query.mode, QueryMode.GOAL);
-    assert.match(query.statement?.replaceAll('->', '→') ?? '', /\(\(x : A\) → p x ≡ q x\) → p ≡ q$/);
+    assert.match(
+      query.statement?.replaceAll('->', '→') ?? '',
+      /\(\(x : A\) → p x ≡ q x\) → p ≡ q$/,
+    );
     assert.equal(search(query).results[0]?.id, 'std.Path.fun_ext');
   }
 });
