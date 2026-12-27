@@ -12,7 +12,7 @@ const KIND_USE: Record<LemmaKind, string> = {
   "rattle-lemmas":
     "A checked lemma of this library. Install the package, then import it.",
   "rattle-private":
-    "Rattle does not export it. If present, instead names a lemma to import.",
+    "No standalone import here. Read notice for crate exports and check the source for surrounding assumptions.",
   "link-only": "Proved in public projects. Read the sources.",
 }
 
@@ -58,9 +58,12 @@ first 10 hex digits of the SHA-256 of the id.
 
 ## Using an answer
 
-Compare the premises and definitions with your goal. Merge project into
-antt-project.json, run steps from that directory, save an example or importFile
-as src/Lib.antt, then run antt check src. The checker decides.
+Compare the premises and definitions with your goal. Read notice when present.
+If instead names a replacement, fetch that lemma and use its own instructions.
+Merge project into antt-project.json and run steps from that directory.
+Save one example or importFile as src/Lib.antt. If neither is present and
+imports is nonempty, write the imports to that file, one per line.
+If none is available, follow the source link. Check the file with antt check src.
 
 - [Fields and setup](${USING_URL})
 - [Source](${REPOSITORY_URL})

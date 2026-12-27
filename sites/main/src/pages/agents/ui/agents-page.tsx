@@ -41,7 +41,7 @@ const COMMANDS = [
 
 const FETCH_SEQUENCE = [
   `base=${SITE_ORIGIN}/api/v1`,
-  `curl -fsS "$base/kind/tactic.jsonl" | grep -m1 length | jq '{id, statement}'`,
+  `curl -fsS "$base/kind/tactic.jsonl" | jq 'select(.id == "tactic.and-right") | {id, statement}'`,
   `curl -fsS "$base/lemma/tactic.and-right.json" | jq '{id, examples, project, steps}'`,
 ].join("\n")
 
@@ -95,7 +95,7 @@ export function AgentsPage({ manifest }: AgentsPageProps) {
                 text={`${SITE_ORIGIN}/llms.txt`}
               />
               <CopyField
-                caption="A search by text and one lemma, with curl and jq"
+                caption="Look up one lemma by ID with curl and jq"
                 label="fetch commands"
                 prompt="$"
                 language={CodeLanguage.SHELL}
@@ -112,7 +112,7 @@ export function AgentsPage({ manifest }: AgentsPageProps) {
             <ul className="flex flex-col divide-y divide-border">
               <Endpoint
                 path="/api/v1/lemma/{slug}.json"
-                size="1 to 10 kB"
+                size="varies"
                 what="One lemma, the same as show --json. Its page is /lemma/{slug}/."
               />
               {KIND_ORDER.map((kind) => {
@@ -144,7 +144,8 @@ export function AgentsPage({ manifest }: AgentsPageProps) {
             <ul className="flex max-w-[44rem] list-disc flex-col gap-3 pl-4 text-[14.5px] text-soft-foreground marker:text-muted-foreground">
               <li>
                 A list row has {LIST_FIELDS}. Where they apply, it also has
-                moduleParameters, instead and sources.
+                moduleParameters, notice, instead and sources. Read notice before
+                using an import.
               </li>
               <li>
                 A slug is the ID when it has only ASCII letters, digits, dot,

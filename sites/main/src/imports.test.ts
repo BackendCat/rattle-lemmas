@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import { Topic, filesOf, pasteOf } from "@site/shared/lemma"
+import type { Manifest } from "@site/shared/lemma"
 import { IndexState, QueryMode } from "@site/shared/search"
 import {
   RouterProvider,
@@ -12,6 +13,7 @@ import { createElement } from "react"
 import type { ReactElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 
+import { llmsText } from "../../shared/scripts/llms-text.mts"
 import { repeatedProofs } from "../../shared/scripts/repeated-proofs.mts"
 import { readIndex } from "../../../cli/catalog/read-index.mts"
 import { installedShow } from "../../../cli/show/show.mts"
@@ -19,6 +21,7 @@ import { summarize } from "../../shared/src/lemma/summary.ts"
 import { LemmaRow } from "./entities/lemma"
 import { ResultRow } from "./features/search/ui/result-row"
 import { Results } from "./features/search/ui/results"
+import { AgentsPage } from "./pages/agents/ui/agents-page"
 import { LemmaPage } from "./pages/lemma/ui/lemma-page"
 import { Answer } from "./pages/lemma/ui/answer"
 
@@ -133,4 +136,38 @@ test("a short catalog tag also searches uses instead of lemma names", async () =
   assert.ok(lemma.tags.includes("two_bytes"))
   const html = await render(createElement(LemmaRow, { lemma }))
   assert.ok(html.includes("q=two_bytes&amp;as=uses"))
+})
+
+test("the fetch guide follows one id and covers direct imports", async () => {
+  const kinds = {
+    tactic: 1,
+    rattle: 1,
+    "rattle-lemmas": 0,
+    "rattle-private": 1,
+    "link-only": 0,
+  }
+  const manifest: Manifest = {
+    version: "1",
+    rattleCommit: "abc",
+    commit: "abc",
+    kinds,
+    records: 3,
+    checked: 1,
+    projects: 1,
+    goneProjects: [],
+    repeated: { proofs: 0, facts: 0, answered: 0, authors: 0 },
+    scan: { through: "today", repositoriesSeen: 1, pending: 0 },
+    indexBytes: 100,
+    kindBytes: kinds,
+  }
+  const html = await render(createElement(AgentsPage, { manifest }))
+  assert.match(html, /notice/)
+  assert.doesNotMatch(html, /grep -m1 length|1 to 10 kB|does not export it/)
+  assert.ok(show("tactic.and-right"))
+  assert.ok((html.match(/tactic\.and-right/g) ?? []).length >= 2)
+  const guide = llmsText(manifest)
+  assert.doesNotMatch(guide, /does not export it/)
+  const direct = show("native.List.length-reverse")!
+  assert.equal(filesOf(direct)[0], direct.imports.join("\n"))
+  assert.match(guide, /imports.*line/)
 })

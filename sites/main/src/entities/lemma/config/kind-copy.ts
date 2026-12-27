@@ -14,8 +14,8 @@ export const KIND_COPY: Record<LemmaKind, { meaning: string; next: string }> = {
     next: "A lemma of this library. Install the package, then import it.",
   },
   [LemmaKind.PRIVATE]: {
-    meaning: "Private in Rattle",
-    next: "Rattle has it but does not export it. You can read the proof, not import it.",
+    meaning: "No standalone import",
+    next: "Check the source for surrounding assumptions and the notice for crate exports.",
   },
   [LemmaKind.LINK_ONLY]: {
     meaning: "Links to projects",
