@@ -20,7 +20,7 @@ interface StatementProps {
   statement: string | null
   size?: StatementSize
   source?: LemmaSource | undefined
-  // Leaves out what the lemma asks for, where plain words already say it.
+  // Omit variable declarations on brief rows, keeping every premise.
   brief?: boolean
 }
 
@@ -48,11 +48,12 @@ export function Statement({
   const { length } = sides.join(" ")
   const hero = size === StatementSize.HERO
 
-  const crowded = (sequent?.context.length ?? 0) > CROWDED_CONTEXT
+  const context = sequent?.context.filter(({ binder }) => !brief || !binder)
+  const crowded = (context?.length ?? 0) > CROWDED_CONTEXT
 
   return (
     <div className={cn("flex min-w-0 flex-col gap-1", hero && "@container")}>
-      {sequent?.context.length && !brief ? (
+      {context?.length ? (
         <ul
           aria-label="Given"
           className={cn(
@@ -62,7 +63,7 @@ export function Statement({
               : "text-[13.5px] leading-6"
           )}
         >
-          {sequent.context.map(({ text, binder }, index) => (
+          {context.map(({ text, binder }, index) => (
             <li
               key={index}
               className={cn(
