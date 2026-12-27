@@ -170,15 +170,31 @@ function toEvidence(card: Lemma, family: Family): Evidence {
     : undefined;
   const application = demonstration ?? (example && exampleFile(example));
   const isSameFact = fingerprint === card.fingerprint || statement === card.statement;
-  const mayDiffer = statement && !application && !isSameFact;
+  const difference = statement && !isSameFact ? 'Premises or types differ.' : undefined;
+  const warning = application ? importWarning(family.names, application) : difference;
 
   return {
     id,
     statement,
     sources: sourcesOf(family),
     ...(application && { application }),
-    ...(mayDiffer && { warning: 'Premises or types differ.' }),
+    ...(warning && { warning }),
   };
+}
+
+/** A checked example can import a different name for a symbol in the recorded goal. */
+function importWarning(names: string[], application: string): string | undefined {
+  for (const [, module, list] of application.matchAll(/^from (\S+) use (.+)$/gm)) {
+    for (const name of list.split(', ')) {
+      const imported = `${module}.${name}`;
+      if (names.includes(imported)) continue;
+      const other = names.find((item) => item.endsWith(`.${name}`));
+      if (other) {
+        return `The example imports ${imported}. The recorded goal uses ${other}. Check the definitions.`;
+      }
+    }
+  }
+  return undefined;
 }
 
 function toExampleCredit(proof: Answer): ExampleCredit {

@@ -151,3 +151,11 @@ test('an ordinary import has no module parameters', () => {
   assert.ok(!('moduleParameters' in shown));
   assert.ok(!('moduleParameters' in hit));
 });
+
+test('a checked application identifies a different spelling of the family definition', () => {
+  const id = 'family.77';
+  for (const result of [show(id)!, search({ mode: QueryMode.NAME, name: id }).results[0]]) {
+    assert.match(result.evidence!.application!, /from native.List use length/);
+    assert.match(result.evidence!.warning ?? '', /native\.List\.length.*std\.List\.length/);
+  }
+});
