@@ -316,11 +316,12 @@ function checkGeneratedCore(mounts: Record<string, string>) {
   const core = join(cwd, 'core');
   cpSync(join(installed, 'src/Vendor/Rattle/core/specs'), join(core, 'src'), { recursive: true });
   writeProject({ name: 'Core', mounts: STANDARD_MOUNTS }, core);
-  run('setup', 'rattle', '--generated', core);
+  const output = run('setup', 'rattle', '--generated', core);
+  const settings = JSON.parse(output.slice(output.indexOf('{')));
 
   writeProject({
     name: 'consumer',
-    mounts: { ...mounts, rattle_lemmas: `${mounts.rattle_lemmas}/.cache/generated` },
+    mounts: { ...mounts, rattle_lemmas: settings.mounts.rattle_lemmas },
     'native-extensions': ['nat', 'char', 'string'],
   });
   execFileSync(ANTT, ['check', '--no-cache', 'src'], { cwd, stdio: 'inherit' });

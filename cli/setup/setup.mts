@@ -4,8 +4,8 @@
  * @module
  */
 
+import { hash } from 'node:crypto';
 import {
-  existsSync,
   mkdirSync,
   readdirSync,
   readFileSync,
@@ -51,19 +51,17 @@ export function setup(path: string, generated?: string): string | undefined {
   if (problem) {
     return problem;
   }
-  if (generated && !existsSync(join(generated, PROJECT_FILE))) {
+  if (generated && !isProject(generated)) {
     return `${generated} is not a core specs project.`;
   }
 
   const checkout = realpathSync(path);
   linkCheckout(checkout);
   prepareSpecs(join(CACHE, 'specs'), checkout);
-  if (generated) {
-    prepareGenerated(realpathSync(generated));
-  }
+  const directory = generated ? prepareGenerated(realpathSync(generated), CACHE) : undefined;
 
   console.log(`Rattle ${UPSTREAM}. Merge into antt-project.json`);
-  console.log(JSON.stringify(projectSettings(path, generated), null, 2));
+  console.log(JSON.stringify(projectSettings(path, generated, directory), null, 2));
   return undefined;
 }
 
@@ -86,11 +84,11 @@ function linkCheckout(checkout: string) {
 }
 
 /** The settings with paths relative to the current directory, where the user runs `setup`. */
-function projectSettings(checkout: string, generated: string | undefined) {
+function projectSettings(checkout: string, generated?: string, directory?: string) {
   const fromHere = (path: string) => relative(process.cwd(), path) || '.';
   const library = installedLibrary();
   const mounts = {
-    rattle_lemmas: generated ? `${library}/.cache/generated` : library,
+    rattle_lemmas: directory ? `${library}/.cache/${directory}` : library,
     std: fromHere(join(checkout, STD_PATH)),
     native: fromHere(join(checkout, NATIVE_PATH)),
   };
@@ -107,8 +105,10 @@ function projectSettings(checkout: string, generated: string | undefined) {
  * Writes a second copy of the library for generated projects. Their lemmas have to use the very
  * same `Ordering` type as the core specs of the project, not the one vendored here.
  */
-function prepareGenerated(coreSpecs: string) {
-  const directory = join(CACHE, 'generated');
+export function prepareGenerated(coreSpecs: string, cache: string): string {
+  // Several projects can share one installed package in a workspace.
+  const name = `generated-${hash('sha256', coreSpecs)}`;
+  const directory = join(cache, name);
   const target = join(directory, 'src');
   mkdirSync(target, { recursive: true });
 
@@ -129,4 +129,15 @@ function prepareGenerated(coreSpecs: string) {
     'native-extensions': GENERATED_EXTENSIONS,
   };
   writeFileSync(join(directory, PROJECT_FILE), JSON.stringify(project));
+  return name;
+}
+
+/** The generated project must be readable before setup changes any mounts. */
+export function isProject(directory: string): boolean {
+  try {
+    const project: unknown = JSON.parse(readFileSync(join(directory, PROJECT_FILE), 'utf8'));
+    return project !== null && typeof project === 'object' && !Array.isArray(project);
+  } catch {
+    return false;
+  }
 }
