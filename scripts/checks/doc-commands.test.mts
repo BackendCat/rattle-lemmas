@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readIndex } from '../../cli/catalog/read-index.mts';
 import { createSearch, installedPlanner } from '../../cli/search/search.mts';
-import { requireFit } from './doc-commands.mts';
+import { commands, requireFit } from './doc-commands.mts';
 
 const cards = readIndex();
 const plan = installedPlanner(cards);
@@ -26,4 +26,10 @@ test('a documented phrase must belong to the first result', () => {
   const reply = search(plan('parse one item exactly'));
   requireFit(reply, "find 'parse one item exactly'");
   assert.throws(() => requireFit(reply, "find 'parse two items exactly'"));
+});
+
+test('extract the Bash search with its multiline input, leaving the compiler walkthrough out', () => {
+  const search = 'npx -y rattle-lemmas find "$(cat goal.txt)"';
+  const guide = ['```bash', search, '```', '', '```bash', 'bazel test //...', '```'];
+  assert.deepEqual(commands(guide.join('\n')), [search]);
 });

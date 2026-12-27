@@ -36,6 +36,10 @@ export async function checkDocs(cwd: string, env: Record<string, string>, run: R
   prepareProject(cwd, library, copied);
 
   const examples = guides.flatMap(commands);
+  writeFileSync(
+    join(cwd, 'goal.txt'),
+    ['A : Type 0', 'xs : List A', '⊢ length (reverse xs) ≡ length xs'].join('\n'),
+  );
   const requests = guides.flatMap(mcpRequests);
 
   let requested = 0;
@@ -107,7 +111,7 @@ export function commands(markdown: string) {
   for (const [, language, block, inline] of markdown.matchAll(
     /^```(\w*)\n([\s\S]*?)^```$|`([^`\n]+)`/gm,
   )) {
-    if (language === 'sh') {
+    if (language === 'sh' || (language === 'bash' && block.startsWith('npx -y rattle-lemmas find '))) {
       for (const line of block.trim().split('\n')) {
         if (line.startsWith('claude mcp add ')) continue;
         lines.push(line);
