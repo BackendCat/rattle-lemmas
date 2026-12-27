@@ -184,6 +184,15 @@ test('a promoted proof carries its author and nothing unrelated', () => {
   assert.doesNotMatch(added, /unrelated/);
 });
 
+test('promotion requires the selected witness, even when another witness used this proof', () => {
+  const row = factFamily();
+  const changed = Buffer.from(factFile.replace('= refl', '= grind only'));
+  assert.throws(() => prepare(row, changed, Licence.MIT), /proof digest/);
+
+  const spaced = Buffer.from(factFile.replace('= refl', '=   refl -- retained proof'));
+  assert.match(prepare(row, spaced, Licence.MIT).declaration, /fact n = +refl/);
+});
+
 test('promotion copies a named earlier helper as a private one', () => {
   const helper = 'pub help : Type 0 ≡ Type 0\nhelp = refl\n';
   const input = Buffer.from(factFile.replace('fact :', `${helper}fact :`));
@@ -201,7 +210,11 @@ test('promotion imports core modules through one vendored alias', () => {
   const alias = 'use rattle_lemmas.Vendor.Rattle\n';
   const input = factFile.replace(', refl', `, refl\n${imported}`).replace('= refl', '= count_ones');
 
-  const prepared = prepare(factFamily(4), Buffer.from(input), Licence.MIT);
+  const reviewed = familyOf(
+    extractFirst('a', Licence.MIT, input.split('\n')),
+    example('b', Licence.MIT, 'grind only'),
+  );
+  const prepared = prepare(reviewed, Buffer.from(input), Licence.MIT);
   assert.ok(appendDeclaration('', prepared).includes(`${alias}from Prim.Native.Nat`));
 
   const reused = appendDeclaration(

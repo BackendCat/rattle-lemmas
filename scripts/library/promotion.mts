@@ -16,9 +16,10 @@ import { signature } from '../../cli/catalog/fingerprint.mts';
 import { validateRepo } from '../../cli/catalog/retirements.mts';
 import { tokens } from '../../cli/catalog/syntax.mts';
 import { UPSTREAM } from '../../cli/paths.mts';
-import { FamilyStatus, parseFile, proofBlock, type Queued } from '../harvest/candidates.mts';
+import { extract, FamilyStatus, parseFile, proofBlock, type Queued } from '../harvest/candidates.mts';
 import { github } from '../harvest/github.mts';
 import { classify, fileLicence, isLicenceFile, isPermissive } from '../harvest/licence.mts';
+import { queueWitnesses } from '../harvest/review.mts';
 import type { Snapshot } from '../harvest/reviewed-families.mts';
 import { areaOf } from '../index/index-ecosystem.mts';
 import { authorLine } from '../index/registry.mts';
@@ -194,6 +195,10 @@ export function prepare(
   const sources = [source, ...witnesses];
   if (fact.fingerprint !== row.fingerprint || owners < 2 || ownerCount(sources) !== owners) {
     throw new Error('Changed fingerprint or evidence');
+  }
+  const selected = extract(parsed, source).find((item) => item.source.line === line);
+  if (!selected || selected.proof !== queueWitnesses(row)[0].proof) {
+    throw new Error('Changed proof digest for the selected source');
   }
   const snapshot: Snapshot = {
     id: `${IdPrefix.HARVEST}${row.fingerprint}`,
