@@ -20,14 +20,17 @@ const MIN_SUGGESTION_LENGTH = 4;
 
 const OPERATOR_ADVICE =
   'Include the operands of the operator in a goal or search for a definition.';
-const GOAL_ADVICE =
-  'Nothing in the index matches this goal. Put spaces around operators, ' +
-  'try fewer premises or search by definition. ' +
-  'Report a missing lemma: https://github.com/BackendCat/rattle-lemmas/issues/new/choose';
-
-export function adviceForGoal(statement = ''): string {
-  const isOperator = isOnlySigns(statement) || isSuffixedOperator(statement);
-  return isOperator ? OPERATOR_ADVICE : GOAL_ADVICE;
+export function adviceForGoal(statement = '', spaced?: string): string {
+  if (isOnlySigns(statement) || isSuffixedOperator(statement)) {
+    return OPERATOR_ADVICE;
+  }
+  const hint = spaced
+    ? `Also tried with spaces: ${spaced}\nTry`
+    : 'Put spaces around operators, try';
+  return (
+    `Nothing in the index matches this goal. ${hint} fewer premises or search by definition. ` +
+    'Report a missing lemma: https://github.com/BackendCat/rattle-lemmas/issues/new/choose'
+  );
 }
 
 export function adviceForName(index: SearchIndex, name: string): string {

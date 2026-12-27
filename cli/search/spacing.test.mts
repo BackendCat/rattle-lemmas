@@ -72,3 +72,10 @@ test('a definition with a full module path stays a miss', () => {
     assert.ok(message!.startsWith(`No statement uses "${name}"`));
   }
 });
+
+test('a failed retry shows the inserted spaces', () => {
+  const { results, message } = search(plan('fruit+red=blue*green->bot'));
+  assert.deepEqual(results, []);
+  assert.ok(message?.includes('fruit + red = blue * green -> bot'));
+  assert.doesNotMatch(message, /Put spaces around operators/);
+});

@@ -193,7 +193,7 @@ function rankGoal(index: SearchIndex, query: GoalQuery): Ranking {
   const reading = readWithSpaces(index, query);
   const ranking = reading ? rankStatement(index, reading) : asWritten;
   if (!reading || ranking.hits.length === 0) {
-    return { hits: [], message: adviceForGoal(query.statement) };
+    return { hits: [], message: adviceForGoal(query.statement, reading?.statement) };
   }
   return { ...ranking, reading, message: `Read with spaces added: ${reading.statement}` };
 }
