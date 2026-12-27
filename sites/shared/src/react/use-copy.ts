@@ -9,7 +9,7 @@ export const CopyState = {
 } as const
 export type CopyState = (typeof CopyState)[keyof typeof CopyState]
 
-export function useCopy(text: string) {
+export function useCopy(text: string, onFailure?: (text: string) => void) {
   const [state, setState] = useState<CopyState>(CopyState.IDLE)
 
   // The clipboard can be missing (insecure origin) or denied; the text stays
@@ -20,6 +20,7 @@ export function useCopy(text: string) {
       setState(CopyState.COPIED)
     } catch {
       setState(CopyState.FAILED)
+      onFailure?.(text)
     }
   }
 

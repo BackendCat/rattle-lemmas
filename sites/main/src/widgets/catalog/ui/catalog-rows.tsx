@@ -3,6 +3,7 @@ import { KIND_ORDER } from "@site/shared/lemma"
 import type { Manifest } from "@site/shared/lemma"
 import type { CatalogItem, CatalogPage } from "@site/shared/search"
 import { Link } from "@tanstack/react-router"
+import { useState } from "react"
 
 import { KIND_COPY, LemmaRow, ModuleParametersNote } from "@/entities/lemma"
 import { IndexLoading } from "@/features/search"
@@ -16,6 +17,7 @@ interface CatalogRowsProps {
 }
 
 export function CatalogRows({ list, manifest }: CatalogRowsProps) {
+  const [manual, setManual] = useState<CatalogItem>()
   if (!list)
     return (
       <>
@@ -56,9 +58,19 @@ export function CatalogRows({ list, manifest }: CatalogRowsProps) {
     <ul className="flex below-sticky flex-col gap-2.5">
       {list.items.map((item) => (
         <li key={item.id} data-testid={TEST_ID.CATALOG_ROW}>
-          <LemmaRow lemma={item} action={<PasteButton item={item} />}>
-            {item.notice || (item.paste && item.moduleParameters) ? (
+          <LemmaRow
+            lemma={item}
+            action={
+              <PasteButton item={item} onFailure={() => setManual(item)} />
+            }
+          >
+            {item === manual || item.notice || (item.paste && item.moduleParameters) ? (
               <>
+                {item === manual ? (
+                  <code className="block [overflow-wrap:anywhere] whitespace-pre-wrap select-all">
+                    {item.paste}
+                  </code>
+                ) : null}
                 {item.notice ? <p>{item.notice}</p> : null}
                 {item.paste && item.moduleParameters ? (
                   <ModuleParametersNote parameters={item.moduleParameters} brief />
@@ -72,11 +84,21 @@ export function CatalogRows({ list, manifest }: CatalogRowsProps) {
   )
 }
 
-function PasteButton({ item }: { item: CatalogItem }) {
+function PasteButton({
+  item,
+  onFailure,
+}: {
+  item: CatalogItem
+  onFailure: () => void
+}) {
   if (!item.paste) return null
   return (
     <span className="-mr-2">
-      <CopyButton text={item.paste} label={`what to paste for ${item.name}`} />
+      <CopyButton
+        text={item.paste}
+        onFailure={onFailure}
+        label={`what to paste for ${item.name}`}
+      />
     </span>
   )
 }

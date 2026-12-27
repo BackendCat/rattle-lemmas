@@ -111,7 +111,7 @@ export function CopyLine({
     )
     observer.observe(line.current)
     return () => observer.disconnect()
-  }, [open])
+  }, [open, text])
 
   return (
     <div className="min-w-0">
@@ -160,15 +160,21 @@ export function CopyLine({
 }
 
 interface CopyButtonProps {
+  onFailure?: (text: string) => void
   text: string
   label: string
   // The one main action of a page says its name; every other copy is an icon.
   loud?: boolean
 }
 
-export function CopyButton({ text, label, loud = false }: CopyButtonProps) {
+export function CopyButton({
+  text,
+  label,
+  loud = false,
+  onFailure,
+}: CopyButtonProps) {
   const hydrated = useHydrated()
-  const { state, handleCopy } = useCopy(text)
+  const { state, handleCopy } = useCopy(text, onFailure)
   if (!hydrated) return null
 
   // A failure needs its words wherever it happens.
