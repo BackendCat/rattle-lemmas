@@ -7,11 +7,17 @@
 import { join } from 'node:path';
 import type { Source } from '../../cli/catalog/card.mts';
 import { records } from '../../cli/catalog/jsonl.mts';
-import { hashSchema, RETIREMENTS_PATH, type Retirement } from '../../cli/catalog/retirements.mts';
+import {
+  hashSchema,
+  RETIREMENTS_PATH,
+  type Retirement,
+  validateRepo,
+} from '../../cli/catalog/retirements.mts';
 import { ROOT, readJson } from '../../cli/paths.mts';
 import type { Candidate, Queued } from './candidates.mts';
 import { pastRetirementsSchema } from './evidence.mts';
 import { repoKey } from './github.mts';
+import { isPermissive } from './licence.mts';
 import { isComplete, type State } from './state.mts';
 
 /** Paths below the package root, as Git names the files. */
@@ -91,7 +97,7 @@ export function readQueue(): Queued[] {
     }
   }
 
-  for (const { fingerprint, proofs, witnesses } of queue) {
+  for (const { fingerprint, proofs, witnesses, owners, source, statement } of queue) {
     const digests = proofs ?? external.get(fingerprint);
     if (
       !isDigest(fingerprint) ||
@@ -102,8 +108,26 @@ export function readQueue(): Queued[] {
     ) {
       throw new Error(`Invalid queue proof digests for ${fingerprint}`);
     }
+
+    // Extra witnesses cannot qualify an immutable row retroactively.
+    const authors = [source, ...witnesses].map(
+      ({ repo }) => repoKey(validateRepo(repo)).split('/')[0],
+    );
+    if (
+      owners < 2 ||
+      owners !== new Set(authors).size ||
+      new Set(digests).size < 2 ||
+      (statement !== null &&
+        (typeof statement !== 'string' || !statement.trim() || !isPermissive(source.licence)))
+    ) {
+      throw new Error(`Invalid queue evidence for ${fingerprint}`);
+    }
   }
 
+  const known = new Set(queue.map((row) => row.fingerprint));
+  for (const { fingerprint } of readWitnesses()) {
+    if (!known.has(fingerprint)) throw new Error(`Unknown witness family ${fingerprint}`);
+  }
   return queue;
 }
 

@@ -46,13 +46,20 @@ const NUMBERS = 'scripts/harvest/numbers.mts';
 const eitherAnswer = answerNamed('either');
 const lettersAnswer = answerNamed('some-letters');
 const promotedCard = readAllCards().find((card) => card.id === reviewedId('elem.at_dropped'))!;
+const otherOwner = {
+  repo: 'second/fixture',
+  path: 'Second.antt',
+  commit: 'b'.repeat(40),
+  line: 1,
+  licence: null,
+};
 const promotedRow: Queued = {
   fingerprint: promotedCard.fingerprint,
   statement: promotedCard.statement,
   source: promotedCard.sources[0],
-  witnesses: [],
-  proofs: ['a'.repeat(64)],
-  owners: 1,
+  witnesses: [otherOwner],
+  proofs: ['a'.repeat(64), 'b'.repeat(64)],
+  owners: 2,
   status: FamilyStatus.NEW,
 };
 
@@ -379,9 +386,9 @@ test('revival requires every returning location to belong to the proposed family
       line: 112,
       licence: Licence.APACHE,
     },
-    witnesses: [],
-    proofs: ['a'.repeat(64)],
-    owners: 1,
+    witnesses: [otherOwner],
+    proofs: ['a'.repeat(64), 'b'.repeat(64)],
+    owners: 2,
     statement: null,
     status: FamilyStatus.LINK_ONLY,
   };
@@ -469,7 +476,8 @@ const recordFiles = [
 function emptiedState() {
   const state = initial();
   state.discovered = true;
-  for (const { repo } of [eitherAnswer.source, ...eitherAnswer.witnesses, promotedRow.source]) {
+  const sources = [eitherAnswer.source, ...eitherAnswer.witnesses, promotedRow.source, otherOwner];
+  for (const { repo } of sources) {
     record(state, { repo, pushed: state.since }, EMPTY_SCAN);
   }
   return state;
@@ -859,12 +867,13 @@ esac
   assert.match(collect(cwd, update).stderr, /committed queue row/);
 });
 
-/** Leaves one queued family whose only witness is in the given repository. */
+/** Leaves one queued family with a witness in the given repository. */
 function queueOnly(cwd: string, repo: string) {
   const row = {
     ...eitherAnswer,
-    witnesses: [],
-    proofs: ['a'.repeat(64)],
+    witnesses: [otherOwner],
+    proofs: ['a'.repeat(64), 'b'.repeat(64)],
+    owners: 2,
     source: { ...eitherAnswer.source, repo },
   };
   writeRecords(join(cwd, 'data/harvest/queue.jsonl'), [row]);

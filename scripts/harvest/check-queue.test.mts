@@ -13,6 +13,26 @@ const queue = 'data/harvest/queue.jsonl';
 const proofs = 'data/harvest/queue-proofs.jsonl';
 const witnesses = 'data/harvest/witnesses.json';
 
+const digests = ['a'.repeat(64), 'b'.repeat(64)];
+
+function family(digit: string) {
+  const source = {
+    repo: 'one/repo',
+    path: `${digit}.antt`,
+    line: 1,
+    commit: 'a'.repeat(40),
+    licence: null,
+  };
+  return {
+    fingerprint: digit.repeat(64),
+    owners: 2,
+    statement: null,
+    status: 'link-only',
+    source,
+    witnesses: [{ ...source, repo: 'two/repo', commit: 'b'.repeat(40) }],
+  };
+}
+
 function repository(t: TestContext) {
   const directory = tempDir(t, 'queue-');
   const cwd = join(directory, 'repo');
@@ -22,13 +42,16 @@ function repository(t: TestContext) {
   git('init', '--quiet', '--initial-branch=fixture', '--object-format=sha1');
   // Model a checkout at the tip of the remote default branch.
   git('symbolic-ref', 'refs/remotes/origin/main', 'HEAD');
-  for (const path of ['package.json', 'UPSTREAM', 'cli', 'scripts', queue, proofs]) {
+  const files = ['package.json', 'UPSTREAM', 'cli', 'scripts', 'LICENSE', 'docs/Apache-2.0.txt'];
+  for (const path of [...files, queue, proofs]) {
     cpSync(join(ROOT, path), join(cwd, path), { recursive: true });
   }
   symlinkSync(join(ROOT, 'node_modules'), join(cwd, 'node_modules'), 'dir');
 
-  function commit(...files: string[]) {
-    git('add', 'cli', 'scripts', 'package.json', 'UPSTREAM', ...files);
+  writeJson(join(cwd, witnesses), []);
+
+  function commit(...data: string[]) {
+    git('add', ...files, ...data);
     return commitStaged(cwd);
   }
 
@@ -44,6 +67,32 @@ function repository(t: TestContext) {
   const write = (file: string, text: string) => writeFileSync(join(cwd, file), text);
   return { cwd, directory, git, commit, check, read, write };
 }
+
+test('a queued family needs two owners, two proofs and permission for any text', (t) => {
+  const { commit, check, read, write } = repository(t);
+  commit(queue, proofs);
+  const original = read(queue);
+  const row = { ...family('f'), proofs: digests };
+  const invalid = [
+    { ...row, witnesses: [], proofs: digests.slice(0, 1) },
+    { ...row, owners: 3 },
+    { ...row, witnesses: [{ ...row.source, repo: 'ONE/fork' }] },
+    { ...row, proofs: [digests[0], digests[0]] },
+    { ...row, status: 'new', statement: 'Handwritten' },
+  ];
+  for (const candidate of invalid) {
+    write(queue, `${original}${JSON.stringify(candidate)}\n`);
+    assert.match(check().stderr, /Invalid queue evidence/);
+  }
+});
+
+test('a saved witness must belong to a queued family', (t) => {
+  const { cwd, commit, check } = repository(t);
+  commit(queue, proofs);
+  const { fingerprint, source } = family('f');
+  writeJson(join(cwd, witnesses), [{ fingerprint, source, proof: digests[0] }]);
+  assert.match(check().stderr, /Unknown witness family/);
+});
 
 test('a root commit has no parent baseline but still protects the working queue', (t) => {
   const { commit, check, write } = repository(t);
@@ -95,7 +144,7 @@ test('CI protects the committed queue prefix against HEAD, the first parent and 
 
   writeRecords(join(cwd, queue), [
     ...records<object>(join(cwd, queue)),
-    { fingerprint: 'f'.repeat(64), witnesses: [], proofs: ['b'.repeat(64)] },
+    { ...family('f'), proofs: digests },
   ]);
   commit(queue);
   expectOk(check(base));
@@ -143,9 +192,9 @@ test('the proof file can be introduced and extended without rewriting or shadowi
   expectOk(check(base));
 
   const rows = records<{ fingerprint: string; proofs: string[] }>(join(cwd, proofs));
-  const extra = { fingerprint: '0'.repeat(64), proofs: ['0'.repeat(64)] };
+  const extra = { fingerprint: '0'.repeat(64), proofs: digests };
   writeRecords(join(cwd, proofs), [...rows, extra]);
-  const extraRow = { fingerprint: extra.fingerprint, witnesses: [] };
+  const extraRow = family('0');
   write(queue, `${read(queue)}${JSON.stringify(extraRow)}\n`);
   expectOk(check());
 
@@ -160,9 +209,18 @@ test('the proof file can be introduced and extended without rewriting or shadowi
   }
 });
 
+function extraWitnesses(cwd: string) {
+  const [row] = records<ReturnType<typeof family>>(join(cwd, queue));
+  return ['a', 'b'].map((digit) => ({
+    fingerprint: row.fingerprint,
+    source: { ...row.source, repo: `${digit}/extra`, commit: digit.repeat(40) },
+    proof: digit.repeat(64),
+  }));
+}
+
 test('committed extra witnesses stay as they are, and new ones may follow them', (t) => {
   const { cwd, commit, check, write } = repository(t);
-  const [first, second] = ['a', 'b'].map((digit) => ({ proof: digit.repeat(64) }));
+  const [first, second] = extraWitnesses(cwd);
   writeJson(join(cwd, witnesses), [first]);
   const base = commit(queue, proofs, witnesses);
 
@@ -189,7 +247,7 @@ test('rows committed before the files moved are still protected', (t) => {
     ['data/queue-proofs.jsonl', proofs],
     ['data/harvest-witnesses.json', witnesses],
   ];
-  writeJson(join(cwd, witnesses), [{ proof: 'a'.repeat(64) }, { proof: 'b'.repeat(64) }]);
+  writeJson(join(cwd, witnesses), extraWitnesses(cwd));
   for (const [old, path] of moves) {
     write(old, read(path));
   }
@@ -216,7 +274,7 @@ test('rows committed before the files moved are still protected', (t) => {
 test('the first conversion compares both the old queue array and the old proof map', (t) => {
   const { cwd, commit, check, write, git } = repository(t);
   const old = ['data/queue.json', 'data/queue-proofs.json'];
-  const row = { fingerprint: '1'.repeat(64), owners: 2, witnesses: [{}] };
+  const row = family('1');
   const proof = { fingerprint: row.fingerprint, proofs: ['a'.repeat(64), 'b'.repeat(64)] };
   write(old[0], JSON.stringify([row], null, 2));
   write(old[1], JSON.stringify({ [row.fingerprint]: proof.proofs }, null, 2));
@@ -225,7 +283,7 @@ test('the first conversion compares both the old queue array and the old proof m
   git('rm', ...old);
   writeRecords(join(cwd, queue), [
     row,
-    { fingerprint: '2'.repeat(64), witnesses: [], proofs: ['b'.repeat(64)] },
+    { ...family('2'), proofs: digests },
   ]);
   writeRecords(join(cwd, proofs), [proof]);
   commit(queue, proofs);
@@ -265,9 +323,8 @@ test('new proof records must correspond exactly to rows without inline digests',
   const originalProofs = read(proofs);
   const originalQueue = read(queue);
 
-  const fingerprint = 'f'.repeat(64);
-  const entry = { fingerprint, proofs: ['a'.repeat(64)] };
-  const row = { fingerprint, witnesses: [] };
+  const row = family('f');
+  const entry = { fingerprint: row.fingerprint, proofs: digests };
 
   function checkWithEntry(added: object) {
     write(proofs, `${originalProofs}${JSON.stringify(added)}\n`);
@@ -277,7 +334,7 @@ test('new proof records must correspond exactly to rows without inline digests',
   assert.notEqual(checkWithEntry(entry).status, 0);
   assert.notEqual(checkWithEntry({ fingerprint: 'not-an-id', proofs: false }).status, 0);
 
-  const inlineRow = { ...row, proofs: ['b'.repeat(64)] };
+  const inlineRow = { ...row, proofs: digests };
   write(queue, `${originalQueue}${JSON.stringify(inlineRow)}\n`);
   assert.notEqual(checkWithEntry(entry).status, 0);
 
@@ -290,11 +347,11 @@ test('new proof records must correspond exactly to rows without inline digests',
   for (const invalid of [
     false,
     [],
-    ['bad'],
-    ['A'.repeat(64)],
+    ['bad', digests[1]],
+    ['A'.repeat(64), digests[1]],
     [...entry.proofs, ...entry.proofs],
   ]) {
-    assert.notEqual(checkWithEntry({ fingerprint, proofs: invalid }).status, 0);
+    assert.notEqual(checkWithEntry({ fingerprint: row.fingerprint, proofs: invalid }).status, 0);
   }
 
   expectOk(checkWithEntry(entry));
