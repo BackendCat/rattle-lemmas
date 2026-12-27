@@ -111,9 +111,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          main_head() { git ls-remote origin refs/heads/main | cut -f1; }
           moved() {
-            [[ "$(main_head)" != "$GITHUB_SHA" ]] || return 1
+            local head
+            if ! head=$(git ls-remote --exit-code origin refs/heads/main | cut -f1) || [[ -z "$head" ]]; then
+              echo "::error::Cannot read main from origin."
+              exit 1
+            fi
+            [[ "$head" != "$GITHUB_SHA" ]] || return 1
             echo "Main moved during the scan. The next run proposes again."
             echo "Main moved during the scan. The next run proposes again." >> "$GITHUB_STEP_SUMMARY"
           }

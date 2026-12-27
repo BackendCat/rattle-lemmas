@@ -33,7 +33,11 @@ function runWriter(t: TestContext, env: NodeJS.ProcessEnv, directory = tempDir(t
     git() {
       echo "git $*" >&2
       case "$*" in
-        ls-remote*) if [[ -e "$RUNNER_TEMP/pushed" ]]; then echo "$MAIN_AFTER"; else echo "$MAIN"; fi ;;
+        ls-remote*)
+          head=$MAIN
+          if [[ -e "$RUNNER_TEMP/pushed" ]]; then head=$MAIN_AFTER; fi
+          if [[ $head == error ]]; then return 128; fi
+          echo "$head" ;;
         *" push "*) : > "$RUNNER_TEMP/pushed"; test "$PUSH" = ok || return 1 ;;
       esac
     }
@@ -127,6 +131,22 @@ test('main moving during the scan ends the writer cleanly and leaves the files t
   const raced = runWriter(t, { PUSH: 'rejected', MAIN_AFTER: 'other' });
   assert.match(expectOk(raced.run).stdout, /Main moved during the scan/);
   assert.equal(raced.pushed, '');
+});
+
+test('failure to read main is an error even after a refused push', (t) => {
+  for (const head of ['error', '']) {
+    const early = runWriter(t, { MAIN: head });
+    assert.equal(early.run.status, 1);
+    assert.doesNotMatch(early.run.stderr, /cp |commit| push /);
+    const late = runWriter(t, { PUSH: 'rejected', MAIN_AFTER: head });
+    assert.equal(late.run.status, 1);
+    assert.match(late.run.stderr, / push /);
+    for (const { run, pushed } of [early, late]) {
+      assert.match(run.stdout, /Cannot read main/);
+      assert.doesNotMatch(run.stdout, /Main moved/);
+      assert.equal(pushed, '');
+    }
+  }
 });
 
 test('a push refused while main stands still is an error', (t) => {
