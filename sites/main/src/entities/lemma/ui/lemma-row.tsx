@@ -15,6 +15,7 @@ import { TopicTile } from "./topic-tile"
 
 interface LemmaRowProps {
   lemma: Omit<LemmaSummary, "paste" | "tags"> & {
+    authorsId?: string
     tags?: string[]
     twins?: LemmaTwin[]
   }
@@ -113,7 +114,14 @@ export function LemmaRow({
         ) : null}
       </div>
       <div className="flex items-center gap-4 max-sm:col-start-2 sm:min-w-22 sm:flex-col sm:items-end sm:justify-between">
-        {authors && !lead ? <Authors count={authors} slug={slug} /> : <span />}
+        {authors && !lead ? (
+          <Authors
+            count={authors}
+            slug={lemma.authorsId ? lemmaSlug(lemma.authorsId) : slug}
+          />
+        ) : (
+          <span />
+        )}
         {action}
       </div>
     </article>

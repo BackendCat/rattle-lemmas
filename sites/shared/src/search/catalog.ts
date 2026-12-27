@@ -22,6 +22,7 @@ export interface CatalogLemma extends LemmaSummary {
   fingerprint: string
 }
 export interface CatalogItem extends LemmaSummary {
+  authorsId: string
   twins: LemmaTwin[]
 }
 
@@ -111,9 +112,14 @@ function countBy<TGroup extends string>(
 // has.
 function together(copies: CatalogLemma[]): CatalogItem {
   const [{ fingerprint: _, ...lemma }, ...others] = copies.toSorted(byUse)
+  const source = others.reduce(
+    (best, other) => (other.authors > best.authors ? other : best),
+    lemma
+  )
   return {
     ...lemma,
-    authors: Math.max(...copies.map(({ authors }) => authors)),
+    authors: source.authors,
+    authorsId: source.id,
     twins: others
       .filter(({ id }) => !isEvidence(id))
       .map(({ id, name, kind }) => ({ id, name, kind })),

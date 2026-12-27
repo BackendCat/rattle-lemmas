@@ -44,6 +44,7 @@ test("a repeated statement is one row: the copy to use, with its twins", () => {
   assert.equal(total, 2)
   assert.equal(items[0].id, "open")
   assert.equal(items[0].authors, 5)
+  assert.equal(items[0].authorsId, "hidden")
   assert.deepEqual(
     items[0].twins.map(({ id }) => id),
     ["hidden"]
