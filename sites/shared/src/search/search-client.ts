@@ -86,6 +86,8 @@ export function runList(filter: CatalogFilter) {
 
 function ask<TAnswer>(request: (id: number) => WorkerRequest) {
   startIndex()
+  if (status.state === IndexState.FAILED)
+    return Promise.reject<TAnswer>(new Error(status.message))
   seq += 1
   const id = seq
   send(request(id))
@@ -124,6 +126,7 @@ function settle(id: number, answer: SearchReply | CatalogPage) {
 
 // Settles every waiting query, so no caller hangs on a dead worker.
 function fail(message: string) {
+  worker?.terminate()
   setStatus({ state: IndexState.FAILED, message })
   for (const { reject } of pending.values()) reject(new Error(message))
   pending.clear()

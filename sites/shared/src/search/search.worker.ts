@@ -40,20 +40,19 @@ self.onmessage = (event: MessageEvent<WorkerRequest>) => {
     case WorkerMessage.INIT: {
       const loaded = load(request.url)
       listed = loaded.then(catalogLemmas)
-      prepared = loaded.then(prepare)
-      listed.catch(ignoreFailure)
-      prepared.catch((error: unknown) => {
-        post({ type: WorkerMessage.FAILED, message: String(error) })
-      })
+      prepared = Promise.all([loaded, listed]).then(([index]) => prepare(index))
+      prepared.catch(reportFailure)
       return
     }
     // The catalog needs only the cards, so it does not wait for the ranking.
     case WorkerMessage.LIST: {
       const { seq, filter } = request
-      listed?.then((lemmas) => {
-        const page = listCatalog(lemmas, filter)
-        post({ type: WorkerMessage.LISTED, seq, page })
-      }, ignoreFailure)
+      listed
+        ?.then((lemmas) => {
+          const page = listCatalog(lemmas, filter)
+          post({ type: WorkerMessage.LISTED, seq, page })
+        }, ignoreFailure)
+        .catch(reportFailure)
       return
     }
     case WorkerMessage.QUERY: {
@@ -64,10 +63,12 @@ self.onmessage = (event: MessageEvent<WorkerRequest>) => {
         post({ type: WorkerMessage.REJECTED, seq, error })
         return
       }
-      prepared?.then((index) => {
-        const found = answerQuery(index, text, mode)
-        post({ type: WorkerMessage.RESULT, seq, found })
-      }, ignoreFailure)
+      prepared
+        ?.then((index) => {
+          const found = answerQuery(index, text, mode)
+          post({ type: WorkerMessage.RESULT, seq, found })
+        }, ignoreFailure)
+        .catch(reportFailure)
     }
   }
 }
@@ -80,6 +81,10 @@ function catalogLemmas({ cards }: LemmaIndex): CatalogLemma[] {
 
 // The failed load is reported once, where it started.
 function ignoreFailure() {}
+
+function reportFailure(error: unknown) {
+  post({ type: WorkerMessage.FAILED, message: String(error) })
+}
 
 async function load(url: string) {
   const response = await fetch(url)
