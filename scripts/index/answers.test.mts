@@ -142,3 +142,14 @@ test('a new tactic cannot take an issued name, even earlier in review order', ()
     assert.deepEqual(renumbered.slice(2), side);
   }
 });
+
+test('the table keeps import restrictions and the order of example arguments', () => {
+  const markdown = readFileSync(join(ROOT, 'data/index/LEMMAS.md'), 'utf8');
+  const rows = markdown.split('\n');
+  const items = cards.flatMap((card) => [card, ...applicationsOf(card)]);
+  const warnings = items.flatMap((item) => (item.notice ? [item.notice] : []));
+  assert.ok(warnings.length > 0);
+  for (const warning of warnings) assert.ok(markdown.includes(warning), warning);
+  const proof = rows.find((row) => row.includes('append_inj hyp5'))!;
+  assert.match(proof, /Parameters: .*hyp4 hyp5/);
+});

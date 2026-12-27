@@ -226,7 +226,7 @@ function markdown(areas: Area[]): string {
     `Rattle revision ${code(UPSTREAM)}.`,
     '',
     'AnTT checks library imports and examples. Rattle publishes other imports through its exports.',
-    'Private lemmas have no public import.',
+    'Private entries have no standalone import here. An excerpt can depend on assumptions in the surrounding proof.',
     'See [Using the library](../../docs/USING.md) for setup.',
     '',
   ];
@@ -244,7 +244,8 @@ function markdown(areas: Area[]): string {
           ? `Evidence for ${code(target)}`
           : stepsOf(item).map(code).join('<br>') || '-';
         const statement = item.statement ? code(item.statement) : 'Link only';
-        const cells = [sourceLink(item), item.kind, route, statement, item.alsoProvedBy];
+        const guidance = item.notice ? [route, code(item.notice)].join('<br>') : route;
+        const cells = [sourceLink(item), item.kind, guidance, statement, item.alsoProvedBy];
         lines.push(`| ${cells.join(' | ')} |`);
       }
     }
@@ -258,7 +259,8 @@ function stepsOf(item: Lemma | Answer): string[] {
   if (!isAnswer(item)) return item.imports ?? [];
 
   const unfolding = item.unfold ? [`unfolding ${item.unfold}`] : [];
-  return [...item.imports, ...unfolding, item.proof];
+  const binders = item.parameters.length ? [`Parameters: ${item.parameters.join(' ')}`] : [];
+  return [...item.imports, ...unfolding, ...binders, item.proof];
 }
 
 function sourceLink(card: Lemma | Answer): string {
