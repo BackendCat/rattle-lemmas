@@ -21,10 +21,10 @@ const TONE: Partial<Record<string, Bead>> = {
 export function drawingOf(id: string): LemmaDrawing | undefined {
   const line = DRAWINGS[id]
   if (!line) return undefined
-  // Logic draws `||` itself, so the columns are read from the end.
-  const parts = /^(.*)\|(.+)\|([^|]+)\|([^|]*)$/u.exec(line)
-  if (!parts) return undefined
-  const [, before, after, relation, example] = parts
+  // A single bar separates columns. A pair is a disjunction on either side.
+  const parts = line.split(/(?<!\|)\|(?!\|)/u)
+  if (parts.length !== 4) return undefined
+  const [before, after, relation, example] = parts
   return { before: beads(before), relation, after: beads(after), example }
 }
 
