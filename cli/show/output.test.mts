@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
+import { Kind } from '../catalog/card.mts';
 import { readIndex } from '../catalog/read-index.mts';
 import { QueryMode } from '../query/query.mts';
 import { createSearch } from '../search/search.mts';
@@ -60,6 +61,6 @@ test('private helpers may depend on premises of an enclosing proof', () => {
   assert.equal(result.id, id);
   assert.match(detail.notice ?? '', /surrounding proof/);
   assert.equal(result.notice, detail.notice);
-  const specific = cards.find((card) => card.kind === 'rattle-private' && card.notice)!;
+  const specific = cards.find((card) => card.kind === Kind.RATTLE_PRIVATE && card.notice)!;
   assert.equal(createShow(cards)(specific.id)!.notice, specific.notice);
 });

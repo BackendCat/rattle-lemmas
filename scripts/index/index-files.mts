@@ -259,7 +259,7 @@ function stepsOf(item: Lemma | Answer): string[] {
   if (!isAnswer(item)) return item.imports ?? [];
 
   const unfolding = item.unfold ? [`unfolding ${item.unfold}`] : [];
-  const binders = item.parameters.length ? [`Parameters: ${item.parameters.join(' ')}`] : [];
+  const binders = item.parameters.length > 0 ? [`Parameters: ${item.parameters.join(' ')}`] : [];
   return [...item.imports, ...unfolding, ...binders, item.proof];
 }
 

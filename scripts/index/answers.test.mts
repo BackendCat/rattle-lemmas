@@ -149,7 +149,9 @@ test('the table keeps import restrictions and the order of example arguments', (
   const items = cards.flatMap((card) => [card, ...applicationsOf(card)]);
   const warnings = items.flatMap((item) => (item.notice ? [item.notice] : []));
   assert.ok(warnings.length > 0);
-  for (const warning of warnings) assert.ok(markdown.includes(warning), warning);
+  for (const warning of warnings) {
+    assert.ok(markdown.includes(warning), warning);
+  }
   const proof = rows.find((row) => row.includes('append_inj hyp5'))!;
   assert.match(proof, /Parameters: .*hyp4 hyp5/);
 });
