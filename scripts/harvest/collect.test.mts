@@ -249,6 +249,21 @@ test('a harvest logs the summary outcomes for a promotion of a frozen new family
   }
 });
 
+test('a seed needs its own directory and cannot be mixed with discovery', (t) => {
+  const cwd = fixture(t);
+  mockFetch(cwd, `console.log("fetch", url); return ${emptySearch};`);
+  for (const args of [
+    ['--seed', ''],
+    ['--seed', cwd, '--retry', 'a/b'],
+    ['--seed', cwd, '--seed', cwd],
+  ]) {
+    const refused = collect(cwd, args);
+    assert.notEqual(refused.status, 0);
+    assert.match(refused.stderr, /--seed requires one directory and no other mode/);
+    assert.doesNotMatch(refused.stdout, /fetch/);
+  }
+});
+
 test('a truncated reviewed baseline key stops a harvest before discovery', (t) => {
   const cwd = fixture(t);
   const path = join(cwd, 'data/harvest/baseline.json');

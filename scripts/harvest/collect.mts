@@ -163,7 +163,8 @@ async function main() {
 }
 
 function readRun(): Run {
-  const { values: flags } = parseArgs({
+  const { values: flags, tokens } = parseArgs({
+    tokens: true,
     options: {
       'review-update': { type: 'string' },
       'review-retire': { type: 'string' },
@@ -193,7 +194,11 @@ function readRun(): Run {
   if (update !== undefined) {
     return { mode: Mode.UPDATE, fingerprint: update };
   }
-  if (seed) {
+  if (seed !== undefined) {
+    const options = tokens.filter((token) => token.kind === 'option');
+    if (seed.trim() === '' || options.length !== 1) {
+      throw new Error('--seed requires one directory and no other mode');
+    }
     return { mode: Mode.SEED, directory: seed };
   }
   const discardInvalidCheckpoint = flags['discard-invalid-checkpoint'] ?? false;
