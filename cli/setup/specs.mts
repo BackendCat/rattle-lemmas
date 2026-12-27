@@ -27,9 +27,11 @@ type NamedProject = Project & { name: string };
 
 /** Writes a project with the specs of all crates to `specs`. */
 export function prepareSpecs(specs: string, checkout: string): NamedProject {
-  const crates = readdirSync(join(checkout, 'rattle/library')).filter(
-    (name) => name !== 'third_party',
-  );
+  const crates = readdirSync(join(checkout, 'rattle/library'), { withFileTypes: true })
+    .filter(
+      (entry) => entry.name !== 'third_party' && (entry.isDirectory() || entry.isSymbolicLink()),
+    )
+    .map((entry) => entry.name);
   const project = mountSpecs(specs, crates, checkout);
 
   verifySeekFrom(checkout);
