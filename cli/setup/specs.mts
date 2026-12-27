@@ -4,7 +4,7 @@
  * @module
  */
 
-import { cpSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { CHECKOUT, readJson } from '../paths.mts';
 import { GENERATED_EXTENSIONS, type Mounts, PROJECT_FILE, type Project } from './project.mts';
@@ -27,9 +27,13 @@ type NamedProject = Project & { name: string };
 
 /** Writes a project with the specs of all crates to `specs`. */
 export function prepareSpecs(specs: string, checkout: string): NamedProject {
-  const crates = readdirSync(join(checkout, 'rattle/library'), { withFileTypes: true })
+  const library = join(checkout, 'rattle/library');
+  const crates = readdirSync(library, { withFileTypes: true })
     .filter(
-      (entry) => entry.name !== 'third_party' && (entry.isDirectory() || entry.isSymbolicLink()),
+      (entry) =>
+        entry.name !== 'third_party' &&
+        (entry.isDirectory() || entry.isSymbolicLink()) &&
+        statSync(join(library, entry.name, 'specs'), { throwIfNoEntry: false })?.isDirectory(),
     )
     .map((entry) => entry.name);
   const project = mountSpecs(specs, crates, checkout);

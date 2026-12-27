@@ -48,6 +48,7 @@ test('an ordinary file next to the crates does not become a specs module', (t) =
     'pub enum SeekFrom {\nStart(u64), End(i64), Current(i64),\n}',
   );
   writeFileSync(join(library, 'README.md'), '');
+  mkdirSync(join(library, 'unrelated'));
   for (const name of ['generated', 'checker', 'floats', 'linux/descriptors', 'reordering']) {
     const path = join(dir, 'rattle/logic', name);
     mkdirSync(path, { recursive: true });
