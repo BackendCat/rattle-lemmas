@@ -95,6 +95,7 @@ export function SearchPanel({
   }
 
   function handleModeChange(next: QueryMode) {
+    openWhenCurrent.current = false
     onChange(text, next)
     document.getElementById(SEARCH_INPUT_ID)?.focus()
   }

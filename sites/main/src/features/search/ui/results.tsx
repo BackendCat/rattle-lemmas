@@ -52,7 +52,11 @@ export function Results({
   onSelect,
   onTryUses,
 }: ResultsProps) {
-  if (!outcome)
+  if (
+    !outcome ||
+    (stale &&
+      ("error" in outcome.reply || !outcome.reply.found.answer.results.length))
+  )
     return (
       <p
         data-testid={TEST_ID.SEARCH_STATE}
@@ -98,12 +102,14 @@ export function Results({
       className="min-w-0"
     >
       <ResultsSummary answer={answer} stale={stale} />
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div
+        inert={stale}
+        className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]"
+      >
         {count ? (
           <div className="min-w-0">
             <ol
               aria-label="Results"
-              inert={stale}
               className={stale ? "opacity-50" : undefined}
             >
               <MatchedWords value={new Set(words)}>
