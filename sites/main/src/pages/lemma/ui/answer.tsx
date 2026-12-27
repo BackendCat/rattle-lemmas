@@ -125,6 +125,9 @@ function ReadyLemma({ ready, paste }: ReadyLemmaProps) {
         label={isTactic ? "complete example" : "import line"}
         text={paste}
       />
+      {ready.moduleParameters ? (
+        <ModuleParametersNote parameters={ready.moduleParameters} />
+      ) : null}
     </div>
   )
 }

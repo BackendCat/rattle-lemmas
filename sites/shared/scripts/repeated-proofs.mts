@@ -56,11 +56,8 @@ function topLemmas(cards: IndexCard[], readyFor: Replacements) {
       const summary = summarize(card)
       return {
         ...summary,
-        ...("moduleParameters" in card &&
-          typeof card.moduleParameters === "string" && {
-            moduleParameters: card.moduleParameters,
-          }),
         ...(replacement && {
+          moduleParameters: replacement.moduleParameters,
           instead: replacement.id,
           paste: summarize(replacement).paste,
         }),

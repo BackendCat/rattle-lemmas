@@ -4,7 +4,7 @@ import type { Manifest } from "@site/shared/lemma"
 import type { CatalogItem, CatalogPage } from "@site/shared/search"
 import { Link } from "@tanstack/react-router"
 
-import { KIND_COPY, LemmaRow } from "@/entities/lemma"
+import { KIND_COPY, LemmaRow, ModuleParametersNote } from "@/entities/lemma"
 import { IndexLoading } from "@/features/search"
 import { BeadLoader } from "@/shared/ui/brand/bead-loader"
 import { CopyButton } from "@/shared/ui/copy-field"
@@ -56,7 +56,16 @@ export function CatalogRows({ list, manifest }: CatalogRowsProps) {
     <ul className="flex below-sticky flex-col gap-2.5">
       {list.items.map((item) => (
         <li key={item.id} data-testid={TEST_ID.CATALOG_ROW}>
-          <LemmaRow lemma={item} action={<PasteButton item={item} />} />
+          <LemmaRow lemma={item} action={<PasteButton item={item} />}>
+            {item.notice || (item.paste && item.moduleParameters) ? (
+              <>
+                {item.notice ? <p>{item.notice}</p> : null}
+                {item.paste && item.moduleParameters ? (
+                  <ModuleParametersNote parameters={item.moduleParameters} brief />
+                ) : null}
+              </>
+            ) : null}
+          </LemmaRow>
         </li>
       ))}
     </ul>

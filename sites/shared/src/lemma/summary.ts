@@ -19,6 +19,8 @@ export function summarize(card: IndexCard): LemmaSummary {
     statement,
     authors: authorsOf(sources),
     tags: definitionTags(names),
+    ...(card.moduleParameters && { moduleParameters: card.moduleParameters }),
+    ...(card.notice && { notice: card.notice }),
     paste:
       card.kind === LemmaKind.TACTIC
         ? exampleFile(card)

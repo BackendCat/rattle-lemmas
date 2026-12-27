@@ -35,6 +35,8 @@ export interface LemmaSummary {
   tags: string[]
   // An import line or a complete example.
   paste: string | null
+  moduleParameters?: string
+  notice?: string
 }
 
 // Another lemma with exactly the same statement.
@@ -56,7 +58,6 @@ export interface ModuleList {
 export const MIN_TOP_AUTHORS = 5
 
 export interface TopLemma extends LemmaSummary {
-  moduleParameters?: string
   // The lemma that `paste` belongs to, when this one cannot be imported.
   instead?: string
 }

@@ -1,6 +1,8 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 
+import { readIndex } from "../../../../cli/catalog/read-index.mts"
+import { summarize } from "../lemma/summary.ts"
 import { Topic } from "../lemma/topic.ts"
 import { LemmaKind } from "../lemma/types.ts"
 import { CatalogSort, listCatalog } from "./catalog.ts"
@@ -58,4 +60,17 @@ test("a facet counts what a click on it will show", () => {
     const { total } = listCatalog(ONE_FACT_TWICE, { ...FILTER, kind })
     assert.equal(list.kinds[kind], total)
   }
+})
+
+test("a catalog import keeps the required module parameters", () => {
+  const card = readIndex("Adapter").find(
+    ({ id }) => id === "solver_examples.Adapter.char_zero"
+  )!
+  const { items } = listCatalog(
+    [{ ...summarize(card), fingerprint: card.fingerprint }],
+    FILTER
+  )
+  assert.ok(items[0].paste)
+  assert.ok(card.moduleParameters)
+  assert.equal(items[0].moduleParameters, card.moduleParameters)
 })
