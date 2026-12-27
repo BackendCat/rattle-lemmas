@@ -9,10 +9,12 @@ import type { BrowserContextOptions, Page } from "playwright"
 
 import { readIndex } from "../../../cli/catalog/read-index.mts"
 import { createSearch, installedPlanner } from "../../../cli/search/search.mts"
+import { createShow } from "../../../cli/show/show.mts"
 import { TEST_ID } from "../src/config/test-id.ts"
 import { lemmaSlug } from "../src/lemma/slug.ts"
 import { isListed } from "../src/lemma/summary.ts"
-import type { LemmaSummary, Manifest } from "../src/lemma/types.ts"
+import type { LemmaSummary, Manifest, ProjectList } from "../src/lemma/types.ts"
+import { allProjects, copiesMatch } from "./page-checks.mts"
 import { DATA, REPOSITORY } from "./paths.mts"
 
 const SITE = process.env.SITE ?? "http://localhost:4793"
@@ -264,8 +266,9 @@ async function parity() {
 // Everything the page offers for a project is something `show` prints.
 async function copies() {
   const page = await open()
+  const show = createShow(cards)
   const offered =
-    /^Copy: (import line|complete example|setup commands|project settings|complete file)/
+    /^(Copy|Copied|Select and copy): (import line|complete example|setup commands|project settings|complete file)/
   for (const [name, slug, id] of slugs) {
     const printed = execFileSync(
       join(REPOSITORY, "node_modules/.bin/tsx"),
@@ -274,16 +277,17 @@ async function copies() {
     )
     await visit(page, lemmaPath(slug), TITLE)
     const buttons = await page.getByRole("button", { name: offered }).all()
-    const wrong: string[] = []
+    const rows: [string, string][] = []
     for (const button of buttons) {
-      const label = await button.getAttribute("aria-label")
+      const label = (await button.getAttribute("title")) ?? ""
+      await page.evaluate(() => navigator.clipboard.writeText(""))
       await button.click()
       const text = await page.evaluate(() => navigator.clipboard.readText())
-      if (!text || !printed.includes(text)) wrong.push(label ?? "")
+      rows.push([label.replace(/^Copy /, ""), text])
     }
-    const missing = !buttons.length && printed.includes("Merge into")
     checks[`copies what show prints, ${name}, ${buttons.length} buttons`] =
-      (!wrong.length && !missing) || wrong.join(", ") || "no buttons"
+      (rows.length > 0 || !printed.includes("Merge into")) &&
+      copiesMatch(show(id)!, printed, rows)
   }
   await page.context().close()
 }
@@ -424,7 +428,7 @@ async function goneProjects() {
   await page.context().close()
 }
 
-// A lemma nobody can import leads to another one of the same fact.
+// A shared proof is a lead. The linked statement can differ.
 async function readyLemmas() {
   const ready = JSON.parse(
     readFileSync(join(DATA, "data/ready.json"), "utf8")
@@ -433,10 +437,13 @@ async function readyLemmas() {
   for (const [id, { id: use, paste }] of Object.entries(ready)) {
     await visit(page, lemmaPath(lemmaSlug(id)), TITLE)
     const links = page.locator(`main a[href="/lemma/${lemmaSlug(use)}/"]`)
-    const [firstLine] = paste?.split("\n") ?? []
+    const examples = await page.$$eval("main code", (blocks) =>
+      blocks.map((block) => block.textContent)
+    )
     checks[`${id} names ${use}`] =
       (await links.count()) === 1 &&
-      ((await page.textContent("main")) ?? "").includes(firstLine)
+      Boolean(paste && examples.includes(paste)) &&
+      ((await page.textContent("main")) ?? "").includes("a related")
   }
   await page.context().close()
 }
@@ -494,9 +501,19 @@ async function withoutJavaScript() {
     text.includes("from rattle_lemmas.Slice use drop_take_swap") &&
     text.includes("take b (drop a xs)")
   await page.goto(`${SITE}/projects/`)
-  checks["every project is listed without JavaScript"] =
+  const { projects } = JSON.parse(
+    readFileSync(join(DATA, "data/projects.json"), "utf8")
+  ) as ProjectList
+  const links = await page.locator("tbody a[data-row-link]:visible").evaluateAll(
+    (rows) => rows.map((link) => link.getAttribute("href") ?? "")
+  )
+  checks["all project links are visible without JavaScript"] =
     (await page.locator("tbody tr a:visible").count()) ===
     (await page.locator("tbody tr a").count())
+  checks["every project is listed without JavaScript"] = allProjects(
+    projects.map(({ repo }) => repo),
+    links
+  )
   await context.close()
 }
 
