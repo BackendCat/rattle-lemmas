@@ -6,8 +6,10 @@ import assert from "node:assert/strict"
 import { readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 
-import type { GithubFacts, GithubSnapshot } from "../src/lemma/github.ts"
+import type { GithubSnapshot } from "../src/lemma/github.ts"
 import type { ProjectList } from "../src/lemma/types.ts"
+import { factsOf } from "./github-reply.mts"
+import type { Repository } from "./github-reply.mts"
 import { DATA, GITHUB_SNAPSHOT } from "./paths.mts"
 
 const ENDPOINT = "https://api.github.com/graphql"
@@ -18,12 +20,6 @@ const REPOSITORY_NAME = /^[\w.-]+\/[\w.-]+$/
 interface Reply {
   data?: Record<string, Repository | null>
   errors?: { type?: string; message: string }[]
-}
-interface Repository {
-  stargazerCount: number
-  // Null for a repository without a commit.
-  pushedAt: string | null
-  description: string | null
 }
 
 const token = process.env.GITHUB_TOKEN
@@ -85,14 +81,4 @@ function queryFor(batch: string[]) {
 
 function alias(index: number) {
   return `r${index}`
-}
-
-// The answer comes from outside, so its shape is checked before it is written.
-function factsOf(repository: Repository | null): GithubFacts | null {
-  if (!repository?.pushedAt) return null
-  const { stargazerCount: stars, pushedAt, description } = repository
-  assert.ok(Number.isInteger(stars), "GitHub sent stars that are no number")
-  assert.ok(!Number.isNaN(Date.parse(pushedAt)), "GitHub sent no push time")
-  assert.ok(description === null || typeof description === "string")
-  return { stars, pushedAt, description: description?.trim() || null }
 }
