@@ -23,13 +23,17 @@ test("a card without sources fails startup even if ranking can use it", async (t
     postMessage: first.resolve,
     onmessage: (_event: { data: unknown }) => {},
   }
+  // The module loader also looks up built-in constructors on self.
+  Object.setPrototypeOf(worker, globalThis)
   Object.defineProperty(globalThis, "self", { configurable: true, value: worker })
   t.after(() => {
     Reflect.deleteProperty(globalThis, "self")
   })
   await import("./search.worker.ts")
   worker.onmessage({ data: { type: WorkerMessage.INIT, url: "/index" } })
-  assert.equal((await first.promise).type, WorkerMessage.FAILED)
+  const response = await first.promise
+  assert.equal(response.type, WorkerMessage.FAILED)
+  assert.match(response.message, /filter/)
 })
 
 test("a failed worker rejects requests until a retry", async (t) => {
