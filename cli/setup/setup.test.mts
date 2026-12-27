@@ -3,25 +3,35 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { tempDir } from '../testing.mts';
-import { PROJECT_FILE } from './project.mts';
+import { GENERATED_PATH, NATIVE_PATH, PROJECT_FILE, STD_PATH } from './project.mts';
 import { isProject, prepareGenerated } from './setup.mts';
 import { prepareSpecs } from './specs.mts';
 
-test('generated projects sharing one installation keep their own core types', (t) => {
+test('generated projects sharing one installation keep their own core and checkout', (t) => {
   const cache = tempDir(t, 'generated-');
   const first = join(cache, 'one');
   const second = join(cache, 'two');
-  const one = prepareGenerated(first, cache);
-  const two = prepareGenerated(second, cache);
+  const checkout = join(cache, 'rattle');
+  const other = join(cache, 'other');
+  const one = prepareGenerated(first, cache, checkout);
+  const two = prepareGenerated(second, cache, checkout);
+  const three = prepareGenerated(first, cache, other);
   assert.notEqual(one, two);
-  for (const [directory, core] of [
-    [one, first],
-    [two, second],
+  assert.notEqual(one, three);
+  for (const [directory, core, root] of [
+    [one, first, checkout],
+    [two, second, checkout],
+    [three, first, other],
   ]) {
     const text = readFileSync(join(cache, directory, PROJECT_FILE), 'utf8');
-    assert.equal(JSON.parse(text).mounts['Rattle.core.specs'], core);
+    assert.deepEqual(JSON.parse(text).mounts, {
+      std: join(root, STD_PATH),
+      native: join(root, NATIVE_PATH),
+      'Rattle.core.specs': core,
+      RattleGenerated: join(root, GENERATED_PATH),
+    });
   }
-  assert.equal(prepareGenerated(first, cache), one);
+  assert.equal(prepareGenerated(first, cache, checkout), one);
 });
 
 test('setup refuses an incomplete project file', (t) => {

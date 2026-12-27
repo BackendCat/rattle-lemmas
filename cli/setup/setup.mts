@@ -58,7 +58,9 @@ export function setup(path: string, generated?: string): string | undefined {
   const checkout = realpathSync(path);
   linkCheckout(checkout);
   prepareSpecs(join(CACHE, 'specs'), checkout);
-  const directory = generated ? prepareGenerated(realpathSync(generated), CACHE) : undefined;
+  const directory = generated
+    ? prepareGenerated(realpathSync(generated), CACHE, checkout)
+    : undefined;
 
   console.log(`Rattle ${UPSTREAM}. Merge into antt-project.json`);
   console.log(JSON.stringify(projectSettings(path, generated, directory), null, 2));
@@ -105,9 +107,9 @@ function projectSettings(checkout: string, generated?: string, directory?: strin
  * Writes a second copy of the library for generated projects. Their lemmas have to use the very
  * same `Ordering` type as the core specs of the project, not the one vendored here.
  */
-export function prepareGenerated(coreSpecs: string, cache: string): string {
-  // Several projects can share one installed package in a workspace.
-  const name = `generated-${hash('sha256', coreSpecs)}`;
+export function prepareGenerated(coreSpecs: string, cache: string, checkout: string): string {
+  // Projects sharing a package can have different checkouts behind .cache/upstream.
+  const name = `generated-${hash('sha256', JSON.stringify([coreSpecs, checkout]))}`;
   const directory = join(cache, name);
   const target = join(directory, 'src');
   mkdirSync(target, { recursive: true });
@@ -121,10 +123,10 @@ export function prepareGenerated(coreSpecs: string, cache: string): string {
   const project = {
     name: 'rattle_lemmas',
     mounts: {
-      std: `../upstream/${STD_PATH}`,
-      native: `../upstream/${NATIVE_PATH}`,
+      std: join(checkout, STD_PATH),
+      native: join(checkout, NATIVE_PATH),
       'Rattle.core.specs': coreSpecs,
-      RattleGenerated: `../upstream/${GENERATED_PATH}`,
+      RattleGenerated: join(checkout, GENERATED_PATH),
     },
     'native-extensions': GENERATED_EXTENSIONS,
   };
