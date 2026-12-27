@@ -46,13 +46,26 @@ function isHarvested(card: Lemma): boolean {
 
 /** The same with retired proofs, which audits and the harvest still need. */
 export function readAllCards(area?: string): Lemma[] {
-  const counts = readJson<Record<string, number>>(join(DIRECTORY, 'areas.json'));
+  const counts = readAreaCounts(join(DIRECTORY, 'areas.json'));
   if (area !== undefined && !Object.hasOwn(counts, area)) {
     throw new Error(`Unknown lemma area: ${area}`);
   }
   const areas = area === undefined ? Object.keys(counts) : [area];
   const ids = new Set<string>();
   return areas.flatMap((name) => readArea(name, counts[name], ids)).sort(inScanOrder);
+}
+
+export function readAreaCounts(path: string): Record<string, number> {
+  const counts = readJson<Record<string, number>>(path);
+  if (
+    !isObject(counts) ||
+    Array.isArray(counts) ||
+    Object.keys(counts).length === 0 ||
+    Object.values(counts).some((count) => !Number.isSafeInteger(count) || count <= 0)
+  ) {
+    throw new Error('Cannot read data/index/areas.json. Reinstall rattle-lemmas.');
+  }
+  return counts;
 }
 
 /** Reads one file and adds its ids to `ids`, which are unique across areas. */
