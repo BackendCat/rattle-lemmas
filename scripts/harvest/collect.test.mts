@@ -5,8 +5,10 @@ import {
   existsSync,
   mkdirSync,
   readdirSync,
+  rmdirSync,
   readFileSync,
   statSync,
+  unlinkSync,
   symlinkSync,
   writeFileSync,
 } from 'node:fs';
@@ -628,6 +630,14 @@ esac
   const { seen } = readJson<State>(join(cwd, '.cache/harvest.json'));
   assert.equal(seen[repo].candidates.length, 1);
   assert.equal(readJson<Retirement[]>(retirements).length, 1);
+
+  // A failed evidence write must leave the family eligible for a retry.
+  const evidence = join(cwd, '.cache/harvest-review.json');
+  if (existsSync(evidence)) unlinkSync(evidence);
+  mkdirSync(evidence);
+  assert.notEqual(collect(cwd, [], env).status, 0);
+  assert.equal(readJson<Retirement[]>(retirements).length, 1);
+  rmdirSync(evidence);
 
   expectOk(collect(cwd, [], env));
   assert.equal(readFileSync(join(cwd, 'clone-env'), 'utf8'), 'lower upper local internal \n');

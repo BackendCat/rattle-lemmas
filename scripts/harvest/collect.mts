@@ -571,10 +571,6 @@ function writeMissingAnswers({ state, reviewed }: Inputs) {
 }
 
 function writeProposal(proposal: Proposal, { queue, savedWitnesses }: Inputs) {
-  if (proposal.revived.length > 0) {
-    replaceJson(RETIREMENTS_PATH, proposal.retirements, 2);
-    console.log('Revived families for review:', proposal.revived.join(', '));
-  }
   if (proposal.rows.length > queue.length) {
     writeRecords(QUEUE_PATH, proposal.rows.slice(queue.length), { keep: queue.length });
   }
@@ -582,6 +578,10 @@ function writeProposal(proposal: Proposal, { queue, savedWitnesses }: Inputs) {
     writeWitnesses(proposal.witnesses);
   }
   replaceJson(EVIDENCE_PATH, proposal.evidence, 2);
+  if (proposal.revived.length > 0) {
+    replaceJson(RETIREMENTS_PATH, proposal.retirements, 2);
+    console.log('Revived families for review:', proposal.revived.join(', '));
+  }
 }
 
 function printSkipped(scans: Scan[]) {
