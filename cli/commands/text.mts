@@ -45,6 +45,8 @@ export function guideText(guide: Guide): string {
 
   if (guide.instead && isTacticId(guide.instead.id)) {
     lines.push(`  Example: ${followUp(Command.SHOW, '--', guide.instead.id)}`);
+    const { imports } = guide.instead;
+    if (imports.length) lines.push('  The example uses these imports.', ...imports);
     return lines.join('\n');
   }
 

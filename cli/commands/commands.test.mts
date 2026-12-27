@@ -127,5 +127,8 @@ test('a private proof points to the complete tactic example', () => {
   assert.equal(status, ExitCode.FOUND);
   assert.ok(stdout.includes(followUp(Command.SHOW, '--', 'tactic.order')));
   assert.doesNotMatch(stdout, /Save as src\/Lib.antt/);
+  const guide = JSON.parse(cli(Command.SHOW, '--json', id).stdout);
+  assert.ok(guide.instead.imports.length);
+  for (const line of guide.instead.imports) assert.ok(stdout.includes(line));
   assert.match(cli(Command.SHOW, 'tactic.order').stdout, /Save as src\/Lib.antt/);
 });
