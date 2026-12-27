@@ -22,6 +22,12 @@ export function Answer({ lemma, ready }: AnswerProps) {
   const imports = importsOf(lemma)
   if (kind === LemmaKind.TACTIC)
     return <AnttField loud label="complete example" text={examples[0]} />
+  if (instead && !imports.length)
+    return (
+      <p>
+        Open <LemmaLink id={instead.id} /> for the complete example and setup.
+      </p>
+    )
   if (!imports.length) return <NoImport lemma={lemma} ready={ready} />
 
   return (

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import test from "node:test"
-import { Topic } from "@site/shared/lemma"
+import { Topic, filesOf, pasteOf } from "@site/shared/lemma"
 import { IndexState, QueryMode } from "@site/shared/search"
 import {
   RouterProvider,
@@ -17,6 +17,7 @@ import { readIndex } from "../../../cli/catalog/read-index.mts"
 import { installedShow } from "../../../cli/show/show.mts"
 import { ResultRow } from "./features/search/ui/result-row"
 import { Results } from "./features/search/ui/results"
+import { LemmaPage } from "./pages/lemma/ui/lemma-page"
 import { Answer } from "./pages/lemma/ui/answer"
 
 const cards = readIndex()
@@ -97,4 +98,22 @@ test("a shared proof can point to the reverse equality", async () => {
   assert.match(html, /setup/i)
   assert.ok(html.includes(ready.id))
   assert.doesNotMatch(html, /Import this one instead/)
+})
+
+test("a tactic replacement needs the example, not its dependencies", async () => {
+  const id = "Rattle.core.crate.proofs.Numbers.Elementary.Nearest.Powers.order"
+  const lemma = show(id)!
+  assert.equal(lemma.instead?.id, "tactic.order")
+  assert.ok(lemma.instead.imports.length)
+  assert.ok(show(lemma.instead.id)!.examples[0])
+  assert.deepEqual(filesOf(lemma), [])
+  assert.equal(pasteOf(lemma), undefined)
+  const page = createElement(LemmaPage, { lemma, gone: new Set<string>() })
+  for (const html of [await render(page), await row(id)]) {
+    assert.match(html, /href="\/lemma\/tactic\.order/)
+    assert.match(html, /complete example/)
+    assert.doesNotMatch(html, /Import this one instead|Try the complete file/)
+  }
+  const direct = show("native.List.length-reverse")!
+  assert.deepEqual(filesOf(direct), [direct.imports.join("\n")])
 })

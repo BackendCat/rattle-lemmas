@@ -1,3 +1,4 @@
+import { isTacticId } from "../package.ts"
 import type { Lemma, SearchResult } from "./types.ts"
 
 export const CHECK_COMMAND = "antt check src"
@@ -15,6 +16,8 @@ export function filesOf(lemma: Lemma) {
 }
 
 export function importsOf({ instead, imports }: Lemma | SearchResult) {
+  // A tactic's imports alone supply only its dependencies.
+  if (instead && isTacticId(instead.id)) return []
   return instead?.imports ?? imports
 }
 

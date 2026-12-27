@@ -24,7 +24,7 @@ interface SetupStepsProps {
 export function SetupSteps({ lemma }: SetupStepsProps) {
   const { steps, project, requires } = lemma
   const files = filesOf(lemma)
-  if (!steps.length) return null
+  if (!steps.length || !files.length) return null
 
   return (
     <Panel

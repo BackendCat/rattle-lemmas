@@ -62,6 +62,20 @@ type PasteProps = Pick<ResultRowProps, "result" | "explainParameters">
 function Paste({ result, explainParameters }: PasteProps) {
   const { id, kind, renamedFrom, instead, moduleParameters } = result
   const paste = pasteOf(result)
+  if (!paste && instead)
+    return (
+      <p>
+        Open{" "}
+        <Link
+          to="/lemma/$slug/"
+          params={{ slug: lemmaSlug(instead.id) }}
+          className="font-mono text-[14.5px] prose-link"
+        >
+          {instead.id}
+        </Link>{" "}
+        for the complete example and setup.
+      </p>
+    )
   if (!paste)
     return result.notice ? null : (
       <p className="text-muted-foreground">{KIND_COPY[kind].next}</p>
