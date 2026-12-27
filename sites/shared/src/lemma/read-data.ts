@@ -48,7 +48,7 @@ export async function readLemma(slug: string) {
   return Object.hasOwn(redirects, slug) ? read(redirects[slug]) : undefined
 }
 
-// For a lemma without an import: another one that has the same fact ready.
+// For a lemma without an import, suggest a related lemma with an example or import.
 export async function readReadyLemma(lemma: Lemma) {
   if (pasteOf(lemma)) return undefined
   const ready =

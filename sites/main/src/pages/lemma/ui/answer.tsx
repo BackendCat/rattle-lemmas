@@ -104,15 +104,16 @@ interface ReadyLemmaProps {
   paste: string
 }
 
-// The same fact under another name, so nobody has to prove it again.
+// A shared source can link different premises or the reverse equality.
 function ReadyLemma({ ready, paste }: ReadyLemmaProps) {
   const isTactic = ready.kind === LemmaKind.TACTIC
   return (
     <div className="flex flex-col gap-3">
       <div className="text-soft-foreground">
         <p>
-          {isTactic ? "Paste this proof instead:" : "Import this one instead:"}{" "}
-          <LemmaLink id={ready.id} />
+          See <LemmaLink id={ready.id} /> for a related{" "}
+          {isTactic ? "proof" : "lemma"} and its setup. Check the premises and
+          the direction of the conclusion.
         </p>
         {ready.statement ? (
           <code className="mt-2 block text-[14.5px] text-foreground">

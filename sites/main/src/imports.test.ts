@@ -12,13 +12,15 @@ import { createElement } from "react"
 import type { ReactElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 
+import { repeatedProofs } from "../../shared/scripts/repeated-proofs.mts"
 import { readIndex } from "../../../cli/catalog/read-index.mts"
 import { installedShow } from "../../../cli/show/show.mts"
 import { ResultRow } from "./features/search/ui/result-row"
 import { Results } from "./features/search/ui/results"
 import { Answer } from "./pages/lemma/ui/answer"
 
-const show = installedShow(readIndex())
+const cards = readIndex()
+const show = installedShow(cards)
 
 async function render(element: ReactElement) {
   const router = createRouter({
@@ -84,4 +86,15 @@ test("a previous miss cannot submit the wrong text while searching", async () =>
     )
   assert.match(await view(false), /goal=older-query/)
   assert.doesNotMatch(await view(true), /older-query/)
+})
+
+test("a shared proof can point to the reverse equality", async () => {
+  const lemma = show("family.190")!
+  const ready = repeatedProofs(cards).ready[lemma.id]
+  assert.equal(ready.id, "rattle_lemmas.List.take-append-drop-take")
+  const html = await render(createElement(Answer, { lemma, ready }))
+  assert.match(html, /related lemma/i)
+  assert.match(html, /setup/i)
+  assert.ok(html.includes(ready.id))
+  assert.doesNotMatch(html, /Import this one instead/)
 })

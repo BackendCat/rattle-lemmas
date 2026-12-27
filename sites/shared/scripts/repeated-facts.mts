@@ -31,8 +31,7 @@ export function repeatedFacts(
   }
 }
 
-// For each lemma that people proved and nobody can import: another lemma of the
-// same fact that is ready to use.
+// A lead from the same group. Shared sources can prove related statements.
 export function readyLemmas(
   records: IndexCard[],
   replacementOf: ReplacementOf
