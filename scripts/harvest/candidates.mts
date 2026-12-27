@@ -15,6 +15,7 @@ import {
   type Source,
 } from '../../cli/catalog/card.mts';
 import { sha256, signature } from '../../cli/catalog/fingerprint.mts';
+import { scanSource } from '../shared/comments.mts';
 import { clean, definitions, type Head, readHeads } from '../shared/declarations.mts';
 import { repoKey } from './github.mts';
 import { fileLicence, isPermissive } from './licence.mts';
@@ -67,9 +68,6 @@ export interface ParsedFile {
   /** The body with every comment blanked out, so that positions stay the same. */
   source: string;
 }
-
-const OPENERS = '({[⦃'; // The last one is U+2983
-const CLOSERS = ')}]⦄'; // The last one is U+2984
 
 const shared = /^(?:Prim|std|native|RattleGenerated\.Prelude|Rattle\.core)\./;
 const builtins = new Set([
@@ -256,46 +254,6 @@ export function parseFile(input: Buffer): ParsedFile | SkipReason {
   }
   if (body.includes('\0')) return SkipReason.BINARY;
 
-  const tokens = /b?'(?:[^'\\\n]|\\.)'|"(?:[^"\\\n]|\\.)*"|--[^\n]*|\{-|-\}|[(){}[\]⦃⦄]/gu;
-  const expectedClosers: string[] = [];
-  let source = '';
-  let copied = 0;
-  for (let match = tokens.exec(body); match; match = tokens.exec(body)) {
-    const token = match[0];
-    if (token === '{-' || token.startsWith('--')) {
-      const end = token === '{-' ? blockCommentEnd(body, tokens.lastIndex) : tokens.lastIndex;
-      if (end === undefined) return SkipReason.UNBALANCED;
-
-      const comment = body.slice(match.index, end);
-      source += body.slice(copied, match.index) + comment.replace(/[^\n]/g, ' ');
-      copied = end;
-      tokens.lastIndex = end;
-      continue;
-    }
-
-    const opener = OPENERS.indexOf(token);
-    if (opener >= 0) {
-      expectedClosers.push(CLOSERS[opener]);
-    } else if (CLOSERS.includes(token) && expectedClosers.pop() !== token) {
-      return SkipReason.UNBALANCED;
-    }
-  }
-  if (expectedClosers.length > 0) return SkipReason.UNBALANCED;
-
-  source += body.slice(copied);
-  return { body, source };
-}
-
-/** Block comments nest. */
-function blockCommentEnd(body: string, start: number): number | undefined {
-  const delimiters = /\{-|-\}/g;
-  delimiters.lastIndex = start;
-  let depth = 1;
-  while (depth > 0) {
-    const delimiter = delimiters.exec(body);
-    if (!delimiter) return undefined;
-    depth += delimiter[0] === '{-' ? 1 : -1;
-  }
-
-  return delimiters.lastIndex;
+  const source = scanSource(body, 'harvest');
+  return source === undefined ? SkipReason.UNBALANCED : { body, source };
 }

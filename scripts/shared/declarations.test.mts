@@ -28,6 +28,13 @@ test('extracts multiline signatures and private helpers with source lines', () =
   assert.equal(heads[0].statement, '{A : Type 0} → (x : A) → x ≡ x');
 });
 
+test('a literal keeps its dashes and a line comment cannot start a block', () => {
+  const text = ['value = "-- {- -}" -- {-', 'pub fact : True', 'fact = refl', '-- -}'];
+  const source = stripComments(text.join('\n'));
+  assert.equal(source.split('\n')[0].trimEnd(), 'value = "-- {- -}"');
+  assert.deepEqual(readHeads(source).map((head) => head.line), [2]);
+});
+
 test('section-local references receive explicit arguments in consumer scope', () => {
   const heads = readHeads(
     [

@@ -24,6 +24,8 @@ test('a printed type must preserve universe polymorphism and conclusion', () => 
 test('a comment cannot supply an import', () => {
   const { guide, resolution } = lemma('std.List.reverse-reverse');
   const comment = `-- ${guide.imports[0]}`;
+  const importFile = `{- outer {- inner -}\n${guide.imports[0]}\n-}`;
+  assert.throws(() => snippets(resolution, { ...guide, importFile }), /reverse-reverse/);
 
   for (const change of [{ imports: [comment] }, { importFile: comment }]) {
     assert.throws(() => snippets(resolution, { ...guide, ...change }), /reverse-reverse/);

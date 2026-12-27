@@ -5,6 +5,7 @@
  */
 
 import { ARROW, depthChange, tokens } from '../../cli/catalog/syntax.mts';
+import { scanSource } from './comments.mts';
 
 /** A lemma with its complete statement, including the parameters of anonymous modules. */
 export interface Head {
@@ -314,9 +315,9 @@ export function clean(text: string): string {
 }
 
 export function stripComments(body: string): string {
-  return body
-    .replace(/\{-[\s\S]*?-\}/g, (block) => block.replace(/[^\n]/g, ' '))
-    .replace(/--.*/g, '');
+  const source = scanSource(body, 'declarations');
+  if (source === undefined) throw new SyntaxError('Unterminated AnTT block comment');
+  return source;
 }
 
 export function statementOf(context: string[], pre: string, type: string): string {

@@ -35,6 +35,22 @@ test('an alias starts at the candidate version and spans a full minor series', (
   compare(moved, retired, '0.3.0');
 });
 
+test('only declarations outside nested and line comments are exported', (t) => {
+  const dir = tempDir(t, 'exports-');
+  const lines = [
+    '-- opener {-',
+    'pub real : True',
+    'real = refl',
+    '-- closer -}',
+    '{- outer {- inner -}',
+    'pub fake : True',
+    'fake = refl',
+    '-}',
+  ];
+  writeFileSync(join(dir, 'src.antt'), lines.join('\n'));
+  assert.deepEqual(Object.keys(surface([], dir).exports), ['rattle_lemmas.real']);
+});
+
 test('moving the last Powers lemma removes just the obsolete area', (t) => {
   const dir = tempDir(t, 'areas-');
   writeFileSync(join(dir, 'other.json'), '[]');
