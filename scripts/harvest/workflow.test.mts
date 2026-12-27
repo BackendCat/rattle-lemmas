@@ -9,7 +9,7 @@ import { expectOk, tempDir } from '../../cli/testing.mts';
 
 const harvest = readFileSync(join(ROOT, '.github/workflows/harvest.yml'), 'utf8');
 const [scanJob, rest] = harvest.split('\n  scan:\n')[1].split('\n  write:\n');
-const [writeJob, pagesJob] = rest.split('\n  # The site shows');
+const [writeJob, pagesJob] = rest.split('\n  pages:\n');
 const writer = writeJob.split('run: |\n').at(-1)!;
 const [gate, stage] = scanJob
   .split('run: |\n')
