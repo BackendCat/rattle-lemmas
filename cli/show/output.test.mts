@@ -1,11 +1,26 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import { readIndex } from '../catalog/read-index.mts';
 import { QueryMode } from '../query/query.mts';
 import { createSearch } from '../search/search.mts';
+import { tempDir } from '../testing.mts';
 import { createShow } from './show.mts';
 
 const cards = readIndex();
+
+test('the printed checkout stops before git if rattle already exists', (t) => {
+  const cwd = tempDir(t, 'checkout-');
+  const [command] = createShow(cards)('native.List.drop-drop')!.steps;
+  const script = `git() { echo git; }\n${command}`;
+  const run = () => spawnSync('bash', ['-c', script], { cwd, encoding: 'utf8' });
+  const fresh = run();
+  assert.equal(fresh.status, 0, fresh.stderr);
+  assert.equal(fresh.stdout, 'git\ngit\ngit\n');
+  const existing = run();
+  assert.notEqual(existing.status, 0);
+  assert.equal(existing.stdout, '');
+});
 
 test('adding a stored field cannot extend either public response', () => {
   const original = cards.find(({ id }) => id === 'tactic.and-right')!;

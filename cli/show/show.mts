@@ -153,6 +153,7 @@ function projectFor(base: Project, needs: Needs, library: string): Project {
 function setupSteps({ library, specs }: Needs): string[] {
   // `git clone --revision` would be shorter, but needs Git 2.49.
   const checkout = [
+    'mkdir rattle',
     'git init -q rattle',
     `git -C rattle fetch --depth 1 --no-tags ${RATTLE_URL} ${RELEASE.rattleCommit}`,
     'git -C rattle checkout -q FETCH_HEAD',
