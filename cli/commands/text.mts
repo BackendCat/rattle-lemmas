@@ -68,6 +68,10 @@ function headline(lemma: SearchResult | Guide): string[] {
   }
   if (notice) {
     lines.push(`  ${notice}`);
+  } else if (kind === Kind.RATTLE_PRIVATE) {
+    lines.push(
+      '  This excerpt may depend on assumptions in the surrounding proof. Check the source.',
+    );
   }
 
   return lines;

@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import { Kind } from '../catalog/card.mts';
 import { readIndex } from '../catalog/read-index.mts';
+import { guideText, resultText } from '../commands/text.mts';
 import { QueryMode } from '../query/query.mts';
 import { createSearch } from '../search/search.mts';
 import { tempDir } from '../testing.mts';
@@ -59,7 +60,9 @@ test('private helpers may depend on premises of an enclosing proof', () => {
   const detail = createShow(cards)(id)!;
   const result = createSearch(cards)({ mode: QueryMode.NAME, name: id }).results[0];
   assert.equal(result.id, id);
-  assert.match(detail.notice ?? '', /surrounding proof/);
+  assert.equal(detail.notice, undefined);
+  assert.match(guideText(detail), /surrounding proof/);
+  assert.match(resultText(result), /surrounding proof/);
   assert.equal(result.notice, detail.notice);
   const specific = cards.find((card) => card.kind === Kind.RATTLE_PRIVATE && card.notice)!;
   assert.equal(createShow(cards)(specific.id)!.notice, specific.notice);
